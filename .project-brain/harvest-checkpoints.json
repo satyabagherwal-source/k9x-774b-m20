@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T22:36:19.992Z",
+  "last_updated": "2026-12-13T22:46:18.683Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1265,14 +1265,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
-      "verified_at": "2026-12-12T02:46:20.075Z",
+      "content_hash": "3afe8bdc178c4bfa7ad80301e6551e157ec873d93261187ee60a32be8f0b467e",
+      "verified_at": "2026-12-13T22:46:07.913Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:46:20.075Z"
+      "last_updated": "2026-12-13T22:46:07.913Z"
     },
     "meta-llama/Llama-2-7b": {
       "repository": "meta-llama/Llama-2-7b",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "8bac7f333cfe41063461cb3ea7a7378d4741a69d3fcc1e1893cf825e1276272b",
-      "verified_at": "2026-12-12T02:46:30.916Z",
+      "content_hash": "458767fea7ddfed003d611df4a80e3ab4a812afd470139ade0985ada969b4e7c",
+      "verified_at": "2026-12-13T22:46:18.682Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:46:30.916Z"
+      "last_updated": "2026-12-13T22:46:18.682Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
-      "verified_at": "2026-12-12T02:46:26.866Z",
+      "content_hash": "9aa9d34991f4ec6c8420a321dceed07c11abb6a0c431779fab00dc770658555b",
+      "verified_at": "2026-12-13T22:46:15.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:46:26.867Z"
+      "last_updated": "2026-12-13T22:46:15.034Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",

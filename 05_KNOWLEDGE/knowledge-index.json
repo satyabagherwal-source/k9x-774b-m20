@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T22:36:30.942Z",
+  "last_updated": "2026-12-13T22:46:25.907Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35233,
+  "total_items": 35238,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229561,7 +229561,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
+      "content_hash": "3afe8bdc178c4bfa7ad80301e6551e157ec873d93261187ee60a32be8f0b467e",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "promoted_rules": [],
@@ -229570,7 +229570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:46:19.728Z",
+      "verified_at": "2026-12-13T22:46:07.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229587,9 +229587,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "86044f67feef93d83f824c0b0326123777d3a2f06d481155126428fe1fe09988",
+      "content_hash": "5fc6471ead5c87a51b374adc9f5c9b2d4c5177ab3e281962b83c24282f3876d1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:46:20.392Z"
+      "persisted_at": "2026-12-13T22:46:08.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -229611,9 +229611,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed70e86e1b7b65315f18dc4edfcda17699fe61785c40914d1410632e2765e305",
+      "content_hash": "6d9410f5b88b5702ebe4f3752b34e7311b7b626cbe8810d79878216e7b608788",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:46:36.723Z"
+      "persisted_at": "2026-12-13T22:46:22.783Z"
     },
     "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1": {
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
@@ -238721,8 +238721,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "96f30232",
-      "content_hash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
+      "source_version": "affa11e4",
+      "content_hash": "9aa9d34991f4ec6c8420a321dceed07c11abb6a0c431779fab00dc770658555b",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -238790,6 +238790,11 @@
           "number": 13588,
           "title": "Fix crash when a collected cycle is needed again in the same build",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13892,
+          "title": "Add Flow pragma to files that use Flow syntax",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238797,7 +238802,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:46:26.495Z",
+      "verified_at": "2026-12-13T22:46:14.729Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238839,10 +238844,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "96f30232",
-      "content_hash": "e5c4db8386ab6cce79977252925694b8a858705e0c08f1e58ace67bdb789d1cf",
+      "source_version": "affa11e4",
+      "content_hash": "22edaa1d47d4ce0005a1ce55ef5d3920086c06301a0bf23afd79f8348c27cf53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:46:27.524Z"
+      "persisted_at": "2026-12-13T22:46:15.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -238851,10 +238856,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "96f30232",
-      "content_hash": "eefd45b4788a9deb32c214dbbda637144bdd980bd9eb50886ab841276a1cf4fd",
+      "source_version": "affa11e4",
+      "content_hash": "3e04c10524acad35287f157f7f0d25f70b13b5471ffba10c4ff0cd3634d56c59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:46:27.799Z"
+      "persisted_at": "2026-12-13T22:46:15.929Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -238953,9 +238958,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "52068cab95e8c22ce52b02bd485b3279c250286585721a8758629bfaa8ac7b3c",
+      "content_hash": "8c184f36c09b7c06f0e80159b6b72cf0588b5179b6eae5dcafe3be48a0e240f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:46:38.287Z"
+      "persisted_at": "2026-12-13T22:46:24.168Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -238965,9 +238970,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "68995e68773e7dead5a55994710d9671bc8f4ac986b631b1140e0ecee3ef47f0",
+      "content_hash": "b32e8625a66c6661ceea1e0796295542d9fe562c9f4c9b6edc2ba295426a2d2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:46:38.554Z"
+      "persisted_at": "2026-12-13T22:46:24.423Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -246883,8 +246888,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "c10b25c8",
-      "content_hash": "8bac7f333cfe41063461cb3ea7a7378d4741a69d3fcc1e1893cf825e1276272b",
+      "source_version": "2b5c3700",
+      "content_hash": "458767fea7ddfed003d611df4a80e3ab4a812afd470139ade0985ada969b4e7c",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -247007,6 +247012,11 @@
           "number": 13589,
           "title": "wrong reference strength for producer in NestedStack",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13893,
+          "title": "remove deprecated hidden Role property `externalId`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247014,7 +247024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:46:30.538Z",
+      "verified_at": "2026-12-13T22:46:18.341Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247056,10 +247066,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "c10b25c8",
-      "content_hash": "33ab21289a806139acacebb15e627dd4946f4b95b0287fb5814c53efa27c4e64",
+      "source_version": "2b5c3700",
+      "content_hash": "9e21dd23762263d22c2fe2abc39f306abaac37ad2ad1da24294ca1cbb3de34e7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:46:31.537Z"
+      "persisted_at": "2026-12-13T22:46:19.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -247068,10 +247078,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "dbf37d43",
-      "content_hash": "37efb69bdfa6154088d7a9049ac12f6bd232ac3009c36e45afd785cdb2343240",
+      "source_version": "2b5c3700",
+      "content_hash": "61ef6c75f9bc5b626fb10bcc48b4d181d2805087289ecf4b9fbceaed2955c98d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:23:34.866Z"
+      "persisted_at": "2026-12-13T22:46:19.490Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -247144,9 +247154,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "51436a77dd042b90a9c1cf09ba989235dd027d813c63cc6bbc1b8df11eb6662c",
+      "content_hash": "1993c0db0bb63e5af0970a9d30fd38397484ca9433c4d18ad5be4ed3b445f371",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:46:40.338Z"
+      "persisted_at": "2026-12-13T22:46:25.650Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -247156,9 +247166,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "88b1c71a39c9c95c6aa792f5e75fa7e84b8c4d1cba14733195912319f04c0948",
+      "content_hash": "cbf29e5fac3eeb937559ac6bc1c2537877f9b0deea75e3f967486f6114a5e8e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:46:40.619Z"
+      "persisted_at": "2026-12-13T22:46:25.907Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -492342,6 +492352,70 @@
       "content_hash": "80b2f41f75a82b07983c5e97ed358e9a33be1b1dc456545a98a8ccafe9d48b69",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T22:36:26.833Z"
+    },
+    "rule-13892": {
+      "learning_id": "rule-13892",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13892,
+      "title": "Add Flow pragma to files that use Flow syntax",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "affa11e4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T22:46:14.729Z"
+    },
+    "candidate_directive-add-flow-pragma-to-files-that-use-flow-syntax": {
+      "item_id": "candidate_directive-add-flow-pragma-to-files-that-use-flow-syntax",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NPV3-add-flow-pragma-to-files-that-use-flow-syntax.md",
+      "title": "Add Flow pragma to files that use Flow syntax",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f949830d36e7c3fb2838a5f8e4885967b77728da20a1710531ffa5935b195091",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T22:46:23.926Z"
+    },
+    "rule-13893": {
+      "learning_id": "rule-13893",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13893,
+      "title": "remove deprecated hidden Role property `externalId`",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "2b5c3700",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T22:46:18.341Z"
+    },
+    "candidate_directive-remove-deprecated-hidden-role-property-externalid": {
+      "item_id": "candidate_directive-remove-deprecated-hidden-role-property-externalid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NM1V-remove-deprecated-hidden-role-property-externalid.md",
+      "title": "remove deprecated hidden Role property `externalId`",
+      "repository": "aws/aws-cdk",
+      "source_version": "2b5c3700",
+      "content_hash": "a30c16d704bf58b415612c480b47003626db88bc67794e688c7b113280e6e7e9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T22:46:18.980Z"
+    },
+    "candidate_directive-iam-remove-deprecated-hidden-role-property-externalid": {
+      "item_id": "candidate_directive-iam-remove-deprecated-hidden-role-property-externalid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NR0B-iam-remove-deprecated-hidden-role-property-externalid.md",
+      "title": "iam): remove deprecated hidden Role property `externalId`",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5b0478bf39591ced071daf87d09307142d866f88696185a4b6cb56dbc6f40190",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T22:46:25.404Z"
     }
   },
   "ai-builder-brain": {

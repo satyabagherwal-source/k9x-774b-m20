@@ -18766,3 +18766,6 @@ Every entry in this ledger must capture:
 | `learn-github-crazycodeboy-react-native-splash-screen` | `https://github.com/crazycodeboy/react-native-splash-screen` | `944efdd3` | Multi-dimensional audit evidence | 2026-12-13T22:22:58.897Z |
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-13T22:36:14.554Z |
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `15c8c958` | Multi-dimensional audit evidence | 2026-12-13T22:36:19.980Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T22:46:07.905Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `affa11e4` | Multi-dimensional audit evidence | 2026-12-13T22:46:15.026Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `2b5c3700` | Multi-dimensional audit evidence | 2026-12-13T22:46:18.675Z |

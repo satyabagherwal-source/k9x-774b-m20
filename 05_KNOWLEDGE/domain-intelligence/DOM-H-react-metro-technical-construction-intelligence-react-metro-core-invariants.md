@@ -4,24 +4,24 @@
 {
   "source_repository": "react/metro",
   "source_url": "https://github.com/react/metro",
-  "source_version": "96f30232",
+  "source_version": "affa11e4",
   "license": "MIT",
-  "timestamp": "2026-12-12T02:46:27.206Z",
+  "timestamp": "2026-12-13T22:46:15.355Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-metro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `96f30232`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T02:46:27.206Z`  
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `affa11e4`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T22:46:15.355Z`  
 > **Learning ID**: `learn-github-react-metro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react/metro:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T02:46:25.240Z  
+> **Harvest Timestamp**: 2026-12-13T22:46:13.652Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5665 stars
+- **Stars / Engagement**: 5666 stars
 
 ---
 
@@ -1538,829 +1538,601 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3fd08ab` (2026-12-10)
-**Commit Message**: Graph: Fix crash when a collected cycle is needed again in the same build (#2355)
+### Incident Patch 1: `affa11e4` (2026-12-13)
+**Commit Message**: Add Flow pragma to files that use Flow syntax (#2414)
 
-An incremental build removes edges, frees whatever became unreachable, then adds edges. A module freed with an unreachable cycle can't be brought back by the additions, so the build throws `Got unexpected undefined`, and so does its rollback.
+An alternative to #2413. With flow-parser's upcoming `flow: 'require-pragma'` option, Flow syntax in a file without `@flow` is a parse error, and 18 Metro files have type annotations but no pragma. Rather than strip the types, this adds `@flow` to all 18 and fixes what Flow then reports, so the annotations are checked instead of silently ignored.
 
-For example, moving an import from one member of a cycle to the other:
+Mostly that's missing annotations and typed helpers for test fakes, with a commented `$FlowFixMe` where a test deliberately passes a partial object. Checking the files turned up a few real things:
 
-```
-before:  entry ──▶ x ◀──▶ y
-after:   entry ──▶ y ◀──▶ x
-```
+ - Several integration tests passed `reporter` to `runServer`, which isn't one of its options and was ignored. This removes it.
+ - `RunBuildOptions['output']` assumes a plain bundle, so the RAM bundle output in `rambundle-test.js` doesn't fit it. That one is suppressed.
+ - The Jest libdef was missing `advanceTimersByTimeAsync` and `advanceTimersToNextTimerAsync`. Adding them removes existing suppressions in `DeltaCalculator-test.js` and `Watcher-test.js`.
 
-Removing `entry -> x` leaves the cycle unreachable, so `x` and `y` are freed. Adding `entry -> y` then needs `y`, and there is nothing to restore it from.
+Runtime code is unchanged.
 
-With this change, modules freed with a cycle are snapshotted first, as modules freed by reference count already are, so they can be added back.
-
-The rollback of a failed build also restores every snapshotted module, not only the modified ones. Otherwise a build that fails part way through re-adding a cycle leaves one of its members with some dependencies missing.
-
-Changelog:
-```
- - **[Fix]**: Fix `Got unexpected undefined` on an incremental build that re-adds a module from an unreachable dependency cycle
-```
+Changelog: Internal
 
 Test plan:
-New unit tests. Each fails without the part of the cha
+`require-pragma` isn't in a released flow-parser yet, so I couldn't test the
 
-**File**: `packages/metro/src/DeltaBundler/Graph.js` (modified, +42/-25)
+**File**: `flow-typed/jest.js` (modified, +27/-0)
 ```diff
-@@ -279,15 +279,18 @@ export class Graph<T = MixedOutput> {
-         touched: new Set(),
-         updatedModuleData: delta.baseModuleData,
-       };
--      for (const modified of modifiedPathsInBaseGraph) {
--        const module = this.dependencies.get(modified);
-+      // Restore every module we have a base snapshot of: modified modules,
-+      // and unmodified modules that were freed, which may since have been
-+      // partially readded.
-+      for (const path of delta.baseModuleData.keys()) {
-+        const module = this.dependencies.get(path);
-         // The module may have already been released from the graph (it may yet
-         // be readded via another dependency).
-         if (module == null) {
-           continue;
-         }
-         // Set the module and descendants back to base state.
--        this._recursivelyCommitModule(modified, rollbackDelta, internalOptions);
-+        this._recursivelyCommitModule(path, rollbackDelta, internalOptions);
-       }
-       // Collect cycles again after rolling back. There's no need if we're
-       // not rolling back, because we have not removed any edges.
-@@ -825,6 +828,20 @@ export class Graph<T = MixedOutput> {
-     };
-   }
- 
-+  // Before freeing a module, take a snapshot of the data we might need to
-+  // reintroduce it to the graph later in this commit, or to roll back.
-+  _snapshotBeforeFree(module: Module<T>, delta: Delta<T>) {
-+    if (
-+      !delta.updatedModuleData.has(module.path) &&
-+      !delta.baseModuleData.has(module.path)
-+    ) {
-+      // As it is not already present in updatedModuleData we can infer the
-+      // module has not been modified, so the transform output and dependencies
-+      // we copy here are current.
-+      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
-+    }
-+  }
-+
-   // Delete an unreachable module (and its outbound edges) from the graph
-   // immediately.
-   // Called when the reference count of a module has reached 0.
-@@ -833,16 +850,7 @@ export class Graph<T = MixedOutput> {
-     delta: Delta<T>,
-     options: InternalOptions<T>,
-   ) {
--    if (
--      !delta.updatedModuleData.has(module.path) &&
--      !delta.baseModuleData.has(module.path)
--    ) {
--      // Before releasing a module, take a snapshot of the data we might need
--      // to reintroduce it to the graph later in this commit. As it is not
--      // already present in updatedModuleData we can infer it has not been modified,
--      // so the transform output and dependencies we copy here are current.
--      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
--    }
-+    this._snapshotBeforeFree(module, delta);
- 
-     for (const [key, dependency] of module.dependencies) {
-       if (!isResolvedDependency(dependency)) {
-@@ -897,6 +905,7 @@ export class Graph<T = MixedOutput> {
-           module.inverseDependencies.size === 0 &&
-           !this.entryPoints.has(path)
-         ) {
-+          this._snapshotBeforeFree(module, delta);
-           this._freeModule(module, delta);
-         }
-       }
-@@ -907,10 +916,20 @@ export class Graph<T = MixedOutput> {
-       this._scan(module, options);
-     }
-     // Collect recursively from roots (free unreachable cycles)
-+    const unreachableModules: Array<Module<T>> = [];
-     for (const path of this.#gc.possibleCycleRoots) {
-       this.#gc.possibleCycleRoots.delete(path);
-       const module = nullthrows(this.dependencies.get(path));
--      this._collectWhite(module, delta);
-+      this._collectWhite(module, unreachableModules, options);
-+    }
-+    // Snapshot every unreachable module before freeing any of them, because a
-+    // snapshot includes the virtual sources of the module's dependencies,
-+    // which are freed with them.
-+    for (const module of unreachableModules) {
-+      this._snapshotBeforeFree(module, delta);
-+    }
-+    for (const module of unreachableModules) {
-+      this._freeModule(module, delta);
-     }
-   }
- 
-@@ -955,21 +974,19 @@ export class Graph<T = MixedOutput> {
-     }
-   }
- 
--  _collectWhite(module: Module<T>, delta: Delta<T>) {
-+  // Find the unreachable modules from the given module, for the caller to free.
-+  _collectWhite(
-+    module: Module<T>,
-+    unreachableModules: Array<Module<T>>,
-+    options: InternalOptions<T>,
-+  ) {
-     const color = nullthrows(this.#gc.color.get(module.path));
-     if (color === 'white' && !this.#gc.possibleCycleRoots.has(module.path)) {
-       this.#gc.color.set(module.path, 'black');
--      for (const dependency of module.dependencies.values()) {
--        if (!isResolvedDependency(dependency)) {
--          continue;
--        }
--        const childModule = this.dependencies.get(dependency.absolutePath);
--        // The child may already have been collected.
--        if (childModule) {
--          this._collectWhite(childModule, delta);
--        }
-+      for (const childModule of this._children(module, options)) {
-+        this._collectWhite(childModule, unreachableModules, options);
-       }
--      this._fre
+@@ -938,6 +938,12 @@ type JestObjectType = {
+    * setInterval(), and setImmediate()).
+    */
+   runAllTimers(): void,
++  // MODIFIED: Added the async timer methods and advanceTimersToNextTimer from Jest 29.5.
++  /**
++   * Asynchronous equivalent of `runAllTimers`. It also yields to the event
++   * loop, so scheduled promise callbacks run before the timers.
++   */
++  runAllTimersAsync(): Promise<void>,
+   /**
+    * Exhausts all tasks queued by setImmediate().
+    */
+@@ -947,12 +953,33 @@ type JestObjectType = {
+    * or setInterval() and setImmediate()).
+    */
+   advanceTimersByTime(msToRun: number): void,
++  /**
++   * Asynchronous equivalent of `advanceTimersByTime`. It also yields to the
++   * event loop, so scheduled promise callbacks run before the timers.
++   */
++  advanceTimersByTimeAsync(msToRun: number): Promise<void>,
++  /**
++   * Advances all timers by the needed milliseconds so that only the next
++   * timeouts/intervals will run. Optionally, steps can be given to run that
++   * many next timeouts/intervals.
++   */
++  advanceTimersToNextTimer(steps?: number): void,
++  /**
++   * Asynchronous equivalent of `advanceTimersToNextTimer`. It also yields to
++   * the event loop, so scheduled promise callbacks run before the timers.
++   */
++  advanceTimersToNextTimerAsync(steps?: number): Promise<void>,
+   /**
+    * Executes only the macro-tasks that are currently pending (i.e., only the
+    * tasks that have been queued by setTimeout() or setInterval() up to this
+    * point)
+    */
+   runOnlyPendingTimers(): void,
++  /**
++   * Asynchronous equivalent of `runOnlyPendingTimers`. It also yields to the
++   * event loop, so scheduled promise callbacks run before the timers.
++   */
++  runOnlyPendingTimersAsync(): Promise<void>,
+   /**
+    * Explicitly supplies the mock object that the module system should return
+    * for the specified module. Note: It is recommended to use jest.mock()
 ```
 
-**File**: `packages/metro/src/DeltaBundler/__tests__/Graph-test.js` (modified, +259/-1)
+**File**: `packages/metro-core/src/__tests__/Terminal-test.js` (modified, +41/-23)
 ```diff
-@@ -313,13 +313,35 @@ function computeInverseDependencies(
-   return allInverseDependencies;
- }
+@@ -4,6 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @flow
+  * @format
+  * @oncall react_native
+  */
+@@ -12,6 +13,16 @@
  
-+// The edges of the graph, and how many times each inverse dependency is counted.
-+function getEdges(graph: ReadOnlyGraph<>) {
-+  return new Map(
-+    [...graph.dependencies].map(([path, module]) => [
-+      path,
-+      {
-+        dependencies: [...module.dependencies.values()].map(
-+          dependency => dependency.absolutePath,
-+        ),
-+        // A Map, because the order of inverse dependencies is not significant.
-+        inverseDependencies: new Map(
-+          [...module.inverseDependencies].map(parent => [
-+            parent,
-+            module.inverseDependencies.count(parent),
-+          ]),
-+        ),
-+      },
-+    ]),
-+  );
-+}
-+
- class TestGraph extends Graph<> {
-   async traverseDependencies(
-     paths: ReadonlyArray<string>,
-     options: Options<>,
-   ): Promise<Result<MixedOutput>> {
-     // Get a snapshot of the graph before the traversal.
-     const dependenciesBefore = new Set(this.dependencies.keys());
-+    const edgesBefore = getEdges(this);
-     const modifiedPaths = new Set(files);
-     // The mocks don't model file contents, but they do model virtual module
-     // contents: a virtual module whose transform output key changes is
-@@ -331,7 +353,14 @@ class TestGraph extends Graph<> {
-     );
+ const Terminal = require('../Terminal').default;
  
-     // Mutate the graph and calculate a delta.
--    const delta = await super.traverseDependencies(paths, options);
-+    let delta;
-+    try {
-+      delta = await super.traverseDependencies(paths, options);
-+    } catch (error) {
-+      // A failed traversal leaves the graph as it was.
-+      expect(getEdges(this)).toEqual(edgesBefore);
-+      throw error;
-+    }
- 
-     for (const [path, keyBefore] of virtualKeysBefore) {
-       const module = this.dependencies.get(path);
-@@ -2647,6 +2676,114 @@ describe('edge cases', () => {
-       deleted: new Set([]),
-     });
-   });
++// The parts of a stream that Terminal uses, recording what is written to it.
++type FakeStream = {
++  buffer: Array<string>,
++  columns: number,
++  cursor: number,
++  lines: number,
++  write: (str: string, callback?: () => void) => void,
++  ...
++};
 +
-+  describe('re-adding modules collected as part of an unreachable cycle', () => {
-+    beforeEach(async () => {
-+      Actions.addDependency('/bar', '/foo');
-+      files.clear();
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐     ┌──────┐     ┌──────┐
-+      │ /bundle │ ──▶ │ /foo │ ──▶ │ /bar │
-+      └─────────┘     └──────┘     └──────┘
-+                        │
-+                        │
-+                        ▼
-+                      ┌──────┐
-+                      │ /baz │
-+                      └──────┘
-+      */
-+      await graph.initialTraverseDependencies(options);
-+    });
-+
-+    test('a new module depends on a module only the cycle kept alive', async () => {
-+      Actions.createFile('/qux');
-+      Actions.removeDependency('/bundle', '/foo');
-+      Actions.addDependency('/bundle', '/qux');
-+      Actions.addDependency('/qux', '/baz');
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐   / ┌──────┐     ┌──────┐
-+      │ /bundle │ ┈/▷ │ /foo │ ──▶ │ /bar │
-+      └─────────┘ /   └──────┘     └──────┘
-+        ┃               │
-+        ┃               │
-+        ▼               ▼
-+      ┏━━━━━━┓        ┌──────┐
-+      ┃ /qux ┃ ━━━━━▶ │ /baz │
-+      ┗━━━━━━┛        └──────┘
-+      */
-+      expect(
-+        getPaths(await graph.traverseDependencies([...files], options)),
-+      ).toEqual({
-+        added: new Set(['/qux']),
-+        modified: new Set(['/bundle']),
-+        deleted: new Set(['/foo', '/bar']),
-+      });
-+    });
-+
-+    test('a failed commit that collected the cycle is rolled back', async () => {
-+      class BadError extends Error {}
-+
-+      Actions.removeDependency('/bundle', '/foo');
-+      Actions.addDependency('/bundle', '/bad');
-+      transformOverrides.set('/bad', () => {
-+        throw new BadError();
-+      });
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐   / ┌──────┐     ┌──────┐
-+      │ /bundle │ ┈/▷ │ /foo │ ──▶ │ /bar │
-+      └─────────┘ /   └──────┘     └──────┘
-+        ┃               │
-+        ┃               │
-+        ▼               ▼
-+      ┏━━━━━━┓        ┌──────┐
-+      ┃ /bad ┃        │ /baz │
-+      ┗━━━━━━┛        └──────┘
-+      ⚠ BadError
-+      */
-+      await expect(
-+        graph.traverseDependencies([...files], options),
-+      ).rejects.toThrow(BadError);
-+    });
-+
-+    test('a failed commit that partially readded the cycle is rolled back', async () => {
-+      class BazError extends Error {}
-+
-+      // Replace the edge to /foo with one under a different name, so that the
-+      // cycle is unreachable until the new edge is added.
-+      Actions.removeDependency('/bundle', '/foo');
-+      Actions.addDependency('/bundle', '/foo', {name: 'foo-renamed'});
-+      Actions.modifyFile('/baz');
-+      transformOverrides.set('/baz', () => {
-+        throw new BazError();
-+      });
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼         
-```
-
----
-
-### Incident Patch 2: `e0ad8ee9` (2026-12-10)
-**Commit Message**: Graph: Fix crash when a module is released while its dependencies are removed (#2360)
-
-When a build removes dependencies from a module, removing one can free the module itself, along with the rest of its dependencies. Currently `Graph` carries on and removes those a second time, which throws if one of them is an `import()` in a lazy graph: `Got unexpected undefined`, or `lazy: import bundle inverse references` when another module imports the same file.
-
-For example, with `lazy: true`, one build that removes all three of these edges:
-
-```
-entry ──▶ a ◀──▶ b
-          ┆
-          ┆ import()
-          ▽
-          c
-```
-
-Once `entry -> a` is removed, only `b` imports `a`. Removing `a -> b` frees `b`, and with it `a` and its `import()` of `c`. Removing `a -> import(c)` again then gives back a reference that is already gone.
-
-With this change the removals follow the module's current dependencies, so one that has already been removed isn't removed again.
-
-Changelog:
-```
- - **[Fix]**: Fix `Got unexpected undefined` on a lazy incremental build that removes a dependency cycle and an `import()` from one of its modules
-```
-
-Test plan:
-New unit test, which fails without the change.
-
-Fuzz (AI-dr
-
-**File**: `packages/metro/src/DeltaBundler/Graph.js` (modified, +4/-1)
-```diff
-@@ -465,7 +465,10 @@ export class Graph<T = MixedOutput> {
- 
-     // Diff dependencies (1/3): remove dependencies that have changed or been removed.
-     let dependenciesRemoved = false;
--    for (const [key, prevDependency] of previousDependencies) {
-+    // Iterate the module's own copy, because removing a dependency may release
-+    // this module, through a cycle, and with it the rest of its dependencies.
-+    // Entries removed that way are skipped by the iteration.
-+    for (const [key, prevDependency] of nextModule.dependencies) {
-       const curDependency = currentDependencies.get(key);
-       if (
-         !curDependency ||
-```
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/Graph-test.js` (modified, +104/-0)
-```diff
-@@ -2162,6 +2162,110 @@ describe('edge cases', () => {
-       });
-     });
- 
-+    test('removing the dependencies of a module that is released as they are removed', async () => {
-+      Actions.addDependency('/bar', '/foo');
-+      Actions.removeDependency('/foo', '/baz');
-+      Actions.addDependency('/foo', '/baz', {
-+        data: {
-+          asyncType: 'async',
-+        },
-+      });
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐     ┌──────┐     ┌──────┐
-+      │ /bundle │ ──▶ │ /foo │ ──▶ │ /bar │
-+      └─────────┘     └──────┘     └──────┘
-+                        :
-+                        : async
-+                        ▼
-+                      ┌──────┐
-+                      │ /baz │
-+                      └──────┘
-+      */
-+      await graph.initialTraverseDependencies(localOptions);
-+      files.clear();
-+
-+      // Removing /foo's edge to /bar releases /bar, which was all that held
-+      // /foo once /bundle no longer depends on it.
-+      Actions.removeDependency('/bundle', '/foo');
-+      Actions.removeDependency('/foo', '/bar');
-+      Actions.removeDependency('/foo', '/baz');
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐   / ┌──────┐   / ┌──────┐
-+      │ /bundle │ ┈/▷ │ /foo │ ┈/▷ │ /bar │
-+      └─────────┘ /   └──────┘ /   └──────┘
-+                        :
-+                       ─:─ async
-+                        ▽
-+                      ┌──────┐
-+                      │ /baz │
-+                      └──────┘
-+      */
-+      expect(
-+        getPaths(await graph.traverseDependencies([...files], localOptions)),
-+      ).toEqual({
-+        added: new Set([]),
-+        deleted: new Set(['/foo', '/bar']),
-+        modified: new Set(['/bundle']),
-+      });
-+      expect([...graph.getModifiedModulesForDeletedPath('/baz')]).toEqual([]);
-+    });
-+
-+    test('removing the dependencies of a released module leaves another import() of the same file', async () => {
-+      Actions.addDependency('/bar', '/foo');
-+      Actions.removeDependency('/foo', '/baz');
-+      Actions.addDependency('/foo', '/baz', {data: {asyncType: 'async'}});
-+      Actions.addDependency('/bundle', '/baz', {data: {asyncType: 'async'}});
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐     ┌──────┐     ┌──────┐
-+      │ /bundle │ ──▶ │ /foo │ ──▶ │ /bar │
-+      └─────────┘     └──────┘     └──────┘
-+        :               :
-+        : async         : async
-+        :               ▼
-+        :             ┌──────┐
-+        └···········▶ │ /baz │
-+                      └──────┘
-+      */
-+      await graph.initialTraverseDependencies(localOptions);
-+      files.clear();
-+
-+      Actions.removeDependency('/bundle', '/foo');
-+      Actions.removeDependency('/foo', '/bar');
-+      Actions.removeDependency('/foo', '/baz');
-+
-+      /*
-+                        ┌────────────┐
-+                        ▼            │
-+      ┌─────────┐   / ┌──────┐   / ┌──────┐
-+      │ /bundle │ ┈/▷ │ /foo │ ┈/▷ │ /bar │
-+      └─────────┘ /   └──────┘ /   └──────┘
-+        :               :
-+        : async        ─:─ async
-+        :               ▽
-+        :             ┌──────┐
-+        └···········▶ │ /baz │
-+                      └──────┘
-+      */
-+      expect(
-+        getPaths(await graph.traverseDependencies([...files], localOptions)),
-+      ).toEqual({
-+        added: new Set(),
-+        deleted: new Set(['/foo', '/bar']),
-+        modified: new Set(['/bundle']),
-+      });
-+      expect([...graph.getModifiedModulesForDeletedPath('/baz')]).toEqual([
-+        '/bundle',
-+      ]);
-+    });
-+
-     test('deleting the target of an async dependency retraverses its parent', async () => {
-       Actions.removeDependency('/bundle', '/foo');
-       Actions.addDependency('/bundle', '/foo', {
-```
-
----
-
-### Incident Patch 3: `8048e207` (2026-12-10)
-**Commit Message**: Report a failed HMR entry point registration instead of crashing the server (#2366)
-
-**File**: `packages/metro/src/HmrServer.js` (modified, +41/-12)
-```diff
-@@ -231,6 +231,14 @@ export default class HmrServer<TClient extends Client> {
-     send([sendFn], {type: 'bundle-registered'});
-   }
- 
-+  _sendRegistrationError(error: Error, sendFn: (data: string) => void): void {
-+    // Report first: `formatBundlingError` can throw, and the error must be
-+    // logged even then.
-+    this._config.reporter.update({type: 'bundling_error', error});
-+
-+    send([sendFn], {type: 'error', body: formatBundlingError(error)});
-+  }
-+
-   onClientMessage: (
-     client: TClient,
-     message: string | Buffer | ArrayBuffer | Array<Buffer>,
-@@ -248,12 +256,31 @@ export default class HmrServer<TClient extends Client> {
-     }
-     if (data && data.type) {
-       switch (data.type) {
--        case 'register-entrypoints':
--          return Promise.all(
--            data.entryPoints.map(entryPoint =>
--              this._registerEntryPoint(client, entryPoint, sendFn),
--            ),
-+        case 'register-entrypoints': {
-+          // The message is client input, and may not match its Flow type.
-+          const {entryPoints} = data;
-+          if (!Array.isArray(entryPoints)) {
-+            this._sendRegistrationError(
-+              new Error(
-+                'Expected `entryPoints` to be an array of bundle URLs.',
-+              ),
-+              sendFn,
-+            );
-+            break;
-+          }
-+          // Handle each failure here: one entry point that fails must not
-+          // stop the others from registering.
-+          await Promise.all(
-+            entryPoints.map(async entryPoint => {
-+              try {
-+                await this._registerEntryPoint(client, entryPoint, sendFn);
-+              } catch (error) {
-+                this._sendRegistrationError(error, sendFn);
-+              }
-+            }),
-           );
-+          break;
-+        }
-         case 'log':
-           if (this._config.server.forwardClientLogs) {
-             this._config.reporter.update({
-@@ -291,13 +318,15 @@ export default class HmrServer<TClient extends Client> {
-   onClientDisconnect: (client: TClient) => void = client => {
-     client.revisionIds.forEach(revisionId => {
-       const group = this._clientGroups.get(revisionId);
--      if (group != null) {
--        if (group.clients.size === 1) {
--          this._clientGroups.delete(revisionId);
--          group.unlisten();
--        } else {
--          group.clients.delete(client);
--        }
-+      // `onClientError` disconnects a client whose socket may close later, so
-+      // a client that has already left the group must not end it for others.
-+      if (
-+        group != null &&
-+        group.clients.delete(client) &&
-+        group.clients.size === 0
-+      ) {
-+        this._clientGroups.delete(revisionId);
-+        group.unlisten();
-       }
-     });
-   };
-```
-
-**File**: `packages/metro/src/__tests__/HmrServer-test.js` (modified, +194/-14)
-```diff
-@@ -28,10 +28,24 @@ const {
- 
- jest.mock('../lib/transformHelpers', () => ({
-   getResolveDependencyFn:
--    () => (from: string, to: TransformResultDependency) => ({
--      type: 'sourceFile',
--      filePath: `${require('node:path').resolve(from, to.name)}.js`,
--    }),
-+    () => (from: string, to: TransformResultDependency) => {
-+      if (to.name.includes('MissingEntryPoint')) {
-+        const {
-+          UnableToResolveError,
-+        } = require('../node-haste/DependencyGraph/ModuleResolution');
-+        // Not `from`: the error reads its origin path, and `/root` exists on
-+        // Linux.
-+        throw new UnableToResolveError(
-+          '/origin/module.js',
-+          to.name,
-+          'test resolution error',
-+        );
-+      }
-+      return {
-+        type: 'sourceFile',
-+        filePath: `${require('node:path').resolve(from, to.name)}.js`,
-+      };
-+    },
+ // We're explicitly using node:timers, which Jest doesn't automatically mock
+ // with useFakeTimers. Global timers are mocked.
+ jest.mock('node:timers', () => ({
+@@ -20,7 +31,7 @@ jest.mock('node:timers', () => ({
  }));
  
- jest.mock('../IncrementalBundler');
-@@ -97,14 +111,15 @@ describe('HmrServer', () => {
-     jest
-       .spyOn(deltaBundlerMock, 'listen')
-       .mockImplementation((graph, callback) => {
--        changeEventSource.on('change', (...args) => {
-+        const listener = (...args: Array<$FlowFixMe>) => {
-           const promise = callback(...args);
-           changeHandlerPromises.add(promise);
-           return promise;
--        });
-+        };
-+        changeEventSource.on('change', listener);
+ // Runs timers until `promise` settles.
+-async function settle(promise) {
++async function settle<T>(promise: Promise<T>): Promise<T> {
+   let isSettled = false;
+   promise.finally(() => {
+     isSettled = true;
+@@ -39,17 +50,14 @@ afterEach(() => {
+ describe.each([false, true])(
+   'Terminal, TTY print allowed: %s',
+   (ttyPrint: boolean) => {
+-    function prepare({isTTY, ttyPrint}) {
++    function prepare({
++      isTTY,
++      ttyPrint,
++    }: Readonly<{isTTY: boolean, ttyPrint: boolean}>) {
+       const lines = 10;
+       const columns = 10;
+-      const stream = Object.create(
+-        isTTY
+-          ? require('node:tty').WriteStream.prototype
+-          : require('node:net').Socket,
+-      );
+       let bytesWritten = 0;
+-      Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
+-      Object.assign(stream, {
++      const stream: FakeStream = {
+         cursor: 0,
+         buffer: ' '.repeat(columns * lines).split(''),
+         columns,
+@@ -60,21 +68,30 @@ describe.each([false, true])(
+           // clear screen down
+           for (const token of str.match(/\x1B\[\d*[AJ]|[^]/g) ?? []) {
+             if (token === '\n') {
+-              this.cursor = this.cursor - (this.cursor % columns) + columns;
++              stream.cursor =
++                stream.cursor - (stream.cursor % columns) + columns;
+             } else if (token === '\r') {
+-              this.cursor -= this.cursor % columns;
++              stream.cursor -= stream.cursor % columns;
+             } else if (token.startsWith('\x1B[') && token.endsWith('A')) {
+-              this.cursor -= parseInt(token.slice(2), 10) * columns;
++              stream.cursor -= parseInt(token.slice(2), 10) * columns;
+             } else if (token.startsWith('\x1B[')) {
+-              this.buffer.fill(' ', this.cursor);
++              stream.buffer.fill(' ', stream.cursor);
+             } else {
+-              this.buffer[this.cursor] = token;
+-              ++this.cursor;
++              stream.buffer[stream.cursor] = token;
++              ++stream.cursor;
+             }
+           }
+           setTimeout(callback, 33);
+         },
+-      });
++      };
++      Object.setPrototypeOf(
++        stream,
++        isTTY
++          ? require('node:tty').WriteStream.prototype
++          : require('node:net').Socket,
++      );
++      Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
++      // $FlowFixMe[incompatible-type] - a partial fake of a Socket or TTY stream
+       const terminal = new Terminal(stream, {ttyPrint});
+       return {stream, terminal};
+     }
+@@ -332,23 +349,24 @@ describe.each([false, true])(
+ );
  
-         return () => {
--          changeEventSource.removeListener('change', callback);
-+          changeEventSource.removeListener('change', listener);
-         };
-       });
- 
-@@ -292,13 +307,23 @@ describe('HmrServer', () => {
-     );
-   });
- 
--  test('should retrieve for relative urls without host and protocol', async () => {
--    expect(
--      connect('/hot?bundleEntry=EntryPoint.js&platform=ios', undefined, {
--        baseUrl: '',
--      }),
--    ).rejects.toThrowError(
--      'Expecting the request url to have a valid protocol, e.g. "http://", "https://", or "//"',
-+  test('should send an error message for an entry point without a protocol', async () => {
-+    const sendMessage = jest.fn();
-+
-+    await connect('/hot?bundleEntry=EntryPoint.js&platform=ios', sendMessage, {
-+      baseUrl: '',
-+    });
-+
-+    const messages = sendMessage.mock.calls.map(call => JSON.parse(call[0]));
-+    expect(messages).toMatchObject([
-+      {type: 'error', body: {type: 'InternalError'}},
-+    ]);
-+    expect(report).toHaveBeenCalledWith({
-+      type: 'bundling_error',
-+      error: expect.any(Error),
-+    });
-+    expect(messages[0].body.message).toContain(
-+      report.mock.calls[0][0].error.message,
-     );
-   });
- 
-@@ -421,6 +446,161 @@ describe('HmrServer', () => {
-     });
-   });
- 
-+  test('should send an error message when an entry point cannot be resolved', async () => {
-+    const sendMessage = jest.fn();
-+
-+    await connect(
-+      '/hot?bundleEntry=MissingEntryPoint.js&platform=ios',
-+      sendMessage,
-+    );
-+
-+    const messages = sendMessage.mock.calls.map(call => JSON.parse(call[0]));
-+    expect(messages).toMatchObject([
-+      {
-+        type: 'error',
-+        body: {
-+          type: 'UnableToResolveError',
-+          errors: [
-+            {description: expect.stringContaining('test resolution error')},
-+          ],
-+        },
-+      },
-+    ]);
-+    expect(report).toHaveBeenCalledWith({
-+      type: 'bundling_error',
-+      error: expect.objectContaining({type: 'UnableToResolveError'}),
-+    });
-+  });
-+
-+  test('should send an error message when the initial build of the graph fails', async () => {
-+    const sendMessage = jest.fn();
-+    const transformError = new TransformError('test syntax error');
-+    getRevisionByGraphIdMock.mockImplementationOnce(() =>
-+      Promise.reject(transformError),
-+    );
-+
-+    await connect('/hot?bundleEntry=EntryPoint.js&platform=ios', sendMessage);
-+
-+    const messages = sendMessage.mock.calls.map(call => JSON.parse(call[0]));
-+    expect(messages).toMatchObject([
-+      {
-+        type: 'error',
-+        body: {type: 'TransformError', message: 'test syntax error'},
-+      },
-+    ]);
-+    expect(report).toHaveBeenCalledWith({
-+      type: 'bundling_error',
-+      error: transformError,
-+    });
-+  });
-+
-+  test('should report a registration error that cannot be formatted', async () => {
-+    const error = new Error('test error without a stack');
-+    error.stack = '';
-+    getRevisionByGraphIdMock.mockImplementationOnce(() =>
-+      Promise.reject(error),
-+    );
-+
-+    await expect(
-+      connect('/hot?bundleEntry=EntryPoint.js&platform=ios'),
-+    ).rejects.toThrow();
-+
-+    expect(report).toHaveBeenCalledWith({type: 'bundling_error', error});
-+  });
-+
-+  test('should send an error message when `entryPoints` is not an array', async () => {
-+    const sendMessage = jest.fn();
-+    const client = await hmrServer.onClientConnect(
-+      'ws://localhost/hot',
-+      sendMessage,
-+    );
-+
-+    await hmrServer.onClientMessage(
-+      client,
-+      JSON.stringify({
-+        t
+ test('keeps logs in order with output written to stderr', async () => {
+-  const order = [];
+-  const makeStream = name => {
+-    const stream = Object.create(require('node:tty').WriteStream.prototype);
++  const order: Array<string> = [];
++  const makeStream = (name: string) => {
+     let bytesWritten = 0;
+-    Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
+-    Object.assign(stream, {
++    const stream = {
+       columns: 10,
+-      write(str, callback = () => {}) {
++      write(str: string, callback: () => void = () => {}) {
+         order.push(name + ':' + str);
+         bytesWritten += str.length;
+         setTimeout(callback, 33);
+       },
+-    });
++    };
++    Object.setPrototypeOf(stream, require('node:tty').WriteStream.prototype);
++    Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
+     return stream;
+   };
+   const stdout = makeStream('stdout');
+   const stderr = makeStream('stderr');
++  // $FlowFixMe[incompatible-type] - a partial fake of a TTY stream
+   const terminal = new Terminal(stdout);
+   terminal.log('foo');
+   terminal.log('bar');
 ```
 
-**File**: `packages/metro/src/lib/__tests__/createWebsocketServer-test.js` (added, +80/-0)
+**File**: `packages/metro-file-map/src/__tests__/Watcher-test.js` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,80 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict-local
-+ * @format
-+ * @oncall react_native
-+ */
+@@ -401,7 +401,6 @@ describe('Watcher with a backend that is not live on start', () => {
+     const warn = jest.spyOn(console, 'warn');
+ 
+     const crawled = watcher.crawl(emptyState());
+-    // $FlowFixMe[prop-missing] - in Jest 29.5+, missing from flow-typed's defs
+     await jest.advanceTimersByTimeAsync(11000);
+     await crawled;
+ 
+```
+
+**File**: `packages/metro-file-map/src/crawlers/__tests__/node-test.js` (modified, +76/-31)
+```diff
+@@ -4,11 +4,29 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @flow
+  * @format
+  * @oncall react_native
+  */
+ 
++import type {
++  CrawlerOptions,
++  CrawlResult,
++  FileData,
++  FileMetadata,
++  FileSystem,
++  PerfLogger,
++} from '../../flow-types';
+ import type TreeFSType from '../../lib/TreeFS';
++import type {CrawlWatcher} from '../node';
 +
-+import createWebsocketServer from '../createWebsocketServer';
-+import EventEmitter from 'node:events';
++type TestCrawlerOptions = Readonly<{
++  ...Omit<
++    CrawlerOptions,
++    'computeSha1' | 'includeSymlinks' | 'onStatus' | 'previousState',
++  >,
++  previousState: Readonly<{fileSystem: FileSystem}>,
++}>;
+ 
+ let mockPathModule;
+ jest.mock('node:path', () => mockPathModule);
+@@ -22,7 +40,10 @@ jest.mock('node:fs', () => {
+   const slash = require('slash');
+   let mtime = 32;
+   const size = 42;
+-  const stat = (path, callback) => {
++  const stat = (
++    path: string,
++    callback: (error: null, stats: {...}) => void,
++  ) => {
+     setTimeout(
+       () =>
+         callback(null, {
+@@ -174,7 +195,7 @@ jest.mock('node:fs', () => {
+   };
+ });
+ 
+-const pearMatcher = path => /pear/.test(path);
++const pearMatcher = (path: string) => /pear/.test(path);
+ 
+ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+   // Convenience function to write paths with posix separators but convert them
+@@ -183,22 +204,43 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+     platform === 'win32'
+       ? filePath.replace(/\//g, '\\').replace(/^\\/, 'C:\\')
+       : filePath;
+-  const createMap = obj =>
++  const createMap = (obj: {readonly [path: string]: FileMetadata}): FileData =>
+     new Map(Object.keys(obj).map(key => [p(key), obj[key]]));
+ 
+   const rootDir = p('/project');
++  const processFile = () => {
++    throw new Error('Not implemented');
++  };
+   let TreeFS: Class<TreeFSType>;
+   let emptyFS: TreeFSType;
+   let getFS: (files: FileData) => TreeFSType;
+-  let nodeCrawl;
++  let nodeCrawl: (
++    options: CrawlerOptions,
++    watchers?: ?ReadonlyArray<?CrawlWatcher>,
++  ) => Promise<CrawlResult>;
 +
-+jest.useRealTimers();
++  const crawl = (
++    {previousState, ...options}: TestCrawlerOptions,
++    watchers?: ReadonlyArray<CrawlWatcher>,
++  ): Promise<CrawlResult> =>
++    nodeCrawl(
++      {
++        ...options,
++        computeSha1: false,
++        includeSymlinks: false,
++        onStatus: () => {},
++        previousState: {...previousState, clocks: new Map()},
++      },
++      watchers,
++    );
+ 
+   beforeEach(() => {
+     jest.resetModules();
+     mockPathModule = jest.requireActual<{}>('path')[platform];
+     mockP = p;
+     TreeFS = require('../../lib/TreeFS').default;
+-    emptyFS = new TreeFS({rootDir, files: new Map()});
+-    getFS = files => new TreeFS({rootDir, files});
++    emptyFS = new TreeFS({rootDir, files: new Map(), processFile});
++    getFS = files => new TreeFS({rootDir, files, processFile});
+   });
+ 
+   test('updates only changed files', async () => {
+@@ -212,7 +254,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+       'fruits/tomato.js': [32, 42, 1, null, 0],
+     });
+ 
+-    const {changedFiles, removedFiles} = await nodeCrawl({
++    const {changedFiles, removedFiles} = await crawl({
+       console: global.console,
+       previousState: {fileSystem: getFS(files)},
+       extensions: ['js'],
+@@ -242,7 +284,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+       'fruits/tomato.js': [32, 42, 0, null, 0],
+     });
+ 
+-    const {changedFiles, removedFiles} = await nodeCrawl({
++    const {changedFiles, removedFiles} = await crawl({
+       console: global.console,
+       previousState: {fileSystem: getFS(files)},
+       extensions: ['js'],
+@@ -258,7 +300,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+   test('completes with empty roots', async () => {
+     nodeCrawl = require('../node').default;
+ 
+-    const {changedFiles, removedFiles} = await nodeCrawl({
++    const {changedFiles, removedFiles} = await crawl({
+       console: global.console,
+       previousState: {fileSystem: emptyFS},
+       extensions: ['js'],
+@@ -279,7 +321,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+       warn: jest.fn(),
+     };
+ 
+-    const {changedFiles, removedFiles} = await nodeCrawl({
++    const {changedFiles, removedFiles} = await crawl({
+       console: mockConsole,
+       previousState: {fileSystem: emptyFS},
+       extensions: ['js'],
+@@ -301,7 +343,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+     nodeCrawl = require('../node').default;
+     const fs = require('node:fs');
+ 
+-    const {changedFiles, removedFiles} = await nodeCrawl({
++    const {changedFiles, removedFiles} = await crawl({
+       console: global.console,
+       previousState: {fileSystem: emptyFS},
+       extensions: ['js'],
+@@ -334,7 +376,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
+       'fruits/tomato.js':
+```
+
+**File**: `packages/metro/src/DeltaBundler/__fixtures__/hasteImpl.js` (modified, +3/-2)
+```diff
+@@ -4,6 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @flow
+  * @format
+  * @oncall react_native
+  */
+@@ -16,7 +17,7 @@ const fs = require('node:fs');
+  * Simple hasteImpl that parses @providesModule annotation from JS modules.
+  */
+ module.exports = {
+-  getHasteName(filename: string) {
++  getHasteName(filename: string): ?string {
+     const matches = fs
+       .readFileSync(filename, 'utf8')
+       .match(/@providesModule ([^\n]+)/);
+@@ -27,7 +28,7 @@ module.exports = {
+ 
+     return matches[1];
+   },
+-  getCacheKey() {
++  getCacheKey(): string {
+     return 'hasteImplFixture';
+   },
+ };
+```
+
+**File**: `packages/metro/src/DeltaBundler/__tests__/DeltaCalculator-test.js` (modified, +0/-2)
+```diff
+@@ -697,11 +697,9 @@ describe.each(['posix', 'win32'])('DeltaCalculator (%s)', osPlatform => {
+     const deltas = [getDelta()];
+     emitChange({modifiedFiles: ['bar']});
+     deltas.push(getDelta(), getDelta());
+-    // $FlowFixMe[prop-missing] Jest's library definition lacks the async timer methods
+     await jest.advanceTimersByTimeAsync(100);
+     emitChange({modifiedFiles: ['baz']});
+     deltas.push(getDelta());
+-    // $FlowFixMe[prop-missing] Jest's library definition lacks the async timer methods
+     await jest.runAllTimersAsync();
+     await Promise.all(deltas);
+ 
+```
+
+**File**: `packages/metro/src/DeltaBundler/__tests__/Transformer-test.js` (modified, +168/-85)
+```diff
+@@ -4,6 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @flow
+  * @format
+  * @oncall react_native
+  */
+@@ -18,6 +19,11 @@ jest
+   .mock('../WorkerFarm')
+   .mock('/path/to/transformer.js', () => ({}), {virtual: true});
+ 
++import type {TransformResult} from '../types';
++import type {TransformerConfig, TransformOptions} from '../Worker';
++import type {CacheStore} from 'metro-cache';
++import type {ConfigT} from 'metro-config';
 +
-+class MockSocket extends EventEmitter {
-+  close: JestMockFn<[number], void> = jest.fn();
+ // Must be required after mocks above
+ const Transformer = require('../Transformer').default;
+ const {getDefaultValues} = require('metro-config').getDefaultConfig;
+@@ -26,11 +32,42 @@ const path = require('node:path');
+ 
+ const fs = jest.requireMock('node:fs');
+ 
++type GetTransformCacheKeyMock = JestMockFn<
++  [
++    {
++      readonly cacheVersion: string,
++      readonly projectRoot: string,
++      readonly transformerConfig: TransformerConfig,
++    },
++  ],
++  string,
++>;
++const getTransformCacheKey: GetTransformCacheKeyMock = jest.requireMock(
++  '../getTransformCacheKey',
++);
++const MockWorkerFarm: JestMockFn<[ConfigT, TransformerConfig], void> =
++  jest.requireMock('../WorkerFarm').default;
++
++// Transform options with only the fields that a test sets, which the mocked
++// worker receives as they are.
++function partialOptions(
++  options: Partial<TransformOptions> = {},
++): TransformOptions {
++  // $FlowFixMe[incompatible-type] - deliberately partial transform options
++  return options;
 +}
 +
-+const flushPromises = () => new Promise(resolve => setImmediate(resolve));
++// Stands in for a transform result, which these tests identify by `output`.
++function fakeResult(output: string): TransformResult<> {
++  // $FlowFixMe[incompatible-type] - a deliberately partial transform result
++  return {output};
++}
 +
-+describe('createWebsocketServer', () => {
-+  let socket;
-+
-+  async function connect(
-+    wss: ReturnType<typeof createWebsocketServer>,
-+  ): Promise<void> {
-+    socket = new MockSocket();
-+    wss.emit('connection', socket, {url: '/hot'});
-+    // The server listens to the socket once `onClientConnect` has resolved.
-+    await flushPromises();
-+  }
-+
-+  afterEach(() => {
-+    // Clears the keep-alive interval.
-+    socket.emit('close');
-+  });
-+
-+  test('passes a rejection from onClientMessage to onClientError and closes the socket', async () => {
-+    const client = {};
-+    const error = new Error('test message error');
-+    const onClientError = jest.fn();
-+    await connect(
-+      createWebsocketServer({
-+        websocketServer: {
-+          onClientConnect: async () => client,
-+          onClientMessage: async () => {
-+            throw error;
-+          },
-+          onClientError,
-+        },
-+      }),
-+    );
-+
-+    socket.emit('message', 'test message');
-+    await flushPromises();
-+
-+    expect(onClientError).toHaveBeenCalledWith(client, error);
-+    expect(socket.close).toHaveBeenCalledWith(1011);
-+  });
-+
-+  test('closes the socket when onClientMessage rejects and there is no onClientError', async () => {
-+    await connect(
-+      createWebsocketServer({
-+        websocketServer: {
-+          onClientConnect: async () => ({}),
-+          onClientMessage: async () => {
-+            throw new Error('test message error');
-+          },
-+        },
-+      }),
-+    );
-+
-+    socket.emit('message', 'test message');
-+    await flushPromises();
-+
-+    expect(socket.close).toHaveBeenCalledWith(1011);
-+  });
-+});
-```
-
-**File**: `packages/metro/src/lib/createWebsocketServer.js` (modified, +10/-3)
-```diff
-@@ -84,9 +84,16 @@ export default function createWebsocketServer<TClient>({
-       connected = false;
-     });
+ describe('Transformer', function () {
+-  let watchFolders;
+-  let projectRoot;
+-  let commonOptions;
+-  const getOrComputeSha1 = jest.fn(() => ({
++  let watchFolders: Array<string>;
++  let projectRoot: string;
++  let commonOptions: ConfigT;
++  const getOrComputeSha1 = jest.fn(async () => ({
+     sha1: '0123456789012345678901234567890123456789',
+   }));
  
--    ws.on('message', message => {
--      websocketServer.onClientMessage &&
--        websocketServer.onClientMessage(client, message, sendFn);
-+    ws.on('message', async message => {
-+      try {
-+        await websocketServer.onClientMessage?.(client, message, sendFn);
-+      } catch (error) {
-+        // Don't let a failed message become an unhandled rejection, which
-+        // would exit the process. Close the socket, because the service may
-+        // have stopped serving this client.
-+        websocketServer.onClientError?.(client, error);
-+        ws.close(1011);
-+      }
-     });
+@@ -61,7 +98,7 @@ describe('Transformer', function () {
+     fs.mkdirSync('/root', {recursive: true});
+     fs.writeFileSync('/path/to/transformer.js', '');
+ 
+-    require('../getTransformCacheKey').mockClear();
++    getTransformCacheKey.mockClear();
    });
  
+   test('uses new cache layers when transforming if requested to do so', async () => {
+@@ -71,7 +108,7 @@ describe('Transformer', function () {
+     const transformerInstance = new Transformer(
+       {
+         ...commonOptions,
+-        cacheStores: [{get, set}],
++        cacheStores: [{get, set, clear: jest.fn()}],
+         watchFolders,
+       },
+       {getOrComputeSha1},
+@@ -82,7 +119,7 @@ describe('Transformer', function () {
+       result: {},
+     });
+ 
+-    await transformerInstance.transformFile('./foo.js', {});
++    await transformerInstance.transformFile('./foo.js', partialOptions());
+ 
+     // We got the SHA-1 of the file from the dependency graph.
+     expect(getOrComputeSha1).toBeCalledWith('./foo.js');
+@@ -116,7 +153,7 @@ describe('Transformer', function () {
+       new Transformer(
+         {
+           ...commonOptions,
+-          cacheStores: [{get: jest.fn(), set: jest.fn()}],
++          cacheStores: [{get: jest.fn(), set: jest.fn(), clear: jest.fn()}],
+           resolver: {...commonOptions.resolver, unstable_allowVirtualModules},
+           // The resolver option is the only source of this value.
+           transformer: {
+@@ -128,15 +165,14 @@ describe('Transformer', function () {
+         {getOrComputeSha1},
+       );
+ 
+-      const {transformerConfig} = require('../getTransformCacheKey').mock
+-        .calls[0][0].transformerConfig;
++      const {transformerConfig} =
++        getTransformCacheKey.mock.calls[0][0].transformerConfig;
+       expect(transformerConfig.unstable_supportsInlineModules).toBe(expected);
+       expect(
+         Object.hasOwn(transformerConfig, 'unstable_supportsInlineModules'),
+       ).toBe(expected === true);
+ 
+-      const WorkerFarm = require('../WorkerFarm').default;
+-      expect(WorkerFarm.mock.lastCall[1].transformerConfig).toBe(
++      expect(MockWorkerFarm.mock.lastCall[1].transformerConfig).toBe(
+         transformerConfig,
+       );
+     },
+@@ -147,7 +183,7 @@ describe('Transformer', function () {
+     new Transformer(
+       {
+         ...commonOptions,
+-        cacheStores: [{get: jest.fn(), set: jest.fn()}],
++        cacheStores: [{get: jest.fn(), set: jest.fn(), clear: jest.fn()}],
+         transformer: {
+           ...commonOptions.transformer,
+           unstable_shareTransformResults: true,
+@@ -157,8 +193,8 @@ describe('Transformer', function () {
+       {getOrComputeSha1},
+     );
+ 
+-    const {transformerConfig} = require('../getTransformCacheKey').mock
+-      .calls[0][0].transformerConfig;
++    const {transformerConfig} =
++      getTransformCacheKey.mock.calls[0][0].transformerConfig;
+  
+```
+
+**File**: `packages/metro/src/integration_tests/__tests__/dynamic-roots-test.js` (modified, +3/-1)
+```diff
+@@ -4,6 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @flow
+  * @format
+  * @oncall react_native
+  */
+@@ -61,7 +62,6 @@ describe("Metro's own @babel/runtime outside every configured root", () => {
+     let onCloseResolve;
+     serverClosedPromise = new Promise(resolve => (onCloseResolve = resolve));
+     ({httpServer} = await Metro.runServer(config, {
+-      reporter: {update() {}},
+       onClose: () => {
+         onCloseResolve();
+       },
+@@ -155,6 +155,7 @@ describe("Metro's own metro-runtime outside every configured root", () => {
+     const result = await Metro.runBuild(config, {
+       entry: 'metro-runtime/index.js',
+     });
++    // $FlowFixMe[incompatible-use] - the bundle evaluates to the entry's exports
+     await expect(execBundle(result.code).lazyValue).resolves.toBe('lazy');
+   });
+ 
+@@ -172,6 +173,7 @@ describe("Metro's own metro-runtime outside every configured root", () => {
+       },
+       {entry: 'metro-runtime/empty.js'},
+     );
++    // $FlowFixMe[incompatible-use] - the bundle evaluates to the entry's exports
+     expect(execBundle(result.code).emptyValue).toEqual({});
+   });
+ });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2415** (closed): Simplify test fakes and drop more Flow suppressions (@robhogan)
+- **PR #2414** (2026-12-13): Add Flow pragma to files that use Flow syntax (@robhogan)
+- **PR #2413** (closed): Remove Flow syntax from non-@flow files in Metro (@SamChou19815)
 - **PR #2397** (2026-12-11): Name unnamed function type parameters in node-test.js (@SamChou19815)
 - **PR #2396** (2026-12-11): Upgrade Flow parser tooling to 0.346.0 (@SamChou19815)
 - **PR #2386** (closed): Generate scenarios: projects, configurations and edits (#2386) (@motiz88)
-- **PR #2374** (2026-12-10): metro-file-map: Treat unreadable files (EACCES) as missing (@robhogan)
-- **PR #2372** (2026-12-11): Incremental resolution: Add a resolution cache that reports invalidated modules (@robhogan)
-- **PR #2371** (2026-12-11): Incremental resolution: Add an index of resolution observations (@robhogan)
 
 ---
 
@@ -2380,80 +2152,57 @@ Fuzz (AI-dr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Graph: Fix crash when a collected cycle is needed again in the same build
+## X. Add Flow pragma to files that use Flow syntax
 
 **RULE**:
-When implementing operations in `packages/metro/src/DeltaBundler/Graph.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow-typed/jest.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3fd08ab`: Graph: Fix crash when a collected cycle is needed again in the same build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `affa11e4`: Add Flow pragma to files that use Flow syntax. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/Graph.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow-typed/jest.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      // Restore every module we have a base snapshot of: modified modules,
-      // and unmodified modules that were freed, which may since have been
-      // partially readded.
-      for (const path of delta.baseModuleData.keys()) {
-        const module = this.dependencies.get(path);
-        this._recursivelyCommitModule(path, rollbackDelta, internalOptions);
-  // Before freeing a module, take a snapshot of the data we might need to
-  // reintroduce it to the graph later in this commit, or to roll back.
-  _snapshotBeforeFree(module: Module<T>, delta: Delta<T>) {
-    if (
-      !delta.updatedModuleData.has(module.path) &&
-      !delta.baseModuleData.has(module.path)
-    ) {
-      // As it is not already present in updatedModuleData we can infer the
-      // module has not been modified, so the transform output and dependencies
-      // we copy here are current.
-      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
-    }
-  }
-
-    this._snapshotBeforeFree(module, delta);
-          this._snapshotBeforeFree(module, delta);
-    const unreachableModules: Array<Module<T>> = [];
-      this._collectWhite(module, unreachableModules, options);
-    }
-    // Snapshot every
+  // MODIFIED: Added the async timer methods and advanceTimersToNextTimer from Jest 29.5.
+  /**
+   * Asynchronous equivalent of `runAllTimers`. It also yields to the event
+   * loop, so scheduled promise callbacks run before the timers.
+   */
+  runAllTimersAsync(): Promise<void>,
+  /**
+   * Asynchronous equivalent of `advanceTimersByTime`. It also yields to the
+   * event loop, so scheduled promise callbacks run before the timers.
+   */
+  advanceTimersByTimeAsync(msToRun: number): Promise<void>,
+  /**
+   * Advances all timers by the needed milliseconds so that only the next
+   * timeouts/intervals will run. Optionally, steps can be given to run that
+   * many next timeouts/intervals.
+   */
+  advanceTimersToNextTimer(steps?: number): void,
+  /**
+   * Asynchronous equivalent of `advanceTimersToNextTimer`. It also yields to
+   * the event loop, so scheduled promise callbacks run before the timers.
+   */
+  advanceTimersToNextTimerAsync(steps?: number): Promise<void>,
+  /**
+   * Asynchronous equivalent of `runOnlyPendingTimers`. It also yields to the
+   * event loop, so scheduled promise callbacks run before the timers.
+   */
+  runOnlyPendingTimersAsync(): Promise<void>,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      for (const modified of modifiedPathsInBaseGraph) {
-        const module = this.dependencies.get(modified);
-        this._recursivelyCommitModule(modified, rollbackDelta, internalOptions);
-    if (
-      !delta.updatedModuleData.has(module.path) &&
-      !delta.baseModuleData.has(module.path)
-    ) {
-      // Before releasing a module, take a snapshot of the data we might need
-      // to reintroduce it to the graph later in this commit. As it is not
-      // already present in updatedModuleData we can infer it has not been modified,
-      // so the transform output and dependencies we copy here are current.
-      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
-    }
-      this._collectWhite(module, delta);
-  _collectWhite(module: Module<T>, delta: Delta<T>) {
-      for (const dependency of module.dependencies.values()) {
-        if (!isResolvedDependency(dependency)) {
-          continue;
-        }
-        const childModule = this.dependencies.get(dependency.absolutePath);
-        // The child may already have been collected.
-        if (childModule) {
-          this._collectWhite(childModule, delta);
-        }
-      this._fre
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3fd08ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `affa11e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T22:36:30.563Z",
+  "last_updated": "2026-12-13T22:46:25.650Z",
   "total_records": 4026,
   "domains": {
     "A": {
@@ -15063,8 +15063,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-research-knowledge-intelligence-meta-llama-llam.md",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "content_hash": "86044f67feef93d83f824c0b0326123777d3a2f06d481155126428fe1fe09988",
-      "created_at": "2026-12-12T02:46:20.392Z"
+      "content_hash": "5fc6471ead5c87a51b374adc9f5c9b2d4c5177ab3e281962b83c24282f3876d1",
+      "created_at": "2026-12-13T22:46:08.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -15129,8 +15129,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-learnings-research-knowledge-intelligence-hf-me.md",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
-      "content_hash": "ed70e86e1b7b65315f18dc4edfcda17699fe61785c40914d1410632e2765e305",
-      "created_at": "2026-12-12T02:46:36.723Z"
+      "content_hash": "6d9410f5b88b5702ebe4f3752b34e7311b7b626cbe8810d79878216e7b608788",
+      "created_at": "2026-12-13T22:46:22.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari",
@@ -17642,8 +17642,8 @@
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "repository": "react/metro",
-      "content_hash": "e5c4db8386ab6cce79977252925694b8a858705e0c08f1e58ace67bdb789d1cf",
-      "created_at": "2026-12-12T02:46:27.524Z"
+      "content_hash": "22edaa1d47d4ce0005a1ce55ef5d3920086c06301a0bf23afd79f8348c27cf53",
+      "created_at": "2026-12-13T22:46:15.692Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants",
@@ -17711,8 +17711,8 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-learnings-technical-construction-intelligence-react-metro-learnings-.md",
       "repository": "react-metro-learnings",
-      "content_hash": "52068cab95e8c22ce52b02bd485b3279c250286585721a8758629bfaa8ac7b3c",
-      "created_at": "2026-12-12T02:46:38.287Z"
+      "content_hash": "8c184f36c09b7c06f0e80159b6b72cf0588b5179b6eae5dcafe3be48a0e240f6",
+      "created_at": "2026-12-13T22:46:24.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants",
@@ -19538,8 +19538,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "33ab21289a806139acacebb15e627dd4946f4b95b0287fb5814c53efa27c4e64",
-      "created_at": "2026-12-12T02:46:31.537Z"
+      "content_hash": "9e21dd23762263d22c2fe2abc39f306abaac37ad2ad1da24294ca1cbb3de34e7",
+      "created_at": "2026-12-13T22:46:19.251Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -19607,8 +19607,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "51436a77dd042b90a9c1cf09ba989235dd027d813c63cc6bbc1b8df11eb6662c",
-      "created_at": "2026-12-12T02:46:40.338Z"
+      "content_hash": "1993c0db0bb63e5af0970a9d30fd38397484ca9433c4d18ad5be4ed3b445f371",
+      "created_at": "2026-12-13T22:46:25.650Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",

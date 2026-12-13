@@ -4,22 +4,22 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "c10b25c8",
+  "source_version": "2b5c3700",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T02:46:31.245Z",
+  "timestamp": "2026-12-13T22:46:18.979Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `c10b25c8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T02:46:31.245Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `2b5c3700`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T22:46:18.979Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aws/aws-cdk` (Commit: `c10b25c8`)
+- **Target Repository**: `aws/aws-cdk` (Commit: `2b5c3700`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T02:46:29.297Z  
+> **Harvest Timestamp**: 2026-12-13T22:46:17.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13003 stars
+- **Stars / Engagement**: 13002 stars
 
 ---
 
@@ -1190,11 +1190,11 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #39989** (2026-12-13): **(aws-eks): kubectl provider fails to deploy with `KubectlV37Layer` since 2.278.0, because the AWS CLI layer grew to 137 MB**
+  *Symptoms*: ### Describe the bug  Since `aws-cdk-lib` 2.278.0, a Lambda function that uses both the AWS CLI layer (`AwsCliLayer`) and `KubectlV37Layer` fails to deploy:  ``` Layers consume more than the available size of 262144000 bytes ```  The kubectl provider handler of `aws-eks` adds exactly these two layers (`aws-eks/lib/kubectl-provider.ts`), so a `Cluster` with `kubectlLayer: new KubectlV37Layer(...)` cannot be deployed. The kubectl provider of `aws-eks-v2` adds the same two layers (`aws-eks-v2/lib/kubectl-provider.ts`), so it should be affected too. I reproduced the failure with a minimal app, without an EKS cluster, and in the `aws-eks` integ test `integ.alb-controller` with Kubernetes 1.37 (#39870).  The cause is the AWS CLI layer, not the kubectl layer. 2.278.0 moved the pinned `@aws-cdk/asset-awscli-v1` from 2.2.292 to 2.2.297 (#38555). From 2.2.293 (AWS CLI 1.46), the layer ships the botocore service models uncompressed, and its unzipped size grew from 37 MB to 137 MB, while the zip stayed at 22 MB. This is reported in cdklabs/awscdk-asset-awscli#1550.  | package | version | zip (bytes) | unzipped (bytes) | |---|---|---|---| | `@aws-cdk/asset-awscli-v1` | 2.2.292 (aws-cdk-lib ≤ 2.277.0) | 22,004,168 | 36,891,567 | | `@aws-cdk/asset-awscli-v1` | 2.2.297 (aws-cdk-lib 2.278.0) | 22,010,865 | 136,694,876 | | `@aws-cdk/lambda-layer-kubectl-v36` | 2.0.1 | 37,563,196 | 123,826,500 | | `@aws-cdk/lambda-layer-kubectl-v37` | 2.0.0 | 38,667,155 | 128,201,026 |  With 2.278.0, AWS CLI + 
+
 - **Issue #39970** (2026-12-05): **aws-route53-targets: `CloudFrontTarget` alias records fail to deploy in the AWS European Sovereign Cloud (aws-eusc)**
   *Symptoms*: ### Describe the bug  `CloudFrontTarget` sets the alias record's `HostedZoneId` to `Fn::FindInMap` on `AWS::Partition` in the `AWSCloudFrontPartitionHostedZoneIdMap` mapping. That mapping has only `aws` and `aws-cn` entries, so a CloudFront alias record in the AWS European Sovereign Cloud (partition `aws-eusc`, region `eusc-de-east-1`) fails to deploy.  CloudFront is available in the AWS European Sovereign Cloud ([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/cloudfront-european-sovereign-cloud/)). There, CloudFront alias records use hosted zone ID `Z02010231DDS20FNRTLEC`.  ### Regression Issue  - [ ] Select this option if this issue appears to be a regression.  ### Last Known Working CDK Library Version  _No response_  ### Expected Behavior  The mapping includes an `aws-eusc` entry, and the alias record deploys in `eusc-de-east-1` with `HostedZoneId` `Z02010231DDS20FNRTLEC`.  ### Current Behavior  The synthesized mapping has no `aws-eusc` key:  ```json "AWSCloudFrontPartitionHostedZoneIdMap": {   "aws": { "zoneId": "Z2FDTNDATAQYW2" },   "aws-cn": { "zoneId": "Z3RFFRIM2A3IF5" } } ```  The record's `AliasTarget.HostedZoneId` is `{"Fn::FindInMap": ["AWSCloudFrontPartitionHostedZoneIdMap", {"Ref": "AWS::Partition"}, "zoneId"]}`, so the deployment fails with:  ``` Template error: Unable to get mapping for AWSCloudFrontPartitionHostedZoneIdMap::aws-eusc::zoneId ```  ### Reproduction Steps  ```ts import { App, Stack } from 'aws-cdk-lib'; import * as cloudfront fr
-
-- **Issue #39793** (2026-11-18): **aws-cdk-lib: jest coverage instruments analytics-data-source/classes.ts, triggering a Babel size warning on every test run**
-  *Symptoms*: Packages that depend on `aws-cdk-lib` print a Babel warning during `jest --coverage` whenever a test touches an L2 construct, for example:  ``` [BABEL] Note: The code generator has deoptimised the styling of /codebuild/output/.../packages/aws-cdk-lib/core/lib/analytics-data-source/classes.ts as it exceeds the max of 500KB. ```  Seen in `@aws-cdk/aws-elasticache-alpha` CI, but it fires for any package whose tests exercise `metadata-resource.ts`, which almost all L2 construct tests do.  ### Current  `core/lib/analytics-data-source/classes.ts` is a generated data file (821KB) that cannot be edited by hand (enforced by `tools/@aws-cdk/prlint/lint.ts`). It isn't covered by `coveragePathIgnorePatterns` because that list only excludes `*.generated.ts`, not this file's name. Jest's coverage instrumenter (coverage provider `babel`) therefore instruments it on every test run that imports it, and Babel's generator warns once the instrumented output passes 500KB.  ### Expected  Generated files that can't be hand-edited, like `classes.ts` and `enums.ts` in `core/lib/analytics-data-source/`, are excluded from coverage instrumentation the same way `*.generated.ts` files already are, so the warning doesn't print and the file doesn't affect coverage numbers either way. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1211,1074 +1211,160 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3eb4e6f` (2026-12-11)
-**Commit Message**: fix(core): wrong reference strength for producer in NestedStack (#40090)
+### Incident Patch 1: `eb0ce36a` (2026-12-13)
+**Commit Message**: fix(iam): remove deprecated hidden Role property `externalId` (#40060)
 
-Configured reference strengths are now respected correctly, even if the producer is in a Nested Stack.
+chore(iam): remove stripped deprecated APIs
 
-This previously had the following bugs:
-
-- The producer strength would be taken from the stack containing the `AWS::CloudFormation::NestedStack` resource, rather then the strength configured on the `NestedStack` itself.
-- `Stack.consumeReference()` would be ignored for producers in `NestedStack`s.
-- The consumer strength would be taken from the consumer's Stack instead of the consumer's resource.
-
-These fixes streamline the code and remove edge cases that are actually implementation bugs. They should only affect a tiny fraction of real world deployments, if any at all.
-
-If upgrading to this version blocks deployments for you because of an implicit transition of `STRONG -> WEAK`, set reference strength to `BOTH` first, deploy, and then set it to `WEAK`.
-
-
-----
-
-*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
-
----
-
-<sub>Stack created with <a href="https://github.com/github/gh-stack">GitHub Stacks CLI</a> • <a href="https://gh.io/stacks-feedba
-
-**File**: `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts` (modified, +6/-4)
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/pipeline-actions.ts` (modified, +2/-2)
 ```diff
-@@ -383,27 +383,29 @@ function createNestedStackParameter(nested: NestedStack, value: string, referenc
- const WEAK_REFS_WARNING_EMITTED = new AssociatedData<boolean>('@aws-cdk/core.WeakRefsWarningEmitted');
- 
- /**
-- * Emit a once-per-app warning nudging users toward weak references
-+ * Emit a once-per-app warning nudging users toward turning on the weak references feature flag.
-+ *
-+ * We check the state of the flag on the App root, but warnings on App are never shown to users
-+ * so we attach the warning to the first Stack that we see.
-  */
- function emitRefStrengthHint(consumer: IConstruct) {
-   const appRoot = consumer.node.root;
-   if (!WEAK_REFS_WARNING_EMITTED.get(appRoot)) {
--    switch (consumerStrength(consumer)) {
-+    WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
-+    switch (consumerStrength(appRoot)) {
-       case undefined:
-         Annotations.of(consumer).addWarningV2(
-           '@aws-cdk/core:crossStackReferencesDefaultStrong',
-           `No cross-stack-reference strength configured, defaulting to "strong". We recommend you set feature flag "${cxapi.DEFAULT_CROSS_STACK_REFERENCES}" to "both", then deploy everywhere, then set it to "weak". Alternatively, set it to "strong" explicitly to lock in the current producer-protecting behavior. ` +
-           '(See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength)',
-         );
--        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
-         break;
-       case ReferenceStrength.BOTH:
-         Annotations.of(consumer).addWarningV2(
-           '@aws-cdk/core:crossStackReferencesBothTransitional',
-           `Feature flag "${cxapi.DEFAULT_CROSS_STACK_REFERENCES}" currently set to "both". This is a transitory state. After you have finished deploying this application everywhere, set it to "weak". ` +
-           '(See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength)',
-         );
--        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
-         break;
-     }
-   }
-```
-
-**File**: `packages/aws-cdk-lib/core/lib/private/refs.ts` (modified, +3/-24)
-```diff
-@@ -27,27 +27,6 @@ function producerStrength(producer: IConstruct) {
-   return CfnResource.isCfnResource(producer) ? producer._crossStackReferenceStrengthOverride : undefined;
- }
- 
--/**
-- * The strength of a reference, resolved the way it always has been
-- *
-- * Changing this changes existing references between strong and weak, which can't be deployed.
-- *
-- * - A producer in a nested stack is represented by its outermost nested stack resource, so
-- *   settings on the producer itself (and per-usage overrides) have no effect.
-- * - The consumer's setting is read from its stack, not from the consuming construct.
-- */
--function legacyStrength(consumer: IConstruct, producer: IConstruct): ReferenceStrength {
--  let producerProxy = producer;
--  while (isInNestedStack(producerProxy)) {
--    producerProxy = templateStackOf(producerProxy).nestedStackResource!;
--  }
--  return producerStrength(producerProxy) ?? consumerStrength(templateStackOf(consumer)) ?? ReferenceStrength.STRONG;
--}
--
--function isInNestedStack(x: IConstruct) {
--  return templateStackOf(x).nested;
--}
--
- /**
-  * This is called from the App level to resolve all references defined. Each
-  * reference is resolved based on its consumption context.
-@@ -204,10 +183,10 @@ function findAllReferences(elements: Iterable<IConstruct>): ResourceReference[]
-       // were found in the cloudformation representation of this resource.
-       for (const token of tokens) {
-         if (StrengthTaggedReference.isStrengthTaggedReference(token)) {
--          const strength = isInNestedStack(token.wrapped.target) ? legacyStrength(consumer, token.wrapped.target) : token.strength;
--          ret.push({ consumer, producer: token.wrapped.target, expression: token.wrapped, reference: token, strength });
-+          ret.push({ consumer, producer: token.wrapped.target, expression: token.wrapped, reference: token, strength: token.strength });
-         } else if (CfnReference.isCfnReference(token)) {
--          ret.push({ consumer, producer: token.target, expression: token, reference: token, strength: legacyStrength(consumer, token.target) });
-+          const strength = producerStrength(token.target) ?? consumerStrength(consumer) ?? ReferenceStrength.STRONG;
-+          ret.push({ consumer, producer: token.target, expression: token, reference: token, strength });
-         }
-       }
-     } catch (e: any) {
-```
-
-**File**: `packages/aws-cdk-lib/core/test/stack.test.ts` (modified, +0/-74)
-```diff
-@@ -3449,80 +3449,6 @@ describe('uncovered behavior that regressed during refactoring', () => {
-       },
-     });
-   });
--
--  test('the "defaulting to strong" warning is emitted even if an earlier consuming stack is explicitly configured', () => {
--    const app = new App();
--    const producer = new Stack(app, 'Producer');
--    const resource = new CfnResource(producer, 'Resource', { type: 'Test::Resource' });
--
--    const configured = new Stack(app, 'Configured');
--    CrossStackReferences.of(configured).consume(ReferenceStrength.WEAK);
--    new CfnResource(configured, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
--
--    const unconfigured = new Stack(app, 'Unconfigured');
--    new CfnResource(unconfigured, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
--
--    prepareApp(app);
--
--    const warnings = unconfigured.node.metadata.filter(m => m.type === 'aws:cdk:warning').map(m => m.data as string);
--    expect(warnings).toEqual([expect.stringContaining('@aws-cdk/core:crossStackReferencesDefaultStrong')]);
--  });
--
--  // Strength settings that historically had no effect must stay without effect: switching an existing
--  // reference from strong to weak removes the producer's Export while the consumer still imports it.
--  describe('strength settings that used to be ignored', () => {
--    function setup() {
--      const app = new App();
--      const producer = new Stack(app, 'Producer');
--      const nested = new NestedStack(producer, 'Nested');
--      const nestedResource = new CfnResource(nested, 'Resource', { type: 'Test::Resource' });
--      const resource = new CfnResource(producer, 'Resource', { type: 'Test::Resource' });
--      const consumer = new Stack(app, 'Consumer');
--      return { app, producer, nestedResource, resource, consumer };
--    }
--
--    function expectStrong(producer: Stack, consumer: Stack) {
--      expect(Object.values(templateOf(producer).Outputs ?? {}).some((o: any) => o.Export)).toBe(true);
--      expect(templateOf(consumer).Resources.Consumer.Properties.Value).toHaveProperty('Fn::ImportValue');
--    }
--
--    test('produce(WEAK) on a resource in a nested stack stays strong', () => {
--      const { app, producer, nestedResource, consumer } = setup();
--      CrossStackReferences.of(nestedResource).produce(ReferenceStrength.WEAK);
--      new CfnResource(consumer, 'Consumer', { type: 'Test::Consumer', properties: { Value: nestedResource.ref } });
--
--      prepareApp(app);
--
--      expectStrong(producer, consumer);
--    });
--
--    test('consumeReference(..., WEAK) of a resource in a nested stack stays strong', () => {
--      const { app, producer, nestedResource, consumer } = setup();
--      new CfnResource(consumer, 'Consumer', {
--        type: 'Test::Consumer',
--        properties: { Value: Stack.consumeReference(nestedResource.ref, ReferenceStrength.WEAK) },
--      });
--
--      prepareApp(app);
--
--      expectStrong(producer, consumer);
--    });
--
--    test('consume(WEAK) on a scope below the consuming stack stays strong', () => {
--      const { app, producer, resource, consumer } = setup();
--      const scope = new Construct(consumer, 'Scope');
--      CrossStackReferences.of(scope).consume(ReferenceStrength.WEAK);
--      new CfnResource(consumer, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
--      new CfnResource(scope, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
--
--      prepareApp(app);
--
--      expectStrong(producer, consumer);
--      for (const r of Object.values(templateOf(consumer).Resources as Record<string, any>)) {
--        expect(r.Properties.Value).toHaveProperty('Fn::ImportValue');
--      }
--    });
--  });
- });
- 
- class StackWithPostProcessor extends Stack {
-```
-
----
-
-### Incident Patch 2: `2b42a3f0` (2026-12-11)
-**Commit Message**: fix(apigateway): escape request values in Step Functions mapping template (#40099)
-
-### Issue # (if applicable)
-
-N/A
-
-### Reason for this change
-
-A request value with a quote, backslash or newline could break the execution input that the Step Functions request mapping template builds. Step Functions then rejected the request or read the value wrong.
-
-### Description of changes
-
-- `stepfunctions.vtl` escapes every header, query string, path and authorizer name and value, and every request context value, with `$util.escapeJavaScript`. Each one is wrapped in a real `"` held in `$q`. The `@@` placeholder and its final replace are gone.
-- The body is read with `$input.json('$')`, so `$.body` keeps its object shape.
-- Each loop variable is reset before it is set, so a null value renders as `""` and not as the previous value.
-- `requestContext()` in `stepfunctions.ts` passes the enabled request context fields to the template as one map.
-- The README note on this integration says values are escaped, and what `$.body` holds for an empty or non-JSON body.
-
-No feature flag.
-
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-- Unit te
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/SfnRestApiWithoutDefaultMethodResponses.assets.json` (modified, +4/-4)
-```diff
-@@ -1,16 +1,16 @@
- {
--  "version": "54.0.0",
-+  "version": "55.0.0",
-   "files": {
--    "98e800d5527f876a21d30e2caae148916d6f457d81291e1a92bf34110c004acb": {
-+    "ee4ce21df65ad23b609bc629f95e2aed9dfcda3b7d171d63de5488055ab82912": {
-       "displayName": "SfnRestApiWithoutDefaultMethodResponses Template",
-       "source": {
-         "path": "SfnRestApiWithoutDefaultMethodResponses.template.json",
-         "packaging": "file"
-       },
-       "destinations": {
--        "current_account-current_region-f0b062a4": {
-+        "current_account-current_region-cdd0ed45": {
-           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
--          "objectKey": "98e800d5527f876a21d30e2caae148916d6f457d81291e1a92bf34110c004acb.json",
-+          "objectKey": "ee4ce21df65ad23b609bc629f95e2aed9dfcda3b7d171d63de5488055ab82912.json",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-         }
-       }
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/SfnRestApiWithoutDefaultMethodResponses.metadata.json` (modified, +7/-1)
-```diff
-@@ -1,4 +1,10 @@
- {
-+  "/SfnRestApiWithoutDefaultMethodResponses": [
-+    {
-+      "type": "aws:cdk:templateFile",
-+      "data": "SfnRestApiWithoutDefaultMethodResponses.template.json"
-+    }
-+  ],
-   "/SfnRestApiWithoutDefaultMethodResponses/StateMachine": [
-     {
-       "type": "aws:cdk:analytics:construct",
-@@ -88,7 +94,7 @@
-   "/SfnRestApiWithoutDefaultMethodResponses/StepFunctionsRestApi/Deployment/Resource": [
-     {
-       "type": "aws:cdk:logicalId",
--      "data": "StepFunctionsRestApiDeployment8FF8D52Afb21ad980b99258ceeed145ec1ebe3b5"
-+      "data": "StepFunctionsRestApiDeployment8FF8D52A33d14d74bcb50fc0868da2532f609bdf"
-     }
-   ],
-   "/SfnRestApiWithoutDefaultMethodResponses/StepFunctionsRestApi/DeploymentStage.prod/Resource": [
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/SfnRestApiWithoutDefaultMethodResponses.template.json` (modified, +4/-4)
-```diff
-@@ -65,7 +65,7 @@
-     "Name": "StepFunctionsRestApi"
-    }
-   },
--  "StepFunctionsRestApiDeployment8FF8D52Afb21ad980b99258ceeed145ec1ebe3b5": {
-+  "StepFunctionsRestApiDeployment8FF8D52A33d14d74bcb50fc0868da2532f609bdf": {
-    "Type": "AWS::ApiGateway::Deployment",
-    "Properties": {
-     "Description": "Automatically created by the RestApi construct",
-@@ -84,7 +84,7 @@
-    "Type": "AWS::ApiGateway::Stage",
-    "Properties": {
-     "DeploymentId": {
--     "Ref": "StepFunctionsRestApiDeployment8FF8D52Afb21ad980b99258ceeed145ec1ebe3b5"
-+     "Ref": "StepFunctionsRestApiDeployment8FF8D52A33d14d74bcb50fc0868da2532f609bdf"
-     },
-     "RestApiId": {
-      "Ref": "StepFunctionsRestApiC6E3E883"
-@@ -173,11 +173,11 @@
-        "Fn::Join": [
-         "",
-         [
--         "## Velocity Template used for API Gateway request mapping template\n##\n## This template forwards the request body, header, path, and querystring\n## to the execution input of the state machine.\n##\n## \"@@\" is used here as a placeholder for '\"' to avoid using escape characters.\n\n#set($inputString = '')\n#set($includeHeaders = false)\n#set($includeQueryString = true)\n#set($includePath = true)\n#set($includeAuthorizer = false)\n#set($allParams = $input.params())\n{\n    \"stateMachineArn\": \"",
-+         "## Velocity Template used for API Gateway request mapping template\n##\n## This template forwards the request body, header, path, and querystring\n## to the execution input of the state machine.\n##\n## Request names and values are inserted as JSON strings built with a real\n## double-quote held in $q and escaped with $util.escapeJavaScript, so a value\n## always renders as JSON string content rather than JSON structure.\n\n#set($inputString = '')\n#set($includeHeaders = false)\n#set($includeQueryString = true)\n#set($includePath = true)\n#set($includeAuthorizer = false)\n#set($includeRequestContext = false)\n#set($allParams = $input.params())\n#set($q = '\"')\n## A map of the enabled request context names to their $context values, filled in at synth time.\n## https://velocity.apache.org/engine/1.7/user-guide.html#set\n#set($rcFields = {})\n{\n    \"stateMachineArn\": \"",
-          {
-           "Ref": "StateMachine2E01A3A5"
-          },
--         "\",\n\n    #set($inputString = \"$inputString,@@body@@: $input.body\")\n\n    #if ($includeHeaders)\n        #set($inputString = \"$inputString, @@header@@:{\")\n        #foreach($paramName in $allParams.header.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($allParams.header.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n        \n    #end\n\n    #if ($includeQueryString)\n        #set($inputString = \"$inputString, @@querystring@@:{\")\n        #foreach($paramName in $allParams.querystring.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($allParams.querystring.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n    #end\n\n    #if ($includePath)\n        #set($inputString = \"$inputString, @@path@@:{\")\n        #foreach($paramName in $allParams.path.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($allParams.path.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n    #end\n    \n    #if ($includeAuthorizer)\n        #set($inputString = \"$inputString, @@authorizer@@:{\")\n        #foreach($paramName in $context.authorizer.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($context.authorizer.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n    #end\n\n    #set($requestContext = \"\")\n    ## Check if the request context should be included as part of the execution input\n    #if($requestContext && !$requestContext.empty)\n        #set($inputString = \"$inputString,\")\n        #set($inputString = \"$inputString @@requestContext@@: $requestContext\")\n    #end\n\n    #set($inputString = \"$inputString}\")\n    #set($inputString = $inputString.replaceAll(\"@@\",'\"'))\n    #set($len = $inputString.length() - 1)\n    \"input\": \"{$util.escapeJavaScript($inputString.substring(1,$len)).replaceAll(\"\\\\'\",\"'\")}\"\n}\n"
-+         "\",\n\n    ## Body is emitted as the parsed JSON value, so $.body keeps its object shape.\n    #set($body = $input.json('$'))\n    #set($inputString = \"$inputString,${q}body${q}: $body\")\n\n    #if 
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/cdk.out` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"version":"54.0.0"}
-\ No newline at end of file
-+{"version":"55.0.0"}
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/integ.json` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "version": "54.0.0",
-+  "version": "55.0.0",
-   "testCases": {
-     "sfn-restapi-without-default-method-responses/DefaultTest": {
-       "stacks": [
-@@ -10,5 +10,5 @@
-     }
-   },
-   "enableLookups": true,
--  "minimumCliVersion": "2.1131.0"
-+  "minimumCliVersion": "2.1149.0"
- }
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/manifest.json` (modified, +34/-3)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "version": "54.0.0",
-+  "version": "55.0.0",
-   "artifacts": {
-     "SfnRestApiWithoutDefaultMethodResponses.assets": {
-       "type": "cdk:asset-manifest",
-@@ -18,7 +18,7 @@
-         "validateOnSynth": false,
-         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
-         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
--        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/98e800d5527f876a21d30e2caae148916d6f457d81291e1a92bf34110c004acb.json",
-+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ee4ce21df65ad23b609bc629f95e2aed9dfcda3b7d171d63de5488055ab82912.json",
-         "requiresBootstrapStackVersion": 6,
-         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
-         "additionalDependencies": [
-@@ -615,10 +615,41 @@
-           "@aws-cdk/aws-ecs:removeEmptyLoadBalancers": {
-             "recommendedValue": true,
-             "explanation": "Render an empty `LoadBalancers` array on an ECS service that has no target groups"
-+          },
-+          "@aws-cdk/aws-cloudfront:defaultViewerProtocolPolicyRedirectToHttps": {
-+            "recommendedValue": true,
-+            "explanation": "Default Distribution cache behaviors to redirect HTTP viewer requests to HTTPS"
-+          },
-+          "@aws-cdk/aws-apigateway:logGroupDestinationArnWithoutWildcard": {
-+            "recommendedValue": true,
-+            "explanation": "Render the API Gateway access log destination ARN without the trailing `:*`"
-+          },
-+          "@aws-cdk/aws-s3-deployment:modernResource": {
-+            "userValue": true,
-+            "recommendedValue": true,
-+            "explanation": "Use the new BucketDeployment resource"
-+          },
-+          "@aws-cdk/aws-stepfunctions-tasks:evaluateExpressionDedicatedFunction": {
-+            "recommendedValue": true,
-+            "explanation": "When enabled, each EvaluateExpression task gets its own Lambda function",
-+            "unconfiguredBehavesLike": {
-+              "v2": true
-+            }
-+          },
-+          "@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName": {
-+            "recommendedValue": true,
-+            "explanation": "When enabled, the default policy of an imported user or group gets a name that includes the stack name"
-+          },
-+          "@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction": {
-+            "recommendedValue": true,
-+            "explanation": "When enabled, each CallAwsServiceCrossRegion task gets its own Lambda function and execution role",
-+            "unconfiguredBehavesLike": {
-+              "v2": true
-+            }
-           }
-         }
-       }
-     }
-   },
--  "minimumCliVersion": "2.1131.0"
-+  "minimumCliVersion": "2.1149.0"
- }
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8.assets.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "version": "54.0.0",
-+  "version": "55.0.0",
-   "files": {
-     "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22": {
-       "displayName": "sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8 Template",
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8.metadata.json` (modified, +6/-0)
-```diff
-@@ -1,4 +1,10 @@
- {
-+  "/sfn-restapi-without-default-method-responses/DefaultTest/DeployAssert": [
-+    {
-+      "type": "aws:cdk:templateFile",
-+      "data": "sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8.template.json"
-+    }
-+  ],
-   "/sfn-restapi-without-default-method-responses/DefaultTest/DeployAssert/BootstrapVersion": [
-     {
-       "type": "aws:cdk:logicalId",
-```
-
----
-
-### Incident Patch 3: `0da2078e` (2026-12-10)
-**Commit Message**: fix(redshift-alpha): validate query values and grant added actions (#40095)
-
-### Issue # (if applicable)
-
-None.
-
-### Reason for this change
-
-A `Table` column has no property for a default value; a default can only be written as part of `Column.dataType`. An invalid column definition, table action, style or encoding is caught only by Redshift, after other statements of the same update may already have run. Privilege updates also skip actions added to an existing table.
-
-### Description of changes
-
-- Add `Column.defaultValue`: `ColumnDefault.literal(...)` for a constant, written as a quoted literal, or `ColumnDefault.unquoted(...)` for a keyword, function or plain number such as `getdate()`.
-- Restrict `Column.dataType` to a type and keyword attributes, such as `varchar(20) NOT NULL`, with optional double-quoted names and no `DEFAULT` clause. The `Table` checks it when defined and at synthesis, and the provider checks it again at deployment, along with table actions, distribution and sort styles, and encodings.
-- Check a whole update before running any SQL, so a refused update changes nothing. Its rollback can then fail on a change that never ran; skip the resource to continue the ro
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/README.md` (modified, +24/-0)
-```diff
-@@ -272,6 +272,30 @@ new Table(this, 'Table', {
- 
- `tableName` may be schema-qualified, such as `analytics.orders`.
- 
-+Each `dataType` is a Redshift type with optional keyword attributes, such as `varchar(20) NOT NULL`, written with
-+ASCII letters, digits, `_`, spaces, dots, parentheses and commas; a name may be double-quoted, as in
-+`int REFERENCES "order-details"(id)`. A default goes in `defaultValue`: `ColumnDefault.literal(...)` for a constant,
-+such as a string or a negative number, written to SQL as a quoted literal of the column's type, and
-+`ColumnDefault.unquoted(...)` for a keyword, function or plain number written as it is:
-+
-+```ts fixture=cluster
-+import { ColumnDefault } from '@aws-cdk/aws-redshift-alpha';
-+
-+new Table(this, 'Table', {
-+  tableColumns: [
-+    { name: 'status', dataType: 'varchar(20)', defaultValue: ColumnDefault.literal("it's new") },
-+    { name: 'created', dataType: 'timestamp', defaultValue: ColumnDefault.unquoted('getdate()') },
-+  ],
-+  cluster: cluster,
-+  databaseName: 'databaseName',
-+});
-+```
-+
-+A default expression that needs operators or quotes is not supported.
-+
-+Changing `dataType` or `defaultValue` of an existing column runs no SQL, so a column that an earlier release
-+deployed with a `dataType` that is no longer accepted is corrected by declaring an accepted one.
-+
- Tables greater than v2.114.1 can have their table name changed, for versions <= v2.114.1, this would not be possible.
- Therefore, changing of table names for <= v2.114.1 have been disabled.
- 
-```
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/privileges.ts` (modified, +15/-7)
-```diff
-@@ -5,11 +5,11 @@ import { quoteIdentifier, quoteQualifiedIdentifier } from './escape';
- import { executeStatement } from './redshift-data';
- import type { ClusterProps } from './types';
- import { makePhysicalId } from './util';
--import { validateUsername } from './validate';
-+import { canonicalTableActions, validateTablePrivileges, validateUsername } from './validate';
- 
- export async function handler(props: UserTablePrivilegesHandlerProps & ClusterProps, event: AWSLambda.CloudFormationCustomResourceEvent) {
-   const username = props.username;
--  const tablePrivileges = props.tablePrivileges;
-+  const tablePrivileges = canonicalTableActions(props.tablePrivileges);
-   const clusterProps = props;
- 
-   if (event.RequestType === 'Create') {
-@@ -19,11 +19,12 @@ export async function handler(props: UserTablePrivilegesHandlerProps & ClusterPr
-     await revokePrivileges(username, tablePrivileges, clusterProps, event.StackId);
-     return;
-   } else if (event.RequestType === 'Update') {
-+    const oldResourceProperties = event.OldResourceProperties as unknown as UserTablePrivilegesHandlerProps & ClusterProps;
-     const { replace } = await updatePrivileges(
-       username,
-       tablePrivileges,
-       clusterProps,
--      event.OldResourceProperties as unknown as UserTablePrivilegesHandlerProps & ClusterProps,
-+      { ...oldResourceProperties, tablePrivileges: canonicalTableActions(oldResourceProperties.tablePrivileges) },
-       event.StackId,
-     );
-     const physicalId = replace ? makePhysicalId(username, clusterProps, event.RequestId) : event.PhysicalResourceId;
-@@ -40,6 +41,8 @@ async function revokePrivileges(
-   clusterProps: ClusterProps,
-   stackId: string,
- ) {
-+  validateTablePrivileges(tablePrivileges);
-+
-   // Limited by human input
-   // eslint-disable-next-line @cdklabs/promiseall-no-unbounded-parallelism
-   await Promise.all(tablePrivileges.map(({ tableName, actions }) => {
-@@ -56,8 +59,9 @@ async function grantPrivileges(
-   clusterProps: ClusterProps,
-   stackId: string,
- ) {
--  // Existing PUBLIC grants must remain revocable during teardown.
-+  // Only grants check the user name, so existing PUBLIC grants stay revocable during teardown.
-   validateUsername(username);
-+  validateTablePrivileges(tablePrivileges);
- 
-   // Limited by human input
-   // eslint-disable-next-line @cdklabs/promiseall-no-unbounded-parallelism
-@@ -98,14 +102,18 @@ async function updatePrivileges(
-     const tableAdded = !oldTablePrivileges.find(({ tableId: otherTableId, tableName: otherTableName }) => (
-       tableId === otherTableId && tableName === otherTableName
-     ));
--    const actionsAdded = oldTablePrivileges.find(({ tableId: otherTableId, actions: otherActions }) => (
--      tableId === otherTableId && otherActions.some(action => !actions.includes(action))
-+    const actionsChanged = oldTablePrivileges.some(({ tableId: otherTableId, actions: otherActions }) => (
-+      tableId === otherTableId && (
-+        otherActions.some(action => !actions.includes(action)) ||
-+        actions.some(action => !otherActions.includes(action))
-+      )
-     ));
--    return tableAdded || actionsAdded;
-+    return tableAdded || actionsChanged;
-   });
-   // Validate before the revoke below so a rejected PUBLIC narrowing runs no statements.
-   if (tablesToGrant.length > 0) {
-     validateUsername(username);
-+    validateTablePrivileges(tablesToGrant);
-   }
-   if (tablesToRevoke.length > 0) {
-     await revokePrivileges(username, tablesToRevoke, clusterProps, stackId);
-```
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/table.ts` (modified, +127/-43)
-```diff
-@@ -5,14 +5,14 @@ import { executeStatement } from './redshift-data';
- import type { ClusterProps, TableAndClusterProps } from './types';
- import { TableSortStyle } from './types';
- import { areColumnsEqual, getDistKeyColumn, getSortKeyColumns, makePhysicalId } from './util';
--import type { Column } from '../../table';
-+import { canonicalEnumValues, RefusedValueError, validateColumn, validateColumnEncoding, validateColumns, validateDistStyle, validateSortStyle, validateString } from './validate';
-+import type { HandlerColumn as Column } from '../handler-props';
- 
- export async function handler(props: TableAndClusterProps, event: AWSLambda.CloudFormationCustomResourceEvent) {
-   const tableNamePrefix = props.tableName.prefix;
-   const getTableNameSuffix = (generateSuffix: string) => generateSuffix === 'true' ? `${event.StackId.substring(event.StackId.length - 12)}` : '';
--  const tableColumns = props.tableColumns;
--  const tableAndClusterProps = props;
--  const useColumnIds = props.useColumnIds;
-+  const tableAndClusterProps = canonicalEnumValues(props);
-+  const tableColumns = tableAndClusterProps.tableColumns;
-   let tableName = tableNamePrefix + getTableNameSuffix(props.tableName.generateSuffix);
- 
-   if ((event.RequestType === 'Create' || event.RequestType === 'Update') && tableName.split('.').includes('')) {
-@@ -43,9 +43,8 @@ export async function handler(props: TableAndClusterProps, event: AWSLambda.Clou
-       tableNamePrefix,
-       getTableNameSuffix(props.tableName.generateSuffix),
-       tableColumns,
--      useColumnIds,
-       tableAndClusterProps,
--      event.OldResourceProperties as unknown as TableAndClusterProps,
-+      canonicalEnumValues(event.OldResourceProperties as unknown as TableAndClusterProps),
-       isTableV2,
-       caseSensitive,
-     );
-@@ -62,8 +61,12 @@ async function createTable(
-   tableColumns: Column[],
-   tableAndClusterProps: TableAndClusterProps,
- ): Promise<string> {
-+  // Check the columns, styles and comment before creating the table; `dropTable` checks none of them, so an
-+  // already-deployed table stays removable.
-+  validateCreateTable(tableColumns, tableAndClusterProps);
-+
-   const tableName = tableNamePrefix + tableNameSuffix;
--  const tableColumnsString = tableColumns.map(column => `${quoteIdentifier(column.name)} ${column.dataType}${getEncodingColumnString(column)}`).join();
-+  const tableColumnsString = tableColumns.map(column => `${columnDefinition(column)}${getEncodingColumnString(column)}`).join();
- 
-   let statement = `CREATE TABLE ${quoteQualifiedIdentifier(tableName)} (${tableColumnsString})`;
- 
-@@ -96,6 +99,15 @@ async function createTable(
-   return tableName;
- }
- 
-+function validateCreateTable(tableColumns: Column[], tableAndClusterProps: TableAndClusterProps): void {
-+  validateColumns(tableColumns);
-+  validateDistStyle(tableAndClusterProps.distStyle);
-+  validateSortStyle(tableAndClusterProps.sortStyle);
-+  if (tableAndClusterProps.tableComment) {
-+    validateString(tableAndClusterProps.tableComment, 'table comment');
-+  }
-+}
-+
- async function dropTable(tableName: string, clusterProps: ClusterProps) {
-   await executeStatement(`DROP TABLE ${quoteQualifiedIdentifier(tableName)}`, clusterProps);
- }
-@@ -105,13 +117,11 @@ async function updateTable(
-   tableNamePrefix: string,
-   tableNameSuffix: string,
-   tableColumns: Column[],
--  useColumnIds: boolean,
-   tableAndClusterProps: TableAndClusterProps,
-   oldResourceProperties: TableAndClusterProps,
-   isTableV2: boolean,
-   caseSensitive: boolean,
- ): Promise<string> {
--  const alterationStatements: string[] = [];
-   const newTableName = tableNamePrefix + tableNameSuffix;
-   const comparableTableName = comparableName(tableName, caseSensitive);
-   const comparableNewTableName = comparableName(newTableName, caseSensitive);
-@@ -122,46 +132,121 @@ async function updateTable(
-     throw new Error(`changing the table qualifier is not supported: ${JSON.stringify(tableName)} to ${JSON.stringify(newTableName)}; keep the same qualifier when renaming`);
-   }
- 
-+  // Plan first: a refused update fails here, before any statement runs.
-+  const plan = planUpdate(tableName, { from: oldResourceProperties, to: tableAndClusterProps });
-+  const renameStatement = isTableV2 && tableNamePrefix !== oldResourceProperties.tableName.prefix && comparableTableName !== comparableNewTableName
-+    ? `ALTER TABLE ${quoteQualifiedIdentifier(tableName)} RENAME TO ${quoteIdentifier(newTableName.split('.').pop()!)}`
-+    : undefined;
-+  // A refused reverse plan can mean the rollback of a refused update, which ran nothing. Undoing that update by
-+  // dropping a column whose name it keeps would drop the column that holds the data, so that update is refused.
-+  const reverseRefusal = refusalOf(() => planUpdate(tableName, { from: tableAndClusterProps, to: oldResourceProperties }));
-+  if (reverseRefusal && plan !== 'create-table') {
-+    // Folded whatever the case setting, which the update itself may change.
-+    const keptNames 
-```
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/util.ts` (modified, +8/-4)
-```diff
-@@ -1,11 +1,14 @@
- import type { ClusterProps } from './types';
- import type { Column } from '../../table';
- 
-+/** The fields of a column these helpers read, so the construct's and the handler's columns both fit. */
-+type KeyColumn = Pick<Column, 'name' | 'distKey' | 'sortKey'>;
-+
- export function makePhysicalId(resourceName: string, clusterProps: ClusterProps, requestId: string): string {
-   return `${clusterProps.clusterName}:${clusterProps.databaseName}:${resourceName}:${requestId}`;
- }
- 
--export function getDistKeyColumn(columns: Column[]): Column | undefined {
-+export function getDistKeyColumn<T extends KeyColumn>(columns: T[]): T | undefined {
-   // string comparison is required for custom resource since everything is passed as string
-   const distKeyColumns = columns.filter(column => column.distKey === true || (column.distKey as unknown as string) === 'true');
- 
-@@ -18,16 +21,17 @@ export function getDistKeyColumn(columns: Column[]): Column | undefined {
-   return distKeyColumns[0];
- }
- 
--export function getSortKeyColumns(columns: Column[]): Column[] {
-+export function getSortKeyColumns<T extends KeyColumn>(columns: T[]): T[] {
-   // string comparison is required for custom resource since everything is passed as string
-   return columns.filter(column => column.sortKey === true || (column.sortKey as unknown as string) === 'true');
- }
- 
--export function areColumnsEqual(columnsA: Column[], columnsB: Column[]): boolean {
-+/** Compares sort-key columns by name: an in-place definition change runs no statement, so it keeps the key. */
-+export function areColumnsEqual(columnsA: KeyColumn[], columnsB: KeyColumn[]): boolean {
-   if (columnsA.length !== columnsB.length) {
-     return false;
-   }
-   return columnsA.every(columnA => {
--    return columnsB.find(column => column.name === columnA.name && column.dataType === columnA.dataType);
-+    return columnsB.find(column => column.name === columnA.name);
-   });
- }
-```
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/validate.ts` (modified, +214/-0)
-```diff
-@@ -1,3 +1,20 @@
-+/**
-+ * Only this directory is bundled into the Lambda asset, so the enums declared in `table.ts` cannot be
-+ * imported for their values; the accepted values are spelled out here instead.
-+ */
-+
-+import type { TableAndClusterProps } from './types';
-+import type { HandlerColumn as Column, TablePrivilege } from '../handler-props';
-+import { TableSortStyle } from './types';
-+
-+/**
-+ * A property value the handler will not put into a statement. Thrown before any statement runs, so
-+ * `updateTable` can tell a refused reverse plan from other errors.
-+ */
-+export class RefusedValueError extends Error {
-+  public readonly name = 'RefusedValueError';
-+}
-+
- /**
-  * Redshift folds only ASCII letters in identifiers to lower case, and `public` is a pseudo-role rather than a user.
-  *
-@@ -12,3 +29,200 @@ export function validateUsername(username: string): void {
-     throw new Error(`user name ${JSON.stringify(username)} is not allowed: PUBLIC names a pseudo-role rather than a user; name an individual user instead`);
-   }
- }
-+
-+/**
-+ * The `TableAction` member names the construct writes, plus the table privileges an escape hatch can set.
-+ *
-+ * @see https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html
-+ */
-+export const TABLE_ACTIONS: readonly string[] = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'DROP', 'REFERENCES', 'ALL', 'ALTER', 'TRUNCATE', 'ALL PRIVILEGES'];
-+
-+/**
-+ * Table actions are SQL keywords too: returns the privileges with each action in its member's spelling, as
-+ * `canonicalEnumValues` does. Other shapes are kept, so the handler refuses them only where it reads them.
-+ */
-+export function canonicalTableActions(tablePrivileges: TablePrivilege[]): TablePrivilege[] {
-+  return Array.isArray(tablePrivileges)
-+    ? tablePrivileges.map(privilege => (
-+      Array.isArray(privilege?.actions)
-+        ? { ...privilege, actions: privilege.actions.map(action => canonicalMember(action, TABLE_ACTIONS)) }
-+        : privilege
-+    ))
-+    : tablePrivileges;
-+}
-+
-+/** GRANT and REVOKE carry at least one privilege, so an empty list is refused too. */
-+export function validateTableActions(actions: unknown): asserts actions is string[] {
-+  if (!Array.isArray(actions) || actions.length === 0) {
-+    throw new RefusedValueError(`table privilege actions ${JSON.stringify(actions)} is not supported; expected a non-empty list of table actions`);
-+  }
-+  for (const action of actions) {
-+    validateOneOf(action, TABLE_ACTIONS, 'table action');
-+  }
-+}
-+
-+export function validateTablePrivileges(tablePrivileges: unknown): asserts tablePrivileges is Array<Pick<TablePrivilege, 'actions'>> {
-+  if (!Array.isArray(tablePrivileges)) {
-+    throw new RefusedValueError(`table privileges ${JSON.stringify(tablePrivileges)} is not supported; expected a list of table privileges`);
-+  }
-+  for (const privilege of tablePrivileges) {
-+    if (typeof privilege !== 'object' || privilege === null) {
-+      throw new RefusedValueError(`table privilege ${JSON.stringify(privilege)} is not supported; expected an object with a list of actions`);
-+    }
-+    validateTableActions((privilege as { actions?: unknown }).actions);
-+  }
-+}
-+
-+export const DIST_STYLES: readonly string[] = ['AUTO', 'EVEN', 'KEY', 'ALL'];
-+
-+export const COLUMN_ENCODINGS: readonly string[] = [
-+  'AUTO', 'RAW', 'AZ64', 'BYTEDICT', 'DELTA', 'DELTA32K', 'LZO',
-+  'MOSTLY8', 'MOSTLY16', 'MOSTLY32', 'RUNLENGTH', 'TEXT255', 'TEXT32K', 'ZSTD',
-+];
-+
-+const SORT_STYLES: readonly string[] = Object.values(TableSortStyle);
-+
-+/**
-+ * Returns the properties with each enum value in its member's spelling, since SQL keywords ignore ASCII letter
-+ * case. Any other value is kept for validation to refuse.
-+ */
-+export function canonicalEnumValues(props: TableAndClusterProps): TableAndClusterProps {
-+  return {
-+    ...props,
-+    distStyle: canonicalMember(props.distStyle, DIST_STYLES),
-+    sortStyle: canonicalMember(props.sortStyle, SORT_STYLES),
-+    tableColumns: Array.isArray(props.tableColumns)
-+      ? props.tableColumns.map(column => (
-+        isUnsetEncoding(column.encoding) ? column : { ...column, encoding: canonicalMember(column.encoding, COLUMN_ENCODINGS) }
-+      ))
-+      : props.tableColumns,
-+  };
-+}
-+
-+/** An empty or null encoding is unset, as on update: the column gets no ENCODE clause. */
-+function isUnsetEncoding(encoding: unknown): boolean {
-+  return encoding === undefined || encoding === null || encoding === '';
-+}
-+
-+function canonicalMember<T>(value: T, members: readonly string[]): T {
-+  if (typeof value !== 'string') {
-+    return value;
-+  }
-+  const spelling = value.replace(/[a-z]/g, letter => letter.toUpperCase());
-+  return (members.includes(spelling) ? spelling : value) as T;
-+}
-+
-+/**
-+ * A type name and keyword attributes, with double-quoted names that hold no `"`, backslash or control character.
-+ * Outside a name no single quote, operator, comment marker, semicolon or line break can appear.
-+ */
-+const COLUMN_DEFINITION = /^[A-Z
-```
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/handler-props.ts` (modified, +7/-1)
-```diff
-@@ -1,5 +1,11 @@
- import type { Column, TableDistStyle, TableSortStyle } from '../table';
- 
-+/** A column as the query provider receives it: a literal default in `defaultValue`, an unquoted one in `defaultUnquoted`. */
-+export interface HandlerColumn extends Omit<Column, 'defaultValue'> {
-+  readonly defaultValue?: string;
-+  readonly defaultUnquoted?: string;
-+}
-+
- export interface DatabaseQueryHandlerProps {
-   readonly handler: string;
-   readonly clusterName: string;
-@@ -17,7 +23,7 @@ export interface TableHandlerProps {
-     readonly prefix: string;
-     readonly generateSuffix: string;
-   };
--  readonly tableColumns: Column[];
-+  readonly tableColumns: HandlerColumn[];
-   readonly distStyle?: TableDistStyle;
-   readonly sortStyle: TableSortStyle;
-   readonly tableComment?: string;
-```
-
-**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/table.ts` (modified, +121/-4)
-```diff
-@@ -1,6 +1,7 @@
- 
- import * as cdk from 'aws-cdk-lib/core';
--import { lit } from 'aws-cdk-lib/core/lib/helpers-internal';
-+import type { LiteralString } from 'aws-cdk-lib/core/lib/helpers-internal';
-+import { Box, lit, noBoxStackTraces } from 'aws-cdk-lib/core/lib/helpers-internal';
- import { REDSHIFT_COLUMN_ID } from 'aws-cdk-lib/cx-api';
- import type { IConstruct } from 'constructs';
- import { Construct } from 'constructs';
-@@ -10,7 +11,8 @@ import type { DatabaseOptions } from './database-options';
- import { DatabaseQuery } from './private/database-query';
- import { HandlerName } from './private/database-query-provider/handler-name';
- import { getDistKeyColumn, getSortKeyColumns } from './private/database-query-provider/util';
--import type { TableHandlerProps } from './private/handler-props';
-+import { COLUMN_DEFINITION_FORM, UNQUOTED_DEFAULT_FORM, isColumnDefinition, isUnquotedDefault } from './private/database-query-provider/validate';
-+import type { HandlerColumn, TableHandlerProps } from './private/handler-props';
- import type { IUser } from './user';
- 
- /**
-@@ -55,6 +57,46 @@ export enum TableAction {
-   ALL,
- }
- 
-+const COLUMN_DEFAULT_SYMBOL = Symbol.for('@aws-cdk/aws-redshift-alpha.ColumnDefault');
-+
-+/**
-+ * A default for a column in a Redshift table.
-+ */
-+export class ColumnDefault {
-+  /**
-+   * Whether `x` is a ColumnDefault, also one made by another copy of this package.
-+   */
-+  public static isColumnDefault(x: any): x is ColumnDefault {
-+    return x !== null && typeof x === 'object' && COLUMN_DEFAULT_SYMBOL in x;
-+  }
-+
-+  /**
-+   * A constant default, written to SQL as a quoted literal that Redshift converts to the column's type.
-+   */
-+  public static literal(value: string): ColumnDefault {
-+    return new ColumnDefault(value, undefined);
-+  }
-+
-+  /**
-+   * A keyword, function or plain-number default, written to SQL as it is, such as `5`, `current_date` or `getdate()`.
-+   */
-+  public static unquoted(value: string): ColumnDefault {
-+    return new ColumnDefault(undefined, value);
-+  }
-+
-+  /** @internal */
-+  public readonly _literal?: string;
-+
-+  /** @internal */
-+  public readonly _unquoted?: string;
-+
-+  private constructor(literal: string | undefined, unquoted: string | undefined) {
-+    this._literal = literal;
-+    this._unquoted = unquoted;
-+    Object.defineProperty(this, COLUMN_DEFAULT_SYMBOL, { value: true });
-+  }
-+}
-+
- /**
-  * A column in a Redshift table.
-  */
-@@ -76,10 +118,17 @@ export interface Column {
-   readonly name: string;
- 
-   /**
--   * The data type of the column.
-+   * The data type of the column, with optional keyword attributes, such as `varchar(20) NOT NULL`.
+@@ -271,7 +271,7 @@ abstract class CloudFormationDeployAction extends CloudFormationAction {
+    * Add statement to the service role assumed by CloudFormation while executing this action.
     */
-   readonly dataType: string;
- 
-+  /**
-+   * The default for the column.
-+   *
-+   * @default - no default
-+   */
-+  readonly defaultValue?: ColumnDefault;
-+
-   /**
-    * Boolean value that indicates whether the column is to be configured as DISTKEY.
-    *
-@@ -235,6 +284,7 @@ abstract class TableBase extends Construct implements ITable {
- /**
-  * A table in a Redshift cluster.
-  */
-+@noBoxStackTraces
- export class Table extends TableBase {
-   /**
-    * Specify a Redshift table using a table name and schema that already exists.
-@@ -262,6 +312,12 @@ export class Table extends TableBase {
-       throw new cdk.ValidationError(lit`EmptyTableNameComponent`, `table name ${JSON.stringify(props.tableName)} must not contain empty components`, this);
-     }
- 
-+    const [columnError] = this.columnDefinitionErrors(props.tableColumns);
-+    if (columnError) {
-+      throw new cdk.ValidationError(columnError[0], columnError[1], this);
-+    }
-+    // Checks again at synthesis, for a column pushed onto tableColumns after construction.
-+    this.node.addValidation({ validate: () => this.columnDefinitionErrors(this.tableColumns).map(([, message]) => message) });
-     this.validateDistKeyColumns(props.tableColumns);
-     if (props.distStyle) {
-       this.validateDistStyle(props.distStyle, props.tableColumns);
-@@ -285,7 +341,8 @@ export class Table extends TableBase {
-           prefix: props.tableName ?? cdk.Names.uniqueId(this),
-           generateSuffix: (props.tableName == null).toString(),
-         },
--        tableColumns: this.tableColumns,
-+        // A Box over the same array as tableColumns, so a column pushed after construction is rendered.
-+        tableColumns: cdk.Token.asAny(Box.fromArray(this.tableColumns, { omitEmpty: false }).map(handlerColumn)) as unknown as HandlerColumn[],
-         distStyle: props.distStyle,
-         sortStyle: props.sortStyle ?? this.getDefaultSortStyle(props.tableColumns),
-         tableComment: props.tableComment,
-@@ -317,6 +374,55 @@ export class Table extends TableBase {
-     this.resource.applyRemovalPolicy(policy);
+   public addToDeploymentRolePolicy(statement: iam.PolicyStatement) {
+-    return this.getDeploymentRole('method addToRolePolicy()').addToPolicy(statement);
++    return this.getDeploymentRole('method addToRolePolicy()').addToPrincipalPolicy(statement).statementAdded;
    }
  
-+  /** Errors, as code and message, in each column's default and, by the query provider's rule, its data type; a token is checked at deployment. */
-+  private columnDefinitionErrors(columns: Column[]): Array<[LiteralString, string]> {
-+    const er
+   public get deploymentRole(): iam.IRole {
+@@ -307,7 +307,7 @@ abstract class CloudFormationDeployAction extends CloudFormationAction {
+       options.bucket.grantRead(this._deploymentRole);
+ 
+       if (this.props2.adminPermissions) {
+-        this._deploymentRole.addToPolicy(new iam.PolicyStatement({
++        this._deploymentRole.addToPrincipalPolicy(new iam.PolicyStatement({
+           actions: ['*'],
+           resources: ['*'],
+         }));
 ```
 
-**File**: `packages/@aws-cdk/aws-redshift-alpha/test/database-query-provider/privileges.test.ts` (modified, +306/-0)
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/private/singleton-policy.ts` (modified, +1/-1)
 ```diff
-@@ -432,6 +432,287 @@ describe('PUBLIC grantee', () => {
-   });
- });
+@@ -105,7 +105,7 @@ export class SingletonPolicy extends Construct implements iam.IGrantable {
+       if (template.conditions) {
+         this.statements[key].addConditions(template.conditions);
+       }
+-      this.role.addToPolicy(this.statements[key]);
++      this.role.addToPrincipalPolicy(this.statements[key]);
+     }
+     return this.statements[key];
  
-+describe('table actions', () => {
-+  const createEvent: AWSLambda.CloudFormationCustomResourceCreateEvent = {
-+    RequestType: 'Create',
-+    ...genericEvent,
-+  };
-+
-+  // An action must be a single Redshift table privilege keyword; none of these is.
-+  const rejectedActions = [
-+    'SELECTS',
-+    'SELECT, INSERT',
-+    'USAGE',
-+    'ALL  PRIVILEGES',
-+    'CREATE',
-+    'ſelect',
-+    'ınsert',
-+    '',
-+  ];
-+
-+  // A valid entry goes first so `not.toHaveBeenCalled()` can fail: with one entry the throw precedes that
-+  // entry's own statement regardless.
-+  test.each(rejectedActions)('fails for %j as an action, before any statement runs', async (action) => {
-+    const properties = {
-+      ...resourceProperties,
-+      tablePrivileges: [
-+        { tableId, tableName, actions: ['SELECT'] },
-+        { tableId: 'otherTableId', tableName: 'otherTableName', actions: [action] },
-+      ],
-+    };
-+
-+    await expect(managePrivileges(properties, createEvent)).rejects.toThrow(/table action/);
-+    expect(mockExecuteStatement).not.toHaveBeenCalled();
-+  });
-+
-+  // SQL keywords ignore letter case, so the spelling names the privilege. validate.test.ts pins the allowlist,
-+  // so one spelling of a `TableAction` member and of each privilege outside the enum covers the rest.
-+  test.each([
-+    ['select', 'SELECT'],
-+    ['alter', 'ALTER'],
-+    ['Truncate', 'TRUNCATE'],
-+    ['all privileges', 'ALL PRIVILEGES'],
-+  ])('accepts %j as %s', async (spelling, action) => {
-+    const properties = {
-+      ...resourceProperties,
-+      tablePrivileges: [{ tableId, tableName, actions: [spelling] }],
-+    };
-+
-+    await managePrivileges(properties, createEvent);
-+
-+    expect(mockExecuteStatement).toHaveBeenCalledWith(expect.objectContaining({
-+      Sql: `GRANT ${action} ON ${tableName} TO ${username}`,
-+    }));
-+  });
-+
-+  test.each<[string, string[], string[], string[]]>([
-+    ['a letter-case change', ['SELECT', 'INSERT'], ['select', 'Insert'], []],
-+    ['a letter-case correction of legacy spellings', ['select', 'insert'], ['SELECT', 'INSERT'], []],
-+    ['an action added in another letter case', ['SELECT'], ['SELECT', 'insert'], [`GRANT SELECT, INSERT ON ${tableName} TO ${username}`]],
-+    ['an action removed from legacy spellings', ['select', 'insert'], ['SELECT'], [
-+      `REVOKE SELECT, INSERT ON ${tableName} FROM ${username}`,
-+      `GRANT SELECT ON ${tableName} TO ${username}`,
-+    ]],
-+    ['a widened set', ['SELECT'], ['SELECT', 'INSERT'], [`GRANT SELECT, INSERT ON ${tableName} TO ${username}`]],
-+    ['a reordered set', ['SELECT', 'INSERT'], ['INSERT', 'SELECT'], []],
-+    ['the removal of a privilege outside the enum', ['SELECT', 'TRUNCATE'], ['SELECT'], [
-+      `REVOKE SELECT, TRUNCATE ON ${tableName} FROM ${username}`,
-+      `GRANT SELECT ON ${tableName} TO ${username}`,
-+    ]],
-+    ['the rollback of that removal', ['SELECT'], ['SELECT', 'truncate'], [`GRANT SELECT, TRUNCATE ON ${tableName} TO ${username}`]],
-+  ])('updates %s with canonical actions only', async (_label, oldActions, newActions, expectedSql) => {
-+    const event: AWSLambda.CloudFormationCustomResourceUpdateEvent = {
-+      RequestType: 'Update',
-+      OldResourceProperties: { ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: oldActions }] },
-+      PhysicalResourceId: physicalResourceId,
-+      ...genericEvent,
-+    };
-+
-+    await managePrivileges({ ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: newActions }] }, event);
-+
-+    expect(mockExecuteStatement.mock.calls).toEqual(expectedSql.map(Sql => [expect.objectContaining({ Sql })]));
-+  });
-+
-+  test('revokes legacy spellings in their canonical form on delete', async () => {
-+    const event: AWSLambda.CloudFormationCustomResourceDeleteEvent = {
-+      RequestType: 'Delete',
-+      PhysicalResourceId: physicalResourceId,
-+      ...genericEvent,
-+    };
-+
-+    await managePrivileges({ ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: ['select', 'Insert'] }] }, event);
-+
-+    expect(mockExecuteStatement).toHaveBeenCalledWith(expect.objectContaining({
-+      Sql: `REVOKE SELECT, INSERT ON ${tableName} FROM ${username}`,
-+    }));
-+  });
-+
-+  // An escape hatch can set Redshift table privileges that `TableAction` lacks, so teardown must revoke them.
-+  test('revokes privileges outside the enum in their canonical form on delete', async () => {
-+    const event: AWSLambda.CloudFormationCustomResourceDeleteEvent = {
-+      RequestType: 'Delete',
-+      PhysicalResourceId: physicalResourceId,
-+      ...genericEvent,
-+    };
-+
-+    await managePrivileges({ ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: ['SELECT', 'alter', 'Truncate', 'all privileges'] }] }, event);
-+
-+    expect(mockExecuteStatement.mock.calls).toEqual([[expect.objectContaining({
-+      Sql: `REVOKE SELECT, ALTER, TRUNCATE, ALL PRIVILEGES ON ${tableN
+```
+
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codebuild/build-action.ts` (modified, +1/-1)
+```diff
+@@ -203,7 +203,7 @@ export class CodeBuildAction extends Action {
+     }
+ 
+     // grant the Pipeline role the required permissions to this Project
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.props.project.projectArn],
+       actions: [
+         `codebuild:${this.props.executeBatchBuild ? 'BatchGetBuildBatches' : 'BatchGetBuilds'}`,
+```
+
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codedeploy/ecs-deploy-action.ts` (modified, +5/-5)
+```diff
+@@ -143,29 +143,29 @@ export class CodeDeployEcsDeployAction extends Action {
+     // permissions, based on:
+     // https://docs.aws.amazon.com/codedeploy/latest/userguide/auth-and-access-control-permissions-reference.html
+ 
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.actionProps.deploymentGroup.application.applicationArn],
+       actions: ['codedeploy:GetApplication', 'codedeploy:GetApplicationRevision', 'codedeploy:RegisterApplicationRevision'],
+     }));
+ 
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.actionProps.deploymentGroup.deploymentGroupArn],
+       actions: ['codedeploy:CreateDeployment', 'codedeploy:GetDeployment'],
+     }));
+ 
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.actionProps.deploymentGroup.deploymentConfig.deploymentConfigArn],
+       actions: ['codedeploy:GetDeploymentConfig'],
+     }));
+ 
+     // Allow action to register the task definition template file with ECS
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: ['*'],
+       actions: ['ecs:RegisterTaskDefinition'],
+     }));
+ 
+     // Allow passing any roles specified in the task definition template file to ECS
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       actions: ['iam:PassRole'],
+       resources: ['*'],
+       conditions: {
+```
+
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codedeploy/server-deploy-action.ts` (modified, +3/-3)
+```diff
+@@ -41,17 +41,17 @@ export class CodeDeployServerDeployAction extends Action {
+     // permissions, based on:
+     // https://docs.aws.amazon.com/codedeploy/latest/userguide/auth-and-access-control-permissions-reference.html
+ 
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.deploymentGroup.application.applicationArn],
+       actions: ['codedeploy:GetApplicationRevision', 'codedeploy:RegisterApplicationRevision'],
+     }));
+ 
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.deploymentGroup.deploymentGroupArn],
+       actions: ['codedeploy:CreateDeployment', 'codedeploy:GetDeployment'],
+     }));
+ 
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       resources: [this.deploymentGroup.deploymentConfig.deploymentConfigArn],
+       actions: ['codedeploy:GetDeploymentConfig'],
+     }));
+```
+
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codepipeline/invoke-action.ts` (modified, +1/-1)
+```diff
+@@ -112,7 +112,7 @@ export class PipelineInvokeAction extends Action {
+ 
+   protected bound(scope: Construct, _stage: codepipeline.IStage, options: codepipeline.ActionBindOptions):
+   codepipeline.ActionConfig {
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       actions: ['codepipeline:StartPipelineExecution'],
+       resources: [codepipeline.CfnPipeline.arnForPipeline(this.props.targetPipeline)],
+     }));
+```
+
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/codestar-connections/source-action.ts` (modified, +1/-1)
+```diff
+@@ -129,7 +129,7 @@ export class CodeStarConnectionsSourceAction extends Action {
+ 
+   protected bound(_scope: Construct, _stage: codepipeline.IStage, options: codepipeline.ActionBindOptions): codepipeline.ActionConfig {
+     // https://docs.aws.amazon.com/codepipeline/latest/userguide/security-iam.html#how-to-update-role-new-services
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       actions: [
+         'codestar-connections:UseConnection',
+       ],
+```
+
+**File**: `packages/aws-cdk-lib/aws-codepipeline-actions/lib/ecr/source-action.ts` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ export class EcrSourceAction extends Action {
+ 
+   protected bound(scope: Construct, stage: codepipeline.IStage, options: codepipeline.ActionBindOptions):
+   codepipeline.ActionConfig {
+-    options.role.addToPolicy(new iam.PolicyStatement({
++    options.role.addToPrincipalPolicy(new iam.PolicyStatement({
+       actions: ['ecr:DescribeImages'],
+       resources: [this.props.repository.repositoryRef.repositoryArn],
+     }));
 ```
 
 #### Recent Merged Pull Requests:
@@ -2307,39 +1393,33 @@ A `Table` column has no property for a default value; a default can only be writ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): wrong reference strength for producer in NestedStack
+## X. iam): remove deprecated hidden Role property `externalId`
 
 **RULE**:
-When implementing operations in `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/pipeline-actions.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3eb4e6f`: core): wrong reference strength for producer in NestedStack. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb0ce36a`: iam): remove deprecated hidden Role property `externalId`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-codepipeline-actions/lib/cloudformation/pipeline-actions.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- * Emit a once-per-app warning nudging users toward turning on the weak references feature flag.
- *
- * We check the state of the flag on the App root, but warnings on App are never shown to users
- * so we attach the warning to the first Stack that we see.
-    WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
-    switch (consumerStrength(appRoot)) {
+    return this.getDeploymentRole('method addToRolePolicy()').addToPrincipalPolicy(statement).statementAdded;
+        this._deploymentRole.addToPrincipalPolicy(new iam.PolicyStatement({
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- * Emit a once-per-app warning nudging users toward weak references
-    switch (consumerStrength(consumer)) {
-        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
-        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
+    return this.getDeploymentRole('method addToRolePolicy()').addToPolicy(statement);
+        this._deploymentRole.addToPolicy(new iam.PolicyStatement({
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3eb4e6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb0ce36a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

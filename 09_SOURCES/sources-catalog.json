@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
-    "lastHarvestedAt": "2026-12-12T02:46:20.066Z",
+    "contentHash": "3afe8bdc178c4bfa7ad80301e6551e157ec873d93261187ee60a32be8f0b467e",
+    "lastHarvestedAt": "2026-12-13T22:46:07.905Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "c10b25c8",
+    "sourceVersion": "2b5c3700",
     "license": "Apache-2.0",
-    "contentHash": "8bac7f333cfe41063461cb3ea7a7378d4741a69d3fcc1e1893cf825e1276272b",
-    "lastHarvestedAt": "2026-12-12T02:46:30.907Z",
+    "contentHash": "458767fea7ddfed003d611df4a80e3ab4a812afd470139ade0985ada969b4e7c",
+    "lastHarvestedAt": "2026-12-13T22:46:18.675Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "96f30232",
+    "sourceVersion": "affa11e4",
     "license": "MIT",
-    "contentHash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
-    "lastHarvestedAt": "2026-12-12T02:46:26.858Z",
+    "contentHash": "9aa9d34991f4ec6c8420a321dceed07c11abb6a0c431779fab00dc770658555b",
+    "lastHarvestedAt": "2026-12-13T22:46:15.026Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {
