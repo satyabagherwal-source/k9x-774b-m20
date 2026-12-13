@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T12:09:26.363Z",
+  "last_updated": "2026-12-13T12:23:29.339Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ae7890147fdaaad33b9c798c8db71c753efe2ab2615729eb5042a304c5b76e5",
+      "content_hash": "77dd442a115016eec36db0fe21141374744383b37b8324549c7be0c1b04c56e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:37:33.043Z"
+      "persisted_at": "2026-12-13T12:23:27.724Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6937a0d7382a2150f40db126a5be528ec335203501ab7dd9ac8b6be752f85252",
+      "content_hash": "c61bbe8eaafd320f7b0ae6c7284dda4da10bc32b0c909591d838d80277a5f3ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:37:33.548Z"
+      "persisted_at": "2026-12-13T12:23:28.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112911,9 +112911,9 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "repository": "HemmingwayAI/Hemmingway-1",
       "source_version": "hf-altworld-hemmingway-1",
-      "content_hash": "eb0a69004acccbe072eb55fa1416973d11be1cf2cee38204740318d1445187dc",
+      "content_hash": "e1dd356bdf5508a4e2c36a206c473e8bdbb496a161eaa679ebd80cbb17c28ff5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T17:25:25.973Z"
+      "persisted_at": "2026-12-13T12:23:21.764Z"
     },
     "candidate_directive-full-screen-s-plan-and-step-file-the-live-loopback-gate-s-result": {
       "item_id": "candidate_directive-full-screen-s-plan-and-step-file-the-live-loopback-gate-s-result",
@@ -113043,9 +113043,9 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "repository": "hf-altworld-hemmingway-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "982329648a0580bfd76782353738c6498d09fec15294a8c7de54978ed41f6daf",
+      "content_hash": "875b70af5666b7308b13d5810204a1f59cb5a3fa0865813c836b2ce0fcf64733",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T17:25:41.445Z"
+      "persisted_at": "2026-12-13T12:23:26.033Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -301060,7 +301060,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Altworld/Hemmingway-1",
       "source_version": "hf-altworld-hemmingway-1",
-      "content_hash": "5f3ebc03cd7254c047057ef0d9988e94e8b0ab2fddb8a0ec7840a4fc08070fb4",
+      "content_hash": "7156a637419867768a697a4f874db5b6f0aee709e42bef708344778c20cf8c81",
       "dossier_path": "07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md",
       "promoted_rules": [],
@@ -301069,7 +301069,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:25:25.295Z",
+      "verified_at": "2026-12-13T12:23:20.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -463715,9 +463715,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "55faea6323f42cb6a4b008f17c822b3c702c83c35ef369284f0897faa1d7640b",
+      "content_hash": "734aae4be2071d66a233a6cc93a4546f5c38d1a545c1da2ddd57f1a11c6df65b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:37:33.315Z"
+      "persisted_at": "2026-12-13T12:23:28.085Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -483674,13 +483674,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MFSW-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ENGB-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ad643f5965852929d4611b64a19822a65ab3f381be50ff336a9681ba45492f8",
+      "content_hash": "5f9ef181948632758afcc94ee534e85eff4efe0dd7684ac62679e6ea1d86f0a9",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T10:37:34.208Z"
+      "persisted_at": "2026-12-13T12:23:29.339Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -490475,13 +490475,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MEO3-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ELVG-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "46dd0ffacae2f462e7104cd39f4eea7008b589b9648fc1eb066b83e060d896e2",
+      "content_hash": "23d257c5dfd39dcbb835f06b07de997779dfff94a50fbcaa9712cc1742ca7413",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:37:32.740Z"
+      "persisted_at": "2026-12-13T12:23:27.292Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",

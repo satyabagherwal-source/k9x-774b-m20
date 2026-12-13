@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T11:23:06.025Z",
+    "lastChecked": "2026-12-13T12:23:25.243Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T11:23:06.025Z"
+    "lastVerified": "2026-12-13T12:23:25.243Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T12:09:21.346Z",
-    "lastVerified": "2026-12-13T12:09:21.346Z",
+    "lastChecked": "2026-12-13T12:23:25.252Z",
+    "lastVerified": "2026-12-13T12:23:25.252Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1542,5 +1542,57 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sayanarijit-xplr": {
+    "name": "xplr",
+    "officialUrl": "https://github.com/sayanarijit/xplr",
+    "lastChecked": "2026-12-13T12:23:10.271Z",
+    "revisionIdentifier": "e91f74b1",
+    "lastVerified": "2026-12-13T12:23:10.271Z"
+  },
+  "hf-altworld-hemmingway-1": {
+    "name": "HemmingwayAI/Hemmingway-1",
+    "officialUrl": "https://huggingface.co/Altworld/Hemmingway-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T12:23:12.921Z",
+    "lastVerified": "2026-12-13T12:23:12.921Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "7156a637419867768a697a4f874db5b6f0aee709e42bef708344778c20cf8c81",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "faridsafi-react-native-gifted-chat": {
+    "name": "react-native-gifted-chat",
+    "officialUrl": "https://github.com/FaridSafi/react-native-gifted-chat",
+    "lastChecked": "2026-12-13T12:23:15.242Z",
+    "revisionIdentifier": "4aaa649c",
+    "lastVerified": "2026-12-13T12:23:15.242Z"
+  },
+  "fission-fission": {
+    "name": "fission",
+    "officialUrl": "https://github.com/fission/fission",
+    "lastChecked": "2026-12-13T12:23:17.801Z",
+    "revisionIdentifier": "8152c961",
+    "lastVerified": "2026-12-13T12:23:17.801Z"
+  },
+  "trufflesecurity-trufflehog": {
+    "name": "trufflehog",
+    "officialUrl": "https://github.com/trufflesecurity/trufflehog",
+    "lastChecked": "2026-12-13T12:23:20.307Z",
+    "revisionIdentifier": "0818c00e",
+    "lastVerified": "2026-12-13T12:23:20.307Z"
+  },
+  "oramasearch-orama": {
+    "name": "orama",
+    "officialUrl": "https://github.com/oramasearch/orama",
+    "lastChecked": "2026-12-13T12:23:22.969Z",
+    "revisionIdentifier": "b030e1bd",
+    "lastVerified": "2026-12-13T12:23:22.969Z"
   }
 }

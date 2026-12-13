@@ -415,8 +415,8 @@
     "sourceUrl": "https://huggingface.co/Altworld/Hemmingway-1",
     "sourceVersion": "hf-altworld-hemmingway-1",
     "license": "Open-Source",
-    "contentHash": "5f3ebc03cd7254c047057ef0d9988e94e8b0ab2fddb8a0ec7840a4fc08070fb4",
-    "lastHarvestedAt": "2026-12-11T17:25:25.636Z",
+    "contentHash": "7156a637419867768a697a4f874db5b6f0aee709e42bef708344778c20cf8c81",
+    "lastHarvestedAt": "2026-12-13T12:23:21.304Z",
     "learningId": "learn-huggingface-altworld-hemmingway-1"
   },
   "hf-fastino-gliner2.5-decide": {

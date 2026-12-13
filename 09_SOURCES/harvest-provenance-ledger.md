@@ -18679,3 +18679,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-13T12:09:02.418Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `a0576825` | Multi-dimensional audit evidence | 2026-12-13T12:09:04.273Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `d7575307` | Multi-dimensional audit evidence | 2026-12-13T12:09:17.229Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-13T12:23:21.304Z |

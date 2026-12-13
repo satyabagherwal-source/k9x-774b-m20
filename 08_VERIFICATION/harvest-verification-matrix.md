@@ -18646,3 +18646,4 @@
 | `CYCLE-20261213-W2J0` | `2026-12-13T12:09:02.412Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`263a5d67...`) |
 | `CYCLE-20261213-W3YJ` | `2026-12-13T12:09:04.267Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`cdb60717...`) |
 | `CYCLE-20261213-WDYF` | `2026-12-13T12:09:17.223Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13861` | Yes (`a65ebedd...`) |
+| `CYCLE-20261213-EH8Y` | `2026-12-13T12:23:21.298Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`7156a637...`) |

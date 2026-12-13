@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T12:09:25.984Z",
+  "last_updated": "2026-12-13T12:23:27.724Z",
   "total_records": 4010,
   "domains": {
     "A": {
@@ -9825,8 +9825,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8ae7890147fdaaad33b9c798c8db71c753efe2ab2615729eb5042a304c5b76e5",
-      "created_at": "2026-12-13T10:37:33.043Z"
+      "content_hash": "77dd442a115016eec36db0fe21141374744383b37b8324549c7be0c1b04c56e2",
+      "created_at": "2026-12-13T12:23:27.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10194,8 +10194,8 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-research-knowledge-intelligence-hemmingwayai-hemmingway.md",
       "repository": "HemmingwayAI/Hemmingway-1",
-      "content_hash": "eb0a69004acccbe072eb55fa1416973d11be1cf2cee38204740318d1445187dc",
-      "created_at": "2026-12-11T17:25:25.973Z"
+      "content_hash": "e1dd356bdf5508a4e2c36a206c473e8bdbb496a161eaa679ebd80cbb17c28ff5",
+      "created_at": "2026-12-13T12:23:21.764Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants",
@@ -10272,8 +10272,8 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-learnings-research-knowledge-intelligence-hf-altworld-h.md",
       "repository": "hf-altworld-hemmingway-1-learnings",
-      "content_hash": "982329648a0580bfd76782353738c6498d09fec15294a8c7de54978ed41f6daf",
-      "created_at": "2026-12-11T17:25:41.445Z"
+      "content_hash": "875b70af5666b7308b13d5810204a1f59cb5a3fa0865813c836b2ce0fcf64733",
+      "created_at": "2026-12-13T12:23:26.033Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
