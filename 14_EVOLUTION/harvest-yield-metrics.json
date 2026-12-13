@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T05:57:42.998Z",
-  "total_cycles_completed": 17520,
-  "total_learnings_persisted": 17520,
-  "total_rules_promoted": 14939,
+  "last_updated": "2026-12-13T06:35:49.246Z",
+  "total_cycles_completed": 17522,
+  "total_learnings_persisted": 17522,
+  "total_rules_promoted": 14941,
   "history": [
-    {
-      "timestamp": "2026-12-12T09:13:36.659Z",
-      "repository": "zai-org/GLM-5.3",
-      "learningId": "learn-huggingface-zai-org-glm-5-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T09:13:47.129Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T09:13:51.454Z",
       "repository": "dragonflydb/dragonfly",
@@ -1403,6 +1389,20 @@
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T06:35:40.104Z",
+      "repository": "JuulLabs/kable",
+      "learningId": "learn-github-juullabs-kable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T06:35:49.246Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

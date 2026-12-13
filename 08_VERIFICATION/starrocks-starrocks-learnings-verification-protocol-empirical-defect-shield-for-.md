@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T05:37:13.530Z",
+  "timestamp": "2026-12-13T06:35:56.988Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T05:37:13.530Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T06:35:56.988Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `d1ec07c9`  
+> **Source Version**: `68ec08ce`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:37:04.437Z  
+> **Timestamp**: 2026-12-13T06:35:47.290Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:37:04.432Z  
+> **Harvest Timestamp**: 2026-12-13T06:35:47.284Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12339 stars
+- **Stars / Engagement**: 12346 stars
 
 ---
 
@@ -1839,431 +1839,234 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `285f8af7` (2026-12-11)
-**Commit Message**: [Tool] SQL-tester: run CLEANUP with the uuids the case's statements got (#86581)
+### Incident Patch 1: `9d76568b` (2026-12-13)
+**Commit Message**: [BugFix] Stage the IVM change window under the MV write lock (#86651)
 
-Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
+Signed-off-by: Youngwb <[REDACTED_EMAIL]>
+Co-authored-by: Youngwb <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `test/lib/choose_cases.py` (modified, +1/-1)
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/IVMInsertLoadTxnCallback.java` (modified, +5/-4)
 ```diff
-@@ -55,7 +55,7 @@ def __init__(self, ctx, name, file, sql, result, info, cleanup=None, tags=None):
-             self.sql: List = sql
-             self.ori_sql: List = copy.deepcopy(sql)
-             self.result: List = result
--            # custom cleanup commands
-+            # CLEANUP statements as written, ${uuidN} not replaced; tearDown runs the replaced ones (see _init_data)
-             self.cleanup: List = cleanup or []
-             # case tags (e.g., @arrow_flight_sql, @sequential)
-             self.tags: List = tags or []
-```
-
-**File**: `test/lib/sr_sql_lib.py` (modified, +3/-1)
-```diff
-@@ -244,6 +244,8 @@ def __init__(self, *args, **kwargs):
-         self.data_path = common_data_path
-         self.db = list()
-         self.resource = list()
-+        # The case's CLEANUP statements with this run's uuids, set by _init_data; empty until then.
-+        self.case_cleanup = list()
-         self.arrow_sql_lib = ArrowSqlLib()
-         # The alter statement each thread last ran, see _remember_alter.
-         self._last_alter_local = threading.local()
-@@ -985,7 +987,7 @@ def _create_iceberg_catalog_hadoop(self, catalog_name):
- 
-     def create_paimon_ddl_catalog(self, catalog_name, warehouse_id, catalog_type="filesystem"):
-         """Create an isolated Paimon catalog; catalogs in one case share the warehouse."""
--        # CLEANUP runs outside the normal statement UUID substitution.
-+        # For CLEANUP blocks that name the warehouse as ${paimon_ddl_warehouse_id}.
-         self.paimon_ddl_warehouse_id = warehouse_id
-         properties = {"type": "paimon", "paimon.catalog.type": catalog_type}
-         if catalog_type == "hive":
-```
-
-**File**: `test/lib/test_case_cleanup.py` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+#!/usr/bin/env python
-+# Copyright 2021-present StarRocks, Inc. All rights reserved.
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+"""
-+Tests for a case's CLEANUP block: tearDown runs it with the uuids the case's other statements got.
-+
-+Needs the packages run.py needs, but no cluster: test_sql_cases is given one case to pick when it is
-+imported, and the lib is built without its __init__. Run from test/: python3 -m unittest lib.test_case_cleanup
-+"""
-+
-+import os
-+import re
-+import sys
-+import unittest
-+from unittest import mock
-+
-+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-+
-+from lib import CLEANUP_FLAG  # noqa: E402
-+from lib import choose_cases  # noqa: E402
-+
-+CLEANUP = ["drop role if exists r_${uuid1};", "drop database if exists db_${uuid0};"]
-+CASE = choose_cases.ChooseCase.CaseTR(
-+    None,
-+    "test_cleanup_with_uuid",
-+    "",
-+    ["create database db_${uuid0};", "create role r_${uuid1};", {"type": CLEANUP_FLAG, "cmd": list(CLEANUP)}],
-+    [None, None, None],
-+    "-- name: test_cleanup_with_uuid",
-+    cleanup=list(CLEANUP),
-+)
-+
-+# test_sql_cases picks the cases to run when it is imported.
-+with mock.patch.object(choose_cases, "choose_cases", return_value=mock.Mock(case_list=[CASE])):
-+    import test_sql_cases  # noqa: E402
-+
-+
-+class FakeCase(test_sql_cases.TestSQLCases):
-+    """TestSQLCases without its __init__ (which reads conf/sr.conf); statements are recorded, not run."""
-+
-+    def __init__(self):
-+        self.case_info = CASE
-+        self.case_cleanup = []
-+        self.db, self.resource = [], []
-+        self.other_fe_skipped = False
-+        self.keep_alive = False
-+        self.connection_pool = None
-+        self.execute_sql = mock.Mock(name="execute_sql")
-+        self.execute_single_statement = mock.Mock(name="execute_single_statement")
-+        for name in ("drop_database", "drop_resource", "close_starrocks", "close_trino", "close_spark",
-+                     "close_hive", "close_other_fe"):
-+            setattr(self, name, mock.Mock(name=name))
-+
-+    def ran(self):
-+        return [c[0][0] for c in self.execute_single_statement.call_args_list]
-+
-+
-+def expected_cleanup(sql_list):
-+    """CLEANUP with the uuids the case's create statements got."""
-+    db = re.search(r"db_([0-9a-f]{32})", sql_list[0]).group(1)
-+    role = re.search(r"r_([0-9a-f]{32})", sql_list[1]).group(1)
-+    return ["drop role if exists r_%s;" % role, "drop database if exists db_%s;" % db]
-+
-+
-+class CaseCleanupUuidTest(unittest.TestCase):
-+    def test_cleanup_names_the_objects_the_case_created(self):
-+        case = FakeCase()
-+        sql_list = case._init_data(CASE.sql)
-+
-+        case.tearDown()
-+
-+        self.assertEqual(expected_cleanup(sql_list), case.ran())
-+
-+    def test_a_rerun_cleans_up_its_own_objects(self):
-+        case = FakeCase()
-+        first = case._init_data(CASE.sql)
-+        second = case._init_data(CASE.sql)
-+        self.assertNotEqual(first, second)
-+
-+        case.tearDown()
-+
-+        self.assertEqual(expected_cleanup(second), case.ran())
-+
-+    def test_case_that_never_got_its_uuids_runs_no_cleanup(self):
-+        # e.g. its set-up failed: nothing ran, and the statements as written name no object
-+        case = FakeCase()
-+
-+        case.tearDown()
-+
-+        case.execute_single_statement.assert_not_called()
-+
-+    def test_parsed_case_keeps_its_statements_as_written(self):
-+        # a rerun of the case must get new uuids, so they go on the running case only
-+        FakeCase()._init_data(CASE.sql)
-+
-+        self.assertEqual(CLEANUP, CASE.sql[2]["cmd"])
-+        self.assertEqual(CLEANUP, CASE.cleanup)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-```
-
-**File**: `test/test_sql_cases.py` (modified, +5/-2)
-```diff
-@@ -139,9 +139,9 @@ def tearDown(self):
- 
-         log.info("[TearDown begin]: %s" % self.case_info.name)
- 
--        # run custom cleanup (always, unless the case was skipped for want of a second FE)
-+        # run the case's CLEANUP as _init_data left it, unless the case was skipped for want of a second FE
-         try:
--            self.run_case_cleanup(getattr(self.case_info, "cleanup", None))
-+            self.run_case_cleanup(self.case_cleanup)
-         except Exception as e:
-             log.warning(f"cleanup error: {e}")
- 
-@@ -178,6 +178,7 @@ def tearDown(self):
-     def _init_data(self, sql_list: List) -> List:
-         self.db = list()
-         self.resource = list()
-+        self.case_cleanup = list()
- 
-         sql_list = self._replace_uuid_variables(sql_list)
- 
-@@ -213,6 +214,8 @@ def _init_data(self, sql_list: List) -> List:
-                             self.resource.append(resource_name)
-             elif isinstance(sql, dict) and sql.get("type", "") == CLEANUP_FLAG:
-                 tools.assert_in("cmd", sql, "CLEANUP STATEMENT FORMAT ERROR!")
-+                # tearDown runs these: they carry the uuids this run gave the case's other statements.
-+                self.case_cleanup.extend(sql["cmd"])
-                 for each_cmd in sql["cmd"]:
-                     db_name = self._get_db_name(each_cmd)
-                     if len(db_name) > 0:
-```
-
----
-
-### Incident Patch 2: `b6553ad5` (2026-12-11)
-**Commit Message**: [BugFix] Roll back only the catalogs a cancelled restore changed (#86671)
-
-Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
-Co-authored-by: Yixin Luo <[REDACTED_EMAIL]>
-Co-authored-by: code-factory <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/backup/BackupHandler.java` (modified, +21/-2)
-```diff
-@@ -117,6 +117,7 @@
- import java.util.stream.Collectors;
- 
- import static com.starrocks.scheduler.MVActiveChecker.MV_BACKUP_INACTIVE_REASON;
-+import static com.starrocks.server.CatalogMgr.ResourceMappingCatalog.isResourceMappingCatalog;
- import static com.starrocks.sql.analyzer.BackupRestoreAnalyzer.isIncrementalOrAutoMv;
- 
- public class BackupHandler extends LeaderDaemon implements Writable, MemoryTrackable {
-@@ -732,20 +733,38 @@ protected void checkAndFilterRestoreCatalogsInBackupMeta(RestoreStmt stmt, Backu
-                 ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
-                         "Can not find restore catalog: " + catalogRef.getCatalogName());
-             }
-+            rejectResourceMappingCatalogForRestore(hitCatalog.get().getName());
- 
-             if (catalogRef.getAlias() != null && !catalogRef.getAlias().isEmpty()) {
-                 if (catalogRef.getAlias().equalsIgnoreCase(InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME)) {
-                     ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
-                             "Do not support set alias as default catalog for external catalog restore");
-                 }
-+                rejectResourceMappingCatalogForRestore(catalogRef.getAlias());
-                 hitCatalog.get().setName(catalogRef.getAlias());
-             }
- 
-             restoredCatalogs.add(hitCatalog.get());
+@@ -83,11 +83,12 @@ public void beforeCommitted(TransactionState txnState) throws TransactionExcepti
+         }
+         this.capturedOwner = asyncRefreshContext.getTempTvrOwnerStartTaskRunId();
+         // The window is read back from the MV at commit time. If another run has put its own there, that window ends
+-        // past what this insert read, and committing it would skip the changes in between for good.
+-        if (!Strings.isNullOrEmpty(stagingOwner) && capturedOwner != null && !capturedOwner.equals(stagingOwner)) {
++        // past what this insert read, and committing it would skip the changes in between for good. If none is there,
++        // committing would apply the window without recording it, and the next refresh would read it again.
++        if (!Strings.isNullOrEmpty(stagingOwner) && !stagingOwner.equals(capturedOwner)) {
+             throw new TransactionException(String.format("Materialized view %s cannot commit its incremental refresh: "
+-                    + "task run %s replaced the change window that task run %s staged",
+-                    mv.getName(), capturedOwner, stagingOwner));
++                    + "the change window that task run %s staged is %s", mv.getName(), stagingOwner,
++                    capturedOwner == null ? "gone" : "replaced by task run " + capturedOwner));
          }
  
--        if (!restoredCatalogs.isEmpty()) {
--            backupMeta.setCatalogs(restoredCatalogs);
-+        if (restoredCatalogs.isEmpty()) {
-+            // Restore all of them, except the hidden catalogs of resources that older versions backed up.
-+            // A resource creates its own catalog, so restoring one would only replace it.
-+            restoredCatalogs = catalogsInBackupMeta.stream()
-+                    .filter(catalog -> !isResourceMappingCatalog(catalog.getName()))
-+                    .collect(Collectors.toList());
-+            if (restoredCatalogs.isEmpty()) {
-+                ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
-+                        "No external catalog can be restored from snapshot " + stmt.getLabel());
-+            }
+         // apply the delta into baseTableInfoTvrDeltaMap
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/scheduler/mv/MVRefreshPinState.java` (modified, +37/-7)
+```diff
+@@ -17,10 +17,16 @@
+ import com.starrocks.catalog.BaseTableInfo;
+ import com.starrocks.catalog.MaterializedView;
+ import com.starrocks.catalog.Table;
++import com.starrocks.common.Config;
+ import com.starrocks.common.tvr.TvrVersionRange;
++import com.starrocks.common.util.concurrent.lock.LockTimeoutException;
++import com.starrocks.common.util.concurrent.lock.LockType;
++import com.starrocks.common.util.concurrent.lock.Locker;
+ import com.starrocks.server.GlobalStateMgr;
+ 
+ import java.util.Map;
++import java.util.concurrent.TimeUnit;
++import java.util.function.Consumer;
+ 
+ /**
+  * Where a refresh run plans against: the base-table snapshot it pins its scan to. A refresh keeps it on the
+@@ -49,9 +55,32 @@ public boolean isPinnedBy(String startTaskRunId) {
+     /** The frozen version range of each base table; empty when nothing is frozen. */
+     public abstract Map<BaseTableInfo, TvrVersionRange> getFrozenTvrMap();
+ 
+-    public abstract void freeze(String startTaskRunId, Map<BaseTableInfo, TvrVersionRange> frozen);
+-
+-    public abstract void clear();
++    public abstract void freeze(String startTaskRunId, Map<BaseTableInfo, TvrVersionRange> frozen)
++            throws LockTimeoutException;
++
++    public abstract void clear() throws LockTimeoutException;
++
++    /**
++     * Updates the temp TVR state of {@code mv}'s live refresh scheme under the MV write lock. Every writer that
++     * replaces the scheme copies it and publishes the copy under that lock, so an update made outside it can land
++     * between the copy and the publish and be lost.
++     */
++    public static void updateTempTvrState(MaterializedView mv,
++                                          Consumer<MaterializedView.AsyncRefreshContext> update)
++            throws LockTimeoutException {
++        Locker locker = new Locker();
++        if (!locker.tryLockTableWithIntensiveDbLock(mv.getDbId(), mv.getId(), LockType.WRITE,
++                Config.mv_refresh_try_lock_timeout_ms, TimeUnit.MILLISECONDS)) {
++            throw new LockTimeoutException(String.format("Materialized view %s refresh failed: failed to acquire "
++                    + "its write lock within %d ms to update its staged change window", mv.getName(),
++                    Config.mv_refresh_try_lock_timeout_ms));
 +        }
-+        backupMeta.setCatalogs(restoredCatalogs);
++        try {
++            update.accept(mv.getRefreshScheme().getAsyncRefreshContext());
++        } finally {
++            locker.unLockTableWithIntensiveDbLock(mv.getDbId(), mv.getId(), LockType.WRITE);
++        }
++    }
+ 
+     /** The snapshot of {@code table} to read. */
+     public abstract TvrVersionRange acquireSnapshot(BaseTableInfo baseTableInfo, Table table);
+@@ -78,13 +107,14 @@ public Map<BaseTableInfo, TvrVersionRange> getFrozenTvrMap() {
+         }
+ 
+         @Override
+-        public void freeze(String startTaskRunId, Map<BaseTableInfo, TvrVersionRange> frozen) {
+-            refreshContext().replaceTempBaseTableInfoTvrDeltaMap(startTaskRunId, frozen);
++        public void freeze(String startTaskRunId, Map<BaseTableInfo, TvrVersionRange> frozen)
++                throws LockTimeoutException {
++            updateTempTvrState(mv, context -> context.replaceTempBaseTableInfoTvrDeltaMap(startTaskRunId, frozen));
+         }
+ 
+         @Override
+-        public void clear() {
+-            refreshContext().clearTempBaseTableInfoTvrDeltaState();
++        public void clear() throws LockTimeoutException {
++            updateTempTvrState(mv, MaterializedView.AsyncRefreshContext::clearTempBaseTableInfoTvrDeltaState);
+         }
+ 
+         @Override
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/scheduler/mv/MVRefreshProcessor.java` (modified, +1/-1)
+```diff
+@@ -355,7 +355,7 @@ public boolean isPinnedMode() {
+      * hydrating it here unconditionally would let a failed IVM attempt's staged delta be retried as
+      * a pin.
+      */
+-    public void freezeSnapshotBeforePartitionAlign() {
++    public void freezeSnapshotBeforePartitionAlign() throws LockTimeoutException {
+     }
+ 
+     // Hydrate pinnedTvrMap and each PCTTableSnapshotInfo.pinnedRange from the run's frozen TVR map.
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/scheduler/mv/ivm/MVIVMRefreshProcessor.java` (modified, +3/-3)
+```diff
+@@ -53,6 +53,7 @@
+ import com.starrocks.scheduler.TaskRunContext;
+ import com.starrocks.scheduler.mv.BaseTableSnapshotInfo;
+ import com.starrocks.scheduler.mv.MVRefreshExecutor;
++import com.starrocks.scheduler.mv.MVRefreshPinState;
+ import com.starrocks.scheduler.mv.MVRefreshProcessor;
+ import com.starrocks.scheduler.mv.pct.PCTPredicateBuilder;
+ import com.starrocks.scheduler.persist.MVTaskRunExtraMessage;
+@@ -341,10 +342,9 @@ public Constants.TaskRunState execProcessExecPlan(TaskRunContext taskRunContext,
+         ctx.setTvrStagingOwner(owner);
+         try {
+             try (Timer ignored = Tracers.watchScope("MVRefreshMaterializedView")) {
+-                MaterializedView.AsyncRefreshContext mvRefreshContext =
+-                        mv.getRefreshScheme().getAsyncRefreshContext();
+                 logger.info("staged tvr delta map: {}", stagedTvrDeltaMap);
+-                mvRefreshContext.replaceTempBaseTableInfoTvrDeltaMap(owner, stagedTvrDeltaMap);
++                MVRefreshPinState.updateTempTvrState(mv, mvRefreshContext ->
++                        mvRefreshContext.replaceTempBaseTableInfoTvrDeltaMap(owner, stagedTvrDeltaMap));
+                 executor.executePlan(execPlan, insertStmt);
+             }
+ 
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/scheduler/mv/pct/MVPCTRefreshProcessor.java` (modified, +22/-10)
+```diff
+@@ -47,6 +47,7 @@
+ import com.starrocks.scheduler.TaskRunContext;
+ import com.starrocks.scheduler.mv.BaseTableSnapshotInfo;
+ import com.starrocks.scheduler.mv.MVRefreshExecutor;
++import com.starrocks.scheduler.mv.MVRefreshPinState;
+ import com.starrocks.scheduler.mv.MVRefreshProcessor;
+ import com.starrocks.scheduler.mv.MVVersionManager;
+ import com.starrocks.scheduler.persist.MVTaskRunExtraMessage;
+@@ -111,9 +112,14 @@ public MVPCTRefreshProcessor(Database db, MaterializedView mv,
+         super(db, mv, mvContext, mvEntity, refreshMode, MVPCTRefreshProcessor.class);
+     }
+ 
+-    private Runnable beforePartitionAlignHook;
++    @FunctionalInterface
++    public interface PartitionAlignHook {
++        void run() throws LockTimeoutException;
 +    }
 +
-+    private void rejectResourceMappingCatalogForRestore(String catalogName) throws DdlException {
-+        if (isResourceMappingCatalog(catalogName)) {
-+            ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
-+                    "Can not restore catalog " + catalogName + ", it belongs to an external resource");
-         }
++    private PartitionAlignHook beforePartitionAlignHook;
+ 
+-    public void setBeforePartitionAlignHook(Runnable beforePartitionAlignHook) {
++    public void setBeforePartitionAlignHook(PartitionAlignHook beforePartitionAlignHook) {
+         this.beforePartitionAlignHook = beforePartitionAlignHook;
      }
  
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/backup/RestoreJob.java` (modified, +47/-14)
-```diff
-@@ -99,6 +99,7 @@
- import com.starrocks.fs.HdfsUtil;
- import com.starrocks.metric.MetricRepo;
- import com.starrocks.persist.ColocatePersistInfo;
-+import com.starrocks.server.CatalogMgr;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.server.WarehouseManager;
- import com.starrocks.sql.analyzer.SemanticException;
-@@ -208,6 +209,10 @@ public enum RestoreJobState {
-     // store some remote table ids that is skipped to restore, eg: mv is active in local db
-     protected Set<Long> skipRestoreRemoteTableIds = Sets.newHashSet();
- 
-+    // catalog name -> the catalog of that name before this job replaced it, or null if there was none.
-+    // Only catalogs this job has touched are here, so cancelling rolls back exactly these.
-+    private Map<String, Catalog> catalogsBeforeRestore = Maps.newLinkedHashMap();
-+
-     private MvRestoreContext mvRestoreContext;
- 
-     private AgentBatchTask batchTask;
-@@ -511,18 +516,29 @@ private void checkIfNeedCancel() {
-     private void checkAndPrepareMeta() {
-         MetricRepo.COUNTER_UNFINISHED_RESTORE_JOB.increase(1L);
-         if (backupMeta != null && !backupMeta.getCatalogs().isEmpty()) {
--            // short cut for external catalog restore
--            try {
--                for (Catalog catalog : backupMeta.getCatalogs()) {
--                    globalStateMgr.getCatalogMgr().createCatalogForRestore(catalog);
-+            // short cut for external catalog restore.
-+            // Hold the job lock, so that cancel() rolls back either none or all of the catalogs replaced here.
-+            synchronized (this) {
-+                if (isDone()) {
-+                    return;
-+                }
-+                CatalogMgr catalogMgr = globalStateMgr.getCatalogMgr();
-+                try {
-+                    for (Catalog catalog : backupMeta.getCatalogs()) {
-+                        String catalogName = catalog.getName();
-+                        if (!catalogsBeforeRestore.containsKey(catalogName)) {
-+                            catalogsBeforeRestore.put(catalogName, catalogMgr.getCatalogByName(catalogName));
-+                        }
-+                        catalogMgr.createCatalogForRestore(catalog);
-+                    }
-+                } catch (DdlException e) {
-+                    status = new Status(ErrCode.COMMON_ERROR,
-+                            "Failed to restore external catalog, errmsg: " + e.getMessage());
-+                    return;
-                 }
--            } catch (DdlException e) {
--                status = new Status(ErrCode.COMMON_ERROR,
--                        "Failed to restore external catalog, errmsg: " + e.getMessage());
--                return;
--            }
- 
--            persistStateChange(RestoreJobState.COMMITTING);
-+                persistStateChange(RestoreJobState.COMMITTING);
-+            }
-             return;
-         }
- 
-@@ -2186,10 +2202,9 @@ public void cancelInternal(boolean isReplay) {
-             }
-         }
- 
--        if (backupMeta != null && !backupMeta.getCatalogs().isEmpty()) {
--            for (Catalog catalog : backupMeta.getCatalogs()) {
--                globalStateMgr.getCatalogMgr().dropCatalogForRestore(catalog, isReplay);
--            }
-+        // CatalogMgr journals each catalog change by itself, so a replayed cancel has no catalog to roll back
-+        if (!isReplay) {
-+            rollbackRestoredCatalogs();
-         }
- 
-         for (ColocatePersistInfo colocatePersistInfo : colocatePersistInfos) {
-@@ -2219,6 +2234,24 @@ public void cancelInternal(boolean isReplay) {
-         LOG.info("finished to cancel restore job. is replay: {}. {}", isReplay, this);
-     }
- 
-+    private synchronized void rollbackRestoredCatalogs() {
-+        CatalogMgr catalogMgr = globalStateMgr.getCatalogMgr();
-+        for (Map.Entry<String, Catalog> entry : catalogsBeforeRestore.entrySet()) {
-+            String catalogName = entry.getKey();
-+            Catalog previous = entry.getValue();
+@@ -122,8 +128,8 @@ public void setBeforePartitionAlignHook(Runnable beforePartitionAlignHook) {
+      * the same frozen snapshot.
+      */
+     @Override
+-    public void freezeSnapshotBeforePartitionAlign() {
+-        final Runnable hook = this.beforePartitionAlignHook;
++    public void freezeSnapshotBeforePartitionAlign() throws LockTimeoutException {
++        final PartitionAlignHook hook = this.beforePartitionAlignHook;
+         this.beforePartitionAlignHook = null;
+         if (hook != null) {
+             hook.run();
+@@ -507,12 +513,18 @@ public void updateVersionMeta(ExecPlan execPlan,
+         // Clear only if we still own it (defence-in-depth behind the early-SKIP in
+         // getProcessExecPlan); otherwise a stale batch would wipe a newer job's pending state.
+         if (isLastBatch) {
+-            MaterializedView.AsyncRefreshContext ctxAfter = mv.getRefreshScheme().getAsyncRefreshContext();
+-            if (ownsPinningState(ctxAfter, startTaskRunId)) {
+-                ctxAfter.clearTempBaseTableInfoTvrDeltaState();
+-            } else {
+-                logger.warn("Skip clearTempBaseTableInfoTvrDeltaState: pinning owner={}, startTaskRunId={}",
+-                        ctxAfter.getTempTvrOwnerStartTaskRunId(), startTaskRunId);
 +            try {
-+                catalogMgr.dropCatalogForRestore(catalogName);
-+                if (previous != null) {
-+                    catalogMgr.createCatalog(previous.getType(), catalogName, previous.getComment(), previous.getConfig());
-+                }
-+                LOG.info("rolled back catalog {} when cancelling restore job {}", catalogName, label);
-+            } catch (Exception e) {
-+                LOG.warn("failed to roll back catalog {} when cancelling restore job {}", catalogName, label, e);
-+            }
-+        }
-+        catalogsBeforeRestore.clear();
-+    }
-+
-     private void setTableStateToNormal(Database db) {
-         for (BackupTableInfo tblInfo : jobInfo.tables.values()) {
-             if (skipRestoreRemoteTableIds.contains(tblInfo.id)) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/server/CatalogMgr.java` (modified, +4/-8)
-```diff
-@@ -100,7 +100,7 @@ public void createCatalog(CreateCatalogStmt stmt) throws DdlException {
-     }
- 
-     public void createCatalogForRestore(Catalog catalog) throws DdlException {
--        dropCatalogForRestore(catalog, false);
-+        dropCatalogForRestore(catalog.getName());
-         createCatalog(catalog.getType(), catalog.getName(), catalog.getComment(), catalog.getConfig());
-     }
- 
-@@ -152,13 +152,9 @@ public void createCatalog(String type, String catalogName, String comment, Map<S
++                MVRefreshPinState.updateTempTvrState(mv, ctxAfter -> {
++                    if (ownsPinningState(ctxAfter, startTaskRunId)) {
++                        ctxAfter.clearTempBaseTableInfoTvrDeltaState();
++                    } else {
++                        logger.warn("Skip clearTempBaseTableInfoTvrDeltaState: pinning owner={}, startTaskRunId={}",
++                                ctxAfter.getTempTvrOwnerStartTaskRunId(), startTaskRunId);
++                    }
++                });
++            } catch (LockTimeoutException e) {
++                // The write is committed; a slot left owned is what a run that fails after its write leaves too.
++                logger.warn("Skip clearTempBaseTableInfoTvrDeltaState: {}", e.getMessage());
+             }
          }
      }
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/scheduler/mv/ivm/IvmExplainPinStateIsolationTest.java` (modified, +3/-2)
+```diff
+@@ -269,10 +269,11 @@ public void testCommitRefusesAWindowAnotherRunStaged() throws Exception {
+         commitCallback(mv, "this-run").beforeCommitted(own);
+         Assertions.assertNotNull(commitInfoOf(own));
  
--    public void dropCatalogForRestore(Catalog catalog, boolean isReplay) {
--        if (!isReplay && catalogExists(catalog.getName())) {
--            DropCatalogStmt stmt = new DropCatalogStmt(catalog.getName());
--            dropCatalog(stmt);
--        } else if (isReplay) {
--            DropCatalogLog dropCatalogLog = new DropCatalogLog(catalog.getName());
--            replayDropCatalog(dropCatalogLog);
-+    public void dropCatalogForRestore(String catalogName) {
-+        if (catalogExists(catalogName)) {
-+            dropCatalog(new DropCatalogStmt(catalogName));
-         }
+-        // A window cleared under the run (ALTER ... ACTIVE / INACTIVE) still commits, with nothing to record.
++        // A window cleared under the run (ALTER ... ACTIVE / INACTIVE) fails the commit instead of applying it unrecorded.
+         refreshContext(mv).clearTempBaseTableInfoTvrDeltaState();
+         TransactionState cleared = insertTxnState();
+-        commitCallback(mv, "this-run").beforeCommitted(cleared);
++        Assertions.assertThrows(TransactionException.class,
++                () -> commitCallback(mv, "this-run").beforeCommitted(cleared));
+         Assertions.assertNull(commitInfoOf(cleared));
      }
  
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/BackupRestoreAnalyzer.java` (modified, +8/-2)
+**File**: `fe/fe-core/src/test/java/com/starrocks/scheduler/mv/ivm/IvmStagedWindowLockTest.java` (added, +202/-0)
 ```diff
-@@ -30,6 +30,7 @@
- import com.starrocks.common.ErrorCode;
- import com.starrocks.common.ErrorReport;
- import com.starrocks.qe.ConnectContext;
-+import com.starrocks.server.CatalogMgr;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.sql.ast.AstVisitorExtendInterface;
- import com.starrocks.sql.ast.BackupStmt;
-@@ -83,10 +84,10 @@ public Void visitBackupStatement(BackupStmt backupStmt, ConnectContext context)
- 
-                 if (backupStmt.allExternalCatalog()) {
-                     backupStmt.getExternalCatalogRefs().clear();
--                    // get all catalog from CatalogMgr
-+                    // get all catalog from CatalogMgr, except the hidden ones that belong to resources
-                     backupStmt.getExternalCatalogRefs().addAll(
-                             GlobalStateMgr.getCurrentState().getCatalogMgr().getCatalogs().keySet()
--                                    .stream().filter(x -> !x.equalsIgnoreCase(InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME))
-+                                    .stream().filter(CatalogMgr::isExternalCatalog)
-                                     .map(x -> new CatalogRef(x)).collect(Collectors.toList()));
-                 }
- 
-@@ -199,6 +200,11 @@ private void validateExternalCatalogsForBackup(List<CatalogRef> catalogRefs) {
-                             "Do not support Backup/Restore the entire default catalog");
-                 }
- 
-+                if (CatalogMgr.ResourceMappingCatalog.isResourceMappingCatalog(catalogName)) {
-+                    ErrorReport.reportSemanticException(ErrorCode.ERR_COMMON_ERROR,
-+                            "Can not back up catalog " + catalogName + ", it belongs to an external resource");
-+                }
-+
-                 if (!GlobalStateMgr.getCurrentState().getCatalogMgr().catalogExists(catalogName)) {
-                     ErrorReport.reportSemanticException(ErrorCode.ERR_COMMON_ERROR,
-                             "external catalog " + catalogName + " does not existed.");
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/backup/RestoreJobExternalCatalogTest.java` (added, +221/-0)
-```diff
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,202 @@
 +// Copyright 2021-present StarRocks, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2278,334 +2081,406 @@ Co-authored-by: code-factory <[REDACTED_EMAIL]>
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package com.starrocks.backup;
++package com.starrocks.scheduler.mv.ivm;
 +
-+import com.google.common.collect.Lists;
-+import com.google.common.collect.Maps;
-+import com.google.common.collect.Sets;
-+import com.starrocks.backup.RestoreJob.RestoreJobState;
-+import com.starrocks.backup.mv.MvRestoreContext;
-+import com.starrocks.catalog.Catalog;
-+import com.starrocks.catalog.ExternalCatalog;
-+import com.starrocks.common.DdlException;
-+import com.starrocks.server.CatalogMgr;
-+import com.starrocks.server.GlobalStateMgr;
-+import com.starrocks.sql.ast.AbstractBackupStmt.BackupObjectType;
-+import com.starrocks.sql.ast.CatalogRef;
-+import com.starrocks.sql.ast.DropCatalogStmt;
-+import com.starrocks.sql.ast.LabelName;
-+import com.starrocks.sql.ast.RestoreStmt;
-+import com.starrocks.sql.parser.NodePosition;
++import com.starrocks.alter.AlterMVJobExecutor;
++import com.starrocks.catalog.BaseTableInfo;
++import com.starrocks.catalog.MaterializedView;
++import com.starrocks.common.tvr.TvrTableSnapshot;
++import com.starrocks.common.tvr.TvrVersionRange;
++import com.starrocks.common.util.concurrent.lock.LockTimeoutException;
++import com.starrocks.common.util.concurrent.lock.LockType;
++import com.starrocks.common.util.concurrent.lock.Locker;
++import com.starrocks.load.loadv2.IVMInsertLoadTxnCallback;
++import com.starrocks.qe.ConnectContext;
++import com.starrocks.scheduler.MVTaskRunProcessor;
++import com.starrocks.scheduler.mv.MVRefreshPinState;
++import com.starrocks.scheduler.persist.MVTaskRunExtraMessage;
++import com.starrocks.sql.ast.AlterMaterializedViewStmt;
++import com.starrocks.transaction.InsertTxnCommitAttachment;
++import com.starrocks.transaction.TransactionException;
++import com.starrocks.transaction.TransactionState;
 +import com.starrocks.utframe.UtFrameUtils;
 +import mockit.Invocation;
 +import mockit.Mock;
 +import mockit.MockUp;
-+import org.junit.jupiter.api.AfterEach;
 +import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.BeforeAll;
 +import org.junit.jupiter.api.Test;
 +
-+import java.util.HashMap;
-+import java.util.List;
 +import java.util.Map;
-+import java.util.Set;
-+import java.util.stream.Collectors;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicReference;
 +
-+public class RestoreJobExternalCatalogTest {
-+    private static final String OLD_URI = "thrift://127.0.0.1:9083";
-+    private static final String SNAPSHOT_URI = "thrift://127.0.0.2:9083";
-+    private static final String MAPPING_CATALOG = "resource_mapping_inside_catalog_hive_r1";
++/**
++ * An IVM refresh stages the window it reads into the live refresh scheme, and its commit reads it back from there.
++ * Other writers replace the whole scheme with a copy they took under the MV write lock; a staging landing between
++ * that copy and its publish would be dropped, and the commit would apply the window without advancing the bookmark.
++ */
++public class IvmStagedWindowLockTest extends MVIVMIcebergTestBase {
++    private static final String BASE_TABLE = "iceberg0.unpartitioned_db.t0";
++    private static final String MV_QUERY = "SELECT id, data, date FROM `iceberg0`.`unpartitioned_db`.`t0` as a;";
++    private static final String ALTER_THREAD = "alter-refresh-manual";
 +
-+    private static CatalogMgr catalogMgr;
++    @Test
++    public void testStagingWaitsForAlterRefreshSchemeToPublish() throws Exception {
++        MaterializedView mv = createMaterializedViewWithRefreshMode(MV_QUERY, "incremental");
++        seedTvrBaselineAtVersionZero(mv);
++        advanceTableVersionTo(1L);
++        mockListTableDeltaTraitsPerVersion(0L, 0L);
 +
-+    @BeforeAll
-+    public static void beforeClass() throws Exception {
-+        UtFrameUtils.createMinStarRocksCluster();
-+        catalogMgr = GlobalStateMgr.getCurrentState().getCatalogMgr();
-+    }
++        Thread refreshThread = Thread.currentThread();
++        CountDownLatch alterCopied = new CountDownLatch(1);
++        AtomicBoolean refreshResumed = new AtomicBoolean();
++        AtomicBoolean staged = new AtomicBoolean();
++        AtomicBoolean stagedBeforeAlterPublished = new AtomicBoolean();
++        AtomicBoolean armed = new AtomicBoolean(true);
++        AtomicReference<Throwable> alterError = new AtomicReference<>();
++        AtomicReference<Thread> alterThread = new AtomicReference<>();
 +
-+    @AfterEach
-+    public void tearDown() {
-+        for (String name : catalogMgr.getCatalogs().keySet()) {
-+            if (name.startsWith("ext_")) {
-+                catalogMgr.dropCatalog(new DropCatalogStmt(name));
++        new MockUp<MaterializedView>() {
++            @Mock
++            public void setRefreshScheme(Invocation inv, MaterializedView.MvRefreshScheme copiedScheme)
++                    throws Exception {
++                if (ALTER_THREAD.equals(Thread.currentThread().getName())) {
++                    // The ALTER holds the MV write lock and has taken its copy. Publish once the refresh has either
++                    // staged or parked waiting for that lock.
++                    alterCopied.countDown();
++                    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
++                    while (!staged.get() && !(refreshResumed.get() && isParked(refreshThread))) {
++                        Assertions.assertTrue(System.nanoTime() < deadline, "the refresh neither staged nor waited");
++                        Thread.sleep(10);
++                    }
++                    stagedBeforeAlterPublished.set(staged.get());
++                }
++                inv.proceed();
 +            }
-+        }
-+    }
-+
-+    private static Map<String, String> hiveConfig(String uri) {
-+        Map<String, String> config = new HashMap<>();
-+        config.put("type", "hive");
-+        config.put("hive.metastore.uris", uri);
-+        return config;
-+    }
-+
-+    private static Catalog createLocalCatalog(String name) throws DdlException {
-+        catalogMgr.createCatalog("hive", name, "local", hiveConfig(OLD_URI));
-+        return catalogMgr.getCatalogByName(name);
-+    }
-+
-+    private static Catalog snapshotCatalog(String name) {
-+        return new ExternalCatalog(1L, name, "snapshot", hiveConfig(SNAPSHOT_URI));
-+    }
-+
-+    private static RestoreJob createJob(List<Catalog> catalogs) {
-+        BackupMeta backupMeta = new BackupMeta(Lists.newArrayList());
-+        backupMeta.setCatalogs(catalogs);
-+        RestoreJob job = new RestoreJob("restore_catalogs", "2026-12-09-00-00-00", -1, "", new BackupJobInfo(),
-+                false, 1, 3600_000L, GlobalStateMgr.getCurrentState(), 1L, backupMeta, new MvRestoreContext());
-+        job.setRepo(new Repository(1L, "repo", false, "bos://repo", null));
-+        return job;
-+    }
-+
-+    private static void assertLocalDefinition(String name) {
-+        Catalog catalog = catalogMgr.getCatalogByName(name);
-+        Assertions.assertNotNull(catalog, name);
-+        Assertions.assertEquals("local", catalog.getComment());
-+        Assertions.assertEquals(OLD_URI, catalog.getConfig().get("hive.metastore.uris"));
-+    }
-+
-+    @Test
-+    public void testCancelPendingJobKeepsExistingCatalogs() throws Exception {
-+        Catalog existing = createLocalCatalog("ext_existing");
-+        RestoreJob job = createJob(Lists.newArrayList(snapshotCatalog("ext_existing"), snapshotCatalog("ext_new")));
-+
-+        Assertions.assertTrue(job.cancel().ok());
-+
-+        Assertions.assertEquals(RestoreJobState.CANCELLED, job.getState());
-+        Assertions.assertSame(existing, catalogMgr.getCatalogByName("ext_existing"));
-+        Assertions.assertFalse(catalogMgr.catalogExists("ext_new"));
-+    }
-+
-+    @Test
-+    public void testCancelAfterRestoreRollsBackCatalogs() throws Exception {
-+        createLocalCatalog("ext_existing");
-+        Catalog untouched = createLocalCatalog("ext_untouched");
-+        RestoreJob job = createJob(Lists.newArrayList(snapshotCatalog("ext_existing"), snapshotCatalog("ext_new")));
-+
-+        job.run(
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/AnalyzeBackupRestoreTest.java` (modified, +23/-0)
-```diff
-@@ -23,6 +23,8 @@
- import com.starrocks.common.Pair;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.sql.ast.BackupStmt;
-+import com.starrocks.sql.ast.CatalogRef;
-+import com.starrocks.sql.ast.DropResourceStmt;
- import mockit.Mock;
- import mockit.MockUp;
- import org.junit.jupiter.api.Assertions;
-@@ -31,6 +33,7 @@
- 
- import java.util.ArrayList;
- import java.util.Collection;
-+import java.util.List;
- 
- import static com.starrocks.sql.analyzer.AnalyzeTestUtil.analyzeFail;
- import static com.starrocks.sql.analyzer.AnalyzeTestUtil.analyzeSuccess;
-@@ -68,6 +71,26 @@ public Status initRepository() {
-         AnalyzeTestUtil.getStarRocksAssert().withCatalog(sqlCatalog);
-     }
- 
-+    @Test
-+    public void testBackupSkipsResourceMappingCatalogs() throws Exception {
-+        AnalyzeTestUtil.getStarRocksAssert().withResource("CREATE EXTERNAL RESOURCE hive_res PROPERTIES (" +
-+                "\"type\" = \"hive\", \"hive.metastore.uris\" = \"thrift://127.0.0.1:9083\")");
-+        String mappingCatalog = "resource_mapping_inside_catalog_hive_hive_res";
-+        Assertions.assertTrue(GlobalStateMgr.getCurrentState().getCatalogMgr().catalogExists(mappingCatalog));
-+        try {
-+            BackupStmt stmt = (BackupStmt) analyzeSuccess("BACKUP ALL EXTERNAL CATALOGS SNAPSHOT snapshot_label2 " +
-+                    "TO `repo` PROPERTIES (\"type\" = \"full\",\"timeout\" = \"3600\");");
-+            List<String> catalogs = stmt.getExternalCatalogRefs().stream().map(CatalogRef::getCatalogName).toList();
-+            Assertions.assertTrue(catalogs.contains("catalog1"), catalogs.toString());
-+            Assertions.assertFalse(catalogs.contains(mappingCatalog), catalogs.toString());
-+
-+            analyzeFail("BACKUP EXTERNAL CATALOG (" + mappingCatalog + ") SNAPSHOT snapshot_label2 TO `repo` " +
-+                    "PROPERTIES (\"type\" = \"full\",\"timeout\" = \"3600\");", "belongs to an external resource");
-+        } finally {
-+            GlobalStateMgr.getCurrentState().getResourceMgr().dropResource(new DropResourceStmt("hive_res"));
-+        }
-+    }
-+
-     @Test
-     public void testBackup() {
-         analyzeSuccess("BACKUP SNAPSHOT test.snapshot_label2 TO `repo` ON ( t0, t1 ) " +
++        };
++        new MockUp<MaterializedView.AsyncRefreshContext>() {
++            @Mock
++            public void replaceTempBaseTableInfoTvrDeltaMap(Invocation inv, String owner,
++                                                            Map<BaseTableInfo, TvrVersionRange> tvrMap) {
++                inv.proceed();
++                staged.set(true);
++            }
++        };
++        new MockUp<ConnectContext>
 ```
 
 ---
 
-### Incident Patch 3: `447849c8` (2026-12-11)
-**Commit Message**: [BugFix] Exit a failed BE start without running static destructors (#86650)
+### Incident Patch 2: `3ecda050` (2026-12-13)
+**Commit Message**: [BugFix] Build TIME as DOUBLE when a connector sink sorts or spills, and refuse VARIANT instead of crashing (#86682)
 
-Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
-Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
+Co-authored-by: fanglu-phoenix <[REDACTED_EMAIL]>
+Co-authored-by: fanglu-phoenix <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `be/src/compute_env/staros/staros_worker_runtime.cpp` (modified, +5/-4)
+**File**: `be/src/connector/common/partition_chunk_writer.h` (modified, +5/-1)
 ```diff
-@@ -417,10 +417,10 @@ std::shared_ptr<staros::starlet::Starlet> get_starlet() {
-     return std::atomic_load(&g_starlet);
+@@ -37,6 +37,7 @@
+ namespace starrocks {
+ 
+ class RuntimeState;
++class SlotDescriptor;
+ class TupleDescriptor;
+ class LoadChunkSpiller;
+ class LoadSpillBlockManager;
+@@ -72,6 +73,8 @@ struct SpillPartitionChunkWriterContext : PartitionChunkWriterContext {
+     TupleDescriptor* tuple_desc = nullptr;
+     std::shared_ptr<std::vector<std::unique_ptr<ColumnEvaluator>>> column_evaluators;
+     std::shared_ptr<SortOrdering> sort_ordering;
++    // A column the merge chunk cannot hold (e.g. VARIANT); set by SpillPartitionChunkWriterFactory::init.
++    const SlotDescriptor* unmergeable_slot = nullptr;
+ };
+ 
+ class PartitionChunkWriter {
+@@ -238,6 +241,7 @@ class SpillPartitionChunkWriter final : public PartitionChunkWriter {
+     SchemaPtr _schema;
+     std::unordered_map<int, int> _col_index_map; // result chunk index -> chunk index
+     bool _spill_mode = false;
++    const SlotDescriptor* _unmergeable_slot = nullptr;
+ 
+     static const int64_t kWaitMilliseconds;
+ };
+@@ -278,7 +282,7 @@ class SpillPartitionChunkWriterFactory final : public PartitionChunkWriterFactor
+ 
+     ~SpillPartitionChunkWriterFactory() override = default;
+ 
+-    Status init() override { return _ctx->file_writer_factory->init(); }
++    Status init() override;
+ 
+     PartitionChunkWriterPtr create(std::string partition,
+                                    std::vector<int8_t> partition_field_null_list) const override {
+```
+
+**File**: `be/src/connector/common/spill_partition_chunk_writer.cpp` (modified, +39/-2)
+```diff
+@@ -39,7 +39,8 @@ namespace starrocks::connector {
+ namespace {
+ 
+ FieldPtr build_field_from_type_desc(const TypeDescriptor& type_desc, std::string_view name, int32_t id, bool nullable) {
+-    TypeInfoPtr type_info = get_type_info(type_desc);
++    // TIME has no storage type: build it as DOUBLE, its runtime column type; nested TIME comes through the sub-fields.
++    TypeInfoPtr type_info = type_desc.type == TYPE_TIME ? get_type_info(TYPE_DOUBLE) : get_type_info(type_desc);
+     DCHECK(type_info != nullptr);
+ 
+     if (type_desc.children.empty()) {
+@@ -84,12 +85,37 @@ FieldPtr build_field_from_type_desc(const TypeDescriptor& type_desc, std::string
+     return field;
  }
  
--void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
--                        TableMetricsManager* table_metrics_mgr) {
-+Status init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
-+                          TableMetricsManager* table_metrics_mgr) {
-     if (std::atomic_load(&g_starlet) != nullptr) {
--        return;
-+        return Status::OK();
++// Whether the merge chunk can hold the type; TIME is built as DOUBLE (see build_field_from_type_desc).
++bool has_storage_type(const TypeDescriptor& type_desc) {
++    if (type_desc.is_array_type() || type_desc.is_map_type() || type_desc.is_struct_type()) {
++        return std::all_of(type_desc.children.begin(), type_desc.children.end(), has_storage_type);
++    }
++    if (type_desc.type == TYPE_TIME) {
++        return true;
++    }
++    TypeInfoPtr type_info = get_type_info(type_desc);
++    return type_info != nullptr && type_info->type() != TYPE_NONE;
++}
++
+ FieldPtr build_field_from_slot_desc(const SlotDescriptor& slot) {
+     return build_field_from_type_desc(slot.type(), slot.col_name(), slot.id(), slot.is_nullable());
+ }
+ 
+ } // namespace
+ 
++Status SpillPartitionChunkWriterFactory::init() {
++    // Once per sink: find a column the merge chunk cannot hold, so the writers neither sort nor spill it.
++    if (_ctx->tuple_desc != nullptr) {
++        for (const auto* slot : _ctx->tuple_desc->slots()) {
++            if (!has_storage_type(slot->type())) {
++                _ctx->unmergeable_slot = slot;
++                break;
++            }
++        }
++    }
++    return _ctx->file_writer_factory->init();
++}
++
+ SpillPartitionChunkWriter::SpillPartitionChunkWriter(std::string partition,
+                                                      std::vector<int8_t> partition_field_null_list,
+                                                      const std::shared_ptr<SpillPartitionChunkWriterContext>& ctx)
+@@ -110,6 +136,7 @@ SpillPartitionChunkWriter::SpillPartitionChunkWriter(std::string partition,
+     CHECK(executor != nullptr) << "LoadSpillBlockMergeExecutor init failed";
+     _block_merge_token = executor->create_token();
+     _tuple_desc = ctx->tuple_desc;
++    _unmergeable_slot = ctx->unmergeable_slot;
+     _writer_id = generate_uuid();
+     _spill_mode = _sort_ordering != nullptr;
+ }
+@@ -127,6 +154,15 @@ SpillPartitionChunkWriter::~SpillPartitionChunkWriter() {
+ }
+ 
+ Status SpillPartitionChunkWriter::init() {
++    // A sorted write needs the merge chunk. Fail here, not in the factory: a writer is created only when its
++    // partition gets rows, so a statement that writes none (e.g. a MERGE that only deletes) still succeeds.
++    if (_sort_ordering != nullptr && _unmergeable_slot != nullptr) {
++        return Status::NotSupported(fmt::format(
++                "writing a sorted table does not support column {} of type {} yet; set connector_sink_sort_scope "
++                "to 'host' to sort the rows before the sink (by identity sort fields only), or to 'none' to write "
++                "them unsorted",
++                _unmergeable_slot->col_name(), _unmergeable_slot->type().debug_string()));
++    }
+     std::string root_location = _location_provider->root_location();
+     auto* services = _state->query_execution_services();
+     DCHECK(services != nullptr);
+@@ -169,7 +205,8 @@ Status SpillPartitionChunkWriter::flush() {
+     RETURN_IF(!_file_writer, Status::OK());
+     // Change to spill mode if memory is insufficent.
+     if (!_spill_mode) {
+-        _spill_mode = true;
++        // Spilling needs the merge chunk: without it, keep committing files to release memory.
++        _spill_mode = _unmergeable_slot == nullptr;
+         return commit_file();
+     }
+     return _spill();
+```
+
+**File**: `be/test/connector/common/partition_chunk_writer_test.cpp` (modified, +108/-2)
+```diff
+@@ -20,6 +20,7 @@
+ 
+ #include <future>
+ #include <limits>
++#include <set>
+ 
+ #include "base/concurrency/await.h"
+ #include "base/testutil/assert.h"
+@@ -404,7 +405,11 @@ TEST_F(PartitionChunkWriterTest, spill_writer_for_complex_types) {
+     c3.type.field_names.emplace_back("c3_name");
+     c3.type.field_names.emplace_back("c3_age");
+ 
+-    parquet::Utils::SlotDesc slot_descs[] = {c1, c2, c3, {""}};
++    // ARRAY<TIME>: TIME has no storage type and is spilled as DOUBLE.
++    parquet::Utils::SlotDesc c4{"c4", TypeDescriptor::from_logical_type(LogicalType::TYPE_ARRAY)};
++    c4.type.children.push_back(TypeDescriptor(TYPE_TIME));
++
++    parquet::Utils::SlotDesc slot_descs[] = {c1, c2, c3, c4, {""}};
+     TupleDescriptor* tuple_desc = parquet::Utils::create_tuple_descriptor(_runtime_state.get(), &_pool, slot_descs);
+ 
+     // Create partition writer
+@@ -524,6 +529,15 @@ TEST_F(PartitionChunkWriterTest, spill_writer_for_complex_types) {
+                 nullable_column->resize(4);
+             }
+ 
++            // Fill ARRAY<TIME>: [1.5,2.5], [], [3.5], []
++            {
++                auto* times_col = chunk->get_column_raw_ptr_by_index(3);
++                times_col->append_datum(Datum(DatumArray{Datum(1.5), Datum(2.5)}));
++                times_col->append_datum(Datum(DatumArray{}));
++                times_col->append_datum(Datum(DatumArray{Datum(3.5)}));
++                times_col->append_datum(Datum(DatumArray{}));
++            }
++
+             auto st = partition_writer->write(chunk);
+             EXPECT_TRUE(st.ok());
+             EXPECT_GT(partition_writer->get_written_bytes(), 0);
+@@ -555,6 +569,18 @@ TEST_F(PartitionChunkWriterTest, spill_writer_for_complex_types) {
+         EXPECT_EQ(writer_helper->written_rows(), 0);
+         // Each chunk has 4 rows, 3 chunks in total
+         EXPECT_EQ(writer_helper->result_rows(), 12);
++
++        // The TIME values come back unchanged.
++        std::multiset<double> times;
++        for (const auto& result : writer_helper->result_chunks()) {
++            for (size_t i = 0; i < result->num_rows(); ++i) {
++                Datum time_array = result->get_column_by_index(3)->get(i); // get_array() refers into this Datum
++                for (const Datum& t : time_array.get_array()) {
++                    times.insert(t.get_double());
++                }
++            }
++        }
++        EXPECT_EQ(std::multiset<double>({1.5, 1.5, 1.5, 2.5, 2.5, 2.5, 3.5, 3.5, 3.5}), times);
      }
  
-     if (star_cache) {
-@@ -486,7 +486,7 @@ void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
-     fslib::FLAGS_star_cache_block_size_bytes = config::starlet_star_cache_block_size_bytes;
+     std::filesystem::remove_all(fs_base_path);
+@@ -1320,8 +1346,10 @@ void PartitionChunkWriterTest::test_sorted_spill_with_null(bool is_asc, bool is_
+     std::filesystem::create_directories(fs_base_path + "/c1");
+     DeferOp cleanup([&]() { std::filesystem::remove_all(fs_base_path); });
  
-     // Before the starlet runtime exists, so that no read stream is ever created unscheduled.
--    EXIT_IF_ERROR(enable_remote_io_scheduler());
-+    RETURN_IF_ERROR(enable_remote_io_scheduler());
+-    parquet::Utils::SlotDesc slot_descs[] = {{"c1", TYPE_VARCHAR_DESC}, {""}};
++    // c2 is TIME (no storage type, sorted and spilled as DOUBLE), derived from c1 so each row's TIME can be checked.
++    parquet::Utils::SlotDesc slot_descs[] = {{"c1", TYPE_VARCHAR_DESC}, {"c2", TypeDescriptor(TYPE_TIME)}, {""}};
+     TupleDescriptor* tuple_desc = parquet::Utils::create_tuple_descriptor(_runtime_state.get(), &_pool, slot_descs);
++    auto time_of = [](const std::string& c1) { return (c1[0] == 'c' ? 3600 : 0) + (c1.back() - '0') + 0.25; };
  
-     staros::starlet::StarletConfig starlet_config;
-     starlet_config.rpc_port = config::starlet_port;
-@@ -498,6 +498,7 @@ void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
-     std::atomic_store(&g_worker, std::move(worker));
-     starlet->init(starlet_config);
-     starlet->start();
-+    return Status::OK();
- }
+     auto writer_helper = WriterHelper::instance();
+     writer_helper->reset();
+@@ -1351,6 +1379,7 @@ void PartitionChunkWriterTest::test_sorted_spill_with_null(bool is_asc, bool is_
+                                              sort_ordering});
+     auto partition_chunk_writer_factory =
+             std::make_unique<SpillPartitionChunkWriterFactory>(partition_chunk_writer_ctx);
++    ASSERT_OK(partition_chunk_writer_factory->init());
+     std::vector<int8_t> partition_field_null_list;
+     auto partition_writer = std::dynamic_pointer_cast<SpillPartitionChunkWriter>(
+             partition_chunk_writer_factory->create("c1", partition_field_null_list));
+@@ -1370,6 +1399,10 @@ void PartitionChunkWriterTest::test_sorted_spill_with_null(bool is_asc, bool is_
+         column->append_datum(Slice("ccc" + suffix));
+         column->append_nulls(1);
+         column->append_datum(Slice("aaa" + suffix));
++        auto* time_column = chunk->get_column_raw_ptr_by_index(1);
++        time_column->append_datum(Datum(time_of("ccc" + suffix)));
++        time_column->append_nulls(1);
++        time_column->append_datum(Datum(time_of("aaa" + suffix)));
  
- void shutdown_staros_worker() {
+         EXPECT_OK(partition_writer->write(chunk));
+         EXPECT_OK(partition_writer->flush());
+@@ -1393,6 +1426,11 @@ void PartitionChunkWriterTest::test_sorted_spill_with_null(bool is_asc, bool is_
+     for (size_t i = 0; i < column->size(); ++i) {
+         auto datum = column->get(i);
+         actual.emplace_back(datum.is_null() ? "NULL" : datum.get_slice().to_string());
++        auto time = result_chunk->get_column_by_index(1)->get(i);
++        ASSERT_EQ(datum.is_null(), time.is_null()) << "row " << i;
++        if (!time.is_null()) 
 ```
 
-**File**: `be/src/compute_env/staros/staros_worker_runtime.h` (modified, +2/-2)
+---
+
+### Incident Patch 3: `68ec08ce` (2026-12-13)
+**Commit Message**: [BugFix] Skip MV rewrite for ANN queries and count OFFSET toward ANN candidates (#86696)
+
+Signed-off-by: sevev <[REDACTED_EMAIL]>
+Co-authored-by: zhangqiang <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/QueryOptimizer.java` (modified, +7/-0)
 ```diff
-@@ -50,8 +50,8 @@ std::shared_ptr<StarOSWorker> get_staros_worker();
- // any moment, and a raw pointer would dangle across the blocking starmgr RPCs behind these calls.
- std::shared_ptr<staros::starlet::Starlet> get_starlet();
- 
--void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
--                        TableMetricsManager* table_metrics_mgr = nullptr);
-+Status init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
-+                          TableMetricsManager* table_metrics_mgr = nullptr);
- void shutdown_staros_worker();
- void set_starlet_in_shutdown();
- 
+@@ -365,6 +365,13 @@ private void prepareMvRewrite(ConnectContext connectContext, OptExpression logic
+                     "Skip mv rewrite because the query reads a table at an explicit time-travel version");
+             return;
+         }
++        // MV rewrite would change the plan of an ANN search (approx_* vector function): the search needs the scanned
++        // table's vector index, which a union with an MV, or an MV without that index, does not offer.
++        if (MvUtils.containsApproxVectorFunction(logicOperatorTree)) {
++            OptimizerTraceUtil.logMVPrepare(connectContext,
++                    "Skip mv rewrite because the query runs an ANN search (approx_* vector function)");
++            return;
++        }
+         // prepare related mvs if needed and initialize mv rewrite strategy
+         new MvRewritePreprocessor(connectContext, columnRefFactory, context, requiredColumns)
+                 .prepare(logicOperatorTree);
 ```
 
-**File**: `be/src/service/service_be/CMakeLists.txt` (modified, +1/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/RewriteToVectorPlanRule.java` (modified, +2/-1)
 ```diff
-@@ -24,6 +24,7 @@ set(SERVICE_BE_FILES
-     http_service.cpp
-     internal_service.cpp
-     starrocks_be.cpp
-+    start_failure.cpp
-     arrow_flight_sql_service.cpp
-     arrow_flight_auth_server_middleware.cpp
-     arrow_flight_call_header_utils.cpp
+@@ -134,7 +134,8 @@ public List<OptExpression> transform(OptExpression input, OptimizerContext conte
+ 
+         opts.setEnableUseANN(true);
+         opts.setRefineDistance(doRefine);
+-        opts.setLimitK(topNOp.getLimit());
++        // The TopN above still skips OFFSET rows, so each segment has to return LIMIT + OFFSET candidates.
++        opts.setLimitK(topNOp.getLimit() + Math.max(0L, topNOp.getOffset()));
+         opts.setResultOrder(info.isAscending);
+         opts.setDistanceColumnName("__vector_" + info.outColumnRef.getName());
+         opts.setQueryVector(info.vectorQuery);
 ```
 
-**File**: `be/src/service/service_be/starrocks_be.cpp` (modified, +35/-40)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/materialization/MvUtils.java` (modified, +21/-0)
 ```diff
-@@ -32,7 +32,6 @@
- #include "common/config_ingest_fwd.h"
- #include "common/config_lake_fwd.h"
- #include "common/config_network_fwd.h"
--#include "common/glog_init.h"
- #include "common/metrics/process_metrics_registry.h"
- #include "common/process_exit.h"
- #include "common/status.h"
-@@ -57,6 +56,7 @@
- #include "service/service_be/arrow_flight_sql_service.h"
- #include "service/service_be/http_service.h"
- #include "service/service_be/internal_service.h"
-+#include "service/service_be/start_failure.h"
- #include "storage/lake/metacache.h"
- #include "storage/storage_env.h"
- #ifndef __APPLE__
-@@ -95,7 +95,7 @@ StorageEngine* init_storage_engine(RuntimeEnv* runtime_env, std::vector<StorePat
-     options.need_write_cluster_id = !as_cn;
-     StorageEngine* engine = nullptr;
- 
--    EXIT_IF_ERROR(StorageEngine::open(options, &engine));
-+    EXIT_START_IF_ERROR(StorageEngine::open(options, &engine));
- 
-     return engine;
- }
-@@ -164,11 +164,12 @@ extern void shutdown_tracer();
- void start_be(const std::vector<StorePath>& paths, bool as_cn) {
-     std::string process_name = as_cn ? "CN" : "BE";
- 
-+    // A failed start step leaves through exit_on_start_failure() (or EXIT_START_IF_ERROR), never exit(): once the
-+    // caches are up, exit() aborts in a static destructor instead of exiting with the error code.
-     int start_step = 1;
- #ifdef USE_STAROS
--    // Before any cache or thread exists, so that refusing an invalid value is a clean exit: an exit() once the
--    // data cache is up aborts in its static destructor.
--    EXIT_IF_ERROR(validate_remote_io_scheduler_config());
-+    // Before any cache or thread exists, so that an invalid value is refused before anything starts.
-+    EXIT_START_IF_ERROR(validate_remote_io_scheduler_config());
- #endif
-     // Metric singletons keep registry back-pointers, so the process registry must outlive shutdown.
-     static auto* process_metrics_registry = new ProcessMetricsRegistry("starrocks_be");
-@@ -178,27 +179,27 @@ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
-     LOG(INFO) << process_name << " start step " << start_step++ << ": daemon threads start successfully";
- 
- #ifndef __APPLE__
--    EXIT_IF_ERROR(
-+    EXIT_START_IF_ERROR(
-             connector::init_builtin_connector_runtime(std::string(getenv("STARROCKS_HOME")) + "/lib/jdbc_drivers"));
-     LOG(INFO) << process_name << " start step " << start_step++ << ": connector runtime init successfully";
- #endif
- 
-     // init network option
-     if (!BackendOptions::init(as_cn)) {
--        exit(-1);
-+        exit_on_start_failure(-1);
+@@ -106,6 +106,7 @@
+ import com.starrocks.sql.optimizer.operator.logical.LogicalViewScanOperator;
+ import com.starrocks.sql.optimizer.operator.physical.PhysicalScanOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.BinaryPredicateOperator;
++import com.starrocks.sql.optimizer.operator.scalar.CallOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.ColumnRefOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.CompoundPredicateOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.ConstantOperator;
+@@ -262,6 +263,26 @@ public static boolean containsTimeTravelScan(OptExpression root) {
+         return root.getInputs().stream().anyMatch(MvUtils::containsTimeTravelScan);
      }
-     LOG(INFO) << process_name << " start step " << start_step++ << ": backend network options init successfully";
  
-     auto* platform_env = PlatformEnv::GetInstance();
-     PlatformEnvOptions platform_env_options;
-     platform_env_options.metrics = process_metrics_registry->root_registry();
-     platform_env_options.store_paths = paths;
--    EXIT_IF_ERROR(platform_env->init(std::move(platform_env_options)));
-+    EXIT_START_IF_ERROR(platform_env->init(std::move(platform_env_options)));
-     LOG(INFO) << process_name << " start step " << start_step++ << ": platform env init successfully";
- 
-     // init runtime env
-     auto* runtime_env = RuntimeEnv::GetInstance();
--    EXIT_IF_ERROR(runtime_env->init(process_metrics_registry->root_registry()));
-+    EXIT_START_IF_ERROR(runtime_env->init(process_metrics_registry->root_registry()));
-     LOG(INFO) << process_name << " start step " << start_step++ << ": runtime env init successfully";
- 
-     // cache env should be initialized before init_storage_engine,
-@@ -216,7 +217,7 @@ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
-     cache_init_options.metrics = process_metrics_registry->root_registry();
-     cache_init_options.process_mem_limit = runtime_env->process_mem_limit();
-     cache_init_options.process_mem_tracker = runtime_env->process_mem_tracker();
--    EXIT_IF_ERROR(cache_env->init(cache_init_options));
-+    EXIT_START_IF_ERROR(cache_env->init(cache_init_options));
-     LOG(INFO) << process_name << " start step " << start_step++ << ": cache env init successfully";
- #else
-     // On macOS, skip DataCache initialization
-@@ -228,21 +229,21 @@ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
-     LOG(INFO) << process_name << " start step " << start_step++ << ": storage engine init successfully";
- 
-     auto* exec_env = ExecEnv::GetInstance();
--    EXIT_IF_ERROR(connector::bootstrap_builtin_connectors());
-+    EXIT_START_IF_ERROR(connector::bootstrap_builtin_connectors());
-     auto* process_metrics = process_metrics_registry->root_registry();
--    EXIT_IF_ERROR(runtime_env->init_execution_thread_pools(process_metrics));
-+    EXIT_START_IF_ERROR(runtime_env->init_execution_thread_pools(process_metrics));
-     register_pipeline_prepare_pool_metric_hook(runtime_env);
- 
-     auto compute_env = std::make_unique<ComputeEnv>();
--    EXIT_IF_ERROR(compute_env->init(make_compute_env_options(runtime
++    // Whether the plan computes an approx_* vector function, the functions an ANN search orders by.
++    public static boolean containsApproxVectorFunction(OptExpression root) {
++        Operator op = root.getOp();
++        List<ScalarOperator> exprs = new ArrayList<>();
++        if (op instanceof LogicalProjectOperator project) {
++            exprs.addAll(project.getColumnRefMap().values());
++        }
++        if (op.getProjection() != null) {
++            exprs.addAll(op.getProjection().getColumnRefMap().values());
++        }
++        return exprs.stream().anyMatch(MvUtils::isApproxVectorCall)
++                || root.getInputs().stream().anyMatch(MvUtils::containsApproxVectorFunction);
++    }
++
++    private static boolean isApproxVectorCall(ScalarOperator expr) {
++        return (expr instanceof CallOperator call
++                && FunctionSet.VECTOR_COMPUTE_FUNCTIONS.contains(call.getFnName().toLowerCase()))
++                || expr.getChildren().stream().anyMatch(MvUtils::isApproxVectorCall);
++    }
++
+     public static List<MaterializedView> collectMaterializedViews(OptExpression optExpression) {
+         List<MaterializedView> mvs = new ArrayList<>();
+         collectMaterializedViews(optExpression, mvs);
 ```
 
-**File**: `be/src/service/service_be/start_failure.cpp` (added, +37/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/planner/IndexTopNMvRewriteTest.java` (added, +152/-0)
 ```diff
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,152 @@
 +// Copyright 2021-present StarRocks, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2620,95 +2495,116 @@ Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+#include "service/service_be/start_failure.h"
++package com.starrocks.planner;
 +
-+#include <glog/logging.h>
-+#include <unistd.h>
++import com.starrocks.common.FeConstants;
++import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Test;
 +
-+#include <cstdio>
++import java.util.List;
 +
-+namespace starrocks {
++/**
++ * An ANN (approx_* vector function) query over a table that MVs cover skips MV rewrite: a union with compensation
++ * from the base table, or an MV without the same vector index, loses the ANN index. Queries without these functions
++ * still use MVs.
++ */
++public class IndexTopNMvRewriteTest extends MaterializedViewTestBase {
 +
-+void exit_on_start_failure(int exit_code) {
-+    // Flush rather than shut glog down: shutdown_logging() may only run once, and _exit() skips the
-+    // static destructors that would otherwise flush the buffered log lines.
-+    google::FlushLogFiles(google::GLOG_INFO);
-+    std::fflush(nullptr);
-+    _exit(exit_code);
-+}
++    private static final String INDEX_DEFS =
++            "INDEX idx_vec (embedding) USING VECTOR ('index_type' = 'hnsw', 'dim' = '8', "
++                    + "'metric_type' = 'l2_distance', 'is_vector_normed' = 'false', 'M' = '16', "
++                    + "'efconstruction' = '40')";
 +
-+void exit_on_start_failure(const Status& status) {
-+    LOG(ERROR) << status.message();
-+    exit_on_start_failure(1);
-+}
++    private static final String ANN_ORDER_BY =
++            " ORDER BY approx_l2_distance(embedding, [1,1,1,1,1,1,1,1]) LIMIT 5";
 +
-+} // namespace starrocks
++    @BeforeAll
++    public static void beforeClass() throws Exception {
++        MaterializedViewTestBase.beforeClass();
++        FeConstants.enablePruneEmptyOutputScan = false;
++
++        starRocksAssert.withTable("CREATE TABLE t_index_topn ("
++                + " k BIGINT NOT NULL,"
++                + " content VARCHAR(65533) NOT NULL,"
++                + " embedding ARRAY<FLOAT> NOT NULL, "
++                + INDEX_DEFS
++                + ") DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 "
++                + "PROPERTIES ('replication_num' = '1');");
++        // A partial MV (k < 20000) with the same indexes: a query over the whole table can only use it
++        // through union rewrite, while a query on k < 10000 is fully answered by it.
++        starRocksAssert.withMaterializedView("CREATE MATERIALIZED VIEW mv_index_topn "
++                + "(k, content, embedding, " + INDEX_DEFS + ") "
++                + "DISTRIBUTED BY HASH(k) BUCKETS 1 REFRESH DEFERRED MANUAL "
++                + "PROPERTIES ('replication_num' = '1') "
++                + "AS SELECT k, content, embedding FROM t_index_topn WHERE k < 20000;");
++    }
++
++    @Test
++    public void testAnnTopNSkipsMvUnionRewrite() throws Exception {
++        String plan = getVerboseExplain("SELECT k FROM t_index_topn" + ANN_ORDER_BY);
++        assertNotContains(plan, "UNION", "mv_index_topn", "VECTORINDEX: OFF");
++        assertContains(plan, "table: t_index_topn", "VECTORINDEX: ON");
++        assertContains(plan, "LimitK: 5, Order: ASC");
++    }
++
++    @Test
++    public void testPlainTopNStillUsesMvUnionRewrite() throws Exception {
++        String plan = getVerboseExplain("SELECT k FROM t_index_topn ORDER BY k LIMIT 5");
++        assertContains(plan, "UNION", "table: mv_index_topn", "table: t_index_topn");
++    }
++
++    @Test
++    public void testAnnTopNKeepsTheBaseTableWhenAnMvCoversIt() throws Exception {
++        // The MV answers k < 10000 on its own; the ANN search still runs on the base table's vector index.
++        String plan = getVerboseExplain("SELECT k FROM t_index_topn WHERE k < 10000" + ANN_ORDER_BY);
++        assertNotContains(plan, "UNION", "mv_index_topn", "VECTORINDEX: OFF");
++        assertContains(plan, "table: t_index_topn", "VECTORINDEX: ON");
++    }
++
++    @Test
++    public void testAnnTopNSkipsTextMatchRewrite() throws Exception {
++        // The subquery is the MV's own definition, which text-based rewrite would replace with the MV.
++        connectContext.getSessionVariable().setEnableMaterializedViewTextMatchRewrite(true);
++        try {
++            String plan = getVerboseExplain("SELECT k FROM (SELECT k, content, embedding FROM t_index_topn "
++                    + "WHERE k < 20000) t" + ANN_ORDER_BY);
++            assertNotContains(plan, "mv_index_topn", "VECTORINDEX: OFF");
++            assertContains(plan, "table: t_index_topn", "VECTORINDEX: ON");
++        } finally {
++            connectContext.getSessionVariable().setEnableMaterializedViewTextMatchRewrite(false);
++        }
++    }
++
++    @Test
++    public void testAnnTopNThroughSubqueryAliasSkipsMvRewrite() throws Exception {
++        // The order key is the distance a subquery outputs under another name.
++        String plan = getVerboseExplain("SELECT k FROM (SELECT k, approx_l2_distance(embedding, [1,1,1,1,1,1,1,1]) "
++                + "AS d FROM t_index_topn WHERE k < 30000) t ORDER BY d LIMIT 
 ```
 
-**File**: `be/src/service/service_be/start_failure.h` (added, +44/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/planner/VectorIndexTest.java` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,44 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+#pragma once
-+
-+#include "common/status.h"
-+
-+namespace starrocks {
-+
-+// Ends the BE process with `exit_code` after a start-up step failed, without running atexit handlers or
-+// static destructors: log files and stdio are flushed, then the process leaves through _exit().
-+//
-+// Once the caches and background threads are up, exit() destroys statics those threads still use. It
-+// also aborts the process outright when a cache is up: the StarCache that starlet keeps in a static
-+// shared_ptr closes its RocksDB instance from that static's destructor, which runs after RocksDB's own
-+// static PeriodicWorkScheduler is gone, so the close locks a destroyed mutex and RocksDB aborts with
-+// "pthread lock: Invalid argument". A failed start must exit with its code, not leave a crash behind.
-+[[noreturn]] void exit_on_start_failure(int exit_code);
-+
-+// Logs `status` and ends the process through exit_on_start_failure(1).
-+[[noreturn]] void exit_on_start_failure(const Status& status);
-+
-+} // namespace starrocks
-+
-+// Like EXIT_IF_ERROR, but ends the process through exit_on_start_failure(). Use it in the BE start-up
-+// sequence, where a failure can come after caches or background threads exist.
-+#define EXIT_START_IF_ERROR(stmt)                         \
-+    do {                                                  \
-+        auto&& status__ = (stmt);                         \
-+        if (!status__.ok()) {                             \
-+            ::starrocks::exit_on_start_failure(status__); \
-+        }                                                 \
-+    } while (false)
-```
-
-**File**: `be/test/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -174,6 +174,7 @@ set(EXEC_FILES
-         ./base/auth/auth_info_test.cpp
-         ./service/service_be/http_auth_response_test.cpp
-         ./service/service_be/internal_service_test.cpp
-+        ./service/service_be/start_failure_test.cpp
-         )
+@@ -263,6 +263,15 @@ public void testMeetOrderByRequirement() throws Exception {
+         }
+     }
  
- if (NOT APPLE)
++    // The TopN above the ANN scan still skips the OFFSET rows, so each segment must return LIMIT + OFFSET candidates.
++    @Test
++    public void testOffsetCountsTowardAnnCandidates() throws Exception {
++        String plan = getVerboseExplain("select c1 from test_l2 "
++                + "order by approx_l2_distance([1.1,2.2,3.3,4.4,5.5], c1) limit 10 offset 5");
++        assertContains(plan, "VECTORINDEX: ON");
++        assertContains(plan, "LimitK: 15, Order: ASC");
++    }
++
+     @Test
+     public void testNotMeetOrderByRequirement() throws Exception {
+         String sql;
 ```
 
-**File**: `be/test/service/service_be/start_failure_test.cpp` (added, +62/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/rule/transformation/materialization/IndexSearchMvPartitionRewriteTest.java` (added, +61/-0)
 ```diff
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,61 @@
 +// Copyright 2021-present StarRocks, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2723,63 +2619,62 @@ Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+#include "service/service_be/start_failure.h"
++package com.starrocks.sql.optimizer.rule.transformation.materialization;
 +
-+#include <gtest/gtest.h>
++import com.starrocks.sql.plan.PlanTestBase;
++import com.starrocks.thrift.TExplainLevel;
++import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Test;
 +
-+#include <cstdlib>
-+#include <string>
++/**
++ * An ANN top-k over a partitioned table whose partitioned MV is only partly refreshed. MV rewrite would answer the
++ * stale partitions from the base table through a union, which hides the scan from the vector index rewrite.
++ */
++public class IndexSearchMvPartitionRewriteTest extends MVTestBase {
++    private static final String VECTOR_INDEX = "INDEX idx_vec (embedding) USING VECTOR ('index_type' = 'hnsw', "
++            + "'dim' = '8', 'metric_type' = 'l2_distance', 'is_vector_normed' = 'false', 'M' = '16', "
++            + "'efconstruction' = '40')";
 +
-+#include "common/status.h"
++    @BeforeAll
++    public static void beforeClass() throws Exception {
++        MVTestBase.beforeClass();
++        starRocksAssert.withTable("CREATE TABLE t_vec_pt (k1 INT NOT NULL, embedding ARRAY<FLOAT> NOT NULL, "
++                + VECTOR_INDEX + ") DUPLICATE KEY(k1) "
++                + "PARTITION BY RANGE(k1) (PARTITION p1 VALUES LESS THAN ('3'), "
++                + "PARTITION p2 VALUES LESS THAN ('6'), PARTITION p3 VALUES LESS THAN ('9')) "
++                + "DISTRIBUTED BY HASH(k1) BUCKETS 1 PROPERTIES ('replication_num' = '1');");
++        cluster.runSql(DB_NAME, "insert into t_vec_pt values (1, [1,1,1,1,1,1,1,1]), (4, [2,2,2,2,2,2,2,2])");
++        starRocksAssert.withMaterializedView("CREATE MATERIALIZED VIEW mv_vec_pt (k1, embedding, " + VECTOR_INDEX
++                + ") PARTITION BY (k1) DISTRIBUTED BY HASH(k1) BUCKETS 1 REFRESH DEFERRED MANUAL "
++                + "PROPERTIES ('replication_num' = '1') AS SELECT k1, embedding FROM t_vec_pt;");
++        // Only p1 is refreshed: p2 holds a row the MV does not have yet.
++        starRocksAssert.refreshMvPartition("REFRESH MATERIALIZED VIEW mv_vec_pt PARTITION START ('1') END ('3')");
++    }
 +
-+namespace starrocks {
++    @Test
++    public void testPlainTopNCompensatesStalePartitions() throws Exception {
++        // The setup really produces a compensation union: a plain top-N reads the MV and the stale base partitions.
++        String plan = getFragmentPlan("SELECT k1 FROM t_vec_pt ORDER BY k1 LIMIT 5", TExplainLevel.VERBOSE);
++        PlanTestBase.assertContains(plan, "UNION", "mv_vec_pt", "t_vec_pt");
++    }
 +
-+// The death tests fork and re-run the binary; the threadsafe style is the one that is safe with the
-+// threads the test environment has already started. The previous style comes back after each test.
-+class StartFailureTest : public testing::Test {
-+protected:
-+    void SetUp() override { testing::FLAGS_gtest_death_test_style = "threadsafe"; }
-+    void TearDown() override { testing::FLAGS_gtest_death_test_style = _death_test_style; }
-+
-+private:
-+    std::string _death_test_style = testing::FLAGS_gtest_death_test_style;
-+};
-+
-+// The atexit handler stands in for the static destructor that aborts a failed BE start which leaves
-+// through exit(): the process only ends with the given code if the handler never runs.
-+TEST_F(StartFailureTest, exit_on_start_failure_skips_static_destructors) {
-+    EXPECT_EXIT(
-+            {
-+                std::atexit([] { std::abort(); });
-+                exit_on_start_failure(3);
-+            },
-+            testing::ExitedWithCode(3), "");
++    @Test
++    public void testAnnTopNSkipsStalePartitionCompensation() throws Exception {
++        String plan = getFragmentPlan("SELECT k1 FROM t_vec_pt "
++                + "ORDER BY approx_l2_distance(embedding, [1,1,1,1,1,1,1,1]) LIMIT 5", TExplainLevel.VERBOSE);
++        PlanTestBase.assertNotContains(plan, "UNION", "mv_vec_pt", "VECTORINDEX: OFF");
++        PlanTestBase.assertContains(plan, "t_vec_pt", "VECTORINDEX: ON");
++    }
 +}
-+
-+TEST_F(StartFailureTest, exit_start_if_error_logs_status_and_exits_with_1) {
-+    EXPECT_EXIT(
-+            {
-+                std::atexit([] { std::abort(); });
-+                EXIT_START_IF_ERROR(Status::InternalError("start step failed"));
-+            },
-+            testing::ExitedWithCode(1), "start step failed");
-+}
-+
-+TEST_F(StartFailureTest, exit_start_if_error_continues_on_ok) {
-+    EXIT_START_IF_ERROR(Status::OK());
-+    SUCCEED();
-+}
-+
-+} // namespace starrocks
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #86787** (2026-12-12): [BugFix] Fail the storage volume access check when the temp file cannot be deleted (backport #85102) (backport #86411) (@mergify[bot])
-- **PR #86786** (2026-12-12): [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown (backport #86326) (backport #86377) (@mergify[bot])
-- **PR #86785** (2026-12-12): [BugFix] Drop lake compactions whose input rowsets were all replaced (backport #86369) (backport #86386) (@mergify[bot])
-- **PR #86784** (2026-12-12): [BugFix] Support FILTER (WHERE ...) on GROUP_CONCAT / STRING_AGG (backport #86259) (backport #86303) (@mergify[bot])
-- **PR #86783** (2026-12-12): [BugFix] Do not answer an Iceberg GROUP BY from file min/max when a grouping key was transform-partitioned under an older spec (backport #86339) (backport #86348) (@mergify[bot])
-- **PR #86781** (closed): [Refactor] Let a data sink say whether it is a connector file sink (@hit2024)
+- **PR #86823** (2026-12-13): [BugFix] Keep a restored table's related-MV set concurrent so load triggers don't drop MVs (backport #86648) (@mergify[bot])
+- **PR #86822** (2026-12-13): [BugFix] Keep a restored table's related-MV set concurrent so load triggers don't drop MVs (backport #86648) (@mergify[bot])
+- **PR #86807** (closed): [BugFix] Write bool properties as true or false in the Python client (@ThanhNguyxn07)
+- **PR #86801** (2026-12-13): [BugFix] Resolve DEFAULT to NULL for nullable columns in INSERT VALUES (backport #86757) (@mergify[bot])
+- **PR #86800** (2026-12-13): [BugFix] Print EXPLAIN LOGICAL filter predicates with ExpressionPrinter (backport #86798) (@mergify[bot])
+- **PR #86798** (2026-12-12): [BugFix] Print EXPLAIN LOGICAL filter predicates with ExpressionPrinter (@trueeyu)
 
 ---
 
@@ -2799,31 +2694,38 @@ Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Tool] SQL-tester: run CLEANUP with the uuids the case's statements got
+## X. [BugFix] Stage the IVM change window under the MV write lock
 
 **RULE**:
-When implementing operations in `test/lib/choose_cases.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/loadv2/IVMInsertLoadTxnCallback.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `285f8af7`: [Tool] SQL-tester: run CLEANUP with the uuids the case's statements got. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d76568b`: [BugFix] Stage the IVM change window under the MV write lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/lib/choose_cases.py`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/loadv2/IVMInsertLoadTxnCallback.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            # CLEANUP statements as written, ${uuidN} not replaced; tearDown runs the replaced ones (see _init_data)
+        // past what this insert read, and committing it would skip the changes in between for good. If none is there,
+        // committing would apply the window without recording it, and the next refresh would read it again.
+        if (!Strings.isNullOrEmpty(stagingOwner) && !stagingOwner.equals(capturedOwner)) {
+                    + "the change window that task run %s staged is %s", mv.getName(), stagingOwner,
+                    capturedOwner == null ? "gone" : "replaced by task run " + capturedOwner));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            # custom cleanup commands
+        // past what this insert read, and committing it would skip the changes in between for good.
+        if (!Strings.isNullOrEmpty(stagingOwner) && capturedOwner != null && !capturedOwner.equals(stagingOwner)) {
+                    + "task run %s replaced the change window that task run %s staged",
+                    mv.getName(), capturedOwner, stagingOwner));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `285f8af7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d76568b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

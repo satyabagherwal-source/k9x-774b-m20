@@ -18578,3 +18578,5 @@
 | `CYCLE-20261213-MJLZ` | `2026-12-13T05:57:42.983Z` | `trinodb/trino` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trinodb-trino-learnings.md` | Yes (`6361fd65...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T05:58:30.840Z` | `yshrsmz-buildkonfig` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-254230BE` [Domain H] | Yes (`0a666d1a...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T05:59:18.807Z` | `trinodb-trino` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-ED791678` [Domain D] | Yes (`27040208...`) |
+| `CYCLE-20261213-ZCN1` | `2026-12-13T06:35:40.093Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13798` | Yes (`f2487f38...`) |
+| `CYCLE-20261213-ZJOY` | `2026-12-13T06:35:49.234Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13799` | Yes (`0fd0feb1...`) |

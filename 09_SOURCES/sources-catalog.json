@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "d1ec07c9",
+    "sourceVersion": "68ec08ce",
     "license": "Apache-2.0",
-    "contentHash": "f3af7a72310ecca25f93cdb065c318cd45c5d96dde5e5d5b4c4016a73a50c0bf",
-    "lastHarvestedAt": "2026-12-12T05:37:05.982Z",
+    "contentHash": "0fd0feb15787de97588ef9ab1a2ac40af487e33395ff410ad2a1ae5c421f06c3",
+    "lastHarvestedAt": "2026-12-13T06:35:49.239Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -8773,10 +8773,10 @@
     "repository": "JuulLabs/kable",
     "platform": "github",
     "sourceUrl": "https://github.com/JuulLabs/kable",
-    "sourceVersion": "1eebdd80",
+    "sourceVersion": "f7213dca",
     "license": "Apache-2.0",
-    "contentHash": "e3ab8ee115644be60f170db21102336766d68fe3e7695c27940e8734739760cc",
-    "lastHarvestedAt": "2026-12-08T10:21:00.995Z",
+    "contentHash": "f2487f38b6c8b4772c8e0d4d8fcc42faafd6ca3c603d03cc85bc47dd1ba39864",
+    "lastHarvestedAt": "2026-12-13T06:35:40.098Z",
     "learningId": "learn-github-juullabs-kable"
   },
   "tmolavi-siteprobe": {

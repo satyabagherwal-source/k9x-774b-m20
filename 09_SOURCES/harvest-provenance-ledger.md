@@ -18611,3 +18611,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `0d7327c9` | Multi-dimensional audit evidence | 2026-12-13T05:57:42.990Z |
 | `learn-dom-h-254230be` | `project://yshrsmz-buildkonfig` | `f37692b4` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md` | 2026-12-13T05:58:30.840Z |
 | `learn-dom-d-ed791678` | `project://trinodb-trino` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md` | 2026-12-13T05:59:18.807Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `f7213dca` | Multi-dimensional audit evidence | 2026-12-13T06:35:40.098Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `68ec08ce` | Multi-dimensional audit evidence | 2026-12-13T06:35:49.239Z |

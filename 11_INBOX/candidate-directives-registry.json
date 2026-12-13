@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T06:23:26.991Z",
+  "last_updated": "2026-12-13T06:35:58.544Z",
   "directives": [
     {
       "id": "CD-001",
@@ -138632,11 +138632,11 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-JMZ3",
+      "id": "CD-ZQVK",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JMZ3-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZQVK-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
       "date_staged": "2026-12-13",
@@ -142157,6 +142157,55 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D69E90-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-ZO41",
+      "directive_title": "Update plugin dokka to v2.3.1",
+      "source_repo": "juullabs-kable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZO41-update-plugin-dokka-to-v2-3-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZPSZ",
+      "directive_title": "[BugFix] Stage the IVM change window under the MV write lock",
+      "source_repo": "starrocks-starrocks-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPSZ-bugfix-stage-the-ivm-change-window-under-the-mv-write-lock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EBE43B",
+      "directive_title": "Update plugin dokka to v2.3.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "juullabs-kable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EBE43B-update-plugin-dokka-to-v2-3-1.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-D0C5E1",
+      "directive_title": "[BugFix] Stage the IVM change window under the MV write lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "starrocks-starrocks",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D0C5E1--bugfix-stage-the-ivm-change-window-unde.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-BD09AE",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BD09AE-project-learning-record-full-spectrum-fo.md",
       "staged_date": "2026-12-13"
     }
   ]

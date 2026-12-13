@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T06:23:25.428Z",
+  "last_updated": "2026-12-13T06:35:57.481Z",
   "total_records": 3977,
   "domains": {
     "A": {
@@ -18538,8 +18538,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "b693269e9309177aeca0efa0ed9cc10a27728ed261beab70cd49f3e1329a079e",
-      "created_at": "2026-12-12T05:37:06.575Z"
+      "content_hash": "5c83cf507ba8fed09fecc069ec27f532465620c0cf085458de10a362b0b0558c",
+      "created_at": "2026-12-13T06:35:50.112Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -18616,8 +18616,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "499b0e7d9a01e133e882a4528b8573df98c344bd42d933a4c803571af45154f7",
-      "created_at": "2026-12-12T05:37:13.966Z"
+      "content_hash": "1669ba721a1960cb9606b1522e46f55d149dfcabded45921c4fdc13c37ee8890",
+      "created_at": "2026-12-13T06:35:57.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -25376,8 +25376,8 @@
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "repository": "JuulLabs/kable",
-      "content_hash": "1e1e5ca184dd04dd8052cc9b1d2d5a7638d194559ae43f2c37225416fb489544",
-      "created_at": "2026-12-08T10:21:01.554Z"
+      "content_hash": "2245753a07e5e9091792c0fa70e66102ace9c78bc36c1e2dddb8d9f71947a95e",
+      "created_at": "2026-12-13T06:35:40.856Z"
     },
     "DOM-F-4F38FEA1": {
       "record_id": "DOM-F-4F38FEA1",
@@ -25436,8 +25436,8 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-learnings-architecture-intelligence-juullabs-kable-learnings-core.md",
       "repository": "juullabs-kable-learnings",
-      "content_hash": "b07c87439518a194e1bb6da826badbc7a29b4f828c5a4cd673b228a38e3e84fb",
-      "created_at": "2026-12-08T10:21:45.783Z"
+      "content_hash": "25150a491752397ad7a282e2628c3ae50c4064fdd5ed7d5d5605e4f421a4c53a",
+      "created_at": "2026-12-13T06:35:55.359Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants",
