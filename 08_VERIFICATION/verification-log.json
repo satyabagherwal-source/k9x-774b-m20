@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-XAS6",
-    "timestamp": "2026-12-11T17:14:35.094Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "ce2c9fe85d5dc872756d36b25406163d2b93fc82fe549adf3f491bfcde60d000",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-XC3P",
-    "timestamp": "2026-12-11T17:14:36.805Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-B8QL",
     "timestamp": "2026-12-11T17:25:25.629Z",
     "repository": "HemmingwayAI/Hemmingway-1",
@@ -7492,6 +7462,36 @@
     "contentHash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-9680",
+    "timestamp": "2026-12-13T17:55:09.120Z",
+    "repository": "google/electra-base-discriminator",
+    "learningId": "learn-huggingface-google-electra-base-discriminator",
+    "contentHash": "da6b35faa7ef309037f870ce4a5893004bdaf16ff549e6736283af552053a5c8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-9H9Y",
+    "timestamp": "2026-12-13T17:55:23.446Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "db36fb44faabae37c442631642faeb61b67a132401190f87b0ddb0bf1446827d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

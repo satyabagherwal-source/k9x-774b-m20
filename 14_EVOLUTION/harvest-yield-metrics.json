@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T17:42:21.383Z",
-  "total_cycles_completed": 17614,
-  "total_learnings_persisted": 17614,
-  "total_rules_promoted": 15022,
+  "last_updated": "2026-12-13T17:55:23.460Z",
+  "total_cycles_completed": 17616,
+  "total_learnings_persisted": 17616,
+  "total_rules_promoted": 15023,
   "history": [
-    {
-      "timestamp": "2026-12-12T16:54:11.926Z",
-      "repository": "darrylmorley/whatcable",
-      "learningId": "learn-github-darrylmorley-whatcable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T17:09:01.762Z",
-      "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:09:04.588Z",
       "repository": "google/tcmalloc",
@@ -1403,6 +1389,20 @@
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T17:55:09.133Z",
+      "repository": "google/electra-base-discriminator",
+      "learningId": "learn-huggingface-google-electra-base-discriminator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T17:55:23.460Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

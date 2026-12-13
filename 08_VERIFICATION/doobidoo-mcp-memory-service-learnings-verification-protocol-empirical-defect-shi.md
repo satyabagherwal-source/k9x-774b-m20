@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T22:12:19.415Z",
+  "timestamp": "2026-12-13T17:55:29.595Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T22:12:19.415Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T17:55:29.595Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `4e48c94a`  
+> **Source Version**: `821155aa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T22:12:10.757Z  
+> **Timestamp**: 2026-12-13T17:55:21.489Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:12:10.751Z  
+> **Harvest Timestamp**: 2026-12-13T17:55:21.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2205 stars
+- **Stars / Engagement**: 2206 stars
 
 ---
 
@@ -2850,11 +2850,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2226** (2026-12-13): **[Bug]: SQLite hash fallback: tag-only lookup succeeds after the first write but fails after restart**
+  *Symptoms*: ### Bug Description  I first encountered this on Windows while using WorkBuddy to save a download preference. With no embedding model backend available, MCP Memory Service accepted a write to a fresh SQLite database and immediately returned the memory in a tag-only lookup. After restarting the service with the same configuration, the identical lookup failed during storage initialization.  I then reproduced this independently using the standard Python MCP client over stdio. The reproduction requires neither WorkBuddy nor a database import or migration.  ### Steps to Reproduce  1. Set `MCP_MEMORY_STORAGE_BACKEND=sqlite_vec`, point `MCP_MEMORY_SQLITE_PATH` at a database file that does not yet exist, and start the memory server. 2. Call `memory_store` with one memory tagged `github`. The service reports that the write succeeded. 3. In the same server process, call `memory_search` with only the `github` tag and `limit: 1`. It returns the stored memory. 4. Stop the server. Start a new process with the same command, environment, and database path. Repeat step 3. The lookup fails during SQLite storage initialization.  ### Expected Behavior  Once the service acknowledges the write, I would expect to be able to retrieve that memory by tag after a restart. If this configuration is only usable for a single process lifetime, I would expect the service to make that limitation clear by the time it accepts the first write.  ### Actual Behavior  The server reported that the memory was stored 
+
 - **Issue #2217** (2026-12-10): **[Bug]: Hybrid search: unscoped BM25 LIMIT and narrow `n_results * 2` pool drop in-store matches at small limits**
   *Symptoms*: ### Bug Description  On a multi-store `sqlite_vec` database (`default` and `docs`), two candidate-selection bugs in `src/mcp_memory_service/storage/mixins/hybrid.py` (`v13.2.0`) cause strong in-store keyword matches to disappear from `memory_search(mode="hybrid", store="default", limit=5)` — even when the same memory jumps straight to **Rank 1** at `limit=10`:  1. **Unscoped BM25 `LIMIT` causes cross-store starvation (follow-up to #1466):**    While the vector leg (`RetrieveMixin.retrieve()`) already filters `AND store = ?` before KNN selection, `HybridMixin._search_bm25()` (lines 82–89) executes `ORDER BY rank LIMIT ?` across *all* stores and relies on `_only_in_store()` (lines 218–243) to discard other stores after fusion. When a secondary store (e.g., `docs`) has strong lexical matches, its rows consume most or all of the `n_results * 2` BM25 slots before being discarded. If an in-store target is pushed out of the unscoped BM25 top `n_results * 2` and is also outside the vector top `n_results * 2`, it never enters either candidate pool.  2. **Narrow `n_results * 2` candidate pool creates a score cliff under `weighted_average` fusion:**    `retrieve_hybrid()` (lines 262–263) fetches `n_results * 2` candidates per leg (only `10` at `limit=5`). Even when an in-store target *does* enter the BM25 pool (e.g., BM25 rank 1 in `default`, normalized via `_normalize_bm25_score` as `x / (1 + x) < 1.0`, say `0.95`), if its store-scoped vector rank is `> 10` (e.g., rank 12–13), it is ab
-
-- **Issue #2211** (2026-12-06): **Memory.to_dict() lets metadata keys override content_hash, type and the timestamps**
-  *Symptoms*: `Memory.to_dict()` lets a key in `metadata` replace the memory's own fields. A memory whose metadata JSON holds a `content_hash` key comes back from every search with that value as its hash, not the hash of the row.  `models/memory.py`, in `to_dict()`:  ```python return {     "content": self.content,     "content_hash": self.content_hash,     ...     "updated_at_iso": self.updated_at_iso,     **self.metadata,     "tags": self.tags,  # override any leaked metadata["tags"] } ```  The spread comes after the fixed fields, so any metadata key with one of their names wins. #467 put `tags` back after the spread when it showed up there. The other eleven fields were left as they were.  ## How it showed up  The labeling export for #1460 dropped 49 of 18,718 candidate pairs on my store without a reason, and #2210 made it say why: `21 notes: not found by hash`. Those 21 hashes are in no table. Each one is the `content_hash` value inside the metadata of a live row. The neighbour search returned the metadata's hash, the listing had the row's hash, and the lookup by hash found nothing.  On a store with 10,139 live memories, the number of rows whose metadata carries one of the fixed field names:  | key in metadata | rows | |---|---| | `tags` | 3,014 (already handled) | | `type` | 2,522 | | `timestamp` | 358 | | `content_hash` | 347, of which 67 differ from the row's hash | | `created_at_iso` | 296 |  So it is not only the hash. For 2,522 rows the dict's `type` is whatever the metadata says, 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2871,454 +2871,929 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb1adb2e` (2026-12-11)
-**Commit Message**: fix(hybrid): backfill semantic score for BM25-only hits in weighted fusion (#2236)
+### Incident Patch 1: `a95563a7` (2026-12-13)
+**Commit Message**: fix(storage): reopen SQLite databases initialized with hash fallback after restart (#2243)
 
-* fix(hybrid): backfill semantic score for BM25-only hits in weighted fusion (#2228)
+* fix(storage): reopen databases initialized with hash embeddings (#2226)
 
-A memory found by BM25 but outside the vector candidate pool kept
-semantic_score 0.0, so its fused score changed with n_results. Compute it
-with one vec_distance_cosine() query (same store and as_of scope as the
-vector leg), mapped as in retrieve(). Rows without an embedding stay 0.0.
-RRF fusion is unchanged.
+* fix(storage): protect mixed-case tables without blocking the event loop
 
-* test(hybrid): cover store='all'/named store and as_of filters in semantic backfill (#2228)
+* fix(storage): revoke hash fallback when a model takes over a populated database
 
-**File**: `changelog.d/2228.fixed.md` (added, +7/-0)
+* fix(storage): preserve hash fallback when model startup fails dimension checks
+
+**File**: `changelog.d/2226.fixed.md` (added, +2/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+- **Hybrid search scored BM25-only matches as semantically unrelated (#2228).**
-+  Under weighted fusion, a memory found by keyword search but outside the vector
-+  candidate pool kept a semantic score of `0.0`, however close it was to the query,
-+  so its rank changed with `n_results`. `retrieve_hybrid()` now computes the real
-+  cosine similarity for those memories with one extra `vec_distance_cosine()` query
-+  (same store and `as_of` scope as the vector search). Pending or embedding-less rows
-+  still score `0.0`. RRF fusion is unchanged.
+@@ -0,0 +1,2 @@
++- SQLite databases created with hash fallback embeddings can reopen after restart
++  with the same configuration, including for tag lookups (#2226).
 ```
 
-**File**: `src/mcp_memory_service/storage/mixins/hybrid.py` (modified, +69/-0)
+**File**: `src/mcp_memory_service/storage/mixins/embeddings.py` (modified, +44/-23)
 ```diff
-@@ -255,6 +255,64 @@ def _only_in_store(self, results: List[MemoryQueryResult], store: Optional[str])
-             return []
-         return [r for r in results if r.memory.content_hash in in_store]
+@@ -283,7 +283,7 @@ async def _initialize_embedding_model(self):
+                     logger.warning(
+                         "No embedding backend available; using hash embeddings (reduced quality). "
+                         "Install ML dependencies for semantic search: pip install mcp-memory-service[ml]. "
+-                        "The hash fallback is refused on databases that already contain memories; "
++                        "Populated databases without a hash fallback marker are protected; "
+                         "set MCP_MEMORY_ALLOW_HASH_EMBEDDINGS=1 to override for testing."
+                     )
+                     _HASH_FALLBACK_WARNED = True
+@@ -399,7 +399,7 @@ async def _initialize_embedding_model(self):
+                 logger.warning(
+                     "No embedding backend available; using hash embeddings (reduced quality). "
+                     "Install ML dependencies for semantic search: pip install mcp-memory-service[ml]. "
+-                    "The hash fallback is refused on databases that already contain memories; "
++                    "Populated databases without a hash fallback marker are protected; "
+                     "set MCP_MEMORY_ALLOW_HASH_EMBEDDINGS=1 to override for testing."
+                 )
+                 _HASH_FALLBACK_WARNED = True
+@@ -418,14 +418,11 @@ def _count_existing_rows(self) -> tuple:
+         counts = []
+         for table in ("memories", "memory_embeddings"):
+             count = 0
+-            try:
+-                cursor = self.conn.execute(f"SELECT COUNT(*) FROM {table}")
+-                row = cursor.fetchone()
+-                if row and row[0]:
+-                    count = int(row[0])
+-            except Exception as exc:
+-                # Missing table (fresh DB) or unreadable — treat as empty for this table.
+-                logger.debug("Could not count rows in %s: %s", table, _sanitize_log_value(exc))
++            if self.conn.execute(
++                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ? COLLATE NOCASE",
++                (table,),
++            ).fetchone():
++                count = self.conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+             counts.append(count)
+         return counts[0], counts[1]
  
-+    async def _backfill_semantic_scores(
-+        self,
-+        query: str,
-+        content_hashes: List[str],
-+        store: Optional[str],
-+        as_of: Optional[float],
-+    ) -> dict:
-+        """Semantic scores (issue #2228) for memories the vector leg did not return.
+@@ -434,22 +431,35 @@ def _describe_existing_rows(self) -> str:
+         memories, embedding_rows = self._count_existing_rows() if self.conn else (0, 0)
+         return f"{memories} memories and {embedding_rows} embedding rows"
+ 
++    def _has_hash_fallback_marker(self) -> bool:
++        return self.conn.execute(
++            "SELECT 1 FROM metadata WHERE key = 'hash_fallback' AND value = '1'"
++        ).fetchone() is not None
 +
-+        One ``vec_distance_cosine()`` query over ``content_hashes``, mapped like
-+        ``retrieve()`` does: ``max(0.0, 1.0 - distance / 2.0)``. Rows that are
-+        pending, deleted, outside ``store``/``as_of`` or have no embedding row
-+        are left out, so callers keep ``0.0`` for them.
-+        """
-+        scores: dict = {}
-+        try:
-+            from sqlite_vec import serialize_float32
++    async def _revoke_hash_fallback_for_model(self) -> None:
++        """Revoke only after startup checks pass so a rejected model leaves the marker intact."""
++        if not isinstance(self.embedding_model, _HashEmbeddingModel):
++            await self._run_in_thread(self._clear_hash_fallback_marker)
 +
-+            query_blob = serialize_float32(self._generate_embedding(query))
++    def _clear_hash_fallback_marker(self) -> None:
++        # Once a model can write, even a populated database with matching
++        # dimensions can no longer be assumed to contain only hash vectors.
++        if not self._has_hash_fallback_marker():
++            return
++        with self.conn:
++            self.conn.execute("DELETE FROM metadata WHERE key = 'hash_fallback'")
 +
-+            # Same visibility rules as the vector leg in retrieve().
-+            extra = ""
-+            extra_params: list = []
-+            if store is not None:
-+                extra += " AND m.store = ?"
-+                extra_params.append(store)
-+            if as_of is not None:
-+                extra += (
-+                    " AND m.created_at <= ?"
-+                    " AND (m.superseded_by IS NULL OR m.superseded_by = ''"
-+                    " OR COALESCE(m.superseded_at,"
-+                    " (SELECT s.created_at FROM memories s WHERE s.content_hash = m.superseded_by AND s.deleted_at IS NULL)) > ?)"
-+                )
-+                extra_params.extend([as_of, as_of])
-+
-+            for start in range(0, len(content_hashes), 900):
-+                batch = content_hashes[start:start + 900]
-+                ph = ",".join("?" for _ in batch)
-+
-+                def fetch(ph=ph, batch=batch):
-+                    return self.conn.execute(
-+                        f"SELECT m.content_hash, vec_distance_cosine(e.content_embedding, ?) "
-+                        f"FROM memories m JOIN memory_embeddings e ON e.rowid = m.id "
-+                        f"WHERE m.content_hash IN ({ph}) AND m.deleted_at IS NULL "
-+                        f"AND (m.embedding_pending IS NULL OR m.embedding_pending = 0){extra}",
-+                        (query_blob, *batch, *extra_params),
-+                    ).fetchall()
-+
-+                for content_hash, distance in await self._execute_with_retry(fetch):
-+                    if distance is not None:
-+                        scores[content_hash] = max(0.0, 1.0 - float(distance) / 2.0)
-+        except Exception as e:
-+            logger.warning(
-+                "Semantic backfill for BM25-only hits failed, keeping 0.0: %s",
-+                _sanitize_log_value(e),
+     def _hash_fallback_allowed(self) -> bool:
+         """Decide whether writing hash pseudo-vectors into this database is safe.
+ 
+         Policy:
+           - MCP_MEMORY_ALLOW_HASH_EMBEDDINGS=1/true/yes force-allows the fallback.
+           - MCP_MEMORY_ALLOW_HASH_EMBEDDINGS=0/false/no force-refuses it.
+-          - Unset: allow only when the database is effectively empty (no existing
+-            ``memories`` or ``memory_embeddings`` rows). A database that already
+-            contains real memories is protected, because hash pseudo-vectors would
+-            silently poison semantic search with no per-row marker to find them later.
++          - Unset: allow an empty database or one marked on its first hash startup.
+ 
+         Raises RuntimeError with an actionable message when the fallback is refused.
+         """
+         override = os.environ.get('MCP_MEMORY_ALLOW_HASH_EMBEDDINGS', '').strip().lower()
+-        if override in ('1', 'true', 'yes'):
+-            return True
+         if override in ('0', 'false', 'no'):
+             raise RuntimeError(
+                 "The configured embedding backend is unavailable and "
+@@ -460,9 +470,22 @@ def _hash_fallback_allowed(self) -> bool:
+                 "or set MCP_MEMORY_ALLOW_HASH_EMBEDDINGS=1 to override for testing."
+             )
+ 
+-        # Default policy: allow only on an effectively-empty database.
+-        memories, embedding_rows = self._count_existing_rows() if self.conn else (0, 0)
+-        if memories + embedding_rows == 0:
++        if self.conn is None or self._has_hash_fallback_marker():
++            return True
++      
+```
+
+**File**: `src/mcp_memory_service/storage/mixins/migrations.py` (modified, +2/-0)
+```diff
+@@ -383,6 +383,7 @@ def _add_store_column():
+                         if strict_dimension_check:
+                             raise RuntimeError(mismatch_msg)
+                         logger.warning("%s (continuing: strict dimension check disabled)", mismatch_msg)
++                    await self._revoke_hash_fallback_for_model()
+                     self._initialized = True
+                     logger.info("SQLite-vec storage initialized successfully (existing database) with embedding dimension: %s", self.embedding_dimension)
+                     return
+@@ -537,6 +538,7 @@ def _create_virtual_table_and_indexes():
+             if hasattr(self, '_seed_last_hlc_on_first_boot'):
+                 await self._run_in_thread(self._seed_last_hlc_on_first_boot, self.conn)
+ 
++            await self._revoke_hash_fallback_for_model()
+             self._initialized = True
+ 
+             logger.info("SQLite-vec storage initialized successfully with embedding dimension: %s", self.embedding_dimension)
+```
+
+**File**: `tests/unit/test_hash_fallback_guard.py` (modified, +228/-0)
+```diff
+@@ -18,10 +18,13 @@
+       on a non-empty database (for testing).
+ """
+ 
++import asyncio
+ import os
++import sqlite3
+ import shutil
+ import tempfile
+ 
++import numpy as np
+ import pytest
+ import pytest_asyncio
+ 
+@@ -67,6 +70,222 @@ async def temp_db_path():
+         shutil.rmtree(temp_dir, ignore_errors=True)
+ 
+ 
++@pytest.mark.asyncio
++async def test_mixed_case_memories_table_refuses_hash_fallback(monkeypatch, temp_db_path):
++    _disable_ml_backends(monkeypatch)
++    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", raising=False)
++    storage = SqliteVecMemoryStorage(temp_db_path)
++    try:
++        await storage.initialize()
++        assert storage.conn is not None
++        with storage.conn:
++            storage.conn.execute("DELETE FROM metadata WHERE key = 'hash_fallback'")
++            # SQLite needs an intermediate name for a case-only rename.
++            storage.conn.execute("ALTER TABLE memories RENAME TO intermediate")
++            storage.conn.execute("ALTER TABLE intermediate RENAME TO Memories")
++            storage.conn.execute(
++                "INSERT INTO memories(content, content_hash) VALUES ('existing', 'existing')"
 +            )
-+        return scores
++    finally:
++        await storage.close()
 +
-     async def retrieve_hybrid(
-         self,
-         query: str,
-@@ -317,6 +375,17 @@ async def retrieve_hybrid(
- 
-             all_hashes = set(bm25_scores.keys()) | set(semantic_scores.keys())
- 
-+            # Issue #2228: a memory found only by BM25 sits outside the vector
-+            # candidate pool, which says nothing about its similarity to the
-+            # query. Compute its real semantic score instead of leaving 0.0.
-+            backfill_hashes = [h for h in bm25_scores if h not in semantic_scores]
-+            if backfill_hashes:
-+                semantic_scores.update(
-+                    await self._backfill_semantic_scores(
-+                        query, backfill_hashes, effective_store, as_of
-+                    )
-+                )
++    reopened = SqliteVecMemoryStorage(temp_db_path)
++    try:
++        with pytest.raises(RuntimeError, match="1 memories and 0 embedding rows"):
++            await reopened.initialize()
++    finally:
++        await reopened.close()
 +
-             bm25_only_hashes = [h for h in all_hashes if h not in vector_memories]
-             fetched_memories = {}
-             # Issue #1724: (superseded_by, eff_superseded_at) per BM25-only hash.
++
++@pytest.mark.asyncio
++async def test_event_loop_can_release_writer_during_hash_guard(monkeypatch, temp_db_path):
++    _disable_ml_backends(monkeypatch)
++    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", raising=False)
++    storage = SqliteVecMemoryStorage(temp_db_path)
++    writer = sqlite3.connect(temp_db_path)
++    loop = asyncio.get_running_loop()
++    try:
++        await storage.initialize()
++        assert storage.conn is not None
++        with storage.conn:
++            storage.conn.execute("DELETE FROM metadata WHERE key = 'hash_fallback'")
++        storage.conn.execute("PRAGMA busy_timeout = 1500")
++        writer.execute("BEGIN IMMEDIATE")
++
++        def release_on_lock_attempt(statement):
++            if statement == "BEGIN IMMEDIATE":
++                loop.call_soon_threadsafe(writer.rollback)
++
++        storage.conn.set_trace_callback(release_on_lock_attempt)
++        await storage._initialize_hash_embedding_fallback()
++        assert not writer.in_transaction
++    finally:
++        if storage.conn:
++            storage.conn.set_trace_callback(None)
++        await storage.close()
++        writer.close()
++
++
++@pytest.mark.asyncio
++async def test_hash_fallback_reopens_for_tag_lookup(monkeypatch, temp_db_path):
++    _disable_ml_backends(monkeypatch)
++    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", raising=False)
++    content = "Use gh CLI for downloads."
++    memory = Memory(
++        content=content, content_hash=generate_content_hash(content), tags=["github"]
++    )
++    storage = SqliteVecMemoryStorage(temp_db_path)
++    try:
++        await storage.initialize()
++        ok, message = await storage.store(memory)
++        assert ok, message
++    finally:
++        await storage.close()
++
++    reopened = SqliteVecMemoryStorage(temp_db_path)
++    try:
++        await reopened.initialize()
++        results = await reopened.search_by_tags(["github"])
++        assert [item.content for item in results] == [content]
++    finally:
++        await reopened.close()
++
++
++@pytest.mark.asyncio
++async def test_explicit_refusal_wins_on_marked_db(monkeypatch, temp_db_path):
++    _disable_ml_backends(monkeypatch)
++    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", raising=False)
++    storage = SqliteVecMemoryStorage(temp_db_path)
++    await storage.initialize()
++    await storage.close()
++
++    monkeypatch.setenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", "0")
++    reopened = SqliteVecMemoryStorage(temp_db_path)
++    try:
++        with pytest.raises(RuntimeError, match="set to refuse"):
++            await reopened.initialize()
++    finally:
++        await reopened.close()
++
++
++@pytest.mark.asyncio
++async def test_model_backend_clears_marker_on_empty_db(monkeypatch, temp_db_path):
++    _disable_ml_backends(monkeypatch)
++    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", raising=False)
++    storage = SqliteVecMemoryStorage(temp_db_path)
++    await storage.initialize()
++    assert storage.conn.execute(
++        "SELECT 1 FROM metadata WHERE key = 'hash_fallback'"
++    ).fetchone()
++    await storage.close()
++
++    reopened = SqliteVecMemoryStorage(temp_db_path)
++    monkeypatch.setattr(embeddings_mod, "SENTENCE_TRANSFORMERS_AVAILABLE", True)
++    monkeypatch.setitem(embeddings_mod._MODEL_CACHE, reopened.embedding_model_name, object())
++    monkeypatch.setitem(embeddings_mod._DIMENSION_CACHE, reopened.embedding_model_name, 384)
++    try:
++        await reopened.initialize()
++        assert not reopened.conn.execute(
++            "SELECT 1 FROM metadata WHERE ke
 ```
 
-**File**: `tests/unit/test_hybrid_semantic_backfill_2228.py` (added, +211/-0)
+---
+
+### Incident Patch 2: `6db4bc70` (2026-12-13)
+**Commit Message**: fix(storage): retrieve() raises StorageError when it cannot search (#1467) (#2234)
+
+* fix(storage): retrieve() raises StorageError when it cannot search (#1467)
+
+An empty list now means the search ran and matched nothing. Not initialized,
+no embedding model, failed query embedding and query failures raise a typed
+StorageError, chained with 'from e' where there is a cause.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(storage): pin each #1467 error test to its raise site
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): fragment for #2234
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(storage): retrieve_hybrid keeps keyword matches when retrieve() raises (#1467)
+
+retrieve() now raises StorageError when the query cannot be embedded.
+retrieve_hybrid() ran it inside asyncio.gather() with the BM25 search,
+so the error dropped the keyword half and the outer catch returned [].
+Catch StorageError in the vector task only and fall back to BM25.
+
+Regression test fails without the change and passes with it.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): /mcp tests use their own storage, not the first test's closed one (
+
+**File**: `changelog.d/2234.fixed.md` (added, +8/-0)
 ```diff
-@@ -0,0 +1,211 @@
-+"""Semantic score backfill for BM25-only hits in weighted hybrid fusion (#2228).
+@@ -0,0 +1,8 @@
++- **`retrieve()` on sqlite-vec returned `[]` when it could not search at all (#2234, closes #1467).**
++  A closed connection, an uninitialized storage, a missing embedding model and a failed
++  query embedding all came back as an empty result, so callers could not tell "nothing
++  matched" from "the backend is broken". `SqliteVecMemoryStorage.retrieve()` now raises
++  a typed `StorageError` (chained to the original error) in those cases. An empty
++  database or no match still returns `[]`. `retrieve_hybrid()` catches that error in its
++  vector half, so keyword matches are still returned when only embedding fails.
++  Contributed by @tonydzi.
+```
+
+**File**: `src/mcp_memory_service/storage/base.py` (modified, +10/-0)
+```diff
+@@ -29,6 +29,16 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
++class StorageError(RuntimeError):
++    """A read could not be carried out, as opposed to finding nothing.
 +
-+``retrieve_hybrid()`` used to leave ``semantic_score = 0.0`` for a memory that
-+BM25 found but the vector leg did not return, even when that memory was close to
-+the query. Its fused score then depended on ``n_results`` (the vector pool size).
++    Raised by ``SqliteVecMemoryStorage.retrieve()`` when the backend is not
++    initialized, has no embedding model, cannot embed the query, or fails
++    during the query. An empty result (``[]``) means the search ran and
++    matched nothing. Issue #1467.
++    """
++
++
+ class EmbeddingModelMismatchError(RuntimeError):
+     """Exception raised when embedding models between local and remote storage don't match."""
+ 
+```
+
+**File**: `src/mcp_memory_service/storage/mixins/hybrid.py` (modified, +22/-9)
+```diff
+@@ -8,6 +8,7 @@
+ 
+ from ...compat import _sanitize_log_value
+ from ...models.memory import MemoryQueryResult
++from ..base import StorageError
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -343,15 +344,27 @@ async def retrieve_hybrid(
+                     store=effective_store,
+                 )
+             )
+-            vector_task = asyncio.create_task(
+-                self.retrieve(
+-                    query,
+-                    pool_k,
+-                    include_superseded=include_superseded,
+-                    store=effective_store,
+-                    as_of=as_of,
+-                )
+-            )
++
++            async def _vector_or_empty():
++                # Issue #1467: retrieve() raises StorageError when the vector
++                # half cannot run (e.g. the embedding provider is down). Keep
++                # the BM25 half instead of losing it in gather().
++                try:
++                    return await self.retrieve(
++                        query,
++                        pool_k,
++                        include_superseded=include_superseded,
++                        store=effective_store,
++                        as_of=as_of,
++                    )
++                except StorageError as e:
++                    logger.warning(
++                        "Vector half of hybrid search unavailable, using keyword matches only: %s",
++                        _sanitize_log_value(e),
++                    )
++                    return []
++
++            vector_task = asyncio.create_task(_vector_or_empty())
+ 
+             bm25_results, vector_results = await asyncio.gather(bm25_task, vector_task)
+ 
+```
+
+**File**: `src/mcp_memory_service/storage/mixins/retrieve.py` (modified, +9/-4)
+```diff
+@@ -20,6 +20,7 @@
+     pass
+ 
+ from ...models.memory import Memory, MemoryQueryResult
++from ..base import StorageError
+ from ..read_policy import should_raise_read_error
+ 
+ logger = logging.getLogger(__name__)
+@@ -71,20 +72,22 @@ async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str
+         migration 021 have no superseded_at; their replacement moment is
+         approximated with the successor's created_at.
+         """
++        # Issue #1467: "could not search" raises StorageError; only a search
++        # that ran and matched nothing returns [].
+         try:
+             if not self.conn:
+                 logger.error("Database not initialized")
+-                return []
++                raise StorageError("retrieve(): database not initialized")
+ 
+             if not self.embedding_model:
+                 logger.warning("No embedding model available, cannot perform semantic search")
+-                return []
++                raise StorageError("retrieve(): no embedding model available")
+ 
+             try:
+                 query_embedding = self._generate_embedding(query)
+             except Exception as e:
+                 logger.error("Failed to generate query embedding: %s", _sanitize_log_value(e))
+-                return []
++                raise StorageError("retrieve(): failed to generate query embedding") from e
+ 
+             def _count_embeddings():
+                 cursor = self.conn.execute('SELECT COUNT(*) FROM memory_embeddings')
+@@ -276,10 +279,12 @@ def search_memories():
+             logger.debug("Retrieved %d memories for query: %s", len(results), _sanitize_log_value(query))
+             return results
+ 
++        except StorageError:
++            raise
+         except Exception as e:
+             logger.error("Failed to retrieve memories: %s", _sanitize_log_value(e))
+             logger.error(traceback.format_exc())
+-            return []
++            raise StorageError("retrieve(): query failed") from e
+ 
+     async def search_by_tag(self, tags: List[str], time_start: Optional[float] = None, include_superseded: bool = True) -> List[Memory]:
+         """Search memories by tags with optional time filtering.
+```
+
+**File**: `tests/storage/test_1467_retrieve_raises_on_broken_backend.py` (added, +107/-0)
+```diff
+@@ -0,0 +1,107 @@
++"""Regression test for issue #1467.
++
++``SqliteVecMemoryStorage.retrieve()`` returned ``[]`` both when the search ran
++and matched nothing and when no search could run (closed connection, storage
++not initialized, no embedding model, query embedding failed). A caller could
++not tell the two apart. Now the second group raises ``StorageError``; only a
++search that ran returns ``[]``.
++
++These tests drive the real sqlite-vec storage, not a mock of ``retrieve()``.
 +"""
 +
-+import math
++import hashlib
 +import os
-+import shutil
-+import tempfile
-+import time
 +
 +import pytest
 +import pytest_asyncio
 +
 +from mcp_memory_service.models.memory import Memory
++from mcp_memory_service.storage.base import StorageError
 +from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
-+from mcp_memory_service.utils.hashing import generate_content_hash
-+
-+# Target angle 0.75 rad from the query anchor: cosine ~0.7317, distance ~0.2683.
-+_TARGET_SEMANTIC = max(0.0, 1.0 - (1.0 - math.cos(0.75)) / 2.0)
-+
-+
-+class _ControlledEmbeddingStorage(SqliteVecMemoryStorage):
-+    def _generate_embedding(self, text: str) -> list[float]:
-+        dim = self.embedding_dimension or 384
-+        vec = [0.0] * dim
-+        if "SEMANTIC_CLOSE_" in text:
-+            idx = int(text.split("SEMANTIC_CLOSE_")[1].split()[0])
-+            angle = 0.2 + 0.005 * idx  # all closer to the query than the target
-+            vec[0], vec[1] = math.cos(angle), math.sin(angle)
-+        elif "LEXICAL_TARGET" in text:
-+            vec[0], vec[1] = math.cos(0.75), math.sin(0.75)
-+        elif "QUERY_ANCHOR" in text:
-+            vec[0] = 1.0
-+        else:
-+            vec[0], vec[1] = math.cos(1.2), math.sin(1.2)
-+        return vec
 +
 +
 +@pytest_asyncio.fixture
-+async def storage():
-+    tmp = tempfile.mkdtemp(prefix="mcp-test-hybrid-2228-")
-+    st = _ControlledEmbeddingStorage(os.path.join(tmp, "hybrid.db"))
-+    await st.initialize()
-+    yield st
-+    await st.close()
-+    shutil.rmtree(tmp, ignore_errors=True)
++async def storage(temp_db_path):
++    s = SqliteVecMemoryStorage(os.path.join(temp_db_path, "test_1467.db"))
++    await s.initialize()
++    try:
++        yield s
++    finally:
++        await s.close()
 +
 +
-+def _memory(content: str, offset: float = 0.0) -> Memory:
-+    now = time.time() + offset
++def _memory(content: str) -> Memory:
 +    return Memory(
 +        content=content,
-+        content_hash=generate_content_hash(content),
-+        tags=["hybrid-2228"],
-+        created_at=now,
-+        updated_at=now,
++        content_hash=hashlib.sha256(content.encode()).hexdigest(),
++        tags=["t1467"],
 +    )
-+
-+
-+async def _seed(storage):
-+    # 40 closer notes: more than the vector pool (max(2n, 30)) at small limits,
-+    # so the target is outside the vector leg yet rank 1 for BM25.
-+    for i in range(40):
-+        ok, msg = await storage.store(
-+            _memory(f"SEMANTIC_CLOSE_{i} background note", offset=i * 0.001),
-+            skip_semantic_dedup=True,
-+            store="default",
-+        )
-+        assert ok, msg
-+    target = _memory("LEXICAL_TARGET quasarflag recovery procedure", offset=2.0)
-+    ok, msg = await storage.store(target, skip_semantic_dedup=True, store="default")
-+    assert ok, msg
-+    return target
-+
-+
-+def _result_for(results, target):
-+    return next(r for r in results if r.memory.content_hash == target.content_hash)
 +
 +
 +@pytest.mark.asyncio
-+async def test_bm25_only_hit_outside_vector_pool_gets_real_semantic_score(storage):
-+    target = await _seed(storage)
-+
-+    small = await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=5, store="default")
-+    # The target is outside the vector leg at this limit.
-+    vector = await storage.retrieve("QUERY_ANCHOR quasarflag", 30, store="default")
-+    assert target.content_hash not in {r.memory.content_hash for r in vector}
-+
-+    res = _result_for(small, target)
-+    assert res.debug_info["keyword_score"] > 0.0
-+    assert res.debug_info["semantic_score"] == pytest.approx(_TARGET_SEMANTIC, abs=1e-4)
++async def test_empty_database_still_returns_empty_list(storage):
++    assert await storage.retrieve("anything at all", n_results=5) == []
 +
 +
 +@pytest.mark.asyncio
-+async def test_score_is_consistent_across_limits(storage):
-+    target = await _seed(storage)
-+
-+    small = _result_for(
-+        await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=5, store="default"),
-+        target,
-+    )
-+    # Pool of max(2 * 30, 30) = 60 covers the whole store: target is in the vector leg.
-+    large = _result_for(
-+        await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=30, store="default"),
-+        target,
-+    )
-+    assert small.debug_info["semantic_score"] == pytest.approx(
-+        large.debug_info["semantic_score"], abs=1e-4
-+    )
-+    assert small.relevance_score == pytest.approx(large.relevance_score, abs=1e-4)
++async def test_search_that_runs_still_returns_results(storage):
++    ok, _ = await storage.store(_memory("sqlite-vec retrieval regression for issue 1467"))
++    assert ok
++    results = await storage.retrieve("retrieval regression", n_results=5)
++    assert len(results) == 1
 +
 +
 +@pytest.mark.asyncio
-+async def test_backfill_ignores_rows_without_embedding(storage):
-+    target = await _seed(storage)
-+    row = storage.conn.execute(
-+        "SELECT id FROM memories WHERE content_hash = ?", (target.content_hash,)
-+    ).fetchone()
-+    storage.conn.execute("DELETE FROM memory_embeddings WHERE rowid = ?", (row[0],))
-+    storage.conn.commit()
-+
-+    scores = await storage._backfill_semantic_scores(
-+        "QUERY_ANCHOR quasarflag", [target.content_hash], "default", None
-+    )
-+    assert scores == {}
-+
-+    res = _result_for(
-+        await storage.retrieve_hybrid("QUERY_ANCHOR quasarflag", n_results=50, store="default"),
-+        target,
-+    )
-+    assert res.debug_info["semantic_score"] == 0.0
++async def test_closed_connection_raises_instead_of_empty_list(storage):
++    ok, _ = await storage.store(_memory("a memory that exists before the backend breaks"))
++    assert ok
++    storage.conn.close()  # the connection object stays set, but every query now fails
++    with pytest.raises(StorageError, match="query failed") as exc:
++        await storage.retrieve("a memory that exists", n_results=5)
++    assert exc.value.__cause__ is not None  # chained with ``from e``
 +
 +
-+async def _store_target(storage, text: s
++@pytest.mark.asyncio
++async def test_uninitialized_storage_raises(temp_db_path):
++    s = SqliteVecMemoryStorage(os.path.join(temp_db_path, "never_initialized.db"))
++    with pytest.raises(StorageError, match="not initialized"):
++        await s.retrieve("query", n_results=5)
++
++
++@pytest.mark.asyncio
++async def test_missing_embedding_model_raises(storage):
++    storage.embedding_model = None
++    with pytest.raises(StorageError, match="no embedding model"):
++        await storage.retrieve("query", n_results=5)
++
++
++@pytest.mark.asyncio
++async def test_failed_query_embedding_raises(storage, monkeypatch):
++    def boom(_text):
++        raise RuntimeError("embedding backend unavailable")
++
++    monkeypatch.setattr(storage, "_generate_embedding", boom)
++    with pytest.raises(StorageError, match="query embedding") as exc:
++        await storage.retrieve("query", n_results=5)
++    assert isinstance(exc.value.__cause__, RuntimeError)
++
++
++@pytest.mark.asyncio
++async def test_hybrid_keeps_keyword_matches_when_embedding_fails(storage, monkeypatch):
++    # retrieve() now raises when the query cannot be embedded; retrieve_hybrid()
++    # must still return the BM25 half instead of dropping everything.
++    for text in (
++        "Zanzibar keyword only row for issue 1467",
++        "Nightly backups run at two",
++        "The cache expires after an hour",
++        "Deploys go out on Tuesdays",
++    ):
++        ok, _ = await storage.store(_memory(text))
++        assert ok
++
++    def boom(_text):
++        raise RuntimeError("embedding backend unavailable")
++
++    monkeypatch.setattr(storage, "_generate_embedding", boom)
++    results = await storage.retrieve_hybrid("Zanzibar", n_results=5)
++    assert any("Zanzibar" in r.memory.content for r in results)
+```
+
+**File**: `tests/web/api/test_jsonrpc_endpoint.py` (modified, +18/-5)
+```diff
+@@ -51,6 +51,16 @@ def test_app(initialized_storage, monkeypatch):
+ 
+     set_storage(initialized_storage)
+ 
++    # `/mcp` caches one MemoryServer in a module global, built over whatever
++    # storage was current on the first tools/call. Without this reset every
++    # later test in the file talks to the first test's storage, which its
++    # fixture has already closed: memory_store fails with "Database not
++    # initialized" and memory_search used to answer with an empty result that
++    # echoes the query, so the content assertions passed on a store that
++    # never happened. Issue #1467 made that search an error.
++    from mcp_memory_service.web.api import mcp as mcp_api
++    monkeypatch.setattr(mcp_api, "_memory_server", None)
++
+     async def mock_user():
+         return AuthenticationResult(
+             authenticated=True, client_id="test", scope="read write admin", auth_method="test",
+@@ -242,8 +252,10 @@ def test_mcp_tools_call_reads_x_agent_id_header(test_app):
+     search_body = response_search.json()
+     memories = search_body["result"]["content"][0]["text"]
+     
+-    # Should find the memory when searching by agent_id="zero"
+-    assert "GraphQL schema design" in memories
++    # Should find the memory when searching by agent_id="zero". Assert on the
++    # part of the stored content that is not in the query: an empty result
++    # echoes the query back, so matching the query text proves nothing.
++    assert "patterns and best practices" in memories
+ 
+ 
+ @pytest.mark.integration
+@@ -297,8 +309,9 @@ def test_mcp_explicit_arg_overrides_header(test_app):
+     search_body_tpol = response_search_tpol.json()
+     memories_tpol = search_body_tpol["result"]["content"][0]["text"]
+     
+-    # Should find the memory when searching by explicit agent_id="tpol"
+-    assert "Microservices communication" in memories_tpol
++    # Should find the memory when searching by explicit agent_id="tpol".
++    # "service mesh" is in the stored content but not in the query.
++    assert "service mesh" in memories_tpol
+     
+     # Search by header agent_id="zero" should NOT find it (precedence test)
+     response_search_zero = test_app.post(
+@@ -325,5 +338,5 @@ def test_mcp_explicit_arg_overrides_header(test_app):
+     # Either no memories found message or empty results, but not the target content
+     if "No memories found" not in memories_zero:
+         # If memories were found, ensure our target memory is not among them
+-        assert "Microservices communication" not in memories_zero
++        assert "service mesh" not in memories_zero
+     # If "No memories found" message, that's what we want - the filter worked correctly
 ```
 
 ---
 
-### Incident Patch 2: `4e48c94a` (2026-12-11)
-**Commit Message**: fix(dashboard): restore transparent links in dense memory graphs (#2240)
+### Incident Patch 3: `d5af975a` (2026-12-13)
+**Commit Message**: fix(ingestion): keep a short document as one chunk instead of dropping it (#2238)
 
-* fix(dashboard): keep dense memory graphs readable
+* fix(ingestion): keep short documents as one chunk
 
-* fix(dashboard): refresh fullscreen graph counts after filtering
+TextChunker.chunk_text() returned no chunks when the whole document was
+shorter than min_chunk_size, so ingesting a short note reported success with
+0 chunks stored and dropped the text. The minimum now applies only to chunks
+produced by splitting, and section-aware Markdown chunking falls back to one
+whole-document chunk.
 
----------
+* fix(ingestion): keep the whole document when every section is too short
 
-Co-authored-by: Henry <[REDACTED_EMAIL]>
+chunk_by_sections() fell back to chunk_text(), which split the document by
+paragraphs and then dropped every piece below min_chunk_size, so a document
+made of short headings still produced no chunks and was lost. chunk_text()
+now keeps the stripped document as one chunk when the splitter returns
+nothing, which covers that fallback and the same case on the plain path.
 
-**File**: `changelog.d/2239.fixed.md` (added, +7/-0)
+* fix(ingestion): split dropped pieces into bounded chunks
+
+Keeping every piece that the splitters discarded as one whole-document
+chunk still exceeded chunk_size: three 55 character paragraphs with
+chunk_size=100, min_chunk_size=60 and chunk_overlap=0 came back as a
+single 169 character chu
+
+**File**: `changelog.d/2238.fixed.md` (added, +8/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+- **Dense 3D memory graphs retain transparent links and readable node glows (#2239).**
-+  Correct the numeric `linkOpacity` contract and encode per-link focus opacity in
-+  RGBA colors. Reduce bloom and node halos. Generic connections based only on
-+  temporal proximity are hidden initially and can be shown in both graph views;
-+  typed relationships and links with additional evidence remain visible.
-+  Filtering keeps independent objects for the normal and fullscreen simulations.
-+  The fullscreen node/edge counter follows filter changes.
+@@ -0,0 +1,8 @@
++- **Short documents are ingested as one chunk instead of being dropped.**
++  Text shorter than `min_chunk_size` (100 characters by default) made
++  `chunk_text()` return no chunks, so ingesting a short note or runbook
++  reported success with 0 chunks stored and lost the text. The minimum now
++  applies only to chunks produced by splitting, and a document whose pieces
++  are all below the minimum, such as short headings with short sections or a
++  few short paragraphs, is split into chunks no larger than `chunk_size`
++  instead of being dropped.
 ```
 
-**File**: `src/mcp_memory_service/web/static/app.js` (modified, +74/-31)
+**File**: `src/mcp_memory_service/ingestion/chunker.py` (modified, +197/-9)
 ```diff
-@@ -860,6 +860,9 @@ class MemoryDashboard {
-         document.getElementById('graphLimitSelect')?.addEventListener('change', this.handleGraphRefresh.bind(this));
-         document.getElementById('graphMinConnectionsSelect')?.addEventListener('change', this.handleGraphRefresh.bind(this));
-         document.getElementById('graphDegreeSlider')?.addEventListener('input', this.handleGraphDegreeChange.bind(this));
-+        document.querySelectorAll('[data-graph-temporal-links]').forEach(control => {
-+            control.addEventListener('change', this.handleGraphTemporalChange.bind(this));
-+        });
-         document.getElementById('graphDimensionBtn')?.addEventListener('click', this.toggleGraphDimension.bind(this));
-         document.querySelectorAll('[data-graph-layout]').forEach(button => {
-             button.addEventListener('click', () => this.setGraphLayout(button.dataset.graphLayout));
-@@ -8061,13 +8064,6 @@ class MemoryDashboard {
-             relationship_type: e.relationship_type || 'related'
-         }));
- 
--        // Neighbor map for hover highlighting
--        const neighbors = new Map();
--        nodes.forEach(n => neighbors.set(n.id, new Set([n.id])));
--        links.forEach(l => {
--            neighbors.get(l.source)?.add(l.target);
--            neighbors.get(l.target)?.add(l.source);
--        });
-         let highlightNode = null;
-         const linkEndId = (end) => (end && end.id !== undefined) ? end.id : end;
- 
-@@ -8091,26 +8087,33 @@ class MemoryDashboard {
-                     blending: THREE.AdditiveBlending,
-                     transparent: true,
-                     depthWrite: false,
--                    opacity: 0.75
-+                    opacity: 0.6
-                 });
-                 const sprite = new THREE.Sprite(mat);
--                const s = 4 + Math.sqrt(node.connections || 1) * 2.5;
-+                const s = 3 + Math.sqrt(node.connections || 1) * 1.5;
-                 sprite.scale.set(s, s, 1);
-                 node.__mat = mat;
-                 node.__baseColor = baseHex;
-                 return sprite;
-             })
--            .linkColor(d => edgeColors[d.relationship_type] || edgeColors['related'])
--            .linkOpacity(d => {
-+            // linkOpacity accepts a number, not an accessor. Per-link alpha
-+            // belongs in linkColor; passing a function produces NaN opacity.
-+            .linkOpacity(1)
-+            .linkColor(d => {
-+                const color = edgeColors[d.relationship_type] || edgeColors['related'];
-+                let opacity = 0.12;
-                 if (this._graphFocusedNode) {
-                     const s = linkEndId(d.source);
-                     const t = linkEndId(d.target);
-                     const fId = this._graphFocusedNode.id;
--                    if (s === fId || t === fId) return 0.55;
--                    if (this._graphFocusNeighbors.has(s) && this._graphFocusNeighbors.has(t)) return 0.16;
--                    return 0.025;
-+                    if (s === fId || t === fId) opacity = 0.55;
-+                    else if (this._graphFocusNeighbors.has(s) && this._graphFocusNeighbors.has(t)) opacity = 0.12;
-+                    else opacity = 0.015;
-                 }
--                return 0.32;
-+                const r = parseInt(color.slice(1, 3), 16);
-+                const g = parseInt(color.slice(3, 5), 16);
-+                const b = parseInt(color.slice(5, 7), 16);
-+                return `rgba(${r},${g},${b},${opacity})`;
-             })
-             .linkCurvature(0.25)
-             .linkWidth(d => {
-@@ -8147,11 +8150,22 @@ class MemoryDashboard {
-                 if (this._graphFocusedNode) {
-                     return; // Retain focus opacities while focus mode is active
-                 }
-+                // Filters replace the renderer's data in place. Use the live
-+                // nodes and edges so newly shown neighbours highlight too.
-+                const liveData = Graph.graphData();
-+                const nearIds = new Set(highlightNode ? [highlightNode] : []);
-+                if (highlightNode) {
-+                    liveData.links.forEach(link => {
-+                        const s = linkEndId(link.source), t = linkEndId(link.target);
-+                        if (s === highlightNode) nearIds.add(t);
-+                        if (t === highlightNode) nearIds.add(s);
-+                    });
-+                }
-                 // Dim non-neighbor sprites; relight neighbors
--                nodes.forEach(n => {
-+                liveData.nodes.forEach(n => {
-                     if (!n.__mat) return;
--                    const near = !highlightNode || neighbors.get(highlightNode)?.has(n.id);
--                    n.__mat.opacity = near ? 0.75 : 0.1;
-+                    const near = !highlightNode || nearIds.has(n.id);
-+                    n.__mat.opacity = near ? 0.6 : 0.1;
-                     n.__mat.color.set(near ? n.__baseColor : '#223047');
-                 });
-                 Graph.link
+@@ -75,18 +75,12 @@ def chunk_text(self, text: str, metadata: Dict[str, Any] = None) -> List[Tuple[s
+         Returns:
+             List of (chunk_text, chunk_metadata) tuples
+         """
+-        if not text or len(text.strip()) < self.strategy.min_chunk_size:
++        stripped = text.strip() if text else ""
++        if not stripped:
+             return []
+         
+         metadata = metadata or {}
+-        
+-        # Try different chunking strategies in order of preference
+-        if self.strategy.respect_paragraph_boundaries:
+-            chunks = self._chunk_by_paragraphs(text)
+-        elif self.strategy.respect_sentence_boundaries:
+-            chunks = self._chunk_by_sentences(text)
+-        else:
+-            chunks = self._chunk_by_characters(text)
++        chunks = self._split_document(text, stripped)
+         
+         # Add metadata to each chunk
+         result = []
+@@ -103,6 +97,42 @@ def chunk_text(self, text: str, metadata: Dict[str, Any] = None) -> List[Tuple[s
+         logger.debug("Created %d chunks from %d characters", len(chunks), len(text))
+         return result
+     
++    def _split_document(self, text: str, stripped: str) -> List[str]:
++        """
++        Split an accepted document with the configured strategy.
++
++        min_chunk_size governs chunks produced by splitting, not a whole
++        document that is shorter than it: returning [] made ingestion of a
++        short file report success while storing nothing. A document below
++        min_chunk_size but above chunk_size still has to respect chunk_size,
++        so it goes through the same bounded rebuild as the dropped pieces.
++
++        A non-blank document can also produce nothing when every piece the
++        splitter sees is below min_chunk_size: a short heading with short
++        sections is the usual case. Reporting a successful ingest while
++        storing nothing loses the text, so the chunks are rebuilt from the
++        document instead. The rebuilt chunks still honour chunk_size: a long
++        document must not arrive as one oversized chunk that no reader can
++        split again.
++
++        Args:
++            text: Text content to chunk, as given by the caller
++            stripped: The same text with surrounding whitespace removed
++
++        Returns:
++            List of non-empty chunks, never empty
++        """
++        if len(stripped) < self.strategy.min_chunk_size:
++            return self._recover_dropped_units(stripped)
++        if self.strategy.respect_paragraph_boundaries:
++            chunks = self._chunk_by_paragraphs(text)
++        elif self.strategy.respect_sentence_boundaries:
++            chunks = self._chunk_by_sentences(text)
++        else:
++            chunks = self._chunk_by_characters(text)
++
++        return chunks or self._recover_dropped_units(stripped)
++
+     def _chunk_by_paragraphs(self, text: str) -> List[str]:
+         """
+         Chunk text by paragraph boundaries, respecting size limits.
+@@ -230,6 +260,159 @@ def _chunk_by_characters(self, text: str) -> List[str]:
+         
+         return chunks
+     
++    def _recover_dropped_units(self, text: str) -> List[str]:
++        """
++        Rebuild chunks for a document whose split pieces were all dropped.
++
++        min_chunk_size filters the pieces a splitter produces during normal
++        splitting. It must not remove text from a document that was already
++        accepted for ingestion, so the pieces are packed again without that
++        filter. A document that already fits in one chunk stays whole, and a
++        longer one is packed up to chunk_size so no chunk exceeds the limit.
++
++        Args:
++            text: Non-blank document text
++
++        Returns:
++            List of non-empty chunks, each at most chunk_size characters
++        """
++        if len(text) <= self.strategy.chunk_size:
++            return [text]
++
++        units, joiner = self._document_units(text)
++        if units is None:
++            return self._split_into_windows(text)
++
++        return self._pack_units(units, joiner) or [text]
++
++    def _document_units(self, text: str) -> Tuple[List[str] | None, str]:
++        """
++        Split the text at the boundary its strategy cares about.
++
++        Args:
++            text: Non-blank document text
++
++        Returns:
++            The pieces and the text that joins them, or None for the character
++            strategy, which has no boundary and is split into fixed windows
++        """
++        if self.strategy.respect_paragraph_boundaries:
++            return self.paragraph_separator.split(text), "\n\n"
++        if self.strategy.respect_sentence_boundaries:
++            return self.sentence_endings.split(text), " "
++        return None, ""
++
++    def _pack_units(self, units: List[str], joiner: str) -> List[str]:
++        """
++        Pack units into chunks of at most chunk_size, dropping none.
++
++        Args:
++            units: Text pieces in document order
++            joiner: Text that separat
 ```
 
-**File**: `src/mcp_memory_service/web/static/i18n/de.json` (modified, +2/-0)
+**File**: `tests/unit/test_chunker_short_document.py` (added, +144/-0)
 ```diff
-@@ -1,4 +1,6 @@
- {
-+  "analytics.temporalLinks": "Rein zeitliche Verbindungen",
-+  "analytics.temporalLinksTip": "Allgemeine Verbindungen anzeigen, die nur auf zeitlicher Nähe beruhen",
-   "actions.addMemory": "Erinnerung hinzufügen",
-   "actions.advancedSearch": "Erweiterte Suche",
-   "actions.browseTags": "Tags durchsuchen",
-```
-
-**File**: `src/mcp_memory_service/web/static/i18n/en.json` (modified, +2/-0)
-```diff
-@@ -1,4 +1,6 @@
- {
-+  "analytics.temporalLinks": "Time-only links",
-+  "analytics.temporalLinksTip": "Show generic connections based only on time proximity",
-   "meta.title": "MCP Memory Service - Dashboard",
-   "meta.language.code": "en",
-   "meta.language.nativeName": "English",
-```
-
-**File**: `src/mcp_memory_service/web/static/i18n/es.json` (modified, +2/-0)
-```diff
-@@ -1,4 +1,6 @@
- {
-+  "analytics.temporalLinks": "Enlaces solo temporales",
-+  "analytics.temporalLinksTip": "Mostrar conexiones genéricas basadas solo en la proximidad temporal",
-   "actions.addMemory": "Agregar Memoria",
-   "actions.advancedSearch": "Búsqueda Avanzada",
-   "actions.browseTags": "Explorar Etiquetas",
-```
-
-**File**: `src/mcp_memory_service/web/static/i18n/fr.json` (modified, +2/-0)
-```diff
-@@ -1,4 +1,6 @@
- {
-+  "analytics.temporalLinks": "Liens purement temporels",
-+  "analytics.temporalLinksTip": "Afficher les liens génériques fondés uniquement sur la proximité temporelle",
-   "actions.addMemory": "Ajouter Mémoire",
-   "actions.advancedSearch": "Recherche Avancée",
-   "actions.browseTags": "Parcourir Tags",
-```
-
-**File**: `src/mcp_memory_service/web/static/i18n/hi.json` (modified, +2/-0)
-```diff
-@@ -1,4 +1,6 @@
- {
-+  "analytics.temporalLinks": "केवल समय आधारित संबंध",
-+  "analytics.temporalLinksTip": "केवल समय की निकटता पर आधारित सामान्य संबंध दिखाएँ",
-   "meta.title": "MCP मेमोरी सेवा - डैशबोर्ड",
-   "meta.language.code": "hi",
-   "meta.language.nativeName": "हिन्दी",
-```
-
-**File**: `src/mcp_memory_service/web/static/i18n/id.json` (modified, +2/-0)
-```diff
-@@ -1,4 +1,6 @@
- {
-+  "analytics.temporalLinks": "Tautan waktu saja",
-+  "analytics.temporalLinksTip": "Tampilkan hubungan umum yang hanya berdasarkan kedekatan waktu",
-   "meta.title": "MCP Memory Service - Dasbor",
-   "meta.language.code": "id",
-   "meta.language.nativeName": "Bahasa Indonesia",
+@@ -0,0 +1,144 @@
++"""A document shorter than min_chunk_size must still produce one chunk.
++
++The loaders feed the whole file text to TextChunker. Dropping a short file
++means ingestion reports success while storing nothing, so the text is lost.
++"""
++
++from pathlib import Path
++
++import pytest
++
++from mcp_memory_service.ingestion.chunker import ChunkingStrategy, TextChunker
++from mcp_memory_service.ingestion.text_loader import TextLoader
++
++SHORT_TEXT = "Deploy runbook: restart the worker, then check the queue depth."
++
++
++def test_short_text_is_returned_as_one_chunk() -> None:
++    chunker = TextChunker(ChunkingStrategy())
++
++    chunks = chunker.chunk_text(SHORT_TEXT)
++
++    assert [text for text, _ in chunks] == [SHORT_TEXT]
++    assert chunks[0][1]["total_chunks"] == 1
++
++
++def test_whitespace_only_text_still_produces_no_chunks() -> None:
++    chunker = TextChunker(ChunkingStrategy())
++
++    assert chunker.chunk_text("   \n\t  ") == []
++
++
++@pytest.mark.asyncio
++async def test_short_text_file_is_not_silently_dropped(tmp_path: Path) -> None:
++    note = tmp_path / "runbook.txt"
++    note.write_text(SHORT_TEXT, encoding="utf-8")
++
++    chunks = [chunk async for chunk in TextLoader().extract_chunks(note)]
++
++    assert [chunk.content for chunk in chunks] == [SHORT_TEXT]
++
++
++@pytest.mark.asyncio
++async def test_short_markdown_with_a_header_is_not_silently_dropped(
++    tmp_path: Path,
++) -> None:
++    note = tmp_path / "runbook.md"
++    note.write_text("# Runbook\n\nRestart the worker.", encoding="utf-8")
++
++    chunks = [chunk async for chunk in TextLoader().extract_chunks(note)]
++
++    assert [chunk.content for chunk in chunks] == ["# Runbook\n\nRestart the worker."]
++
++
++SHORT_SECTIONS = ("# A\n\n\n" * 18).rstrip()
++
++
++def test_document_whose_sections_are_all_too_short_still_produces_a_chunk() -> None:
++    chunker = TextChunker(ChunkingStrategy())
++
++    assert len(SHORT_SECTIONS) > ChunkingStrategy().min_chunk_size
++    chunks = chunker.chunk_by_sections(SHORT_SECTIONS)
++
++    assert [text for text, _ in chunks] == [SHORT_SECTIONS]
++
++
++def test_paragraph_split_that_drops_every_piece_keeps_the_whole_text() -> None:
++    chunker = TextChunker(ChunkingStrategy())
++
++    chunks = chunker.chunk_text(SHORT_SECTIONS)
++
++    assert [text for text, _ in chunks] == [SHORT_SECTIONS]
++    assert chunks[0][1]["total_chunks"] == 1
++
++
++@pytest.mark.asyncio
++async def test_markdown_whose_sections_are_all_too_short_is_not_dropped(
++    tmp_path: Path,
++) -> None:
++    note = tmp_path / "headings.md"
++    note.write_text(SHORT_SECTIONS, encoding="utf-8")
++
++    chunks = [chunk async for chunk in TextLoader().extract_chunks(note)]
++
++    assert [chunk.content for chunk in chunks] == [SHORT_SECTIONS]
++
++
++# Rebuilding dropped pieces must still respect chunk_size: a document that is
++# longer than one chunk cannot come back as a single chunk that exceeds it.
++
++TIGHT_STRATEGY = ChunkingStrategy(chunk_size=100, min_chunk_size=60, chunk_overlap=0)
++
++
++def test_dropped_paragraphs_come_back_as_bounded_chunks() -> None:
++    chunker = TextChunker(TIGHT_STRATEGY)
++    paragraphs = ["A" * 55, "B" * 55, "C" * 55]
++    document = "\n\n".join(paragraphs)
++
++    assert len(document) > TIGHT_STRATEGY.chunk_size
++    chunks = chunker.chunk_text(document)
++
++    assert [text for text, _ in chunks] == paragraphs
++    assert all(len(text) <= TIGHT_STRATEGY.chunk_size for text, _ in chunks)
++    assert chunks[0][1]["total_chunks"] == 3
++
++
++def test_dropped_pieces_are_packed_up_to_the_chunk_size() -> None:
++    chunker = TextChunker(TIGHT_STRATEGY)
++    paragraphs = [f"{index:02d}" + "x" * 53 for index in range(12)]
++    document = "\n\n".join(paragraphs)
++
++    chunks = [text for text, _ in chunker.chunk_text(document)]
++
++    assert len(chunks) == len(paragraphs)
++    assert all(len(text) <= TIGHT_STRATEGY.chunk_size for text in chunks)
++    assert all(text.strip() for text in chunks)
++    assert "\n\n".join(chunks) == document
++
++
++def test_short_document_that_fits_in_one_chunk_is_not_split() -> None:
++    chunker = TextChunker(TIGHT_STRATEGY)
++    document = "\n\n".join(["A" * 30, "B" * 30])
++
++    assert len(document) <= TIGHT_STRATEGY.chunk_size
++    assert [text for text, _ in chunker.chunk_text(document)] == [document]
++
++
++# A document below min_chunk_size is accepted whole, but that must not turn it
++# into one chunk larger than chunk_size when the caller asked for smaller ones.
++# TextLoader leaves min_chunk_size at its default, so this is the ordinary case
++# for a caller that only lowers chunk_size.
++SMALL_CHUNK_STRATEGY = ChunkingStrategy(
++    chunk_size=50, min_chunk_size=100, chunk_overlap=0
++)
++
++
++def test_short_document_below_min_chunk_size_respects_a_smaller_chunk_size() -> None:
++    chunker = TextChunker(SMALL_CHUNK_STRATEGY)
++    document = "\n\n".join(["A" * 40, "B" * 40])
++
++    assert len(document) < SMALL_CHUNK_STRATEGY.min_chunk_size
++    chunks = [text for text, _ in chunker.chunk_text(document)]
++
++    
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2246** (2026-12-13): feat(dashboard): add relationship filter pills (Part of #1855) (@nighttttrain)
+- **PR #2243** (2026-12-13): fix(storage): reopen SQLite databases initialized with hash fallback after restart (@Corden404)
 - **PR #2240** (2026-12-11): fix(dashboard): restore transparent links in dense memory graphs (@hekr4jivs)
+- **PR #2238** (2026-12-13): fix(ingestion): keep a short document as one chunk instead of dropping it (@Juupeee)
 - **PR #2236** (2026-12-11): fix(hybrid): backfill semantic score for BM25-only hits in weighted fusion (@HeyImBG)
-- **PR #2233** (2026-12-10): feat(nli): --queue-cap on export, so one note cannot fill the top of the queue (@Yoel-qin)
-- **PR #2232** (2026-12-10): fix(video): bump remotion to ^4.0.410 (GHSA-2jqp-f4gr-44fr, GHSA-g6pc-6676-c23j) (@ujjwalD16)
-- **PR #2229** (2026-12-10): test: keep the developer's sync settings out of the suite (@doobidoo)
-- **PR #2227** (2026-12-09): fix(time-parser): keep the year typed after a month name (#1997) (@bardrop)
+- **PR #2234** (2026-12-13): fix(storage): retrieve() raises StorageError when it cannot search (#1467) (@tonydzi)
 
 ---
 
@@ -3338,27 +3813,22 @@ Co-authored-by: Henry <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hybrid): backfill semantic score for BM25-only hits in weighted fusion
+## X. storage): reopen SQLite databases initialized with hash fallback after restart
 
 **RULE**:
-When implementing operations in `changelog.d/2228.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2226.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb1adb2e`: hybrid): backfill semantic score for BM25-only hits in weighted fusion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a95563a7`: storage): reopen SQLite databases initialized with hash fallback after restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2228.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2226.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Hybrid search scored BM25-only matches as semantically unrelated (#2228).**
-  Under weighted fusion, a memory found by keyword search but outside the vector
-  candidate pool kept a semantic score of `0.0`, however close it was to the query,
-  so its rank changed with `n_results`. `retrieve_hybrid()` now computes the real
-  cosine similarity for those memories with one extra `vec_distance_cosine()` query
-  (same store and `as_of` scope as the vector search). Pending or embedding-less rows
-  still score `0.0`. RRF fusion is unchanged.
+- SQLite databases created with hash fallback embeddings can reopen after restart
+  with the same configuration, including for tag lookups (#2226).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3368,7 +3838,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb1adb2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a95563a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
