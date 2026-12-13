@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T11:07:13.266Z",
-  "total_records": 4007,
+  "last_updated": "2026-12-13T11:24:30.621Z",
+  "total_records": 4010,
   "domains": {
     "A": {
       "total": 40,
@@ -2292,7 +2292,7 @@
       ]
     },
     "H": {
-      "total": 1047,
+      "total": 1048,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3340,7 +3340,8 @@
         "DOM-H-34187930",
         "DOM-H-185BAC17",
         "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invari",
-        "DOM-H-A9A95FCC"
+        "DOM-H-A9A95FCC",
+        "DOM-H-8739E7EE"
       ]
     },
     "I": {
@@ -3681,7 +3682,7 @@
       ]
     },
     "K": {
-      "total": 316,
+      "total": 318,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3998,7 +3999,9 @@
         "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants",
         "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant"
+        "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant",
+        "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core"
       ]
     },
     "L": {
@@ -16798,8 +16801,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "1136209fdb04c21054d03ca688ec0b86be8b8b03cfbde1b57bf0b03cc066b94b",
-      "created_at": "2026-12-13T08:55:34.525Z"
+      "content_hash": "514812df9260ad4ec6146a7f50d0d2226f3a62cbbd532665c025c87fb804c78a",
+      "created_at": "2026-12-13T11:24:30.621Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19657,8 +19660,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "997fa37aec3f1a2d4076722b14d1f4415be34f290eb7ca5ad80be535dfa6ca60",
-      "created_at": "2026-12-13T08:42:43.533Z"
+      "content_hash": "e2fed439a205c92cf9d3a12a551e57b3ebf6167ce88a56264dbcd43edae5d4d6",
+      "created_at": "2026-12-13T11:24:29.263Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -70873,6 +70876,58 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T10:49:19.958Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-xingchen-agi-xing4-0-29b-a4b-quality-verification-intelligence-xingchen-agi-x.md",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "content_hash": "05f6d49e330cec172d8219b4102dd0c6d0d85134703bc8b5fae1931a4c8c4a35",
+      "created_at": "2026-12-13T11:23:52.314Z"
+    },
+    "DOM-H-8739E7EE": {
+      "record_id": "DOM-H-8739E7EE",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Entropy Precision Drift in 131K Vocab Softmax (BUG-XING-01)",
+      "content": "Vocabularies exceeding $2^{17}$ paired with sequence contexts over $64\\text{K}$ require chunked loss computation or fused online log-sum-exp kernels to prevent activation tensors from monopolizing the accelerator HBM.",
+      "content_hash": "883837cbba1692387b88d0df54ae4f89afd8b0ed9bd2cc5a8a5b753c01e0480c",
+      "summary": "Materializing full logits across 256K tokens causes an immediate out-of-memory fault. Casting logits to `float32` before computing cross-ent -> Vocabularies exceeding $2^{17}$ paired with sequence contexts over $64\\text{K}$ require chunked loss computation or fused online log-sum-exp",
+      "provenance": {
+        "source_uri": "project://hf-xingchen-agi-xing4.0-29b-a4b/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T11:23:55.932Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-xingchen-agi-xing4.0-29b-a4b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` sets `vocab_size: 131072`, `max_position_embeddings: 262144`, `dtype: \"bfloat16\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T11:24:24.250Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-xingchen-agi-xing4-0-29b-a4b-learnings-quality-verification-intelligence-hf-x.md",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "content_hash": "862e657cc4792a8da9dfeb2377f86dd4a5b06293a70320e2fa104e928e5228c3",
+      "created_at": "2026-12-13T11:24:26.672Z"
     }
   }
 }

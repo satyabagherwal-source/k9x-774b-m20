@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T11:07:00.784Z",
-  "total_cycles_completed": 17566,
-  "total_learnings_persisted": 17566,
-  "total_rules_promoted": 14997,
+  "last_updated": "2026-12-13T11:23:51.599Z",
+  "total_cycles_completed": 17567,
+  "total_learnings_persisted": 17567,
+  "total_rules_promoted": 15000,
   "history": [
-    {
-      "timestamp": "2026-12-12T13:03:09.861Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T13:03:24.150Z",
       "repository": "Mintplex-Labs/anything-llm",
@@ -1403,6 +1396,13 @@
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
       "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T11:23:51.599Z",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

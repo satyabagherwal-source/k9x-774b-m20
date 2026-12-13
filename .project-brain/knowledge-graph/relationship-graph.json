@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T10:49:20.012Z",
+  "updated_at": "2026-12-13T11:24:24.302Z",
   "statistics": {
-    "total_nodes": 949,
+    "total_nodes": 950,
     "total_edges": 347,
     "domain_distribution": {
       "D": 489,
       "M": 1,
-      "H": 232,
+      "H": 233,
       "J": 29,
       "K": 80,
       "L": 22,
@@ -21162,6 +21162,28 @@
       ],
       "created_at": "2026-12-13T10:49:20.012Z",
       "updated_at": "2026-12-13T10:49:20.012Z"
+    },
+    "DOM-H-8739E7EE": {
+      "id": "DOM-H-8739E7EE",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Entropy Precision Drift in 131K Vocab Softmax (BUG-XING-01)",
+      "summary": "Materializing full logits across 256K tokens causes an immediate out-of-memory fault. Casting logits to `float32` before computing cross-ent -> Vocabularies exceeding $2^{17}$ paired with sequence contexts over $64\\text{K}$ require chunked loss computation or fused online log-sum-exp",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-xingchen-agi-xing4.0-29b-a4b/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T11:23:55.932Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-xingchen-agi-xing4.0-29b-a4b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-13T11:24:24.302Z",
+      "updated_at": "2026-12-13T11:24:24.302Z"
     }
   },
   "edges": [

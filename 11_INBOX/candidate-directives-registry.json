@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T11:07:12.915Z",
+  "last_updated": "2026-12-13T11:24:30.316Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-Z9LZ",
+      "id": "CD-ASQ3",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z9LZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ASQ3-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -143087,6 +143087,57 @@
       "source_repo": "pubkey-rxdb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-286073-unhandled-rejections-when-google-drive-o.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-AOEY",
+      "directive_title": "Sinkhorn Doubly-Stochastic Normalization Invariant for Multi-Stream Residual Networks",
+      "source_repo": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AOEY-sinkhorn-doubly-stochastic-normalization-invariant-for-multi-stream-residual-net.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-AOEZ",
+      "directive_title": "Decoupled KV-LoRA Latent Projection & RoPE Stratification Invariant",
+      "source_repo": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AOEZ-decoupled-kv-lora-latent-projection-rope-stratification-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-AOF0",
+      "directive_title": "Auxiliary-Lossless Sigmoid Top-K Normalization Invariant",
+      "source_repo": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AOF0-auxiliary-lossless-sigmoid-top-k-normalization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-A649EC",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A649EC-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-D844EC",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D844EC-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-13"
     }
   ]

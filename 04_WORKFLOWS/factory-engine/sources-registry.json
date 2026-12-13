@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T10:22:12.866Z",
+    "lastChecked": "2026-12-13T11:23:06.025Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T10:22:12.866Z"
+    "lastVerified": "2026-12-13T11:23:06.025Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T11:07:04.022Z",
-    "lastVerified": "2026-12-13T11:07:04.022Z",
+    "lastChecked": "2026-12-13T11:23:55.768Z",
+    "lastVerified": "2026-12-13T11:23:55.768Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1283,5 +1283,57 @@
     "lastChecked": "2026-12-13T11:02:09.116Z",
     "revisionIdentifier": "e6bd9f7b",
     "lastVerified": "2026-12-13T11:02:09.116Z"
+  },
+  "michael-a-kuykendall-shimmy": {
+    "name": "shimmy",
+    "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
+    "lastChecked": "2026-12-13T11:22:51.046Z",
+    "revisionIdentifier": "9f6d996e",
+    "lastVerified": "2026-12-13T11:22:51.046Z"
+  },
+  "hf-xingchen-agi-xing4.0-29b-a4b": {
+    "name": "XingChen-AGI/Xing4.0-29B-A4B",
+    "officialUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T11:22:53.861Z",
+    "lastVerified": "2026-12-13T11:22:53.861Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "b668ceb210081a3f457da199b474311d484ecdc27c1ba8d000417a3710e2498c",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "infinitered-reactotron": {
+    "name": "reactotron",
+    "officialUrl": "https://github.com/infinitered/reactotron",
+    "lastChecked": "2026-12-13T11:22:56.093Z",
+    "revisionIdentifier": "acdd7c73",
+    "lastVerified": "2026-12-13T11:22:56.093Z"
+  },
+  "loft-sh-vcluster": {
+    "name": "vcluster",
+    "officialUrl": "https://github.com/loft-sh/vcluster",
+    "lastChecked": "2026-12-13T11:22:58.605Z",
+    "revisionIdentifier": "8c7471de",
+    "lastVerified": "2026-12-13T11:22:58.605Z"
+  },
+  "zama-ai-tfhe-rs": {
+    "name": "tfhe-rs",
+    "officialUrl": "https://github.com/zama-ai/tfhe-rs",
+    "lastChecked": "2026-12-13T11:23:01.135Z",
+    "revisionIdentifier": "3de81d2e",
+    "lastVerified": "2026-12-13T11:23:01.135Z"
+  },
+  "alibaba-zvec": {
+    "name": "zvec",
+    "officialUrl": "https://github.com/alibaba/zvec",
+    "lastChecked": "2026-12-13T11:23:03.527Z",
+    "revisionIdentifier": "0dadec64",
+    "lastVerified": "2026-12-13T11:23:03.527Z"
   }
 }

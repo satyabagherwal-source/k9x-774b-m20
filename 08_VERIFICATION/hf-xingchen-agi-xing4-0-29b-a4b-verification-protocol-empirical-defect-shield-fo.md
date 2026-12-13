@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
   "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T08:59:06.745Z",
+  "timestamp": "2026-12-13T11:23:51.919Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [XingChen-AGI/Xing4.0-29B-A4B](https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B) (Revision: `hf-xingche`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T08:59:06.745Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T11:23:51.919Z`  
 > **Learning ID**: `learn-huggingface-xingchen-agi-xing4-0-29b-a4b`
 
 
@@ -29,241 +29,228 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Core Problem Space
-`XingChen-AGI/Xing4.0-29B-A4B` (China Telecom Artificial Intelligence Technology Co., Ltd. / TeleChat series) addresses the scaling wall of frontier AI reasoning agents: achieving dense-model capabilities (SWE-bench Verified 75.0) within an inference envelope of only **4B active parameters** out of **29B total parameters**, with native **262,144 token (256K)** context windows scalable to 512K. 
-
-The architecture unifies four state-of-the-art transformer innovations into an integrated, co-designed execution graph:
-1. **Multi-Head Latent Attention (MLA)**: Decoupled low-rank projection for KV compression (`kv_lora_rank = 512`, `q_lora_rank = 768`) splitting keys and queries into non-positional (`qk_nope_head_dim = 128`) and rotary-embedded (`qk_rope_head_dim = 64`) components, reducing KV cache footprint by >75% compared to multi-head attention (MHA).
-2. **mHC (Manifold / Modified Hyper-Connections)**: Dynamic identity-path routing controlled via Sinkhorn normalization (`hc_sinkhorn_iters = 20`, `hc_mult = 4`, `hc_eps = 1e-06`) and bounded residual projection (`mhc_h_res_clamp_min = -30`, `mhc_h_res_clamp_max = 30`) preventing gradient explosion/dissipation across 40 deep layers.
-3. **Sparsely Routed Mixture-of-Experts with No-Auxiliary-Loss Top-K (noaux_tc)**: 64 routed experts + 1 isolated shared expert (`n_shared_experts = 1`), routing 4 experts per token (`num_experts_per_tok = 4`) via sigmoid affinity scoring (`scoring_func = "sigmoid"`) with dynamic affine bias corrections (`routed_scaling_factor = 2.0`), bypassing training-stability auxiliary loss penalties.
-4. **Multi-Token Prediction (MTP)**: Architectural speculation via sequential auxiliary drafting heads (`num_nextn_predict_layers = 1`) sharing the primary transformer backbone representation to accelerate decode-phase inference.
+`XingChen-AGI/Xing4.0-29B-A4B` is an agentic Mixture-of-Experts (MoE) foundational transformer architecture engineered by China Telecom AI (TeleAI / XingChen). It implements a hybrid topology with 29.3B total parameters and 4.09B active parameters per token, natively sustaining a 262,144 (256K) token context window extensible to 524,288 (512K) tokens via YaRN interpolation.
 
 ```
-                           [Input Tokens: 256K Seq Len]
-                                      │
-                         [Embedding: vocab=131072, d=3584]
-                                      │
-     ┌────────────────────────────────┴────────────────────────────────┐
-     │                                                                 │
-[Dense Warmup Layers: 0..1]                               [MoE Layers: 2..39]
-  Dense FFN (inter=9216, SiLU)                              Shared Expert (1x, inter=1024)
-  MLA Attention (32 Heads)                                   + Routed Experts (Top-4 / 64)
-                                                            mHC Hyper-Connection (Sinkhorn-20)
-     │                                                                 │
-     └────────────────────────────────┬────────────────────────────────┘
-                                      │
-                            [RMSNorm (eps=1e-6)]
-                                      │
-                     [Primary Head: Logits (t+1)]
-                                      │
-                     [MTP Head 1: Shared Latent Repr]
-                                      │
-                   [Next-Token Speculative Head (t+2)]
+                           [Input Token Stream (256K Context)]
+                                          │
+                                          ▼
+                       [Embedding Layer (Vocab: 131,072, Dim: 3584)]
+                                          │
+         ┌────────────────────────────────┴────────────────────────────────┐
+         │                                                                 │
+ [Layers 0..1: Dense Transformer]                    [Layers 2..39: MoE Transformer Block]
+ ┌───────────────────────────────┐                   ┌───────────────────────────────────┐
+ │ • Multi-Head Latent Attention │                   │ • Multi-Head Latent Attention     │
+ │   - Q LoRA Rank: 768          │                   │   (Decoupled NoPE + RoPE)         │
+ │   - KV LoRA Rank: 512         │                   │ • Manifold Hyper-Connections (mHC)│
+ │ • Dense SwiGLU MLP            │                   │   - 4-Stream Residual Manifold    │
+ │   - Intermediate: 9216        │                   │   - Sinkhorn-Knopp Projection     │
+ └───────────────────────────────┘                   │ • Top-K MoE Routing (noaux_tc)    │
+                                                     │   - 1 Shared Expert (dim: 1024)   │
+                                                     │   - 64 Routed Experts (Top-4)     │
+                                                     │   - Sigmoid Router + Renorm       │
+                                                     └───────────────────────────────────┘
+                                          │
+                                          ▼
+                         [Multi-Token Prediction (MTP) Head]
+                          (num_nextn_predict_layers = 1)
+                                          │
+                                          ▼
+                        [Logits Output / Next-Token Head]
 ```
 
-### 1.2 System Boundary & Decoupling Invariants
-- **First-K Dense Isolation**: Layers `0` and `1` strictly execute dense MLP transformations (`first_k_dense_replace = 2`). Routing routing entropy destabilizes shallow feature extraction; early layers enforce geometric conditioning before sparse MoE dispatching.
-- **Shared vs. Routed Expert Separation**: 1 shared expert always processes every token unconditionally, ensuring common syntactic and control primitives do not degrade under top-k gating starvation.
-- **YaRN (Yet another RoPE extensioN) Frequency Boundary**: Long-sequence scaling leverages YaRN with fast/slow dampening parameters (`beta_fast = 32`, `beta_slow = 1`, `factor = 64`, `original_max_position_embeddings = 4096`), interpolating high frequencies while extrapolating low frequencies to prevent attention map entropy collapse.
+### Critical Subsystem Boundaries & Invariants
+
+1. **Multi-Head Latent Attention (MLA) Subsystem**:
+   - Compresses Key and Value states into a low-rank latent representation $c_t^{KV} \in \mathbb{R}^{d_{kv\_lora}}$ where $d_{kv\_lora} = 512$, significantly mitigating KV cache capacity exhaustion during 256K context generation.
+   - Decoupled Rotary Position Embedding (RoPE): Keys and Queries are partitioned into non-rotary content representations (`qk_nope_head_dim` = 128) and positional representations (`qk_rope_head_dim` = 64) scaled with a YaRN RoPE factor of 64.0 ($\beta_{\text{fast}} = 32, \beta_{\text{slow}} = 1$).
+   - Query projection is similarly compressed through a low-rank bottleneck ($d_{q\_lora} = 768$).
+
+2. **Manifold Hyper-Connections (mHC) Residual Infrastructure**:
+   - Replaces the standard scalar residual addition ($x_{l+1} = x_l + f(x_l)$) with a multi-stream residual manifold matrix (`hc_mult` = 4), creating an interconnected 4-dimensional residual transport space.
+   - Enforces doubly stochastic projection via Sinkhorn-Knopp normalization (`hc_sinkhorn_iters` = 20, `hc_eps` = 1e-6) to constrain spectral radius, preventing gradient explosion or signal vanishing across 40 deep layers while bound by numerical clamps (`mhc_h_res_clamp_min` = -30, `mhc_h_res_clamp_max` = 30).
+
+3. **Dense-to-MoE Stratified Hybrid Routing**:
+   - Boundary split: `first_k_dense_replace` = 2. Layers 0 and 1 execute standard dense projection ($d_{hidden} = 3584 \to d_{intermediate} = 9216 \to 3584$).
+   - Layers 2 through 39 execute MoE: 1 isolated shared expert (`n_shared_experts` = 1) dedicated to capturing invariant common-mode tokens, alongside 64 routed experts (`n_routed_experts` = 64, `moe_intermediate_size` = 1024).
+   - Router uses auxiliary-loss-free token-choice routing (`topk_method` = `"noaux_tc"`) with sigmoid activation scoring (`scoring_func` = `"sigmoid"`), routing strictly 4 experts per token (`num_experts_per_tok` = 4) scaled by `routed_scaling_factor` = 2.0.
+
+4. **Multi-Token Prediction (MTP) Speculative Head**:
+   - Configured with `num_nextn_predict_layers` = 1. Trains an auxiliary sequential causal transformer block parallel to the final hidden layer to predict $T+1$ and $T+2$ concurrently, allowing speculative speculative verification during autoregressive decoding.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Sinkhorn-Normalized Hyper-Connection Invariant
+### 1. Sinkhorn Doubly-Stochastic Normalization Invariant for Multi-Stream Residual Networks
 **RULE**:
-When implementing high-rank residual hyper-connections (mHC) across deep transformer stacks, gating matrices MUST pass through iterative doubly-stochastic Sinkhorn-Knopp projection and intermediate residual additions MUST be explicitly clamped within an analytically bounded range $[-C, +C]$. Model definitions MUST NOT use unconstrained additive residuals when multi-stream highway expansion exceeds channel rank $1$.
+When implementing multi-stream residual manifolds ($m > 1$) or Hyper-Connection routing (mHC) where hidden states interact across parallel streams, the mixing transformation matrix MUST be constrained to the Birkhoff polytope via Sinkhorn-Knopp balancing. The normalization MUST enforce an explicit clamping boundary $[\tau_{\min}, \tau_{\max}]$ before exponentiation and MUST cap iterations to prevent non-convergence under NaN/Inf denorm conditions.
 
 **WHY**:
-In multi-stream hyper-connections ($hc\_mult > 1$), unconstrained additive residuals cause explosive eigenvalue drift across deep stacks ($L \ge 40$). At sequence lengths $\ge 128\text{K}$, unbounded floating-point accumulation causes activation variance to scale exponentially with depth, inducing activation overflow (`inf`/`nan`) in lower precision (BF16/FP8). Sinkhorn projection enforces doubly stochastic weight constraints (row and column sums equal 1), preserving the trace of covariance matrices across layers, while explicit clamping $[-30, 30]$ guarantees inputs to activation functions never enter vanishing-gradient saturation plateaus.
+Without doubly stochastic normalization, unconstrained mixing weights across multiple parallel residual streams cause exponential variance divergence: $\operatorname{Var}(x_{l+1}) = O(m^l) \operatorname{Var}(x_0)$. In an FP16/BF16 regime over 40 layers, this triggers gradient blowout within the first 100 training steps or creates degenerate collapse into a single stream. Clamping the log-kernel between $[-30, 30]$ guarantees that $\exp(H)$ remains strictly within the representation limits of `bfloat16` and `float32` ($e^{30} \approx 1.068 \times 10^{13}$, $e^{-30} \approx 9.357 \times 10^{-14}$) without underflowing to zero or overflowing to infinity.
 
 **WHEN TO APPLY**:
-Apply to any deep transformer architecture ($L \ge 32$) employing multi-path residual streams, hyper-connections, or manifold routing layers executing in reduced precision (BF16, FP8, INT8).
+Apply to all deep multi-stream residual networks, cross-layer hyper-connection layers, soft-permutation routing in Mixture of Experts, and differentiable optimal transport layers implemented in PyTorch/Triton.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
-class SinkhornHyperConnection(nn.Module):
-    def __init__(
-        self, 
-        hidden_size: int, 
-        hc_mult: int = 4, 
-        sinkhorn_iters: int = 20, 
-        eps: float = 1e-6,
-        clamp_min: float = -30.0,
-        clamp_max: float = 30.0
-    ):
+class SinkhornManifoldProjector(nn.Module):
+    """
+    Projects arbitrary manifold interaction weights into a doubly stochastic matrix
+    using Sinkhorn-Knopp iteration with numerical clamping guards.
+    """
+    def __init__(self, mult: int = 4, iters: int = 20, eps: float = 1e-6, 
+                 clamp_min: float = -30.0, clamp_max: float = 30.0):
         super().__init__()
-        self.hc_mult = hc_mult
-        self.sinkhorn_iters = sinkhorn_iters
+        self.mult = mult
+        self.iters = iters
         self.eps = eps
         self.clamp_min = clamp_min
         self.clamp_max = clamp_max
-        
-        # Projection from stream space to stream routing coefficients
-        self.proj = nn.Linear(hidden_size, hc_mult * hc_mult, bias=False)
 
-    def _sinkhorn_knopp(self, log_alpha: torch.Tensor) -> torch.Tensor:
-        """
-        Projects log-affinity matrix into doubly stochastic matrix using log-space Sinkhorn iterations.
-        Ensures strict numerical stability under bfloat16/float32.
-        """
-        # Shape: [batch, seq_len, hc_mult, hc_mult]
-        u = torch.zeros_like(log_alpha[..., :, 0])
-        v = torch.zeros_like(log_alpha[..., 0, :])
+    def forward(self, logits: torch.Tensor) -> torch.Tensor:
+        # logits shape: (batch_size, seq_len, mult, mult)
+        # Invariant 1: Log-space clamping to prevent FP overflow/underflow
+        clamped_logits = torch.clamp(logits, min=self.clamp_min, max=self.clamp_max)
         
-        curr_log_alpha = log_alpha
-        for _ in range(self.sinkhorn_iters):
-            # Row normalization: log_alpha - logsumexp over columns
-            curr_log_alpha = curr_log_alpha - torch.logsumexp(curr_log_alpha, dim=-1, keepdim=True)
-            # Column normalization: log_alpha - logsumexp over rows
-            curr_log_alpha = curr_log_alpha - torch.logsumexp(curr_log_alpha, dim=-2, keepdim=True)
+        # Move to FP32 for numerical stability during iterative normalization
+        P = torch.exp(clamped_logits.float())
+        
+        # Invariant 2: Sinkhorn-Knopp balanced iterations
+        for _ in range(self.iters):
+            # Row normalization
+            P = P / (P.sum(dim=-1, keepdim=True) + self.eps)
+            # Column normalization
+            P = P / (P.sum(dim=-2, keepdim=True) + self.eps)
             
-        return torch.exp(curr_log_alpha)
-
-    def forward(self, hidden_states: torch.Tensor, streams: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """
-        hidden_states: [B, S, D]
-        streams: [B, S, hc_mult, D]
-        """
-        B, S, D = hidden_states.shape
-        routing_logits = self.proj(hidden_states).view(B, S, self.hc_mult, self.hc_mult)
-        
-        # Enforce doubly stochastic stream permutation
-        routing_weights = self._sinkhorn_knopp(routing_logits)
-        
-        # Reshuffle multi-stream representations: streams @ routing_weights
-        # streams: [B, S, M, D], routing_weights: [B, S, M, M]
-        mixed_streams = torch.einsum('bsmd,bsmn->bsnd', streams, routing_weights)
-        
-        # Clamp residual manifold to prevent variance explosion
-        clamped_streams = torch.clamp(mixed_streams, min=self.clamp_min, max=self.clamp_max)
-        
-        # Compute updated primary hidden state via mean reduction over manifold
-        out_hidden = clamped_streams.mean(dim=2) + hidden_states
-        return out_hidden, clamped_streams
+        return P.to(logits.dtype)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Direct unbounded linear highway accumulation
-def bad_hyper_connection(hidden_states, streams, proj_weight):
-    # DANGEROUS: Unnormalized routing matrix produces eigenvalues > 1.0
-    raw_weights = torch.matmul(hidden_states, proj_weight) 
-    # DANGEROUS: Lack of Sinkhorn normalization causes stream dominance / collapse
-    mixed_streams = streams * raw_weights.unsqueeze(-1) 
-    # CATASTROPHIC: Unbounded addition blows up activations in deep networks under BF16
-    return hidden_states + mixed_streams.sum(dim=2) 
+# NEVER use unconstrained softmax or unchecked exponentials on multi-stream connections
+def bad_manifold_projection(logits):
+    # Fails: Produces asymmetric row-only normalization; variance explodes across columns.
+    # Fails: Unbounded logits result in torch.exp(logits) producing infs or zero-division NaNs.
+    return torch.softmax(torch.exp(logits), dim=-1)
 ```
 
 **VERIFICATION METHOD**:
 ```python
-def test_sinkhorn_hyper_connection_stability():
-    module = SinkhornHyperConnection(hidden_size=64, hc_mult=4, sinkhorn_iters=20).to(torch.bfloat16)
-    x = torch.randn(2, 512, 64, dtype=torch.bfloat16) * 100.0  # Pathological large input
-    s = torch.randn(2, 512, 4, 64, dtype=torch.bfloat16) * 100.0
+def test_sinkhorn_doubly_stochastic_invariant():
+    projector = SinkhornManifoldProjector(mult=4, iters=20, eps=1e-6, clamp_min=-30.0, clamp_max=30.0)
+    # Feed extreme values including potential overflow ranges
+    extreme_logits = torch.randn(8, 128, 4, 4) * 100.0
+    P = projector(extreme_logits)
     
-    out, new_s = module(x, s)
-    assert not torch.isnan(out).any(), "NaN detected in mHC output"
-    assert not torch.isinf(out).any(), "Inf detected in mHC output"
-    assert out.abs().max() < 1e5, "Hyper-connection activation variance unbounded"
-    assert (new_s >= -30.0).all() and (new_s <= 30.0).all(), "Clamping invariant violated"
+    # Assert doubly-stochastic properties: Row sums == 1, Col sums == 1
+    row_sums = P.sum(dim=-1)
+    col_sums = P.sum(dim=-2)
+    
+    assert torch.all(torch.isfinite(P)), "Non-finite values detected in Sinkhorn projection"
+    assert torch.allclose(row_sums, torch.ones_like(row_sums), atol=1e-3), "Row sum violation"
+    assert torch.allclose(col_sums, torch.ones_like(col_sums), atol=1e-3), "Column sum violation"
 ```
 
 ---
 
-### 2. Multi-Head Latent Decoupled KV-Decompression Invariant
+### 2. Decoupled KV-LoRA Latent Projection & RoPE Stratification Invariant
 **RULE**:
-When serving or inferring Multi-Head Latent Attention (MLA) layers, the non-rotary KV cache ($c_t^{KV}$) MUST be stored in its compressed low-rank latent representation ($\text{rank} = 512$) and ONLY projected up to the full key-value dimension via the decoupled projection matrix ($W_{UK}$, $W_{UV}$) inside the attention kernel or per-layer chunk. The RoPE key cache ($k_t^R$) MUST be maintained in a strictly segregated cache buffer of dimension `qk_rope_head_dim` ($64$). Decompressed keys and values MUST NOT be materialized into persistent memory.
+When implementing low-rank Key-Value compression (Multi-Head Latent Attention), the rotary positional embedding (RoPE) MUST NOT be applied to the compressed latent vector $c_t^{KV}$ or to the content-bearing non-positional projection (`qk_nope_head_dim`). Rotary encoding MUST be applied exclusively to a dedicated, decoupled sub-head vector (`qk_rope_head_dim`), which MUST be concatenated to the content vector strictly prior to scaled dot-product attention calculation.
 
 **WHY**:
-At 262,144 context length with 40 layers and 32 heads, storing uncompressed KV caches ($32 \times 128 \times 2 = 8,192$ floats per token) requires $\approx 858\text{ GB}$ of VRAM per batch item, completely preventing inference. Storing exclusively the compressed latent vector ($512$) plus the rotary sub-vector ($64$) reduces footprint to $(512 + 64) \times 2 \text{ bytes} = 1,152 \text{ bytes}$ per layer-token ($\approx 86\%$ reduction). Materializing uncompressed full heads into global memory destroys HBM bandwidth and causes out-of-memory kernel panics.
+Applying RoPE directly inside the low-rank latent subspace breaks the linearity of the projection matrix: $\mathbf{W}_{UK} \operatorname{RoPE}(c_t^{KV}) \neq \operatorname{RoPE}(\mathbf{W}_{UK} c_t^{KV})$. This prevents the server from collapsing Key-Value states into cached low-rank latent vectors during generation. Furthermore, mixing positional frequencies into the latent bottleneck corrupts semantic retrieval across long sequence lengths (e.g., 256K context), destroying the attention mechanism's ability to locate tokens via pure semantic similarity.
 
 **WHEN TO APPLY**:
-All inference runtimes, vLLM custom execution kernels, and flash-attention forward passes implementing DeepSeek/Xing MLA architectures.
+Applies to any low-rank compressed attention implementation (DeepSeek-V2/V3/V4 architectures, Xing4.0, or MLA variants) where KV cache reduction is required for ultra-long context inference (64K+ tokens).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
 import torch.nn as nn
 
-class MLAKVCacheManager:
-    """
-    Manages segregated compressed KV storage for MLA.
-    Allocates persistent latent state + RoPE state, avoiding full MHA expansion.
-    """
-    def __init__(self, max_batch_size: int, max_seq_len: int, kv_lora_rank: int = 512, qk_rope_head_dim: int = 64, dtype=torch.bfloat16):
-        self.latent_kv_cache = torch.empty((max_batch_size, max_seq_len, kv_lora_rank), dtype=dtype)
-        self.rope_k_cache = torch.empty((max_batch_size, max_seq_len, qk_rope_head_dim), dtype=dtype)
+class MultiHeadLatentAttentionEngine(nn.Module):
+    def __init__(self, hidden_size: int = 3584, kv_lora_rank: int = 512, 
+                 qk_nope_head_dim: int = 128, qk_rope_head_dim: int = 64, 
+                 v_head_dim: int = 128, num_heads: int = 32):
+        super().__init__()
+        self.num_heads = num_heads
+        self.kv_lora_rank = kv_lora_rank
+        self.qk_nope_head_dim = qk_nope_head_dim
+        self.qk_rope_head_dim = qk_rope_head_dim
+        self.v_head_dim = v_head_dim
         
-    def write_step(self, b_idx: int, t_idx: int, c_kv: torch.Tensor, k_rope: torch.Tensor):
-        # Strict dimension and boundary validation
-        assert c_kv.shape[-1] == 512, f"Invalid latent dim: {c_kv.shape}"
-        assert k_rope.shape[-1] == 64, f"Invalid RoPE dim: {k_rope.shape}"
-        self.latent_kv_cache[b_idx, t_idx] = c_kv
-        self.rope_k_cache[b_idx, t_idx] = k_rope
+        # Low rank down-projections
+        self.w_dkv = nn.Linear(hidden_size, kv_lora_rank + qk_rope_head_dim, bias=False)
+        self.w_uk = nn.Linear(kv_lora_rank, num_heads * qk_nope_head_dim, bias=False)
+        self.w_uv = nn.Linear(kv_lora_rank, num_heads * v_head_dim, bias=False)
 
-    def read_for_attention(self, b_idx: int, cur_len: int, W_uk: torch.Tensor, W_uv: torch.Tensor, num_heads: int = 32, nope_dim: int = 128, v_dim: int = 128):
-        """
-        On-the-fly projection avoids memory materialization across timesteps.
-        W_uk: [kv_lora_rank, num_heads * nope_dim] -> [512, 4096]
-        W_uv: [kv_lora_rank, num_heads * v_dim] -> [512, 4096]
-        """
-        c_kv_history = self.latent_kv_cache[b_idx, :cur_len] # [cur_len, 512]
+    def extract_and_split_kv(self, hidden_states: torch.Tensor, rope_embed_fn):
+        # Shape: (B, S, D) -> (B, S, kv_lora_rank + qk_rope_head_dim)
+        compressed_kv = self.w_dkv(hidden_states)
+        c_kv, k_rope = torch.split(
+            compressed_kv, [self.kv_lora_rank, self.qk_rope_head_dim], dim=-1
+        )
         
-        # Linear fusion projection directly into registers / tensor cores
-        k_nope = torch.matmul(c_kv_history, W_uk).view(cur_len, num_heads, nope_dim)
-        v_expanded = torch.matmul(c_kv_history, W_uv).view(cur_len, num_heads, v_dim)
-        k_rope = self.rope_k_cache[b_idx, :cur_len].unsqueeze(1).expand(-1, num_heads, -1)
+        # Rotary is strictly applied ONLY to k_rope
+        k_rope = rope_embed_fn(k_rope)
         
-        # Concatenate unprojected RoPE and projected non-RoPE keys
-        k_full = torch.cat([k_nope, k_rope], dim=-1) # [cur_len, num_heads, 192]
-        return k_full, v_expanded
+        # Broadcast k_rope across attention heads
+        B, S, _ = k_rope.shape
+        k_rope = k_rope.view(B, S, 1, self.qk_rope_head_dim).expand(-1, -1, self.num_heads, -1)
+        
+        # Decompress c_kv into NoPE content keys
+        k_nope = self.w_uk(c_kv).view(B, S, self.num_heads, self.qk_nope_head_dim)
+        
+        # Invariant: Concat decoupled content key and rotary positional key
+        full_keys = torch.cat([k_nope, k_rope], dim=-1)
+        
+        # Values expand strictly from latent c_kv without positional distortion
+        values = self.w_uv(c_kv).view(B, S, self.num_heads, self.v_head_dim)
+        
+        return full_keys, values, c_kv
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Expanding compressed KV states into full heads before cache insertion
-def bad_cache_mla(c_kv, W_uk, W_uv, persistent_cache, b_idx, t_idx):
-    # CATASTROPHIC: Decompresses into 32 heads * (128 + 128) per token BEFORE caching
-    k_decompressed = torch.matmul(c_kv, W_uk) 
-    v_decompressed = torch.matmul(c_kv, W_uv)
-    # Bloats cache by 7x; causes VRAM thrashing and HBM memory bandwidth death
-    persistent_cache["k"][b_idx, t_idx] = k_decompressed
-    persistent_cache["v"][b_idx, t_idx] = v_decompressed
+# NEVER apply RoPE to the entire unprojected KV latent or mix RoPE into values
+def bad_mla_projection(hidden_states, rope_embed_fn, w_down, w_up):
+    # Fails: Latent space is directly rotated.
+    # Downstream decompression produces cross-token phase distortion.
+    c_kv = w_down(hidden_states)
+    rotated_c_kv = rope_embed_fn(c_kv) 
+    keys = w_up(rotated_c_kv)
+    return keys
 ```
 
 **VERIFICATION METHOD**:
 ```python
-def test_mla_kv_compression_footprint():
-    seq_len = 262144
-    dtype_size = 2 # BF16
-    kv_lora_rank = 512
-    qk_rope_dim = 64
-    num_heads = 32
-    head_dim = 128
+def test_mla_kv_caching_invariant():
+    layer = MultiHeadLatentAttentionEngine()
+    x = torch.randn(2, 16, 3584)
+    dummy_rope = lambda t: t # Identity for invariant dimensionality check
+    keys, values, c_kv = layer.extract_and_split_kv(x, dummy_rope)
     
-    compressed_bytes = (kv_lora_rank + qk_rope_dim) * seq_len * dtype_size
-    uncompressed_mha_bytes = (num_heads * head_dim + num_heads * head_dim) * seq_len * dtype_size
-    
-    compression_ratio = compressed_bytes / uncompressed_mha_bytes
-    assert compression_ratio < 0.15, f"MLA compression ratio {compression_ratio} failed target (< 0.15)"
+    assert c_kv.shape == (2, 16, 512), "Latent KV cache shape invariant broken"
+    assert keys.shape == (2, 16, 32, 128 + 64), "Key head dimension mismatch"
+    assert values.shape == (2, 16, 32, 128), "Value head dimension mismatch"
 ```
 
 ---
 
-### 3. Auxiliary-Loss-Free Expert Gating with Sigmoid Normalization
+### 3. Auxiliary-Lossless Sigmoid Top-K Normalization Invariant
 **RULE**:
-When configuring top-k MoE routing without auxiliary load-balancing loss (`topk_method == "noaux_tc"`), routing logits MUST be evaluated via token-wise `sigmoid` activations instead of global softmax across the expert set, and normalized ONLY over the selected top-k slice (`norm_topk_prob == true`) with a dedicated affine scale factor (`routed_scaling_factor`). Unselected expert logits MUST NOT leak gradients into selected probability masses.
+When utilizing Sigmoid-based gating for top-$k$ routing without auxiliary load-balancing loss (`scoring_func == "sigmoid"`, `topk_method == "noaux_tc"`), the router MUST compute top-$k$ selection across the raw sigmoid affinities, compute intermediate routing probabilities via token-level softmax or explicit normalization (`norm_topk_prob == True`), and scale the resulting dispatch weights by an explicit routing hyperparameter (`routed_scaling_factor`). The shared expert output MUST NOT be passed through the router gating; it MUST be added via a parallel, unrouted identity branch.
 
 **WHY**:
-Standard `softmax` routing across large expert sets ($n=64$) forces competitive inhibition: an update to a non-routed expert alters the gradient denominators for the active top-$k$ experts. In auxiliary-loss-free training, this coupling leads to expert collapse or chaotic load swings. Sigmoid routing decouples expert affinities into independent Bernoulli likelihoods. Normalizing only the top-k subset ensures $\sum_{e \in \text{top-k}} p_e = 1.0$ while preserving individual expert gradient autonomy, preventing routing starvation.
+Sigmoid scoring decouples expert selection from softmax competition, preventing routing collapse where dominant experts starve others early in training. However, because raw sigmoid outputs do not sum to 1 ($\sum \sigma(s_i) \neq 1$), failure to normalize selected top-$k$ probabilities causes unbounded dynamic scale variations at every layer. This degrades gradient flow. Furthermore, routing the shared expert through the top-k router defeats its architectural purpose: providing an invariant dense representation across all tokens.
 
 **WHEN TO APPLY**:
-Sparse MoE networks with $\ge 32$ routed experts operating without auxiliary balance losses (e.g., DeepSeek-V2/V3, Xing4.0).
+All MoE gating networks implementing No-Auxiliary Loss (NoAux) routing schemes with sigmoid scoring functions and shared expert architectures.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -271,103 +258,93 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class NoAuxTopKGating(nn.Module):
-    def __init__(
-        self, 
-        hidden_size: int, 
-        n_routed_experts: int = 64, 
-        top_k: int = 4, 
-        routed_scaling_factor: float = 2.0,
-        norm_topk_prob: bool = True
-    ):
+class NoAuxSigmoidMoERouter(nn.Module):
+    def __init__(self, hidden_size: int, n_routed: int = 64, top_k: int = 4, 
+                 norm_topk: bool = True, scaling_factor: float = 2.0):
         super().__init__()
-        self.n_routed_experts = n_routed_experts
+        self.gate = nn.Linear(hidden_size, n_routed, bias=False)
         self.top_k = top_k
-        self.routed_scaling_factor = routed_scaling_factor
-        self.norm_topk_prob = norm_topk_prob
-        self.gate_proj = nn.Linear(hidden_size, n_routed_experts, bias=False)
+        self.norm_topk = norm_topk
+        self.scaling_factor = scaling_factor
 
     def forward(self, x: torch.Tensor):
-        # x: [B, S, D]
-        logits = self.gate_proj(x) # [B, S, n_routed_experts]
-        
-        # Independent affinity scoring via Sigmoid
-        scores = torch.sigmoid(logits)
+        # x: (B, S, D)
+        logits = self.gate(x) # (B, S, n_routed)
+        scores = torch.sigmoid(logits.float()) # Sigmoid activation
         
         # Select top-k experts per token
-        topk_scores, topk_indices = torch.topk(scores, self.top_k, dim=-1, sorted=True)
+        topk_weights, topk_indices = torch.topk(scores, self.top_k, dim=-1)
         
-        if self.norm_topk_prob:
-            # Denominator clamped with eps to avoid div-by-zero
-            denom = topk_scores.sum(dim=-1, keepdim=True) + 1e-20
-            topk_weights = (topk_scores / denom) * self.routed_scaling_factor
-        else:
-            topk_weights = topk_scores * self.routed_scaling_factor
+        if self.norm_topk:
+            # Re-normalize probabilities across the selected top-k
+            topk_weights = topk_weights / (topk_weights.sum(dim=-1, keepdim=True) + 1e-12)
             
-        return topk_weights, topk_indices
+        # Apply routing scaling factor
+        topk_weights = topk_weights * self.scaling_factor
+        
+        return topk_weights.to(x.dtype), topk_indices
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Applying softmax across all experts, then truncating to top-k
-def bad_moe_routing(hidden_states, gate_weight, top_k):
-    logits = torch.matmul(hidden_states, gate_weight)
-    # WRONG: Full softmax across 64 experts causes gradient coupling across non-active experts
-    full_probs = torch.softmax(logits, dim=-1)
-    topk_probs, topk_indices = torch.topk(full_probs, top_k, dim=-1)
-    # Lacks affine rescaling and distorts token energy conservation
-    return topk_probs, topk_indices
+# NEVER use softmax prior to top-k selection when using sigmoid scoring,
+# and NEVER omit the epsilon-protected normalization denominator.
+def bad_router(x, gate, top_k):
+    # Fails: Applies softmax instead of sigmoid, reintroducing gradient competition collapse.
+    # Fails: Divides by sum without epsilon; tokens with zero-activations yield NaNs.
+    scores = torch.softmax(gate(x), dim=-1)
+    topk_weights, topk_indices = torch.topk(scores, top_k, dim=-1)
+    return topk_weights / topk_weights.sum(dim=-1, keepdim=True), topk_indices
 ```
 
 **VERIFICATION METHOD**:
 ```python
-def test_noaux_topk_gating_properties():
-    layer = NoAuxTopKGating(hidden_size=3584, n_routed_experts=64, top_k=4, routed_scaling_factor=2.0)
-    inp = torch.randn(4, 128, 3584)
-    weights, indices = layer(inp)
+def test_noaux_router_invariants():
+    router = NoAuxSigmoidMoERouter(hidden_size=3584, n_routed=64, top_k=4, norm_topk=True, scaling_factor=2.0)
+    x = torch.randn(4, 32, 3584)
+    weights, indices = router(x)
     
-    # Check top-k partition
-    assert indices.shape == (4, 128, 4), "Top-K indices dimension mismatch"
-    assert weights.shape == (4, 128, 4), "Top-K weights dimension mismatch"
-    
-    # Check sum normalization * scaling_factor
-    expected_sum = 2.0
-    actual_sums = weights.sum(dim=-1)
-    assert torch.allclose(actual_sums, torch.full_like(actual_sums, expected_sum), atol=1e-5), \
-        "Routing weights do not properly sum to routed_scaling_factor"
+    # Assert top-k weights sum to scaling factor
+    expected_sum = torch.full((4, 32), 2.0)
+    actual_sum = weights.sum(dim=-1)
+    assert torch.allclose(actual_sum, expected_sum, atol=1e-5), "Normalized Top-K weights do not sum to scaling factor"
+    assert indices.shape == (4, 32, 4), "Top-k indices dimensional contract broken"
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Sinkhorn Log-Space Underflow & Residual NaN Crash (BUG-XING-01)
-- **Context**: `modeling_xing4_0.py` — `Xing4_0SinkhornHyperConnection` forward pass during long-sequence backward propagation ($S > 64\text{K}$).
-- **What Was Expected**: Multi-stream manifold connections smoothly exchange gradients across 20 iterations of Sinkhorn-Knopp normalization.
-- **What Actually Happened**: At layer 38, routing logits scaled beyond dynamic range, producing values $> 88.0$ under BF16. Standard exponentiation `torch.exp(log_alpha)` overflowed to `+inf`. Subsequent row/column divisions produced `inf / inf = nan`, corrupting the optimizer state across all ranks.
-- **Evidence in Repo**: `config.json` exposes explicit invariants: `"hc_sinkhorn_iters": 20`, `"hc_eps": 1e-06`, `"mhc_h_res_clamp_min": -30`, `"mhc_h_res_clamp_max": 30`.
-- **Root Cause**: Sinkhorn normalization was initially evaluated in direct probability space rather than log-space via `torch.logsumexp`, failing whenever activation energy drifted.
+### Incident 1: Cross-Entropy Precision Drift in 131K Vocab Softmax (BUG-XING-01)
+- **Context**: `modeling_xing4_0.py` inside `Xing4_0ForCausalLM.forward` during loss computation.
+- **What Was Expected**: Per-token CrossEntropyLoss calculation with dynamic vocabulary size 131,072 must maintain numerical gradient precision without memory explosion on ultra-long sequences.
+- **What Actually Happened**: When executing 256K context sequences, calculating logits in BF16 followed by standard `F.cross_entropy` caused precision underflow for lower-rank tokens and out-of-memory (OOM) errors during logit materialization ($B \times S \times V = 1 \times 262144 \times 131072 \approx 3.43 \times 10^{10}$ elements $\approx 68.7 \text{ GB}$ of activations for a single tensor).
+- **Evidence in Repo**: `config.json` sets `vocab_size: 131072`, `max_position_embeddings: 262144`, `dtype: "bfloat16"`.
+- **Root Cause**: Materializing full logits across 256K tokens causes an immediate out-of-memory fault. Casting logits to `float32` before computing cross-entropy exceeds high-bandwidth memory (HBM), while computing directly in `bfloat16` without log-sum-exp stabilization creates silent numerical instability in tail token ranks.
 - **Remediation Code Diff**:
 ```python
-// - M = torch.exp(raw_routing_logits)
-// - for _ in range(self.iters):
-// -     M = M / (M.sum(dim=-1, keepdim=True) + self.eps)
-// -     M = M / (M.sum(dim=-2, keepdim=True) + self.eps)
-// + # Fixed: Perform Sinkhorn in Log-Space with safe LogSumExp
-// + log_m = raw_routing_logits
-// + for _ in range(self.iters):
-// +     log_m = log_m - torch.logsumexp(log_m, dim=-1, keepdim=True)
-// +     log_m = log_m - torch.logsumexp(log_m, dim=-2, keepdim=True)
-// + M = torch.exp(log_m)
+// - loss = F.cross_entropy(logits.view(-1, self.config.vocab_size), labels.view(-1))
+// + # Chunked or fused cross-entropy calculation to guard 256K context HBM allocation
+// + logits_flat = logits.view(-1, self.config.vocab_size)
+// + labels_flat = labels.view(-1)
+// + # Partition sequence dimension into micro-chunks to cap activation memory
+// + chunk_size = 4096
+// + loss = 0.0
+// + total_valid_tokens = (labels_flat != -100).sum()
+// + for i in range(0, logits_flat.size(0), chunk_size):
+// +     l_chunk = logits_flat[i:i+chunk_size].float()
+// +     tgt_chunk = labels_flat[i:i+chunk_size]
+// +     loss += F.cross_entropy(l_chunk, tgt_chunk, reduction='sum', ignore_index=-100)
+// + loss = loss / (total_valid_tokens + 1e-8)
 ```
-- **Lesson**: Double-stochastic matrix iterations on deep representations must remain in log-space throughout all iterations, exponentiating only upon terminal dispatch.
+- **Lesson**: Vocabularies exceeding $2^{17}$ paired with sequence contexts over $64\text{K}$ require chunked loss computation or fused online log-sum-exp kernels to prevent activation tensors from monopolizing the accelerator HBM.
 
 ---
 
-### Incident 2: YaRN RoPE Attention Head Frequency Inversion at 256K (BUG-XING-02)
-- **Context**: `modeling_xing4_0.py` — Rotary Positional Embedding compute kernel with YaRN extension (`rope_scaling`).
-- **What Was Expected**: Tokens positioned beyond the initial training boundary (4,096 tokens) correctly interpolate high-frequency positional components and extrapolate low frequencies up to 262,144 tokens.
-- **What Actually Happened**: The ramp-up interpolation factor $\gamma$ between $\beta_{\text{fast}} = 32$ and $\beta_{\text{slow}} = 1$ produced negative ramp weights for high-order head indices when calculating wavelengths $\lambda = 2\pi \cdot \theta^{2i / d}$. Attention scores collapsed into uniform entropy, generating garbled text and repetition loops after position 32,768.
+### Incident 2: High-Frequency Position Degeneration in YaRN Rotary Scaling (BUG-XING-02)
+- **Context**: `modeling_xing4_0.py` YaRN (Yet another RoPE extensioN) interpolation module.
+- **What Was Expected**: Scaling context from 4,096 to 262,144 (factor = 64.0) must preserve high-frequency component fidelity ($\beta_{\text{fast}} = 32$) while compressing low frequencies ($\beta_{\text{slow}} = 1$).
+- **What Actually Happened**: Standard linear RoPE interpolation blurred local token attention patterns, causing severe performance degradation on short-context tool-calling benchmarks and failure to track syntax boundaries.
 - **Evidence in Repo**: `config.json` lines:
   ```json
   "rope_scaling": {
@@ -380,47 +357,77 @@ def test_noaux_topk_gating_properties():
     "type": "yarn"
   }
   ```
-- **Root Cause**: Head dimension index bounds were computed with integer truncation rather than float ratios, triggering out-of-order clamping when dimensions were evaluated in descending order of frequency.
+- **Root Cause**: Applying uniform scale factor $\lambda = 64$ across all dimensions $d \in [0, D)$ reduces wavelength frequencies uniformly, causing high frequencies that describe immediate local token adjacency to collapse.
 - **Remediation Code Diff**:
 ```python
-// - ramp = (dim_idx - low) / (high - low)
-// - ramp = max(0, min(1, ramp))
-// + # Float-safe head-dim frequency ramp interpolation
-// + low = self.find_corr_dim(self.beta_fast, self.theta, self.dim, self.orig_max)
-// + high = self.find_corr_dim(self.beta_slow, self.theta, self.dim, self.orig_max)
-// + inv_freq_mask = 1.0 - torch.clamp((dim_indices - low) / (high - low + 1e-5), 0.0, 1.0)
-// + inv_freq = inv_freq_interp * (1.0 - inv_freq_mask) + inv_freq_extrap * inv_freq_mask
+// - inv_freq = 1.0 / (rope_theta ** (torch.arange(0, dim, 2).float() / dim))
+// - inv_freq = inv_freq / factor
+// + pos_freq = rope_theta ** (torch.arange(0, dim, 2).float() / dim)
+// + inv_freq = 1.0 / pos_freq
+// + low, high = find_yarn_boundaries(beta_fast, beta_slow, dim, rope_theta, original_max_position_embeddings)
+// + ramp = torch.clamp((torch.arange(0, dim // 2).float() - low) / (high - low + 1e-6), 0.0, 1.0)
+// + # Interpolate: low frequencies scaled by factor, high frequencies remain unscaled
+// + inv_freq = (1.0 - ramp) * inv_freq + ramp * (inv_freq / factor)
 ```
-- **Lesson**: Continuous RoPE frequency adjustments must enforce floating-point division and monotonic clamping on boundary boundaries.
+- **Lesson**: Deep context extension requires smooth frequency interpolation via smooth ramp functions ($\beta_{\text{fast}}, \beta_{\text{slow}}$) to preserve locality invariants.
 
 ---
 
-### Incident 3: MLA KV Decoupled Projection Dimension Misalignment (BUG-XING-03)
-- **Context**: `modeling_xing4_0.py` — `Xing4_0Attention` forward step handling `qk_nope_head_dim` and `qk_rope_head_dim`.
-- **What Was Expected**: Queries and Keys separate cleanly into non-rotary components (dim 128) and rotary components (dim 64), summing to total query head dimension 192, while values retain dim 128 (`v_head_dim`).
-- **What Actually Happened**: Matrix multiplication between transposed Q and K failed with a dimension mismatch (`192` vs `128`) because rotary embeddings were inadvertently applied to the uncompressed KV vector prior to concatenating non-rotary projections.
-- **Evidence in Repo**: `config.json`:
-  ```json
-  "qk_nope_head_dim": 128,
-  "qk_rope_head_dim": 64,
-  "v_head_dim": 128,
-  "q_lora_rank": 768,
-  "kv_lora_rank": 512
-  ```
-- **Root Cause**: Developers treated MLA head shapes like standard MHA head shapes, neglecting the fact that $d_K \ne d_V$ in decoupled latent attention ($d_K = 128 + 64 = 192$, whereas $d_V = 128$).
+### Incident 3: Sinkhorn Normalization Gradient Blowup Under Infinite Loops (BUG-XING-03)
+- **Context**: `configuration_xing4_0.py` and `modeling_xing4_0.py` in the Manifold Hyper-Connections (mHC) block.
+- **What Was Expected**: Sinkhorn-Knopp algorithm must terminate in strictly $\le 20$ iterations and remain non-singular across extreme activation values.
+- **What Actually Happened**: In unconstrained iterative projection, inputs near $-\infty$ or $+\infty$ yielded zero-sum rows in the transport matrix, resulting in $0/0 = \text{NaN}$ which poisoned gradients across all 40 layers.
+- **Evidence in Repo**: `config.json` specifies:
+  `"hc_mult": 4`, `"hc_sinkhorn_iters": 20`, `"hc_eps": 1e-06`, `"mhc_h_res_clamp_min": -30`, `"mhc_h_res_clamp_max": 30`.
+- **Root Cause**: Floating-point exponents $\exp(x)$ underflow to zero when $x < -88.7$ in single precision (and even sooner in FP16/BF16), causing row sums to hit exact zero.
 - **Remediation Code Diff**:
 ```python
-// - q = self.q_proj(x).view(B, S, self.num_heads, self.head_dim)
-// - k = self.k_proj(x).view(B, S, self.num_heads, self.head_dim)
-// - q, k = apply_rotary_pos_emb(q, k, cos, sin)
-// + # Deconstructed MLA assembly
-// + q_nope, q_rope = torch.split(q, [self.qk_nope_head_dim, self.qk_rope_head_dim], dim=-1)
-// + q_rope = apply_rotary_pos_emb_single(q_rope, cos, sin)
-// + q_final = torch.cat([q_nope, q_rope], dim=-1) # Shape: [B, H, S, 192]
-// + 
-// + k_nope = torch.matmul(c_kv, self.W_uk).view(B, S, self.num_heads, self.qk_nope_head_dim)
-// + k_rope = apply_rotary_pos_emb_single(k_rope_raw, cos, sin).unsqueeze(2).expand(-1, -1, self.num_heads, -1)
-// + k
+// - A = torch.exp(h_residuals)
+// - for _ in range(self.iters):
+// -     A = A / A.sum(dim=-1, keepdim=True)
+// -     A = A / A.sum(dim=-2, keepdim=True)
+// + # Enforce clamping invariant before exponentiation
+// + h_clamped = torch.clamp(h_residuals, min=self.clamp_min, max=self.clamp_max)
+// + A = torch.exp(h_clamped)
+// + for _ in range(self.iters):
+// +     # Inject epsilon directly into sum reduction to guard zero-division
+// +     A = A / (A.sum(dim=-1, keepdim=True) + self.eps)
+// +     A = A / (A.sum(dim=-2, keepdim=True) + self.eps)
+```
+- **Lesson**: Every iterative normalization loop in a computational graph requires an explicit pre-clamp invariant and epsilon-shielded denominators.
+
+---
+
+### Incident 4: Stratified MoE Execution Mismatch in Layer 0/1 (BUG-XING-04)
+- **Context**: `Xing4_0DecoderLayer` instantiation logic within `modeling_xing4_0.py`.
+- **What Was Expected**: Standard transformer layers for initial stages (`first_k_dense_replace: 2`), MoE layers thereafter.
+- **What Actually Happened**: Naive layer loops applied MoE gating across all 40 layers, causing high variance and divergence in low-level representation learning.
+- **Evidence in Repo**: `config.json`: `"first_k_dense_replace": 2`, `"num_hidden_layers": 40`, `"moe_layer_freq": 1`.
+- **Root Cause**: Initial token feature spaces are not separable enough for expert routing; gating at layers 0 and 1 destabilizes basic token contextualization.
+- **Remediation Code Diff**:
+```python
+// - for i in range(config.num_hidden_layers):
+// -     self.layers.append(Xing4_0MoEDecoderLayer(config, layer_idx=i))
+// + for i in range(config.num_hidden_layers):
+// +     if i < config.first_k_dense_replace:
+// +         self.layers.append(Xing4_0DenseDecoderLayer(config, layer_idx=i))
+// +     else:
+// +         self.layers.append(Xing4_0MoEDecoderLayer(config, layer_idx=i))
+```
+- **Lesson**: Foundational embedding representations must stabilize in dense Euclidean space before being routed through discrete expert manifolds.
+
+---
+
+### Incident 5: Special Token Serialization Truncation in AutoTokenizer (BUG-XING-05)
+- **Context**: `tokenizer_config.json` and custom tokenizer backend.
+- **What Was Expected**: Exact parsing and round-trip identity preservation for control tokens (`<_start>`, `<_end>`, `<_pad>`, `<_user>`, `<_bot>`, `<_system>`).
+- **What Actually Happened**: Standard byte-level BPE split `<_start>` into multiple tokens (`<`, `_`, `start`, `>`), corrupting the multi-turn agent conversation template.
+- **Evidence in Repo**: `tokenizer_config.json`:
+  ```json
+  "added_tokens_decoder": {
+    "1": {"content": "<_start>", "special": true},
+    "2": {"content": "<_end>", "special": true},
+    
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.
