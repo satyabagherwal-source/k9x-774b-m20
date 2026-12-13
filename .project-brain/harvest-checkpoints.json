@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T20:16:56.221Z",
+  "last_updated": "2026-12-13T20:32:27.548Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1100,14 +1100,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "content_hash": "fa2df8a1ad3c49e7f8885ccaa17bdfa0c7d16baadb69d85b345507f936a1309d",
-      "verified_at": "2026-12-12T00:35:52.067Z",
+      "content_hash": "0f9003b97d88dd58ee8020068bed2338dd3201ec4922acd73bdb32171fb2e90d",
+      "verified_at": "2026-12-13T20:32:11.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T00:35:52.067Z"
+      "last_updated": "2026-12-13T20:32:11.811Z"
     },
     "MiniMaxAI/MiniMax-H3": {
       "repository": "MiniMaxAI/MiniMax-H3",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "378ac294443be246e952bb99f99db00619370d735757c400d34fcec3c2b6b354",
-      "verified_at": "2026-12-09T22:31:33.822Z",
+      "content_hash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
+      "verified_at": "2026-12-13T20:32:27.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:31:33.822Z"
+      "last_updated": "2026-12-13T20:32:27.547Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
-      "verified_at": "2026-12-12T00:58:23.872Z",
+      "content_hash": "729e359720bd0b39b1c4f25135dfa94b0ea85701e24c9ca22bea6740925a9576",
+      "verified_at": "2026-12-13T20:32:16.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T00:58:23.872Z"
+      "last_updated": "2026-12-13T20:32:16.356Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T20:17:34.180Z",
+  "last_updated": "2026-12-13T20:32:39.654Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35203,
+  "total_items": 35209,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "fe1c7888",
-      "content_hash": "ea368560a31e74976a5107ac734795ea7bde5c8f2fd53cd58fb1e6d34d8b5d30",
+      "source_version": "53ac7826",
+      "content_hash": "0ecf584fa3fd04cb86c443b638ccc07e76988c2e1bdb59afbccddcdd6ee273eb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:58:24.603Z"
+      "persisted_at": "2026-12-13T20:32:17.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "fe1c7888",
-      "content_hash": "799883bbcc5ddc4be15d4ca8c6993ccf85054da1196a69e4719e87efff685286",
+      "source_version": "53ac7826",
+      "content_hash": "df5f35759cb4112fe1844033c535ed677100a86646a4b041c6ae266cc6a7671d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:58:24.889Z"
+      "persisted_at": "2026-12-13T20:32:17.585Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "90f8ffb1aa28ffe55e378492914a37ed040cae4be6d305bd08929a2cc4a606d6",
+      "content_hash": "133191c92ca8f4f6451736a260380e17a6b32c1fb1accdbb8956ffe78e907369",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T00:58:33.822Z"
+      "persisted_at": "2026-12-13T20:32:34.756Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "b55b688d36b9f5cc8be69b5ff5fcd444143dc50730647ab93e3bd674319cc6c1",
+      "content_hash": "c0ca2255b82e8cecd72c0c3a672c0dd1fdd4baacf81188b8fd352f2e1ec32c22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:58:34.109Z"
+      "persisted_at": "2026-12-13T20:32:35.103Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -224673,7 +224673,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "fa2df8a1ad3c49e7f8885ccaa17bdfa0c7d16baadb69d85b345507f936a1309d",
+      "content_hash": "0f9003b97d88dd58ee8020068bed2338dd3201ec4922acd73bdb32171fb2e90d",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "promoted_rules": [
@@ -224698,7 +224698,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:35:51.741Z",
+      "verified_at": "2026-12-13T20:32:11.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224715,9 +224715,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "repository": "black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "2d6f14ded13497db80340b8077168623ac72f11858ec6d867e4e70b300a8635b",
+      "content_hash": "9322fe0e303d1f1fbd96fc78d11662db20b4ecf3e953ac5cf3637b64c09db221",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:35:52.384Z"
+      "persisted_at": "2026-12-13T20:32:12.239Z"
     },
     "learn-github-flux-iac-tofu-controller": {
       "learning_id": "learn-github-flux-iac-tofu-controller",
@@ -224835,9 +224835,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a9cb383aaa91edf5111e61115317759320aa70f4e4f2edffe474564ec9f396f",
+      "content_hash": "d3ed03ed747c4b0b4703d9deb48fa4ceba9918d8f5c1db4fb13b3e4da5bce13e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:36:13.772Z"
+      "persisted_at": "2026-12-13T20:32:35.946Z"
     },
     "candidate_directive-runner-set-controller-instance-id-in-environment": {
       "item_id": "candidate_directive-runner-set-controller-instance-id-in-environment",
@@ -233420,8 +233420,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "7c9874a0",
-      "content_hash": "378ac294443be246e952bb99f99db00619370d735757c400d34fcec3c2b6b354",
+      "source_version": "e97a3e6b",
+      "content_hash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -233514,6 +233514,11 @@
           "number": 13233,
           "title": "keep watching mirrored index builds across restarts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13885,
+          "title": "point the Workflows guide at Agents, add the review trigger and say local",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233521,7 +233526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:31:33.500Z",
+      "verified_at": "2026-12-13T20:32:27.086Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233575,10 +233580,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "7c9874a0",
-      "content_hash": "95104201d5202ddcb51bed59c3e3faa8f5a8ba72b88d4bde1f6eb0b097af1e6d",
+      "source_version": "e97a3e6b",
+      "content_hash": "63d6a5b11c485727a531fb3af69f3f95dcdae17eb37d20c21e1aa09d9c7d83f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:31:34.624Z"
+      "persisted_at": "2026-12-13T20:32:28.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -233624,9 +233629,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "33c934217c8324a89f9434d3c257642730b11801e7841b5a7478fb063541ab6f",
+      "content_hash": "abc2d2e660fd08a7c566e734b72bd9e20e647ae2f530a7757d93ad06e97ce356",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:31:40.652Z"
+      "persisted_at": "2026-12-13T20:32:39.654Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -262270,8 +262275,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "fe1c7888",
-      "content_hash": "b3de0b4c0b510ab5d0181e621e197e97c6977c324a395f4e5dc770b49c09af74",
+      "source_version": "53ac7826",
+      "content_hash": "729e359720bd0b39b1c4f25135dfa94b0ea85701e24c9ca22bea6740925a9576",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -262344,6 +262349,11 @@
           "number": 13576,
           "title": "add changelog guidance for agents",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13884,
+          "title": "build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262351,7 +262361,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:58:23.442Z",
+      "verified_at": "2026-12-13T20:32:15.898Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -367341,10 +367351,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-helixdb-helix-db-content-information-intelligence-helixdb-helix-db-core-invarian.md",
       "title": "Content & Information Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "03c4e07f",
-      "content_hash": "0157011340e432d46511a62a78965950e9a2422e5fafa2eede3ffb7ac620a665",
+      "source_version": "e97a3e6b",
+      "content_hash": "af28f77db35570cd3142d2c5b4c94f07165eeea765788e06651a3342fed5e050",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T06:10:39.022Z"
+      "persisted_at": "2026-12-13T20:32:28.408Z"
     },
     "rule-10613": {
       "learning_id": "rule-10613",
@@ -491890,6 +491900,82 @@
       "content_hash": "562f6528c9b4d5c5bc9bb0a546567bdee688d064f5fb6967c76f88ab3e0d809f",
       "domain_letter": "K",
       "persisted_at": "2026-12-13T20:17:31.627Z"
+    },
+    "rule-13884": {
+      "learning_id": "rule-13884",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13884,
+      "title": "build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "53ac7826",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T20:32:15.898Z"
+    },
+    "candidate_directive-build-deps-bump-taiki-e-install-action-from-2-90-11-to-2-90-17": {
+      "item_id": "candidate_directive-build-deps-bump-taiki-e-install-action-from-2-90-11-to-2-90-17",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VM7M-build-deps-bump-taiki-e-install-action-from-2-90-11-to-2-90-17.md",
+      "title": "build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "043917ce24fe22cf95a042fc37915cc9beea9c22ddb2ae0fdfc0c488de765602",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T20:32:34.360Z"
+    },
+    "rule-13885": {
+      "learning_id": "rule-13885",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13885,
+      "title": "point the Workflows guide at Agents, add the review trigger and say local",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "e97a3e6b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T20:32:27.086Z"
+    },
+    "candidate_directive-point-the-workflows-guide-at-agents-add-the-review-trigger-and-say-local": {
+      "item_id": "candidate_directive-point-the-workflows-guide-at-agents-add-the-review-trigger-and-say-local",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VHAU-point-the-workflows-guide-at-agents-add-the-review-trigger-and-say-local.md",
+      "title": "point the Workflows guide at Agents, add the review trigger and say local",
+      "repository": "HelixDB/helix-db",
+      "source_version": "e97a3e6b",
+      "content_hash": "ddcdaff9985b982fced17a0a96f1863486e6a508cb12cc4683282c483a32e02b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T20:32:27.995Z"
+    },
+    "candidate_directive-docs-point-the-workflows-guide-at-agents-add-the-review-trigger-and-say-local": {
+      "item_id": "candidate_directive-docs-point-the-workflows-guide-at-agents-add-the-review-trigger-and-say-local",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VPPS-docs-point-the-workflows-guide-at-agents-add-the-review-trigger-and-say-local.md",
+      "title": "docs: point the Workflows guide at Agents, add the review trigger and say local",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f9843d7e57f8801434cf77b3bf4574628d8513ecdc53859a92d65ff5fb335ffe",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T20:32:38.901Z"
+    },
+    "domain_intelligence-content-information-intelligence-helixdb-helix-db-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-helixdb-helix-db-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-helixdb-helix-db-learnings-content-information-intelligence-helixdb-helix-db-lea.md",
+      "title": "Content & Information Intelligence: helixdb-helix-db-learnings Core Invariants",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7123ec055eb56721c3714b59449f07dfd0999664f2821f37305c15f7b08e5af",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T20:32:39.298Z"
     }
   },
   "ai-builder-brain": {

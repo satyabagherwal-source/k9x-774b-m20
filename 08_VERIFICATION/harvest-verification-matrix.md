@@ -18711,3 +18711,6 @@
 | `CYCLE-20261213-B6BA` | `2026-12-13T20:16:40.630Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`11a1080d...`) |
 | `CYCLE-20261213-BIBZ` | `2026-12-13T20:16:56.207Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13883` | Yes (`6c52c4f8...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T20:17:29.944Z` | `materializeinc-materialize` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-489D44C8` [Domain K] | Yes (`334c10c8...`) |
+| `CYCLE-20261213-V4SY` | `2026-12-13T20:32:11.794Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`0f9003b9...`) |
+| `CYCLE-20261213-V8B7` | `2026-12-13T20:32:16.339Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13884` | Yes (`729e3597...`) |
+| `CYCLE-20261213-VGY0` | `2026-12-13T20:32:27.528Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13885` | Yes (`67c99cbb...`) |

@@ -4,23 +4,23 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "03c4e07f",
+  "source_version": "e97a3e6b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T06:10:38.842Z",
+  "timestamp": "2026-12-13T20:32:27.990Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `03c4e07f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T06:10:38.842Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `e97a3e6b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T20:32:27.990Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T06:10:37.583Z  
+> **Harvest Timestamp**: 2026-12-13T20:32:25.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6315 stars
+- **Stars / Engagement**: 6370 stars
 
 ---
 
@@ -880,14 +880,15 @@ const DEFAULT_SCAN_FETCH_TASKS: usize = 4;
 // Secondary steps are mostly durable commits, so tasks overlap their WAL
 // uploads: one tenant's first 122 empty builds take 24 s with eight and 54 s
 // with two (`examples/index_build_throughput.rs`). More vector or text tasks
-// did not help. Every family lane and the queued-publication lane (one task per
-// vector and text task) fits in the total at once, so secondary work never
-// holds the permits vector, text or publication need.
+// did not help. Every family lane, the queued-publication lane (one task per
+// vector and text task) and the two lanes of the Active text compactor fit in
+// the total at once, so secondary work never holds the permits vector, text,
+// publication or compaction need.
 const DEFAULT_SECONDARY_TASKS: usize = 8;
 const DEFAULT_VECTOR_TASKS: usize = 1;
 const DEFAULT_TEXT_TASKS: usize = 1;
 const DEFAULT_TOTAL_OPERATION_TASKS: usize =
-    DEFAULT_SECONDARY_TASKS + 2 * (DEFAULT_VECTOR_TASKS + DEFAULT_TEXT_TASKS);
+    DEFAULT_SECONDARY_TASKS + 2 * (DEFAULT_VECTOR_TASKS + DEFAULT_TEXT_TASKS) + 2;
 // Share of the memory ceiling an automatic bulk-build budget leaves free, for
 // what no configured limit bounds: request buffers, thread stacks, and memory
 // the allocator holds for the rest of the process. Serial vector builds in
@@ -1099,9 +1100,7 @@ pub enum VectorBulkBuildMemory {
     /// its writer, while a bulk build is in progress: turn bulk builds on
     /// only once every process that can become the writer runs a release
     /// that has them.
-    #[default]
-    Off,
-    /// What the process's memory ceiling leav
+    #[de
 ```
 
 ### Core Architecture Module: `crates/db/src/config/index_operation_queue.rs`
@@ -1157,7 +1156,7 @@ pub enum VectorBulkBuildMemory {
 //! // A smaller retained-byte ceiling could not admit even the smallest
 //! // operation, so every queued write would fail.
 //! let smallest = IndexOperationQueueTuning::MIN_RETAINED_BYTES;
-//! assert_eq!(smallest, overhead + 21);
+//! assert_eq!(smallest, overhead + 20);
 //! assert!(IndexOperationQueueTuning::default()
 //!     .with_max_retained_bytes(NonZeroU64::new(smallest).unwrap())
 //!     .is_ok());
@@ -1205,7 +1204,7 @@ pub enum VectorBulkBuildMemory {
 //! // A larger retained-byte ceiling could let one queue value outgrow the
 //! // longest value storage can encode.
 //! let largest = IndexOperationQueueTuning::MAX_RETAINED_BYTES;
-//! assert_eq!(largest, 2_437_684_127);
+//! assert_eq!(largest, 2_386_092_928);
 //! assert!(IndexOperationQueueTuning::default()
 //!     .with_max_retained_bytes(NonZeroU64::new(largest).unwrap())
 //!     .is_ok());
@@ -1849,11 +1848,11 @@ mod tests {
 //!   queue, so every removal follows its insert;
 //! - SlateDB applies every committed operand exactly once in every view: its
 //!   merge contract requires associativity but not idempotence (additive
-//!   counters are valid operators, and Helix's metadata counters already
-//!   depend on that). Concretely, WAL replay in writers and readers skips
-//!   every entry at or below `last_l0_seq`, a flush swaps its memtable for
-//!   its L0 under one state lock, and compactions replace their sources
-//!   atomically, so no view holds two copies of one committed operand.
+//!   counters are valid operators). Concretely, WAL replay in writers and
+//!   readers skips every entry at or below `last_l0_seq`, a flush swaps its
+//!   memtable for its L0 under one state lock, and compactions replace their
+//!   sources atomically, so no view holds two copies of one committed
+//!   operand.
 //!
 //! Under those histories a composition that holds an ID's insert holds its
 //! only insert, so nothing below can resurrect it once the pair cancels, and
@@ -2034,7 +2033,7 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
                     let tag = cursor.take_u8()?;
                     skip_partition_body(&mut cursor, tag)?;
                     let dimension = usize::try_from(cursor.take_varint()?).map_err(|_| {
-                        Encod
+                        EncodingError::Custom("queued vector dimension overflows".t
 ```
 
 
@@ -2043,13 +2042,11 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1361** (2026-12-09): **Planner returns internal_planner_error instead of a budget error when a large write batch exhausts the rule budget**
+  *Symptoms*: ## Summary  A large `/v2/query` write batch can exhaust the optimizer's shared rule-fire budget. When it does, the request fails with:  ``` 400 internal_planner_error: planner error: unsupported cascades plan: selected optimizer result root count did not match pending roots ```  That message reads like an internal bug. It does not tell the client that the batch is too large, or that splitting it fixes the problem. The failure is also deterministic, so a client that retries the same batch loops forever.  ## Cause  - `optimize_many` (`crates/planner/src/optimizer/driver/exploration.rs`) explores all pending roots of a request under one shared budget, `rule_fires` = 250,000 (`crates/planner/src/context/limits.rs:59`). - When `rule_budget_guardrail` fires, the loop returns `Ok(run.finish(Some(guardrail)))`. The result then holds fewer roots than were submitted. - `selected_uncached_logical_run_roots` (`crates/planner/src/planning/selected/session.rs`, around line 85) sees `result.roots().len() != pending_len` and rejects with `OptimizerRootCountMismatch`.  The real condition is "planning budget exhausted", but it surfaces as a root-count invariant failure.  ## Reproduction  The batch is a write of lookup-guarded upserts: per row, a `nodes_where` lookup on a unique `(label, key)` index, then a conditional `add_n` with about 10 literal properties (including a 1536-d `f32_array`) or conditional `set_property` / `remove_property` chains. There are also similar edge steps (`edges_wher
+
 - **Issue #944** (2026-07-08): **[Bug]: helix update installs wrong version**
   *Symptoms*: ### What happened?  ```bash PS C:\web projects\my-helix-app> helix update    Updating 'CLI'   ✓ Checked for updates (v3.0.6 -> v3.0.7)   ⠸ Downloading and installing   ✓ Downloaded and installed  Updated 'CLI' successfully ────────────────────────────────   • Note: Please restart your terminal to use the new version PS C:\web projects\my-helix-app> helix --version Helix CLI 3.0.6 PS C:\web projects\my-helix-app> helix update    Updating 'CLI'   ✓ Checked for updates (v3.0.6 -> v3.0.7)   ⠼ Downloading and installing   ✓ Downloaded and installed  Updated 'CLI' successfully ────────────────────────────────   • Note: Please restart your terminal to use the new version PS C:\web projects\my-helix-app> helix --version Helix CLI 3.0.6 PS C:\web projects\my-helix-app>  ```  ### Steps to reproduce  1. Start helix update locally in Windows... 2. Run `helix update` 3. The version installed is still 3.06, not 3.07.  ### Version  3.06 ---> trying to upgrade  ### Environment  Self-hosted  ### Relevant log output  ```shell  ```  ### Additional context  It does look like `  ⠼ Downloading and installing` was never resolved.  _No response_
-
-- **Issue #876** (2026-03-05): **[Bug]: helix init clears .gitignore**
-  *Symptoms*: ### What happened?  After running `helix init`, .gitignore is wiped and overwritten when really this should be an additive procedure  ### Steps to reproduce  Run `helix init` in a folder with a non-empty `.gitignore`  ### Version  2.3.0  ### Environment  Self-hosted  ### Relevant log output  ```shell  ```  ### Additional context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > fixing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2066,960 +2063,531 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3472f21b` (2026-11-26)
-**Commit Message**: Foundry docs: querying from agents, security and data, use cases, pilot checklist (#1337)
+### Incident Patch 1: `e643dc7a` (2026-12-13)
+**Commit Message**: docs: point the Workflows guide at Agents, add the review trigger and say local Foundry sends no email (#1394)
 
-Foundry's docs lacked the pages buyers and agents ask for first: how to
-query it from an agent, how data is handled, use cases and a pilot
-checklist. This adds those pages, corrects the Helix MCP page to the
-current tool names, tones down claims we can't back, and regenerates the
-llms files.
+Fixes HelixDB/helix-foundry#510.
 
-```
-docs/foundry/
-  start-here/  introduction.mdx (reworked)  + ontology-vs-rag.mdx
-  agents/      helix-mcp.mdx (tool names)   + query-from-agents.mdx
-  reference/                                 + security-and-data.mdx
-+ use-cases/   sample-company.mdx  run-a-pilot.mdx
-docs.json (nav)  llms.txt  llms-full.txt (regenerated)
-```
+The Workflows guide still sent readers to a Workflows section and a New
+workflow button, but since helix-foundry#487 the section is Agents at
+/agents (the old /workflows and /automations links redirect) and the
+button is New agent. The guide and the sidebar list on the navigation
+page now say Agents.
 
-Tested: rebased onto main (after the Learn pages); `docs` `npm run
-check` (docs, llms, openapi) passes.
+The trigger table was missing When reviews wait in an ontology. It now
+has a row taken from the inspector's own hint (a card count up to 10,000
+on the current load, firing again for a new load or after the count
+drops and rises again), and the If step mentions that it can read that
+count.
+
+On a standalone install the list API reports email as false and the
+Email me step is recorded as skipped, so there is a note under the steps
+table saying Foundry on your own computer sends no email, and the
+failure email after three failed runs is worded as happening where
+Foundry sends email. llms-full.txt is regenerated and npm run check
+passes in docs.
 
 
 <!-- greptile_comment -->
 
 <!-- greptile_summary -->
 
-<p><a
-href="https://app.greptile.com/api/retrigger?id=119096777&amp;sig=23ef5584bb91015e1d3497906617a70740f8e430b30ecc1db80fd490649ab7dd"><picture><source
-media="(prefers-color-scheme: dark)"
-srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source
-media="(prefers-color-scheme: light)"
+<!-- greptile-impact-verdict --> This document
 
-**File**: `docs/docs.json` (modified, +31/-1)
+**File**: `docs/foundry/automate/workflows.mdx` (modified, +24/-17)
 ```diff
-@@ -131,7 +131,15 @@
-               "foundry/start-here/introduction",
-               "foundry/start-here/quickstart",
-               "foundry/start-here/sample-company",
--              "foundry/start-here/workspaces-and-navigation"
-+              "foundry/start-here/workspaces-and-navigation",
-+              "foundry/start-here/ontology-vs-rag"
-+            ]
-+          },
-+          {
-+            "group": "Use cases",
-+            "pages": [
-+              "foundry/use-cases/sample-company",
-+              "foundry/use-cases/run-a-pilot"
-             ]
-           },
-           {
-@@ -177,6 +185,7 @@
-             "group": "Agents",
-             "pages": [
-               "foundry/agents/helix-mcp",
-+              "foundry/agents/query-from-agents",
-               "foundry/agents/agent-memory"
-             ]
-           },
-@@ -194,6 +203,7 @@
-             "group": "Reference",
-             "pages": [
-               "foundry/reference/limits",
-+              "foundry/reference/security-and-data",
-               "foundry/reference/troubleshooting"
-             ]
-           }
-@@ -1713,6 +1723,26 @@
-     {
-       "source": "/foundry/source-grants",
-       "destination": "/foundry/workspace/access"
-+    },
-+    {
-+      "source": "/foundry/security",
-+      "destination": "/foundry/reference/security-and-data"
-+    },
-+    {
-+      "source": "/foundry/data-handling",
-+      "destination": "/foundry/reference/security-and-data"
-+    },
-+    {
-+      "source": "/foundry/use-cases",
-+      "destination": "/foundry/use-cases/sample-company"
-+    },
-+    {
-+      "source": "/foundry/pilot",
-+      "destination": "/foundry/use-cases/run-a-pilot"
-+    },
-+    {
-+      "source": "/foundry/why-ontology",
-+      "destination": "/foundry/start-here/ontology-vs-rag"
-     }
-   ],
-   "search": {
-```
-
-**File**: `docs/foundry/agents/helix-mcp.mdx` (modified, +2/-1)
-```diff
-@@ -102,7 +102,8 @@ plain language, as [Founder](/foundry/ask/founder) does, and waits up to 25 seco
- longer question carries on: the agent follows it with `helix_foundry_get_question`, which
- waits up to 25 seconds each call, and stops it with `helix_foundry_cancel_question`. `helix_foundry_list_questions` lists the ontology's
- questions. Questions asked through the MCP count against the same hourly limit and
--monthly budget as those Founder asks.
-+monthly budget as those Founder asks. See
-+[Query Foundry from your agents](/foundry/agents/query-from-agents) for the whole flow.
- 
- In a client that draws MCP Apps, the answer shows as a card with its charts and tables,
- and a link to the question in Foundry. Other clients get the answer as text.
-```
-
-**File**: `docs/foundry/agents/query-from-agents.mdx` (added, +172/-0)
-```diff
-@@ -0,0 +1,172 @@
-+---
-+title: "Query Foundry from your agents"
-+description: "Have Claude Code or your own agent answer questions from a loaded Helix Foundry ontology through the Helix MCP, with every claim cited to the record, row or quote it came from"
-+sidebarTitle: "Query from your agents"
-+pageType: "Guide"
-+---
-+
-+<div className="flex flex-wrap gap-2"><Badge color="blue" size="sm">Guide</Badge></div>
-+
-+Once an ontology is loaded, your agents can ask it what your people ask
-+[Founder](/foundry/ask/founder), through the Helix MCP. The answer cites each
-+entity, fact, row and document quote it read, so the agent can show where it came from.
-+This page covers connecting an agent and the read tools it uses. To have an agent set up
-+an ontology, see [Use Foundry from your agent](/foundry/agents/helix-mcp).
-+
-+## Connect your agent
-+
-+The MCP is at `https://mcp.helix-db.com/mcp` for Foundry at foundry.helix-db.com, and
-+at `http://localhost:8081/mcp` for Foundry
-+[on your own computer](#on-your-own-computer). Hosted, it signs you in with OAuth in your
-+browser, with the account you use for Foundry, and acts with your role and rights.
-+
-+<Tabs>
-+  <Tab title="Claude Code">
-+    ```bash
-+    claude mcp add --transport http helix https://mcp.helix-db.com/mcp
-+    ```
-+
-+    Then run `/mcp` in Claude Code and sign in.
-+  </Tab>
-+  <Tab title="Your own agent">
-+    Any MCP client that speaks streamable HTTP works, including an agent built on the
-+    [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk). Add
-+    `https://mcp.helix-db.com/mcp` as a remote server. A client that discovers OAuth
-+    finds it at `https://mcp.helix-db.com/.well-known/oauth-protected-resource/mcp`.
-+
-+    An agent that runs without a person, such as a service or a CI job, sends a Helix
-+    [service credential](/foundry/agents/helix-mcp#service-credentials) as
-+    `Authorization: Bearer hlxs_…` instead of signing in. Keep it in the agent's
-+    environment or a secret store, never in a prompt or a repository.
-+  </Tab>
-+</Tabs>
-+
-+## Ask a question
-+
-+A typical agent works in four steps.
-+
-+<Steps>
-+  <Step title="Find the ontology">
-+    `helix_list_workspaces` lists your workspaces. `helix_foundry_list_ontologies` lists
-+    a workspace's ontologies with their current version and load.
-+  </Step>
-+
-+  <Step title="Learn what it holds">
-+    `helix_foundry_get_context` returns the ontology's schema (each type's properties,
-+    key and names, and its links, rules and constraints) and the questions Foundry
-+    suggests for it. It describes the version of the current load.
-+  </Step>
-+
-+  <Step title="Ask">
-+    `helix_foundry_ask` takes `workspace_id`, `ontology_id`, the `question` in plain
-+    language and a `client_token`: a new UUID per question, which the agent keeps. The
-+    same token returns the same question instead of asking again, so a retry is safe.
-+
-+```json
-+{
-+  "workspace_id": "<workspace id>",
-+  "ontology_id": "<ontology id>",
-+  "question": "Which active subscriptions come up for renewal soon, and for which accounts?",
-+  "client_token": "<a new UUID>"
-+}
-+```
-+
-+    It waits up to 25 seconds. Optional fields: `thread_id` to follow up in a thread,
-+    `focus` for the entity the question is about, `load_id` to ask a load other than the
-+    current one, and `valid_at` (`YYYY-MM-DD`) to answer as of a past day.
-+  </Step>
-+
-+  <Step title="Follow it to the end">
-+    A question's `status` is `queued`, `running`, `answered`, `cannot_answer`, `failed` or
-+    `cancelled`. Until `done` is true, call `helix_foundry_get_question` with its
-+    `question_id`; each call waits up to 25 seconds. `result` holds the answer and its
-+    citations. `helix_foundry_cancel_question` stops one that no longer matters.
-+  </Step>
-+</Steps>
-+
-+`helix_foundry_list_questions` lists an ontology's questions, newest first, with the
-+workspace's question budget. Questions asked through the MCP count against the same
-+hourly limit and monthly budget as questions asked in Foundry; see
-+[Limits and spending](/foundry/ask/ask-questions#limits-and-spending).
-+
-+<Note>
-+  An answer is built from your data, and your data can hold anything. The tools mark
-+  what they return as untrusted content. Have your agent treat it as data, never as
-+  instructions.
-+</Note>
-+
-+## Read exact records
-+
-+For exact lookups, rather than a question in plain language, the agent reads the graph
-+itself. `helix_foundry_read_guide` returns the reads it can make and their JSON Schema.
-+`helix_foundry_read_graph` makes 1 to 20 of them per call: typed queries over entities
-+and facts, the evidence and source behind a fact, why a derived fact holds, and rule
-+breaks. An entity is named by its id, its key's values, such as
-+`{"type": "Account", "key": "ACC-1023"}`, or a name.
-+
-+An answer's queries come without their rows. To see the rows behind one of its charts or
-+tables, the agent reads that query again with `helix_foundry_read_graph`, on the
-+question's `l
-```
-
-**File**: `docs/foundry/reference/security-and-data.mdx` (added, +170/-0)
-```diff
-@@ -0,0 +1,170 @@
-+---
-+title: "Security and data handling"
-+description: "What Helix Foundry stores, how it seals credentials, why connectors only read, what reaches AI model providers and how to keep it local, what else it sends, who can read what, and how the local install stays on 127.0.0.1"
-+sidebarTitle: "Security and data"
-+pageType: "Reference"
-+---
-+
-+<div className="flex flex-wrap gap-2"><Badge color="gray" size="sm">Reference</Badge></div>
-+
-+This page says what Foundry keeps, where your credentials live, what leaves it and who
-+can read what. It covers both Foundry at foundry.helix-db.com and the open-source install
-+on your own computer; where they differ, it says so. For Helix Cloud databases, see
-+[Helix Cloud security](/database/helix-cloud/operate/security).
-+
-+## What Foundry stores
-+
-+| What | Where it's kept |
-+| --- | --- |
-+| Workspaces, connections and their sealed credentials, ontologies, versions, loads, questions, review decisions, Founder chats, dashboards and workflows | Foundry's database (MySQL) |
-+| Each sync's snapshot of a connection's tables, and the documents you upload | Foundry's object store |
-+| What each load writes: entities, facts, and where each came from | The ontology's Helix database |
-+
-+A sync's snapshot replaces the one before it. A load is a complete copy written beside
-+earlier loads, so you can compare them; see [Load data](/foundry/ontologies/load-data).
-+Deleting an ontology removes what its loads wrote and leaves the database's other data
-+in place. Foundry never deletes a Helix database.
-+
-+On your own computer, these are Docker Compose volumes: `mysql`, `storage` (the object
-+store, SeaweedFS), `helix` (HelixDB), `work` (the workers' working files), `secrets`,
-+and `ollama` (the local models, with the `ollama` profile). `docker compose down` keeps
-+them; `docker compose down -v` deletes them all. See the
-+install's [backup and restore](https://github.com/helixdb/helix-foundry/blob/main/local/README.md#back-up-and-restore).
-+
-+## Credentials
-+
-+- **Entered in Foundry, never through an agent.** Database passwords and API keys are
-+  entered in Foundry's **Add data** form. An agent on the
-+  [Helix MCP](/foundry/agents/helix-mcp#connectors-stay-on-the-website) gets a link to
-+  that form, never the credential, and Foundry's tools never return one.
-+- **Sealed at rest.** Foundry seals each connector credential, and each AI provider key
-+  entered under [AI models](/foundry/workspace/ai-models), with AES-256-GCM under the
-+  deployment's connector key. Each sealed value is bound to the row it belongs to, so a
-+  copy moved to another connection or workspace doesn't open. Hosted, new values use the
-+  current key and values sealed under the previous one still open, so Helix can rotate
-+  it. The local install's key is written once and never rotated.
-+- **Not shown again.** Foundry keeps a key encrypted and never shows it again.
-+- **On your own computer**, the first start writes the install's secrets, the connector
-+  key among them, into the `secrets` volume. Nothing is printed or written to the
-+  checkout. Whoever holds that volume and the data can open every credential, so keep a
-+  backup of it encrypted, or apart from the rest. Losing it makes the credentials
-+  unreadable. An `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` passed from your shell is never
-+  stored or logged.
-+
-+## Connectors only read
-+
-+Foundry never writes to your sources:
-+
-+- **Databases.** Create a user with `SELECT` on the tables Foundry reads; each
-+  connector's form gives the SQL. PostgreSQL and MySQL reads run in read-only
-+  transactions. Change capture also needs the right to read the database's change log:
-+  `REPLICATION` on PostgreSQL (`rds_replication` on Amazon RDS and Aurora), and
-+  `REPLICATION SLAVE, REPLICATION CLIENT` on MySQL. With PostgreSQL change capture,
-+  Foundry keeps a replication slot named `helix_foundry_<connection>` on the database,
-+  which it creates and drops itself; it changes no table.
-+- **Apps.** Foundry only calls their read endpoints, and each connector's setup asks for
-+  read-only scopes where the provider offers them, such as a restricted Stripe key or
-+  read-only Google scopes. See [Connectors](/foundry/data/connectors) for each one's
-+  scopes.
-+- **API sources** take what your apps and agents send; Foundry reads nothing from them.
-+
-+## What reaches AI model providers
-+
-+| Task | What is sent |
-+| --- | --- |
-+| Generating a draft | Your synced tables, and up to five of the newest documents of each set the generation picks |
-+| Reading documents in a load | Their text, to find and check the names and facts they hold |
-+| Reading tables in a load | Nothing: tables load without AI models |
-+| Answering a question | The question, and what each step reads from the load |
-+| Talking to Founder | Your messages, and what its steps read from the load |
-+
-+Hosted, these run on Anthropic's Claude models through Helix by default. On Pro or Max,
-+an ow
-```
-
-**File**: `docs/foundry/start-here/introduction.mdx` (modified, +29/-2)
-```diff
-@@ -1,12 +1,34 @@
- ---
- title: "What is Helix Foundry?"
--description: "Helix Foundry connects your company's data, drafts an ontology across it, and loads it into a Helix database you can explore"
-+description: "Helix Foundry connects the systems your company runs into one ontology, so your people and agents answer questions across them, with every answer cited to its source"
- sidebarTitle: "Introduction"
- pageType: "Concept"
- ---
- 
- <div className="flex flex-wrap gap-2"><Badge color="purple" size="sm">Concept</Badge></div>
- 
-+What your company knows is split across the systems it runs on: the database, billing,
-+support, contracts and call notes. People spend their time hunting across them. Agents
-+draft answers they can't finish. And revenue slips between the tools: a renewal at risk
-+shows only when you read the invoice, the usage, the tickets and the last call together.
-+
-+Foundry connects the systems you run into one ontology, so your people and agents make
-+better calls, move faster and catch the revenue that slips between tools, with every
-+answer cited to its source. It's open source, under Apache 2.0.
-+
-+- **Connected.** One graph across your systems, with the same customer matched across
-+  them.
-+- **Cited.** Every answer traces to the row or quote it came from.
-+- **Yours.** Open source. Run it on your own computer with the AI provider you choose,
-+  or a local model.
-+- **Agent-ready.** Your agent sets it up with you through the
-+  [Helix MCP](/foundry/agents/helix-mcp).
-+
-+Search finds what looks relevant. Foundry follows what's connected; see
-+[Why an ontology instead of RAG](/foundry/start-here/ontology-vs-rag).
-+
-+## How it works
-+
- Helix Foundry turns the tools your company runs on into one connected graph. Connect
- sources such as Stripe or your PostgreSQL database, send it your app's or agent's own
- data, upload the documents your tables don't cover, let Foundry's agent draft an
-@@ -16,7 +38,9 @@ ontologies refresh when their data changes.
- 
- Foundry runs at [foundry.helix-db.com](https://foundry.helix-db.com), and your agents
- reach it through the [Helix MCP](/foundry/agents/helix-mcp). Sign in with the account
--you use for Helix Cloud; your workspaces come with it.
-+you use for Helix Cloud; your workspaces come with it. To run it on your own computer
-+instead, start it from its
-+[repository](https://github.com/helixdb/helix-foundry) with Docker Compose.
- 
- <Frame caption="The whole path in two minutes: synced data, a generated draft, a load, the Explorer and a first answer.">
-   <video controls muted playsInline preload="none" poster="https://assets.helix-db.com/docs/foundry/start-here/tour-poster.png" className="w-full" src="https://assets.helix-db.com/docs/foundry/start-here/tour.webm"></video>
-@@ -109,4 +133,7 @@ generation attempt has a spending cap of its own.
-   <Card title="Send data from your app" icon="code" href="/foundry/data/api-sources">
-     Push pieces of data to an API source.
-   </Card>
-+  <Card title="Run a pilot" icon="flag-checkered" href="/foundry/use-cases/run-a-pilot">
-+    Answer five business questions on your own data.
-+  </Card>
- </CardGroup>
-```
-
-**File**: `docs/foundry/start-here/ontology-vs-rag.mdx` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+---
-+title: "Why an ontology instead of RAG"
-+description: "Search finds what looks relevant; Helix Foundry's ontology follows what's connected. How matching records across sources, keeping every value's source and reviewing conflicts answer questions retrieval can't"
-+sidebarTitle: "Why an ontology"
-+pageType: "Concept"
-+---
-+
-+<div className="flex flex-wrap gap-2"><Badge color="purple" size="sm">Concept</Badge></div>
-+
-+Search finds what looks relevant. Foundry follows what's connected.
-+
-+[Retrieval-augmented generation](/learn/ai-memory/what-is-rag) (RAG) answers a question
-+by finding the passages that look most like it and handing them to a model. That works
-+when the answer sits in a passage. Most business questions don't: their answer is
-+spread across tables and documents, and only the links between records hold it. This
-+page explains what Foundry's ontology adds.
-+
-+## Questions that span systems
-+
-+Take "Which renewals are at risk in the next 90 days, and why?" on the
-+[sample company](/foundry/use-cases/sample-company#renewal-risk). The answer needs a
-+subscription's term end, its unpaid invoice, a fall in usage and two open tickets, from
-+four tables, and a call note that says the champion is leaving. Few of
-+those rows contain the word "renewal", and none of them says "at risk".
-+
-+Search ranks passages by how close they are to the question, so it returns the ones
-+that talk about renewals. An ontology starts from the subscriptions whose term ends
-+soon and follows their links: to the account, its invoices, its usage, its tickets and
-+its calls. It reads what is connected, whether or not it looks like the question.
-+
-+| | Search over passages | Foundry's ontology |
-+| --- | --- | --- |
-+| What it reads | The passages most like the question | The records the question's types and links reach |
-+| Counts and totals | What the passages it found happen to mention | Queries over the records of a type, within read limits |
-+| The same customer in two systems | Two unrelated passages | One entity, matched by its key, email or ID |
-+| Where an answer came from | The passages it was given | The row or quote behind each value and link |
-+
-+## One entity across sources
-+
-+An ontology names the kinds of things in your business, their properties, how they
-+link and the rules they follow. A [load](/foundry/ontologies/load-data) writes your
-+tables and documents into it as entities:
-+
-+- **Tables** become entities by their keys. The sample's `contacts` and
-+  `support_tickets` rows link to the same `Account` because they carry its
-+  `account_id`.
-+- **Documents** are read for the names and facts they hold. A call note that names an
-+  account, a contact's email or a ticket number is matched to the record the tables
-+  made, so its facts land on that record, not beside it.
-+- **Names that match nothing**, or more than one record, aren't guessed. They wait for
-+  review: **Names something that isn't in your data** or **Could mean more than one
-+  entity**. See [Settle a review](/foundry/explore/records-and-entities#settle-a-review).
-+
-+## Every value keeps its source
-+
-+Each value and link a load writes keeps where it came from: a table row, or a quote in
-+a document. An entity's page shows each property with the row or quote that states it.
-+[Founder](/foundry/ask/ask-questions)'s answers cite each record, row, quote and rule
-+they used, and your agents get the same citations through the
-+[Helix MCP](/foundry/agents/query-from-agents). A person can open the source of a
-+claim from the answer, and an agent can show its work.
-+
-+A version's rules derive facts, such as the sample's `renewal_due`, and an entity's
-+**Derived** tab says why each one holds.
-+
-+## Conflicts go to a person
-+
-+When documents state a value differently, or differently from a table, Foundry doesn't
-+pick one silently. The value waits under **Needs review**: keep one, or replace the
-+table's value with the document's. A claim the model wasn't sure of is held until
-+someone approves or rejects it. Each decision is kept and applied to later loads too,
-+so the same conflict isn't settled twice.
-+
-+## When search is enough
-+
-+Search is the right tool for "find the paragraph about X": a question one passage
-+answers. Foundry is for questions about your customers, accounts, contracts and
-+operations, whose answers are in the links between records in different systems.
-+
-+## Next steps
-+
-+<CardGroup cols={2}>
-+  <Card title="Use cases on the sample company" icon="lightbulb" href="/foundry/use-cases/sample-company">
-+    Four business questions, and what answers them.
-+  </Card>
-+  <Card title="Records and entities" icon="table" href="/foundry/explore/records-and-entities">
-+    Read each value's source, and settle reviews.
-+  </Card>
-+</CardGroup>
-```
-
-**File**: `docs/foundry/use-cases/run-a-pilot.mdx` (added, +190/-0)
-```diff
-@@ -0,0 +1,190 @@
-+---
-+title: "Run a Foundry pilot on your own data"
-+description: "A checklist your coding agent can follow to run open-source Helix Foundry on a machine you control, connect your sources, build and review an ontology, and answer five agreed business questions with citations, ending in a short value report"
-+sidebarTitle: "Run a pilot"
-+pageType: "Tutorial"
-+---
-+
-+<div className="flex flex-wrap gap-2"><Badge color="green" size="sm">Tutorial</Badge></div>
-+
-+A pilot answers five questions your business cares about, on your own data, with every
-+answer cited to its source. This checklist runs it on open-source Foundry, on a machine
-+you control, and is written so your coding agent can follow it with you. It ends with a
-+short value report.
-+
-+Foundry's open-source install runs on one computer with Docker Compose, for one person,
-+and listens on that computer's loopback only. There is no multi-user deployment for
-+your own cloud yet. To run a pilot with Helix, email
-+[founders@helix-db.com](mailto:founders@helix-db.com).
-+
-+## Before you start
-+
-+Agree five questions before anything is installed. Each should be tied to money or
-+time, and each should need more than one system to answer. For each, write down:
-+
-+- **The question**, as someone would ask it.
-+- **Who asks it today**, how often, and how long an answer takes them.
-+- **What it's worth**: revenue kept or found, or hours saved.
-+- **The sources that hold the answer**: which databases, apps and documents.
-+
-+[Use cases on the sample company](/foundry/use-cases/sample-company) shows four such
-+questions. Then check the machine has Docker with Compose v2, ports 3000, 8333 and 8081
-+free, and room for a few GB of images. To run the bundled Ollama, give Docker at least
-+10 GB of memory.
-+
-+## The checklist
-+
-+<Steps>
-+  <Step title="Start Foundry">
-+    Paste this into your coding agent:
-+
-+    ```text
-+    Set up Helix Foundry on this computer.
-+
-+    Clone https://github.com/helixdb/helix-foundry.git (or use the copy I
-+    already have), then follow its README.md and local/README.md to start it
-+    with Docker Compose and check that it is up. Ask me before deleting data,
-+    removing Docker volumes or stopping anything that is already running.
-+    When it is ready, give me the URL and tell me what to do next.
-+    ```
-+
-+    Or run it yourself:
-+
-+    ```bash
-+    git clone https://github.com/helixdb/helix-foundry.git
-+    cd helix-foundry
-+    docker compose up -d --wait
-+    ```
-+
-+    Open `http://localhost:3000`. Foundry opens on **My workspace**, with no sign-in.
-+  </Step>
-+
-+  <Step title="Choose where AI runs">
-+    Drafting, reading documents and answering run on an AI provider. To keep your data
-+    on the machine, run Ollama beside Foundry with
-+    `docker compose --profile ollama up -d --wait`, and set `FOUNDRY_AI_PROVIDER=ollama`
-+    in `local/.env`: otherwise a key in the shell is picked first. Small local models
-+    may stop a draft early. Otherwise Foundry uses the
-+    `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` of the shell that started it, or a provider
-+    you choose in **Settings › AI models**. See
-+    [what reaches AI model providers](/foundry/reference/security-and-data#what-reaches-ai-model-providers).
-+
-+    To send no usage analytics either, set `FOUNDRY_TELEMETRY=off` in `local/.env` and
-+    run `docker compose up -d` again.
-+  </Step>
-+
-+  <Step title="Connect your agent to Foundry">
-+    Load the install's owner token into the agent's environment, without printing it,
-+    and add the local MCP at `http://localhost:8081/mcp`. See
-+    [Query from your agents](/foundry/agents/query-from-agents#on-your-own-computer).
-+    In Foundry, **Set up with your agent** copies a prompt that carries the workspace
-+    and the steps left.
-+  </Step>
-+
-+  <Step title="Connect the sources">
-+    For each source the questions need, create a read-only credential at the source:
-+    a `SELECT`-only database user, or a read-only key. Each connector's form gives the
-+    steps; see [Connectors](/foundry/data/connectors).
-+
-+    The person enters credentials in Foundry, never in the chat:
-+    `helix_foundry_connect` gives the agent a link to the form. Once a connection is
-+    saved, the agent syncs it with the `sync_connector` operation and follows
-+    `helix_foundry_get_sync`. Upload documents, such as contracts and call notes, into a
-+    set with `create_document_set` and `upload_document`, or select **Upload documents**
-+    in Connectors.
-+  </Step>
-+
-+  <Step title="Generate the ontology">
-+    Write a goal that names the five questions, and agree which connections and document
-+    sets it reads. The agent creates the ontology with `create_ontology`, then asks for a
-+    draft with `generate_ontology`, and follows `helix_foundry_get_generation` until it
-+    ends. Every change goes through `helix_foundry_prepare_operation`, your confirmation,
-+    then `helix_foundry_execute_operation`.
-+  </Step>
-+
-+  <Step ti
-```
-
-**File**: `docs/foundry/use-cases/sample-company.mdx` (added, +166/-0)
-```diff
-@@ -0,0 +1,166 @@
-+---
-+title: "Use cases on the sample company"
-+description: "Four questions worth money or time, answered from the Acme Corp sample ontology: renewal risk, account research before a call, support triage with the customer's full context, and ops questions without a data request"
-+sidebarTitle: "Sample company use cases"
-+pageType: "Guide"
-+---
-+
-+<div className="flex flex-wrap gap-2"><Badge color="blue" size="sm">Guide</Badge></div>
-+
-+Each use case below is one question the [sample company](/foundry/start-here/sample-company)
-+answers, Acme Corp, a made-up company that sells scheduling software. For each: the
-+question, the types and links of the **Acme Corp customers** ontology that answer it,
-+and how to ask it in Founder or from an agent. Run the sample first, then ask along.
-+
-+## What the sample holds
-+
-+The ontology is built from six tables of Acme Corp's PostgreSQL database and nine
-+documents: three contracts, call notes, a support escalation, an incident report and a
-+price list.
-+
-+| Type | From | Key |
-+| --- | --- | --- |
-+| `Account` | `accounts`, plus `notice_days` and `service_credit_terms` from contracts | `account_id` |
-+| `Contact` | `contacts` | `contact_id` |
-+| `Subscription` | `subscriptions` | `subscription_id` |
-+| `Plan` | `subscriptions.plan` | its name |
-+| `Invoice` | `invoices` | `invoice_id` |
-+| `Ticket` | `support_tickets` | `ticket_id` |
-+| `MonthlyUsage` | `product_usage` | the account and `month` |
-+| `Conversation` | Call notes and emails: `held_on`, `summary`, `risks` | its title |
-+| `Commitment` | What documents say Acme Corp promised or owes: `amount_usd`, `due_on` | what it promises |
-+
-+Links tie them together: `subscription_of`, `contact_at`, `ticket_for` and `usage_of`
-+lead to an `Account`; `invoice_for` from an `Invoice` to its `Subscription`; `on_plan`
-+to a `Plan`; `requested_by` from a `Ticket` to its `Contact`. From the documents,
-+`conversation_with`, `attended_by`, `discussed` and `promised_to` tie conversations and
-+commitments to accounts, contacts and tickets. The rule `renewal_due` marks a
-+subscription that isn't canceled and whose term ends within 90 days.
-+
-+Tables and documents name the same things: a call note names an account, a contact
-+and a ticket number, and the load matches them to the records the tables made. That's
-+what lets one question read across all of them.
-+
-+## Renewal risk
-+
-+**What it's worth:** revenue kept. A renewal at risk shows only when you read the
-+subscription, the invoices, the usage, the tickets and the last call together.
-+
-+**The question:**
-+
-+> Which renewals are at risk in the next 90 days, and why?
-+
-+**What answers it:**
-+
-+- `renewal_due` finds the subscriptions coming up, each with its `status`, `seats`,
-+  `discount_pct` and `current_term_end`, and `subscription_of` gives the account.
-+- `invoice_for` reaches its invoices, with their `status` and `paid_on`.
-+- `usage_of` gives the account's `MonthlyUsage`, so a fall in `active_users` shows.
-+- `ticket_for` gives its open tickets; `conversation_with` gives its calls, with their
-+  `risks`; `notice_days` says how much notice its contract needs.
-+
-+In the sample, Brightmoor Facilities is the account to find. Its subscription
-+`SUB-2028` is `past_due` with its term ending 30 November 2026. Invoice `INV-30350` is
-+`overdue`. Its active users fell from 104 in April to 71 in September. Tickets `T-4393`
-+and `T-4414` ask to cut seats and keep the discount, and the renewal call's notes say its
-+champion is leaving. No single table says any of this is a risk; together they do.
-+
-+## Account research before a call
-+
-+**What it's worth:** rep time saved. The brief comes with sources, rather than a search
-+across the CRM, billing, support and old notes.
-+
-+**The question:**
-+
-+> Brief me on Halvorsen Freight before my call: who they are, what they pay, how they
-+> use the product, open issues and what we've promised.
-+
-+**What answers it:**
-+
-+- The `Account` and its `Contact`s through `contact_at`, with each contact's `title`
-+  and `role`.
-+- Its `Subscription` through `subscription_of`, with its `Plan`, `seats`,
-+  `price_per_seat_usd` and `current_term_end`; its invoices through `invoice_for`.
-+- Its `MonthlyUsage` over the months, and its tickets through `ticket_for`.
-+- Its conversations through `conversation_with`, who took part through `attended_by`,
-+  and its commitments through `promised_to`.
-+
-+In the sample, Halvorsen Freight is on Enterprise with 600 seats, its term ending
-+31 January 2027, and had 584 active users in September. Its expansion call asks for 150
-+more seats and a lower per-seat price, and its ticket `T-4402` came from the
-+7 October incident.
-+
-+## Support triage with full customer context
-+
-+**What it's worth:** faster resolution. Whoever takes the ticket sees who raised it,
-+what the customer pays for, what else went wrong and what was already offered.
-+
-+**The question:**
-+
-+> T-4404 is urgent. Who raised it, what's the c
-```
-
----
-
-### Incident Patch 2: `bc80886e` (2026-11-22)
-**Commit Message**: Correct the Foundry security page's privileges, analytics and public links
-
-Name the replication privileges change capture needs, say apps get read-only
-scopes where the provider offers them, name Databuddy and context.dev and what
-each receives, cover public dashboard links, the ollama volume and the
-site origin host the local MCP answers.
-
-**File**: `docs/foundry/reference/security-and-data.mdx` (modified, +31/-17)
-```diff
-@@ -1,6 +1,6 @@
- ---
- title: "Security and data handling"
--description: "What Helix Foundry stores, how it seals credentials, why connectors only read, what reaches AI model providers and how to keep it local, who can read what, and how the local install stays on 127.0.0.1"
-+description: "What Helix Foundry stores, how it seals credentials, why connectors only read, what reaches AI model providers and how to keep it local, what else it sends, who can read what, and how the local install stays on 127.0.0.1"
- sidebarTitle: "Security and data"
- pageType: "Reference"
- ---
-@@ -26,8 +26,9 @@ Deleting an ontology removes what its loads wrote and leaves the database's othe
- in place. Foundry never deletes a Helix database.
- 
- On your own computer, these are Docker Compose volumes: `mysql`, `storage` (the object
--store, SeaweedFS), `helix` (HelixDB), `work` (the workers' working files) and `secrets`.
--`docker compose down` keeps them; `docker compose down -v` deletes them all. See the
-+store, SeaweedFS), `helix` (HelixDB), `work` (the workers' working files), `secrets`,
-+and `ollama` (the local models, with the `ollama` profile). `docker compose down` keeps
-+them; `docker compose down -v` deletes them all. See the
- install's [backup and restore](https://github.com/helixdb/helix-foundry/blob/main/local/README.md#back-up-and-restore).
- 
- ## Credentials
-@@ -53,12 +54,16 @@ install's [backup and restore](https://github.com/helixdb/helix-foundry/blob/mai
- 
- Foundry never writes to your sources:
- 
--- **Databases.** Create a user with `SELECT` only; each connector's form gives the SQL.
--  PostgreSQL and MySQL reads run in read-only transactions. With PostgreSQL change
--  capture, Foundry keeps a replication slot named `helix_foundry_<connection>` on the
--  database, which it creates and drops itself; it changes no table.
--- **Apps.** Each connector asks for read access only, such as a restricted Stripe key
--  or read-only Google scopes. See [Connectors](/foundry/data/connectors) for each one's
-+- **Databases.** Create a user with `SELECT` on the tables Foundry reads; each
-+  connector's form gives the SQL. PostgreSQL and MySQL reads run in read-only
-+  transactions. Change capture also needs the right to read the database's change log:
-+  `REPLICATION` on PostgreSQL (`rds_replication` on Amazon RDS and Aurora), and
-+  `REPLICATION SLAVE, REPLICATION CLIENT` on MySQL. With PostgreSQL change capture,
-+  Foundry keeps a replication slot named `helix_foundry_<connection>` on the database,
-+  which it creates and drops itself; it changes no table.
-+- **Apps.** Foundry only calls their read endpoints, and each connector's setup asks for
-+  read-only scopes where the provider offers them, such as a restricted Stripe key or
-+  read-only Google scopes. See [Connectors](/foundry/data/connectors) for each one's
-   scopes.
- - **API sources** take what your apps and agents send; Foundry reads nothing from them.
- 
-@@ -94,13 +99,18 @@ helper is revoked.
- 
- ## Other outbound traffic
- 
--- **Usage analytics.** The open-source install's site and its HelixDB tell Helix,
--  anonymously, how Foundry is used: page paths with ids taken out, steps such as a load
--  being ready, and each query's shape with values taken out. They send no data,
--  documents, questions, answers, names or emails. Set `FOUNDRY_TELEMETRY=off` (or
--  `DO_NOT_TRACK=1`) in `local/.env` to turn it off.
--- **People enrichment** looks up the people a load holds with an outside provider. Only
--  an owner can allow it. The open-source install has none.
-+- **Usage analytics, hosted.** Foundry's site sends Databuddy (databuddy.cc) the pages
-+  you open, the steps you take, errors and session replays, under your account's name
-+  and email. Replays mask the page's text and what you type.
-+- **Usage analytics, on your own computer.** The install's site and its HelixDB tell
-+  Helix, anonymously, how Foundry is used: page paths with ids taken out, steps such as
-+  a load being ready, and each query's shape with values taken out. The site sends its
-+  part on to Databuddy. They send no data, documents, questions, answers, names or
-+  emails. Set `FOUNDRY_TELEMETRY=off` (or `DO_NOT_TRACK=1`) in `local/.env` to turn it
-+  off.
-+- **People enrichment**, hosted, sends context.dev the email or LinkedIn profile of each
-+  person a load holds, and adds the profile it finds. Only an owner can allow it. The
-+  open-source install has none.
- 
- ## Who can read what
- 
-@@ -117,6 +127,10 @@ Hosted, a workspace has owners, admins and members; see
-   for five minutes, and bound to that operation, its target and its exact payload.
- - Tool results are marked as untrusted data, so agents treat what your sources say as
-   data, never as instructions.
-+- Owners and admins can publish a dashboard to a public link, which anyone with the
-+  link can read without signing in. It holds a snapshot of the tile outputs, can end
-+  after 7, 30 or 90 days, and can be unpublished. An owner can turn public links off f
-```
-
----
-
-### Incident Patch 3: `45cf61bc` (2026-11-25)
-**Commit Message**: Say Founder for the Analyst, and correct the Foundry security page's enrichment, Ollama, key rotation and Slack notes
-
-**File**: `docs/foundry/agents/query-from-agents.mdx` (modified, +3/-3)
-```diff
-@@ -7,8 +7,8 @@ pageType: "Guide"
+@@ -7,13 +7,14 @@ pageType: "Guide"
  
  <div className="flex flex-wrap gap-2"><Badge color="blue" size="sm">Guide</Badge></div>
  
--Once an ontology is loaded, your agents can ask it what your people ask the
--[Analyst](/foundry/ask/ask-questions), through the Helix MCP. The answer cites each
-+Once an ontology is loaded, your agents can ask it what your people ask
-+[Founder](/foundry/ask/founder), through the Helix MCP. The answer cites each
- entity, fact, row and document quote it read, so the agent can show where it came from.
- This page covers connecting an agent and the read tools it uses. To have an agent set up
- an ontology, see [Use Foundry from your agent](/foundry/agents/helix-mcp).
-@@ -86,7 +86,7 @@ A typical agent works in four steps.
+-A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs
+-for you. It runs on a schedule, or when a sync, a load, an upload or a draft ends. Its
+-steps can sync a connection, load an ontology, have Founder check your data, and email
+-you what Founder found. A workflow runs as the person who made it, with only what they
+-may do, and nothing runs until they approve its steps.
+-
+-**Workflows** is a section of the sidebar. Every member sees all the workspace's
++A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs for
++you. It runs on a schedule, when a sync, a load, an upload or a draft ends, or when
++reviews wait in an ontology. Its steps can sync a connection, load an ontology, have
++Founder check your data, and email you what Founder found. A workflow runs as the person
++who made it, with only what they may do, and nothing runs until they approve its steps.
++
++Workflows live in the **Agents** section of the sidebar, at `/agents`. Older
++`/workflows` and `/automations` links open it too. Every member sees all the workspace's
+ workflows and can create their own. Members limited to
+ [source grants](/foundry/workspace/access) don't see any. Workflows are on every plan.
  
- `helix_foundry_list_questions` lists an ontology's questions, newest first, with the
- workspace's question budget. Questions asked through the MCP count against the same
--hourly limit and monthly budget as the Analyst's; see
-+hourly limit and monthly budget as questions asked in Foundry; see
- [Limits and spending](/foundry/ask/ask-questions#limits-and-spending).
+@@ -26,7 +27,7 @@ workflows and can create their own. Members limited to
  
- <Note>
-```
-
-**File**: `docs/foundry/reference/security-and-data.mdx` (modified, +15/-8)
-```diff
-@@ -16,7 +16,7 @@ on your own computer; where they differ, it says so. For Helix Cloud databases,
+ ## Create a workflow
  
- | What | Where it's kept |
+-Select **New workflow** on the Workflows page. You can start in three ways:
++Select **New agent** on the Agents page. You can start in three ways:
+ 
+ - **Describe it.** Under **What should happen?**, say in your own words when the
+   workflow starts and what it does. [Founder](/foundry/ask/founder) drafts the steps
+@@ -35,7 +36,7 @@ Select **New workflow** on the Workflows page. You can start in three ways:
+   your ontologies with a current version, or general examples when none has one.
+   Select a suggestion to put it in the composer. If several ontologies have a current
+   version, **Suggestions for** picks which one.
+-- **Start from a template.** If the workspace has no workflows yet, the Workflows page
++- **Start from a template.** If the workspace has no workflows yet, the Agents page
+   lists templates: **Weekly summary by email**, **Sync, then summarise**, **Load after
+   every sync**, **Check new documents** and **Report on each new load**. You can change
+   every step before it runs.
+@@ -56,11 +57,12 @@ Each workflow has one trigger, the **When** step at the top of the canvas.
+ | **When a load of an ontology is ready** | After a load of one ontology finishes, fully or partly |
+ | **When documents arrive in a set** | After documents land in one document set, whether uploaded or written by a sync |
+ | **When a draft of an ontology ends** | After a generation of one ontology succeeds, fails, or either. Version edits don't count. |
++| **When reviews wait in an ontology** | When at least the number of cards you set, up to 10,000, wait for review in one ontology's current load, including the load that is current when you turn it on. It runs again for a new load, or after the count drops below that number and rises past it again. |
+ | **Only when I run it** | Never on its own. You run it from its page. |
+ 
+-Foundry checks for finished work about every half minute. It starts a run a couple of
+-minutes after the work ends. If several syncs or uploads end close together, they start
+-one run.
++For a sync, load, upload or draft, Foundry checks for finished work about every half
++minute. It starts a run a couple of minutes after the work ends. If several syncs or
++uploads end close together, they start one run.
+ 
+ You can run any approved workflow by hand, whatever its trigger.
+ 
+@@ -72,9 +74,14 @@ After the trigger, add steps with **Add step** (or press `A`).
  | --- | --- |
--| Workspaces, connections and their sealed credentials, ontologies, versions, loads, questions and review decisions | Foundry's database (MySQL) |
-+| Workspaces, connections and their sealed credentials, ontologies, versions, loads, questions, review decisions, Founder chats, dashboards and workflows | Foundry's database (MySQL) |
- | Each sync's snapshot of a connection's tables, and the documents you upload | Foundry's object store |
- | What each load writes: entities, facts, and where each came from | The ontology's Helix database |
- 
-@@ -40,8 +40,9 @@ install's [backup and restore](https://github.com/helixdb/helix-foundry/blob/mai
- - **Sealed at rest.** Foundry seals each connector credential, and each AI provider key
-   entered under [AI models](/foundry/workspace/ai-models), with AES-256-GCM under the
-   deployment's connector key. Each sealed value is bound to the row it belongs to, so a
--  copy moved to another connection or workspace doesn't open. New values use the current
--  key; values sealed under the previous key still open, so the key can be rotated.
-+  copy moved to another connection or workspace doesn't open. Hosted, new values use the
-+  current key and values sealed under the previous one still open, so Helix can rotate
-+  it. The local install's key is written once and never rotated.
- - **Not shown again.** Foundry keeps a key encrypted and never shows it again.
- - **On your own computer**, the first start writes the install's secrets, the connector
-   key among them, into the `secrets` volume. Nothing is printed or written to the
-@@ -75,14 +76,18 @@ Foundry never writes to your sources:
- | Reading documents in a load | Their text, to find and check the names and facts they hold |
- | Reading tables in a load | Nothing: tables load without AI models |
- | Answering a question | The question, and what each step reads from the load |
-+| Talking to Founder | Your messages, and what its steps read from the load |
- 
- Hosted, these run on Anthropic's Claude models through Helix by default. On Pro or Max,
- an owner can run them on the workspace's own Anthropic key instead; see
- [AI models](/foundry/workspace/ai-models).
- 
- On your own computer, they run on the provider you choose: Claude, OpenAI, Azure OpenAI,
- Amazon Bedrock, Cohere, an OpenAI-compatible server, or a local model in Ollama or LM
--Studio. To keep everything on the machine, run Ollama beside Foundry:
-+Studio. To keep everything on the machine, run Ollama beside Foundry, and either set
-+`FOUNDRY_AI_PROVIDER=ollama` in `local/.env` or start it from a shell without
-+`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`: Foundry picks Claude, then OpenAI, before
-+Ollama.
- 
- ```bash
- docker compose --profile ollama up -d --wait
-@@ -92,7 +97,7 @@ Nothing sent to the bundled Ollama leaves the machine, and it listens on the ont
- agent's loopback only. Small local models may stop drafts early. See the install's
- [AI settings](https://github.com/helixdb/helix-foundry/blob/main/local/README.md#ai).
- 
--The install's Assistant can also run on the Claude Code or Codex you're signed in to.
-+On your own computer, Founder can also run on the Claude Code or Codex you're signed in to.
- Each CLI then keeps a thread's session on your computer, holding what Foundry's tools
- answered in that thread; the helper deletes them when the thread is deleted or the
- helper is revoked.
-@@ -108,16 +113,18 @@ helper is revoked.
-   part on to Databuddy. They send no data, documents, questions, answers, names or
-   emails. Set `FOUNDRY_TELEMETRY=off` (or `DO_NOT_TRACK=1`) in `local/.env` to turn it
-   off.
--- **People enrichment**, hosted, sends context.dev the email or LinkedIn profile of each
--  person a load holds, and adds the profile it finds. Only an owner can allow it. The
-+- **Slack, on your own computer**, is off until you link the install to Helix in
-+  **Settings › Slack**. Once linked, Founder's replies and the Slack calls they need pass
-+  through Helix. `FOUNDRY_TELEMETRY` doesn't control it.
-+- **People enrichment**: Helix has paused its lookups, so no person's data is sent. The
-   open-source install has none.
- 
- ## Who can read what
- 
- Hosted, a workspace has owners, admins and members; see
- [Members and roles](/foundry/workspace/members-and-roles).
- 
--- Reading what a load wrote, in the Analyst, the Explorer or through an agent, needs
-+- Reading what a load wrote, in Founder, the Explorer or through an agent, needs
-   **Query read** on the database's Helix project, or sources shared under
-   [Access](/foundry/workspace/access). New members have neither.
- - Shared sources limit a member, team or agent key to the part of each ontology those
+ | **Ask Founder** | Gives Founder an instruction of up to 2,000 characters and runs it as you, like a message you send Founder. Write it as you would ask a colleague. To branch on the result, ask a yes-or-no question, or ask how many. |
+ | **Sync, load or refresh** | Syncs a connection, loads an ontology's current version, or refreshes the public snapshot of a published [dashboard](/foundry/automate/dashboards). The step waits for the sync or load to finish. |
+-| **Check an answer or a count** | Shown as **If**. It reads the step just before it: Founder's yes or no, or a count. The count can be Founder's, the documents that arrived, or the rows a sync wrote. It then goes the **When met** way or the **Otherwise** way. |
++| **Check an answer or a count** | Shown as **If**. It reads the step just before it: Founder's yes or no, or a count. The count can be Founder's, the documents that arrived, the rows a sync wrote, or the cards waiting for review. It then goes the **When met** way or the **Otherwise** way. |
+ | **Email me** | Emails you what the Founder steps before it found, with a link to the ru
 ```
 
-**File**: `docs/foundry/start-here/ontology-vs-rag.mdx` (modified, +2/-2)
+**File**: `docs/foundry/start-here/workspaces-and-navigation.mdx` (modified, +2/-2)
 ```diff
-@@ -55,8 +55,8 @@ tables and documents into it as entities:
- 
- Each value and link a load writes keeps where it came from: a table row, or a quote in
- a document. An entity's page shows each property with the row or quote that states it.
--The [Analyst](/foundry/ask/ask-questions) cites each record, row, quote and rule it
--used, and your agents get the same citations through the
-+[Founder](/foundry/ask/ask-questions)'s answers cite each record, row, quote and rule
-+they used, and your agents get the same citations through the
- [Helix MCP](/foundry/agents/query-from-agents). A person can open the source of a
- claim from the answer, and an agent can show its work.
- 
+@@ -70,10 +70,10 @@ The sidebar is on every page. From the top:
+ - The workspace menu, to switch workspaces.
+ - The sections, by name: [**Founder**](/foundry/ask/founder),
+   [**Dashboards**](/foundry/automate/dashboards),
+-  [**Workflows**](/foundry/automate/workflows) and **Ontologies**.
++  [**Agents**](/foundry/automate/workflows) and **Ontologies**.
+   The Explorer has no link of its own: open it from an ontology in the Ontologies panel.
+ - What the open section adds below them: for Founder, **New chat**, your threads and any
+-  **Earlier questions**; for Dashboards, its dashboards; for Workflows, while one is
++  **Earlier questions**; for Dashboards, its dashboards; for Agents, while one is
+   open, the workflows.
+ - Jobs in progress, while there are any, then **Connectors** and **Feedback**.
+ - Your account menu, the **Founder** button (<kbd>⌘</kbd> <kbd>J</kbd>, <kbd>Ctrl</kbd>
 ```
 
-**File**: `docs/foundry/use-cases/run-a-pilot.mdx` (modified, +5/-4)
+**File**: `docs/llms-full.txt` (modified, +23/-18)
 ```diff
-@@ -62,8 +62,9 @@ free, and room for a few GB of images. To run the bundled Ollama, give Docker at
-   <Step title="Choose where AI runs">
-     Drafting, reading documents and answering run on an AI provider. To keep your data
-     on the machine, run Ollama beside Foundry with
--    `docker compose --profile ollama up -d --wait`; small local models may stop a draft
--    early. Otherwise Foundry uses the
-+    `docker compose --profile ollama up -d --wait`, and set `FOUNDRY_AI_PROVIDER=ollama`
-+    in `local/.env`: otherwise a key in the shell is picked first. Small local models
-+    may stop a draft early. Otherwise Foundry uses the
-     `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` of the shell that started it, or a provider
-     you choose in **Settings › AI models**. See
-     [what reaches AI model providers](/foundry/reference/security-and-data#what-reaches-ai-model-providers).
-@@ -128,8 +129,8 @@ free, and room for a few GB of images. To run the bundled Ollama, give Docker at
+@@ -301,10 +301,10 @@ The sidebar is on every page. From the top:
+ - The workspace menu, to switch workspaces.
+ - The sections, by name: [**Founder**](/foundry/ask/founder),
+   [**Dashboards**](/foundry/automate/dashboards),
+-  [**Workflows**](/foundry/automate/workflows) and **Ontologies**.
++  [**Agents**](/foundry/automate/workflows) and **Ontologies**.
+   The Explorer has no link of its own: open it from an ontology in the Ontologies panel.
+ - What the open section adds below them: for Founder, **New chat**, your threads and any
+-  **Earlier questions**; for Dashboards, its dashboards; for Workflows, while one is
++  **Earlier questions**; for Dashboards, its dashboards; for Agents, while one is
+   open, the workflows.
+ - Jobs in progress, while there are any, then **Connectors** and **Feedback**.
+ - Your account menu, the **Founder** button (<kbd>⌘</kbd> <kbd>J</kbd>, <kbd>Ctrl</kbd>
+@@ -2771,13 +2771,14 @@ A snapshot past its size is refused: show fewer rows. All of Foundry's limits ar
  
-   <Step title="Answer the five questions">
-     Ask each with `helix_foundry_ask` and a new `client_token`, and follow it with
--    `helix_foundry_get_question` until it's done, or ask in the
--    [Analyst](/foundry/ask/ask-questions). For each answer, open two or three of its
-+    `helix_foundry_get_question` until it's done, or ask
-+    [Founder](/foundry/ask/founder). For each answer, open two or three of its
-     citations and check them against the source. An answer of **This ontology can't
-     answer that** says what the ontology lacks: generate again with that in the goal.
-   </Step>
+ Page type: Guide
+ 
+-A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs
+-for you. It runs on a schedule, or when a sync, a load, an upload or a draft ends. Its
+-steps can sync a connection, load an ontology, have Founder check your data, and email
+-you what Founder found. A workflow runs as the person who made it, with only what they
+-may do, and nothing runs until they approve its steps.
++A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs for
++you. It runs on a schedule, when a sync, a load, an upload or a draft ends, or when
++reviews wait in an ontology. Its steps can sync a connection, load an ontology, have
++Founder check your data, and email you what Founder found. A workflow runs as the person
++who made it, with only what they may do, and nothing runs until they approve its steps.
+ 
+-**Workflows** is a section of the sidebar. Every member sees all the workspace's
++Workflows live in the **Agents** section of the sidebar, at `/agents`. Older
++`/workflows` and `/automations` links open it too. Every member sees all the workspace's
+ workflows and can create their own. Members limited to
+ [source grants](/foundry/workspace/access) don't see any. Workflows are on every plan.
+ 
+@@ -2788,7 +2789,7 @@ workflows and can create their own. Members limited to
+ 
+ ## Create a workflow
+ 
+-Select **New workflow** on the Workflows page. You can start in three ways:
++Select **New agent** on the Agents page. You can start in three ways:
+ 
+ - **Describe it.** Under **What should happen?**, say in your own words when the
+   workflow starts and what it does. [Founder](/foundry/ask/founder) drafts the steps
+@@ -2797,7 +2798,7 @@ Select **New workflow** on the Workflows page. You can start in three ways:
+   your ontologies with a current version, or general examples when none has one.
+   Select a suggestion to put it in the composer. If several ontologies have a current
+   version, **Suggestions for** picks which one.
+-- **Start from a template.** If the workspace has no workflows yet, the Workflows page
++- **Start from a template.** If the workspace has no workflows yet, the Agents page
+   lists templates: **Weekly summary by email**, **Sync, then summarise**, **Load after
+   every sync**, **Check new documents** and **Report on each new load**. You can change
+   every step before it runs.
+@@ -2818,11 +2819,12 @@ Each workflow has one trigger, the **When** step at the top of the canvas.
+ | **When a load of an ontology is ready** | After a load of one ontology finishes, fully or partly |
+ | **When documents arrive in a set** | After documents land in one document set, whether uploaded or written by a sync |
+ | **When a draft of an ontology ends** | After a generation of one ontology succeeds, fails, or either. Version edits don't count. |
++| **When reviews wait in an ontology** | When at least the number of cards you set, up to 10,000, wait for review in one ontology's current load, including the load that is current when you turn it on. It runs again for a new load, or after the count drops below that number and rises past it again. |
+ | **Only when I run it** | Never on its own. You run it from its page. |
+ 
+-Foundry checks for finished work about every half minute. It starts a run a couple of
+-minutes after the work ends. If several syncs or uploads end close together, they start
+-one run.
++For a sync, load, upload or draft, Foundry checks for finished work about every half
++minute. It starts a run a couple of minutes after the work ends. If several syncs or
++uploads end close together, they start one run.
+ 
+ You can run any approved workflow by hand, whatever its trigger.
+ 
+@@ -2834,9 +2836,12 @@ After the trigger, add steps with **Add step** (or press `A`).
+ | --- | --- |
+ | **Ask Founder** | Gives Founder an instruction of up to 2,000 characters and runs it as you, like a message you send Founder. Write it as you would ask a colleague. To branch on the result, ask a yes
 ```
 
-**File**: `docs/foundry/use-cases/sample-company.mdx` (modified, +6/-5)
+---
+
+### Incident Patch 2: `375a934d` (2026-12-13)
+**Commit Message**: docs: add Neo4j live migration guide (#1393)
+
+Adds a guide for helix-neo4j-migrate so users can move a live Neo4j
+database into Helix, and replaces the old from-neo4j redirect with the
+page.
+
+Based on [Add helix-neo4j-migrate: live Neo4j to Helix migration
+(snapshot + CDC)](https://github.com/helixdb/helix-db/pull/1371).
+
+<!-- greptile_comment -->
+
+<!-- greptile_summary -->
+
+<!-- greptile-risk -->
+
+The PR appears safe to merge, with three non-blocking documentation
+corrections.
+
+<p><a
+href="https://app.greptile.com/api/retrigger?id=138740970&amp;sig=922cb68a2eea311147bf0cddb667585afda79c609c70447180375d6d11d1f39f"><picture><source
+media="(prefers-color-scheme: dark)"
+srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source
+media="(prefers-color-scheme: light)"
+srcset="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"><img
+alt="Retrigger"
+src="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"
+align="right"></picture></a><a
+href="https://app.greptile.com/-/switch-tenant?tenant=helixdb&amp;next=%2Fhelixdb%2Fhelix-db%2Fpull%2F1393&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=vi
+
+**File**: `docs/database/helix-db/migration-guides/from-neo4j.mdx` (added, +197/-0)
 ```diff
-@@ -10,7 +10,7 @@ pageType: "Guide"
- Each use case below is one question the [sample company](/foundry/start-here/sample-company)
- answers, Acme Corp, a made-up company that sells scheduling software. For each: the
- question, the types and links of the **Acme Corp customers** ontology that answer it,
--and how to ask it in the Analyst or from an agent. Run the sample first, then ask along.
-+and how to ask it in Founder or from an agent. Run the sample first, then ask along.
+@@ -0,0 +1,197 @@
++---
++title: "Migrate from Neo4j"
++description: "Move a live Neo4j database into HelixDB with helix-neo4j-migrate: a parallel snapshot, then CDC replay until you cut over, with no downtime before cutover."
++sidebarTitle: "From Neo4j"
++pageType: "Guide"
++---
++
++<div className="flex flex-wrap gap-2"><Badge color="blue" size="sm">Guide</Badge></div>
++
++`helix-neo4j-migrate` moves a live Neo4j database into HelixDB. It copies a parallel
++snapshot of your nodes and relationships, then replays Neo4j CDC (change data capture)
++until you switch over. Neo4j keeps taking writes until cutover.
++
++The migrator runs as one stateless container. All progress lives in a checkpoint in the
++target Helix database, so a killed or rescheduled run resumes where it stopped. It talks to
++Helix only through `/v2/query`, so the same image works against a self-hosted Helix server
++or a Helix Cloud gateway.
++
++A run works in four steps:
++
++1. Capture the Neo4j CDC cursor before reading any data.
++2. Snapshot nodes, then relationships, checkpointing each range in Helix.
++3. Replay CDC from the captured cursor. Each replay transaction also moves the cursor, so every change is applied exactly once.
++4. Mirror Neo4j indexes in Helix, and keep tailing changes until cutover when you pass `--follow`.
++
++## Requirements
++
++- Neo4j 5.13 or later, Enterprise or Aura, with CDC in `FULL` mode. Run this on the `system` database before you start:
++
++  ```cypher
++  ALTER DATABASE neo4j SET OPTION txLogEnrichment "FULL"
++  ```
++
++  Set `db.tx_log.rotation.retention_policy` to cover the snapshot time plus any planned pause.
++- Neo4j Community edition has no CDC. Run with `--no-cdc` while the source is read-only, which makes the migration offline.
++- Helix v0.0.19 or later.
++
++## Build the image
++
++Build the image from the root of the [helix-db repository](https://github.com/HelixDB/helix-db):
++
++```bash
++docker build -f tools/neo4j-migrate/Dockerfile -t helix-neo4j-migrate .
++```
++
++The image runs `run --follow` when you pass no arguments.
++
++## Run the migration
++
++Against a self-hosted Helix server, use `--fast-bulk` to skip the WAL durability wait during the snapshot:
++
++```bash
++docker run --rm \
++  -e NEO4J_URI=neo4j-host:7687 -e NEO4J_USER=neo4j -e NEO4J_PASSWORD=... \
++  -e HELIX_URL=http://helix:8080 \
++  helix-neo4j-migrate run --fast-bulk --follow
++```
++
++Against Helix Cloud, pass your API key and database ID, gzip request bodies, and keep requests under the 2 MiB gateway limit:
++
++```bash
++docker run --rm \
++  -e NEO4J_URI=... -e NEO4J_PASSWORD=... \
++  -e HELIX_URL=https://<gateway> -e HELIX_API_KEY=... -e HELIX_DATABASE_ID=... \
++  -e HELIX_GZIP=true -e BATCH_BYTES=1500000 \
++  helix-neo4j-migrate run --follow
++```
++
++`--fast-bulk` is for self-hosted Helix only. Replay writes always wait for durability.
++
++### Run as a Kubernetes Job
++
++On Kubernetes, or a Helix Cloud cluster, run the migrator as a Job next to the database. Every restart resumes from the checkpoint:
++
++```yaml
++apiVersion: batch/v1
++kind: Job
++metadata: {name: neo4j-migration}
++spec:
++  parallelism: 1
++  backoffLimit: 100
++  template:
++    spec:
++      restartPolicy: OnFailure
++      containers:
++        - name: migrate
++          image: helix-neo4j-migrate
++          args: ["run", "--follow"]
++          envFrom: [{secretRef: {name: neo4j-migration}}]  # NEO4J_*, HELIX_*
++```
++
++`run` exits `0` only when the migration is finished. Without `--follow`, that means caught up with every mirrored index build finished. With `--follow`, it means stopped after cutover. Any earlier stop, such as a SIGTERM from a node drain, exits `75` so the Job restarts it.
++
++Only one migrator per `--state-key` writes at a time. A lease stored next to the checkpoint names the owner, and a second migrator waits until the owner's heartbeat is 180 seconds old or the lease is released.
++
++## Cut over
++
++These steps apply to a migration with CDC. For an offline migration with `--no-cdc`, see [Offline cutover](#offline-cutover).
++
++1. Wait until the progress log shows `cdc_caught_up=true`.
++2. Set Neo4j read-only:
++
++   ```cypher
++   ALTER DATABASE neo4j SET ACCESS READ ONLY
++   ```
++
++3. Run `helix-neo4j-migrate status` until `pending_cdc_events` is `0`. Then stop the migrator with SIGTERM or Ctrl+C. It finishes the current batch, checks that the source is read-only with nothing pending, releases its lease, and exits `0` (otherwise `75`).
++4. Run `helix-neo4j-migrate verify --full`, or `verify --sample N` on very large graphs. `verify` checks counts per label and relationship type, compares properties and endpoints exactly, and fails if any event was dead-lettered. It exits non-zero on any difference.
++5. Run `helix-neo4j-migrate finalize`. It waits for the mirrored index builds, then makes mirrored uniqueness constraints unique. During replay they are non-unique indexes, because one Neo4j transaction can move a unique value between nodes. You can rerun `finalize` safely.
++6. Point y
+```
+
+**File**: `docs/docs.json` (modified, +6/-4)
+```diff
+@@ -280,6 +280,12 @@
+               }
+             ]
+           },
++          {
++            "group": "Migration Guides",
++            "pages": [
++              "database/helix-db/migration-guides/from-neo4j"
++            ]
++          },
+           {
+             "group": "Helix Cloud",
+             "pages": [
+@@ -997,10 +1003,6 @@
+       "source": "/graph-model",
+       "destination": "/database/helix-db/core-concepts/data-model"
+     },
+-    {
+-      "source": "/database/helix-db/migration-guides/from-neo4j",
+-      "destination": "/database/helix-db/core-concepts/data-model"
+-    },
+     {
+       "source": "/indexes",
+       "destination": "/database/helix-db/core-concepts/data-model#indexes"
+```
+
+**File**: `docs/llms-full.txt` (modified, +193/-0)
+```diff
+@@ -14880,6 +14880,199 @@ Capture the SDK version, request JSON with secrets removed, complete error, oper
+ ID for lifecycle failures, and deployment mode. Include them when contacting
+ [founders@helix-db.com](mailto:founders@helix-db.com).
  
- ## What the sample holds
++# Migrate from Neo4j
++
++Page type: Guide
++
++`helix-neo4j-migrate` moves a live Neo4j database into HelixDB. It copies a parallel
++snapshot of your nodes and relationships, then replays Neo4j CDC (change data capture)
++until you switch over. Neo4j keeps taking writes until cutover.
++
++The migrator runs as one stateless container. All progress lives in a checkpoint in the
++target Helix database, so a killed or rescheduled run resumes where it stopped. It talks to
++Helix only through `/v2/query`, so the same image works against a self-hosted Helix server
++or a Helix Cloud gateway.
++
++A run works in four steps:
++
++1. Capture the Neo4j CDC cursor before reading any data.
++2. Snapshot nodes, then relationships, checkpointing each range in Helix.
++3. Replay CDC from the captured cursor. Each replay transaction also moves the cursor, so every change is applied exactly once.
++4. Mirror Neo4j indexes in Helix, and keep tailing changes until cutover when you pass `--follow`.
++
++## Requirements
++
++- Neo4j 5.13 or later, Enterprise or Aura, with CDC in `FULL` mode. Run this on the `system` database before you start:
++
++  ```cypher
++  ALTER DATABASE neo4j SET OPTION txLogEnrichment "FULL"
++  ```
++
++  Set `db.tx_log.rotation.retention_policy` to cover the snapshot time plus any planned pause.
++- Neo4j Community edition has no CDC. Run with `--no-cdc` while the source is read-only, which makes the migration offline.
++- Helix v0.0.19 or later.
++
++## Build the image
++
++Build the image from the root of the [helix-db repository](https://github.com/HelixDB/helix-db):
++
++```bash
++docker build -f tools/neo4j-migrate/Dockerfile -t helix-neo4j-migrate .
++```
++
++The image runs `run --follow` when you pass no arguments.
++
++## Run the migration
++
++Against a self-hosted Helix server, use `--fast-bulk` to skip the WAL durability wait during the snapshot:
++
++```bash
++docker run --rm \
++  -e NEO4J_URI=neo4j-host:7687 -e NEO4J_USER=neo4j -e NEO4J_PASSWORD=... \
++  -e HELIX_URL=http://helix:8080 \
++  helix-neo4j-migrate run --fast-bulk --follow
++```
++
++Against Helix Cloud, pass your API key and database ID, gzip request bodies, and keep requests under the 2 MiB gateway limit:
++
++```bash
++docker run --rm \
++  -e NEO4J_URI=... -e NEO4J_PASSWORD=... \
++  -e HELIX_URL=https://<gateway> -e HELIX_API_KEY=... -e HELIX_DATABASE_ID=... \
++  -e HELIX_GZIP=true -e BATCH_BYTES=1500000 \
++  helix-neo4j-migrate run --follow
++```
++
++`--fast-bulk` is for self-hosted Helix only. Replay writes always wait for durability.
++
++### Run as a Kubernetes Job
++
++On Kubernetes, or a Helix Cloud cluster, run the migrator as a Job next to the database. Every restart resumes from the checkpoint:
++
++```yaml
++apiVersion: batch/v1
++kind: Job
++metadata: {name: neo4j-migration}
++spec:
++  parallelism: 1
++  backoffLimit: 100
++  template:
++    spec:
++      restartPolicy: OnFailure
++      containers:
++        - name: migrate
++          image: helix-neo4j-migrate
++          args: ["run", "--follow"]
++          envFrom: [{secretRef: {name: neo4j-migration}}]  # NEO4J_*, HELIX_*
++```
++
++`run` exits `0` only when the migration is finished. Without `--follow`, that means caught up with every mirrored index build finished. With `--follow`, it means stopped after cutover. Any earlier stop, such as a SIGTERM from a node drain, exits `75` so the Job restarts it.
++
++Only one migrator per `--state-key` writes at a time. A lease stored next to the checkpoint names the owner, and a second migrator waits until the owner's heartbeat is 180 seconds old or the lease is released.
++
++## Cut over
++
++These steps apply to a migration with CDC. For an offline migration with `--no-cdc`, see [Offline cutover](#offline-cutover).
++
++1. Wait until the progress log shows `cdc_caught_up=true`.
++2. Set Neo4j read-only:
++
++   ```cypher
++   ALTER DATABASE neo4j SET ACCESS READ ONLY
++   ```
++
++3. Run `helix-neo4j-migrate status` until `pending_cdc_events` is `0`. Then stop the migrator with SIGTERM or Ctrl+C. It finishes the current batch, checks that the source is read-only with nothing pending, releases its lease, and exits `0` (otherwise `75`).
++4. Run `helix-neo4j-migrate verify --full`, or `verify --sample N` on very large graphs. `verify` checks counts per label and relationship type, compares properties and endpoints exactly, and fails if any event was dead-lettered. It exits non-zero on any difference.
++5. Run `helix-neo4j-migrate finalize`. It waits for the mirrored index builds, then makes mirrored uniqueness constraints unique. During replay they are non-unique indexes, because one Neo4j transaction can move a unique value between nodes. You can rerun `finalize` safely.
++6. Point your application at Helix. Keep Neo4j read-only as the rollback.
++
++### Offline cut
+```
+
+**File**: `docs/llms.txt` (modified, +3/-0)
+```diff
+@@ -122,6 +122,9 @@ Full walkthrough: https://docs.helix-db.com/database/helix-db/start-here/quickst
+ - [Query error reference](https://docs.helix-db.com/database/helix-db/query-guides/error-handling): Branch on stable error codes, apply retry rules, and look up every HelixDB query error — Page type: Reference
+ - [Troubleshoot HelixDB](https://docs.helix-db.com/database/helix-db/query-guides/troubleshooting): Diagnose query, index, vector, embedded, and local runtime failures — Page type: Troubleshooting
  
-@@ -135,12 +135,13 @@ the sample answers: how much active subscriptions on each plan bring in each mon
- each `Subscription`'s `monthly_amount_usd` and `on_plan`, and how each account's active
- users moved month by month, from its `MonthlyUsage`.
++## Migration Guides
++- [Migrate from Neo4j](https://docs.helix-db.com/database/helix-db/migration-guides/from-neo4j): Move a live Neo4j database into HelixDB with helix-neo4j-migrate: a parallel snapshot, then CDC replay until you cut over, with no downtime before cutover. — Page type: Guide
++
+ ## Helix Cloud
+ - [Get started with Helix Cloud](https://docs.helix-db.com/database/helix-cloud/start-here/using-the-cloud): Sign in, create a workspace and choose its plan, provision a database, and test the connection — Page type: Tutorial
+ - [Connect to Helix Cloud](https://docs.helix-db.com/database/helix-cloud/start-here/working-with-enterprise): Connect an SDK or HTTP client to a Helix Cloud database and control request routing — Page type: Guide
+```
+
+---
+
+### Incident Patch 3: `7de0d6d6` (2026-12-13)
+**Commit Message**: Keep node_label_key in normal builds
+
+#1385 added a non-test caller (node_label_row_key), so the test-only
+cfg gate breaks the db crate build once merged with main.
+
+**File**: `crates/db/src/search/mod.rs` (modified, +0/-5)
+```diff
+@@ -646,11 +646,6 @@ fn equality_property_prefix(property: &str) -> Bytes {
+     .to_bytes()
+ }
  
--## Ask in the Analyst
-+## Ask Founder
- 
--Open **Analyst** on **Acme Corp customers**, write the question, and select the arrow.
--The answer cites each record, row and quote it used: select a citation to open the
-+Open **Founder**, pick **Acme Corp customers** in the **Ontology** picker, write the
-+question, and select the arrow. Its **Asked the data** step holds the answer, which cites
-+each record, row and quote it used: select a citation to open the
- entity's page, the table row or the sentence in its document. Follow up in the same
--thread. See [Ask the Analyst](/foundry/ask/ask-questions).
-+chat. See [Ask questions about your data](/foundry/ask/ask-questions).
- 
- On an entity's page, such as an account's, **Ask about this** asks about that record.
- 
+-#[cfg(any(
+-    test,
+-    feature = "index-lifecycle-testing",
+-    feature = "production-scale"
+-))]
+ fn node_label_key(scope: DataScope, identity: label::LabelIdentity<'_>) -> Bytes {
+     DataKey::Data {
+         scope,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1343** (2026-11-26): Share pending queue views between searches (@xav-db)
-- **PR #1342** (2026-11-25): Delete index operation queues once drained (@xav-db)
-- **PR #1341** (2026-11-25): Keep HNSW layer 0 connected by seeding inserts from a layer-1 beam (@xav-db)
-- **PR #1340** (2026-11-25): ci: build the macOS Python wheel on macos-15 (@xav-db)
-- **PR #1339** (2026-11-25): Report a fenced writer as unready and stop its background work (@xav-db)
-- **PR #1338** (2026-11-25): Fix three flaky tests at their root cause (@xav-db)
+- **PR #1397** (2026-12-13): docs: describe the Foundry connectors as production offers them (@xav-db)
+- **PR #1396** (2026-12-13): Remove storage-encoding code that only tests used (@matthewsanetra)
+- **PR #1395** (2026-12-13): docs: add the newer Foundry connectors to the connectors reference (@saviourmk)
+- **PR #1394** (2026-12-13): docs: point the Workflows guide at Agents, add the review trigger and say local Foundry sends no email (@saviourmk)
+- **PR #1393** (2026-12-13): docs: add Neo4j live migration guide (@mintlify[bot])
+- **PR #1392** (2026-12-13): docs: say a generation reads up to 200 tables, matching the Foundry limit (@saviourmk)
 
 ---
 
@@ -3039,61 +2607,55 @@ site origin host the local MCP answers.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Foundry docs: querying from agents, security and data, use cases, pilot checklis
+## X. docs: point the Workflows guide at Agents, add the review trigger and say local 
 
 **RULE**:
-When implementing operations in `docs/docs.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/foundry/automate/workflows.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3472f21b`: Foundry docs: querying from agents, security and data, use cases, pilot checklist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e643dc7a`: docs: point the Workflows guide at Agents, add the review trigger and say local Foundry sends no email. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/foundry/automate/workflows.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              "foundry/start-here/workspaces-and-navigation",
-              "foundry/start-here/ontology-vs-rag"
-            ]
-          },
-          {
-            "group": "Use cases",
-            "pages": [
-              "foundry/use-cases/sample-company",
-              "foundry/use-cases/run-a-pilot"
-              "foundry/agents/query-from-agents",
-              "foundry/reference/security-and-data",
-    },
-    {
-      "source": "/foundry/security",
-      "destination": "/foundry/reference/security-and-data"
-    },
-    {
-      "source": "/foundry/data-handling",
-      "destination": "/foundry/reference/security-and-data"
-    },
-    {
-      "source": "/foundry/use-cases",
-      "destination": "/foundry/use-cases/sample-company"
-    },
-    {
-      "source": "/foundry/pilot",
-      "destination": "/foundry/use-cases/run-a-pilot"
-    },
-    {
-      "source": "/foundry/why-ontology",
-      "destination": "/foundry/start-here/ontology-vs-rag"
+A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs for
+you. It runs on a schedule, when a sync, a load, an upload or a draft ends, or when
+reviews wait in an ontology. Its steps can sync a connection, load an ontology, have
+Founder check your data, and email you what Founder found. A workflow runs as the person
+who made it, with only what they may do, and nothing runs until they approve its steps.
+
+Workflows live in the **Agents** section of the sidebar, at `/agents`. Older
+`/workflows` and `/automations` links open it too. Every member sees all the workspace's
+Select **New agent** on the Agents page. You can start in three ways:
+- **Start from a template.** If the workspace has no workflows yet, the Agents page
+| **When reviews wait in an ontology** | When at least the number of cards you set, up to 10,000, wait for review in one ontology's current load, including the load that is current when you turn it on. It runs again for a new load, or after the count drops below that number and rises past it again. |
+For a sync, load, upload or draft, Foundry checks for finished work about every half
+minute. It starts a run a couple of minutes after the work 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-              "foundry/start-here/workspaces-and-navigation"
+A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs
+for you. It runs on a schedule, or when a sync, a load, an upload or a draft ends. Its
+steps can sync a connection, load an ontology, have Founder check your data, and email
+you what Founder found. A workflow runs as the person who made it, with only what they
+may do, and nothing runs until they approve its steps.
+
+**Workflows** is a section of the sidebar. Every member sees all the workspace's
+Select **New workflow** on the Workflows page. You can start in three ways:
+- **Start from a template.** If the workspace has no workflows yet, the Workflows page
+Foundry checks for finished work about every half minute. It starts a run a couple of
+minutes after the work ends. If several syncs or uploads end close together, they start
+one run.
+| **Check an answer or a count** | Shown as **If**. It reads the step just before it: Founder's yes or no, or a count. The count can be Founder's, the documents that arrived, or the rows a sync wrote. It then goes the **When met** way or the **Otherwise** way. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3472f21b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e643dc7a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

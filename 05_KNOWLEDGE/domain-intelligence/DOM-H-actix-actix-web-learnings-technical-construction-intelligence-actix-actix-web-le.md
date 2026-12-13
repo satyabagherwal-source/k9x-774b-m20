@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T00:58:33.280Z",
+  "timestamp": "2026-12-13T20:32:34.117Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T00:58:33.280Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T20:32:34.117Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix-actix-web-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `fe1c7888`  
+> **Source Version**: `53ac7826`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T00:58:22.170Z  
+> **Timestamp**: 2026-12-13T20:32:14.203Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T00:58:22.165Z  
+> **Harvest Timestamp**: 2026-12-13T20:32:14.195Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25034 stars
+- **Stars / Engagement**: 25038 stars
 
 ---
 
@@ -414,18 +414,154 @@ where
 ```
 //! Header parsing utilities.
 
-use std::{fmt, str::FromStr};
+use std::{borrow::Cow, fmt, str::FromStr};
 
 use super::HeaderValue;
 use crate::{error::ParseError, header::HTTP_VALUE};
 
+/// Returns `true` if the bytes form a non-empty HTTP token as defined in [RFC 9110 §5.6.2].
+///
+/// # Examples
+///
+/// ```
+/// use actix_http::header::is_token;
+///
+/// assert!(is_token(b"max-age"));
+/// assert!(!is_token(b"max age"));
+/// assert!(!is_token(b""));
+/// ```
+///
+/// [RFC 9110 §5.6.2]: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.2
+#[doc(alias = "tchar", alias = "is_http_token")]
+#[inline]
+pub fn is_token(value: &[u8]) -> bool {
+    !value.is_empty()
+        && value
+            .iter()
+            .all(|b| b.is_ascii_alphanumeric() || b"!#$%&'*+-.^_`|~".contains(b))
+}
+
+/// Parses the value after `=` in an HTTP header parameter.
+///
+/// Use this when the parameter allows a [token] or a [quoted string]. Pass only the UTF-8
+/// value, without surrounding whitespace. For extended parameters such as `filename*`,
+/// use [`parse_extended_value`](crate::header::parse_extended_value).
+///
+/// Returns a borrowed token or an owned string with the surrounding quotes removed and
+/// backslash escapes decoded. Returns `None` for invalid syntax.
+///
+/// # Examples
+///
+/// ```
+/// use actix_http::header::parse_parameter_value;
+///
+/// let (_, value) = r#"filename="my report.pdf""#.split_once('=').unwrap();
+/// assert_eq!(parse_parameter_value(value).as_deref(), Some("my report.pdf"));
+/// assert_eq!(parse_parameter_value("report.pdf").as_deref(), Some("report.pdf"));
+/// assert_eq!(parse_parameter_value(r#""a\"b""#).as_deref(), Some("a\"b"));
+/// assert_eq!(parse_parameter_value("a b"), None);
+/// ```
+///
+/// [token]: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.2
+/// [quoted string]: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.4
+#[doc(
+    alias = "parse_token_or_quoted_string",
+    alias = "unquote",
+    alias = "quoted-string"
+)]
+pub fn parse_parameter_value(arg: &str) -> Option<Cow<'_, str>> {
+    if is_token(arg.as_bytes()) {
+        return Some(Cow::Borrowed(arg));
+    }
+
+    let inner = arg.strip_prefix('"')?.strip_suffix('"')?;
+    let mut chars = inner.chars();
+    let mut value = String::with_capacity(inner.len());
+
+    while let Some(ch) = chars.next() {
+        let ch = match ch {
+            '"' => return None,
+            '\\' => chars.next()?,
+            ch => ch,
+        };
+
+        if ch.is_ascii_control() && ch != '\t' {
+            return None;
+        }
+
+        value.push(ch);
+    }
+
+    Some(Cow::Owned(value))
+}
+
+/// Formats an HTTP header parameter value, adding quotes and escapes when needed.
+///
+/// Use this to write the value after `=` when the parameter allows a token or a quoted
+/// string. Pass the decoded value without surrounding quotes. For extended parameters
+/// such as `filename*`, use [`ExtendedValue`](crate::header::ExtendedValue).
+///
+/// Escapes double quotes and backslashes directly in the formatter. Other characters are
+/// written unchanged. The caller must ensure that the value contains no ASCII control
+/// characters except horizontal tabs.
+///
+/// # Examples
+///
+/// ```
+/// use actix_http::header::display_parameter_value;
+///
+/// let param = format!("filename={}", display_parameter_value("my report.pdf"));
+/// assert_eq!(param, r#"filename="my report.pdf""#);
+/// assert_eq!(display_parameter_value("report.pdf").to_string(), "report.pdf");
+/// ```
+#[doc(
+    alias = "fmt_parameter_value",
+    alias = "quote",
+    alias = "quoted-string"
+)]
+pub fn display_parameter_value(value: &str) -> impl fmt::Display + '_ {
+    DisplayParameterValue(value)
+}
+
+struct DisplayParameterValue<'a>(&'a str);
+
+impl fmt::Display for DisplayParameterValue<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let arg = self.0;
+
+        if is_token(arg.as_bytes()) {
+            return f.write_str(arg);
+        }
+
+        f.write_str("\"")?;
+
+        let mut start = 0;
+        for (idx, _) in arg.match_indices(['"', '\\']) {
+            f.write_str(&arg[start..idx])?;
+            f.write_str("\\")?;
+            // Include the escaped character at the start of the next slice.
+            start = idx;
+        }
+
+        f.write_str(&arg[start..])?;
+        f.write_str("\"")
+    }
+}
+
+// TODO(v5): This parser skips invalid members and always returns Ok. Decide whether to return
+// Vec<T> directly and whether to add a fallible variant that reports invalid members.
 /// Reads a comma-delimited raw header into a Vec.
 ///
 /// A comma inside a quoted string does not delimit list elements. See [RFC 9110 §5.6.1] and
 /// [RFC 9110 §5.6.4].
 ///
+/// Field values can contain obs-text ([RFC 9110 §5.5]). Each element is parsed separately.
+/// Empty elements, invalid UTF-8, and elements rejected by `T` are skipped.
+///
+/// [RFC 9110 §5.5]: https://www.rfc-editor.org/info/rfc9110/#section-5.5
 /// [RFC 9110 §5.6.1]: https://www.rfc-editor.org/info/rfc9110/#section-5.6.1
 /// [RFC 9110 §5.6.4]: https://www.rfc-editor.org/info/rfc9110/#section-5.6.4
+#[doc(alias = "parse_comma_delimited", alias = "parse_list")]
 #[inline]
 pub fn from_comma_delimited<'a, I, T>(all: I) -> Result<Vec<T>, ParseError>
 where
@@ -436,16 +572,13 @@ where
     let mut result = Vec::with_capacity(size_guess);
 
     for h in all {
-        let s = h.to_str().map_err(|_| ParseError::Header)?;
-
         result.extend(
-            split_list_elements(s)
-                .filter_map(|x| match x.trim() {
-                    "" => None,
-                    y => Some(y),
-                })
-                .filter_map(|x| x.trim().parse().ok()),
-        )
+            split_list_elements(h.as_bytes())
+                .filter_map(|item| std::str::from_utf8(item).ok())
+                .map(|item| item.trim_matches([' ', '\t']))
+                .filter(|item| !item.is_empty())
+                .filter_map(|item| item.parse().ok()),
+        );
     }
 
     Ok(result)
@@ -455,33 +588,24 @@ where
 ///
 /// A backslash inside a quoted string escapes the next character (a quoted-pair), so an
 /// escaped double quote does not end the quoted string.
-fn split_list_elements(value: &str) -> impl Iterator<Item = &str> {
-    let mut rest = Some(value);
+fn split_list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
+    let mut quoted = false;
+    let mut escaped = false;
 
-    std::iter::from_fn(move || {
-        let value = rest?;
-        let mut in_quoted_string = false;
-        let mut escaped = false;
-
-        for (idx, byte) in value.bytes().enumerate() {
-            if escaped {
-                escaped = false;
-                continue;
-            }
-
-            match byte {
-                b'\\' if in_quoted_string => escaped = true,
-                b'"' => in_quoted_string = !in_quoted_string,
-                b',' if !in_quoted_string => {
-                    rest = Some(&value[idx + 1..]);
-                    return Some(&value[..idx]);
-                }
-                _ => {}
-            }
+    value.split(move |&byte| {
+        if escaped {
+            escaped = false;
+            return false;
         }
 
-        rest = None;
-        Some(value)
+        match byte {
+            b'\\' if quoted => escaped = true,
+            b'"' => quoted = !quoted,
+            b',' if !quoted => return true,
+            _ => {}
+        }
+
+        false
     })
 }
 
@@ -499,7 +623,10 @@ pub fn from_one_raw_str<T: FromStr>(val: Option<&HeaderValue>) -> Result<T, Pars
     Err(ParseError::Header)
 }
 
-/// Format an array into a comma-delimited string.
+/// Writes a comma-delimited list directly to a formatter.
+///
+/// Use [`display_comma_delimited`] to include the list in a format string.
+#[doc(alias = "fmt_list", alias = "format_list")]
 #[inline]
 pub fn fmt_comma_delimited<T>(f: &mut fmt::Formatter<'_>, parts: &[T]) -> fmt::Result
 where
@@ -519,6 +646,34 @@ where
     Ok(())
 }
 
+/// Formats a slice as a comma-delimited HTTP header list.
+///
+/// Uses [`fmt_comma_delimited`] to write each item with its own [`Display`](fmt::Display)
+/// implementation, separated by a comma and a space. An empty slice writes nothing.
+/// Any required quoting or escaping is up to each item.
+///
+/// # Examples
+///
+/// ```
+/// use actix_http::header::display_comma_delimited;
+///
+/// let methods = ["GET", "HEAD", "POST"];
+/// let line = format!("Allow: {}", display_comma_delimited(&methods));
+/// assert_eq!(line, "Allow: GET, HEAD, POST");
+/// ```
+#[doc(alias = "display_list")]
+pub fn display_comma_delimited<T: fmt::Display>(parts: &[T]) -> impl fmt::Display + '_ {
+    DisplayCommaDelimited(parts)
+}
+
+struct DisplayCommaDelimited<'a, T>(&'a [T]);
+
+impl<T: fmt::Display> fmt::Display for DisplayCommaDelimited<'_, T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt_comma_delimited(f, self.0)
+    }
+}
+
 /// Percent encode a sequence of bytes with a character set defined in [RFC 5987 §3.2].
 ///
 /// [RFC 5987 §3.2]: https://www.rfc-editor.org/info/rfc5987/#section-3.2
@@ -533,47 +688,47 @@ mod tests {
     use super::*;
 
     #[test]
-    fn comma_delimited_parsing() {
-        let headers = [];
-        let res: Vec<usize> = from_comma_delimited(headers.iter()).unwrap();
-        assert_eq!(res, vec![0; 0]);
+    fn token_grammar() {
+        assert!(!is_token(b""));
+        assert!(is_token(b"max-age"));
 
-        let headers = [
-            HeaderValue::from_static("1, 2"),
-            HeaderValue::from_static("3,4"),
-        ];
-        let res: Vec<usize> = from_comma_delimited(headers.iter()).unwrap();
-        assert_eq!(res, vec![1, 2, 3, 4]);
+        for byte in 0..=u8::MAX {
+            // A token can contain any visible ASCII byte except a delimiter.
+            let expected = byte.is_ascii_graphic() && !b"\"(),/:;<=>?@[\\]{}".contains(&byte);
 
-        let headers = [
-            HeaderValue::from_static(""),
-            HeaderValue::from_static(","),
-            HeaderValue::from_static("  "),
-            HeaderValue::from_static("1    ,"),
-            HeaderValue::from_static(""),
-        ];
-        let res: Vec<usize> = from_comma_delimited(headers.iter()).unwrap();
-        assert_eq!(res, vec![1]);
+            assert_eq!(is_token(&[byte]), expected, "byte {byte:#04x}");
+            assert_eq!(is_token(&[b'a', byte, b'z']), expected, "byte {byte:#04x}");
+        }
     }
 
     #[test]
-    fn comma_delimited_parsing_keeps_commas_in_quoted_strings() {
-        let headers = [
-            HeaderValue::from_static(r#""a,b", "c""#),
-            HeaderValue::from_static(r#"private="x, y", no-store"#),
-        ];
-        let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
-        assert_eq!(res, [r#""a,b""#, r#""c""#, r#"private="x, y""#, "no-store"]);
+    fn parameter_value_round_trip() {
+        for (value, encoded) in [
+            ("max-age", "max-age"),
+            ("", r#""""#),
+            ("a,b", r#""a,b""#),
+            ("café", r#""café""#),
+            ("a\tb", "\"a\tb\""),
+            (r#"a"b\"#, r#""a\"b\\""#),
+        ] {
+            assert_eq!(display_parameter_value(value).to_string(), encoded);
+            assert_eq!(parse_parameter_value(encoded).as_deref(), Some(value));
+        }
+
+        assert!(matches!(
+            parse_parameter_value("token"),
+            Some(Cow::Borrowed("token"))
+        ));
+        assert_eq!(parse_parameter_value(r#""a\b""#).as_deref(), Some("ab"));
     }
 
     #[test]
-    fn comma_delimited_parsing_skips_quoted_pairs() {
-        let headers = [HeaderValue::from_static(r#"a="x\", y", b"#)];
-        let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
-        assert_eq!(res, [r#"a="x\", y""#, "b"]);
-    }
-}
-
+    fn invalid_parameter_value() {
+        for value in [
+            "",
+            " token",
+            "café",
+            r#""unterm
 ```
 
 ### Core Architecture Module: `actix-web/examples/worker-cpu-pin.rs`
@@ -1416,14 +1571,14 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4531** (2026-12-11): **ci: save clippy and semver-checks caches on main so PRs can restore them**
-  *Symptoms*: **Merging this runs the push-to-main workflows, including Release (`release.yml`, release-plz `release`), which publishes any crate version on main not yet on crates.io and creates its GitHub release.** It also runs CI, CI (post-merge), Benchmark, Coverage, and (because this PR changes their files) the new main-branch Lint/clippy and Semver Checks runs.  `Lint / clippy` and `Semver Checks / semver-checks` run only on `pull_request`, so every Rust cache they save is scoped to `refs/pull/N/merge` and no other PR can read it. Every `v0-rust-clippy-*` and `v0-rust-semver-checks-*` entry in the repo's cache today is PR-scoped. As a result, the first run on every PR compiles all dependencies from scratch: in the last 7 days, 37 of 53 runs of each job logged `No cache found.`  This PR adds a `push` trigger on `main` to both workflows, limited to commits that change the cache key (`Cargo.lock`, any `Cargo.toml`, or the workflow file). Those main runs save the cache where every PR can restore it. Pushes that would hit the existing key exactly are skipped, because rust-cache doesn't re-save on an exact hit. On `push`, only clippy runs in Lint. It uses a plain `cargo clippy` with the same flags, since the PR-check reporter needs a PR (same pattern as actix-web-lab's `lint.yml`). Semver-checks uses `github.event.before` as the baseline and sets `continue-on-error`, so the main run only refreshes the cache.  ```yaml   push:     branches: [main]     paths:       - Cargo.lock       - "**/Ca
-
-- **Issue #4530** (2026-12-11): **ci: skip non-Linux checks in merge queues**
-  *Symptoms*: ## PR Type  Other  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Run Linux stable and MSRV checks in merge queues. Skip macOS, Windows, and documentation checks for `merge_group` events while keeping their existing job names and full coverage for pull requests and pushes.
+- **Issue #4547** (2026-12-13): **feat(http): add helpers for header parameter values and comma-delimited lists**
+  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add two helpers to `actix_http::header` for the value after `=` in a header parameter. Use them when the value can be a token or a quoted string, as in `filename=report.pdf` and `filename="my report.pdf"`. Extended parameters such as `filename*` already have `parse_extended_value` and `ExtendedValue`.  - `parse_parameter_value` borrows tokens, decodes quoted strings and returns `None` for malformed input. Pass a single UTF-8 value without surrounding whitespace. - `display_parameter_value` adds quotes when needed and escapes double quotes and backslashes without a temporary string. Callers must exclude ASCII control characters other than horizontal tabs.  Typed headers such as the one in actix/actix-web-lab#641 can now reuse the validation and escaping rules from #4537 and #4543.  `CacheDirective` now uses both helpers. Its parsing and formatting behavior is unchanged.  `display_comma_delimited(&parts)` lets callers include a header list in a format string. It delegates to `fmt_comma_delimited` and writes each item directly, so callers can use `write!(f, "Allow: {}", display_comma_delimited(&methods))` without building an intermediate string.  Rustdoc search aliases make the parameter, token
   **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/7dc3c6fd322e141868ca9a9b211b4cb257b1c728">7dc3c6f</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/optimize-merge-queue-ci">t3/optimize-merge-qu...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/bcda64fa4969738bc7c27fc5dde28397ca77da21">bcda64f</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/7dc3c6fd322e141868ca9a9b211b4cb257b1c728">7dc3c6f</a></th> <th scope="col"><span id="cc-branch
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**   `✅ 64` untouched benchmarks        ---  <sub>Comparing <code>t3/optimize-merge-queue-ci</code> (bcda64f) with <code>main</code> (7dc3c6f)</sub>  <a href="https://app.codspeed.io/actix/actix-web/branches/t3%2Foptimize-merge-queue-ci?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/open-in-codspeed-dark.svg">     <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/pr-report/open-in-codspeed-light.svg">     <img alt="Open in CodSpeed" src="https://codspeed.io/pr-report/open-in-codspeed-light.svg" width="169" height="32">   </picture> </a>  
+  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> New header helpers format and parse parameter values and comma lists <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4547&amp;published_at=1797187495&amp;repository=actix%2Factix-web&amp;run_id=01a270b8-3862-7065-9164-2f41df0c0b90&amp;signature=ec9a53101d827401ea4b8f55a2733f766783b555a28868da491ce7b83104fc20" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a270b8-3862-7065-9164-2f41df0c0b90: finished, conclu
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/48984f1db09ae5cc2b94c9a116b03a563067b959">48984f1</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/assess-header-utilities">t3/assess-header-uti...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/2cd50f988dcf5af3279335d03b1e7ebd83a59dbd">2cd50f9</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 5 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/48984f1db09ae5cc2b94c9a116b03a563067b959">48984f1</a></th> <th scope="col"><span id="cc-branch
+
+- **Issue #4545** (2026-12-13): **fix(web): prefer valid entity tags over wildcards across field lines**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Alternative to #4425, stacked on #4539. Uses the byte-oriented entity-tag parser from #4536.  Two `If-Match: *` lines currently parse as `Any`, but joining them into `If-Match: *, *` produces `Items([])`. A wildcard on the first line also hides valid entity tags on later lines. Both problems affect `If-None-Match` too.  Parse all field lines and keep valid entity tags in order. If no tags parse and at least one member is an unquoted `*`, return `Any`. This preserves the wildcard when a sender repeats it, while giving specific tags precedence regardless of field-line boundaries.  | Combined field value | Result for either header | | --- | --- | | `*, *` | `Any` | | `*, foo` | `Any` because `foo` is unquoted | | `*, "a"` or `"a", *` | Only the tag `"a"` | | `"*"` | The literal tag `"*"` |  [RFC 9110 §5.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.2) defines the combined field value. [§13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) and [§13.1.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) explicitly disallow repeated and mixed wildcards. This PR chooses a recovery policy under [§2.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-2.4). Valid
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1440,272 +1595,590 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe1c7888` (2026-12-12)
-**Commit Message**: docs: add changelog guidance for agents
+### Incident Patch 1: `8a7a1abf` (2026-12-12)
+**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17 (#4512)
 
-**File**: `AGENTS.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+# Agents
-+
-+Whenever a public API or visible behavior change is made, add an entry to CHANGELOG.md file(s) in its conventional style. Internal tweaks and refactors do not require a changelog entry.
-```
-
----
-
-### Incident Patch 2: `a024225c` (2026-12-11)
-**Commit Message**: build(deps): bump CodSpeedHQ/action from 5.6.3 to 5.8.1 (#4514)
-
-Bumps [CodSpeedHQ/action](https://github.com/codspeedhq/action) from 5.6.3 to 5.8.1.
-- [Release notes](https://github.com/codspeedhq/action/releases)
-- [Changelog](https://github.com/CodSpeedHQ/action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/codspeedhq/action/compare/v5.6.3...v5.8.1)
+Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.90.11 to 2.90.17.
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.11...v2.90.17)
 
 ---
 updated-dependencies:
-- dependency-name: CodSpeedHQ/action
-  dependency-version: 5.8.1
+- dependency-name: taiki-e/install-action
+  dependency-version: 2.90.14
   dependency-type: direct:production
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/actions.lock` (modified, +4/-4)
+**File**: `.github/workflows/actions.lock` (modified, +9/-9)
 ```diff
-@@ -8,7 +8,7 @@ workflows:
-         - 'actions/checkout@v7.0.1'
+@@ -9,24 +9,24 @@ workflows:
          - 'actions/download-artifact@v8.0.2'
          - 'actions/upload-artifact@v7.0.2'
--        - 'codspeedhq/action@v5.6.3'
-+        - 'codspeedhq/action@v5.8.1'
-         - 'taiki-e/install-action@v2.90.11'
+         - 'codspeedhq/action@v5.8.1'
+-        - 'taiki-e/install-action@v2.90.11'
++        - 'taiki-e/install-action@v2.90.17'
          - 'useblacksmith/checkout@v1.8.3'
      '.github/workflows/ci-post-merge.yml':
-@@ -102,9 +102,9 @@ dependencies:
-         commit: 'sha1-851112458b5f28a29e5bc14a690c3f283d9dcc6f'
-         owner_id: 110581826
-         repo_id: 321270638
--    'codspeedhq/action@v5.6.3':
--        ref: 'v5.6.3'
--        commit: 'sha1-af75f77f17a054769abefaa42fe8dc2975469b5f'
-+    'codspeedhq/action@v5.8.1':
-+        ref: 'v5.8.1'
-+        commit: 'sha1-ca909ca8b60401c041f627a1d9117aa90dce9524'
-         owner_id: 116658140
-         repo_id: 561699778
-         uses:
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.90.11'
++        - 'taiki-e/install-action@v2.90.17'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.90.11'
++        - 'taiki-e/install-action@v2.90.17'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/coverage.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'actions/upload-code-coverage@v1.4.4'
+-        - 'taiki-e/install-action@v2.90.11'
++        - 'taiki-e/install-action@v2.90.17'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/labeler.yml':
+         - 'actions/labeler@v7.0.0'
+@@ -36,7 +36,7 @@ workflows:
+         - 'embarkstudios/cargo-deny-action@v2.1.5'
+         - 'giraffate/clippy-action@v1.0.1'
+         - 'taiki-e/cache-cargo-install-action@v3.0.8'
+-        - 'taiki-e/install-action@v2.90.11'
++        - 'taiki-e/install-action@v2.90.17'
+         - 'useblacksmith/checkout@v1.8.3'
+         - 'zizmorcore/zizmor-action@v0.9.2'
+     '.github/workflows/release.yml':
+@@ -47,7 +47,7 @@ workflows:
+         - 'release-plz/action@v0.5.149'
+     '.github/workflows/semver-checks.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+-        - 'taiki-e/install-action@v2.90.11'
++        - 'taiki-e/install-action@v2.90.17'
+         - 'useblacksmith/checkout@v1.8.3'
+ dependencies:
+     'actions-rust-lang/setup-rust-toolchain@v2.0.1':
+@@ -176,9 +176,9 @@ dependencies:
+         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
+         owner_id: 43724913
+         repo_id: 442947557
+-    'taiki-e/install-action@v2.90.11':
+-        ref: 'v2.90.11'
+-        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
++    'taiki-e/install-action@v2.90.17':
++        ref: 'v2.90.17'
++        commit: 'sha1-9f78f439ff4ba5688fff80825994fe9316579347'
+         owner_id: 43724913
+         repo_id: 442947557
+     'useblacksmith/checkout@v1.8.3':
 ```
 
-**File**: `.github/workflows/bench.yml` (modified, +1/-1)
+**File**: `.github/workflows/bench.yml` (modified, +2/-2)
 ```diff
-@@ -91,7 +91,7 @@ jobs:
-         run: tar --zstd -xf benchmarks.tar.zst
+@@ -32,7 +32,7 @@ jobs:
+           cache: true
  
-       - name: Run benchmarks
--        uses: CodSpeedHQ/action@v5.6.3
-+        uses: CodSpeedHQ/action@v5.8.1
-         env:
-           DIVAN_MIN_TIME: "1"
-           DIVAN_MAX_TIME: "1"
+       - name: Install cargo-codspeed and cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: cargo-codspeed,cargo-ci-cache-clean
+ 
+@@ -77,7 +77,7 @@ jobs:
+           cache: false
+ 
+       - name: Install cargo-codspeed
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: cargo-codspeed
+ 
+```
+
+**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
+```diff
+@@ -57,7 +57,7 @@ jobs:
+           toolchain: ${{ matrix.version.version }}
+ 
+       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
+ 
+@@ -97,7 +97,7 @@ jobs:
+           cache-key: feature-powerset-${{ matrix.partition }}
+ 
+       - name: Install just, cargo-hack
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: just,cargo-hack
+ 
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+```diff
+@@ -60,7 +60,7 @@ jobs:
+           toolchain: ${{ env.TOOLCHAIN }}
+ 
+       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
+ 
+@@ -135,7 +135,7 @@ jobs:
+           toolchain: nightly
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+           components: llvm-tools
+ 
+       - name: Install just, cargo-llvm-cov, cargo-nextest
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: just,cargo-llvm-cov,cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+```diff
+@@ -143,7 +143,7 @@ jobs:
+           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+           toolchain: stable
+ 
+       - name: Install cargo-semver-checks
+-        uses: taiki-e/install-action@v2.90.11
++        uses: taiki-e/install-action@v2.90.17
+         with:
+           tool: cargo-semver-checks
+ 
 ```
 
 ---
 
-### Incident Patch 3: `c36a6284` (2026-12-10)
-**Commit Message**: chore: organize trybuild tests into pass and fail directories (#4526)
+### Incident Patch 2: `709fb418` (2026-12-13)
+**Commit Message**: fix(web): prefer valid entity tags over wildcards across field lines (#4545)
 
-**File**: `actix-multipart/tests/trybuild.rs` (modified, +2/-13)
+Parse all If-Match and If-None-Match members before deciding whether the field is a wildcard. Recover repeated wildcards as Any when no entity tags parse.
+
+**File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -3,17 +3,6 @@
- fn compile_macros() {
-     let t = trybuild::TestCases::new();
+@@ -5,6 +5,7 @@
+ - Preserve opaque entity-tag bytes and literal backslashes in `ETag`, `IfMatch`, `IfNoneMatch`, and `IfRange` when parsing, comparing, and serializing header values.
+ - Validate `CacheDirective` names and unquoted arguments as HTTP tokens. Quote and escape extension arguments when necessary.
+ - Preserve UTF-8 in quoted `Accept` and `CacheControl` parameters and retain valid list members when other members contain invalid UTF-8.
++- Parse repeated wildcards consistently in `IfMatch` and `IfNoneMatch`. Valid entity tags take precedence over wildcards across all field lines.
  
--    t.pass("tests/trybuild/all-required.rs");
--    t.pass("tests/trybuild/optional-and-list.rs");
--    t.pass("tests/trybuild/rename.rs");
--    t.pass("tests/trybuild/deny-unknown.rs");
+ ## 4.23.0
+ 
+```
+
+**File**: `actix-web/src/http/header/entity.rs` (modified, +95/-3)
+```diff
+@@ -165,8 +165,12 @@ impl EntityTag {
+         Ok(Self { weak, tag, raw })
+     }
+ 
+-    pub(super) fn parse_list<'a>(headers: impl Iterator<Item = &'a HeaderValue>) -> Vec<Self> {
++    /// Returns `None` only when a wildcard occurs without any valid entity tags.
++    pub(super) fn parse_list<'a>(
++        headers: impl Iterator<Item = &'a HeaderValue>,
++    ) -> Option<Vec<Self>> {
+         let mut tags = Vec::new();
++        let mut wildcard = false;
+ 
+         for header in headers {
+             // Backslashes are literal in opaque tags (RFC 9110 §8.8.3).
+@@ -179,10 +183,22 @@ impl EntityTag {
+                 byte == b',' && !quoted
+             });
+ 
+-            tags.extend(items.filter_map(|item| Self::from_bytes(item.trim_ascii()).ok()));
++            for item in items {
++                let item = item.trim_ascii();
++
++                if item == b"*" {
++                    wildcard = true;
++                } else if let Ok(tag) = Self::from_bytes(item) {
++                    tags.push(tag);
++                }
++            }
+         }
+ 
+-        tags
++        if wildcard && tags.is_empty() {
++            None
++        } else {
++            Some(tags)
++        }
+     }
+ 
+     pub(super) fn list_value(tags: &[Self]) -> Result<HeaderValue, InvalidHeaderValue> {
+@@ -234,7 +250,83 @@ impl TryIntoHeaderValue for EntityTag {
+ 
+ #[cfg(test)]
+ mod tests {
++    use actix_http::test::TestRequest;
++
+     use super::EntityTag;
++    use crate::http::header::{Header, IfMatch, IfNoneMatch, IF_MATCH, IF_NONE_MATCH};
++
++    fn parse_conditions(lines: &[&str]) -> (IfMatch, IfNoneMatch) {
++        let mut req = TestRequest::default();
++
++        for &line in lines {
++            req.append_header((IF_MATCH, line));
++            req.append_header((IF_NONE_MATCH, line));
++        }
++
++        let req = req.finish();
++
++        (
++            IfMatch::parse(&req).unwrap(),
++            IfNoneMatch::parse(&req).unwrap(),
++        )
++    }
++
++    #[test]
++    fn wildcard_matches_any_without_valid_tags() {
++        for lines in [
++            &["*", "*"][..],
++            &["*, *"],
++            &[" *\t,\t* "],
++            &["*, foo"],
++            &["foo", "*"],
++        ] {
++            assert_eq!(
++                parse_conditions(lines),
++                (IfMatch::Any, IfNoneMatch::Any),
++                "{lines:?}"
++            );
++        }
++    }
++
++    #[test]
++    fn valid_entity_tags_take_precedence_over_wildcards() {
++        for lines in [
++            &["*", "\"a\""][..],
++            &["\"a\"", "*"],
++            &["*, \"a\""],
++            &["\"a\", *"],
++            &["*, foo", "\"a\", *"],
++        ] {
++            let tags = vec![EntityTag::new_strong("a".to_owned())];
++
++            assert_eq!(
++                parse_conditions(lines),
++                (IfMatch::Items(tags.clone()), IfNoneMatch::Items(tags)),
++                "{lines:?}"
++            );
++        }
++    }
++
++    #[test]
++    fn quoted_asterisks_are_entity_tags() {
++        let tags = vec![
++            EntityTag::new_strong("*".to_owned()),
++            EntityTag::new_weak("a,*,b".to_owned()),
++        ];
++
++        assert_eq!(
++            parse_conditions(&[r#"*, "*""#, r#"W/"a,*,b", *"#]),
++            (IfMatch::Items(tags.clone()), IfNoneMatch::Items(tags))
++        );
++    }
++
++    #[test]
++    fn invalid_members_without_a_wildcard_keep_the_empty_list() {
++        assert_eq!(
++            parse_conditions(&["*foo, foo"]),
++            (IfMatch::Items(vec![]), IfNoneMatch::Items(vec![]))
++        );
++    }
+ 
+     #[test]
+     fn test_etag_parse_success() {
+```
+
+**File**: `actix-web/src/http/header/macros.rs` (modified, +8/-13)
+```diff
+@@ -232,10 +232,13 @@ macro_rules! common_header {
+         $(#[$attrs])*
+         #[derive(Clone, Debug, PartialEq, Eq)]
+         pub enum $id {
+-            /// Any value is a match
++            /// Matches any current representation.
++            ///
++            /// A wildcard must stand alone. For malformed lists, the parser uses `Any` only
++            /// if it finds an unquoted `*` and no valid entity tags across all field lines.
+             Any,
+ 
+-            /// Only the listed items are a match
++            /// Matches only the listed entity tags. A quoted `"*"` is a literal entity tag.
+             Items(Vec<$item>),
+         }
+ 
+@@ -247,17 +250,9 @@ macro_rules! common_header {
+ 
+             #[inline]
+             fn parse<M: $crate::HttpMessage>(msg: &M) -> Result<Self, $crate::error::ParseError> {
+-                let is_any = msg
+-                    .headers()
+-                    .get(Self::name())
+-                    .is_some_and(|hdr| hdr.as_bytes().trim_ascii() == b"*");
 -
--    t.pass("tests/trybuild/deny-duplicates.rs");
--    t.compile_fail("tests/trybuild/deny-parse-fail.rs");
+-                if is_any {
+-                    Ok($id::Any)
+-                } else {
+-                    let headers = msg.headers().get_all(Self::name());
+-                    Ok($id::Items(<$item>::parse_list(headers)))
+-                }
++                let headers = msg.headers().get_all(Self::name());
++
++                Ok(<$item>::parse_list(headers).map_or(Self::Any, Self::Items))
+             }
+         }
+ 
+```
+
+---
+
+### Incident Patch 3: `a7a5940a` (2026-12-13)
+**Commit Message**: fix(http): parse list header members independently (#4539)
+
+**File**: `actix-http/CHANGES.md` (modified, +1/-0)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ - Add `header::is_token()` to validate HTTP tokens directly from bytes.
+ - Allow UTF-8 in quoted parameters of `QualityItem` values.
++- Fix `header::from_comma_delimited()` rejecting a whole field when one element contains non-ASCII bytes. Skip individual elements with invalid UTF-8 and trim only spaces and tabs.
+ 
+ ## 3.22.6
+ 
+```
+
+**File**: `actix-http/src/header/utils.rs` (modified, +43/-34)
+```diff
+@@ -31,6 +31,10 @@ pub fn is_token(value: &[u8]) -> bool {
+ /// A comma inside a quoted string does not delimit list elements. See [RFC 9110 §5.6.1] and
+ /// [RFC 9110 §5.6.4].
+ ///
++/// Field values can contain obs-text ([RFC 9110 §5.5]). Each element is parsed separately.
++/// Empty elements, invalid UTF-8, and elements rejected by `T` are skipped.
++///
++/// [RFC 9110 §5.5]: https://www.rfc-editor.org/info/rfc9110/#section-5.5
+ /// [RFC 9110 §5.6.1]: https://www.rfc-editor.org/info/rfc9110/#section-5.6.1
+ /// [RFC 9110 §5.6.4]: https://www.rfc-editor.org/info/rfc9110/#section-5.6.4
+ #[inline]
+@@ -43,16 +47,13 @@ where
+     let mut result = Vec::with_capacity(size_guess);
+ 
+     for h in all {
+-        let s = h.to_str().map_err(|_| ParseError::Header)?;
 -
--    t.pass("tests/trybuild/size-limits.rs");
--    t.compile_fail("tests/trybuild/size-limit-parse-fail.rs");
+         result.extend(
+-            split_list_elements(s)
+-                .filter_map(|x| match x.trim() {
+-                    "" => None,
+-                    y => Some(y),
+-                })
+-                .filter_map(|x| x.trim().parse().ok()),
+-        )
++            split_list_elements(h.as_bytes())
++                .filter_map(|item| std::str::from_utf8(item).ok())
++                .map(|item| item.trim_matches([' ', '\t']))
++                .filter(|item| !item.is_empty())
++                .filter_map(|item| item.parse().ok()),
++        );
+     }
+ 
+     Ok(result)
+@@ -62,33 +63,24 @@ where
+ ///
+ /// A backslash inside a quoted string escapes the next character (a quoted-pair), so an
+ /// escaped double quote does not end the quoted string.
+-fn split_list_elements(value: &str) -> impl Iterator<Item = &str> {
+-    let mut rest = Some(value);
 -
--    t.pass("tests/trybuild/max-parts.rs");
--    t.compile_fail("tests/trybuild/max-parts-parse-fail.rs");
-+    t.pass("tests/trybuild/pass/*.rs");
-+    t.compile_fail("tests/trybuild/fail/*.rs");
+-    std::iter::from_fn(move || {
+-        let value = rest?;
+-        let mut in_quoted_string = false;
+-        let mut escaped = false;
+-
+-        for (idx, byte) in value.bytes().enumerate() {
+-            if escaped {
+-                escaped = false;
+-                continue;
+-            }
+-
+-            match byte {
+-                b'\\' if in_quoted_string => escaped = true,
+-                b'"' => in_quoted_string = !in_quoted_string,
+-                b',' if !in_quoted_string => {
+-                    rest = Some(&value[idx + 1..]);
+-                    return Some(&value[..idx]);
+-                }
+-                _ => {}
+-            }
++fn split_list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
++    let mut quoted = false;
++    let mut escaped = false;
++
++    value.split(move |&byte| {
++        if escaped {
++            escaped = false;
++            return false;
++        }
++
++        match byte {
++            b'\\' if quoted => escaped = true,
++            b'"' => quoted = !quoted,
++            b',' if !quoted => return true,
++            _ => {}
+         }
+ 
+-        rest = None;
+-        Some(value)
++        false
+     })
+ }
+ 
+@@ -193,4 +185,21 @@ mod tests {
+         let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
+         assert_eq!(res, [r#"a="x\", y""#, "b"]);
+     }
++
++    #[test]
++    fn comma_delimited_parsing_accepts_obs_text() {
++        let headers = [
++            HeaderValue::from_bytes("\"é\", 1".as_bytes()).unwrap(),
++            HeaderValue::from_bytes(b"\"\xE9,3\", 2").unwrap(),
++        ];
++        let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
++        assert_eq!(res, ["\"é\"", "1", "2"]);
++    }
++
++    #[test]
++    fn comma_delimited_parsing_keeps_commas_with_obs_text() {
++        let headers = [HeaderValue::from_bytes("\"a,é\", \"b\"".as_bytes()).unwrap()];
++        let res: Vec<String> = from_comma_delimited(headers.iter()).unwrap();
++        assert_eq!(res, ["\"a,é\"", "\"b\""]);
++    }
  }
 ```
 
-**File**: `actix-multipart/tests/trybuild/fail/deny-parse-fail.stderr` (renamed, +1/-1)
+**File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,5 @@
- error: Unknown value: `no`. Available values: `deny`, `ignore`, `replace`
-- --> tests/trybuild/deny-parse-fail.rs:4:31
-+ --> tests/trybuild/fail/deny-parse-fail.rs:4:31
-   |
- 4 | #[multipart(duplicate_field = "no")]
-   |                               ^^^^
+@@ -4,6 +4,7 @@
+ 
+ - Preserve opaque entity-tag bytes and literal backslashes in `ETag`, `IfMatch`, `IfNoneMatch`, and `IfRange` when parsing, comparing, and serializing header values.
+ - Validate `CacheDirective` names and unquoted arguments as HTTP tokens. Quote and escape extension arguments when necessary.
++- Preserve UTF-8 in quoted `Accept` and `CacheControl` parameters and retain valid list members when other members contain invalid UTF-8.
+ 
+ ## 4.23.0
+ 
 ```
 
-**File**: `actix-multipart/tests/trybuild/fail/max-parts-parse-fail.stderr` (renamed, +5/-5)
+**File**: `actix-web/src/http/header/accept.rs` (modified, +12/-0)
 ```diff
-@@ -1,29 +1,29 @@
- error: invalid digit found in string
-- --> tests/trybuild/max-parts-parse-fail.rs:4:25
-+ --> tests/trybuild/fail/max-parts-parse-fail.rs:4:25
-   |
- 4 | #[multipart(max_parts = -1)]
-   |                         ^
+@@ -79,6 +79,18 @@ common_header! {
+     (Accept, header::ACCEPT) => (QualityItem<Mime>)*
  
- error: Unknown value: `many`
-- --> tests/trybuild/max-parts-parse-fail.rs:8:25
-+ --> tests/trybuild/fail/max-parts-parse-fail.rs:8:25
-   |
- 8 | #[multipart(max_parts = "many")]
-   |                         ^^^^^^
- 
- error: Unexpected type `float`
--  --> tests/trybuild/max-parts-parse-fail.rs:12:25
-+  --> tests/trybuild/fail/max-parts-parse-fail.rs:12:25
-    |
- 12 | #[multipart(max_parts = 1.5)]
-    |                         ^^^
- 
- error: Duplicate field `max_parts`
--  --> tests/trybuild/max-parts-parse-fail.rs:16:28
-+  --> tests/trybuild/fail/max-parts-parse-fail.rs:16:28
-    |
- 16 | #[multipart(max_parts = 1, max_parts = 2)]
-    |                            ^^^^^^^^^
- 
- error: Unknown field: `max_parts`. Available values: `limit`, `rename`
--  --> tests/trybuild/max-parts-parse-fail.rs:21:17
-+  --> tests/trybuild/fail/max-parts-parse-fail.rs:21:17
-    |
- 21 |     #[multipart(max_parts = 2)]
-    |                 ^^^^^^^^^
+     test_parse_and_format {
++        #[test]
++        fn accepts_obs_text_in_quoted_parameters() {
++            let raw = r#"text/plain;foo="café"; q=0.5"#;
++            let req = test::TestRequest::default()
++                .insert_header((header::ACCEPT, raw.as_bytes()))
++                .finish();
++
++            let parsed = Accept::parse(&req).unwrap();
++            assert_eq!(parsed.preference().get_param("foo").unwrap(), "café");
++            assert_eq!(parsed.try_into_value().unwrap().as_bytes(), raw.as_bytes());
++        }
++
+         // Tests from the RFC
+          crate::http::header::common_header_test!(
+             test1,
 ```
 
-**File**: `actix-multipart/tests/trybuild/fail/size-limit-parse-fail.stderr` (renamed, +3/-3)
+**File**: `actix-web/src/http/header/allow.rs` (modified, +9/-0)
 ```diff
-@@ -1,17 +1,17 @@
- error: Could not parse size limit `2 bytes`: couldn't parse "bytes" into a known SI unit, Failed to parse unit "byt..."
-- --> tests/trybuild/size-limit-parse-fail.rs:6:5
-+ --> tests/trybuild/fail/size-limit-parse-fail.rs:6:5
-   |
- 6 |     description: Text<String>,
-   |     ^^^^^^^^^^^
+@@ -48,6 +48,15 @@ crate::http::header::common_header! {
+     (Allow, header::ALLOW) => (Method)*
  
- error: Could not parse size limit `2 megabytes`: couldn't parse "megabytes" into a known SI unit, Failed to parse unit "meg..."
--  --> tests/trybuild/size-limit-parse-fail.rs:12:5
-+  --> tests/trybuild/fail/size-limit-parse-fail.rs:12:5
-    |
- 12 |     description: Text<String>,
-    |     ^^^^^^^^^^^
+     test_parse_and_format {
++        #[test]
++        fn trims_only_http_whitespace() {
++            let req = test::TestRequest::default()
++                .insert_header((header::ALLOW, "GET\u{a0}, \tPOST\t".as_bytes()))
++                .finish();
++
++            assert_eq!(Allow::parse(&req).unwrap(), Allow(vec![Method::POST]));
++        }
++
+         // from the RFC
  
- error: Could not parse size limit `four meters`: couldn't parse "four meters" into a ByteSize, cannot parse float from empty string
--  --> tests/trybuild/size-limit-parse-fail.rs:18:5
-+  --> tests/trybuild/fail/size-limit-parse-fail.rs:18:5
-    |
- 18 |     description: Text<String>,
-    |     ^^^^^^^^^^^
+         crate::http::header::common_header_test!(
 ```
 
-**File**: `actix-web-codegen/tests/trybuild.rs` (modified, +2/-26)
+**File**: `actix-web/src/http/header/cache_control.rs` (modified, +9/-0)
 ```diff
-@@ -3,30 +3,6 @@
- fn compile_macros() {
-     let t = trybuild::TestCases::new();
+@@ -47,6 +47,15 @@ common_header! {
+     (CacheControl, header::CACHE_CONTROL) => (CacheDirective)+
  
--    t.pass("tests/trybuild/simple.rs");
--    t.compile_fail("tests/trybuild/simple-fail.rs");
--
--    t.pass("tests/trybuild/route-ok.rs");
--    t.compile_fail("tests/trybuild/route-guard-obj-string-fail.rs");
--    t.compile_fail("tests/trybuild/route-guard-obj-constructor-fail.rs");
--
--    t.compile_fail("tests/trybuild/route-missing-method-fail.rs");
--    t.compile_fail("tests/trybuild/route-duplicate-method-fail.rs");
--    t.compile_fail("tests/trybuild/route-malformed-path-fail.rs");
--
--    t.pass("tests/trybuild/route-custom-method.rs");
--    t.compile_fail("tests/trybuild/route-custom-lowercase.rs");
--
--    t.pass("tests/trybuild/routes-ok.rs");
--    t.compile_fail("tests/trybuild/routes-missing-method-fail.rs");
--    t.compile_fail("tests/trybuild/routes-missing-args-fail.rs");
--
--    t.compile_fail("tests/trybuild/scope-on-handler.rs");
--    t.compile_fail("tests/trybuild/scope-missing-args.rs");
--    t.compile_fail("tests/trybuild/scope-invalid-args.rs");
--    t.compile_fail("tests/trybuild/scope-trailing-slash.rs");
--
--    t.pass("tests/trybuild/docstring-ok.rs");
--
--    t.pass("tests/trybuild/test-runtime.rs");
-+    t.pass("tests/trybuild/pass/*.rs");
-+    t.compile_fail("tests/trybuild/fail/*.rs");
- }
-```
-
-**File**: `actix-web-codegen/tests/trybuild/fail/route-custom-lowercase.stderr` (renamed, +2/-2)
-```diff
-@@ -1,11 +1,11 @@
- error: HTTP method must be uppercase: `hello`
-- --> tests/trybuild/route-custom-lowercase.rs:5:23
-+ --> tests/trybuild/fail/route-custom-lowercase.rs:5:23
-   |
- 5 | #[route("/", method = "hello")]
-   |                       ^^^^^^^
- 
- error[E0277]: the trait bound `fn() -> impl std::future::Future<Output = String> {index}: HttpServiceFactory` is not satisfied
--  --> tests/trybuild/route-custom-lowercase.rs:14:55
-+  --> tests/trybuild/fail/route-custom-lowercase.rs:14:55
-    |
- 14 |     let srv = actix_test::start(|| App::new().service(index));
-    |                                               ------- ^^^^^ the trait `HttpServiceFactory` is not implemented for fn item `fn() -> impl std::future::Future<Output = String> {index}`
-```
-
-**File**: `actix-web-codegen/tests/trybuild/fail/route-duplicate-method-fail.stderr` (renamed, +2/-2)
-```diff
-@@ -1,11 +1,11 @@
- error: HTTP method defined more than once: `GET`
-- --> tests/trybuild/route-duplicate-method-fail.rs:3:35
-+ --> tests/trybuild/fail/route-duplicate-method-fail.rs:3:35
-   |
- 3 | #[route("/", method="GET", method="GET")]
-   |                                   ^^^^^
- 
- error[E0277]: the trait bound `fn() -> impl std::future::Future<Output = String> {index}: HttpServiceFactory` is not satisfied
--  --> tests/trybuild/route-duplicate-method-fail.rs:12:55
-+  --> tests/trybuild/fail/route-duplicate-method-fail.rs:12:55
-    |
- 12 |     let srv = actix_test::start(|| App::new().service(index));
-    |                                               ------- ^^^^^ the trait `HttpServiceFactory` is not implemented for fn item `fn() -> impl std::future::Future<Output = String> {index}`
-```
-
-**File**: `actix-web-codegen/tests/trybuild/fail/route-guard-obj-constructor-fail.stderr` (renamed, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- error[E0593]: function is expected to take 1 argument, but it takes 0 arguments
-- --> tests/trybuild/route-guard-obj-constructor-fail.rs:3:24
-+ --> tests/trybuild/fail/route-guard-obj-constructor-fail.rs:3:24
-   |
- 3 | #[get("/", guard_obj = actix_web::guard::Get)]
-   | -----------------------^^^^^^^^^^^^^^^^^^^^^--
+     test_parse_and_format {
++        common_header_test!(
++            quoted_utf8_argument,
++            [r#"example="café", no-store"#.as_bytes()],
++            Some(CacheControl(vec![
++                CacheDirective::Extension("example".into(), Some("café".into())),
++                CacheDirective::NoStore,
++            ]))
++        );
++
+         #[test]
+         fn extension_arguments_preserve_quoted_text() {
+             for raw in [r#"example="café""#, r#"foo="a, \"b\"\\""#, r#"empty="""#] {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4531** (2026-12-11): ci: save clippy and semver-checks caches on main so PRs can restore them (@blacksmith-sh[bot])
-- **PR #4530** (2026-12-11): ci: skip non-Linux checks in merge queues (@robjtede)
-- **PR #4529** (2026-12-11): chore(actix-web): add multi-chunk body extractor benchmarks (@Sn0wAlice)
-- **PR #4526** (2026-12-10): chore: organize trybuild tests into pass and fail directories (@robjtede)
-- **PR #4525** (2026-12-10): feat(logger): redact query values in request logs (@robjtede)
-- **PR #4522** (2026-12-10): feat(files): allow serving the top-level .well-known directory (@robjtede)
+- **PR #4547** (2026-12-13): feat(http): add helpers for header parameter values and comma-delimited lists (@robjtede)
+- **PR #4545** (2026-12-13): fix(web): prefer valid entity tags over wildcards across field lines (@robjtede)
+- **PR #4544** (2026-12-13): docs(http): flag list parser error handling for v5 (@robjtede)
+- **PR #4543** (2026-12-13): perf(web): format cache directive arguments without a temporary string (@robjtede)
+- **PR #4541** (2026-12-13): feat(http): add header::is_token for HTTP token validation (@robjtede)
+- **PR #4539** (2026-12-13): fix(http): parse list header members independently (@robjtede)
 
 ---
 
@@ -1725,33 +2198,47 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add changelog guidance for agents
+## X. build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/actions.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe1c7888`: docs: add changelog guidance for agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a7a1abf`: build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/actions.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Agents
-
-Whenever a public API or visible behavior change is made, add an entry to CHANGELOG.md file(s) in its conventional style. Internal tweaks and refactors do not require a changelog entry.
+        - 'taiki-e/install-action@v2.90.17'
+        - 'taiki-e/install-action@v2.90.17'
+        - 'taiki-e/install-action@v2.90.17'
+        - 'taiki-e/install-action@v2.90.17'
+        - 'taiki-e/install-action@v2.90.17'
+        - 'taiki-e/install-action@v2.90.17'
+    'taiki-e/install-action@v2.90.17':
+        ref: 'v2.90.17'
+        commit: 'sha1-9f78f439ff4ba5688fff80825994fe9316579347'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        - 'taiki-e/install-action@v2.90.11'
+        - 'taiki-e/install-action@v2.90.11'
+        - 'taiki-e/install-action@v2.90.11'
+        - 'taiki-e/install-action@v2.90.11'
+        - 'taiki-e/install-action@v2.90.11'
+        - 'taiki-e/install-action@v2.90.11'
+    'taiki-e/install-action@v2.90.11':
+        ref: 'v2.90.11'
+        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe1c7888` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a7a1abf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
