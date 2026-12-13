@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-6JRY",
-    "timestamp": "2026-12-11T09:25:53.182Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-6KMX",
     "timestamp": "2026-12-11T09:25:54.297Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7475,21 @@
     "repository": "rainbow-me/rainbow",
     "learningId": "learn-github-rainbow-me-rainbow",
     "contentHash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-TX7H",
+    "timestamp": "2026-12-13T03:43:29.117Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "c91193e38ebef3b365af835afb67dd69528ca35d03915a546c2df0839f3bd19d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

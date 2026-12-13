@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T03:30:07.938Z",
+  "last_updated": "2026-12-13T03:43:47.650Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34926,
+  "total_items": 34928,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9dbbf13f004797e78ff8f17a9ebc06875163ba120222c8b5ecc65cd81d7f602",
+      "content_hash": "78cd5c0ca0eaa6e13f8e8f9b929fe6a62eda7afa093389541b8b63559647a7ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:30:07.938Z"
+      "persisted_at": "2026-12-13T03:43:47.650Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6ff54e73895f33f0e0b9c7d2b253e4747f65bba8e6aaf29780d88805c3e49e7",
+      "content_hash": "07e604b25c861b153fa5fac60d2b834eb40cfb31d5736754f65801a83d8c2f0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:17:25.259Z"
+      "persisted_at": "2026-12-13T03:43:42.542Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "24f8364e755f093ad80b63c704aafd247a6ad1826fccad91cf9fcab90bc1c645",
+      "content_hash": "1cd0c566b991d68c290c120a7ebda71b96e0dad8d57283186c853ab30cd3c373",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:17:25.663Z"
+      "persisted_at": "2026-12-13T03:43:42.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -256077,8 +256077,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "38cbe441",
-      "content_hash": "1cff666b7ca6effb4750cce5a511b9ba937ead34a9685e303bad10a42a0db2e0",
+      "source_version": "d86d9146",
+      "content_hash": "c91193e38ebef3b365af835afb67dd69528ca35d03915a546c2df0839f3bd19d",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -256186,6 +256186,11 @@
           "number": 13541,
           "title": "forward tool-produced images as native ACP image content",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13787,
+          "title": "handle poisoned swarm locks and malformed handoff and reasoning inputs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256193,7 +256198,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:51:46.080Z",
+      "verified_at": "2026-12-13T03:43:28.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256247,10 +256252,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "38cbe441",
-      "content_hash": "1d5c2364c79413ae830dcb6c97360973353f358a9b5853081d30b3abfad8a7ea",
+      "source_version": "d86d9146",
+      "content_hash": "935f8254ce94a9f91af2822c768d38e92d282492240b4a5f8052adcdce14bb32",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:51:47.389Z"
+      "persisted_at": "2026-12-13T03:43:30.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -256259,10 +256264,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "38cbe441",
-      "content_hash": "034f038547a6ed9217e55d3defc8b8a54b1122155c462d8e2ecfb00a11067507",
+      "source_version": "d86d9146",
+      "content_hash": "eff8ac7721762cec0892a5f7b724e125636bd6780106e471c4753277e4269fff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:51:47.631Z"
+      "persisted_at": "2026-12-13T03:43:30.928Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -256347,9 +256352,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e743646256e03ff7d9ac1c5561eca84c8dd8aa40e0b4a4285564b883f230602",
+      "content_hash": "b550d8e82d1eef612fd2e1cb671dfc68b4ec54dd73b040ba174e5c9fa98f79ca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:51:55.889Z"
+      "persisted_at": "2026-12-13T03:43:40.260Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -256359,9 +256364,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d7a9f502357a956c01011d40c1eb423c7e1ca1cc4bb64f63700a8f001516e2b",
+      "content_hash": "f56f0f773a8ffc13c8b3491d46b9bcecd5dadeb063d2d41cbe2500ce4a4b03f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:51:56.126Z"
+      "persisted_at": "2026-12-13T03:43:40.663Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -302741,10 +302746,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "38cbe441",
-      "content_hash": "87f1cdffcd9a8365e35045bd9fac8c191ecf83032cabeb3a60876f14a61eb157",
+      "source_version": "d86d9146",
+      "content_hash": "c9f721ad70f305f1177e4325afb8c9dd77372a083c3df46b6d7d79cecb08166f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:51:47.106Z"
+      "persisted_at": "2026-12-13T03:43:30.058Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -302766,9 +302771,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "71c1a52709139a1a6023c5fb5eb424162835e5e50b96c60087f46c9548fa3dbe",
+      "content_hash": "3202dd16c2301a364be3ed785dc43a2bbcc5a73bb0bb8707c4eb6f06e25a880d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:51:55.605Z"
+      "persisted_at": "2026-12-13T03:43:39.809Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -306567,9 +306572,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b8f237753b7a543403e6a3af1745116d7a935aaadde8f4dd67687f84bc39327",
+      "content_hash": "008cce5e2b3e55bfe5f41917e4b8d65a8cd02cdcd1263a1e042b60c90b08648b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:30:07.194Z"
+      "persisted_at": "2026-12-13T03:43:46.856Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463330,9 +463335,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b912ee5d764956898ba926a707c6c66d81fd6c0075781371585cd698f332cf7",
+      "content_hash": "8783eae51185bbac992f64f474de6c66576d512274694ab78bfece7f450fc366",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:30:07.623Z"
+      "persisted_at": "2026-12-13T03:43:47.284Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476829,13 +476834,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CQ42-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UAIJ-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "72d27332e71ea0deec5ec7eb9714dc1813f77065389c39005cd8c38b42620e9b",
+      "content_hash": "5f6b34a47236846d0154b8d90b3396ca063759f5a88c136815fc77f48a778517",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:30:06.771Z"
+      "persisted_at": "2026-12-13T03:43:46.368Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479227,13 +479232,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WE7W-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U77F-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "194da14aeea23addddb3f1c305171d16ecf63fa0017e2bd30e495e4123561291",
+      "content_hash": "3f22c6f61057f355e01859bb5e64ceb960e91aed95a8136c2259f4ab5d48de65",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:17:24.868Z"
+      "persisted_at": "2026-12-13T03:43:42.080Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -487875,6 +487880,32 @@
       "content_hash": "fb52fffae1ea3fe0fc6ba781385262e194c88eb0e29487c3dcc8ad4b7e785403",
       "domain_letter": "F",
       "persisted_at": "2026-12-13T03:30:02.695Z"
+    },
+    "rule-13787": {
+      "learning_id": "rule-13787",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13787,
+      "title": "handle poisoned swarm locks and malformed handoff and reasoning inputs",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "d86d9146",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T03:43:28.600Z"
+    },
+    "candidate_directive-handle-poisoned-swarm-locks-and-malformed-handoff-and-reasoning-inputs": {
+      "item_id": "candidate_directive-handle-poisoned-swarm-locks-and-malformed-handoff-and-reasoning-inputs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U54A-handle-poisoned-swarm-locks-and-malformed-handoff-and-reasoning-inputs.md",
+      "title": "handle poisoned swarm locks and malformed handoff and reasoning inputs",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f6f3b1c5a26fc772620d1aa978a9683dfd622fecbd1126f2ea4ca3a770bf9b0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T03:43:39.376Z"
     }
   },
   "ai-builder-brain": {

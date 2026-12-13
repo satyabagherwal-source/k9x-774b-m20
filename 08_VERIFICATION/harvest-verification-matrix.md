@@ -18560,3 +18560,4 @@
 | `CYCLE-20261213-BL33` | `2026-12-13T03:29:13.599Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13785` | Yes (`d0810afa...`) |
 | `CYCLE-20261213-BONI` | `2026-12-13T03:29:18.222Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13786` | Yes (`e0f0abfa...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T03:29:58.329Z` | `ratatui-ratatui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6A929595` [Domain F] | Yes (`b4e2e9f7...`) |
+| `CYCLE-20261213-TX7H` | `2026-12-13T03:43:29.117Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13787` | Yes (`c91193e3...`) |

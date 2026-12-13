@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T18:51:55.145Z",
+  "timestamp": "2026-12-13T03:43:39.161Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T18:51:55.145Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T03:43:39.161Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `38cbe441`  
+> **Source Version**: `d86d9146`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T18:51:44.838Z  
+> **Timestamp**: 2026-12-13T03:43:27.012Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T18:51:44.833Z  
+> **Harvest Timestamp**: 2026-12-13T03:43:26.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22497 stars
+- **Stars / Engagement**: 22541 stars
 
 ---
 
@@ -1358,684 +1358,233 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d8a62a4` (2026-12-11)
-**Commit Message**: fix(acp): forward tool-produced images as native ACP image content
+### Incident Patch 1: `dc607a00` (2026-12-12)
+**Commit Message**: fix: handle poisoned swarm locks and malformed handoff and reasoning inputs
 
-The daemon delivers image pixels from tool results (read on a PNG,
-provider image generation) only via side_pane_images, which the ACP event
-mapper dropped, so ACP clients received just the tool text. Map same-session
-tool images to ACP image blocks: images anchored to a known tool call extend
-that call's content (resending its text, since tool_call_update content
-replaces the collection), unanchored ones become agent_message_chunk images.
-Client-sent prompt images and other sessions' images are not forwarded.
-
-Fixes #2088
-
-**File**: `src/cli/acp.rs` (modified, +2/-0)
+**File**: `crates/jcode-app-core/src/serverless_runtime/swarm.rs` (modified, +61/-14)
 ```diff
-@@ -1906,6 +1906,8 @@ struct EventMapper {
-     activity: Arc<std::sync::Mutex<SessionActivity>>,
-     current_tool_id: Option<String>,
-     tool_inputs: HashMap<String, String>,
-+    /// Last content sent per tool call, so later images keep its text.
-+    tool_contents: HashMap<String, Vec<Value>>,
- }
- 
- mod event_mapper;
-```
-
-**File**: `src/cli/acp/event_mapper.rs` (modified, +94/-29)
-```diff
-@@ -9,6 +9,7 @@ impl EventMapper {
-             activity: Arc::default(),
-             current_tool_id: None,
-             tool_inputs: HashMap::new(),
-+            tool_contents: HashMap::new(),
-         }
-     }
- 
-@@ -71,42 +72,45 @@ impl EventMapper {
-                 name,
-                 output,
-                 error,
--            } => vec![json!({
--                "sessionUpdate": "tool_call_update",
--                "toolCallId": id,
--                "title": tool_title(&name),
--                "kind": tool_kind(&name),
--                "status": if error.is_some() { "failed" } else { "completed" },
--                "content": [{
--                    "type": "content",
--                    "content": {
--                        "type": "text",
--                        "text": output,
-+            } => {
-+                let content = vec![tool_text_content(&output)];
-+                self.tool_contents.insert(id.clone(), content.clone());
-+                vec![json!({
-+                    "sessionUpdate": "tool_call_update",
-+                    "toolCallId": id,
-+                    "title": tool_title(&name),
-+                    "kind": tool_kind(&name),
-+                    "status": if error.is_some() { "failed" } else { "completed" },
-+                    "content": content,
-+                    "rawOutput": {
-+                        "output": output,
-+                        "error": error,
-                     }
--                }],
--                "rawOutput": {
--                    "output": output,
--                    "error": error,
--                }
--            })],
-+                })]
-+            }
-             ServerEvent::GeneratedImage {
-                 id,
-                 path,
-                 output_format,
-                 revised_prompt,
-                 ..
--            } => vec![json!({
--                "sessionUpdate": "tool_call_update",
--                "toolCallId": id,
--                "status": "completed",
--                "content": [{
--                    "type": "content",
--                    "content": {
--                        "type": "text",
--                        "text": format!("Generated image: {path} ({output_format}){}", revised_prompt.map_or_else(String::new, |prompt| format!("\nRevised prompt: {prompt}"))),
--                    }
--                }]
--            })],
-+            } => {
-+                let content = vec![tool_text_content(&format!(
-+                    "Generated image: {path} ({output_format}){}",
-+                    revised_prompt
-+                        .map_or_else(String::new, |prompt| format!("\nRevised prompt: {prompt}"))
-+                ))];
-+                self.tool_contents.insert(id.clone(), content.clone());
-+                vec![json!({
-+                    "sessionUpdate": "tool_call_update",
-+                    "toolCallId": id,
-+                    "status": "completed",
-+                    "content": content,
-+                })]
-+            }
-+            ServerEvent::SidePaneImages { session_id, images } if session_id == self.session_id => {
-+                self.map_images(images)
-+            }
-             ServerEvent::Compaction { trigger, .. } if self.profile.is_extended() => vec![json!({
-                 "sessionUpdate": "agent_message_chunk",
-                 "content": {
-@@ -151,4 +155,65 @@ impl EventMapper {
-             _ => Vec::new(),
-         }
-     }
-+
-+    /// Forward tool-produced images (for example `read` on a PNG, or a
-+    /// provider-generated image) as native ACP image content. The daemon only
-+    /// carries the pixels on `side_pane_images`, so dropping that event leaves
-+    /// ACP clients with nothing but the tool's text.
-+    ///
-+    /// Images anchored to a known tool call extend that call's content. ACP
-+    /// `tool_call_update.content` replaces the collection, so the earlier text
-+    /// is resent alongside the image. Unanchored images become message chunks.
-+    /// Prompt images came from the client and are not echoed back.
-+    fn map_images(&mut self, images: Vec<crate::session::RenderedImage>) -> Vec<Value> {
-+        let mut updates = Vec::new();
-+        let mut touched_tools: Vec<String> = Vec::new();
-+        for image in images {
-+            if matches!(image.source, crate::session::RenderedImageSource::UserInput) {
-+                continue;
-+            }
-+            let block = json!({
-+                "type": "image",
-+                "data": image.data,
-+                "mimeType": image.media_type,
-+            });
-+            if let Some(crate::session::RenderedImageAnchor::ToolCall { id }) = image.anchor
-+                && let Some(content) = self.tool_contents.get_mut(&id)
-+            {
-+                content.push(json!({ "type": "content", "content": block }));
-+                if !touched_tools.contains(&id) {
-+                    touched_tools.push(id);
-+                }
-+            } else {
-+                updates.push(json!({
-+    
-```
-
-**File**: `src/cli/acp/image_tests.rs` (added, +114/-0)
-```diff
-@@ -0,0 +1,114 @@
-+//! Regression tests for forwarding tool images to ACP clients (#2088).
-+
-+use super::*;
-+use crate::session::{RenderedImage, RenderedImageAnchor, RenderedImageSource};
-+
-+const PNG_B64: &str = "iVBORw0KGgo=";
-+
-+fn read_image(tool_call_id: Option<&str>) -> RenderedImage {
-+    RenderedImage {
-+        media_type: "image/png".to_string(),
-+        data: PNG_B64.to_string(),
-+        label: Some("/tmp/example.png".to_string()),
-+        source: RenderedImageSource::ToolResult {
-+            tool_name: "read".to_string(),
-+        },
-+        anchor: tool_call_id.map(|id| RenderedImageAnchor::ToolCall { id: id.to_string() }),
-+        history_message_index: None,
-+    }
-+}
-+
-+fn read_done(mapper: &mut EventMapper) {
-+    mapper.map_event(ServerEvent::ToolDone {
-+        id: "call_1".to_string(),
-+        name: "read".to_string(),
-+        output: "Image: /tmp/example.png (640x160)".to_string(),
-+        error: None,
-+    });
-+}
-+
-+#[test]
-+fn read_png_image_is_forwarded_as_native_tool_call_content() {
-+    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
-+    read_done(&mut mapper);
-+
-+    let updates = mapper.map_event(ServerEvent::SidePaneImages {
-+        session_id: "s1".to_string(),
-+        images: vec![read_image(Some("call_1"))],
-+    });
-+
-+    assert_eq!(updates.len(), 1, "{updates:?}");
-+    let update = &updates[0];
-+    assert_eq!(update["sessionUpdate"], "tool_call_update");
-+    assert_eq!(update["toolCallId"], "call_1");
-+    let content = update["content"].as_array().expect("content collection");
-+    assert_eq!(content.len(), 2, "text must survive the replacement");
-+    assert_eq!(content[0]["content"]["type"], "text");
-+    assert_eq!(
-+        content[1]["content"],
-+        json!({"type": "image", "data": PNG_B64, "mimeType": "image/png"})
-+    );
-+}
-+
-+#[test]
-+fn unanchored_tool_image_becomes_an_image_message_chunk() {
-+    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
-+    let updates = mapper.map_event(ServerEvent::SidePaneImages {
-+        session_id: "s1".to_string(),
-+        images: vec![read_image(None)],
-+    });
-+    assert_eq!(updates.len(), 1);
-+    assert_eq!(updates[0]["sessionUpdate"], "agent_message_chunk");
-+    assert_eq!(updates[0]["content"]["type"], "image");
-+    assert_eq!(updates[0]["content"]["mimeType"], "image/png");
-+}
-+
-+#[test]
-+fn other_session_and_user_input_images_are_not_forwarded() {
-+    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
-+    read_done(&mut mapper);
-+    assert!(
-+        mapper
-+            .map_event(ServerEvent::SidePaneImages {
-+                session_id: "other".to_string(),
-+                images: vec![read_image(Some("call_1"))],
-+            })
-+            .is_empty()
-+    );
-+    let mut prompt_image = read_image(None);
-+    prompt_image.source = RenderedImageSource::UserInput;
-+    assert!(
-+        mapper
-+            .map_event(ServerEvent::SidePaneImages {
-+                session_id: "s1".to_string(),
-+                images: vec![prompt_image],
-+            })
-+            .is_empty(),
-+        "client-sent prompt images must not be echoed back"
-+    );
-+}
-+
-+#[test]
-+fn generated_image_keeps_its_text_and_gains_the_image() {
-+    let mut mapper = EventMapper::new("s1".to_string(), AcpProfile::Standard);
-+    mapper.map_event(ServerEvent::GeneratedImage {
-+        id: "ig_1".to_string(),
-+        path: "/tmp/out.png".to_string(),
-+        metadata_path: None,
-+        output_format: "png".to_string(),
-+        revised_prompt: None,
-+    });
-+    let updates = mapper.map_event(ServerEvent::SidePaneImages {
-+        session_id: "s1".to_string(),
-+        images: vec![read_image(Some("ig_1"))],
-+    });
-+    let content = updates[0]["content"].as_array().unwrap();
-+    assert_eq!(content.len(), 2);
-+    assert!(
-+        content[0]["content"]["text"]
-+            .as_str()
-+            .unwrap()
-+            .starts_with("Generated image: /tmp/out.png")
-+    );
-+    assert_eq!(content[1]["content"]["type"], "image");
-+}
-```
-
----
-
-### Incident Patch 2: `acaedc15` (2026-12-11)
-**Commit Message**: fix(acp): report the effective reasoning effort and honor model_changed effort
-
-ACP configOptions invented 'medium' whenever the session had no recorded
-effort, so a DeepSeek session running at its documented default 'high'
-was shown as 'medium'. Add provider_core::reasoning::default_reasoning_effort
-(DeepSeek high, OpenAI medium, GPT Pro high, unknown otherwise) and prefer it
-over the presentation fallback; /effort now reports the same value.
-
-model_changed carries the authoritative effort for the new model (null when
-the switch cleared it), but ACP dropped it, leaving the previous model's
-effort in the snapshot. Apply it on set_config_option, /model, and mid-turn
-failover.
-
-Fixes #2127
-
-**File**: `crates/jcode-base/src/provider/mod.rs` (modified, +2/-2)
-```diff
-@@ -68,8 +68,8 @@ pub use jcode_provider_core::{
-     RouteCostSource, RouteSelection, RuntimeKey, dedupe_model_routes,
-     explicit_model_provider_prefix, fresh_transport_client, grok_build_model_spec,
-     inferred_reasoning_efforts, model_name_for_provider, normalize_copilot_model_name,
--    oauth_account_label, provider_from_model_key, shared_http_client,
--    summarize_model_catalog_refresh,
-+    oauth_account_label, provider_from_model_key, reasoning::default_reasoning_effort,
-+    shared_http_client, summarize_model_catalog_refresh,
- };
- pub use jcode_provider_core::{
-     FallbackPickOptions, error_looks_like_credential_failure, model_route_provider_labels_match,
-```
-
-**File**: `crates/jcode-provider-core/src/reasoning.rs` (modified, +74/-0)
-```diff
-@@ -19,6 +19,49 @@ pub const OPENROUTER_SELECTABLE_EFFORTS: &[&str] =
- /// Direct DeepSeek effort levels, followed by Jcode's swarm mode.
- pub const DEEPSEEK_SELECTABLE_EFFORTS: &[&str] = &["none", "low", "medium", "high", "max", "swarm"];
- 
-+/// Effort a provider runs with when the caller has not selected one.
-+///
-+/// Clients that must display a concrete effort (for example the ACP
-+/// `reasoning_effort` select, which requires a `currentValue`) use this instead
-+/// of inventing a middle rung. Only documented defaults are covered; `None`
-+/// means the default is unknown.
-+pub fn default_reasoning_effort(
-+    provider_name: Option<&str>,
-+    model_name: Option<&str>,
-+) -> Option<&'static str> {
-+    let provider = provider_name.unwrap_or("").to_ascii_lowercase();
-+    let model = model_name.unwrap_or("").to_ascii_lowercase();
-+    // `rsplit` always yields at least one piece.
-+    let bare_model = model.rsplit([':', '/']).next().unwrap_or(model.as_str());
-+
-+    // OpenRouter routes each model to an upstream whose own default applies.
-+    if provider.contains("openrouter") {
-+        return None;
-+    }
-+
-+    // DeepSeek thinking mode is enabled by default at effort `high`
-+    // (https://api-docs.deepseek.com/guides/thinking_mode).
-+    if provider.contains("deepseek") || model.contains("deepseek") {
-+        return Some("high");
-+    }
-+
-+    // Platform-API-only GPT Pro models only accept `high`.
-+    if crate::is_openai_api_only_pro_model(bare_model) {
-+        return Some("high");
-+    }
-+
-+    // OpenAI reasoning models default to `medium` when no effort is sent.
-+    let is_openai_model = bare_model.starts_with("gpt-")
-+        || ["o1", "o3", "o4", "o5"]
-+            .iter()
-+            .any(|prefix| bare_model.starts_with(prefix));
-+    if provider.contains("openai") || provider.contains("codex") || is_openai_model {
-+        return Some("medium");
-+    }
-+
-+    None
-+}
-+
- /// Ordered Antigravity effort suffixes encoded on sibling model IDs
- /// (for example `gemini-4-neon-low`, `gemini-4-neon-medium`, `gemini-4-neon-high`,
- /// `gemini-4-neon-xhigh`).
-@@ -229,6 +272,37 @@ mod tests {
+@@ -89,15 +89,18 @@ impl Hub {
+             !root.starts_with("gateway-swarm:::"),
+             "reserved swarm namespace"
          );
-     }
- 
-+    #[test]
-+    fn default_effort_reports_documented_provider_defaults() {
-+        assert_eq!(
-+            default_reasoning_effort(Some("OpenCode Go"), Some("opencode-go:deepseek-v4.1-flash")),
-+            Some("high"),
-+            "DeepSeek thinking mode defaults to high, not medium (#2127)"
-+        );
-+        assert_eq!(
-+            default_reasoning_effort(Some("deepseek"), Some("deepseek-v4-pro")),
-+            Some("high")
-+        );
-+        assert_eq!(
-+            default_reasoning_effort(Some("openai"), Some("gpt-5.4")),
-+            Some("medium")
-+        );
-+        assert_eq!(
-+            default_reasoning_effort(Some("openai"), Some("gpt-5-pro")),
-+            Some("high")
-+        );
-+        assert_eq!(
-+            default_reasoning_effort(Some("openrouter"), Some("deepseek/deepseek-v4-pro")),
-+            None,
-+            "OpenRouter upstream defaults are unknown"
-+        );
-+        assert_eq!(
-+            default_reasoning_effort(Some("anthropic"), Some("claude-sonnet-4-6")),
-+            None
-+        );
-+        assert_eq!(default_reasoning_effort(None, None), None);
-+    }
-+
-     #[test]
-     fn zai_and_glm_identities_expose_openai_efforts() {
-         assert_eq!(
-```
-
-**File**: `src/cli/acp.rs` (modified, +11/-13)
-```diff
-@@ -1513,17 +1513,15 @@ impl AcpRuntime {
-                     model,
-                     provider_name,
-                     error,
-+                    reasoning_effort,
-                     ..
-                 } => {
-                     // Mid-prompt model changes happen on provider failover;
-                     // keep the selector in sync.
-                     if error.is_none() {
-                         let config_options = {
-                             let mut state = session.ui_state.lock().await;
--                            state.model = Some(model);
--                            if provider_name.is_some() {
--                                state.provider_name = provider_name;
--                            }
-+                            state.apply_model_changed(model, provider_name, reasoning_effort);
-                             session_config_options(&state)
-                         };
-                         if !config_options.is_empty() {
-@@ -1609,11 +1607,10 @@ impl AcpRuntime {
+-        let mut rooms = self.rooms.lock().unwrap();
++        let mut rooms = self
++            .rooms
++            .lock()
++            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+         if let Some(room) = rooms.get(&root).and_then(Weak::upgrade) {
+             return Ok(room);
+         }
+         rooms.retain(|_, v| v.strong_count() > 0);
+         let path = ctx.store.resolve(format!("swarms/{session}.json"))?;
+         // During rolling deployments an old generation may still own workers.
+         // Never mark them interrupted or overwrite their journal while it is live.
+-        std::fs::create_dir_all(path.parent().unwrap())?;
++        std::fs::create_dir_all(path.parent().context("swarm path has no parent")?)?;
+         let lease = std::fs::OpenOptions::new()
+             .create(true)
+             .truncate(false)
+@@ -130,7 +133,10 @@ impl Hub {
+                 ));
              }
-             AcpSlashCommand::Effort(None) => {
-                 let state = session.ui_state.lock().await;
--                let current = state
--                    .reasoning_effort
--                    .as_deref()
--                    .unwrap_or("provider default");
-                 let available = available_efforts(&state);
-+                let current = effective_effort(&state, &available)
-+                    .or(state.reasoning_effort.as_deref())
-+                    .unwrap_or("provider default");
-                 if available.is_empty() {
-                     Ok(format!("Current reasoning effort: `{current}`."))
-                 } else {
-@@ -1852,16 +1849,17 @@ async fn wait_for_model_changed(session: &DaemonSession, request_id: u64) -> Res
-                 model,
-                 provider_name,
-                 error,
-+                reasoning_effort,
-                 ..
-             } if id == request_id => {
-                 if let Some(error) = error {
-                     anyhow::bail!(error);
-                 }
--                let mut state = session.ui_state.lock().await;
--                state.model = Some(model);
--                if provider_name.is_some() {
--                    state.provider_name = provider_name;
--                }
-+                session.ui_state.lock().await.apply_model_changed(
-+                    model,
-+                    provider_name,
-+                    reasoning_effort,
+         }
+-        let mut limits = self.limits.lock().unwrap();
++        let mut limits = self
++            .limits
++            .lock()
++            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+         limits.retain(|_, v| v.strong_count() > 0);
+         let limit = limits
+             .get(&ctx.tenant_id)
+@@ -206,14 +212,17 @@ fn deliver(queue: &SoftInterruptQueue, content: String) {
+ }
+ impl Room {
+     fn save(&self, state: &State) -> Result<()> {
+-        std::fs::create_dir_all(self.path.parent().unwrap())?;
++        std::fs::create_dir_all(self.path.parent().context("swarm path has no parent")?)?;
+         let tmp = self.path.with_extension("new");
+         std::fs::write(&tmp, serde_json::to_vec(&state.saved)?)?;
+         std::fs::rename(tmp, &self.path)?;
+         Ok(())
+     }
+     fn attach(&self, id: &str, queue: SoftInterruptQueue) -> Result<()> {
+-        let mut state = self.state.lock().unwrap();
++        let mut state = self
++            .state
++            .lock()
++            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+         state.queues.insert(id.into(), Arc::downgrade(&queue));
+         if id == self.root && !state.saved.notices.is_empty() {
+             for notice in state.saved.notices.drain(..) {
+@@ -234,7 +243,10 @@ impl Room {
+         }
+     }
+     fn finish(&self, worker: &str, status: &str, report: String) -> Result<()> {
+-        let mut state = self.state.lock().unwrap();
++        let mut state = self
++            .state
++            .lock()
++            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+         let Some(cancel) = state.active.remove(worker) else {
+             return Ok(());
+         };
+@@ -349,7 +361,14 @@ impl Endpoint {
+         ensure!(
+             self.caller == caller
+                 && (caller == self.room.root
+-                    || (!root && self.room.state.lock().unwrap().active.contains_key(caller))),
++                    || (!root
++                        && self
++                            .room
++                            .state
++                            .lock()
++                            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?
++                            .active
++                            .contains_key(caller))),
+             "unauthorized swarm request"
+         );
+         Ok(())
+@@ -390,7 +409,15 @@ impl Endpoint {
+                     role: Some("coordinator".into()),
+                     ..Default::default()
+                 }];
+-                members.extend(room.state.lock().unwrap().saved.members.values().cloned());
++                members.extend(
++                    room.state
++                        .lock()
++                        .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?
++                        .saved
++                        .members
++                        .values()
++                        .cloned(),
 +                );
-                 return Ok(());
+                 Ok(ServerEvent::CommMembers { id, members })
              }
-             ServerEvent::Error { id, message, .. } if id == request_id => {
+             Request::CommStatus {
+@@ -399,7 +426,10 @@ impl Endpoint {
+                 ..
+             } => {
+                 self.check(&session_id, false)?;
+-                let state = room.state.lock().unwrap();
++                let state = room
++                    .state
++                    .lock()
++                    .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+                 let m = state
+                     .saved
+                     .members
+@@ -419,7 +449,10 @@ impl Endpoint {
+                 ..
+             } => {
+                 self.check(&session_id, true)?;
+-                let state = room.state.lock().unwrap();
++                let state = room
++                    .state
++                    .lock()
++                    .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+                 state
+                     .active
+                     .get(&target_session)
+@@ -441,7 +474,10 @@ impl 
 ```
 
-**File**: `src/cli/acp/effort_tests.rs` (added, +88/-0)
+**File**: `crates/jcode-provider-openai-runtime/src/response_request.rs` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,88 @@
-+//! Regression tests for ACP reasoning-effort reporting (#2127).
-+
-+use super::*;
-+
-+fn effort_option(state: &SessionUiState) -> Value {
-+    session_config_options(state)
-+        .into_iter()
-+        .find(|option| option["id"] == CONFIG_ID_EFFORT)
-+        .expect("model with an effort ladder exposes reasoning_effort")
-+}
-+
-+#[test]
-+fn unset_deepseek_effort_reports_provider_default_not_medium() {
-+    let state = SessionUiState {
-+        provider_name: Some("OpenCode Go".to_string()),
-+        model: Some("opencode-go:deepseek-v4.1-flash".to_string()),
-+        available_models: Vec::new(),
-+        reasoning_effort: None,
-+    };
-+    assert_eq!(effort_option(&state)["currentValue"], "high");
-+}
-+
-+#[test]
-+fn explicit_effort_wins_over_provider_default() {
-+    let state = SessionUiState {
-+        provider_name: Some("deepseek".to_string()),
-+        model: Some("deepseek-v4-flash".to_string()),
-+        available_models: Vec::new(),
-+        reasoning_effort: Some("low".to_string()),
-+    };
-+    assert_eq!(effort_option(&state)["currentValue"], "low");
-+}
-+
-+#[test]
-+fn unset_openai_effort_reports_medium_default() {
-+    let state = SessionUiState {
-+        provider_name: Some("openai".to_string()),
-+        model: Some("gpt-5.4".to_string()),
-+        available_models: Vec::new(),
-+        reasoning_effort: None,
-+    };
-+    assert_eq!(effort_option(&state)["currentValue"], "medium");
-+}
-+
-+#[cfg(unix)]
-+#[tokio::test]
-+async fn model_changed_effort_replaces_previous_models_effort() {
-+    let (client, server) = tokio::net::UnixStream::pair().unwrap();
-+    let (reader, writer) = client.into_split();
-+    let session = DaemonSession::new("s1".to_string(), reader, writer, 1);
-+    *session.ui_state.lock().await = SessionUiState {
-+        provider_name: Some("openai".to_string()),
-+        model: Some("gpt-5.4".to_string()),
-+        available_models: Vec::new(),
-+        reasoning_effort: Some("low".to_string()),
-+    };
-+
-+    let (_server_reader, mut server_writer) = server.into_split();
-+    // A current daemon always serializes `reasoning_effort`; `null` means the
-+    // switch cleared the previous model's explicit effort.
-+    let event = json!({
-+        "type": "model_changed",
-+        "id": 7,
-+        "model": "opencode-go:deepseek-v4.1-flash",
-+        "provider_name": "OpenCode Go",
-+        "reasoning_effort": null,
-+    });
-+    server_writer
-+        .write_all(format!("{event}\n").as_bytes())
-+        .await
-+        .unwrap();
-+
-+    tokio::time::timeout(
-+        std::time::Duration::from_secs(5),
-+        wait_for_model_changed(&session, 7),
-+    )
-+    .await
-+    .expect("model_changed should be consumed")
-+    .expect("model switch succeeds");
-+
-+    let state = session.ui_state.lock().await.clone();
-+    assert_eq!(state.reasoning_effort, None, "stale `low` must be cleared");
-+    assert_eq!(
-+        effort_option(&state)["currentValue"],
-+        "high",
-+        "cleared effort reports the new model's provider default"
-+    );
-+}
-```
-
-**File**: `src/cli/acp/session_configuration.rs` (modified, +57/-12)
-```diff
-@@ -63,6 +63,39 @@ pub(super) fn available_efforts(state: &SessionUiState) -> Vec<&'static str> {
-     .collect()
- }
- 
-+/// The effort the session actually runs with, restricted to `efforts`.
-+///
-+/// An explicitly recorded effort wins. Otherwise report the provider's
-+/// documented default (DeepSeek runs at `high`, not `medium`). ACP selects need
-+/// a concrete `currentValue`, so only an unknown default falls back to a
-+/// presentation rung. `None` when the model has no effort ladder.
-+pub(super) fn effective_effort<'a>(
-+    state: &'a SessionUiState,
-+    efforts: &[&'a str],
-+) -> Option<&'a str> {
-+    if efforts.is_empty() {
-+        return None;
-+    }
-+    let recorded = state
-+        .reasoning_effort
-+        .as_deref()
-+        .filter(|effort| efforts.contains(effort));
-+    let provider_default = || {
-+        crate::provider::default_reasoning_effort(
-+            state.provider_name.as_deref(),
-+            state.model.as_deref(),
-+        )
-+        .filter(|effort| efforts.contains(effort))
-+    };
-+    Some(recorded.or_else(provider_default).unwrap_or_else(|| {
-+        if efforts.contains(&"medium") {
-+            "medium"
-+        } else {
-+            efforts[0]
-+        }
-+    }))
-+}
-+
- /// Build the ACP `configOptions` array (model selector plus reasoning effort)
- /// from the current session provider state. Empty when the daemon reported no
- /// usable model state.
-@@ -89,18 +122,7 @@ pub(super) fn session_config_options(state: &SessionUiState) -> Vec<Value> {
-     }
- 
-     let efforts = available_efforts(state);
--    if !efforts.is_empty() {
--        let current = state
--            .reasoning_effort
--            .as_deref()
--            .filter(|effort| efforts.contains(effort))
--            .unwrap_or_else(|| {
--                if efforts.contains(&"medium") {
--                    "medium"
--                } else {
--                    efforts[0]
--                }
--            });
-+    if let Some(current) = effective_effort(state, &efforts) {
-         let select_options: Vec<Value> = efforts
+@@ -20,9 +20,9 @@ impl OpenAIProvider {
+             .and_then(|m| m.timestamp)
+             .unwrap_or_else(chrono::Utc::now);
+         let deadline = start + chrono::Duration::hours(24);
+-        let input = request["input"]
+-            .as_array_mut()
+-            .expect("Responses input array");
++        let Some(input) = request.get_mut("input").and_then(Value::as_array_mut) else {
++            return;
++        };
+         let pos = input
              .iter()
-             .map(|name| json!({ "value": name, "name": name }))
-@@ -117,3 +139,26 @@ pub(super) fn session_config_options(state: &SessionUiState) -> Vec<Value> {
- 
-     options
- }
-+
-+impl SessionUiState {
-+    /// Apply a successful daemon `model_changed` event. The event's
-+    /// `reasoning_effort` is authoritative: a switch can clear an effort the
-+    /// new model does not advertise, and `null` means "no explicit effort", so
-+    /// the previous model's effort must not linger in `configOptions`.
-+    pub(super) fn apply_model_changed(
-+        &mut self,
-+        model: String,
-+        provider_name: Option<String>,
-+        reasoning_effort: Option<String>,
-+    ) {
-+        self.model = Some(model);
-+        if provider_name.is_some() {
-+            self.provider_name = provider_name;
-+        }
-+        self.reasoning_effort = reasoning_effort;
-+    }
-+}
-+
-+#[cfg(test)]
-+#[path = "effort_tests.rs"]
-+mod effort_tests;
+             .rposition(|item| item["role"] == "user")
+```
+
+**File**: `crates/jcode-serverless/src/gateway/handoff.rs` (modified, +3/-1)
+```diff
+@@ -113,7 +113,9 @@ impl Lease {
+             state,
+             usage,
+         };
+-        let mut tmp = tempfile::NamedTempFile::new_in(self.path.parent().unwrap())?;
++        let mut tmp = tempfile::NamedTempFile::new_in(
++            self.path.parent().context("handoff path has no parent")?,
++        )?;
+         serde_json::to_writer(&mut tmp, &pending)?;
+         tmp.flush()?;
+         tmp.as_file().sync_all()?;
 ```
 
 ---
 
-### Incident Patch 3: `7b90ee83` (2026-12-11)
-**Commit Message**: release: v1.6.1 changelog covers hosted Alt+B fix
+### Incident Patch 2: `ddcc4395` (2026-12-13)
+**Commit Message**: Leave gateway admission fixture with its separate pending gateway change
 
-**File**: `changelog/discord/v1.6.1.json` (modified, +2/-2)
+**File**: `crates/jcode-app-core/src/serverless_client_tests.rs` (modified, +0/-1)
 ```diff
-@@ -1,8 +1,8 @@
- {
--  "changelog_sha256": "b8539d328f3da268b4bcae2e48ba01b1b98236f3a91a2278cbb3a346e07ee89e",
-+  "changelog_sha256": "a12c3e26a264bf6bd1e93693c9dc64bfbe75d11b2a65b3797d9f96d1b31ea4dc",
-   "messages": [
-     "# jcode v1.6.1: Steadier serverless sessions and ACP fixes\n\n### Highlights\n- Messages you send mid-turn in a serverless session reach the agent right away instead of waiting for the turn to end\n- jcode falls back to the local runtime when the serverless gateway is unreachable\n- Long serverless turns no longer fail partway with an authorization error\n\n### Visual & UI\n- The queued prompt preview sits on its own row above the input\n- The header shows a location glyph for where the session runs instead of a status dot\n- The replay overscroll line shows the serverless machine, session cost, and reasoning effort\n- Serverless startup shows one steady phase and a single connected line",
--    "### Improvements\n- Gemini keeps a stable tool prefix so prompt caching works better with deferred tools\n- Onboarding explains that the serverless runtime is free to use\n\n### Fixes\n- Serverless sessions keep running on the same machine when the worker detaches mid-turn\n- ACP clients reattach sessions after the shared daemon restarts and get account failover on every connection\n- ACP sessions report subagent status, the effective reasoning effort, and tool-produced images natively\n- ACP notices show as plain text without repeating the title\n- Swarm explains why it is unavailable in hosted serverless sessions\n- OpenAI never defaults to internal-only models such as codex-auto-review\n\nDownload: <https://github.com/1jehuang/jcode/releases/tag/v1.6.1>"
-+    "### Improvements\n- Gemini keeps a stable tool prefix so prompt caching works better with deferred tools\n- Onboarding explains that the serverless runtime is free to use\n\n### Fixes\n- Serverless sessions keep running on the same machine when the worker detaches mid-turn\n- Alt+B can send tools running in hosted serverless sessions to the background\n- ACP clients reattach sessions after the shared daemon restarts and get account failover on every connection\n- ACP sessions report subagent status, the effective reasoning effort, and tool-produced images natively\n- ACP notices show as plain text without repeating the title\n- Swarm explains why it is unavailable in hosted serverless sessions\n- OpenAI never defaults to internal-only models such as codex-auto-review\n\nDownload: <https://github.com/1jehuang/jcode/releases/tag/v1.6.1>"
-   ],
-   "attachments": [
-     "v1.6.1-before-after.png"
+@@ -285,7 +285,6 @@ async fn ssh_free_client_exchanges_grant_and_runs_turn() {
+         "http://127.0.0.1:8787".to_string(),
+         signer,
+         GatewayHandlers {
+-            turn_admission: None,
+             turn_executor: Some(exec),
+             worker_attach: None,
+             account_verifier: Some(verifier),
 ```
 
-**File**: `changelog/v1.6.1.json` (modified, +1/-0)
+---
+
+### Incident Patch 3: `547fc8ca` (2026-12-12)
+**Commit Message**: Require rolling deploys and live verification for every hosted change
+
+**File**: `AGENTS.md` (modified, +16/-9)
 ```diff
-@@ -19,6 +19,7 @@
-   ],
-   "fixes": [
-     "Serverless sessions keep running on the same machine when the worker detaches mid-turn",
-+    "Alt+B can send tools running in hosted serverless sessions to the background",
-     "ACP clients reattach sessions after the shared daemon restarts and get account failover on every connection",
-     "ACP sessions report subagent status, the effective reasoning effort, and tool-produced images natively",
-     "ACP notices show as plain text without repeating the title",
+@@ -39,15 +39,22 @@
+   test, and integrate that contribution regardless of author status. Do not pull
+   in unrelated branches or merge a PR without user authorization.
+ 
+-## Deploy to make changes live
+-
+-- When a change only takes effect once deployed (for example the serverless
+-  gateway at `runtime.jcode.sh`, the auth proxy, workers, or other hosted
+-  services), deploy it yourself after it is tested and pushed. Do not ask the
+-  user for permission and do not stop at "needs a redeploy". Verify the live
+-  service afterwards (health check, version, or the actual behavior).
+-- Still never interrupt in-flight production turns or destroy durable data to
+-  deploy. Prefer the service's graceful reload path.
++## Deploy every hosted change as you go
++
++- **A hosted change is not done until it is live and verified.** After testing
++  and pushing each change, deploy it to every affected production service,
++  including the gateway at `runtime.jcode.sh`, auth proxy, and workers. This
++  includes changes in shared crates. You have standing permission to deploy.
++  Do not wait for a release, a separate request, or the end of the task.
++- Use rolling updates. For the gateway, follow `docs/SERVERLESS.md`: health-check
++  the new generation before routing new connections to it, then drain the old
++  generation. Never interrupt in-flight turns or destroy durable data.
++- Verify the live revision contains the change and the service is healthy.
++  Exercise the changed behavior when feasible. If another rollout already
++  shipped the change, verify it rather than deploying an older build.
++- Report the live revision and checks. If deployment fails, work through the
++  failure or roll back safely. If still blocked, report the specific blocker
++  and what is live. Do not call an undeployed fix complete.
+ 
+ ## Provider model discovery
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2678** (closed): Auto-load matching skills instead of waiting for /skillname (@Jawed-lol)
 - **PR #2660** (closed): Detect Ghostty images inside tmux via bundle id and GHOSTTY env (@ashishbinu)
+- **PR #2592** (closed): fix: combined session picker fixes (search, env race, cwd grouping) (@alecuba16)
 - **PR #2586** (closed): fix: clear master's clippy wave, recovery_attach visibility, resume test contracts and budget ratchets (@alecuba16)
 - **PR #2585** (closed): Persist an ACP origin marker on sessions created via the acp adapter (@alecuba16)
 - **PR #2583** (closed): fix: update serverless provider tests to the honored exact model route contract (@alecuba16)
-- **PR #2580** (closed): fix(auth-proxy): normalize request framing to block smuggling (@alecuba16)
 
 ---
 
@@ -2055,32 +1604,69 @@ Fixes #2127
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. acp): forward tool-produced images as native ACP image content
+## X. handle poisoned swarm locks and malformed handoff and reasoning inputs
 
 **RULE**:
-When implementing operations in `src/cli/acp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/src/serverless_runtime/swarm.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d8a62a4`: acp): forward tool-produced images as native ACP image content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc607a00`: handle poisoned swarm locks and malformed handoff and reasoning inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/acp.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/serverless_runtime/swarm.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Last content sent per tool call, so later images keep its text.
-    tool_contents: HashMap<String, Vec<Value>>,
+        let mut rooms = self
+            .rooms
+            .lock()
+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+        std::fs::create_dir_all(path.parent().context("swarm path has no parent")?)?;
+        let mut limits = self
+            .limits
+            .lock()
+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+        std::fs::create_dir_all(self.path.parent().context("swarm path has no parent")?)?;
+        let mut state = self
+            .state
+            .lock()
+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+        let mut state = self
+            .state
+            .lock()
+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
+                    || (!root
+                        && self
+                            .room
+                            .state
+                            .lock()
+                            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?
+                            .active
+                            .contains_key(caller))),
+                members.extend(
+                    room.state
+                        .lock()
+                        .map_err(|_| anyhow::any
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let mut rooms = self.rooms.lock().unwrap();
+        std::fs::create_dir_all(path.parent().unwrap())?;
+        let mut limits = self.limits.lock().unwrap();
+        std::fs::create_dir_all(self.path.parent().unwrap())?;
+        let mut state = self.state.lock().unwrap();
+        let mut state = self.state.lock().unwrap();
+                    || (!root && self.room.state.lock().unwrap().active.contains_key(caller))),
+                members.extend(room.state.lock().unwrap().saved.members.values().cloned());
+                let state = room.state.lock().unwrap();
+                let state = room.state.lock().unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d8a62a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc607a00` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
