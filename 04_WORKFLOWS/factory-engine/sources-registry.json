@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T14:36:04.726Z",
-    "lastVerified": "2026-12-13T14:36:04.726Z",
+    "lastChecked": "2026-12-13T14:47:38.177Z",
+    "lastVerified": "2026-12-13T14:47:38.177Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -159,9 +159,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T13:48:49.248Z",
+    "lastChecked": "2026-12-13T14:47:38.170Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T13:48:49.248Z"
+    "lastVerified": "2026-12-13T14:47:38.170Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -418,9 +418,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-13T07:45:37.236Z",
+    "lastChecked": "2026-12-13T14:47:33.187Z",
     "revisionIdentifier": "4ce8e522",
-    "lastVerified": "2026-12-13T07:45:37.236Z"
+    "lastVerified": "2026-12-13T14:47:33.187Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -2097,5 +2097,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "asciinema-asciinema": {
+    "name": "asciinema",
+    "officialUrl": "https://github.com/asciinema/asciinema",
+    "lastChecked": "2026-12-13T14:47:23.180Z",
+    "revisionIdentifier": "563c3a05",
+    "lastVerified": "2026-12-13T14:47:23.180Z"
+  },
+  "hf-unsloth-qwen-image-2.1-gguf": {
+    "name": "unsloth/Qwen-Image-2.1-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T14:47:25.837Z",
+    "lastVerified": "2026-12-13T14:47:25.837Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nozbe-watermelondb": {
+    "name": "WatermelonDB",
+    "officialUrl": "https://github.com/Nozbe/WatermelonDB",
+    "lastChecked": "2026-12-13T14:47:28.323Z",
+    "revisionIdentifier": "5c463222",
+    "lastVerified": "2026-12-13T14:47:28.323Z"
+  },
+  "kgateway-dev-kgateway": {
+    "name": "kgateway",
+    "officialUrl": "https://github.com/kgateway-dev/kgateway",
+    "lastChecked": "2026-12-13T14:47:30.720Z",
+    "revisionIdentifier": "150b9ef4",
+    "lastVerified": "2026-12-13T14:47:30.720Z"
+  },
+  "zilliztech-attu": {
+    "name": "attu",
+    "officialUrl": "https://github.com/zilliztech/attu",
+    "lastChecked": "2026-12-13T14:47:35.663Z",
+    "revisionIdentifier": "d51e1c78",
+    "lastVerified": "2026-12-13T14:47:35.663Z"
   }
 }

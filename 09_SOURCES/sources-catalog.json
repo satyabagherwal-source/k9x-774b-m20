@@ -535,8 +535,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceVersion": "hf-unsloth-qwen-image-2.1-gguf",
     "license": "Open-Source",
-    "contentHash": "6e222f52e8f0bb6db96c592abc06ae22880bb26cefa1fc6662530ea80a0b06b7",
-    "lastHarvestedAt": "2026-12-11T19:29:46.683Z",
+    "contentHash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
+    "lastHarvestedAt": "2026-12-13T14:47:26.613Z",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {

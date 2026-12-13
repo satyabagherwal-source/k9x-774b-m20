@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T14:36:09.015Z",
+  "last_updated": "2026-12-13T14:47:41.217Z",
   "total_records": 4012,
   "domains": {
     "A": {
@@ -9827,8 +9827,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a9229020ed04ef193c761a819ca2b3beb53814f91d69b4c2120609b5000f19cd",
-      "created_at": "2026-12-13T13:33:10.292Z"
+      "content_hash": "e2467b544c27c9ec7ac39615aae6b8662c005554984844308433b97b83add1c0",
+      "created_at": "2026-12-13T14:47:41.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10745,8 +10745,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "cc1695e502335f29ff63aaf769efb14ba87b11d620d42e877079d636181db756",
-      "created_at": "2026-12-13T14:36:09.015Z"
+      "content_hash": "4e29f8bf67ea52904d2c7a8d0c22568b5200591b4a5ec0fba9939e9e4fad1131",
+      "created_at": "2026-12-13T14:47:39.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11195,8 +11195,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-research-knowledge-intelligence-unsloth-qwen-imag.md",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "content_hash": "80cbe46bdb4c79123b242d8c073b9f101bc30f5e48849a79993697d6218d7b1f",
-      "created_at": "2026-12-11T19:29:47.012Z"
+      "content_hash": "355d3bde3b8cfc055e70c7c50f04ed022a5916318bf8877980027d67c2f65beb",
+      "created_at": "2026-12-13T14:47:26.915Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -11255,8 +11255,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
-      "content_hash": "8da4d9d4b0b29872acec3d15d6508e5cd779f89b78602f93e499674429a8cbd1",
-      "created_at": "2026-12-11T19:30:03.873Z"
+      "content_hash": "cf63e7b08347447f728a763e501d7932a05d21bc3230c6ba0bc1d79e47fc16dd",
+      "created_at": "2026-12-13T14:47:38.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",

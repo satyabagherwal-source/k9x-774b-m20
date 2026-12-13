@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T14:36:00.591Z",
-  "total_cycles_completed": 17592,
-  "total_learnings_persisted": 17592,
+  "last_updated": "2026-12-13T14:47:26.618Z",
+  "total_cycles_completed": 17593,
+  "total_learnings_persisted": 17593,
   "total_rules_promoted": 15014,
   "history": [
-    {
-      "timestamp": "2026-12-12T15:31:48.381Z",
-      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T15:31:53.460Z",
       "repository": "astral-sh/ruff",
@@ -1403,6 +1396,13 @@
       "repository": "giancarloerra/SocratiCode",
       "learningId": "learn-github-giancarloerra-socraticode",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T14:47:26.618Z",
+      "repository": "unsloth/Qwen-Image-2.1-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -18663,3 +18663,4 @@
 | `CYCLE-20261213-HD7V` | `2026-12-13T14:17:34.507Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13870` | Yes (`541b9bdb...`) |
 | `CYCLE-20261213-4S3U` | `2026-12-13T14:35:46.890Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`2f3795fe...`) |
 | `CYCLE-20261213-52O0` | `2026-12-13T14:36:00.576Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13871` | Yes (`4ebfb48a...`) |
+| `CYCLE-20261213-JS0H` | `2026-12-13T14:47:26.609Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`f8c91368...`) |
