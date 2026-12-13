@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "5d9b0386",
+    "sourceVersion": "6defff6f",
     "license": "MIT",
-    "contentHash": "c126d0807f554d552a835a8c6fb3c6045fd9941b53e7fd43e9e7ea1892258299",
-    "lastHarvestedAt": "2026-12-11T18:13:28.886Z",
+    "contentHash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
+    "lastHarvestedAt": "2026-12-13T03:04:05.175Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {

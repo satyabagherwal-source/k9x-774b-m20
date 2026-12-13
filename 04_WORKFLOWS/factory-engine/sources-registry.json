@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T02:52:21.143Z",
-    "lastVerified": "2026-12-13T02:52:21.143Z",
+    "lastChecked": "2026-12-13T03:04:13.827Z",
+    "lastVerified": "2026-12-13T03:04:13.827Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -277,8 +277,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T02:17:50.219Z",
-    "lastVerified": "2026-12-13T02:17:50.219Z",
+    "lastChecked": "2026-12-13T03:04:13.820Z",
+    "lastVerified": "2026-12-13T03:04:13.820Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1190,9 +1190,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-12T21:30:19.887Z",
+    "lastChecked": "2026-12-13T03:04:08.980Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-12T21:30:19.887Z"
+    "lastVerified": "2026-12-13T03:04:08.980Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2130,12 +2130,12 @@
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T18:13:27.262Z",
-    "lastVerified": "2026-12-11T18:13:27.262Z",
+    "lastChecked": "2026-12-13T03:04:03.397Z",
+    "lastVerified": "2026-12-13T03:04:03.397Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "c126d0807f554d552a835a8c6fb3c6045fd9941b53e7fd43e9e7ea1892258299",
+    "contentHash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
@@ -4428,9 +4428,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-12T02:11:47.987Z",
+    "lastChecked": "2026-12-13T03:04:11.281Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-12T02:11:47.987Z"
+    "lastVerified": "2026-12-13T03:04:11.281Z"
   },
   "hf-bigscience-bloom": {
     "name": "bigscience/bloom",
@@ -5023,12 +5023,12 @@
     "lastVerified": "2026-12-12T04:10:37.869Z"
   },
   "gocd-gocd": {
-    "name": "gocd/gocd",
+    "name": "gocd",
     "officialUrl": "https://github.com/gocd/gocd",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-12T04:10:44.071Z",
-    "lastVerified": "2026-12-12T04:10:44.071Z",
+    "lastChecked": "2026-12-13T03:04:06.728Z",
+    "lastVerified": "2026-12-13T03:04:06.728Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gocd-gocd",
@@ -5037,7 +5037,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d478c602"
   },
   "apache-shardingsphere": {
     "name": "apache/shardingsphere",
@@ -9407,5 +9408,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alfa546-crawler": {
+    "name": "Crawler",
+    "officialUrl": "https://github.com/alfa546/Crawler",
+    "lastChecked": "2026-12-13T03:04:01.378Z",
+    "revisionIdentifier": "8d10a017",
+    "lastVerified": "2026-12-13T03:04:01.378Z"
+  },
+  "thebaselab-codeapp": {
+    "name": "codeapp",
+    "officialUrl": "https://github.com/thebaselab/codeapp",
+    "lastChecked": "2026-12-13T03:04:03.843Z",
+    "revisionIdentifier": "ef33ee57",
+    "lastVerified": "2026-12-13T03:04:03.843Z"
   }
 }

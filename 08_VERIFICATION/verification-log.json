@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-OP2R",
-    "timestamp": "2026-12-11T09:12:00.243Z",
-    "repository": "unsloth/embeddinggemma-2-GGUF",
-    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-    "contentHash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-OUD8",
     "timestamp": "2026-12-11T09:12:07.100Z",
     "repository": "nats-io/nats.go",
@@ -7490,6 +7475,21 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-F96A",
+    "timestamp": "2026-12-13T03:04:05.170Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

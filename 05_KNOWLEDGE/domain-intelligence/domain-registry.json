@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T02:53:01.983Z",
+  "last_updated": "2026-12-13T03:04:17.583Z",
   "total_records": 3968,
   "domains": {
     "A": {
@@ -26871,8 +26871,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "5c17785ad2eb79c880c121c9ba3dcab55df02fb683f384e50359a883dfb0b35e",
-      "created_at": "2026-12-11T18:13:29.483Z"
+      "content_hash": "98e57894a7959026e4d1d250ec4ad18838a19f1bce1f221f81bebe5fb18d0b73",
+      "created_at": "2026-12-13T03:04:05.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -26898,8 +26898,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "ceae43c9d38e2037682ea02760c025157eaaeb7bd49b40cd0710a963c6a84c5b",
-      "created_at": "2026-12-11T18:13:38.848Z"
+      "content_hash": "e24fb55b4299da0e135ef734c6bccb3b2c6ae3ca0ea3dfb41c437c86af0c8e5f",
+      "created_at": "2026-12-13T03:04:14.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -33064,8 +33064,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f059910df21b9de59836e4a028d7d03b304fc38df4fcdc5c573296ea08ed1434",
-      "created_at": "2026-12-13T02:17:55.002Z"
+      "content_hash": "c1795293a25a42544d8c76278db4cf256527b18159d3a8d5b73699ed7ca449e0",
+      "created_at": "2026-12-13T03:04:17.583Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
