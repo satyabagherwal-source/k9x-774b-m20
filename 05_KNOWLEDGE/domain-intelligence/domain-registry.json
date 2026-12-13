@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T01:52:00.556Z",
-  "total_records": 3960,
+  "last_updated": "2026-12-13T02:06:19.530Z",
+  "total_records": 3963,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1344,
+      "total": 1347,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1459,7 +1459,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-steelmanlabs-dexter-1-0-8b-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-facebook-grog3d-core-invariants",
         "DOM-D-0EEB89B7",
-        "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-facebook-grog3d-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
+        "DOM-D-C8017691",
+        "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari"
       ]
     },
     "E": {
@@ -9838,8 +9841,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "4954f3dac066fa591a3e9ca3c619100544d4ea7b7e912d4c00df58a5df30391d",
-      "created_at": "2026-12-12T03:10:49.099Z"
+      "content_hash": "3601b0828ca94fc897299c7ea2208e7add7029afac90c8edfece08a7ae701fb3",
+      "created_at": "2026-12-13T02:05:36.597Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9925,8 +9928,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "fd5b0eacab60d0533310ee87eb717cf72e3134670c7f7f08291c0c22a24e6ba0",
-      "created_at": "2026-12-12T03:11:00.271Z"
+      "content_hash": "628184a2f93e442f3272a392a2e9fd5b4af8025d26df3a018aa78d3d6a31c1a2",
+      "created_at": "2026-12-13T02:06:17.250Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -10693,8 +10696,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9a4a364d14225b03499b45f2a2ec0753d78a6c79f52db3713cb9680e6f1a02da",
-      "created_at": "2026-12-13T01:51:56.630Z"
+      "content_hash": "534c7654075d39e33a01340a8638f620a4318dd145ee58251643fde6a04de192",
+      "created_at": "2026-12-13T02:06:19.530Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -69908,6 +69911,66 @@
       "repository": "crawlseo-crawlseo-learnings",
       "content_hash": "09b172c484b854bdc418f709f20060b8e8279eb0bac150b393a774be5f6aca1e",
       "created_at": "2026-12-13T00:24:44.065Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: BILGEM-AI/Bilge-9B-base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bilgem-ai-bilge-9b-base-research-knowledge-intelligence-bilgem-ai-bilge-9b-ba.md",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "content_hash": "6db7f863eefb7c98f0fc62c836c48773282ec1d0a95d8cd583a5fda744962290",
+      "created_at": "2026-12-13T02:05:23.571Z"
+    },
+    "DOM-D-C8017691": {
+      "record_id": "DOM-D-C8017691",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): BILGEM-AI/Bilge-9B-base",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base))  \n> **Source Version**: `hf-bilgem-ai`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "ca9806b9ce4dc5eaef4cf01152aafe233fe314d93ab70252b538d87b94bb784a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-bilgem-ai-bilge-9b-base/hf-bilgem-ai-bilge-9b-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T02:05:40.120Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bilgem-ai-bilge-9b-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-bilgem-ai-bilge-9b-base"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T02:06:13.743Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-bilgem-ai-bilge-9b-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bilgem-ai-bilge-9b-base-learnings-research-knowledge-intelligence-hf-bilgem-a.md",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "content_hash": "753026eada526dcdaeac4c43f03e3939a0811ab77c0f4d76ccded29cc0483794",
+      "created_at": "2026-12-13T02:06:14.588Z"
     }
   }
 }

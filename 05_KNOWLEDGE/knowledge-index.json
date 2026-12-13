@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T01:52:01.260Z",
-  "total_verified_learnings": 9306,
+  "last_updated": "2026-12-13T02:06:19.951Z",
+  "total_verified_learnings": 9307,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34887,
+  "total_items": 34893,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "17efd00b",
-      "content_hash": "4954f3dac066fa591a3e9ca3c619100544d4ea7b7e912d4c00df58a5df30391d",
+      "source_version": "7ae97094",
+      "content_hash": "3601b0828ca94fc897299c7ea2208e7add7029afac90c8edfece08a7ae701fb3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T03:10:49.099Z"
+      "persisted_at": "2026-12-13T02:05:36.597Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "17efd00b",
-      "content_hash": "180c3d1b5affc124978e14c5035486f21e630c278192c2b8959848cead4fa07c",
+      "source_version": "7ae97094",
+      "content_hash": "c5b3c49c884c6c4ccf82de6a61cd5740af033bf49118cb63d185b52004ca813a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:10:49.400Z"
+      "persisted_at": "2026-12-13T02:05:37.035Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd5b0eacab60d0533310ee87eb717cf72e3134670c7f7f08291c0c22a24e6ba0",
+      "content_hash": "628184a2f93e442f3272a392a2e9fd5b4af8025d26df3a018aa78d3d6a31c1a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T03:11:00.271Z"
+      "persisted_at": "2026-12-13T02:06:17.250Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "9538bf38eb405af4207ab8887569e69d241aec574543b87a5a11105dbe8f8c25",
+      "content_hash": "2de53b5f4af54b427e133239eba2fbb7062ad52de93f0126c3a50a459e9556a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:11:00.608Z"
+      "persisted_at": "2026-12-13T02:06:17.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a4a364d14225b03499b45f2a2ec0753d78a6c79f52db3713cb9680e6f1a02da",
+      "content_hash": "534c7654075d39e33a01340a8638f620a4318dd145ee58251643fde6a04de192",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:51:56.630Z"
+      "persisted_at": "2026-12-13T02:06:19.530Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "45b679c73a81af431bb212683e944a47a6717c99aeff1dbcea69232dad4d9997",
+      "content_hash": "0af4ad73c129a5660415edc7ad3df5e5dcc2f4ff17093fa6672990dddbddf969",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T01:51:57.016Z"
+      "persisted_at": "2026-12-13T02:06:19.951Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -350797,8 +350797,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "17efd00b",
-      "content_hash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
+      "source_version": "7ae97094",
+      "content_hash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -350851,6 +350851,11 @@
           "number": 13591,
           "title": "serve single-language docs_get guides regardless of version string length",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13778,
+          "title": "explain how to resolve an empty service selection",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -350858,7 +350863,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T03:10:47.891Z",
+      "verified_at": "2026-12-13T02:05:35.309Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -479192,13 +479197,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UGYF-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CYPF-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe402f525e39064cb675eeff03c0bef4ee2e7174d5a8999230ed219e5f9e7a22",
+      "content_hash": "1087ebc1a20a65bd3d5a2fcad41e844044baa32af694c5a57df929fc5f320db8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:51:56.255Z"
+      "persisted_at": "2026-12-13T02:06:19.067Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -487297,6 +487302,95 @@
       "content_hash": "80bc12933419288d08a9febd883e22178f0166a53c3c3d7f2303416a67b6a338",
       "domain_letter": "D",
       "persisted_at": "2026-12-13T01:51:54.147Z"
+    },
+    "learn-huggingface-bilgem-ai-bilge-9b-base": {
+      "learning_id": "learn-huggingface-bilgem-ai-bilge-9b-base",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "BILGEM-AI/Bilge-9B-base",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "slug": "hf-bilgem-ai-bilge-9b-base",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "content_hash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
+      "dossier_path": "07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-13T02:05:22.663Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bilgem-ai-bilge-9b-base-research-knowledge-intelligence-bilgem-ai-bilge-9b-ba.md",
+      "title": "Research & Knowledge Intelligence: BILGEM-AI/Bilge-9B-base Core Invariants",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "content_hash": "6db7f863eefb7c98f0fc62c836c48773282ec1d0a95d8cd583a5fda744962290",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T02:05:23.571Z"
+    },
+    "rule-13778": {
+      "learning_id": "rule-13778",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13778,
+      "title": "explain how to resolve an empty service selection",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "7ae97094",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T02:05:35.309Z"
+    },
+    "candidate_directive-explain-how-to-resolve-an-empty-service-selection": {
+      "item_id": "candidate_directive-explain-how-to-resolve-an-empty-service-selection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C1MT-explain-how-to-resolve-an-empty-service-selection.md",
+      "title": "explain how to resolve an empty service selection",
+      "repository": "encoredev/encore",
+      "source_version": "7ae97094",
+      "content_hash": "6512479f1a765714ba263aae16fad4263828b3d59b55bd9c28aa6541bc3b2774",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T02:05:36.198Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bilgem-ai-bilge-9b-base-learnings-research-knowledge-intelligence-hf-bilgem-a.md",
+      "title": "Research & Knowledge Intelligence: hf-bilgem-ai-bilge-9b-base-learnings Core Invariants",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "753026eada526dcdaeac4c43f03e3939a0811ab77c0f4d76ccded29cc0483794",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T02:06:14.588Z"
+    },
+    "candidate_directive-cli-explain-how-to-resolve-an-empty-service-selection": {
+      "item_id": "candidate_directive-cli-explain-how-to-resolve-an-empty-service-selection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWZ1-cli-explain-how-to-resolve-an-empty-service-selection.md",
+      "title": "cli): explain how to resolve an empty service selection",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7fe0d95243676d659751aa54947fb119fd0f633ca69972c2caa9bde2cbcd5d73",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T02:06:16.814Z"
     }
   },
   "ai-builder-brain": {

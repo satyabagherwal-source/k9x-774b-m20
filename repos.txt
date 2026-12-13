@@ -5932,3 +5932,7 @@ https://huggingface.co/SteelmanLabs/Dexter-1-0.8B
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T23:04:00.339Z] ---
 # [HUGGINGFACE-AI-MODELS] facebook/grog3d (2875 score) - Verified Hugging Face Model: facebook/grog3d (240 likes, 475 downloads)
 https://huggingface.co/facebook/grog3d
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-13T02:05:16.312Z] ---
+# [HUGGINGFACE-AI-MODELS] BILGEM-AI/Bilge-9B-base (5100 score) - Verified Hugging Face Model: BILGEM-AI/Bilge-9B-base (310 likes, 2076 downloads)
+https://huggingface.co/BILGEM-AI/Bilge-9B-base

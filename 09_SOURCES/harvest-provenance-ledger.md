@@ -18577,3 +18577,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f061d326` | Multi-dimensional audit evidence | 2026-12-13T01:26:23.272Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `8911a42d` | Multi-dimensional audit evidence | 2026-12-13T01:39:00.529Z |
 | `learn-github-exyte-popupview` | `https://github.com/exyte/PopupView` | `59e78e1a` | Multi-dimensional audit evidence | 2026-12-13T01:51:49.024Z |
+| `learn-huggingface-bilgem-ai-bilge-9b-base` | `https://huggingface.co/BILGEM-AI/Bilge-9B-base` | `hf-bilgem-` | Multi-dimensional audit evidence | 2026-12-13T02:05:23.172Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `7ae97094` | Multi-dimensional audit evidence | 2026-12-13T02:05:35.788Z |
+| `learn-dom-d-c8017691` | `project://hf-bilgem-ai-bilge-9b-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | 2026-12-13T02:06:13.825Z |

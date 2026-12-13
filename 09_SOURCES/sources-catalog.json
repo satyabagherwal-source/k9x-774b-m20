@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "17efd00b",
+    "sourceVersion": "7ae97094",
     "license": "MPL-2.0",
-    "contentHash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
-    "lastHarvestedAt": "2026-12-12T03:10:48.290Z",
+    "contentHash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
+    "lastHarvestedAt": "2026-12-13T02:05:35.788Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -14798,5 +14798,15 @@
     "contentHash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
     "lastHarvestedAt": "2026-12-12T23:04:07.145Z",
     "learningId": "learn-huggingface-facebook-grog3d"
+  },
+  "hf-bilgem-ai-bilge-9b-base": {
+    "repository": "BILGEM-AI/Bilge-9B-base",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+    "sourceVersion": "hf-bilgem-ai-bilge-9b-base",
+    "license": "Open-Source",
+    "contentHash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
+    "lastHarvestedAt": "2026-12-13T02:05:23.172Z",
+    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base"
   }
 }

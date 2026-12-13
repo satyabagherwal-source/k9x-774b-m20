@@ -24088,5 +24088,17 @@
     "downloads": 475,
     "qualityScore": 2875,
     "discoveredAt": "2026-12-12T23:01:52.452Z"
+  },
+  {
+    "name": "BILGEM-AI/Bilge-9B-base",
+    "fullName": "BILGEM-AI/Bilge-9B-base",
+    "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: BILGEM-AI/Bilge-9B-base (310 likes, 2076 downloads)",
+    "likes": 310,
+    "downloads": 2076,
+    "qualityScore": 5100,
+    "discoveredAt": "2026-12-13T02:03:08.389Z"
   }
 ]

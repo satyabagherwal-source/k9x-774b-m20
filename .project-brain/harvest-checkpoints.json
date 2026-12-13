@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T01:51:49.036Z",
+  "last_updated": "2026-12-13T02:05:35.799Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
-      "verified_at": "2026-12-12T03:10:48.300Z",
+      "content_hash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
+      "verified_at": "2026-12-13T02:05:35.798Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T03:10:48.300Z"
+      "last_updated": "2026-12-13T02:05:35.798Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -22409,6 +22409,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-12T23:04:07.153Z"
+    },
+    "BILGEM-AI/Bilge-9B-base": {
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-bilgem-ai-bilge-9b-base",
+      "content_hash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
+      "verified_at": "2026-12-13T02:05:23.184Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-13T02:05:23.184Z"
     }
   },
   "repos": {

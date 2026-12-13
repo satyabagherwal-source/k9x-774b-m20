@@ -18544,3 +18544,6 @@
 | `CYCLE-20261213-XM3M` | `2026-12-13T01:26:23.266Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`82fccdb8...`) |
 | `CYCLE-20261213-DUEJ` | `2026-12-13T01:39:00.523Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13776` | Yes (`ebd7c341...`) |
 | `CYCLE-20261213-UBDM` | `2026-12-13T01:51:49.018Z` | `exyte/PopupView` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13777` | Yes (`24e71e97...`) |
+| `CYCLE-20261213-BRKU` | `2026-12-13T02:05:23.166Z` | `BILGEM-AI/Bilge-9B-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | Yes (`b8d50bf8...`) |
+| `CYCLE-20261213-C1B9` | `2026-12-13T02:05:35.781Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13778` | Yes (`b04b9a48...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T02:06:13.825Z` | `hf-bilgem-ai-bilge-9b-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C8017691` [Domain D] | Yes (`ca9806b9...`) |

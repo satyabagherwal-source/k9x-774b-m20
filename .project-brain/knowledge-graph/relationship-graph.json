@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T23:36:52.102Z",
+  "updated_at": "2026-12-13T02:06:13.819Z",
   "statistics": {
-    "total_nodes": 932,
-    "total_edges": 341,
+    "total_nodes": 933,
+    "total_edges": 342,
     "domain_distribution": {
-      "D": 486,
+      "D": 487,
       "M": 1,
       "H": 222,
       "J": 28,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 330,
+      "CONSTRAINED_BY_ARCHITECTURE": 331,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -20782,6 +20782,29 @@
       ],
       "created_at": "2026-12-12T23:36:52.102Z",
       "updated_at": "2026-12-12T23:36:52.102Z"
+    },
+    "DOM-D-C8017691": {
+      "id": "DOM-D-C8017691",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): BILGEM-AI/Bilge-9B-base",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-bilgem-ai-bilge-9b-base/hf-bilgem-ai-bilge-9b-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T02:05:40.120Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bilgem-ai-bilge-9b-base)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-13T02:06:13.818Z",
+      "updated_at": "2026-12-13T02:06:13.818Z"
     }
   },
   "edges": [
@@ -24194,6 +24217,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-0EEB89B7 [D] with Domain M",
       "created_at": "2026-12-12T23:04:44.874Z"
+    },
+    {
+      "id": "EDGE-4FC07EE93407",
+      "sourceId": "DOM-D-C8017691",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-C8017691 [D] with Domain M",
+      "created_at": "2026-12-13T02:06:13.819Z"
     }
   ]
 }

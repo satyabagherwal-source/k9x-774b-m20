@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T01:51:53.590Z",
+  "updated_at": "2026-12-13T02:06:13.916Z",
   "stats": {
-    "total_discovered": 17756,
-    "approved_pending_harvest": 16890,
+    "total_discovered": 17757,
+    "approved_pending_harvest": 16891,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16831,
+      "COMMUNITY_AND_EXPERT": 16832,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -384600,6 +384600,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/exyte-popupview-learnings.md",
         "fileName": "exyte-popupview-learnings.md"
+      }
+    },
+    "SRC-23EB64DD8EF9": {
+      "id": "SRC-23EB64DD8EF9",
+      "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "title": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:06:13.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
+        "fileName": "hf-bilgem-ai-bilge-9b-base-learnings.md"
       }
     }
   }

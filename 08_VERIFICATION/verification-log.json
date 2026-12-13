@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-N6K1",
-    "timestamp": "2026-12-11T08:14:50.353Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "bdf8c170f49458f162d9b2a35ba14b9a60ad6ee50732e3646b0951578efd3365",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-N8X9",
-    "timestamp": "2026-12-11T08:14:53.421Z",
-    "repository": "autotrust/GEV-26B-Decide",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-    "contentHash": "f0e7c0110c2b0329b61653a52b093083e46203d7958cceff704c98b819aadd34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-RQX0",
     "timestamp": "2026-12-11T08:18:23.364Z",
     "repository": "3441293738/creatorhub",
@@ -7490,6 +7460,36 @@
     "repository": "exyte/PopupView",
     "learningId": "learn-github-exyte-popupview",
     "contentHash": "24e71e97e495875077e1b1cd8834f046b62ebddd4c1e174bf6de13b346acec0c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BRKU",
+    "timestamp": "2026-12-13T02:05:23.166Z",
+    "repository": "BILGEM-AI/Bilge-9B-base",
+    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+    "contentHash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-C1B9",
+    "timestamp": "2026-12-13T02:05:35.781Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
