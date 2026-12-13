@@ -18657,3 +18657,5 @@
 | `CYCLE-20261213-VYBW` | `2026-12-13T13:32:55.820Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`983046b4...`) |
 | `CYCLE-20261213-GCKJ` | `2026-12-13T13:48:47.395Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13865` | Yes (`82e99b64...`) |
 | `CYCLE-20261213-IAEI` | `2026-12-13T13:50:17.898Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13866, Rule 13867, Rule 13868` | Yes (`687185fd...`) |
+| `CYCLE-20261213-1645` | `2026-12-13T14:04:58.805Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`656de366...`) |
+| `CYCLE-20261213-17FG` | `2026-12-13T14:05:00.508Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13869` | Yes (`97a28002...`) |

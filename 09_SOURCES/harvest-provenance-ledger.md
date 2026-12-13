@@ -18690,3 +18690,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-13T13:32:55.826Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `d25ca3c9` | Multi-dimensional audit evidence | 2026-12-13T13:48:47.402Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-13T13:50:17.904Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-13T14:04:58.811Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `67932a83` | Multi-dimensional audit evidence | 2026-12-13T14:05:00.514Z |

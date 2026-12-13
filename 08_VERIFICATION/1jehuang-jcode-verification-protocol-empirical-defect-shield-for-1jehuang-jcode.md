@@ -4,22 +4,22 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "d86d9146",
+  "source_version": "67932a83",
   "license": "MIT",
-  "timestamp": "2026-12-13T03:43:29.588Z",
+  "timestamp": "2026-12-13T14:05:00.867Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `d86d9146`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T03:43:29.588Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `67932a83`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T14:05:00.867Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `1jehuang/jcode` (Commit: `d86d9146`)
+- **Target Repository**: `1jehuang/jcode` (Commit: `67932a83`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T03:43:26.872Z  
+> **Harvest Timestamp**: 2026-12-13T14:04:58.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22541 stars
+- **Stars / Engagement**: 22557 stars
 
 ---
 
@@ -964,6 +964,12 @@ mod tests;
 use super::*;
 
 impl Agent {
+    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
+        let compaction = self.registry.compaction();
+        let mut manager = compaction.write().await;
+        manager.messages_for_api_with(self.session.provider_messages())
+    }
+
     /// Flush an idle session before optional process replacement. Never abandon
     /// a pending compaction or lose a completed summary that has not been polled.
     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
@@ -1015,7 +1021,58 @@ impl Agent {
         event
     }
 
+    // A relay summary request would execute another hosted agent turn. Use
+    // the same thresholds, but build a synchronous local checkpoint instead.
+    pub(super) fn preflight_relay_context(&mut self) {
+        let compaction = self.registry.compaction();
+        let due = {
+            let Ok(manager) = compaction.try_read() else {
+                return;
+            };
+            let history = self.session.provider_messages();
+            manager.should_compact_with(history)
+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
+        };
+        if due {
+            self.checkpoint_relay("threshold");
+        }
+    }
+
+    // The gateway may have executed tools before rejecting the next inference.
+    // Prepare the next continuation, never replay the failed turn here.
+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+            self.checkpoint_relay("context rejection");
+        }
+    }
+
+    fn checkpoint_relay(&mut self, reason: &str) {
+        let (notice, _) = self.request_manual_compaction();
+        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
+    }
+
     pub fn request_manual_compaction(&mut self) -> (String, bool) {
+        if self.provider.name() == "serverless" {
+            // A summary request through this relay would start another real
+            // agent turn. Use a local checkpoint instead, including when the
+            // deployed gateway is too old to recover from overflow itself.
+            let compaction = self.registry.compaction();
+            let Ok(mut manager) = compaction.try_write() else {
+                return ("Compaction is busy. Try again shortly.".into(), false);
+            };
+            let dropped = match manager.hard_compact_with(self.session.provider_messages()) {
+                Ok(count) => count,
+                Err(reason) => return (format!("Cannot compact: {reason}"), false),
+            };
+            self.sync_session_compaction_state_from_manager(&manager);
+            drop(manager);
+            self.note_compaction_applied();
+            self.persist_session_best_effort("manual serverless compaction");
+            return (
+                format!("Compacted {dropped} earlier messages locally. Full transcript retained."),
+                true,
+            );
+        }
         if !self.provider.supports_compaction() {
             return (
                 "Manual compaction is not available for this provider.".to_string(),
@@ -1133,70 +1190,7 @@ impl Agent {
                 (dropped, usage_pct)
             }
             Err(_) => {
-                logging::warn("Context-limit auto-recovery skipped: compaction manager lock busy");
-                return false;
-            }
-        };
-
-        self.cache_tracker.reset();
-        self.kv_cache_monitor.reset();
-        self.locked_tools = None;
-        self.provider_session_id = None;
-        self.session.provider_session_id = None;
-
-        logging::warn(&format!(
-            "Context limit exceeded; auto-compacted and retrying (dropped {} messages, usage was {:.1}%)",
-            dropped, usage_pct
-        ));
-        crate::runtime_memory_log::emit_event(
-            crate::runtime_memory_log::RuntimeMemoryLogEvent::new(
-                "auto_compaction_applied",
-                "context_limit_auto_compaction",
-            )
-            .with_session_id(self.session.id.clone())
-            .with_detail(format!(
-                "dropped_messages={dropped},usage_pct={usage_pct:.1}"
-            ))
-            .force_attribution(),
-        );
-
-        true
-    }
-
-    /// Client notice for the context-limit auto-recovery that just ran,
-    /// carrying its measured before/after token counts.
-    pub(super) fn take_recovery_compaction_event(&mut self) -> crate::protocol::ServerEvent {
-        let stats = self.last_recovery_compaction.take();
-        crate::protocol::ServerEvent::Compaction {
-            trigger: "auto_recovery".to_string(),
-            pre_tokens: stats.map(|(pre, _, _)| pre),
-            post_tokens: stats.map(|(_, post, _)| post),
-            tokens_saved: stats.map(|(pre, post, _)| pre.saturating_sub(post)),
-            duration_ms: None,
-            messages_dropped: stats.map(|(_, _, dropped)| dropped),
-            messages_compacted: None,
-            summary_chars: None,
-            active_messages: None,
-        }
-    }
-
-    /// Best-effort recovery after a provider HTTP 413 "request too large" error.
-    ///
-    /// This failure is caused by the serialized request body (dominated by inline
-    /// base64 images) exceeding the provider's size cap, which is independent of
-    /// the token context window. We strip oversized images from the persisted
-    /// transcript, oldest-first, down to a conservative byte budget and reset the
-    /// provider session/cache so the caller can retry the same turn immediately.
-    fn try_recover_after_payload_too_large(&mut self, error: &str) -> bool {
-        if !crate::compaction::is_request_payload_too_large_error(error) {
-            return false;
-        }
-
-        let stripped = self
-            .session
-            .strip_oversized_images(crate::compaction::PAYLOAD_IMAGE_CHAR_BUDGET);
-        if stripped == 0 {
-            logg
+         
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1343,224 +1337,446 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc607a00` (2026-12-12)
-**Commit Message**: fix: handle poisoned swarm locks and malformed handoff and reasoning inputs
+### Incident Patch 1: `67932a83` (2026-12-13)
+**Commit Message**: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools
 
-**File**: `crates/jcode-app-core/src/serverless_runtime/swarm.rs` (modified, +61/-14)
+**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +33/-1)
 ```diff
-@@ -89,15 +89,18 @@ impl Hub {
-             !root.starts_with("gateway-swarm:::"),
-             "reserved swarm namespace"
-         );
--        let mut rooms = self.rooms.lock().unwrap();
-+        let mut rooms = self
-+            .rooms
-+            .lock()
-+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-         if let Some(room) = rooms.get(&root).and_then(Weak::upgrade) {
-             return Ok(room);
-         }
-         rooms.retain(|_, v| v.strong_count() > 0);
-         let path = ctx.store.resolve(format!("swarms/{session}.json"))?;
-         // During rolling deployments an old generation may still own workers.
-         // Never mark them interrupted or overwrite their journal while it is live.
--        std::fs::create_dir_all(path.parent().unwrap())?;
-+        std::fs::create_dir_all(path.parent().context("swarm path has no parent")?)?;
-         let lease = std::fs::OpenOptions::new()
-             .create(true)
-             .truncate(false)
-@@ -130,7 +133,10 @@ impl Hub {
-                 ));
-             }
-         }
--        let mut limits = self.limits.lock().unwrap();
-+        let mut limits = self
-+            .limits
-+            .lock()
-+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-         limits.retain(|_, v| v.strong_count() > 0);
-         let limit = limits
-             .get(&ctx.tenant_id)
-@@ -206,14 +212,17 @@ fn deliver(queue: &SoftInterruptQueue, content: String) {
- }
- impl Room {
-     fn save(&self, state: &State) -> Result<()> {
--        std::fs::create_dir_all(self.path.parent().unwrap())?;
-+        std::fs::create_dir_all(self.path.parent().context("swarm path has no parent")?)?;
-         let tmp = self.path.with_extension("new");
-         std::fs::write(&tmp, serde_json::to_vec(&state.saved)?)?;
-         std::fs::rename(tmp, &self.path)?;
-         Ok(())
+@@ -58,6 +58,36 @@ impl Agent {
+         event
      }
-     fn attach(&self, id: &str, queue: SoftInterruptQueue) -> Result<()> {
--        let mut state = self.state.lock().unwrap();
-+        let mut state = self
-+            .state
-+            .lock()
-+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-         state.queues.insert(id.into(), Arc::downgrade(&queue));
-         if id == self.root && !state.saved.notices.is_empty() {
-             for notice in state.saved.notices.drain(..) {
-@@ -234,7 +243,10 @@ impl Room {
-         }
-     }
-     fn finish(&self, worker: &str, status: &str, report: String) -> Result<()> {
--        let mut state = self.state.lock().unwrap();
-+        let mut state = self
-+            .state
-+            .lock()
-+            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-         let Some(cancel) = state.active.remove(worker) else {
-             return Ok(());
-         };
-@@ -349,7 +361,14 @@ impl Endpoint {
-         ensure!(
-             self.caller == caller
-                 && (caller == self.room.root
--                    || (!root && self.room.state.lock().unwrap().active.contains_key(caller))),
-+                    || (!root
-+                        && self
-+                            .room
-+                            .state
-+                            .lock()
-+                            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?
-+                            .active
-+                            .contains_key(caller))),
-             "unauthorized swarm request"
-         );
-         Ok(())
-@@ -390,7 +409,15 @@ impl Endpoint {
-                     role: Some("coordinator".into()),
-                     ..Default::default()
-                 }];
--                members.extend(room.state.lock().unwrap().saved.members.values().cloned());
-+                members.extend(
-+                    room.state
-+                        .lock()
-+                        .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?
-+                        .saved
-+                        .members
-+                        .values()
-+                        .cloned(),
-+                );
-                 Ok(ServerEvent::CommMembers { id, members })
-             }
-             Request::CommStatus {
-@@ -399,7 +426,10 @@ impl Endpoint {
-                 ..
-             } => {
-                 self.check(&session_id, false)?;
--                let state = room.state.lock().unwrap();
-+                let state = room
-+                    .state
-+                    .lock()
-+                    .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-                 let m = state
-                     .saved
-                     .members
-@@ -419,7 +449,10 @@ impl Endpoint {
-                 ..
-             } => {
-                 self.check(&session_id, true)?;
--                let state = room.state.lock().unwrap();
-+                let state = room
-+                    .state
-+                    .lock()
-+                    .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-                 state
-                     .active
-                     .get(&target_session)
-@@ -441,7 +474,10 @@ impl 
-```
-
-**File**: `crates/jcode-provider-openai-runtime/src/response_request.rs` (modified, +3/-3)
-```diff
-@@ -20,9 +20,9 @@ impl OpenAIProvider {
-             .and_then(|m| m.timestamp)
-             .unwrap_or_else(chrono::Utc::now);
-         let deadline = start + chrono::Duration::hours(24);
--        let input = request["input"]
--            .as_array_mut()
--            .expect("Responses input array");
-+        let Some(input) = request.get_mut("input").and_then(Value::as_array_mut) else {
-+            return;
+ 
++    // A relay summary request would execute another hosted agent turn. Use
++    // the same thresholds, but build a synchronous local checkpoint instead.
++    pub(super) fn preflight_relay_context(&mut self) {
++        let compaction = self.registry.compaction();
++        let due = {
++            let Ok(manager) = compaction.try_read() else {
++                return;
++            };
++            let history = self.session.provider_messages();
++            manager.should_compact_with(history)
++                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
 +        };
-         let pos = input
-             .iter()
-             .rposition(|item| item["role"] == "user")
-```
-
-**File**: `crates/jcode-serverless/src/gateway/handoff.rs` (modified, +3/-1)
-```diff
-@@ -113,7 +113,9 @@ impl Lease {
-             state,
-             usage,
-         };
--        let mut tmp = tempfile::NamedTempFile::new_in(self.path.parent().unwrap())?;
-+        let mut tmp = tempfile::NamedTempFile::new_in(
-+            self.path.parent().context("handoff path has no parent")?,
-+        )?;
-         serde_json::to_writer(&mut tmp, &pending)?;
-         tmp.flush()?;
-         tmp.as_file().sync_all()?;
-```
-
----
-
-### Incident Patch 2: `ddcc4395` (2026-12-13)
-**Commit Message**: Leave gateway admission fixture with its separate pending gateway change
-
-**File**: `crates/jcode-app-core/src/serverless_client_tests.rs` (modified, +0/-1)
-```diff
-@@ -285,7 +285,6 @@ async fn ssh_free_client_exchanges_grant_and_runs_turn() {
-         "http://127.0.0.1:8787".to_string(),
-         signer,
-         GatewayHandlers {
--            turn_admission: None,
-             turn_executor: Some(exec),
-             worker_attach: None,
-             account_verifier: Some(verifier),
-```
-
----
-
-### Incident Patch 3: `547fc8ca` (2026-12-12)
-**Commit Message**: Require rolling deploys and live verification for every hosted change
-
-**File**: `AGENTS.md` (modified, +16/-9)
-```diff
-@@ -39,15 +39,22 @@
-   test, and integrate that contribution regardless of author status. Do not pull
-   in unrelated branches or merge a PR without user authorization.
- 
--## Deploy to make changes live
--
--- When a change only takes effect once deployed (for example the serverless
--  gateway at `runtime.jcode.sh`, the auth proxy, workers, or other hosted
--  services), deploy it yourself after it is tested and pushed. Do not ask the
--  user for permission and do not stop at "needs a redeploy". Verify the live
--  service afterwards (health check, version, or the actual behavior).
--- Still never interrupt in-flight production turns or destroy durable data to
--  deploy. Prefer the service's graceful reload path.
-+## Deploy every hosted change as you go
++        if due {
++            self.checkpoint_relay("threshold");
++        }
++    }
 +
-+- **A hosted change is not done until it is live and verified.** After testing
-+  and pushing each change, deploy it to every affected production service,
-+  including the gateway at `runtime.jcode.sh`, auth proxy, and workers. This
-+  includes changes in shared crates. You have standing permission to deploy.
-+  Do not wait for a release, a separate request, or the end of the task.
-+- Use rolling updates. For the gateway, follow `docs/SERVERLESS.md`: health-check
-+  the new generation before routing new connections to it, then drain the old
-+  generation. Never interrupt in-flight turns or destroy durable data.
-+- Verify the live revision contains the change and the service is healthy.
-+  Exercise the changed behavior when feasible. If another rollout already
-+  shipped the change, verify it rather than deploying an older build.
-+- Report the live revision and checks. If deployment fails, work through the
-+  failure or roll back safely. If still blocked, report the specific blocker
-+  and what is live. Do not call an undeployed fix complete.
++    // The gateway may have executed tools before rejecting the next inference.
++    // Prepare the next continuation, never replay the failed turn here.
++    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
++        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
++            self.checkpoint_relay("context rejection");
++        }
++    }
++
++    fn checkpoint_relay(&mut self, reason: &str) {
++        let (notice, _) = self.request_manual_compaction();
++        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
++    }
++
+     pub fn request_manual_compaction(&mut self) -> (String, bool) {
+         if self.provider.name() == "serverless" {
+             // A summary request through this relay would start another real
+@@ -408,7 +438,9 @@ impl Agent {
+         cache_read_input_tokens: Option<u64>,
+         cache_creation_input_tokens: Option<u64>,
+     ) {
+-        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
++        if input_tokens == 0
++            || (!self.provider.uses_jcode_compaction() && self.provider.name() != "serverless")
++        {
+             return;
+         }
+         let observed = self.effective_context_tokens_from_usage(
+```
+
+**File**: `crates/jcode-app-core/src/agent/stream_request_preparation.rs` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@ impl Agent {
+     /// visible user input, never harness reminders or a synthesized inference prompt.
+     pub(in crate::agent) fn native_agent_messages(&mut self) -> Vec<Message> {
+         if self.provider.name() == "serverless" {
++            self.preflight_relay_context();
+             // Send the active native history, including any restored summary.
+             // The gateway reconciles this prefix with its own tool rounds.
+             let (messages, _) = self.messages_for_provider();
+```
+
+**File**: `crates/jcode-app-core/src/agent/turn_loops.rs` (modified, +9/-2)
+```diff
+@@ -211,7 +211,10 @@ impl Agent {
+             self.sync_bound_account_route();
+             let mut stream = match completion {
+                 Ok(stream) => stream,
+-                Err(e) if self.provider.owns_agent_loop() => return Err(e),
++                Err(e) if self.provider.owns_agent_loop() => {
++                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
++                    return Err(e);
++                }
+                 Err(e) => {
+                     let err_chain = crate::util::format_error_chain(&e);
+                     if self.try_auto_compact_after_context_limit(&err_chain) {
+@@ -315,7 +318,10 @@ impl Agent {
+             while let Some(event) = stream.next().await {
+                 let event = match event {
+                     Ok(event) => event,
+-                    Err(e) if self.provider.owns_agent_loop() => return Err(e),
++                    Err(e) if self.provider.owns_agent_loop() => {
++                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
++                        return Err(e);
++                    }
+                     Err(e) => {
+                         let err_str = crate::util::format_error_chain(&e);
+                         usage_recorder.finish();
+@@ -843,6 +849,7 @@ impl Agent {
+                             eprintln!("[trace] stream_error {}", message);
+                         }
+                         usage_recorder.finish();
++                        self.checkpoint_relay_error(&message);
+                         if self.try_auto_compact_after_context_limit(&message) {
+                             log_agent_provider_stream_lifecycle(
+                                 logging::LogLevel::Warn,
+```
+
+**File**: `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs` (modified, +6/-1)
+```diff
+@@ -235,7 +235,10 @@ impl Agent {
+                             self.sync_bound_account_route();
+                             match result {
+                                 Ok(stream) => break stream,
+-                                Err(e) if self.provider.owns_agent_loop() => return Err(e),
++                                Err(e) if self.provider.owns_agent_loop() => {
++                                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
++                                    return Err(e);
++                                }
+                                 Err(e) => {
+                                     let err_chain = crate::util::format_error_chain(&e);
+                                     if self.try_auto_compact_after_context_limit(&err_chain) {
+@@ -461,6 +464,7 @@ impl Agent {
+                     Ok(event) => event,
+                     Err(e) if self.provider.owns_agent_loop() => {
+                         usage_recorder.finish();
++                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
+                         return Err(e);
+                     }
+                     Err(e) => {
+@@ -1147,6 +1151,7 @@ impl Agent {
+                         retry_after_secs,
+                     } => {
+                         usage_recorder.finish();
++                        self.checkpoint_relay_error(&message);
+                         if self.try_auto_compact_after_context_limit(&message) {
+                             log_agent_provider_stream_lifecycle(
+                                 logging::LogLevel::Warn,
+```
+
+**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +49/-0)
+```diff
+@@ -160,6 +160,7 @@ async fn native_acp_agent_errors_do_not_replay_tasks() {
  
- ## Provider model discovery
+ #[derive(Default)]
+ struct ServerlessRelayProvider {
++    overflow: bool,
+     requests: Mutex<Vec<(Vec<Message>, String)>>,
+ }
  
+@@ -189,6 +190,11 @@ impl Provider for ServerlessRelayProvider {
+             .lock()
+             .unwrap()
+             .push((messages.to_vec(), system.to_string()));
++        if self.overflow {
++            anyhow::bail!(
++                "turn failed (502 Bad Gateway): prompt is too long: 1514615 tokens > 1000000 maximum"
++            );
++        }
+         Ok(Box::pin(futures::stream::iter([
+             Ok(StreamEvent::TextDelta("relay final answer".into())),
+             Ok(StreamEvent::MessageEnd {
+@@ -198,6 +204,49 @@ impl Provider for ServerlessRelayProvider {
+     }
+ }
+ 
++#[tokio::test]
++async fn serverless_relay_checkpoints_usage_and_rejections_without_replay() {
++    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++    for streaming in [false, true] {
++        for overflow in [false, true] {
++            let provider = Arc::new(ServerlessRelayProvider {
++                overflow,
++                ..Default::default()
++            });
++            let mut agent = Agent::new(provider.clone(), Registry::empty());
++            for _ in 0..20 {
++                agent.add_message(Role::User, user_text("prior user"));
++                agent.add_message(Role::Assistant, user_text("prior reply"));
++            }
++            agent.add_message(Role::User, user_text("latest task"));
++            let before = agent.session.messages.len();
++            if !overflow {
++                agent
++                    .registry
++                    .compaction()
++                    .write()
++                    .await
++                    .set_budget(1_000_000);
++                agent.update_compaction_usage_from_stream(919_103, None, None);
++            }
++            let result = if streaming {
++                let (tx, _rx) = tokio_mpsc::unbounded_channel();
++                agent.run_turn_streaming_mpsc(tx).await
++            } else {
++                agent.run_turn(false).await.map(|_| ())
++            };
++            assert_eq!(result.is_err(), overflow);
++            let requests = provider.requests.lock().unwrap();
++            assert_eq!(requests.len(), 1);
++            assert_eq!(requests[0].0.len() < before, !overflow);
++            assert!(agent.session.compaction.is_some());
++            assert!(agent.session.messages.len() >= before);
++            agent.add_message(Role::User, user_text("continue"));
++            assert!(agent.native_agent_messages().len() < before);
++        }
++    }
++}
++
+ #[tokio::test]
+ async fn serverless_relay_manual_compaction_does_not_execute_another_turn() {
+     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
+```
+
+---
+
+### Incident Patch 2: `88ef5689` (2026-12-13)
+**Commit Message**: Compact native serverless agent loops and carry reduced history across gateway turns
+
+**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +6/-0)
+```diff
+@@ -1,6 +1,12 @@
+ use super::*;
+ 
+ impl Agent {
++    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
++        let compaction = self.registry.compaction();
++        let mut manager = compaction.write().await;
++        manager.messages_for_api_with(self.session.provider_messages())
++    }
++
+     /// Flush an idle session before optional process replacement. Never abandon
+     /// a pending compaction or lose a completed summary that has not been polled.
+     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime.rs` (modified, +6/-0)
+```diff
+@@ -419,6 +419,12 @@ impl ByokTenantProvider {
+ 
+ #[async_trait::async_trait]
+ impl Provider for ByokTenantProvider {
++    // The gateway owns the native tool loop and sees its full history. The
++    // submitting relay only sees final answers and cannot compact these rounds.
++    fn supports_compaction(&self) -> bool {
++        true
++    }
++
+     async fn complete(
+         &self,
+         messages: &[crate::message::Message],
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/conversation.rs` (modified, +50/-1)
+```diff
+@@ -297,8 +297,10 @@ pub(super) async fn execute(agent: &mut Agent) -> Result<TurnResult> {
+         drain.abort();
+     }
+     result?;
++    // A fresh agent restores this context next turn. Don't resurrect the
++    // entire transcript that just triggered compaction.
++    let messages = agent.gateway_continuation_history().await;
+     let session = agent.session_for_history();
+-    let messages = session.messages_for_provider_uncached();
+     let response = session
+         .messages
+         .iter()
+@@ -349,6 +351,7 @@ mod tests {
+     struct ObservingProvider {
+         requests: Arc<Mutex<Vec<(Vec<Message>, String)>>>,
+         tool_first: bool,
++        reject_first: Option<&'static str>,
+     }
+ 
+     #[async_trait::async_trait]
+@@ -365,6 +368,11 @@ mod tests {
+                 requests.push((messages.to_vec(), system.to_string()));
+                 requests.len()
+             };
++            if step == 1
++                && let Some(error) = self.reject_first
++            {
++                anyhow::bail!(error);
++            }
+             if self.tool_first && step == 1 {
+                 return Ok(Box::pin(futures::stream::iter(vec![
+                     Ok(StreamEvent::ToolUseStart { id: "gateway-env-1".into(), name: "env".into() }),
+@@ -380,6 +388,9 @@ mod tests {
+                 }),
+             ])))
+         }
++        fn supports_compaction(&self) -> bool {
++            self.reject_first.is_some()
++        }
+         fn name(&self) -> &str {
+             "mock-native-conversation"
+         }
+@@ -399,6 +410,44 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn gateway_retries_context_overflow_and_saves_reduced_history() {
++        let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++        for error in [
++            "Stream error: invalid_request_error (context_length_exceeded): Your input exceeds the context window of this model.",
++            "Anthropic API error (400 Bad Request): prompt is too long: 1478156 tokens > 1000000 maximum",
++        ] {
++            let observed = Arc::new(ObservingProvider {
++                reject_first: Some(error),
++                ..Default::default()
++            });
++            let mut session = Session::create(None, None);
++            session.use_external_store();
++            for i in 0..41 {
++                let role = if i % 2 == 0 {
++                    Role::User
++                } else {
++                    Role::Assistant
++                };
++                session.add_message(
++                    role.clone(),
++                    text_message(role, format!("turn {i}")).content,
++                );
++            }
++            let registry = crate::serverless_runtime::serverless_registry(observed.clone()).await;
++            let mut agent = Agent::new_with_session(observed.clone(), registry, session, None);
++            let result = execute(&mut agent).await.unwrap();
++            assert_eq!(result.response, "native answer");
++            let requests = observed.requests.lock().unwrap();
++            assert_eq!(requests.len(), 2);
++            assert!(requests[1].0.len() < requests[0].0.len());
++            let saved = result.context.unwrap().history;
++            assert!(saved.len() < requests[0].0.len());
++            assert!(saved.iter().any(|m| m.to_string().contains("turn 40")));
++            assert!(saved.last().unwrap().to_string().contains("native answer"));
++        }
++    }
++
+     #[tokio::test]
+     async fn gateway_provider_receives_native_history_and_legacy_second_turn_is_tenant_scoped() {
+         let _guard = crate::storage::lock_test_env();
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/worker_inference.rs` (modified, +5/-0)
+```diff
+@@ -61,6 +61,11 @@ impl Provider for WorkerInference {
+         )
+         .await
+     }
++    fn supports_compaction(&self) -> bool {
++        // An agent-style worker manages its own conversation. Raw inference
++        // workers rely on the gateway to keep the native history in budget.
++        !self.owns_loop
++    }
+     fn owns_agent_loop(&self) -> bool {
+         self.owns_loop
+     }
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime_tests.rs` (modified, +9/-0)
+```diff
+@@ -757,6 +757,15 @@ async fn byok_exact_route_missing_account_and_legacy_proxy_never_fetch_primary()
+     }
+ }
+ 
++#[tokio::test]
++async fn byok_gateway_compacts_both_native_providers() {
++    for (provider, server) in [byok_mock(vec![]).await, openai_mock(vec![]).await] {
++        assert!(provider.supports_compaction());
++        assert!(provider.uses_jcode_compaction());
++        server.await.unwrap();
++    }
++}
++
+ #[tokio::test]
+ async fn byok_exact_route_forks_own_model_and_account_state() {
+     let (provider, server) = byok_mock(vec![]).await;
+```
+
+---
+
+### Incident Patch 3: `ff01781d` (2026-12-13)
+**Commit Message**: Skip local MCP announcements when the provider owns the agent loop
+
+**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +7/-6)
+```diff
+@@ -851,13 +851,14 @@ impl Agent {
+     /// Announce MCP tools that became available after the tool list locked,
+     /// by appending a note to the transcript before the next user message.
+     ///
+-    /// Only used on the fixed `mcp` search/call surface (providers
+-    /// without native deferred loading, in any mode but `eager`). The cached
+-    /// tool list must never change, so this appended note, which carries
+-    /// each tool's input schema, is how the model learns about servers that
+-    /// finished connecting mid-session. Each tool is announced once.
++    /// Only used on the fixed `mcp` search/call surface. Agents that own
++    /// their loop receive no local tools, so advertising local names would
++    /// tell them to call tools they cannot access (including on serverless).
+     pub(crate) async fn announce_late_mcp_tools(&mut self) {
+-        if self.mcp_tools_mode == crate::config::McpToolsMode::Eager || self.native_deferred_mcp() {
++        if self.provider.owns_agent_loop()
++            || self.mcp_tools_mode == crate::config::McpToolsMode::Eager
++            || self.native_deferred_mcp()
++        {
+             return;
+         }
+         let current = self.build_filtered_tool_definitions_raw().await;
+```
+
+**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +26/-0)
+```diff
+@@ -198,6 +198,32 @@ impl Provider for ServerlessRelayProvider {
+     }
+ }
+ 
++#[tokio::test]
++async fn serverless_relay_does_not_announce_local_mcp_tools() {
++    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++    let registry = Registry::empty();
++    register_fake_deferred_mcp_surface(&registry).await;
++    registry
++        .register(
++            "mcp__local__private".into(),
++            Arc::new(FakeMcpTool {
++                name: "private".into(),
++            }),
++        )
++        .await;
++    let mut agent = Agent::new(Arc::new(ServerlessRelayProvider::default()), registry);
++    let initial_messages = agent.session.messages.len();
++    for mode in [
++        crate::config::McpToolsMode::Auto,
++        crate::config::McpToolsMode::OnDemand,
++    ] {
++        agent.mcp_tools_mode = mode;
++        agent.announce_late_mcp_tools().await;
++        assert!(agent.announced_mcp_tools.is_empty());
++        assert_eq!(agent.session.messages.len(), initial_messages);
++    }
++}
++
+ #[tokio::test]
+ async fn serverless_relay_outer_agent_forwards_native_history_and_saved_system() {
+     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
@@ -1589,69 +1805,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handle poisoned swarm locks and malformed handoff and reasoning inputs
+## X. Checkpoint serverless relay history at context thresholds and on overflow withou
 
 **RULE**:
-When implementing operations in `crates/jcode-app-core/src/serverless_runtime/swarm.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/src/agent/compaction.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc607a00`: handle poisoned swarm locks and malformed handoff and reasoning inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67932a83`: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/serverless_runtime/swarm.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/agent/compaction.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let mut rooms = self
-            .rooms
-            .lock()
-            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-        std::fs::create_dir_all(path.parent().context("swarm path has no parent")?)?;
-        let mut limits = self
-            .limits
-            .lock()
-            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-        std::fs::create_dir_all(self.path.parent().context("swarm path has no parent")?)?;
-        let mut state = self
-            .state
-            .lock()
-            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-        let mut state = self
-            .state
-            .lock()
-            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?;
-                    || (!root
-                        && self
-                            .room
-                            .state
-                            .lock()
-                            .map_err(|_| anyhow::anyhow!("swarm lock poisoned"))?
-                            .active
-                            .contains_key(caller))),
-                members.extend(
-                    room.state
-                        .lock()
-                        .map_err(|_| anyhow::any
+    // A relay summary request would execute another hosted agent turn. Use
+    // the same thresholds, but build a synchronous local checkpoint instead.
+    pub(super) fn preflight_relay_context(&mut self) {
+        let compaction = self.registry.compaction();
+        let due = {
+            let Ok(manager) = compaction.try_read() else {
+                return;
+            };
+            let history = self.session.provider_messages();
+            manager.should_compact_with(history)
+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
+        };
+        if due {
+            self.checkpoint_relay("threshold");
+        }
+    }
+
+    // The gateway may have executed tools before rejecting the next inference.
+    // Prepare the next continuation, never replay the failed turn here.
+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+            self.checkpoint_relay("context rejection");
+        }
+    }
+
+    fn checkpoint_relay(&mut self, reason: &str) {
+        let (notice, _) = self.request_manual_compaction();
+        logging::inf
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let mut rooms = self.rooms.lock().unwrap();
-        std::fs::create_dir_all(path.parent().unwrap())?;
-        let mut limits = self.limits.lock().unwrap();
-        std::fs::create_dir_all(self.path.parent().unwrap())?;
-        let mut state = self.state.lock().unwrap();
-        let mut state = self.state.lock().unwrap();
-                    || (!root && self.room.state.lock().unwrap().active.contains_key(caller))),
-                members.extend(room.state.lock().unwrap().saved.members.values().cloned());
-                let state = room.state.lock().unwrap();
-                let state = room.state.lock().unwrap();
+        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc607a00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67932a83` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

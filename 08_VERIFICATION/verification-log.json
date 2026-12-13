@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-3247",
-    "timestamp": "2026-12-11T15:27:05.335Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "eceb1e184cf4d7a70b6a42b0e7c3532cf9da022e38d26bc41789c3fe915f4794",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-33YU",
-    "timestamp": "2026-12-11T15:27:07.734Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-GI5P",
     "timestamp": "2026-12-11T15:37:32.653Z",
     "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -7492,6 +7462,36 @@
     "contentHash": "687185fd03e7522707240058659e4f6d6042def297c5080250cc6bbc7b97e566",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-1645",
+    "timestamp": "2026-12-13T14:04:58.805Z",
+    "repository": "inclusionAI/Ming-Image-0.1-Design",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+    "contentHash": "656de3668aee72ee87d57e110de994fe78350a350742b45ebab32e775b068fea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-17FG",
+    "timestamp": "2026-12-13T14:05:00.508Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "97a28002e085e5ee694d0910a2038dc190b4b41aa842962169879c4f9a246e04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

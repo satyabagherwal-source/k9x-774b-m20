@@ -505,8 +505,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.1-design",
     "license": "Open-Source",
-    "contentHash": "53aa71727a725b388e69cafde74300a3f3b1d96f3dec71fc169e8a32259e1501",
-    "lastHarvestedAt": "2026-12-11T18:51:43.131Z",
+    "contentHash": "656de3668aee72ee87d57e110de994fe78350a350742b45ebab32e775b068fea",
+    "lastHarvestedAt": "2026-12-13T14:04:58.811Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "d86d9146",
+    "sourceVersion": "67932a83",
     "license": "MIT",
-    "contentHash": "c91193e38ebef3b365af835afb67dd69528ca35d03915a546c2df0839f3bd19d",
-    "lastHarvestedAt": "2026-12-13T03:43:29.124Z",
+    "contentHash": "97a28002e085e5ee694d0910a2038dc190b4b41aa842962169879c4f9a246e04",
+    "lastHarvestedAt": "2026-12-13T14:05:00.514Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {

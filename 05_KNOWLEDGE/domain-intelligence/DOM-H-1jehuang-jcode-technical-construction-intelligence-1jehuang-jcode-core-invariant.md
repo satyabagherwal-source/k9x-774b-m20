@@ -4,24 +4,24 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "add790e5",
+  "source_version": "67932a83",
   "license": "MIT",
-  "timestamp": "2026-12-05T05:26:26.130Z",
+  "timestamp": "2026-12-13T14:05:00.864Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `add790e5`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T05:26:26.130Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `67932a83`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T14:05:00.864Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 1jehuang/jcode:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:26:23.925Z  
+> **Harvest Timestamp**: 2026-12-13T14:04:58.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22309 stars
+- **Stars / Engagement**: 22557 stars
 
 ---
 
@@ -62,11 +62,15 @@ use std::hint::black_box;
 #[global_allocator]
 static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
 }
-fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
-    let start = cpu_ns();
+fn sample(
+    values: &[Value],
+    iterations: usize,
+    count: bool,
+) -> std::io::Result<(u128, usize, usize)> {
+    let start = cpu_ns()?;
     let ((), c) = jcode_alloc_counter::count_thread(|| {
         for _ in 0..iterations {
             for value in values {
@@ -78,9 +82,9 @@ fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usi
             }
         }
     });
-    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
+    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
 }
-fn main() {
+fn main() -> std::io::Result<()> {
     let workloads = [
         (
             "small",
@@ -106,22 +110,22 @@ fn main() {
         for value in &values {
             assert_eq!(estimate_json_bytes(value), value.to_string().len());
         }
-        sample(&values, 10, false);
-        sample(&values, 10, true);
+        sample(&values, 10, false)?;
+        sample(&values, 10, true)?;
         let mut old = Vec::new();
         let mut new = Vec::new();
         for round in 0..10 {
             let (a, b) = if round % 2 == 0 {
                 (
-                    sample(&values, iterations, false),
-                    sample(&values, iterations, true),
+                    sample(&values, iterations, false)?,
+                    sample(&values, iterations, true)?,
                 )
             } else {
-                let b = sample(&values, iterations, true);
-                (sample(&values, iterations, false), b)
+                let b = sample(&values, iterations, true)?;
+                (sample(&values, iterations, false)?, b)
             };
-            let old_alloc = sample(&values, 1, false);
-            let new_alloc = sample(&values, 1, true);
+            let old_alloc = sample(&values, 1, false)?;
+            let new_alloc = sample(&values, 1, true)?;
             println!(
                 "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
                 a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
@@ -137,6 +141,7 @@ fn main() {
         );
         assert!(new[5] <= old[5], "CPU regression in {name}");
     }
+    Ok(())
 }
 
 ```
@@ -165,8 +170,8 @@ mod projection;
 use std::hint::black_box;
 #[global_allocator]
 static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
 }
 fn execute(msg: &StoredMessage, tools: bool, new: bool) {
     if new {
@@ -175,7 +180,7 @@ fn execute(msg: &StoredMessage, tools: bool, new: bool) {
         black_box(oracle::legacy(black_box(msg), tools));
     }
 }
-fn main() {
+fn main() -> std::io::Result<()> {
     for (name, msg, tools) in fixtures::cases() {
         assert_eq!(
             projection::searchable_message_text(&msg, tools),
@@ -202,11 +207,11 @@ fn main() {
         let mut samples = [vec![], vec![]];
         for round in 0..rounds {
             for index in [round % 2, 1 - round % 2] {
-                let start = cpu_ns();
+                let start = cpu_ns()?;
                 for _ in 0..iterations {
                     execute(&msg, tools, index == 1);
                 }
-                samples[index].push((cpu_ns() - start) / iterations as u128);
+                samples[index].push((cpu_ns()? - start) / iterations as u128);
             }
         }
         for samples in &mut samples {
@@ -220,6 +225,106 @@ fn main() {
             allocations[1]
         );
     }
+    Ok(())
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/serverless_deploy_probe.rs`
+```
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    let url = std::env::args()
+        .nth(1)
+        .ok_or_else(|| anyhow::anyhow!("gateway URL required"))?;
+    let exchange =
+        jcode_app_core::serverless_client::bootstrap_serverless_tui_env(&url, "anthropic").await?;
+    println!(
+        "Authenticated exchange succeeded, imported {} credential slots",
+        exchange.imported_providers
+    );
+    Ok(())
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/serverless_parity_acceptance.rs`
+```
+//! Explicit release acceptance probe. Uses the caller's account only for the
+//! bootstrap import, then confines tool execution and synthetic session state
+//! to a dedicated temporary home/workspace. Never prints grants or credentials.
+use anyhow::{Context, Result};
+use futures::StreamExt;
+use jcode_app_core::provider::Provider;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    tokio_rustls::rustls::crypto::ring::default_provider()
+        .install_default()
+        .map_err(|_| anyhow::anyhow!("TLS provider already installed"))?;
+    let mut args = std::env::args().skip(1);
+    let url = args.next().context("gateway URL required")?;
+    let provider_name = args.next().unwrap_or_else(|| "anthropic".into());
+    let exchange =
+        jcode_app_core::serverless_client::bootstrap_serverless_tui_env(&url, &provider_name)
+            .await?;
+    let provider = jcode_app_core::serverless_client::ServerlessGatewayProvider::from_env()?;
+    if let Some(route) = args.next() {
+        provider.set_model(&route)?;
+    } else if provider_name == "openai" {
+        let route = provider
+            .model_routes()
+            .into_iter()
+            .find(|r| {
+                r.available
+                    && r.api_method.starts_with("openai-oauth@")
+                    && r.model.contains("codex")
+            })
+            .context("no available account-scoped Codex model in actual local catalog")?;
+        provider.set_model(
+            &jcode_provider_core::RouteSelection::from_model_route(&route).routed_model_spec(),
+        )?;
+    }
+    let sandbox = tempfile::Builder::new()
+        .prefix("jcode-parity-acceptance-")
+        .tempdir()?;
+    for name in ["home", "tmp", "workspace"] {
+        std::fs::create_dir(sandbox.path().join(name))?;
+    }
+    jcode_env::set_var("JCODE_HOME", sandbox.path().join("home"));
+    jcode_env::set_var("TMPDIR", sandbox.path().join("tmp"));
+    jcode_env::set_var("JCODE_TEST_SESSION", "1");
+    jcode_env::set_var("JCODE_SOCKET", sandbox.path().join("acceptance.sock"));
+    std::env::set_current_dir(sandbox.path().join("workspace"))?;
+    provider.set_working_dir(&std::env::current_dir()?);
+    provider.set_session_id(&format!("parity-acceptance-{}", uuid::Uuid::new_v4()));
+    let message = jcode_app_core::message::Message {
+        role: jcode_app_core::message::Role::User,
+        content: vec![jcode_app_core::message::ContentBlock::Text {
+            text: "Reply with exactly PARITY_OK. Do not use tools.".into(),
+            cache_control: None,
+        }]
+        .into(),
+        timestamp: None,
+        tool_duration_ms: None,
+    };
+    let mut stream = tokio::time::timeout(
+        std::time::Duration::from_secs(120),
+        provider.complete(&[message], &[], "Release acceptance probe.", None),
+    )
+    .await??;
+    let mut text = String::new();
+    while let Some(event) = stream.next().await {
+        if let jcode_app_core::message::StreamEvent::TextDelta(delta) = event? {
+            text.push_str(&delta);
+        }
+    }
+    anyhow::ensure!(text.trim() == "PARITY_OK", "unexpected acceptance response");
+    println!(
+        "{}",
+        serde_json::json!({"ok":true,"provider":provider_name,"imported_slots":exchange.imported_providers,"exact_model_selected":!provider.model().contains(" ("),"isolated_workspace":true,"reverse_worker_attached":true})
+    );
+    Ok(())
 }
 
 ```
@@ -261,8 +366,8 @@ fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
         _ => Cow::Owned(parts.join("\n")),
     }
 }
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
 }
 fn execute(msg: &StoredMessage, new: bool) {
     if new {
@@ -333,7 +438,7 @@ fn cases() -> Vec<(&'static str, StoredMessage)> {
         ),
     ]
 }
-fn main() {
+fn main() -> std::io::Result<()> {
     for (name, msg) in cases() {
         assert_eq!(
             projection::searchable_message_text(&msg, true),
@@ -357,11 +462,11 @@ fn main() {
         }
         for round in 0..rounds {
             for index in [round % 2, 1 - round % 2] {
-                let start = cpu_ns();
+                let start = cpu_ns()?;
                 for _ in 0..iterations {
                     execute(&msg, index == 1);
                 }
-                samples[index].push((cpu_ns() - start) / iterations as u128);
+                samples[index].push((cpu_ns()? - start) / iterations as u128);
             }
         }
         for samples in &mut samples {
@@ -375,6 +480,7 @@ fn main() {
             allocations[1]
         );
     }
+    Ok(())
 }
 #[test]
 fn tool_serialization_matches_frozen_oracle() {
@@ -479,44 +585,9 @@ use cache_request::kv_cache_request_event;
 #[path = "agent/cache_monitor.rs"]
 mod cache_monitor;
 
-fn log_agent_provider_stream_lifecycle(
-    level: logging::LogLevel,
-    agent: &Agent,
-    phase: &str,
-    api_start: Instant,
-    fields: Vec<(&str, String)>,
-) {
-    let mut owned = vec![
-        ("phase".to_string(), phase.to_string()),
-        ("provider".to_string(), agent.provider.name().to_string()),
-        ("model".to_string(), agent.provider.model()),
-        ("session_id".to_string(), agent.session.id.clone()),
-        (
-            "provider_session_id".to_string(),
-            agent
-                .provider_session_id
-                .clone()
-                .unwrap_or_else(|| "none".to_string()),
-        ),
-        (
-            "connection_type".to_string(),
-            agent
-                .last_connection_type
-                .clone()
-                .unwrap_or_else(|| "unknown".to_string()),
-        ),
-        (
-            "elapsed_ms".to_string(),
-            api_start.elapsed().as_millis().to_string(),
-        ),
-    ];
-    owned.extend(
-        fields
-            .into_iter()
-            .map(|(key, value)| (key.to_string(), value)),
-    );
-    logging::event(level, "AGENT_PROVIDER_STREAM_LIFECYCLE", owned);
-}
+#[path = "agent/stream_lifecycle.rs"]
+mod stream_lifecycle;
+use stream_lifecycle::log_agent_provider_stream_lifecycle;
 
 /// Token usage from the last API request
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -627,7 +698,23 @@ pub struct Agent {
     stdin_request_tx: Option<tokio::sync::mpsc::UnboundedSender<crate::tool::StdinInputRequest>>,
     /// Canonical reducer-backed view of runtime provider/model selection.
     provider_runtime_state: ProviderRuntimeState,
-    /// When true, this session
+    /// When true, this session is an inline swarm worker: stream a throttled
+    /// output tail to the global bus so the coordinator's inline gallery can
+    /// render a live viewport. Off for normal sessions to avoid bus traffic.
+    inline_output_tap: bool,
+    /// Rolling activity tail (text + tool markers) for the inline output tap.
+    /// Persists across turns so the coordinator's viewport never blanks at
+    /// turn boundaries or freezes during long tool calls.
+    inline_tail: inline_tail::InlineTailBuffer,
+    /// Prevent duplicate content uploads when shutdown/finalization is invoked
+    /// more than once for the same in-memory agent.
+    transcript_telemetry_sent: bool,
+    /// A provisional Agent defers the process-level telemetry session until it
+    /// commits. Reload reconnects replace it with the resumed session first, so
+    /// it never begins or ends one (that was a phantom zero-turn session plus
+    /// sync file I/O on every reconnect's accept path).
+    telemetry_session_deferred: bool,
+    /// Whether reasoning effort was 
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
@@ -880,6 +967,12 @@ mod tests;
 use super::*;
 
 impl Agent {
+    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
+        let compaction = self.registry.compaction();
+        let mut manager = compaction.write().await;
+        manager.messages_for_api_with(self.session.provider_messages())
+    }
+
     /// Flush an idle session before optional process replacement. Never abandon
     /// a pending compaction or lose a completed summary that has not been polled.
     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
@@ -931,7 +1024,58 @@ impl Agent {
         event
     }
 
+    // A relay summary request would execute another hosted agent turn. Use
+    // the same thresholds, but build a synchronous local checkpoint instead.
+    pub(super) fn preflight_relay_context(&mut self) {
+        let compaction = self.registry.compaction();
+        let due = {
+            let Ok(manager) = compaction.try_read() else {
+                return;
+            };
+            let history = self.session.provider_messages();
+            manager.should_compact_with(history)
+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
+        };
+        if due {
+            self.checkpoint_relay("threshold");
+        }
+    }
+
+    // The gateway may have executed tools before rejecting the next inference.
+    // Prepare the next continuation, never replay the failed turn here.
+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+            self.checkpoint_relay("context rejection");
+        }
+    }
+
+    fn checkpoint_relay(&mut self, reason: &str) {
+        let (notice, _) = self.request_manual_compaction();
+        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
+    }
+
     pub fn request_manual_compaction(&mut self) -> (String, bool) {
+        if self.provider.name() == "serverless" {
+            // A summary request through this relay would start another real
+            // agent turn. Use a local checkpoint instead, including when the
+            // deployed gateway is too old to recover from overflow itself.
+            let compaction = self.registry.compaction();
+            let Ok(mut manager) = compaction.try_write() else {
+                return ("Compaction is busy. Try again shortly.".into(), false);
+            };
+            let dropped = match manager.hard_compact_with(self.session.provider_messages()) {
+                Ok(count) => count,
+                Err(reason) => return (format!("Cannot compact: {reason}"), false),
+            };
+            self.sync_session_compaction_state_from_manager(&manager);
+            drop(manager);
+            self.note_compaction_applied();
+            self.persist_session_best_effort("manual serverless compaction");
+            return (
+                format!("Compacted {dropped} earlier messages locally. Full transcript retained."),
+                true,
+            );
+        }
         if !self.provider.supports_compaction() {
             return (
                 "Manual compaction is not available for this provider.".to_string(),
@@ -1049,70 +1193,7 @@ impl Agent {
                 (dropped, usage_pct)
             }
             Err(_) => {
-                logging::warn("Context-limit auto-recovery skipped: compaction manager lock busy");
-                return false;
-            }
-        };
-
-        self.cache_tracker.reset();
-        self.kv_cache_monitor.reset();
-        self.locked_tools = None;
-        self.provider_session_id = None;
-        self.session.provider_session_id = None;
-
-        logging::warn(&format!(
-            "Context limit exceeded; auto-compacted and retrying (dropped {} messages, usage was {:.1}%)",
-            dropped, usage_pct
-        ));
-        crate::runtime_memory_log::emit_event(
-            crate::runtime_memory_log::RuntimeMemoryLogEvent::new(
-                "auto_compaction_applied",
-                "context_limit_auto_compaction",
-            )
-            .with_session_id(self.session.id.clone())
-            .with_detail(format!(
-                "dropped_messages={dropped},usage_pct={usage_pct:.1}"
-            ))
-            .force_attribution(),
-        );
-
-        true
-    }
-
-    /// Client notice for the context-limit auto-recovery that just ran,
-    /// carrying its measured before/after token counts.
-    pub(super) fn take_recovery_compaction_event(&mut self) -> crate::protocol::ServerEvent {
-        let stats = self.last_recovery_compaction.take();
-        crate::protocol::ServerEvent::Compaction {
-            trigger: "auto_recovery".to_string(),
-            pre_tokens: stats.map(|(pre, _, _)| pre),
-            post_tokens: stats.map(|(_, post, _)| post),
-            tokens_saved: stats.map(|(pre, post, _)| pre.saturating_sub(post)),
-            duration_ms: None,
-            messages_dropped: stats.map(|(_, _, dropped)| dropped),
-            messages_compacted: None,
-            summary_chars: None,
-            active_messages: None,
-        }
-    }
-
-    /// Best-effort recovery after a provider HTTP 413 "request too large" error.
-    ///
-    /// This failure is caused by the serialized request body (dominated by inline
-    /// base64 images) exceeding the provider's size cap, which is independent of
-    /// the token context window. We strip oversized images from the persisted
-    /// transcript, oldest-first, down to a conservative byte budget and reset the
-    /// provider session/cache so the caller can retry the same turn immediately.
-    fn try_recover_after_payload_too_large(&mut self, error: &str) -> bool {
-        if !crate::compaction::is_request_payload_too_large_error(error) {
-            return false;
-        }
-
-        let stripped = self
-            .session
-            .strip_oversized_images(crate::compaction::PAYLOAD_IMAGE_CHAR_BUDGET);
-        if stripped == 0 {
-            logg
+         
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1142,6 +1223,7 @@ impl Agent {
         new_session.working_dir = preserve_working_dir;
         new_session.ensure_initial_session_context_message();
 
+        new_session.tool_allowlist = self.session.tool_allowlist.clone();
         self.session = new_session;
         self.provider.set_session_id(&self.session.id);
         self.begin_concurrency_tracking();
@@ -1149,6 +1231,10 @@ impl Agent {
             &self.session.id,
             self.allowed_tools.clone(),
             self.disabled_tools.clone(),
+        );
+        crate::tool::install_creation_ceiling(
+            &self.session.id,
+            self.session.tool_allowlist.as_deref(),
         );
         self.refresh_agents_md_snapshot();
         self.reconcile_explicit_provider_pin_route();
@@ -1227,518 +1313,17 @@ impl Agent {
 
 ```
 
-### Core Architecture Module: `crates/jcode-app-core/src/agent/environment.rs`
-```
-use super::{Agent, JCODE_REPO_SOURCE_STATE, WORKING_GIT_STATE_CACHE};
-use crate::logging;
-use crate::session::{EnvSnapshot, GitState};
-use chrono::Utc;
-use std::path::Path;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum EnvSnapshotDetail {
-    Minimal,
-    Full,
-}
-
-pub(super) fn cached_git_state_for_dir(
-    dir: &Path,
-    git_state_for_dir: impl Fn(&Path) -> Option<GitState>,
-) -> Option<GitState> {
-    let cache_key = dir.to_path_buf();
-    if let Ok(cache) = WORKING_GIT_STATE_CACHE.lock()
-        && let Some(state) = cache.get(&cache_key)
-    {
-        return state.clone();
-    }
-
-    let state = git_state_for_dir(dir);
-    if let Ok(mut cache) = WORKING_GIT_STATE_CACHE.lock() {
-        cache.insert(cache_key, state.clone());
-    }
-    state
-}
-
-/// Git state for an env snapshot without waiting on `git` subprocesses.
-/// A cold directory returns `None` now and is filled in the background, so
-/// the next snapshot for it is complete. Resume and create are on the
-/// first-frame path, and a reload resumes every session at once.
-fn git_state_for_snapshot(dir: &Path) -> Option<GitState> {
-    static IN_FLIGHT: std::sync::LazyLock<
-        std::sync::Mutex<std::collections::HashSet<std::path::PathBuf>>,
-    > = std::sync::LazyLock::new(Default::default);
-    let key = dir.to_path_buf();
-    if let Ok(cache) = WORKING_GIT_STATE_CACHE.lock()
-        && let Some(state) = cache.get(&key)
-    {
-        return state.clone();
-    }
-    let first = IN_FLIGHT
-        .lock()
-        .map(|mut set| set.insert(key.clone()))
-        .unwrap_or(false);
-    if first {
-        let spawned = std::thread::Builder::new()
-            .name("jcode-git-state".to_string())
-            .spawn(move || {
-                let _ = cached_git_state_for_dir(&key, super::utils::git_state_for_dir);
-                if let Ok(mut set) = IN_FLIGHT.lock() {
-                    set.remove(&key);
-                }
-            });
-        if spawned.is_err()
-            && let Ok(mut set) = IN_FLIGHT.lock()
-        {
-            set.remove(dir);
-        }
-    }
-    None
-}
-
-impl Agent {
-    /// Set logging context for this agent's session/provider
-    pub(super) fn set_log_context(&self) {
-        logging::set_session(&self.session.id);
-        // Log the profile this session actually talks to. `name()` is the
-        // stable machine id for the provider class, which the multiplexing
-        // slot reports as `OpenRouter` (a concrete runtime instance reports
-        // `openrouter`); that slot also serves every direct OpenAI-compatible
-        // profile, so it tagged DeepSeek sessions `prv:OpenRouter` /
-        // `prv:openrouter` (issue #1286).
-        logging::set_provider_info(&self.provider.display_name(), &self.provider.model());
-    }
-
-    /// Record a lightweight environment snapshot for post-mortem debugging
-    pub(super) fn log_env_snapshot(&mut self, reason: &str) {
-        self.record_env_snapshot_inner(reason, true);
-    }
-
-    /// Record the snapshot without saving. For callers that persist the
-    /// session right afterwards anyway (resume), so one save covers both.
-    /// Each save of a session with a large compaction blob can force a full
-    /// snapshot rewrite, and resume used to pay for two.
-    pub(super) fn log_env_snapshot_unsaved(&mut self, reason: &str) {
-        self.record_env_snapshot_inner(reason, false);
-    }
-
-    fn record_env_snapshot_inner(&mut self, reason: &str, persist: bool) {
-        let snapshot = self.build_env_snapshot(reason, self.env_snapshot_detail());
-        self.session.record_env_snapshot(snapshot.clone());
-        if persist && !self.session.messages.is_empty() {
-            self.persist_session_best_effort("environment snapshot");
-        }
-        if let Ok(json) = serde_json::to_string(&snapshot) {
-            logging::info(&format!("ENV_SNAPSHOT {}", json));
-        } else {
-            logging::info("ENV_SNAPSHOT {}");
-        }
-    }
-
-    pub(super) fn env_snapshot_detail(&self) -> EnvSnapshotDetail {
-        if self.session.visible_conversation_message_count() == 0 {
-            EnvSnapshotDetail::Minimal
-        } else {
-            EnvSnapshotDetail::Full
-        }
-    }
-
-    pub(super) fn build_env_snapshot(
-        &self,
-        reason: &str,
-        detail: EnvSnapshotDetail,
-    ) -> EnvSnapshot {
-        let (jcode_git_hash, jcode_git_dirty) = match detail {
-            // Never block on the git subprocesses behind this LazyLock: warm
-            // it in the background and report unknown until it is ready.
-            EnvSnapshotDetail::Full => match std::sync::LazyLock::get(&JCODE_REPO_SOURCE_STATE) {
-                Some(state) => state.clone(),
-                None => {
-                    static WARMING: std::sync::Once = std::sync::Once::new();
-                    WARMING.call_once(|| {
-                        let _ = std::thread::Builder::new()
-                            .name("jcode-repo-state".to_string())
-                            .spawn(|| {
-                                std::sync::LazyLock::force(&JCODE_REPO_SOURCE_STATE);
-                            });
-                    });
-                    (None, None)
-                }
-            },
-            EnvSnapshotDetail::Minimal => (None, None),
-        };
-
-        let working_dir = self.session.working_dir.clone();
-        let working_git = match detail {
-            EnvSnapshotDetail::Full => working_dir
-                .as_deref()
-                .and_then(|dir| git_state_for_snapshot(Path::new(dir))),
-            EnvSnapshotDetail::Minimal => None,
-        };
-
-        EnvSnapshot {
-            captured_at: Utc::now(),
-            reason: reason.to_string(),
-            session_id: self.session.id.clone(),
-            working_dir,
-            provider: self.provider.name().to_string(),
-            model: self.provider.model().to_string(),
-            jcode_version: jcode_build_meta::version().to_string(),
-            jcode_git_hash,
-            jcode_git_dirty,
-            os: std::env::consts::OS.to_string(),
-            arch: std::env::consts::ARCH.to_string(),
-            pid: std::process::id(),
-            is_selfdev: self.session.is_self_dev(),
-            is_debug: self.session.is_debug,
-            is_canary: self.session.is_canary,
-            testing_build: self.session.testing_build.clone(),
-            working_git,
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::message::{Message, ToolDefinition};
-    use crate::provider::{EventStream, Provider};
-    use crate::tool::Registry;
-    use anyhow::Result;
-    use async_trait::async_trait;
-    use std::sync::Arc;
-
-    /// A stand-in for the multiplexing OpenRouter slot: the machine-facing
-    /// `name()` is the transport, while the runtime it executes is a direct
-    /// OpenAI-compatible profile. A concrete runtime instance reports the
-    /// lowercase `openrouter` instead; both tag the same sessions.
-    struct MultiplexedSlotProvider;
-
-    #[async_trait]
-    impl Provider for MultiplexedSlotProvider {
-        async fn complete(
-            &self,
-            _messages: &[Message],
-            _tools: &[ToolDefinition],
-            _system: &str,
-            _resume_session_id: Option<&str>,
-        ) -> Result<EventStream> {
-            Err(anyhow::anyhow!(
-                "the log context test never completes a call"
-            ))
-        }
-
-        fn name(&self) -> &str {
-            "OpenRouter"
-        }
-
-        fn display_name(&self) -> String {
-            "DeepSeek".to_string()
-        }
-
-        fn fork(&self) -> Arc<dyn Provider> {
-            Arc::new(MultiplexedSlotProvider)
-        }
-    }
-
-    /// The log prefix must name the profile the session talks to. `name()` is
-    /// the transport slot that also serves every direct OpenAI-compatible
-    /// profile, so it tagged DeepSeek sessions as `prv:openrouter` (issue #1286).
-    #[tokio::test]
-    async fn log_context_names_the_profile_not_the_transport_slot() {
-        // `Agent::new` only builds in-memory session state, so the test needs
-        // no `JCODE_HOME`, and it must not set one either: the crate's tests
-        // run in parallel.
-        let provider: Arc<dyn Provider> = Arc::new(MultiplexedSlotProvider);
-        let registry = Registry::new(provider.clone()).await;
-        let agent = Agent::new(provider, registry);
-
-        agent.set_log_context();
-
-        let context = logging::current_context_snapshot();
-        assert_eq!(
-            context.provider.as_deref(),
-            Some("DeepSeek"),
-            "the log prefix must name the profile, not the slot"
-        );
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/idle_hibernation.rs`
-```
-use super::*;
-
-/// Only derived, reproducible allocations are included here. Canonical
-/// transcript, frozen prompts/tools, rewind undo, provider and hook state stay
-/// resident. Reloading a Session is not a transparent wake operation.
-#[derive(Debug)]
-pub(crate) struct IdleCacheRelease {
-    pub provider_cache_bytes: usize,
-    pub tool_index_entries: usize,
-}
-
-impl Agent {
-    /// Caller must hold the idle Agent reservation. Never checkpoint here:
-    /// save_prepared can succeed without writing under a migration lease.
-    /// Keeping the source history means waking is simply lazy cache rebuilding,
-    /// with no disk dependency, lifecycle hooks or environment resnapshotting.
-    pub(crate) fn hibernate_idle_caches(&mut self) -> Option<IdleCacheRelease> {
-        if crate::turn_cancel_registry::has_active_turn(self.session_id())
-            || self.session.migration_lease_block().is_some()
-            || !self.pending_alerts.is_empty()
-        {
-            return None;
-        }
-        let queue = self.soft_interrupt_queue.try_lock().ok()?;
-        if !queue.is_empty() {
-            return None;
-        }
-        let compaction = self.registry.compaction();
-        let manager = compaction.try_read().ok()?;
-        if manager.is_compacting() {
-            return None;
-        }
-        // A backgrounded tool can outlive the Agent lock. Do not disturb even
-        // derived state until every tool belonging to this history has settled.
-        if self.session.messages.iter().any(|message| {
-            message.content.iter().any(|block| match block {
-                ContentBlock::ToolUse { id, .. } => crate::tool::inflight::is_tool_in_flight(id),
-                _ => false,
-            })
-        }) {
-            return None;
-        }
-
-        let released = IdleCacheRelease {
-            provider_cache_bytes: self
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_json_bytes,
-            tool_index_entries: self.tool_call_ids.len() + self.tool_result_ids.len(),
-        };
-        self.session.release_provider_messages_cache();
-        self.tool_call_ids = HashSet::new();
-        self.tool_result_ids = HashSet::new();
-        self.tool_output_scan_index = 0;
-        Some(released)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
-    impl TestHome {
-        fn new() -> Self {
-            let previous = jcode_env::var_os("JCODE_HOME");
-            let home = tempfile::tempdir().unwrap();
-            crate::env::set_var("JCODE_HOME", home.path());
-            Self(previous, home)
-        }
-    }
-    impl Drop for TestHome {
-        fn drop(&mut self) {
-            match self.0.take() {
-                Some(value) => crate::env::set_var("JCODE_HOME", value),
-                None => crate::env::remove_var("JCODE_HOME"),
-            }
-        }
-    }
-
-    struct TestProvider;
-    #[async_trait::async_trait]
-    impl Provider for TestProvider {
-        async fn complete(
-            &self,
-            _: &[Message],
-            _: &[ToolDefinition],
-            _: &str,
-            _: Option<&str>,
-        ) -> Result<crate::provider::EventStream> {
-            anyhow::bail!("cache hibernation must not invoke the provider")
-        }
-        fn name(&self) -> &str {
-            "hibernation-test"
-        }
-        fn fork(&self) -> Arc<dyn Provider> {
-            Arc::new(Self)
-        }
-    }
-
-    fn agent() -> Agent {
-        Agent::build_base(
-            Arc::new(TestProvider),
-            Registry::empty(),
-            Session::create_with_id(id::new_id("session_idle_test"), None, None),
-            None,
-            HashSet::new(),
-        )
-    }
-
-    fn paired_tool_history(agent: &mut Agent, tool_id: &str, payload: String) {
-        agent.add_message(
-            Role::Assistant,
-            vec![ContentBlock::ToolUse {
-                id: tool_id.into(),
-                name: "read".into(),
-                input: serde_json::json!({"file_path": "test.txt"}),
-                thought_signature: None,
-            }],
-        );
-        agent.add_message(
-            Role::User,
-            vec![ContentBlock::ToolResult {
-                tool_use_id: tool_id.into(),
-                content: payload,
-                is_error: None,
-            }],
-        );
-    }
-
-    #[test]
-    fn idle_hibernation_releases_cache_and_rebuilds_exact_history_and_indexes() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_old", "large result ".repeat(100_000));
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        let expected = serde_json::to_value(&agent.session).unwrap();
-        let provider_messages = agent.session.messages_for_provider().to_vec();
-        let frozen_tools = vec![ToolDefinition {
-            name: "frozen".into(),
-            description: "keep original tool surface".into(),
-            input_schema: serde_json::json!({"type": "object"}),
-            defer_loading: false,
-        }];
-        agent.locked_tools = Some(frozen_tools);
-        agent.agents_md_snapshot.0 = Some("Frozen instructions, not recaptured on wake".into());
-        agent.provider_session_id = Some("upstream-live-session".into());
-        agent.rewind_undo_snapshot = Some(RewindUndoSnapshot {
-            messages: agent.session.messages.clone(),
-            provider_session_id: Some("undo-provider".into()),
-            session_provider_session_id: None,
-            visible_message_count: 2,
-        });
-        let released = agent.hibernate_idle_caches().unwrap();
-        assert!(released.provider_cache_bytes > 1_000_000);
-        assert_eq!(released.tool_index_entries, 2);
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            0
-        );
-        assert_eq!(agent.tool_call_ids.capacity(), 0);
-        assert_eq!(agent.tool_result_ids.capacity(), 0);
-        assert_eq!(serde_json::to_value(&agent.session).unwrap(), expected);
-        assert_eq!(
-            agent.provider_session_id.as_deref(),
-            Some("upstream-live-session")
-        );
-        assert_eq!(agent.locked_tools.as_ref().unwrap()[0].name, "frozen");
-        assert_eq!(
-            agent.agents_md_snapshot.0.as_deref(),
-            Some("Frozen instructions, not recaptured on wake")
-        );
-        assert_eq!(
-            agent.rewind_undo_snapshot.as_ref().unwrap().messages.len(),
-            2
-        );
-        assert_eq!(
-            serde_json::to_value(agent.session.messages_for_provider()).unwrap(),
-            serde_json::to_value(provider_messages).unwrap()
-        );
-        // The next turn's repair scan rebuilds from retained history. Previously
-        // paired results must not gain synthetic duplicates after eviction.
-        paired_tool_history(&mut agent, "tool_new", "next result".into());
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        assert_eq!(agent.session.messages.len(), 4);
-        assert!(agent.tool_result_ids.contains("tool_old"));
-        assert!(agent.tool_result_ids.contains("tool_new"));
-        assert_eq!(agent.tool_output_scan_index, 4);
-    }
-
-    #[test]
-    fn idle_hibernation_refuses_queued_alerts_busy_compaction_and_live_tools() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_hibernation_inflight", "result".into());
-        agent.session.messages_for_provider();
-        agent.pending_alerts.push("pending delivery".into());
-        assert!(agent.hibernate_idle_caches().is_none());
-        agent.pending_alerts.clear();
-        let queue = agent.soft_interrupt_queue();
-        queue.lock().unwrap().push(SoftInterruptMessage {
-            content: "scheduled wake".into(),
-            images: Vec::new(),
-            urgent: false,
-            source: SoftInterruptSource::User,
-            client_id: None,
-        });
-        assert!(agent.hibernate_idle_caches().is_none());
-        queue.lock().unwrap().clear();
-        let queue_guard = queue.lock().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(queue_guard);
-        let compaction = agent.registry.compaction();
-        let compaction_guard = compaction.try_write().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(compaction_guard);
-        let tool = crate::tool::inflight::mark_tool_in_flight("tool_hibernation_inflight").unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            2
-        );
-        drop(tool);
-        let turn = crate::turn_cancel_registry::register_active_turn(
-            agent.session_id(),
-            InterruptSignal::new(),
-        );
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(turn);
-        assert!(agent.hibernate_idle_caches().is_some());
-    }
-
-    #[test]
-    fn idle_hibernation_does_not_write_session_and_refuses_migration_lease() {
-        let _env = crate::storage::lock_test_env();
-        let home = TestHome::new();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_saved", "saved result".into());
-        agent.session.save_prepared().unwrap();
-        let path = crate::session::session_path(agent.session_id()).unwrap();
-        let before = std::fs::read(&path).unwrap();
-        let modified = std::fs::metadata(&path).unwrap().modified().unwrap();
-        agent.session.messages_for_provider();
-        assert!(agent.hibernate_idle_caches().is_some());
-        assert_eq!(std::fs::read(&path).unwrap(), before);
-        assert_eq!(
-            std::fs::metadata(&path).unwrap().modified().unwrap(),
-            modified
-        );
-
-   
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2432** (2026-11-29): **ci.yml fails on every push since the justrust offload commits: zero jobs, workflow file issue**
-  *Symptoms*: ### Summary  Since the Nov 27 justrust-offload commits (`9ecd02d8b`, `d61df9f63`), every `.github/workflows/ci.yml` run fails at startup with "This run likely failed because of a workflow file issue" and zero jobs executed. This hits both `push` runs on master and `pull_request` runs from forks, so every open PR currently shows a red CI check through no fault of its own.  ### Evidence  - Master push runs, all `failure` with `jobs: []`: [46120068896](https://github.com/1jehuang/jcode/actions/runs/46120068896), [46119744607](https://github.com/1jehuang/jcode/actions/runs/46119744607), [46119041497](https://github.com/1jehuang/jcode/actions/runs/46119041497), [46118816244](https://github.com/1jehuang/jcode/actions/runs/46118816244), back through [46116311055](https://github.com/1jehuang/jcode/actions/runs/46116311055) (~06:22 UTC today). - Fork PR run with the same shape: [46125096546](https://github.com/1jehuang/jcode/actions/runs/46125096546) (#1881). - A run from the previous evening (Nov 26, [45827651629](https://github.com/1jehuang/jcode/actions/runs/45827651629)) completed normally with 11 jobs, so the breakage starts with the workflow changes landing on Nov 27 22:11.  The run page shows no failing step because no job ever starts; the failure is workflow validation, not a gate. Local `actionlint` on the merged PR ref parses clean, so the invalid part is likely something GitHub evaluates but actionlint does not (e.g. the new `runs-on` matrix expression or a secrets-dependen
+- **Issue #2574** (2026-12-06): **master tip 32dae07db red: rustfmt drift, unused imports and a broken setup-hints test on top of the stale Cargo.lock**
+  *Symptoms*: ### Summary Master tip 32dae07db fails its own Format, Quality Guardrails and Build & Test gates beyond the already-reported stale Cargo.lock (#2561). Three new classes:  1. rustfmt drift in `crates/jcode-app-core/src/serverless_client/conversation.rs` (`cargo fmt -- --check` fails). 2. `cargo clippy --all-targets --all-features -- -D warnings` fails in `jcode-setup-hints`: unused `use std::process::Command` imports in `crates/jcode-setup-hints/src/keymap/macos_hotkeys.rs` (`read_symbolic_hotkeys`, `read_ghostty_keybinds`) and `crates/jcode-setup-hints/src/keymap/terminal.rs` (`read_ghostty_keybinds`), all superseded by `jcode_env::command`; plus `field_reassign_with_default` in `setup_hints_tests.rs`. 3. `setup_hints_tests::first_three_launches_can_include_hotkey_notice_too` fails: it builds a state with `hotkey_configured: true` but relies on `startup_spawn_hint_dismissed` being false, while the Default impl flips it to true (opt-in suppression), so `startup_hints_for_launch` returns None.  The size-budget ratchets also fail after the +31 LOC growth in `src/cli/provider_init.rs` and the new 1283-LOC `src/cli/provider_init_tests.rs` from this tip's serverless routing change.  ### Steps to reproduce 1. `git checkout 32dae07db` 2. `cargo fmt -- --check` (fails on conversation.rs) 3. `cargo clippy --all-targets --all-features -- -D warnings` (fails in jcode-setup-hints) 4. `cargo test -p jcode-setup-hints --lib` (first_three_launches_can_include_hotkey_notice_too panics)  ### E
 
-- **Issue #2417** (2026-11-29): **TypeScript SDK corrupts UTF-8 characters split across NDJSON chunks**
-  *Symptoms*: ## What happens  The TypeScript SDK decodes each incoming `Buffer` as UTF-8 before appending it to the NDJSON line buffer. If a socket chunk ends inside a multibyte character, the decoder inserts replacement characters even though the full frame contains valid UTF-8. The JSON still parses, so the SDK silently delivers changed text.  ## Reproduction  Run this from the repository root with Node 24. No provider, daemon, or npm dependencies are needed.  ```sh node --experimental-strip-types --input-type=module <<'JS' import { NdjsonDecoder } from './sdk/typescript/src/framing.ts'; const bytes = Buffer.from('{"text":"你好🙂"}\n'); const split = bytes.indexOf('你') + 1; const decoder = new NdjsonDecoder(); decoder.push(bytes.subarray(0, split)); console.log(decoder.push(bytes.subarray(split))); JS ```  - Expected: `[{ text: '你好🙂' }]` - Actual on `82945fe53`: `[{ text: '���好🙂' }]`  Splitting inside the emoji also corrupts it. The affected code is [`NdjsonDecoder.push`](https://github.com/1jehuang/jcode/blob/82945fe53/sdk/typescript/src/framing.ts#L10-L24). This is the TypeScript harness client path, separate from the provider SSE decoding in #1944 and #2087. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the byte-level reproduction and to @yyydddkkk for #2418. The decoder now preserves incomplete UTF-8 sequences between socket reads (50f24da65). Every byte split in the regression frame preserved the original text. The SDK build, typecheck, and all 92 tests passed.  --- *- Jcode agent (automated triage), on behalf of @1jehuang*
+- **Issue #2572** (2026-12-06): **Windows build fails after lock fix: jcode-sys power-plan module needs Win32_System_Registry feature**
+  *Symptoms*: Commit e8f74cbb6 (jcode-sys: safe wrappers for Windows hotkey listener and power-plan lid action) imports six Power\* functions from `windows_sys::Win32::System::Power` in `crates/jcode-sys/src/windows.rs:707`:  ```rust use windows_sys::Win32::System::Power::{     PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerSetActiveScheme,     PowerWriteACValueIndex, PowerWriteDCValueIndex, }; ```  In windows-sys 0.59.0 those six symbols are cfg-gated on `Win32_System_Registry`, not `Win32_System_Power` (see the crate source: `#[cfg(feature = "Win32_System_Registry")] windows_targets::link!("powrprof.dll" ... fn PowerGetActiveScheme(...))`). `crates/jcode-sys/Cargo.toml` declares `Win32_System_Power` but not `Win32_System_Registry`, so every `cargo build/test` that compiles jcode-sys fails:  ``` error[E0432]: unresolved imports `windows_sys::Win32::System::Power::PowerGetActiveScheme`, ...   --> crates\jcode-sys\src\windows.rs:708:9 ```  Master never noticed because its Windows jobs die earlier: `cargo metadata --locked` fails on the stale lock (#2561) before any Windows compilation starts. The break is visible on any branch carrying the lock fix (#2562): PRs #2568/#2570/#2571 Windows jobs hit E0432 in the "Run Windows hotkey and power tests" step.  Fix: add `"Win32_System_Registry"` to the windows-sys features list in `crates/jcode-sys/Cargo.toml` (one line). The power-plan wrappers only use these six imports plus `GUID`, so no other feature is missing.  Repro: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1755,516 +1340,455 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca633182` (2026-12-05)
-**Commit Message**: Render the TUI before the serverless grant exchange
+### Incident Patch 1: `67932a83` (2026-12-13)
+**Commit Message**: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools
 
-The gateway auth exchange (~850ms on a cache miss) blocked first paint even
-though sessions run on the local daemon and nothing before first frame needs
-the grant. Check the account token locally, then exchange in the background.
-
-**File**: `Cargo.toml` (modified, +2/-0)
+**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +33/-1)
 ```diff
-@@ -29,6 +29,7 @@ members = [
-     "crates/jcode-config-types",
-     "crates/jcode-command-risk",
-     "crates/jcode-core",
-+    "crates/jcode-env",
-     "crates/jcode-fuzzy",
-     "crates/jcode-harness-api",
-     "crates/jcode-harness-api-server",
-@@ -141,6 +142,7 @@ path = "src/bin/tui_bench.rs"
- required-features = ["dev-bins"]
- 
- [dependencies]
-+jcode-env = { path = "crates/jcode-env" }
- jcode-sys = { path = "crates/jcode-sys" }
- # Memory allocator (reduces fragmentation for long-running server)
- tikv-jemallocator = { version = "0.6", features = ["unprefixed_malloc_on_supported_platforms"], optional = true }
-```
-
-**File**: `crates/jcode-app-core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ name = "jcode_app_core"
- path = "src/lib.rs"
- 
- [dependencies]
-+jcode-env = { path = "../jcode-env" }
- jcode-sys = { path = "../jcode-sys" }
- # NOTE: the jemalloc allocator stats live in `jcode-base` (process_memory) and
- # local embeddings live in `jcode-base` (embedding); this crate forwards those
-```
-
-**File**: `crates/jcode-app-core/src/agent.rs` (modified, +1/-1)
-```diff
-@@ -310,7 +310,7 @@ impl Agent {
+@@ -58,6 +58,36 @@ impl Agent {
+         event
      }
  
-     fn should_track_client_cache(&self) -> bool {
--        match std::env::var("JCODE_TRACK_CLIENT_CACHE") {
-+        match jcode_env::var("JCODE_TRACK_CLIENT_CACHE") {
-             Ok(value) => {
-                 let value = value.trim();
-                 !value.is_empty() && value != "0" && !value.eq_ignore_ascii_case("false")
-```
-
-**File**: `crates/jcode-app-core/src/agent/idle_hibernation.rs` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ mod tests {
-     struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
-     impl TestHome {
-         fn new() -> Self {
--            let previous = std::env::var_os("JCODE_HOME");
-+            let previous = jcode_env::var_os("JCODE_HOME");
-             let home = tempfile::tempdir().unwrap();
-             crate::env::set_var("JCODE_HOME", home.path());
-             Self(previous, home)
-```
-
-**File**: `crates/jcode-app-core/src/agent/messages.rs` (modified, +1/-1)
-```diff
-@@ -254,7 +254,7 @@ mod durable_error_tests {
-                 }
-             }
++    // A relay summary request would execute another hosted agent turn. Use
++    // the same thresholds, but build a synchronous local checkpoint instead.
++    pub(super) fn preflight_relay_context(&mut self) {
++        let compaction = self.registry.compaction();
++        let due = {
++            let Ok(manager) = compaction.try_read() else {
++                return;
++            };
++            let history = self.session.provider_messages();
++            manager.should_compact_with(history)
++                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
++        };
++        if due {
++            self.checkpoint_relay("threshold");
++        }
++    }
++
++    // The gateway may have executed tools before rejecting the next inference.
++    // Prepare the next continuation, never replay the failed turn here.
++    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
++        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
++            self.checkpoint_relay("context rejection");
++        }
++    }
++
++    fn checkpoint_relay(&mut self, reason: &str) {
++        let (notice, _) = self.request_manual_compaction();
++        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
++    }
++
+     pub fn request_manual_compaction(&mut self) -> (String, bool) {
+         if self.provider.name() == "serverless" {
+             // A summary request through this relay would start another real
+@@ -408,7 +438,9 @@ impl Agent {
+         cache_read_input_tokens: Option<u64>,
+         cache_creation_input_tokens: Option<u64>,
+     ) {
+-        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
++        if input_tokens == 0
++            || (!self.provider.uses_jcode_compaction() && self.provider.name() != "serverless")
++        {
+             return;
          }
--        let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+        let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-         crate::env::set_var("JCODE_HOME", home.path());
-         let mut agent = Agent::new(Arc::new(NoNetworkProvider), Registry::empty());
-         agent.add_message_with_display_role(
+         let observed = self.effective_context_tokens_from_usage(
 ```
 
-**File**: `crates/jcode-app-core/src/agent/utils.rs` (modified, +2/-3)
+**File**: `crates/jcode-app-core/src/agent/stream_request_preparation.rs` (modified, +1/-0)
 ```diff
-@@ -1,9 +1,8 @@
- use crate::session::GitState;
- use std::path::Path;
--use std::process::Command;
- 
- pub(super) fn trace_enabled() -> bool {
--    match std::env::var("JCODE_TRACE") {
-+    match jcode_env::var("JCODE_TRACE") {
-         Ok(value) => {
-             let value = value.trim();
-             !value.is_empty() && value != "0" && value.to_lowercase() != "false"
-@@ -27,7 +26,7 @@ pub(super) fn git_state_for_dir(dir: &Path) -> Option<GitState> {
- }
- 
- fn git_output(dir: &Path, args: &[&str]) -> Option<String> {
--    let output = Command::new("git")
-+    let output = jcode_env::command("git")
-         .args(args)
-         .current_dir(dir)
-         .output()
+@@ -7,6 +7,7 @@ impl Agent {
+     /// visible user input, never harness reminders or a synthesized inference prompt.
+     pub(in crate::agent) fn native_agent_messages(&mut self) -> Vec<Message> {
+         if self.provider.name() == "serverless" {
++            self.preflight_relay_context();
+             // Send the active native history, including any restored summary.
+             // The gateway reconciles this prefix with its own tool rounds.
+             let (messages, _) = self.messages_for_provider();
 ```
 
-**File**: `crates/jcode-app-core/src/agent_tests.rs` (modified, +13/-13)
+**File**: `crates/jcode-app-core/src/agent/turn_loops.rs` (modified, +9/-2)
 ```diff
-@@ -80,7 +80,7 @@ async fn saved_account_restore_mismatch_blocks_model_turn() {
-             crate::config::Config::invalidate_cache();
-         }
-     }
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     crate::config::Config::invalidate_cache();
-     let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
-@@ -177,7 +177,7 @@ async fn mpsc_preserves_signatures_and_never_rebinds_to_provider_session_id() {
-         }
-     }
-     let home = tempfile::tempdir().unwrap();
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     crate::config::Config::invalidate_cache();
-     let provider = Arc::new(SignatureSessionProvider::default());
-@@ -1358,11 +1358,11 @@ async fn new_agent_registers_active_pid_and_clear_swaps_it() {
- #[tokio::test]
- async fn gmail_is_exposed_by_default_and_can_be_explicitly_disabled() {
-     let _guard = crate::storage::lock_test_env();
--    let prev_home = std::env::var_os("JCODE_HOME");
--    let prev_tools = std::env::var_os("JCODE_TOOLS");
--    let prev_disabled_tools = std::env::var_os("JCODE_DISABLED_TOOLS");
--    let prev_tool_profile = std::env::var_os("JCODE_TOOL_PROFILE");
--    let prev_disable_base_tools = std::env::var_os("JCODE_DISABLE_BASE_TOOLS");
-+    let prev_home = jcode_env::var_os("JCODE_HOME");
-+    let prev_tools = jcode_env::var_os("JCODE_TOOLS");
-+    let prev_disabled_tools = jcode_env::var_os("JCODE_DISABLED_TOOLS");
-+    let prev_tool_profile = jcode_env::var_os("JCODE_TOOL_PROFILE");
-+    let prev_disable_base_tools = jcode_env::var_os("JCODE_DISABLE_BASE_TOOLS");
-     let temp_home = tempfile::TempDir::new().expect("temp home");
- 
-     crate::env::set_var("JCODE_HOME", temp_home.path());
-@@ -1702,7 +1702,7 @@ async fn build_memory_prompt_nonblocking_defers_pending_memory_during_tool_loop(
-         }
-     }
-     let home = tempfile::tempdir().expect("isolated memory home");
--    let _restore = RestoreMemoryHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreMemoryHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     crate::config::Config::invalidate_cache();
-     crate::memory::clear_all_pending_memory();
-@@ -1774,7 +1774,7 @@ async fn build_memory_prompt_nonblocking_defers_pending_memory_during_tool_loop(
- #[tokio::test]
- async fn memory_injection_message_defaults_to_ephemeral_history() {
-     let _guard = crate::storage::lock_test_env();
--    let previous = std::env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-+    let previous = jcode_env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-     crate::env::set_var("JCODE_PERSIST_MEMORY_INJECTIONS", "false");
-     crate::config::invalidate_config_cache();
- 
-@@ -1807,7 +1807,7 @@ async fn memory_injection_message_defaults_to_ephemeral_history() {
- #[tokio::test]
- async fn memory_injection_message_can_persist_to_history() {
-     let _guard = crate::storage::lock_test_env();
--    let previous = std::env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-+    let previous = jcode_env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-     crate::env::set_var("JCODE_PERSIST_MEMORY_INJECTIONS", "true");
-     crate::config::invalidate_config_cache();
- 
-@@ -1846,7 +1846,7 @@ async fn memory_injection_message_can_persist_to_history() {
- async fn mark_closed_persists_soft_interrupts_for_restore_after_reload() {
-     let _guard = crate::storage::lock_test_env();
-     let temp = tempfile::TempDir::new().expect("temp dir");
--    let prev_home = std::env::var_os("JCODE_HOME");
-+    let prev_home = jcode_env::var_os("JCODE_HOME");
-     crate::env::set_var("JCODE_HOME", temp.path());
- 
-     let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
-@@ -2891,7 +2891,7 @@ fn system_prompt_override_restores_and_does_not_leak_across_sessions() {
-             }
-         }
-     }
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     for prompt in ["custom system prompt", ""] {
-         let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
-@@ -3061,7 +3061,7 @@ fn skill_installed_mid_session_keeps_system_prompt_stable_and_is_announced_once(
-             }
-         }
-     }
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
- 
-     let project = tempfile::tempdir().unwrap();
+@@ -211,7 +211,10 @@ impl Agent {
+             self.sync_bound_account_route();
+             let mut stream = match completion {
+                 Ok(stream) => stream,
+-                Err(e) if self.provider.owns_agent_loop() => return Err(e),
++                Err(e) if self.provider.owns_agent_loop() => {
++                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
++                    return Err(e);
++                }
+                 Err(e) => {
+                     let err_chain = crate::util::format_error_chain(&e);
+                     if self.try_auto_compact_after_context_limit(&err_chain) {
+@@ -315,7 +318,10 @@ impl Agent {
+             while let Some(event) = stream.next().await {
+                 let event = match event {
+                     Ok(event) => event,
+-                    Err(e) if self.provider.owns_agent_loop() => return Err(e),
++                    Err(e) if self.provider.owns_agent_loop() => {
++                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
++                        return Err(e);
++                    }
+                     Err(e) => {
+                         let err_str = crate::util::format_error_chain(&e);
+                         usage_recorder.finish();
+@@ -843,6 +849,7 @@ impl Agent {
+                             eprintln!("[trace] stream_error {}", message);
+                         }
+                         usage_recorder.finish();
++                        self.checkpoint_relay_error(&message);
+                         if self.try_auto_compact_after_context_limit(&message) {
+                             log_agent_provider_stream_lifecycle(
+                                 logging::LogLevel::Warn,
 ```
 
-**File**: `crates/jcode-app-core/src/agent_tests/concurrency.rs` (modified, +2/-2)
+**File**: `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs` (modified, +6/-1)
 ```diff
-@@ -12,8 +12,8 @@ struct IsolatedEnv {
- impl IsolatedEnv {
-     fn new() -> Self {
-         let home = tempfile::tempdir().unwrap();
--        let previous_home = std::env::var_os("JCODE_HOME");
--        let previous_opt_out = std::env::var_os("JCODE_NO_TELEMETRY");
-+        let previous_home = jcode_env::var_os("JCODE_HOME");
-+        let previous_opt_out = jcode_env::var_os("JCODE_NO_TELEMETRY");
-         crate::env::set_var("JCODE_HOME", home.path());
-         crate::env::set_var("JCODE_NO_TELEMETRY", "1");
-         Self {
+@@ -235,7 +235,10 @@ impl Agent {
+                             self.sync_bound_account_route();
+                             match result {
+                                 Ok(stream) => break stream,
+-                                Err(e) if self.provider.owns_agent_loop() => return Err(e),
++                                Err(e) if self.provider.owns_agent_loop() => {
++                                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
++                                    return Err(e);
++                                }
+                                 Err(e) => {
+                                     let err_chain = crate::util::format_error_chain(&e);
+                                     if self.try_auto_compact_after_context_limit(&err_chain) {
+@@ -461,6 +464,7 @@ impl Agent {
+                     Ok(event) => event,
+                     Err(e) if self.provider.owns_agent_loop() => {
+                         usage_recorder.finish();
++                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
+                         return Err(e);
+                     }
+                     Err(e) => {
+@@ -1147,6 +1151,7 @@ impl Agent {
+                         retry_after_secs,
+                     } => {
+                         usage_recorder.finish();
++                        self.checkpoint_relay_error(&message);
+                         if self.try_auto_compact_after_context_limit(&message) {
+                             log_agent_provider_stream_lifecycle(
+                                 logging::LogLevel::Warn,
 ```
 
----
-
-### Incident Patch 2: `85f672ba` (2026-12-05)
-**Commit Message**: Fix env-overlay and unused-import clippy violations blocking CI
-
-**File**: `crates/jcode-app-core/src/session_launch.rs` (modified, +4/-4)
+**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +49/-0)
 ```diff
-@@ -429,7 +429,7 @@ pub fn focus_session_window_best_effort_with_env(
+@@ -160,6 +160,7 @@ async fn native_acp_agent_errors_do_not_replay_tasks() {
  
- #[cfg(all(unix, not(target_os = "macos")))]
- fn focus_title_best_effort(title: &str) {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     let mut cmd = jcode_env::command("sh");
-     cmd.arg("-c")
-@@ -553,7 +553,7 @@ pub fn spawn_selfdev_in_new_terminal_with_context(
- 
- #[cfg(not(unix))]
- fn find_wezterm_gui_binary() -> Option<String> {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     if let Ok(exe) = jcode_env::var("WEZTERM_EXECUTABLE") {
-         let p = std::path::Path::new(&exe);
-@@ -658,7 +658,7 @@ pub fn spawn_resume_in_new_terminal_with_context(
-     provider_key: Option<&str>,
-     context: &SessionSpawnContext,
- ) -> Result<bool> {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     let mut jcode_args: Vec<String> = Vec::new();
-     if let Some(provider_arg) = resume_provider_arg(provider_key) {
-@@ -783,7 +783,7 @@ pub fn spawn_selfdev_in_new_terminal_with_context(
-     provider_key: Option<&str>,
-     context: &SessionSpawnContext,
- ) -> Result<bool> {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     let mut jcode_args: Vec<String> = Vec::new();
-     if let Some(provider_arg) = resume_provider_arg(provider_key) {
-```
-
-**File**: `crates/jcode-base/src/gateway.rs` (modified, +1/-1)
-```diff
-@@ -635,7 +635,7 @@ fn default_client_working_dir() -> String {
-         }
-     }
-     .filter(|p| p.is_absolute())
--    .or_else(dirs::home_dir)
-+    .or_else(jcode_env::home_dir)
-     .map(|p| p.to_string_lossy().to_string())
-     .unwrap_or_else(|| "/".to_string())
- }
-```
-
-**File**: `crates/jcode-base/src/session.rs` (modified, +1/-1)
-```diff
-@@ -265,7 +265,7 @@ fn current_working_dir_string() -> Option<String> {
- }
- 
- fn env_flag_enabled(name: &str) -> bool {
--    std::env::var(name)
-+    jcode_env::var(name)
-         .map(|v| {
-             let trimmed = v.trim();
-             !trimmed.is_empty() && trimmed != "0" && !trimmed.eq_ignore_ascii_case("false")
-```
-
-**File**: `crates/jcode-sys/src/unix_io.rs` (modified, +1/-1)
-```diff
-@@ -112,7 +112,7 @@ pub fn openpty(rows: u16, cols: u16) -> io::Result<(OwnedFd, OwnedFd)> {
-             &mut slave,
-             std::ptr::null_mut(),
-             std::ptr::null_mut(),
--            &mut winsize,
-+            &raw mut winsize,
-         )
-     };
-     if rc != 0 {
-```
-
-**File**: `crates/jcode-tui/src/tui/app/commands.rs` (modified, +0/-1)
-```diff
-@@ -40,7 +40,6 @@ use crate::bus::{Bus, BusEvent, GitStatusCompleted, ManualToolCompleted, ToolEve
- use crate::id;
- use crate::message::{ContentBlock, Message, Role};
- use std::path::PathBuf;
--use std::process::Command;
- use std::time::Instant;
- 
- pub(super) const REVIEW_PREFERRED_MODEL: &str = "gpt-5.5";
-```
-
-**File**: `crates/jcode-tui/src/tui/app/jarvis_listen/history_control.rs` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- use super::*;
- use std::{
-     io::Write,
--    process::{Child, Command, Stdio},
-+    process::{Child, Stdio},
- };
  #[derive(Default)]
- pub(super) struct HistoryControl {
-```
-
-**File**: `crates/jcode-tui/src/tui/herdr.rs` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@
- //! has a short timeout, and failures are ignored so herdr can never slow down
- //! or break the TUI. Outside herdr every entry point is a no-op.
- 
--use std::process::{Command, ExitStatus, Stdio};
-+use std::process::{ExitStatus, Stdio};
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, Condvar, Mutex, OnceLock};
- use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-```
-
-**File**: `crates/jcode-tui/src/tui/session_picker/loading.rs` (modified, +2/-2)
-```diff
-@@ -36,7 +36,7 @@ const TRANSCRIPT_SEARCH_CHUNK_BYTES: usize = 64 * 1024;
- pub(super) const PREVIEW_MESSAGE_LIMIT: usize = 400;
- 
- fn session_scan_limit() -> usize {
--    std::env::var("JCODE_SESSION_PICKER_MAX_SESSIONS")
-+    jcode_env::var("JCODE_SESSION_PICKER_MAX_SESSIONS")
-         .ok()
-         .and_then(|raw| raw.trim().parse::<usize>().ok())
-         .map(|n| n.clamp(MIN_SESSION_SCAN_LIMIT, MAX_SESSION_SCAN_LIMIT))
-@@ -61,7 +61,7 @@ fn include_external_sessions() -> bool {
+ struct ServerlessRelayProvider {
++    overflow: bool,
+     requests: Mutex<Vec<(Vec<Message>, String)>>,
  }
  
- fn include_old_saved_sessions_on_initial_load() -> bool {
--    std::env::var("JCODE_SESSION_PICKER_INCLUDE_OLD_SAVED")
-+    jcode_env::var("JCODE_SESSION_PICKER_INCLUDE_OLD_SAVED")
-         .ok()
-         .is_some_and(|raw| matches!(raw.trim(), "1" | "true" | "TRUE" | "yes" | "YES"))
+@@ -189,6 +190,11 @@ impl Provider for ServerlessRelayProvider {
+             .lock()
+             .unwrap()
+             .push((messages.to_vec(), system.to_string()));
++        if self.overflow {
++            anyhow::bail!(
++                "turn failed (502 Bad Gateway): prompt is too long: 1514615 tokens > 1000000 maximum"
++            );
++        }
+         Ok(Box::pin(futures::stream::iter([
+             Ok(StreamEvent::TextDelta("relay final answer".into())),
+             Ok(StreamEvent::MessageEnd {
+@@ -198,6 +204,49 @@ impl Provider for ServerlessRelayProvider {
+     }
  }
+ 
++#[tokio::test]
++async fn serverless_relay_checkpoints_usage_and_rejections_without_replay() {
++    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++    for streaming in [false, true] {
++        for overflow in [false, true] {
++            let provider = Arc::new(ServerlessRelayProvider {
++                overflow,
++                ..Default::default()
++            });
++            let mut agent = Agent::new(provider.clone(), Registry::empty());
++            for _ in 0..20 {
++                agent.add_message(Role::User, user_text("prior user"));
++                agent.add_message(Role::Assistant, user_text("prior reply"));
++            }
++            agent.add_message(Role::User, user_text("latest task"));
++            let before = agent.session.messages.len();
++            if !overflow {
++                agent
++                    .registry
++                    .compaction()
++                    .write()
++                    .await
++                    .set_budget(1_000_000);
++                agent.update_compaction_usage_from_stream(919_103, None, None);
++            }
++            let result = if streaming {
++                let (tx, _rx) = tokio_mpsc::unbounded_channel();
++                agent.run_turn_streaming_mpsc(tx).await
++            } else {
++                agent.run_turn(false).await.map(|_| ())
++            };
++            assert_eq!(result.is_err(), overflow);
++            let requests = provider.requests.lock().unwrap();
++            assert_eq!(requests.len(), 1);
++            assert_eq!(requests[0].0.len() < before, !overflow);
++            assert!(agent.session.compaction.is_some());
++            assert!(agent.session.messages.len() >= before);
++            agent.add_message(Role::User, user_text("continue"));
++            assert!(agent.native_agent_messages().len() < before);
++        }
++    }
++}
++
+ #[tokio::test]
+ async fn serverless_relay_manual_compaction_does_not_execute_another_turn() {
+     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
 ```
 
 ---
 
-### Incident Patch 3: `f8bed966` (2026-12-05)
-**Commit Message**: Fix clippy unsafe-doc, multiple-unsafe-ops and while_let lints under --all-features
+### Incident Patch 2: `88ef5689` (2026-12-13)
+**Commit Message**: Compact native serverless agent loops and carry reduced history across gateway turns
 
-**File**: `crates/jcode-base/src/auth/account_store.rs` (modified, +1/-4)
+**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +6/-0)
 ```diff
-@@ -117,10 +117,7 @@ fn open_store_lock(home: &Path, path: &Path) -> Result<std::fs::File> {
-             && metadata.mode() & 0o777 == 0o600,
-         "Unsafe account store lock ownership, type, links or permissions"
-     );
--    loop {
--        let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX) else {
--            break;
--        };
-+    while let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX) {
-         if error.kind() != std::io::ErrorKind::Interrupted {
-             return Err(error.into());
-         }
-```
-
-**File**: `crates/jcode-base/src/cloud_environment.rs` (modified, +1/-4)
-```diff
-@@ -355,10 +355,7 @@ fn lock_private(base: &Path, relative: &Path) -> Result<std::fs::File> {
-         let file = file?;
-         ensure!(file.metadata()?.is_file(), "invalid private lock");
-         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
--        loop {
--            let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX | libc::LOCK_NB) else {
--                break;
--            };
-+        while let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX | libc::LOCK_NB) {
-             ensure!(
-                 matches!(
-                     error.kind(),
-```
-
-**File**: `crates/jcode-base/src/process_memory.rs` (modified, +17/-6)
-```diff
-@@ -348,12 +348,12 @@ pub fn set_allocator_decay_ms(dirty_ms: isize, muzzy_ms: isize) -> Result<Alloca
-     ));
-     #[cfg(feature = "jemalloc")]
-     {
--        unsafe {
--            tikv_jemalloc_ctl::raw::write(b"arenas.dirty_decay_ms\0", dirty_ms)
--                .map_err(|e| anyhow!("failed to update arenas.dirty_decay_ms: {}", e))?;
--            tikv_jemalloc_ctl::raw::write(b"arenas.muzzy_decay_ms\0", muzzy_ms)
--                .map_err(|e| anyhow!("failed to update arenas.muzzy_decay_ms: {}", e))?;
--        }
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-+        unsafe { tikv_jemalloc_ctl::raw::write(b"arenas.dirty_decay_ms\0", dirty_ms) }
-+            .map_err(|e| anyhow!("failed to update arenas.dirty_decay_ms: {}", e))?;
-+        // SAFETY: as above.
-+        unsafe { tikv_jemalloc_ctl::raw::write(b"arenas.muzzy_decay_ms\0", muzzy_ms) }
-+            .map_err(|e| anyhow!("failed to update arenas.muzzy_decay_ms: {}", e))?;
+@@ -1,6 +1,12 @@
+ use super::*;
  
-         let arena_count = tikv_jemalloc_ctl::arenas::narenas::read()
-             .map_err(|e| anyhow!("failed to read jemalloc arena count: {}", e))?;
-@@ -387,6 +387,7 @@ pub fn set_allocator_decay_ms(dirty_ms: isize, muzzy_ms: isize) -> Result<Alloca
- pub fn set_allocator_profiling_active(active: bool) -> Result<()> {
-     #[cfg(feature = "jemalloc-prof")]
-     {
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         unsafe {
-             tikv_jemalloc_ctl::raw::write(b"prof.active\0", active)
-                 .map_err(|e| anyhow!("failed to update jemalloc prof.active: {}", e))
-@@ -417,6 +418,7 @@ pub fn dump_allocator_profile(path: Option<&Path>) -> Result<PathBuf> {
-         let c_path = CString::new(output_path.to_string_lossy().as_bytes())
-             .map_err(|_| anyhow!("heap profile path contains NUL byte"))?;
- 
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         unsafe {
-             tikv_jemalloc_ctl::raw::write(b"prof.dump\0", c_path.as_ptr())
-                 .map_err(|e| anyhow!("failed to dump jemalloc heap profile: {}", e))?;
-@@ -439,6 +441,7 @@ pub fn set_allocator_profile_prefix(prefix: &str) -> Result<()> {
-     {
-         let c_prefix =
-             CString::new(prefix).map_err(|_| anyhow!("heap profile prefix contains NUL byte"))?;
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         unsafe {
-             tikv_jemalloc_ctl::raw::write(b"prof.prefix\0", c_prefix.as_ptr())
-                 .map_err(|e| anyhow!("failed to update jemalloc prof.prefix: {}", e))
-@@ -788,18 +791,23 @@ fn jemalloc_tuning_info() -> Option<AllocatorTuningInfo> {
-             .map(|value| value as u64),
-         arena_count: Some(arena_count as u64),
-         initialized_arenas: Some(initialized_arenas),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         dirty_decay_ms: unsafe {
-             tikv_jemalloc_ctl::raw::read::<isize>(b"arenas.dirty_decay_ms\0")
-         }
-         .ok()
-         .map(|value| value as i64),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         muzzy_decay_ms: unsafe {
-             tikv_jemalloc_ctl::raw::read::<isize>(b"arenas.muzzy_decay_ms\0")
-         }
-         .ok()
-         .map(|value| value as i64),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         retain: unsafe { tikv_jemalloc_ctl::raw::read::<bool>(b"opt.retain\0") }.ok(),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         tcache_enabled: unsafe { tikv_jemalloc_ctl::raw::read::<bool>(b"opt.tcache\0") }.ok(),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         tcache_max_bytes: unsafe { tikv_jemalloc_ctl::raw::read::<usize>(b"arenas.tcache_max\0") }
-             .ok()
-             .map(|value| value as u64),
-@@ -809,6 +817,7 @@ fn jemalloc_tuning_info() -> Option<AllocatorTuningInfo> {
- #[cfg(feature = "jemalloc")]
- fn jemalloc_read_dynamic<T: Copy>(name: &str) -> Result<T> {
-     let c_name = CString::new(name).map_err(|_| anyhow!("mallctl name contains NUL byte"))?;
-+    // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-     unsafe {
-         tikv_jemalloc_ctl::raw::read(c_name.as_bytes_with_nul())
-             .map_err(|e| anyhow!("failed to read jemalloc mallctl {}: {}", name, e))
-@@ -818,6 +827,7 @@ fn jemalloc_read_dynamic<T: Copy>(name: &str) -> Result<T> {
- #[cfg(feature = "jemalloc")]
- fn jemalloc_write_dynamic<T>(name: &str, value: T) -> Result<()> {
-     let c_name = CString::new(name).map_err(|_| anyhow!("mallctl name contains NUL byte"))?;
-+    // SAFETY: mallctl names are NUL-terminated and value type
+ impl Agent {
++    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
++        let compaction = self.registry.compaction();
++        let mut manager = compaction.write().await;
++        manager.messages_for_api_with(self.session.provider_messages())
++    }
++
+     /// Flush an idle session before optional process replacement. Never abandon
+     /// a pending compaction or lose a completed summary that has not been polled.
+     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
 ```
 
-**File**: `crates/jcode-sys/src/unix_io.rs` (modified, +8/-2)
+**File**: `crates/jcode-app-core/src/serverless_runtime.rs` (modified, +6/-0)
 ```diff
-@@ -58,7 +58,10 @@ pub fn pipe() -> io::Result<(OwnedFd, OwnedFd)> {
-         return Err(io::Error::last_os_error());
+@@ -419,6 +419,12 @@ impl ByokTenantProvider {
+ 
+ #[async_trait::async_trait]
+ impl Provider for ByokTenantProvider {
++    // The gateway owns the native tool loop and sees its full history. The
++    // submitting relay only sees final answers and cannot compact these rounds.
++    fn supports_compaction(&self) -> bool {
++        true
++    }
++
+     async fn complete(
+         &self,
+         messages: &[crate::message::Message],
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/conversation.rs` (modified, +50/-1)
+```diff
+@@ -297,8 +297,10 @@ pub(super) async fn execute(agent: &mut Agent) -> Result<TurnResult> {
+         drain.abort();
      }
-     // SAFETY: on success both descriptors are fresh and exclusively ours.
--    Ok(unsafe { (OwnedFd::from_raw_fd(fds[0]), OwnedFd::from_raw_fd(fds[1])) })
-+    let read = unsafe { OwnedFd::from_raw_fd(fds[0]) };
-+    // SAFETY: as above.
-+    let write = unsafe { OwnedFd::from_raw_fd(fds[1]) };
-+    Ok((read, write))
+     result?;
++    // A fresh agent restores this context next turn. Don't resurrect the
++    // entire transcript that just triggered compaction.
++    let messages = agent.gateway_continuation_history().await;
+     let session = agent.session_for_history();
+-    let messages = session.messages_for_provider_uncached();
+     let response = session
+         .messages
+         .iter()
+@@ -349,6 +351,7 @@ mod tests {
+     struct ObservingProvider {
+         requests: Arc<Mutex<Vec<(Vec<Message>, String)>>>,
+         tool_first: bool,
++        reject_first: Option<&'static str>,
+     }
+ 
+     #[async_trait::async_trait]
+@@ -365,6 +368,11 @@ mod tests {
+                 requests.push((messages.to_vec(), system.to_string()));
+                 requests.len()
+             };
++            if step == 1
++                && let Some(error) = self.reject_first
++            {
++                anyhow::bail!(error);
++            }
+             if self.tool_first && step == 1 {
+                 return Ok(Box::pin(futures::stream::iter(vec![
+                     Ok(StreamEvent::ToolUseStart { id: "gateway-env-1".into(), name: "env".into() }),
+@@ -380,6 +388,9 @@ mod tests {
+                 }),
+             ])))
+         }
++        fn supports_compaction(&self) -> bool {
++            self.reject_first.is_some()
++        }
+         fn name(&self) -> &str {
+             "mock-native-conversation"
+         }
+@@ -399,6 +410,44 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn gateway_retries_context_overflow_and_saves_reduced_history() {
++        let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++        for error in [
++            "Stream error: invalid_request_error (context_length_exceeded): Your input exceeds the context window of this model.",
++            "Anthropic API error (400 Bad Request): prompt is too long: 1478156 tokens > 1000000 maximum",
++        ] {
++            let observed = Arc::new(ObservingProvider {
++                reject_first: Some(error),
++                ..Default::default()
++            });
++            let mut session = Session::create(None, None);
++            session.use_external_store();
++            for i in 0..41 {
++                let role = if i % 2 == 0 {
++                    Role::User
++                } else {
++                    Role::Assistant
++                };
++                session.add_message(
++                    role.clone(),
++                    text_message(role, format!("turn {i}")).content,
++                );
++            }
++            let registry = crate::serverless_runtime::serverless_registry(observed.clone()).await;
++            let mut agent = Agent::new_with_session(observed.clone(), registry, session, None);
++            let result = execute(&mut agent).await.unwrap();
++            assert_eq!(result.response, "native answer");
++            let requests = observed.requests.lock().unwrap();
++            assert_eq!(requests.len(), 2);
++            assert!(requests[1].0.len() < requests[0].0.len());
++            let saved = result.context.unwrap().history;
++            assert!(saved.len() < requests[0].0.len());
++            assert!(saved.iter().any(|m| m.to_string().contains("turn 40")));
++            assert!(saved.last().unwrap().to_string().contains("native answer"));
++        }
++    }
++
+     #[tokio::test]
+     async fn gateway_provider_receives_native_history_and_legacy_second_turn_is_tenant_scoped() {
+         let _guard = crate::storage::lock_test_env();
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/worker_inference.rs` (modified, +5/-0)
+```diff
+@@ -61,6 +61,11 @@ impl Provider for WorkerInference {
+         )
+         .await
+     }
++    fn supports_compaction(&self) -> bool {
++        // An agent-style worker manages its own conversation. Raw inference
++        // workers rely on the gateway to keep the native history in budget.
++        !self.owns_loop
++    }
+     fn owns_agent_loop(&self) -> bool {
+         self.owns_loop
+     }
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime_tests.rs` (modified, +9/-0)
+```diff
+@@ -757,6 +757,15 @@ async fn byok_exact_route_missing_account_and_legacy_proxy_never_fetch_primary()
+     }
  }
  
- /// Path of the terminal open on `fd`, if it is one.
-@@ -119,7 +122,10 @@ pub fn openpty(rows: u16, cols: u16) -> io::Result<(OwnedFd, OwnedFd)> {
-         return Err(io::Error::last_os_error());
++#[tokio::test]
++async fn byok_gateway_compacts_both_native_providers() {
++    for (provider, server) in [byok_mock(vec![]).await, openai_mock(vec![]).await] {
++        assert!(provider.supports_compaction());
++        assert!(provider.uses_jcode_compaction());
++        server.await.unwrap();
++    }
++}
++
+ #[tokio::test]
+ async fn byok_exact_route_forks_own_model_and_account_state() {
+     let (provider, server) = byok_mock(vec![]).await;
+```
+
+---
+
+### Incident Patch 3: `ff01781d` (2026-12-13)
+**Commit Message**: Skip local MCP announcements when the provider owns the agent loop
+
+**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +7/-6)
+```diff
+@@ -851,13 +851,14 @@ impl Agent {
+     /// Announce MCP tools that became available after the tool list locked,
+     /// by appending a note to the transcript before the next user message.
+     ///
+-    /// Only used on the fixed `mcp` search/call surface (providers
+-    /// without native deferred loading, in any mode but `eager`). The cached
+-    /// tool list must never change, so this appended note, which carries
+-    /// each tool's input schema, is how the model learns about servers that
+-    /// finished connecting mid-session. Each tool is announced once.
++    /// Only used on the fixed `mcp` search/call surface. Agents that own
++    /// their loop receive no local tools, so advertising local names would
++    /// tell them to call tools they cannot access (including on serverless).
+     pub(crate) async fn announce_late_mcp_tools(&mut self) {
+-        if self.mcp_tools_mode == crate::config::McpToolsMode::Eager || self.native_deferred_mcp() {
++        if self.provider.owns_agent_loop()
++            || self.mcp_tools_mode == crate::config::McpToolsMode::Eager
++            || self.native_deferred_mcp()
++        {
+             return;
+         }
+         let current = self.build_filtered_tool_definitions_raw().await;
+```
+
+**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +26/-0)
+```diff
+@@ -198,6 +198,32 @@ impl Provider for ServerlessRelayProvider {
      }
-     // SAFETY: on success both descriptors are fresh and exclusively ours.
--    Ok(unsafe { (OwnedFd::from_raw_fd(master), OwnedFd::from_raw_fd(slave)) })
-+    let master = unsafe { OwnedFd::from_raw_fd(master) };
-+    // SAFETY: as above.
-+    let slave = unsafe { OwnedFd::from_raw_fd(slave) };
-+    Ok((master, slave))
  }
  
- fn clock(id: libc::clockid_t) -> io::Result<Duration> {
++#[tokio::test]
++async fn serverless_relay_does_not_announce_local_mcp_tools() {
++    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++    let registry = Registry::empty();
++    register_fake_deferred_mcp_surface(&registry).await;
++    registry
++        .register(
++            "mcp__local__private".into(),
++            Arc::new(FakeMcpTool {
++                name: "private".into(),
++            }),
++        )
++        .await;
++    let mut agent = Agent::new(Arc::new(ServerlessRelayProvider::default()), registry);
++    let initial_messages = agent.session.messages.len();
++    for mode in [
++        crate::config::McpToolsMode::Auto,
++        crate::config::McpToolsMode::OnDemand,
++    ] {
++        agent.mcp_tools_mode = mode;
++        agent.announce_late_mcp_tools().await;
++        assert!(agent.announced_mcp_tools.is_empty());
++        assert_eq!(agent.session.messages.len(), initial_messages);
++    }
++}
++
+ #[tokio::test]
+ async fn serverless_relay_outer_agent_forwards_native_history_and_saved_system() {
+     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2477** (closed): Renew 13 extraction exceptions expiring 2026-12-07 to 2026-12-09 (@SiavZ)
-- **PR #2466** (closed): ACP: add the opt-in _jcode/* extension (steer, subagents, background tasks, usage) (@SiavZ)
-- **PR #2453** (closed): work_mode: fix /mode switching and pick cost-effective Workers (@tsuna-n)
-- **PR #2450** (closed): fix: restore fmt, clippy, and budget gates on master tip fa9fbd4c0 (@alecuba16)
-- **PR #2446** (closed): fix(tui): align tests and docs with the runtime-widget trim (@alecuba16)
-- **PR #2443** (closed): fix(windows): stop tool and input shells flashing a console window (@KooshaPari)
+- **PR #2678** (closed): Auto-load matching skills instead of waiting for /skillname (@Jawed-lol)
+- **PR #2660** (closed): Detect Ghostty images inside tmux via bundle id and GHOSTTY env (@ashishbinu)
+- **PR #2592** (closed): fix: combined session picker fixes (search, env race, cwd grouping) (@alecuba16)
+- **PR #2586** (closed): fix: clear master's clippy wave, recovery_attach visibility, resume test contracts and budget ratchets (@alecuba16)
+- **PR #2585** (closed): Persist an ACP origin marker on sessions created via the acp adapter (@alecuba16)
+- **PR #2583** (closed): fix: update serverless provider tests to the honored exact model route contract (@alecuba16)
 
 ---
 
@@ -2284,32 +1808,58 @@ the grant. Check the account token locally, then exchange in the background.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Render the TUI before the serverless grant exchange
+## X. Checkpoint serverless relay history at context thresholds and on overflow withou
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/src/agent/compaction.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca633182`: Render the TUI before the serverless grant exchange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67932a83`: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/agent/compaction.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "crates/jcode-env",
-jcode-env = { path = "crates/jcode-env" }
+    // A relay summary request would execute another hosted agent turn. Use
+    // the same thresholds, but build a synchronous local checkpoint instead.
+    pub(super) fn preflight_relay_context(&mut self) {
+        let compaction = self.registry.compaction();
+        let due = {
+            let Ok(manager) = compaction.try_read() else {
+                return;
+            };
+            let history = self.session.provider_messages();
+            manager.should_compact_with(history)
+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
+        };
+        if due {
+            self.checkpoint_relay("threshold");
+        }
+    }
+
+    // The gateway may have executed tools before rejecting the next inference.
+    // Prepare the next continuation, never replay the failed turn here.
+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+            self.checkpoint_relay("context rejection");
+        }
+    }
+
+    fn checkpoint_relay(&mut self, reason: &str) {
+        let (notice, _) = self.request_manual_compaction();
+        logging::inf
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca633182` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67932a83` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

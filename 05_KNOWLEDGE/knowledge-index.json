@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T13:50:30.193Z",
+  "last_updated": "2026-12-13T14:05:13.917Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35161,
+  "total_items": 35163,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfa0851d9d6d7e006af9bf2b5a1a423883fd367744f4ccbe1c57166cb58538f7",
+      "content_hash": "a3ee54d5acfa44d8b076c6d6f983cc518e3f4a90f5e4f8a860bf3aeda27af4fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T13:50:29.781Z"
+      "persisted_at": "2026-12-13T14:05:13.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "570ac69b04a874436af684af7cb9f04cb82ca60c2b90578283d642fbd652074d",
+      "content_hash": "0a4e427477a2e5af2c6148ddf6946881982f889f5f370c121d259db27b819cb0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T13:50:30.193Z"
+      "persisted_at": "2026-12-13T14:05:13.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -113919,9 +113919,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "2a2fed60fcc4496800b8a3a1416a3f825e2832d7c300a9a85b9ece1e34ce7c4c",
+      "content_hash": "6cf4d9e32e2aecaf69f9b0b904f5e05001279b4bbbcefbffc0dd8bb3429e60d6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:51:43.459Z"
+      "persisted_at": "2026-12-13T14:04:59.157Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114027,9 +114027,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "e28427d733aa33e2c9a5e4f2e0037b3a73a786c356bd0c9a816a6a3f49a3100e",
+      "content_hash": "c8a26c97e437999a916c1b417396ea906e0a017cf3e58ed5cab75bf22b880c30",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T18:51:56.758Z"
+      "persisted_at": "2026-12-13T14:05:12.411Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -256262,8 +256262,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "d86d9146",
-      "content_hash": "c91193e38ebef3b365af835afb67dd69528ca35d03915a546c2df0839f3bd19d",
+      "source_version": "67932a83",
+      "content_hash": "97a28002e085e5ee694d0910a2038dc190b4b41aa842962169879c4f9a246e04",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -256376,6 +256376,11 @@
           "number": 13787,
           "title": "handle poisoned swarm locks and malformed handoff and reasoning inputs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13869,
+          "title": "Checkpoint serverless relay history at context thresholds and on overflow withou",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256383,7 +256388,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T03:43:28.600Z",
+      "verified_at": "2026-12-13T14:05:00.130Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256437,10 +256442,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "d86d9146",
-      "content_hash": "935f8254ce94a9f91af2822c768d38e92d282492240b4a5f8052adcdce14bb32",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-13T03:43:30.501Z"
+      "source_version": "67932a83",
+      "content_hash": "604ac431aa5a0dabe91db05cbce525614ac8d0f5f1e6c2fcffa3a4d069c3bc42",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T14:05:01.443Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -256449,10 +256454,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "d86d9146",
-      "content_hash": "eff8ac7721762cec0892a5f7b724e125636bd6780106e471c4753277e4269fff",
+      "source_version": "67932a83",
+      "content_hash": "ccaa74be88a6cf061441da0a0d520e191b1b6e62721039c198b9bc6e35b758e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:43:30.928Z"
+      "persisted_at": "2026-12-13T14:05:01.685Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -256537,9 +256542,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "b550d8e82d1eef612fd2e1cb671dfc68b4ec54dd73b040ba174e5c9fa98f79ca",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-13T03:43:40.260Z"
+      "content_hash": "de36e5185d82e511d6aa015ce840d1cea734fba3816c5a5e304f60593862ebd8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T14:05:11.572Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -256549,9 +256554,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "f56f0f773a8ffc13c8b3491d46b9bcecd5dadeb063d2d41cbe2500ce4a4b03f8",
+      "content_hash": "5e2ca484aa9f42643a90146ccf07b62149b6fed33ccc5e33495977607decd4fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:43:40.663Z"
+      "persisted_at": "2026-12-13T14:05:11.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -280285,10 +280290,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "add790e5",
-      "content_hash": "1fb518daa8d4ab2e418b225df6b242bd9d69497c74b7b6fd270d67c1f4fd0704",
+      "source_version": "67932a83",
+      "content_hash": "faa44da988b56072cbf14dc53f55301e3c78f7fb95a36626a3a425df6616f9dd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:26:26.459Z"
+      "persisted_at": "2026-12-13T14:05:01.167Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -280484,9 +280489,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "e691bd0e2f7b980b8a88fa6f977a341b065a63a775bbbc26d5a7a99e1d3ca8c7",
+      "content_hash": "804290a879abc684c521300a440422b2a2532246c7310ef5b10a6944e7f3b8df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:26:37.086Z"
+      "persisted_at": "2026-12-13T14:05:11.316Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -302035,7 +302040,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "53aa71727a725b388e69cafde74300a3f3b1d96f3dec71fc169e8a32259e1501",
+      "content_hash": "656de3668aee72ee87d57e110de994fe78350a350742b45ebab32e775b068fea",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -302044,7 +302049,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:51:42.796Z",
+      "verified_at": "2026-12-13T14:04:58.468Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -479648,13 +479653,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IJ94-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1HD0-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa21b21c3e096235e09a6aa94d52d834d90c83bbbbd42b255fa614c401ad7224",
+      "content_hash": "794899925b48a0c00296698a67cfbbb72808f6fe342aa7f16e2ce60275f3f746",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T13:50:29.372Z"
+      "persisted_at": "2026-12-13T14:05:13.383Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -491280,6 +491285,32 @@
       "content_hash": "cfaae8433c981674809db5ab1352bf94f3732a01166fc340ab57fe548bd138b9",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T13:50:27.244Z"
+    },
+    "rule-13869": {
+      "learning_id": "rule-13869",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13869,
+      "title": "Checkpoint serverless relay history at context thresholds and on overflow withou",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "67932a83",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T14:05:00.130Z"
+    },
+    "candidate_directive-checkpoint-serverless-relay-history-at-context-thresholds-and-on-overflow-withou": {
+      "item_id": "candidate_directive-checkpoint-serverless-relay-history-at-context-thresholds-and-on-overflow-withou",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1FJQ-checkpoint-serverless-relay-history-at-context-thresholds-and-on-overflow-withou.md",
+      "title": "Checkpoint serverless relay history at context thresholds and on overflow withou",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e49832b2279a223b95a7c98c0d7b84552f049348b05cac9d4238473062f14fbf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T14:05:11.034Z"
     }
   },
   "ai-builder-brain": {

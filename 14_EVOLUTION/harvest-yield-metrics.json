@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T13:50:17.911Z",
-  "total_cycles_completed": 17586,
-  "total_learnings_persisted": 17586,
-  "total_rules_promoted": 15011,
+  "last_updated": "2026-12-13T14:05:00.520Z",
+  "total_cycles_completed": 17588,
+  "total_learnings_persisted": 17588,
+  "total_rules_promoted": 15012,
   "history": [
-    {
-      "timestamp": "2026-12-12T15:07:16.195Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T15:17:18.172Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "learningId": "learn-huggingface-autotrust-jev-35b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T15:17:21.206Z",
       "repository": "zed-industries/zed",
@@ -1403,6 +1389,20 @@
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T14:04:58.817Z",
+      "repository": "inclusionAI/Ming-Image-0.1-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T14:05:00.520Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
