@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T10:22:27.779Z",
+  "last_updated": "2026-12-13T10:37:34.208Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c03b95ef05c16cd57121129d59cc8fa565c8bce2f1a4dc31bb7dd32dc52465f8",
+      "content_hash": "8ae7890147fdaaad33b9c798c8db71c753efe2ab2615729eb5042a304c5b76e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:22:24.962Z"
+      "persisted_at": "2026-12-13T10:37:33.043Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aa2854f482f7e1567a08f9babfe0558896671afc12743f061761531a202c959",
+      "content_hash": "6937a0d7382a2150f40db126a5be528ec335203501ab7dd9ac8b6be752f85252",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:22:25.796Z"
+      "persisted_at": "2026-12-13T10:37:33.548Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -300022,7 +300022,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Lightricks/LTX-2.5",
       "source_version": "hf-lightricks-ltx-2.5",
-      "content_hash": "03a32931b2ff98c4e5e81d8ac15e4a562f27b6f3f0131297934cd8f2e1ba1864",
+      "content_hash": "0f6249bbb509eec8af3bf3272dc7869a9a8bf05c04fb9a38ae591223cc50fb05",
       "dossier_path": "07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md",
       "promoted_rules": [],
@@ -300031,7 +300031,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T16:00:24.057Z",
+      "verified_at": "2026-12-13T10:37:19.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300048,9 +300048,9 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "repository": "Lightricks/LTX-2.5",
       "source_version": "hf-lightricks-ltx-2.5",
-      "content_hash": "24aeff4037d4c5c04a415478cc50171303dcddd1c0f93fa308641543b45c0f50",
+      "content_hash": "a085198ad6cfb1da850c276b35bdd5b483d2efdb42f5dfec71b91e24679a3ce4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T16:00:24.669Z"
+      "persisted_at": "2026-12-13T10:37:19.920Z"
     },
     "rule-9101": {
       "learning_id": "rule-9101",
@@ -300124,9 +300124,9 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "repository": "hf-lightricks-ltx-2.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "f375fd6a94d0fc2b7e55fef65f3e1abd61ff12cc82013246dd4c84a3aea556d3",
+      "content_hash": "b0ad0415e41f90ad277fae79d617c3f23213bb28449b90b2fb1a7a92d2a6041d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T16:00:38.218Z"
+      "persisted_at": "2026-12-13T10:37:31.848Z"
     },
     "rule-9103": {
       "learning_id": "rule-9103",
@@ -463645,9 +463645,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dda384ecb88882d62d1b62280771be66647d13f44d952fd6c4dc126333b14bb",
+      "content_hash": "55faea6323f42cb6a4b008f17c822b3c702c83c35ef369284f0897faa1d7640b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:22:25.426Z"
+      "persisted_at": "2026-12-13T10:37:33.315Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -483604,13 +483604,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N3T8-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MFSW-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ab15685b0ee7f2ba5bc50dbee549de2ca362e18efe720643f10ed2d3a4e956f",
+      "content_hash": "5ad643f5965852929d4611b64a19822a65ab3f381be50ff336a9681ba45492f8",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T07:22:08.012Z"
+      "persisted_at": "2026-12-13T10:37:34.208Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -490405,13 +490405,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2XVW-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MEO3-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb49ed1babfaafc2fe175f734b3d4cf22da1dfc9707931a07c2ccce849e12346",
+      "content_hash": "46dd0ffacae2f462e7104cd39f4eea7008b589b9648fc1eb066b83e060d896e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T10:22:24.525Z"
+      "persisted_at": "2026-12-13T10:37:32.740Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T10:22:18.093Z",
-  "total_cycles_completed": 17557,
-  "total_learnings_persisted": 17557,
+  "last_updated": "2026-12-13T10:37:19.609Z",
+  "total_cycles_completed": 17558,
+  "total_learnings_persisted": 17558,
   "total_rules_promoted": 14989,
   "history": [
-    {
-      "timestamp": "2026-12-12T12:03:48.559Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T12:18:54.018Z",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -1403,6 +1396,13 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T10:37:19.609Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -18659,3 +18659,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-13T10:22:01.726Z |
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `15c6f9ae` | Multi-dimensional audit evidence | 2026-12-13T10:22:09.952Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `227c92e6` | Multi-dimensional audit evidence | 2026-12-13T10:22:18.084Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-13T10:37:19.603Z |
