@@ -1,11 +1,11 @@
 {
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T02:41:07.182Z",
-    "lastVerified": "2026-12-13T02:41:07.182Z",
+    "lastChecked": "2026-12-13T03:29:22.039Z",
+    "lastVerified": "2026-12-13T03:29:22.039Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -14,15 +14,16 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "968b7dc4"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T03:17:19.236Z",
-    "lastVerified": "2026-12-13T03:17:19.236Z",
+    "lastChecked": "2026-12-13T03:29:22.202Z",
+    "lastVerified": "2026-12-13T03:29:22.202Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1336,9 +1337,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-12T21:54:42.637Z",
+    "lastChecked": "2026-12-13T03:29:17.087Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-12T21:54:42.637Z"
+    "lastVerified": "2026-12-13T03:29:17.087Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2257,14 +2258,14 @@
     "officialUrl": "https://github.com/ratatui/ratatui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T18:40:16.530Z",
-    "lastVerified": "2026-12-11T18:40:16.530Z",
+    "lastChecked": "2026-12-13T03:29:11.696Z",
+    "lastVerified": "2026-12-13T03:29:11.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
+    "contentHash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4561,9 +4562,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-12T02:35:38.317Z",
+    "lastChecked": "2026-12-13T03:29:19.567Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-12T02:35:38.317Z"
+    "lastVerified": "2026-12-13T03:29:19.567Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -5138,12 +5139,12 @@
     "lastVerified": "2026-12-12T04:36:39.442Z"
   },
   "goss-org-goss": {
-    "name": "goss-org/goss",
+    "name": "goss",
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T04:36:46.273Z",
-    "lastVerified": "2026-12-12T04:36:46.273Z",
+    "lastChecked": "2026-12-13T03:29:14.589Z",
+    "lastVerified": "2026-12-13T03:29:14.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -5152,7 +5153,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bd552484"
   },
   "anshpay-simbox": {
     "name": "anshpay/simbox",
@@ -9437,5 +9439,29 @@
     "lastChecked": "2026-12-13T03:17:09.243Z",
     "revisionIdentifier": "c637ad7d",
     "lastVerified": "2026-12-13T03:17:09.243Z"
+  },
+  "adobe-structured-data-validator": {
+    "name": "structured-data-validator",
+    "officialUrl": "https://github.com/adobe/structured-data-validator",
+    "lastChecked": "2026-12-13T03:29:09.396Z",
+    "revisionIdentifier": "6918b526",
+    "lastVerified": "2026-12-13T03:29:09.396Z"
+  },
+  "rainbow-me-rainbow": {
+    "name": "rainbow-me/rainbow",
+    "officialUrl": "https://github.com/rainbow-me/rainbow",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T03:29:16.529Z",
+    "lastVerified": "2026-12-13T03:29:16.529Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

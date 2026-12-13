@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "395e7c79",
+    "sourceVersion": "f7111721",
     "license": "MIT",
-    "contentHash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
-    "lastHarvestedAt": "2026-12-11T18:40:17.851Z",
+    "contentHash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
+    "lastHarvestedAt": "2026-12-13T03:29:13.604Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "441a97c4",
+    "sourceVersion": "b0b81dfe",
     "license": "GPL-3.0",
-    "contentHash": "5bd16aa597876a2d9a730bcf80f45f5471888e88c86f10b92408fe34da6ffc7b",
-    "lastHarvestedAt": "2026-12-11T12:09:52.832Z",
+    "contentHash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
+    "lastHarvestedAt": "2026-12-13T03:29:18.227Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {

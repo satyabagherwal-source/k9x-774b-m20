@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-OUD8",
-    "timestamp": "2026-12-11T09:12:07.100Z",
-    "repository": "nats-io/nats.go",
-    "learningId": "learn-github-nats-io-nats-go",
-    "contentHash": "91f4f4cb4c562967cda6159a198666a9ba52d395861493b72b63f80f6dce7b26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-P9N0",
-    "timestamp": "2026-12-11T09:12:26.892Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "2f5cb4a04bc6960f4a312cf9790d4df25a8d49343438fc2b54496f34d58e0f74",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-6JRY",
     "timestamp": "2026-12-11T09:25:53.182Z",
     "repository": "goodrain/rainbond",
@@ -7490,6 +7460,36 @@
     "repository": "zeronsh/zeron",
     "learningId": "learn-github-zeronsh-zeron",
     "contentHash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BL33",
+    "timestamp": "2026-12-13T03:29:13.599Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-BONI",
+    "timestamp": "2026-12-13T03:29:18.222Z",
+    "repository": "rainbow-me/rainbow",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -18590,3 +18590,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `50ebd687` | Multi-dimensional audit evidence | 2026-12-13T02:52:17.205Z |
 | `learn-dom-j-604e00c6` | `project://melbahja-seo` | `dbcb380b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melbahja-seo-learnings.md` | 2026-12-13T02:52:55.743Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `6defff6f` | Multi-dimensional audit evidence | 2026-12-13T03:04:05.175Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `f7111721` | Multi-dimensional audit evidence | 2026-12-13T03:29:13.604Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `b0b81dfe` | Multi-dimensional audit evidence | 2026-12-13T03:29:18.227Z |
+| `learn-dom-f-6a929595` | `project://ratatui-ratatui` | `f7111721` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md` | 2026-12-13T03:29:58.329Z |

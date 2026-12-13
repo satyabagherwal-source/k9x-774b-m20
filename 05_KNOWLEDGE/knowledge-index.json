@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T03:17:25.663Z",
+  "last_updated": "2026-12-13T03:30:07.938Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34920,
+  "total_items": 34926,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c1c067383c55318ebf59ead1c78591c42772f36c2e80c65d85c48df920712b4",
+      "content_hash": "e9dbbf13f004797e78ff8f17a9ebc06875163ba120222c8b5ecc65cd81d7f602",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:04:18.087Z"
+      "persisted_at": "2026-12-13T03:30:07.938Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -266873,8 +266873,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "441a97c4",
-      "content_hash": "5bd16aa597876a2d9a730bcf80f45f5471888e88c86f10b92408fe34da6ffc7b",
+      "source_version": "b0b81dfe",
+      "content_hash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -266912,6 +266912,11 @@
           "number": 13481,
           "title": "don't report exit fee RPC transport failures as errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13786,
+          "title": "link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266919,7 +266924,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T12:09:52.484Z",
+      "verified_at": "2026-12-13T03:29:17.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266961,10 +266966,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "7623594a",
-      "content_hash": "7bb4e7752c9cef6a30f7d982fa86eff01199e9da6662647faf2954c2cd5aee51",
+      "source_version": "b0b81dfe",
+      "content_hash": "33e30bbe60cd8c2ea0d589cfc4b07817c5a5b96346a4735f223be8183e3a6989",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T05:45:37.951Z"
+      "persisted_at": "2026-12-13T03:29:19.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow",
@@ -266973,10 +266978,10 @@
       "relative_path": "08_VERIFICATION/rainbow-me-rainbow-verification-protocol-empirical-defect-shield-for-rainbow-me-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me/rainbow",
       "repository": "rainbow-me/rainbow",
-      "source_version": "441a97c4",
-      "content_hash": "c121ee9447aa7988abe6a47901f628757973ed1c4338336e2fd06e2950fc6d1e",
+      "source_version": "b0b81dfe",
+      "content_hash": "1fb46e60ac4f329aff020944245c0e11b2553bbca070e937fbe75af22d5399ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:09:53.706Z"
+      "persisted_at": "2026-12-13T03:29:19.338Z"
     },
     "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store": {
       "item_id": "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store",
@@ -266998,9 +267003,9 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "2552dc00ac110570e3a8072e6fc7f2d904493477603ddfb5b6a8a322e419a77f",
+      "content_hash": "fbbccea53932a7864fdc8c8a9575af77ef01ffa6d5844b040be4b2cee21edd84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T05:45:51.946Z"
+      "persisted_at": "2026-12-13T03:30:03.090Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings",
@@ -267010,9 +267015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b927b5f33b4aa5946e22dc1891cffb69acdaac77fb3210b61383dc65c828503",
+      "content_hash": "04f7ce980e12c5d32a339e258cd2462b583fefcaee47c3532b9e3e986069ee82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:10:02.504Z"
+      "persisted_at": "2026-12-13T03:30:03.557Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -279791,8 +279796,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "395e7c79",
-      "content_hash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
+      "source_version": "f7111721",
+      "content_hash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -279860,6 +279865,11 @@
           "number": 13539,
           "title": "build(deps): update serde_json and replace yanked crates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13785,
+          "title": "saturate spacing magnitudes above i16::MAX",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279867,7 +279877,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:40:17.536Z",
+      "verified_at": "2026-12-13T03:29:13.151Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279909,10 +279919,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "395e7c79",
-      "content_hash": "5b9433ec7d73540bc8184564df6fbb212ed666ec3273a5b0a9c650d5f0fac420",
+      "source_version": "f7111721",
+      "content_hash": "c2cdc3e32016f9f94684f9560bc418e345897e94c56377dd1ff777da3d7e05a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:40:18.439Z"
+      "persisted_at": "2026-12-13T03:29:14.428Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -279921,10 +279931,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "395e7c79",
-      "content_hash": "cd15d5342aab9e788fa4daa4369e2d1d64a172471a337fe4dde72d99bce9848b",
+      "source_version": "f7111721",
+      "content_hash": "4ac04b27b64d9b685a7b76d05c99ffb530020c38f26558a12c8e1f7106849b7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:40:18.664Z"
+      "persisted_at": "2026-12-13T03:29:14.737Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -279998,9 +280008,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9f802d7870af3b87367804649449df3c5ae790585f5b0505dba9639fdbee1bc",
+      "content_hash": "639e8cfbf0f38e7305a0d9a4e28bbd7ce84faa77b6a8b7f16d2a50df77c5ef53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T18:40:31.358Z"
+      "persisted_at": "2026-12-13T03:30:01.390Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -280010,9 +280020,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "05773cbc0310647399ab9bc968cac2996c8aa5c92713f6cf4416a91c02a99a8a",
+      "content_hash": "d4a5c568d8a5c71b5bb6a12346196899e2d753db174a0367378be6b141c6c9f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:40:31.656Z"
+      "persisted_at": "2026-12-13T03:30:01.739Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -306557,9 +306567,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1795293a25a42544d8c76278db4cf256527b18159d3a8d5b73699ed7ca449e0",
+      "content_hash": "0b8f237753b7a543403e6a3af1745116d7a935aaadde8f4dd67687f84bc39327",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:04:17.583Z"
+      "persisted_at": "2026-12-13T03:30:07.194Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -463320,9 +463330,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ac80410cf46cd054c608fd8df9eb2180e0b21539cd86cec0a03175609c14be6",
+      "content_hash": "2b912ee5d764956898ba926a707c6c66d81fd6c0075781371585cd698f332cf7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:04:17.858Z"
+      "persisted_at": "2026-12-13T03:30:07.623Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476819,13 +476829,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FIJI-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CQ42-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e2c0f1d43e6c85a82ce25de293b08b40e7587fd755a587be0769b3fe594ed4e",
+      "content_hash": "72d27332e71ea0deec5ec7eb9714dc1813f77065389c39005cd8c38b42620e9b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T03:04:17.314Z"
+      "persisted_at": "2026-12-13T03:30:06.771Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -487789,6 +487799,82 @@
       "content_hash": "68b67355f4628f523ed0a5c9d0b81dcebc1047c463c2ddd0feafac64e84e673a",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T03:04:14.510Z"
+    },
+    "rule-13785": {
+      "learning_id": "rule-13785",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13785,
+      "title": "saturate spacing magnitudes above i16::MAX",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "f7111721",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T03:29:13.151Z"
+    },
+    "candidate_directive-saturate-spacing-magnitudes-above-i16-max": {
+      "item_id": "candidate_directive-saturate-spacing-magnitudes-above-i16-max",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BLF6-saturate-spacing-magnitudes-above-i16-max.md",
+      "title": "saturate spacing magnitudes above i16::MAX",
+      "repository": "ratatui/ratatui",
+      "source_version": "f7111721",
+      "content_hash": "f558d345d08fc093fd298ddd74967a7be19aea6667a9933f6633099a1c7073ec",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-13T03:29:14.036Z"
+    },
+    "rule-13786": {
+      "learning_id": "rule-13786",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13786,
+      "title": "link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "b0b81dfe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T03:29:17.859Z"
+    },
+    "candidate_directive-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra": {
+      "item_id": "candidate_directive-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BOYK-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra.md",
+      "title": "link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
+      "repository": "rainbow-me/rainbow",
+      "source_version": "b0b81dfe",
+      "content_hash": "c9b273d9c84778bfbfe47e5cd7f1c3c967a95b3695757a02102ac60cd0b8021a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-13T03:29:18.621Z"
+    },
+    "candidate_directive-layout-saturate-spacing-magnitudes-above-i16-max": {
+      "item_id": "candidate_directive-layout-saturate-spacing-magnitudes-above-i16-max",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CLL6-layout-saturate-spacing-magnitudes-above-i16-max.md",
+      "title": "layout): saturate spacing magnitudes above i16::MAX",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eeb991d3ccd946b76b0d169466c53b3ef44c5b2a74c9793d12d6eed3164bafee",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-13T03:30:00.907Z"
+    },
+    "candidate_directive-perps-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra": {
+      "item_id": "candidate_directive-perps-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CMYU-perps-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra.md",
+      "title": "perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb52fffae1ea3fe0fc6ba781385262e194c88eb0e29487c3dcc8ad4b7e785403",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-13T03:30:02.695Z"
     }
   },
   "ai-builder-brain": {

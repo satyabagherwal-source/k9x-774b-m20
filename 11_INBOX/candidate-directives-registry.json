@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T03:17:24.868Z",
+  "last_updated": "2026-12-13T03:30:06.771Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-FIJI",
+      "id": "CD-CQ42",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FIJI-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-CQ42-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -141604,6 +141604,59 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7BC2BC-web-screen-local-serve-web-requests-by-h.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-BLF6",
+      "directive_title": "saturate spacing magnitudes above i16::MAX",
+      "source_repo": "ratatui/ratatui",
+      "source_commit": "f7111721",
+      "staged_file": "11_INBOX/candidate-directives/CD-BLF6-saturate-spacing-magnitudes-above-i16-max.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-BOYK",
+      "directive_title": "link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
+      "source_repo": "rainbow-me/rainbow",
+      "source_commit": "b0b81dfe",
+      "staged_file": "11_INBOX/candidate-directives/CD-BOYK-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-CLL6",
+      "directive_title": "layout): saturate spacing magnitudes above i16::MAX",
+      "source_repo": "ratatui-ratatui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CLL6-layout-saturate-spacing-magnitudes-above-i16-max.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-CMYU",
+      "directive_title": "perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
+      "source_repo": "rainbow-me-rainbow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CMYU-perps-link-perp-markets-and-spot-tokens-underlying-asset-perp-info-spot-tra.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-346A10",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-346A10-requirements-replace-orjson-with-meteorj.md",
       "staged_date": "2026-12-13"
     }
   ]

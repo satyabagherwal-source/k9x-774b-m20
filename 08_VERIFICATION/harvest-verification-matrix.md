@@ -18557,3 +18557,6 @@
 | `CYCLE-20261213-02WF` | `2026-12-13T02:52:17.199Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13783` | Yes (`0131b613...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T02:52:55.743Z` | `melbahja-seo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-604E00C6` [Domain J] | Yes (`a9a97dad...`) |
 | `CYCLE-20261213-F96A` | `2026-12-13T03:04:05.170Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13784` | Yes (`28a9d0af...`) |
+| `CYCLE-20261213-BL33` | `2026-12-13T03:29:13.599Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13785` | Yes (`d0810afa...`) |
+| `CYCLE-20261213-BONI` | `2026-12-13T03:29:18.222Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13786` | Yes (`e0f0abfa...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T03:29:58.329Z` | `ratatui-ratatui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6A929595` [Domain F] | Yes (`b4e2e9f7...`) |

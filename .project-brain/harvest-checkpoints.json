@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T03:04:05.185Z",
+  "last_updated": "2026-12-13T03:29:18.239Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
-      "verified_at": "2026-12-11T18:40:17.860Z",
+      "content_hash": "d0810afa4febaa13261df01dd9743e76a50e9dbdec8a44bffb6ccef1808f345f",
+      "verified_at": "2026-12-13T03:29:13.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:40:17.860Z"
+      "last_updated": "2026-12-13T03:29:13.614Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -12801,14 +12801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rainbow-me-rainbow",
-      "content_hash": "5bd16aa597876a2d9a730bcf80f45f5471888e88c86f10b92408fe34da6ffc7b",
-      "verified_at": "2026-12-11T12:09:52.840Z",
+      "content_hash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
+      "verified_at": "2026-12-13T03:29:18.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:09:52.840Z"
+      "last_updated": "2026-12-13T03:29:18.238Z"
     },
     "zoontek/react-native-permissions": {
       "repository": "zoontek/react-native-permissions",

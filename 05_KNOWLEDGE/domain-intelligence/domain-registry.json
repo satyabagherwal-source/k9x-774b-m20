@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T03:17:25.259Z",
-  "total_records": 3968,
+  "last_updated": "2026-12-13T03:30:07.194Z",
+  "total_records": 3969,
   "domains": {
     "A": {
       "total": 40,
@@ -1475,7 +1475,7 @@
       ]
     },
     "F": {
-      "total": 179,
+      "total": 180,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1655,7 +1655,8 @@
         "DOM-F-3A4956AA",
         "DOM-F-42E37CE8",
         "domain_intelligence-design-intelligence-francisring-prism-core-invariants",
-        "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-francisring-prism-learnings-core-invariants",
+        "DOM-F-6A929595"
       ]
     },
     "G": {
@@ -24872,8 +24873,8 @@
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "7bb4e7752c9cef6a30f7d982fa86eff01199e9da6662647faf2954c2cd5aee51",
-      "created_at": "2026-12-08T05:45:37.951Z"
+      "content_hash": "33e30bbe60cd8c2ea0d589cfc4b07817c5a5b96346a4735f223be8183e3a6989",
+      "created_at": "2026-12-13T03:29:19.009Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -24881,8 +24882,8 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-learnings-architecture-intelligence-rainbow-me-rainbow-learni.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "2552dc00ac110570e3a8072e6fc7f2d904493477603ddfb5b6a8a322e419a77f",
-      "created_at": "2026-12-08T05:45:51.946Z"
+      "content_hash": "fbbccea53932a7864fdc8c8a9575af77ef01ffa6d5844b040be4b2cee21edd84",
+      "created_at": "2026-12-13T03:30:03.090Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants",
@@ -26952,8 +26953,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "5b9433ec7d73540bc8184564df6fbb212ed666ec3273a5b0a9c650d5f0fac420",
-      "created_at": "2026-12-11T18:40:18.439Z"
+      "content_hash": "c2cdc3e32016f9f94684f9560bc418e345897e94c56377dd1ff777da3d7e05a5",
+      "created_at": "2026-12-13T03:29:14.428Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -26961,8 +26962,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "d9f802d7870af3b87367804649449df3c5ae790585f5b0505dba9639fdbee1bc",
-      "created_at": "2026-12-11T18:40:31.358Z"
+      "content_hash": "639e8cfbf0f38e7305a0d9a4e28bbd7ce84faa77b6a8b7f16d2a50df77c5ef53",
+      "created_at": "2026-12-13T03:30:01.390Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -33064,8 +33065,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c1795293a25a42544d8c76278db4cf256527b18159d3a8d5b73699ed7ca449e0",
-      "created_at": "2026-12-13T03:04:17.583Z"
+      "content_hash": "0b8f237753b7a543403e6a3af1745116d7a935aaadde8f4dd67687f84bc39327",
+      "created_at": "2026-12-13T03:30:07.194Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -70054,6 +70055,48 @@
       "repository": "melbahja-seo-learnings",
       "content_hash": "5d55c866fc9087c6705752bb6afdb71e36c0fed4f81b97aad07553c74464606c",
       "created_at": "2026-12-13T02:53:00.301Z"
+    },
+    "DOM-F-6A929595": {
+      "record_id": "DOM-F-6A929595",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "layout): saturate spacing magnitudes above i16::MAX",
+      "content": "When implementing operations in `ratatui-core/src/layout/layout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "b4e2e9f71fe6c94dd66b264b0ec7f106cab0f1312e81992b4612ffdc2ed1c83a",
+      "summary": "Prevents defects observed in production commit `fed851dd`: layout): saturate spacing magnitudes above i16::MAX. Unvalidated execution paths  -> When implementing operations in `ratatui-core/src/layout/layout.rs`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "provenance": {
+        "source_uri": "project://ratatui-ratatui/ratatui-ratatui-learnings.md",
+        "source_version": "f7111721",
+        "observed_at": "2026-12-13T03:29:11.837Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ratatui-ratatui)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of ratatui-ratatui"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T03:29:58.244Z"
     }
   }
 }

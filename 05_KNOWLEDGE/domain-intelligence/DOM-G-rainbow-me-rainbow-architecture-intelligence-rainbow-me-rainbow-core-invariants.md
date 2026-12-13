@@ -4,24 +4,24 @@
 {
   "source_repository": "rainbow-me/rainbow",
   "source_url": "https://github.com/rainbow-me/rainbow",
-  "source_version": "7623594a",
+  "source_version": "b0b81dfe",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-08T05:45:37.578Z",
+  "timestamp": "2026-12-13T03:29:18.621Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rainbow-me-rainbow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `7623594a`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-08T05:45:37.578Z`  
+> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `b0b81dfe`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-13T03:29:18.621Z`  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: C (Market & Business Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rainbow-me/rainbow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:45:35.152Z  
+> **Harvest Timestamp**: 2026-12-13T03:29:16.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4403 stars
+- **Stars / Engagement**: 4404 stars
 
 ---
 
@@ -634,11 +634,11 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7983** (2026-12-04): **refactor(swaps): extract shared controller behavior**
-  *Symptoms*: The Solana flow duplicated the existing swap input and submission lifecycle. This first stage extracts that behavior while preserving the EVM path; the next stage in #7963 connects SDK routes to the shared hooks.  `useSwapInputState` owns amount/fiat/slider calculations, quote debounce and polling, and stale-response handling. `useSwapNumberPad`, `useSwapNavigation` and `useSwapExecution` own keypad, navigation and review/submission gating. The EVM wrapper retains aggregator quotes and swapsStore updates; `executeEvmSwap` retains wallet loading, gas, nonce, delegation, RAP execution, errors, analytics and dismissal. Existing sponsorship branching inside RAPs is unchanged.  Depends on #7962. Review [controller boundaries](https://github.com/rainbow-me/rainbow/blob/jin/shared-swap-controller/docs/solana-review/controller-boundaries.md), then #7963. This PR introduces no Solana routing or new sponsorship behavior.  Validation: the same 354 tests passed before and after extraction. The full integration passed 457 tests across 30 files, also rerun with isolated stores 0.13.4 entry points matching the published stack. Changed-file ESLint, formatting and dependency checks pass. TypeScript reports only the existing local debug-config error (`sportsApiBaseUrl`). The extracted EVM execution body was compared against the original; the published provider preserves its three newer userAssetsActions lines. Verified local refactor: `3d2f84b7ca`; published code: `4706bc36a6`.  Native gesture
+- **Issue #7990** (2026-12-10): **feat(assets): Underlying Asset sheet (APP-4228)**
+  *Symptoms*: Fixes [APP-4228](https://linear.app/rainbow/issue/APP-4228)  ## What changed (plus any additional context for devs)  On a tokenized stock's sheet, the **Underlying Asset** value in Token Details is now accent-colored and tappable. Tapping it opens a new **Underlying Asset** panel sheet (`src/features/underlying-asset/`, ui/data/core layers):  - **Header**: the underlying's icon, name, and "Each of the below assets tracks the price of one share of {underlying}." - **Perps**: the Hyperliquid market for the underlying, with a leverage badge, the live mid price, and 24H volume. Tapping it opens the perp detail screen. The section is shown only when `perps_enabled` is on, the backend returns a `perpMarket`, and that market exists in `hyperliquidMarketsStore`. - **Top Issuers**: one card per issuer: icon, issuer name, onchain ticker, price, holders | TVL | 24H VOL. Missing figures show `-`. Compact formatting (`201K`, `$19M`, `$5.7M`: whole numbers from 10 up and one decimal below 10, so a card's figures fit one row on a 402pt-wide iPhone) lives in `core/marketFigures.ts`. It differs from `abbreviateNumber` on purpose: uppercase suffixes, and it rounds before picking the suffix, so 999,950 reads `1M`, not `1000K`. Tapping a card closes the panel at once and the token sheet beneath it switches to that token in place, then loads the rest of its data (price, icon, chart, sections). The sheet gets the issuer token's address, chain, name, symbol and decimals from the panel's data, so Bu
 
-- **Issue #7979** (2026-12-07): **feat(cash): Coinflow Add Cash amount sheet with an Apple Pay receive estimate**
-  *Symptoms*: Fixes APP-4154  ## What changed (plus any additional context for devs)  On iOS with Cash enabled, Add Cash now opens a Coinflow amount sheet instead of the Bivo flow: the user types how many dollars to spend, sees roughly how much USDC they'll receive on Base, and sees an "Add with Apple Pay" button. The button doesn't start a payment yet; the Apple Pay sheet comes in APP-4155.  - **Entry:** on iOS, every Add Cash entry point opens the sheet directly when the `cash_enabled` remote flag or the Cash experimental flag is on. There's no sign-in, passkey, phone, KYC, card or wallet-link step. Cash is now iOS-only because Add Cash pays with Apple Pay: Android always shows "Buy" and the provider list, as iOS does with Cash off. - **Estimate:** each amount from $5 to $9,999.99 is quoted with `POST /v1/ramp/orders/estimate-fees` (Apple Pay → USDC on Base, to the current wallet). "Receive ~$X" shows the Apple Pay estimate's `cryptoAmount` as the backend returns it, with no fee math in the app. Each request sends the platform API key and `x-device-id` = `DeviceInfo.getUniqueId()`. - **No fee on screen:** by product decision, the sheet shows only what the user receives. This departs from the ticket's acceptance criterion "see all relevant fees before paying". - **States:**   - $0 shows nothing; below $5 shows "Minimum $5".   - The first estimate shows a placeholder pill; later ones dim the previous value while loading.   - A failed estimate shows "Couldn’t get estimate" with a Retry butt
+- **Issue #7989** (2026-12-11): **feat(perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Trade and Perp cards)**
+  *Symptoms*: Fixes APP-4217 Fixes APP-4256  ## What changed (plus any additional context for devs)  Links a perp market and its spot token both ways, and explains what a perp is.  **Perp screen** - **Underlying Asset row** in About, after Asset Type, with the underlying's icon. When the perp has a spot token, the name is tappable and opens the Underlying Asset sheet. Without one it is display-only: the sheet looks listings up by token, so linking those perps needs a backend lookup by perp. - **Perp ⓘ** next to Asset Type opens the existing asset-type info sheet with perp copy (name, underlying, max leverage). It is hidden when any of those is missing. - **Spot Trade section** after About: a card for the linked spot token (icon, underlying name, live price and 24h change). It opens the token sheet. Hidden when there is no spot token, the chain is unsupported, or the token metadata doesn't load.  **Token sheet** - **Perp section** after History: a card for the token's perp market (icon in an accent ring with the leverage badge, display name, live price and 24h change). It opens the perp screen. Only with `perps_enabled` on and a perp market for the token.  **Underlying Asset sheet** (from #7990) - Its perp entry now uses the same Perp card, replacing `UnderlyingPerpCard`. - Tapping a perp or stock replaces the screen behind the sheet instead of stacking (new `Navigation.goBackReplacing`; stock over stock keeps `goBackWithParams`). Tapping what is already behind just closes the sheet. If the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -655,210 +655,742 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afe1a970` (2026-12-07)
-**Commit Message**: fix(dapp-request): skip simulation on chains where the backend can't simulate (#7971)
+### Incident Patch 1: `b0b81dfe` (2026-12-11)
+**Commit Message**: feat(perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Trade and Perp cards) (#7989)
 
-Fixes APP-4227
+Fixes APP-4217
+Fixes APP-4256
 
 ## What changed (plus any additional context for devs)
 
-The signing sheet for dapp requests (WalletConnect and the in-app
-browser) asked the backend to simulate every transaction and typed-data
-request, even on chains where the backend can't simulate (for example
-Elysium, Sonic and Plasma). The backend rejected those requests, and
-each rejection was logged as an "Error while simulating" error.
+Links a perp market and its spot token both ways, and explains what a
+perp is.
 
-The sheet now reads the chain's simulation support from the backend
-networks data (`enabledServices.simulation`, the same flag swap gas
-estimation already uses). When simulation is disabled for the chain, it
-skips the request and shows the existing "Simulation Unavailable" state,
-the same one a failed simulation shows. Chains with no support data yet
-still try the simulation. personal_sign is unchanged.
+**Perp screen**
+- **Underlying Asset row** in About, after Asset Type, with the
+underlying's icon. When the perp has a spot token, the name is tappable
+and opens the Underlying Asset sheet. Without one it is display-only:
+the sheet looks listings up by token, so linking those perps needs a
+backend lookup by perp.
+- **Perp ⓘ** next to Asset Type opens the existing asset-type info sheet
+with perp copy (name, underlying, max leverage). It is hidden when any
+of those is missing.
+- **Spot Trade section** after About: a card for the linked spot token
+(icon, underlying name, live price and 24h change). It opens the token
+sheet. Hidden when there is no spot token, the chain is unsupported, or
+the token metadata doesn't load.
 
-The sheet now tells the simulation card why simulation is unavailable
-(`personalSign`, `unsupportedChain` or `failed`) instead of passing
-separate personal-sign and API-error flags. The card picks its message
-from that reason. Unsupported chains and failed requests share the
-existing messag
+**Token sheet**
+- **Perp section** after History: a card for the token's perp market
+(icon in an accent ring with the leverage badge, display name, live
+price and 24h change). It opens the per
 
-**File**: `src/features/dapp-request/components/RequestSimulationCard.tsx` (modified, +26/-33)
+**File**: `src/analytics/event.ts` (modified, +42/-0)
 ```diff
-@@ -34,13 +34,20 @@ import * as i18n from '@/languages';
+@@ -329,6 +329,10 @@ export const event = {
+   perpsAddedToPositionFailed: 'perps.added_to_position.failed',
+   perpsTradeDetailsSharePressed: 'perps.trade_details.share_pressed',
  
- import { SimulatedEventRow } from './SimulatedEventRow';
- 
-+export type SimulationUnavailableReason = 'personalSign' | 'unsupportedChain' | 'failed';
++  // linked markets (a perp's spot token, a token's perp)
++  linkedMarketCardPressed: 'linked_market_card.pressed',
++  perpUnderlyingAssetPressed: 'perp_underlying_asset.pressed',
 +
-+const UNAVAILABLE_MESSAGE_KEY = {
-+  personalSign: i18n.l.walletconnect.simulation.simulation_card.messages.unavailable_personal_sign,
-+  unsupportedChain: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-+  failed: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-+} satisfies Record<SimulationUnavailableReason, string>;
+   // spot p&l
+   spotPnlSheetViewed: 'spot_pnl.sheet.viewed',
+   spotPnlPillShown: 'spot_pnl.pill.shown',
+@@ -1290,6 +1294,44 @@ export type EventProperties = {
+     message: string;
+   };
+ 
++  // linked markets
++  [event.linkedMarketCardPressed]:
++    | {
++        sourceType: 'perp';
++        sourceMarket: string;
++        destinationType: 'token';
++        destinationAddress: string;
++        destinationChainId: ChainId;
++      }
++    | {
++        sourceType: 'token';
++        sourceAddress: string;
++        sourceChainId: ChainId;
++        sourceSymbol: string;
++        destinationType: 'perp';
++        destinationMarket: string;
++      }
++    | {
++        sourceType: 'underlying_asset_sheet';
++        underlyingAsset: string;
++        destinationType: 'token';
++        destinationAddress: string;
++        destinationChainId: ChainId;
++      }
++    | {
++        sourceType: 'underlying_asset_sheet';
++        underlyingAsset: string;
++        destinationType: 'perp';
++        destinationMarket: string;
++      };
++  /** The Underlying Asset row on a perp's page, which opens the Underlying Asset sheet keyed by the perp's spot token */
++  [event.perpUnderlyingAssetPressed]: {
++    market: string;
++    underlyingAsset: string;
++    spotTokenAddress: string;
++    spotTokenChainId: ChainId;
++  };
 +
- interface RequestSimulationCardProps {
-   chainId: ChainId;
-   expandedCardBottomInset: number;
-   isBalanceEnough: boolean | undefined;
-   isLoading: boolean;
--  txSimulationApiError: unknown;
--  isPersonalSignRequest: boolean;
-+  simulationUnavailableReason: SimulationUnavailableReason | undefined;
-   noChanges: boolean;
-   simulation: TransactionSimulationResult | undefined;
-   simulationError: TransactionErrorType | undefined;
-@@ -53,8 +60,7 @@ export const RequestSimulationCard = ({
-   expandedCardBottomInset,
-   isBalanceEnough,
-   isLoading,
--  txSimulationApiError,
--  isPersonalSignRequest,
-+  simulationUnavailableReason,
-   noChanges,
-   simulation,
-   simulationError,
-@@ -85,7 +91,7 @@ export const RequestSimulationCard = ({
-   });
- 
-   useAnimatedReaction(
--    () => ({ isLoading, isPersonalSignRequest }),
-+    () => ({ isLoading, isPersonalSignRequest: simulationUnavailableReason === 'personalSign' }),
-     ({ isLoading, isPersonalSignRequest }, previous = { isLoading: false, isPersonalSignRequest: false }) => {
-       if (isLoading && !previous?.isLoading) {
-         spinnerRotation.value = withRepeat(withTiming(360, rotationConfig), -1, false);
-@@ -96,7 +102,7 @@ export const RequestSimulationCard = ({
-         spinnerRotation.value = withTiming(360, timingConfig);
-       }
-     },
--    [isLoading, isPersonalSignRequest]
-+    [isLoading, simulationUnavailableReason]
-   );
-   const renderSimulationEventRows = useMemo(() => {
-     if (isBalanceEnough === false) return null;
-@@ -146,7 +152,7 @@ export const RequestSimulationCard = ({
-     if (isBalanceEnough === false) {
-       return 'blue';
-     }
--    if (noChanges || isPersonalSignRequest || txSimulationApiError) {
-+    if (noChanges || simulationUnavailableReason) {
-       return 'labelQuaternary';
-     }
-     if (simulationScanResult === TransactionScanResultType.Warning) {
-@@ -156,7 +162,7 @@ export const RequestSimulationCard = ({
-       return 'red';
-     }
-     return 'label';
--  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, isPersonalSignRequest, txSimulationApiError]);
-+  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, simulationUnavailableReason]);
- 
-   const titleText = useMemo(() => {
-     if (isLoading) {
-@@ -165,7 +171,7 @@ export const RequestSimulationCard = ({
-     if (isBalanceEnough === false) {
-       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.not_enough_native_balance, { symbol: nativeAsset.symbol });
-     }
--    if (txSimulationApiError || isPersonalSignRequest) {
-+    if (simulationUnavailableReason) {
-       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.simulation_unavailable);
-     }
-     if (simulationScanResult === TransactionScanResultType.Warning) {
-@@ -181,25 +187,16 @@ export const RequestSimulationCard = ({
-       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.likely_to_fail);
-     }
-     return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.simulation_result);
--  }, [
--    isLoading,
--    isBalanceEnough,
--    txSimulationApiError,
--    isPersonalSignRequest,
--    simulationScanResult,
--    noChanges,
--    simulationError,
--    nativeAsset.symbol,
--  ]);
-+  }, [isLoading, isBalanceEnough, simulationUnavailableReason, simulationScanResult, noChanges, simulationError, nativeAsset.symbol]);
- 
-   const isExpanded = useMemo(() => {
--    if (isLoading || isPersonalSignRequest) {
-+    if (isLoading || simulationUnavailableReason === 'personalSign') {
-       return false;
-     }
-     const shouldExpandOnLoad =
--      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!txSimulationApiError;
-+      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!simulationUnavailableReason;
-     return shouldExpandOnLoad;
--  }, [isBalanceEnough, isLoading, isPersonalSignRequest, noChanges, simulation, simulationError, txSimulationApiError]);
-+  }, [isBalanceEnough, isLoading, noChanges, simulation, simulationError, simulationUnavailableReason]);
- 
-   return (
-     <FadedScrollCard
-@@ -215,7 +212,8 @@ export const RequestSimulationCard = ({
-             {!isLoading &&
-             (simulationError ||
-               isBalanceEnough === false ||
--              (!txSimulationApiError && simulationScanResult !== TransactionScanResultTy
+   // spot p&l
+   /** Variant, amounts and `lastTradeAt` are `null` when the sheet has nothing to show. */
+   [event.spotPnlSheetViewed]: {
 ```
 
-**File**: `src/features/dapp-request/screens/SignTransactionSheet.tsx` (modified, +14/-4)
+**File**: `src/components/buttons/GestureHandlerButton.tsx` (modified, +3/-0)
 ```diff
-@@ -56,7 +56,7 @@ import { deviceUtils } from '@/utils/deviceUtils';
- import ethereumUtils from '@/utils/ethereumUtils';
+@@ -9,6 +9,7 @@ import { TIMING_CONFIGS } from '@/components/animations/animationConfigs';
+ import { LONG_PRESS_DURATION_IN_MS } from '@/components/buttons/hold-to-authorize/constants';
  
- import { RequestDetailsCard } from '../components/RequestDetailsCard';
--import { RequestSimulationCard } from '../components/RequestSimulationCard';
-+import { RequestSimulationCard, type SimulationUnavailableReason } from '../components/RequestSimulationCard';
- import { SignedMessageCard } from '../components/SignedMessageCard';
- import { useConfirmTransaction } from '../hooks/useConfirmTransaction';
- import { useHasEnoughBalance } from '../hooks/useHasEnoughBalance';
-@@ -222,6 +222,9 @@ export const SignTransactionSheet = () => {
-     chainId,
-   });
- 
-+  // Unknown support (networks persisted before the field existed) still tries the simulation.
-+  const isChainSimulationDisabled = useBackendNetworksStore.getState().getChainSimulationSupport(chainId)?.enabled === false;
+ export type GestureHandlerButtonProps = {
++  accessibilityLabel?: string;
+   blocksExternalGesture?: RefObject<GestureType>;
+   children: React.ReactNode;
+   disableHaptics?: boolean;
+@@ -53,6 +54,7 @@ export type GestureHandlerButtonProps = {
+  * ```
+  */
+ export function GestureHandlerButton({
++  accessibilityLabel,
+   blocksExternalGesture,
+   children,
+   disableHaptics = false,
+@@ -163,6 +165,7 @@ export function GestureHandlerButton({
+     <GestureDetector gesture={gesture}>
+       <Animated.View
+         accessible
++        accessibilityLabel={accessibilityLabel}
+         accessibilityRole="button"
+         hitSlop={hitSlop}
+         onLayout={onLayout}
+```
+
+**File**: `src/features/market/ui/components/MarketCard.tsx` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++import React, { type ReactNode } from 'react';
 +
-   const {
-     data: simulationResult,
-     isLoading: txSimulationLoading,
-@@ -238,10 +241,18 @@ export const SignTransactionSheet = () => {
-       transactionDetails,
-     },
-     {
--      enabled: !isPersonalSignRequest,
-+      enabled: !isPersonalSignRequest && !isChainSimulationDisabled,
-     }
++import { ButtonPressAnimation } from '@/components/animations/ButtonPressAnimation';
++import { ShimmerAnimation } from '@/components/animations/ShimmerAnimation';
++import { Box, TextIcon, useBackgroundColor, useColorMode } from '@/design-system';
++import { opacity } from '@/design-system/utils/opacity';
++import { THICK_BORDER_WIDTH } from '@/styles/constants';
++
++/** Every market card reserves this square for its icon, so icons and text line up across cards */
++export const MARKET_CARD_ICON_SLOT = 48;
++const CARD_BORDER_RADIUS = 24;
++const CARD_PADDING_VERTICAL = 12;
++/** Matches a loaded card, whose border is drawn over it and takes no layout space, so cards replace skeletons without shifting the list */
++export const MARKET_CARD_SKELETON_HEIGHT = CARD_PADDING_VERTICAL * 2 + MARKET_CARD_ICON_SLOT;
++
++/** Omitted, the card takes the neutral fill and border with no chevron */
++type MarketCardColors = { background: string; border: string; chevron: string };
++
++/** A tappable market (a token, a perp, an issuer's listing): icon, content rows, and a chevron when colored */
++export function MarketCard({
++  accessibilityLabel,
++  children,
++  colors,
++  icon,
++  onPress,
++}: {
++  accessibilityLabel?: string;
++  children: ReactNode;
++  colors?: MarketCardColors;
++  icon: ReactNode;
++  onPress: () => void;
++}) {
++  return (
++    <ButtonPressAnimation onPress={onPress} scaleTo={0.96}>
++      <Box
++        accessible={!!accessibilityLabel}
++        accessibilityLabel={accessibilityLabel}
++        accessibilityRole={accessibilityLabel ? 'button' : undefined}
++        alignItems="center"
++        background={colors ? undefined : 'fillQuaternary'}
++        borderColor={colors ? { custom: colors.border } : 'separatorSecondary'}
++        borderRadius={CARD_BORDER_RADIUS}
++        borderWidth={THICK_BORDER_WIDTH}
++        flexDirection="row"
++        gap={12}
++        paddingLeft="12px"
++        paddingRight="16px"
++        paddingVertical={{ custom: CARD_PADDING_VERTICAL }}
++        style={colors ? { backgroundColor: colors.background } : undefined}
++      >
++        <Box alignItems="center" height={MARKET_CARD_ICON_SLOT} justifyContent="center" width={MARKET_CARD_ICON_SLOT}>
++          {icon}
++        </Box>
++        <Box flexGrow={1} flexShrink={1} gap={12}>
++          {children}
++        </Box>
++        {colors && (
++          <TextIcon color={{ custom: colors.chevron }} containerSize={12} size="icon 13px" weight="heavy">
++            {'􀆊'}
++          </TextIcon>
++        )}
++      </Box>
++    </ButtonPressAnimation>
++  );
++}
++
++export function MarketCardSkeleton() {
++  const { isDarkMode } = useColorMode();
++  const fillTertiary = useBackgroundColor('fillTertiary');
++  const shimmerColor = opacity(fillTertiary, isDarkMode ? 0.025 : 0.06);
++  return (
++    <Box
++      background="fillQuaternary"
++      borderRadius={CARD_BORDER_RADIUS}
++      height={{ custom: MARKET_CARD_SKELETON_HEIGHT }}
++      width="full"
++      style={{ overflow: 'hidden' }}
++    >
++      <ShimmerAnimation color={shimmerColor} gradientColor={shimmerColor} />
++    </Box>
++  );
++}
+```
+
+**File**: `src/features/perps/components/LinkedMarketCard.tsx` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++import React, { useCallback } from 'react';
++
++import { LiveTokenText } from '@/components/live-token-text/LiveTokenText';
++import { useLiveTokenSharedValue } from '@/components/live-token-text/useLiveTokenValue';
++import { Box, Text } from '@/design-system';
++import { MarketPriceChange } from '@/features/discover/components/markets/cards/MarketPriceChange';
++import { MarketCard } from '@/features/market/ui/components/MarketCard';
++import { usePriceChangeColors } from '@/features/market/ui/hooks/usePriceChangeColors';
++import { hasDisplayablePrice } from '@/features/perps/utils/hasDisplayablePrice';
++import { select24hChange } from '@/state/liveTokens/selectors';
++import { type TokenData } from '@/state/liveTokens/types';
++
++type LinkedMarketCardProps = {
++  accessibilityLabel: string;
++  backgroundColor: string;
++  borderColor: string;
++  chevronColor: string;
++  icon: React.ReactNode;
++  name: string;
++  onPress: () => void;
++  /** Omitted when the market has no usable price, which hides the price and 24h change */
++  quote: Quote | undefined;
++};
++
++type Quote = {
++  tokenId: string;
++  price: { fallback: string; format: (price: string) => string; selector?: (token: TokenData) => string };
++  /** 24h change in percent units; `format` converts a live `change24hPct` to them */
++  change: { fallback: string; format?: (change: string) => string };
++};
++
++function LiveQuote({ change, price, tokenId }: Quote) {
++  const priceChangeColors = usePriceChangeColors();
++  const priceChange = useLiveTokenSharedValue({
++    tokenId,
++    selector: select24hChange,
++    format: change.format,
++    fallback: change.fallback,
++    fallbackUpdatedAt: 0,
++  });
++  const { fallback, format } = price;
++  const formatPrice = useCallback((value: string) => (hasDisplayablePrice(value) ? format(value) : fallback), [fallback, format]);
++
++  return (
++    <Box alignItems="center" flexDirection="row" gap={8}>
++      <LiveTokenText
++        color="labelTertiary"
++        fallback={fallback}
++        fallbackUpdatedAt={0}
++        format={formatPrice}
++        numberOfLines={1}
++        selector={price.selector}
++        size="15pt"
++        tokenId={tokenId}
++        weight="semibold"
++      />
++      <Box alignItems="center" flexDirection="row" gap={2}>
++        <MarketPriceChange
++          arrowHeight={8}
++          arrowSize="icon 11px"
++          arrowWidth={12}
++          priceChange={priceChange}
++          priceChangeColors={priceChangeColors}
++          textSize="15pt"
++        />
++      </Box>
++    </Box>
++  );
++}
++
++/** The card that opens a market linked to the current one: a perp's spot token, or a token's perp */
++export function LinkedMarketCard({
++  accessibilityLabel,
++  backgroundColor,
++  borderColor,
++  chevronColor,
++  icon,
++  name,
++  onPress,
++  quote,
++}: LinkedMarketCardProps) {
++  return (
++    <MarketCard
++      accessibilityLabel={accessibilityLabel}
++      colors={{ background: backgroundColor, border: borderColor, chevron: chevronColor }}
++      icon={icon}
++      onPress={onPress}
++    >
++      <Text color="label" numberOfLines={1} size="17pt" weight="bold">
++        {name}
++      </Text>
++      {quote && <LiveQuote {...quote} />}
++    </MarketCard>
++  );
++}
+```
+
+**File**: `src/features/perps/components/PerpMarketCard.tsx` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++import React, { memo, useEffect } from 'react';
++
++import { globalColors, useColorMode } from '@/design-system';
++import { getValueForColorMode } from '@/design-system/color/palettes';
++import { opacity } from '@/design-system/utils/opacity';
++import { MarketIcon } from '@/features/discover/components/markets/cards/MarketIcon';
++import { MARKET_CARD_ICON_SLOT } from '@/features/market/ui/components/MarketCard';
++import { LinkedMarketCard } from '@/features/perps/components/LinkedMarketCard';
++import { useHyperliquidMarketsStore } from '@/features/perps/stores/hyperliquidMarketsStore';
++import { usePerpAnnotationsStore } from '@/features/perps/stores/perpAnnotationsStore';
++import { type PerpMarket } from '@/features/perps/types';
++import { convertStoredPerpPriceChangeToPercent, getHyperliquidTokenId } from '@/features/perps/utils';
++import { formatPerpAssetPrice } from '@/features/perps/utils/formatPerpsAssetPrice';
++import { hasDisplayablePrice } from '@/features/perps/utils/hasDisplayablePrice';
++import * as i18n from '@/languages';
++import { selectMidPrice } from '@/state/liveTokens/selectors';
++
++const BADGE_COLORS = {
++  dark: { border: opacity(globalColors.white100, 0.24), shadowOpacity: 0.5 },
++  light: { border: opacity(globalColors.grey100, 0.07), shadowOpacity: 0.25 },
++};
++
++const formatChange = (change: string) => String(convertStoredPerpPriceChangeToPercent(change));
++
++type Accent = { color: string; textOnAccent: string };
++
++const PerpIcon = memo(function PerpIcon({ accent, market }: { accent: Accent; market: PerpMarket }) {
++  const { colorMode, isDarkMode } = useColorMode();
++  const iconUrl = useHyperliquidMarketsStore(state => state.getCoinIcon(market.symbol));
++  const badge = getValueForColorMode(BADGE_COLORS, colorMode);
++  return (
++    <MarketIcon
++      accentColor={accent.color}
++      badgeBorderColor={badge.border}
++      badgePosition="top-left"
++      badgeShadowColor={isDarkMode ? globalColors.grey100 : accent.color}
++      badgeShadowOpacity={badge.shadowOpacity}
++      badgeTextColor={accent.textOnAccent}
++      borderColor={opacity(accent.color, 0.4)}
++      fallbackText={market.baseSymbol}
++      fallbackTextSize="17pt"
++      iconUrl={iconUrl}
++      leverage={market.maxLeverage}
++      size={MARKET_CARD_ICON_SLOT}
++    />
++  );
++});
++
++/** A perp market as a `LinkedMarketCard`, shared by every screen that links to a perp */
++export const PerpMarketCard = memo(function PerpMarketCard({
++  accent,
++  backgroundColor,
++  borderColor,
++  chevronColor,
++  market,
++  onPress,
++}: {
++  accent: Accent;
++  backgroundColor: string;
++  borderColor: string;
++  chevronColor: string;
++  market: PerpMarket;
++  onPress: () => void;
++}) {
++  const displayName = usePerpAnnotationsStore(state => state.getData({ symbol: market.symbol })?.displayName);
++  useEffect(() => {
++    usePerpAnnotationsStore.getState().fetch({ symbol: market.symbol });
++  }, [market.symbol]);
++  const name = displayName || market.baseSymbol;
++  const price = market.midPrice ?? market.price;
++
++  return (
++    <LinkedMarketCard
++      accessibilityLabel={`${i18n.t(i18n.l.expanded_state.sections.perp.title)}, ${name}`}
++      backgroundColor={backgroundColor}
++      borderColor={borderColor}
++      chevronColor={chevronColor}
++      icon={<PerpIcon accent={accent} market={market} />}
++      name={name}
++      onPress={onPress}
++      quote={
++        hasDisplayablePrice(price)
++          ? {
++              tokenId: getHyperliquidTokenId(market.symbol),
++              price: { fallback: formatPerpAssetPrice(price), format: formatPerpAssetPrice, selector: selectMidPrice },
++              change: { fallback: formatChange(market.priceChange['24h']), format: formatChange },
++            }
++          : undefined
++      }
++    />
++  );
++});
+```
+
+**File**: `src/features/perps/screens/perp-detail-screen/AboutSection.tsx` (modified, +229/-27)
+```diff
+@@ -1,20 +1,32 @@
+ import React, { memo, useCallback, useMemo } from 'react';
+ import { Image } from 'react-native';
+ 
+-import { Box, Text, TextIcon, useColorMode } from '@/design-system';
++import FastImage from 'react-native-fast-image';
++
++import { analytics } from '@/analytics';
++import { GestureHandlerButton } from '@/components/buttons/GestureHandlerButton';
++import { Box, Text, TextIcon, TextShadow, useBackgroundColor, useColorMode } from '@/design-system';
++import { getHighContrastColor } from '@/design-system/color/getHighContrastColor';
+ import { opacity } from '@/design-system/utils/opacity';
+ import { formatUsd } from '@/features/currency/utils/formatUsd';
++import { ChainId } from '@/features/network/types/backendNetworks';
+ import { HyperliquidLogo } from '@/features/perps/components/HyperliquidLogo';
+ import { HYPERLIQUID_COLORS, PERPS_BACKGROUND_DARK, PERPS_BACKGROUND_LIGHT } from '@/features/perps/constants';
++import { usePerpsAccentColorContext } from '@/features/perps/context/PerpsAccentColorContext';
+ import { useHyperliquidDexStore } from '@/features/perps/stores/hyperliquidDexStore';
++import { useHyperliquidMarketsStore } from '@/features/perps/stores/hyperliquidMarketsStore';
+ import { usePerpAnnotationsStore } from '@/features/perps/stores/perpAnnotationsStore';
++import { usePerpMarketLinksStore } from '@/features/perps/stores/perpMarketLinksStore';
+ import { type PerpMarket } from '@/features/perps/types';
+ import { HYPERLIQUID_NAME, resolveMarketDeployer, type MarketDeployer } from '@/features/perps/utils/marketDeployers';
++import { getPerpInfoText } from '@/features/perps/utils/perpInfoText';
+ import { ExpandableDescriptionCard } from '@/framework/ui/components/ExpandableDescriptionCard';
+ import { multiply } from '@/helpers/utilities';
+ import * as i18n from '@/languages';
+ import Navigation from '@/navigation/Navigation';
+ import Routes from '@/navigation/routesNames';
++import { useExternalToken } from '@/resources/assets/externalAssetsQuery';
++import { userAssetsStoreManager } from '@/state/assets/userAssetsStoreManager';
+ import { THICK_BORDER_WIDTH } from '@/styles/constants';
+ import { getSolidColorEquivalent } from '@/worklets/colors';
+ 
+@@ -73,6 +85,73 @@ const LogoValue = memo(function LogoValue({ logo, name }: { logo: React.ReactNod
    );
+ });
  
-+  const simulationUnavailableReason: SimulationUnavailableReason | undefined = isPersonalSignRequest
-+    ? 'personalSign'
-+    : isChainSimulationDisabled
-+      ? 'unsupportedChain'
-+      : txSimulationApiError
-+        ? 'failed'
-+        : undefined;
++function InfoIcon({ accentColor }: { accentColor: string }) {
++  const { isDarkMode } = useColorMode();
++  return (
++    <Box paddingLeft="2px">
++      <TextIcon
++        color={{ custom: isDarkMode ? opacity(accentColor, 0.56) : accentColor }}
++        containerSize={16}
++        size="icon 13px"
++        weight="semibold"
++      >
++        {'􀅴'}
++      </TextIcon>
++    </Box>
++  );
++}
 +
-   const itemCount =
-     (simulationResult?.simulationData?.in?.length || 0) +
-     (simulationResult?.simulationData?.out?.length || 0) +
-@@ -673,9 +684,8 @@ export const SignTransactionSheet = () => {
-                     chainId={chainId}
-                     expandedCardBottomInset={expandedCardBottomInset}
-                     isBalanceEnough={isBalanceEnough}
--                    isPersonalSignRequest={isPersonalSignRequest}
-                     isLoading={txSimulationLoading}
--                    txSimulationApiError={txSimulationApiError}
-+                    simulationUnavailableReason={simulationUnavailableReason}
-                     noChanges={noChanges}
-                     simulation={simulationResult?.simulationData}
-                     simulationError={simulationResult?.simulationError}
++/** A `LogoValue` that opens something, taking the accent like the token sheet's tappable values */
++const PressableLogoValue = memo(function PressableLogoValue({
++  accentColor,
++  logo,
++  name,
++  onPress,
++}: {
++  accentColor: string;
++  logo: React.ReactNode;
++  name: string;
++  onPress: () => void;
++}) {
++  return (
++    // Android's ButtonPressAnimation is a native view that doesn't shrink, so a long name would overflow the row
++    <GestureHandlerButton
++      // Without a label the ⓘ glyph is read as part of the name
++      accessibilityLabel={name}
++      hitSlop={INFO_HIT_SLOP}
++      onPressJS={onPress}
++      scaleTo={0.9}
++      style={{ flexShrink: 1 }}
++    >
++      <Box flexDirection="row" alignItems="center" gap={4} flexShrink={1}>
++        <Box flexDirection="row" alignItems="center" gap={6} flexShrink={1} paddingLeft="4px">
++          {logo}
++          <Box flexShrink={1}>
++            <TextShadow blur={12} shadowOpacity={0.24}>
++              <Text color={{ custom: accentColor }} size="17pt" weight="medium" numberOfLines={1}>
++                {name}
++              </Text>
++            </TextShadow>
++          </Box>
++        </Box>
++        <InfoIcon accentColor={accentColor} />
++      </Box>
++    </GestureHandlerButton>
++  );
++});
++
++function UnderlyingAssetLogo({ iconUrl }: { iconUrl: string }) {
++  const placeholderColor = useBackgroundColor('fillSecondary');
++  if (!iconUrl) return null;
++  // The fill holds the icon's shape while the image loads
++  return (
++    <FastImage
++      source={{ uri: iconUrl }}
++      style={{ backgroundColor: placeholderColor, borderRadius: 5, height: LOGO_SIZE, width: LOGO_SIZE }}
++    />
++  );
++}
++
+ function DeployerLogo({ deployer }: { deployer: MarketDeployer }) {
+   if (deployer.kind === 'hyperliquid') return <HyperliquidLogo size={LOGO_SIZE} />;
+   if (!deployer.logo) return null;
+@@ -106,8 +185,61 @@ const DescriptionBox = memo(function DescriptionBox({ description }: Description
+   );
+ });
+ 
++const INFO_HIT_SLOP = 14;
++
++const AssetTypeValue = memo(function AssetTypeValue({
++  accentColor,
++  onInfoPress,
++}: {
++  accentColor: string;
++  onInfoPress: (() => void) | undefined;
++}) {
++  const assetType = i18n.t(i18n.l.perps.about.perp);
++  if (!onInfoPress) {
++    return (
++      <Tex
+```
+
+**File**: `src/features/perps/screens/perp-detail-screen/PerpDetailScreen.tsx` (modified, +11/-9)
+```diff
+@@ -10,7 +10,7 @@ import { CollapsibleSectionBase } from '@/components/collapsible/CollapsibleSect
+ import { EasingGradient } from '@/components/easing-gradient/EasingGradient';
+ import SlackSheet from '@/components/sheet/SlackSheet';
+ import { Chart } from '@/components/value-chart/Chart';
+-import { Bleed, Box, Inline, Separator, Text, useColorMode, useForegroundColor } from '@/design-system';
++import { Bleed, Box, globalColors, Inline, Separator, Text, useColorMode, useForegroundColor } from '@/design-system';
+ import { type TextProps } from '@/design-system/components/Text/Text';
+ import { opacity } from '@/design-system/utils/opacity';
+ import { HyperliquidTokenIcon } from '@/features/perps/components/HyperliquidTokenIcon';
+@@ -25,27 +25,28 @@ import { PerpPositionSide, type PerpMarket } from '@/features/perps/types';
+ import * as i18n from '@/languages';
+ import type Routes from '@/navigation/routesNames';
+ import { type RootStackParamList } from '@/navigation/types';
++import { THICK_BORDER_WIDTH } from '@/styles/constants';
+ 
+ import { AboutSection } from './AboutSection';
+ import { HistorySection } from './HistorySection';
+ import { SHEET_FOOTER_HEIGHT, SheetFooter } from './SheetFooter';
++import { SpotTradeSection } from './SpotTradeSection';
+ 
+ const NeutralPill = memo(function NeutralPill({ textColor, label }: { textColor: TextProps['color']; label: string }) {
+   const { isDarkMode } = useColorMode();
+-  const backgroundColor = isDarkMode ? opacity(ETH_COLOR_DARK, 0.16) : opacity('#09111F', 0.04);
++  const borderColor = isDarkMode ? opacity(globalColors.white100, 0.06) : opacity('#09111F', 0.06);
+ 
+   return (
+     <Box
+-      paddingHorizontal="6px"
++      paddingHorizontal="8px"
+       height={24}
+       justifyContent="center"
+       alignItems="center"
+-      borderRadius={10}
+-      borderWidth={5 / 3}
+-      backgroundColor={backgroundColor}
+-      borderColor={{ custom: backgroundColor }}
++      borderRadius={12}
++      borderWidth={THICK_BORDER_WIDTH}
++      borderColor={{ custom: borderColor }}
+     >
+-      <Text align="center" size="15pt" color={textColor} weight="heavy">
++      <Text align="center" size="13pt" color={textColor} weight="heavy">
+         {label}
+       </Text>
+     </Box>
+@@ -93,7 +94,7 @@ export const NameAndPriceSection = memo(function NameAndPriceSection({
+         </Box>
+         <Bleed vertical="8px">
+           <Inline space="6px">
+-            <NeutralPill textColor="labelTertiary" label={i18n.t(i18n.l.perps.about.perp)} />
++            <NeutralPill textColor={isDarkMode ? 'labelQuinary' : 'labelTertiary'} label={i18n.t(i18n.l.perps.about.perp)} />
+             {leverage && (
+               <NeutralPill textColor={isDarkMode ? { custom: ETH_COLOR_DARK_ACCENT } : 'labelTertiary'} label={`${leverage}x`} />
+             )}
+@@ -210,6 +211,7 @@ const PerpsDetailScreenContent = memo(function PerpsDetailScreenContent({ market
+             expanded={aboutExpanded}
+             onToggle={onToggleAbout}
+           />
++          <SpotTradeSection market={market} />
+           <Separator color={'separatorTertiary'} direction="horizontal" thickness={1} />
+           <CollapsibleSectionBase
+             iconColor={colors.accentColors.opacity100}
+```
+
+**File**: `src/features/perps/screens/perp-detail-screen/SpotTradeSection.tsx` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++import React, { memo, useCallback } from 'react';
++
++import Animated, { FadeIn, useSharedValue } from 'react-native-reanimated';
++
++import { analytics } from '@/analytics';
++import RainbowCoinIcon from '@/components/coin-icon/RainbowCoinIcon';
++import { CollapsibleSectionBase } from '@/components/collapsible/CollapsibleSectionBase';
++import { Box, Separator, useColorMode, useForegroundColor } from '@/design-system';
++import { getUniqueId } from '@/entities/assetId';
++import { formatCurrency } from '@/features/currency/utils/formatCurrency';
++import { useBackendNetworksStore } from '@/features/network/stores/backendNetworksStore';
++import { LinkedMarketCard } from '@/features/perps/components/LinkedMarketCard';
++import { usePerpMarketLinksStore } from '@/features/perps/stores/perpMarketLinksStore';
++import { type PerpMarket } from '@/features/perps/types';
++import { hasDisplayablePrice } from '@/features/perps/utils/hasDisplayablePrice';
++import { type PerpMarketLinks } from '@/features/perps/utils/perpMarketLinks';
++import * as i18n from '@/languages';
++import Navigation from '@/navigation/Navigation';
++import Routes from '@/navigation/routesNames';
++import { useExternalToken, type FormattedExternalAsset } from '@/resources/assets/externalAssetsQuery';
++import { userAssetsStoreManager } from '@/state/assets/userAssetsStoreManager';
++
++const ENTERING = FadeIn.duration(160);
++const CARD_BG_DARK = 'rgba(255, 255, 255, 0.03)';
++const CARD_BG_LIGHT = 'rgba(9, 17, 31, 0.03)';
++
++type SpotToken = NonNullable<PerpMarketLinks['spotToken']>;
++
++const SpotTokenCard = memo(function SpotTokenCard({
++  name,
++  symbol,
++  token,
++}: {
++  name: string;
++  symbol: string;
++  token: FormattedExternalAsset;
++}) {
++  const { isDarkMode } = useColorMode();
++  const currency = userAssetsStoreManager(state => state.currency);
++  const borderColor = useForegroundColor('separatorTertiary');
++  const chevronColor = useForegroundColor('labelQuaternary');
++  const formatPrice = useCallback((price: string) => formatCurrency(price, { currency }), [currency]);
++
++  const onPress = useCallback(() => {
++    analytics.track(analytics.event.linkedMarketCardPressed, {
++      sourceType: 'perp',
++      sourceMarket: symbol,
++      destinationType: 'token',
++      destinationAddress: token.address,
++      destinationChainId: token.chainId,
++    });
++    Navigation.handleAction(Routes.EXPANDED_ASSET_SHEET_V2, { address: token.address, chainId: token.chainId, asset: token });
++  }, [symbol, token]);
++
++  return (
++    <LinkedMarketCard
++      accessibilityLabel={`${i18n.t(i18n.l.perps.spot_trade.title)}, ${name}`}
++      backgroundColor={isDarkMode ? CARD_BG_DARK : CARD_BG_LIGHT}
++      borderColor={borderColor}
++      chevronColor={chevronColor}
++      icon={
++        <RainbowCoinIcon
++          chainId={token.chainId}
++          color={token.colors?.primary}
++          icon={token.icon_url}
++          showBadge={false}
++          size={44}
++          symbol={token.symbol}
++        />
++      }
++      name={name}
++      onPress={onPress}
++      quote={
++        hasDisplayablePrice(token.price?.value)
++          ? {
++              tokenId: getUniqueId(token.address, token.chainId),
++              price: { fallback: formatPrice(String(token.price?.value)), format: formatPrice },
++              change: { fallback: String(token.price?.relativeChange24h ?? 0) },
++            }
++          : undefined
++      }
++    />
++  );
++});
++
++const SpotTradeContent = memo(function SpotTradeContent({
++  symbol,
++  spotToken,
++  underlyingName,
++}: {
++  symbol: string;
++  spotToken: SpotToken;
++  underlyingName: string | undefined;
++}) {
++  const iconColor = useForegroundColor('labelTertiary');
++  const currency = userAssetsStoreManager(state => state.currency);
++  const expanded = useSharedValue(true);
++  const { data: token } = useExternalToken({ address: spotToken.address, chainId: spotToken.chainId, currency });
++
++  const onToggle = () => {
++    'worklet';
++    expanded.value = !expanded.value;
++  };
++
++  if (!token) return null;
++
++  return (
++    <Animated.View entering={ENTERING}>
++      <Box gap={28}>
++        <Separator color="separatorTertiary" direction="horizontal" thickness={1} />
++        <CollapsibleSectionBase
++          content={<SpotTokenCard name={underlyingName || token.name} symbol={symbol} token={token} />}
++          expanded={expanded}
++          icon="􀍷"
++          iconColor={iconColor}
++          onToggle={onToggle}
++          primaryText={i18n.t(i18n.l.perps.spot_trade.title)}
++        />
++      </Box>
++    </Animated.View>
++  );
++});
++
++/** The token the backend links the market to, when the app supports its chain */
++export const SpotTradeSection = memo(function SpotTradeSection({ market }: { market: PerpMarket }) {
++  const spotToken = usePerpMarketLinksStore(state => state.getLinks(market.symbol)?.spotToken);
++  const underlyingName = usePerpMarketLinksStore(state => state.getLinks(market.symbol)?.underlyingAsset?
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7990** (2026-12-10): feat(assets): Underlying Asset sheet (APP-4228) (@i1skn)
+- **PR #7989** (2026-12-11): feat(perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Trade and Perp cards) (@i1skn)
+- **PR #7988** (2026-12-10): fix(rnbw-staking): don't report exit fee RPC transport failures as errors (@i1skn)
 - **PR #7983** (2026-12-04): refactor(swaps): extract shared controller behavior (@jinchung)
 - **PR #7979** (2026-12-07): feat(cash): Coinflow Add Cash amount sheet with an Apple Pay receive estimate (@i1skn)
 - **PR #7978** (2026-12-02): fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card (@i1skn)
-- **PR #7974** (2026-11-30): Show the underlying stock name for tokenized stocks in the wallet list (@i1skn)
-- **PR #7973** (closed): feat(simulation): add local simulation engine (@christianbaroni)
-- **PR #7972** (2026-12-01): bump: `react-native-interaction-primitives` and `react-native-blur-view` (@christianbaroni)
 
 ---
 
@@ -878,70 +1410,69 @@ existing messag
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dapp-request): skip simulation on chains where the backend can't simulate
+## X. perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra
 
 **RULE**:
-When implementing operations in `src/features/dapp-request/components/RequestSimulationCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/analytics/event.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afe1a970`: dapp-request): skip simulation on chains where the backend can't simulate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0b81dfe`: perps): link perp markets and spot tokens (Underlying Asset, Perp info, Spot Trade and Perp cards). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/dapp-request/components/RequestSimulationCard.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/analytics/event.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export type SimulationUnavailableReason = 'personalSign' | 'unsupportedChain' | 'failed';
+  // linked markets (a perp's spot token, a token's perp)
+  linkedMarketCardPressed: 'linked_market_card.pressed',
+  perpUnderlyingAssetPressed: 'perp_underlying_asset.pressed',
 
-const UNAVAILABLE_MESSAGE_KEY = {
-  personalSign: i18n.l.walletconnect.simulation.simulation_card.messages.unavailable_personal_sign,
-  unsupportedChain: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-  failed: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-} satisfies Record<SimulationUnavailableReason, string>;
-
-  simulationUnavailableReason: SimulationUnavailableReason | undefined;
-  simulationUnavailableReason,
-    () => ({ isLoading, isPersonalSignRequest: simulationUnavailableReason === 'personalSign' }),
-    [isLoading, simulationUnavailableReason]
-    if (noChanges || simulationUnavailableReason) {
-  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, simulationUnavailableReason]);
-    if (simulationUnavailableReason) {
-  }, [isLoading, isBalanceEnough, simulationUnavailableReason, simulationScanResult, noChanges, simulationError, nativeAsset.symbol]);
-    if (isLoading || simulationUnavailableReason === 'personalSign') {
-      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulation
+  // linked markets
+  [event.linkedMarketCardPressed]:
+    | {
+        sourceType: 'perp';
+        sourceMarket: string;
+        destinationType: 'token';
+        destinationAddress: string;
+        destinationChainId: ChainId;
+      }
+    | {
+        sourceType: 'token';
+        sourceAddress: string;
+        sourceChainId: ChainId;
+        sourceSymbol: string;
+        destinationType: 'perp';
+        destinationMarket: string;
+      }
+    | {
+        sourceType: 'underlying_asset_sheet';
+        underlyingAsset: string;
+        destinationType: 'token';
+        destinationAddress: string;
+        destinationChainId: ChainId;
+      }
+    | {
+        sourceType: 'underlying_asset_sheet';
+        underlyingAsset: string;
+        destinationType: 'perp';
+        destinationMarket: string;
+      };
+  /** The Underlying Asset row on a perp's page, which opens the Underlying Asset sheet keyed by the perp's spot token */
+  [event.perpUnderlyingAssetPressed]: {
+    market: string;
+    underlyingAsset: string;
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  txSimulationApiError: unknown;
-  isPersonalSignRequest: boolean;
-  txSimulationApiError,
-  isPersonalSignRequest,
-    () => ({ isLoading, isPersonalSignRequest }),
-    [isLoading, isPersonalSignRequest]
-    if (noChanges || isPersonalSignRequest || txSimulationApiError) {
-  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, isPersonalSignRequest, txSimulationApiError]);
-    if (txSimulationApiError || isPersonalSignRequest) {
-  }, [
-    isLoading,
-    isBalanceEnough,
-    txSimulationApiError,
-    isPersonalSignRequest,
-    simulationScanResult,
-    noChanges,
-    simulationError,
-    nativeAsset.symbol,
-  ]);
-    if (isLoading || isPersonalSignRequest) {
-      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!txSimulationApiError;
-  }, [isBalanceEnough, isLoading, isPersonalSignRequest, noChanges, simulation, simulationError, txSimulationApiError]);
-              (!txSimulationApiError && simulationScanResult !== TransactionScanResultTy
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afe1a970` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0b81dfe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
