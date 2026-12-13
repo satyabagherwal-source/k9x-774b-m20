@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T22:13:27.717Z",
-  "total_records": 4024,
+  "last_updated": "2026-12-13T22:23:10.544Z",
+  "total_records": 4026,
   "domains": {
     "A": {
       "total": 40,
@@ -3357,7 +3357,7 @@
       ]
     },
     "I": {
-      "total": 239,
+      "total": 241,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3597,7 +3597,9 @@
         "domain_intelligence-content-information-intelligence-prof18-feed-flow-core-invariants",
         "domain_intelligence-content-information-intelligence-prof18-feed-flow-learnings-core-invariants",
         "DOM-I-86D10784",
-        "domain_intelligence-content-information-intelligence-helixdb-helix-db-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-helixdb-helix-db-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in",
+        "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin"
       ]
     },
     "J": {
@@ -13415,8 +13417,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "59cbed2d2b5f6613f2b7cb0ca63adc9eaad4a16856dcbd6be90a01291c2800ea",
-      "created_at": "2026-12-13T18:53:18.170Z"
+      "content_hash": "9c980f148ffb5d5444b1ec2a2f5001174387b63c87d9c6ca5f3dc3982a877b5b",
+      "created_at": "2026-12-13T22:23:10.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -14860,8 +14862,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "dc61f0714a7f1e6dc58a5ebb281268b7fd826740071d243b5b5d49028b326d2b",
-      "created_at": "2026-12-12T02:24:13.258Z"
+      "content_hash": "fd520c930eca30a3ce8c7f3b9abc7a632773ce4d11de1f34d9e27a93b1a2a236",
+      "created_at": "2026-12-13T22:22:52.542Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -14920,8 +14922,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "be071260220b54e10bb2518ed11d3193541ca551af192c39254ec008666bf455",
-      "created_at": "2026-12-12T02:24:34.420Z"
+      "content_hash": "7b6b6a3ab5a6f57da19262eba8e13fbeb285aaedbab22d148eb2a35b3d1ff2b0",
+      "created_at": "2026-12-13T22:23:04.386Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -71303,6 +71305,24 @@
       "repository": "hf-cloudflare-clef-2-learnings",
       "content_hash": "57def01f3ac9e356454fde30efae677b1dbb67f2254249b7e9e7302fd2dbba18",
       "created_at": "2026-12-13T21:08:38.972Z"
+    },
+    "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in": {
+      "record_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: crazycodeboy/react-native-splash-screen Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crazycodeboy-react-native-splash-screen-content-information-intelligence-crazyco.md",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "content_hash": "ec691d00ba80fdc19ff1ced390dbf52328319f60b6723b3e25d20deb89d4f220",
+      "created_at": "2026-12-13T22:22:59.445Z"
+    },
+    "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin": {
+      "record_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: crazycodeboy-react-native-splash-screen-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crazycodeboy-react-native-splash-screen-learnings-content-information-intelligen.md",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "content_hash": "a6a43ed27e57a5ff7906f14bd520149de59288ff2241651341501084ab3a8882",
+      "created_at": "2026-12-13T22:23:09.252Z"
     }
   }
 }

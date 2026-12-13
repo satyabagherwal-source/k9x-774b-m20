@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T22:13:28.230Z",
-  "total_verified_learnings": 9310,
+  "last_updated": "2026-12-13T22:23:10.823Z",
+  "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35225,
+  "total_items": 35231,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221944,9 +221944,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "59cbed2d2b5f6613f2b7cb0ca63adc9eaad4a16856dcbd6be90a01291c2800ea",
+      "content_hash": "9c980f148ffb5d5444b1ec2a2f5001174387b63c87d9c6ca5f3dc3982a877b5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T18:53:18.170Z"
+      "persisted_at": "2026-12-13T22:23:10.544Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221956,9 +221956,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb0c0038003a25ad2d508fc87a7babd8e8f24109ac6445f611da7b17840ecaad",
+      "content_hash": "9b130504ee572e086564aa9d9e56ce8a47ebec099ce7970fff26d4a90c186bab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T18:53:18.540Z"
+      "persisted_at": "2026-12-13T22:23:10.823Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -228071,7 +228071,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "86167ba13ecd17f5dbd1456d3871b5e0236605cc71fc727bfbfe64e2a698fed9",
+      "content_hash": "430aa8b7d8b6059486e995498523cac8e923e61e1038b05799c6cae39fa86b2d",
       "dossier_path": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "promoted_rules": [],
@@ -228080,7 +228080,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:24:12.371Z",
+      "verified_at": "2026-12-13T22:22:51.965Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228097,9 +228097,9 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "repository": "bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "dc61f0714a7f1e6dc58a5ebb281268b7fd826740071d243b5b5d49028b326d2b",
+      "content_hash": "fd520c930eca30a3ce8c7f3b9abc7a632773ce4d11de1f34d9e27a93b1a2a236",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:24:13.258Z"
+      "persisted_at": "2026-12-13T22:22:52.542Z"
     },
     "learn-github-moby-buildkit": {
       "learning_id": "learn-github-moby-buildkit",
@@ -228716,9 +228716,9 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "repository": "hf-bigscience-bloom-learnings",
       "source_version": "HEAD",
-      "content_hash": "be071260220b54e10bb2518ed11d3193541ca551af192c39254ec008666bf455",
+      "content_hash": "7b6b6a3ab5a6f57da19262eba8e13fbeb285aaedbab22d148eb2a35b3d1ff2b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T02:24:34.420Z"
+      "persisted_at": "2026-12-13T22:23:04.386Z"
     },
     "candidate_directive-session-allow-large-filesync-pattern-lists": {
       "item_id": "candidate_directive-session-allow-large-filesync-pattern-lists",
@@ -476265,13 +476265,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BY2K-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TUJ1-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "36e2be7198a9c93d504eda4bf6f55fbe354bb93abbef29dc7c731eead0c38bea",
+      "content_hash": "60a3492e1265f7f3cc31abd77fc53c6ef5ec4c4d1c543391e210eff1b5ab6c2b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T18:53:17.757Z"
+      "persisted_at": "2026-12-13T22:23:10.286Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -492216,6 +492216,101 @@
       "content_hash": "0a4358a84578c5f94d08d7d313da23e763130a8fdec9c656e3e246cef185e784",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T22:03:22.020Z"
+    },
+    "learn-github-crazycodeboy-react-native-splash-screen": {
+      "learning_id": "learn-github-crazycodeboy-react-native-splash-screen",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "crazycodeboy/react-native-splash-screen",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "slug": "crazycodeboy-react-native-splash-screen",
+      "platform": "github",
+      "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
+      "source_version": "944efdd3",
+      "content_hash": "2679a261e4b18ca64b979cdfc7b5004794731cd94a7d1631074e988584c6339e",
+      "dossier_path": "07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13890,
+          "title": "Empirical Invariant Guard in npm-release.mjs",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-13T22:22:58.589Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13890": {
+      "learning_id": "rule-13890",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13890,
+      "title": "Empirical Invariant Guard in npm-release.mjs",
+      "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
+      "source_version": "944efdd3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T22:22:58.589Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-npm-release-mjs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-npm-release-mjs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TTJJ-empirical-invariant-guard-in-npm-release-mjs.md",
+      "title": "Empirical Invariant Guard in npm-release.mjs",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1dad652175da40d1b426fd8d12d8e8b8ffd2c5a9d2daca5b9126b665a19960d2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T22:23:09.008Z"
+    },
+    "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in": {
+      "item_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crazycodeboy-react-native-splash-screen-content-information-intelligence-crazyco.md",
+      "title": "Content & Information Intelligence: crazycodeboy/react-native-splash-screen Core Invariants",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "source_version": "944efdd3",
+      "content_hash": "ec691d00ba80fdc19ff1ced390dbf52328319f60b6723b3e25d20deb89d4f220",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T22:22:59.445Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-crazycodeboy-react-native-spla": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crazycodeboy-react-native-spla",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/crazycodeboy-react-native-splash-screen-learnings-verification-protocol-empirica.md",
+      "title": "Verification Protocol: Empirical Defect Shield for crazycodeboy-react-native-splash-screen-learnings",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff86573832ca01ef67611691f483bc16f8eec191b17f062211ea5cbaf97e93ba",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T22:23:09.555Z"
+    },
+    "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin": {
+      "item_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crazycodeboy-react-native-splash-screen-learnings-content-information-intelligen.md",
+      "title": "Content & Information Intelligence: crazycodeboy-react-native-splash-screen-learnings Core Invariants",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6a43ed27e57a5ff7906f14bd520149de59288ff2241651341501084ab3a8882",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T22:23:09.252Z"
     }
   },
   "ai-builder-brain": {

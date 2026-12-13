@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T22:03:21.451Z",
+  "updated_at": "2026-12-13T22:23:08.631Z",
   "stats": {
-    "total_discovered": 18002,
-    "approved_pending_harvest": 17129,
+    "total_discovered": 18037,
+    "approved_pending_harvest": 17163,
     "harvested_count": 0,
-    "rejected_count": 873,
+    "rejected_count": 874,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17063,
-      "OFFICIAL_DOCUMENTATION": 539,
+      "COMMUNITY_AND_EXPERT": 17097,
+      "OFFICIAL_DOCUMENTATION": 540,
       "STANDARDS_AND_SPECIFICATIONS": 224,
       "ENGINEERING_BLOGS": 9,
       "SECURITY_ADVISORIES": 147,
@@ -389963,6 +389963,769 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
         "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-491953333127": {
+      "id": "SRC-491953333127",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:04.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-BECD150B5FB3": {
+      "id": "SRC-BECD150B5FB3",
+      "url": "https://registry.npmjs.org/@react-native-community/template/-/template-",
+      "title": "https://registry.npmjs.org/@react-native-community/template/-/template-",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:04.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-E820292650DD": {
+      "id": "SRC-E820292650DD",
+      "url": "http://www.devio.org/",
+      "title": "http://www.devio.org/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-13T22:23:04.950Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-E26004AAC6EB": {
+      "id": "SRC-E26004AAC6EB",
+      "url": "https://github.com/crazycodeboy",
+      "title": "https://github.com/crazycodeboy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-4C39E0F7F149": {
+      "id": "SRC-4C39E0F7F149",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/tree/docs/readme-language-switch",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/tree/docs/readme-language-switch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-E0A2E09F9485": {
+      "id": "SRC-E0A2E09F9485",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-language-switch/README.zh.md",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-language-switch/README.zh.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.289Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-215B5C1B77A0": {
+      "id": "SRC-215B5C1B77A0",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/sunrise.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/sunrise.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-E51C3254C424": {
+      "id": "SRC-E51C3254C424",
+      "url": "https://www.npmjs.com/package/react-native-splash-screen",
+      "title": "https://www.npmjs.com/package/react-native-splash-screen",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-32BC0A962CE3": {
+      "id": "SRC-32BC0A962CE3",
+      "url": "https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924",
+      "title": "https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.627Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-F259314AAF3D": {
+      "id": "SRC-F259314AAF3D",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.752Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-F17276539652": {
+      "id": "SRC-F17276539652",
+      "url": "https://img.shields.io/github/actions/workflow/statu",
+      "title": "https://img.shields.io/github/actions/workflow/statu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-8979BFCBAF86": {
+      "id": "SRC-8979BFCBAF86",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/tree/docs/readme-intro-and-badges",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/tree/docs/readme-intro-and-badges",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:05.982Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-B6E70407A960": {
+      "id": "SRC-B6E70407A960",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-intro-and-badges/README.zh.md",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-intro-and-badges/README.zh.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.094Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-94ED16F69505": {
+      "id": "SRC-94ED16F69505",
+      "url": "https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp%3Blabel=examples",
+      "title": "https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp%3Blabel=examples",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.201Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-5B66ED4C1AD2": {
+      "id": "SRC-5B66ED4C1AD2",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.332Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-5DC45E8F4198": {
+      "id": "SRC-5DC45E8F4198",
+      "url": "https://img.shields.io/badge/MIT-1478da.svg",
+      "title": "https://img.shields.io/badge/MIT-1478da.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-C1349759E9ED": {
+      "id": "SRC-C1349759E9ED",
+      "url": "https://img.shields.io/badge/license-MIT-1478da.svg",
+      "title": "https://img.shields.io/badge/license-MIT-1478da.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.562Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-8431A0437023": {
+      "id": "SRC-8431A0437023",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/issues/224",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/issues/224",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-BB06A3E2CD12": {
+      "id": "SRC-BB06A3E2CD12",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-D0457EBE46EB": {
+      "id": "SRC-D0457EBE46EB",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen.git",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:06.939Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-670EA16D66A9": {
+      "id": "SRC-670EA16D66A9",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/sunrise.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/sunrise.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.045Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-646627C99BC5": {
+      "id": "SRC-646627C99BC5",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/first-tap.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/first-tap.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-6C042CEA3ADB": {
+      "id": "SRC-6C042CEA3ADB",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap-mobile.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap-mobile.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.261Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-3703C0833CC1": {
+      "id": "SRC-3703C0833CC1",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.385Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-38C7C04A4F8E": {
+      "id": "SRC-38C7C04A4F8E",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/how-it-works.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/how-it-works.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.489Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-C6ADE41AE1D9": {
+      "id": "SRC-C6ADE41AE1D9",
+      "url": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/how-it-works.webp",
+      "title": "https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/how-it-works.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.614Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-ABD25300AC81": {
+      "id": "SRC-ABD25300AC81",
+      "url": "https://docs.expo.dev/develop/development-builds/introduction",
+      "title": "https://docs.expo.dev/develop/development-builds/introduction",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.719Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-B313EB1CB8B7": {
+      "id": "SRC-B313EB1CB8B7",
+      "url": "https://img.shields.io/badge/license-MIT-f65b38.svg",
+      "title": "https://img.shields.io/badge/license-MIT-f65b38.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.827Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-ED01D40326AB": {
+      "id": "SRC-ED01D40326AB",
+      "url": "https://img.shields.io/npm/v/react-native-splash-screen.svg",
+      "title": "https://img.shields.io/npm/v/react-native-splash-screen.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:07.954Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-87C58B6A6945": {
+      "id": "SRC-87C58B6A6945",
+      "url": "https://img.shields.io/badge/license-MIT-blue.svg",
+      "title": "https://img.shields.io/badge/license-MIT-blue.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:08.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-C62D37E327BA": {
+      "id": "SRC-C62D37E327BA",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/README.zh.md",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/README.zh.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:08.184Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-977AA81B2400": {
+      "id": "SRC-977AA81B2400",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/releases",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:08.293Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-A96B458D4DBA": {
+      "id": "SRC-A96B458D4DBA",
+      "url": "https://reactnative.dev/docs/set-up-your-environment",
+      "title": "https://reactnative.dev/docs/set-up-your-environment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:08.400Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-EFBBA843B4A6": {
+      "id": "SRC-EFBBA843B4A6",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/docs/android-startup.md",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/docs/android-startup.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:08.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-F8FB759555F2": {
+      "id": "SRC-F8FB759555F2",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/README.md",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/blob/master/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:23:08.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
       }
     }
   }

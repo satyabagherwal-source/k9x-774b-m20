@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "86167ba13ecd17f5dbd1456d3871b5e0236605cc71fc727bfbfe64e2a698fed9",
-    "lastHarvestedAt": "2026-12-12T02:24:12.789Z",
+    "contentHash": "430aa8b7d8b6059486e995498523cac8e923e61e1038b05799c6cae39fa86b2d",
+    "lastHarvestedAt": "2026-12-13T22:22:52.238Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -5403,10 +5403,10 @@
     "repository": "crazycodeboy/react-native-splash-screen",
     "platform": "github",
     "sourceUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
-    "sourceVersion": "b4719762",
+    "sourceVersion": "944efdd3",
     "license": "MIT",
-    "contentHash": "a3f854512f81231efaac89adf24c2d9f4ae0b53cf1113a267d91cdb9efa680dc",
-    "lastHarvestedAt": "2026-10-19T03:39:18.767Z",
+    "contentHash": "2679a261e4b18ca64b979cdfc7b5004794731cd94a7d1631074e988584c6339e",
+    "lastHarvestedAt": "2026-12-13T22:22:58.897Z",
     "learningId": "learn-github-crazycodeboy-react-native-splash-screen"
   },
   "dnscontrol-dnscontrol": {

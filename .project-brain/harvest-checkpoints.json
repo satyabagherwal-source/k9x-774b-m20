@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T22:13:12.887Z",
+  "last_updated": "2026-12-13T22:22:58.906Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1235,14 +1235,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bigscience-bloom",
-      "content_hash": "86167ba13ecd17f5dbd1456d3871b5e0236605cc71fc727bfbfe64e2a698fed9",
-      "verified_at": "2026-12-12T02:24:12.800Z",
+      "content_hash": "430aa8b7d8b6059486e995498523cac8e923e61e1038b05799c6cae39fa86b2d",
+      "verified_at": "2026-12-13T22:22:52.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:24:12.800Z"
+      "last_updated": "2026-12-13T22:22:52.245Z"
     },
     "openai/gpt-oss-20b": {
       "repository": "openai/gpt-oss-20b",
@@ -8226,14 +8226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crazycodeboy-react-native-splash-screen",
-      "content_hash": "a3f854512f81231efaac89adf24c2d9f4ae0b53cf1113a267d91cdb9efa680dc",
-      "verified_at": "2026-10-19T03:39:18.772Z",
+      "content_hash": "2679a261e4b18ca64b979cdfc7b5004794731cd94a7d1631074e988584c6339e",
+      "verified_at": "2026-12-13T22:22:58.905Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T03:39:18.772Z"
+      "last_updated": "2026-12-13T22:22:58.905Z"
     },
     "DNSControl/dnscontrol": {
       "repository": "DNSControl/dnscontrol",

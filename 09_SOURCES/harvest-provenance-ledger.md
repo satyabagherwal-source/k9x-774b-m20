@@ -18762,3 +18762,5 @@ Every entry in this ledger must capture:
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `8e79a67a` | Multi-dimensional audit evidence | 2026-12-13T22:03:09.482Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `79f03783` | Multi-dimensional audit evidence | 2026-12-13T22:03:16.170Z |
 | `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-13T22:13:12.878Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-13T22:22:52.238Z |
+| `learn-github-crazycodeboy-react-native-splash-screen` | `https://github.com/crazycodeboy/react-native-splash-screen` | `944efdd3` | Multi-dimensional audit evidence | 2026-12-13T22:22:58.897Z |
