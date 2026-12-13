@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-1J6S",
-    "timestamp": "2026-12-11T10:45:57.988Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "031605e391916870d1b9f4f69fd101f649118d724ab7645d4d2a7db382cd5d8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-1JIZ",
-    "timestamp": "2026-12-11T10:45:58.427Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-HBHA",
     "timestamp": "2026-12-11T10:58:14.494Z",
     "repository": "Qwen/Qwen-Image-2.1-Turbo",
@@ -7490,6 +7460,36 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "0fd0feb15787de97588ef9ab1a2ac40af487e33395ff410ad2a1ae5c421f06c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-DIBA",
+    "timestamp": "2026-12-13T06:46:40.630Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "4d95548a0d753ca86219ab8822dd097aab76ef677890ac4bad52535fac58c1e7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-DNPI",
+    "timestamp": "2026-12-13T06:46:47.622Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "5b51bd9ad7742a23c11a52538f9dec2f0cd7de99f95610ac54cbf10159dead78",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

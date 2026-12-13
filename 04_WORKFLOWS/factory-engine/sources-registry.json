@@ -28,11 +28,80 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T06:35:53.317Z",
-    "lastVerified": "2026-12-13T06:35:53.317Z",
+    "lastChecked": "2026-12-13T06:46:52.332Z",
+    "lastVerified": "2026-12-13T06:46:52.332Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rtk-ai-rtk": {
+    "name": "rtk",
+    "officialUrl": "https://github.com/rtk-ai/rtk",
+    "lastChecked": "2026-12-13T06:46:37.375Z",
+    "revisionIdentifier": "771733e7",
+    "lastVerified": "2026-12-13T06:46:37.375Z"
+  },
+  "hf-convaiinnovations-laya": {
+    "name": "convaiinnovations/laya",
+    "officialUrl": "https://huggingface.co/convaiinnovations/laya",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T06:46:39.826Z",
+    "lastVerified": "2026-12-13T06:46:39.826Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "4d95548a0d753ca86219ab8822dd097aab76ef677890ac4bad52535fac58c1e7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-react-native": {
+    "name": "react/react-native",
+    "officialUrl": "https://github.com/react/react-native",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-13T06:46:46.154Z",
+    "lastVerified": "2026-12-13T06:46:46.154Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "5b51bd9ad7742a23c11a52538f9dec2f0cd7de99f95610ac54cbf10159dead78",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "stakater-reloader": {
+    "name": "Reloader",
+    "officialUrl": "https://github.com/stakater/Reloader",
+    "lastChecked": "2026-12-13T06:46:44.795Z",
+    "revisionIdentifier": "627abc28",
+    "lastVerified": "2026-12-13T06:46:44.795Z"
+  },
+  "gravitl-netmaker": {
+    "name": "netmaker",
+    "officialUrl": "https://github.com/gravitl/netmaker",
+    "lastChecked": "2026-12-13T06:46:47.382Z",
+    "revisionIdentifier": "908f8ab4",
+    "lastVerified": "2026-12-13T06:46:47.382Z"
+  },
+  "mintplex-labs-anything-llm": {
+    "name": "anything-llm",
+    "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
+    "lastChecked": "2026-12-13T06:46:49.980Z",
+    "revisionIdentifier": "53ac2230",
+    "lastVerified": "2026-12-13T06:46:49.980Z"
+  },
+  "dathere-qsv": {
+    "name": "qsv",
+    "officialUrl": "https://github.com/dathere/qsv",
+    "lastChecked": "2026-12-13T06:46:52.328Z",
+    "revisionIdentifier": "968b7dc4",
+    "lastVerified": "2026-12-13T06:46:52.328Z"
   }
 }

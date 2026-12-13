@@ -18613,3 +18613,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-ed791678` | `project://trinodb-trino` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trinodb-trino-learnings.md` | 2026-12-13T05:59:18.807Z |
 | `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `f7213dca` | Multi-dimensional audit evidence | 2026-12-13T06:35:40.098Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `68ec08ce` | Multi-dimensional audit evidence | 2026-12-13T06:35:49.239Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-13T06:46:40.635Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `843ba988` | Multi-dimensional audit evidence | 2026-12-13T06:46:47.627Z |
+| `learn-dom-h-4f2fb995` | `project://react-react-native` | `843ba988` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-13T06:47:20.408Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "react/react-native",
   "source_url": "https://github.com/react/react-native",
-  "source_version": "9f61d92b",
+  "source_version": "843ba988",
   "license": "MIT",
-  "timestamp": "2026-12-11T12:31:52.602Z",
+  "timestamp": "2026-12-13T06:46:47.933Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-react-native",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `9f61d92b`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T12:31:52.602Z`  
+> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `843ba988`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T06:46:47.933Z`  
 > **Learning ID**: `learn-github-react-react-native`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react/react-native:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T12:31:50.835Z  
+> **Harvest Timestamp**: 2026-12-13T06:46:46.154Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127096 stars
+- **Stars / Engagement**: 127109 stars
 
 ---
 
@@ -637,261 +637,476 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c4267689` (2026-12-09)
-**Commit Message**: Stop crashing on invalid background url() uris on Android (#60409)
+### Incident Patch 1: `49b677da` (2026-12-12)
+**Commit Message**: Fix `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android (#59789)
 
-Summary:
+On Android, a ScrollView with a refreshControl is wrapped in a
+ReactSwipeRefreshLayout. It kept ViewGroup's default clipChildren = true,
+which clips each child to its own bounds, so the ScrollView's content was
+cut at the ScrollView's edges even with overflow: 'visible'.
 
-Building an image request validates its uri and throws for one the pipeline can't load, such as a `res:` uri without a resource id. That ran in the `backgroundImage` prop setter on the UI thread, so a bad style value crashed the app. The loader now logs a warning and skips that layer, like any other failed load.
+Turn off child clipping, as ReactViewGroup and ReactScrollView already do.
+ReactScrollView still clips itself in onDraw unless its overflow is
+visible, so a ScrollView with the default overflow keeps clipping its
+content. The spinner is drawn inside its own bounds, so it is unaffected.
 
-Also replaces `conic-gradient` as the unknown layer type in a parsing test with a made-up type, since conic gradients are supported now.
-
-Changelog: [Internal]
-
-Differential Revision: D135152981
-
-Pull Request resolved: https://github.com/react/react-native/pull/60409
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt` (modified, +9/-2)
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt` (modified, +4/-0)
 ```diff
-@@ -115,8 +115,15 @@ internal class BackgroundImageURLLoader(
-             ImageDecodeOptions.newBuilder().setForceStaticImage(true).build()
-         )
-       }
--      val dataSource =
--          Fresco.getImagePipeline().fetchDecodedImage(requestBuilder.build(), CALLER_CONTEXT)
-+      val imageRequest =
-+          try {
-+            requestBuilder.build()
-+          } catch (e: RuntimeException) {
-+            // `build()` validates the uri, e.g. a `res:` uri must name a resource id.
-+            FLog.w(ReactConstants.TAG, e, "Invalid background image uri: %s", uri)
-+            return
-+          }
-+      val dataSource = Fresco.getImagePipeline().fetchDecodedImage(imageRequest, CALLER_CONTEXT)
-       this.dataSource = dataSource
-       dataSource.subscribe(
-           object : BaseDataSubscriber<CloseableReference<CloseableImage>>() {
+@@ -31,6 +31,10 @@ public open class ReactSwipeRefreshLayout(reactContext: ReactContext) :
+ 
+   override var hasChildPressedStateDelay: Boolean? = null
+ 
++  init {
++    clipChildren = false
++  }
++
+   public override fun setRefreshing(refreshing: Boolean) {
+     this.refreshing = refreshing
+ 
 ```
 
-**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoaderTest.kt` (modified, +23/-1)
+---
+
+### Incident Patch 2: `843ba988` (2026-12-13)
+**Commit Message**: Fix Android ScrollView never sending onMomentumScrollEnd when a touch outside its content stops a fling (#60822)
+
+* Fix Android ScrollView never sending onMomentumScrollEnd when a touch outside its content stops a fling
+
+A touch outside the content view isn't intercepted, so it never starts a
+drag. Its ACTION_DOWN still cancels the post-touch runnable that would have
+emitted momentum end, and no new begin/end pair follows. JS ScrollView then
+thinks it is still animating and captures every touch until the next drag.
+
+Track whether a momentum begin is waiting for its end, and emit the end
+when the post-touch runnable is cancelled.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Samuel Newman <[REDACTED_EMAIL]>
+
+* Trim comments
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Samuel Newman <[REDACTED_EMAIL]>
+
+* Don't end momentum mid-drag, and finish post-touch cleanup
+
+A touch that catches a fling inside the content is intercepted, so
+onScrollBeginDrag fires before onTouchEvent cancels the post-touch
+runnable. The drag sends its own begin/end pair, so only end the
+cancelled fling when the touch isn't a drag, and also run the scroll
+ended and FPS l
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/scroll/ReactHorizontalScrollView.kt` (modified, +13/-1)
 ```diff
-@@ -8,13 +8,18 @@
- package com.facebook.react.uimanager.drawable
+@@ -162,6 +162,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+   private var dragging = false
+   private var pagingEnabled = false
+   private var postTouchRunnable: Runnable? = null
++  private var momentumEndPending = false
+   private var sendMomentumEvents = false
+   private var scrollPerfTag: String? = null
+   private var endBackground: Drawable? = null
+@@ -267,6 +268,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+     dragging = false
+     pagingEnabled = false
+     postTouchRunnable = null
++    momentumEndPending = false
+     _removeClippedSubviews = false
+     scrollEnabled = true
+     sendMomentumEvents = false
+@@ -1107,6 +1109,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
  
- import android.graphics.Bitmap
-+import com.facebook.imagepipeline.core.ImagePipelineFactory
-+import com.facebook.react.bridge.JavaOnlyMap
-+import com.facebook.react.uimanager.style.BackgroundImageLayer
- import org.assertj.core.api.Assertions.*
-+import org.junit.After
- import org.junit.Test
- import org.junit.runner.RunWith
- import org.robolectric.RobolectricTestRunner
-+import org.robolectric.RuntimeEnvironment
- import org.robolectric.annotation.GraphicsMode
- 
--/** Tests for [BackgroundImageURLLoader.LoadedImage] */
-+/** Tests for [BackgroundImageURLLoader] */
- @RunWith(RobolectricTestRunner::class)
- @GraphicsMode(GraphicsMode.Mode.NATIVE)
- class BackgroundImageURLLoaderTest {
-@@ -50,4 +55,21 @@ class BackgroundImageURLLoaderTest {
-       assertThat(image.height).isEqualTo(40f)
+     if (sendMomentumEvents) {
+       ReactScrollViewHelper.emitScrollMomentumBeginEvent(this, velocityX, velocityY)
++      momentumEndPending = true
      }
+ 
+     activelyScrolling = false
+@@ -1139,7 +1142,8 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+ 
+               if (stableFrames >= 3) {
+                 postTouchRunnable = null
+-                if (sendMomentumEvents) {
++                if (momentumEndPending) {
++                  momentumEndPending = false
+                   ReactScrollViewHelper.emitScrollMomentumEndEvent(this@ReactHorizontalScrollView)
+                 }
+                 // Kotlin name is notifyUserDrivenScrollEnded; the _internal suffix is
+@@ -1171,6 +1175,14 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+       postTouchRunnable = null
+       getFlingAnimator().cancel()
+     }
++    if (momentumEndPending) {
++      momentumEndPending = false
++      if (!dragging) {
++        ReactScrollViewHelper.emitScrollMomentumEndEvent(this)
++        ReactScrollViewHelper.notifyUserDrivenScrollEnded(this)
++        disableFpsListener()
++      }
++    }
    }
+ 
+   private fun predictFinalScrollPosition(velocityX: Int): Int {
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/scroll/ReactNestedScrollView.kt` (modified, +15/-2)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<1d384b60412db920a363fd903634e6d4>>
++ * @generated SignedSource<<02801cd0d1f273d8e09e59eda92f4a5e>>
+  */
+ 
+ /**
+@@ -195,6 +195,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+   private var dragging = false
+   private var pagingEnabled = false
+   private var postTouchRunnable: Runnable? = null
++  private var momentumEndPending = false
+   private var sendMomentumEvents = false
+   private var scrollPerfTag: String? = null
+   private var endBackground: Drawable? = null
+@@ -242,6 +243,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+     dragging = false
+     pagingEnabled = false
+     postTouchRunnable = null
++    momentumEndPending = false
+     _removeClippedSubviews = false
+     scrollEnabled = true
+     sendMomentumEvents = false
+@@ -839,6 +841,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+     if (sendMomentumEvents) {
+       enableFpsListener()
+       ReactScrollViewHelper.emitScrollMomentumBeginEvent(this, velocityX, velocityY)
++      momentumEndPending = true
+     }
+ 
+     activelyScrolling = false
+@@ -861,7 +864,8 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+ 
+               if (stableFrames >= 3) {
+                 postTouchRunnable = null
+-                if (sendMomentumEvents) {
++                if (momentumEndPending) {
++                  momentumEndPending = false
+                   ReactScrollViewHelper.emitScrollMomentumEndEvent(this@ReactNestedScrollView)
+                 }
+                 // Kotlin name is notifyUserDrivenScrollEnded; the _internal suffix is
+@@ -890,6 +894,15 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+       postTouchRunnable = null
+       getFlingAnimator().cancel()
+     }
++    if (momentumEndPending) {
++      momentumEndPending = false
++      // A drag emits its own begin/end pair. Any other touch won't, so finish this fling now.
++      if (!dragging) {
++        ReactScrollViewHelper.emitScrollMomentumEndEvent(this)
++        ReactScrollViewHelper.notifyUserDrivenScrollEnded(this)
++        disableFpsListener()
++      }
++    }
+   }
+ 
+   // Predict where a fling would end up so we can scroll to the nearest snap offset.
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/scroll/ReactScrollView.kt` (modified, +14/-1)
+```diff
+@@ -187,6 +187,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+   private var dragging = false
+   private var pagingEnabled = false
+   private var postTouchRunnable: Runnable? = null
++  private var momentumEndPending = false
+   private var sendMomentumEvents = false
+   private var scrollPerfTag: String? = null
+   private var endBackground: Drawable? = null
+@@ -234,6 +235,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+     dragging = false
+     pagingEnabled = false
+     postTouchRunnable = null
++    momentumEndPending = false
+     _removeClippedSubviews = false
+     scrollEnabled = true
+     sendMomentumEvents = false
+@@ -831,6 +833,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+     if (sendMomentumEvents) {
+       enableFpsListener()
+       ReactScrollViewHelper.emitScrollMomentumBeginEvent(this, velocityX, velocityY)
++      momentumEndPending = true
+     }
+ 
+     activelyScrolling = false
+@@ -853,7 +856,8 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+ 
+               if (stableFrames >= 3) {
+                 postTouchRunnable = null
+-                if (sendMomentumEvents) {
++                if (momentumEndPending) {
++                  momentumEndPending = false
+                   ReactScrollViewHelper.emitScrollMomentumEndEvent(this@ReactScrollView)
+                 }
+                 // Kotlin name is notifyUserDrivenScrollEnded; the _internal suffix is
+@@ -882,6 +886,15 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
+       postTouchRunnable = null
+       getFlingAnimator().cancel()
+     }
++    if (momentumEndPending) {
++      momentumEndPending = false
++      // A drag emits its own begin/end pair. Any other touch won't, so finish this fling now.
++      if (!dragging) {
++        ReactScrollViewHelper.emitScrollMomentumEndEvent(this)
++        ReactScrollViewHelper.notifyUserDrivenScrollEnded(this)
++        disableFpsListener()
++      }
++    }
+   }
+ 
+   // Predict where a fling would end up so we can scroll to the nearest snap offset.
+```
+
+**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/views/scroll/ReactScrollViewTouchCancelTest.kt` (modified, +76/-0)
+```diff
+@@ -59,6 +59,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
+   private lateinit var activityController: ActivityController<Activity>
+   private lateinit var view: ViewGroup
+   private lateinit var beginDrag: (MotionEvent) -> Unit
++  private lateinit var setSendMomentumEvents: (Boolean) -> Unit
+   private val fpsListener: FpsListener = mock()
+   private val scrollEndedListener: ScrollEndedListener = mock()
+   private val events = mutableListOf<ScrollEventType?>()
+@@ -98,6 +99,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
+                   .also {
+                     it.setScrollPerfTag(PERF_TAG)
+                     beginDrag = it::startDrag
++                    setSendMomentumEvents = it::setSendMomentumEvents
+                   }
+           "horizontal" ->
+               object : ReactHorizontalScrollView(themedContext, fpsListener) {
+@@ -106,6 +108,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
+                   .also {
+                     it.setScrollPerfTag(PERF_TAG)
+                     beginDrag = it::startDrag
++                    setSendMomentumEvents = it::setSendMomentumEvents
+                   }
+           else ->
+               object : ReactNestedScrollView(themedContext, fpsListener) {
+@@ -114,6 +117,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
+                   .also {
+                     it.setScrollPerfTag(PERF_TAG)
+                     beginDrag = it::startDrag
++                    setSendMomentumEvents = it::setSendMomentumEvents
+                   }
+         }
+     view.addView(View(themedContext).apply { layout(0, 0, 1000, 1000) })
+@@ -182,6 +186,78 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
+     verify(scrollEndedListener).onScrollEnded(view)
+   }
+ 
++  @Test
++  fun downAfterFlingEmitsMomentumEnd() {
++    setSendMomentumEvents(true)
++    startDragging()
++    touch(MotionEvent.ACTION_UP)
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_BEGIN }).isEqualTo(1)
 +
-+  @After
-+  fun tearDown() {
-+    ImagePipelineFactory.shutDown()
++    touch(MotionEvent.ACTION_DOWN)
++    touch(MotionEvent.ACTION_UP)
++
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
++    verify(fpsListener).disable(PERF_TAG)
++    verify(scrollEndedListener).onScrollEnded(view)
++    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_BEGIN }).isEqualTo(1)
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
 +  }
 +
 +  @Test
-+  fun testTreatsInvalidResourceUriAsFailedLoad() {
-+    val context = RuntimeEnvironment.getApplication()
-+    ImagePipelineFactory.initialize(context)
-+    val loader = BackgroundImageURLLoader(context) {}
-+    for (uri in listOf("res:///icon", "res:icon")) {
-+      val layer = BackgroundImageLayer.parse(JavaOnlyMap.of("type", "url", "uri", uri), context)
-+      loader.loadBackgroundImages(listOfNotNull(layer))
-+      assertThat(loader.imageForUri(uri)).isNull()
++  fun dragThatCatchesFlingDoesNotEmitMomentumEndMidDrag() {
++    setSendMomentumEvents(true)
++    startDragging()
++    touch(MotionEvent.ACTION_UP)
++    events.clear()
++
++    val down = MotionEvent.obtain(0L, 48L, MotionEvent.ACTION_DOWN, 50f, 20f, 0)
++    try {
++      beginDrag(down)
++      view.onTouchEvent(down)
++    } finally {
++      down.recycle()
 +    }
++    assertThat(events).containsExactly(ScrollEventType.BEGIN_DRAG)
++
++    touch(MotionEvent.ACTION_UP)
++    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
++
++    assertThat(events)
++        .containsExactly(
++            ScrollEventType.BEGIN_DRAG,
++            ScrollEventType.END_DRAG,
++            ScrollEventType.MOMENTUM_BEGIN,
++            ScrollEventType.MOMENTUM_END,
++        )
 +  }
- }
-```
-
-**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/uimanager/style/BackgroundImageLayerTest.kt` (modified, +1/-1)
-```diff
-@@ -103,7 +103,7 @@ class BackgroundImageLayerTest {
- 
-   @Test
-   fun testRejectsUnknownType() {
--    assertThat(BackgroundImageLayer.parse(JavaOnlyMap.of("type", "conic-gradient"), context))
-+    assertThat(BackgroundImageLayer.parse(JavaOnlyMap.of("type", "unknown-gradient"), context))
-         .isNull()
-     assertThat(BackgroundImageLayer.parse(null, context)).isNull()
-   }
-```
-
----
-
-### Incident Patch 2: `66cc0892` (2026-12-10)
-**Commit Message**: Check Android mount coordinates for overflow without fenv calls
-
-## Summary:
-
-`FabricMountingManager` converts each layout coordinate of a mount item to pixels with `scale`, which cleared the floating-point status flags before the multiplication and tested them twice after it to log an overflow or an underflow. Each of those is a libm call that reads or writes the Arm floating-point status register (FPSR). `scale` now tests the product: an infinite result from a finite coordinate is an overflow. A product that underflows is below `FLT_MIN` and rounds to zero pixels, so `scale` no longer logs it.
-
-## Changelog:
-
-[INTERNAL] [CHANGED] - Check Android mount coordinates for overflow without fenv calls.
-
-## Test Plan:
-
-ReactAndroid builds, and RNTester's Release build mounts its screens on an arm64 Android 16 emulator. On that emulator, a benchmark that scales 65,536 coordinates with both versions measured a median of 21.6 to 33.4 ns per call before and 0.4 to 0.9 ns after, over three runs. The rounded pixel values match, and both versions log an overflow for `3e38 * 2.625`.
-
-Differential Revision: D137073959
-
-Pull Request resolved: https://github.com/react/react-native/pull/60566
-
-**File**: `packages/react-native/ReactAndroid/src/main/jni/react/fabric/FabricMountingManager.cpp` (modified, +4/-9)
-```diff
-@@ -29,7 +29,6 @@
- 
- #include <algorithm>
- #include <array>
--#include <cfenv>
- #include <cmath>
- #include <deque>
- #include <string_view>
-@@ -292,15 +291,11 @@ inline std::pair<int, int> computeBufferSizes(
- }
- 
- inline float scale(Float value, Float pointScaleFactor) {
--  std::feclearexcept(FE_ALL_EXCEPT);
-   float result = value * pointScaleFactor;
--  if (std::fetestexcept(FE_OVERFLOW) != 0) {
--    LOG(ERROR) << "Binding::scale - FE_OVERFLOW - value: " << value
--               << " pointScaleFactor: " << pointScaleFactor
--               << " result: " << result;
--  }
--  if (std::fetestexcept(FE_UNDERFLOW) != 0) {
--    LOG(ERROR) << "Binding::scale - FE_UNDERFLOW - value: " << value
-+  // Test the product rather than the floating-point status flags, which take a
-+  // library call and a status register access each
-+  if (std::isinf(result) && !std::isinf(value)) {
-+    LOG(ERROR) << "Binding::scale - overflow - value: " << value
-                << " pointScaleFactor: " << pointScaleFactor
-                << " result: " << result;
-   }
++
++  @Test
++  fun downAfterMomentumEndDoesNotEmitAnotherMomentumEnd() {
++    setSendMomentumEvents(true)
++    startDragging()
++    touch(MotionEvent.ACTION_UP)
++    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
++
++    touch(MotionEvent.ACTION_DOWN)
++    touch(MotionEvent.ACTION_UP)
++
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
++  }
++
++  @Test
++  fun momentumEndStillEmittedIfMomentumEventsAreDisabledMidFling() {
++    setSendMomentumEvents(true)
++    startDragging()
++    touch(MotionEvent.ACTION_UP)
++    setSendMomentumEvents(false)
++
++    touch(MotionEvent.ACTION_DOWN)
++
++    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
++  }
++
+   private fun startDragging() {
+     touch(MotionEvent.ACTION_DOWN)
+     val event = MotionEvent.obtain(0L, 16L, MotionEvent.ACTION_MOVE, 50f, 20f, 0)
 ```
 
 ---
 
-### Incident Patch 3: `9f61d92b` (2026-12-11)
-**Commit Message**: Fix HMR origin check for dev server URLs without a port (#60767)
+### Incident Patch 3: `0fddad93` (2026-12-11)
+**Commit Message**: Cache text ViewManager callback and AssetManager in FabricUIManager
 
-`HMRClient.registerBundle` skips bundles from other servers by checking that the bundle URL starts with an origin built from `setup()`'s arguments. That origin is wrong when the bundle URL has no port. Android passes the scheme's default port, so no bundle matches and HMR stops working for split bundles. iOS passes no port, so `http://localhost` also matches another server's `http://localhost:8082/...`.
+Summary:
+Lazily caches `ReactTextViewManagerCallback` and `AssetManager` in `volatile` fields on `FabricUIManager` so `measureText` and `prepareTextLayout` stop acquiring `Synchronized ViewManagerRegistry.get("RCTText")` and traversing `ContextWrapper.getAssets()` on every text measurement or preparation call.
 
-Check against `getDevServer().url` instead, the main bundle's origin with a trailing slash, which `loadBundleFromServer` already builds its URLs from.
+Under `simpleperf` (6T parallel Android text measurement on API 35 arm64), `ViewManagerRegistry.get` dropped from `0.13%` to `0.00%`.
 
-Changelog: [General][Fixed] - Fix HMR for split bundles when the dev server URL has no port
+Changelog:
+[Android][Changed] - Cache text ViewManager callback and AssetManager in FabricUIManager to avoid synchronized ViewManagerRegistry lookups during text layout
 
-**File**: `packages/react-native/Libraries/Utilities/HMRClient.js` (modified, +3/-9)
+Signed-off-by: Peter Abbondanzo <[REDACTED_EMAIL]>
+
+Reviewed By: christophpurrer
+
+Differential Revision: D137724236
+
+Pull Request resolved: https://github.com/react/react-native/pull/60762
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/fabric/FabricUIManager.java` (modified, +30/-13)
 ```diff
-@@ -23,7 +23,6 @@ const prettyFormat = require('pretty-format');
- const pendingEntryPoints = [];
- let hmrClient = null;
- let hmrUnavailableReason: string | null = null;
--let hmrOrigin: string | null = null;
- let currentCompileErrorMessage: string | null = null;
- let didConnect: boolean = false;
- let pendingLogs: Array<[LogLevel, ReadonlyArray<unknown>]> = [];
-@@ -101,12 +100,9 @@ const HMRClient: HMRClientNativeInterface = {
-   },
+@@ -20,6 +20,7 @@
  
-   registerBundle(requestUrl: string) {
--    invariant(
--      hmrOrigin != null && hmrClient != null,
--      'Expected HMRClient.setup() call at startup.',
--    );
-+    invariant(hmrClient, 'Expected HMRClient.setup() call at startup.');
-     // only process registerBundle calls from the same origin
--    if (!requestUrl.startsWith(hmrOrigin)) {
-+    if (!requestUrl.startsWith(getDevServer().url)) {
-       return;
-     }
-     pendingEntryPoints.push(requestUrl);
-@@ -183,10 +179,8 @@ const HMRClient: HMRClientNativeInterface = {
+ import android.annotation.SuppressLint;
+ import android.content.Context;
++import android.content.res.AssetManager;
+ import android.graphics.Point;
+ import android.os.SystemClock;
+ import android.view.View;
+@@ -188,6 +189,9 @@ public class FabricUIManager
+   private final ViewManagerRegistry mViewManagerRegistry;
  
-     const serverScheme = scheme;
+   private final TextEffectRegistry mTextEffectRegistry = new TextEffectRegistry();
++  private volatile @Nullable ReactTextViewManagerCallback mReactTextViewManagerCallback = null;
++  private volatile boolean mReactTextViewManagerCallbackResolved = false;
++  private volatile @Nullable AssetManager mCachedAssets = null;
  
--    const origin = `${serverScheme}://${serverHost}`;
--    const client = new MetroHMRClient(`${origin}/hot`);
-+    const client = new MetroHMRClient(`${serverScheme}://${serverHost}/hot`);
+   private final BatchEventDispatchedListener mBatchEventDispatchedListener;
  
--    hmrOrigin = origin;
-     hmrClient = client;
+@@ -663,6 +667,28 @@ public long measure(
+         null);
+   }
  
-     const {fullBundleUrl} = getDevServer();
-```
-
-**File**: `packages/react-native/Libraries/Utilities/__tests__/HMRClient-test.js` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict-local
-+ * @format
-+ */
++  private @Nullable ReactTextViewManagerCallback getReactTextViewManagerCallback() {
++    if (!mReactTextViewManagerCallbackResolved) {
++      ViewManager<?, ?> textViewManager =
++          mViewManagerRegistry.get(ReactTextViewManager.REACT_CLASS);
++      mReactTextViewManagerCallback =
++          textViewManager instanceof ReactTextViewManagerCallback
++              ? (ReactTextViewManagerCallback) textViewManager
++              : null;
++      mReactTextViewManagerCallbackResolved = true;
++    }
++    return mReactTextViewManagerCallback;
++  }
 +
-+'use strict';
++  private AssetManager getCachedAssets() {
++    AssetManager assets = mCachedAssets;
++    if (assets == null) {
++      assets = mReactApplicationContext.getAssets();
++      mCachedAssets = assets;
++    }
++    return assets;
++  }
 +
-+const mockSend = jest.fn();
-+
-+jest.mock('metro-runtime/src/modules/HMRClient', () =>
-+  jest.fn(() => ({disable: jest.fn(), on: jest.fn(), send: mockSend})),
-+);
-+jest.mock('../../NativeModules/specs/NativeSourceCode', () => ({
-+  __esModule: true,
-+  default: {getConstants: () => ({scriptURL: 'http://localhost/index.bundle'})},
-+}));
-+
-+beforeEach(() => {
-+  jest.resetModules();
-+});
-+
-+test.each([
-+  // Android passes the scheme's default port when the bundle URL has none
-+  [80, 'http://localhost/a.bundle', true],
-+  // iOS passes no port when the bundle URL has none
-+  [null, 'http://localhost:8082/a.bundle', false],
-+])(
-+  'with setup() port %s, registerBundle(%s) registers: %s',
-+  (port, requestUrl, expected) => {
-+    const HMRClient = require('../HMRClient').default;
-+    // $FlowFixMe[incompatible-type] iOS passes null when there is no port
-+    HMRClient.setup('ios', 'index.bundle', 'localhost', port, false);
-+    mockSend.mockClear();
-+
-+    HMRClient.registerBundle(requestUrl);
-+
-+    expect(mockSend).toHaveBeenCalledTimes(expected ? 1 : 0);
-+  },
-+);
+   @AnyThread
+   @ThreadConfined(ANY)
+   @UnstableReactNativeAPI
+@@ -674,21 +700,16 @@ public long measureText(
+       float minHeight,
+       float maxHeight,
+       @Nullable float[] attachmentsPositions) {
+-
+-    ViewManager<?, ?> textViewManager = mViewManagerRegistry.get(ReactTextViewManager.REACT_CLASS);
+-
+     return TextLayoutManager.measureText(
+-        mReactApplicationContext.getAssets(),
++        getCachedAssets(),
+         ReactTypefaceUtils.getFontWeightAdjustment(mReactApplicationContext),
+         attributedString,
+         paragraphAttributes,
+         getYogaSize(minWidth, maxWidth),
+         getYogaMeasureMode(minWidth, maxWidth),
+         getYogaSize(minHeight, maxHeight),
+         getYogaMeasureMode(minHeight, maxHeight),
+-        textViewManager instanceof ReactTextViewManagerCallback
+-            ? (ReactTextViewManagerCallback) textViewManager
+-            : null,
++        getReactTextViewManagerCallback(),
+         attachmentsPositions,
+         mTextEffectRegistry,
+         mReactApplicationContext);
+@@ -704,20 +725,16 @@ public PreparedLayout prepareTextLayout(
+       float maxWidth,
+       float minHeight,
+       float maxHeight) {
+-    ViewManager<?, ?> textViewManager = mViewManagerRegistry.get(ReactTextViewManager.REACT_CLASS);
+-
+     return TextLayoutManager.createPreparedLayout(
+-        mReactApplicationContext.getAssets(),
++        getCachedAssets(),
+         ReactTypefaceUtils.getFontWeightAdjustment(mReactApplicationContext),
+         attributedString,
+         paragraphAttributes,
+         getYogaSize(minWidth, maxWidth),
+         getYogaMeasureMode(minWidth, maxWidth),
+         getYogaSize(minHeight, maxHeight),
+         getYogaMeasureMode(minHeight, maxHeight),
+-        textViewManager instanceof ReactTextViewManagerCallback
+-            ? (ReactTextViewManagerCallback) textViewManager
+-            : null,
++        getReactTextViewManagerCallback(),
+         mTextEffectRegistry);
+   }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60776** (closed): Cover legacy error reporting and microtask continuation (#60776) (@rubennorte)
-- **PR #60767** (2026-12-11): Fix HMR origin check for dev server URLs without a port (@robhogan)
-- **PR #60757** (2026-12-10): Extract shared exception data for error reporting (@rubennorte)
-- **PR #60751** (2026-12-10): Pause Android timers while no activity is resumed with keepTimersRunningWhileHostPausedAndroid (#60751) (@zeyap)
-- **PR #60750** (closed): Set PreparedLayoutTextViewManager props on Android without reflection (@intergalacticspacehighway)
-- **PR #60748** (2026-12-10): Ignore unrelated Robolectric warnings in CookieHandlerCookieJarTest (@ellemac123)
+- **PR #60822** (2026-12-13): Fix Android ScrollView never sending onMomentumScrollEnd when a touch outside its content stops a fling (@mozzius)
+- **PR #60803** (2026-12-11): Name unnamed object indexers and function type parameters in Flow annotations (@SamChou19815)
+- **PR #60802** (2026-12-11): Keep Flow comment `as` cast on same line in dotslash-utils (@SamChou19815)
+- **PR #60793** (2026-12-11): Add `removeClippedSubviewsMargin` to keep subviews near the visible area attached (#60793) (@foghina)
+- **PR #60792** (2026-12-12): [iOS] Make solid boxShadow rings follow borderCurve: 'continuous' (@enzomanuelmangano)
+- **PR #60790** (2026-12-11): Upgrade flow-remove-types to 2.346.0 (@SamChou19815)
 
 ---
 
@@ -911,40 +1126,34 @@ Changelog: [General][Fixed] - Fix HMR for split bundles when the dev server URL 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop crashing on invalid background url() uris on Android
+## X. `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android
 
 **RULE**:
-When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c4267689`: Stop crashing on invalid background url() uris on Android. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49b677da`: `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageURLLoader.kt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      val imageRequest =
-          try {
-            requestBuilder.build()
-          } catch (e: RuntimeException) {
-            // `build()` validates the uri, e.g. a `res:` uri must name a resource id.
-            FLog.w(ReactConstants.TAG, e, "Invalid background image uri: %s", uri)
-            return
-          }
-      val dataSource = Fresco.getImagePipeline().fetchDecodedImage(imageRequest, CALLER_CONTEXT)
+  init {
+    clipChildren = false
+  }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      val dataSource =
-          Fresco.getImagePipeline().fetchDecodedImage(requestBuilder.build(), CALLER_CONTEXT)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c4267689` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49b677da` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

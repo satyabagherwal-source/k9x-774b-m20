@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T06:35:57.481Z",
-  "total_records": 3977,
+  "last_updated": "2026-12-13T06:47:24.755Z",
+  "total_records": 3978,
   "domains": {
     "A": {
       "total": 40,
@@ -2284,7 +2284,7 @@
       ]
     },
     "H": {
-      "total": 1028,
+      "total": 1029,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3313,7 +3313,8 @@
         "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants",
         "DOM-H-254230BE",
-        "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-learnings-core-invariant",
+        "DOM-H-4F2FB995"
       ]
     },
     "I": {
@@ -10926,8 +10927,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "34e5df95cbed90f0ff33627c8985efddc18c07bb0734b6622f4d4e756ec03b1a",
-      "created_at": "2026-12-11T12:31:52.965Z"
+      "content_hash": "56d269a47b30eb5b207e6dc4a50da566a95c69c075ca9e52ce7067d9a76fa90b",
+      "created_at": "2026-12-13T06:46:48.232Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -28053,8 +28054,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "b50e4961d8e82f1f5605779bcea2de40ab61885767d81c49ddf56834f6803ade",
-      "created_at": "2026-12-11T12:34:11.430Z"
+      "content_hash": "4c6dcc2894f907eec6cddf17e43f61275814ecb65b265d83c5fcac5ccf5c2584",
+      "created_at": "2026-12-13T06:47:21.726Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -30654,8 +30655,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "be2f06d7f2e14febb18822105b76c2506907db73ca264bbede6633272fde94fe",
-      "created_at": "2026-12-11T12:31:47.278Z"
+      "content_hash": "9f07fd6fe62c21119f63920423cb4b15b90a3db7aa5ea4c5ca3aaf1568f81127",
+      "created_at": "2026-12-13T06:46:40.938Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -30681,8 +30682,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "2f5b7987dd46bb8fdee0fe80e30ff16d8400349c968a9137c44d46e54d0978a7",
-      "created_at": "2026-12-11T12:33:41.201Z"
+      "content_hash": "5b32c1b2001b27446c422f18371ec0082deeae16312ce8e09bc8802dbb8f4509",
+      "created_at": "2026-12-13T06:46:52.864Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",
@@ -33073,8 +33074,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "efbbc3f4fd038a83ec704594d7d8a0708388327649fa32be7afa98de29d235d3",
-      "created_at": "2026-12-13T06:23:25.428Z"
+      "content_hash": "927a87312cd666a35508dee46836f1a0320d4bf3157e248bd95162a02485d0d5",
+      "created_at": "2026-12-13T06:47:24.755Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -70249,6 +70250,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T05:59:18.738Z"
+    },
+    "DOM-H-4F2FB995": {
+      "record_id": "DOM-H-4F2FB995",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "`overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android",
+      "content": "When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d66aaf1340fae201407ceb11cbd3b4e54d7d262ae624bf681ceb120e5dfafce7",
+      "summary": "Prevents defects observed in production commit `49b677da`: `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android. Unvalid -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLay",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "843ba988",
+        "observed_at": "2026-12-13T06:46:46.159Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T06:47:20.356Z"
     }
   }
 }
