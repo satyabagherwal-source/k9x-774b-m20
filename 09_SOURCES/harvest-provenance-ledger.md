@@ -18635,3 +18635,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-0857ed2b` | `project://hf-deepseek-ai-deepseek-r1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | 2026-12-13T08:26:55.122Z |
 | `learn-dom-h-7956f183` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-13T08:27:45.164Z |
 | `learn-dom-h-fbc57bf8` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-13T08:28:42.657Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-13T08:42:36.623Z |

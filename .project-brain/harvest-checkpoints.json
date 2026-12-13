@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T08:26:11.615Z",
+  "last_updated": "2026-12-13T08:42:36.631Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -305,14 +305,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonshotai-kimi-k3",
-      "content_hash": "3cd7783402f38a9c45853459af2f2abd4bd61d27d7882cf9a9983bdd491e1525",
-      "verified_at": "2026-12-11T14:37:15.010Z",
+      "content_hash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
+      "verified_at": "2026-12-13T08:42:36.631Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:37:15.010Z"
+      "last_updated": "2026-12-13T08:42:36.631Z"
     },
     "stabilityai/stable-diffusion-xl-base-1.0": {
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",

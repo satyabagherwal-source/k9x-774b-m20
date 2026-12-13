@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T08:26:15.891Z",
-    "lastVerified": "2026-12-13T08:26:15.891Z",
+    "lastChecked": "2026-12-13T08:42:40.379Z",
+    "lastVerified": "2026-12-13T08:42:40.379Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -159,9 +159,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T07:45:42.386Z",
+    "lastChecked": "2026-12-13T08:41:40.301Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T07:45:42.386Z"
+    "lastVerified": "2026-12-13T08:41:40.301Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -613,5 +613,57 @@
     "lastChecked": "2026-12-13T08:24:32.676Z",
     "revisionIdentifier": "2fd7bd0f",
     "lastVerified": "2026-12-13T08:24:32.676Z"
+  },
+  "ducaale-xh": {
+    "name": "xh",
+    "officialUrl": "https://github.com/ducaale/xh",
+    "lastChecked": "2026-12-13T08:41:25.349Z",
+    "revisionIdentifier": "086015df",
+    "lastVerified": "2026-12-13T08:41:25.349Z"
+  },
+  "hf-moonshotai-kimi-k3": {
+    "name": "moonshotai/Kimi-K3",
+    "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T08:41:28.014Z",
+    "lastVerified": "2026-12-13T08:41:28.014Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3",
+    "contentHash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sudheerj-reactjs-interview-questions": {
+    "name": "reactjs-interview-questions",
+    "officialUrl": "https://github.com/sudheerj/reactjs-interview-questions",
+    "lastChecked": "2026-12-13T08:41:30.337Z",
+    "revisionIdentifier": "55b7d491",
+    "lastVerified": "2026-12-13T08:41:30.337Z"
+  },
+  "devspace-sh-devspace": {
+    "name": "devspace",
+    "officialUrl": "https://github.com/devspace-sh/devspace",
+    "lastChecked": "2026-12-13T08:41:32.947Z",
+    "revisionIdentifier": "8ff62607",
+    "lastVerified": "2026-12-13T08:41:32.947Z"
+  },
+  "bee-san-ciphey": {
+    "name": "Ciphey",
+    "officialUrl": "https://github.com/bee-san/Ciphey",
+    "lastChecked": "2026-12-13T08:41:35.372Z",
+    "revisionIdentifier": "c500baff",
+    "lastVerified": "2026-12-13T08:41:35.372Z"
+  },
+  "weaviate-weaviate": {
+    "name": "weaviate",
+    "officialUrl": "https://github.com/weaviate/weaviate",
+    "lastChecked": "2026-12-13T08:41:37.998Z",
+    "revisionIdentifier": "c80d251d",
+    "lastVerified": "2026-12-13T08:41:37.998Z"
   }
 }

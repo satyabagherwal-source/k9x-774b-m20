@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-1J3G",
-    "timestamp": "2026-12-11T12:09:56.716Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f550a37360c00c4dcd5a78bb626e990fed0d7de8231d04ae8d17215f80683ad0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-G7E5",
     "timestamp": "2026-12-11T12:21:21.389Z",
     "repository": "speridlabs/iris-3b",
@@ -7490,6 +7475,21 @@
     "repository": "react-hook-form/react-hook-form",
     "learningId": "learn-github-react-hook-form-react-hook-form",
     "contentHash": "3869e0086baa6a548e7274d25f88d1a1d6b92832e35bdd426e10f76849f18fee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-ILL7",
+    "timestamp": "2026-12-13T08:42:36.619Z",
+    "repository": "moonshotai/Kimi-K3",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3",
+    "contentHash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
     "barriers": {

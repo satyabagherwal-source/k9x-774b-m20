@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T08:28:49.518Z",
+  "last_updated": "2026-12-13T08:42:44.952Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35018,
+  "total_items": 35026,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234984,9 +234984,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "73429a0ef1b1f8387947289c36d608d814237b35302b5be89dbae2ada4d56cfb",
+      "content_hash": "dfd5eea59edf9efcef4a9831462c5fa5e9e258c1ec46263fe8b8cc150190e4ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:22:09.750Z"
+      "persisted_at": "2026-12-13T08:42:44.723Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234996,9 +234996,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "85baaa5de3b214e0aed0831354d01184c4b06582e031d36dcd52e2810b9f741a",
+      "content_hash": "5e376f00d5833c24c705ca9e1a3bd19942ad0d333eb47921e3b837bb0e8b9fe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:22:10.109Z"
+      "persisted_at": "2026-12-13T08:42:44.952Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247038,9 +247038,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a34b43fe553436a8be07f9e64361da82dc25823f389c19cf43c2a5bc44b16ea",
+      "content_hash": "997fa37aec3f1a2d4076722b14d1f4415be34f290eb7ca5ad80be535dfa6ca60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:10:45.526Z"
+      "persisted_at": "2026-12-13T08:42:43.533Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -298628,16 +298628,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
       "source_version": "hf-moonshotai-kimi-k3",
-      "content_hash": "3cd7783402f38a9c45853459af2f2abd4bd61d27d7882cf9a9983bdd491e1525",
+      "content_hash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13818,
+          "title": "Hybrid Linear-Softmax State Degradation Clamping Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13819,
+          "title": "High-Sparsity Latent Router Normalization and Topology Boundary Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T14:37:14.695Z",
+      "verified_at": "2026-12-13T08:42:36.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -454300,13 +454311,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N4V2-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IRMZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e10ce15cdc66767328e9b3e4777c621a07f5e3d23bd6cd7c24ec39acf64f0a7",
+      "content_hash": "d1b2a5b93a5af7703b8bdf1d761d64ff1a135cf13612f517857bea19f05bad61",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T07:22:09.374Z"
+      "persisted_at": "2026-12-13T08:42:44.459Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -489203,6 +489214,106 @@
       "content_hash": "ca3c3be16b76162fa3d31b63ae4e3847bc4228c0f60b18d793ae2b1ab70403cb",
       "domain_letter": "K",
       "persisted_at": "2026-12-13T08:26:59.159Z"
+    },
+    "rule-13818": {
+      "learning_id": "rule-13818",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13818,
+      "title": "Hybrid Linear-Softmax State Degradation Clamping Rule",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "source_version": "hf-moonshotai-kimi-k3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T08:42:36.202Z"
+    },
+    "rule-13819": {
+      "learning_id": "rule-13819",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13819,
+      "title": "High-Sparsity Latent Router Normalization and Topology Boundary Rule",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "source_version": "hf-moonshotai-kimi-k3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T08:42:36.202Z"
+    },
+    "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-moonshotai-kimi-k3-architecture-intelligence-moonshotai-kimi-k3-core-invarian.md",
+      "title": "Architecture Intelligence: moonshotai/Kimi-K3 Core Invariants",
+      "repository": "moonshotai/Kimi-K3",
+      "source_version": "hf-moonshotai-kimi-k3",
+      "content_hash": "6a39ad3bf07abaa1280eda1d36e45d57a99043de454bb18752386872b043703f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T08:42:37.147Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-moonshotai-kimi-k3": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moonshotai-kimi-k3",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-moonshotai-kimi-k3-verification-protocol-empirical-defect-shield-for-moonshot.md",
+      "title": "Verification Protocol: Empirical Defect Shield for moonshotai/Kimi-K3",
+      "repository": "moonshotai/Kimi-K3",
+      "source_version": "hf-moonshotai-kimi-k3",
+      "content_hash": "9297a472b78e6e0596c7ff263092095495894a9000610a3d2de754d9ab06fe04",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T08:42:37.398Z"
+    },
+    "candidate_directive-hybrid-linear-softmax-state-degradation-clamping-rule": {
+      "item_id": "candidate_directive-hybrid-linear-softmax-state-degradation-clamping-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IOY9-hybrid-linear-softmax-state-degradation-clamping-rule.md",
+      "title": "Hybrid Linear-Softmax State Degradation Clamping Rule",
+      "repository": "hf-moonshotai-kimi-k3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78d558421f0255231818ca840e89d29a3923ca4c19a71317399d22ba77edc51f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T08:42:40.979Z"
+    },
+    "candidate_directive-high-sparsity-latent-router-normalization-and-topology-boundary-rule": {
+      "item_id": "candidate_directive-high-sparsity-latent-router-normalization-and-topology-boundary-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IOYA-high-sparsity-latent-router-normalization-and-topology-boundary-rule.md",
+      "title": "High-Sparsity Latent Router Normalization and Topology Boundary Rule",
+      "repository": "hf-moonshotai-kimi-k3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2dadf5f7e9ebb9b4db8ca5e6331e3ca02d354ad843750eddc48328029dd9744d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T08:42:41.328Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-moonshotai-kimi-k3-learnings-architecture-intelligence-hf-moonshotai-kimi-k3-.md",
+      "title": "Architecture Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
+      "repository": "hf-moonshotai-kimi-k3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68664d58719fcede265da1a600deddd4afb313cecf26e797be1ce742dd347f67",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T08:42:41.567Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-moonshotai-kimi-k3-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-moonshotai-kimi-k3-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-moonshotai-kimi-k3-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-moonshotai-kimi-k3-learnings",
+      "repository": "hf-moonshotai-kimi-k3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5d058be39e94fe5b2cfb2cedd161ea92789c4623e8c63146d8400ba60311c31",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T08:42:41.799Z"
     }
   },
   "ai-builder-brain": {

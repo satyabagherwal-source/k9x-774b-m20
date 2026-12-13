@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T08:28:49.086Z",
-  "total_records": 3987,
+  "last_updated": "2026-12-13T08:42:44.723Z",
+  "total_records": 3989,
   "domains": {
     "A": {
       "total": 40,
@@ -1662,7 +1662,7 @@
       ]
     },
     "G": {
-      "total": 620,
+      "total": 622,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2283,7 +2283,9 @@
         "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-core-invariants",
         "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-core-invariants",
-        "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-max-sixty-worktrunk-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants"
       ]
     },
     "H": {
@@ -16778,8 +16780,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "73429a0ef1b1f8387947289c36d608d814237b35302b5be89dbae2ada4d56cfb",
-      "created_at": "2026-12-13T07:22:09.750Z"
+      "content_hash": "dfd5eea59edf9efcef4a9831462c5fa5e9e258c1ec46263fe8b8cc150190e4ea",
+      "created_at": "2026-12-13T08:42:44.723Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19637,8 +19639,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "5a34b43fe553436a8be07f9e64361da82dc25823f389c19cf43c2a5bc44b16ea",
-      "created_at": "2026-12-13T06:10:45.526Z"
+      "content_hash": "997fa37aec3f1a2d4076722b14d1f4415be34f290eb7ca5ad80be535dfa6ca60",
+      "created_at": "2026-12-13T08:42:43.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -70465,6 +70467,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T08:28:42.567Z"
+    },
+    "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-moonshotai-kimi-k3-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: moonshotai/Kimi-K3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-moonshotai-kimi-k3-architecture-intelligence-moonshotai-kimi-k3-core-invarian.md",
+      "repository": "moonshotai/Kimi-K3",
+      "content_hash": "6a39ad3bf07abaa1280eda1d36e45d57a99043de454bb18752386872b043703f",
+      "created_at": "2026-12-13T08:42:37.147Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-moonshotai-kimi-k3-learnings-architecture-intelligence-hf-moonshotai-kimi-k3-.md",
+      "repository": "hf-moonshotai-kimi-k3-learnings",
+      "content_hash": "68664d58719fcede265da1a600deddd4afb313cecf26e797be1ce742dd347f67",
+      "created_at": "2026-12-13T08:42:41.567Z"
     }
   }
 }
