@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T15:02:12.183Z",
+  "last_updated": "2026-12-13T15:21:29.630Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35168,
+  "total_items": 35171,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114783,9 +114783,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
       "source_version": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "content_hash": "88199c21fda9f07683d89816fd216d137c8266037e0c2c2bb1820a80c6a0b168",
+      "content_hash": "53f5a7aa31aee56b0269047d9c8697c3745f5504b732a9248ba3536a363ced71",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:40:54.135Z"
+      "persisted_at": "2026-12-13T15:21:12.735Z"
     },
     "candidate_directive-deps-bump-rustix-to-1-1-6-for-rustsec-2026-0486": {
       "item_id": "candidate_directive-deps-bump-rustix-to-1-1-6-for-rustsec-2026-0486",
@@ -114891,9 +114891,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1959cbf9b74c07a3de5f89a7da8a9c02c8bdab7f102cbcb3cb8cc1a5953de8c",
+      "content_hash": "e2af6f83be83b996c8b822012b82fd59f2b66a0fbccd2ef576eff65dd1eff85a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T19:54:29.420Z"
+      "persisted_at": "2026-12-13T15:21:25.570Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -225357,8 +225357,8 @@
       "slug": "software-mansion-react-native-reanimated",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-reanimated",
-      "source_version": "cc381824",
-      "content_hash": "856b59a8d25d99ccaa7b37786954da208b5a719f221503334e43c556dc814383",
+      "source_version": "deddf4f2",
+      "content_hash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "promoted_rules": [
@@ -225421,6 +225421,11 @@
           "number": 13546,
           "title": "add a ReJest test for settled props leaks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13872,
+          "title": "list the known Yoga race in the iOS sanitizer nightly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225428,7 +225433,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T19:54:17.185Z",
+      "verified_at": "2026-12-13T15:21:20.252Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225483,9 +225488,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
       "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "104a92fe8e9bdfd5cceea4cce8ce8e2bab7d280b514cc5f6c4c1357b624b4c1b",
+      "content_hash": "fcd0e59488e3cfd4acb84dccff90bd2c73beb22b8ed3347495668db0ccb98a44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:54:31.430Z"
+      "persisted_at": "2026-12-13T15:21:27.613Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -235079,9 +235084,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "62b5e86b8f1e13222c5bf0f650979c97a3c9f74b8636a1099617dfa1a1eed79c",
+      "content_hash": "551857e008a1fbb907cac7593c29298cd18bbc655282332effe2b7a981ba23a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:02:11.857Z"
+      "persisted_at": "2026-12-13T15:21:29.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235091,9 +235096,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "eafe88f28b145b33620692606c14461a6b3844602bfe443f4b9c0b0f5796c3fb",
+      "content_hash": "c94e1afd6b357e29a28c2bb6dcb77a7bc8c27aa65d8bfab8475f77366792ba73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T15:02:12.183Z"
+      "persisted_at": "2026-12-13T15:21:29.630Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -292791,10 +292796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "repository": "software-mansion/react-native-reanimated",
-      "source_version": "cc381824",
-      "content_hash": "58ce4d787551c6ce24f8f7f275d67774842f811f8bc88141f172ce604a21bf09",
+      "source_version": "deddf4f2",
+      "content_hash": "7fbeff01002b307b5ee55825be786ab8b41aca863d15346055d284406da69885",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:54:18.568Z"
+      "persisted_at": "2026-12-13T15:21:21.563Z"
     },
     "rule-8990": {
       "learning_id": "rule-8990",
@@ -292878,9 +292883,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "0592c80b32c3d4a8618e3066e208d8897f419a836a85db97ae432e002c9a8357",
+      "content_hash": "dd36861189abb280c3a3f72e1bd163dacc019df8bdece93e3c7c478c215062bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:54:30.992Z"
+      "persisted_at": "2026-12-13T15:21:27.230Z"
     },
     "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd": {
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
@@ -302835,7 +302840,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
       "source_version": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "content_hash": "18c8961f4575e9ea96ddfeb1bf2868647cd77d2d9e2ffaf0e03c06deec26d3db",
+      "content_hash": "acfb27f06c4899aa0eb77b594c05da36c38922bc7646f4e687810081d92368f6",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -302844,7 +302849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T19:54:09.140Z",
+      "verified_at": "2026-12-13T15:21:11.866Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -454574,13 +454579,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2QSY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJTZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "af6242a594d7d51b19afee8c328f909a9636d8044a9b5b6d93ee1bd4e6301392",
+      "content_hash": "3b0e7bc585bd3573811bc273070a2418ca6051624c6aafa9200e14818f7ab091",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T15:02:11.507Z"
+      "persisted_at": "2026-12-13T15:21:28.871Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -491385,6 +491390,44 @@
       "content_hash": "9b24d1d5e11dd36d9bf053b101ffd3c3c4ef3368830b9a52af578fbb0fa9116b",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T14:36:06.407Z"
+    },
+    "rule-13872": {
+      "learning_id": "rule-13872",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13872,
+      "title": "list the known Yoga race in the iOS sanitizer nightly",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "source_version": "deddf4f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T15:21:20.252Z"
+    },
+    "candidate_directive-list-the-known-yoga-race-in-the-ios-sanitizer-nightly": {
+      "item_id": "candidate_directive-list-the-known-yoga-race-in-the-ios-sanitizer-nightly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RDWT-list-the-known-yoga-race-in-the-ios-sanitizer-nightly.md",
+      "title": "list the known Yoga race in the iOS sanitizer nightly",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "deddf4f2",
+      "content_hash": "f6ebc2cdbad038ba6a49bb99952263f1539f55017f569dc5cce92ac109a25678",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T15:21:21.198Z"
+    },
+    "candidate_directive-test-list-the-known-yoga-race-in-the-ios-sanitizer-nightly": {
+      "item_id": "candidate_directive-test-list-the-known-yoga-race-in-the-ios-sanitizer-nightly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RI9R-test-list-the-known-yoga-race-in-the-ios-sanitizer-nightly.md",
+      "title": "test: list the known Yoga race in the iOS sanitizer nightly",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "63f81ba02ae551e3d413746cbf5d89b525fc9fa65e9ac8deb9cf5394c3f8d6d8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-13T15:21:26.848Z"
     }
   },
   "ai-builder-brain": {

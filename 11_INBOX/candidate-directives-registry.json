@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T15:02:11.507Z",
+  "last_updated": "2026-12-13T15:21:28.871Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-2QSY",
+      "id": "CD-RJTZ",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2QSY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RJTZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-13",
@@ -143580,6 +143580,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BD034F-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-RDWT",
+      "directive_title": "list the known Yoga race in the iOS sanitizer nightly",
+      "source_repo": "software-mansion/react-native-reanimated",
+      "source_commit": "deddf4f2",
+      "staged_file": "11_INBOX/candidate-directives/CD-RDWT-list-the-known-yoga-race-in-the-ios-sanitizer-nightly.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1637B4",
+      "directive_title": "Forensic Learning Record (Deep Inspection): orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1637B4-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-RI9R",
+      "directive_title": "test: list the known Yoga race in the iOS sanitizer nightly",
+      "source_repo": "software-mansion-react-native-reanimated-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RI9R-test-list-the-known-yoga-race-in-the-ios-sanitizer-nightly.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-23AB5D",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-23AB5D-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-13"
     }
   ]

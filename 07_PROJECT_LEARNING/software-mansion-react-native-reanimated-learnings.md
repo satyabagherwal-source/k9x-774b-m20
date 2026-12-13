@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
-> **Source Version**: `cc381824`  
+> **Source Version**: `deddf4f2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T19:54:15.516Z  
+> **Timestamp**: 2026-12-13T15:21:18.704Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T19:54:15.509Z  
+> **Harvest Timestamp**: 2026-12-13T15:21:18.698Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11140 stars
+- **Stars / Engagement**: 11142 stars
 
 ---
 
@@ -898,516 +898,137 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4461e57c` (2026-12-11)
-**Commit Message**: chore(test): add a ReJest test for settled props leaks (#10859)
-
-> [!NOTE]
-> This pull request was authored by AI on behalf of @lkuchno.
-
-## Summary
-
-`SettledPropsLeakExample` is a manual check for #10140 (settled animated
-values spread into a wrapped component's top-level props) and #10339
-(the color stuck while the text counts up). This PR adds the ReJest test
-`props/settledPropsLeak.test.tsx`, which covers what the screen checks
-except the synchronous props path. The screen stays as the manual check
-for that path.
-
-The test wraps a `TextInput` with `createAnimatedComponent` and animates
-its background color from red to lime and its text from 0 to 100. It
-runs three variants: `useAnimatedStyle` with `useAnimatedProps`, inline
-shared values, and `useAnimatedStyle` alone. The frame-by-frame test
-animates for 1000 ms and the settle test for 300 ms: the settle path
-depends on the time of the last write, not on the duration.
-
-- **Frame by frame:** the color and the text get enough updates, never
-go back, and end at lime and `100`. The shadow tree follows the JS color
-exactly one frame behind and passes through intermediate colors. The
-mounted view (`getMountedViewProps`), read once pe
-
-**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
-```diff
-@@ -111,6 +111,7 @@ const SUITES: RuntimeTestSuite[] = [
-       if (SETTLED_PROPS_SYNC_ENABLED) {
-         require('./tests/props/syncBackToReact.test');
-         require('./tests/props/settledPropsSyncInterval.test');
-+        require('./tests/props/settledPropsLeak.test');
-       }
-       require('./tests/props/boxShadow.test');
-       require('./tests/props/animatedText.test');
-```
-
-**File**: `apps/common-app/runtime-tests/reanimated/tests/props/settledPropsLeak.test.tsx` (added, +514/-0)
-```diff
-@@ -0,0 +1,514 @@
-+// Guards #10140 (settled style values leaking into a wrapped component's
-+// top-level props) and the non-synchronous path of #10339 (the color staying
-+// red while the text counts up). The synchronous path of #10339 stays a manual
-+// check on SettledPropsLeakExample: IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS is off here.
-+
-+import type { ComponentRef } from 'react';
-+import { forwardRef, useEffect } from 'react';
-+import type { TextInputProps, ViewStyle } from 'react-native';
-+import { StyleSheet, TextInput, View } from 'react-native';
-+import Animated, {
-+  interpolateColor,
-+  useAnimatedProps,
-+  useAnimatedStyle,
-+  useDerivedValue,
-+  useSharedValue,
-+  withTiming,
-+} from 'react-native-reanimated';
-+
-+import {
-+  describe,
-+  expect,
-+  expectEventually,
-+  getTestComponent,
-+  mockAnimationTimer,
-+  notify,
-+  recordAnimationUpdates,
-+  render,
-+  stopRecordingAnimationUpdates,
-+  test,
-+  unmockAnimationTimer,
-+  useTestRef,
-+  wait,
-+  waitForFrames,
-+  waitForNotification,
-+} from '../../../ReJest/RuntimeTestsApi';
-+import type { SingleViewSnapshot } from '../../../ReJest/TestRunner/UpdatesContainer';
-+import { ComparisonMode } from '../../../ReJest/types';
-+import { convertDecimalColor } from '../../../ReJest/utils/util';
-+
-+const BOX_REF = 'SETTLED_PROPS_LEAK_BOX';
-+const FAST_REF = 'SETTLED_PROPS_LEAK_FAST';
-+const SLOW_REF = 'SETTLED_PROPS_LEAK_SLOW';
-+const FRAMES_DONE = 'SETTLED_PROPS_LEAK_FRAMES_DONE';
-+const SETTLE_DONE = 'SETTLED_PROPS_LEAK_SETTLE_DONE';
-+const FAST_DONE = 'SETTLED_PROPS_LEAK_FAST_DONE';
-+const SLOW_DONE = 'SETTLED_PROPS_LEAK_SLOW_DONE';
-+
-+const FROM_COLOR = '#ff0000';
-+const TO_COLOR = '#00ff00';
-+const FRAME_INTERVAL_MS = 16;
-+
-+// SETTLED_ANIMATION_THRESHOLD_MS in ReanimatedModuleProxy::getSettledUpdates
-+// and FLUSH_INTERVAL_MS in PropsRegistryGarbageCollector.native.ts.
-+const SETTLE_THRESHOLD_MS = 1000;
-+const FLUSH_INTERVAL_MS = 500;
-+// The sync render comes at most SETTLE_THRESHOLD_MS + FLUSH_INTERVAL_MS after
-+// the last frame. Doubled for a slow emulator.
-+const SYNC_TIMEOUT_MS = 2 * (SETTLE_THRESHOLD_MS + FLUSH_INTERVAL_MS);
-+// A second sync or a revert after a render would show up within one settle
-+// threshold and one flush. One more flush is added as a margin.
-+const QUIET_PERIOD_MS = SETTLE_THRESHOLD_MS + 2 * FLUSH_INTERVAL_MS;
-+
-+// The fast box gets its sync render by 1.8 s (duration + threshold + flush),
-+// so the slow box must still animate well past that.
-+const FAST_DURATION_MS = 300;
-+const SLOW_DURATION_MS = 4000;
-+// Sampling the mounted view starts after `render`, so on a slow device every
-+// sample of a 300 ms animation (about 19 frames) can come after its end.
-+const FRAMES_DURATION_MS = 1000;
-+
-+type Mode = 'hooks' | 'inline' | 'styleOnly';
-+type ReceivedProps = Record<string, unknown> & { style?: unknown };
-+
-+type BoxProps = TextInputProps & {
-+  onProps: (props: ReceivedProps) => void;
-+};
-+
-+const Box = forwardRef<ComponentRef<typeof TextInput>, BoxProps>(
-+  ({ onProps, ...props }, ref) => {
-+    onProps(props as ReceivedProps);
-+    return <TextInput ref={ref} editable={false} {...props} />;
-+  }
-+);
-+
-+const AnimatedBox = Animated.createAnimatedComponent(Box);
-+
-+type TestBoxProps = {
-+  refName: string;
-+  durationMs: number;
-+  generation: number;
-+  mode: Mode;
-+  notification: string;
-+  onProps: (props: ReceivedProps) => void;
-+};
-+
-+// One box of the screen: its own progress animates the background color from
-+// red to lime and the text from 0 to 100.
-+function TestBox({
-+  refName,
-+  durationMs,
-+  generation,
-+  mode,
-+  notification,
-+  onProps,
-+}: TestBoxProps) {
-+  const ref = useTestRef(refName);
-+  const progress = useSharedValue(0);
-+
-+  const text = useDerivedValue(() => `${Math.round(progress.value * 100)}`);
-+  const backgroundColor = useDerivedValue(() =>
-+    interpolateColor(progress.value, [0, 1], [FROM_COLOR, TO_COLOR])
-+  );
-+
-+  const animatedStyle = useAnimatedStyle(() => ({
-+    backgroundColor: interpolateColor(
-+      progress.value,
-+      [0, 1],
-+      [FROM_COLOR, TO_COLOR]
-+    ),
-+  }));
-+
-+  const animatedProps = useAnimatedProps(() => ({
-+    text: text.value,
-+    defaultValue: text.value,
-+  }));
-+
-+  useEffect(() => {
-+    progress.value = withTiming(1, { duration: durationMs }, (finished) => {
-+      if (finished) {
-+        notify(notification);
-+      }
-+    });
-+  }, [durationMs, notification, progress]);
-+
-+  // `generation` changes a native prop, so a new render always commits.
-+  const testID = `${refName}-${generation}`;
-+
-+  if (mode === 'inline') {
-+    return (
-+      <AnimatedBox
-+        ref={ref}
-+        testID={testID}
-+        style={[styles.box, { backgroundColor }]}
-+        // @ts-expect-error `text` is the native prop backing TextInput's value
-+        text={text}
-+        defaultValue={text}
-+        onProps={onProps}
-+      />
-+    );
-+  }
-+  return (
-+    <AnimatedBox
-+      ref={ref}
-+      testID={testID}
-+      style={[styles.box, animatedStyle]}
-
-```
-
----
-
-### Incident Patch 2: `3d7507fd` (2026-12-10)
-**Commit Message**: chore(test): replace RefExample with a ReJest test of child-only renders under an animated parent (#11666)
+### Incident Patch 1: `87f6bd27` (2026-12-11)
+**Commit Message**: test: list the known Yoga race in the iOS sanitizer nightly (#11800)
 
 > [!NOTE]
 > This pull request was authored by AI on behalf of @LKuchno.
 
 ## Summary
 
-Replaces the `RefExample` screen ("Ref & useImperativeHandle") with a
-ReJest test in the `props` suite, and removes the screen with its lazy
-`require` and its entry in `examples/index.ts`.
+The iOS sanitizer nightly (`runtime-tests-sanitizers-nightly.yml`) has
+been red on about half the nights. One cause is not a Reanimated bug: a
+known React Native/Yoga data race.
+While the job fails on a race we can't fix, a red nightly stops meaning
+anything, and a new Reanimated finding would be easy to miss.
 
-The screen was added with Fabric support in #3206. A child with its own
-state sat inside an `Animated.View` whose `left` and `top` were
-animated. "Toggle state" called the child's `useImperativeHandle`
-handle, so React rendered only the child and cloned the parent from its
-own props, which do not hold the animated values. The screen showed that
-the parent stays where the animation put it.
+TSan reports `data race YogaLayoutableShadowNode.cpp:130 in
+facebook::react::YogaLayoutableShadowNode::YogaLayoutableShadowNode(...)`.
+It happened on 2026-12-01, 12-04, 12-06 and 12-09. Two
+`ShadowTree::commit` calls overlap: React's on the JS thread and
+Reanimated's `commitUpdates` on the UI thread. The constructor of a
+cloned node writes the `owner_` field of shared Yoga children while the
+other thread reads it (in `YGNodeGetOwner` or
+`roundLayoutResultsToPixelGrid`). Both writers store the same sentinel
+value, so layout is not affected, but it is still undefined behaviour.
+We reported it in react/react-native#60106. Yoga fixed it in
+react/yoga#2094 (`owner_` is now a relaxed atomic), and that is on React
+Native `main` a
 
-The new test `tests/props/childRenderKeepsParentProps.test.tsx` copies
-that structure (an animated parent, a child that grows and shrinks
-through an imperative handle) and reads the parent on the mounted view.
-Each render waits until the parent has the new size, so a child commit
-that did not land cannot pass.
-
-| Promise | Test | Reader |
-| ------- | ---- | ------ |
-| A child-only render in the middle of an animation kee
-
-**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -118,6 +118,7 @@ const SUITES: RuntimeTestSuite[] = [
-       require('./tests/props/nonLayoutPropAndRender.test');
-       require('./tests/props/mountedViewProps.test');
-       require('./tests/props/hostReplacement.test');
-+      require('./tests/props/childRenderKeepsParentProps.test');
-       require('./tests/props/cssArrayKeyframes.test');
-       require('./tests/props/unmountedViewPendingUpdates.test');
-       require('./tests/props/inlineStylesAndProps.test');
+@@ -111,7 +111,7 @@ yarn workspace fabric-example runtime-tests --library worklets --platform ios --
+ - The reporting port defaults to the Metro port plus one (8082 for Release, which embeds the bundle and runs no Metro). The driver hands the resulting `ws://127.0.0.1:<port>` to the app at launch as `RUNTIME_TESTS_WS_URL` (iOS process env, Android intent extra), so `--port` works for Release builds too. `--skip-build` installs whatever is already built for that configuration. iOS builds go to `apps/fabric-example/ios/build/DerivedData`, where a manual `xcodebuild -derivedDataPath` build in the same place is reused. A build for a simulator compiles only its architecture, and `--build-only` without `--udid` builds every simulator architecture. `--help` lists everything. Approximate durations: self-tests under a minute, worklets about 1 minute, reanimated about 2 minutes.
+ - ReJest semantics: `mockAnimationTimer()` advances 16 ms per real frame, `mockAnimationTimer(false)` holds a nonzero time until `advanceAnimationTimer(ms)` adds it and waits 3 frames (a spring takes at most 64 ms per frame), `wait()` is real time, `waitForNotification` is the idiom for "animation finished", `toThrow` matches substrings, `toMatchNativeSnapshots` compares against pixel-grid-rounded native metrics with a 0.5 dp tolerance. Suites are `__DEV__`-gated inconsistently, so a `__DEV__`-only assertion can fail only in the Release nightly. Android emulators need GPU acceleration (`hw.gpu.mode=host`) or mocked-clock tests time out.
+ - CI: `*-static-checks.yml`, `runtime-tests-{ios,android,nightly,sanitizers-nightly}.yml`, `{android,apple}-validation.yml`, `changelog-check.yml`, `yarn-validation.yml`, example build checks, docs build and publish, `npm-*-publish*.yml`.
+-- Sanitizer nightly: a report whose `SUMMARY` line matches an entry of `apps/fabric-example/sanitizer-known-issues.json` is a warning, every other report fails the job (`apps/fabric-example/scripts/sanitizer-reports.mts`). List only findings that are fixed upstream but not yet released, with the upstream link; check the installed React Native source before adding one.
++- Sanitizer nightly: a report whose `SUMMARY` line matches an entry of `apps/fabric-example/sanitizer-known-issues.json` (and whose full text matches the entry's optional `text` pattern) is a warning, every other report fails the job (`apps/fabric-example/scripts/sanitizer-reports.mts`). List only findings that are fixed upstream but not yet released, with the upstream link; check the installed React Native source before adding one.
+ 
+ ## Cross-cutting change checklist
+ 
 ```
 
-**File**: `apps/common-app/runtime-tests/reanimated/tests/props/childRenderKeepsParentProps.test.tsx` (added, +225/-0)
+**File**: `apps/fabric-example/sanitizer-known-issues.json` (modified, +9/-1)
 ```diff
-@@ -0,0 +1,225 @@
-+import type { RefObject } from 'react';
-+import { useImperativeHandle, useState } from 'react';
-+import { StyleSheet, View } from 'react-native';
-+import type { SharedValue } from 'react-native-reanimated';
-+import Animated, {
-+  getStaticFeatureFlag,
-+  useAnimatedStyle,
-+  useSharedValue,
-+  withTiming,
-+} from 'react-native-reanimated';
-+
-+import {
-+  beforeEach,
-+  describe,
-+  expect,
-+  expectEventually,
-+  getTestComponent,
-+  mockAnimationTimer,
-+  advanceAnimationTimer,
-+  render,
-+  test,
-+  useTestRef,
-+} from '../../../ReJest/RuntimeTestsApi';
-+import { ComparisonMode } from '../../../ReJest/types';
-+
-+// A React render of only a child of an Animated.View keeps the animated left
-+// and top of the parent: mid-animation through ReanimatedCommitHook (React's
-+// own props of the parent still hold the initial values), after settling
-+// through the settled props sync back to React. Read on the mounted view.
-+
-+const PARENT_REF = 'CHILD_RENDER_PARENT';
-+
-+const DURATION_MS = 500;
-+const RANGE = 200;
-+const TARGET_X = 0.5;
-+const TARGET_Y = 0.25;
-+const CHILD_MARGIN = 20;
-+const CHILD_SIZE_SMALL = 50;
-+const CHILD_SIZE_BIG = 100;
-+const PARENT_SIZE_SMALL = CHILD_SIZE_SMALL + 2 * CHILD_MARGIN;
-+const PARENT_SIZE_BIG = CHILD_SIZE_BIG + 2 * CHILD_MARGIN;
-+
-+// The default easing of withTiming, Easing.inOut(Easing.quad), is 0.5 at half
-+// of the duration.
-+const HALF_DURATION_MS = DURATION_MS / 2;
-+const HALF_PROGRESS = 0.5;
-+
-+// SETTLED_ANIMATION_THRESHOLD_MS in ReanimatedModuleProxy.cpp. Native measures
-+// it on the real clock, which mockAnimationTimer does not hold.
-+const SETTLE_THRESHOLD_MS = 1000;
-+
-+// Settle threshold (1000 ms) + two ticks of FLUSH_INTERVAL_MS (500 ms): one
-+// syncs the props back to React, the next one erases the registry entry. The
-+// rest is slack for a slow emulator.
-+const SYNC_AND_ERASE_TIMEOUT_MS = 4000;
-+
-+const { PropsRegistryGarbageCollector } =
-+  require('react-native-reanimated/src/PropsRegistryGarbageCollector') as {
-+    PropsRegistryGarbageCollector: { intervalId: unknown };
-+  };
-+
-+const isSettledPropsSyncEnabled =
-+  getStaticFeatureFlag('FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS') &&
-+  !getStaticFeatureFlag('USE_ANIMATION_BACKEND');
-+const settledTest = isSettledPropsSyncEnabled ? test : test.skip;
-+
-+type ChildHandle = { toggleSize: () => void };
-+
-+// Written during render, read by the test. Reset in beforeEach.
-+let childHandle: RefObject<ChildHandle | null> = { current: null };
-+let position: { x: SharedValue<number>; y: SharedValue<number> } | null = null;
-+
-+function Child({ ref }: { ref: RefObject<ChildHandle | null> }) {
-+  const [big, setBig] = useState(false);
-+  useImperativeHandle(ref, () => ({ toggleSize: () => setBig((b) => !b) }));
-+  const size = big ? CHILD_SIZE_BIG : CHILD_SIZE_SMALL;
-+  return <View style={[styles.child, { width: size, height: size }]} />;
-+}
-+
-+function Parent() {
-+  const parentRef = useTestRef(PARENT_REF);
-+  const x = useSharedValue(0);
-+  const y = useSharedValue(0);
-+  position = { x, y };
-+
-+  const style = useAnimatedStyle(() => {
-+    return { left: RANGE * x.value, top: RANGE * y.value };
-+  });
-+
-+  return (
-+    <View style={styles.container}>
-+      <Animated.View ref={parentRef} style={[styles.parent, style]}>
-+        <Child ref={childHandle} />
-+      </Animated.View>
-+    </View>
-+  );
-+}
-+
-+function startAnimation() {
-+  position!.x.value = withTiming(TARGET_X, { duration: DURATION_MS });
-+  position!.y.value = withTiming(TARGET_Y, { duration: DURATION_MS });
-+}
-+
-+/**
-+ * Renders the parent and waits until its native view is mounted. On Android,
-+ * the mounted view is not readable yet when `render` resolves.
-+ */
-+async function renderParent() {
-+  await render(<Parent />);
-+  await expectEventually(
-+    async () =>
-+      (await getTestComponent(PARENT_REF).getMountedViewProps()) !== null
-+  ).toBe(true);
-+}
-+
-+async function readParent() {
-+  const props = await getTestComponent(PARENT_REF).getMountedViewProps();
-+  if (props === null) {
-+    throw new Error('The parent view is not mounted.');
+@@ -1 +1,9 @@
+-[]
++[
++  {
++    "sanitizer": "thread",
++    "summary": "^data race (YogaLayoutableShadowNode\\.cpp:\\d+(?::\\d+)? in facebook::react::YogaLayoutableShadowNode::YogaLayoutableShadowNode\\(|YGNode\\.cpp:\\d+(?::\\d+)? in YGNodeGetOwner$)",
++    "text": "^ +(?:Write|Previous write) of size \\d+ at \\S+ by .*\\n +#0 facebook::react::YogaLayoutableShadowNode::YogaLayoutableShadowNode\\(",
++    "reason": "Two overlapping ShadowTree commits (React on the JS thread, Reanimated on the UI thread) race on Yoga Node::owner_ of shared children. The text pattern keeps this to races whose write is in YogaLayoutableShadowNode's constructor. Both write the same sentinel, so layout is unaffected. Fixed in Yoga by making owner_ a relaxed atomic; remove this entry once React Native ships it (not in 0.89).",
++    "upstream": "https://github.com/react/yoga/pull/2094"
 +  }
-+  return props;
-+}
-+
-+/**
-+ * Renders only the child, waits until the parent has the new size on screen and
-+ * returns the parent's mounted props.
-+ */
-+async function renderChildOnly(parentSize: number) {
-+  childHandle.current!.toggleSize();
-+  await expectEventually(async () => (await readParent()).height).toBe(
-+    parentSize,
-+    ComparisonMode.PIXEL
-+  );
-+  return readParent();
-+}
-+
-+describe('React render of only a child of an animated view', () => {
-+  beforeEach(() => {
-+    childHandle = { current: null };
-+    position = null;
++]
+```
+
+**File**: `apps/fabric-example/scripts/__tests__/sanitizer-reports.test.mts` (modified, +24/-0)
+```diff
+@@ -157,6 +157,30 @@ describe('classifyReports', () => {
+     );
+   });
+ 
++  it('matches a known issue with a text pattern only when the report text matches it', () => {
++    const issue = {
++      ...KNOWN[0],
++      text: '^ +Previous write of size \\d+ at \\S+ by .*\\n +#0 facebook::react::YogaLayoutableShadowNode::updateYogaChildrenOwnersIfNeeded\\(',
++    };
++    const [report] = parseSanitizerReports('tsan.1', TSAN_REPORT);
++    const [otherWriter] = parseSanitizerReports(
++      'tsan.2',
++      TSAN_REPORT.replace(
++        /#0 facebook::react::YogaLayoutableShadowNode::updateYogaChildrenOwnersIfNeeded\(\) YogaLayoutableShadowNode\.cpp:345/,
++        '#0 facebook::yoga::Node::setOwner(facebook::yoga::Node*) YGNode.h:120'
++      )
++    );
++    const { known, unknown } = classifyReports([report, otherWriter], [issue]);
++    assert.deepEqual(
++      known.map(({ report: knownReport }) => knownReport.file),
++      ['tsan.1']
++    );
++    assert.deepEqual(
++      unknown.map((unknownReport) => unknownReport.file),
++      ['tsan.2']
++    );
 +  });
 +
-+  test('keeps the animated left and top of the parent in the middle of an animation', async () => {
-+    await mockAnimationTimer({ autoAdvance: false });
-+    // The mount already writes the initial left and top to the registry
-+    // (ViewDescriptorsSet.add forces a style update).
-+    const mountTime = Date.now();
-+    await render
+   it('does not match a known issue of another sanitizer', () => {
+     const [report] = parseSanitizerReports(
+       'asan.2',
 ```
 
-**File**: `apps/common-app/src/apps/reanimated/examples/RefExample.tsx` (removed, +0/-77)
+**File**: `apps/fabric-example/scripts/sanitizer-reports.mts` (modified, +8/-1)
 ```diff
-@@ -1,77 +0,0 @@
--import type { RefObject } from 'react';
--import React from 'react';
--import { Button, StyleSheet, View } from 'react-native';
--import Animated, {
--  useAnimatedStyle,
--  useSharedValue,
--  withTiming,
--} from 'react-native-reanimated';
--
--export type ChildHandle = {
--  toggleState: () => void;
--};
--
--type ChildProps = { ref: RefObject<ChildHandle | null> };
--
--const Child = ({ ref }: ChildProps) => {
--  const [state, setState] = React.useState(0);
--
--  const toggleState = () => {
--    setState((s) => 1 - s);
--  };
--
--  const size = 50 + 50 * state;
--
--  React.useImperativeHandle(ref, () => {
--    return { toggleState };
--  });
--
--  return <View style={[styles.child, { width: size, height: size }]} />;
--};
--
--export default function RefExample() {
--  const x = useSharedValue(0);
--  const y = useSharedValue(0);
--
--  const ref = React.useRef<ChildHandle>(null);
--
--  const style = useAnimatedStyle(() => {
--    return { left: 200 * x.value, top: 200 * y.value };
--  });
--
--  const handleToggleSharedValue = () => {
--    x.value = withTiming(Math.random(), { duration: 500 });
--    y.value = withTiming(Math.random(), { duration: 500 });
--  };
--
--  const handleToggleState = () => {
--    ref.current?.toggleState();
--  };
--
--  return (
--    <>
--      <View style={styles.buttons}>
--        <Button onPress={handleToggleSharedValue} title="Toggle shared value" />
--        <Button onPress={handleToggleState} title="Toggle state" />
--      </View>
--      <Animated.View style={[styles.parent, style]}>
--        <Child ref={ref} />
--      </Animated.View>
--    </>
--  );
--}
--
--const styles = StyleSheet.create({
--  buttons: {
--    marginTop: 100,
--    marginBottom: 50,
--  },
--  parent: {
--    alignSelf: 'flex-start',
--    backgroundColor: 'black',
--  },
--  child: {
--    margin: 20,
--    backgroundColor: 'lime',
--  },
--});
-```
-
-**File**: `apps/common-app/src/apps/reanimated/examples/index.ts` (modified, +0/-7)
-```diff
-@@ -253,8 +253,6 @@ const ReducedMotionLayoutExample: React.FC = () =>
-   React.createElement(
-     require('./LayoutAnimations/ReducedMotionLayoutExample').default
-   );
--const RefExample: React.FC = () =>
--  React.createElement(require('./RefExample').default as React.FC);
- const ReparentingExample: React.FC = () =>
-   React.createElement(
-     require('./LayoutAnimations/ReparentingExample').default as React.FC
-@@ -523,11 +521,6 @@ const ALL_EXAMPLES: Record<string, Example> = {
-     section: REGRESSIONS,
-     screen: WidthExample,
-   },
--  RefExample: {
--    icon: '🦑',
--    title: 'Ref & useImperativeHandle',
--    screen: RefExample,
--  },
-   ChessExample: {
-     icon: '♟️',
-     title: 'Chess',
+@@ -4,6 +4,8 @@ import path from 'node:path';
+ export type KnownSanitizerIssue = {
+   sanitizer: string;
+   summary: string;
++  /** Also matched, multiline, against the whole report, to pin the other frames. */
++  text?: string;
+   reason: string;
+   upstream?: string;
+ };
+@@ -75,7 +77,9 @@ export function classifyReports(
+     const issue = knownIssues.find(
+       (candidate) =>
+         candidate.sanitizer === report.sanitizer &&
+-        new RegExp(candidate.summary).test(report.summary)
++        new RegExp(candidate.summary).test(report.summary) &&
++        (candidate.text === undefined ||
++          new RegExp(candidate.text, 'm').test(report.text))
+     );
+     if (issue) {
+       classified.known.push({ report, issue });
+@@ -173,6 +177,9 @@ function readKnownIssues(knownFile: string): KnownSanitizerIssue[] {
+         `${knownFile}: entry ${index} needs the string fields sanitizer, summary and reason`
+       );
+     }
++    if (issue.text !== undefined && typeof issue.text !== 'string') {
++      throw new Error(`${knownFile}: entry ${index} has a non-string text`);
++    }
+     return issue as KnownSanitizerIssue;
+   });
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11810** (closed): fix(Reanimated): don't throw when Fast Refresh evaluates Easing again in Bundle Mode (@tomekzaw)
+- **PR #11800** (2026-12-11): test: list the known Yoga race in the iOS sanitizer nightly (@LKuchno)
 - **PR #11799** (2026-12-09): fix(Reanimated): show empty text for null animated children (@tshmieldev)
 - **PR #11798** (2026-12-08): fix(Reanimated): require a separator between color numbers (@tshmieldev)
 - **PR #11795** (2026-12-08): perf(Reanimated): add a props-to-revert entry only when a prop is removed (@pawicao)
 - **PR #11794** (2026-12-08): perf(Reanimated): assign CSS registry props in place (@pawicao)
-- **PR #11793** (2026-12-08): perf(Reanimated): move CSS animation styles instead of copying them each frame (@pawicao)
-- **PR #11785** (2026-12-08): docs(Reanimated): limit the Animated.Text backend caveat to React Native older than 0.89 (@tshmieldev)
 
 ---
 
@@ -1427,28 +1048,28 @@ that did not land cannot pass.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): add a ReJest test for settled props leaks
+## X. test: list the known Yoga race in the iOS sanitizer nightly
 
 **RULE**:
-When implementing operations in `apps/common-app/runtime-tests/reanimated/suites.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4461e57c`: test): add a ReJest test for settled props leaks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87f6bd27`: test: list the known Yoga race in the iOS sanitizer nightly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/reanimated/suites.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        require('./tests/props/settledPropsLeak.test');
+- Sanitizer nightly: a report whose `SUMMARY` line matches an entry of `apps/fabric-example/sanitizer-known-issues.json` (and whose full text matches the entry's optional `text` pattern) is a warning, every other report fails the job (`apps/fabric-example/scripts/sanitizer-reports.mts`). List only findings that are fixed upstream but not yet released, with the upstream link; check the installed React Native source before adding one.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Sanitizer nightly: a report whose `SUMMARY` line matches an entry of `apps/fabric-example/sanitizer-known-issues.json` is a warning, every other report fails the job (`apps/fabric-example/scripts/sanitizer-reports.mts`). List only findings that are fixed upstream but not yet released, with the upstream link; check the installed React Native source before adding one.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4461e57c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87f6bd27` are properly handled with clean fallback behavior.

@@ -555,8 +555,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "18c8961f4575e9ea96ddfeb1bf2868647cd77d2d9e2ffaf0e03c06deec26d3db",
-    "lastHarvestedAt": "2026-12-11T19:54:09.722Z",
+    "contentHash": "acfb27f06c4899aa0eb77b594c05da36c38922bc7646f4e687810081d92368f6",
+    "lastHarvestedAt": "2026-12-13T15:21:12.290Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "cc381824",
+    "sourceVersion": "deddf4f2",
     "license": "MIT",
-    "contentHash": "856b59a8d25d99ccaa7b37786954da208b5a719f221503334e43c556dc814383",
-    "lastHarvestedAt": "2026-12-11T19:54:17.681Z",
+    "contentHash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
+    "lastHarvestedAt": "2026-12-13T15:21:20.699Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {

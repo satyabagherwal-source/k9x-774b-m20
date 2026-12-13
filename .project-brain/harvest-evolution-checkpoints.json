@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T15:02:12.489Z",
+  "last_updated": "2026-12-13T15:21:29.946Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T14:47:40.447Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-13T15:02:10.705Z",
+      "processed_at": "2026-12-13T15:21:27.986Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2073,7 +2073,7 @@
       "staged_for_review": 1
     },
     "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-11T19:54:28.960Z",
+      "processed_at": "2026-12-13T15:21:25.058Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2303,9 +2303,9 @@
       "staged_for_review": 0
     },
     "software-mansion-react-native-reanimated-learnings.md": {
-      "processed_at": "2026-12-11T19:54:29.864Z",
+      "processed_at": "2026-12-13T15:21:25.986Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
       "processed_at": "2026-12-13T10:05:39.427Z",
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10452,
+  "total_dossiers_evaluated": 10455,
   "total_canonical_promoted": 938,
-  "total_staged_for_review": 7756
+  "total_staged_for_review": 7759
 }

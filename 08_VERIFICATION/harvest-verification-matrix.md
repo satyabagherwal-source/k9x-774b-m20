@@ -18665,3 +18665,5 @@
 | `CYCLE-20261213-52O0` | `2026-12-13T14:36:00.576Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13871` | Yes (`4ebfb48a...`) |
 | `CYCLE-20261213-JS0H` | `2026-12-13T14:47:26.609Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`f8c91368...`) |
 | `CYCLE-20261213-2ENY` | `2026-12-13T15:01:55.774Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`1370d3a3...`) |
+| `CYCLE-20261213-R718` | `2026-12-13T15:21:12.284Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`acfb27f0...`) |
+| `CYCLE-20261213-RDIT` | `2026-12-13T15:21:20.693Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13872` | Yes (`8712285f...`) |

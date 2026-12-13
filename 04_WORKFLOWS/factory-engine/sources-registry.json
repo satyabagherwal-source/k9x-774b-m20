@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T14:17:30.757Z",
+    "lastChecked": "2026-12-13T15:21:23.627Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T14:17:30.757Z"
+    "lastVerified": "2026-12-13T15:21:23.627Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T15:02:06.979Z",
-    "lastVerified": "2026-12-13T15:02:06.979Z",
+    "lastChecked": "2026-12-13T15:21:24.772Z",
+    "lastVerified": "2026-12-13T15:21:24.772Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -542,9 +542,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-13T08:10:03.544Z",
+    "lastChecked": "2026-12-13T15:21:18.402Z",
     "revisionIdentifier": "243ccbcf",
-    "lastVerified": "2026-12-13T08:10:03.544Z"
+    "lastVerified": "2026-12-13T15:21:18.402Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2187,5 +2187,60 @@
     "lastChecked": "2026-12-13T15:02:04.490Z",
     "revisionIdentifier": "db002421",
     "lastVerified": "2026-12-13T15:02:04.490Z"
+  },
+  "clementtsang-bottom": {
+    "name": "bottom",
+    "officialUrl": "https://github.com/ClementTsang/bottom",
+    "lastChecked": "2026-12-13T15:21:08.411Z",
+    "revisionIdentifier": "6d799b5d",
+    "lastVerified": "2026-12-13T15:21:08.411Z"
+  },
+  "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
+    "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T15:21:11.122Z",
+    "lastVerified": "2026-12-13T15:21:11.122Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "acfb27f06c4899aa0eb77b594c05da36c38922bc7646f4e687810081d92368f6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "software-mansion-react-native-reanimated": {
+    "name": "software-mansion/react-native-reanimated",
+    "officialUrl": "https://github.com/software-mansion/react-native-reanimated",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T15:21:18.698Z",
+    "lastVerified": "2026-12-13T15:21:18.698Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "openkruise-kruise": {
+    "name": "kruise",
+    "officialUrl": "https://github.com/openkruise/kruise",
+    "lastChecked": "2026-12-13T15:21:15.900Z",
+    "revisionIdentifier": "4a40f56a",
+    "lastVerified": "2026-12-13T15:21:15.900Z"
+  },
+  "pingcap-autoflow": {
+    "name": "autoflow",
+    "officialUrl": "https://github.com/pingcap/autoflow",
+    "lastChecked": "2026-12-13T15:21:20.935Z",
+    "revisionIdentifier": "bea6675e",
+    "lastVerified": "2026-12-13T15:21:20.935Z"
   }
 }

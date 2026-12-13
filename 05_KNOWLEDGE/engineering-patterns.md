@@ -1083123,3 +1083123,73 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0f9c5f6d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13872. list the known Yoga race in the iOS sanitizer nightly (Harvested from software-mansion/react-native-reanimated)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "list the known Yoga race in the iOS sanitizer nightly",
+  "source": "software-mansion/react-native-reanimated",
+  "source_url": "https://github.com/software-mansion/react-native-reanimated",
+  "source_version": "deddf4f2",
+  "license": "MIT",
+  "extracted_at": "2026-12-13T15:21:19.688Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-software-mansion-react-native-reanimated",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `deddf4f2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `87f6bd27`: test: list the known Yoga race in the iOS sanitizer nightly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- Sanitizer nightly: a report whose `SUMMARY` line matches an entry of `apps/fabric-example/sanitizer-known-issues.json` (and whose full text matches the entry's optional `text` pattern) is a warning, every other report fails the job (`apps/fabric-example/scripts/sanitizer-reports.mts`). List only findings that are fixed upstream but not yet released, with the upstream link; check the installed React Native source before adding one.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+- Sanitizer nightly: a report whose `SUMMARY` line matches an entry of `apps/fabric-example/sanitizer-known-issues.json` is a warning, every other report fails the job (`apps/fabric-example/scripts/sanitizer-reports.mts`). List only findings that are fixed upstream but not yet released, with the upstream link; check the installed React Native source before adding one.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `87f6bd27` are properly handled with clean fallback behavior.
