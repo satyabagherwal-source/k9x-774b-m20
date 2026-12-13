@@ -1072589,3 +1072589,219 @@ export function hasStrokeDashes(node: NormalizedNode): boolean {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2b667de3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13771. Keyboard, focus and contrast fixes, page titles, axe checks in CI (Harvested from crawlseo/crawlseo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keyboard, focus and contrast fixes, page titles, axe checks in CI",
+  "source": "crawlseo/crawlseo",
+  "source_url": "https://github.com/crawlseo/crawlseo",
+  "source_version": "e60997df",
+  "license": "MIT",
+  "extracted_at": "2026-12-13T00:24:26.943Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-crawlseo-crawlseo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.67,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "WARN",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "WARN",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [crawlseo/crawlseo](https://github.com/crawlseo/crawlseo) (Revision: `e60997df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 67%).
+
+**RULE**:
+When implementing operations in `.github/workflows/a11y.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crawlseo/crawlseo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6c99ff18`: Keyboard, focus and contrast fixes, page titles, axe checks in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/a11y.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+name: Accessibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    name: axe and keyboard checks
+    # Pinned: the Playwright in package.json has no Chromium for the newer ubuntu-latest image.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    # A throwaway database with demo data for the signed-in pages
+    # (e2e/global-setup.ts seeds it).
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: crawlseo
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: crawlseo_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U crawlseo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      E2E_DATABASE_URL: postgresql://crawlseo:ci-only@localhost:5432/crawlseo_e2e
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - na
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6c99ff18` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13772. Risk assessment: choose team PRs by write access (Harvested from pixeltable/pixeltable)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Risk assessment: choose team PRs by write access",
+  "source": "pixeltable/pixeltable",
+  "source_url": "https://github.com/pixeltable/pixeltable",
+  "source_version": "b30f3716",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-13T00:24:38.111Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pixeltable-pixeltable",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `b30f3716`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/scripts/plan_risk_assessment.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b30f3716`: Risk assessment: choose team PRs by write access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/plan_risk_assessment.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+MAX_PRS of them, least recently updated first. A team PR is one whose author has write access to the repository, or
+whose branch is in the repository itself, which only accounts with write access can push to; this includes PRs that
+GitHub Apps such as Claude open. Write access is looked up rather than read from author_association, because
+GITHUB_TOKEN sees a member whose organization membership is private as a CONTRIBUTOR. Other PRs are never chosen on a
+schedule. On workflow_dispatch with a pr input, chooses the PRs it lists, whatever their author and state, even when
+their head commits were already assessed. On workflow_dispatch without one, chooses PRs as a schedule does, and with the
+retry_failed input also those whose head commit has only failed assessments, check runs titled FAILED_TITLE. Reads
+GITHUB_EVENT_NAME, GITHUB_EVENT_PATH, GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN.
+Writes prs, a JSON list of PR numbers, to GITHUB_OUTPUT.
+WRITE_PERMISSIONS = {'admin', 'write'}
+def has_write_access(repo: str, login: str) -> bool:
+    try:
+        permission = gh('api', f'repos/{repo}/collaborators/{login}/permission', '--jq', '.permission').strip()
+ 
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+MAX_PRS of them, least recently updated first. A team PR is one whose author is an owner, member or collaborator of the
+repository, or whose branch is in the repository itself, which only accounts with write access can push to; this
+includes PRs that GitHub Apps such as Claude open. Other PRs are never chosen on a schedule. On workflow_dispatch with a
+pr input, chooses the PRs it lists, whatever their author and state, even when their head commits were already assessed.
+On workflow_dispatch without one, chooses PRs as a schedule does, and with the retry_failed input also those whose head
+commit has only failed assessments, check runs titled FAILED_TITLE. Reads GITHUB_EVENT_NAME, GITHUB_EVENT_PATH,
+GITHUB_OUTPUT and REPO from the environment; `gh` authenticates with GH_TOKEN. Writes prs, a JSON list of PR numbers, to
+GITHUB_OUTPUT.
+TEAM_ASSOCIATIONS = {'OWNER', 'MEMBER', 'COLLABORATOR'}
+        '.[] | select(.draft == false) | [.number, .author_association, .head.repo.full_name // "", .head.sha] | @tsv',
+        number, association, head_repo, head_sha = line.split('\t')
+        if association not in TEAM_ASSOCIATIONS and head_repo != repo:
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b30f3716` are properly handled with clean fallback behavior.

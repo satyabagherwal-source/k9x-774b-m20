@@ -2183,10 +2183,10 @@
     "repository": "crawlseo/crawlseo",
     "platform": "github",
     "sourceUrl": "https://github.com/crawlseo/crawlseo",
-    "sourceVersion": "4d8d7ea2",
+    "sourceVersion": "e60997df",
     "license": "MIT",
-    "contentHash": "55fef7bc8a26c0b36ed75a85fc157a825b9275f19b2dafa04a6edb86a0401cd3",
-    "lastHarvestedAt": "2026-11-24T05:14:11.664Z",
+    "contentHash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
+    "lastHarvestedAt": "2026-12-13T00:24:27.787Z",
     "learningId": "learn-github-crawlseo-crawlseo"
   },
   "react-hook-form-react-hook-form": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "ed807f49",
+    "sourceVersion": "b30f3716",
     "license": "Apache-2.0",
-    "contentHash": "43bb9566e70ffcc7fac891795992ea2b35a6cf098e0eb159d33f39336e309d5d",
-    "lastHarvestedAt": "2026-12-11T08:58:19.087Z",
+    "contentHash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
+    "lastHarvestedAt": "2026-12-13T00:24:38.946Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {

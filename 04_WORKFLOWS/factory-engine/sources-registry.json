@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T00:13:27.697Z",
-    "lastVerified": "2026-12-13T00:13:27.697Z",
+    "lastChecked": "2026-12-13T00:24:42.874Z",
+    "lastVerified": "2026-12-13T00:24:42.874Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -171,9 +171,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-12T18:52:24.453Z",
+    "lastChecked": "2026-12-13T00:24:30.569Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-12T18:52:24.453Z"
+    "lastVerified": "2026-12-13T00:24:30.569Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -196,9 +196,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T23:36:26.147Z",
+    "lastChecked": "2026-12-13T00:24:35.426Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T23:36:26.147Z"
+    "lastVerified": "2026-12-13T00:24:35.426Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1287,12 +1287,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cachix-devenv": {
-    "name": "cachix/devenv",
+    "name": "devenv",
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T16:00:26.173Z",
-    "lastVerified": "2026-12-11T16:00:26.173Z",
+    "lastChecked": "2026-12-13T00:24:20.416Z",
+    "lastVerified": "2026-12-13T00:24:20.416Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
@@ -1301,7 +1301,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "228d4224"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -3677,11 +3678,21 @@
     "revisionIdentifier": "143c08f4"
   },
   "pixeltable-pixeltable": {
-    "name": "pixeltable",
+    "name": "pixeltable/pixeltable",
     "officialUrl": "https://github.com/pixeltable/pixeltable",
-    "lastChecked": "2026-12-11T23:34:06.846Z",
-    "revisionIdentifier": "ed807f49",
-    "lastVerified": "2026-12-11T23:34:06.846Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-13T00:24:37.273Z",
+    "lastVerified": "2026-12-13T00:24:37.273Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -4215,9 +4226,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-12T01:35:51.893Z",
+    "lastChecked": "2026-12-13T00:24:28.116Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-12T01:35:51.893Z"
+    "lastVerified": "2026-12-13T00:24:28.116Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -9116,5 +9127,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crawlseo-crawlseo": {
+    "name": "crawlseo/crawlseo",
+    "officialUrl": "https://github.com/crawlseo/crawlseo",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T00:24:26.029Z",
+    "lastVerified": "2026-12-13T00:24:26.029Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crawlseo-crawlseo",
+    "contentHash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sventiigi-whatsnewkit": {
+    "name": "WhatsNewKit",
+    "officialUrl": "https://github.com/SvenTiigi/WhatsNewKit",
+    "lastChecked": "2026-12-13T00:24:25.423Z",
+    "revisionIdentifier": "6157c77e",
+    "lastVerified": "2026-12-13T00:24:25.423Z"
   }
 }

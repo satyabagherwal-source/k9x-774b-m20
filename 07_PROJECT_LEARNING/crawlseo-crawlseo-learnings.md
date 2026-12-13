@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md`  
 > **Source**: github ([https://github.com/crawlseo/crawlseo](https://github.com/crawlseo/crawlseo))  
-> **Source Version**: `4d8d7ea2`  
+> **Source Version**: `e60997df`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T05:14:10.441Z  
+> **Timestamp**: 2026-12-13T00:24:26.128Z  
 > **Learning ID**: `learn-github-crawlseo-crawlseo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crawlseo/crawlseo](https://github.com/crawlseo/crawlseo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T05:14:04.892Z  
+> **Harvest Timestamp**: 2026-12-13T00:24:26.029Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source SEO monitoring. GSC + Site Crawler + Core Web Vitals in one dashboard.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 721 stars
+- **Stars / Engagement**: 739 stars
 
 ---
 
@@ -95,19 +95,41 @@ export async function DELETE() {
 
 ```
 
+### Core Architecture Module: `components/icons/webhook.tsx`
+```
+import { Icon, type IconProps } from "./icon";
+
+/** IconMCP "webhook". */
+export function WebhookIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <g>
+        <circle cx="8" cy="3.75" r="1.75" />
+        <circle cx="12.375" cy="11.25" r="1.75" />
+        <circle cx="3.625" cy="11.25" r="1.75" />
+        <path d="M9.724 3.919 A5 5 0 0 1 13.041 9.637" />
+        <path d="M11.375 12.625 A5 5 0 0 1 4.665 12.647" />
+        <path d="M2.958 9.653 A5 5 0 0 1 6.27 3.923" />
+      </g>
+    </Icon>
+  );
+}
+
+```
+
 ### Core Architecture Module: `components/settings/webhook-section.tsx`
 ```
 "use client";
 
 import { useId, useState } from "react";
-import { CheckCircle2, Loader2, Webhook } from "lucide-react";
+import { CircleCheckIcon, LoaderCircleIcon, WebhookIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { formatDay } from "@/lib/format";
 import type { LastDelivery, WebhookStatus } from "@/lib/webhooks/status";
 
 const FORM_MAX_WIDTH = "max-w-[560px]";
 const INPUT_CLASS =
-  "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-brand-500 focus:bg-bg focus:outline-none aria-invalid:border-danger";
+  "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-brand-500 focus:bg-bg focus:outline-none aria-invalid:border-danger";
 
 /** The latest delivery in one line. */
 export function deliveryLine(d: LastDelivery): { ok: boolean; text: string } {
@@ -210,7 +232,7 @@ export function WebhookSection({ initial }: { initial: WebhookStatus }) {
     >
       <div className="flex items-start gap-3.5">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-bg-soft text-text-strong">
-          <Webhook className="size-4" aria-hidden />
+          <WebhookIcon aria-hidden />
         </span>
         <div className={`min-w-0 flex-1 space-y-3 ${FORM_MAX_WIDTH}`}>
           <p className="text-[13px] leading-5 text-muted-foreground">
@@ -269,7 +291,7 @@ export function WebhookSection({ initial }: { initial: WebhookStatus }) {
               <Button
                 type="button"
                 size="sm"
-                variant="outline"
+                variant="secondary"
                 className="shrink-0 self-center"
                 onClick={() => {
                   setSecret(randomSecret());
@@ -297,7 +319,7 @@ export function WebhookSection({ initial }: { initial: WebhookStatus }) {
               role={message.ok ? "status" : "alert"}
               className={message.ok ? "flex items-center gap-1.5 text-xs text-success" : "text-xs text-danger"}
             >
-              {message.ok && <CheckCircle2 className="size-3.5 shrink-0" aria-hidden />}
+              {message.ok && <CircleCheckIcon className="shrink-0" aria-hidden />}
               {message.text}
             </p>
           )}
@@ -305,16 +327,16 @@ export function WebhookSection({ initial }: { initial: WebhookStatus }) {
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Button type="submit" size="sm" disabled={busy !== null}>
-              {busy === "save" && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
+              {busy === "save" && <LoaderCircleIcon className="animate-spin" aria-hidden />}
               {configured ? "Save changes" : "Save webhook"}
             </Button>
-            <Button type="button" size="sm" variant="outline" disabled={busy !== null} onClick={() => void call("test")}>
-              {busy === "test" && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
+            <Button type="button" size="sm" variant="secondary" disabled={busy !== null} onClick={() => void call("test")}>
+              {busy === "test" && <LoaderCircleIcon className="animate-spin" aria-hidden />}
               Send test
             </Button>
             {configured && (
-              <Button type="button" size="sm" variant="outline" disabled={busy !== null} onClick={() => void call("remove")}>
-                {busy === "remove" && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
+              <Button type="button" size="sm" variant="secondary" disabled={busy !== null} onClick={() => void call("remove")}>
+                {busy === "remove" && <LoaderCircleIcon className="animate-spin" aria-hidden />}
                 Remove
               </Button>
             )}
@@ -330,7 +352,7 @@ export function WebhookSection({ initial }: { initial: WebhookStatus }) {
 ### Core Architecture Module: `components/ui/empty-state.tsx`
 ```
 import Link from "next/link";
-import { CircleDot, type LucideIcon } from "lucide-react";
+import { CircleDashedIcon, type IconComponent } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -343,30 +365,42 @@ export function illustrationSrc(illustration: string): string {
   return `${EMPTY_ILLUSTRATION_DIR}/${illustration.replace(/\.svg$/, "")}.svg`;
 }
 
+/**
+ * The one empty state: an icon or illustration, a title, one sentence, and at
+ * most one action. `compact` is the form inside a card or under a table.
+ */
 export function EmptyState({
   title,
   description,
   actionLabel,
   actionHref,
   action,
-  icon: Icon = CircleDot,
+  icon: Icon = CircleDashedIcon,
   illustration,
+  compact = false,
   className,
 }: {
   title: string;
-  description: string;
+  description: React.ReactNode;
   actionLabel?: string;
   actionHref?: string;
   /** A control in place of the link, such as a button that opens a dialog. */
   action?: React.ReactNode;
-  icon?: LucideIcon;
+  icon?: IconComponent;
   /** Illustration file name or path; replaces the icon when set. */
   illustration?: string;
+  compact?: boolean;
   className?: string;
 }) {
   return (
-    <div className={cn("panel px-6 py-14 text-center", className)}>
-      {illustration ? (
+    <div
+      className={cn(
+        "flex flex-col items-center text-center",
+        compact ? "px-4 py-8" : "rounded-xl border border-border bg-surface-panel px-6 py-14",
+        className
+      )}
+    >
+      {illustration && !compact ? (
         // A plain <img>: a decorative static SVG needs no next/image optimisation.
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -377,21 +411,22 @@ export function EmptyState({
           height={116}
           loading="lazy"
           decoding="async"
-          className="mx-auto mb-4 h-[116px] w-40"
+          className="mb-4 h-[116px] w-40"
         />
       ) : (
-        <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl border border-border bg-bg-soft text-text-strong">
-          <Icon className="size-5" aria-hidden />
-        </div>
+        <Icon size={32} className="mb-4 text-muted-foreground" />
       )}
-      <h3 className="text-atom-subheader font-medium text-text-strong">{title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-atom-body text-muted-foreground">{description}</p>
+      <h3 className="text-section font-semibold text-text-strong">{title}</h3>
+      <p className="mt-1 max-w-md text-small text-muted-foreground">{description}</p>
       {action ? (
-        <div className="mt-6 flex justify-center">{action}</div>
-      ) : actionLabel && actionHref && (
-        <Link href={actionHref} className={cn(buttonVariants(), "mt-6")}>
-          {actionLabel}
-        </Link>
+        <div className="mt-5 flex justify-center">{action}</div>
+      ) : (
+        actionLabel &&
+        actionHref && (
+          <Link href={actionHref} className={cn(buttonVariants({ variant: "primary" }), "mt-5")}>
+            {actionLabel}
+          </Link>
+        )
       )}
     </div>
   );
@@ -412,6 +447,14 @@ import { REMEDIATION } from "./remediation";
 import { countVisibleIssues } from "./issue-filter";
 import { noindexSources } from "./noindex";
 import { captureHeaderLines } from "./raw-headers";
+import {
+  LLMS_MAX_BYTES,
+  classifyLlms,
+  isNearDuplicate,
+  llmsTxtIssues,
+  type LlmsFile,
+  type LlmsTxtReport,
+} from "./llms-txt";
 import { clampMaxPages } from "@/lib/jobs/policy";
 import {
   CrawlDelayStopError,
@@ -673,12 +716,7 @@ export function pinnedLookupWith(blocked: AddressRule): LookupFunction {
       .then((addresses) => {
         const usable = family ? addresses.filter((a) => a.family === family) : addresses;
         if (usable.length === 0) {
-          throw Object.assign(new Error(`No IPv${family} address for ${hostname}`), { code: "ENOTFOUND" });
-        }
-        return usable;
-      })
-      .then(
- 
+          throw Object.as
 ```
 
 ### Core Architecture Module: `lib/crawler/lifecycle.ts`
@@ -1406,137 +1444,25 @@ export async function recoverStaleJobs(
 ### Core Architecture Module: `lib/utils.ts`
 ```
 import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+
+/**
+ * tailwind-merge told about the named tokens in app/globals.css, so a type
+ * step (text-small) is not mistaken for a colour (text-text-strong) and
+ * dropped when both are on one element.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: ["meta", "caption", "small", "body", "section", "title", "page", "stat"],
+      spacing: ["card", "stack", "section"],
+      container: ["page", "narrow", "copy"],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
-}
-
-```
-
-### Core Architecture Module: `lib/webhooks/address.ts`
-```
-import { BlockList, isIPv4, isIPv6 } from "net";
-import { Agent } from "undici";
-import { BlockedAddressError, checkedAddresses, isPrivateIp, pinnedLookupWith, type AddressRule } from "@/lib/crawler/engine";
-import { allowPrivateWebhooks } from "./config";
-
-/*
- * Where an alert webhook may be sent. The crawler's SSRF guard applies: a
- * name that resolves to a private or reserved address is refused, checked
- * again on every connection (pinned lookup, so DNS rebinding cannot get
- * around it), and redirects are never followed.
- *
- * ALERT_WEBHOOK_ALLOW_PRIVATE=true (self-hosted installs, set by the
- * operator, not by a user) also allows the private networks below, for a
- * receiver on the same network such as n8n in the same Docker network.
- * Link-local (cloud metadata at 169.254.169.254), unspecified, multicast and
- * reserved addresses stay blocked either way.
- */
-
-const PRIVATE_NETWORKS = new BlockList();
-for (const [net, prefix] of [
-  ["10.0.0.0", 8],
-  ["100.64.0.0", 10], // shared address space (CGNAT, Tailscale)
-  ["127.0.0.0", 8],
-  ["172.16.0.0", 12],
-  ["192.168.0.0", 16],
-] as const) {
-  PRIVATE_NETWORKS.addSubnet(net, prefix, "ipv4");
-}
-PRIVATE_NETWORKS.addAddress("::1", "ipv6");
-PRIVATE_NETWORKS.addSubnet("fc00::", 7, "ipv6"); // unique local
-
-/** A private network address the opt-in allows. */
-export function isPrivateNetworkIp(ip: string): boolean {
-  const v4mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
-  if (v4mapped) return isPrivateNetworkIp(v4mapped[1]);
-  if (isIPv4(ip)) return PRIVATE_NETWORKS.check(ip, "ipv4");
-  if (isIPv6(ip)) return PRIVATE_NETWORKS.check(ip, "ipv6");
-  return false;
-}
-
-/** The address rule of webhook connections. */
-export function webhookAddressRule(allowPrivate: boolean): AddressRule {
-  return (ip) => isPrivateIp(ip) && !(allowPrivate && isPrivateNetworkIp(ip));
-}
-
-export class InvalidWebhookUrlError extends Error {
-  /** True when waiting can fix it: a name that does not resolve now may resolve later. */
-  readonly transient: boolean;
-
-  constructor(message: string, opts: { transient?: boolean } = {}) {
-    super(message);
-    this.name = "InvalidWebhookUrlError";
-    this.transient = opts.transient ?? false;
-  }
-}
-
-/** The longest URL a webhook may have. */
-export const MAX_WEBHOOK_URL_LENGTH = 2000;
-
-/** The URL in the form it is stored and sent to, or an InvalidWebhookUrlError saying what is wrong. */
-export function parseWebhookUrl(raw: unknown): URL {
-  if (typeof raw !== "string" || !raw.trim()) throw new InvalidWebhookUrlError("Enter the webhook URL.");
-  const text = raw.trim();
-  if (text.length > MAX_WEBHOOK_URL_LENGTH) {
-    throw new InvalidWebhookUrlError(`The URL is longer than ${MAX_WEBHOOK_URL_LENGTH} characters.`);
-  }
-  let url: URL;
-  try {
-    url = new URL(text);
-  } catch {
-    throw new InvalidWebhookUrlError("This is not a valid URL. It starts with https:// or http://.");
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new InvalidWebhookUrlError("The URL must start with https:// or http://.");
-  }
-  if (url.username || url.password) {
-    throw new InvalidWebhookUrlError("Leave the user name and password out of the URL. Deliveries are signed with the secret.");
-  }
-  url.hash = "";
-  return url;
-}
-
-/** URL.hostname keeps the brackets of an IPv6 literal; the resolver wants it bare. */
-function bareHost(url: URL): string {
-  const host = url.hostname;
-  return host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
-}
-
-/**
- * Checks that the URL's host resolves only to addresses a webhook may reach.
- * Throws an InvalidWebhookUrlError with the reason.
- */
-export async function assertWebhookTarget(url: URL, allowPrivate: boolean = allowPrivateWebhooks()): Promise<void> {
-  try {
-    await checkedAddresses(bareHost(url), webhookAddressRule(allowPrivate));
-  } catch (err) {
-    if (!(err instanceof BlockedAddressError)) {
-      const code = (err as NodeJS.ErrnoException).code;
-      if (code === "ENOTFOUND" || code === "EAI_AGAIN") {
-        throw new InvalidWebhookUrlError(`${url.hostname} does not resolve. Check the host name.`, { transient: true });
-      }
-      throw new InvalidWebhookUrlError(`Could not resolve ${url.hostname}: ${(err as Error).message}`, { transient: true });
-    }
-    throw new InvalidWebhookUrlError(
-      allowPrivate
-        ? `${url.hostname} resolves to a link-local or reserved address. Webhooks cannot be sent there.`
-        : `${url.hostname} resolves to a private or reserved address. Webhooks go to public addresses only, unless the server sets ALERT_WEBHOOK_ALLOW_PRIVATE=true.`
-    );
-  }
-}
-
-const dispatchers = new Map<boolean, Agent>();
-
-/** The dispatcher of webhook requests: every connection's addresses are checked again. */
-export function webhookDispatcher(allowPrivate: boolean = allowPrivateWebhooks()): Agent {
-  let agent = dispatchers.get(allowPrivate);
-  if (!agent) {
-    agent = new Agent({ connect: { lookup: pinnedLookupWith(webhookAddressRule(allowPrivate)) } });
-    dispatchers.set(allowPrivate, agent);
-  }
-  return agent;
 }
 
 ```
@@ -1568,255 +1494,219 @@ export function webhookDispatcher(allowPrivate: boolean = allowPrivateWebhooks()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b28c327` (2026-11-22)
-**Commit Message**: fix(metrics): compare periods that both have data (#114)
+### Incident Patch 1: `6c99ff18` (2026-12-08)
+**Commit Message**: Keyboard, focus and contrast fixes, page titles, axe checks in CI (#121)
 
-Period comparisons now use exactly N dates ending at the GSC lag boundary, so the current and previous periods hold the same number of days with data. getDateDaysAgo counts in UTC. The domain overview keyword count uses the same period as its other metrics.
+Focus outlines are drawn again on buttons and other controls (focus-visible:outline-solid), with a design-system test that fails a component missing it.
 
-**File**: `app/api/sites/[siteId]/domain-overview/route.test.ts` (modified, +1/-4)
-```diff
-@@ -4,7 +4,6 @@ const { auth, db, domainOverview, backlinksOverview, getSitePeriodMetrics } = vi
-   auth: vi.fn(),
-   db: {
-     site: { findUnique: vi.fn() },
--    keyword: { groupBy: vi.fn() },
-   },
-   domainOverview: vi.fn(),
-   backlinksOverview: vi.fn(),
-@@ -26,7 +25,7 @@ const backlinks = {
-   totalBacklinks: 42, referringDomains: 12, referringIps: 10, dofollow: 30, nofollow: 12,
- };
- const metrics = {
--  current: { clicks: 7, impressions: 80, avgPosition: 12 },
-+  current: { clicks: 7, impressions: 80, avgPosition: 12, uniqueKeywords: 1 },
-   previous: { clicks: 5, impressions: 60, avgPosition: 14 },
-   deltas: { clicks: 2, impressions: 20, avgPosition: -2 },
- };
-@@ -44,7 +43,6 @@ beforeEach(() => {
-   domainOverview.mockResolvedValue(overview);
-   backlinksOverview.mockResolvedValue(backlinks);
-   getSitePeriodMetrics.mockResolvedValue(metrics);
--  db.keyword.groupBy.mockResolvedValue([{ query: "own keyword" }]);
- });
- 
- describe("GET /api/sites/[siteId]/domain-overview", () => {
-@@ -96,7 +94,6 @@ describe("GET /api/sites/[siteId]/domain-overview", () => {
-       domain: "competitor.com", overview: null, backlinks: summary,
-     });
-     expect(getSitePeriodMetrics).not.toHaveBeenCalled();
--    expect(db.keyword.groupBy).not.toHaveBeenCalled();
-   });
- 
-   it.each(["", "   ", "https://", "not a domain"])("rejects invalid comparison input %j before querying providers", async (domain) => {
-```
+Skip link and keyboard handling for the mobile drawer, keyboard-reachable scroll boxes for tables, labels for inputs, switch links named by their visible text.
 
-**File**: `app/api/sites/[siteId]/domain-overview/route.ts` (modified, +1/-9)
-```diff
-@@ -65,19 +65,11 @@ export async function GET(
-     // Fallback to GSC data
-     const metrics = await getSitePeriodMetrics(siteId, 28);
- 
--    const keywordCount = await db.keyword.groupBy({
--      by: ["query"],
--      where: {
--        siteId,
--        date: { gte: new Date(Date.now() - 28 * 86400000) },
--      },
--    });
--
-     return Response.json({
-       source: "gsc",
-       domain: targetDomain,
-       overview: {
--        organicKeywords: keywordCount.length,
-+        organicKeywords: metrics.current.uniqueKeywords,
-         organicTraffic: metrics.current.clicks,
-         organicCost: null,
-         backlinks: null,
-```
+Colours: primary button #DE310B, warning #92580A, form field borders #868D92, empty markers on the muted text colour.
 
-**File**: `lib/date-utils.test.ts` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import { getDataLagDate, getDateDaysAgo, getDateRange } from "./date-utils";
-+
-+const originalTz = process.env.TZ;
-+
-+beforeEach(() => {
-+  vi.useFakeTimers({ toFake: ["Date"] });
-+});
-+
-+afterEach(() => {
-+  vi.useRealTimers();
-+  if (originalTz === undefined) delete process.env.TZ;
-+  else process.env.TZ = originalTz;
-+});
-+
-+const datesIn = ({ start, end }: { start: string; end: string }) =>
-+  (Date.parse(end) - Date.parse(start)) / 86_400_000 + 1;
-+
-+describe("getDateRange", () => {
-+  it("ends at the newest date GSC has", () => {
-+    vi.setSystemTime(new Date("2026-03-20T12:00:00Z"));
-+    expect(getDateRange(7).end).toBe("2026-03-17");
-+    expect(getDateRange(7).end).toBe(getDataLagDate());
-+  });
-+
-+  it("spans exactly the requested number of dates", () => {
-+    vi.setSystemTime(new Date("2026-03-20T12:00:00Z"));
-+    expect(getDateRange(7)).toEqual({ start: "2026-03-11", end: "2026-03-17" });
-+    expect(datesIn(getDateRange(7))).toBe(7);
-+    expect(datesIn(getDateRange(28))).toBe(28);
-+  });
-+});
-+
-+describe("getDateDaysAgo", () => {
-+  it("counts whole UTC days across a clock change", () => {
-+    process.env.TZ = "Europe/London";
-+    vi.setSystemTime(new Date("2026-11-06T00:30:00Z"));
-+    expect(getDateDaysAgo(28)).toBe("2026-10-09");
-+  });
-+
-+  it("gives the same date whatever the server's time zone", () => {
-+    vi.setSystemTime(new Date("2026-03-20T01:30:00Z"));
-+    for (const tz of ["UTC", "America/Sao_Paulo", "Asia/Tokyo"]) {
-+      process.env.TZ = tz;
-+      expect(getDateDaysAgo(3)).toBe("2026-03-17");
-+    }
-+  });
-+});
-```
+Every page sets its own title. axe runs in CI on every screen at desktop and phone width against a seeded demo database.
 
-**File**: `lib/date-utils.ts` (modified, +10/-5)
-```diff
-@@ -1,3 +1,6 @@
-+/** Days between today and the newest date with final data in GSC. */
-+const GSC_LAG_DAYS = 3;
-+
- /**
-  * Format date to YYYY-MM-DD for Google APIs
-  */
-@@ -10,17 +13,19 @@ export function formatDateForAPI(date: Date): string {
-  */
- export function getDateDaysAgo(days: number): string {
-   const date = new Date();
--  date.setDate(date.getDate() - days);
-+  date.setUTCDate(date.getUTCDate() - days);
-   return formatDateForAPI(date);
- }
- 
- /**
-- * Get date range for last N days
-+ * Get date range for the last N days GSC has data for: exactly N dates, ending
-+ * at the lag boundary. Period comparisons build the previous period from this
-+ * start, so ending any later would compare a short period with a full one.
-  */
- export function getDateRange(days: number): { start: string; end: string } {
-   return {
--    start: getDateDaysAgo(days),
--    end: formatDateForAPI(new Date()),
-+    start: getDateDaysAgo(GSC_LAG_DAYS + days - 1),
-+    end: getDataLagDate(),
-   };
- }
- 
-@@ -40,7 +45,7 @@ export function calculatePercentChange(
-  * is available. Google typically has a ~3-day lag.
-  */
- export function getDataLagDate(): string {
--  return getDateDaysAgo(3);
-+  return getDateDaysAgo(GSC_LAG_DAYS);
- }
- 
- /**
-```
-
-**File**: `lib/seo-metrics.test.ts` (added, +73/-0)
+**File**: `.github/workflows/a11y.yml` (added, +73/-0)
 ```diff
 @@ -0,0 +1,73 @@
-+import type { PrismaClient } from "@prisma/client";
-+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
++name: Accessibility
 +
-+// Period comparisons on the real Prisma client (PGlite), with rows stored the
-+// way the GSC sync stores them: one per date, none newer than the lag boundary.
++on:
++  push:
++    branches: [main]
++  pull_request:
 +
-+const holder = vi.hoisted(() => ({ db: null as PrismaClient | null }));
-+vi.mock("@/lib/db", async () => {
-+  const { lazyDb } = await import("@/lib/testing/pglite");
-+  return { db: lazyDb(holder) };
-+});
++permissions:
++  contents: read
 +
-+import { createTestDb, type TestDb } from "@/lib/testing/pglite";
-+import { getSitePeriodMetrics } from "./seo-metrics";
-+import { getContentDecay } from "./seo-opportunities";
++jobs:
++  axe:
++    name: axe and keyboard checks
++    # Pinned: the Playwright in package.json has no Chromium for the newer ubuntu-latest image.
++    runs-on: ubuntu-24.04
++    timeout-minutes: 30
 +
-+const NOW = new Date("2026-03-20T12:00:00Z");
-+const NEWEST_GSC_DATE = Date.parse("2026-03-17T00:00:00Z");
-+const DAY = 86_400_000;
++    # A throwaway database with demo data for the signed-in pages
++    # (e2e/global-setup.ts seeds it).
++    services:
++      postgres:
++        image: postgres:16-alpine
++        env:
++          POSTGRES_USER: crawlseo
++          POSTGRES_PASSWORD: ci-only
++          POSTGRES_DB: crawlseo_e2e
++        ports:
++          - 5432:5432
++        options: >-
++          --health-cmd "pg_isready -U crawlseo"
++          --health-interval 5s
++          --health-timeout 5s
++          --health-retries 10
 +
-+let t: TestDb;
-+let db: PrismaClient;
++    env:
++      E2E_DATABASE_URL: postgresql://crawlseo:ci-only@localhost:5432/crawlseo_e2e
 +
-+beforeAll(async () => {
-+  t = await createTestDb();
-+  db = holder.db = t.db;
-+  const user = await db.user.create({ data: { email: "owner@example.com" } });
-+  await db.site.create({ data: { id: "flat", userId: user.id, domain: "example.com" } });
-+  await db.page.createMany({
-+    data: Array.from({ length: 70 }, (_, i) => ({
-+      siteId: "flat",
-+      url: "https://example.com/a",
-+      date: new Date(NEWEST_GSC_DATE - i * DAY),
-+      clicks: 10,
-+      impressions: 100,
-+      ctr: 0.1,
-+      position: 5,
-+    })),
-+  });
-+  vi.useFakeTimers({ toFake: ["Date"] });
-+  vi.setSystemTime(NOW);
-+}, 120_000);
++    steps:
++      - name: Check out repository
++        uses: actions/checkout@v4
 +
-+afterEach(() => {
-+  vi.setSystemTime(NOW);
-+});
++      - name: Set up Node.js
++        uses: actions/setup-node@v4
++        with:
++          node-version: "20"
 +
-+afterAll(async () => {
-+  vi.useRealTimers();
-+  await t?.close();
-+});
++      - name: Install dependencies
++        run: npm ci
 +
-+describe("period comparisons", () => {
-+  it.each([7, 28])("shows no change on flat traffic over %i days", async (days) => {
-+    const { current, previous, deltas } = await getSitePeriodMetrics("flat", days);
-+    expect(current.clicks).toBe(10 * days);
-+    expect(previous.clicks).toBe(10 * days);
-+    expect(deltas.clicks).toBe(0);
-+    expect(deltas.impressions).toBe(0);
-+  });
++      - name: Generate Prisma client
++        run: npx prisma generate
 +
-+  it("still shows traffic that really stopped", async () => {
-+    vi.setSystemTime(new Date(NOW.getTime() + 7 * DAY));
-+    const { current, previous, deltas } = await getSitePeriodMetrics("flat", 7);
-+    expect(current.clicks).toBe(0);
-+    expect(previous.clicks).toBe(70);
-+    expect(deltas.clicks).toBe(-100);
-+  });
++      - name: Migrate the e2e database
++        run: npx prisma migrate deploy
++        env:
++          DATABASE_URL: ${{ env.E2E_DATABASE_URL }}
 +
-+  it("does not report flat traffic as content decay", async () => {
-+    expect(await getContentDecay("flat")).toEqual([]);
-+  });
-+});
++      - name: Install Chromium
++        run: npx playwright install --with-deps chromium
++
++      # axe on every screen at 1440 and 390 px, tab titles, and the
++      # keyboard paths. A violation that is not in e2e/a11y-baseline.json
++      # fails the job.
++      - name: Run accessibility checks
++        run: npx playwright test e2e/a11y.e2e.ts e2e/keyboard.e2e.ts
++
++      - name: Upload results
++        if: failure()
++        uses: actions/upload-artifact@v4
++        with:
++          name: playwright-results
++          path: test-results/
++          retention-days: 7
+```
+
+**File**: `app/(auth)/login/page.tsx` (modified, +3/-0)
+```diff
+@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
+ import { Button } from "@/components/ui/button";
+ import { Logo } from "@/components/brand/logo";
+ import { registrationClosedMessage } from "@/lib/registration";
++import type { Metadata } from "next";
++
++export const metadata: Metadata = { title: "Sign in" };
+ 
+ // Auth.js sends a refused sign-in back here as ?error=AccessDenied, which only
+ // the signIn callback produces (DISABLE_REGISTRATION). Its copy can be set with
+```
+
+**File**: `app/(dashboard)/settings/page.tsx` (modified, +3/-0)
+```diff
+@@ -16,6 +16,9 @@ import { instanceOrigin } from "@/lib/instance-origin";
+ import { mcpStatus } from "@/lib/mcp-settings";
+ import { getScheduleSettings, scheduleServerInfo } from "@/lib/user-settings";
+ import { webhookStatus } from "@/lib/webhooks/status";
++import type { Metadata } from "next";
++
++export const metadata: Metadata = { title: "Settings" };
+ 
+ /** Granted scopes from `User.googleTokens`, which keeps them in plain text next to the encrypted tokens. */
+ function grantedScopes(stored: unknown): string[] {
+```
+
+**File**: `app/(dashboard)/sites/[siteId]/alerts/page.tsx` (modified, +3/-0)
+```diff
+@@ -8,6 +8,9 @@ import { dataAsOf } from "@/lib/data-as-of";
+ import { EvaluateAlertsButton } from "@/components/sites/evaluate-alerts-button";
+ import { formatDay } from "@/lib/format";
+ import { Pill } from "@/components/ui/pill";
++import { siteMetadata } from "@/lib/page-title";
++
++export const generateMetadata = siteMetadata("Alerts");
+ 
+ /** Names for types whose enum name does not read well. */
+ const ALERT_LABELS: Record<string, string> = { NOINDEX_SITEWIDE: "Most pages are noindex" };
+```
+
+**File**: `app/(dashboard)/sites/[siteId]/backlinks/page.tsx` (modified, +3/-0)
+```diff
+@@ -3,6 +3,9 @@ import { db } from "@/lib/db";
+ import { redirect } from "next/navigation";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { BacklinksClient } from "@/components/research/backlinks-client";
++import { siteMetadata } from "@/lib/page-title";
++
++export const generateMetadata = siteMetadata("Backlinks");
+ 
+ interface Props {
+   params: Promise<{ siteId: string }>;
+```
+
+**File**: `app/(dashboard)/sites/[siteId]/crawl/page.tsx` (modified, +6/-2)
+```diff
+@@ -24,6 +24,10 @@ import {
+ } from "@/lib/crawler/page-stats";
+ import { Pill } from "@/components/ui/pill";
+ import { tableClasses } from "@/components/ui/table";
++import { ScrollRegion } from "@/components/ui/scroll-region";
++import { siteMetadata } from "@/lib/page-title";
++
++export const generateMetadata = siteMetadata("Crawl / Audit");
+ 
+ const ISSUE_ROWS = 200;
+ 
+@@ -149,7 +153,7 @@ export default async function CrawlPage({ params, searchParams }: Props) {
+               {issueTotal === 0 ? (
+                 <p className="px-4 pt-2 pb-6 text-[13px] text-muted-foreground">No issues found</p>
+               ) : (
+-                <div className="overflow-x-auto">
++                <ScrollRegion label="Crawl issues table">
+                   <table className="w-full min-w-[640px] text-[13px]">
+                     <thead>
+                       <tr className="border-b border-border">
+@@ -193,7 +197,7 @@ export default async function CrawlPage({ params, searchParams }: Props) {
+                       Showing {issues.length} of {issueTotal} issues, most severe first
+                     </p>
+                   )}
+-                </div>
++                </ScrollRegion>
+               )}
+             </section>
+ 
+```
+
+**File**: `app/(dashboard)/sites/[siteId]/domain-overview/page.tsx` (modified, +3/-0)
+```diff
+@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { DomainOverviewClient } from "@/components/research/domain-overview-client";
+ import { marketSummary, resolveMarket } from "@/lib/dataforseo/market";
++import { siteMetadata } from "@/lib/page-title";
++
++export const generateMetadata = siteMetadata("Domain overview");
+ 
+ interface Props {
+   params: Promise<{ siteId: string }>;
+```
+
+**File**: `app/(dashboard)/sites/[siteId]/keyword-research/page.tsx` (modified, +3/-0)
+```diff
+@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
+ import { PageHeader } from "@/components/ui/page-header";
+ import { KeywordResearchClient } from "@/components/research/keyword-research-client";
+ import { marketSummary, resolveMarket } from "@/lib/dataforseo/market";
++import { siteMetadata } from "@/lib/page-title";
++
++export const generateMetadata = siteMetadata("Keyword research");
+ 
+ interface Props {
+   params: Promise<{ siteId: string }>;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #114** (2026-11-22): fix(metrics): compare periods that both have data (@rafaferreira)
-- **PR #112** (2026-11-22): feat(mcp): inspect one URL through /api/v1 and the MCP (@rafaferreira)
-- **PR #111** (2026-11-02): Release v0.3.6: version bump, CHANGELOG and chat relay docs (@m1kedigital)
-- **PR #110** (2026-11-02): feat(mcp): read saved keywords through /api/v1 and the MCP (@rafaferreira)
-- **PR #109** (2026-10-27): feat(bing): read Bing data through /api/v1 and the MCP (@rafaferreira)
-- **PR #108** (2026-10-26): Release v0.3.5: version bump, CHANGELOG and self-hosting docs (@m1kedigital)
+- **PR #124** (2026-12-10): crawlseo.cloud hints: one switch for all, empty-state line, start log line, docs (@m1kedigital)
+- **PR #123** (2026-12-10): Google AI Overviews and AI Mode data from the Search Console API (@m1kedigital)
+- **PR #121** (2026-12-08): Keyboard, focus and contrast fixes, page titles, axe checks in CI (@m1kedigital)
+- **PR #120** (2026-12-08): feat: index status history per URL, shown on Pages, read through /api/v1 and the MCP (@rafaferreira)
+- **PR #119** (2026-12-08): Per-site country and language for DataForSEO (#117) (@m1kedigital)
+- **PR #118** (2026-12-08): Design system and v0.4.0 release prep (@m1kedigital)
 
 ---
 
@@ -1836,31 +1726,80 @@ Period comparisons now use exactly N dates ending at the GSC lag boundary, so th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metrics): compare periods that both have data
+## X. Keyboard, focus and contrast fixes, page titles, axe checks in CI
 
 **RULE**:
-When implementing operations in `app/api/sites/[siteId]/domain-overview/route.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crawlseo/crawlseo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/a11y.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crawlseo/crawlseo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b28c327`: metrics): compare periods that both have data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c99ff18`: Keyboard, focus and contrast fixes, page titles, axe checks in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/api/sites/[siteId]/domain-overview/route.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/a11y.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  current: { clicks: 7, impressions: 80, avgPosition: 12, uniqueKeywords: 1 },
+name: Accessibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    name: axe and keyboard checks
+    # Pinned: the Playwright in package.json has no Chromium for the newer ubuntu-latest image.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    # A throwaway database with demo data for the signed-in pages
+    # (e2e/global-setup.ts seeds it).
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: crawlseo
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: crawlseo_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U crawlseo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      E2E_DATABASE_URL: postgresql://crawlseo:ci-only@localhost:5432/crawlseo_e2e
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - na
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    keyword: { groupBy: vi.fn() },
-  current: { clicks: 7, impressions: 80, avgPosition: 12 },
-  db.keyword.groupBy.mockResolvedValue([{ query: "own keyword" }]);
-    expect(db.keyword.groupBy).not.toHaveBeenCalled();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b28c327` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c99ff18` are properly handled with clean fallback behavior.

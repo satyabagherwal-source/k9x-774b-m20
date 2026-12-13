@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-03XZ",
-    "timestamp": "2026-12-11T07:28:54.263Z",
-    "repository": "zai-org/GLM-5.3",
-    "learningId": "learn-huggingface-zai-org-glm-5-3",
-    "contentHash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-0AK6",
-    "timestamp": "2026-12-11T07:29:02.838Z",
-    "repository": "modelcontextprotocol/kotlin-sdk",
-    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-    "contentHash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-0BZ6",
     "timestamp": "2026-12-11T07:29:04.674Z",
     "repository": "moby/buildkit",
@@ -7492,6 +7462,36 @@
     "contentHash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-PZ7O",
+    "timestamp": "2026-12-13T00:24:27.780Z",
+    "repository": "crawlseo/crawlseo",
+    "learningId": "learn-github-crawlseo-crawlseo",
+    "contentHash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-Q7TN",
+    "timestamp": "2026-12-13T00:24:38.939Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

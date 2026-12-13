@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T00:13:34.600Z",
-  "total_records": 3958,
+  "last_updated": "2026-12-13T00:24:49.261Z",
+  "total_records": 3960,
   "domains": {
     "A": {
       "total": 40,
@@ -3549,7 +3549,7 @@
       ]
     },
     "J": {
-      "total": 82,
+      "total": 84,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3632,7 +3632,9 @@
         "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-core-invariants",
         "domain_intelligence-search-distribution-intelligence-davo20019-seo-analysis-learnings-core-invariant",
         "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar"
+        "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
+        "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants"
       ]
     },
     "K": {
@@ -23867,8 +23869,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "d0d69b525231389ac5f28e5fc54ccbcd240161d7f0fd19a06d83cedbe383feee",
-      "created_at": "2026-12-11T08:58:19.904Z"
+      "content_hash": "6a17b05992df65fca97cd08196da90cc9adc4ec09ace1711428f4bd17070a461",
+      "created_at": "2026-12-13T00:24:39.569Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -23876,8 +23878,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "eaca25272f03b1b65309087130b30af4e3f00bcf64881501e3015308a8228b6a",
-      "created_at": "2026-12-09T21:36:07.840Z"
+      "content_hash": "15a5ce59f833e0ea44a51b2a475f45b2a31e3592c1559d2bc0734d6bf08fff93",
+      "created_at": "2026-12-13T00:24:46.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -33054,8 +33056,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3dc9f0411aa0df26da070351252a330e88c2525018ad7259805f2a65205d6830",
-      "created_at": "2026-12-13T00:13:34.600Z"
+      "content_hash": "5ede48d4dd313393c51b8e2ba965844524b253a31e5a326764c296ef6499455a",
+      "created_at": "2026-12-13T00:24:49.261Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -69888,6 +69890,24 @@
       "repository": "bernaferrari-figmatocode-learnings",
       "content_hash": "b312fd16b17cf2684daf60c59fd49aa97bd85168191311b1d9314bb997f0d940",
       "created_at": "2026-12-12T23:48:47.374Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: crawlseo/crawlseo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-search-distribution-intelligence-crawlseo-crawlseo-core-invari.md",
+      "repository": "crawlseo/crawlseo",
+      "content_hash": "d5b9778e35566a144e4c245280c9b285b94fb6212a55f6eafac91eb35880b704",
+      "created_at": "2026-12-13T00:24:28.433Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: crawlseo-crawlseo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-learnings-search-distribution-intelligence-crawlseo-crawlseo-l.md",
+      "repository": "crawlseo-crawlseo-learnings",
+      "content_hash": "09b172c484b854bdc418f709f20060b8e8279eb0bac150b393a774be5f6aca1e",
+      "created_at": "2026-12-13T00:24:44.065Z"
     }
   }
 }

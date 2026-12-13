@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T00:13:35.379Z",
+  "last_updated": "2026-12-13T00:24:49.795Z",
   "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34868,
+  "total_items": 34874,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "697a009734bd4d7e75a6c31ca895ef6839239fca1657a9c5b1ac65b6b47ee797",
+      "content_hash": "dff042727e3682debbc65965a19acbe1da0e6a90e44f29cc38fdffe0b98e12d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T00:13:35.379Z"
+      "persisted_at": "2026-12-13T00:24:49.795Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -231311,8 +231311,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "ed807f49",
-      "content_hash": "43bb9566e70ffcc7fac891795992ea2b35a6cf098e0eb159d33f39336e309d5d",
+      "source_version": "b30f3716",
+      "content_hash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -231425,6 +231425,11 @@
           "number": 13447,
           "title": "delete completed uploads when another upload fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13772,
+          "title": "Risk assessment: choose team PRs by write access",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231432,7 +231437,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T08:58:18.678Z",
+      "verified_at": "2026-12-13T00:24:38.587Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231486,10 +231491,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "ed807f49",
-      "content_hash": "8545f3abf0b4c951858a7ed808cc96c2df1635c1be4be4855bbe1a3b66d52cd7",
+      "source_version": "b30f3716",
+      "content_hash": "4cb650f408ef60bdd3dcfbfd5ca64131fa23622e1fd6bc533522b20aacad68b9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T08:58:20.248Z"
+      "persisted_at": "2026-12-13T00:24:39.844Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -231498,10 +231503,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "ed807f49",
-      "content_hash": "f6d8ed1a82a4d8ba8d7773b7abd9b4e2506a75f85762ceeded76f65abf623738",
+      "source_version": "b30f3716",
+      "content_hash": "458fa0269cab62dd8b25e1831afd7f3f0fde5aa9257227888b8ad0eac0cfa091",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T08:58:20.552Z"
+      "persisted_at": "2026-12-13T00:24:40.087Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -231559,9 +231564,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b900aff4e661f3c085f6797106408b683292113785561690bab02e5f69cf80a",
+      "content_hash": "00117a1b237b3a224ddc8f4f84ac4e10e0e1b76df40b20b2e6f066e19c717fb2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T21:36:08.116Z"
+      "persisted_at": "2026-12-13T00:24:46.342Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -231571,9 +231576,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "b94bf8fec80846024ff5ec08a3a3ce52e84a00955faa9c71855e24a5a3b9339e",
+      "content_hash": "95255ebf8850b45e07e10c13e8716944e833c850f946dffc0a8687a8306144de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:36:08.347Z"
+      "persisted_at": "2026-12-13T00:24:46.583Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -263312,10 +263317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "ed807f49",
-      "content_hash": "d0d69b525231389ac5f28e5fc54ccbcd240161d7f0fd19a06d83cedbe383feee",
+      "source_version": "b30f3716",
+      "content_hash": "6a17b05992df65fca97cd08196da90cc9adc4ec09ace1711428f4bd17070a461",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T08:58:19.904Z"
+      "persisted_at": "2026-12-13T00:24:39.569Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -263325,9 +263330,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaca25272f03b1b65309087130b30af4e3f00bcf64881501e3015308a8228b6a",
+      "content_hash": "15a5ce59f833e0ea44a51b2a475f45b2a31e3592c1559d2bc0734d6bf08fff93",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T21:36:07.840Z"
+      "persisted_at": "2026-12-13T00:24:46.052Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -306517,9 +306522,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3dc9f0411aa0df26da070351252a330e88c2525018ad7259805f2a65205d6830",
+      "content_hash": "5ede48d4dd313393c51b8e2ba965844524b253a31e5a326764c296ef6499455a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:13:34.600Z"
+      "persisted_at": "2026-12-13T00:24:49.261Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -350083,14 +350088,19 @@
       "slug": "crawlseo-crawlseo",
       "platform": "github",
       "source_url": "https://github.com/crawlseo/crawlseo",
-      "source_version": "4d8d7ea2",
-      "content_hash": "55fef7bc8a26c0b36ed75a85fc157a825b9275f19b2dafa04a6edb86a0401cd3",
+      "source_version": "e60997df",
+      "content_hash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
       "dossier_path": "07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md",
       "promoted_rules": [
         {
           "number": 10206,
           "title": "compare periods that both have data",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13771,
+          "title": "Keyboard, focus and contrast fixes, page titles, axe checks in CI",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -350099,7 +350109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T05:14:11.419Z",
+      "verified_at": "2026-12-13T00:24:27.413Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350153,10 +350163,10 @@
       "relative_path": "08_VERIFICATION/crawlseo-crawlseo-verification-protocol-empirical-defect-shield-for-crawlseo-cra.md",
       "title": "Verification Protocol: Empirical Defect Shield for crawlseo/crawlseo",
       "repository": "crawlseo/crawlseo",
-      "source_version": "4d8d7ea2",
-      "content_hash": "83d5159c704b6a59c61f8c5fd950b13da4205644c217f545b3c968a5abe4ee9d",
+      "source_version": "e60997df",
+      "content_hash": "ef7ba91dbd2ad77375582b2ad1ff378cf3b5e8ae56aa9144d6c26c19ae6c02c9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T05:14:12.478Z"
+      "persisted_at": "2026-12-13T00:24:28.716Z"
     },
     "learn-github-liyupi-yu-ai-agent": {
       "learning_id": "learn-github-liyupi-yu-ai-agent",
@@ -350273,9 +350283,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlseo-crawlseo-learnings",
       "repository": "crawlseo-crawlseo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4adae101425b2bc25970314128908cd3f28dbc2d83adbb1240fc8c8f726170f",
+      "content_hash": "ec182c8651106e1c2e78c30b860324d152d4aebc0dfab606dd6d4875cbc5f362",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T05:14:20.075Z"
+      "persisted_at": "2026-12-13T00:24:44.339Z"
     },
     "candidate_directive-clarify-state-flag-usage": {
       "item_id": "candidate_directive-clarify-state-flag-usage",
@@ -463260,9 +463270,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d0563af6e8cb96ca540b47adfbb1dbead5c15fea4637d13c2600707ea788b3b",
+      "content_hash": "4d65cbcd858128186b5443e8174707ae484fdf33933cfcbbc0b5a85087f73f5e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:13:35.029Z"
+      "persisted_at": "2026-12-13T00:24:49.555Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476759,13 +476769,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BYVB-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QFK7-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "961f20d9e225231465658fa648f8b96c0e359fcdda49fb92410cfc0031fff7eb",
+      "content_hash": "711747d84710465d42735f03193caaa96878c426098e32ec2f06fd76b27fdbf5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T00:13:34.157Z"
+      "persisted_at": "2026-12-13T00:24:48.972Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -487020,6 +487030,82 @@
       "content_hash": "f8f3a362dd2da8b8fe36198808e113bf2184688503700cfcce7bead6d473ee39",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T23:48:47.681Z"
+    },
+    "rule-13771": {
+      "learning_id": "rule-13771",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13771,
+      "title": "Keyboard, focus and contrast fixes, page titles, axe checks in CI",
+      "source_url": "https://github.com/crawlseo/crawlseo",
+      "source_version": "e60997df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T00:24:27.413Z"
+    },
+    "candidate_directive-keyboard-focus-and-contrast-fixes-page-titles-axe-checks-in-ci": {
+      "item_id": "candidate_directive-keyboard-focus-and-contrast-fixes-page-titles-axe-checks-in-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QBJJ-keyboard-focus-and-contrast-fixes-page-titles-axe-checks-in-ci.md",
+      "title": "Keyboard, focus and contrast fixes, page titles, axe checks in CI",
+      "repository": "crawlseo-crawlseo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "38e7834c52f6281dd425c3c3340a32a43f9a8acb34d5ccdd72c33bc70e849d31",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-13T00:24:43.763Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-search-distribution-intelligence-crawlseo-crawlseo-core-invari.md",
+      "title": "Search & Distribution Intelligence: crawlseo/crawlseo Core Invariants",
+      "repository": "crawlseo/crawlseo",
+      "source_version": "e60997df",
+      "content_hash": "d5b9778e35566a144e4c245280c9b285b94fb6212a55f6eafac91eb35880b704",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-13T00:24:28.433Z"
+    },
+    "rule-13772": {
+      "learning_id": "rule-13772",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13772,
+      "title": "Risk assessment: choose team PRs by write access",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "b30f3716",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T00:24:38.587Z"
+    },
+    "candidate_directive-risk-assessment-choose-team-prs-by-write-access": {
+      "item_id": "candidate_directive-risk-assessment-choose-team-prs-by-write-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QD36-risk-assessment-choose-team-prs-by-write-access.md",
+      "title": "Risk assessment: choose team PRs by write access",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a174b40238d53f2fe2c8ea20d037db1a6ee01e4dada2fe27e05a4acfdb32d12",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T00:24:45.765Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-learnings-search-distribution-intelligence-crawlseo-crawlseo-l.md",
+      "title": "Search & Distribution Intelligence: crawlseo-crawlseo-learnings Core Invariants",
+      "repository": "crawlseo-crawlseo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09b172c484b854bdc418f709f20060b8e8279eb0bac150b393a774be5f6aca1e",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-13T00:24:44.065Z"
     }
   },
   "ai-builder-brain": {

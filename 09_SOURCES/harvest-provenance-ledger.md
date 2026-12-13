@@ -18569,3 +18569,5 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `de468159` | Multi-dimensional audit evidence | 2026-12-12T23:48:34.101Z |
 | `learn-github-bernaferrari-figmatocode` | `https://github.com/bernaferrari/FigmaToCode` | `b6284ebd` | Multi-dimensional audit evidence | 2026-12-12T23:48:38.108Z |
 | `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `3db58136` | Multi-dimensional audit evidence | 2026-12-13T00:13:22.609Z |
+| `learn-github-crawlseo-crawlseo` | `https://github.com/crawlseo/crawlseo` | `e60997df` | Multi-dimensional audit evidence | 2026-12-13T00:24:27.787Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b30f3716` | Multi-dimensional audit evidence | 2026-12-13T00:24:38.946Z |

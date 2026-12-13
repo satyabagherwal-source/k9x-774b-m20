@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T00:13:22.618Z",
-  "total_cycles_completed": 17483,
-  "total_learnings_persisted": 17483,
-  "total_rules_promoted": 14907,
+  "last_updated": "2026-12-13T00:24:38.952Z",
+  "total_cycles_completed": 17485,
+  "total_learnings_persisted": 17485,
+  "total_rules_promoted": 14909,
   "history": [
-    {
-      "timestamp": "2026-12-12T06:08:05.674Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T06:20:02.045Z",
-      "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T06:20:19.508Z",
       "repository": "ydb-platform/ydb",
@@ -1403,6 +1389,20 @@
       "repository": "buresdv/Cork",
       "learningId": "learn-github-buresdv-cork",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T00:24:27.795Z",
+      "repository": "crawlseo/crawlseo",
+      "learningId": "learn-github-crawlseo-crawlseo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T00:24:38.952Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
