@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T01:26:33.326Z",
+  "timestamp": "2026-12-13T23:58:46.587Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ntex-rs-ntex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ntex-rs-ntex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T01:26:33.326Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T23:58:46.587Z`  
 > **Learning ID**: `LEARN-EVO-ntex-rs-ntex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ntex-rs-ntex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `a41117e7`  
+> **Source Version**: `92e1c1d4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T01:26:20.476Z  
+> **Timestamp**: 2026-12-13T23:58:35.967Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T01:26:20.471Z  
+> **Harvest Timestamp**: 2026-12-13T23:58:35.962Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2558 stars
+- **Stars / Engagement**: 2575 stars
 
 ---
 
@@ -413,7 +413,6 @@ use ntex_service::cfg::Cfg;
 #[cfg(feature = "tracker")]
 use crate::cfg::BufTracker;
 use crate::cfg::IoConfig;
-use crate::filter::Filter;
 use crate::metrics::IoMetrics;
 use crate::ops::Id;
 use crate::utils::{WriteDeadline, write_timed_out};
@@ -442,11 +441,7 @@ impl IoState {
 
     /// Checks whether the `Io` that owned the filter chain has been dropped.
     pub(crate) fn is_io_dropped(&self) -> bool {
-        !self.filter.is_set()
-    }
-
-    pub(crate) fn filter(&self) -> &dyn Filter {
-        self.filter.get()
+        self.filter_kind.get() == super::FilterKind::Unset
     }
 
     pub(crate) fn notify_timeout(&self) {
@@ -454,6 +449,12 @@ impl IoState {
             self.wake_dispatch_task();
             log::trace!("{}: Timer, notify dispatcher", self.cfg().tag());
         }
+    }
+
+    /// Notifies the dispatcher about the expiry of its registered timer.
+    pub(crate) fn notify_timer_expired(&self) {
+        self.flags.set_timer_expired();
+        self.notify_timeout();
     }
 
     /// Wakes the disconnect waiters and all public waker slots.
@@ -679,10 +680,7 @@ impl IoState {
         }
 
         self.rd_batch.set(0);
-        let batch = batch as usize;
-        if batch == 0 {
-            // nothing was read since the previous batch ended
-     
+        
 ```
 
 ### Core Architecture Module: `ntex-io/src/utils.rs`
@@ -707,6 +705,21 @@ pub struct Decoded<T> {
     /// Bytes left in the application-facing read buffer after the attempt.
     pub remains: usize,
     /// Bytes consumed from the read buffer by the attempt.
+    pub consumed: usize,
+}
+
+/// Result of decoding buffered items into a `Vec`.
+///
+/// Returned by [`IoRef::decode_items`](crate::IoRef::decode_items) and
+/// [`Io::poll_recv_decode_items`](crate::Io::poll_recv_decode_items).
+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq, Hash)]
+pub struct DecodedItems {
+    /// Number of items appended to the destination.
+    pub items: usize,
+    /// Bytes left in the application-facing read buffer after decoding.
+    pub remains: usize,
+    /// Bytes consumed by the last decode attempt when it produced no item,
+    /// for example a partial frame the codec keeps internally, otherwise 0.
     pub consumed: usize,
 }
 
@@ -991,25 +1004,7 @@ mod tests {
         assert_eq!(ext.wakers_len(), 3);
 
         let notifications = Arc::new(AtomicUsize::new(0));
-        let wrapped = Waker::from(Arc::new(Wrapped {
-            inner: sources[0].take().unwrap(),
-            notifications: notifications.clone(),
-        }));
-        ext.register_waker(&slots[0], &wrapped);
-        drop(wrapped);
-        ext.wake(7);
-        assert_eq!(notifications.load(Ordering::Relaxed), 1);
-        assert_eq!(ext.wakers_len(), 1);
-        rt.poll();
-        assert!(tasks[0].is_finished());
-        assert!(tasks[1].is_finished());
-        assert!(!tasks[2].is_finished());
-        assert!(slots[0].id.get().is_none());
-        assert!(slots[1].id.get().is_none());
-
-        ext.remove_waker(&slots[2]);
-        ext.wake_all();
-        rt.p
+        let wrapped = Waker::f
 ```
 
 ### Core Architecture Module: `ntex-rt/src/rt/queue.rs`
@@ -2110,7 +2105,7 @@ use ntex_error::Error;
 use ntex_io::{Io, types::HttpProtocol};
 use ntex_net::connect::ConnectError;
 use ntex_service::cfg::Cfg;
-use ntex_util::time::{Millis, Sleep};
+use ntex_util::{services::CounterGuard, time::Millis, time::Sleep};
 
 use crate::TlsConfig;
 
@@ -2227,14 +2222,27 @@ where
 /// Flushes pending output before checking state, and attempts a full alert flush
 /// before returning a reported handshake error. A read carrying EOF gets one
 /// final state check because it may also contain the last handshake flight.
-/// This helper imposes neither a timeout nor a handshake-capacity limit.
+/// This helper imposes neither a timeout nor a handshake-capacity limit; see
+/// [`accept_slot`].
 pub(crate) async fn handshake<F>(
     io: &Io<F>,
     state: impl Fn() -> io::Result<bool>,
 ) -> io::Result<()> {
     let mut eof = false;
     loop {
-        io.flush(false).await?;
+        if let Err(err) = io.flush(false).await {
+            if err.kind() == io::ErrorKind::UnexpectedEof {
+                match state() {
+                    Ok(false) => return Ok(()),
+                    Err(hs_err) => {
+                        let _ = io.flush(true).await;
+                        return Err(hs_err);
+                    }
+                    Ok(true) => {}
+                }
+            }
+            return Err(err);
+        }
         match state() {
             Ok(true) => {}
             Ok(false) => return Ok(()),
@@ -2249,18 +2257,73 @@ pub(crate) async fn handshake<F>(
         }
         // The read that reports eof may also carry the peer's last handshake
         // flight, so the handshake state is checked once more before the eof
-        // is treated as a failure.
-        eof = io.read_notify().await?.is_none();
+        // is treated as a failure. If `process_read_buf` completed the handshake
+        // and then reported an unauthenticated transport EOF, the handshake
+        // itself succeeded and the error surfaces to subsequent reads.
+        match io.read_notify().await {
+            Ok(Some(())) => {}
+            Ok(None) => eof = true,
+            Err(err) if err.kind() == io::ErrorKind::UnexpectedEof => match state() {
+                Ok(false) => return Ok(()),
+                Err(hs_err) => {
+                    let _ = io.flush(true).await;
+                    return Err(hs_err);
+                }
+                Ok(true) => return Err(err),
+            },
+            Err(err) => return Err(err),
+        }
+    }
+}
+
+/// Takes a slot of the per-thread handshake limit, waiting while it is full.
+///
+/// Used by the server handshake functions, which acceptor services call too.
+/// The slot is taken in the poll that observes free capacity; cancelling the
+/// wait takes nothing.
+pub(crate) async fn accept_slot() -> CounterGuard {
+    match crate::MAX_SSL_ACCEPT_COUNTER.with(|c| c.try_get().ok_or_else(|| c.clone())) {
+        Ok(guard) => guard,
+        // the clone registers its own waker, concurrent waiters don't overwrite each other
+        Err(conns) => conns.acquire().await,
     }
 }
 
 /// Maps exactly `h2` to HTTP/2; absent or other ALPN values fall back to HTTP/1.
 pub(crate) fn http_protocol(alpn: Option<&[u8]>) -> HttpProtocol {
-    if alpn == Some(b"h2") {
+    if alpn == Some(crate::ALPN_H2.as_bytes()) {
         HttpProtocol::Http2
     } else {
         HttpProtocol::Http1
     }
+}
+
+/// Encodes ALPN protocols in wire format (length-prefixed).
+///
+/// Each protocol must be 1 to 255 bytes long and the list at most 65535 bytes;
+/// otherwise fails with `InvalidInput`.
+pub(crate) fn alpn_wire(protocols: &[Vec<u8>]) -> io::Result<Vec<u8>> {
+    let mut wire = Vec::new();
+    for proto in protocols {
+        let len = u8::try_from(proto.len())
+            .ok()
+            .filter(|len| *len > 0)
+            .ok_or_else(|| {
+                io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    format!("ALPN protocol length must be 1..=255, got {}", proto.len()),
+                )
+            })?;
+        wire.push(len);
+        wire.extend_from_slice(proto);
+    }
+    if wire.len() > usize::from(u16::MAX) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "ALPN protocol list is too long",
+        ));
+    }
+    Ok(wire)
 }
 
 /// Strips the port and IPv6 brackets from a connect host.
@@ -2302,6 +2365,25 @@ pub(crate) mod testing {
         static CALLBACK_QUERIES: RefCell<Vec<(usize, bool)>> = RefCell::default();
     }
 
+    /// Calls the inner service without checking its readiness, as a pipeline
+    /// with cached readiness can.
+    pub(crate) struct NoReady<S>(pub(crate) S);
+
+    impl<S: ntex_service::Service<(), ntex_io::Io>> ntex_service::Service<(), ntex_io::Io>
+        for NoReady<S>
+    {
+        type Res = S::Res;
+        type Error = S::Error;
+
+        async fn call(
+            &self,
+            io: ntex_io::Io,
+            ctx: ntex_service::Ctx<'_, Self>,
+        ) -> Result<S::Res, S::Error> {
+            ctx.call(&self.0, io).await
+        }
+    }
+
     /// Registers an io for handshake callbacks, which must be `Send + Sync`
     /// and therefore refer to it by the returned index.
     pub(crate) fn callback_io(io: IoRef) -> usize {
@@ -2312,111 +2394,7 @@ pub(crate) mod testing {
     }
 
     /// Queries a registered io from a handshake callback and records whether
-    /// the always-available `HttpProtocol` item was answered.
-    pub(crate) fn query_from_callback(idx: usize) {
-        let io = CALLBACK_IO.with_borrow(|ios| ios[idx].clone());
-        let answered = io.query::<HttpProtocol>().as_ref().is_some();
-        CALLBACK_QUERIES.with_borrow_mut(|queries| queries.push((idx, answered)));
-    }
-
-    /// Returns the recorded callback queries and clears the registry.
-    pub(crate) fn callback_queries() -> Vec<(usize, bool)> {
-        CALLBACK_IO.with_borrow_mut(Vec::clear);
-        CALLBACK_QUERIES.take()
-    }
-
-    /// Tracks TLS reference scopes so a regression fails before reentrant
-    /// shutdown could create an aliased mutable reference.
-    pub(crate) struct TlsBorrow;
-
-    impl TlsBorrow {
-        pub(crate) fn new() -> Self {
-            TLS_BORROWS.set(TLS_BORROWS.get() + 1);
-            Self
-        }
-    }
-
-    impl Drop for TlsBorrow {
-        fn drop(&mut self) {
-            TLS_BORROWS.set(TLS_BORROWS.get() - 1);
-        }
-    }
-
-    struct InlineWake;
-
-    impl Wake for InlineWake {
-        fn wake(self: Arc<Self>) {
-            let hook = ON_WAKE.with_borrow_mut(Option::take);
-            if let Some(hook) = hook {
-                hook();
-            }
-        }
-    }
-
-    struct Transport(Rc<RefCell<Option<IoContext>>>);
-
-    impl IoStream for Transport {
-        fn start(self, ctx: IoContext) -> Box<dyn Handle> {
-            self.0.replace(Some(ctx));
-            Box::new(self)
-        }
-    }
-
-    impl Handle for Transport {}
-
-    pub(crate) fn io(tag: &'static str) -> (Io, Rc<IoContext>) {
-        let slot = Rc::new(RefCell::new(None));
-        let io = Io::new(Transport(slot.clone()), SharedCfg::new(tag));
-        let ctx = Rc::new(slot.take().unwrap());
-        (io, ctx)
-    }
-
-    pub(crate) fn transfer(from: &IoContext, to: &IoContext) -> usize {
-        let data = from.with_write_dst(|buf| {
-            let mut data = Vec::new();
-            while let Some(page) = buf.take() {
-                data.extend_from_slice(&page);
-            }
-            data
-        });
-        if !data.is_empty() {
-            from.update_write_status(Ok(data.len()));
-            to.with_read_buf(|buf| {
-                buf.extend_from_slice(&data);
-                Poll::Ready(Ok(data.len()))
-            });
-        }
-        data.len()
-    }
-
-    pub(crate) fn handshake<R>(
-        future: impl Future<Output = R>,
-        client: &IoContext,
-        server: &IoContext,
-    ) -> R {
-        let mut future = pin!(future);
-        let mut cx = Context::from_waker(Waker::noop());
-        for _ in 0..32 {
-            let result = future.as_mut().poll(&mut cx);
-            transfer(client, server);
-            transfer(server, client);
-            if let Poll::Ready(result) = result {
-                return result;
-            }
-        }
-        panic!("TLS handshake stalled");
-    }
-
-    pub(crate) async fn peer_close<F: Filter, G: Filter>(
-        sender: &Io<F>,
-        sender_ctx: &IoContext,
-        receiver: &Io<G>,
-        receiver_ctx: &Rc<IoContext>,
-    ) {
-        let data = Bytes::from(vec![b'x'; 32 * 1024]);
-        sender.encode(data.clone(), &BytesCodec).unwrap();
-        receiver
-            .encode(Bytes::fr
+    /// the always-available `HttpProtocol` i
 ```
 
 
@@ -2446,1011 +2424,789 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a41117e7` (2026-11-25)
-**Commit Message**: Fix http client connections accounting
+### Incident Patch 1: `6995a38d` (2026-12-12)
+**Commit Message**: iocp: Shut down the reactor when a task or a handler panics
 
-* client: Connections being opened count against the HTTP/1 connection limit,
-  so concurrent requests to different hosts no longer open more connections
-  than `ClientConfig::set_h1_connection_limit()` allows
+The runtime catches the panic of a task or a completion handler, and the
+IOCP reactor was then dropped without its shutdown, with operations still
+in flight, so the kernel could complete them into freed memory. A handler
+panic also dropped the handlers taken for the dispatch, and a panicking
+handler factory left the reactor without handlers, so the next
+registration panicked.
 
-**File**: `ntex/CHANGES.md` (modified, +6/-0)
+The handlers are now taken through a guard that puts them back when
+unwinding, and `Driver::run()` catches a panic of its loop, runs the
+shutdown and resumes the panic. A panic during the shutdown aborts, since
+unwinding out of it would drop handlers with operations in flight. As with
+io-uring, completions dequeued in the same batch after a panicking handler
+are not dispatched: the shutdown waits for them up to its timeout, then
+leaks their memory.
+
+Document why the stream ops stay live across a dispatch that drops the
+stream's handle: the io task is dropped without its shutdown only when its
+poll panics or the runtime is dropped, and in both cases the reactor
+dispatches nothing more to the io layer. The SAFETY comments of the read
+and write complet
+
+**File**: `ntex-net/CHANGES.md` (modified, +5/-0)
 ```diff
-@@ -1,5 +1,11 @@
- # Changes
+@@ -20,6 +20,11 @@
+   then. A connect never completed, and a stream could start a send that the
+   kernel still owned when its memory was freed
  
-+## [4.11.1] - unreleased
++* iocp: Run the reactor shutdown when a task or a completion handler panics.
++  The runtime catches the panic, and the reactor was dropped with operations
++  in flight, so the kernel could complete them into freed memory. A panicking
++  handler factory also left the reactor without handlers
 +
-+* client: Connections being opened count against the HTTP/1 connection limit,
-+  so concurrent requests to different hosts no longer open more connections
-+  than `ClientConfig::set_h1_connection_limit()` allows
-+
- ## [4.11.0] - 2026-11-26
- 
- * http: An HTTP/1 service readiness error while no request is in progress is
+ * iocp: Keep the stream and connect handlers per reactor instead of per
+   thread. With several IOCP reactors on one thread, for example outside a
+   `System`, a reactor used the handlers of another: its connects never
 ```
 
-**File**: `ntex/Cargo.toml` (modified, +1/-1)
+**File**: `ntex-net/src/iocp/ops.rs` (modified, +13/-5)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex"
--version = "4.11.0"
-+version = "4.11.1"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "Framework for composable network services"
- readme = "README.md"
+@@ -409,9 +409,17 @@ impl ReadOperation {
+         if let Some((ctx, err)) = failed {
+             ctx.with_read_buf(|_| Poll::Ready(Err(err)));
+         } else {
+-            // SAFETY: the op stays live, its item is freed only once
+-            // `StreamCtl` is dropped, and `optr` is its kernel header. No
+-            // borrow of the op is held.
++            // `read()` does not take the completion as readiness, a blocking
++            // socket is re-checked with another zero-byte recv first. This
++            // costs one call per input on the blocking fallback only, and a
++            // recv cancelled from outside reports no input, so reading after
++            // it would block the reactor.
++            //
++            // SAFETY: `optr` is the op's kernel header, and no borrow of the
++            // op is held. The op stays live even if the read drops the
++            // stream's `Handle`: the item is freed only once `StreamCtl` is
++            // dropped too, which does not happen while a stream that is not
++            // closing is dispatched, see `StreamOpsStorage::drop_stream()`.
+             unsafe { Self::read(this, optr.cast()) };
+         }
+         None
+@@ -593,8 +601,8 @@ impl WriteOperation {
+         };
+ 
+         let status = ctx.update_write_status(st);
+-        // SAFETY: the op stays live, its item is freed only once `StreamCtl`
+-        // is dropped, and the io task that owns it does not run from here.
++        // SAFETY: the op stays live even if the write drops the stream's
++        // `Handle`, as for a read completion, see `ReadOperation::completed()`.
+         // No borrow of the op is held.
+         if unsafe { (*this).resume(status) } {
+             // SAFETY: as above, `optr` is the op's kernel header
 ```
 
-**File**: `ntex/src/client/pool.rs` (modified, +161/-2)
+**File**: `ntex-net/src/iocp/reactor.rs` (modified, +204/-53)
 ```diff
-@@ -65,6 +65,7 @@ struct ConnectionPoolInner {
- pub(super) struct Inner {
-     cfg: Cfg<ClientConfig>,
-     stopped: bool,
-+    /// http/1 connections in use and connections being opened
-     acquired: usize,
-     available: HashMap<Key, VecDeque<AvailableConnection>>,
-     h2: HashMap<Key, Vec<H2Client>>,
-@@ -563,24 +564,31 @@ fn add_h2_client(
-     client
+@@ -1,4 +1,6 @@
++use std::ops::{Deref, DerefMut};
+ use std::os::windows::io::{AsRawHandle, AsRawSocket, FromRawHandle, OwnedHandle, RawHandle};
++use std::panic::{self, AssertUnwindSafe};
+ use std::sync::{Arc, OnceLock, atomic::AtomicU8, atomic::Ordering};
+ use std::time::{Duration, Instant};
+ use std::{cell::Cell, cell::OnceCell, fmt, io, mem, net, ptr};
+@@ -61,6 +63,48 @@ pub(crate) trait Handler {
+     fn cleanup(&mut self) {}
  }
  
-+/// Counts a connection being opened against the http/1 connection limit,
-+/// the protocol is not known until the connection is established.
- struct OpenGuard {
-     key: Key,
-     inner: Option<Rc<RefCell<Inner>>>,
++#[allow(clippy::box_collection)]
++type Handlers = Box<Vec<Box<dyn Handler>>>;
++
++/// Handlers taken out of the reactor, put back when dropped.
++///
++/// Handlers own the memory of their in-flight operations. Put back while
++/// unwinding, they are released by the reactor shutdown once the kernel is
++/// done with it, instead of being dropped with the panic.
++struct TakenHandlers<'a> {
++    slot: &'a Cell<Option<Handlers>>,
++    handlers: Option<Handlers>,
++}
++
++impl<'a> TakenHandlers<'a> {
++    /// Returns `None` if the handlers are taken already, by a registration
++    /// or a dispatch that is in progress.
++    fn new(slot: &'a Cell<Option<Handlers>>) -> Option<Self> {
++        let handlers = Some(slot.take()?);
++        Some(Self { slot, handlers })
++    }
++}
++
++impl Deref for TakenHandlers<'_> {
++    type Target = Vec<Box<dyn Handler>>;
++
++    fn deref(&self) -> &Self::Target {
++        self.handlers.as_ref().unwrap()
++    }
++}
++
++impl DerefMut for TakenHandlers<'_> {
++    fn deref_mut(&mut self) -> &mut Self::Target {
++        self.handlers.as_mut().unwrap()
++    }
++}
++
++impl Drop for TakenHandlers<'_> {
++    fn drop(&mut self) {
++        self.slot.set(self.handlers.take());
++    }
++}
++
+ /// IOCP reactor api.
+ pub(crate) struct ReactorApi {
+     hnd: u32,
+@@ -104,8 +148,7 @@ pub struct Reactor {
+     hid: Cell<u32>,
+     #[allow(clippy::struct_field_names)]
+     reactor: Arc<ReactorInner>,
+-    #[allow(clippy::box_collection, clippy::type_complexity)]
+-    handlers: Cell<Option<Box<Vec<Box<dyn Handler>>>>>,
++    handlers: Cell<Option<Handlers>>,
+     /// The reactor has shut down, see [`Reactor::check_running()`]
+     stopped: Cell<bool>,
+     /// Registered on first use, see [`StreamOps::get()`]. The ops belong to
+@@ -144,16 +187,14 @@ impl Reactor {
+     where
+         F: FnOnce(ReactorApi) -> Box<dyn Handler>,
+     {
+-        let mut handlers = self
+-            .handlers
+-            .take()
++        let mut handlers = TakenHandlers::new(&self.handlers)
+             .expect("Cannot register an IOCP handler during registration or dispatch");
+         let hnd = self.hid.get() + 1;
+         handlers.push(f(ReactorApi {
+             hnd,
+             reactor: self.reactor.clone(),
+         }));
+-        self.handlers.set(Some(handlers));
++        drop(handlers);
+         self.hid.set(hnd);
+     }
  }
+@@ -258,48 +299,55 @@ impl ntex_rt::Driver for Reactor {
+         // the reactor sends scheduled writes after running tasks
+         let writes = ntex_io::DriverWrites::enable();
  
- impl OpenGuard {
-     fn new(key: Key, inner: Rc<RefCell<Inner>>) -> Self {
--        inner.borrow_mut().connecting.insert(key.clone());
-+        {
-+            let mut pool = inner.borrow_mut();
-+            pool.connecting.insert(key.clone());
-+            pool.acquired += 1;
-+        }
-         OpenGuard {
-             key,
-             inner: Some(inner),
+-        let result = loop {
+-            let timeout = match crate::helpers::poll(rt, &writes) {
+-                PollResult::Pending(Some(timeout)) => {
+-                    // round up, a shorter wait would poll before the timers are due
+-                    let ms = timeout.as_nanos().div_ceil(1_000_000);
+-                    u32::try_from(ms).unwrap_or(INFINITE - 1).min(INFINITE - 1)
+-                }
+-                PollResult::Pending(None) => INFINITE,
+-                PollResult::PollAgain => 0,
+-                PollResult::Ready => break Ok(()),
+-            };
+-
+-            let result = syscall!(
+-                BOOL,
+-                GetQueuedCompletionStatusEx(
+-                    self.reactor.port.as_raw_handle().cast(),
+-                    events.as_mut_ptr().cast(),
+-                    512,
+-                    &raw mut recv_count,
+-                    timeout,
+-                    0
+-                )
+-            );
+-            // tasks woken until the runtime is polled do not need to notify
+-            rt.awake();
+-
+-            if let Err(err) = result {
+-                if err.raw_os_error() != Some(WAIT_TIMEOUT.cast_signed()) {
+-                    break Err(err);
++        // A panic of a task or a handler must not skip the shutdown, which
++        // releases handlers only after the kernel is done with their memory.
++        let result = panic::catch_unwind(AssertUnwindSafe(|| {
++            loop {
++                let timeout = match crate::helpers::poll(rt, &writes) {
++                    PollResult::Pending(Some(timeout)) => {
++                        // round up, a shorter wait would poll before the timers are due
++                        let ms = timeout.as_nanos().div_ceil(1_000_000);
++                        u32::try_from(ms).unwrap_or(INFINITE - 1).min(INFINITE - 1)
++                    }
++                    PollResult::Pending(None) => INFINITE,
++                    PollResult::PollAgain => 0,
++                    PollResult::Ready => break Ok(()),
++        
+```
+
+**File**: `ntex-net/src/iocp/stream.rs` (modified, +16/-1)
+```diff
+@@ -469,7 +469,8 @@ impl Handler for StreamOpsHandler {
+                 .map(|item| (item.ops.read_ptr(), item.ops.read_overlapped()))
+         });
+         if let Some((op, overlapped)) = op {
+-            // SAFETY: see `StreamCtl::read()`
++            // SAFETY: as in `StreamCtl::read()`. The item is not closing, so
++            // its `StreamCtl` is alive, see `StreamOpsStorage::drop_stream()`.
+             unsafe { ops::ReadOperation::notified(op, overlapped) };
          }
      }
- 
-+    /// Keeps counting the established http/1 connection.
-     fn consume(mut self) -> Acquired {
-         let inner = self.inner.take().unwrap();
-         inner.borrow_mut().connecting.remove(&self.key);
--        Acquired::new(self.key.clone(), inner)
-+        Acquired(self.key.clone(), inner)
-     }
+@@ -777,6 +778,20 @@ impl StreamItem {
  }
  
-@@ -589,6 +597,7 @@ impl Drop for OpenGuard {
-         if let Some(inner) = self.inner.take() {
-             let mut pool = inner.borrow_mut();
-             pool.connecting.remove(&self.key);
-+            pool.acquired -= 1;
-             pool.check_availability();
-         }
-     }
-@@ -645,6 +654,7 @@ mod tests {
-     use std::{future::Future, pin::Pin};
- 
-     use super::*;
-+    use crate::channel::condition::Condition;
-     use crate::service::{Pipeline, boxed, fn_service};
-     use crate::time::{Millis, Seconds, sleep};
-     use crate::{io as nio, testing::IoTest, util::lazy};
-@@ -710,6 +720,155 @@ mod tests {
-         assert_eq!(pool.0.inner.borrow().acquired, 2);
-     }
- 
-+    /// STATEMENT: Connections being opened count against the HTTP/1 connection limit, so concurrent requests to different hosts never open more connections than the limit.
+ impl StreamOpsStorage {
++    /// Marks the io task's handle dropped. The item is freed once the
++    /// `Handle` is dropped too and no operation is in flight.
 +    ///
-+    /// HOW:
-+    /// - Use a limit of 2 and a connector that holds every connect until a gate is released.
-+    /// - Poll requests to four hosts once and verify that only two connects start, `acquired` is 2, and the other two requests stay pending.
-+    /// - Release the gate and verify that the first two requests complete without starting another connect.
-+    /// - Drop one connection and verify that exactly one waiting host connects; drop the other and verify that the last host connects.
-+    #[crate::rt_test]
-+    async fn opening_connections_count_against_h1_limit() {
-+        let gate = Condition::new();
-+        let store = Rc::new(RefCell::new(Vec::new()));
-+        let (gate2, store2) = (gate.clone(), store.clone());
-+
-+        let cfg = SharedCfg::new("C")
-+            .add(ClientConfig::new().set_h1_connection_limit(2))
-+            .build();
-+        let pool = ConnectionPool::new(
-+            ConnectorPipeline::new(boxed::service(fn_service(move |_| {
-+                let (client, server) = IoTest::create();
-+                store2.borrow_mut().push(server);
-+                let gate = gate2.wait();
-+                Box::pin(async move {
-+                    let _ = gate.await;
-+                    Ok(IoBoxed::from(nio::Io::new(client, SharedCfg::default())))
-+                })
-+            }))),
-+            cfg.get(),
-+        );
-+        let pipe = Pipeline::new(cfg, pool.clone());
-+        let req = |host: &str| Connect {
-+            uri: Url::try_from(format!("http://{host}/test")).unwrap(),
-+            addr: None,
-+        };
-+
-+        let mut f1 = std::pin::pin!(pipe.call(req("host1")));
-+        let mut f2 = std::pin::pin!(pipe.call(req("host2")));
-+        let mut f3 = std::pin::pin!(pipe.call(req("host3")));
-+        let mut f4 = std::pin::pin!(pipe.call(req("host4")));
-+        assert!(lazy(|cx| f1.as_mut().poll(cx)).await.is_pending());
-+        assert!(lazy(|cx| f2.as_mut().poll(cx)).await.is_pending());
-+        assert!(lazy(|cx| f3.as_mut().poll(cx)).await.is_pending());
-+        assert!(lazy(|cx| f4.as_mut().poll(cx)).await.is_pending());
-+
-+        // connect tasks run, both connects are held by the gate
-+        sleep(Millis(10)).await;
-+        assert_eq!(store.borrow().len(), 2);
-+        assert_eq!(pool.0.inner.borrow().acquired, 2);
-+        assert_eq!(pool.0.waiters.borrow().waiters.len(), 2);
-+
-+        gate.notify_and_lock(());
-+        let timeout = |fut| crate::time::timeout(Millis(1000), fut);
-+        let c1 = timeout(f1).await.unwrap().unwrap();
-+        let c2 = timeout(f2).await.unwrap().unwrap();
-+        sleep(Millis(10)).await;
-+        assert_eq!(store.borrow().len(), 2);
-+        assert_eq!(pool.0.inner.borrow().acquired, 2);
-+        assert!(lazy(|cx| f3.as_mut().poll(cx)).await.is_pending());
-+        assert!(lazy(|cx| f4.as_mut().poll(cx)).a
++    /// The ops are not paused here. A dispatch that reaches the io layer can
++    /// drop the `Handle`, so it relies on `StreamCtl` staying alive. Tasks
++    /// are not polled from a dispatch, and the io task is dropped only:
++    /// - after its `shutdown()` started the close, completions are then
++    ///   handled without the io layer and notifications skip the item,
++    /// - when its poll panics. ntex-rt does not catch task panics, the
++    ///   panic ends the reactor's run loop, and the reactor shuts down
++    ///   without dispatching to the io layer again, see `Driver::run()`,
++    /// - when the runtime is dropped, after the reactor has shut down.
++    ///
++    /// A runtime that catches the panics of its tasks would break this.
+     fn drop_stream(&mut self, id: usize) {
+         // Dropping while `StreamOps` handling event. The item is gone if
+         // `cleanup()` already released it.
 ```
 
 ---
 
-### Incident Patch 2: `e63cb987` (2026-11-25)
-**Commit Message**: Fix read back-pressure handling
+### Incident Patch 2: `ef791950` (2026-12-12)
+**Commit Message**: Fix aliasing of the IOCP read op when a read ends the connection
 
-* `IoRef::with_read_src()` and `IoRef::with_buf()` keep a read pause unless the
-  access consumed buffered read data or released read back-pressure; before,
-  any access, even one that only checks the buffer length, resumed reading
+ReadOperation::read() took &mut self and kept it while IoContext calls
+ran filters, woke tasks and terminated the connection. A read that
+fails, after a peer reset for example, terminates the connection, which
+drops the stream's handle during the read. Its drop reads the op: the
+trace log in drop_weak_stream() takes its tag, and release_if_done()
+checks is_pending() in every build. Both alias the live &mut, which is
+undefined behavior.
 
-**File**: `Cargo.toml` (modified, +1/-1)
+read() and notified() now take a raw pointer, like
+WriteOperation::write(), and borrow the op only to update its flags,
+never across an IoContext call. The socket, the fixed blocking and
+notify flags and a clone of the context are taken up front, so the recv
+closure does not touch the op. completed() ends its borrow before it
+reports an error through a cloned context or resumes the read.
+
+A test-only recv override fails the next recv without a syscall, which
+Miri cannot make. miri_read_reset_handle_drop_does_not_alias reads the
+op from the handle's drop during a reset read. Miri reports the
+protected &mut self of the old read() and passes with this change,
+under both stacked and tree 
+
+**File**: `ntex-net/CHANGES.md` (modified, +4/-0)
 ```diff
-@@ -60,7 +60,7 @@ ntex-dispatcher = "4.5.0"
- ntex-error = "3.1.0"
- ntex-h2 = "4.7.0"
- ntex-http = "2.2.1"
--ntex-io = "4.9.0"
-+ntex-io = "4.9.1"
- ntex-macros = "4.8.0"
- ntex-net = "4.13.1"
- ntex-router = "2.3.0"
+@@ -6,6 +6,10 @@
+   as errors instead of zero-byte transfers or successful connects, and a send
+   to a shut down socket as `BrokenPipe`
+ 
++* iocp: Fix undefined behavior when a read terminates the connection, for
++  example after a peer reset: the read held a mutable borrow of its operation
++  while the stream's handle, dropped by the termination, read it
++
+ ## [4.14.1] - 2026-12-04
+ 
+ * The io-uring, polling and IOCP reactors send the writes that connections
 ```
 
-**File**: `docs/7-io.md` (modified, +5/-2)
+**File**: `ntex-net/src/iocp/ops.rs` (modified, +186/-60)
 ```diff
-@@ -625,8 +625,11 @@ reports an [`IoStatusUpdate`] value:
+@@ -5,11 +5,16 @@ use windows_sys::Win32::{
+     Foundation::{ERROR_IO_PENDING, ERROR_NOT_FOUND, ERROR_OPERATION_ABORTED, GetLastError},
+     Networking::WinSock::{
+         SOCKET_ERROR, WSABUF, WSAECONNABORTED, WSAECONNRESET, WSAENETRESET, WSAETIMEDOUT,
+-        WSAEWOULDBLOCK, WSARecv, WSASend, recv,
++        WSAEWOULDBLOCK, WSARecv, WSASend,
+     },
+     System::IO::{CancelIoEx, OVERLAPPED},
+ };
  
- Use [`Io::poll_read_pause`] if you also want to stop accepting transport input
- while waiting. The pause is cooperative. Decoding, accessing the application
--read buffer, or explicitly requesting more input resumes reads. Use it while
--a dispatcher waits on readiness, not to disable the read half permanently.
-+read buffer through [`IoRef::with_read_dst`], consuming buffered input through
-+[`IoRef::with_buf`] or [`IoRef::with_read_src`], or explicitly requesting more
-+input resumes reads. Access that consumes nothing, such as reading buffer
-+sizes, keeps the pause. Use it while a dispatcher waits on readiness, not to
-+disable the read half permanently.
- 
- A codec-driven service receives the same conditions as [`RecvError`] from
- [`Io::poll_recv`]. It also receives decoder failures. Unlike the status
-```
-
-**File**: `ntex-io/CHANGES.md` (modified, +6/-0)
-```diff
-@@ -1,5 +1,11 @@
- # Changes
- 
-+## [4.9.1] - 2026-11-26
++#[cfg(test)]
++use tests::recv;
++#[cfg(not(test))]
++use windows_sys::Win32::Networking::WinSock::recv;
 +
-+* `IoRef::with_read_src()` and `IoRef::with_buf()` keep a read pause unless the
-+  access consumed buffered read data or released read back-pressure; before,
-+  any access, even one that only checks the buffer length, resumed reading
-+
- ## [4.9.0] - 2026-11-25
- 
- * Add `Io::recv_item()`, which receives the next item with its end of stream
-```
-
-**File**: `ntex-io/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex-io"
--version = "4.9.0"
-+version = "4.9.1"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "Utilities for abstracting io streams"
- keywords = ["network", "framework", "async", "futures"]
-```
-
-**File**: `ntex-io/src/io/stream.rs` (modified, +6/-3)
-```diff
-@@ -545,9 +545,12 @@ impl<F> Io<F> {
-     /// touches the read buffer or asks for more input, namely
-     /// [`read_more`](Self::read_more), [`poll_read_more`](Self::poll_read_more),
-     /// [`IoRef::decode`], [`IoRef::decode_item`], and [`IoRef::with_read_dst`].
--    /// Releasing read backpressure cancels it as well. Because those methods
--    /// are available through every [`IoRef`] clone, the pause holds only while
--    /// no other holder touches the read buffer.
-+    /// [`IoRef::with_buf`] and [`IoRef::with_read_src`] cancel it only when
-+    /// the application-facing read buffer is smaller after the access; access
-+    /// that consumes nothing, such as filter callbacks reading buffer sizes,
-+    /// keeps it. Releasing read backpressure cancels it as well. Because those
-+    /// methods are available through every [`IoRef`] clone, the pause holds
-+    /// only while no other holder touches the read buffer.
-     ///
-     /// See [`poll_status_update`](Self::poll_status_update) for the reported
-     /// updates.
-```
-
-**File**: `ntex-io/src/io/tests.rs` (modified, +110/-1)
-```diff
-@@ -3911,9 +3911,10 @@ async fn read_task_is_woken_after_state_is_published() {
-     io.with_read_dst(|_| ());
-     assert_eq!(seen.get(), Some(true), "read_dst resume");
- 
-+    io.with_read_src(|buf| buf.extend_from_slice(b"x"));
-     io.st().flags.set_read_paused();
-     let seen = wake_read_task_inline(&io, not_paused);
--    io.with_read_src(|_| ());
-+    io.with_read_src(BytesMut::clear);
-     assert_eq!(seen.get(), Some(true), "read_src resume");
- 
-     let (_client, server) = IoTest::create();
-@@ -4999,6 +5000,114 @@ async fn read_dst_size_keeps_read_state() {
-     assert!(!io.flags().is_read_ready());
- }
- 
-+/// STATEMENT: Read-source and filter-buffer access that consumes nothing keeps an installed read pause.
-+///
-+/// HOW:
-+/// - Buffer input, pause reads, then read lengths and append through `with_read_src` and `with_buf`.
-+/// - Send more bytes and verify they stay unread until consuming through `with_read_src` cancels the pause.
-+#[ntex::test]
-+async fn read_src_access_without_consuming_keeps_read_pause() {
-+    let (client, server) = IoTest::create();
-+    client.remote_buffer_cap(1024);
-+    let io = Io::new(server, SharedCfg::new("SRV"));
-+
-+    client.write("data");
-+    assert_eq!(io.read_notify().await.unwrap(), Some(()));
-+    assert!(lazy(|cx| io.poll_read_pause(cx)).await.is_pending());
-+
-+    assert_eq!(io.with_read_src(|buf| buf.len()), 4);
-+    let len = io.with_buf(|buf| buf.with_read_buffers(|_, dst| dst.len()));
-+    assert_eq!(len.unwrap(), 4);
-+    io.with_read_src(|buf| buf.extend_from_slice(b"!"));
-+    assert!(io.flags().is_read_paused());
-+
-+    // the transport does not read while paused
-+    client.write("more");
-+    sleep(Millis(25)).await;
-+    assert_eq!(io.read_dst_size(), 5);
-+    assert!(io.flags().is_read_paused());
-+
-+    // consuming cancels the pause
-+    assert_eq!(io.with_read_src(|buf| buf.split_to(1)), b"d");
-+    assert!(!io.flags().is_read_paused());
-+    sleep(Millis(25)).await;
-+    assert_eq!(io.with_read_dst(BytesMut::take), b"ata!more");
-+}
-+
-+/// STATEMENT: Consuming the read destination through filter-buffer access cancels an installed read pause.
-+///
-+/// HOW:
-+/// - Receive input through a passthrough filter, pause reads, and clear the transport-facing source.
-+/// - Verify later input stays unread, then consume through `with_buf` and verify it arrives.
-+#[ntex::test]
-+async fn read_pause_with_filter_is_cancelled_by_consuming() {
-+    let (client, server) = IoTest::create();
-+    client.remote_buffer_cap(1024);
-+    let io = Io::new(server, SharedCfg::new("SRV")).add_filter(Passthrough);
-+
-+    client.write("data");
-+    assert_eq!(io.read_notify().await.unwrap(), Some(()));
-+    assert!(lazy(|cx| io.poll_read_pause(cx)).await.is_pending());
-+
-+    // the source is not the application-facing destination
-+    io.with_read_src(BytesMut::clear);
-+    io.with_buf(|_| ()).unwrap();
-+    assert!(io.flags().is_read_paused());
-+
-+    client.write("more");
-+    sleep(Millis(25)).await;
-+    assert_eq!(io.read_dst_size(), 4);
-+
-+    let head = io.with_buf(|buf| buf.with_read_buffers(|_, dst| dst.split_to(1)));
-+    assert_eq!(head.unwrap(), b"d");
-+    assert!(!io.flags().is_read_paused());
-+    sleep(Millis(25)).await;
-+    assert_eq!(io.with_read_dst(BytesMut::take), b"atamore");
-+}
-+
-+/// STATEMENT: Filter callbacks that read the read-source size during output processing keep an installed read pause.
-+///
-+/// HOW:
-+/// - Register callbacks that read the read-source length, as throughput accounting does, and pause reads.
-+/// - Send output so the callbacks run, then send peer input and verify it stays unread until reads resume.
-+#[ntex::test]
-+async fn output_callbacks_keep_read_pause() {
-+    struct Cb(Rc<Cell<usize>>);
-+    impl crate::IoCallbacks for Cb {
-+        fn before_processing(&self, io: &IoRef) {
-+            self.0.set(self.0.get() + 1);
-+            io.with_read_src(|buf| buf.len());
-+        }
-+        fn after_processing(&self, io: &IoRef) {
-+            io.with_read_src(|buf| buf.len());
-+        }
-+    }
-+
-+    let (client, server) = IoTest::create();
-+    client.remote_buffer_cap(1024);
-+    let io = Io::new(server, SharedCfg::new("SRV"));
-+    let calls = Rc::new(Cell::new(0));
-+    io.register_filter_callbacks(Cb(calls.clone()));
-+    assert!(lazy(|cx| io.poll_read_pause(cx)).await.is_pending());
-+
-+    io.send(Bytes::from_static(b"reply"), &BytesCodec)
-+        .await
-+        .unwrap();
-+    io.flush(true).await.unwrap();
-+    assert!(calls.get() > 0);
-+    assert_eq!(client.read_any(), b"reply".as_ref());
-+    assert!(io.flags().is_read_paused());
-+
-+    // the transport does not read while paused
-+    client.write("data");
-+    sleep(Millis(25)).await;
-+    assert_eq!(io.read_dst_size(), 0);
-+    assert!(io.flags().is_read_paused());
-+
-+    assert_eq!(io.read_notify().await.unwrap(), Some(()));
-+    assert_eq!(io.with_read_dst(BytesMut::take), b"data");
-+}
-+
- struct Failing;
- 
- impl Decoder for Failing {
-```
-
-**File**: `ntex-io/src/ioref.rs` (modified, +54/-15)
-```diff
-@@ -164,7 +164,7 @@ impl IoRef {
- 
-     #[inline]
-     /// Checks whether the filter chain is not ready, see
--    /// [`Filter::poll_ready`](crate::Filter::poll_ready).
-+    /// [`Filter::poll_ready`].
-     ///
-     /// Transport reads are paused and output the chain holds does not reach
-     /// the transport during the pause. It is not caused by the peer, so read
-@@ -414,7 +414,10 @@ impl IoRef {
-     /// The destination exposed by
-     /// [`FilterBuf::with_read_buffers`](crate::FilterBuf::with_read_buffers) is
-     /// the application-facing read destination, so consuming enough of it
--    /// releases read backpressure and cancels an installed read pause.
-+    /// releases read backpressure, and an installed read pause is cancelled if
-+    /// the destination is smaller after the access. Access that leaves it at
-+    /// least as large as before, for example a filter callback that only reads
-+    /// buffer sizes, keeps the pause.
-     ///
-     /// Buffer access is not reentrant. The closure must not use this
-     /// connection to access an overlapping read or write buffer, or change the
-@@ -423,10 +426,11 @@ impl IoRef {
-     where
-         F: FnOnce(&mut FilterBuf<'_>) -> R,
-     {
-+        let dst_size = self.paused_read_dst_size();
-         self.with_callbacks(|cb| cb.before_processing(self));
-         let result = self.0.buffer.with_filter(self, |ctx| ctx.with_buffer(f));
-         self.with_callbacks(|cb| cb.after_processing(self));
--        self.release_read_destination();
-+        self.release_read_destination(dst_size);
-         self.0.sync_read_buffered();
- 
-         self.consolidate_write_state(false)?;
-@@ -517,8 +521,12 @@ impl IoRef {
-     ///
-     /// Without a filter installed this is the same buffer as the
-     /// application-facing destination, so consuming enough of it releases read
--    /// backpressure and cancels an installed read pause. Unlike
--    /// [`with_read_dst`](Self::with_read_dst) it never clears read readiness.
-+    /// backpressure, and an installed read pause is cancelled if the buffer is
-+    /// smaller after the access. Access that leaves it at least as large as
-+    /// before, for example reading the buffer length, keeps the pause. With a
-+    /// filter installed the source is a different buffer and the pause is
-+    /// kept. Unlike [`with_read_dst`](Self::with_read_dst) it never clears
-+    /// read readiness.
-     ///
-     /// The closure must not access this connection's transport-facing read
-     /// source again. Nested access is unsupported and may terminate the
-@@ -527,8 +535,9 @@ impl IoRef {
-     where
-         F: FnOnce(&mut BytesMut) -> R,
-     {
-+        let dst_size = self.paused_read_dst_size();
-         let result = self.0.buffer.with_read_src(self, f);
--        self.release_read_destination();
-+        self.release_read_destination(dst_size);
-         self.0.sync_read_buffered();
-         result
-     }
-@@ -726,7 +735,7 @@ impl IoRef {
-     ///
-     /// See [`release_read_destination`](Self::release_read_destination) for the
-     /// variant used when the caller may have drained a different buffer of the
--    /// filter chain.
-+    /// filter chain; it cancels the pause only when the destination shrank.
-     #[inline]
-     fn update_read_destination(&self, buf: &mut BytesMut) {
-         let st = &self.0;
-@@ -767,22 +776,52 @@ impl IoRef {
-         }
+ use ntex_bytes::{BufMut, BytePages};
+ use ntex_io::{IoContext, IoTaskStatus};
+ use ntex_rt::syscall;
+@@ -141,16 +146,19 @@ impl ReadOperation {
      }
  
--    /// Releases read backpressure and any installed read pause.
-+    /// Releases read backpressure and cancels an installed read pause after
-+    /// the application-facing read destination was consumed.
-     ///
-     /// Used by the accessors that can drain the application-facing read
-     /// destination without going through
--    /// [`with_read_dst`](Self::with_read_dst). Unlike
-+    /// [`with_read_dst`](Self::with_read_dst). `dst_size` is the destination
-+    /// size before the access, from
-+    /// [`paused_read_dst_size`](Self::paused_read_dst_size). Unlike
-     /// `update_read_destination()` this never clears read readiness, because
--    /// the caller may have touched a different buffer of the chain. It only
--    /// removes a stale pause, so it can never suppress a wakeup.
--    fn release_read_destination(&self) {
-+    /// the caller may have touched a different buffer of the chain.
-+    ///
-+    /// A pause installed by [`Io::poll_read_pause`](crate::Io::poll_read_pause)
-+    /// is cancelled only if read backpressure was released or the destination
-+    /// shrank. Access that consumed nothing, for example a filter callback
-+    /// reading buffer sizes during a write flush, keeps the pause, so the
-+    /// transport does not read input the dispatcher is not ready for.
-+    #[inline]
-+    fn release_read_destination(&self, dst_size: usize) {
-+        if self.0.flags.is_read_paused_or_backpressure() {
-+            self.release_read_destination_slow(dst_size);
-+        }
-+    }
-+
-+    /// Returns the application-facing read destination size if reads are
-+    /// paused, `0` o
-```
-
----
-
-### Incident Patch 3: `e56eacad` (2026-11-25)
-**Commit Message**: Require linux 6.1+ for io-uring backend
-
-* io-uring: Skip the `shutdown(2)` call when closing a connection that the
-  peer reset or that timed out, the socket is closed already
-
-* io-uring: Close the descriptor of a stream registered in the fixed file
-  table without a completion; saves a completion per connection
-
-* io-uring: Register a stream socket in the fixed file table on its 16th
-  receive instead of at start, short connections skip the `io_uring_register`
-  call and the extra `Close` of the slot
-
-* io-uring: Require Linux 6.1+, detected by the ring setup flags, features and
-  opcodes; without `neon-uring`, older kernels use the polling driver. Remove
-  the fallbacks for older kernels, listeners always use a multishot accept.
-  Deprecate `ReactorApi::is_new()`, it is always `true`
-
-* Add `Listener::poll_accept_stream()`, which returns an accepted connection
-  without its peer address; the io-uring listener calls `getpeername` only
-  when the address is requested
-
-**File**: `ntex-net/CHANGES.md` (modified, +21/-0)
-```diff
-@@ -1,5 +1,26 @@
- # Changes
- 
-+## [4.13.1] - 2026-11-25
-+
-+* io-uring: Skip the `shutdown(2)` call when closing a connection that the
-+  peer reset or that timed out, the socket is closed already
-+
-+* io-uring: Close the descriptor of a stream registered in the fixed file
-+  table without a completion; saves a completion per connection
-+
-+* io-uring: Register a stream socket in the fixed file table on its 16th
-+  receive instead of at start, short connections skip the `io_uring_register`
-+  call and the extra `Close` of the slot
-+
-+* io-uring: Require Linux 6.1+, detected by the ring setup flags, features and
-+  opcodes; without `neon-uring`, older kernels use the polling driver. Remove
-+  the fallbacks for older kernels, listeners always use a multishot accept.
-+  Deprecate `ReactorApi::is_new()`, it is always `true`
-+
-+* Add `Listener::poll_accept_stream()`, which returns an accepted connection
-+  without its peer address; the io-uring listener calls `getpeername` only
-+  when the address is requested
-+
- ## [4.13.0] - 2026-11-24
- 
- * io-uring: Register stream sockets in the ring's fixed file table, so reads
-```
-
-**File**: `ntex-net/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex-net"
--version = "4.13.0"
-+version = "4.13.1"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "ntexwork utils for ntex framework"
- keywords = ["network", "framework", "async", "futures"]
-```
-
-**File**: `ntex-net/src/lib.rs` (modified, +41/-15)
-```diff
-@@ -12,10 +12,11 @@
- //! - `tokio` enables the Tokio reactor.
- //! - `compio` enables the Compio reactor.
- //! - `neon-polling` requires the native `polling` reactor on Unix.
--//! - `neon-uring` requires the native `io-uring` reactor on Linux.
-+//! - `neon-uring` requires the native `io-uring` reactor on Linux 6.1 or later.
- //!
- //! Without an explicit runtime feature, Linux tries `io-uring` and falls back to
--//! `polling`; other Unix platforms use polling and Windows always uses `IOCP`.
-+//! `polling` on older kernels; other Unix platforms use polling and Windows
-+//! always uses `IOCP`.
- #![deny(clippy::pedantic)]
- #![allow(
-     clippy::clone_on_copy,
-@@ -26,7 +27,7 @@
-     clippy::missing_panics_doc,
-     clippy::unused_async_trait_impl
- )]
--use std::task::{Context, Poll};
-+use std::task::{Context, Poll, ready};
- use std::{any::Any, fmt, future::poll_fn, io, net, net::SocketAddr, panic};
- 
- use ntex_io::Io;
-@@ -98,10 +99,11 @@ pub trait Reactor: Driver {
- 
- /// Reactor specific part of a [`Listener`].
- pub(crate) trait ListenerOps {
-+    /// Returns the peer address only if accepting reported it.
-     fn poll_accept(
-         &mut self,
-         cx: &mut Context<'_>,
--    ) -> Poll<io::Result<(net::TcpStream, SocketAddr)>>;
-+    ) -> Poll<io::Result<(net::TcpStream, Option<SocketAddr>)>>;
- 
-     fn local_addr(&self) -> io::Result<SocketAddr>;
- }
-@@ -128,7 +130,7 @@ impl Listener {
-     /// Dropping the returned future before it completes does not lose a
-     /// connection, the next call returns it.
-     pub async fn accept(&mut self) -> io::Result<(net::TcpStream, SocketAddr)> {
--        poll_fn(|cx| self.0.poll_accept(cx)).await
-+        poll_fn(|cx| self.poll_accept(cx)).await
-     }
- 
-     /// Polls for a new incoming connection.
-@@ -141,7 +143,29 @@ impl Listener {
-         &mut self,
-         cx: &mut Context<'_>,
-     ) -> Poll<io::Result<(net::TcpStream, SocketAddr)>> {
--        self.0.poll_accept(cx)
-+        let (stream, addr) = ready!(self.0.poll_accept(cx))?;
-+        let addr = match addr {
-+            Some(addr) => addr,
-+            None => stream.peer_addr().map_err(|err| {
-+                if err.kind() == io::ErrorKind::NotConnected {
-+                    // the peer reset the connection before it was accepted
-+                    io::ErrorKind::ConnectionAborted.into()
-+                } else {
-+                    err
-+                }
-+            })?,
-+        };
-+        Poll::Ready(Ok((stream, addr)))
-+    }
-+
-+    /// Polls for a new incoming connection without its peer address.
-+    ///
-+    /// Same as [`poll_accept`](Self::poll_accept), but the io-uring reactor
-+    /// skips the `getpeername` call it needs for the address. A connection
-+    /// that the peer reset before it was accepted may be returned, reading
-+    /// from it reports the error.
-+    pub fn poll_accept_stream(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<net::TcpStream>> {
-+        self.0.poll_accept(cx).map_ok(|(stream, _)| stream)
-     }
- 
-     /// Returns the local address the listener is bound to.
-@@ -362,15 +386,17 @@ impl Runner for DefaultRuntime {
-             #[cfg(all(not(feature = "neon-uring"), not(feature = "neon-polling")))]
-             {
-                 #[cfg(target_os = "linux")]
--                let driver: Box<dyn Reactor> = if let Ok(reactor) =
--                    crate::uring::Reactor::new(crate::uring::Reactor::DEFAULT_ENTRIES)
--                {
--                    Box::new(reactor)
--                } else {
--                    Box::new(
--                        crate::polling::Reactor::new().expect("Cannot construct io-uring reactor"),
--                    )
--                };
-+                let driver: Box<dyn Reactor> =
-+                    match crate::uring::Reactor::new(crate::uring::Reactor::DEFAULT_ENTRIES) {
-+                        Ok(reactor) => Box::new(reactor),
-+                        Err(e) => {
-+                            log::info!("io-uring driver is not available, using polling: {e}");
-+                            Box::new(
-+                                crate::polling::Reactor::new()
-+                                    .expect("Cannot construct polling reactor"),
-+                            )
-+                        }
-+                    };
- 
-                 #[cfg(not(target_os = "linux"))]
-                 let driver: Box<dyn Reactor> = Box::new(
-```
-
-**File**: `ntex-net/src/polling/accept.rs` (modified, +2/-2)
-```diff
-@@ -85,10 +85,10 @@ impl ListenerOps for TcpListener {
-     fn poll_accept(
-         &mut self,
-         cx: &mut Context<'_>,
--    ) -> Poll<io::Result<(net::TcpStream, net::SocketAddr)>> {
-+    ) -> Poll<io::Result<(net::TcpStream, Option<net::SocketAddr>)>> {
-         loop {
-             match self.sock.accept() {
--                Ok(res) => return Poll::Ready(Ok(res)),
-+                Ok((stream, addr)) => return Poll::Ready(Ok((stream, Some(addr)))),
-                 Err(err) if err.kind() == io::ErrorKind::Interrupted => {}
-                 Err(err) if err.kind() == io::ErrorKind::WouldBlock => break,
-                 Err(err) => return Poll::Ready(Err(err)),
-```
-
-**File**: `ntex-net/src/uring/accept.rs` (modified, +67/-165)
-```diff
-@@ -5,12 +5,11 @@ use std::{task::Context, task::Poll, task::Waker};
- use ntex_io_uring::{cqueue::more, opcode, types::Fd};
- use ntex_rt::Arbiter;
- use slab::Slab;
--use socket2::{SockAddr, SockAddrStorage};
- 
- use super::{Handler, Reactor, ReactorApi};
- use crate::{Listener, ListenerOps};
- 
--type AcceptResult = io::Result<(net::TcpStream, net::SocketAddr)>;
-+type AcceptResult = io::Result<(net::TcpStream, Option<net::SocketAddr>)>;
- 
- /// Accepted connections a listener queues before its multishot accept is
- /// canceled, it is armed again once the queue is drained
-@@ -26,8 +25,6 @@ struct AcceptOpsHandler {
- #[derive(Copy, Clone, Debug, PartialEq, Eq)]
- enum State {
-     Idle,
--    /// `Accept` is submitted
--    Accept,
-     /// Multishot `Accept` is submitted, it posts a completion per connection
-     Multi,
-     /// `PollAdd` is submitted, the listener reported `EAGAIN`
-@@ -38,8 +35,6 @@ enum State {
- struct Entry {
-     /// The socket stays open until the kernel is done with it
-     sock: net::TcpListener,
--    /// Peer address, written by the kernel
--    addr: Box<(libc::sockaddr_storage, libc::socklen_t)>,
-     state: State,
-     /// The multishot accept is canceled because the queue is full
-     paused: bool,
-@@ -51,9 +46,6 @@ struct Entry {
- 
- struct AcceptOpsInner {
-     api: ReactorApi,
--    supported: bool,
--    /// Kernel supports multishot accept, available since 5.19
--    multishot: bool,
-     entries: RefCell<Slab<Entry>>,
- }
- 
-@@ -67,12 +59,8 @@ impl AcceptOps {
-         Arbiter::get_value(move || {
-             let mut inner = None;
-             reactor.register(|api| {
--                let supported = api.is_supported(opcode::Accept::CODE)
--                    && api.is_supported(opcode::PollAdd::CODE);
-                 let ops = Rc::new(AcceptOpsInner {
--                    multishot: api.is_new(),
-                     api,
--                    supported,
-                     entries: RefCell::new(Slab::new()),
-                 });
-                 inner = Some(ops.clone());
-@@ -82,22 +70,9 @@ impl AcceptOps {
-         })
-     }
- 
--    pub(crate) fn is_supported(&self) -> bool {
--        self.0.supported
--    }
--
--    pub(crate) fn listener(&self, sock: net::TcpListener) -> io::Result<Listener> {
--        if !self.0.supported {
--            return Err(io::Error::new(
--                io::ErrorKind::Unsupported,
--                "io-uring accept is not supported by the kernel",
--            ));
--        }
--
-+    pub(crate) fn listener(&self, sock: net::TcpListener) -> Listener {
-         let id = self.0.entries.borrow_mut().insert(Entry {
-             sock,
--            // SAFETY: all zeros is a valid `sockaddr_storage`
--            addr: Box::new((unsafe { mem::zeroed() }, 0)),
-             state: State::Idle,
-             paused: false,
-             results: VecDeque::new(),
-@@ -106,37 +81,21 @@ impl AcceptOps {
-         });
-         let id = u32::try_from(id).expect("Too many listeners");
- 
--        Ok(Listener::new(TcpListener {
-+        Listener::new(TcpListener {
-             id,
-             ops: self.0.clone(),
--        }))
-+        })
-     }
- }
- 
- impl AcceptOpsInner {
-     fn submit_accept(&self, id: u32, entry: &mut Entry) {
-         let fd = entry.sock.as_raw_fd();
--        if self.multishot {
--            entry.state = State::Multi;
--            // SAFETY: the slab owns the socket until the operation completes
--            unsafe {
--                self.api.submit(id, move |en| {
--                    opcode::AcceptMulti::new(en, Fd(fd)).flags(libc::SOCK_CLOEXEC);
--                });
--            }
--            return;
--        }
--
--        entry.state = State::Accept;
--        entry.addr.1 = mem::size_of::<libc::sockaddr_storage>() as libc::socklen_t;
--        let addr = (&raw mut entry.addr.0).cast::<libc::sockaddr>();
--        let len = &raw mut entry.addr.1;
--
--        // SAFETY: the slab owns the boxed address and the socket until the
--        // operation completes
-+        entry.state = State::Multi;
-+        // SAFETY: the slab owns the socket until the operation completes
-         unsafe {
-             self.api.submit(id, move |en| {
--                opcode::Accept::new(en, Fd(fd), addr, len).flags(libc::SOCK_CLOEXEC);
-+                opcode::AcceptMulti::new(en, Fd(fd)).flags(libc::SOCK_CLOEXEC);
-             });
-         }
-     }
-@@ -222,36 +181,12 @@ impl Drop for TcpListener {
-     }
- }
- 
--fn accepted(fd: RawFd, addr: &(libc::sockaddr_storage, libc::socklen_t)) -> AcceptResult {
-+/// Takes ownership of an accepted socket. Multishot accept does not report the
-+/// peer address, every completion would overwrite a shared buffer; [`Listener`]
-+/// queries it only when requested.
-+fn accepted(fd: RawFd) -> net::TcpStream {
-     // SAFETY: the kernel returned a new connected socket owned by us
--    let stream = unsafe { net::TcpStream::from_raw_fd(fd) };
--
--    let mut storage = SockAddrStorage::zeroed();
--    // SAFETY: `sockaddr_storage` is a platform socket address 
-```
-
-**File**: `ntex-net/src/uring/bufring.rs` (modified, +3/-3)
-```diff
-@@ -36,8 +36,8 @@ pub(super) struct BufRing {
- }
- 
- impl BufRing {
--    /// Registers a ring of read pages, returns `None` if provided buffer
--    /// rings are not supported.
-+    /// Registers a ring of read pages, returns `None` if the ring cannot be
-+    /// registered.
-     pub(super) fn new(api: &ReactorApi) -> Option<Self> {
-         Self::with_size(api, ENTRIES, PAGE_SIZE)
-     }
-@@ -70,7 +70,7 @@ impl BufRing {
- 
-         // SAFETY: the ring memory is freed only after it is unregistered
-         if let Err(e) = unsafe { api.register_buf_ring(ring.as_ptr() as u64, entries, this.bgid) } {
--            log::debug!("Provided buffer rings are not supported: {e:?}");
-+            log::debug!("Cannot register provided buffer ring: {e:?}");
-             return None;
-         }
-         this.registered = true;
-```
-
-**File**: `ntex-net/src/uring/connect.rs` (modified, +0/-5)
-```diff
-@@ -32,11 +32,6 @@ impl ConnectOps {
-         Arbiter::get_value(move || {
-             let mut inner = None;
-             reactor.register(|api| {
--                assert!(
--                    api.is_supported(opcode::Connect::CODE),
--                    "opcode::Connect is required for io-uring support"
--                );
--
-                 let ops = Rc::new(ConnectOpsInner {
-                     api,
-                     streams,
-```
-
-**File**: `ntex-net/src/uring/reactor.rs` (modified, +168/-43)
-```diff
-@@ -10,8 +10,8 @@ use std::os::unix::net::UnixStream as OsUnixStream;
- 
- use ntex_io::Io;
- use ntex_io_uring::cqueue::{self, Entry as CEntry, more};
--use ntex_io_uring::opcode::{AsyncCancel, AsyncCancel2};
--use ntex_io_uring::squeue::{Entry as SEntry, PushError, SubmissionQueue};
-+use ntex_io_uring::opcode::{self, AsyncCancel};
-+use ntex_io_uring::squeue::{self, Entry as SEntry, PushError, SubmissionQueue};
- use ntex_io_uring::types::{CancelBuilder, SubmitArgs, Timespec};
- use ntex_io_uring::{EnterFlags, IoUring, Probe, Submitter};
- use ntex_rt::{DriverType, Notify, PollResult, Runtime};
-@@ -66,10 +66,13 @@ pub struct ReactorApi {
- 
- impl ReactorApi {
-     #[inline]
--    /// Check if the ring was set up with `IORING_SETUP_SINGLE_ISSUER`, so the
--    /// kernel is 6.0 or greater and supports `IORING_RECVSEND_POLL_FIRST` (5.19)
-+    #[deprecated(
-+        since = "4.13.1",
-+        note = "the driver requires Linux 6.1, always `true`"
-+    )]
-+    /// Check if the kernel is 6.0 or greater, always `true`.
-     pub fn is_new(&self) -> bool {
--        self.inner.flags.get().contains(Flags::NEW)
-+        true
-     }
- 
-     fn submit_inner<F>(&self, f: F)
-@@ -104,6 +107,30 @@ impl ReactorApi {
-         });
-     }
- 
-+    #[inline]
-+    /// Submit request to the driver without delivering its completion.
-+    ///
-+    /// For requests whose result is not needed, the `Close` of a descriptor
-+    /// that nothing else uses for example. A successful request posts no
-+    /// completion, a failure is ignored.
+     /// Input is available, reads it unless reading is paused or closing.
+-    pub(crate) fn notified(&mut self, overlapped: *mut OVERLAPPED) {
 +    ///
 +    /// # Safety
 +    ///
-+    /// The entry must not refer to memory, nothing tells when the kernel is
-+    /// done with the request. A file descriptor or slot it refers to must
-+    /// stay valid until the request is issued, with the next submit of the
-+    /// reactor. See [`submit`](Self::submit) for the restrictions of `f`.
-+    pub unsafe fn submit_detached<F>(&self, f: F)
-+    where
-+        F: FnOnce(&mut SEntry),
-+    {
-+        self.submit_inner(|en| {
-+            f(en);
-+            en.set_flags(squeue::Flags::SKIP_SUCCESS);
-+            en.set_user_data(Reactor::CANCEL);
-+        });
++    /// Same as for [`read`](Self::read).
++    pub(crate) unsafe fn notified(this: *mut Self, overlapped: *mut OVERLAPPED) {
++        // SAFETY: the caller guarantees `this` is live and not borrowed, the
++        // borrow ends before the read
++        let rd = unsafe { &*this };
+         #[cfg(feature = "trace")]
+-        log::trace!(
+-            "{}: RcvNotify({}) {:?}",
+-            self.ctx.tag(),
+-            self.io,
+-            self.flags
+-        );
+-        if !self.flags.intersects(Flags::PAUSED | Flags::CLOSING) {
+-            self.read(overlapped);
++        log::trace!("{}: RcvNotify({}) {:?}", rd.ctx.tag(), rd.io, rd.flags);
++        if !rd.flags.intersects(Flags::PAUSED | Flags::CLOSING) {
++            // SAFETY: guaranteed by the caller
++            unsafe { Self::read(this, overlapped) };
+         }
+     }
+ 
+@@ -237,28 +245,48 @@ impl ReadOperation {
+     ///
+     /// `overlapped` is the read op's kernel header, null for a socket read
+     /// through notifications, which never waits with a recv.
+-    pub(crate) fn read(&mut self, overlapped: *mut OVERLAPPED) {
+-        self.flags.remove(Flags::PAUSED);
+-        if self.flags.contains(Flags::WAITING) {
+-            return;
+-        }
++    ///
++    /// `IoContext` calls run filters and wake tasks, and can terminate the
++    /// connection, which drops its handle. These can access the op, so it is
++    /// never borrowed across them, as for [`WriteOperation::write_with`].
++    ///
++    /// # Safety
++    ///
++    /// `this` must point to a live read op that is not borrowed for the
++    /// duration of the call, and `overlapped` must be its kernel header, or
++    /// null if it has none.
++    pub(crate) unsafe fn read(this: *mut Self, overlapped: *mut OVERLAPPED) {
++        let (io, ctx, blocking, notify) = {
++            // SAFETY: the caller guarantees `this` is live and not borrowed,
++            // the borrow ends before anything else runs
++            let rd = unsafe { &mut *this };
++            rd.flags.remove(Flags::PAUSED);
++            if rd.flags.contains(Flags::WAITING) {
++                return;
++            }
+ 
+-        #[cfg(feature = "trace")]
+-        log::trace!("{}: Rcv({})", self.ctx.tag(), self.io);
++            #[cfg(feature = "trace")]
++            log::trace!("{}: Rcv({})", rd.ctx.tag(), rd.io);
++
++            // both are fixed once the stream is registered
++            let blocking = rd.flags.contains(Flags::BLOCKING);
++            let notify = rd.flags.contains(Flags::NOTIFY);
++            (rd.io, rd.ctx.clone(), blocking, notify)
++        };
+ 
+         // A blocking socket is only read once it has been reported readable
+-        let mut readable = !self.flags.contains(Flags::BLOCKING);
++        let mut readable = !blocking;
+         loop {
+             if readable {
+                 // a read that fills the buffer is likely to leave more input
+                 // behind, a shorter one most likely drained the socket
+                 let mut drained = false;
+                 let mut ended = Flags::empty();
+-                let st = self.ctx.with_read_buf(|buf| {
++                let st = ctx.with_read_buf(|buf| {
+                     let chunk = buf.chunk_mut();
+                     let len = i32::try_from(chunk.len()).unwrap_or(i32::MAX);
+                     // SAFETY: The live socket writes at most `len` bytes into this borrowed spare chunk.
+-                    let res = unsafe { recv(self.io as _, chunk.as_mut_ptr(), len, 0) };
++                    let res = unsafe { recv(io as _, chunk.as_mut_ptr(), len, 0) };
+                     if res == SOCKET_ERROR {
+                         let err = io::Error::last_os_error();
+                         if err.raw_os_error() == Some(WSAEWOULDBLOCK) {
+@@ -275,27 +303,29 @@ impl ReadOperation {
+                         let size = usize::try_from(res).unwrap_or_default();
+                         // a queued FIN raises no edge after a short read, so a
+                         // notified socket is read until it would block
+-                        drained = res < len && !self.flags.contains(Flags::NOTIFY);
++                        drained = res < le
+```
+
+**File**: `ntex-net/src/iocp/stream.rs` (modified, +9/-6)
+```diff
+@@ -243,8 +243,9 @@ struct StreamItem {
+     addr: Option<net::SocketAddr>,
+     // Boxed so that a reference to the item does not cover them: a recv that
+     // completes immediately runs the read filters inside `ReadOperation::read()`,
+-    // and a write they issue borrows the item while that `&mut` is live. This
+-    // also keeps their addresses stable while the slab grows and moves items.
++    // and a write they issue borrows the item while the read is in progress.
++    // This also keeps their addresses stable while the slab grows and moves
++    // items.
+     ops: OpPairBox<ops::ReadOperation, ops::WriteOperation>,
+     close: Option<pool::Sender<io::Result<()>>>,
+ }
+@@ -459,7 +460,7 @@ impl Handler for StreamOpsHandler {
+         });
+         if let Some((op, overlapped)) = op {
+             // SAFETY: see `StreamCtl::read()`
+-            unsafe { (*op).notified(overlapped) };
++            unsafe { ops::ReadOperation::notified(op, overlapped) };
+         }
+     }
+ 
+@@ -676,9 +677,11 @@ impl StreamCtl {
+             // stable. It is only freed once this handle is dropped or the
+             // reactor stops. A close only starts from `shutdown()`, never from
+             // within the read.
+-            // A write issued from within the read borrows the item, which does
+-            // not overlap the boxed payload. Neither borrow covers the header.
+-            unsafe { (*op).read(overlapped) };
++            // No borrow of the op is taken here, and the read holds none while
++            // it runs filters, wakes tasks or terminates the connection, so the
++            // stream's handle and a write issued from within the read can
++            // access the item.
++            unsafe { ops::ReadOperation::read(op, overlapped) };
+         }
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `92e1c1d4` (2026-12-13)
+**Commit Message**: Drop futures spawned without a runtime instead of panicking
+
+spawn(), spawn_detached(), rt::spawn(), rt::spawn_detached() and
+spawn_sendable() no longer panic when no runtime is active on the
+current thread. The future is dropped without running, a warning with
+the caller's location is logged, and the returned handle is finished
+and resolves to JoinError.
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ ntex-io = "4.10.1"
+ ntex-macros = "4.8.0"
+ ntex-net = "4.14.2"
+ ntex-router = "2.3.0"
+-ntex-rt = "4.11.0"
++ntex-rt = "4.12.0"
+ ntex-server = "4.8.1"
+ ntex-service = "5.10.2"
+ ntex-tls = "4.12.0"
+```
+
+**File**: `docs/4-runtime.md` (modified, +5/-2)
+```diff
+@@ -79,8 +79,11 @@ async fn main() {
+ ```
+ 
+ Neither the future nor its result needs to be `Send`. The future must be
+-`'static`, so use `async move` when it captures owned values. Calling `spawn()`
+-outside a running ntex runtime panics.
++`'static`, so use `async move` when it captures owned values. Outside a running
++runtime, `spawn()` does not panic: it drops the future without running it and
++logs a warning, and awaiting the returned handle gives a `JoinError`. With the
++Tokio backend, calling it inside a Tokio runtime but outside a `LocalSet` still
++panics; ntex systems always run one.
+ 
+ Await the returned [`JoinHandle`] when you need the task's output. If you no
+ longer need the work, call `cancel()`. Use `is_finished()` to check whether it
+```
+
+**File**: `ntex-rt/CHANGES.md` (modified, +8/-0)
+```diff
+@@ -1,5 +1,13 @@
+ # Changes
+ 
++## [4.12.0] - 2026-12-14
++
++* `spawn()`, `spawn_detached()`, `rt::spawn()`, `rt::spawn_detached()` and
++  `spawn_sendable()` no longer panic without a runtime on the current thread.
++  They drop the future without running it and log a warning, and the returned
++  handle resolves to `JoinError`. With the `tokio` feature this applies outside
++  any Tokio runtime; inside one, spawning outside a `LocalSet` still panics
++
+ ## [4.11.0] - 2026-12-03
+ 
+ * Add a precise timer wheel with 1 ms precision at any delay,
+```
+
+**File**: `ntex-rt/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ntex-rt"
+-version = "4.11.0"
++version = "4.12.0"
+ authors = ["ntex contributors <team@ntex.rs>"]
+ description = "ntex runtime"
+ keywords = ["network", "framework", "async", "futures"]
+```
+
+**File**: `ntex-rt/src/handle.rs` (modified, +24/-8)
+```diff
+@@ -13,15 +13,22 @@ pub(crate) type SpawnLocation = &'static Location<'static>;
+ /// the handle detaches the task unless [`cancel_on_drop`](Self::cancel_on_drop)
+ /// is enabled.
+ /// Awaiting it yields the task's output, or an error if no output is available,
+-/// for example after cancellation, a task panic, or runtime shutdown.
++/// for example after cancellation, a task panic, runtime shutdown, or spawning
++/// without a runtime.
+ #[derive(Debug)]
+ pub struct JoinHandle<T> {
+-    task: Task<T>,
++    // `None` if the future was dropped because no runtime was active
++    task: Option<Task<T>>,
+ }
+ 
+ impl<T> JoinHandle<T> {
+     pub(crate) fn new(task: Task<T>) -> Self {
+-        JoinHandle { task }
++        JoinHandle { task: Some(task) }
 +    }
 +
-     #[inline]
-     /// Attempt to cancel an already issued request.
-     pub fn cancel(&self, id: u32) {
-@@ -149,7 +176,7 @@ impl ReactorApi {
-         self.inner.ring.submitter().unregister_buf_ring(bgid)
++    /// Returns a finished handle without a task, it resolves to [`JoinError`].
++    pub(crate) fn empty() -> Self {
++        JoinHandle { task: None }
      }
  
--    /// Registers an empty file table with `nr` slots, kernel 5.19 or greater.
-+    /// Registers an empty file table with `nr` slots.
-     ///
-     /// The ring has one table, it is released with the ring.
-     pub fn register_files_sparse(&self, nr: u32) -> io::Result<()> {
-@@ -231,17 +258,38 @@ impl Drop for TakenHandlers<'_> {
+     /// Requests cancellation when this handle is dropped instead of detaching the task.
+@@ -31,7 +38,9 @@ impl<T> JoinHandle<T> {
+     /// method still overrides this setting.
+     #[must_use]
+     pub fn cancel_on_drop(self) -> Self {
+-        self.task.set_cancel_on_drop(true);
++        if let Some(task) = &self.task {
++            task.set_cancel_on_drop(true);
++        }
+         self
+     }
+ 
+@@ -40,7 +49,9 @@ impl<T> JoinHandle<T> {
+     /// The future is dropped when the runtime next processes the task, or
+     /// during runtime shutdown. A running poll is not interrupted.
+     pub fn cancel(self) {
+-        self.task.cancel();
++        if let Some(task) = self.task {
++            task.cancel();
++        }
+     }
+ 
+     /// Detaches the task so it continues running independently.
+@@ -51,20 +62,25 @@ impl<T> JoinHandle<T> {
+         note = "Drop the handle instead if cancel_on_drop() is not enabled"
+     )]
+     pub fn detach(self) {
+-        self.task.set_cancel_on_drop(false);
++        if let Some(task) = &self.task {
++            task.set_cancel_on_drop(false);
++        }
+     }
+ 
+     /// Returns `true` if the task completed or was closed without an output.
+     pub fn is_finished(&self) -> bool {
+-        self.task.is_finished()
++        self.task.as_ref().is_none_or(Task::is_finished)
      }
  }
  
--bitflags::bitflags! {
--    #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
--    struct Flags: u8 {
--        /// Ring set up with `IORING_SETUP_SINGLE_ISSUER`, kernel 6.0 or greater
--        const NEW      = 0b0000_0001;
--    }
-+/// Opcodes the driver issues, all available since 6.1
-+const REQUIRED_OPCODES: [(u8, &str); 11] = [
-+    (opcode::Accept::CODE, "Accept"),
-+    (opcode::AsyncCancel::CODE, "AsyncCancel"),
-+    (opcode::Close::CODE, "Close"),
-+    (opcode::Connect::CODE, "Connect"),
-+    (opcode::PollAdd::CODE, "PollAdd"),
-+    (opcode::Read::CODE, "Read"),
-+    (opcode::Recv::CODE, "Recv"),
-+    (opcode::Send::CODE, "Send"),
-+    (opcode::SendMsg::CODE, "SendMsg"),
-+    (opcode::SendMsgZc::CODE, "SendMsgZc"),
-+    (opcode::SendZc::CODE, "SendZc"),
-+];
-+
-+/// Name of the first required opcode the kernel does not support.
-+fn missing_opcode(probe: &Probe) -> Option<&'static str> {
-+    REQUIRED_OPCODES
-+        .iter()
-+        .find(|(code, _)| !probe.is_supported(*code))
-+        .map(|(_, name)| *name)
-+}
-+
-+fn unsupported(what: &str) -> io::Error {
-+    io::Error::new(
-+        io::ErrorKind::Unsupported,
-+        format!("io-uring driver requires Linux 6.1+ ({what})"),
-+    )
+ impl<T> Future for JoinHandle<T> {
+     type Output = Result<T, JoinError>;
+ 
+     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+-        self.task.poll_join(cx).map(|out| out.ok_or(JoinError))
++        match &mut self.task {
++            Some(task) => task.poll_join(cx).map(|out| out.ok_or(JoinError)),
++            None => Poll::Ready(Err(JoinError)),
++        }
+     }
  }
  
- struct ReactorInner {
-     probe: Probe,
--    flags: Cell<Flags>,
-     ring: IoUring<SEntry, CEntry>,
-     changes: UnsafeCell<VecDeque<mem::MaybeUninit<SEntry>>>,
-     notify_read: NotifierRead,
-@@ -303,6 +351,7 @@ impl Drop for ReactorInner {
+```
+
+**File**: `ntex-rt/src/lib.rs` (modified, +3/-1)
+```diff
+@@ -5,7 +5,9 @@
+ //! thread, allowing tasks to use types that are not `Send`.
+ //!
+ //! Use [`System::build()`] to configure a system, [`spawn()`] to start a local
+-//! task, and [`spawn_blocking()`] for blocking work.
++//! task, and [`spawn_blocking()`] for blocking work. Without a runtime on the
++//! current thread, [`spawn()`] drops the future without running it, and its
++//! handle resolves to [`JoinError`].
+ //!
+ //! Local [`JoinHandle`]s are neither `Send` nor `Sync`, even for `Send` outputs.
+ //! They detach on drop by default. Use [`JoinHandle::cancel_on_drop()`] to
+```
+
+**File**: `ntex-rt/src/rt/mod.rs` (modified, +20/-10)
+```diff
+@@ -3,8 +3,9 @@
+ //! This module always uses the native scheduler, regardless of which runtime
+ //! backend is selected at the crate root. Its spawning functions and handles
+ //! are re-exported at the crate root when neither `tokio` nor `compio` is enabled.
+-//! The free spawning functions require an active [`Runtime`], not an active
+-//! [`System`](crate::System).
++//! The free spawning functions use the active [`Runtime`], not the active
++//! [`System`](crate::System). Without one, they drop the future without
++//! running it.
+ //!
+ //! A [`Driver`] supplies the event loop and interprets the [`PollResult`]
+ //! returned by [`Runtime::poll`]. [`Runtime::block_on`] installs the native
+@@ -87,18 +88,23 @@ pub fn now() -> Instant {
+ /// the join handle is held, the task stays pending instead. The Tokio and
+ /// Compio adapters keep such tasks until the runtime shuts down.
+ ///
+-/// # Panics
+-///
+-/// Panics if no native runtime is active on the current thread.
++/// Without a native runtime on the current thread, or while the runtime shuts
++/// down, the future is dropped without running, a warning is logged, and the
++/// returned handle is finished and resolves to [`JoinError`].
+ #[track_caller]
+ pub fn spawn<F>(fut: F) -> JoinHandle<F::Output>
+ where
+     F: Future + 'static,
+ {
+     let location = Location::caller();
++    if !CURRENT_RUNTIME.is_set() {
++        crate::task::no_runtime(location);
++        drop(fut);
++        return JoinHandle::empty();
++    }
+     let fut = crate::task::wrap(fut);
+     // SAFETY: The current runtime is owner-local, and the wrapped future is `'static`.
+-    Runtime::with_current(|rt| unsafe { rt.spawn_at(fut, location) })
++    CURRENT_RUNTIME.with(|rt| unsafe { rt.spawn_at(fut, location) })
+ }
  
- impl Reactor {
-     const NOTIFY: u64 = notifier::NOTIFY;
-+    /// User data of cancel and detached requests, their completions are ignored
-     const CANCEL: u64 = u64::MAX - 1;
-     const BATCH: u64 = 48;
-     const BATCH_MASK: u64 = 0xFFFF_0000_0000_0000;
-@@ -322,6 +371,10 @@ impl Reactor {
-     pub(crate) const DEFAULT_ENTRIES: u32 = 256;
+ /// Spawns a future on the current thread without a join handle.
+@@ -108,18 +114,22 @@ where
+ /// does not create a join handle. Without a handle, the task is cancelled as
+ /// soon as it is pending and no clone of its waker is stored, see [`spawn()`].
+ ///
+-/// # Panics
+-///
+-/// Panics if no native runtime is active on the current thread.
++/// Without a native runtime on the current thread, or while the runtime shuts
++/// down, the future is dropped without running and a warning is logged.
+ #[track_caller]
+ pub fn spawn_detached<F>(fut: F)
+ where
+     F: Future + 'static,
+ {
+     let location = Location::caller();
++    if !CURRENT_RUNTIME.is_set() {
++        crate::task::no_runtime(location);
++        drop(fut);
++        return;
++    }
+     let fut = crate::task::wrap(fut);
+     // SAFETY: The current runtime is owner-local, and the wrapped future is `'static`.
+-    Runtime::with_current(|rt| unsafe { rt.spawn_detached_at(fut, location) });
++    CURRENT_RUNTIME.with(|rt| unsafe { rt.spawn_detached_at(fut, location) });
+ }
  
-     /// Create io-uring driver
-+    ///
-+    /// Fails with [`io::ErrorKind::Unsupported`] on kernels older than 6.1,
-+    /// detected by the ring setup flags, features and opcodes the kernel
-+    /// supports.
-     pub fn new(capacity: u32) -> io::Result<Self> {
-         let build = |no_sqarray: bool| {
-             let mut builder = IoUring::builder();
-@@ -337,36 +390,45 @@ impl Reactor {
-         };
+ /// Log target of the scheduler, also used by its submodules.
+```
+
+**File**: `ntex-rt/src/rt_compio.rs` (modified, +27/-14)
+```diff
+@@ -1,3 +1,4 @@
++use std::panic::Location;
+ use std::sync::{Arc, atomic::AtomicU64, atomic::Ordering};
+ use std::task::{Context, Poll, ready};
+ use std::time::{Duration, Instant};
+@@ -117,12 +118,10 @@ pub fn set_stopping(stopping: bool) {
+ /// without one no task callbacks are applied.
+ ///
+ /// If the runtime is shutting down, the future is dropped without running and
+-/// the returned handle resolves to [`JoinError`].
+-///
+-/// # Panics
+-///
+-/// Panics if no Compio runtime is active when a task must be spawned.
++/// the returned handle resolves to [`JoinError`]. Outside a Compio runtime,
++/// the future is dropped the same way and a warning is logged.
+ #[inline]
++#[track_caller]
+ pub fn spawn<F>(f: F) -> JoinHandle<F::Output>
+ where
+     F: Future + 'static,
+@@ -132,20 +131,25 @@ where
+         return JoinHandle::new(None);
+     }
  
-         // Create ring
--        let (new, ring) = if 
+-    JoinHandle::new(Some(compio_runtime::spawn(crate::task::wrap(f))))
++    match compio_runtime::Runtime::try_with_current(|rt| rt.spawn(crate::task::wrap(f))) {
++        Ok(task) => JoinHandle::new(Some(task)),
++        Err(spawn) => {
++            crate::task::no_runtime(Location::caller());
++            drop(spawn);
++            JoinHandle::new(None)
++        }
++    }
+ }
+ 
+ #[inline]
++#[track_caller]
+ /// Spawns a future on the current thread without a join handle.
+ ///
+ /// Like [`spawn()`], this applies registered task callbacks and supports
+ /// non-`Send` futures and outputs. The output is discarded on completion, and no
+ /// ntex join handle is returned. If the runtime is shutting down, the future
+-/// is dropped without running.
+-///
+-/// # Panics
+-///
+-/// Panics if no Compio runtime is active when a task must be spawned.
++/// is dropped without running. Outside a Compio runtime, the future is dropped
++/// the same way and a warning is logged.
+ pub fn spawn_detached<F>(f: F)
+ where
+     F: Future + 'static,
+@@ -154,7 +158,14 @@ where
+         drop(f);
+         return;
+     }
+-    compio_runtime::spawn(crate::task::wrap(f)).detach();
++
++    match compio_runtime::Runtime::try_with_current(|rt| rt.spawn(crate::task::wrap(f))) {
++        Ok(task) => task.detach(),
++        Err(spawn) => {
++            crate::task::no_runtime(Location::caller());
++            drop(spawn);
++        }
++    }
+ }
+ 
+ /// Error returned when a Compio-backed task ends without an output.
+@@ -176,7 +187,8 @@ impl std::error::Error for JoinError {}
+ ///
+ /// Returned by [`spawn()`]. Dropping the handle detaches the task unless
+ /// [`cancel_on_drop`](Self::cancel_on_drop) is enabled.
+-/// Awaiting it returns the task output or [`JoinError`] if the task ends without one.
++/// Awaiting it returns the task output or [`JoinError`] if the task ends without one,
++/// including when it was spawned outside a Compio runtime.
+ #[derive(Debug)]
+ pub struct JoinHandle<T> {
+     task: Option<compio_runtime::JoinHandle<T>>,
+@@ -225,7 +237,8 @@ impl<T> JoinHandle<T> {
+         self.cancel_on_drop = false;
+     }
+ 
+-    /// Returns `true` if the task has finished or was rejected during shutdown.
++    /// Returns `true` if the task has finished, or was rejected during shutdown
++    /// or because no Compio runtime was active.
+     pub fn is_finished(&self) -> bool {
+         match &self.task {
+             Some(t) => t.is_finished(),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1248** (2026-11-25): Fix read back-pressure handling (@fafhrd91)
-- **PR #1247** (2026-11-25): Various fixes (@fafhrd91)
-- **PR #1246** (2026-11-24): Various fixes (@fafhrd91)
-- **PR #1245** (2026-11-23): Add fixes files support (@fafhrd91)
-- **PR #1244** (2026-11-23): Document that the native runtime cancels a detached pending task once… (@fafhrd91)
-- **PR #1243** (2026-11-23): io-uring:  submits the send directly, instead of waking the connectio… (@fafhrd91)
+- **PR #1273** (2026-12-13): Drop futures spawned without a runtime instead of panicking (@fafhrd91)
+- **PR #1272** (2026-12-13): x509: expose `OpensslCaCerts` (under the `openssl` feature) to use Op… (@fafhrd91)
+- **PR #1271** (closed): Srv backlog (@fafhrd91)
+- **PR #1270** (2026-12-13): Request large listen backlogs with SOMAXCONN_HINT on Windows (@fafhrd91)
+- **PR #1269** (2026-12-13): Rename the secure TLS APIs to tls (@fafhrd91)
+- **PR #1268** (2026-12-12): Iocp hardening (@fafhrd91)
 
 ---
 
@@ -3470,25 +3226,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. http client connections accounting
+## X. iocp: Shut down the reactor when a task or a handler panics
 
 **RULE**:
-When implementing operations in `ntex/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-net/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a41117e7`: http client connections accounting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6995a38d`: iocp: Shut down the reactor when a task or a handler panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-net/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [4.11.1] - unreleased
-
-* client: Connections being opened count against the HTTP/1 connection limit,
-  so concurrent requests to different hosts no longer open more connections
-  than `ClientConfig::set_h1_connection_limit()` allows
+* iocp: Run the reactor shutdown when a task or a completion handler panics.
+  The runtime catches the panic, and the reactor was dropped with operations
+  in flight, so the kernel could complete them into freed memory. A panicking
+  handler factory also left the reactor without handlers
 
 ```
 
@@ -3499,7 +3254,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a41117e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6995a38d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-0829",
-    "timestamp": "2026-12-11T21:28:48.081Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "1adb149bbe302567fa6342d3c1f5dc7511f44aa707e3ec76d0220a3233d69466",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-0B03",
-    "timestamp": "2026-12-11T21:28:51.891Z",
-    "repository": "neuron-core/neuron-ai",
-    "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "aa280dc7af32ad354e26bdf4fb4649befa8a50edb94b173873dfe8f7eafb780c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-0DNK",
     "timestamp": "2026-12-11T21:28:55.328Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "etcd-io/etcd",
     "learningId": "learn-github-etcd-io-etcd",
     "contentHash": "a279a67e54e67834c25328171bf94f41a09f1963ea7a9901647596dd1273e25a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-8JHA",
+    "timestamp": "2026-12-13T23:58:34.654Z",
+    "repository": "FermionResearch/Phonon-2",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "fd8292bccf7331e29c8fea0181d7ca6600b20c0703fb3433addbb7b4b63ea8a2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-8LOK",
+    "timestamp": "2026-12-13T23:58:37.508Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "cb095bc9e2770c91b430f884ccfb230e49b5d981ef22fa6f6737a9c4964001a5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

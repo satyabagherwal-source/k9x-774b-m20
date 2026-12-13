@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T23:47:25.395Z",
+  "last_updated": "2026-12-13T23:58:37.523Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1370,14 +1370,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
-      "content_hash": "4cac1fecb4b83c825a2eac70265a865b2824fca30fd7a29352a2e08b451c58c7",
-      "verified_at": "2026-12-12T03:59:41.800Z",
+      "content_hash": "fd8292bccf7331e29c8fea0181d7ca6600b20c0703fb3433addbb7b4b63ea8a2",
+      "verified_at": "2026-12-13T23:58:34.669Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T03:59:41.800Z"
+      "last_updated": "2026-12-13T23:58:34.669Z"
     },
     "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw": {
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "3ca2484214a9dadd2b7d631b4450ccb413897f4ccb6ae1d412615b217ce27577",
-      "verified_at": "2026-12-09T22:42:08.867Z",
+      "content_hash": "cb095bc9e2770c91b430f884ccfb230e49b5d981ef22fa6f6737a9c4964001a5",
+      "verified_at": "2026-12-13T23:58:37.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:42:08.867Z"
+      "last_updated": "2026-12-13T23:58:37.522Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",

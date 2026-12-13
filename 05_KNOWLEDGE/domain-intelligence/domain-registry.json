@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T23:47:39.947Z",
+  "last_updated": "2026-12-13T23:58:50.013Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -15805,8 +15805,8 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-research-knowledge-intelligence-fermionresearch-phon.md",
       "repository": "FermionResearch/Phonon-2",
-      "content_hash": "dcdf665f511bdc2a7d37f175d46240cadc706a7372cd5ba8fa1c95831a64b1e3",
-      "created_at": "2026-12-12T03:59:42.241Z"
+      "content_hash": "67c2ddf94ad00df6a896c89c9841fcf64f7eb5f456bcae4c482c80b4c32567b3",
+      "created_at": "2026-12-13T23:58:34.974Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv",
@@ -15874,8 +15874,8 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-learnings-research-knowledge-intelligence-hf-fermion.md",
       "repository": "hf-fermionresearch-phonon-2-learnings",
-      "content_hash": "89c0a818b997d34b79b33feb1272ca7dd0b0da3383e77d7d0c28556984a70e6a",
-      "created_at": "2026-12-12T03:59:53.943Z"
+      "content_hash": "481e7c918d7b8eeea9b5e29e1fadaff1a578f3ddec84734cdecec835e646bc05",
+      "created_at": "2026-12-13T23:58:47.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -19678,8 +19678,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f762864673cdc41e8c1623087bda88cb9d8e9be7266837347fb6c09e87f203a0",
-      "created_at": "2026-12-13T19:54:03.082Z"
+      "content_hash": "e3acb0371f887c3301fc676d3a106669a7bdf36c73d7ee049e3b78cc1cca7744",
+      "created_at": "2026-12-13T23:58:50.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -46784,8 +46784,8 @@
       "title": "Technical Construction Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ntex-rs-ntex-technical-construction-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "2f7d137a8ae2fa34824142d2261ac87e3e405953a9a67a1bc05b7651b0e4f511",
-      "created_at": "2026-11-26T01:26:21.435Z"
+      "content_hash": "5c3dca0216d750543b2cff95d71d4afa0784d32ab20a247cc4a3965d06485551",
+      "created_at": "2026-12-13T23:58:38.174Z"
     },
     "domain_intelligence-technical-construction-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -46793,8 +46793,8 @@
       "title": "Technical Construction Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ntex-rs-ntex-learnings-technical-construction-intelligence-ntex-rs-ntex-learning.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "28c4eb8f1a6e7762b586c30a46bce13cdd4fc8d858406ceb9ec502b749dbd70e",
-      "created_at": "2026-11-26T01:26:33.631Z"
+      "content_hash": "37a6ac1e3656b07035541a5d12576bf75e1610754de6bd956c6b1d5811d02f72",
+      "created_at": "2026-12-13T23:58:47.028Z"
     },
     "DOM-I-F9C7458B": {
       "record_id": "DOM-I-F9C7458B",

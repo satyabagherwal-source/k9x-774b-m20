@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `6ec30544`  
+> **Source Version**: `92e1c1d4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T22:42:07.188Z  
+> **Timestamp**: 2026-12-13T23:58:35.967Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T22:42:07.182Z  
+> **Harvest Timestamp**: 2026-12-13T23:58:35.962Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2202,7 +2202,19 @@ pub(crate) async fn handshake<F>(
 ) -> io::Result<()> {
     let mut eof = false;
     loop {
-        io.flush(false).await?;
+        if let Err(err) = io.flush(false).await {
+            if err.kind() == io::ErrorKind::UnexpectedEof {
+                match state() {
+                    Ok(false) => return Ok(()),
+                    Err(hs_err) => {
+                        let _ = io.flush(true).await;
+                        return Err(hs_err);
+                    }
+                    Ok(true) => {}
+                }
+            }
+            return Err(err);
+        }
         match state() {
             Ok(true) => {}
             Ok(false) => return Ok(()),
@@ -2217,8 +2229,22 @@ pub(crate) async fn handshake<F>(
         }
         // The read that reports eof may also carry the peer's last handshake
         // flight, so the handshake state is checked once more before the eof
-        // is treated as a failure.
-        eof = io.read_notify().await?.is_none();
+        // is treated as a failure. If `process_read_buf` completed the handshake
+        // and then reported an unauthenticated transport EOF, the handshake
+        // itself succeeded and the error surfaces to subsequent reads.
+        match io.read_notify().await {
+            Ok(Some(())) => {}
+            Ok(None) => eof = true,
+            Err(err) if err.kind() == io::ErrorKind::UnexpectedEof => match state() {
+                Ok(false) => return Ok(()),
+                Err(hs_err) => {
+                    let _ = io.flush(true).await;
+                    return Err(hs_err);
+                }
+                Ok(true) => return Err(err),
+            },
+            Err(err) => return Err(err),
+        }
     }
 }
 
@@ -2237,11 +2263,39 @@ pub(crate) async fn accept_slot() -> CounterGuard {
 
 /// Maps exactly `h2` to HTTP/2; absent or other ALPN values fall back to HTTP/1.
 pub(crate) fn http_protocol(alpn: Option<&[u8]>) -> HttpProtocol {
-    if alpn == Some(b"h2") {
+    if alpn == Some(crate::ALPN_H2.as_bytes()) {
         HttpProtocol::Http2
     } else {
         HttpProtocol::Http1
     }
+}
+
+/// Encodes ALPN protocols in wire format (length-prefixed).
+///
+/// Each protocol must be 1 to 255 bytes long and the list at most 65535 bytes;
+/// otherwise fails with `InvalidInput`.
+pub(crate) fn alpn_wire(protocols: &[Vec<u8>]) -> io::Result<Vec<u8>> {
+    let mut wire = Vec::new();
+    for proto in protocols {
+        let len = u8::try_from(proto.len())
+            .ok()
+            .filter(|len| *len > 0)
+            .ok_or_else(|| {
+                io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    format!("ALPN protocol length must be 1..=255, got {}", proto.len()),
+                )
+            })?;
+        wire.push(len);
+        wire.extend_from_slice(proto);
+    }
+    if wire.len() > usize::from(u16::MAX) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "ALPN protocol list is too long",
+        ));
+    }
+    Ok(wire)
 }
 
 /// Strips the port and IPv6 brackets from a connect host.
@@ -2312,71 +2366,7 @@ pub(crate) mod testing {
     }
 
     /// Queries a registered io from a handshake callback and records whether
-    /// the always-available `HttpProtocol` item was answered.
-    pub(crate) fn query_from_callback(idx: usize) {
-        let io = CALLBACK_IO.with_borrow(|ios| ios[idx].clone());
-        let answered = io.query::<HttpProtocol>().as_ref().is_some();
-        CALLBACK_QUERIES.with_borrow_mut(|queries| queries.push((idx, answered)));
-    }
-
-    /// Returns the recorded callback queries and clears the registry.
-    pub(crate) fn callback_queries() -> Vec<(usize, bool)> {
-        CALLBACK_IO.with_borrow_mut(Vec::clear);
-        CALLBACK_QUERIES.take()
-    }
-
-    /// Tracks TLS reference scopes so a regression fails before reentrant
-    /// shutdown could create an aliased mutable reference.
-    pub(crate) struct TlsBorrow;
-
-    impl TlsBorrow {
-        pub(crate) fn new() -> Self {
-            TLS_BORROWS.set(TLS_BORROWS.get() + 1);
-            Self
-        }
-    }
-
-    impl Drop for TlsBorrow {
-        fn drop(&mut self) {
-            TLS_BORROWS.set(TLS_BORROWS.get() - 1);
-        }
-    }
-
-    struct InlineWake;
-
-    impl Wake for InlineWake {
-        fn wake(self: Arc<Self>) {
-            let hook = ON_WAKE.with_borrow_mut(Option::take);
-            if let Some(hook) = hook {
-                hook();
-            }
-        }
-    }
-
-    struct Transport(Rc<RefCell<Option<IoContext>>>);
-
-    impl IoStream for Transport {
-        fn start(self, ctx: IoContext) -> Box<dyn Handle> {
-            self.0.replace(Some(ctx));
-            Box::new(self)
-        }
-    }
-
-    impl Handle for Transport {}
-
-    pub(crate) fn io(tag: &'static str) -> (Io, Rc<IoContext>) {
-        let slot = Rc::new(RefCell::new(None));
-        let io = Io::new(Transport(slot.clone()), SharedCfg::new(tag));
-        let ctx = Rc::new(slot.take().unwrap());
-        (io, ctx)
-    }
-
-    pub(crate) fn transfer(from: &IoContext, to: &IoContext) -> usize {
-        let data = from.with_write_dst(|buf| {
-            let mut data = Vec::new();
-            while let Some(page) = buf.take() {
-                data.extend_from_slice(&page);
-            }
+    /// the always-available `HttpProtocol` i
 ```
 
 
@@ -2406,655 +2396,789 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bad13a71` (2026-12-09)
-**Commit Message**: Fix schannel tests
+### Incident Patch 1: `6995a38d` (2026-12-12)
+**Commit Message**: iocp: Shut down the reactor when a task or a handler panics
 
-* schannel: Schannel sends the chain it builds from the system stores, not the
-  certificates imported with an identity; like .NET, when the system can't
-  complete the chain, the imported certificates are added to the local machine
-  intermediate CA store (the current user's without access) the first time
-  credentials are acquired, self-signed roots only if the chain is still
-  partial
+The runtime catches the panic of a task or a completion handler, and the
+IOCP reactor was then dropped without its shutdown, with operations still
+in flight, so the kernel could complete them into freed memory. A handler
+panic also dropped the handlers taken for the dispatch, and a panicking
+handler factory left the reactor without handlers, so the next
+registration panicked.
 
-* x509, Windows: `ClientIdentity::from_pkcs12` and PKCS#12 file sources failed
-  to find the private key; like .NET, the in-memory key is taken from the
-  certificate context, `CryptAcquireCertificatePrivateKey` only finds
-  persisted keys
+The handlers are now taken through a guard that puts them back when
+unwinding, and `Driver::run()` catches a panic of its loop, runs the
+shutdown and resumes the panic. A panic during the shutdown aborts, since
+unwinding out of it would drop handlers with operations in flight. As with
+io-uring, completions dequeued in the same batch after a panicking handler
+are not dispatched: the shutdown waits for them up to its timeout, then
+leaks their memory.
 
-**File**: `ntex-tls/CHANGES.md` (modified, +12/-0)
+Document why the stream ops stay live across a dispatch that drops the
+stream's handle: the io task is dropped without its shutdown only when its
+poll panics or the runtime is dropped, and in both cases the reactor
+dispatches nothing more to the io layer. The SAFETY comments of the read
+and write complet
+
+**File**: `ntex-net/CHANGES.md` (modified, +5/-0)
 ```diff
-@@ -15,6 +15,18 @@
-   `TlsClientConnector::new` with `InvalidInput`: Schannel rejects custom roots,
-   a TLS 1.3 minimum and client identities without a persisted key
+@@ -20,6 +20,11 @@
+   then. A connect never completed, and a stream could start a send that the
+   kernel still owned when its memory was freed
  
-+* schannel: Schannel sends the chain it builds from the system stores, not the
-+  certificates imported with an identity; like .NET, when the system can't
-+  complete the chain, the imported certificates are added to the local machine
-+  intermediate CA store (the current user's without access) the first time
-+  credentials are acquired, self-signed roots only if the chain is still
-+  partial
++* iocp: Run the reactor shutdown when a task or a completion handler panics.
++  The runtime catches the panic, and the reactor was dropped with operations
++  in flight, so the kernel could complete them into freed memory. A panicking
++  handler factory also left the reactor without handlers
 +
-+* x509, Windows: `ClientIdentity::from_pkcs12` and PKCS#12 file sources failed
-+  to find the private key; like .NET, the in-memory key is taken from the
-+  certificate context, `CryptAcquireCertificatePrivateKey` only finds
-+  persisted keys
-+
- * client, rustls: system roots are loaded from the OS store
-   (`rustls-native-certs`); a root that fails to load is logged, no usable root
-   fails with `NotFound`
+ * iocp: Keep the stream and connect handlers per reactor instead of per
+   thread. With several IOCP reactors on one thread, for example outside a
+   `System`, a reactor used the handlers of another: its connects never
 ```
 
-**File**: `ntex-tls/src/client/schannel.rs` (modified, +4/-0)
+**File**: `ntex-net/src/iocp/ops.rs` (modified, +13/-5)
 ```diff
-@@ -18,6 +18,10 @@ use crate::schannel::{ClientConfig, SchannelFilter};
- ///   identity from a certificate store or with the
- ///   [`Identity`](crate::x509::Identity) loaders, which persist the key.
- ///
-+/// Schannel sends the identity's chain as it builds it from the system stores;
-+/// imported identities add missing certificates to an intermediate CA store,
-+/// see [`Certificate::from_pkcs12`](crate::schannel::Certificate::from_pkcs12).
+@@ -409,9 +409,17 @@ impl ReadOperation {
+         if let Some((ctx, err)) = failed {
+             ctx.with_read_buf(|_| Poll::Ready(Err(err)));
+         } else {
+-            // SAFETY: the op stays live, its item is freed only once
+-            // `StreamCtl` is dropped, and `optr` is its kernel header. No
+-            // borrow of the op is held.
++            // `read()` does not take the completion as readiness, a blocking
++            // socket is re-checked with another zero-byte recv first. This
++            // costs one call per input on the blocking fallback only, and a
++            // recv cancelled from outside reports no input, so reading after
++            // it would block the reactor.
++            //
++            // SAFETY: `optr` is the op's kernel header, and no borrow of the
++            // op is held. The op stays live even if the read drops the
++            // stream's `Handle`: the item is freed only once `StreamCtl` is
++            // dropped too, which does not happen while a stream that is not
++            // closing is dispatched, see `StreamOpsStorage::drop_stream()`.
+             unsafe { Self::read(this, optr.cast()) };
+         }
+         None
+@@ -593,8 +601,8 @@ impl WriteOperation {
+         };
+ 
+         let status = ctx.update_write_status(st);
+-        // SAFETY: the op stays live, its item is freed only once `StreamCtl`
+-        // is dropped, and the io task that owns it does not run from here.
++        // SAFETY: the op stays live even if the write drops the stream's
++        // `Handle`, as for a read completion, see `ReadOperation::completed()`.
+         // No borrow of the op is held.
+         if unsafe { (*this).resume(status) } {
+             // SAFETY: as above, `optr` is the op's kernel header
+```
+
+**File**: `ntex-net/src/iocp/reactor.rs` (modified, +204/-53)
+```diff
+@@ -1,4 +1,6 @@
++use std::ops::{Deref, DerefMut};
+ use std::os::windows::io::{AsRawHandle, AsRawSocket, FromRawHandle, OwnedHandle, RawHandle};
++use std::panic::{self, AssertUnwindSafe};
+ use std::sync::{Arc, OnceLock, atomic::AtomicU8, atomic::Ordering};
+ use std::time::{Duration, Instant};
+ use std::{cell::Cell, cell::OnceCell, fmt, io, mem, net, ptr};
+@@ -61,6 +63,48 @@ pub(crate) trait Handler {
+     fn cleanup(&mut self) {}
+ }
+ 
++#[allow(clippy::box_collection)]
++type Handlers = Box<Vec<Box<dyn Handler>>>;
++
++/// Handlers taken out of the reactor, put back when dropped.
 +///
- /// The OpenSSL hook is ignored.
- #[derive(Debug, Clone, Copy)]
- pub struct Schannel;
-```
-
-**File**: `ntex-tls/src/config.rs` (modified, +16/-0)
-```diff
-@@ -87,4 +87,20 @@ mod tests {
-             Millis::ZERO
-         );
-     }
++/// Handlers own the memory of their in-flight operations. Put back while
++/// unwinding, they are released by the reactor shutdown once the kernel is
++/// done with it, instead of being dropped with the panic.
++struct TakenHandlers<'a> {
++    slot: &'a Cell<Option<Handlers>>,
++    handlers: Option<Handlers>,
++}
 +
-+    /// STATEMENT: A configuration added to a shared configuration keeps its value and
-+    /// reports the shared configuration's context.
-+    ///
-+    /// HOW:
-+    /// - Add a configuration with a one-second timeout to a tagged shared configuration.
-+    /// - Look it up and compare its timeout and the tag of its context.
-+    #[test]
-+    fn shared_tls_config() {
-+        let shared = ntex_service::cfg::SharedCfg::new("tls-test")
-+            .add(TlsConfig::new().set_handshake_timeout(Seconds(1)))
-+            .build();
-+        let cfg = shared.get::<TlsConfig>();
-+        assert_eq!(cfg.handshake_timeout(), Millis(1_000));
-+        assert_eq!(cfg.ctx().tag(), "tls-test");
++impl<'a> TakenHandlers<'a> {
++    /// Returns `None` if the handlers are taken already, by a registration
++    /// or a dispatch that is in progress.
++    fn new(slot: &'a Cell<Option<Handlers>>) -> Option<Self> {
++        let handlers = Some(slot.take()?);
++        Some(Self { slot, handlers })
 +    }
- }
-```
-
-**File**: `ntex-tls/src/ready.rs` (modified, +23/-0)
-```diff
-@@ -169,4 +169,27 @@ mod tests {
-         assert_eq!(pipeline.call(3).await, Ok(3));
-         MAX_SSL_ACCEPT_COUNTER.with(|c| c.set_capacity(256));
-     }
++}
 +
-+    /// STATEMENT: A default service and its clone follow the thread-local handshake limit.
-+    ///
-+    /// HOW:
-+    /// - Set capacity to one, take the slot, and check readiness of a default service and
-+    ///   its clone is pending.
-+    /// - Check the `Debug` output names the service.
-+    #[ntex::test]
-+    async fn default_and_clone_follow_handshake_limit() {
-+        MAX_SSL_ACCEPT_COUNTER.with(|c| c.set_capacity(1));
-+        let slot = MAX_SSL_ACCEPT_COUNTER.with(Counter::get);
++impl Deref for TakenHandlers<'_> {
++    type Target = Vec<Box<dyn Handler>>;
 +
-+        let svc = TlsHandshakeReady::<()>::default();
-+        assert_eq!(format!("{svc:?}"), "TlsHandshakeReady");
-+        for svc in [svc.clone(), svc] {
-+            let pipeline: Pipeline<u32, u32, ()> = Pipeline::new((), svc);
-+            let mut ready = pin!(pipeline.ready());
-+            assert!(lazy(|cx| ready.as_mut().poll(cx)).await.is_pending());
-+        }
-+
-+        drop(slot);
-+        MAX_SSL_ACCEPT_COUNTER.with(|c| c.set_capacity(256));
++    fn deref(&self) -> &Self::Target {
++        self.handlers.as_ref().unwrap()
 +    }
- }
-```
-
-**File**: `ntex-tls/src/schannel/cert.rs` (modified, +245/-7)
-```diff
-@@ -2,12 +2,14 @@
- //!
- //! PFX imports use isolated persisted CNG keys for Schannel compatibility.
- //! Store lookups borrow existing identities without deleting their private keys.
--use std::{fmt, fmt::Write, io, ptr, sync::Arc};
-+use std::{fmt, fmt::Write, io, mem, ptr, sync::Arc, sync::Once};
- 
- use windows_sys::Win32::Security::Cryptography::{
--    BCRYPT_USE_SYSTEM_PREFERRED_RNG, BCryptBuffer, BCryptBufferDesc, BCryptGenRandom, CERT_CONTEXT,
-+    BCRYPT_USE_SYSTEM_PREFERRED_RNG, BCryptBuffer, BCryptBufferDesc, BCryptGenRandom,
-+    CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL, CERT_CHAIN_DISABLE_AIA, CERT_CHAIN_PARA, CERT_CONTEXT,
-     CERT_KEY_CONTEXT_PROP_ID, CERT_KEY_PROV_INFO_PROP_ID, CERT_NCRYPT_KEY_HANDLE_PROP_ID,
--    CERT_SYSTEM_STORE_CURRENT_USER, CERT_SYSTEM_STORE_LOCAL_MACHINE, CRYPT_EXPORTABLE,
-+    CERT_SYSTEM_STORE_CURRENT_USER, CERT_SYSTEM_STORE_LOCAL_MACHINE,
-+    CERT_TRUST_IS_NOT_SIGNATURE_VALID, CERT_TRUST_IS_PARTIAL_CHAIN, CRYPT_EXPORTABLE,
-     CRYPT_KEY_PROV_INFO, CertGetCertificateContextProperty, CertSetCertificateContextProperty,
-     MS_KEY_STORAGE_PROVIDER, NCRYPT_ALLOW_EXPORT_FLAG, NCRYPT_ALLOW_PLAINTEXT_EXPORT_FLAG,
-     NCRYPT_EXPORT_POLICY_PROPERTY, NCRYPT_KEY_HANDLE, NCRYPT_MACHINE_KEY_FLAG,
-@@ -17,7 +19,7 @@ use windows_sys::Win32::Security::Cryptography::{
- };
- use zeroize::Zeroizing;
- 
--use crate::win::{self, Cert, CertStore, NcryptHandle, wide};
-+use crate::win::{self, Cert, CertStore, ChainContext, NcryptHandle, wide};
- 
- /// Certificate with its private key.
- ///
-@@ -30,6 +32,10 @@ use crate::win::{self, Cert, CertStore, NcryptHandle, wide};
- ///
- /// Loading an identity does not validate its certificate chain or guarantee that
- /// the operating system will permit its private key to be used in a handshake.
-+///
-+/// Schannel sends the chain it builds from the system stores. For imported
-+/// identities, certificates it can't find are added to an intermediate CA store
-+/// when credentials are first acquired, see [`Self::from_pkcs12`].
- #[derive(Clone)]
- pub struct Certificate(Arc<CertContext>);
- 
-@@ -54,6 +60,12 @@ impl Certificate {
-     ///
-     /// If the archive holds multiple certificates, the first one with a
-     /// private key is used, the others are available to build its chain.
-+    /// Schannel sends the chain it builds from the system stores; if they
-+    /// can't complete it, the other certificates are added to the local
-+    /// machine's intermediate CA store (the current user's without access)
-+    /// when credentials are first acquired, as .NET does. Self-signed roots
-+    /// are added only if the chain is still partial, that does not make them
-+    /// trusted. Added certificates stay in the store, failures are logged.
-     ///
-     /// # Errors
-     ///
-@@ -76,6 +88,15 @@ impl Certificate {
-         let mut cert = CertContext::new(cert);
-         persist_key(&cert.cert)?;
-         cert.temp_key = true;
-+        // the store can't be enumerated through the context once it is closed
-+        let mut certs = Vec::new();
-+        store.find_map(|c| {
-+            if c.der() != cert.cert.der() {
-+                certs.push(c.duplicate());
-+            }
-+            None::<()>
-+        });
-+        cert.chain = Some(Chain::new(certs));
-         Ok(Self(Arc::new(cert)))
-     }
- 
-@@ -196,6 +217,7 @@ impl Certificate {
-     /// Imports a previously matched PKCS#8 key and leaf-first certificates for Schannel.
-     ///
-     /// The caller checks certificate/key correspondence before this creates a persisted key.
-+    /// The other certificates are published like those of [`Self::from_pkcs12`].
-     pub(crate) fn from_pkcs8(
-         certificates: &[crate::x509::Certificate],
-         key: &[u8],
-@@ -205,13 +227,26 @@ impl Certificate {
-             .ok_or_else(|| io::Error::other("certificate is missing"))?;
-         let store = CertStore::memory()?;
-         let mut cert = CertContext::new(store.add_encoded(leaf.der())?);
--        for extra in chain {
--            store.add_encoded_only(extra.der())?;
--        }
-+        let chain = chain
-+            .iter()
-+            .map(|extra| store.add_encoded(extra.der()))
-+            .collect::<io::Result<_>>()?;
-         persist_pkcs8(&cert.cert, key)?;
-         cert.temp_key = true;
-+        cert.chain = Some(Chain::new(chain));
-         Ok(Self(Arc::new(cert)))
-     }
++}
 +
-+    /// Makes the imported chain available to Schannel, once per certificate.
-+    ///
-+    /// See [`publish_chain`]; certificates loaded from system stores are skipped.
-+    pub(crate) fn publish_chain(&self) {
-+        if let Some(chain) = &self.0.chain {
-+            chain
-+                .once
-+                .call_once(|| publish_chain(&self.0.cert, &chain.certs));
-+        }
++impl DerefMut for TakenHandlers<'_> {
++    fn deref_mut(&mut self) -> &mut Self::Target {
++        self.handlers.as_mut().unwrap()
 +    }
++}
++
++impl Drop for TakenHandlers<'_> {
++    fn drop(&mut self) {
++        self.slot.set(self.handlers.take());
++    }
++}
++
+ /// IOCP reactor api.
+ pub(crate) struct ReactorApi {
+     hnd: u32,
+@@ -104,8 +148,7 @@ pub struct Reactor {
+     hid: Cell<u32>,
+     #[allow(clippy::struct_field_names)]
+     reactor: Arc<ReactorInner>,
+-    #[allow(clippy::box_collection, clippy::type_complexity)]
+-    handlers: Cell<Option<Box<Vec<Box<dyn Handler>>>>>,
++    handlers: Cell<Option<Handlers>>,
+     /// The reactor has shut down, see [`Reactor::check_running()`]
+     stopped: Cell<bool>,
+     /// Registered on first use, see [`StreamOps::get()`]. The ops belong to
+@@ -144,16 +187,14 @@ impl Reactor {
+     where
+         F: FnOnce(ReactorApi) -> Box<dyn Handler>,
+     {
+-        let mut handlers = self
+-            .handlers
+-            .take()
++        let mut handlers = TakenHandlers::new(&self.handlers)
+             .expect("Cannot register an IOCP handler during registration or dispatch");
+         let hnd = self.hid.get() + 1;
+         handlers.push(f(ReactorApi {
+             hnd,
+             reactor: self.reactor.clone(),
+         }));
+-        self.handlers.set(Some(handlers));
++        drop(handlers);
+         self.hid.set(hnd);
+     }
  }
+@@ -258,48 +299,55 @@ impl ntex_rt::Driver for Reactor {
+         // the reactor sends scheduled writes after running tasks
+         let writes = ntex_io::DriverWrites::enable();
  
- impl fmt::Debug for Certificate {
-@@ -225,6 +260,23 @@ struct CertContext {
-     cert: win::CertContext,
-     /// The private key was imported for this context and is deleted with it
-     temp_key: bool,
-+    /// Set for imports, the other imported ce
+-        let result = loop {
+-            let timeout = match crate::helpers::poll(rt, &writes) {
+-                PollResult::Pending(Some(timeout)) => {
+-                    // round up, a shorter wait would poll before the timers are due
+-                    let ms = timeout.as_nanos().div_ceil(1_000_000);
+-                    u32::try_from(ms).unwrap_or(INFINITE - 1).min(INFINITE - 1)
+-                }
+-                PollResult::Pending(None) => INFINITE,
+-                PollResult::PollAgain => 0,
+-                PollResult::Ready => break Ok(()),
+-            };
+-
+-            let result = syscall!(
+-                BOOL,
+-                GetQueuedCompletionStatusEx(
+-                    self.reactor.port.as_raw_handle().cast(),
+-                    events.as_mut_ptr().cast(),
+-                    512,
+-                    &raw mut recv_count,
+-                    timeout,
+-                    0
+-                )
+-            );
+-            // tasks woken until the runtime is polled do not need to notify
+-            rt.awake();
+-
+-            if let Err(err) = result {
+-                if err.raw_os_error() != Some(WAIT_TIMEOUT.cast_signed()) {
+-                    break Err(err);
++        // A panic of a task or a handler must not skip the shutdown, which
++        // releases handlers only after the kernel is done with their memory.
++        let result = panic::catch_unwind(AssertUnwindSafe(|| {
++            loop {
++                let timeout = match crate::helpers::poll(rt, &writes) {
++                    PollResult::Pending(Some(timeout)) => {
++                        // round up, a shorter wait would poll before the timers are due
++                        let ms = timeout.as_nanos().div_ceil(1_000_000);
++                        u32::try_from(ms).unwrap_or(INFINITE - 1).min(INFINITE - 1)
++                    }
++                    PollResult::Pending(None) => INFINITE,
++                    PollResult::PollAgain => 0,
++                    PollResult::Ready => break Ok(()),
++        
 ```
 
-**File**: `ntex-tls/src/schannel/context.rs` (modified, +87/-0)
+**File**: `ntex-net/src/iocp/stream.rs` (modified, +16/-1)
 ```diff
-@@ -1526,6 +1526,93 @@ mod tests {
+@@ -469,7 +469,8 @@ impl Handler for StreamOpsHandler {
+                 .map(|item| (item.ops.read_ptr(), item.ops.read_overlapped()))
+         });
+         if let Some((op, overlapped)) = op {
+-            // SAFETY: see `StreamCtl::read()`
++            // SAFETY: as in `StreamCtl::read()`. The item is not closing, so
++            // its `StreamCtl` is alive, see `StreamOpsStorage::drop_stream()`.
+             unsafe { ops::ReadOperation::notified(op, overlapped) };
          }
      }
+@@ -777,6 +778,20 @@ impl StreamItem {
+ }
  
-+    /// STATEMENT: Cipher suite names follow the IANA registry.
+ impl StreamOpsStorage {
++    /// Marks the io task's handle dropped. The item is freed once the
++    /// `Handle` is dropped too and no operation is in flight.
 +    ///
-+    /// HOW:
-+    /// - Compare every named identifier with the rustls `CipherSuite` variant, which uses the registry names.
-+    /// - Check TLS 1.3 suites are named without the rustls `TLS13_` prefix and an unknown identifier has no name.
-+    #[test]
-+    fn test_cipher_name() {
-+        for id in 0..=u16::MAX {
-+            if let Some(name) = cipher_name(id) {
-+                let iana = tls_rustls::CipherSuite::from(id)
-+                    .as_str()
-+                    .unwrap_or_default();
-+                assert_eq!(name, iana.replace("TLS13_", "TLS_"), "{id:#06x}");
-+            }
-+        }
-+        assert_eq!(cipher_name(0x1301), Some("TLS_AES_128_GCM_SHA256"));
-+        assert_eq!(
-+            cipher_name(0xC02F),
-+            Some("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")
-+        );
-+        assert_eq!(cipher_name(0x00FF), None);
-+    }
-+
-+    /// STATEMENT: Negotiated protocol flags map to the same TLS version for either role.
++    /// The ops are not paused here. A dispatch that reaches the io layer can
++    /// drop the `Handle`, so it relies on `StreamCtl` staying alive. Tasks
++    /// are not polled from a dispatch, and the io task is dropped only:
++    /// - after its `shutdown()` started the close, completions are then
++    ///   handled without the io layer and notifications skip the item,
++    /// - when its poll panics. ntex-rt does not catch task panics, the
++    ///   panic ends the reactor's run loop, and the reactor shuts down
++    ///   without dispatching to the io layer again, see `Driver::run()`,
++    /// - when the runtime is dropped, after the reactor has shut down.
 +    ///
-+    /// HOW:
-+    /// - Map the client and server flags of TLS 1.0 to 1.3 and compare the versions.
-+    /// - Check that no flags and a combination of flags have no version.
-+    #[test]
-+    fn test_tls_version() {
-+        for (client, server, version) in [
-+            (
-+                SP_PROT_TLS1_0_CLIENT,
-+                SP_PROT_TLS1_0_SERVER,
-+                TlsVersion::Tls10,
-+            ),
-+            (
-+                SP_PROT_TLS1_1_CLIENT,
-+                SP_PROT_TLS1_1_SERVER,
-+                TlsVersion::Tls11,
-+            ),
-+            (
-+                SP_PROT_TLS1_2_CLIENT,
-+                SP_PROT_TLS1_2_SERVER,
-+                TlsVersion::Tls12,
-+            ),
-+            (
-+                SP_PROT_TLS1_3_CLIENT,
-+                SP_PROT_TLS1_3_SERVER,
-+                TlsVersion::Tls13,
-+            ),
-+        ] {
-+            assert_eq!(tls_version(client), Some(version));
-+            assert_eq!(tls_version(server), Some(version));
-+        }
-+        assert_eq!(tls_version(0), None);
-+        assert_eq!(
-+            tls_version(SP_PROT_TLS1_2_CLIENT | SP_PROT_TLS1_3_CLIENT),
-+            None
-+        );
-+    }
-+
-+    /// STATEMENT: Context debug output shows the role and whether SSPI has created the context.
-+    ///
-+    /// HOW:
-+    /// - Format a new client context and check no SSPI context is reported.
-+    /// - Format both ends after a handshake and check their roles.
-+    #[test]
-+    fn test_debug() {
-+        let config = ClientConfig::new().danger_accept_invalid_certs(true);
-+        let ctx = Context::client("localhost", &config).unwrap();
-+        assert_eq!(
-+            format!("{ctx:?}"),
-+            "Context { have_ctxt: false, server: false }"
-+        );
-+
-+        let (client, server) = established();
-+        assert_eq!(
-+            format!("{client:?}"),
-+            "Context { have_ctxt: true, server: false }"
-+        );
-+        assert_eq!(
-+            format!("{server:?}"),
-+            "Context { have_ctxt: true, server: true }"
-+        );
-+    }
-+
-     /// STATEMENT: Handshake-prefix length stops before non-handshake records while retaining partial handshake input.
-     ///
-     /// HOW:
-```
-
-**File**: `ntex-tls/src/schannel/mod.rs` (modified, +16/-0)
-```diff
-@@ -250,6 +250,9 @@ impl Credentials {
-     /// Retains the certificate alongside the handle. Failure is reported
-     /// directly; a modern-credentials error does not trigger a legacy retry.
-     fn acquire(direction: u32, flags: u32, cert: Option<Certificate>) -> io::Result<Self> {
-+        if let Some(cert) = &cert {
-+            cert.publish_chain();
-+        }
-         // Schannel keeps its own reference to the certificate
-         let mut certs = cert.as_ref().map(|cert| cert.as_ptr().cast_mut());
-         let (num_certs, certs_ptr) = match &mut certs {
-@@ -816,6 +819,19 @@ mod tests {
-         assert!(Arc::ptr_eq(&cred, &cfg.credentials().unwrap()));
-     }
- 
-+    /// STATEMENT: Debug output of credentials does not expose the Schannel handle.
-+    ///
-+    /// HOW:
-+    /// - Acquire client credentials and format them and their configuration.
-+    /// - Check the credentials are printed as an opaque `Credentials { .. }`.
-+    #[test]
-+    fn test_credentials_debug() {
-+        let cfg = ClientConfig::new();
-+        let cred = cfg.credentials().unwrap();
-+        assert_eq!(format!("{cred:?}"), "Credentials { .. }");
-+        assert!(format!("{cfg:?}").contains("Credentials { .. }"), "{cfg:?}");
-+    }
-+
-     /// STATEMENT: ALPN encoding produces the Schannel header and length-prefixed protocol list.
-     ///
-     /// HOW:
-```
-
-**File**: `ntex-tls/src/win.rs` (modified, +36/-16)
-```diff
-@@ -4,19 +4,19 @@
- //! tied to the lifetime of their owner (an owned context, a chain or a store enumeration).
- use std::{io, ptr, ptr::NonNull};
- 
--use windows_sys::Win32::Foundation::FILETIME;
-+use windows_sys::Win32::Foundation::{CRYPT_E_EXISTS, FILETIME};
- use windows_sys::Win32::Security::Cryptography::{
-     CERT_CHAIN_CONTEXT, CERT_CHAIN_PARA, CERT_CONTEXT, CERT_FIND_SHA1_HASH,
--    CERT_FIND_SUBJECT_STR_W, CERT_INFO, CERT_STORE_ADD_ALWAYS, CERT_STORE_CREATE_NEW_FLAG,
--    CERT_STORE_OPEN_EXISTING_FLAG, CERT_STORE_PROV_MEMORY, CERT_STORE_PROV_SYSTEM_W,
--    CERT_STORE_READONLY_FLAG, CRYPT_INTEGER_BLOB, CRYPT_VERIFY_CERT_SIGN_ISSUER_CERT,
--    CRYPT_VERIFY_CERT_SIGN_SUBJECT_CERT, CertAddEncodedCertificateToStore, CertCloseStore,
--    CertCreateCertificateContext, CertDuplicateCertificateContext, CertEnumCertificatesInStore,
--    CertFindCertificateInStore, CertFreeCertificateChain, CertFreeCertificateContext,
--    CertGetCertificateChain, CertOpenStore, CertVerifyTimeValidity,
--    CryptVerifyCertificateSignatureEx, HCERTCHAINENGINE, HCERTSTORE, MS_KEY_STORAGE_PROVIDER,
--    NCRYPT_HANDLE, NCryptFreeObject, NCryptOpenStorageProvider, PFXImportCertStore, PFXIsPFXBlob,
--    PKCS_7_ASN_ENCODING, X509_ASN_ENCODING,
-+    CERT_FIND_SUBJECT_STR_W, CERT_INFO, CERT_STORE_ADD_ALWAYS, CERT_STORE_ADD_NEW,
-+    CERT_STORE_CREATE_NEW_FLAG, CERT_STORE_OPEN_EXISTING_FLAG, CERT_STORE_PROV_MEMORY,
-+    CERT_STORE_PROV_SYSTEM_W, CERT_STORE_READONLY_FLAG, CRYPT_INTEGER_BLOB,
-+    CRYPT_VERIFY_CERT_SIGN_ISSUER_CERT, CRYPT_VERIFY_CERT_SIGN_SUBJECT_CERT,
-+    CertAddEncodedCertificateToStore, CertCloseStore, CertCreateCertificateContext,
-+    CertDuplicateCertificateContext, CertEnumCertificatesInStore, CertFindCertificateInStore,
-+    CertFreeCertificateChain, CertFreeCertificateContext, CertGetCertificateChain, CertOpenStore,
-+    CertVerifyTimeValidity, CryptVerifyCertificateSignatureEx, HCERTCHAINENGINE, HCERTSTORE,
-+    MS_KEY_STORAGE_PROVIDER, NCRYPT_HANDLE, NCryptFreeObject, NCryptOpenStorageProvider,
-+    PFXImportCertStore, PFXIsPFXBlob, PKCS_7_ASN_ENCODING, X509_ASN_ENCODING,
- };
- use windows_sys::core::{HRESULT, PCWSTR};
- 
-@@ -296,14 +296,25 @@ impl CertStore {
-     ///
-     /// `location` is a `CERT_SYSTEM_STORE_*` location flag.
-     pub(crate) fn open_system(location: u32, name: &str) -> io::Result<Self> {
-+        Self::system(location | CERT_STORE_READONLY_FLAG, name)
-+    }
-+
-+    /// Opens an existing system store for writing, a missing store is not created.
-+    ///
-+    /// Fails if the caller has no write access, see [`Self::open_system`].
-+    pub(crate) fn open_system_writable(location: u32, name: &str) -> io::Result<Self> {
-+        Self::system(location, name)
-+    }
-+
-+    fn system(flags: u32, name: &str) -> io::Result<Self> {
-         let name = wide(name);
-         // SAFETY: the system provider takes a NUL terminated wide store name.
-         Self::from_handle(unsafe {
-             CertOpenStore(
-                 CERT_STORE_PROV_SYSTEM_W,
-                 0,
-                 0,
--                location | CERT_STORE_READONLY_FLAG | CERT_STORE_OPEN_EXISTING_FLAG,
-+                flags | CERT_STORE_OPEN_EXISTING_FLAG,
-                 name.as_ptr().cast(),
-             )
-         })
-@@ -325,7 +336,7 @@ impl CertStore {
-         self.0.as_ptr()
-     }
- 
--    fn add(&self, der: &[u8], out: *mut *mut CERT_CONTEXT) -> io::Result<()> {
-+    fn add(&self, der: &[u8], disposition: u32, out: *mut *mut CERT_CONTEXT) -> io::Result<()> {
-         let len = len32(der, "certificate")?;
-         // SAFETY: the store is open, `der` is readable for `len` bytes and `out` is a valid
-         // out pointer or null.
-@@ -335,7 +346,7 @@ impl CertStore {
-                 X509_ASN_ENCODING,
-                 der.as_ptr(),
-                 len,
--                CERT_STORE_ADD_ALWAYS,
-+                disposition,
-                 out,
-             )
-         };
-@@ -349,14 +360,23 @@ impl CertStore {
-     /// Adds a DER certificate and returns the store's context.
-     pub(crate) fn add_encoded(&self, der: &[u8]) -> io::Result<CertContext> {
-         let mut out = ptr::null_mut();
--        self.add(der, &raw mut out)?;
-+        self.add(der, CERT_STORE_ADD_ALWAYS, &raw mut out)?;
-         // SAFETY: a successful call returns an owned reference.
-         unsafe { CertContext::from_raw(out) }.ok_or_else(|| io::Error::other("no context"))
-     }
- 
-     /// Adds a DER certificate.
-     pub(crate) fn add_encoded_only(&self, der: &[u8]) -> io::Result<()> {
--        self.add(der, ptr::null_mut())
-+        self.add(der, CERT_STORE_ADD_ALWAYS, ptr::null_mut())
-+    }
-+
-+    /// Adds a DER certificate unless the store has it, returns whether it was added.
-+    pub(crate) fn add_encoded_new(&self, der: &[u8]) -> io::Result<bool> {
-+        match self.add(der, CERT_STORE_ADD_NEW, ptr::null_mut()) {
-+            Ok(()) => Ok(true),
-+            Err(e) if e.raw_os_error() == Some(CRYPT_E_EXISTS) => Ok(false),
-+            Err(e) => E
++    /// A runtime that catches the panics of its tasks would break this.
+     fn drop_stream(&mut self, id: usize) {
+         // Dropping while `StreamOps` handling event. The item is gone if
+         // `cleanup()` already released it.
 ```
 
 ---
 
-### Incident Patch 2: `973836a5` (2026-12-08)
-**Commit Message**: Fix chain ordering
+### Incident Patch 2: `ef791950` (2026-12-12)
+**Commit Message**: Fix aliasing of the IOCP read op when a read ends the connection
 
-* chain ordering (`Identity::ordered_chain`, `ClientIdentity`) sets self-signed
-  certificates aside before walking the chain, so a CA's cross-signed
-  certificate or a key rollover link is served instead of a self-signed root
-  with the same subject; each step takes the first matching issuer in archive
-  order, and `include_root` appends the self-signed root that issued the last
-  served certificate (or the leaf)
+ReadOperation::read() took &mut self and kept it while IoContext calls
+ran filters, woke tasks and terminated the connection. A read that
+fails, after a peer reset for example, terminates the connection, which
+drops the stream's handle during the read. Its drop reads the op: the
+trace log in drop_weak_stream() takes its tag, and release_if_done()
+checks is_pending() in every build. Both alias the live &mut, which is
+undefined behavior.
 
-* chain ordering logs certificates excluded from the chain at info level, with
-  their subjects and issuers
+read() and notified() now take a raw pointer, like
+WriteOperation::write(), and borrow the op only to update its flags,
+never across an IoContext call. The socket, the fixed blocking and
+notify flags and a clone of the context are taken up front, so the recv
+closure does not touch the op. completed() ends its borrow before it
+reports an error through a cloned context or resumes the read.
 
-**File**: `ntex-tls/CHANGES.md` (modified, +12/-0)
+A test-only recv override fails the next recv without a syscall, which
+Miri cannot make. miri_read_reset_handle_drop_does_not_alias reads the
+op from the handle's drop during a reset read. Miri reports the
+protected &mut self of the old read() and passes with this change,
+under both stacked and tree 
+
+**File**: `ntex-net/CHANGES.md` (modified, +4/-0)
 ```diff
-@@ -1,5 +1,17 @@
- # Changes
+@@ -6,6 +6,10 @@
+   as errors instead of zero-byte transfers or successful connects, and a send
+   to a shut down socket as `BrokenPipe`
  
-+## [4.10.2] - 2026-12-08
++* iocp: Fix undefined behavior when a read terminates the connection, for
++  example after a peer reset: the read held a mutable borrow of its operation
++  while the stream's handle, dropped by the termination, read it
 +
-+* chain ordering (`Identity::ordered_chain`, `ClientIdentity`) sets self-signed
-+  certificates aside before walking the chain, so a CA's cross-signed
-+  certificate or a key rollover link is served instead of a self-signed root
-+  with the same subject; each step takes the first matching issuer in archive
-+  order, and `include_root` appends the self-signed root that issued the last
-+  served certificate (or the leaf)
-+
-+* chain ordering logs certificates excluded from the chain at info level, with
-+  their subjects and issuers
-+
- ## [4.10.1] - 2026-12-07
+ ## [4.14.1] - 2026-12-04
  
- * rustls: reuse a drained plaintext page for outgoing TLS records instead of
+ * The io-uring, polling and IOCP reactors send the writes that connections
 ```
 
-**File**: `ntex-tls/Cargo.toml` (modified, +1/-1)
+**File**: `ntex-net/src/iocp/ops.rs` (modified, +186/-60)
+```diff
+@@ -5,11 +5,16 @@ use windows_sys::Win32::{
+     Foundation::{ERROR_IO_PENDING, ERROR_NOT_FOUND, ERROR_OPERATION_ABORTED, GetLastError},
+     Networking::WinSock::{
+         SOCKET_ERROR, WSABUF, WSAECONNABORTED, WSAECONNRESET, WSAENETRESET, WSAETIMEDOUT,
+-        WSAEWOULDBLOCK, WSARecv, WSASend, recv,
++        WSAEWOULDBLOCK, WSARecv, WSASend,
+     },
+     System::IO::{CancelIoEx, OVERLAPPED},
+ };
+ 
++#[cfg(test)]
++use tests::recv;
++#[cfg(not(test))]
++use windows_sys::Win32::Networking::WinSock::recv;
++
+ use ntex_bytes::{BufMut, BytePages};
+ use ntex_io::{IoContext, IoTaskStatus};
+ use ntex_rt::syscall;
+@@ -141,16 +146,19 @@ impl ReadOperation {
+     }
+ 
+     /// Input is available, reads it unless reading is paused or closing.
+-    pub(crate) fn notified(&mut self, overlapped: *mut OVERLAPPED) {
++    ///
++    /// # Safety
++    ///
++    /// Same as for [`read`](Self::read).
++    pub(crate) unsafe fn notified(this: *mut Self, overlapped: *mut OVERLAPPED) {
++        // SAFETY: the caller guarantees `this` is live and not borrowed, the
++        // borrow ends before the read
++        let rd = unsafe { &*this };
+         #[cfg(feature = "trace")]
+-        log::trace!(
+-            "{}: RcvNotify({}) {:?}",
+-            self.ctx.tag(),
+-            self.io,
+-            self.flags
+-        );
+-        if !self.flags.intersects(Flags::PAUSED | Flags::CLOSING) {
+-            self.read(overlapped);
++        log::trace!("{}: RcvNotify({}) {:?}", rd.ctx.tag(), rd.io, rd.flags);
++        if !rd.flags.intersects(Flags::PAUSED | Flags::CLOSING) {
++            // SAFETY: guaranteed by the caller
++            unsafe { Self::read(this, overlapped) };
+         }
+     }
+ 
+@@ -237,28 +245,48 @@ impl ReadOperation {
+     ///
+     /// `overlapped` is the read op's kernel header, null for a socket read
+     /// through notifications, which never waits with a recv.
+-    pub(crate) fn read(&mut self, overlapped: *mut OVERLAPPED) {
+-        self.flags.remove(Flags::PAUSED);
+-        if self.flags.contains(Flags::WAITING) {
+-            return;
+-        }
++    ///
++    /// `IoContext` calls run filters and wake tasks, and can terminate the
++    /// connection, which drops its handle. These can access the op, so it is
++    /// never borrowed across them, as for [`WriteOperation::write_with`].
++    ///
++    /// # Safety
++    ///
++    /// `this` must point to a live read op that is not borrowed for the
++    /// duration of the call, and `overlapped` must be its kernel header, or
++    /// null if it has none.
++    pub(crate) unsafe fn read(this: *mut Self, overlapped: *mut OVERLAPPED) {
++        let (io, ctx, blocking, notify) = {
++            // SAFETY: the caller guarantees `this` is live and not borrowed,
++            // the borrow ends before anything else runs
++            let rd = unsafe { &mut *this };
++            rd.flags.remove(Flags::PAUSED);
++            if rd.flags.contains(Flags::WAITING) {
++                return;
++            }
+ 
+-        #[cfg(feature = "trace")]
+-        log::trace!("{}: Rcv({})", self.ctx.tag(), self.io);
++            #[cfg(feature = "trace")]
++            log::trace!("{}: Rcv({})", rd.ctx.tag(), rd.io);
++
++            // both are fixed once the stream is registered
++            let blocking = rd.flags.contains(Flags::BLOCKING);
++            let notify = rd.flags.contains(Flags::NOTIFY);
++            (rd.io, rd.ctx.clone(), blocking, notify)
++        };
+ 
+         // A blocking socket is only read once it has been reported readable
+-        let mut readable = !self.flags.contains(Flags::BLOCKING);
++        let mut readable = !blocking;
+         loop {
+             if readable {
+                 // a read that fills the buffer is likely to leave more input
+                 // behind, a shorter one most likely drained the socket
+                 let mut drained = false;
+                 let mut ended = Flags::empty();
+-                let st = self.ctx.with_read_buf(|buf| {
++                let st = ctx.with_read_buf(|buf| {
+                     let chunk = buf.chunk_mut();
+                     let len = i32::try_from(chunk.len()).unwrap_or(i32::MAX);
+                     // SAFETY: The live socket writes at most `len` bytes into this borrowed spare chunk.
+-                    let res = unsafe { recv(self.io as _, chunk.as_mut_ptr(), len, 0) };
++                    let res = unsafe { recv(io as _, chunk.as_mut_ptr(), len, 0) };
+                     if res == SOCKET_ERROR {
+                         let err = io::Error::last_os_error();
+                         if err.raw_os_error() == Some(WSAEWOULDBLOCK) {
+@@ -275,27 +303,29 @@ impl ReadOperation {
+                         let size = usize::try_from(res).unwrap_or_default();
+                         // a queued FIN raises no edge after a short read, so a
+                         // notified socket is read until it would block
+-                        drained = res < len && !self.flags.contains(Flags::NOTIFY);
++                        drained = res < le
+```
+
+**File**: `ntex-net/src/iocp/stream.rs` (modified, +9/-6)
+```diff
+@@ -243,8 +243,9 @@ struct StreamItem {
+     addr: Option<net::SocketAddr>,
+     // Boxed so that a reference to the item does not cover them: a recv that
+     // completes immediately runs the read filters inside `ReadOperation::read()`,
+-    // and a write they issue borrows the item while that `&mut` is live. This
+-    // also keeps their addresses stable while the slab grows and moves items.
++    // and a write they issue borrows the item while the read is in progress.
++    // This also keeps their addresses stable while the slab grows and moves
++    // items.
+     ops: OpPairBox<ops::ReadOperation, ops::WriteOperation>,
+     close: Option<pool::Sender<io::Result<()>>>,
+ }
+@@ -459,7 +460,7 @@ impl Handler for StreamOpsHandler {
+         });
+         if let Some((op, overlapped)) = op {
+             // SAFETY: see `StreamCtl::read()`
+-            unsafe { (*op).notified(overlapped) };
++            unsafe { ops::ReadOperation::notified(op, overlapped) };
+         }
+     }
+ 
+@@ -676,9 +677,11 @@ impl StreamCtl {
+             // stable. It is only freed once this handle is dropped or the
+             // reactor stops. A close only starts from `shutdown()`, never from
+             // within the read.
+-            // A write issued from within the read borrows the item, which does
+-            // not overlap the boxed payload. Neither borrow covers the header.
+-            unsafe { (*op).read(overlapped) };
++            // No borrow of the op is taken here, and the read holds none while
++            // it runs filters, wakes tasks or terminates the connection, so the
++            // stream's handle and a write issued from within the read can
++            // access the item.
++            unsafe { ops::ReadOperation::read(op, overlapped) };
+         }
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `92e1c1d4` (2026-12-13)
+**Commit Message**: Drop futures spawned without a runtime instead of panicking
+
+spawn(), spawn_detached(), rt::spawn(), rt::spawn_detached() and
+spawn_sendable() no longer panic when no runtime is active on the
+current thread. The future is dropped without running, a warning with
+the caller's location is logged, and the returned handle is finished
+and resolves to JoinError.
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ ntex-io = "4.10.1"
+ ntex-macros = "4.8.0"
+ ntex-net = "4.14.2"
+ ntex-router = "2.3.0"
+-ntex-rt = "4.11.0"
++ntex-rt = "4.12.0"
+ ntex-server = "4.8.1"
+ ntex-service = "5.10.2"
+ ntex-tls = "4.12.0"
+```
+
+**File**: `docs/4-runtime.md` (modified, +5/-2)
+```diff
+@@ -79,8 +79,11 @@ async fn main() {
+ ```
+ 
+ Neither the future nor its result needs to be `Send`. The future must be
+-`'static`, so use `async move` when it captures owned values. Calling `spawn()`
+-outside a running ntex runtime panics.
++`'static`, so use `async move` when it captures owned values. Outside a running
++runtime, `spawn()` does not panic: it drops the future without running it and
++logs a warning, and awaiting the returned handle gives a `JoinError`. With the
++Tokio backend, calling it inside a Tokio runtime but outside a `LocalSet` still
++panics; ntex systems always run one.
+ 
+ Await the returned [`JoinHandle`] when you need the task's output. If you no
+ longer need the work, call `cancel()`. Use `is_finished()` to check whether it
+```
+
+**File**: `ntex-rt/CHANGES.md` (modified, +8/-0)
+```diff
+@@ -1,5 +1,13 @@
+ # Changes
+ 
++## [4.12.0] - 2026-12-14
++
++* `spawn()`, `spawn_detached()`, `rt::spawn()`, `rt::spawn_detached()` and
++  `spawn_sendable()` no longer panic without a runtime on the current thread.
++  They drop the future without running it and log a warning, and the returned
++  handle resolves to `JoinError`. With the `tokio` feature this applies outside
++  any Tokio runtime; inside one, spawning outside a `LocalSet` still panics
++
+ ## [4.11.0] - 2026-12-03
+ 
+ * Add a precise timer wheel with 1 ms precision at any delay,
+```
+
+**File**: `ntex-rt/Cargo.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [package]
- name = "ntex-tls"
--version = "4.10.1"
-+version = "4.10.2"
+ name = "ntex-rt"
+-version = "4.11.0"
++version = "4.12.0"
  authors = ["ntex contributors <team@ntex.rs>"]
- description = "An implementation of SSL streams for ntex backed by OpenSSL"
+ description = "ntex runtime"
  keywords = ["network", "framework", "async", "futures"]
 ```
 
-**File**: `ntex-tls/src/x509/identity.rs` (modified, +220/-31)
+**File**: `ntex-rt/src/handle.rs` (modified, +24/-8)
 ```diff
-@@ -368,9 +368,18 @@ impl Identity {
-     /// Chain to present after the leaf: the archive certificates ordered from the leaf's
-     /// issuer upwards.
-     ///
--    /// The self-signed root is appended only if `include_root` is set. Issuers must match the
--    /// certificate's issuer metadata and verify its signature; unrelated certificates are
--    /// dropped with a warning and a self-signed leaf gets no chain.
-+    /// Self-signed certificates are set aside first: clients must already trust a root, and a
-+    /// CA's cross-signed certificate has the same subject as its self-signed root, so the
-+    /// root could otherwise end the walk early. Each step takes the first remaining
-+    /// certificate, in archive order, that issued the previous one (issuer metadata matches
-+    /// and the signature verifies) and the walk stops when none did. A self-issued
-+    /// certificate whose signature doesn't verify with its own key (a key rollover link) is
-+    /// not self-signed and stays in the walk.
-+    ///
-+    /// If `include_root` is set, the first self-signed certificate that issued the last
-+    /// presented certificate (or the leaf) is appended. Certificates the walk doesn't reach
-+    /// are dropped and logged at info level. A self-signed leaf gets no chain, and any
-+    /// provided chain is logged as a warning.
-     ///
-     /// # Errors
-     /// Certificate decoding errors or [`Error::Backend`] when the selected crypto provider
-@@ -564,50 +573,79 @@ impl fmt::Debug for ClientIdentity {
-     }
+@@ -13,15 +13,22 @@ pub(crate) type SpawnLocation = &'static Location<'static>;
+ /// the handle detaches the task unless [`cancel_on_drop`](Self::cancel_on_drop)
+ /// is enabled.
+ /// Awaiting it yields the task's output, or an error if no output is available,
+-/// for example after cancellation, a task panic, or runtime shutdown.
++/// for example after cancellation, a task panic, runtime shutdown, or spawning
++/// without a runtime.
+ #[derive(Debug)]
+ pub struct JoinHandle<T> {
+-    task: Task<T>,
++    // `None` if the future was dropped because no runtime was active
++    task: Option<Task<T>>,
  }
  
--/// Orders the archive certificates into the presented chain: intermediates from the leaf's
--/// issuer upwards, followed by the self-signed root if `include_root` is set.
--///
--/// Issuers must match the certificate's issuer metadata and verify its signature.
--/// Unrelated certificates are dropped with a warning; a self-signed leaf gets no chain.
-+/// Orders the archive certificates into the presented chain, see [`Identity::ordered_chain`].
- fn order_chain(
-     leaf: &Certificate,
-     extras: Vec<Certificate>,
-     include_root: bool,
- ) -> Result<Vec<Certificate>, Error> {
--    let mut current = leaf.clone();
--    if crypto::is_self_signed(&current)? {
-+    if crypto::is_self_signed(leaf)? {
-         if !extras.is_empty() {
--            log::warn!("TLS certificate is self-signed, but certificate chain was provided");
-+            log::warn!(
-+                "TLS certificate is self-signed, but certificate chain was provided. Excluded: [{}]",
-+                describe_certs(&extras)
-+            );
-         }
-         return Ok(Vec::new());
-     }
--    let mut extras = extras;
--    let mut chain = Vec::new();
--    loop {
--        let mut issuer = None;
--        for (pos, candidate) in extras.iter().enumerate() {
--            if crypto::is_issuer(&current, candidate)? {
--                issuer = Some(pos);
--                break;
--            }
--        }
--        let Some(pos) = issuer else { break };
--        let cert = extras.swap_remove(pos);
-+
-+    // A CA's cross-signed certificate has the same subject as its self-signed root,
-+    // so a root left among the candidates could end the walk early.
-+    let mut roots = Vec::new();
-+    let mut candidates = Vec::new();
-+    for cert in extras {
-         if crypto::is_self_signed(&cert)? {
--            if include_root {
--                chain.push(cert);
--            }
--            break;
-+            roots.push(cert);
-+        } else {
-+            candidates.push(cert);
-         }
--        chain.push(cert.clone());
--        current = cert;
-     }
--    if !extras.is_empty() {
--        log::warn!("TLS certificate chain contains extra certificates");
-+
-+    let mut chain = Vec::new();
-+    while let Some(pos) = find_issuer(chain.last().unwrap_or(leaf), &candidates)? {
-+        chain.push(candidates.remove(pos));
-+    }
-+    if include_root && let Some(pos) = find_issuer(chain.last().unwrap_or(leaf), &roots)? {
-+        chain.push(roots.remove(pos));
+ impl<T> JoinHandle<T> {
+     pub(crate) fn new(task: Task<T>) -> Self {
+-        JoinHandle { task }
++        JoinHandle { task: Some(task) }
 +    }
 +
-+    if !roots.is_empty() || !candidates.is_empty() {
-+        log::info!(
-+            "Excluded certificates from the provided TLS certificate bundle. Served: [{}]. \
-+             Excluded self-signed: [{}]. Excluded not linked to the leaf certificate: [{}]",
-+            describe_certs(&chain),
-+            describe_certs(&roots),
-+            describe_certs(&candidates),
-+        );
++    /// Returns a finished handle without a task, it resolves to [`JoinError`].
++    pub(crate) fn empty() -> Self {
++        JoinHandle { task: None }
      }
-     Ok(chain)
- }
  
-+/// Position of the first certificate in `candidates` that issued `cert`.
-+fn find_issuer(cert: &Certificate, candidates: &[Certificate]) -> Result<Option<usize>, Error> {
-+    for (pos, candidate) in candidates.iter().enumerate() {
-+        if crypto::is_issuer(cert, candidate)? {
-+            return Ok(Some(pos));
+     /// Requests cancellation when this handle is dropped instead of detaching the task.
+@@ -31,7 +38,9 @@ impl<T> JoinHandle<T> {
+     /// method still overrides this setting.
+     #[must_use]
+     pub fn cancel_on_drop(self) -> Self {
+-        self.task.set_cancel_on_drop(true);
++        if let Some(task) = &self.task {
++            task.set_cancel_on_drop(true);
 +        }
-+    }
-+    Ok(None)
-+}
-+
-+/// Formats certificates as `(subject: .., issuer: ..)` entries for logs.
-+fn describe_certs(certs: &[Certificate]) -> String {
-+    certs
-+        .iter()
-+        .map(|cert| {
-+            format!(
-+                "(subject: {:?
+         self
+     }
+ 
+@@ -40,7 +49,9 @@ impl<T> JoinHandle<T> {
+     /// The future is dropped when the runtime next processes the task, or
+     /// during runtime shutdown. A running poll is not interrupted.
+     pub fn cancel(self) {
+-        self.task.cancel();
++        if let Some(task) = self.task {
++            task.cancel();
++        }
+     }
+ 
+     /// Detaches the task so it continues running independently.
+@@ -51,20 +62,25 @@ impl<T> JoinHandle<T> {
+         note = "Drop the handle instead if cancel_on_drop() is not enabled"
+     )]
+     pub fn detach(self) {
+-        self.task.set_cancel_on_drop(false);
++        if let Some(task) = &self.task {
++            task.set_cancel_on_drop(false);
++        }
+     }
+ 
+     /// Returns `true` if the task completed or was closed without an output.
+     pub fn is_finished(&self) -> bool {
+-        self.task.is_finished()
++        self.task.as_ref().is_none_or(Task::is_finished)
+     }
+ }
+ 
+ impl<T> Future for JoinHandle<T> {
+     type Output = Result<T, JoinError>;
+ 
+     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+-        self.task.poll_join(cx).map(|out| out.ok_or(JoinError))
++        match &mut self.task {
++            Some(task) => task.poll_join(cx).map(|out| out.ok_or(JoinError)),
++            None => Poll::Ready(Err(JoinError)),
++        }
+     }
+ }
+ 
 ```
 
-**File**: `ntex/CHANGES.md` (modified, +1/-1)
+**File**: `ntex-rt/src/lib.rs` (modified, +3/-1)
 ```diff
-@@ -1,6 +1,6 @@
- # Changes
+@@ -5,7 +5,9 @@
+ //! thread, allowing tasks to use types that are not `Send`.
+ //!
+ //! Use [`System::build()`] to configure a system, [`spawn()`] to start a local
+-//! task, and [`spawn_blocking()`] for blocking work.
++//! task, and [`spawn_blocking()`] for blocking work. Without a runtime on the
++//! current thread, [`spawn()`] drops the future without running it, and its
++//! handle resolves to [`JoinError`].
+ //!
+ //! Local [`JoinHandle`]s are neither `Send` nor `Sync`, even for `Send` outputs.
+ //! They detach on drop by default. Use [`JoinHandle::cancel_on_drop()`] to
+```
+
+**File**: `ntex-rt/src/rt/mod.rs` (modified, +20/-10)
+```diff
+@@ -3,8 +3,9 @@
+ //! This module always uses the native scheduler, regardless of which runtime
+ //! backend is selected at the crate root. Its spawning functions and handles
+ //! are re-exported at the crate root when neither `tokio` nor `compio` is enabled.
+-//! The free spawning functions require an active [`Runtime`], not an active
+-//! [`System`](crate::System).
++//! The free spawning functions use the active [`Runtime`], not the active
++//! [`System`](crate::System). Without one, they drop the future without
++//! running it.
+ //!
+ //! A [`Driver`] supplies the event loop and interprets the [`PollResult`]
+ //! returned by [`Runtime::poll`]. [`Runtime::block_on`] installs the native
+@@ -87,18 +88,23 @@ pub fn now() -> Instant {
+ /// the join handle is held, the task stays pending instead. The Tokio and
+ /// Compio adapters keep such tasks until the runtime shuts down.
+ ///
+-/// # Panics
+-///
+-/// Panics if no native runtime is active on the current thread.
++/// Without a native runtime on the current thread, or while the runtime shuts
++/// down, the future is dropped without running, a warning is logged, and the
++/// returned handle is finished and resolves to [`JoinError`].
+ #[track_caller]
+ pub fn spawn<F>(fut: F) -> JoinHandle<F::Output>
+ where
+     F: Future + 'static,
+ {
+     let location = Location::caller();
++    if !CURRENT_RUNTIME.is_set() {
++        crate::task::no_runtime(location);
++        drop(fut);
++        return JoinHandle::empty();
++    }
+     let fut = crate::task::wrap(fut);
+     // SAFETY: The current runtime is owner-local, and the wrapped future is `'static`.
+-    Runtime::with_current(|rt| unsafe { rt.spawn_at(fut, location) })
++    CURRENT_RUNTIME.with(|rt| unsafe { rt.spawn_at(fut, location) })
+ }
  
--## [4.12.4] - 2026-12-xx
-+## [4.12.4] - 2026-12-08
+ /// Spawns a future on the current thread without a join handle.
+@@ -108,18 +114,22 @@ where
+ /// does not create a join handle. Without a handle, the task is cancelled as
+ /// soon as it is pending and no clone of its waker is stored, see [`spawn()`].
+ ///
+-/// # Panics
+-///
+-/// Panics if no native runtime is active on the current thread.
++/// Without a native runtime on the current thread, or while the runtime shuts
++/// down, the future is dropped without running and a warning is logged.
+ #[track_caller]
+ pub fn spawn_detached<F>(fut: F)
+ where
+     F: Future + 'static,
+ {
+     let location = Location::caller();
++    if !CURRENT_RUNTIME.is_set() {
++        crate::task::no_runtime(location);
++        drop(fut);
++        return;
++    }
+     let fut = crate::task::wrap(fut);
+     // SAFETY: The current runtime is owner-local, and the wrapped future is `'static`.
+-    Runtime::with_current(|rt| unsafe { rt.spawn_detached_at(fut, location) });
++    CURRENT_RUNTIME.with(|rt| unsafe { rt.spawn_detached_at(fut, location) });
+ }
  
- * web: Avoid rescanning field names when extracting `Query<T>` from an unescaped query string
+ /// Log target of the scheduler, also used by its submodules.
+```
+
+**File**: `ntex-rt/src/rt_compio.rs` (modified, +27/-14)
+```diff
+@@ -1,3 +1,4 @@
++use std::panic::Location;
+ use std::sync::{Arc, atomic::AtomicU64, atomic::Ordering};
+ use std::task::{Context, Poll, ready};
+ use std::time::{Duration, Instant};
+@@ -117,12 +118,10 @@ pub fn set_stopping(stopping: bool) {
+ /// without one no task callbacks are applied.
+ ///
+ /// If the runtime is shutting down, the future is dropped without running and
+-/// the returned handle resolves to [`JoinError`].
+-///
+-/// # Panics
+-///
+-/// Panics if no Compio runtime is active when a task must be spawned.
++/// the returned handle resolves to [`JoinError`]. Outside a Compio runtime,
++/// the future is dropped the same way and a warning is logged.
+ #[inline]
++#[track_caller]
+ pub fn spawn<F>(f: F) -> JoinHandle<F::Output>
+ where
+     F: Future + 'static,
+@@ -132,20 +131,25 @@ where
+         return JoinHandle::new(None);
+     }
  
+-    JoinHandle::new(Some(compio_runtime::spawn(crate::task::wrap(f))))
++    match compio_runtime::Runtime::try_with_current(|rt| rt.spawn(crate::task::wrap(f))) {
++        Ok(task) => JoinHandle::new(Some(task)),
++        Err(spawn) => {
++            crate::task::no_runtime(Location::caller());
++            drop(spawn);
++            JoinHandle::new(None)
++        }
++    }
+ }
+ 
+ #[inline]
++#[track_caller]
+ /// Spawns a future on the current thread without a join handle.
+ ///
+ /// Like [`spawn()`], this applies registered task callbacks and supports
+ /// non-`Send` futures and outputs. The output is discarded on completion, and no
+ /// ntex join handle is returned. If the runtime is shutting down, the future
+-/// is dropped without running.
+-///
+-/// # Panics
+-///
+-/// Panics if no Compio runtime is active when a task must be spawned.
++/// is dropped without running. Outside a Compio runtime, the future is dropped
++/// the same way and a warning is logged.
+ pub fn spawn_detached<F>(f: F)
+ where
+     F: Future + 'static,
+@@ -154,7 +158,14 @@ where
+         drop(f);
+         return;
+     }
+-    compio_runtime::spawn(crate::task::wrap(f)).detach();
++
++    match compio_runtime::Runtime::try_with_current(|rt| rt.spawn(crate::task::wrap(f))) {
++        Ok(task) => task.detach(),
++        Err(spawn) => {
++            crate::task::no_runtime(Location::caller());
++            drop(spawn);
++        }
++    }
+ }
+ 
+ /// Error returned when a Compio-backed task ends without an output.
+@@ -176,7 +187,8 @@ impl std::error::Error for JoinError {}
+ ///
+ /// Returned by [`spawn()`]. Dropping the handle detaches the task unless
+ /// [`cancel_on_drop`](Self::cancel_on_drop) is enabled.
+-/// Awaiting it returns the task output or [`JoinError`] if the task ends without one.
++/// Awaiting it returns the task output or [`JoinError`] if the task ends without one,
++/// including when it was spawned outside a Compio runtime.
+ #[derive(Debug)]
+ pub struct JoinHandle<T> {
+     task: Option<compio_runtime::JoinHandle<T>>,
+@@ -225,7 +237,8 @@ impl<T> JoinHandle<T> {
+         self.cancel_on_drop = false;
+     }
+ 
+-    /// Returns `true` if the task has finished or was rejected during shutdown.
++    /// Returns `true` if the task has finished, or was rejected during shutdown
++    /// or because no Compio runtime was active.
+     pub fn is_finished(&self) -> bool {
+         match &self.task {
+             Some(t) => t.is_finished(),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1266** (2026-12-09): generic tls client  (@fafhrd91)
-- **PR #1265** (2026-12-08): Decode optimizations (@fafhrd91)
-- **PR #1264** (2026-12-08): Add cpu_count() (@fafhrd91)
-- **PR #1263** (2026-12-08): Alloc optimizations (@fafhrd91)
-- **PR #1262** (2026-12-07): web: `Query<T>` borrows plain query fields without running form decod… (@fafhrd91)
-- **PR #1261** (2026-12-07): Gzip state (@fafhrd91)
+- **PR #1273** (2026-12-13): Drop futures spawned without a runtime instead of panicking (@fafhrd91)
+- **PR #1272** (2026-12-13): x509: expose `OpensslCaCerts` (under the `openssl` feature) to use Op… (@fafhrd91)
+- **PR #1271** (closed): Srv backlog (@fafhrd91)
+- **PR #1270** (2026-12-13): Request large listen backlogs with SOMAXCONN_HINT on Windows (@fafhrd91)
+- **PR #1269** (2026-12-13): Rename the secure TLS APIs to tls (@fafhrd91)
+- **PR #1268** (2026-12-12): Iocp hardening (@fafhrd91)
 
 ---
 
@@ -3074,31 +3198,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schannel tests
+## X. iocp: Shut down the reactor when a task or a handler panics
 
 **RULE**:
-When implementing operations in `ntex-tls/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-net/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bad13a71`: schannel tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6995a38d`: iocp: Shut down the reactor when a task or a handler panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-tls/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-net/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* schannel: Schannel sends the chain it builds from the system stores, not the
-  certificates imported with an identity; like .NET, when the system can't
-  complete the chain, the imported certificates are added to the local machine
-  intermediate CA store (the current user's without access) the first time
-  credentials are acquired, self-signed roots only if the chain is still
-  partial
-
-* x509, Windows: `ClientIdentity::from_pkcs12` and PKCS#12 file sources failed
-  to find the private key; like .NET, the in-memory key is taken from the
-  certificate context, `CryptAcquireCertificatePrivateKey` only finds
-  persisted keys
+* iocp: Run the reactor shutdown when a task or a completion handler panics.
+  The runtime catches the panic, and the reactor was dropped with operations
+  in flight, so the kernel could complete them into freed memory. A panicking
+  handler factory also left the reactor without handlers
 
 ```
 
@@ -3109,4 +3226,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bad13a71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6995a38d` are properly handled with clean fallback behavior.

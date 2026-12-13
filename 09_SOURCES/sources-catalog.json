@@ -1045,8 +1045,8 @@
     "sourceUrl": "https://huggingface.co/FermionResearch/Phonon-2",
     "sourceVersion": "hf-fermionresearch-phonon-2",
     "license": "Open-Source",
-    "contentHash": "4cac1fecb4b83c825a2eac70265a865b2824fca30fd7a29352a2e08b451c58c7",
-    "lastHarvestedAt": "2026-12-12T03:59:41.787Z",
+    "contentHash": "fd8292bccf7331e29c8fea0181d7ca6600b20c0703fb3433addbb7b4b63ea8a2",
+    "lastHarvestedAt": "2026-12-13T23:58:34.660Z",
     "learningId": "learn-huggingface-fermionresearch-phonon-2"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "6ec30544",
+    "sourceVersion": "92e1c1d4",
     "license": "Apache-2.0",
-    "contentHash": "3ca2484214a9dadd2b7d631b4450ccb413897f4ccb6ae1d412615b217ce27577",
-    "lastHarvestedAt": "2026-12-09T22:42:08.858Z",
+    "contentHash": "cb095bc9e2770c91b430f884ccfb230e49b5d981ef22fa6f6737a9c4964001a5",
+    "lastHarvestedAt": "2026-12-13T23:58:37.514Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {

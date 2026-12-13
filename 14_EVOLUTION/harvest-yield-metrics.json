@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T23:47:25.390Z",
-  "total_cycles_completed": 17669,
-  "total_learnings_persisted": 17669,
-  "total_rules_promoted": 15046,
+  "last_updated": "2026-12-13T23:58:37.520Z",
+  "total_cycles_completed": 17671,
+  "total_learnings_persisted": 17671,
+  "total_rules_promoted": 15047,
   "history": [
-    {
-      "timestamp": "2026-12-12T21:43:36.154Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T22:06:18.165Z",
-      "repository": "vasu-devs/JustHireMe",
-      "learningId": "learn-github-vasu-devs-justhireme",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T22:19:43.513Z",
       "repository": "iii-hq/iii",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T23:47:25.390Z",
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:34.666Z",
+      "repository": "FermionResearch/Phonon-2",
+      "learningId": "learn-huggingface-fermionresearch-phonon-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:58:37.520Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
