@@ -895,8 +895,8 @@
     "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceVersion": "hf-tongyi-mai-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "185ce57783aa96a8d4355c651632f307017bae78dfa6b8eb941603bba88d5949",
-    "lastHarvestedAt": "2026-12-12T01:22:36.688Z",
+    "contentHash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
+    "lastHarvestedAt": "2026-12-13T21:21:39.592Z",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-R5PX",
-    "timestamp": "2026-12-11T19:29:46.677Z",
-    "repository": "unsloth/Qwen-Image-2.1-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "6e222f52e8f0bb6db96c592abc06ae22880bb26cefa1fc6662530ea80a0b06b7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-RDZS",
     "timestamp": "2026-12-11T19:29:57.400Z",
     "repository": "kgateway-dev/kgateway",
@@ -7492,6 +7477,21 @@
     "contentHash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-MQRM",
+    "timestamp": "2026-12-13T21:21:39.586Z",
+    "repository": "Tongyi-MAI/Z-Image-Turbo",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

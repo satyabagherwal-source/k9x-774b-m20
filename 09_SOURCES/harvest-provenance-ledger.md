@@ -18753,3 +18753,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-13T21:07:51.202Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `b7d8af5c` | Multi-dimensional audit evidence | 2026-12-13T21:08:00.145Z |
 | `learn-dom-d-37e10f32` | `project://hf-cloudflare-clef-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | 2026-12-13T21:08:38.324Z |
+| `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-13T21:21:39.592Z |

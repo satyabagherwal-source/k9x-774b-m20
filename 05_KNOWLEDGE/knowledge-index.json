@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T21:08:42.313Z",
+  "last_updated": "2026-12-13T21:21:54.797Z",
   "total_verified_learnings": 9310,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -226259,7 +226259,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "185ce57783aa96a8d4355c651632f307017bae78dfa6b8eb941603bba88d5949",
+      "content_hash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
       "dossier_path": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -226268,7 +226268,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T01:22:36.390Z",
+      "verified_at": "2026-12-13T21:21:39.169Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226285,9 +226285,9 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "d6fdbdc71a549b9bfa533ed8fbf22c76ca7efeafa64beaa20c843a62e6d91510",
+      "content_hash": "40a5069f1790bbfcab24c37372c3b00e512c659f09a206f15dad70bd7cf3e5b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T01:22:36.988Z"
+      "persisted_at": "2026-12-13T21:21:40.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar",
@@ -226297,9 +226297,9 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "14aac6e15c326ae448acdf32eb0ad00d64ef0ab245bc152e0206ae2c9aa7b90c",
+      "content_hash": "e0d5d54d67459dbea92b2942ac7ddb65896dd6d4e286501fca5ba1a596defa7d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T01:22:57.224Z"
+      "persisted_at": "2026-12-13T21:21:51.727Z"
     },
     "learn-huggingface-meituan-longcat-longcat-2-5": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
@@ -235125,9 +235125,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a783917c305b6226792c8b491c8414b245a9cfdf7c30800e64dc756d4de8e0c3",
+      "content_hash": "36c31f2f12bd48b271d587b57c58934e1215f3bea76178b52541a7f3288268be",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T19:54:04.387Z"
+      "persisted_at": "2026-12-13T21:21:54.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235137,9 +235137,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "91dc9fc33e20fda1414770b3789585df3e00f79105a02a5dd7cafd700865017e",
+      "content_hash": "d51a04b52f1d2d2601abf719e7184b775fb29f543c4fd10891a5a611be407a0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T19:54:04.688Z"
+      "persisted_at": "2026-12-13T21:21:54.797Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -454645,13 +454645,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I3LQ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N1WS-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a453d32dc940fcfc5b58c290d69672f1e17daa5547c9fb6d10c4114df4026370",
+      "content_hash": "5e86ac8fbd2fe87bb513af08f44fac9fa7184fef9e60879abe01835c5c8ab6b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:54:04.095Z"
+      "persisted_at": "2026-12-13T21:21:54.028Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -483801,13 +483801,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-12KN-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N0UU-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "64ed165d1c47058f7ada6445554182c037882b550db848fb2ba20c0ef5dd9a90",
+      "content_hash": "fb104d2d471aa97610f60d7f7105f2a96bee867505ce46a38c8b948caf9a3ed7",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T16:24:52.295Z"
+      "persisted_at": "2026-12-13T21:21:52.663Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
