@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T19:53:49.044Z",
+  "last_updated": "2026-12-13T20:06:06.068Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1055,14 +1055,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "content_hash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
-      "verified_at": "2026-12-12T00:11:30.206Z",
+      "content_hash": "067b47d6d9c2a81ae0c925b807adb8267cf9c43396c0f1414afe1353f5432391",
+      "verified_at": "2026-12-13T20:05:58.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T00:11:30.206Z"
+      "last_updated": "2026-12-13T20:05:58.130Z"
     },
     "hexgrad/Kokoro-82M": {
       "repository": "hexgrad/Kokoro-82M",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "e16eca2fd18a4eb38510dc3157063484546336afdc2f22c08950735f7a711a32",
-      "verified_at": "2026-12-12T00:35:53.860Z",
+      "content_hash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
+      "verified_at": "2026-12-13T20:06:00.757Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T00:35:53.860Z"
+      "last_updated": "2026-12-13T20:06:00.757Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",
@@ -7701,14 +7701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-midudev-preguntas-entrevista-react",
-      "content_hash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
-      "verified_at": "2026-12-09T21:57:33.802Z",
+      "content_hash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
+      "verified_at": "2026-12-13T20:06:06.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:57:33.802Z"
+      "last_updated": "2026-12-13T20:06:06.067Z"
     },
     "Orange-Cyberdefense/GOAD": {
       "repository": "Orange-Cyberdefense/GOAD",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T19:54:04.387Z",
-  "total_records": 4018,
+  "last_updated": "2026-12-13T20:06:49.640Z",
+  "total_records": 4019,
   "domains": {
     "A": {
       "total": 40,
@@ -2297,7 +2297,7 @@
       ]
     },
     "H": {
-      "total": 1051,
+      "total": 1052,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3349,7 +3349,8 @@
         "DOM-H-8739E7EE",
         "domain_intelligence-technical-construction-intelligence-psrben-visionhope-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-psrben-visionhope-learnings-core-invarian",
-        "DOM-H-4DD8E169"
+        "DOM-H-4DD8E169",
+        "DOM-H-6BD79E79"
       ]
     },
     "I": {
@@ -13523,8 +13524,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-research-knowledge-intelligence-meta-llama-meta-ll.md",
       "repository": "meta-llama/Meta-Llama-3-8B",
-      "content_hash": "90e0875b63ba424814bb971934cbb9e7ab286bda9399564381d0347ae7978da2",
-      "created_at": "2026-12-12T00:11:30.652Z"
+      "content_hash": "e0c4d7ff158a1642947880c4176498464d382721b512e9f13374104fabed49c4",
+      "created_at": "2026-12-13T20:05:58.514Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants",
@@ -13589,8 +13590,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-learnings-research-knowledge-intelligence-hf-meta-.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
-      "content_hash": "df2aeadef8f07dc5e0ff7111438d1be9cbf72e17a42dff18858031cdd1f0c140",
-      "created_at": "2026-12-12T00:11:42.319Z"
+      "content_hash": "78b391a4344d10e002c42fe98177584ef2e56f0747887d66e23643d661e77ad9",
+      "created_at": "2026-12-13T20:06:12.804Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -59940,8 +59941,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "6b49d2aaed4fc4de90499fcb3bfaea3837a7a4104f65a542d89065f339425120",
-      "created_at": "2026-12-12T00:35:54.430Z"
+      "content_hash": "a35194b12e50e483ec523908b1d802b33b11c7467ccbd2cd9c1ea8203b95e95b",
+      "created_at": "2026-12-13T20:06:01.591Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -59949,8 +59950,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "c69ca40f944dce277414d15d7ca78e3b2c2e0c12b18fd2ef22c27bcceebdc2e1",
-      "created_at": "2026-12-12T00:36:12.698Z"
+      "content_hash": "75f080ff07d6945bf2d7e2300c05b5c9319dc7ed80f1f07dd92daefdb8bce8e1",
+      "created_at": "2026-12-13T20:06:11.419Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
@@ -62188,8 +62189,8 @@
       "title": "Technical Construction Intelligence: midudev/preguntas-entrevista-react Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-technical-construction-intelligence-midudev-p.md",
       "repository": "midudev/preguntas-entrevista-react",
-      "content_hash": "fcdd2f7cee833fc07bde552d76cef626548f135520faacc309068fcd074a9b5d",
-      "created_at": "2026-12-09T21:57:34.379Z"
+      "content_hash": "ae6d6cd7a43f2e6dbc069035f3259da3439ddc9ca58554ac3589e5198fafbc3d",
+      "created_at": "2026-12-13T20:06:06.813Z"
     },
     "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings",
@@ -62197,8 +62198,8 @@
       "title": "Technical Construction Intelligence: midudev-preguntas-entrevista-react-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-learnings-technical-construction-intelligence.md",
       "repository": "midudev-preguntas-entrevista-react-learnings",
-      "content_hash": "4888c38d57040d9a61bb8cabd90a69f2a7734c8cc122057d48e25a8a710d3ece",
-      "created_at": "2026-12-09T21:57:40.367Z"
+      "content_hash": "65f83f8cf16cb396eab6e25c4c4a8dea5db38fc99acea4b8591e87f8984e0d32",
+      "created_at": "2026-12-13T20:06:49.640Z"
     },
     "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
@@ -71138,6 +71139,54 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T17:30:57.989Z"
+    },
+    "DOM-H-6BD79E79": {
+      "record_id": "DOM-H-6BD79E79",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "J",
+          "id": "search_distribution",
+          "name": "Search & Distribution Intelligence"
+        }
+      ],
+      "title": "reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias",
+      "content": "When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "36f06fecf34fb9ee491c669a44907c9ba8184ed17bd302bdd4d462f3ccafa5d2",
+      "summary": "Prevents defects observed in production commit `c69afbc6`: reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias. Unva -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://midudev-preguntas-entrevista-react/midudev-preguntas-entrevista-react-learnings.md",
+        "source_version": "c69afbc6",
+        "observed_at": "2026-12-13T20:06:05.068Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (midudev-preguntas-entrevista-react)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of midudev-preguntas-entrevista-react"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "J"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.62,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T20:06:46.436Z"
     }
   }
 }

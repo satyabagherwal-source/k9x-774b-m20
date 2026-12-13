@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T19:53:49.040Z",
-  "total_cycles_completed": 17629,
-  "total_learnings_persisted": 17629,
-  "total_rules_promoted": 15027,
+  "last_updated": "2026-12-13T20:06:06.064Z",
+  "total_cycles_completed": 17632,
+  "total_learnings_persisted": 17632,
+  "total_rules_promoted": 15028,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:57:35.478Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T18:11:10.303Z",
-      "repository": "thinkingmachines/Inkling-2-Mini-Base",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T18:11:12.884Z",
-      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T18:11:27.745Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-13T19:53:49.040Z",
       "repository": "hexgrad/Kokoro-82M",
       "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:05:58.127Z",
+      "repository": "meta-llama/Meta-Llama-3-8B",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:06:00.754Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:06:06.064Z",
+      "repository": "midudev/preguntas-entrevista-react",
+      "learningId": "learn-github-midudev-preguntas-entrevista-react",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

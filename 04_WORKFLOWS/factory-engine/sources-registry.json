@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T19:54:00.232Z",
-    "lastVerified": "2026-12-13T19:54:00.232Z",
+    "lastChecked": "2026-12-13T20:06:09.924Z",
+    "lastVerified": "2026-12-13T20:06:09.924Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -86,9 +86,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-13T13:33:02.144Z",
+    "lastChecked": "2026-12-13T20:06:04.645Z",
     "revisionIdentifier": "908f8ab4",
-    "lastVerified": "2026-12-13T13:33:02.144Z"
+    "lastVerified": "2026-12-13T20:06:04.645Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T19:18:26.603Z",
-    "lastVerified": "2026-12-13T19:18:26.603Z",
+    "lastChecked": "2026-12-13T20:06:09.653Z",
+    "lastVerified": "2026-12-13T20:06:09.653Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -3265,5 +3265,70 @@
     "lastChecked": "2026-12-13T19:53:57.727Z",
     "revisionIdentifier": "e449d171",
     "lastVerified": "2026-12-13T19:53:57.727Z"
+  },
+  "mtkennerly-ludusavi": {
+    "name": "mtkennerly/ludusavi",
+    "officialUrl": "https://github.com/mtkennerly/ludusavi",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T20:05:59.013Z",
+    "lastVerified": "2026-12-13T20:05:59.013Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-llama-meta-llama-3-8b": {
+    "name": "meta-llama/Meta-Llama-3-8B",
+    "officialUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T20:05:57.081Z",
+    "lastVerified": "2026-12-13T20:05:57.081Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "067b47d6d9c2a81ae0c925b807adb8267cf9c43396c0f1414afe1353f5432391",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "midudev-preguntas-entrevista-react": {
+    "name": "midudev/preguntas-entrevista-react",
+    "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
+    "sourceType": "github",
+    "technology": "Astro",
+    "lastChecked": "2026-12-13T20:06:05.063Z",
+    "lastVerified": "2026-12-13T20:06:05.063Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "go-eagle-eagle": {
+    "name": "eagle",
+    "officialUrl": "https://github.com/go-eagle/eagle",
+    "lastChecked": "2026-12-13T20:06:02.249Z",
+    "revisionIdentifier": "b1301b09",
+    "lastVerified": "2026-12-13T20:06:02.249Z"
+  },
+  "erikgrinaker-toydb": {
+    "name": "toydb",
+    "officialUrl": "https://github.com/erikgrinaker/toydb",
+    "lastChecked": "2026-12-13T20:06:07.044Z",
+    "revisionIdentifier": "2d7cd32e",
+    "lastVerified": "2026-12-13T20:06:07.044Z"
   }
 }

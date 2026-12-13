@@ -18704,3 +18704,7 @@
 | `CYCLE-20261213-3C30` | `2026-12-13T19:42:35.244Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`2679b0d6...`) |
 | `CYCLE-20261213-3FX5` | `2026-12-13T19:42:40.217Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13881` | Yes (`1ce79f0a...`) |
 | `CYCLE-20261213-HRZ7` | `2026-12-13T19:53:49.027Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`ae574e30...`) |
+| `CYCLE-20261213-XEJN` | `2026-12-13T20:05:58.115Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`067b47d6...`) |
+| `CYCLE-20261213-XGKL` | `2026-12-13T20:06:00.741Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13882` | Yes (`3c75be31...`) |
+| `CYCLE-20261213-XKLO` | `2026-12-13T20:06:05.964Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md` | Yes (`51afa62c...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T20:06:46.504Z` | `midudev-preguntas-entrevista-react` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6BD79E79` [Domain H] | Yes (`36f06fec...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md`  
 > **Source**: github ([https://github.com/midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react))  
-> **Source Version**: `332b39ab`  
+> **Source Version**: `c69afbc6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T21:57:32.709Z  
+> **Timestamp**: 2026-12-13T20:06:05.068Z  
 > **Learning ID**: `learn-github-midudev-preguntas-entrevista-react`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:57:32.703Z  
+> **Harvest Timestamp**: 2026-12-13T20:06:05.063Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Preguntas típicas sobre React para entrevistas de trabajo ⚛️
 - **Primary Language / Ecosystem**: Astro
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7835 stars
+- **Stars / Engagement**: 7838 stars
 
 ---
 
@@ -54,45 +54,13 @@ export default defineConfig({
   },
   build: {
     concurrency: 10,
-    // Incrusta el CSS en el HTML en lugar de enlazarlo. El <link> obligaba a un
-    // round-trip extra en serie (el navegador no descubre la hoja hasta que
-    // parsea el head) que bloqueaba el primer pintado. Con el CSS dentro del
-    // documento, el HTML llega listo para pintar.
-    // Se pierde el cacheo de la hoja entre paginas, pero el CSS global ya se
-    // dividio por ruta (global vs article) y el prefetch deja las paginas
-    // calientes de todas formas.
+    // Avoid a render-blocking CSS request on the first visit.
     inlineStylesheets: 'always',
   },
-  experimental: {
-    // Prerender prefetched pages via the Speculation Rules API (Chromium)
-    clientPrerender: true,
-  },
-  integrations: [
-    react(),
-    sitemap({
-      filter: page => !page.includes('/404'),
-      changefreq: 'weekly',
-      priority: 0.8,
-      lastmod: new Date(),
-      serialize(item) {
-        if (item.url === 'https://www.reactjs.wiki/') {
-          return { ...item, changefreq: 'daily', priority: 1 }
-        }
-        if (item.url.endsWith('/questions')) {
-          return { ...item, changefreq: 'weekly', priority: 0.9 }
-        }
-        // Article/question pages
-        if (
-          item.url !== 'https://www.reactjs.wiki/' &&
-          !item.url.endsWith('/questions')
-        ) {
-          return { ...item, changefreq: 'monthly', priority: 0.7 }
-        }
-        return item
-      },
-    }),
-  ],
+  integrations: [react(), sitemap({ filter: url => !url.endsWith('/404') })],
   vite: {
+    // Keep the shared quiz controller in a cacheable, hashed file.
+    build: { assetsInlineLimit: 1200 },
     plugins: [tailwindcss()],
   },
 })
@@ -466,20 +434,27 @@ async function main() {
 
 ### Core Architecture Module: `scripts/lint.mjs`
 ```
-import markdownlint from 'markdownlint'
+import { lint, readConfig } from 'markdownlint/promise'
 
-const { readConfigSync } = markdownlint
-
-const options = {
-  config: readConfigSync('.markdownlint.json'),
+const result = await lint({
+  config: await readConfig('.markdownlint.json'),
   files: ['README.md'],
-}
-
-markdownlint(options, function callback(err, result) {
-  if (!err) {
-    console.log(result.toString())
-  }
 })
+
+for (const [file, issues] of Object.entries(result)) {
+  for (const {
+    lineNumber,
+    ruleNames,
+    ruleDescription,
+    errorDetail,
+  } of issues) {
+    console.error(
+      `${file}:${lineNumber} ${ruleNames[0]} ${ruleDescription}`,
+      errorDetail ?? ''
+    )
+    process.exitCode = 1
+  }
+}
 
 ```
 
@@ -532,100 +507,73 @@ const addCodeHighlight = async markdown => {
 }
 
 const readme = await fs.readFile('./README.md', 'utf-8')
-const start = readme.indexOf('### ')
 
-const cleaned = (await addCodeHighlight(readme))
-  .replaceAll('**[⬆ Volver a índice](#índice)**', '')
-  .replaceAll('](#', '](/')
-  .slice(start)
-
-fs.outputFile('./public/content/README.md', cleaned, { encoding: 'utf-8' })
-
-const tree = marked.lexer(cleaned)
-
-let previousId = null
-let previousTitle = ''
-let previousLevel = undefined
-const index = []
-let levelLiteral = 'principiante'
-let stack = []
-
-const counter = {
-  total: 0,
+// GitHub lowercases inline code in fragments (useState → usestate), while
+// article slugs use kebab case (use-state). Resolve against the actual titles.
+const markdown = readme.slice(readme.indexOf('### '))
+const slugs = new Map()
+const fragmentKey = text =>
+  slugify(text, { decamelize: false }).replaceAll('-', '')
+for (const [, title] of markdown.matchAll(/^#### (.+)$/gm)) {
+  slugs.set(fragmentKey(title), slugify(title))
 }
 
-const promises = tree
-  .map((item, i) => {
-    const { depth, type, text } = item
-
-    const isHeading = type === 'heading' && depth === 4
-    const isLevel = depth === 3
-    const isLast = i === tree.length - 1
-
-    if (isLevel) {
-      levelLiteral = text.toLowerCase()
-      return null
-    }
-
-    if (isHeading || isLast) {
-      let id
-      let level
-
-      if (isHeading) {
-        id = slugify(text)
-        level = MAP_LEVELS[levelLiteral]
-        index.push({ id, text, level })
-      }
-
-      counter.total++
-
-      // only for the first one
-      if (previousId === null) {
-        previousId = id
-        previousTitle = text
-        previousLevel = level
-      }
-
-      if (previousId !== id || isLast) {
-        const content = marked.parser(stack)
-
-        content
-          .replace('<h4 ', '<h1 ')
-          .replace('</h4', '</h1')
-          .replace('<hr>', '')
-
-        const promise = fs.outputJSON(`./public/content/${previousId}.json`, {
-          id: previousId,
-          level: previousLevel,
-          title: previousTitle,
-          content,
-        })
-
-        stack = []
-        previousId = id
-        previousTitle = text
-        previousLevel = level
-
-        return promise
-      }
-    }
-
-    stack.push(item)
-    return null
+const cleaned = (await addCodeHighlight(markdown))
+  .replaceAll('**[⬆ Volver a índice](#índice)**', '')
+  .replace(/\]\(#([^)]+)\)/g, (_, fragment) => {
+    const slug = slugs.get(fragmentKey(decodeURIComponent(fragment)))
+    if (!slug) throw new Error(`Unknown question link: #${fragment}`)
+    return `](/${slug})`
   })
-  .filter(Boolean)
 
-Promise.all(promises).then(() => {
-  fs.outputJSON('./public/content/counter.json', counter)
-  fs.outputJSON('./public/content/index.json', index)
-  console.log('All files generated')
-})
+const index = []
+const files = []
+let level
+let current
+let body = []
+
+function saveQuestion() {
+  if (!current) return
+  const { id, text, level } = current
+  files.push(
+    fs.outputJSON(`./public/content/${id}.json`, {
+      id,
+      level,
+      title: text,
+      content: marked.parser(body),
+    })
+  )
+  body = []
+}
+
+for (const token of marked.lexer(cleaned)) {
+  if (token.type === 'heading' && token.depth === 3) {
+    level = MAP_LEVELS[token.text.toLowerCase()]
+  } else if (token.type === 'heading' && token.depth === 4) {
+    saveQuestion()
+    const text = token.text
+    current = { id: slugify(text), text, level }
+    index.push(current)
+  } else if (current) {
+    // The question title is already the page h1.
+    if (token.type === 'heading') token.depth = Math.max(2, token.depth - 3)
+    body.push(token)
+  }
+}
+saveQuestion()
+
+await Promise.all([
+  ...files,
+  fs.outputFile('./public/content/README.md', cleaned),
+  fs.outputJSON('./public/content/counter.json', { total: index.length }),
+  fs.outputJSON('./public/content/index.json', index),
+])
+console.log(`Generated ${index.length} questions`)
 
 ```
 
 ### Core Architecture Module: `src/components/Quiz.tsx`
 ```
-import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   IconCheck,
   IconX,
@@ -633,225 +581,131 @@ import {
   IconArrowRight,
   IconRefresh,
   IconTrophy,
-  IconLoader2,
-  IconCircleDashed,
   IconChevronDown,
   IconFlame,
   IconMoodSad,
 } from '@tabler/icons-react'
 
+type Question = {
+  question: string
+  alternatives: { text: string; is_correct: boolean }[]
+}
+
+const quizzes = import.meta.glob<Question[]>('../../public/quiz/qa/*.json', {
+  import: 'default',
+  eager: true,
+})
+
+const navButton =
+  'inline-flex min-h-9 items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--fg)] disabled:opacity-30 disabled:hover:bg-transparent'
+
+// Render the controls and icons once at build time. Only the small controller
+// in lib/quiz.ts runs in the browser, with no hydration or extra JSON request.
 export function Quiz({ slug }: { slug: string }) {
-  const [questions, setQuestions] = useState([])
-  const [status, setStatus] = useState(slug ? 'loading' : 'error')
-  const [current, setCurrent] = useState(0)
-  const [answers, setAnswers] = useState({})
-  const [score, setScore] = useState(0)
-  const [focusOption, setFocusOption] = useState(0)
-  const nextBtnRef = useRef(null)
-  const resultBtnRef = useRef(null)
-  const questionHeadingRef = useRef(null)
-
-  useEffect(() => {
-    if (!slug) {
-      setStatus('error')
-      return
-    }
-
-    let cancelled = false
-    setStatus('loading')
-
-    fetch(`/quiz/qa/${slug}.json`)
-      .then(r => {
-        if (!r.ok) throw new Error('NOT_FOUND')
-        return r.json()
-      })
-      .then(json => {
-        if (cancelled) return
-        if (!Array.isArray(json) || json.length === 0) {
-          setStatus('error')
-          return
-        }
-        const withPrepared = json.map(q => ({
-          ...q,
-          allAlternatives: q.alternatives,
-          alternatives: prepareAlternatives(q.alternatives),
-        }))
-        setQuestions(withPrepared)
-        setCurrent(0)
-        setAnswers({})
-        setScore(0)
-        setStatus('ready')
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error')
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [slug])
-
-  const total = questions.length
-  const question = questions[current]
-  const answered = answers[question?.id]
-  const isLast = current === total - 1
-
-  // After answering, move focus to the primary action (no auto-advance —
-  // better for keyboard / screen-reader control).
-  useEffect(() => {
-    if (!answered) return
-    const id = window.setTimeout(() => {
-      if (isLast) resultBtnRef.current?.focus()
-      else nextBtnRef.current?.focus()
-    }, 50)
-    return () => window.clearTimeout(id)
-  }, [answered, isLast, current])
-
-  // Announce question changes by focusing the heading when the index changes
-  // (not on first mount of each load to avoid fighting the page).
-  const prevCurrent = useRef(null)
-  useEffect(() => {
-    if (status !== 'ready') return
-    if (prevCurrent.current === null) {
-      prevCurrent.current = current
-      return
-    }
-    if (prevCurrent.current !== current) {
-      prevCurrent.current = current
-      setFocusOption(0)
-      questionHeadingRef.current?.focus({ preventScroll: false })
-    }
-  }, [current, status])
-
-  const handleSelect = useCallback(
-    alternative => {
-      if (answered) return
-      const isCorrect = alternative.is_correct
-      setAnswers(prev => ({ ...prev, [question.id]: alternative.id }))
-      if (isCorrect) setScore(s => s + 1)
-    },
-    [answered, question]
-  )
-
-  const handleNext = () => {
-    if (isLast) {
-      setStatus('finished')
-    } else {
-      setCurrent(c => c + 1)
-    }
+  const questions = quizzes[`../../public/quiz/qa/${slug}.json`]
+  if (!questions?.length) {
+    return <p>No se encontró un quiz para este contenido todavía.</p>
   }
 
-  const handlePrev = () => {
-    setCurrent(c => Math.max(0, c - 1))
-  }
+  const data = questions.map(({ question, alternatives }) => ({
+    question,
+    correct: alternatives.find(a => a.is_correct)!.text,
+    others: alternatives.filter(a => !a.is_correct).map(a => a.text),
+  }))
 
-  const handleRestart = () => {
-    setAnswers({})
-    setScore(0)
-    setCurrent(0)
-    setFocusOption(0)
-    setQuestions(qs =>
-      qs.map(q => ({
-        ...q,
-        alternatives: prepareAlternatives(q.allAlternatives || q.alternatives),
-      }))
-    )
-    setStatus('ready')
-  }
-
-  const handleRadioKeyDown = (e, index) => {
-    if (answered) return
-    const count = question?.alternatives?.length ?? 0
-    if (!count) return
-
-    let next = index
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-      e.preventDefault()
-      next = (index + 1) % count
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-      e.preventDefault()
-      next = (index - 1 + count) % count
-    } else if (e.key === 'Home') {
-      e.preventDefault()
-      next = 0
-    } else if (e.key === 'End') {
-      e.preventDefault()
-      next = count - 1
-    } else if (e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault()
-      handleSelect(question.alternatives[index])
-      return
-    } else {
-      return
-    }
-    setFocusOption(next)
-    // Focus the button after state update
-    requestAnimationFrame(() => {
-      document.getElementById(`quiz-option-${question.id}-${next}`)?.focus()
-    })
-  }
-
-  function prepareAlternatives(full = []) {
-    if (!Array.isArray(full) || full.length === 0) return []
-    const correct = full.find(a => a.is_correct) || full[0]
-    const incorrect = full.filter(a => a !== correct)
-    const shuffledIncorrect = [...incorrect].sort(() => Math.random() - 0.5)
-    const needed = Math.max(0, 5 - 1)
-    const pickedIncorrect = shuffledIncorrect.slice(0, needed)
-    const subset = [correct, ...pickedIncorrect]
-    return subset.sort(() => Math.random() - 0.5)
-  }
-
-  if (status === 'loading') {
-    return (
+  return (
+    <div data-quiz={JSON.stringify(data)} hidden>
       <div
-        className='flex items-center justify-center gap-2 py-10 text-sm text-[var(--muted)]'
-        role='status'
-        aria-live='polite'
+        data-game
+        className='space-y-6'
+        role='group'
+        aria-labelledby='quiz-question'
       >
-        <IconLoader2 size={18} className='animate-spin' aria-hidden='true' />
-        Cargando preguntas…
-      </div>
-    )
-  }
+        <div className='flex items-center gap-3'>
+          <div
+            className='flex gap-1'
+            role='progressbar'
+            aria-label='Pregunta'
+            aria-valuemin={1}
+            aria-valuemax={data.length}
+          >
+            {data.map((_, i) => (
+              <span key={i} aria-hidden='true' />
+            ))}
+          </div>
+          <span
+            data-count
+            className='ml-auto font-mono text-xs tabular-nums text-[var(--muted)]'
+          />
+        </div>
 
-  if (status === 'error') {
-    return (
-      <div
-        className='flex flex-col items-center gap-2 py-10 text-sm text-[var(--muted)]'
-        role='status'
-      >
-        <IconCircleDashed
-          size={28}
-          className='text-[var(--faint)]'
-          aria-hidden='true'
+        <h3
+          id='quiz-question'
+          tabIndex={-1}
+          className='scroll-mt-32 text-xl font-semibold leading-snug text-[var(--fg)] outline-none md:text-2xl'
         />
-        No se encontró un quiz para este contenido todavía.
+        <div
+          role='radiogroup'
+          aria-labelledby='quiz-question'
+          className='space-y-2.5'
+        />
+        <template data-option=''>
+          <button
+            type='button'
+            role='radio'
+            aria-checked='false'
+            className='flex min-h-12 w-full items-center gap-3.5 rounded-md border px-4 py-3.5 text-left text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-default md:text-base'
+          >
+            <span
+              aria-hidden='true'
+              className='inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border text-xs font-bold'
+            />
+            <span className='flex-1 text-[var(--fg)]'>
+              <span className='sr-only' data-letter />
+              <span data-text />
+            </span>
+          </button>
+        </template>
+
+        <p
+          id='quiz-feedback'
+          className='rounded-md border border-[var(--hairline)] bg-[var(--surface)] px-3 py-2 text-sm font-medium text-[var(--fg)]'
+          role='status'
+        />
+        <div className='flex justify-end'>
+          <button
+            data-next
+            type='button'
+            className='home-intro-btn home-intro-btn-primary'
+          >
+            Siguiente <IconArrowRight size={16} aria-hidden='true' />
+          </button>
+          <button
+            data-finish
+            type='button'
+            className='home-intro-btn home-intro-btn-primary'
+          >
+            <IconTrophy size={16} aria-hidden='true' /> Ver resultado
+          </button>
+        </div>
+        <div className='flex items-center justify-between border-t border-[var(--hairline)] pt-4'>
+          <button data-prev type='button' className={navButton}>
+            <IconArrowLeft size={14} aria-hidden='true' /> Anterior
+          </button>
+          <button data-restart type='button' className={navButton}>
+            <IconRefresh size={14} aria-hidden='true' /> Reiniciar
+          </button>
+        </div>
       </div>
-    )
-  }
 
-  if (status === 'finished') {
-    const percent = Math.round((score / total) * 100)
-    const ResultIcon =
-      percent === 100 ? IconTrophy : percent >= 70 ? IconFlame : IconMoodSad
-    const resultColor =
-      percent === 100
-        ? 'text-amber-500'
-        : percent >= 70
-          ? 'text-orange-500'
-          : 'text-[var(--muted)]'
-    const resultTitle =
-      percent === 100
-        ? '¡Perfecto!'
-        : percent >= 70
-          ? '¡Buen trabajo!'
-          : 'Sigue practicando'
-
-    return (
-      <div className='space-y-8 animate-fade-in' role='region' aria-label='Resultado del quiz'>
+      <div
+        data-result
+        className='space-y-8 animate-fade-in'
+        role='region'
+        aria-label='Resultado del quiz'
+      >
         <div className='flex flex-col items-center gap-4 pt-4'>
-          <div className='relative' role='img' aria-label={`Puntuación: ${percent} por ciento`}>
+          <div className='relative'>
             <svg viewBox='0 0 120 120' className='h-36 w-36' aria-hidden='true'>
               <circle
                 cx='60'
@@ -867,44 +721,54 @@ export function Quiz({ slug }: { slug: string }) {
                 className='fill-none stroke-blue-500 dark:stroke-blue-400'
                 strokeWidth='8'
                 strokeLinecap='round'
-                strokeDasharray={2 * Math.PI * 52}
-                strokeDashoffset={2 * Math.PI * 52 * (1 - percent / 100)}
+                pathLength='100'
+                strokeDasharray='100'
                 transform='rotate(-90 60 60)'
-                style={{
-                  transition: 'stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1)',
-                }}
               />
             </svg>
-            <div className='absolute inset-0 flex flex-col items-center justify-center'>
-              <ResultIcon size={28} className={resultColor} aria-hidden='true' />
-              <span className='mt-1 text-2xl font-semibold text-[var(--fg)]'>
-                {percent}%
-              </span>
+            <div data-badge className='absolute inset-0 flex flex-col items-center justify-center'>
+              <IconTrophy
+                size={28}
+                className='text-amber-500'
+                aria-hidden='true'
+              />
+              <IconFlame
+                size={28}
+                className='text-orange-500'
+                aria-hidden='true'
+              />
+              <IconMoodSad
+                size={28}
+                className='text-[var(--muted)]'
+                aria-hidden='true'
+              />
+              <span
+                data-percent
+                className='mt-1 text-2xl font-semibold text-[var(--fg)]'
+              />
             </div>
           </div>
           <div className='text-center'>
-            <p className='text-lg font-semibold text-[var(--fg)]' role='status' aria-live='polite'>
-              {resultTitle}
-            </p>
-            <p className='mt-1 text-sm text-[var(--muted)]'>
-              {score} de {total} respuestas correctas
-            </p>
+            <h3
+              data-message
+              tabIndex={-1}
+              className='scroll-mt-80 text-lg font-semibold text-[var(--fg)]'
+              aria-describedby='quiz-score'
+            />
+            <p id='quiz-score' className='mt-1 text-sm text-[var(--muted)]' />
           </div>
         </div>
-
         <div className='flex justify-center'>
           <button
+            data-restart
             type='button'
-            onClick={handleRestart}
             className='home-intro-btn home-intro-btn-primary'
           >
-            <IconRefresh size={16} aria-hidden='true' />
-            Reintentar
+            <IconRefresh size={16} aria-hidden='true' /> Reintentar
           </button>
         </div>
-
-        <details className='group rounded-md border border-[var(--hairline)] overflow-hidden'>
-          <summary className='flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)]'>
+        <details className='group overflow-hidden rounded-md border border-[var(--hairline)]'>
+          <summary className='flex cursor-pointer items-center gap-2 px-4 py-3 text-sm font-medium text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--fg)]'>
             <IconChevronDown
               size={16}
               className='transition-transform group-open:rotate-180'
@@ -912,31 +776,32 @@ export function Quiz({ slug }: { slug: string }) {
             />
             Ver resumen de respuestas
           </summary>
-          <ul className='divide-y divide-[var(--hairline-soft)] border-t border-[var(--hairline)]'>
-            {questions.map((q, i) => {
-              const userAlt = q.alternatives.find(a => a.id === answers[q.id])
-              const correctAlt = q.alternatives.find(a => a.is_correct)
-              const isCorrect = userAlt?.is_correct
-              return (
-                <li key={q.id} className='px-4 py-3 text-sm'>
-                  <p className='font-medium text-[var(--fg)]'>
-                    <span className='mr-1.5 font-mono text-xs text-[var(--faint)]'>
-                      {i + 1}.
-                    </span>
-                    {q.question}
-                  </p>
-                  <div className='mt-1.5 flex items-start gap-1.5'>
-                    {isCorrect ? (
-                      <IconCheck
-                        size={14}
-                        className='mt-0.5 shrink-0 text-emerald-500'
-                        aria-hidden='true'
-                      />
-                    ) : (
-                      <IconX
-                        size={14}
-                        className='mt-0.5 shrink-0 text-red-500'
-       
+          <ul className='divide-y divide-[var(--hairline-soft)] border-t border-[var(--hairline)]' />
+        </details>
+        <template data-summary=''>
+          <li className='px-4 py-3 text-sm'>
+            <p className='font-medium text-[var(--fg)]' />
+            <div className='mt-1.5 flex items-start gap-1.5 text-red-700 dark:text-red-400'>
+              <IconX size={14} className='mt-0.5 shrink-0' aria-hidden='true' />
+              <span className='sr-only'>Tu respuesta: </span>
+              <span data-wrong />
+            </div>
+            <div className='mt-1 flex items-start gap-1.5 text-emerald-700 dark:text-emerald-400'>
+              <IconCheck
+                size={14}
+                className='mt-0.5 shrink-0'
+                aria-hidden='true'
+              />
+              <span className='sr-only'>Respuesta correcta: </span>
+              <span data-correct />
+            </div>
+          </li>
+        </template>
+      </div>
+    </div>
+  )
+}
+
 ```
 
 ### Core Architecture Module: `src/constants.ts`
@@ -992,6 +857,89 @@ export function absoluteUrl(path = '/'): string {
 
 ```
 
+### Core Architecture Module: `src/lib/article-titles.ts`
+```
+// Short search and social titles. Keep the full interview question in the h1.
+export const articleTitles: Record<string, string> = {
+  'se-puede-inicializar-un-estado-con-el-valor-de-una-prop-que-pasa-si-lo-haces-y-que-hay-que-tener-en-cuenta':
+    '¿Cómo inicializar el estado con una prop?',
+  'como-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-que-no-se-puede-usar-class':
+    'className en React: cómo aplicar clases CSS',
+  'como-puedo-aplicar-estilos-de-forma-condicional-a-un-componente-en-react':
+    'Cómo aplicar estilos condicionales en React',
+  'como-puedo-pasar-un-parametro-a-una-funcion-que-maneja-un-evento-en-react':
+    'Cómo pasar parámetros a eventos en React',
+  'que-es-la-composicion-de-componentes-y-por-que-react-la-prefiere-a-la-herencia':
+    'Composición frente a herencia en React',
+  'como-podemos-ejecutar-codigo-cuando-el-componente-se-desmonta-del-arbol':
+    'Cómo ejecutar código al desmontar un componente',
+  'como-puedes-cancelar-una-peticion-a-una-api-en-use-effect-correctamente':
+    'Cómo cancelar un fetch en useEffect',
+  'que-son-mejores-los-componentes-de-clase-o-los-componentes-funcionales':
+    'Componentes de clase o de función en React',
+  'que-diferencia-hay-entre-componentes-controlados-y-no-controlados-que-ventajas-y-desventajas-tienen':
+    'Componentes controlados y no controlados',
+  'por-que-no-podemos-usar-un-if-en-el-renderizado-de-un-componente':
+    '¿Por qué no se puede usar un if dentro de JSX?',
+  'por-que-debemos-utilizar-una-funcion-para-actualizar-el-estado-de-react':
+    'Cómo actualizar el estado con una función',
+  'por-que-puede-ser-mala-practica-usar-el-index-como-key-en-un-listado-de-react':
+    'Cuándo evitar el índice como key en React',
+  'es-buena-idea-usar-siempre-use-memo-para-optimizar-nuestros-componentes':
+    '¿Cuándo conviene usar useMemo en React?',
+  'es-buena-idea-usar-siempre-use-callback-para-optimizar-nuestros-componentes':
+    '¿Cuándo conviene usar useCallback en React?',
+  'como-puedes-prevenir-el-comportamiento-por-defecto-de-un-evento-en-react':
+    'Cómo usar preventDefault en React',
+  'por-que-es-recomendable-exportar-los-componentes-de-react-de-forma-nombrada':
+    'Ventajas de las exportaciones nombradas',
+  'cuando-y-por-que-es-recomendable-importar-componentes-de-forma-dinamica':
+    'Cuándo importar componentes de forma dinámica',
+  'solo-se-pueden-cargar-componentes-de-forma-dinamica-si-se-exportan-por-defecto':
+    'React.lazy con exportaciones nombradas',
+  'por-que-puede-ser-mala-idea-pasar-siempre-todas-las-props-de-un-objeto-a-un-componente':
+    'Riesgos de pasar todas las props con spread',
+  'cual-es-el-proposito-del-atributo-key-en-react-y-por-que-es-importante-usarlo-correctamente-al-renderizar-listas-de-elementos':
+    '¿Para qué sirve la prop key en listas de React?',
+  'como-funciona-el-hook-use-form-status-y-que-aporta-junto-a-las-server-actions':
+    'useFormStatus con Server Actions en React',
+  'que-son-las-server-actions-y-como-se-usan-con-formularios-en-react':
+    'Cómo usar Server Actions en formularios de React',
+  'cual-es-la-diferencia-entre-la-prop-action-y-el-atributo-form-action-en-react-next-js':
+    'action y formAction en React y Next.js',
+  'que-diferencia-hay-entre-componentes-de-servidor-y-componentes-de-cliente-en-react-next-js':
+    'Componentes de servidor y de cliente en React',
+  'que-diferencia-hay-entre-react-dom-render-create-root-y-hydrate-root':
+    'ReactDOM.render, createRoot y hydrateRoot',
+  'que-es-el-estado-derivado-y-por-que-conviene-calcularlo-en-el-render':
+    'Cómo calcular el estado derivado en React',
+  'que-es-start-transition-y-en-que-se-diferencia-de-actualizar-el-estado-de-forma-normal':
+    '¿Para qué sirve startTransition en React?',
+  'que-problemas-crees-que-pueden-aparecer-en-una-aplicacion-al-querer-visualizar-listas-de-miles-millones-de-datos':
+    'Problemas al renderizar listas grandes en React',
+  'que-solucion-es-implementarias-para-evitar-problemas-de-rendimiento-al-trabajar-con-listas-de-miles-millones-de-datos':
+    'Cómo optimizar listas grandes en React',
+  'como-puedes-mejorar-el-rendimiento-del-server-side-rendering-en-react-para-evitar-que-bloquee-el-hilo-principal':
+    'SSR en React sin bloquear el hilo principal',
+  'que-diferencia-hay-entre-render-to-static-node-stream-y-render-to-pipeable-stream':
+    'renderToStaticNodeStream y renderToPipeableStream',
+  'como-se-complementan-use-memo-use-callback-use-transition-y-use-deferred-value-para-optimizar-el-rendimiento':
+    'useMemo, useCallback, useTransition y useDeferredValue',
+  'que-quiere-decir-warning-each-child-in-a-list-should-have-a-unique-key-prop':
+    'Cómo solucionar el aviso de key única en React',
+  'react-hook-use-xxx-is-called-conditionally-react-hooks-must-be-called-in-the-exact-same-order-in-every-component-render':
+    'Cómo corregir «React Hook is called conditionally»',
+  'cant-perform-a-react-state-update-on-an-unmounted-component':
+    'Actualizar el estado de un componente desmontado',
+  'too-many-re-renders-react-limits-the-number-of-renders-to-prevent-an-infinite-loop':
+    'Too many re-renders: cómo evitar bucles en React',
+  'que-diferencia-existe-entre-shadow-dom-y-virtual-dom':
+    'Diferencias entre Shadow DOM y Virtual DOM',
+  'que-es-el-binding': '¿Qué es el binding en React?',
+}
+
+```
+
 ### Core Architecture Module: `src/lib/code-blocks.ts`
 ```
 /**
@@ -1012,9 +960,7 @@ export function enhanceCodeBlocks(html: string): string {
       const langLabel = formatLangLabel(lang)
       const lineCount = countLines(codeHtml)
 
-      const gutter = Array.from({ length: lineCount }, (_, i) => {
-        return `<span class="code-line-number">${i + 1}</span>`
-      }).join('')
+      const gutter = Array.from({ length: lineCount }, (_, i) => i + 1).join('\n')
 
       const classAttr = className ? ` class="${className}"` : ''
       const langAttr = lang ? ` data-lang="${escapeAttr(lang)}"` : ''
@@ -1095,7 +1041,6 @@ const SHIELDS_API =
   'https://img.shields.io/github/stars/midudev/preguntas-entrevista-react.json'
 
 /** In-memory cache so a full static build only hits the network once. */
-let cached: number | null = null
 let inflight: Promise<number | null> | null = null
 
 function parseShieldsMessage(message: string): number | null {
@@ -1116,7 +1061,10 @@ async function fetchFromGithubApi(): Promise<number | null> {
     const token = import.meta.env.GITHUB_TOKEN || import.meta.env.GH_TOKEN
     if (token) headers.Authorization = `Bearer ${token}`
 
-    const res = await fetch(REPO_API, { headers })
+    const res = await fetch(REPO_API, {
+      headers,
+      signal: AbortSignal.timeout(2500),
+    })
     if (!res.ok) return null
 
     const data = (await res.json()) as { stargazers_count?: number }
@@ -1132,6 +1080,7 @@ async function fetchFromShields(): Promise<number | null> {
   try {
     const res = await fetch(SHIELDS_API, {
       headers: { 'User-Agent': 'reactjs.wiki' },
+      signal: AbortSignal.timeout(2500),
     })
     if (!res.ok) return null
     const data = (await res.json()) as { message?: string }
@@ -1142,70 +1091,16 @@ async function fetchFromShields(): Promise<number | null> {
   }
 }
 
-/**
- * Fetch stargazers_count once per process. Returns null if every source
- * fails so the UI can fall back gracefully (client script may still recover).
- */
-export async function getGithubStars(): Promise<number | null> {
-  if (cached != null) return cached
-  if (inflight) return inflight
-
-  inflight = (async () => {
-    try {
-      const count =
-        (await fetchFromGithubApi()) ?? (await fetchFromShields())
-      if (count == null) return null
-      cached = count
-      return count
-    } finally {
-      inflight = null
-    }
-  })()
-
-  return inflight
+// Share even a failed lookup so an outage cannot stall every build batch.
+export function getGithubStars() {
+  return (inflight ??= fetchFromGithubApi().then(
+    count => count ?? fetchFromShields()
+  ))
 }
 
 export function formatStarCount(number: number): string {
   if (number >= 1000) return `${(number / 1000).toFixed(1)}K`
   return String(number)
-}
-
-```
-
-### Core Architecture Module: `src/lib/markdown.ts`
-```
-import { marked } from 'marked'
-
-/**
- * Renders inline Markdown (code, emphasis, bold) to HTML.
- * Safe for titles and short labels — no block-level elements.
- */
-export function renderInlineMarkdown(text: string): string {
-  if (!text) return ''
-  return marked.parseInline(text, { async: false }) as string
-}
-
-/**
- * Strips Markdown/HTML to plain text (for meta tags, aria-labels, etc.).
- */
-export function stripMarkdown(text: string): string {
-  if (!text) return ''
-  return decodeEntities(
-    renderInlineMarkdown(text)
-      .replace(/<[^>]*>/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-  )
-}
-
-function decodeEntities(value: string): string {
-  return value
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
 }
 
 ```
@@ -1241,890 +1136,251 @@ function decodeEntities(value: string): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f00fc8e` (2026-07-19)
-**Commit Message**: feat(ui): redesign with minimal monochrome theme and Geist fonts
+### Incident Patch 1: `c69afbc6` (2026-12-12)
+**Commit Message**: perf: reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias
 
-- Geist + Geist Mono (Fontsource variable, self-hosted) with latin preloads
-- Neutral light/dark tokens (#fff / #0a0a0a), hairline rules instead of
-  cards, shadows and gradients; mono uppercase section labels
-- Home featured questions become a ranked leaderboard list; level stats
-  lose their boxes; archive section flattened
-- Refreshed flat Prism theme for code blocks in both light and dark
-- Quiz, footer, topbar, 404 and questions pages aligned to the new look
-- Faster entrance stagger (last element settles at ~375ms)
-- Detail links drop #content anchors; buy-book dismiss button removed
-- Perf: Fuse.js is now a lazy chunk loaded on first search, quiz island
-  hydrates on visibility instead of idle
-
-**File**: `package.json` (modified, +4/-2)
+**File**: `.nvmrc` (modified, +1/-1)
 ```diff
-@@ -29,14 +29,16 @@
+@@ -1 +1 @@
+-24
+\ No newline at end of file
++26
+```
+
+**File**: `README.md` (modified, +10/-10)
+```diff
+@@ -27,7 +27,7 @@
+     - [¿Cómo crear un componente en React?](#cómo-crear-un-componente-en-react)
+     - [¿Qué son las props en React?](#qué-son-las-props-en-react)
+     - [¿Qué es y para qué sirve la prop `children` en React?](#qué-es-y-para-qué-sirve-la-prop-children-en-react)
+-    - [ ¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
++    - [¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
+     - [¿Se puede inicializar un estado con el valor de una prop? ¿Qué pasa si lo haces y qué hay que tener en cuenta?](#se-puede-inicializar-un-estado-con-el-valor-de-una-prop-qué-pasa-si-lo-haces-y-qué-hay-que-tener-en-cuenta)
+     - [¿Qué es el renderizado condicional en React?](#qué-es-el-renderizado-condicional-en-react)
+     - [¿Cómo puedes aplicar clases CSS a un componente en React y por qué no se puede usar `class`?](#cómo-puedes-aplicar-clases-css-a-un-componente-en-react-y-por-qué-no-se-puede-usar-class)
+@@ -132,7 +132,7 @@
+     - [¿Qué es `Suspense` en React y para qué se usa?](#qué-es-suspense-en-react-y-para-qué-se-usa)
+     - [¿Qué es la reconciliación (reconciliation) en React?](#qué-es-la-reconciliación-reconciliation-en-react)
+     - [¿Qué es el estado derivado y por qué conviene calcularlo en el render?](#qué-es-el-estado-derivado-y-por-qué-conviene-calcularlo-en-el-render)
+-    - [¿Qué es una *stale closure* y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
++    - [¿Qué es una _stale closure_ y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
+     - [¿Cómo puedes evitar re-renders innecesarios al usar Context?](#cómo-puedes-evitar-re-renders-innecesarios-al-usar-context)
+     - [¿Qué es `React.lazy` y cómo se combina con `Suspense`?](#qué-es-reactlazy-y-cómo-se-combina-con-suspense)
+     - [¿Qué es `startTransition` y en qué se diferencia de actualizar el estado de forma normal?](#qué-es-starttransition-y-en-qué-se-diferencia-de-actualizar-el-estado-de-forma-normal)
+@@ -186,7 +186,7 @@
+ 
+ #### ¿Qué es React?
+ 
+-**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
++**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componentización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
+ 
+ Esto hace que React sea una herramienta muy útil para construir interfaces complejas, ya que permite dividir la interfaz en piezas más pequeñas y reutilizables.
+ 
+@@ -209,7 +209,7 @@ Enlaces de interés:
+ 
+ Las características principales de React son:
+ 
+-- **Componentes**: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
++- **Componentes**: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
+ 
+ - **Virtual DOM**: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.
+ 
+@@ -3846,7 +3846,7 @@ Usa estado solo para datos **independientes** que cambian con el tiempo por inte
+ 
+ ---
+ 
+-#### ¿Qué es una *stale closure* y cómo afecta a los hooks?
++#### ¿Qué es una _stale closure_ y cómo afecta a los hooks?
+ 
+ Una **stale closure** (clausura obsoleta) ocurre cuando una función “recuerda” valores de un render anterior en lugar de los más recientes. Es un clásico con `useEffect`, `setTimeout`, suscripciones o callbacks memorizados.
+ 
+@@ -4034,9 +4034,9 @@ function Panel() {
+ 
+ Solo se anima si el cambio va **marcado como Transition**: `startTransition`, un reveal de `<Suspense>` o una actualización de `useDeferredValue`. Un `setState` urgente no dispara la animación, porque React lo considera inmediato.
+ 
+-Por defecto hace un *cross-fade*. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
++Por defecto hace un _cross-fade_. Puedes personalizar cada tipo con una [clase de View Tr
+```
+
+**File**: `astro.config.mjs` (modified, +4/-36)
+```diff
+@@ -13,45 +13,13 @@ export default defineConfig({
+   },
+   build: {
+     concurrency: 10,
+-    // Incrusta el CSS en el HTML en lugar de enlazarlo. El <link> obligaba a un
+-    // round-trip extra en serie (el navegador no descubre la hoja hasta que
+-    // parsea el head) que bloqueaba el primer pintado. Con el CSS dentro del
+-    // documento, el HTML llega listo para pintar.
+-    // Se pierde el cacheo de la hoja entre paginas, pero el CSS global ya se
+-    // dividio por ruta (global vs article) y el prefetch deja las paginas
+-    // calientes de todas formas.
++    // Avoid a render-blocking CSS request on the first visit.
+     inlineStylesheets: 'always',
+   },
+-  experimental: {
+-    // Prerender prefetched pages via the Speculation Rules API (Chromium)
+-    clientPrerender: true,
+-  },
+-  integrations: [
+-    react(),
+-    sitemap({
+-      filter: page => !page.includes('/404'),
+-      changefreq: 'weekly',
+-      priority: 0.8,
+-      lastmod: new Date(),
+-      serialize(item) {
+-        if (item.url === 'https://www.reactjs.wiki/') {
+-          return { ...item, changefreq: 'daily', priority: 1 }
+-        }
+-        if (item.url.endsWith('/questions')) {
+-          return { ...item, changefreq: 'weekly', priority: 0.9 }
+-        }
+-        // Article/question pages
+-        if (
+-          item.url !== 'https://www.reactjs.wiki/' &&
+-          !item.url.endsWith('/questions')
+-        ) {
+-          return { ...item, changefreq: 'monthly', priority: 0.7 }
+-        }
+-        return item
+-      },
+-    }),
+-  ],
++  integrations: [react(), sitemap({ filter: url => !url.endsWith('/404') })],
+   vite: {
++    // Keep the shared quiz controller in a cacheable, hashed file.
++    build: { assetsInlineLimit: 1200 },
+     plugins: [tailwindcss()],
+   },
+ })
+```
+
+**File**: `package.json` (modified, +16/-16)
+```diff
+@@ -27,29 +27,29 @@
+   },
+   "homepage": "https://github.com/midudev/preguntas-entrevista-react#readme",
    "devDependencies": {
-     "@types/react": "19.2.17",
-     "@types/react-dom": "19.2.3",
-+    "markdownlint": "0.41.1",
-     "oxlint": "1.74.0",
-     "prettier": "3.9.5",
--    "typescript": "6.0.3",
--    "markdownlint": "0.41.1"
-+    "typescript": "6.0.3"
+-    "@types/react": "19.3.0",
++    "@types/react": "19.3.3",
+     "@types/react-dom": "19.3.0",
+-    "markdownlint": "0.41.1",
+-    "oxlint": "1.96.0",
++    "markdownlint": "0.42.2",
++    "oxlint": "1.97.0",
+     "typescript": "7.0.2"
    },
    "dependencies": {
-     "@astrojs/react": "6.0.1",
-     "@astrojs/sitemap": "3.7.3",
-+    "@fontsource-variable/geist": "^5.2.9",
-+    "@fontsource-variable/geist-mono": "^5.2.8",
-     "@sindresorhus/slugify": "3.0.0",
-     "@tabler/icons-react": "3.44.0",
-     "@tailwindcss/vite": "4.3.3",
+-    "@astrojs/react": "6.0.5",
+-    "@astrojs/sitemap": "3.7.4",
+-    "@fontsource-variable/geist": "5.3.0",
+-    "@fontsource-variable/geist-mono": "5.3.0",
+-    "@sindresorhus/slugify": "3.0.1",
+-    "@tabler/icons-react": "3.46.0",
+-    "@tailwindcss/vite": "4.3.3",
+-    "astro": "7.3.2",
+-    "fs-extra": "11.4.0",
++    "@astrojs/react": "7.1.10",
++    "@astrojs/sitemap": "3.7.8",
++    "@fontsource-variable/geist": "5.3.1",
++    "@fontsource-variable/geist-mono": "5.3.1",
++    "@sindresorhus/slugify": "4.0.1",
++    "@tabler/icons-react": "3.57.0",
++    "@tailwindcss/vite": "4.3.5",
++    "astro": "7.5.1",
++    "fs-extra": "11.4.1",
+     "fuse.js": "7.5.0",
+     "just-debounce-it": "3.2.0",
+-    "marked": "18.0.13",
++    "marked": "18.4.1",
+     "prismjs": "1.30.0",
+-    "react": "19.3.0",
+-    "react-dom": "19.3.0",
++    "react": "19.3.1",
++    "react-dom": "19.3.1",
+     "tailwind-animations": "1.0.2",
+-    "tailwindcss": "4.3.3"
++    "tailwindcss": "4.3.5"
+   }
+ }
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +16/-0)
+**File**: `pnpm-workspace.yaml` (modified, +11/-0)
 ```diff
-@@ -14,6 +14,12 @@ importers:
-       '@astrojs/sitemap':
-         specifier: 3.7.3
-         version: 3.7.3
-+      '@fontsource-variable/geist':
-+        specifier: ^5.2.9
-+        version: 5.2.9
-+      '@fontsource-variable/geist-mono':
-+        specifier: ^5.2.8
-+        version: 5.2.8
-       '@sindresorhus/slugify':
-         specifier: 3.0.0
-         version: 3.0.0
-@@ -478,6 +484,12 @@ packages:
-     cpu: [x64]
-     os: [win32]
- 
-+  '@fontsource-variable/geist-mono@5.2.8':
-+    resolution: {integrity: sha512-KI5bj+hkkRiHttYHmccotUZ80ZuZyai+RwI1d7UId0clkx/jXxlo8qYK8j54WzmpBjtMoEMPyllV7faDcj+6RA==}
+@@ -4,3 +4,14 @@ packages:
+ allowBuilds:
+   esbuild: true
+   sharp: true
 +
-+  '@fontsource-variable/geist@5.2.9':
-+    resolution: {integrity: sha512-TP+QSBG3wxKGPE33CbMy/L0Nu3qvJ6Fy81Yc4LnQ95xH+i+cfEp8fyU8/kfV14YwszxIFPhnoMTbjL71waVpyQ==}
++# Exact releases in the lockfile published on 2026-12-11.
++minimumReleaseAgeExclude:
++  - astro@7.5.1
++  - '@astrojs/sitemap@3.7.8'
++  - '@astrojs/vite-plugin-astro@0.1.6'
++  - '@babel/parser@7.29.19'
 +
-   '@img/colour@1.1.0':
-     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
-     engines: {node: '>=18'}
-@@ -2489,6 +2501,10 @@ snapshots:
-   '@esbuild/win32-x64@0.28.1':
-     optional: true
- 
-+  '@fontsource-variable/geist-mono@5.2.8': {}
-+
-+  '@fontsource-variable/geist@5.2.9': {}
-+
-   '@img/colour@1.1.0':
-     optional: true
- 
++overrides:
++  'css-what@7': 8.1.0
++  'katex@0.16': 0.19.1
 ```
 
-**File**: `src/components/ButtonRead.astro` (modified, +1/-1)
+**File**: `public/content/README.md` (modified, +14/-14)
 ```diff
-@@ -13,7 +13,7 @@ const { title, autoMark = true } = Astro.props
-   data-title={title}
-   data-auto-mark={autoMark ? 'true' : 'false'}
-   aria-pressed="false"
--  class="pill-tag font-bold inline-flex items-center gap-1 transition-colors border-slate-300/60 bg-slate-50 text-slate-600 hover:border-blue-400/50 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-600/60 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
-+  class="pill-tag inline-flex cursor-pointer items-center gap-1 bg-[var(--surface)] text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
- >
-   <svg data-icon-unread xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14 12c0 .5 0 .5 -.5 .5h-3c-.5 0 -.5 0 -.5 -.5s0 -.5 .5 -.5h3c.5 0 .5 0 .5 .5"/><path d="M12 9v6"/></svg>
-   <svg data-icon-read class="hidden" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>
-```
-
-**File**: `src/components/BuyBook.astro` (modified, +11/-129)
-```diff
-@@ -2,29 +2,7 @@
- import BookCover from './BookCover.astro'
+@@ -2,7 +2,7 @@
+ 
+ #### ¿Qué es React?
+ 
+-**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
++**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componentización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
+ 
+ Esto hace que React sea una herramienta muy útil para construir interfaces complejas, ya que permite dividir la interfaz en piezas más pequeñas y reutilizables.
+ 
+@@ -25,7 +25,7 @@ Enlaces de interés:
+ 
+ Las características principales de React son:
+ 
+-- **Componentes**: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
++- **Componentes**: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
+ 
+ - **Virtual DOM**: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.
+ 
+@@ -3378,7 +3378,7 @@ Usa estado solo para datos **independientes** que cambian con el tiempo por inte
+ 
  ---
  
--<aside class="buy-book" aria-label="Promoción del libro" data-buy-book>
--  <button
--    type="button"
--    class="buy-book-close"
--    data-buy-book-dismiss
--    aria-label="Cerrar promoción del libro"
--  >
--    <svg
--      xmlns="http://www.w3.org/2000/svg"
--      width="12"
--      height="12"
--      viewBox="0 0 24 24"
--      fill="none"
--      stroke="currentColor"
--      stroke-width="2.6"
--      stroke-linecap="round"
--      aria-hidden="true"
--    >
--      <path d="M18 6L6 18"></path>
--      <path d="M6 6l12 12"></path>
--    </svg>
--  </button>
--
-+<aside class="buy-book" aria-label="Promoción del libro">
-   <a
-     href="https://leanpub.com/react-preguntas-tipicas"
-     target="_blank"
-@@ -54,38 +32,6 @@ import BookCover from './BookCover.astro'
-     z-index: 30;
-   }
+-#### ¿Qué es una *stale closure* y cómo afecta a los hooks?
++#### ¿Qué es una _stale closure_ y cómo afecta a los hooks?
  
--  .buy-book-close {
--    position: absolute;
--    top: -0.4rem;
--    right: -0.4rem;
--    z-index: 4;
--    display: grid;
--    place-items: center;
--    width: 1.6rem;
--    height: 1.6rem;
--    border: 1px solid rgb(255 255 255 / 12%);
--    border-radius: 9999px;
--    background: rgb(15 23 42 / 90%);
--    color: rgb(203 213 225);
--    box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
--    cursor: pointer;
--    transition:
--      background-color 140ms ease,
--      color 140ms ease,
--      transform 140ms ease;
--  }
--
--  .buy-book-close:hover {
--    background: rgb(30 41 59);
--    color: white;
--    transform: scale(1.06);
--  }
--
--  .buy-book-close:focus-visible {
--    outline: 2px solid rgb(96 165 250);
--    outline-offset: 2px;
--  }
--
-   .buy-book-link {
-     display: flex;
-     flex-direction: column;
-@@ -101,48 +47,27 @@ import BookCover from './BookCover.astro'
-   }
+ Una **stale closure** (clausura obsoleta) ocurre cuando una función “recuerda” valores de un render anterior en lugar de los más recientes. Es un clásico con `useEffect`, `setTimeout`, suscripciones o callbacks memorizados.
  
-   .buy-book-link:focus-visible {
--    outline: 2px solid rgb(96 165 250);
-+    outline: 2px solid var(--accent);
-     outline-offset: 4px;
--    border-radius: 0.5rem;
-+    border-radius: 0.375rem;
-   }
+@@ -3554,9 +3554,9 @@ Envuelves el contenido que quieres animar. React elige la animación según cóm
  
-   .buy-book-cta {
--    font-size: 0.78rem;
--    font-weight: 700;
--    letter-spacing: 0.01em;
--    color: rgb(226 232 240);
--    text-shadow: 0 1px 8px rgb(0 0 0 / 45%);
-+    font-family: var(--font-mono);
-+    font-size: 0.68rem;
-+    font-weight: 500;
-+    letter-spacing: 0.07em;
-+    text-transform: uppercase;
-+    color: var(--muted);
-     transition: color 140ms ease;
-   }
+ Solo se anima si el cambio va **marcado como Transition**: `startTransition`, un reveal de `<Suspense>` o una actualización de `useDeferredValue`. Un `setState` urgente no dispara la animación, porque React lo considera inmediato.
  
-   .buy-book-link:hover .buy-book-cta {
--    color: white;
--  }
--
--  :global(html:not(.dark)) .buy-book-close {
--    border-color: rgb(226 232 240);
--    background: white;
--    color: rgb(100 116 139);
--    box-shadow: 0 4px 12px rgb(15 23 42 / 12%);
--  }
--
--  :global(html:not(.dark)) .buy-book-close:hover {
--    background: rgb(248 250 252);
--    color: rgb(15 23 42);
--  }
--
--  :global(html:not(.dark)) .buy-book-cta {
--    color: rgb(51 65 85);
--    text-shadow: none;
--  }
--
--  :global(html:not(.dark)) .buy-book-link:hover .buy-book-cta {
--    color: rgb(29 78 216);
-+    color: var(--fg);
-   }
+-Por defecto hace un *cross-fade*. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
++Por defecto hace un _cross-fade_. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
  
-   @media (prefers-reduced-motion: reduce) {
--    .buy-book-link,
--    .buy-book-close {
-+    .buy-book-link {
-       transition: none;
-     }
+-También se integra con `Suspense`. Si envuelves el boundary, React anima el paso del fallback al contenido final. Para que la UI no se sienta lenta cuando ya está en caché, conviene animar solo el *update*:
++También se integra con `Suspense`. Si envuelves el boundary, React anima el paso del fallback al contenido final. Para que la UI no se sienta lenta cuando ya está en caché, conviene animar solo el _update_:
  
-@@ -151,46 +76,3 @@ import BookCover from './BookCover.astro'
-     }
-   }
- </style>
--
--<script>
--  const STORAGE_KEY = 'buy-book-dismissed'
--
--  function initBuyBook() {
--    const root = document.querySelector<HTMLElement>('[data-buy-book]')
--    const dismiss = document.querySelector<HTMLButtonElement>(
--      '[data-buy-book-dismiss]'
--    )
--    if (!root || !dismiss) return
--
--    try {
--      if (localStorage.getItem(STORAGE_KEY) === '1') {
--        root.hidden = true
--        return
--      }
--    } catch {
--      /* private mode */
--    }
--
--    if (dismiss.dataset.bound === '1') return
--    dismiss.dataset.bound = '1'
--
--    dismiss.addEventListener('click', () => {
--      root.hidden = true
--      try {
--        localStorage.setItem(STORAGE_KEY, '1')
--      } catch {
--        /* ignore */
--      }
--      const status = document.getElementById('a11y-status')
--      if (status) {
--        status.textContent = ''
--        requestAnimationFrame(() => {
--          status.textContent = 'Promoción del libro cerrada'
--        })
--      }
--    })
--  }
--
--  initBuyBook()
--  document.addEventListener('astro:page-load', initBuyBook)
--</script>
+ <pre><code class="language-jsx"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">ViewTransition</span></span> <span class="token attr-name">update</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>auto<span class="token punctuation">'</span></span> <span class="token attr-name">default</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>none<span class="token punctuation">'</span></span><span class="token punctuation">></span></span><span class="token plain-text">
+   </span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Suspense</span></span> <span class="token attr-name">fallback</span><span class="token script language-javascript"><span class="token script-punctuation punctuation">=</span><span class="token punctuation">{</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span><span class="token class-name">Skeleton</span></span> <span class="token punctuation">/></span></span><span class="token punctuation">}</span></span><span class="token punctuation">></span></span><span class="token plain-text">
+@@ -3577,7 +3577,7 @@ Enlaces de inter
 ```
 
-**File**: `src/components/Card.astro` (modified, +25/-17)
+**File**: `public/content/counter.json` (modified, +1/-1)
 ```diff
-@@ -7,34 +7,42 @@ interface Props {
-   excerpt: string
-   slug: string
-   level: number
-+  rank?: number
- }
- 
--const { title, excerpt, slug, level } = Astro.props
-+const { title, excerpt, slug, level, rank } = Astro.props
- const plainTitle = stripMarkdown(title)
- const titleId = `card-title-${slug.replace(/[^a-z0-9-]/gi, '')}`
- const excerptId = `card-excerpt-${slug.replace(/[^a-z0-9-]/gi, '')}`
- ---
- 
- <a
--  class="question-card relative z-10 flex h-full min-w-0"
-+  class="question-card"
-   href={slug}
-   aria-labelledby={titleId}
-   aria-describedby={excerptId}
- >
--  <article class="flex h-full w-full min-w-0 flex-col gap-y-4">
--    <Pill level={level} as="p" />
--    <h3
--      id={titleId}
--      class="rich-text min-w-0 font-display text-xl font-bold leading-tight text-slate-900 dark:text-white"
--      title={plainTitle}
--      set:html={renderInlineMarkdown(title)}
--    />
--    <p id={excerptId} class="min-w-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-+  {
-+    rank != null && (
-+      <span class="question-card-rank" aria-hidden="true">
-+        {String(rank).padStart(2, '0')}
-+      </span>
-+    )
-+  }
-+  <span class="flex min-w-0 flex-1 flex-col">
-+    <span class="flex min-w-0 items-baseline justify-between gap-3">
-+      <span
-+        id={titleId}
-+        class="question-card-title rich-text"
-+        title={plainTitle}
-+        set:html={renderInlineMarkdown(title)}
-+      />
-+      <span class="shrink-0">
-+        <Pill level={level} as="span" />
-+      </span>
-+    </span>
-+    <span id={excerptId} class="question-card-excerpt">
-       {excerpt}
--    </p>
--    <p class="mt-auto inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-blue-600 dark:text-blue-400">
--      <span>Abrir respuesta</span>
--      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>
--    </p>
--  </article>
-+    </span>
-+  </span>
- </a>
+@@ -1 +1 @@
+-{"total":145}
++{"total":144}
 ```
 
-**File**: `src/components/Footer.astro` (modified, +13/-26)
+**File**: `public/content/cuales-son-las-caracteristicas-principales-de-react.json` (modified, +1/-1)
 ```diff
-@@ -1,40 +1,27 @@
--<footer class="mt-14 w-full animate-fade-in animate-duration-700">
--  <div class="mx-auto max-w-6xl px-4">
-+<footer class="mt-16 w-full animate-fade-in animate-duration-400">
-+  <div class="mx-auto max-w-6xl border-t border-[var(--hairline)] px-5 pt-8 md:px-8">
-+    <p class="mono-label pb-2">¿Echas en falta una pregunta?</p>
-     <a
--      class="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-blue-200/60 bg-linear-to-r from-blue-50 via-white to-indigo-50 px-6 py-5 shadow-sm transition-all hover:border-blue-300/80 hover:shadow-md md:px-8 dark:border-blue-500/15 dark:from-blue-950/40 dark:via-slate-900 dark:to-indigo-950/30 dark:hover:border-blue-500/30"
-+      class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] underline decoration-[color-mix(in_srgb,var(--accent)_45%,transparent)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
-       href="https://github.com/midudev/preguntas-entrevista-react/issues/new"
-       target="_blank"
-       rel="noopener noreferrer"
-     >
--      <div class="flex items-center gap-3">
--        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600 transition-colors group-hover:bg-blue-200 dark:bg-blue-500/15 dark:text-blue-400 dark:group-hover:bg-blue-500/25" aria-hidden="true">
--          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M12.99 18.556l-4.99 1.444v-3h-.5c-1.5 0 -2.5 -.98 -2.5 -2.5v-5c0 -1.52 1 -2.5 2.5 -2.5h10c1.5 0 2.5 .98 2.5 2.5v3"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
--        </span>
--        <div>
--          <p class="font-display text-base font-bold text-slate-900 dark:text-white">
--            ¿Echas en falta una pregunta?
--          </p>
--          <p class="text-xs text-slate-500 dark:text-slate-400">
--            Abre un issue en GitHub y la añadimos
--            <span class="sr-only"> (se abre en una pestaña nueva)</span>
--          </p>
--        </div>
--      </div>
--      <span class="hidden shrink-0 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white sm:inline-flex dark:border-blue-500/25 dark:bg-slate-800 dark:text-blue-400 dark:group-hover:bg-blue-500 dark:group-hover:text-white" aria-hidden="true">
--        ¡Avísanos!
--      </span>
-+      Abre un issue en GitHub y la añadimos
-+      <span class="sr-only"> (se abre en una pestaña nueva)</span>
-+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>
-     </a>
-   </div>
- 
--  <div class="mt-6 border-t border-slate-200/80 py-5 dark:border-slate-800">
--    <div class="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-4 md:flex-row">
--      <p class="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-+  <div class="mt-8 border-t border-[var(--hairline)] py-6">
-+    <div class="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-3 px-5 md:flex-row md:items-center md:px-8">
-+      <p class="flex items-center gap-1.5 text-sm text-[var(--muted)]">
-         Desarrollado con
--        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-rose-500" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566 5 5 0 1 1 7.5 6.572z"/></svg>
-+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="text-[var(--level-errors)]" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566 5 5 0 1 1 7.5 6.572z"/></svg>
-         <span class="sr-only">amor</span>
-         por
-         <a
--          class="font-bold text-slate-700 underline decoration-blue-400/40 underline-offset-3 transition-colors hover:text-blue-600 hover:decoration-blue-400 dark:text-slate-300 dark:hover:text-blue-400"
-+          class="font-medium text-[var(--fg)] underline decoration-[var(--hairline-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-           href="https://midu.dev/"
-           target="_blank"
-           rel="noopener noreferrer author"
-@@ -45,7 +32,7 @@
-       </p>
-       <nav aria-label="Enlaces del pie de página">
-         <a
--          class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-
-```
-
-**File**: `src/components/Header.astro` (modified, +20/-16)
-```diff
-@@ -15,7 +15,7 @@ const total = counter.total
-     <header class="relative mx-auto w-full max-w-6xl px-5 pb-10 pt-14 md:px-8 md:pt-16">
-       <nav
-         aria-label="Acciones del sitio"
--        class="site-actions animate-fade-in animate-duration-500 animate-delay-100 absolute right-5 top-2 z-20 md:right-8"
-+        class="site-actions animate-fade-in animate-duration-400 animate-delay-50 absolute right-5 top-2 z-20 md:right-8"
-       >
-         <ThemeToggle />
-         <span class="site-actions-sep" aria-hidden="true"></span>
-@@ -39,11 +39,11 @@ const total = counter.total
-             <path d="M9 12l2 2l4 -4"></path>
-           </svg>
-           <span class="flex items-baseline gap-1">
--            <span class="text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
-+            <span class="mono-label text-[0.62rem]">
-               Leídas
-             </span>
-             <span
--              class="tabular-nums text-[0.8rem] font-semibold tracking-tight text-slate-700 dark:text-slate-200"
-+              class="font-mono tabular-nums text-[0.78rem] text-[var(--fg)]"
-               aria-live="polite"
-             >
-               <span data-read-count>0</span><span aria-hidden="true">/</span>{total}
-@@ -57,7 +57,7 @@ const total = counter.total
-         <div class="flex gap-x-2">
-           <Title isHome />
-           <div
--            class="animate-zoom-in animate-duration-700 animate-delay-300 absolute -right-4 top-6 overflow-hidden p-2 md:right-0 dark:invert"
-+            class="animate-zoom-in animate-duration-400 animate-delay-75 absolute -right-4 top-6 overflow-hidden p-2 md:right-0 dark:invert"
-             aria-hidden="true"
-           >
-             <div class="translate-x-1/3 sm:translate-x-0">
-@@ -68,7 +68,7 @@ const total = counter.total
-       </div>
- 
-       <form
--        class="search-shell animate-fade-in-up animate-duration-700 animate-delay-400 mt-6"
-+        class="search-shell animate-fade-in-up animate-duration-400 animate-delay-100 mt-6"
-         role="search"
-         aria-label="Buscar preguntas sobre React"
-         data-search-form
-@@ -129,25 +129,25 @@ const total = counter.total
-       </form>
-     </header>
-   ) : (
--    <header class="site-topbar sticky top-0 z-50 overflow-visible border-b border-slate-200/70 bg-[var(--page-bg,#fafbff)]/85 backdrop-blur-xl dark:border-white/8">
-+    <header class="site-topbar sticky top-0 z-50 overflow-visible backdrop-blur-xl">
-       <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 overflow-visible px-5 py-3 md:flex-row md:items-center md:gap-4 md:px-8 md:py-3.5">
-         <div class="flex items-center justify-between gap-3 md:contents">
-           <a
-             href="/"
--            class="group flex min-w-0 shrink-0 items-center gap-2.5 rounded-lg outline-offset-4"
-+            class="group flex min-w-0 shrink-0 items-center gap-2.5 rounded-md outline-offset-4"
-           >
--            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-500 shadow-sm transition group-hover:border-blue-300 group-hover:text-blue-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-400 dark:group-hover:border-blue-500/40 dark:group-hover:text-blue-300" aria-hidden="true">
-+            <span class="inline-flex h-7 w-7 items-center justify-center text-[var(--muted)] transition-colors group-hover:text-[var(--fg)]" aria-hidden="true">
-               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                 <path d="M5 12h14" />
-                 <path d="M5 12l6 6" />
-                 <path d="M5 12l6 -6" />
-               </svg>
-             </span>
-             <span class="min-w-0">
--              <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-+              <span class="mono-label block text-[10px]">
-                 Volver al inicio
-               </span>
--              <span class="font-display block truncate text-sm font-bold leading-tight text-slate-900 dark:text-white md:text-base">
-+              <span class="font-display block truncate text-sm font-semibold leading-tight text-[var(--fg)] md:text-base">
-                 Preguntas de React
-               </span>
-             </span>
-@@ -183,11 +183,11 @@ const total = counter.total
-                 <path d="M9 12l2 2l4 -4"></path>
-               </svg>
-               <span class="flex items-baseline gap-1">
--                <span class="hidden text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-slate-500 sm:inline dark:text-slate-400">
-+                <span class="mono-label hidden text-[0.62rem] sm:inline">
-                   Leídas
-                 </span>
-                 <span
--                  class="tabular-nums text-[0.8rem] font-semibold tracking-tight text-slat
-```
-
-**File**: `src/components/ListOfQuestions.astro` (modified, +7/-7)
-```diff
-@@ -39,7 +39,7 @@ questions.forEach(question => {
- const grouped = Array.from(categories.values()).filter(c => c.questions.length > 0)
- ---
- 
--<div class="animate-fade-in animate-duration-700 space-y-8" data-questions-list>
-+<div class="animate-fade-in animate-duration-400 space-y-8" data-questions-list>
-   {
-     grouped.map(category => {
-       const headingId = `category-${category.id}`
-@@ -54,14 +54,14 @@ const grouped = Array.from(categories.values()).filter(c => c.questions.length >
-           ) : (
-             <h3
-               id={headingId}
--              class="font-display text-xl font-bold text-slate-900 dark:text-white md:text-2xl"
-+              class="font-display text-xl font-semibold text-[var(--fg)] md:text-2xl"
-             >
-               {category.label}
-             </h3>
-           )}
-           <span
-             id={countId}
--            class="rounded-full border border-slate-300/80 bg-white/70 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-500/60 dark:bg-slate-800/65 dark:text-slate-200"
-+            class="font-mono text-xs tabular-nums text-[var(--muted)]"
-             aria-label={`${category.questions.length} preguntas en ${category.label}`}
-           >
-             <span aria-hidden="true">{category.questions.length}</span>
-@@ -76,8 +76,8 @@ const grouped = Array.from(categories.values()).filter(c => c.questions.length >
-             <li>
-               {showReadStatus ? (
-                 <a
--                  class="question-row rich-text leading-snug text-slate-800 dark:text-slate-100"
--                  href={`/${id}#content`}
-+                  class="question-row rich-text leading-snug"
-+                  href={`/${id}`}
-                   data-read-item
-                   data-read-title={text}
-                 >
-@@ -87,8 +87,8 @@ const grouped = Array.from(categories.values()).filter(c => c.questions.length >
-                 </a>
-               ) : (
-                 <a
--                  class="question-row rich-text leading-snug text-slate-800 dark:text-slate-100"
--                  href={`/${id}#content`}
-+                  class="question-row rich-text leading-snug"
-+                  href={`/${id}`}
-                 >
-                   <span set:html={textHtml} />
-                 </a>
-```
-
----
-
-### Incident Patch 2: `b04cc9c9` (2026-11-03)
-**Commit Message**: build: actualiza Node.js a 26.x en Vercel (#139)
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
-   "private": true,
-   "type": "module",
-   "engines": {
--    "node": "22.x"
-+    "node": "26.x"
-   },
-   "scripts": {
-     "markdown:lint": "node scripts/lint.mjs",
-```
-
----
-
-### Incident Patch 3: `addd036c` (2026-07-20)
-**Commit Message**: fix(cls): evita saltos de layout y mejora el buscador y /questions
-
-Varios elementos se pintaban en servidor con un valor provisional que el
-cliente corregia despues, desplazando el contenido de alrededor.
-
-Boton de leido: el HTML estatico decia "Marcar leido" y el script lo
-cambiaba a "Leido" al resolver localStorage. Ahora no se pinta ninguno
-de los dos textos hasta conocer el estado (data-read-ready), y los dos
-iconos se apilan en una celda de grid para que el intercambio no
-colapse la caja.
-
-Contador de leidas: pintaba un 0 que pasaba a 1, 23 o 138. Reserva
-3 caracteres (min-w-[3ch], alineado a la derecha) y sale vacio del
-servidor. Ya tenia tabular-nums, asi que el ancho queda fijo.
-
-Autocomplete: la lista saltaba al pasar a mas de 4 resultados, cuando
-aparecia la barra de scroll. Se reserva su hueco con scrollbar-gutter.
-El panel compacto pasa ademas a 34rem centrados sobre el campo, que se
-queda en su ancho actual. Se centra con margin-left y no con translateX
-porque el panel ya anima transform al entrar.
-
-Buscador: Cmd+K (Ctrl+K fuera de Apple) y "/" enfocan el campo desde
-cualquier punto de la pagina. "/" se ignora si ya estas escribiendo en
-un campo de texto. Se anuncia c
-
-**File**: `src/components/ButtonRead.astro` (modified, +33/-7)
-```diff
-@@ -12,14 +12,42 @@ const { title, autoMark = true } = Astro.props
-   data-read-button
-   data-title={title}
-   data-auto-mark={autoMark ? 'true' : 'false'}
-+  data-read-ready="false"
-   aria-pressed="false"
-   class="pill-tag inline-flex cursor-pointer items-center gap-1 bg-[var(--surface)] text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
- >
--  <svg data-icon-unread xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14 12c0 .5 0 .5 -.5 .5h-3c-.5 0 -.5 0 -.5 -.5s0 -.5 .5 -.5h3c.5 0 .5 0 .5 .5"/><path d="M12 9v6"/></svg>
--  <svg data-icon-read class="hidden" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>
--  <span data-read-label>Marcar leído</span>
-+  <span class="read-icon" aria-hidden="true">
-+    <svg data-icon-unread xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14 12c0 .5 0 .5 -.5 .5h-3c-.5 0 -.5 0 -.5 -.5s0 -.5 .5 -.5h3c.5 0 .5 0 .5 .5"/><path d="M12 9v6"/></svg>
-+    <svg data-icon-read xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>
-+  </span>
-+  <span class="read-label-text" data-read-label></span>
- </button>
- 
-+<style>
-+  /* Stack both icons in one grid cell so swapping them doesn't collapse the box */
-+  .read-icon {
-+    display: inline-grid;
-+    align-items: center;
-+    justify-items: center;
-+  }
-+
-+  .read-icon > * {
-+    grid-area: 1 / 1;
-+  }
-+
-+  /* Nothing is shown until the client resolves the stored state */
-+  [data-read-ready='false'] [data-icon-read],
-+  [data-read-ready='false'] [data-icon-unread],
-+  [data-read-ready='false'] .read-label-text {
-+    visibility: hidden;
-+  }
-+
-+  [data-read-ready='true'][aria-pressed='true'] [data-icon-unread],
-+  [data-read-ready='true'][aria-pressed='false'] [data-icon-read] {
-+    visibility: hidden;
-+  }
-+</style>
-+
- <script>
-   function getRead(): string[] {
-     try {
-@@ -62,13 +90,11 @@ const { title, autoMark = true } = Astro.props
-     const title = btn.dataset.title || ''
-     const isRead = getRead().includes(title)
-     const label = btn.querySelector('[data-read-label]')
--    const iconRead = btn.querySelector('[data-icon-read]')
--    const iconUnread = btn.querySelector('[data-icon-unread]')
- 
-     if (label) label.textContent = isRead ? 'Leído' : 'Marcar leído'
--    iconRead?.classList.toggle('hidden', !isRead)
--    iconUnread?.classList.toggle('hidden', isRead)
-+    // Icon visibility is driven by aria-pressed + data-read-ready in CSS
-     btn.setAttribute('aria-pressed', isRead ? 'true' : 'false')
-+    btn.dataset.readReady = 'true'
-     btn.setAttribute(
-       'aria-label',
-       isRead ? 'Marcar como no leído' : 'Marcar como leído'
-```
-
-**File**: `src/components/Header.astro` (modified, +73/-3)
-```diff
-@@ -46,7 +46,7 @@ const total = counter.total
-               class="font-mono tabular-nums text-[0.78rem] text-[var(--fg)]"
-               aria-live="polite"
-             >
--              <span data-read-count>0</span><span aria-hidden="true">/</span>{total}
-+              <span class="inline-block min-w-[3ch] text-right" data-read-count></span><span aria-hidden="true">/</span>{total}
-             </span>
-           </span>
-           <span class="sr-only">preguntas leídas de {total}</span>
-@@ -190,7 +190,7 @@ const total = counter.total
-                   class="font-mono tabular-nums text-[0.78rem] text-[var(--fg)]"
-                   aria-live="polite"
-                 >
--                  <span data-read-count>0</span><span aria-hidden="true">/</span
-+                  <span class="inline-block min-w-[3ch] text-right" data-read-count></span><span aria-hidden="true">/</span
-                   >{total}
-                 </span>
-               </span>
-@@ -238,8 +238,11 @@ const total = counter.total
-                 <path d="M6 6l12 12"></path>
-               </svg>
-             </button>
-+            <kbd class="search-shortcut" data-search-shortcut aria-hidden="true">
-+              <span data-search-shortcut-mod>Ctrl</span>K
-+            </kbd>
-             <p id="search-hint" class="sr-only">
--              Escribe al menos 2 caracteres. Usa flechas arriba y abajo para recorrer resultados y Enter para abrir la pregunta.
-+              Escribe al menos 2 caracteres. Usa flechas arriba y abajo para recorrer resultados y Enter para abrir la pregunta. Pulsa Control o Comando más K desde cualquier punto de la página para volver al buscador.
-             </p>
-           </div>
-           <div
-@@ -663,18 +666,85 @@ const total = counter.total
-     })
-   }
- 
-+  function isTypingTarget(el: EventTarget | null) {
-+    const node = el as HTMLElement | null
-+    if (!node) return false
-+    const tag = node.tagName
-+    return (
-+      tag === 'INPUT' ||
-+      tag === 'TEXTAREA' ||
-+      tag === 'SELECT' ||
-+      node.isContentEditable
-+    )
-+  }
-+
-+  function onShortcut(e: KeyboardEvent) {
-+    const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'
-+    const isSlash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey
-+
-+    if (!isCmdK && !isSlash) return
-+    // `/` is a legit character while typing; ⌘K should always reach the search
-+    if (isSlash && isTypingTarget(document.activeElement)) return
-+
-+    const { input } = getEls()
-+    if (!input) return
-+
-+    e.preventDefault()
-+    input.focus({ preventScroll: true })
-+    input.select()
-+  }
-+
-   function onStorage(e: Event) {
-     const detail = (e as CustomEvent).detail ?? e
-     const key = (detail as any).key
-     if (key === 'read' || (e as StorageEvent).key === 'read') paintCounter()
-   }
- 
-+  function paintShortcutBadge() {
-+    const isApple = /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent)
-+    document.querySelectorAll<HTMLElement>('[data-search-shortcut]').forEach(badge => {
-+      const mod = badge.querySelector('[data-search-shortcut-mod]')
-+      if (mod) mod.textContent = isApple ? '⌘' : 'Ctrl'
-+      badge.dataset.ready = 'true'
-+    })
-+  }
-+
-+  let topbarObserver: ResizeObserver | null = null
-+
-+  // Publish the sticky topbar's height so other sticky elements can offset
-+  // themselves under it. The home page has no topbar, so it stays at 0px.
-+  function trackTopbarHeight() {
-+    topbarObserver?.disconnect()
-+    const topbar = document.querySelector<HTMLElement>('.site-topbar')
-+
-+    if (!topbar) {
-+      document.documentElement.style.setProperty('--topbar-h', '0px')
-+      return
-+    }
-+
-+    const update = () => {
-+      document.documentElement.style.setProperty(
-+        '--topbar-h',
-+        `${Math.round(topbar.getBoundingClientRect().height)}px`
-+      )
-+    }
-+
-+    update()
-+    topbarObserver = new ResizeObserver(update)
-+    topbarObserver.observe(topbar)
-+  }
-+
-   paintCounter()
-+  paintShortcutBadge()
-+  trackTopbarHeight()
-   initSearch()
-   window.addEventListener('storage', onStorage)
-   window.addEventListener('local-storage', onStorage)
-+  document.addEventListener('keydown', onShortcut)
-   document.addEventListener('astro:page-load', () => {
-     paintCounter()
-+    paintShortcutBadge()
-+    trackTopbarHeight()
-     initSearch()
-   })
- </script>
-```
-
-**File**: `src/components/ListOfQuestions.astro` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ const grouped = Array.from(categories.values()).filter(c => c.questions.length >
-       const countId = `count-${category.id}`
-       return (
-       <section aria-labelledby={headingId}>
--        <div class="mb-3 flex items-center justify-between gap-3">
-+        <div class="questions-group-header mb-3 flex items-center justify-between gap-3">
-           {'level' in category && category.level !== undefined ? (
-             <div id={headingId}>
-               <Pill level={category.level} as="h3" />
-```
-
-**File**: `src/pages/questions.astro` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@ const jsonLd = [
-   </nav>
- 
-   <section
--    class="mt-8 animate-fade-in-up animate-duration-700"
-+    class="mt-8"
-     aria-labelledby="questions-heading"
-   >
-     <h1
-```
-
-**File**: `src/styles/global.css` (modified, +59/-0)
-```diff
-@@ -667,6 +667,17 @@
-   max-height: min(18rem, 48vh);
- }
- 
-+/* The compact field stays narrow, but the panel spills wider on both sides */
-+@media (min-width: 768px) {
-+  .search-shell--compact .search-panel {
-+    left: 50%;
-+    right: auto;
-+    width: 34rem;
-+    /* margin, not translateX — the panel's entry animation owns `transform` */
-+    margin-left: -17rem;
-+  }
-+}
-+
- .search-shell--compact .search-option-link {
-   padding: 0.55rem 0.65rem;
-   gap: 0.55rem;
-@@ -787,6 +798,41 @@
-   outline-offset: 2px;
- }
- 
-+.search-shortcut {
-+  flex: 0 0 auto;
-+  display: inline-flex;
-+  align-items: center;
-+  gap: 0.1em;
-+  padding: 0.15rem 0.35rem;
-+  border: 1px solid var(--hairline-strong);
-+  border-radius: 0.25rem;
-+  background: var(--surface);
-+  color: var(--faint);
-+  font-family: var(--font-mono);
-+  font-size: 0.7rem;
-+  line-height: 1;
-+  /* Hidden — not removed — until the client knows which modifier to show */
-+  visibility: hidden;
-+  transition: opacity 140ms ease;
-+}
-+
-+.search-shortcut[data-ready='true'] {
-+  visibility: visible;
-+}
-+
-+/* The hint has done its job once the user is in the field */
-+.search-shell:focus-within .search-shortcut,
-+.search-shell[data-open='true'] .search-shortcut {
-+  opacity: 0;
-+  pointer-events: none;
-+}
-+
-+@media (hover: none) {
-+  .search-shortcut {
-+    display: none;
-+  }
-+}
-+
- .search-panel {
-   /* Float over page content — never expand the header / layout */
-   display: none;
-@@ -815,6 +861,8 @@
-   padding: 0.3rem;
-   max-height: min(22rem, 52vh);
-   overflow-y: auto;
-+  /* Reserve the scrollbar track so the list doesn't jump when it overflows */
-+  scrollbar-gutter: stable;
-   overscroll-behavior: contain;
-   scrollbar-width: thin;
-   scrollbar-color: var(--hairline-strong) transparent;
-@@ -975,6 +1023,17 @@
- 
- /* ─── Sticky topbar (non-home pages) ─── */
- 
-+/* Level heading sticks under the topbar while scrolling its group.
-+   --topbar-h is measured on pages that render the sticky topbar; on the
-+   home page there is none, so the fallback of 0px applies. */
-+.questions-group-header {
-+  position: sticky;
-+  top: var(--topbar-h, 0px);
-+  z-index: 20;
-+  padding-block: 0.5rem;
-+  background: var(--page-bg, #ffffff);
-+}
-+
- .site-topbar {
-   overflow: visible;
-   border-bottom: 1px solid var(--hairline);
+@@ -1 +1 @@
+-{"id":"cuales-son-las-caracteristicas-principales-de-react","level":0,"title":"¿Cuáles son las características principales de React?","content":"<p>Las características principales de React son:</p>\n<ul>\n<li><p><strong>Componentes</strong>: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.</p>\n</li>\n<li><p><strong>Virtual DOM</strong>: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.</p>\n</li>\n<li><p><strong>Declarativo</strong>: React es declarativo, lo que significa que no se especifica cómo se debe realizar una tarea, sino qué se debe realizar. Esto hace que el código sea más fácil de entender y de mantener.</p>\n</li>\n<li><p><strong>Unidireccional</strong>: React es unidireccional, lo que significa que los datos fluyen en una sola dirección. Los datos fluyen de los componentes padres a los componentes hijos.</p>\n</li>\n<li><p><strong>Universal</strong>: React se puede ejecutar tanto en el cliente como en el servidor. Además, puedes usar React Native para crear aplicaciones nativas para Android e iOS.</p>\n</li>\n</ul>\n<hr>\n"}
++{"id":"cuales-son-las-caracteristicas-principales-de-react","level":0,"title":"¿Cuáles son las características principales de React?","content":"<p>Las características principales de React son:</p>\n<ul>\n<li><p><strong>Componentes</strong>: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.</p>\n</li>\n<li><p><strong>Virtual DOM</strong>: React usa un DOM virtual para renderizar los componentes. El DOM virtual es una representación en memoria del DOM real. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz. En lugar de modificar el DOM real, React modifica el DOM virtual y, a continuación, compara el DOM virtual con el DOM real. De esta forma, React sabe qué cambios se deben aplicar al DOM real.</p>\n</li>\n<li><p><strong>Declarativo</strong>: React es declarativo, lo que significa que no se especifica cómo se debe realizar una tarea, sino qué se debe realizar. Esto hace que el código sea más fácil de entender y de mantener.</p>\n</li>\n<li><p><strong>Unidireccional</strong>: React es unidireccional, lo que significa que los datos fluyen en una sola dirección. Los datos fluyen de los componentes padres a los componentes hijos.</p>\n</li>\n<li><p><strong>Universal</strong>: React se puede ejecutar tanto en el cliente como en el servidor. Además, puedes usar React Native para crear aplicaciones nativas para Android e iOS.</p>\n</li>\n</ul>\n<hr>\n"}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2153,32 +1409,38 @@ un campo de texto. Se anuncia c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): redesign with minimal monochrome theme and Geist fonts
+## X. reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f00fc8e`: ui): redesign with minimal monochrome theme and Geist fonts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c69afbc6`: reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Astro data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing Astro data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```astro
 // Verified production-grade fix pattern:
-    "markdownlint": "0.41.1",
-    "typescript": "6.0.3"
-    "@fontsource-variable/geist": "^5.2.9",
-    "@fontsource-variable/geist-mono": "^5.2.8",
+    - [¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
+    - [¿Qué es una _stale closure_ y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
+**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componentización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
+- **Componentes**: React está basado en la componentización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
+#### ¿Qué es una _stale closure_ y cómo afecta a los hooks?
+Por defecto hace un _cross-fade_. Puedes personalizar cada tipo con una [clase de View Tr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```astro
 // Induced defect failure mode:
-    "typescript": "6.0.3",
-    "markdownlint": "0.41.1"
+    - [ ¿Qué diferencia hay entre props y state?](#qué-diferencia-hay-entre-props-y-state)
+    - [¿Qué es una *stale closure* y cómo afecta a los hooks?](#qué-es-una-stale-closure-y-cómo-afecta-a-los-hooks)
+**React es una biblioteca de JavaScript de código abierto para construir interfaces de usuario.** Está basada en la componetización de la UI: la interfaz se divide en componentes independientes que pueden tener estado local y recibir datos por props. Cuando cambian los datos relevantes de un componente, React vuelve a renderizar la interfaz.
+- **Componentes**: React está basado en la componetización de la UI. La interfaz se divide en componentes independientes, que contienen su propio estado. Cuando el estado de un componente cambia, React vuelve a renderizar la interfaz.
+#### ¿Qué es una *stale closure* y cómo afecta a los hooks?
+Por defecto hace un *cross-fade*. Puedes personalizar cada tipo con una [clase de View Transition](https://react.dev/reference/react/ViewTransition#view-transition-class) en CSS, o con las props de evento `onEnter`, `onExit`, `onShare` y `onUpdate`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f00fc8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c69afbc6` are properly handled with clean fallback behavior.

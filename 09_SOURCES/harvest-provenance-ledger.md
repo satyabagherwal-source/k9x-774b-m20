@@ -18737,3 +18737,7 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `05e457a4` | Multi-dimensional audit evidence | 2026-12-13T19:42:35.250Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `be0db46a` | Multi-dimensional audit evidence | 2026-12-13T19:42:40.224Z |
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-13T19:53:49.034Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T20:05:58.120Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `89705cf2` | Multi-dimensional audit evidence | 2026-12-13T20:06:00.746Z |
+| `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `c69afbc6` | Multi-dimensional audit evidence | 2026-12-13T20:06:05.970Z |
+| `learn-dom-h-6bd79e79` | `project://midudev-preguntas-entrevista-react` | `c69afbc6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md` | 2026-12-13T20:06:46.504Z |

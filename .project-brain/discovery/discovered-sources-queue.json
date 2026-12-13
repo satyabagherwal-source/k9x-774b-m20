@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T18:53:14.240Z",
+  "updated_at": "2026-12-13T20:06:48.676Z",
   "stats": {
-    "total_discovered": 17960,
-    "approved_pending_harvest": 17088,
+    "total_discovered": 17963,
+    "approved_pending_harvest": 17091,
     "harvested_count": 0,
     "rejected_count": 872,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17029,
+      "COMMUNITY_AND_EXPERT": 17032,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -389046,6 +389046,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
         "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-CEB8CEA4595A": {
+      "id": "SRC-CEB8CEA4595A",
+      "url": "https://github.com/mtkennerly/ludusavi/issues/563",
+      "title": "https://github.com/mtkennerly/ludusavi/issues/563",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T20:06:10.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-B7E6D5EFF013": {
+      "id": "SRC-B7E6D5EFF013",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/688",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/688",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T20:06:10.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-A1AD46EBA4B2": {
+      "id": "SRC-A1AD46EBA4B2",
+      "url": "https://react.dev/reference/react/ViewTransition",
+      "title": "https://react.dev/reference/react/ViewTransition",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T20:06:48.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
       }
     }
   }

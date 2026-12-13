@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T19:54:04.930Z",
+  "last_updated": "2026-12-13T20:06:50.295Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T19:30:47.802Z",
@@ -2258,7 +2258,7 @@
       "staged_for_review": 1
     },
     "hf-meta-llama-meta-llama-3-8b-learnings.md": {
-      "processed_at": "2026-12-12T00:11:41.821Z",
+      "processed_at": "2026-12-13T20:06:12.355Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4438,7 +4438,7 @@
       "staged_for_review": 0
     },
     "mtkennerly-ludusavi-learnings.md": {
-      "processed_at": "2026-12-12T00:36:11.550Z",
+      "processed_at": "2026-12-13T20:06:10.151Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4503,8 +4503,8 @@
       "staged_for_review": 1
     },
     "midudev-preguntas-entrevista-react-learnings.md": {
-      "processed_at": "2026-12-09T21:57:38.897Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-13T20:06:46.504Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "libsql-libsql-learnings.md": {
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10515,
-  "total_canonical_promoted": 942,
-  "total_staged_for_review": 7800
+  "total_dossiers_evaluated": 10518,
+  "total_canonical_promoted": 943,
+  "total_staged_for_review": 7801
 }

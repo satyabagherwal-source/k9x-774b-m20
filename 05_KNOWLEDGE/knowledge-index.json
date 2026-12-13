@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T19:54:04.688Z",
+  "last_updated": "2026-12-13T20:06:49.985Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35197,
+  "total_items": 35200,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222494,7 +222494,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
+      "content_hash": "067b47d6d9c2a81ae0c925b807adb8267cf9c43396c0f1414afe1353f5432391",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "promoted_rules": [],
@@ -222503,7 +222503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:11:29.783Z",
+      "verified_at": "2026-12-13T20:05:57.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222520,9 +222520,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "90e0875b63ba424814bb971934cbb9e7ab286bda9399564381d0347ae7978da2",
+      "content_hash": "e0c4d7ff158a1642947880c4176498464d382721b512e9f13374104fabed49c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:11:30.652Z"
+      "persisted_at": "2026-12-13T20:05:58.514Z"
     },
     "learn-github-ontos-ai-knowhere": {
       "learning_id": "learn-github-ontos-ai-knowhere",
@@ -222700,9 +222700,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "df2aeadef8f07dc5e0ff7111438d1be9cbf72e17a42dff18858031cdd1f0c140",
+      "content_hash": "78b391a4344d10e002c42fe98177584ef2e56f0747887d66e23643d661e77ad9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:11:42.319Z"
+      "persisted_at": "2026-12-13T20:06:12.804Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -436451,10 +436451,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "19234a78",
-      "content_hash": "6b49d2aaed4fc4de90499fcb3bfaea3837a7a4104f65a542d89065f339425120",
+      "source_version": "89705cf2",
+      "content_hash": "a35194b12e50e483ec523908b1d802b33b11c7467ccbd2cd9c1ea8203b95e95b",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T00:35:54.430Z"
+      "persisted_at": "2026-12-13T20:06:01.591Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -436463,10 +436463,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "19234a78",
-      "content_hash": "01334cd3a6b98f9e8771a09f756c6509e9069716d6b217bf20ae7f63d3240af3",
+      "source_version": "89705cf2",
+      "content_hash": "ddee7ccb45c29c88590030fd7a9aedbbf413c148a2b4a9d520b30a96edb7bdd4",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T00:35:54.683Z"
+      "persisted_at": "2026-12-13T20:06:01.906Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -436475,10 +436475,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "19234a78",
-      "content_hash": "33c2c91d9b620474c04b71b00dbc70def6a382b38859f29432e5d01f52c26d19",
+      "source_version": "89705cf2",
+      "content_hash": "e043edfa6d7b4259e700460c486e14e2e29f09f02f9b25f8fd271d21d8b2ee94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:35:54.904Z"
+      "persisted_at": "2026-12-13T20:06:02.200Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -436514,9 +436514,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "c69ca40f944dce277414d15d7ca78e3b2c2e0c12b18fd2ef22c27bcceebdc2e1",
+      "content_hash": "75f080ff07d6945bf2d7e2300c05b5c9319dc7ed80f1f07dd92daefdb8bce8e1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T00:36:12.698Z"
+      "persisted_at": "2026-12-13T20:06:11.419Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -436526,9 +436526,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "28a3ebc9f6d1f33628a4d2b515d0034c96357bf06e465a14761c4ae10fee4f80",
+      "content_hash": "d06ad165f7c6dc05582af7b10749e1b1523437e0f73470a0cd1b2bf61dbc62ba",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T00:36:12.965Z"
+      "persisted_at": "2026-12-13T20:06:11.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -436538,9 +436538,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "05cc2d49a4f2044de285826a35123c03d638d81fc529cac0c8988ed5325d44b2",
+      "content_hash": "e4683b608110e65f5485a37214d2ededc70e1b3bc1486d27713bbac8042fdbcd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:36:13.182Z"
+      "persisted_at": "2026-12-13T20:06:12.064Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -445088,8 +445088,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "19234a78",
-      "content_hash": "e16eca2fd18a4eb38510dc3157063484546336afdc2f22c08950735f7a711a32",
+      "source_version": "89705cf2",
+      "content_hash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -445112,6 +445112,11 @@
           "number": 13574,
           "title": "#686: Update changelog and fix some more edge cases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13882,
+          "title": "Empirical Invariant Guard in en-US.ftl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -445119,7 +445124,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:35:53.519Z",
+      "verified_at": "2026-12-13T20:06:00.376Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -445518,8 +445523,8 @@
       "slug": "midudev-preguntas-entrevista-react",
       "platform": "github",
       "source_url": "https://github.com/midudev/preguntas-entrevista-react",
-      "source_version": "332b39ab",
-      "content_hash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
+      "source_version": "c69afbc6",
+      "content_hash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
       "dossier_path": "07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
       "promoted_rules": [
@@ -445539,7 +445544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:57:33.465Z",
+      "verified_at": "2026-12-13T20:06:05.572Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -445581,10 +445586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-technical-construction-intelligence-midudev-p.md",
       "title": "Technical Construction Intelligence: midudev/preguntas-entrevista-react Core Invariants",
       "repository": "midudev/preguntas-entrevista-react",
-      "source_version": "332b39ab",
-      "content_hash": "fcdd2f7cee833fc07bde552d76cef626548f135520faacc309068fcd074a9b5d",
+      "source_version": "c69afbc6",
+      "content_hash": "ae6d6cd7a43f2e6dbc069035f3259da3439ddc9ca58554ac3589e5198fafbc3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:57:34.379Z"
+      "persisted_at": "2026-12-13T20:06:06.813Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-midudev-preguntas-entrevista-r": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-midudev-preguntas-entrevista-r",
@@ -445594,9 +445599,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for midudev-preguntas-entrevista-react-learnings",
       "repository": "midudev-preguntas-entrevista-react-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b69cfdec06b74c5233a7be29826e4b168dc984f1d8cb1476ad217e534341e97",
+      "content_hash": "811232e6785f74219fa6d5eb8e39d843a106f07b6af227eb4844f89bfb2a3787",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:57:40.620Z"
+      "persisted_at": "2026-12-13T20:06:49.985Z"
     },
     "rule-12668": {
       "learning_id": "rule-12668",
@@ -445632,9 +445637,9 @@
       "title": "Technical Construction Intelligence: midudev-preguntas-entrevista-react-learnings Core Invariants",
       "repository": "midudev-preguntas-entrevista-react-learnings",
       "source_version": "HEAD",
-      "content_hash": "4888c38d57040d9a61bb8cabd90a69f2a7734c8cc122057d48e25a8a710d3ece",
+      "content_hash": "65f83f8cf16cb396eab6e25c4c4a8dea5db38fc99acea4b8591e87f8984e0d32",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:57:40.367Z"
+      "persisted_at": "2026-12-13T20:06:49.640Z"
     },
     "rule-12669": {
       "learning_id": "rule-12669",
@@ -491804,6 +491809,44 @@
       "content_hash": "edc8d876af05435ca05cac3540d2f24f19311eca7de7b226e17053c9f2a7a890",
       "domain_letter": "K",
       "persisted_at": "2026-12-13T19:42:46.750Z"
+    },
+    "rule-13882": {
+      "learning_id": "rule-13882",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13882,
+      "title": "Empirical Invariant Guard in en-US.ftl",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "89705cf2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T20:06:00.376Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-en-us-ftl": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-en-us-ftl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XOJP-empirical-invariant-guard-in-en-us-ftl.md",
+      "title": "Empirical Invariant Guard in en-US.ftl",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "079fc5b87325a0cf46fed56f528a2c1609ff4b907b818562575cd1a9c8f00699",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-13T20:06:11.084Z"
+    },
+    "candidate_directive-reduce-el-javascript-del-quiz-optimiza-el-seo-y-actualiza-las-dependencias": {
+      "item_id": "candidate_directive-reduce-el-javascript-del-quiz-optimiza-el-seo-y-actualiza-las-dependencias",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YHZB-reduce-el-javascript-del-quiz-optimiza-el-seo-y-actualiza-las-dependencias.md",
+      "title": "reduce el JavaScript del quiz, optimiza el SEO y actualiza las dependencias",
+      "repository": "midudev-preguntas-entrevista-react-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90b5c5c4ab90d640ccc5ef1e002dcc0a3d098c49165a725443e179397b3a25ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T20:06:49.224Z"
     }
   },
   "ai-builder-brain": {

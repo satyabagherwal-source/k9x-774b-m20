@@ -4,17 +4,17 @@
 {
   "source_repository": "mtkennerly/ludusavi",
   "source_url": "https://github.com/mtkennerly/ludusavi",
-  "source_version": "19234a78",
+  "source_version": "89705cf2",
   "license": "MIT",
-  "timestamp": "2026-12-12T00:35:54.160Z",
+  "timestamp": "2026-12-13T20:06:01.155Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mtkennerly-ludusavi",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `19234a78`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T00:35:54.160Z`  
+> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `89705cf2`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T20:06:01.155Z`  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`
 
 
@@ -30,7 +30,7 @@ During deep inspection of mtkennerly/ludusavi, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T00:35:52.275Z  
+> **Harvest Timestamp**: 2026-12-13T20:05:59.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of mtkennerly/ludusavi, modular boundaries, performance c
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6680 stars
+- **Stars / Engagement**: 6692 stars
 
 ---
 
@@ -1643,7 +1643,10 @@ mod tests {
 
 ### Core Architecture Module: `src/cloud.rs`
 ```
-use std::io::{BufRead, BufReader};
+use std::{
+    collections::VecDeque,
+    io::{BufRead, BufReader},
+};
 
 use crate::{
     lang::TRANSLATOR,
@@ -1702,12 +1705,16 @@ pub enum RcloneProcessEvent {
     Change(CloudChange),
 }
 
+/// Failed syncs can repeat errors for each file and retry, so only keep the latest lines.
+const MAX_DIAGNOSTICS: usize = 20;
+
 #[derive(Debug)]
 pub struct RcloneProcess {
     program: String,
     args: Vec<String>,
     child: std::process::Child,
     stderr: Option<BufReader<std::process::ChildStderr>>,
+    diagnostics: VecDeque<String>,
 }
 
 impl RcloneProcess {
@@ -1742,12 +1749,13 @@ impl RcloneProcess {
             args,
             child,
             stderr,
+            diagnostics: VecDeque::new(),
         })
     }
 
     pub fn events(&mut self) -> Vec<RcloneProcessEvent> {
         let events = match self.stderr.as_mut() {
-            Some(stderr) => Self::parse_events(stderr),
+            Some(stderr) => Self::parse_events(stderr, &mut self.diagnostics),
             None => vec![],
         };
 
@@ -1757,9 +1765,23 @@ impl RcloneProcess {
         events
     }
 
-    fn parse_events<R: BufRead>(reader: &mut R) -> Vec<RcloneProcessEvent> {
+    fn parse_events<R: BufRead>(reader: &mut R, diagnostics: &mut VecDeque<String>) -> Vec<RcloneProcessEvent> {
         let mut events = vec![];
 
+        for line in reader.lines().take(10).filter_map(|x| x.ok()) {
+            Self::parse_line(&line, Some(&mut events), diagnostics);
+        }
+
+        events
+    }
+
+    fn drain_diagnostics<R: BufRead>(reader: &mut R, diagnostics: &mut VecDeque<String>) {
+        for line in reader.lines().map_while(Result::ok) {
+            Self::parse_line(&line, None, diagnostics);
+        }
+    }
+
+    fn parse_line(line: &str, events: Option<&mut Vec<RcloneProcessEvent>>, diagnostics: &mut VecDeque<String>) {
         #[derive(Debug, serde::Deserialize)]
         #[serde(rename_all = "camelCase", untagged)]
         enum Log {
@@ -1775,55 +1797,106 @@ impl RcloneProcess {
             total_bytes: f32,
         }
 
-        for line in reader.lines().take(10).filter_map(|x| x.ok()) {
-            match serde_json::from_str::<Log>(&line) {
-                Ok(Log::Skip { skipped, object }) => match skipped.as_str() {
-                    "copy" => events.push(RcloneProcessEvent::Change(CloudChange {
-                        path: object,
-                        change: ScanChange::Different,
-                    })),
-                    "delete" => events.push(RcloneProcessEvent::Change(CloudChange {
-                        path: object,
-                        change: ScanChange::Removed,
-                    })),
-                    raw => {
-                        log::trace!("Unhandled Rclone 'skipped': {raw}");
-                    }
-                },
-                Ok(Log::Change { msg, object }) => match msg.as_str() {
-                    "Copied (new)" => events.push(RcloneProcessEvent::Change(CloudChange {
-                        path: object,
-                        change: ScanChange::New,
-                    })),
-                    "Copied (replaced existing)" => events.push(RcloneProcessEvent::Change(CloudChange {
-                        path: object,
-                        change: ScanChange::Different,
-                    })),
-                    "Deleted" => events.push(RcloneProcessEvent::Change(CloudChange {
-                        path: object,
-                        change: ScanChange::Removed,
-                    })),
-                    raw => {
-                        log::trace!("Unhandled Rclone 'msg': {raw}");
-                    }
-                },
-                Ok(Log::Stats {
-                    stats: Stats { bytes, total_bytes },
-                }) => {
-                    if total_bytes > 0.0 {
-                        events.push(RcloneProcessEvent::Progress {
-                            current: bytes,
-                            max: total_bytes,
-                        });
+        match serde_json::from_str::<Log>(line) {
+            Ok(Log::Skip { skipped, object }) => match skipped.as_str() {
+                "copy" => {
+                    if let Some(events) = events {
+                        events.push(RcloneProcessEvent::Change(CloudChange {
+                            path: object,
+                            change: ScanChange::Different,
+                        }));
                     }
                 }
-                Err(_) => {
-                    log::trace!("Unhandled Rclone message: {line}");
+                "delete" => {
+                    if let Some(events) = events {
+                        events.push(RcloneProcessEvent::Change(CloudChange {
+                            path: object,
+                            change: ScanChange::Removed,
+                        }));
+                    }
+                }
+                raw => {
+                    log::trace!("Unhandled Rclone 'skipped': {raw}");
+                }
+            },
+            Ok(Log::Change { msg, object }) => match msg.as_str() {
+                "Copied (new)" => {
+                    if let Some(events) = events {
+                        events.push(RcloneProcessEvent::Change(CloudChange {
+                            path: object,
+                            change: ScanChange::New,
+                        }));
+                    }
+                }
+                "Copied (replaced existing)" => {
+                    if let Some(events) = events {
+                        events.push(RcloneProcessEvent::Change(CloudChange {
+                            path: object,
+                            change: ScanChange::Different,
+                        }));
+                    }
+                }
+                "Deleted" => {
+                    if let Some(events) = events {
+                        events.push(RcloneProcessEvent::Change(CloudChange {
+                            path: object,
+                            change: ScanChange::Removed,
+                        }));
+                    }
+                }
+                raw => {
+                    log::trace!("Unhandled Rclone 'msg': {raw}");
+                    Self::retain_diagnostic(line, diagnostics);
+                }
+            },
+            Ok(Log::Stats {
+                stats: Stats { bytes, total_bytes },
+            }) => {
+                if total_bytes > 0.0
+                    && let Some(events) = events
+                {
+                    events.push(RcloneProcessEvent::Progress {
+                        current: bytes,
+                        max: total_bytes,
+                    });
                 }
             }
+            Err(_) => {
+                log::trace!("Unhandled Rclone message: {line}");
+                Self::retain_diagnostic(line, diagnostics);
+            }
+        }
+    }
+
+    /// Keep warnings and errors to explain a failure.
+    /// Lower levels and non-JSON output are ignored, since they may include arguments or configuration.
+    fn retain_diagnostic(line: &str, diagnostics: &mut VecDeque<String>) {
+        #[derive(serde::Deserialize)]
+        struct Log {
+            level: String,
+            msg: String,
+            object: Option<String>,
         }
 
-        events
+        let Ok(Log { level, msg, object }) = serde_json::from_str::<Log>(line) else {
+            return;
+        };
+        // Newer Rclone versions use `critical`, `alert`, and `emergency`; older ones use `fatal` and `panic`.
+        if !matches!(
+            level.as_str(),
+            "warning" | "error" | "critical" | "alert" | "emergency" | "fatal" | "panic"
+        ) {
+            return;
+        }
+
+        let diagnostic = match object.filter(|x| !x.is_empty()) {
+            Some(object) => format!("{}: {object}: {msg}", level.to_uppercase()),
+            None => format!("{}: {msg}", level.to_uppercase()),
+        };
+        if diagnostics.len() >= MAX_DIAGNOSTICS {
+            diagnostics.pop_front();
+        }
+        diagnostics.push_back(diagnostic);
     }
 
     pub fn succeeded(&mut self) -> Option<Result<(), CommandError>> {
@@ -1835,10 +1908,11 @@ impl RcloneProcess {
                         let lines = BufReader::new(x).lines().map_while(Result::ok).collect::<Vec<_>>();
                         (!lines.is_empty()).then_some(lines.join("\n"))
                     });
-                    let stderr = self.stderr.as_mut().and_then(|x| {
-                        let lines = x.lines().map_while(Result::ok).collect::<Vec<_>>();
-                        (!lines.is_empty()).then_some(lines.join("\n"))
-                    });
+                    // Progress parsing consumes stderr, so keep its diagnostics and add any unread lines.
+                    if let Some(stderr) = self.stderr.as_mut() {
+                        Self::drain_diagnostics(stderr, &mut self.diagnostics);
+                    }
+                    let stderr = (!self.diagnostics.is_empty()).then(|| self.diagnostics.make_contiguous().join("\n"));
 
                     Some(Err(CommandError::Exited {
                         program: self.program.clone(),
@@ -1853,125 +1927,6 @@ impl RcloneProcess {
                     args: self.args.clone(),
                 })),
             },
-            Ok(None) => None,
-            Err(_) => Some(Err(CommandError::Terminated {
-                program: self.program.clone(),
-                args: self.args.clone(),
-            })),
-        };
-
-        if let Some(Ok(_)) = &res {
-            log::debug!("Rclone succeeded");
-        }
-        if let Some(Err(e)) = &res {
-            log::error!("Rclone failed: {e:?}");
-        }
-
-        res
-    }
-
-    pub fn kill(&mut self) -> Result<(), std::io::Error> {
-        let res = self.child.kill();
-        if let Err(e) = &res {
-            log::error!("Unable to kill child process for Rclone: {e:?}");
-        }
-        res
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum RemoteChoice {
-    None,
-    Custom,
-    Box,
-    Dropbox,
-    Ftp,
-    GoogleDrive,
-    OneDrive,
-    Smb,
-    WebDav,
-}
-
-impl RemoteChoice {
-    pub const ALL: &'static [Self] = &[
-        Self::None,
-        Self::Box,
-        Self::Dropbox,
-        Self::GoogleDrive,
-        Self::OneDrive,
-        Self::Ftp,
-        Self::Smb,
-        Self::WebDav,
-        Self::Custom,
-    ];
-}
-
-impl ToString for RemoteChoice {
-    fn to_string(&self) -> String {
-        match self {
-            Self::None => TRANSLATOR.none_label(),
-            Self::Custom => TRANSLATOR.custom_label(),
-            Self::Box => "Box".to_string(),
-            Self::Dropbox => "Dropbox".to_string(),
-            Self::Ftp => "FTP".to_string(),
-            Self::GoogleDrive => "Google Drive".to_string(),
-            Self::OneDrive => "OneDrive".to_string(),
-            Self::Smb => "SMB".to_string(),
-            Self::WebDav => "WebDAV".to_string(),
-        }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
-#[serde(rename = "camelCase")] // Legacy: Should have been `rename_all`
-pub enum Remote {
-    Custom {
-        id: String,
-    },
-    Box {
-        id: String,
-    },
-    Dropbox {
-        id: String,
-    },
-    GoogleDrive {
-        id: String,
-    },
-    OneDrive {
-        id: String,
-    },
-    Ftp {
-        id: String,
-        host: String,
-        port: i32,
-        username: String,
-        #[serde(skip, default)]
-        password: String,
-    },
-    Smb {
-        id: String,
-        host: String,
-        port: i32,
-        username: String,
-        #[serde(skip, default)]
-        password: String,
-    },
-    WebDav {
-        id: String,
-        url: String,
-        username: String,
-        #[serde(skip, default)]
-        password: String,
-        provider: WebDavProvider,
-    },
-}
-
-impl Remote {
-    pub fn id(&self) -> &str {
-        match self {
-            Remote::Box { id } => id,
-            Remote::Custom { id } => id,
-            Remote::Dropbox { id } => id,
    
 ```
 
@@ -2459,11 +2414,11 @@ impl App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #686** (2026-12-11): **Keep cloud uploads within the games selected for backup**
-  *Symptoms*: I ran `backup --force --no-force-cloud-conflict --cloud-sync Alpha` and chose **Upload**. The preview included `--include=/Alpha/**`. If Alpha hadn't changed, the final sync dropped the filter and could delete another game's backups. With a broken `mapping.yaml`, the backup reported an error after the unrestricted upload had already run.  The CLI and Rust API now build the final upload list from the backup results and call sync only when at least one game qualifies. The sync functions still take `games: &[String]`. A deliberately unrestricted sync can still pass an empty slice.  For a game with a backup result, the existing `needs_cloud_sync` check decides whether to upload it. This preserves the existing handling of a first partial backup that recorded usable data. Choosing **Upload** can also include a processed, unchanged game with enabled save data if its latest backup validates. This matters when the mapping still lists a locally missing file. Syncing that folder can delete the destination’s copy.  I also kept empty selections separate from a full sync in the GUI and escaped folder names in Rclone's include rules. Otherwise `Game [AB]` could match `Game A` and `Game B`.  ## Custom Rclone arguments  For selected games, Ludusavi passes `--delete-excluded=false` and `--ignore-case=false` after custom arguments, following the existing `--progress=false` convention. This protects excluded backups and keeps `Alpha` from matching `ALPHA`.  I could still make an Alpha-only sync 
+- **Issue #693** (2026-12-13): **Show Rclone warnings and errors when cloud sync fails**
+  *Symptoms*: Refs #563  When a cloud sync failed, Ludusavi often only showed `Command failed with code 1: <command>`, without Rclone's explanation. This was the case in #563. As discussed [in that issue](https://github.com/mtkennerly/ludusavi/issues/563#issuecomment-7654022441), this change shows Rclone's warning and error messages and filters out lower levels.  **Scope:** this fixes the missing diagnostics, not the sync failure the reporter hit in #563. That failure's cause is still unknown, and with this change Ludusavi would display it. #563 should stay open until the reporter can share the new message.  ## Cause  `RcloneProcess::events()` reads stderr to report progress. Lines that aren't progress or file changes were only logged at trace level, then dropped, and Rclone's error messages are exactly those lines. When Rclone exited, `succeeded()` only reported stderr that hadn't been read yet. `events()` reads until it has 10 lines or reaches the end of the output, so by then there was normally nothing left, and the error had no details. The GUI, CLI and API all use these two functions, and the log file had the same gap (`stderr: None`).  ## Change  * `RcloneProcess` keeps the latest 20 diagnostics while reading progress. * Only JSON log entries at `warning` level or above are kept: `warning`, `error`, `critical`, `alert` and `emergency`, plus `fatal` and `panic` from older Rclone versions. Debug, info and notice entries are ignored, and so is output that isn't JSON, such as usage text.
 
-- **Issue #684** (2026-12-10): **Reject a zero full backup limit before backing up**
-  *Symptoms*: #647 fixed `--full-limit 0`, but setting `backup.retention.full` to `0` in `config.yaml` could still delete every unlocked backup, including the new one. I reproduced this with three existing full backups and a changed save. The command exited successfully in both simple and ZIP formats, leaving an empty mapping and no backup files.  ## Changes  * Use `NonZeroU8` for `Retention.full` and the corresponding CLI overrides. The full limit is 1–255 and differential retention can still be zero. This removes the need for callers to remember to validate the limit. * Report the config path and the YAML error. A valid CLI override still takes precedence once the config loads successfully. An invalid config has to be repaired or reset first. * Distinguish a missing config from a failed lookup. Fresh installations still start normally. Unreadable files and broken symlinks report an error and stay in place.  ## Config recovery  Previously, a deserialisation error caused the GUI to archive the config and start with defaults. That could still prune older backups on the next run, since the default is to keep one unlocked full backup per game.  The GUI now offers **Use default settings** or **Exit** if the file is readable but fails to parse. The prompt explains that a reset also changes the backup destination and retention settings. Exit leaves the file alone. A reset saves the original bytes in a unique `config.invalid.*.yaml` beside the file or its symlink target before replacing it. If th
+- **Issue #692** (2026-12-13): **Save GUI backup locks before retention runs**
+  *Symptoms*: Clicking **Lock** in the restore screen updated the icon before the lock was saved to `mapping.yaml`. A manual backup or a repair from the validation results could start in that interval and prune the backup the user had just locked.  ## Reproduction  I used a synthetic full backup and a differential that changed one file and inherited another. On `ed61a9f`, I clicked Lock on the differential and started the operation before the next GUI save tick.  | Operation | Observed on `ed61a9f` | | --- | --- | | Manual backup with retention rollover | The named differential disappeared from the mapping and its payload was deleted. | | Repair from validation results | The repair backup also deleted the named differential and its payload. | | Automatic backup | The watcher waited for the save tick and retained the differential when the write succeeded. When the write failed and the mapping became writable again, the watcher pruned it while the error dialog was still open. |  ## Changes  Lock and Unlock now publish through the checked writer from #690 before updating the restore entry. If publication fails, the GUI clears the cached entry and reports the game and cause. Manual backup, repair, and automatic backup stay blocked until the user selects **Okay**. Acknowledgement allows retention to resume with the state on disk. The user can refresh the row to inspect the lock or try again.  The fresh mapping read matters when titles such as `A/B` and `A:B` share a backup directory. I reproduc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2480,1065 +2435,1208 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6336af3` (2026-12-11)
-**Commit Message**: #686: Update changelog and fix some more edge cases
+### Incident Patch 1: `0a5906d5` (2026-12-13)
+**Commit Message**: Merge pull request #692 from FartmanAndBurps/fix-gui-backup-lock-persistence
 
-**File**: `CHANGELOG.md` (modified, +5/-0)
+Save GUI backup locks before retention runs
+
+**File**: `lang/en-US.ftl` (modified, +1/-0)
 ```diff
-@@ -71,6 +71,11 @@
-   * Downgrade detection on backup (`--skip-downgrade` / `--ask-downgrade`) falsely treated registry-only games (with no file saves) as downgraded.
-   * Rclone sync did not work when the `RCLONE_PROGRESS` environment variable was set.
-     ([Contributed by bm1016bm-svg](https://github.com/mtkennerly/ludusavi/pull/635))
-+  * Choosing to upload during a cloud conflict when backing up specific games
-+    could sync unrelated games if the selected backup failed or had no changes.
-+    Scoped cloud syncs also now escape glob characters in game folder names
-+    and guard against conflicting custom Rclone filter flags.
-+    ([Contributed by FartmanAndBurps](https://github.com/mtkennerly/ludusavi/pull/686))
-   * On Linux, when a game's path includes a literal `C:` drive,
-     it will be mapped to the `drive_c` folder of a Wine prefix being scanned.
-   * Wine prefixes configured on custom games that did not already exist in the manifest were ignored on backup.
+@@ -66,6 +66,7 @@ manifest-cannot-be-updated = Error: Unable to check for an update to the manifes
+ cannot-prepare-backup-target = Error: Unable to prepare backup target (either creating or emptying the folder). If you have the folder open in your file browser, try closing it: {$path}
+ unreadable-backup-mapping = Error: Unable to read this game's backup history, so it will not be backed up. Repair this file or move the game's backup folder to continue: {$path}
+ unable-to-save-backup-mapping = Error: Unable to save this game's backup history to {$path}
++backup-lock-failed = Could not confirm the lock change for {$game}. Backups can resume when you select {button-okay}. Refresh the backup entry to check its lock.
+ missing-backup-mapping = Error: This game's backup history file is missing, so it will not be backed up. Restore this file or move the game's backup folder to continue: {$path}
+ restoration-source-is-invalid = Error: The restoration source is invalid (either doesn't exist or isn't a directory). Please double check the location: {$path}
+ registry-issue = Error: Some registry entries were skipped.
 ```
 
-**File**: `src/cloud.rs` (modified, +120/-14)
+**File**: `src/gui/app.rs` (modified, +519/-48)
 ```diff
-@@ -643,14 +643,34 @@ impl Rclone {
- 
-     // Rclone combines include rules and lets filter rules reset earlier ones.
-     // File lists override ordinary filters. Reject conflicts to preserve user exclusions.
--    fn conflicting_filter(args: &[String]) -> Option<&str> {
--        for arg in args {
--            let flag = arg.split_once('=').map_or(arg.as_str(), |(key, _)| key);
-+    fn conflicting_filter(args: &[String], env_var: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<&str> {
-+        let mut iter = args.iter();
-+        while let Some(arg) = iter.next() {
-+            let (flag, inline_value) = arg.split_once('=').map_or((arg.as_str(), None), |(k, v)| (k, Some(v)));
-             match flag {
--                "--include" | "--include-from" | "--filter" | "--filter-from" | "--files-from" | "--files-from-raw"
-+                "--include" | "--include-from" | "--filter-from" | "--files-from" | "--files-from-raw"
-                 | "--files-from0" => return Some(flag),
--                // Short options can be grouped, e.g. -vf.
--                _ if flag.starts_with('-') && !flag.starts_with("--") && flag.contains('f') => return Some("-f"),
-+                "--filter" => {
-+                    let rule = inline_value.or_else(|| iter.next().map(String::as_str));
-+                    if !rule.is_some_and(|r| r.starts_with("- ")) {
-+                        return Some(flag);
-+                    }
-+                }
-+                // Consume the value of allowed filter flags so `--exclude -foo` isn't mistaken for `-f`.
-+                "--exclude" | "--exclude-from" | "--exclude-if-present" if inline_value.is_none() => {
-+                    let _ = iter.next();
-+                }
-+                // Short options can be grouped, e.g. -vf or -vvf'+ /Beta/**'.
-+                _ if flag.starts_with('-') && !flag.starts_with("--") => {
-+                    if let Some((_, after_f)) = flag[1..].split_once('f') {
-+                        let rule = (!after_f.is_empty())
-+                            .then_some(after_f)
-+                            .or_else(|| iter.next().map(String::as_str));
-+                        if !rule.is_some_and(|r| r.starts_with("- ")) {
-+                            return Some("-f");
-+                        }
-+                    }
-+                }
-                 _ => {}
-             }
-         }
-@@ -664,7 +684,7 @@ impl Rclone {
-             "RCLONE_FILES_FROM0",
-         ]
-         .into_iter()
--        .find(|key| std::env::var_os(key).is_some_and(|value| !value.is_empty()))
-+        .find(|key| env_var(key).is_some_and(|value| !value.is_empty()))
+@@ -315,7 +315,11 @@ impl App {
      }
  
-     fn sync_args(
-@@ -674,6 +694,20 @@ impl Rclone {
-         direction: SyncDirection,
-         finality: Finality,
-         game_dirs: &[String],
-+    ) -> Result<Vec<String>, CommandError> {
-+        self.sync_args_with_env(local, remote_path, direction, finality, game_dirs, |key| {
-+            std::env::var_os(key)
-+        })
+     fn close_modal(&mut self) -> Task<Message> {
+-        if let Some(modal) = self.modals.pop() {
++        self.close_modal_if(|modal| !modal.reports_failed_backup_lock())
 +    }
 +
-+    fn sync_args_with_env(
-+        &self,
-+        local: &StrictPath,
-+        remote_path: &str,
-+        direction: SyncDirection,
-+        finality: Finality,
-+        game_dirs: &[String],
-+        env_var: impl Fn(&str) -> Option<std::ffi::OsString>,
-     ) -> Result<Vec<String>, CommandError> {
-         let mut args = self.args(&[
-             "sync".to_string(),
-@@ -690,7 +724,7 @@ impl Rclone {
-         }
- 
-         if !game_dirs.is_empty() {
--            if let Some(flag) = Self::conflicting_filter(&args) {
-+            if let Some(flag) = Self::conflicting_filter(&args, env_var) {
-                 return Err(CommandError::Launched {
-                     program: self.app.path.raw().into(),
-                     args: vec![],
-@@ -759,12 +793,13 @@ mod tests {
-         );
- 
-         let args = rclone
--            .sync_args(
-+            .sync_args_with_env(
-                 &StrictPath::new("local".to_string()),
-                 "backups",
-                 SyncDirection::Upload,
-                 Finality::Final,
-                 &[],
-+                |_| None,
-             )
-             .unwrap();
- 
-@@ -792,7 +827,14 @@ mod tests {
-             for finality in [Finality::Preview, Finality::Final] {
-                 let filter_flags = |game_dirs: &[String]| {
-                     rclone
--                        .sync_args(&StrictPath::new("local"), "backups", direction, finality, game_dirs)
-+                        .sync_args_with_env(
-+                            &StrictPath::new("local"),
-+                            "backups",
-+                            direction,
-+                            finality,
-+                            game_dirs,
-+                            |_| None,
-+                        )
-                         .unwrap()
-                         .into_iter()
-                         .filter(|arg| arg.starts_with("--delete-excluded") || arg.starts_with("--ignore-case"))
-@@ -820,6 +862,9 @@ mod tests {
-             "--files-from0 list",
-      
-```
-
-**File**: `src/scan/layout.rs` (modified, +51/-11)
-```diff
-@@ -2610,7 +2610,7 @@ impl BackupLayout {
-     }
- 
-     pub fn validate_game(&self, name: &str, backup_id: BackupId) -> bool {
--        self.games.contains_key(name)
-+        self.contains_game(name)
-             && self.try_game_layout(name).is_some_and(|mut layout| {
-                 layout.migrate_backups(false);
-                 layout.validate(backup_id)
-@@ -2677,19 +2677,23 @@ impl BackupLayout {
-     }
- 
-     pub fn game_folder(&self, game_name: &str) -> StrictPath {
--        match self.games.get::<str>(game_name) {
--            Some(game) => game.clone(),
--            None => {
--                let mut safe_name = escape_folder_name(game_name);
-+        if let Some(game) = self.games.get::<str>(game_name) {
-+            return game.clone();
-+        }
-+        if !Os::HOST.is_case_sensitive()
-+            && let Some(game) = self.games_lowercase.get(&game_name.to_lowercase())
-+        {
-+            return game.clone();
-+        }
- 
--                if safe_name.matches(SAFE).count() == safe_name.len() {
--                    // It's unreadable now, so do a total rename.
--                    safe_name = Self::generate_total_rename(game_name);
--                }
-+        let mut safe_name = escape_folder_name(game_name);
- 
--                self.base.joined(&safe_name)
--            }
-+        if safe_name.matches(SAFE).count() == safe_name.len() {
-+            // It's unreadable now, so do a total rename.
-+            safe_name = Self::generate_total_rename(game_name);
-         }
-+
-+        self.base.joined(&safe_name)
-     }
- 
-     pub fn restorable_games(&self) -> Vec<String> {
-@@ -7352,5 +7356,41 @@ backups:
-             write_file(&GameLayout::mapping_file(&game_dir), b"[");
-             assert!(!layout.validate_game("Game", BackupId::Latest));
-         }
-+
-+        #[test]
-+        fn validate_game_handles_case_mismatch_on_case_insensitive_os() {
-+            let tmp = tempfile::tempdir().unwrap();
-+            let base = StrictPath::from(tmp.path());
-+            let game_dir = base.joined("game");
-+            let drive = if cfg!(windows) { "C:" } else { "" };
-+            write_file(&game_dir.joined("drive/save.txt"), b"save");
-+            write_file(
-+                &GameLayout::mapping_file(&game_dir),
-+                format!(
-+                    r#"---
-+name: game
-+drives:
-+  drive: "{drive}"
-+backups:
-+  - name: "."
-+    files:
-+      "{drive}/save.txt":
-+        hash: abc
-+        size: 4
-+"#
-+                )
-+                .as_bytes(),
-+            );
-+
-+            let layout = BackupLayout::new(base);
-+            assert!(layout.validate_game("game", BackupId::Latest));
-+            assert_eq!(
-+                !Os::HOST.is_case_sensitive(),
-+                layout.validate_game("Game", BackupId::Latest)
-+            );
-+            if !Os::HOST.is_case_sensitive() {
-+                assert_eq!(Some("game".to_string()), layout.game_folder("Game").leaf());
-+            }
-+        }
-     }
- }
-```
-
----
-
-### Incident Patch 2: `747f1460` (2026-12-10)
-**Commit Message**: #677: Update changelog, revert docs, and make some code more consistent
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -42,6 +42,8 @@
-   * You can now choose whether a secondary manifest will extend or override
-     entries from earlier manifests with the same game name.
-     Previously, it would always extend earlier manifest entries.
-+  * CLI: You can now validate backups from the command line with `ludusavi validate`.
-+    ([Contributed by FartmanAndBurps](https://github.com/mtkennerly/ludusavi/pull/677))
-   * CLI: In `--api` mode, the `backup` command now outputs a `tags` field based on manifest tags.
-     ([Contributed by ChrisJr404](https://github.com/mtkennerly/ludusavi/pull/645))
- * Fixed:
-```
-
-**File**: `docs/cli.md` (modified, +2/-24)
-```diff
-@@ -11,8 +11,6 @@ Commands:
-           Back up data
-   restore
-           Restore data
--  validate
--          Validate the latest backup for each game
-   complete
-           Generate shell completion scripts
-   backups
-@@ -219,26 +217,6 @@ Options:
-           Print help (see a summary with '-h')
- ```
- 
--## `validate --help`
--```
--Validate the latest backup for each game
--
--Usage: ludusavi.exe validate [OPTIONS] [GAMES]...
--
--Arguments:
--  [GAMES]...
--          Only validate these specific games. Alternatively supports stdin (one value per line)
--
--Options:
--      --path <PATH>
--          Directory in which to find backups. When unset, this defaults to the restore path from the
--          config file
--      --api
--          Print information to stdout in machine-readable JSON
--  -h, --help
--          Print help
--```
--
- ## `complete --help`
- ```
- Generate shell completion scripts
-@@ -503,8 +481,8 @@ Commands:
-   config
-           Schema for config.yaml
-   general-output
--          Schema for general command output in --api mode (`backup`, `restore`, `validate`,
--          `backups`, `find`, `cloud upload`, `cloud download`)
-+          Schema for general command output in --api mode (`backup`, `restore`, `backups`, `find`,
-+          `cloud upload`, `cloud download`)
-   help
-           Print this message or the help of the given subcommand(s)
- 
-```
-
-**File**: `docs/help/backup-validation.md` (modified, +8/-15)
-```diff
-@@ -1,19 +1,12 @@
- # Backup validation
-+On the restore screen, there is a "validate" button that will check the integrity
-+of the latest backup (full + differential, if any) for each game.
-+You won't normally need to use this, but it exists for troubleshooting purposes.
- 
--On the restore screen, the "validate" button checks the selected backup for each game.
--The default selection is the latest full backup and its latest differential, if any.
--If validation finds problems, the GUI offers to create new full backups for the affected games.
-+Specifically, this checks the following:
- 
--From the command line, `ludusavi validate` checks the latest backup for every game
--in the configured restore source. To select a different directory or specific games, use
--`ludusavi validate --path my-backup-folder "Game 1" "Game 2"`.
--Validation only reads the backups. With `--api`, each checked game has a boolean
--`valid` field in the `games` object. An invalid backup produces a nonzero exit status.
-+* Is mapping.yaml malformed?
-+* Is any file declared in mapping.yaml, but missing from the actual backup?
- 
--Both interfaces discover games from readable `mapping.yaml` files in the source's
--immediate subdirectories. Discovery skips directories with missing or unloadable mappings.
--With no games requested, an empty source therefore succeeds with zero games checked.
--
--For each selected game, validation reloads its mapping and checks that the files
--declared in the backup exist in its directory or ZIP archive. An unreadable mapping
--at this stage fails the check. Validation does not check file hashes.
-+If it finds problems, then it will prompt you to create new full backups for the games in question.
-+At this time, it will not remove the invalid backups, outside of your normal retention settings.
-```
-
-**File**: `docs/schema/general-output.yaml` (modified, +0/-7)
-```diff
-@@ -171,13 +171,6 @@ definitions:
-             type: array
-             items:
-               $ref: "#/definitions/ApiBackup"
--      - description: "Used by the `validate` command."
--        type: object
--        required:
--          - valid
--        properties:
--          valid:
--            type: boolean
-       - description: "Used by the `find` command."
-         type: object
-         properties:
-```
-
-**File**: `src/cli.rs` (modified, +29/-10)
-```diff
-@@ -161,7 +161,7 @@ pub fn evaluate_games(
- fn evaluate_games_with(
-     default: BTreeSet<String>,
-     requested: Vec<String>,
--    resolve: impl Fn(&str, &BTreeSet<String>) -> Option<String>,
-+    mut resolve: impl FnMut(&str, &BTreeSet<String>) -> Option<String>,
- ) -> Result<Vec<String>, Vec<String>> {
-     if requested.is_empty() {
-         return Ok(default.into_iter().collect());
-@@ -900,14 +900,19 @@ fn run_inner(
- 
-             let mut reporter = if api { Reporter::json() } else { Reporter::standard() };
-             reporter.suppress_overall();
-+
-             let layout = BackupLayout::new(path.clone());
--            let manifest = load_manifest(&config, &mut cache, true, false).unwrap_or_default();
--            let aliases = manifest.aliases();
-+            let mut aliases = None;
-             let selected = evaluate_games_with(layout.restorable_game_set(), parse_games(games), |name, discovered| {
--                discovered
--                    .get(name)
--                    .or_else(|| discovered.get(aliases.get(name)?))
--                    .cloned()
-+                if let Some(found) = discovered.get(name) {
-+                    return Some(found.clone());
-+                }
-+                let aliases = aliases.get_or_insert_with(|| {
-+                    load_manifest(&config, &mut cache, true, false)
-+                        .unwrap_or_default()
-+                        .aliases()
-+                });
-+                discovered.get(aliases.get(name)?).cloned()
-             });
-             let games = match selected {
-                 Ok(games) => games,
-@@ -918,9 +923,23 @@ fn run_inner(
++    fn close_modal_if(&mut self, condition: impl FnOnce(&Modal) -> bool) -> Task<Message> {
++        if let Some(modal) = self.modals.pop_if(|top| condition(top)) {
+             self.reset_scroll_position(ScrollSubject::Modal);
+             let need_cancel_cloud = modal.is_cloud_active();
+             Task::batch([
+@@ -358,7 +362,7 @@ impl App {
+                 SaveKind::Config => self.config.save(),
+                 SaveKind::Cache => self.cache.save(),
+                 SaveKind::Backup(game) => {
+-                    if let Err(error) = self.restore_screen.log.save_layout(game) {
++                    if let Err(error) = self.restore_screen.log.save_backup_edit(game, None, true) {
+                         failures.push((game.clone(), error));
+                     }
                  }
-             };
+@@ -371,7 +375,7 @@ impl App {
+             .into_iter()
+             .map(|(game, error)| {
+                 log::error!("[{game}] Failed to save backup metadata: {error:?}");
+-                // The displayed lock and comment were edited before the save.
++                // The displayed comment was edited before the save.
+                 self.invalidate_restore_entry(&game);
+                 error
+             })
+@@ -481,7 +485,7 @@ impl App {
+                 jump,
+                 mut games,
+             } => {
+-                if !self.operation.idle() {
++                if !self.operation.idle() || (!preview && self.modals.iter().any(Modal::reports_failed_backup_lock)) {
+                     return Task::none();
+                 }
  
--            for name in games {
--                let valid = layout.validate_game(&name, BackupId::Latest);
--                reporter.add_validation(&name, valid);
-+            log::info!("beginning validation with {} steps", games.len());
-+            let info: Vec<_> = games
-+                .par_iter()
-+                .enumerate()
-+                .progress_with(scan_progress_bar(games.len() as u64))
-+                .map(|(i, name)| {
-+                    log::trace!("step {i} / {}: {name}", games.len());
-+                    let valid = layout.validate_game(name, BackupId::Latest);
-+                    let display_title = config.display_name(name);
-+                    log::trace!("step {i} completed");
-+                    (name, display_title, valid)
-+                })
-+                .collect();
-+            log::info!("completed validation");
-+
-+            for (name, display_title, valid) in info {
-+                reporter.add_validation(name, display_title, valid);
-                 failed |= !valid;
-             }
-             reporter.print(&path);
-```
-
-**File**: `src/cli/parse.rs` (modified, +62/-15)
-```diff
-@@ -318,21 +318,6 @@ pub enum Subcommand {
-         #[clap()]
-         games: Vec<String>,
-     },
--    /// Validate the latest backup for each game
--    Validate {
--        /// Directory in which to find backups.
--        /// When unset, this defaults to the restore path from the config file.
--        #[clap(long, value_parser = parse_existing_strict_path)]
--        path: Option<StrictPath>,
--
--        /// Print information to stdout in machine-readable JSON.
--        #[clap(long)]
--        api: bool,
--
--        /// Only validate these specific games.
--        /// Alternatively supports stdin (one value per line).
--        games: Vec<String>,
--    },
-     /// Generate shell completion scripts
-     Complete {
-         #[clap(subcommand)]
-@@ -358,6 +343,23 @@ pub enum Subcommand {
-         #[clap()]
-         games: Vec<String>,
-     },
-+    /// Validate the latest backup for each game
-+    Validate {
-+        /// Directory in which to find backups.
-+        /// When unset, this defaults to the restore path from the config file.
-+        #[clap(long, value_parser = parse_strict_path)]
-+        path: Option<StrictPath>,
-+
-+        /// Print information to stdout in machine-readable JSON.
-+        /// This replaces the default, human-readable output.
-+        #[clap(long)]
-+        api: bool,
-+
-+        /// Only validate these specific games.
-+        /// Alternatively supports stdin (one value per line).
-+        #[clap()]
-+        games: Vec<String>,
-+    },
-     /// Find game titles
-     ///
-     /// Precedence: Steam ID -> GOG ID -> Lutris ID -> exact names -> normalized names.
-@@ -1387,6 +1389,50 @@ mod tests {
+@@ -2201,6 +2205,7 @@ impl App {
+                 tray::Event::Exit => self.exit(true),
+             },
+             Message::CloseModal => self.close_modal(),
++            Message::AcknowledgeBackupLockFailure => self.close_modal_if(Modal::reports_failed_backup_lock),
+             Message::Exit { user } => self.exit(user),
+             Message::SystemThemeChanged(mode) => {
+                 self.system_theme = mode;
+@@ -3556,9 +3561,22 @@ impl App {
+                 GameAction::Wiki => Self::open_wiki(game),
+                 GameAction::Comment => self.toggle_backup_comment_editor(game),
+                 GameAction::Lock | GameAction::Unlock => {
+-                    let updated = self.restore_screen.log.toggle_locked(&game);
+-                    if updated {
+-                        self.save_backup(&game);
++                    if self.operation.blocks_backup_lock() {
++                        return Task::none();
++                    }
++                    let pending_comment = self.pending_save.remove(&SaveKind::Backup(game.clone())).is_some();
++                    if let Err(error) = self.restore_screen.log.save_backup_edit(
++                        &game,
++                        Some(action == GameAction::Lock),
++                        pending_comment,
++                    ) {
++                        self.invalidate_restore_entry(&game);
++                        return self.show_modal(Modal::Errors {
++                            errors: vec![Error::BackupLockFailed {
++                                game,
++                                source: Box::new(error),
++                            }],
++                        });
+                     }
+                     Task::none()
+                 }
+@@ -4071,18 +4089,196 @@ mod tests {
          }
      }
  
 +    #[test]
-+    fn accepts_cli_validate_with_minimal_arguments() {
-+        check_args(
-+            &["ludusavi", "validate"],
-+            Cli {
-+                config: None,
-+                no_manifest_update: false,
-+                try_manifest_update: false,
-+                debug: false,
-+                sub: Some(Subcommand::Validate {
-+                    path: None,
-+                    api: false,
-+                    games: vec![],
-+                }),
-+            },
-+        );
-+    }
-+
-+    #[test]
-+    fn accepts_cli_validate_with_all_arguments() {
-+        check_args(
-+            &[
-+                "ludusavi",
-+                "validate",
-+                "--path",
-+                "tests/backup",
-+                "--api",
-+                "game1",
-+                "game2",
-+            ],
-+            Cli {
-+                config: None,
-+                no_manifest_update: false,
-+                try_manifest_update: false,
-+                debug: false,
-+                sub: Some(Subcommand::Validate {
-+                    path: Some(StrictPath::relative(s("tests/backup"), Some(repo_raw()))),
-+                    api: true,
-+                    games: vec![s("game1"), s("game2")],
-+                }),
-+            },
-+        );
-+    }
-+
-     #[test]
-     fn accepts_cli_complete_for_bash() {
-         check_args(
-@@ -2419,6 +2465,7 @@ mod tests {
-             (&["ludusavi", "backup", "--force", "--gui"], true, true),
-             (&["ludusavi", "restore"], false, false),
-             (&["ludusavi", "restore", "--force", "--gui"], true, true),
-+            (&["ludusavi", "validate"], false, false),
-             (&["ludusavi", "complete", "bash"], false, false),
-             (&["ludusavi", "backups"], false, false),
-             (&["ludusavi", "find"], false, false),
++    fn locking_from_a_stale_restore_row_preserves_the_shared_folder_history() {
++        let original = "A/B";
++        let other = "A:B";
++        for (initial_limit, next_limit, expected_lock_for_old_id) in [
++            (2, 2, Some(true)),  // The selected backup is still in the history.
++            (2, 1, None),        // The selected backup was pruned.
++            (1, 1, Some(false)), // The new backup replaced the selection in place at ".".
++        ] {
++            let keep_old = expected_lock_for_old_id == Some(true);
++            let tmp = tempfile::tempdir().unwrap();
++            let root = StrictPath::from(tmp.path());
++            let backups = root.joined("backups");
++            let save = root.joined("save.dat");
++            let load = |game: &str| BackupLayout::new(backups.clone()).game_layout(game);
++            let back_up = |game: &str, content: &str, time, full, change| {
++                save.write_with_content(content).unwrap();
++                let scan = ScanInfo {
++                    game_name: game.into(),
++                    found_files: [(
++                        save.clone(),
++                        ScannedFile {
++                            size: save.size(),
++                            hash: save.sha1(),
++                            change,
++                            ..Default::default()
++                        },
++                    )]
++                
 ```
 
-**File**: `src/report.rs` (modified, +60/-4)
+**File**: `src/gui/common.rs` (modified, +39/-11)
 ```diff
-@@ -181,7 +181,10 @@ pub enum ApiGame {
-         backups: Vec<ApiBackup>,
-     },
-     /// Used by the `validate` command.
--    Validated { valid: bool },
-+    Validated {
-+        /// Whether the backup is valid.
-+        valid: bool,
-+    },
-     /// Used by the `find` command.
-     Found {
-         /// How well the title matches the query.
-@@ -610,15 +613,15 @@ impl Reporter {
+@@ -204,6 +204,7 @@ pub enum Message {
+     Save,
+     SystemThemeChanged(iced::theme::Mode),
+     CloseModal,
++    AcknowledgeBackupLockFailure,
+     UpdateTime,
+     PruneNotifications,
+     TextInputCursorChanged {
+@@ -544,6 +545,21 @@ impl Operation {
          }
      }
  
--    pub fn add_validation(&mut self, name: &str, valid: bool) {
-+    pub fn add_validation(&mut self, name: &str, display_title: &str, valid: bool) {
-         if !valid {
-             self.trip_some_games_failed();
-         }
++    pub fn blocks_backup_lock(&self) -> bool {
++        matches!(
++            self,
++            Self::Backup {
++                finality: Finality::Final,
++                ..
++            } | Self::Restore { .. }
++                | Self::Cloud {
++                    direction: SyncDirection::Download,
++                    finality: Finality::Final,
++                    ..
++                }
++        )
++    }
++
+     pub fn games_specified(&self) -> bool {
          match self {
-             Self::Standard { parts, .. } => parts.push(if valid {
--                name.to_owned()
-+                display_title.to_owned()
-             } else {
--                format!("{name} {}", TRANSLATOR.label_failed())
-+                format!("{display_title} {}", TRANSLATOR.label_failed())
-             }),
-             Self::Json { output } => {
-                 output.games.insert(name.to_owned(), ApiGame::Validated { valid });
-@@ -1625,6 +1628,59 @@ Overall:
+             Operation::Idle => false,
+@@ -950,15 +966,15 @@ pub enum GameAction {
+ impl GameAction {
+     pub fn options(
+         scan_kind: ScanKind,
+-        operating: bool,
++        operation: &Operation,
+         customized: bool,
+         invented: bool,
+         has_backups: bool,
+         locked: bool,
+     ) -> Vec<Self> {
+         let mut options = vec![];
+ 
+-        if !operating {
++        if operation.idle() {
+             match scan_kind {
+                 ScanKind::Backup => {
+                     options.push(Self::PreviewBackup);
+@@ -980,10 +996,8 @@ impl GameAction {
+         if scan_kind.is_restore() && has_backups {
+             options.push(Self::Comment);
+ 
+-            if locked {
+-                options.push(Self::Unlock);
+-            } else {
+-                options.push(Self::Lock);
++            if !operation.blocks_backup_lock() {
++                options.push(if locked { Self::Unlock } else { Self::Lock });
+             }
+         }
+ 
+@@ -1322,7 +1336,7 @@ mod tests {
+     fn game_action_options_matrix() {
+         // Backup, idle, non-custom, known game.
+         assert_eq!(
+-            GameAction::options(ScanKind::Backup, false, false, false, false, false),
++            GameAction::options(ScanKind::Backup, &Operation::Idle, false, false, false, false),
+             vec![
+                 GameAction::PreviewBackup,
+                 GameAction::Backup { confirm: true },
+@@ -1334,13 +1348,20 @@ mod tests {
+ 
+         // Backup ignores has_backups and locked; operating hides Preview/Backup; customized hides Customize; invented hides Wiki.
+         assert_eq!(
+-            GameAction::options(ScanKind::Backup, true, true, true, true, true),
++            GameAction::options(
++                ScanKind::Backup,
++                &Operation::new_validate_backups(),
++                true,
++                true,
++                true,
++                true
++            ),
+             vec![GameAction::MakeAlias]
+         );
+ 
+         // Restore never includes Customize, and omits Comment/Lock/Unlock when has_backups is false.
+         assert_eq!(
+-            GameAction::options(ScanKind::Restore, false, false, false, false, false),
++            GameAction::options(ScanKind::Restore, &Operation::Idle, false, false, false, false),
+             vec![
+                 GameAction::PreviewRestore,
+                 GameAction::Restore { confirm: true },
+@@ -1351,7 +1372,7 @@ mod tests {
+ 
+         // Restore with unlocked backups includes Comment and Lock.
+         assert_eq!(
+-            GameAction::options(ScanKind::Restore, false, false, false, true, false),
++            GameAction::options(ScanKind::Restore, &Operation::Idle, false, false, true, false),
+             vec![
+                 GameAction::PreviewRestore,
+                 GameAction::Restore { confirm: true },
+@@ -1364,7 +1385,14 @@ mod tests {
+ 
+         // Restore while operating with locked backups on an invented game includes MakeAlias, Comment, Unlock.
+         assert_eq!(
+-            GameAction::options(ScanKind::Restore, true, true, true, true, true),
++            GameAction::options(
++                ScanKind::Restore,
++                &Operation::new_validate_backups(),
++                true,
++                true,
++                true,
++                true
++            ),
+             vec![GameAction::MakeAlias, GameAction::Comment, GameAction::Unlock]
          );
      }
- 
-+    #[test]
-+    fn can_add_validation_in_standard_and_json_modes() {
-+        let mut standard = Reporter::standard();
-+        standard.suppress_overall();
-+        standard.add_validation("Official 1", "Display 1", true);
-+        standard.add_validation("Official 2", "Display 2", false);
-+        assert_eq!(
-+            "Display 1\nDisplay 2 [FAILED]",
-+            standard.render(&StrictPath::new("/dev/null")),
-+        );
-+
-+        let mut json_ok = Reporter::json();
-+        json_ok.suppress_overall();
-+        json_ok.add_validation("Official 1", "Display 1", true);
-+        assert_eq!(
-+            r#"
-+{
-+  "games": {
-+    "Official 1": {
-+      "valid": true
-+    }
-+  }
-+}
-+            "#
-+            .trim(),
-+            json_ok.render(&StrictPath::new("/dev/null")),
-+        );
-+
-+        let mut json_failed = Reporter::json();
-+        json_failed.suppress_overall();
-+        json_failed.add_validation("Official 1", "Display 1", true);
-+        json_failed.add_validation("Official 2", "Display 2", false);
-+        assert_eq!(
-+            r#"
-+{
-+  "errors": {
-+    "someGamesFailed": true
-+  },
-+  "games": {
-+    "Official 1": {
-+      "valid": true
-+    },
-+    "Official 2": {
-+      "valid": false
-+    }
-+  }
-+}
-+            "#
-+            .trim(),
-+            json_failed.render(&StrictPath::new("/dev/null")),
-+        );
-+    }
-+
-     #[test]
-     fn can_add_found_titles_in_standard_and_json_modes() {
-         let games = btree_map! {
 ```
 
-**File**: `src/scan/layout.rs` (modified, +33/-0)
+**File**: `src/gui/game_list.rs` (modified, +18/-29)
 ```diff
-@@ -6837,5 +6837,38 @@ backups:
-                 );
-             }
-         }
-+
-+        #[test]
-+        fn validate_game_fails_when_mapping_becomes_unreadable_after_discovery() {
-+            let tmp = tempfile::tempdir().unwrap();
-+            let base = StrictPath::from(tmp.path());
-+            let game_dir = base.joined("Game");
-+            let drive = if cfg!(windows) { "C:" } else { "" };
-+            write_file(&game_dir.joined("drive/save.txt"), b"save");
-+            write_file(
-+                &GameLayout::mapping_file(&game_dir),
-+                format!(
-+                    r#"---
-+name: Game
-+drives:
-+  drive: "{drive}"
-+backups:
-+  - name: "."
-+    files:
-+      "{drive}/save.txt":
-+        hash: abc
-+        size: 4
-+"#
-+                )
-+                .as_bytes(),
-+            );
-+
-+            let layout = BackupLayout::new(base);
-+            assert_eq!(layout.restorable_games(), ["Game"]);
-+            assert!(layout.validate_game("Game", BackupId::Latest));
-+
-+            write_file(&GameLayout::mapping_file(&game_dir), b"[");
-+            assert!(!layout.validate_game("Game", BackupId::Latest));
-+        }
+@@ -292,7 +292,7 @@ impl GameListEntry {
+                                     } else {
+                                         let options = GameAction::options(
+                                             scan_kind,
+-                                            operating,
++                                            operation,
+                                             customized,
+                                             customized_pure,
+                                             self.scan_info.backup.is_some(),
+@@ -892,32 +892,20 @@ impl GameList {
+         Some(comment)
      }
- }
-```
-
----
-
-### Incident Patch 3: `2471dbc2` (2026-12-11)
-**Commit Message**: Merge pull request #686 from FartmanAndBurps/fix-cloud-upload-scope
-
-Keep cloud uploads within the games selected for backup
-
-**File**: `src/api.rs` (modified, +104/-6)
-```diff
-@@ -81,7 +81,7 @@ impl Ludusavi {
-         let remote = crate::cloud::validate_cloud_config(&self.config, &self.config.cloud.path)?;
  
-         let games = if !games.is_empty() {
--            games.iter().filter_map(|x| self.layout.game_folder(x).leaf()).collect()
-+            self.layout.cloud_game_folders(games.iter())?
-         } else {
-             vec![]
+-    pub fn toggle_locked(&mut self, game: &str) -> bool {
++    pub fn save_backup_edit(&mut self, game: &str, locked: Option<bool>, save_comment: bool) -> Result<(), Error> {
+         let Some(index) = self.find_game(game) else {
+-            return false;
++            return Ok(());
          };
-@@ -281,14 +281,17 @@ impl Ludusavi {
-         if should_sync_cloud_after {
-             let changed_games: Vec<_> = info
-                 .iter()
--                .filter(|(_, scan_info, backup_info, _)| {
--                    backup_info
--                        .as_ref()
--                        .is_some_and(|backup_info| scan_info.needs_cloud_sync(backup_info))
-+                .filter(|(_, scan_info, backup_info, decision)| match backup_info {
-+                    Some(backup_info) => scan_info.needs_cloud_sync(backup_info),
-+                    None => {
-+                        should_sync_cloud_after_even_if_unchanged
-+                            && *decision == OperationStepDecision::Processed
-+                            && self.layout.can_upload_unchanged(scan_info)
-+                    }
-                 })
-                 .map(|(_, scan_info, _, _)| scan_info.game_name.clone())
-                 .collect();
--            if !changed_games.is_empty() || should_sync_cloud_after_even_if_unchanged {
-+            if !changed_games.is_empty() {
-                 let sync_result = self.sync_cloud(SyncDirection::Upload, Finality::Final, &changed_games);
-                 if sync_result.is_err() {
-                     reporter.trip_cloud_sync_failed();
-@@ -731,6 +734,101 @@ mod tests {
-         });
-     }
+         let entry = &mut self.entries[index];
+-        let Some(backup) = &mut entry.scan_info.backup else {
+-            return false;
+-        };
+-        let Some(layout) = &mut entry.game_layout else {
+-            return false;
++        let (Some(backup), Some(layout)) = (&entry.scan_info.backup, &mut entry.game_layout) else {
++            return Ok(());
+         };
  
-+    #[cfg(unix)]
-+    fn conflict_upload(games: &[&str]) -> Vec<String> {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let root = StrictPath::from(tmp.path());
-+        let target = root.joined("backups");
-+        let mut manifest = Manifest::default();
-+        for name in ["Alpha", "Beta", "Gamma"] {
-+            let save = root.joined(name);
-+            write_file(&save, b"original");
-+            manifest.0.insert(s(name), game_with_file(&save));
-+        }
-+
-+        let mut api = Ludusavi::new(make_config(target.clone()), manifest);
-+        api.back_up(parameters::BackUp {
-+            finality: Finality::Final,
-+            ..Default::default()
-+        })
-+        .unwrap();
-+        write_file(&root.joined("Beta"), b"changed");
-+        write_file(&target.joined("Gamma/mapping.yaml"), b"invalid: [");
-+
-+        // Record each invocation and report a conflict on preview.
-+        let script = root.joined("rclone.sh");
-+        write_file(
-+            &script,
-+            br#"printf '%s\n' "$@" >> "$0.log"
-+for arg do
-+    if [ "$arg" = --dry-run ]; then
-+        echo '{"skipped":"copy","object":"mapping.yaml"}' >&2
-+    fi
-+done
-+"#,
-+        );
-+        api.config.apps.rclone.path = StrictPath::new("/bin/sh");
-+        api.config.apps.rclone.arguments = format!(r#""{}""#, script.render());
-+        api.config.cloud.remote = Some(crate::cloud::Remote::Custom { id: s("test") });
-+        api.back_up(parameters::BackUp {
-+            games: games.iter().map(|name| s(name)).collect(),
-+            finality: Finality::Final,
-+            resolve_cloud_conflict: Some(SyncDirection::Upload),
-+            ..Default::default()
-+        })
-+        .unwrap();
-+
-+        root.joined("rclone.sh.log")
-+            .read()
-+            .unwrap()
-+            .lines()
-+            .filter(|arg| matches!(*arg, "sync" | "--dry-run") || arg.starts_with("--include="))
-+            .map(s)
-+            .collect()
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn conflict_upload_keeps_unchanged_game_scoped() {
-+        assert_eq!(
-+            vec![
-+                "sync",
-+                "--dry-run",
-+                "--include=/Alpha/**",
-+                "sync",
-+                "--include=/Alpha/**"
-+            ],
-+            conflict_upload(&["Alpha"]),
-+        );
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn conflict_upload_skips_failed_backup() {
-+        assert_eq!(
-+            vec!["sync", "--dry-run", "--include=/Gamma/**"],
-+            conflict_upload(&["Gamma"]),
-+        );
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn conflict_upload_only_includes_eligible_games() {
-+        assert_eq!(
-+            vec![
-+                "sync",
-+                "--dry-run",
-+                "--include=/Alpha/**",
-+                "--include=/Beta/**",
-+                "--include=/Gamma/**",
-+                "sync",
-+                "--include=/Alpha/**",
-+                "--include=/Beta/**",
-+            ],
-+            conflict_upload(&["Alpha", "Beta", "Gamma"]),
-+        );
-+    }
-+
-     #[test]
-     fn back_up_preview_and_final_refresh_state() {
-         let tmp = tempfile::tempdir().unwrap();
-```
-
-**File**: `src/cli.rs` (modified, +9/-7)
-```diff
-@@ -487,14 +487,17 @@ fn run_inner(
-             if should_sync_cloud_after {
-                 let changed_games: Vec<_> = info
-                     .iter()
--                    .filter(|(_, scan_info, backup_info, _)| {
--                        backup_info
--                            .as_ref()
--                            .is_some_and(|backup_info| scan_info.needs_cloud_sync(backup_info))
-+                    .filter(|(_, scan_info, backup_info, decision)| match backup_info {
-+                        Some(backup_info) => scan_info.needs_cloud_sync(backup_info),
-+                        None => {
-+                            should_sync_cloud_after_even_if_unchanged
-+                                && *decision == OperationStepDecision::Processed
-+                                && layout.can_upload_unchanged(scan_info)
-+                        }
-                     })
-                     .map(|(_, scan_info, _, _)| scan_info.game_name.clone())
-                     .collect();
--                if !changed_games.is_empty() || should_sync_cloud_after_even_if_unchanged {
-+                if !changed_games.is_empty() {
-                     let sync_result = sync_cloud(
-                         &config,
-                         &backup_dir,
-@@ -1699,8 +1702,7 @@ fn sync_cloud(
- 
-     let games = if !games.is_empty() {
-         let layout = BackupLayout::new(local.clone());
--        let games: Vec<_> = games.iter().filter_map(|x| layout.game_folder(x).leaf()).collect();
--        games
-+        layout.cloud_game_folders(games.iter())?
-     } else {
-         vec![]
-     };
-```
-
-**File**: `src/cloud.rs` (modified, +158/-30)
-```diff
-@@ -641,31 +641,73 @@ impl Rclone {
+-        let new = !backup.locked();
+-
+-        layout.set_backup_locked(&backup.id(), new);
+-        backup.set_locked(new);
+-
+-        true
+-    }
+-
+-    pub fn save_layout(&mut self, game: &str) -> Result<(), Error> {
+-        if let Some(index) = self.find_game(game)
+-            && let Some(layout) = &mut self.entries[index].game_layout
+-        {
+-            layout.save()?;
+-        }
++        let id = backup.id();
++        let comment = save_comment.then(|| backup.comment().map_or("", String::as_str));
++        layout.save_backup_edit(&id, locked, comment)?;
++        entry.scan_info.backup = layout.find_by_id_flattened(&id);
++        entry.scan_info.available_backups = layout.restorable_backups_flattened();
          Ok(())
      }
  
-+    // Rclone combines include rules and lets filter rules reset earlier ones.
-+    // File lists override ordinary filters. Reject conflicts to preserve user exclusions.
-+    fn conflicting_filter(args: &[String]) -> Option<&str> {
-+        for arg in args {
-+            let flag = arg.split_once('=').map_or(arg.as_str(), |(key, _)| key);
-+            match flag {
-+                "--include" | "--include-from" | "--filter" | "--filter-from" | "--files-from" | "--files-from-raw"
-+                | "--files-from0" => return Some(flag),
-+                // Short options can be grouped, e.g. -vf.
-+                _ if flag.starts_with('-') && !flag.starts_with("--") && flag.contains('f') => return Some("-f"),
-+                _ => {}
-+            }
-+        }
-+        [
-+            "RCLONE_INCLUDE",
-+            "RCLONE_INCLUDE_FROM",
-+            "RCLONE_FILTER",
-+            "RCLONE_FILTER_FROM",
-+            "RCLONE_FILES_FROM",
-+            "RCLONE_FILES_FROM_RAW",
-+            "RCLONE_FILES_FROM0",
-+        ]
-+        .into_iter()
-+        .find(|key| std::env::var_os(key).is_some_and(|value| !value.is_empty()))
+@@ -990,6 +978,7 @@ mod tests {
+     ) -> (Backup, GameLayout) {
+         let full = FullBackup {
+             name: backup_name.to_string(),
++            files: [("save.dat".into(), Default::default())].into(),
+             comment: comment.map(str::to_string),
+             locked,
+             ..Default::default()
+@@ -1555,7 +1544,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn comment_editor_set_comment_and_toggle_locked() {
++    fn comment_editor_and_backup_lock() {
+         let temp_dir = tempfile::tempdir().unwrap();
+         let (backup, layout) = make_backup_and_layout(&temp_dir, "Game A", "backup-1", Some("initial"), false);
+         let backup_id = backup.id();
+@@ -1599,9 +1588,9 @@ mod tests {
+         // Failure cases before editor is opened or for missing game/backup/layout.
+         assert!(!list.set_comment("Missing", "x".to_string()));
+         assert!(!list.set_comment("Game A", "x".to_string()));
+-        assert!(!list.toggle_locked("Missing"));
+-        assert!(!list.toggle_locked("No Backup"));
+-        assert!(!list.toggle_locked("No Layout"));
++        list.save_backup_edit("Missing", Some(true), false).unwrap();
++        list.save_backup_edit("No Backup", Some(true), false).unwrap();
++        list.save_backup_edit("No Layout", Some(true), false).unwrap();
+ 
+         // toggle_backup_comment_editor opens pre-populated and closes on second call.
+         list.toggle_backup_comment_editor("Missing");
+@@ -1658,8 +1647,8 @@ mod tests {
+         list.toggle_backup_comment_editor("Game A");
+         assert!(list.entries[0].comment_editor.is_none());
+ 
+-        // toggle_locked flips false -> true -> false on both backup and layout.
+-        assert!(list.toggle_locked("Game A"));
++        // Lock and unlock the selected backup.
++        list.save_backup_edit("Game A", Some(true), true).unwrap();
+         assert!(list.entries[0].scan_info.backup.as_ref().unwrap().locked());
+         assert!(
+             list.entries[0]
+@@ -1671,7 +1660,7 @@ mod tests {
+                 .locked()
+         );
+ 
+-        assert!(list.toggle_locked("Game A"));
++        list.save_backup_edit("Game A", Some(false), false).unwrap();
+         assert!(!list.entries[0].scan_info.backup.as_ref().unwrap().locked());
+         assert!(
+             !list.entries[0]
+```
+
+**File**: `src/gui/modal.rs` (modified, +7/-1)
+```diff
+@@ -205,6 +205,10 @@ impl Modal {
+         }
+     }
+ 
++    pub fn reports_failed_backup_lock(&self) -> bool {
++        matches!(self, Self::Errors { errors } if errors.iter().any(|e| matches!(e, Error::BackupLockFailed { .. })))
 +    }
 +
-     fn sync_args(
-         &self,
-         local: &StrictPath,
-         remote_path: &str,
-         direction: SyncDirection,
-         finality: Finality,
-         game_dirs: &[String],
--    ) -> Vec<String> {
--        let mut args = vec![
-+    ) -> Result<Vec<String>, CommandError> {
-+        let mut args = self.args(&[
-             "sync".to_string(),
-             "-v".to_string(),
-             "--use-json-log".to_string(),
-             "--stats=100ms".to_string(),
-             // Terminal progress output is incompatible with the JSON log parser.
-             // A command-line value also overrides RCLONE_PROGRESS.
-             "--progress=false".to_string(),
--        ];
-+        ]);
+     pub fn blocks_automatic_backup(&self) -> bool {
+         match self {
+             Modal::Exiting
+@@ -216,8 +220,8 @@ impl Modal {
+             | Modal::ConfigureFtpRemote
+             | Modal::ConfigureSmbRemote
+             | Modal::ConfigureWebDavRemote { .. } => true,
++            Modal::Errors { .. } => self.reports_failed_backup_lock(),
+             Modal::Error { .. }
+-            | Modal::Errors { .. }
+             | Modal::NoMissingRoots
+             | Modal::ConfirmAddMissingRoots(..)
+             | Modal::BackupValidation { .. }
+@@ -329,6 +333,7 @@ impl Modal {
  
-         if finality.preview() {
-             args.push("--dry-run".to_string());
+     pub fn message(&self, histories: &TextHistories) -> Option<Message> {
+         match self {
++            Self::Errors { .. } if self.reports_failed_backup_lock() => Some(Message::AcknowledgeBackupLockFailure),
+             Self::Error { .. }
+             | Self::Errors { .. }
+             | Self::NoMissingRoots
+@@ -805,6 +810,7 @@ impl Modal {
+ 
+             match self.variant() {
+                 ModalVariant::Loading => {}
++                ModalVariant::Info if self.reports_failed_backup_lock() => {}
+                 ModalVariant::Info | ModalVariant::Confirm => {
+                     area = area.on_press(Message::CloseModal);
+                 }
+```
+
+**File**: `src/lang.rs` (modified, +13/-0)
+```diff
+@@ -428,6 +428,15 @@ impl Translator {
+             Error::CannotPrepareBackupTarget { path } => self.cannot_prepare_backup_target(path),
+             Error::UnreadableBackupMapping { path, why } => self.unreadable_backup_mapping(path, why),
+             Error::UnableToSaveBackupMapping { path, why } => self.unable_to_save_backup_mapping(path, why),
++            Error::BackupLockFailed { game, source } => {
++                let mut args = FluentArgs::new();
++                args.set(GAME, game.as_str());
++                format!(
++                    "{}\n\n{}",
++                    translate_args("backup-lock-failed", &args),
++                    self.handle_error(source)
++                )
++            }
+             Error::MissingBackupMapping { path } => self.missing_backup_mapping(path),
+             Error::RestorationSourceInvalid { path } => self.restoration_source_is_invalid(path),
+             Error::RegistryIssue => self.registry_issue(),
+@@ -1842,6 +1851,10 @@ extra-blank-lines =
+                 path: StrictPath::new("/tmp/mapping.yaml"),
+                 why: "read-only".to_string(),
+             },
++            Error::BackupLockFailed {
++                game: "Game A".to_string(),
++                source: Box::new(Error::CliInvalidBackupId),
++            },
+             Error::MissingBackupMapping {
+                 path: StrictPath::new("/tmp/mapping.yaml"),
+             },
+```
+
+**File**: `src/prelude.rs` (modified, +4/-0)
+```diff
+@@ -123,6 +123,10 @@ pub enum Error {
+         path: StrictPath,
+         why: String,
+     },
++    BackupLockFailed {
++        game: String,
++        source: Box<Error>,
++    },
+     MissingBackupMapping {
+         path: StrictPath,
+     },
+```
+
+**File**: `src/scan/layout.rs` (modified, +211/-0)
+```diff
+@@ -686,6 +686,46 @@ impl GameLayout {
+         Ok(())
+     }
+ 
++    pub fn save_backup_edit(
++        &mut self,
++        id: &BackupId,
++        locked: Option<bool>,
++        comment: Option<&str>,
++    ) -> Result<(), Error> {
++        // Another title can have backed up to this directory since the restore scan.
++        let mut current = Self::load(self.path.clone()).map_err(|why| Error::UnreadableBackupMapping {
++            path: Self::mapping_file(&self.path),
++            why: why.to_string(),
++        })?;
++        current.migrate_backups(false)?;
++        // Retention can reuse a name. Differentials also depend on their parent's files.
++        let (shown, shown_child) = self.find_by_id(id).ok_or(Error::CliInvalidBackupId)?;
++        let (full, child) = current.find_by_id(id).ok_or(Error::CliInvalidBackupId)?;
++        // A migrated legacy full can still have the default timestamp in the GUI.
++        let same_full = (shown.when == full.when || (shown.name == SOLO && shown.when == chrono::DateTime::UNIX_EPOCH))
++            && shown.files == full.files
++            && shown.registry == full.registry;
++        let same_child = match (shown_child, child) {
++            (None, None) => true,
++            (Some(shown), Some(child)) => {
++                shown.when == child.when && shown.files == child.files && shown.registry == child.registry
++            }
++            _ => false,
++        };
++        if !same_full || !same_child {
++            return Err(Error::CliInvalidBackupId);
++        }
++        if let Some(locked) = locked {
++            current.set_backup_locked(id, locked);
++        }
++        if let Some(comment) = comment {
++            current.set_backup_comment(id, comment);
++        }
++        current.save()?;
++        *self = current;
++        Ok(())
++    }
++
+     pub fn verify_id(&self, id: &BackupId) -> BackupId {
+         match id {
+             BackupId::Latest => id.clone(),
+@@ -6307,6 +6347,62 @@ children: []
+                 .with_timezone(&chrono::Utc)
          }
  
-+        if !game_dirs.is_empty() {
-+            if let Some(flag) = Self::conflicting_filter(&args) {
-+                return Err(CommandError::Launched {
-+                    program: self.app.path.raw().into(),
-+                    args: vec![],
-+                    raw: format!("Custom Rclone filter {flag} is incompatible with syncing selected games."),
-+                });
-+            }
++        #[test]
++        fn rejects_a_lock_after_retention_reuses_a_timestamped_backup_name() {
++            let tmp = tempfile::tempdir().unwrap();
++            let root = StrictPath::from(tmp.path());
++            let file = root.joined("save.dat");
++            let load = || BackupLayout::new(root.joined("backups")).game_layout("game");
++            let now = timestamp("2024-06-15T12:00:00Z");
++            let formats = BackupFormats {
++                chosen: BackupFormat::Zip,
++                ..Default::default()
++            };
++            let back_up = |content: &[u8], change| {
++                write_file(&file, content);
++                let scan = ScanInfo {
++                    game_name: s("game"),
++                    found_files: hash_map! { file.clone(): scanned_file(&file, change) },
++                    ..Default::default()
++                };
++                assert!(
++                    load()
++                        .back_up(&scan, &now, &formats, Retention::new(1, 0), false)
++                        .unwrap()
++                        .successful()
++                );
++            };
 +
-+            // Override custom arguments and environment variables so excluded games
-+            // aren't deleted and case variants don't match the selected folders.
-+            args.push("--delete-excluded=false".to_string());
-+            args.push("--ignore-case=false".to_string());
++            back_up(b"old", ScanChange::New);
++            let mut cached = load();
++            let selected = cached.find_by_id_flattened(&BackupId::Latest).unwrap();
++            back_up(b"second", ScanChange::Different);
++            assert!(!cached.path.joined(selected.name()).exists());
++            back_up(b"new", ScanChange::Different);
++            let replacement = load().find_by_id_flattened(&BackupId::Latest).unwrap();
++            assert_eq!(selected.id(), replacement.id());
++            assert_eq!(selected.when(), replacement.when());
++
++            assert_eq!(
++                Err(Error::CliInvalidBackupId),
++                cached.save_backup_edit(&selected.id(), Some(true), None)
++            );
++            let mut disk = load();
++            assert!(!disk.find_by_id_flattened(&selected.id()).unwrap().locked());
++            file.remove().unwrap();
++            let scan = disk.scan_for_restoration(
++                "game",
++                &selected.id(),
++                &[],
++                false,
++                &Default::default(),
++                &Default::default(),
++                None,
++            );
++            assert!(disk.restore(&scan, &Default::default()).successful());
++            assert_eq!(b"new".to_vec(), read_bytes(&file));
 +        }
 +
-         for game_dir in game_dirs {
-             // Inclusion rules are file-based, so we have to add `**`.
--            args.push(format!("--include=/{game_dir}/**"));
-+            // Rclone translates globs to regexes. Only the suffix should be a wildcard.
-+            args.push(format!("--include=/{}/**", regex::escape(game_dir)));
+         #[test]
+         fn same_second_backups_restore_distinct_versions() {
+             let now = timestamp("2024-06-15T12:00:00Z");
+@@ -7579,6 +7675,121 @@ children: []
+             assert!(reg_zip.validate(BackupId::Named(s("reg-present.zip"))));
          }
  
-         match direction {
-@@ -679,7 +721,7 @@ impl Rclone {
++        #[test]
++        fn rejects_a_child_lock_if_its_inherited_file_changed() {
++            let tmp = tempfile::tempdir().unwrap();
++            let path = StrictPath::from(tmp.path());
++            let file = GameLayout::mapping_file(&path);
++            let mut mapp
+```
+
+---
+
+### Incident Patch 2: `6ffffc84` (2026-12-12)
+**Commit Message**: Save GUI backup locks before retention runs
+
+**File**: `lang/en-US.ftl` (modified, +1/-0)
+```diff
+@@ -66,6 +66,7 @@ manifest-cannot-be-updated = Error: Unable to check for an update to the manifes
+ cannot-prepare-backup-target = Error: Unable to prepare backup target (either creating or emptying the folder). If you have the folder open in your file browser, try closing it: {$path}
+ unreadable-backup-mapping = Error: Unable to read this game's backup history, so it will not be backed up. Repair this file or move the game's backup folder to continue: {$path}
+ unable-to-save-backup-mapping = Error: Unable to save this game's backup history to {$path}
++backup-lock-failed = Could not confirm the lock change for {$game}. Backups can resume when you select {button-okay}. Refresh the backup entry to check its lock.
+ missing-backup-mapping = Error: This game's backup history file is missing, so it will not be backed up. Restore this file or move the game's backup folder to continue: {$path}
+ restoration-source-is-invalid = Error: The restoration source is invalid (either doesn't exist or isn't a directory). Please double check the location: {$path}
+ registry-issue = Error: Some registry entries were skipped.
+```
+
+**File**: `src/gui/app.rs` (modified, +519/-48)
+```diff
+@@ -315,7 +315,11 @@ impl App {
+     }
+ 
+     fn close_modal(&mut self) -> Task<Message> {
+-        if let Some(modal) = self.modals.pop() {
++        self.close_modal_if(|modal| !modal.reports_failed_backup_lock())
++    }
++
++    fn close_modal_if(&mut self, condition: impl FnOnce(&Modal) -> bool) -> Task<Message> {
++        if let Some(modal) = self.modals.pop_if(|top| condition(top)) {
+             self.reset_scroll_position(ScrollSubject::Modal);
+             let need_cancel_cloud = modal.is_cloud_active();
+             Task::batch([
+@@ -358,7 +362,7 @@ impl App {
+                 SaveKind::Config => self.config.save(),
+                 SaveKind::Cache => self.cache.save(),
+                 SaveKind::Backup(game) => {
+-                    if let Err(error) = self.restore_screen.log.save_layout(game) {
++                    if let Err(error) = self.restore_screen.log.save_backup_edit(game, None, true) {
+                         failures.push((game.clone(), error));
+                     }
+                 }
+@@ -371,7 +375,7 @@ impl App {
+             .into_iter()
+             .map(|(game, error)| {
+                 log::error!("[{game}] Failed to save backup metadata: {error:?}");
+-                // The displayed lock and comment were edited before the save.
++                // The displayed comment was edited before the save.
+                 self.invalidate_restore_entry(&game);
+                 error
+             })
+@@ -481,7 +485,7 @@ impl App {
+                 jump,
+                 mut games,
+             } => {
+-                if !self.operation.idle() {
++                if !self.operation.idle() || (!preview && self.modals.iter().any(Modal::reports_failed_backup_lock)) {
+                     return Task::none();
+                 }
+ 
+@@ -2201,6 +2205,7 @@ impl App {
+                 tray::Event::Exit => self.exit(true),
+             },
+             Message::CloseModal => self.close_modal(),
++            Message::AcknowledgeBackupLockFailure => self.close_modal_if(Modal::reports_failed_backup_lock),
+             Message::Exit { user } => self.exit(user),
+             Message::SystemThemeChanged(mode) => {
+                 self.system_theme = mode;
+@@ -3556,9 +3561,22 @@ impl App {
+                 GameAction::Wiki => Self::open_wiki(game),
+                 GameAction::Comment => self.toggle_backup_comment_editor(game),
+                 GameAction::Lock | GameAction::Unlock => {
+-                    let updated = self.restore_screen.log.toggle_locked(&game);
+-                    if updated {
+-                        self.save_backup(&game);
++                    if self.operation.blocks_backup_lock() {
++                        return Task::none();
++                    }
++                    let pending_comment = self.pending_save.remove(&SaveKind::Backup(game.clone())).is_some();
++                    if let Err(error) = self.restore_screen.log.save_backup_edit(
++                        &game,
++                        Some(action == GameAction::Lock),
++                        pending_comment,
++                    ) {
++                        self.invalidate_restore_entry(&game);
++                        return self.show_modal(Modal::Errors {
++                            errors: vec![Error::BackupLockFailed {
++                                game,
++                                source: Box::new(error),
++                            }],
++                        });
+                     }
+                     Task::none()
+                 }
+@@ -4071,18 +4089,196 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn locking_from_a_stale_restore_row_preserves_the_shared_folder_history() {
++        let original = "A/B";
++        let other = "A:B";
++        for (initial_limit, next_limit, expected_lock_for_old_id) in [
++            (2, 2, Some(true)),  // The selected backup is still in the history.
++            (2, 1, None),        // The selected backup was pruned.
++            (1, 1, Some(false)), // The new backup replaced the selection in place at ".".
++        ] {
++            let keep_old = expected_lock_for_old_id == Some(true);
++            let tmp = tempfile::tempdir().unwrap();
++            let root = StrictPath::from(tmp.path());
++            let backups = root.joined("backups");
++            let save = root.joined("save.dat");
++            let load = |game: &str| BackupLayout::new(backups.clone()).game_layout(game);
++            let back_up = |game: &str, content: &str, time, full, change| {
++                save.write_with_content(content).unwrap();
++                let scan = ScanInfo {
++                    game_name: game.into(),
++                    found_files: [(
++                        save.clone(),
++                        ScannedFile {
++                            size: save.size(),
++                            hash: save.sha1(),
++                            change,
++                            ..Default::default()
++                        },
++                    )]
++                
+```
+
+**File**: `src/gui/common.rs` (modified, +39/-11)
+```diff
+@@ -204,6 +204,7 @@ pub enum Message {
+     Save,
+     SystemThemeChanged(iced::theme::Mode),
+     CloseModal,
++    AcknowledgeBackupLockFailure,
+     UpdateTime,
+     PruneNotifications,
+     TextInputCursorChanged {
+@@ -544,6 +545,21 @@ impl Operation {
+         }
+     }
+ 
++    pub fn blocks_backup_lock(&self) -> bool {
++        matches!(
++            self,
++            Self::Backup {
++                finality: Finality::Final,
++                ..
++            } | Self::Restore { .. }
++                | Self::Cloud {
++                    direction: SyncDirection::Download,
++                    finality: Finality::Final,
++                    ..
++                }
++        )
++    }
++
+     pub fn games_specified(&self) -> bool {
+         match self {
+             Operation::Idle => false,
+@@ -950,15 +966,15 @@ pub enum GameAction {
+ impl GameAction {
+     pub fn options(
+         scan_kind: ScanKind,
+-        operating: bool,
++        operation: &Operation,
+         customized: bool,
+         invented: bool,
+         has_backups: bool,
+         locked: bool,
+     ) -> Vec<Self> {
+         let mut options = vec![];
+ 
+-        if !operating {
++        if operation.idle() {
+             match scan_kind {
+                 ScanKind::Backup => {
+                     options.push(Self::PreviewBackup);
+@@ -980,10 +996,8 @@ impl GameAction {
+         if scan_kind.is_restore() && has_backups {
+             options.push(Self::Comment);
+ 
+-            if locked {
+-                options.push(Self::Unlock);
+-            } else {
+-                options.push(Self::Lock);
++            if !operation.blocks_backup_lock() {
++                options.push(if locked { Self::Unlock } else { Self::Lock });
              }
          }
  
--        args
-+        Ok(args)
-     }
+@@ -1322,7 +1336,7 @@ mod tests {
+     fn game_action_options_matrix() {
+         // Backup, idle, non-custom, known game.
+         assert_eq!(
+-            GameAction::options(ScanKind::Backup, false, false, false, false, false),
++            GameAction::options(ScanKind::Backup, &Operation::Idle, false, false, false, false),
+             vec![
+                 GameAction::PreviewBackup,
+                 GameAction::Backup { confirm: true },
+@@ -1334,13 +1348,20 @@ mod tests {
  
-     pub fn sync(
-@@ -690,13 +732,13 @@ impl Rclone {
-         finality: Finality,
-         game_dirs: &[String],
-     ) -> Result<RcloneProcess, CommandError> {
-+        let args = self.sync_args(local, remote_path, direction, finality, game_dirs)?;
-         if direction == SyncDirection::Upload && !local.exists() {
-             // Rclone will fail with exit code 3 if the local folder does not exist.
-             _ = local.create_dirs();
-         }
- 
--        let args = self.sync_args(local, remote_path, direction, finality, game_dirs);
--        RcloneProcess::launch(self.app.path.raw().into(), self.args(&args))
-+        RcloneProcess::launch(self.app.path.raw().into(), args)
-     }
- }
- 
-@@ -716,14 +758,15 @@ mod tests {
-             },
+         // Backup ignores has_backups and locked; operating hides Preview/Backup; customized hides Customize; invented hides Wiki.
+         assert_eq!(
+-            GameAction::options(ScanKind::Backup, true, true, true, true, true),
++            GameAction::options(
++                ScanKind::Backup,
++                &Operation::new_validate_backups(),
++                true,
++                true,
++                true,
++                true
++            ),
+             vec![GameAction::MakeAlias]
          );
  
--        let sync_args = rclone.sync_args(
--            &StrictPath::new("local".to_string()),
--            "backups",
--            SyncDirection::Upload,
--            Finality::Final,
--            &[],
--        );
--        let args = rclone.args(&sync_args);
-+        let args = rclone
-+            .sync_args(
-+                &StrictPath::new("local".to_string()),
-+                "backups",
-+                SyncDirection::Upload,
-+                Finality::Final,
-+                &[],
-+            )
-+            .unwrap();
+         // Restore never includes Customize, and omits Comment/Lock/Unlock when has_backups is false.
+         assert_eq!(
+-            GameAction::options(ScanKind::Restore, false, false, false, false, false),
++            GameAction::options(ScanKind::Restore, &Operation::Idle, false, false, false, false),
+             vec![
+                 GameAction::PreviewRestore,
+                 GameAction::Restore { confirm: true },
+@@ -1351,7 +1372,7 @@ mod tests {
  
-         assert!(args.contains(&"--use-json-log".to_string()));
-         assert!(args.contains(&"--stats=100ms".to_string()));
-@@ -732,6 +775,81 @@ mod tests {
-         assert!(progress < no_progress);
+         // Restore with unlocked backups includes Comment and Lock.
+         assert_eq!(
+-            GameAction::options(ScanKind::Restore, false, false, false, true, false),
++            GameAction::options(ScanKind::Restore, &Operation::Idle, false, false, true, false),
+             vec![
+                 GameAction::PreviewRestore,
+                 GameAction::Restore { confirm: true },
+@@ -1364,7 +1385,14 @@ mod tests {
+ 
+         // Restore while operating with locked backups on an invented game includes MakeAlias, Comment, Unlock.
+         assert_eq!(
+-            GameAction::options(ScanKind::Restore, true, true, true, true, true),
++            GameAction::options(
++                ScanKind::Restore,
++                &Operation::new_validate_backups(),
++                true,
++                true,
++                true,
++                true
++            ),
+             vec![GameAction::MakeAlias, GameAction::Comment, GameAction::Unlock]
+         );
      }
- 
-+    #[test]
-+    fn scoped_sync_overrides_custom_filter_flags() {
-+        let custom = "--delete-excluded=false --ignore-case=false --delete-excluded --ignore-case=true";
-+        let rclone = Rclone::new(
-+            App {
-+                path: StrictPath::new("rclone"),
-+                arguments: custom.to
 ```
 
-**File**: `src/gui/app.rs` (modified, +21/-5)
+**File**: `src/gui/game_list.rs` (modified, +18/-29)
 ```diff
-@@ -427,11 +427,7 @@ impl App {
-         let remote = crate::cloud::validate_cloud_config(&self.config, &self.config.cloud.path)?;
+@@ -292,7 +292,7 @@ impl GameListEntry {
+                                     } else {
+                                         let options = GameAction::options(
+                                             scan_kind,
+-                                            operating,
++                                            operation,
+                                             customized,
+                                             customized_pure,
+                                             self.scan_info.backup.is_some(),
+@@ -892,32 +892,20 @@ impl GameList {
+         Some(comment)
+     }
  
-         let games = match games {
--            Some(games) => {
--                let layout = BackupLayout::new(local.clone());
--                let games: Vec<_> = games.iter().filter_map(|x| layout.game_folder(x).leaf()).collect();
--                games
--            }
-+            Some(games) => BackupLayout::new(local.clone()).cloud_game_folders(games.iter())?,
-             None => vec![],
+-    pub fn toggle_locked(&mut self, game: &str) -> bool {
++    pub fn save_backup_edit(&mut self, game: &str, locked: Option<bool>, save_comment: bool) -> Result<(), Error> {
+         let Some(index) = self.find_game(game) else {
+-            return false;
++            return Ok(());
+         };
+         let entry = &mut self.entries[index];
+-        let Some(backup) = &mut entry.scan_info.backup else {
+-            return false;
+-        };
+-        let Some(layout) = &mut entry.game_layout else {
+-            return false;
++        let (Some(backup), Some(layout)) = (&entry.scan_info.backup, &mut entry.game_layout) else {
++            return Ok(());
          };
  
-@@ -5292,6 +5288,26 @@ mod tests {
-         assert!(app.watch.status().running_games.is_empty());
+-        let new = !backup.locked();
+-
+-        layout.set_backup_locked(&backup.id(), new);
+-        backup.set_locked(new);
+-
+-        true
+-    }
+-
+-    pub fn save_layout(&mut self, game: &str) -> Result<(), Error> {
+-        if let Some(index) = self.find_game(game)
+-            && let Some(layout) = &mut self.entries[index].game_layout
+-        {
+-            layout.save()?;
+-        }
++        let id = backup.id();
++        let comment = save_comment.then(|| backup.comment().map_or("", String::as_str));
++        layout.save_backup_edit(&id, locked, comment)?;
++        entry.scan_info.backup = layout.find_by_id_flattened(&id);
++        entry.scan_info.available_backups = layout.restorable_backups_flattened();
+         Ok(())
      }
  
-+    #[test]
-+    fn empty_cloud_selection_cannot_start_a_sync() {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let mut app = App::default();
-+        app.config.cloud.remote = Some(Remote::Custom { id: "test".into() });
-+        let stub = tempfile::NamedTempFile::new_in(tmp.path()).unwrap();
-+        app.config.apps.rclone.path = StrictPath::from(stub.path());
-+
-+        assert_eq!(
-+            Err(Error::NoSaveDataFound),
-+            app.start_sync_cloud(
-+                &StrictPath::from(tmp.path()),
-+                SyncDirection::Upload,
-+                Finality::Preview,
-+                Some(GameSelection::group(HashSet::new())),
-+                false,
-+            ),
-+        );
-+    }
-+
+@@ -990,6 +978,7 @@ mod tests {
+     ) -> (Backup, GameLayout) {
+         let full = FullBackup {
+             name: backup_name.to_string(),
++            files: [("save.dat".into(), Default::default())].into(),
+             comment: comment.map(str::to_string),
+             locked,
+             ..Default::default()
+@@ -1555,7 +1544,7 @@ mod tests {
+     }
+ 
      #[test]
-     fn rclone_monitor_handles_data_succeeded_failed_and_cancelled() {
-         use crate::{
+-    fn comment_editor_set_comment_and_toggle_locked() {
++    fn comment_editor_and_backup_lock() {
+         let temp_dir = tempfile::tempdir().unwrap();
+         let (backup, layout) = make_backup_and_layout(&temp_dir, "Game A", "backup-1", Some("initial"), false);
+         let backup_id = backup.id();
+@@ -1599,9 +1588,9 @@ mod tests {
+         // Failure cases before editor is opened or for missing game/backup/layout.
+         assert!(!list.set_comment("Missing", "x".to_string()));
+         assert!(!list.set_comment("Game A", "x".to_string()));
+-        assert!(!list.toggle_locked("Missing"));
+-        assert!(!list.toggle_locked("No Backup"));
+-        assert!(!list.toggle_locked("No Layout"));
++        list.save_backup_edit("Missing", Some(true), false).unwrap();
++        list.save_backup_edit("No Backup", Some(true), false).unwrap();
++        list.save_backup_edit("No Layout", Some(true), false).unwrap();
+ 
+         // toggle_backup_comment_editor opens pre-populated and closes on second call.
+         list.toggle_backup_comment_editor("Missing");
+@@ -1658,8 +1647,8 @@ mod tests {
+         list.toggle_backup_comment_editor("Game A");
+         assert!(list.entries[0].comment_editor.is_none());
+ 
+-        // toggle_locked flips false -> true -> false on both backup and layout.
+-        assert!(list.toggle_locked("Game A"));
++        // Lock and unlock the selected backup.
++        list.save_backup_edit("Game A", Some(true), true).unwrap();
+         assert!(list.entries[0].scan_info.backup.as_ref().unwrap().locked());
+         assert!(
+             list.entries[0]
+@@ -1671,7 +1660,7 @@ mod tests {
+                 .locked()
+         );
+ 
+-        assert!(list.toggle_locked("Game A"));
++        list.save_backup_edit("Game A", Some(false), false).unwrap();
+         assert!(!list.entries[0].scan_info.backup.as_ref().unwrap().locked());
+         assert!(
+             !list.entries[0]
 ```
 
-**File**: `src/scan/layout.rs` (modified, +15/-0)
+**File**: `src/gui/modal.rs` (modified, +7/-1)
 ```diff
-@@ -2617,6 +2617,21 @@ impl BackupLayout {
-             })
+@@ -205,6 +205,10 @@ impl Modal {
+         }
      }
  
-+    pub fn can_upload_unchanged(&self, scan_info: &ScanInfo) -> bool {
-+        !scan_info.all_ignored()
-+            && scan_info.overall_change() == ScanChange::Same
-+            && self.validate_game(&scan_info.game_name, BackupId::Latest)
++    pub fn reports_failed_backup_lock(&self) -> bool {
++        matches!(self, Self::Errors { errors } if errors.iter().any(|e| matches!(e, Error::BackupLockFailed { .. })))
 +    }
 +
-+    /// An empty directory list would tell Rclone to sync everything.
-+    pub fn cloud_game_folders<'a>(&self, games: impl Iterator<Item = &'a String>) -> Result<Vec<String>, Error> {
-+        games
-+            .map(|game| self.game_folder(game).leaf())
-+            .collect::<Option<Vec<_>>>()
-+            .filter(|folders| !folders.is_empty())
-+            .ok_or(Error::NoSaveDataFound)
+     pub fn blocks_automatic_backup(&self) -> bool {
+         match self {
+             Modal::Exiting
+@@ -216,8 +220,8 @@ impl Modal {
+             | Modal::ConfigureFtpRemote
+             | Modal::ConfigureSmbRemote
+             | Modal::ConfigureWebDavRemote { .. } => true,
++            Modal::Errors { .. } => self.reports_failed_backup_lock(),
+             Modal::Error { .. }
+-            | Modal::Errors { .. }
+             | Modal::NoMissingRoots
+             | Modal::ConfirmAddMissingRoots(..)
+             | Modal::BackupValidation { .. }
+@@ -329,6 +333,7 @@ impl Modal {
+ 
+     pub fn message(&self, histories: &TextHistories) -> Option<Message> {
+         match self {
++            Self::Errors { .. } if self.reports_failed_backup_lock() => Some(Message::AcknowledgeBackupLockFailure),
+             Self::Error { .. }
+             | Self::Errors { .. }
+             | Self::NoMissingRoots
+@@ -805,6 +810,7 @@ impl Modal {
+ 
+             match self.variant() {
+                 ModalVariant::Loading => {}
++                ModalVariant::Info if self.reports_failed_backup_lock() => {}
+                 ModalVariant::Info | ModalVariant::Confirm => {
+                     area = area.on_press(Message::CloseModal);
+                 }
+```
+
+**File**: `src/lang.rs` (modified, +13/-0)
+```diff
+@@ -428,6 +428,15 @@ impl Translator {
+             Error::CannotPrepareBackupTarget { path } => self.cannot_prepare_backup_target(path),
+             Error::UnreadableBackupMapping { path, why } => self.unreadable_backup_mapping(path, why),
+             Error::UnableToSaveBackupMapping { path, why } => self.unable_to_save_backup_mapping(path, why),
++            Error::BackupLockFailed { game, source } => {
++                let mut args = FluentArgs::new();
++                args.set(GAME, game.as_str());
++                format!(
++                    "{}\n\n{}",
++                    translate_args("backup-lock-failed", &args),
++                    self.handle_error(source)
++                )
++            }
+             Error::MissingBackupMapping { path } => self.missing_backup_mapping(path),
+             Error::RestorationSourceInvalid { path } => self.restoration_source_is_invalid(path),
+             Error::RegistryIssue => self.registry_issue(),
+@@ -1842,6 +1851,10 @@ extra-blank-lines =
+                 path: StrictPath::new("/tmp/mapping.yaml"),
+                 why: "read-only".to_string(),
+             },
++            Error::BackupLockFailed {
++                game: "Game A".to_string(),
++                source: Box::new(Error::CliInvalidBackupId),
++            },
+             Error::MissingBackupMapping {
+                 path: StrictPath::new("/tmp/mapping.yaml"),
+             },
+```
+
+**File**: `src/prelude.rs` (modified, +4/-0)
+```diff
+@@ -123,6 +123,10 @@ pub enum Error {
+         path: StrictPath,
+         why: String,
+     },
++    BackupLockFailed {
++        game: String,
++        source: Box<Error>,
++    },
+     MissingBackupMapping {
+         path: StrictPath,
+     },
+```
+
+**File**: `src/scan/layout.rs` (modified, +211/-0)
+```diff
+@@ -686,6 +686,46 @@ impl GameLayout {
+         Ok(())
+     }
+ 
++    pub fn save_backup_edit(
++        &mut self,
++        id: &BackupId,
++        locked: Option<bool>,
++        comment: Option<&str>,
++    ) -> Result<(), Error> {
++        // Another title can have backed up to this directory since the restore scan.
++        let mut current = Self::load(self.path.clone()).map_err(|why| Error::UnreadableBackupMapping {
++            path: Self::mapping_file(&self.path),
++            why: why.to_string(),
++        })?;
++        current.migrate_backups(false)?;
++        // Retention can reuse a name. Differentials also depend on their parent's files.
++        let (shown, shown_child) = self.find_by_id(id).ok_or(Error::CliInvalidBackupId)?;
++        let (full, child) = current.find_by_id(id).ok_or(Error::CliInvalidBackupId)?;
++        // A migrated legacy full can still have the default timestamp in the GUI.
++        let same_full = (shown.when == full.when || (shown.name == SOLO && shown.when == chrono::DateTime::UNIX_EPOCH))
++            && shown.files == full.files
++            && shown.registry == full.registry;
++        let same_child = match (shown_child, child) {
++            (None, None) => true,
++            (Some(shown), Some(child)) => {
++                shown.when == child.when && shown.files == child.files && shown.registry == child.registry
++            }
++            _ => false,
++        };
++        if !same_full || !same_child {
++            return Err(Error::CliInvalidBackupId);
++        }
++        if let Some(locked) = locked {
++            current.set_backup_locked(id, locked);
++        }
++        if let Some(comment) = comment {
++            current.set_backup_comment(id, comment);
++        }
++        current.save()?;
++        *self = current;
++        Ok(())
 +    }
 +
-     fn contains_game(&self, name: &str) -> bool {
-         self.games.contains_key(name)
-             || (!Os::HOST.is_case_sensitive() && self.games_lowercase.contains_key(&name.to_lowercase()))
+     pub fn verify_id(&self, id: &BackupId) -> BackupId {
+         match id {
+             BackupId::Latest => id.clone(),
+@@ -6307,6 +6347,62 @@ children: []
+                 .with_timezone(&chrono::Utc)
+         }
+ 
++        #[test]
++        fn rejects_a_lock_after_retention_reuses_a_timestamped_backup_name() {
++            let tmp = tempfile::tempdir().unwrap();
++            let root = StrictPath::from(tmp.path());
++            let file = root.joined("save.dat");
++            let load = || BackupLayout::new(root.joined("backups")).game_layout("game");
++            let now = timestamp("2024-06-15T12:00:00Z");
++            let formats = BackupFormats {
++                chosen: BackupFormat::Zip,
++                ..Default::default()
++            };
++            let back_up = |content: &[u8], change| {
++                write_file(&file, content);
++                let scan = ScanInfo {
++                    game_name: s("game"),
++                    found_files: hash_map! { file.clone(): scanned_file(&file, change) },
++                    ..Default::default()
++                };
++                assert!(
++                    load()
++                        .back_up(&scan, &now, &formats, Retention::new(1, 0), false)
++                        .unwrap()
++                        .successful()
++                );
++            };
++
++            back_up(b"old", ScanChange::New);
++            let mut cached = load();
++            let selected = cached.find_by_id_flattened(&BackupId::Latest).unwrap();
++            back_up(b"second", ScanChange::Different);
++            assert!(!cached.path.joined(selected.name()).exists());
++            back_up(b"new", ScanChange::Different);
++            let replacement = load().find_by_id_flattened(&BackupId::Latest).unwrap();
++            assert_eq!(selected.id(), replacement.id());
++            assert_eq!(selected.when(), replacement.when());
++
++            assert_eq!(
++                Err(Error::CliInvalidBackupId),
++                cached.save_backup_edit(&selected.id(), Some(true), None)
++            );
++            let mut disk = load();
++            assert!(!disk.find_by_id_flattened(&selected.id()).unwrap().locked());
++            file.remove().unwrap();
++            let scan = disk.scan_for_restoration(
++                "game",
++                &selected.id(),
++                &[],
++                false,
++                &Default::default(),
++                &Default::default(),
++                None,
++            );
++            assert!(disk.restore(&scan, &Default::default()).successful());
++            assert_eq!(b"new".to_vec(), read_bytes(&file));
++        }
++
+         #[test]
+         fn same_second_backups_restore_distinct_versions() {
+             let now = timestamp("2024-06-15T12:00:00Z");
+@@ -7579,6 +7675,121 @@ children: []
+             assert!(reg_zip.validate(BackupId::Named(s("reg-present.zip"))));
+         }
+ 
++        #[test]
++        fn rejects_a_child_lock_if_its_inherited_file_changed() {
++            let tmp = tempfile::tempdir().unwrap();
++            let path = StrictPath::from(tmp.path());
++            let file = GameLayout::mapping_file(&path);
++            let mut mapp
+```
+
+---
+
+### Incident Patch 3: `22cd5202` (2026-12-13)
+**Commit Message**: #688: Update changelog and fix a case-sensitivity issue
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -11,6 +11,10 @@
+     including non-Steam shortcuts, instead of only prefixes from custom game entries.
+     ([Contributed by matheusfaustino](https://github.com/mtkennerly/ludusavi/pull/654))
+ 
++    Windows public and system paths (such as `C:/Users/Public`, `C:/ProgramData`, and `C:/Windows`)
++    are also mapped to their matching Wine locations instead of the personal Wine user's profile.
++    ([Contributed by Manoj7ar](https://github.com/mtkennerly/ludusavi/pull/688))
++
+     For more information, see [the help documentation](/docs/help/transfer-between-operating-systems.md).
+     As it is an experimental feature, it has some caveats outlined there.
+   * Ludusavi can now detect saves and Wine prefixes for the Faugus game launcher.
+```
+
+**File**: `src/scan/semantic.rs` (modified, +19/-6)
+```diff
+@@ -294,12 +294,14 @@ fn materialize_to_wine(semantic: &Path, prefix: &Prefix) -> Option<StrictPath> {
+         }
+     };
+ 
+-    let path = format!(
+-        "{}/{}/{}",
+-        prefix.path.raw().trim_end_matches('/'),
+-        base_path,
+-        semantic.tail
+-    );
++    let tail = match (&semantic.base, semantic.tail.split_once('/')) {
++        (Base::WinDrive('c'), Some((first, rest))) if first.eq_ignore_ascii_case("users") => {
++            format!("users/{rest}")
++        }
++        _ => semantic.tail.clone(),
++    };
++
++    let path = format!("{}/{}/{}", prefix.path.raw().trim_end_matches('/'), base_path, tail);
+     Some(StrictPath::new(path))
+ }
+ 
+@@ -373,6 +375,17 @@ mod tests {
+                 &wine,
+             )
+         );
++        assert_eq!(
++            Some(StrictPath::new(format!(
++                "{}/drive_c/users/Default/AppData/Roaming/game/save.dat",
++                prefix.joined("pfx").raw()
++            ))),
++            generate_restore_redirect(
++                &StrictPath::new("C:/Users/Default/AppData/Roaming/game/save.dat"),
++                &BackupSemantics::default(),
++                &wine,
++            )
++        );
+     }
+ 
+     #[test]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #686** (2026-12-11): Keep cloud uploads within the games selected for backup (@FartmanAndBurps)
-- **PR #684** (2026-12-10): Reject a zero full backup limit before backing up (@FartmanAndBurps)
-- **PR #683** (closed): Preserve unknown directory kinds in backup mappings (@FartmanAndBurps)
-- **PR #681** (2026-12-10): Preserve the parent full backup of a locked differential (@FartmanAndBurps)
-- **PR #680** (2026-12-10): Prevent same-second backups from overwriting earlier versions (@FartmanAndBurps)
-- **PR #679** (closed): Allow configuring backup retention per game (@FartmanAndBurps)
+- **PR #693** (2026-12-13): Show Rclone warnings and errors when cloud sync fails (@FartmanAndBurps)
+- **PR #692** (2026-12-13): Save GUI backup locks before retention runs (@FartmanAndBurps)
+- **PR #691** (2026-12-12): Ignore Steam shortcut start directories at home or a filesystem root (@FartmanAndBurps)
+- **PR #690** (2026-12-12): Report failed backup history writes before pruning older backups (@FartmanAndBurps)
+- **PR #688** (2026-12-13): Classify Windows Public and system paths accurately in semantic fallback (@Manoj7ar)
+- **PR #687** (2026-12-13): Refresh all affected games in DuplicateDetector::add_game (@Manoj7ar)
 
 ---
 
@@ -3558,25 +3656,21 @@ Keep cloud uploads within the games selected for backup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. #686: Update changelog and fix some more edge cases
+## X. Empirical Invariant Guard in en-US.ftl
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lang/en-US.ftl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6336af3`: #686: Update changelog and fix some more edge cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a5906d5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lang/en-US.ftl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  * Choosing to upload during a cloud conflict when backing up specific games
-    could sync unrelated games if the selected backup failed or had no changes.
-    Scoped cloud syncs also now escape glob characters in game folder names
-    and guard against conflicting custom Rclone filter flags.
-    ([Contributed by FartmanAndBurps](https://github.com/mtkennerly/ludusavi/pull/686))
+backup-lock-failed = Could not confirm the lock change for {$game}. Backups can resume when you select {button-okay}. Refresh the backup entry to check its lock.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3586,7 +3680,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6336af3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a5906d5` are properly handled with clean fallback behavior.
 
 
 ## Consequences

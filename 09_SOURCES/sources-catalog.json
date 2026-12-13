@@ -815,8 +815,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b",
     "license": "Open-Source",
-    "contentHash": "a4f886af8487e1b28e2bac183f930f845c4597b9b57fcacc6a41f8d58386b9ee",
-    "lastHarvestedAt": "2026-12-12T00:11:30.194Z",
+    "contentHash": "067b47d6d9c2a81ae0c925b807adb8267cf9c43396c0f1414afe1353f5432391",
+    "lastHarvestedAt": "2026-12-13T20:05:58.120Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b"
   },
   "hf-microsoft-frognano-4b-2609": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "19234a78",
+    "sourceVersion": "89705cf2",
     "license": "MIT",
-    "contentHash": "e16eca2fd18a4eb38510dc3157063484546336afdc2f22c08950735f7a711a32",
-    "lastHarvestedAt": "2026-12-12T00:35:53.851Z",
+    "contentHash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
+    "lastHarvestedAt": "2026-12-13T20:06:00.746Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -5053,10 +5053,10 @@
     "repository": "midudev/preguntas-entrevista-react",
     "platform": "github",
     "sourceUrl": "https://github.com/midudev/preguntas-entrevista-react",
-    "sourceVersion": "332b39ab",
+    "sourceVersion": "c69afbc6",
     "license": "MIT",
-    "contentHash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
-    "lastHarvestedAt": "2026-12-09T21:57:33.793Z",
+    "contentHash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
+    "lastHarvestedAt": "2026-12-13T20:06:05.970Z",
     "learningId": "learn-github-midudev-preguntas-entrevista-react"
   },
   "orange-cyberdefense-goad": {
