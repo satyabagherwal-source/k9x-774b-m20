@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-21Z0",
-    "timestamp": "2026-12-11T21:02:13.884Z",
-    "repository": "unsloth/Qwen3.8-27B-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-    "contentHash": "e5325f6295e088a9baa25743de51dd052a093b1320f9d2e248b03483d7723216",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-2A9X",
-    "timestamp": "2026-12-11T21:02:24.645Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "2319e713d6bf74eb23328db3ab7a30a87f34ed720d463aa3eacdcbb4dc39202b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-2CR6",
     "timestamp": "2026-12-11T21:02:27.858Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7460,36 @@
     "repository": "encoredev/encore",
     "learningId": "learn-github-encoredev-encore",
     "contentHash": "f7da3d990cc17b865396f9af4e90d4f531c20279efddd9062e69cd5e5b9ddc27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-XKKY",
+    "timestamp": "2026-12-13T23:22:03.250Z",
+    "repository": "deepseek-ai/DeepSeek-V3",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+    "contentHash": "a4f81d9957d540d7267e83053d8a0e3fc475cde8c08eefe219265df605600260",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-XR1E",
+    "timestamp": "2026-12-13T23:22:11.618Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "ed9543bd51df4c7341cd70c65608c91dadc9cba167b6252374ce5da235fc697e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

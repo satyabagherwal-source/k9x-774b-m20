@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T23:11:08.119Z",
+  "last_updated": "2026-12-13T23:22:19.261Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "4e8d81a7",
-      "content_hash": "a0debc05e3a102f7f1f812bcea455f06e718cfac07757bd545e78f69656230e6",
+      "source_version": "9212a89b",
+      "content_hash": "22f74e17c3f4d7355f4d9a91d2d356217a85f9d0db54af02169f34437ccf3d41",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T03:23:03.170Z"
+      "persisted_at": "2026-12-13T23:22:12.271Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "4e8d81a7",
-      "content_hash": "8e4b46369942774817f67844476a91681bb632b86084ba99b6a3368599345e7a",
+      "source_version": "9212a89b",
+      "content_hash": "17be6ac1d40ca1da3e49adebdd4cbe430e52903740a77499d3f4ed0ad37eb883",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:23:03.434Z"
+      "persisted_at": "2026-12-13T23:22:12.562Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -112695,9 +112695,9 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "68fb3329b1ca07e40880a00e0375da779ccde54850653531bd845d921cee0103",
+      "content_hash": "24b5ab226383838e9c8917e9e3c76ba0768215676962f78ddf875ee4f52a9218",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T03:23:14.330Z"
+      "persisted_at": "2026-12-13T23:22:17.333Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning",
@@ -112707,9 +112707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crossplane-crossplane-learnings",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7e3aa1ec3b0a62088d8a096a5fc07d45262091ff36a227ced45d3584f619bf2",
+      "content_hash": "df22d208b512d998a481d6f7a71f35fb88633414e2bed27099933921d40054e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:23:14.603Z"
+      "persisted_at": "2026-12-13T23:22:17.628Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e14915fd9f95593c211931d52d74c29ed9b0accbdf27d783e720c8b69964905",
+      "content_hash": "870590fc21ee1d1e28d2efe39edf859f218f3431695afb21a11904cbf96a6e35",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:11:07.692Z"
+      "persisted_at": "2026-12-13T23:22:18.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "60b892535e31484c4017fc0d47e1a264dc61a2f62659d91386655f9699c86496",
+      "content_hash": "d94e4960b4aabfd2575b552a11ba20a20a69acb8746b7587d1d9c5be9527b0e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:11:08.119Z"
+      "persisted_at": "2026-12-13T23:22:19.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -230304,7 +230304,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "ee0a6ba35183743116beaf76438e100e03bd7d3b48624898e706b3365f1bfda2",
+      "content_hash": "a4f81d9957d540d7267e83053d8a0e3fc475cde8c08eefe219265df605600260",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md",
       "promoted_rules": [],
@@ -230313,7 +230313,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T03:22:53.225Z",
+      "verified_at": "2026-12-13T23:22:02.897Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230330,9 +230330,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V3",
       "source_version": "hf-deepseek-ai-deepseek-v3",
-      "content_hash": "d443f8874ebc2b7af446d64475c26dd6d2d688d98794564a179f53829d8517e5",
+      "content_hash": "3b1d8691a6c831b8eb42aa70ae5b1ba9227ae3b9fcfa2e82b6e529e3ea65b251",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T03:22:53.894Z"
+      "persisted_at": "2026-12-13T23:22:03.589Z"
     },
     "learn-github-keybase-client": {
       "learning_id": "learn-github-keybase-client",
@@ -230470,9 +230470,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a5b45b45b15831d9aaebeb14b0e9b0acb0c428d01c5e049f9bdcf2ad637db12",
+      "content_hash": "c63dfc8196f7aed2a8a0a68a3b706c8bb43a8ec2e6a53f4846da18628a40af7c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T03:23:12.988Z"
+      "persisted_at": "2026-12-13T23:22:15.936Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -269163,8 +269163,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "4e8d81a7",
-      "content_hash": "b1f6e5998257deb0fd38d406047fb9b914e09fa3f1da47f12ad73fad309e832f",
+      "source_version": "9212a89b",
+      "content_hash": "ed9543bd51df4c7341cd70c65608c91dadc9cba167b6252374ce5da235fc697e",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -269209,7 +269209,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T03:23:02.208Z",
+      "verified_at": "2026-12-13T23:22:11.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269222,13 +269222,13 @@
       "item_id": "candidate_directive-update-vulnerable-dependencies-security",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NSDJ-update-vulnerable-dependencies-security.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XRB2-update-vulnerable-dependencies-security.md",
       "title": "update vulnerable dependencies [security]",
       "repository": "crossplane/crossplane",
-      "source_version": "4e8d81a7",
-      "content_hash": "0145bb5d79b9867c2d44f5e1abd1d6ec9fe839e0225b08c2c17b174e140e7209",
+      "source_version": "9212a89b",
+      "content_hash": "9fad4870426636b66829996c3c8a0d3176fc63c657d33192782dbe0e2c2a9cd6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T03:23:02.892Z"
+      "persisted_at": "2026-12-13T23:22:11.971Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings": {
       "item_id": "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings",
@@ -269258,13 +269258,13 @@
       "item_id": "candidate_directive-deps-update-vulnerable-dependencies-security",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-O0ZL-deps-update-vulnerable-dependencies-security.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XV7X-deps-update-vulnerable-dependencies-security.md",
       "title": "deps): update vulnerable dependencies [security]",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "7200c0f23b44321cdf4043fd724390c382da13043ba31ce314b30c09e07369c3",
+      "content_hash": "77c293dd8379d54f7b822cc1b78216f9ccd7a1c0d8c5c290d53b798ce0760da8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-12T03:23:14.053Z"
+      "persisted_at": "2026-12-13T23:22:17.041Z"
     },
     "learn-huggingface-baidu-ernie-5-5-flash-base": {
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-base",
@@ -492179,13 +492179,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JIF1-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XWH6-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "35560750d1c12fd6a623137d6e4b0be9442cf8aa7dd2d6cf002ca9e9ce0b182a",
+      "content_hash": "0b8620335ab83252cd80fb40a8a473d0b42c8bb446cacb5f57e5cedecbbf25fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:11:07.265Z"
+      "persisted_at": "2026-12-13T23:22:18.669Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T23:11:07.692Z",
+  "last_updated": "2026-12-13T23:22:18.977Z",
   "total_records": 4026,
   "domains": {
     "A": {
@@ -10009,8 +10009,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "a0debc05e3a102f7f1f812bcea455f06e718cfac07757bd545e78f69656230e6",
-      "created_at": "2026-12-12T03:23:03.170Z"
+      "content_hash": "22f74e17c3f4d7355f4d9a91d2d356217a85f9d0db54af02169f34437ccf3d41",
+      "created_at": "2026-12-13T23:22:12.271Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -10087,8 +10087,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "68fb3329b1ca07e40880a00e0375da779ccde54850653531bd845d921cee0103",
-      "created_at": "2026-12-12T03:23:14.330Z"
+      "content_hash": "24b5ab226383838e9c8917e9e3c76ba0768215676962f78ddf875ee4f52a9218",
+      "created_at": "2026-12-13T23:22:17.333Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -10759,8 +10759,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3e14915fd9f95593c211931d52d74c29ed9b0accbdf27d783e720c8b69964905",
-      "created_at": "2026-12-13T23:11:07.692Z"
+      "content_hash": "870590fc21ee1d1e28d2efe39edf859f218f3431695afb21a11904cbf96a6e35",
+      "created_at": "2026-12-13T23:22:18.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15388,8 +15388,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-V3",
-      "content_hash": "d443f8874ebc2b7af446d64475c26dd6d2d688d98794564a179f53829d8517e5",
-      "created_at": "2026-12-12T03:22:53.894Z"
+      "content_hash": "3b1d8691a6c831b8eb42aa70ae5b1ba9227ae3b9fcfa2e82b6e529e3ea65b251",
+      "created_at": "2026-12-13T23:22:03.589Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-core-invariants",
@@ -15448,8 +15448,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
-      "content_hash": "3a5b45b45b15831d9aaebeb14b0e9b0acb0c428d01c5e049f9bdcf2ad637db12",
-      "created_at": "2026-12-12T03:23:12.988Z"
+      "content_hash": "c63dfc8196f7aed2a8a0a68a3b706c8bb43a8ec2e6a53f4846da18628a40af7c",
+      "created_at": "2026-12-13T23:22:15.936Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",

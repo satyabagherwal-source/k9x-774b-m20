@@ -18739,3 +18739,5 @@
 | `CYCLE-20261213-1QQJ` | `2026-12-13T22:57:18.235Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`47c3d09e...`) |
 | `CYCLE-20261213-J4OT` | `2026-12-13T23:10:49.469Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`f8fe1eb7...`) |
 | `CYCLE-20261213-JBUO` | `2026-12-13T23:10:58.752Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13894` | Yes (`f7da3d99...`) |
+| `CYCLE-20261213-XKKY` | `2026-12-13T23:22:03.250Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`a4f81d99...`) |
+| `CYCLE-20261213-XR1E` | `2026-12-13T23:22:11.618Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`ed9543bd...`) |

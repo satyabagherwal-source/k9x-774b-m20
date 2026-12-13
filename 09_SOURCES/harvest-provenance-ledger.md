@@ -18772,3 +18772,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-13T22:57:18.241Z |
 | `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T23:10:49.476Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `4fbf217c` | Multi-dimensional audit evidence | 2026-12-13T23:10:58.759Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-13T23:22:03.256Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `9212a89b` | Multi-dimensional audit evidence | 2026-12-13T23:22:11.624Z |

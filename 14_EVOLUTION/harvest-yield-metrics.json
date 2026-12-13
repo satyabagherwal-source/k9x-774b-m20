@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T23:10:58.767Z",
-  "total_cycles_completed": 17661,
-  "total_learnings_persisted": 17661,
-  "total_rules_promoted": 15041,
+  "last_updated": "2026-12-13T23:22:11.631Z",
+  "total_cycles_completed": 17663,
+  "total_learnings_persisted": 17663,
+  "total_rules_promoted": 15042,
   "history": [
-    {
-      "timestamp": "2026-12-12T20:45:22.903Z",
-      "repository": "Maatify/php-seo",
-      "learningId": "learn-github-maatify-php-seo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T20:56:13.284Z",
-      "repository": "davo20019/seo-analysis",
-      "learningId": "learn-github-davo20019-seo-analysis",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T20:56:17.076Z",
       "repository": "PeerDB-io/peerdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T23:10:58.767Z",
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:22:03.262Z",
+      "repository": "deepseek-ai/DeepSeek-V3",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T23:22:11.631Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -995,8 +995,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3",
     "license": "Open-Source",
-    "contentHash": "ee0a6ba35183743116beaf76438e100e03bd7d3b48624898e706b3365f1bfda2",
-    "lastHarvestedAt": "2026-12-12T03:22:53.568Z",
+    "contentHash": "a4f81d9957d540d7267e83053d8a0e3fc475cde8c08eefe219265df605600260",
+    "lastHarvestedAt": "2026-12-13T23:22:03.256Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3"
   },
   "hf-baidu-unlimited-ocr": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "4e8d81a7",
+    "sourceVersion": "9212a89b",
     "license": "Apache-2.0",
-    "contentHash": "b1f6e5998257deb0fd38d406047fb9b914e09fa3f1da47f12ad73fad309e832f",
-    "lastHarvestedAt": "2026-12-12T03:23:02.555Z",
+    "contentHash": "ed9543bd51df4c7341cd70c65608c91dadc9cba167b6252374ce5da235fc697e",
+    "lastHarvestedAt": "2026-12-13T23:22:11.624Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
