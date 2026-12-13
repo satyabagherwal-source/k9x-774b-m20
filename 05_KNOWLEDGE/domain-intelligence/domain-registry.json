@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T06:57:57.382Z",
+  "last_updated": "2026-12-13T07:09:27.706Z",
   "total_records": 3978,
   "domains": {
     "A": {
@@ -10711,8 +10711,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "51c2789e77a5685ee7f4e4653193f4ac56686196fb3a7aa9356a4bc1873f78f4",
-      "created_at": "2026-12-13T06:23:21.596Z"
+      "content_hash": "525e3471d25d8562ab310a219f3626847ce63926a3cf05825893afbb9c610a40",
+      "created_at": "2026-12-13T07:09:27.706Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11083,8 +11083,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "fe425b93f7e0b700501ca922370211785d9040a08e05c5a0097fb7db0e97427f",
-      "created_at": "2026-12-09T09:55:19.881Z"
+      "content_hash": "3dccecc151f6631c6d856148470cd2150fe3835bb19a0623bc7ae47d26490f91",
+      "created_at": "2026-12-13T07:09:19.814Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -11143,8 +11143,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "3447729d1d54c65e74272219e1a7360bbc3ca5a4762ff6e2d66d2fd0d7291fec",
-      "created_at": "2026-12-09T09:57:23.761Z"
+      "content_hash": "c1c02b048c363b82b80864d0e01cd14e0cf8bf6522a0583fbb2de233c9d82de5",
+      "created_at": "2026-12-13T07:09:25.639Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -20377,10 +20377,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "eb341d405bbf50726edffd6322364682a894932ac9e08c60dc7afbebee902bc1",
-      "created_at": "2026-12-12T15:07:12.839Z"
+      "content_hash": "00015bdb451575b5daa8bcf00f7f61920700370bc65bfc3910f5ceef3d08e23b",
+      "created_at": "2026-12-13T07:09:12.691Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -30709,8 +30709,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "add9d7d4eb0f817419284d4a16f0034393dfb8b45cdb3b6beedf99be72cd8366",
-      "created_at": "2026-12-11T13:06:33.543Z"
+      "content_hash": "3cc53e0d4a4e217a8914862b53a2a5404ba5955090901db26f466e6911bc9c10",
+      "created_at": "2026-12-13T07:09:24.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",

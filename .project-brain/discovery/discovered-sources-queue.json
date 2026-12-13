@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T06:47:21.027Z",
+  "updated_at": "2026-12-13T07:09:24.828Z",
   "stats": {
-    "total_discovered": 17826,
-    "approved_pending_harvest": 16959,
+    "total_discovered": 17827,
+    "approved_pending_harvest": 16960,
     "harvested_count": 0,
     "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16896,
+      "COMMUNITY_AND_EXPERT": 16897,
       "OFFICIAL_DOCUMENTATION": 532,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -386133,6 +386133,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
         "fileName": "react-react-native-learnings.md"
+      }
+    },
+    "SRC-734E3E924922": {
+      "id": "SRC-734E3E924922",
+      "url": "https://github.com/storybookjs/storybook/pull/38252",
+      "title": "https://github.com/storybookjs/storybook/pull/38252",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:09:24.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
+        "fileName": "storybookjs-storybook-learnings.md"
       }
     }
   }

@@ -18584,3 +18584,5 @@
 | `CYCLE-20261213-DNPI` | `2026-12-13T06:46:47.622Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13800` | Yes (`5b51bd9a...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T06:47:20.408Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4F2FB995` [Domain H] | Yes (`d66aaf13...`) |
 | `CYCLE-20261213-RP2D` | `2026-12-13T06:57:42.565Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`5aec44a9...`) |
+| `CYCLE-20261213-6H9K` | `2026-12-13T07:09:12.296Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`b6121f17...`) |
+| `CYCLE-20261213-6MH3` | `2026-12-13T07:09:19.047Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13801` | Yes (`073d1b80...`) |

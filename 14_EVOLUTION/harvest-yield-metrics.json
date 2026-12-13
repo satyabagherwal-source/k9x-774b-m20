@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T06:57:42.575Z",
-  "total_cycles_completed": 17525,
-  "total_learnings_persisted": 17525,
-  "total_rules_promoted": 14942,
+  "last_updated": "2026-12-13T07:09:19.059Z",
+  "total_cycles_completed": 17527,
+  "total_learnings_persisted": 17527,
+  "total_rules_promoted": 14943,
   "history": [
-    {
-      "timestamp": "2026-12-12T09:42:33.661Z",
-      "repository": "jialinyyzz/humanizer",
-      "learningId": "learn-huggingface-jialinyyzz-humanizer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T09:42:36.293Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T09:42:43.926Z",
       "repository": "prometheus/prometheus",
@@ -1403,6 +1389,20 @@
       "repository": "Edge0/Audio8-ASR-Infinite",
       "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T07:09:12.307Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T07:09:19.059Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -4,24 +4,24 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "8de8df39",
+  "source_version": "bc7d455d",
   "license": "MIT",
-  "timestamp": "2026-12-09T09:55:19.481Z",
+  "timestamp": "2026-12-13T07:09:19.471Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `8de8df39`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T09:55:19.481Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `bc7d455d`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T07:09:19.471Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from storybookjs/storybook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T09:55:17.205Z  
+> **Harvest Timestamp**: 2026-12-13T07:09:17.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91945 stars
+- **Stars / Engagement**: 91937 stars
 
 ---
 
@@ -569,11 +569,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38185** (2026-12-09): **Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code**
-  *Symptoms*: Part of Linear SB-2741 (Svelte). Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn-svelte example (#38177).  ## What I did  Two bugs of Svelte's live editing:  1. **A render error showed no message.** Svelte calls a boundary's `onerror` with the error and a `reset` function. `TypedMarkup.svelte` handed both to the preview's `onError(error, said)`, whose second argument is the message, so the message under the code was the `reset` function. Now it hands on the error only, and the message says what was thrown: "This does not render: currency is not defined". 2. **The shown code changed the text of a string that spans lines.** A story's code drops the indentation its lines share. It dropped it from every line, also from a line inside a string, a template literal or an attribute's value, where those spaces are part of the value. In shadcn-svelte's Code Block "Destructive" the markup is indented with tabs and the error text inside `` code={`…`} `` with four spaces; one space of each line of the text was dropped. Now a line that starts inside such a value keeps its spaces, and the indentation is that of the other lines, also where the story wraps its children in its component.  ![A render error says what was thrown](https://github.com/user-attachments/assets/251183fa-174a-4be0-9fa3-a30016119575)  Production lines: +64 −18 (net +46). Tests: +85 −1.  ## What is not fixed here  The round-trip check of the example also reports Trace "Whole Turn" as d
+- **Issue #38274** (2026-12-12): **React: Keep a library component's own props in server docgen**
+  *Symptoms*: **Superseded by [#38252 — Document direct props, inherited interfaces and generic type parameters](https://github.com/storybookjs/storybook/pull/38252).** That branch includes both commits from this PR and also handles wrappers that use an imported props interface directly.  ---  Related to #37952  ## What I did  A story that imports `Modal` directly from Ant Design used to list just 6 props. React server docgen dropped 45 more, including `open`, `title` and `onOk`, because they came from one declaration file.  The bulk filter now keeps props declared by the component's own package. It still filters large groups of props inherited from other packages, such as React's HTML attributes.  This distinction matters for #37952. A local wrapper around `Modal` still gets 6 props. [#38252](https://github.com/storybookjs/storybook/pull/38252) covers how the CLI and MCP can point users to the remaining declarations.  ### How it works  The extractor compares package roots through the last `node_modules/<name>` or `node_modules/@scope/<name>` in the declaration path. For a member such as `Group.Root: React.FC<Props>`, the resolved type can be an interface in React. When there is no value declaration, the extractor uses the component module.  A prop can have several declarations. The filter checks all of them for intersections. When collecting union members it prefers a real declaration from the component package over an inherited one. Local components and generated declarations outside `no
 
-- **Issue #38183** (2026-12-09): **CSF: Read the JSDoc above a CSF factories meta as the component's description**
-  *Symptoms*: Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn example (#38143), whose stories are CSF factories with the component's description as JSDoc above the meta and no MDX.  ## What I did  A JSDoc block above a CSF3 meta (`export default { … }`, or `const meta = { … }; export default meta`) is the component's description: on its docs page, and in what the docgen server says of the component. Above a CSF factories meta, `const meta = preview.meta({ … })`, it was not read at all.  Every reader finds that JSDoc through `CsfFile._metaStatement`: the docs description in `enrichCsfMeta`, and the component description of the docgen server for React (`buildReactComponentDocgen`), Vue 3 and Web Components (their `build-docgen.ts`). `CsfFile` set it only for `export default`. Now it also sets it for a factories meta, to the top-level statement around the `preview.meta(…)` call, so both readers take the same path as for CSF3, without a second mechanism.  | Before | After | | -- | -- | | ![The Accordion docs page before: no description under the title](https://github.com/user-attachments/assets/392c3a35-03c6-4b5a-9376-d92563536cf6) | ![The Accordion docs page after: the meta's JSDoc under the title](https://github.com/user-attachments/assets/c48369cf-1ae7-4b06-82fc-6025aadcd7a8) |  The docgen server's `core/docgen` service and `manifests/components.json` of the same builds: Accordion's `description` is absent before, and "A vertically stacked set of intera
+- **Issue #38264** (2026-12-11): **React: Resolve a story render after its passive effects**
+  *Symptoms*: No linked issue: the description below and the new story check reproduce the bug.  ## What I did  - `renderElement` resolves the render promise from a passive effect (`useEffect`) of its outermost wrapper instead of a layout effect, so it settles after every effect of the commit. A comment on the effect says why it must stay passive, and the callback is renamed from `onCommit` to `onRendered`, since it no longer runs at commit. - A new `PassiveEffects` story in `React/React DOM Client` checks that a story's `useEffect` has run once `renderElement` resolves.  <details> <summary>Detailed changes</summary>  Without `act()`, which is the case in a production build (what Chromatic runs) and on a docs page, `renderElement` resolved as soon as React committed the story, from the layout effect of `WithCallback`. React runs passive effects in a separate Scheduler task. When the render and commit fit in one Scheduler slice, that task often runs before the promise continuation. When they take longer, the Scheduler yields to the browser first, the play function starts, and any listener the story attaches in `useEffect` does not exist yet. The contribution review bot's runtime check found the race with a 0ms render too, in 7 to 9 of 20 loads on React 18 and in 20 of 20 on React 19.  `userEvent.hover` shows it most clearly: it dispatches `mouseenter` before its first internal wait, so the event is lost. For example, Base UI's `Tooltip.Trigger` attaches its `mouseenter` listener in `useEffe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -590,550 +590,569 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `939d1eee` (2026-12-08)
-**Commit Message**: Core: Give the ack window a grace tick past 10 ms of lateness
+### Incident Patch 1: `bc7d455d` (2026-12-12)
+**Commit Message**: Merge pull request #37179 from storybookjs/kasper/preact-hooks-crash
 
-A block that ended 1-50 ms after the deadline still rejected, because the
-grace tick needed the last tick to be a whole tick late. It now only has to
-be later than ordinary timer jitter.
+Preact: Pre-bundle preact so hooks share the renderer's instance
 
-The blocked-requester tests now block the thread with clock.jump, so the
-window's tick fires late, and forward the ack in a task that starts after
-the block, as the manager does. Each case fails on the code it covers: the
-single timer, the chain without grace, the 50 ms threshold and two ticks.
-
-**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +33/-19)
+**File**: `code/renderers/preact/src/preset.ts` (modified, +5/-1)
 ```diff
-@@ -264,11 +264,22 @@ describe('remote command requester (no local handler)', () => {
-   });
- 
-   it.each([
--    { name: 'from the start of the window', blockAtMs: 0 },
--    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
--  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
-+    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
-+    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
-+    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
-+    {
-+      name: 'several times in a row',
-+      blocks: [
-+        [0, 200],
-+        [280, 400],
-+        [420, 520],
-+      ],
-+      ackSentAtMs: 430,
-+    },
-+  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
-     vi.useFakeTimers();
--    const blockMs = 400;
-+    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
-+    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
- 
-     const channel = createTestChannel();
-     installTestChannel(channel);
-@@ -278,21 +289,24 @@ describe('remote command requester (no local handler)', () => {
-     promise.catch(() => {});
- 
-     const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
--    await vi.advanceTimersByTimeAsync(blockAtMs);
--
--    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
--    // order), and queue the ack that arrived during the block right behind the window's deadline.
--    vi.setSystemTime(Date.now() + blockMs);
--    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
--    setTimeout(() => {
--      channel.emitExternal(SERVICE_COMMAND_ACK, {
--        serviceId: remoteOnlyServiceDef.id,
--        callId,
--        runtimeId: 'peer',
--      });
--    }, ackDelayMs);
--
--    await vi.advanceTimersByTimeAsync(ackDelayMs);
-+    const startedAt = Date.now();
-+
-+    for (const [blockStartMs, blockEndMs] of blocks) {
-+      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
-+      clock.jump(blockEndMs - blockStartMs);
-+      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
-+        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
-+        // once the block is over, after the window's overdue tick has run.
-+        setTimeout(() => {
-+          channel.emitExternal(SERVICE_COMMAND_ACK, {
-+            serviceId: remoteOnlyServiceDef.id,
-+            callId,
-+            runtimeId: 'peer',
-+          });
-+        }, 0);
-+      }
-+    }
-+    await vi.advanceTimersByTimeAsync(0);
- 
-     channel.emitExternal(SERVICE_COMMAND_RESULT, {
-       serviceId: remoteOnlyServiceDef.id,
-```
-
-**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +7/-4)
-```diff
-@@ -83,6 +83,9 @@ const REMOTE_COMMAND_ACK_TICK_MS = 50;
- /** Number of chained ticks the remote command ack window is split into. */
- const REMOTE_COMMAND_ACK_TICKS = 6;
- 
-+/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
-+const REMOTE_COMMAND_ACK_LATE_MS = 10;
-+
- /**
-  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
-  *
-@@ -105,9 +108,9 @@ const REMOTE_COMMAND_ACK_TICKS = 6;
-  * The requester's own thread can starve the window the same way: an ack that arrives while it is
-  * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
-  * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
-- * before the next one. A last tick that fires more than a tick late gets one more tick, so a long
-- * block over the end of the window is covered too. This is best-effort: it relies on the ack being
-- * handled within a tick of the block ending.
-+ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
-+ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
-+ * on the ack being handled within a tick of the block ending.
-  */
- export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
- 
-@@ -740,7 +743,7 @@ function startNoAckWindow(onExpire: () => void): () => void {
-       }
-       // A late last tick means this thread was blocked and an ack may be queued behind it.
-       // Only once, so a runtime whose timers always run late (hidden tab) still rejects.
--      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_TICK_MS) {
-+      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_LATE_MS) {
-         graceTickUsed = true;
-         armTick(1);
-         return;
-```
-
----
-
-### Incident Patch 2: `c01ee435` (2026-12-08)
-**Commit Message**: Build: Upgrade react-aria-components to 1.23
-
-From 1.23.0 on, `TreeItem` passes `hasChildItems` on to `useTreeItem`. The
-sidebar needs that to keep a collapsed branch expandable while its rows are
-out of the collection.
-
-react-aria and react-stately are published in lockstep with it, so their
-resolutions move to 3.54.0 and 3.52.0. The five packages of that release are
-six days old, one day short of the age gate, so `.yarnrc.yml` preapproves
-those exact versions.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `.yarnrc.yml` (modified, +7/-0)
-```diff
-@@ -24,6 +24,13 @@ npmMinimalAgeGate: 10080
- npmPreapprovedPackages:
-   - "typescript"
-   - "@typescript/typescript-*"
-+  # react-aria-components 1.23.0 and the packages published with it on 2 December 2026. The age
-+  # gate lets them through by itself from 9 December 2026 on, and these entries then do nothing.
-+  - "react-aria-components@1.23.0"
-+  - "react-aria@3.54.0"
-+  - "react-stately@3.52.0"
-+  - "@internationalized/number@3.6.10"
-+  - "@react-types/shared@3.37.1"
- 
- npmPublishAccess: public
- 
-```
-
-**File**: `code/core/package.json` (modified, +3/-3)
-```diff
-@@ -399,13 +399,13 @@
-     "pretty-hrtime": "^1.0.3",
-     "qrcode.react": "^4.2.0",
-     "react": "^18.2.0",
--    "react-aria": "^3.52.1",
--    "react-aria-components": "^1.21.1",
-+    "react-aria": "^3.54.0",
-+    "react-aria-components": "^1.23.0",
-     "react-dom": "^18.2.0",
-     "react-helmet-async": "^1.3.0",
-     "react-inspector": "^6.0.0",
-     "react-router-dom": "6.15.0",
--    "react-stately": "^3.50.0",
-+    "react-stately": "^3.52.0",
-     "react-syntax-highlighter": "^15.4.5",
-     "react-textarea-autosize": "^8.3.0",
-     "react-transition-state": "^2.3.1",
-```
-
-**File**: `package.json` (modified, +2/-2)
-```diff
-@@ -63,9 +63,9 @@
-     "playwright-core": "1.58.2",
-     "polka@npm:1.0.0-next.28/@polka/url": "1.0.0-next.29",
-     "react": "^18.2.0",
--    "react-aria": "3.52.1",
-+    "react-aria": "3.54.0",
-     "react-joyride/type-fest": "~2.19",
--    "react-stately": "3.50.0",
-+    "react-stately": "3.52.0",
-     "rxjs": "^7.8.2",
-     "typescript": "^6.0.3",
-     "valibot": "^1.4.0"
-```
-
-**File**: `yarn.lock` (modified, +48/-31)
-```diff
-@@ -3371,12 +3371,12 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@internationalized/number@npm:^3.6.8":
--  version: 3.6.8
--  resolution: "@internationalized/number@npm:3.6.8"
-+"@internationalized/number@npm:^3.6.10":
-+  version: 3.6.10
-+  resolution: "@internationalized/number@npm:3.6.10"
-   dependencies:
-     "@swc/helpers": "npm:^0.5.0"
--  checksum: 10c0/c43ed927ef718be6caebfbcb3e5bb7dbb84ad49028a4433c704eacdf810b48da22d889efadb1eddcd995fd83102089a8b53e143a9cd23694b2d00d73032cd8c3
-+  checksum: 10c0/6c893546f5336bddd231d14167801b7d83a052f86bac0f2a1d7493becf29ae52d1a3d298e6275dae7dca4f7de4d217a425c946d97f4839e73d875e54c43eda4c
-   languageName: node
-   linkType: hard
- 
-@@ -6733,12 +6733,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.36.1":
--  version: 3.36.1
--  resolution: "@react-types/shared@npm:3.36.1"
-+"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.37.1":
-+  version: 3.37.1
-+  resolution: "@react-types/shared@npm:3.37.1"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/377e9287025f046f3b088e73655a53813ce60f08d569094c098fd46f45d4eac1d288c5005bcb8a5a388aa9d1245763ef11e6fa86c00a2355b43f24fde447ca54
-+  peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-+  checksum: 10c0/3adc34223221a9253f3e4c24b53cc08afefb6d745ac1d3dda13c2dbb8d5092baac1f6bb37e3126da07981d2fddb42691721f4271ec0ad6b7e6e9dbbac2021f15
-   languageName: node
-   linkType: hard
- 
-@@ -25492,41 +25496,50 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"react-aria-components@npm:^1.21.1":
--  version: 1.21.1
--  resolution: "react-aria-components@npm:1.21.1"
-+"react-aria-components@npm:^1.23.0":
-+  version: 1.23.0
-+  resolution: "react-aria-components@npm:1.23.0"
-   dependencies:
-     "@internationalized/date": "npm:^3.12.4"
-     "@internationalized/string": "npm:^3.2.10"
--    "@react-types/shared": "npm:^3.36.1"
-+    "@react-types/shared": "npm:^3.37.1"
-     "@swc/helpers": "npm:^0.5.0"
-     client-only: "npm:^0.0.1"
--    react-aria: "npm:3.52.1"
--    react-stately: "npm:3.50.0"
-+    react-aria: "npm:3.54.0"
-+    react-stately: "npm:3.52.0"
-+    use-sync-external-store: "npm:^1.6.0"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
-     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/ce719a2f97909eb670760cc0143e9d63f70fb0458c931984803e7598db8e405b2e11f8327b35fac2334d9e93b95208647459920a98925403f926a4b0a2991909
-+  peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-+  checksum: 10c0/49ddacabbc4654f2ad519f8cca295651141e083d7c1edc623109b3bc8953653b67bc61b0040643495c1360b1baf29ff0166cab50a7b181ad86f38df5e4b6e20f
-   languageName: node
-   linkType: hard
- 
--"react-aria@npm:3.52.1":
--  version: 3.52.1
--  resolution: "react-aria@npm:3.52.1"
-+"react-aria@npm:3.54.0":
-+  version: 3.54.0
-+  resolution: "react-aria@npm:3.54.0"
-   dependencies:
-     "@internationalized/date": "npm:^3.12.4"
--    "@internationalized/number": "npm:^3.6.8"
-+    "@internationalized/number": "npm:^3.6.10"
-     "@internationalized/string": "npm:^3.2.10"
--    "@react-types/shared": "npm:^3.36.1"
-+    "@react-types/shared": "npm:^3.37.1"
-     "@swc/helpers": "npm:^0.5.0"
-     aria-hidden: "npm:^1.2.3"
-     clsx: "npm:^2.0.0"
--    react-stately: "npm:3.50.0"
-+    react-stately: "npm:3.52.0"
-     use-sync-external-store: "npm:^1.6.0"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
-     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/cb03653bbbfb047e4ffb4ba0ec63d64878261f6695c6cdff112ff6f19f95c22a20ea9893ae454c1782119ad98763f8f76d86e00334ca93d39dd53e7105ff8d1b
-+  peerDependenciesMeta:
-+    "@types/react":
-+      optional: true
-+  checksum: 10c0/9980ac3b4698b603828ecb5e426649ab77eb4b390045bc1eefaa418c24861c64a7ef0634e19592975c3a78ee18b5cb80d99c1b178ff1618f81b4f28f5b0d57c2
-   languageName: node
-   linkType: hard
- 
-@@ -25794,19 +25807,23 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"react-stately@npm:3.50.0":
--  version: 3.50.0
--  resolution: "react-stately@npm:3.50.0"
-+"react-stately@npm:3.52.0":
-+  version: 3.52.0
-+  resolution: "react-stately@npm:3.52.0"
-   dependencies:
-     "@internationalized/date": "npm:^3.12.4"
--    "@internationalized/number": "npm:^3.6.8"
-+    "@internationalized/number": "npm:^3.6.10"
-     "@internationalized/string": "npm:^3.2.10"
--    "@react-types/shared": "npm:^3.36.1"
-+    "@react-types/shared": "npm:^3.37.1"
-     "@swc/helpers": "npm:^0.5.0"
-     use-sync-external-store: "npm:^1.6.0"
-   peerDependencies:
-+    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
--  checksum: 10c0/878a
-```
-
----
-
-### Incident Patch 3: `5d114642` (2026-12-08)
-**Commit Message**: Merge pull request #38090 from storybookjs/julien/osa_ack_timeout
-
-Core: Split the remote command ack window into chained ticks
-
-**File**: `code/core/src/shared/open-service/README.md` (modified, +5/-3)
-```diff
-@@ -931,9 +931,11 @@ calls through the manager, or implement the command on a directly-connected peer
- 
- If no peer emits `services:command-ack` within a short window, the requester
- rejects with `OpenServiceRemoteCommandUnhandledError` — the common case in a static build when a
--query's `load` calls a server-only command. Once a peer acknowledges, the requester waits for
--`services:command-result` or `services:command-error` as before. Unregistering the service still
--rejects outstanding calls with `OpenServiceRemoteCommandDisconnectedError`.
-+query's `load` calls a server-only command. The window runs as chained short ticks, so a requester
-+whose own thread was blocked past it usually still handles an ack that arrived meanwhile. Once a
-+peer acknowledges, the requester waits for `services:command-result` or `services:command-error` as
-+before. Unregistering the service still rejects outstanding calls with
-+`OpenServiceRemoteCommandDisconnectedError`.
- 
- A peer that receives an invoke it cannot dispatch does not stay silent: a non-delegated runtime
- replies `services:command-unhandled` — per-service when it hosts the service but lacks that
-```
-
-**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +55/-0)
-```diff
-@@ -263,6 +263,61 @@ describe('remote command requester (no local handler)', () => {
-     await expect(promise).resolves.toBe('done');
-   });
- 
-+  it.each([
-+    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
-+    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
-+    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
-+    {
-+      name: 'several times in a row',
-+      blocks: [
-+        [0, 200],
-+        [280, 400],
-+        [420, 520],
-+      ],
-+      ackSentAtMs: 430,
-+    },
-+  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
-+    vi.useFakeTimers();
-+    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
-+    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
-+
-+    const channel = createTestChannel();
-+    installTestChannel(channel);
-+
-+    const service = registerService(remoteOnlyServiceDef);
-+    const promise = service.commands.doThing({ value: 'hi' });
-+    promise.catch(() => {});
-+
-+    const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
-+    const startedAt = Date.now();
-+
-+    for (const [blockStartMs, blockEndMs] of blocks) {
-+      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
-+      clock.jump(blockEndMs - blockStartMs);
-+      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
-+        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
-+        // once the block is over, after the window's overdue tick has run.
-+        setTimeout(() => {
-+          channel.emitExternal(SERVICE_COMMAND_ACK, {
-+            serviceId: remoteOnlyServiceDef.id,
-+            callId,
-+            runtimeId: 'peer',
-+          });
-+        }, 0);
-+      }
-+    }
-+    await vi.advanceTimersByTimeAsync(0);
-+
-+    channel.emitExternal(SERVICE_COMMAND_RESULT, {
-+      serviceId: remoteOnlyServiceDef.id,
-+      callId,
-+      result: 'done',
-+      runtimeId: 'peer',
-+    });
-+
-+    await expect(promise).resolves.toBe('done');
-+  });
-+
-   it('rejects in-flight remote calls when the service is unregistered', async () => {
-     const channel = createTestChannel();
-     installTestChannel(channel);
-```
-
-**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +61/-17)
-```diff
-@@ -77,6 +77,15 @@ import type { ServiceId } from './types.ts';
- /** A runtime command as seen by the transport layer: `(input) => Promise<result>`. */
- type RuntimeCommand = (input: unknown) => Promise<unknown>;
- 
-+/** Length of one tick of the remote command ack window. */
-+const REMOTE_COMMAND_ACK_TICK_MS = 50;
-+
-+/** Number of chained ticks the remote command ack window is split into. */
-+const REMOTE_COMMAND_ACK_TICKS = 6;
-+
-+/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
-+const REMOTE_COMMAND_ACK_LATE_MS = 10;
-+
- /**
-  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
-  *
-@@ -95,8 +104,15 @@ type RuntimeCommand = (input: unknown) => Promise<unknown>;
-  * guarantee: on an async channel the emitted ack needs an event-loop turn, which the responder's
-  * own handler can starve for the length of its synchronous prefix. Deferring handler execution to
-  * a macrotask (see `onInvoke`) is what keeps acks inside the window regardless of the handler.
-+ *
-+ * The requester's own thread can starve the window the same way: an ack that arrives while it is
-+ * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
-+ * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
-+ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
-+ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
-+ * on the ack being handled within a tick of the block ending.
-  */
--export const REMOTE_COMMAND_ACK_TIMEOUT_MS = 300;
-+export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
- 
- /** A reply, or this much silence, clears the one outstanding `sync-request` per service. */
- export const SYNC_REQUEST_SILENCE_MS = 1000;
-@@ -105,7 +121,7 @@ type PendingRemoteCommand = {
-   commandName: string;
-   resolve: (value: unknown) => void;
-   reject: (error: unknown) => void;
--  noAckTimer: ReturnType<typeof setTimeout>;
-+  cancelNoAckWindow: () => void;
+@@ -35,4 +35,8 @@ export const resolvedReact = async (existing: any) => {
+   }
  };
  
- /** The shared bits both helpers need: which service, who we are, and our sync state. */
-@@ -414,7 +430,7 @@ export function connectCommandTransport(context: {
-       return;
-     }
-     pending.delete(callId);
--    clearTimeout(entry.noAckTimer);
-+    entry.cancelNoAckWindow();
-     apply(entry);
-   };
+-export const optimizeViteDeps = ['preact/compat/jsx-runtime'];
++export const optimizeViteDeps = [
++  // Vite skips the renderer's dist entry, so pre-bundle Preact to share one instance with hooks.
++  'preact',
++  'preact/compat/jsx-runtime',
++];
+```
+
+---
+
+### Incident Patch 2: `42db47ab` (2026-12-12)
+**Commit Message**: docs(preact): explain why the renderer pre-bundles Preact in one line
+
+**File**: `code/renderers/preact/src/preset.ts` (modified, +1/-6)
+```diff
+@@ -36,12 +36,7 @@ export const resolvedReact = async (existing: any) => {
+ };
  
-@@ -503,7 +519,7 @@ export function connectCommandTransport(context: {
-       return;
-     }
+ export const optimizeViteDeps = [
+-  // The renderer's entry preview imports `preact` by its bare specifier. Vite's dependency scan
+-  // skips files under `dist/` (the default `build.outDir`), so it never registers that import, and
+-  // Vite does not discover deps imported from `node_modules` at runtime either. Without this entry
+-  // the renderer loads raw `preact` while stories that import `preact/hooks` get a pre-bundled copy
+-  // of Preact, and every hook throws `Cannot read properties of null (reading '__H')`. Projects
+-  // using `@preact/preset-vite` were unaffected because that plugin pre-bundles `preact` itself.
++  // Vite skips the renderer's dist entry, so pre-bundle Preact to share one instance with hooks.
+   'preact',
+   'preact/compat/jsx-runtime',
+ ];
+```
+
+---
+
+### Incident Patch 3: `c2f5739f` (2026-12-12)
+**Commit Message**: Merge pull request #37153 from storybookjs/kasper/builder-vite-module-loader
+
+Builder Vite: Import story files and the preview file through `internal_moduleImporter`
+
+**File**: `code/addons/vitest/src/vitest-plugin/setup-file-with-project-annotations.ts` (modified, +3/-1)
+```diff
+@@ -14,7 +14,9 @@ if (
  
--    clearTimeout(entry.noAckTimer);
-+    entry.cancelNoAckWindow();
-   };
+ globalThis.__STORYBOOK_ADDON_VITEST_PROJECT_ANNOTATIONS_APPLIED__ = false;
  
-   // Only for a delegated requester is one peer's report authoritative (the attached Storybook is
-@@ -536,19 +552,22 @@ export function connectCommandTransport(context: {
-     return new Promise<unknown>((resolve, reject) => {
-       // Reject if no peer acknowledges in time. See REMOTE_COMMAND_ACK_TIMEOUT_MS for the
-       // best-effort semantics: a slow peer may still execute the command after we reject here.
--      const noAckTimer = setTimeout(() => {
--        settle(callId, (entry) =>
--          entry.reject(
--            new OpenServiceRemoteCommandUnhandledError({
--              serviceId,
--              commandName: entry.commandName,
--              delegated,
--            })
-+      pending.set(callId, {
-+        commandName,
-+        resolve,
-+        reject,
-+        cancelNoAckWindow: startNoAckWindow(() =>
-+          settle(callId, (entry) =>
-+            entry.reject(
-+              new OpenServiceRemoteCommandUnhandledError({
-+                serviceId,
-+                commandName: entry.commandName,
-+                delegated,
-+              })
-+            )
-           )
--        );
--      }, REMOTE_COMMAND_ACK_TIMEOUT_MS);
--
--      pending.set(callId, { commandName, resolve, reject, noAckTimer });
-+        ),
-+      });
-       channel.emit(SERVICE_COMMAND_INVOKE, {
-         serviceId,
-         commandName,
-@@ -577,7 +596,7 @@ export function connectCommandTransport(context: {
+-setProjectAnnotations(getProjectAnnotations());
++// With `internal_moduleImporter`, getProjectAnnotations returns a promise: the preview file
++// is imported through the importer first. Without it, it returns the annotations directly.
++setProjectAnnotations(await getProjectAnnotations());
  
-       // Fail any still-pending remote calls so awaiters don't hang forever past teardown.
-       for (const [, entry] of pending) {
--        clearTimeout(entry.noAckTimer);
-+        entry.cancelNoAckWindow();
-         entry.reject(new OpenServiceRemoteCommandDisconnectedError({ serviceId }));
-       }
-       pending.clear();
-@@ -710,3 +729,28 @@ export function connectServiceToChannel(
-     },
-   };
- }
+ // Later user calls would replace these annotations, so `setProjectAnnotations` refuses them from now on.
+ globalThis.__STORYBOOK_ADDON_VITEST_PROJECT_ANNOTATIONS_APPLIED__ = true;
+```
+
+**File**: `code/builders/builder-vite/src/codegen-importfn-script.test.ts` (modified, +63/-2)
+```diff
+@@ -1,8 +1,9 @@
+-import { describe, expect, it, vi } from 'vitest';
++import { afterEach, describe, expect, it, vi } from 'vitest';
+ 
+-import type { StoryIndex } from 'storybook/internal/types';
++import type { ImportModule, StoryIndex } from 'storybook/internal/types';
+ 
+ import { generateImportFnScriptCode } from './codegen-importfn-script.ts';
++import { importGeneratedCode } from './test-utils.ts';
+ 
+ describe('generateImportFnScriptCode', () => {
+   it('should correctly map story paths to import functions for POSIX paths', async () => {
+@@ -95,3 +96,63 @@ describe('generateImportFnScriptCode', () => {
+     `);
+   });
+ });
 +
-+/** Runs the no-ack window in chained ticks and returns a function that cancels it. */
-+function startNoAckWindow(onExpire: () => void): () => void {
-+  let timer: ReturnType<typeof setTimeout>;
-+  let graceTickUsed = false;
-+  const armTick = (ticksLeft: number): void => {
-+    const dueAt = Date.now() + REMOTE_COMMAND_ACK_TICK_MS;
-+    timer = setTimeout(() => {
-+      if (ticksLeft > 1) {
-+        armTick(ticksLeft - 1);
-+        return;
++describe('generateImportFnScriptCode with a module importer', () => {
++  afterEach(() => {
++    vi.restoreAllMocks();
++  });
++
++  it('importFn returns what importModule makes of the file of the build', async () => {
++    const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/virtual/wraps');
++    vi.doMock('/virtual/wraps/Button.stories.js', () => ({ Primary: {} }));
++    vi.doMock('/virtual/wraps/importer.js', () => ({
++      importModule: (async (importPath, importFn) => ({
++        ...(await importFn(importPath)),
++        importPath,
++      })) satisfies ImportModule,
++    }));
++    const index: StoryIndex = {
++      v: 5,
++      entries: {
++        'button--primary': {
++          id: 'button--primary',
++          title: 'Button',
++          name: 'Primary',
++          importPath: './Button.stories.js',
++          type: 'story',
++          subtype: 'story',
++        },
++      },
++    };
++
++    const code = generateImportFnScriptCode(index, '/virtual/wraps/importer.js');
++    cwd.mockRestore();
++    const { importFn } = await importGeneratedCode(code);
++
++    expect(await importFn('./Button.stories.js')).toEqual({
++      Primary: {},
++      importPath: './Button.stories.js',
++    });
++  });
++
++  it('importModule can return a module for a path the build never saw', async () => {
++    vi.doMock('/virtual/replaces/importer.js', () => ({
++      importModule: ((importPath, importFn) =>
++        importPath.endsWith('.stories.json')
++          ? { default: { title: 'Runtime' }, Story: {} }
++          : importFn(importPath)) satisfies ImportModule,
++    }));
++
++    const { importFn } = await importGeneratedCode(
++      generateImportFnScriptCode({ v: 5, entries: {} }, '/virtual/replaces/importer.js')
++    );
++
++    expect(await importFn('./archives/Login.stories.json')).toEqual({
++      default: { title: 'Runtime' },
++      Story: {},
++    });
++    await expect(importFn('./Unknown.stories.js')).rejects.toThrow(
++      'The Storybook build has no file ./Unknown.stories.js'
++    );
++  });
++});
+```
+
+**File**: `code/builders/builder-vite/src/codegen-importfn-script.ts` (modified, +28/-15)
+```diff
+@@ -1,9 +1,11 @@
+ import type { StoryIndex } from 'storybook/internal/types';
+ 
+ import { genDynamicImport, genObjectFromRawEntries } from 'knitwork';
+-import { join, normalize, relative } from 'pathe';
++import { join, normalize } from 'pathe';
+ import { dedent } from 'ts-dedent';
+ 
++import { toImportPath } from './utils/import-path.ts';
++import { genModuleImporter } from './utils/module-importer.ts';
+ import { getUniqueImportPaths } from './utils/unique-import-paths.ts';
+ 
+ /**
+@@ -13,34 +15,45 @@ import { getUniqueImportPaths } from './utils/unique-import-paths.ts';
+  * function, `importFn(path)`, which resolves a path to an import function and this is called by
+  * Storybook to fetch a story dynamically when needed.
+  */
+-export function generateImportFnScriptCode(index: StoryIndex): string {
++export function generateImportFnScriptCode(index: StoryIndex, moduleImporter?: string): string {
+   const objectEntries: [path: string, importStatement: string][] = getUniqueImportPaths(index).map(
+     (importPath) => {
+       if (importPath.startsWith('virtual:')) {
+         return [importPath, genDynamicImport(importPath)];
+       }
+ 
+-      /**
+-       * Relative paths get passed either with no leading './' - e.g. 'src/Foo.stories.js', or with
+-       * a leading '../', e.g. '../src/Foo.stories.js'. We want to deal in importPaths relative to
+-       * the working dir, so we normalize
+-       */
+-      const relativePath = normalize(relative(process.cwd(), importPath));
+-      const normalizedRelativePath = relativePath.startsWith('../')
+-        ? relativePath
+-        : `./${relativePath}`;
+-
+       const absolutePath = normalize(join(process.cwd(), importPath));
+ 
+-      return [normalizedRelativePath, genDynamicImport(absolutePath)];
++      return [toImportPath(importPath), genDynamicImport(absolutePath)];
+     }
+   );
+ 
++  const importers = `const importers = ${genObjectFromRawEntries(objectEntries)};`;
++
++  if (moduleImporter === undefined) {
++    return dedent`
++      ${importers}
++
++      export async function importFn(path) {
++        return await importers[path]();
 +      }
-+      // A late last tick means this thread was blocked and an ack may
++    `;
++  }
++
+   return dedent`
+-    const importers = ${genObjectFromRawEntries(objectEntries)};
++    ${genModuleImporter(moduleImporter)}
++
++    ${importers}
++
++    async function importFromBuild(path) {
++      if (!Object.hasOwn(importers, path)) {
++        throw new Error(\`The Storybook build has no file \${path}\`);
++      }
++      return importers[path]();
++    }
+ 
+     export async function importFn(path) {
+-      return await importers[path]();
++      return await importModule(path, importFromBuild);
+     }
+   `;
+ }
+```
+
+**File**: `code/builders/builder-vite/src/codegen-project-annotations.test.ts` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++
++import type { ImportModule } from 'storybook/internal/types';
++
++import { generateProjectAnnotationsCodeFromPreviews } from './codegen-project-annotations.ts';
++import { importGeneratedCode } from './test-utils.ts';
++
++const options = {
++  previewAnnotations: ['/project/addon/preview.js'],
++  previewFile: '/project/.storybook/preview.ts',
++  projectRoot: '/project',
++  frameworkName: 'frameworkName',
++};
++
++afterEach(() => {
++  vi.restoreAllMocks();
++});
++
++describe('generateProjectAnnotationsCodeFromPreviews', () => {
++  it('imports a CSF Next preview file as it is without a module importer', () => {
++    expect(generateProjectAnnotationsCodeFromPreviews({ ...options, isCsf4: true }))
++      .toMatchInlineSnapshot(`
++      "import * as preview_2178760794 from "/project/.storybook/preview.ts";
++
++      export function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
++        const preview = hmrPreviewAnnotationModules[0] ?? preview_2178760794;
++        return preview.default.composed;
++      }
++
++      if (import.meta.hot) {
++        import.meta.hot.accept(["/project/.storybook/preview.ts"], (previewAnnotationModules) => {
++          // getProjectAnnotations has changed so we need to patch the new one in
++          window?.__STORYBOOK_PREVIEW__?.onGetProjectAnnotationsChanged({
++            getProjectAnnotations: () => getProjectAnnotations(previewAnnotationModules),
++          });
++        });
++      }"
++    `);
++  });
++
++  it('imports a CSF 3 preview file as it is without a module importer', () => {
++    expect(generateProjectAnnotationsCodeFromPreviews({ ...options, isCsf4: false }))
++      .toMatchInlineSnapshot(`
++      "import { composeConfigs } from 'storybook/preview-api';
++
++      import * as preview_3900539004 from "/project/addon/preview.js";
++      import * as preview_2178760794 from "/project/.storybook/preview.ts";
++
++      export function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
++        const configs = [
++          hmrPreviewAnnotationModules[0] ?? preview_3900539004,
++          hmrPreviewAnnotationModules[1] ?? preview_2178760794
++        ];
++        return composeConfigs(configs);
++      }
++
++      if (import.meta.hot) {
++        import.meta.hot.accept(["/project/addon/preview.js","/project/.storybook/preview.ts"], (previewAnnotationModules) => {
++          // getProjectAnnotations has changed so we need to patch the new one in
++          window?.__STORYBOOK_PREVIEW__?.onGetProjectAnnotationsChanged({
++            getProjectAnnotations: () => getProjectAnnotations(previewAnnotationModules),
++          });
++        });
++      }"
++    `);
++  });
++});
++
++describe('generateProjectAnnotationsCodeFromPreviews with a module importer', () => {
++  it.each([
++    { isCsf4: true, preview: (parameters: object) => ({ default: { composed: { parameters } } }) },
++    { isCsf4: false, preview: (parameters: object) => ({ parameters }) },
++  ])(
++    'evaluates the importer before the preview file, and reads the module importModule returns, also after HMR (isCsf4: $isCsf4)',
++    async ({ isCsf4, preview }) => {
++      const projectRoot = `/virtual/through-importer-${isCsf4}`;
++      const evaluated: string[] = [];
++      vi.doMock(`${projectRoot}/preview.js`, () => {
++        evaluated.push('preview');
++        return preview({ from: 'file' });
++      });
++      vi.doMock(`${projectRoot}/importer.js`, () => {
++        evaluated.push('importer');
++        return {
++          importModule: (async (importPath, importFn) => {
++            const module = await importFn(importPath);
++            const { parameters } = isCsf4 ? module.default.composed : module;
++            return preview({ ...parameters, importPath });
++          }) satisfies ImportModule,
++        };
++      });
++
++      const cwd = vi.spyOn(process, 'cwd').mockReturnValue(projectRoot);
++      const code = generateProjectAnnotationsCodeFromPreviews({
++        previewAnnotations: [],
++        previewFile: `${projectRoot}/preview.js`,
++        projectRoot,
++        frameworkName: 'frameworkName',
++        isCsf4,
++        moduleImporter: `${projectRoot}/importer.js`,
++      });
++      cwd.mockRestore();
++      const { getProjectAnnotations } = await importGeneratedCode(code);
++
++      expect(evaluated).toEqual(['importer', 'preview']);
++      expect((await getProjectAnnotations()).parameters).toEqual({
++        from: 'file',
++        importPath: './preview.js',
++      });
++      expect((await getProjectAnnotations([preview({ from: 'hmr' })])).parameters).toEqual({
++        from: 'hmr',
++        importPath: './preview.js',
++      });
++    }
++  );
++});
+```
+
+**File**: `code/builders/builder-vite/src/codegen-project-annotations.ts` (modified, +53/-37)
+```diff
+@@ -6,6 +6,8 @@ import { genArrayFromRaw, genImport, genSafeVariableName } from 'knitwork';
+ import { filename } from 'pathe/utils';
+ import { dedent } from 'ts-dedent';
+ 
++import { toImportPath } from './utils/import-path.ts';
++import { genModuleImporter, getModuleImporter } from './utils/module-importer.ts';
+ import { processPreviewAnnotation } from './utils/process-preview-annotation.ts';
+ 
+ /** Generates the code for the `PROJECT_ANNOTATIONS_FILE` virtual module. */
+@@ -22,52 +24,67 @@ export async function generateProjectAnnotationsCode(options: Options, projectRo
+     [],
+     options
+   );
++  const moduleImporter = await getModuleImporter(options);
+ 
+   return generateProjectAnnotationsCodeFromPreviews({
+-    previewAnnotations: [...previewAnnotations, previewOrConfigFile],
++    previewAnnotations,
++    previewFile: previewOrConfigFile,
+     projectRoot,
+     frameworkName,
+     isCsf4,
++    moduleImporter,
+   });
+ }
+ 
+ export function generateProjectAnnotationsCodeFromPreviews(options: {
+   previewAnnotations: (PreviewAnnotation | undefined)[];
++  previewFile?: PreviewAnnotation;
+   projectRoot: string;
+   frameworkName: string;
+   isCsf4: boolean;
++  // Only the project's preview file is imported through it
++  moduleImporter?: string;
+ }) {
+   const { projectRoot } = options;
+-  const previewAnnotationURLs = options.previewAnnotations
+-    .filter((path) => path !== undefined)
+-    .map((path) => processPreviewAnnotation(path, projectRoot));
+ 
+-  const variables: string[] = [];
+-  const imports: string[] = [];
+-  for (const previewAnnotation of previewAnnotationURLs) {
++  const toModule = (previewAnnotation: PreviewAnnotation) => {
++    const url = processPreviewAnnotation(previewAnnotation, projectRoot);
+     const variable =
+-      genSafeVariableName(filename(previewAnnotation)).replace(/_(45|46|47)/g, '_') +
+-      '_' +
+-      hash(previewAnnotation);
+-    variables.push(variable);
+-    imports.push(genImport(previewAnnotation, { name: '*', as: variable }));
+-  }
+-
+-  const previewFileURL = previewAnnotationURLs[previewAnnotationURLs.length - 1];
+-  const previewFileVariable = variables[variables.length - 1];
+-  const previewFileImport = imports[imports.length - 1];
+-
+-  if (options.isCsf4) {
++      genSafeVariableName(filename(url)).replace(/_(45|46|47)/g, '_') + '_' + hash(url);
++    return { url, variable, import: genImport(url, { name: '*', as: variable }) };
++  };
++  // A preset may leave an undefined entry
++  const annotations = options.previewAnnotations.filter((path) => path !== undefined).map(toModule);
++  const previewFile = options.previewFile ? toModule(options.previewFile) : undefined;
++  const importer =
++    options.moduleImporter !== undefined && previewFile !== undefined
++      ? genModuleImporter(options.moduleImporter)
++      : undefined;
++
++  const moduleAt = (index: number, variable: string) =>
++    `hmrPreviewAnnotationModules[${index}] ?? ${variable}`;
++  const loadPreviewFile = ({ url, variable }: ReturnType<typeof toModule>, index: number) => {
++    if (!importer) {
++      return moduleAt(index, variable);
++    }
++    const importPath = JSON.stringify(toImportPath(url));
++    return `await importModule(${importPath}, async () => ${moduleAt(index, variable)})`;
++  };
++  // First, so the importer's module evaluates before the preview file and the preview annotations
++  const importerPrelude = importer ? `${importer}\n\n` : '';
++  const maybeAsync = importer ? 'async ' : '';
++
++  if (options.isCsf4 && previewFile) {
+     return dedent`
+-      ${previewFileImport}
++      ${importerPrelude}${previewFile.import}
+ 
+-      export function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
+-        const preview = hmrPreviewAnnotationModules[0] ?? ${previewFileVariable};
++      export ${maybeAsync}function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
++        const preview = ${loadPreviewFile(previewFile, 0)};
+         return preview.default.composed;
+       }
+ 
+       if (import.meta.hot) {
+-        import.meta.hot.accept([${JSON.stringify(previewFileURL)}], (previewAnnotationModules) => {
++        import.meta.hot.accept([${JSON.stringify(previewFile.url)}], (previewAnnotationModules) => {
+           // getProjectAnnotations has changed so we need to patch the new one in
+           window?.__STORYBOOK_PREVIEW__?.onGetProjectAnnotationsChanged({
+             getProjectAnnotations: () => getProjectAnnotations(previewAnnotationModules),
+@@ -77,25 +94,24 @@ export function generateProjectAnnotationsCodeFromPreviews(options: {
+     `.trim();
+   }
+ 
++  const modules = previewFile ? [...annotations, previewFile] : annotations;
++  const configs = annotations.map(({ variable }, index) => moduleAt(index, variable));
++  if (previewFile) {
++    configs.push(loadPreviewFile(previewFile, annotations.length));
++  }
++
+   return dedent`
+-    import { composeConfigs } from 'storybook/preview-api';
+-
+-    ${imports.join('\n')}
+-
+-    export function getProjectAnnotations(hmrP
+```
+
+**File**: `code/builders/builder-vite/src/plugins/code-generator-plugin.ts` (modified, +2/-1)
+```diff
+@@ -11,6 +11,7 @@ import { generateImportFnScriptCode } from '../codegen-importfn-script.ts';
+ import { generateModernIframeScriptCode } from '../codegen-modern-iframe-script.ts';
+ import { generateAddonSetupCode } from '../codegen-set-addon-channel.ts';
+ import { transformIframeHtml } from '../transform-iframe-html.ts';
++import { getModuleImporter } from '../utils/module-importer.ts';
+ import {
+   applyChunkedPreviewRuntime,
+   bundlerOptionsKey,
+@@ -86,7 +87,7 @@ export function codeGeneratorPlugin(options: Options) {
+         case getResolvedVirtualModuleId(SB_VIRTUAL_FILES.VIRTUAL_STORIES_FILE): {
+           const storyIndexGenerator = await storyIndexGeneratorPromise;
+           const index = await storyIndexGenerator?.getIndex();
+-          return generateImportFnScriptCode(index);
++          return generateImportFnScriptCode(index, await getModuleImporter(options));
+         }
+ 
+         case getResolvedVirtualModuleId(SB_VIRTUAL_FILES.VIRTUAL_ADDON_SETUP_FILE): {
+```
+
+**File**: `code/builders/builder-vite/src/plugins/storybook-optimize-deps-plugin.ts` (modified, +9/-5)
+```diff
+@@ -7,6 +7,7 @@ import { resolve } from 'pathe';
+ import { isDynamicPattern } from 'tinyglobby';
+ import { type Plugin, version } from 'vite';
+ 
++import { getModuleImporter } from '../utils/module-importer.ts';
+ import { processPreviewAnnotation } from '../utils/process-preview-annotation.ts';
+ import { getUniqueImportPaths } from '../utils/unique-import-paths.ts';
+ 
+@@ -47,11 +48,13 @@ export function storybookOptimizeDepsPlugin(options: Options): Plugin {
+ 
+       const projectRoot = resolve(options.configDir, '..');
+ 
+-      const [extraOptimizeDeps, storyIndexGenerator, previewAnnotations] = await Promise.all([
+-        options.presets.apply<string[]>('optimizeViteDeps', []),
+-        options.presets.apply<StoryIndexGenerator>('storyIndexGenerator'),
+-        options.presets.apply<PreviewAnnotation[]>('previewAnnotations', [], options),
+-      ]);
++      const [extraOptimizeDeps, storyIndexGenerator, previewAnnotations, moduleImporter] =
++        await Promise.all([
++          options.presets.apply<string[]>('optimizeViteDeps', []),
++          options.presets.apply<StoryIndexGenerator>('storyIndexGenerator'),
++          options.presets.apply<PreviewAnnotation[]>('previewAnnotations', [], options),
++          getModuleImporter(options),
++        ]);
+ 
+       const index: StoryIndex = await storyIndexGenerator.getIndex();
+ 
+@@ -90,6 +93,7 @@ export function storybookOptimizeDepsPlugin(options: Options): Plugin {
+             ...mockRedirectIncludeEntries,
+             ...getUniqueImportPaths(index).map((path) => escapeGlobPath(path)),
+             ...previewAnnotationEntries.map((path) => escapeGlobPath(path)),
++            ...(moduleImporter ? [escapeGlobPath(moduleImporter)] : []),
+           ],
+           // Extra deps explicitly included by Storybook presets (e.g. framework-specific packages).
+           include: [...extraOptimizeDeps, ...(config.optimizeDeps?.include ?? [])],
+```
+
+**File**: `code/builders/builder-vite/src/test-utils.ts` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++import { Buffer } from 'node:buffer';
++
++import type { ModuleExports } from 'storybook/internal/types';
++
++import type { Plugin } from 'vite';
++
++const GENERATED_CODE_PREFIX = 'virtual:generated-code/';
++
++// Vite loads the generated code, so `vi.doMock` serves the modules it imports and nothing is written
++// to disk
++export function generatedCodePlugin(): Plugin {
++  return {
++    name: 'storybook:generated-code',
++    resolveId(id) {
++      return id.startsWith(GENERATED_CODE_PREFIX) ? `\0${id}` : undefined;
++    },
++    load(id) {
++      return id.startsWith(`\0${GENERATED_CODE_PREFIX}`)
++        ? Buffer.from(id.slice(GENERATED_CODE_PREFIX.length + 1), 'base64url').toString()
++        : undefined;
++    },
++  };
++}
++
++export function importGeneratedCode(code: string): Promise<ModuleExports> {
++  return import(
++    /* @vite-ignore */ `${GENERATED_CODE_PREFIX}${Buffer.from(code).toString('base64url')}`
++  );
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38185** (2026-12-09): Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code (@kasperpeulen)
-- **PR #38183** (2026-12-09): CSF: Read the JSDoc above a CSF factories meta as the component's description (@kasperpeulen)
-- **PR #38182** (2026-12-09): Vue: Keep what the components of a typed template hold from one edit to the next (@kasperpeulen)
-- **PR #38180** (2026-12-09): CI: Keep the jobs live editing broke green (@kasperpeulen)
-- **PR #38176** (2026-12-09): Preview: Draw the first edit of a story's code in place, and drop the replay it needed (@kasperpeulen)
-- **PR #38174** (2026-12-09): Docs: Send a story's markup ready to fill, and drop what no one reads (@kasperpeulen)
+- **PR #38274** (closed): React: Keep a library component's own props in server docgen (@kasperpeulen)
+- **PR #38271** (closed): React: Load React DOM with the renderer, not in the first mount (@kasperpeulen)
+- **PR #38264** (closed): React: Resolve a story render after its passive effects (@AdamRudnicki96)
+- **PR #38257** (closed): fixed the bug (@TataGabriel)
+- **PR #38250** (2026-12-11): Release: Patch 11.0.5 (@github-actions[bot])
+- **PR #38249** (2026-12-11): React: Read a story that no tsconfig includes with the tsconfig of its component (@kasperpeulen)
 
 ---
 
@@ -1153,73 +1172,35 @@ Core: Split the remote command ack window into chained ticks
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Core: Give the ack window a grace tick past 10 ms of lateness
+## X. Empirical Invariant Guard in preset.ts
 
 **RULE**:
-When implementing operations in `code/core/src/shared/open-service/service-command-transport.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/renderers/preact/src/preset.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `939d1eee`: Core: Give the ack window a grace tick past 10 ms of lateness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc7d455d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/service-command-transport.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/renderers/preact/src/preset.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
-    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
-    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
-    {
-      name: 'several times in a row',
-      blocks: [
-        [0, 200],
-        [280, 400],
-        [420, 520],
-      ],
-      ackSentAtMs: 430,
-    },
-  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
-    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
-    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
-    const startedAt = Date.now();
-
-    for (const [blockStartMs, blockEndMs] of blocks) {
-      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
-      clock.jump(blockEndMs - blockStartMs);
-      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
-        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
-        // once the block is over, after the window's overdue tick has run.
-        setTimeout(() => {
-          chann
+export const optimizeViteDeps = [
+  // Vite skips the renderer's dist entry, so pre-bundle Preact to share one instance with hooks.
+  'preact',
+  'preact/compat/jsx-runtime',
+];
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    { name: 'from the start of the window', blockAtMs: 0 },
-    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
-  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
-    const blockMs = 400;
-    await vi.advanceTimersByTimeAsync(blockAtMs);
-
-    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
-    // order), and queue the ack that arrived during the block right behind the window's deadline.
-    vi.setSystemTime(Date.now() + blockMs);
-    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
-    setTimeout(() => {
-      channel.emitExternal(SERVICE_COMMAND_ACK, {
-        serviceId: remoteOnlyServiceDef.id,
-        callId,
-        runtimeId: 'peer',
-      });
-    }, ackDelayMs);
-
-    await vi.advanceTimersByTimeAsync(ackDelayMs);
+export const optimizeViteDeps = ['preact/compat/jsx-runtime'];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `939d1eee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc7d455d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
