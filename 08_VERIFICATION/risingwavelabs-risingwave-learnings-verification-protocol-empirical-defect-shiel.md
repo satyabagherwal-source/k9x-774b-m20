@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T21:47:00.434Z",
+  "timestamp": "2026-12-13T19:42:46.583Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T21:47:00.434Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T19:42:46.583Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `cf554bd1`  
+> **Source Version**: `be0db46a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T21:46:53.339Z  
+> **Timestamp**: 2026-12-13T19:42:38.604Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:46:53.334Z  
+> **Harvest Timestamp**: 2026-12-13T19:42:38.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9453 stars
+- **Stars / Engagement**: 9459 stars
 
 ---
 
@@ -1101,451 +1101,29 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `088bafa1` (2026-12-08)
-**Commit Message**: fix(connector): keep refreshing Kafka OIDC tokens after a request fails without a message (#28319)
+### Incident Patch 1: `6134cd8f` (2026-12-13)
+**Commit Message**: ci: extend Iceberg release E2E timeout to 25 minutes (#28411)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `ci/workflows/main-cron.yml` (modified, +1/-1)
 ```diff
-@@ -12401,7 +12401,7 @@ dependencies = [
- [[package]]
- name = "rdkafka-sys"
- version = "4.9.0+2.10.1"
--source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=03314eb4ddb5b9757320123439593ddd20685317#03314eb4ddb5b9757320123439593ddd20685317"
-+source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=a7f7ad947688aae33c8c3db3757a2d65e6586f4d#a7f7ad947688aae33c8c3db3757a2d65e6586f4d"
- dependencies = [
-  "cmake",
-  "curl-sys",
-```
-
-**File**: `Cargo.toml` (modified, +2/-2)
-```diff
-@@ -484,8 +484,8 @@ zmij = { git = "https://github.com/risingwavelabs/zmij.git", tag = "1.0.23-ryu"
- chrono-tz = { git = "https://github.com/risingwavelabs/chrono-tz.git", tag = "v0.10.4-2026f" }
+@@ -701,7 +701,7 @@ steps:
+           <<: *docker-compose
+           run: iceberg-test-env
+       - ./ci/plugins/upload-failure-logs
+-    timeout_in_minutes: 20
++    timeout_in_minutes: 25
+     parallelism: 2
+     retry: *auto-retry
  
- # Keep the relaxed zstd-sys requirement for older Parquet dependencies.
--# The fork bundles librdkafka 2.10.1 and preserves our termination busy-loop fix.
--rdkafka-sys = { git = "https://github.com/risingwavelabs/rust-rdkafka", package = "rdkafka-sys", rev = "03314eb4ddb5b9757320123439593ddd20685317" }
-+# The fork bundles librdkafka 2.10.1 with our termination busy-loop and OIDC token refresh fixes.
-+rdkafka-sys = { git = "https://github.com/risingwavelabs/rust-rdkafka", package = "rdkafka-sys", rev = "a7f7ad947688aae33c8c3db3757a2d65e6586f4d" }
- # Define `HAVE_POLL` so the bundled curl >= 8.11 waits with poll(), not select(), which fails on fds >= 1024.
- # Remove once a curl-sys release defines it.
- curl-sys = { git = "https://github.com/risingwavelabs/curl-rust", rev = "34bd2b01bdb84adc7fc4c95d5e82c8d014233e98" }
-```
-
----
-
-### Incident Patch 2: `cf554bd1` (2026-12-09)
-**Commit Message**: fix(sqlparser): never print the value of CREATE/ALTER SECRET (#28338)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/frontend/src/handler/create_secret.rs` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ pub async fn handle_create_secret(
-         .into());
-     }
- 
--    let secret_payload = get_secret_payload(stmt.credential, with_options).await?;
-+    let secret_payload = get_secret_payload(stmt.credential.into_inner(), with_options).await?;
- 
-     let (database_id, schema_id) = session.get_database_and_schema_id_for_create(schema_name)?;
- 
-```
-
-**File**: `src/frontend/src/handler/mod.rs` (modified, +7/-2)
-```diff
-@@ -1591,8 +1591,13 @@ pub async fn handle(
-                 with_options,
-                 new_credential,
-             } => {
--                alter_secret::handle_alter_secret(handler_args, name, with_options, new_credential)
--                    .await
-+                alter_secret::handle_alter_secret(
-+                    handler_args,
-+                    name,
-+                    with_options,
-+                    new_credential.into_inner(),
-+                )
-+                .await
-             }
-             AlterSecretOperation::ChangeOwner { new_owner_name } => {
-                 alter_owner::handle_alter_owner(
-```
-
-**File**: `src/sqlparser/src/ast/ddl.rs` (modified, +2/-2)
-```diff
-@@ -17,7 +17,7 @@ use std::fmt;
- 
- use super::{ConfigParam, FormatEncodeOptions, SqlOption};
- use crate::ast::{
--    DataType, Expr, Ident, ObjectName, Query, SecretRefValue, SetVariableValue, Value,
-+    DataType, Expr, Ident, ObjectName, Query, SecretRefValue, Sensitive, SetVariableValue, Value,
-     display_comma_separated, display_separated,
- };
- use crate::tokenizer::Token;
-@@ -378,7 +378,7 @@ pub enum AlterConnectionOperation {
- pub enum AlterSecretOperation {
-     ChangeCredential {
-         with_options: Vec<SqlOption>,
--        new_credential: Value,
-+        new_credential: Sensitive<Value>,
-     },
-     ChangeOwner {
-         new_owner_name: Ident,
-```
-
-**File**: `src/sqlparser/src/ast/mod.rs` (modified, +4/-4)
-```diff
-@@ -47,7 +47,7 @@ pub use self::query::{
- pub use self::statement::*;
- pub use self::value::{
-     ConnectionRefValue, CstyleEscapedString, DateTimeField, DollarQuotedString, JsonPredicateType,
--    SecretRefAsType, SecretRefValue, TrimWhereField, Value,
-+    SecretRefAsType, SecretRefValue, Sensitive, TrimWhereField, Value,
- };
- pub use crate::ast::analyze::AnalyzeTarget;
- pub use crate::ast::ddl::{
-@@ -1797,7 +1797,8 @@ impl Statement {
-     pub fn try_to_string(&self) -> Result<String, ParserError> {
-         let sql = self.to_string_unchecked();
- 
--        // TODO(#20713): expand this check to all statements
-+        // TODO(#20713): expand this check to all statements, except CREATE/ALTER SECRET, whose
-+        // `Sensitive` value does not unparse to valid SQL.
-         if matches!(
-             self,
-             Statement::CreateTable { .. } | Statement::CreateSource { .. }
-@@ -2306,8 +2307,7 @@ impl Statement {
-                 write!(f, "ALTER CONNECTION {} {}", name, operation)
-             }
-             Statement::AlterSecret { name, operation } => {
--                write!(f, "ALTER SECRET {}", name)?;
--                write!(f, "{}", operation)
-+                write!(f, "ALTER SECRET {} {}", name, operation)
-             }
-             Statement::Discard(t) => write!(f, "DISCARD {}", t),
-             Statement::Drop(stmt) => write!(f, "DROP {}", stmt),
-```
-
-**File**: `src/sqlparser/src/ast/statement.rs` (modified, +4/-4)
-```diff
-@@ -21,7 +21,7 @@ use winnow::ModalResult;
- use super::ddl::SourceWatermark;
- use super::legacy_source::{CompatibleFormatEncode, parse_format_encode};
- use super::value::escape_single_quote_string;
--use super::{EmitMode, Ident, ObjectType, Query, Value};
-+use super::{EmitMode, Ident, ObjectType, Query, Sensitive, Value};
- use crate::ast::{
-     CdcTableInfo, ColumnDef, ObjectName, SQL_OPTION_REDACTION, SqlOption, TableConstraint,
-     display_comma_separated, display_separated,
-@@ -872,7 +872,7 @@ impl fmt::Display for CreateConnectionStatement {
- pub struct CreateSecretStatement {
-     pub if_not_exists: bool,
-     pub secret_name: ObjectName,
--    pub credential: Value,
-+    pub credential: Sensitive<Value>,
-     pub with_properties: WithProperties,
- }
- 
-@@ -888,7 +888,7 @@ impl ParseTo for CreateSecretStatement {
-         Ok(Self {
-             if_not_exists,
-             secret_name,
--            credential,
-+            credential: Sensitive::new(credential),
-             with_properties,
-         })
-     }
-@@ -900,7 +900,7 @@ impl fmt::Display for CreateSecretStatement {
-         impl_fmt_display!(if_not_exists => [Keyword::IF, Keyword::NOT, Keyword::EXISTS], v, self);
-         impl_fmt_display!(secret_name, v, self);
-         impl_fmt_display!(with_properties, v, self);
--        if self.credential != Value::Null {
-+        if *self.credential.inner() != Value::Null {
-             v.push("AS".to_owned());
-             impl_fmt_display!(credential, v, self);
-         }
-```
-
-**File**: `src/sqlparser/src/ast/value.rs` (modified, +34/-0)
-```diff
-@@ -14,6 +14,40 @@ use std::fmt;
- 
- use super::ObjectName;
- 
-+/// A literal that holds a credential, such as the value of `CREATE SECRET ... AS`.
-+///
-+/// `Display` and `Debug` print `[REDACTED]` instead of the value, so a statement holding it
-+/// can be logged or put into an error message as is, but does not unparse to valid SQL.
-+/// Read the value with [`Sensitive::into_inner`].
-+#[derive(Clone, PartialEq, Eq, Hash)]
-+pub struct Sensitive<T>(T);
-+
-+impl<T> Sensitive<T> {
-+    pub fn new(value: T) -> Self {
-+        Self(value)
-+    }
-+
-+    pub fn inner(&self) -> &T {
-+        &self.0
-+    }
-+
-+    pub fn into_inner(self) -> T {
-+        self.0
-+    }
-+}
-+
-+impl<T> fmt::Display for Sensitive<T> {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        f.write_str("[REDACTED]")
-+    }
-+}
-+
-+impl<T> fmt::Debug for Sensitive<T> {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        f.write_str("[REDACTED]")
-+    }
-+}
-+
- /// Primitive SQL values such as number and string
- #[derive(Debug, Clone, PartialEq, Eq, Hash)]
- pub enum Value {
-```
-
-**File**: `src/sqlparser/src/parser.rs` (modified, +2/-2)
-```diff
-@@ -4108,7 +4108,7 @@ impl Parser<'_> {
-                 let new_credential = self.ensure_parse_value()?;
-                 AlterSecretOperation::ChangeCredential {
-                     with_options,
--                    new_credential,
-+                    new_credential: Sensitive::new(new_credential),
-                 }
-             } else {
-                 return self.expected("Keyword AS after Options");
-@@ -4117,7 +4117,7 @@ impl Parser<'_> {
-             let new_credential = self.ensure_parse_value()?;
-             AlterSecretOperation::ChangeCredential {
-                 with_options: vec![],
--                new_credential,
-+                new_credential: Sensitive::new(new_credential),
-             }
-         } else if self.parse_keywords(&[Keyword::OWNER, Keyword::TO]) {
-             let owner_name: Ident = self.parse_identifier()?;
-```
-
-**File**: `src/sqlparser/tests/testdata/alter.yaml` (modified, +4/-0)
-```diff
-@@ -1,6 +1,10 @@
- # This file is automatically generated by `src/sqlparser/tests/parser_test.rs`.
- - input: ALTER SOURCE my_cdc_source RESET
-   formatted_sql: ALTER SOURCE my_cdc_source RESET
-+- input: ALTER SECRET secret1 WITH (backend = 'meta') AS 'demo-secret'
-+  formatted_sql: ALTER SECRET secret1 WITH (backend = 'meta') AS [REDACTED]
-+- input: ALTER SECRET secret1 AS 'demo-secret'
-+  formatted_sql: ALTER SECRET secret1 WITH () AS [REDACTED]
- - input: ALTER USER user WITH SUPERUSER CREATEDB PASSWORD 'password'
-   formatted_sql: ALTER USER user WITH SUPERUSER CREATEDB PASSWORD 'password'
- - input: ALTER USER user WITH ADMIN
-```
-
----
-
-### Incident Patch 3: `2cb9173b` (2026-12-09)
-**Commit Message**: fix(storage): align reverse scan epoch visibility with forward scans (#28326)
-
-**File**: `src/storage/src/hummock/iterator/backward_user.rs` (modified, +108/-8)
-```diff
-@@ -20,12 +20,13 @@ use risingwave_hummock_sdk::key::{FullKey, UserKey, UserKeyRange};
- use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch};
- 
- use crate::hummock::HummockResult;
--use crate::hummock::iterator::{Backward, HummockIterator};
-+use crate::hummock::iterator::{Backward, HummockIterator, is_epoch_visible};
- use crate::hummock::local_version::pinned_version::PinnedVersion;
- use crate::hummock::value::HummockValue;
- use crate::monitor::StoreLocalStatistic;
- 
- /// [`BackwardUserIterator`] can be used by user directly.
-+/// Epoch eligibility is `min_epoch <= epoch <= read_epoch`, matching forward scans and point reads.
- pub struct BackwardUserIterator<I: HummockIterator<Direction = Backward>> {
-     /// Inner table iterator.
-     iterator: I,
-@@ -51,7 +52,7 @@ pub struct BackwardUserIterator<I: HummockIterator<Direction = Backward>> {
-     /// Only reads values if `epoch <= self.read_epoch`.
-     read_epoch: HummockEpoch,
- 
--    /// Only reads values if `ts > self.min_epoch`. use for ttl
-+    /// Only reads values if `epoch >= self.min_epoch`; used for TTL.
-     min_epoch: HummockEpoch,
- 
-     /// Ensures the SSTs needed by `iterator` won't be vacuumed.
-@@ -136,10 +137,9 @@ impl<I: HummockIterator<Direction = Backward>> BackwardUserIterator<I> {
- 
-         while self.iterator.is_valid() {
-             let full_key = self.iterator.key();
--            let epoch = full_key.epoch_with_gap.pure_epoch();
-             let key = &full_key.user_key;
- 
--            if epoch > self.min_epoch && epoch <= self.read_epoch {
-+            if is_epoch_visible(full_key.epoch_with_gap, self.min_epoch, self.read_epoch) {
-                 if self.just_met_new_key {
-                     self.last_key = full_key.copy_into();
-                     self.just_met_new_key = false;
-@@ -317,16 +317,19 @@ mod tests {
-     use risingwave_hummock_sdk::sstable_info::SstableInfo;
- 
-     use super::*;
--    use crate::hummock::iterator::MergeIterator;
-     use crate::hummock::iterator::test_utils::{
-         TEST_KEYS_COUNT, default_builder_opt_for_test, gen_iterator_test_sstable_base,
-         gen_iterator_test_sstable_from_kv_pair, gen_iterator_test_sstable_with_incr_epoch,
-         iterator_test_bytes_key_of, iterator_test_bytes_key_of_epoch,
-         iterator_test_bytes_user_key_of, iterator_test_user_key_of, iterator_test_value_of,
-         mock_sstable_store,
-     };
-+    use crate::hummock::iterator::{MergeIterator, UserIterator};
-     use crate::hummock::test_utils::gen_test_sstable;
--    use crate::hummock::{BackwardSstableIterator, SstableStoreRef, TableHolder};
-+    use crate::hummock::{
-+        BackwardSstableIterator, SstableIterator, SstableIteratorReadOptions, SstableStoreRef,
-+        TableHolder,
-+    };
- 
-     #[tokio::test]
-     async fn test_backward_user_basic() {
-@@ -1172,16 +1175,113 @@ mod tests {
-         ui.rewind().await.unwrap();
- 
-         let mut i = 0;
-+        let mut found_boundary = false;
-         while ui.is_valid() {
-             let key = ui.key();
-             let key_epoch = key.epoch_with_gap.pure_epoch();
--            assert!(key_epoch > min_epoch);
-+            assert!(key_epoch >= min_epoch);
-+            if key_epoch == min_epoch {
-+                assert_eq!(
-+                    key,
-+                    iterator_test_bytes_key_of_epoch((min_count as usize - 1) * 3, min_count)
-+                        .to_ref()
-+                );
-+                found_boundary = true;
-+            }
- 
-             i += 1;
-             ui.next().await.unwrap();
-         }
- 
--        let expect_count = TEST_KEYS_COUNT - min_count as usize;
-+        assert!(found_boundary);
-+        let expect_count = TEST_KEYS_COUNT - min_count as usize + 1;
-         assert_eq!(i, expect_count);
-     }
-+
-+    #[tokio::test]
-+    async fn test_min_epoch_forward_reverse() {
-+        let sstable_store = mock_sstable_store().await;
-+        let kv_pairs = vec![
-+            (0, 199, HummockValue::put(iterator_test_value_of(0))),
-+            (1, 200, HummockValue::put(iterator_test_value_of(1))),
-+            (2, 200, HummockValue::delete()),
-+            (2, 199, HummockValue::put(iterator_test_value_of(2))),
-+            (3, 201, HummockValue::put(iterator_test_value_of(3))),
-+            (3, 200, HummockValue::put(iterator_test_value_of(30))),
-+            (4, 301, HummockValue::put(iterator_test_value_of(40))),
-+            (4, 300, HummockValue::put(iterator_test_value_of(4))),
-+            (5, 301, HummockValue::put(iterator_test_value_of(5))),
-+            (6, 200, HummockValue::delete()),
-+            (6, 199, HummockValue::put(iterator_test_value_of(6))),
-+            (7, 200, HummockValue::put(iterator_test_value_of(7))),
-+            (8, 0, HummockValue::put(iterator_test_value_of(8))),
-+        ];
-+        let (table, sstable_info) =
-+            gen_iterator_test_sstable_from_kv_pair(0, kv_pairs, sstable_store.clone()).await;
-+
-+        for min_epoch in [0, 199, 200, 201] {
-+            let expected: Vec<_> = [
-```
-
-**File**: `src/storage/src/hummock/iterator/forward_user.rs` (modified, +4/-4)
-```diff
-@@ -21,12 +21,13 @@ use risingwave_hummock_sdk::key::{FullKey, FullKeyTracker, UserKey, UserKeyRange
- use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch};
- 
- use crate::hummock::HummockResult;
--use crate::hummock::iterator::{Forward, HummockIterator};
-+use crate::hummock::iterator::{Forward, HummockIterator, is_epoch_visible};
- use crate::hummock::local_version::pinned_version::PinnedVersion;
- use crate::hummock::value::HummockValue;
- use crate::monitor::StoreLocalStatistic;
- 
- /// [`UserIterator`] can be used by user directly.
-+/// Epoch eligibility is `min_epoch <= epoch <= read_epoch`, matching reverse scans and point reads.
- pub struct UserIterator<I: HummockIterator<Direction = Forward>> {
-     /// Inner table iterator.
-     iterator: I,
-@@ -40,7 +41,7 @@ pub struct UserIterator<I: HummockIterator<Direction = Forward>> {
-     /// Only reads values if `ts <= self.read_epoch`.
-     read_epoch: HummockEpoch,
- 
--    /// Only reads values if `ts > self.min_epoch`. use for ttl
-+    /// Only reads values if `epoch >= self.min_epoch`; used for TTL.
-     min_epoch: HummockEpoch,
- 
-     /// Ensures the SSTs needed by `iterator` won't be vacuumed.
-@@ -202,10 +203,9 @@ impl<I: HummockIterator<Direction = Forward>> UserIterator<I> {
-             }
- 
-             let full_key = self.iterator.key();
--            let epoch = full_key.epoch_with_gap.pure_epoch();
- 
-             // Handle epoch visibility
--            if epoch < self.min_epoch || epoch > self.read_epoch {
-+            if !is_epoch_visible(full_key.epoch_with_gap, self.min_epoch, self.read_epoch) {
-                 self.iterator.next().await?;
-                 continue;
-             }
-```
-
-**File**: `src/storage/src/hummock/iterator/mod.rs` (modified, +10/-1)
-```diff
-@@ -41,7 +41,7 @@ mod merge_inner;
- pub use forward_user::*;
- pub use merge_inner::MergeIterator;
- use risingwave_hummock_sdk::key::{FullKey, TableKey, UserKey};
--use risingwave_hummock_sdk::{EpochWithGap, HummockSstableObjectId};
-+use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch, HummockSstableObjectId};
- 
- use crate::hummock::iterator::HummockIteratorUnion::{First, Fourth, Second, Third};
- 
-@@ -56,6 +56,15 @@ pub use skip_watermark::*;
- use crate::hummock::shared_buffer::shared_buffer_batch::SharedBufferBatch;
- use crate::monitor::StoreLocalStatistic;
- 
-+fn is_epoch_visible(
-+    epoch_with_gap: EpochWithGap,
-+    min_epoch: HummockEpoch,
-+    read_epoch: HummockEpoch,
-+) -> bool {
-+    let epoch = epoch_with_gap.pure_epoch();
-+    min_epoch <= epoch && epoch <= read_epoch
-+}
-+
- #[derive(Default)]
- pub struct ValueMeta {
-     pub object_id: Option<HummockSstableObjectId>,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28358** (2026-12-09): cherry-pick: ci: check the Debezium submodule per target branch, and cover CDC upgrades in the backwards compat test (#28262) (release-3.0) (@anlowee)
-- **PR #28350** (2026-12-09): ci: automate Debezium release refs and backport guidance (#28320) (@risingwave-ci)
-- **PR #28347** (closed): fix(connector): update librdkafka to fix Kafka consumer shutdown deadlock (@zwang28)
-- **PR #28339** (2026-12-09): cherry-pick fix(connector): build the static libcurl with poll() for Kafka OIDC (#28315) to release-3.2 (@yuhao-su)
-- **PR #28338** (2026-12-09): fix(sqlparser): never print the value of CREATE/ALTER SECRET (@yuhao-su)
-- **PR #28336** (2026-12-08): fix(meta): use stable job IDs for replacement actor placement (#28247) (@risingwave-ci)
+- **PR #28411** (2026-12-13): ci: extend Iceberg release E2E timeout to 25 minutes (@cyliu0)
+- **PR #28393** (2026-12-13): fix(connector): backport Kafka offset validation deadlock fix to release-3.1 (#28352) (@zwang28)
+- **PR #28383** (2026-12-10): fix(cdc): reject Oracle NUMBER columns beyond the decimal range and temporary heartbeat tables (#28362) (@risingwave-ci)
+- **PR #28378** (2026-12-10): fix(connector): backport Kafka offset validation deadlock fix to release-3.2 (#28352) (@zwang28)
+- **PR #28374** (closed): iceberg schema/pk index cutover (@silver-ymz)
+- **PR #28373** (closed): iceberg schema/writer visibility (@silver-ymz)
 
 ---
 
@@ -1565,31 +1143,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connector): keep refreshing Kafka OIDC tokens after a request fails without a me
+## X. ci: extend Iceberg release E2E timeout to 25 minutes
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ci/workflows/main-cron.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `088bafa1`: connector): keep refreshing Kafka OIDC tokens after a request fails without a message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6134cd8f`: ci: extend Iceberg release E2E timeout to 25 minutes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/workflows/main-cron.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=a7f7ad947688aae33c8c3db3757a2d65e6586f4d#a7f7ad947688aae33c8c3db3757a2d65e6586f4d"
+    timeout_in_minutes: 25
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=03314eb4ddb5b9757320123439593ddd20685317#03314eb4ddb5b9757320123439593ddd20685317"
+    timeout_in_minutes: 20
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `088bafa1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6134cd8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

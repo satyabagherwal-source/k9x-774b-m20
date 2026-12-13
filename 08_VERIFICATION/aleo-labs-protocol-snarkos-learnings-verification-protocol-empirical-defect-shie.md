@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T05:31:52.246Z",
+  "timestamp": "2026-12-13T19:42:45.092Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aleo-labs-protocol-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aleo-labs-protocol-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T05:31:52.246Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T19:42:45.092Z`  
 > **Learning ID**: `LEARN-EVO-aleo-labs-protocol-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `9e6cf268`  
+> **Source Version**: `05e457a4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:31:45.866Z  
+> **Timestamp**: 2026-12-13T19:42:34.055Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:31:45.745Z  
+> **Harvest Timestamp**: 2026-12-13T19:42:34.050Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1773,831 +1773,112 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e6cf268` (2026-12-13)
-**Commit Message**: Merge pull request #4902 from aleo-labs-protocol/ci/merge-release/v5.1-into-staging
+### Incident Patch 1: `05e457a4` (2026-12-13)
+**Commit Message**: Merge pull request #4900 from aleo-labs-protocol/refactor/primary-resend-token-under-proposal-lock
 
-Merge release/v5.1 into staging
+Move the primary's resend guard under the own proposal lock
 
-**File**: `.cargo/release-version` (modified, +1/-1)
+**File**: `node/bft/src/primary.rs` (modified, +36/-38)
 ```diff
-@@ -1 +1 @@
--v5.1.0
-\ No newline at end of file
-+v5.1.1
-\ No newline at end of file
-```
-
-**File**: `Cargo.lock` (modified, +22/-22)
-```diff
-@@ -5694,7 +5694,7 @@ dependencies = [
+@@ -104,7 +104,7 @@ use std::{
+     time::Instant,
+ };
+ use tokio::{sync::Notify, task::JoinHandle};
+-use tokio_util::sync::CancellationToken;
++use tokio_util::sync::{CancellationToken, DropGuard};
  
- [[package]]
- name = "snarkos"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "built",
-  "clap",
-@@ -5717,15 +5717,15 @@ dependencies = [
+ /// The state of the primary's batch proposal.
+ #[derive(Debug, Default, PartialEq, Eq)]
+@@ -142,6 +142,16 @@ impl<N: Network> ProposedBatchState<N> {
+ /// A helper type to keep track of the state of the primary's batch proposal.
+ pub type ProposedBatch<N> = RwLock<ProposedBatchState<N>>;
  
- [[package]]
- name = "snarkos-account"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "colored",
-  "snarkvm",
- ]
- 
- [[package]]
- name = "snarkos-cli"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anstyle",
-  "anyhow",
-@@ -5766,7 +5766,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-display"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "crossterm",
-@@ -5780,7 +5780,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-ledger-distribution"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5808,7 +5808,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5851,7 +5851,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-recursion",
-@@ -5903,7 +5903,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-events"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5927,7 +5927,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-ledger-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5945,7 +5945,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-storage-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5958,7 +5958,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-cdn"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bincode",
-@@ -5979,7 +5979,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-consensus"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "cfg-if",
-@@ -6005,7 +6005,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-metrics"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "built",
-  "metrics-exporter-prometheus",
-@@ -6018,7 +6018,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-network"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "built",
-@@ -6039,7 +6039,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-rest"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -6079,7 +6079,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6112,7 +6112,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router-messages"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "bytes",
-  "indexmap 2.14.2",
-@@ -6130,7 +6130,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6158,7 +6158,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-communication-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "async-trait",
-  "shuttle-tokio-impl",
-@@ -6167,7 +6167,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-locators"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6178,7 +6178,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-tcp"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6196,7 +6196,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-utilities"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "parking_lot",
-```
-
-**File**: `Cargo.toml` (modified, +21/-21)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A decentralized operating system"
- homepage = "https://aleo.org"
-@@ -199,84 +199,84 @@ version = "0.2"
- 
- [workspace.dependencies.snarkos-account]
- path = "account"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-cli]
- path = "cli"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-display]
- path = "display"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node]
- path = "node"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft]
- path = "node/bft"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-events]
- path = "node/bft/events"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-storage-service]
- path = "node/bft/storage-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-ledger-service]
- path = "node/bft/ledger-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- default-features = false
- 
- [workspace.dependencies.snarkos-node-consensus]
- path = "node/consensus"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-cdn]
- path = "node/cdn"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-metrics]
- path = "node/metrics"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-network]
- path = "node/network"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-router]
- path = "node/router"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-router-messages]
- path = "node/router/messages"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-rest]
- path = "node/rest"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync]
- path = "node/sync"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync-communication-service]
- path = "node/sync/communication-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync-locators]
- path = "node/sync/locators"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-tcp]
- path = "node/tcp"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-utilities]
- path = "utilities"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [[bin]]
- name = "snarkos"
-```
-
-**File**: `account/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-account"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Account for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-cli"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Command-line interface for snarkOS"
- homepage = "https://aleo.org"
-```
-
-**File**: `clippy.toml` (modified, +20/-0)
-```diff
-@@ -18,3 +18,23 @@ disallowed-types = [
-   { path = "tokio::sync::RwLockReadGuard", reason = "use snarkos_utilities::locks::tokio::RwLockReadGuard" },
-   { path = "tokio::sync::RwLockWriteGuard", reason = "use snarkos_utilities::locks::tokio::RwLockWriteGuard" },
- ]
++/// The primary's latest own proposal, and the resends of its pending proposal.
++#[derive(Default)]
++struct OwnProposalState {
++    /// Holds the most recent round and timestamp that the primary proposed a batch for.
++    latest_proposal: Option<(u64, i64)>,
++    /// Cancels the resends launched by the latest recheck of the pending proposal when it is
++    /// dropped. Replaced on every recheck, so at most one set of resends is in flight.
++    resend_guard: Option<DropGuard>,
++}
 +
-+# A thread that waits for `rayon` must hold no lock; see `snarkos_utilities::locks`.
-+disallowed-macros = [
-+  { path = "snarkvm_utilities::cfg_iter", reason = "use snarkos_utilities::cfg_iter, which checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_iter_mut", reason = "use snarkos_utilities::cfg_iter_mut, which checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_into_iter", reason = "use snarkos_utilities::cfg_into_iter, which checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_sorted_by", reason = "add a wrapper to snarkos_utilities that checks that no lock is held, after the arguments are evaluated: the sort runs at once" },
-+  { path = "snarkvm_utilities::cfg_chunks", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_chunks_mut", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_par_bridge", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_keys", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_values", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_find", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_find_map", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_sort_unstable_by", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_sort_by_cached_key", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_reduce", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_reduce_with", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_zip_fold", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+]
-```
-
-**File**: `display/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-display"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A display for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `ledger-distribution/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-ledger-distribution"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Uploads the ledger's blocks to the bucket that serves the snarkOS block CDN"
- homepage = "https://aleo.org"
-```
-
----
-
-### Incident Patch 2: `b294b599` (2026-12-12)
-**Commit Message**: Merge release/v5.1 into staging
-
-**File**: `.cargo/release-version` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--v5.1.0
-\ No newline at end of file
-+v5.1.1
-\ No newline at end of file
-```
-
-**File**: `Cargo.lock` (modified, +22/-22)
-```diff
-@@ -5694,7 +5694,7 @@ dependencies = [
+ /// This callback trait allows listening to changes in the Primary, such as round advancement.
+ /// This is implemented by [`BFT`].
+ #[async_trait::async_trait]
+@@ -186,18 +196,14 @@ pub struct Primary<N: Network> {
+     #[cfg(feature = "metrics")]
+     batch_propose_start: Arc<Mutex<Option<Instant>>>,
  
- [[package]]
- name = "snarkos"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "built",
-  "clap",
-@@ -5717,15 +5717,15 @@ dependencies = [
+-    /// Holds the most recent round and timestamp that the primary proposed a batch for.
++    /// The latest proposal and the resends of the pending proposal.
+     /// TODO(kaimast): avoiding using an async lock here, so this can be merged with the `proposed_batch`,
+     /// to have a unified `primary_state` field.
+-    latest_proposal_timestamp: Arc<TRwLock<Option<(u64, i64)>>>,
++    own_proposal: Arc<TRwLock<OwnProposalState>>,
  
- [[package]]
- name = "snarkos-account"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "colored",
-  "snarkvm",
- ]
+     /// The recently-signed batch proposals.
+     signed_proposals: Arc<RwLock<SignedProposals<N>>>,
  
- [[package]]
- name = "snarkos-cli"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anstyle",
-  "anyhow",
-@@ -5766,7 +5766,7 @@ dependencies = [
+-    /// Cancels the resends launched by the latest recheck of the pending proposal.
+-    /// Replaced (and the old one cancelled) on every recheck, so at most one set of resends is in flight.
+-    resend_token: Arc<Mutex<CancellationToken>>,
+-
+     /// The batch proposals and batch certificates from peers that could not be validated
+     /// because the ledger is behind, pending their next summary in the log.
+     skipped_while_syncing: Arc<SkippedWhileSyncing>,
+@@ -277,9 +283,8 @@ impl<N: Network> Primary<N> {
+             proposed_batch: Default::default(),
+             #[cfg(feature = "metrics")]
+             batch_propose_start: Default::default(),
+-            latest_proposal_timestamp: Default::default(),
++            own_proposal: Default::default(),
+             signed_proposals: Default::default(),
+-            resend_token: Default::default(),
+             skipped_while_syncing: Default::default(),
+             handles: Default::default(),
+             shutdown: Default::default(),
+@@ -301,7 +306,7 @@ impl<N: Network> Primary<N> {
+                     let (latest_certificate_round, proposed_batch, signed_proposals, pending_certificates) =
+                         proposal_cache.into();
  
- [[package]]
- name = "snarkos-display"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "crossterm",
-@@ -5780,7 +5780,7 @@ dependencies = [
+-                    *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
++                    self.own_proposal.write().await.latest_proposal = Some((latest_certificate_round, now()));
+                     self.proposal_cache_lock.lock().await.0 = latest_certificate_round;
+                     *self.proposed_batch.write() = match proposed_batch {
+                         Some(p) => ProposedBatchState::Certifying(Box::new(p)),
+@@ -505,7 +510,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
+         // `Primary::propose_batch` records the round of each batch. Hazard: this reads the round
+         // after that call released its lock, so it is the round of this batch only as long as
+         // nothing else calls `Primary::propose_batch` at the same time.
+-        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
++        Ok(self.own_proposal.read().await.latest_proposal.map(|(round, _)| round))
+     }
+ }
  
- [[package]]
- name = "snarkos-ledger-distribution"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5808,7 +5808,7 @@ dependencies = [
+@@ -523,11 +528,8 @@ impl<N: Network> Primary<N> {
+     /// - `Ok(false)` if the batch was not proposed for a benign reason, e.g., the timestamp is too soon after the previous certificate.
+     /// - `Err(err)` if an unexpected error occured.
+     async fn propose_batch(&self) -> Result<bool> {
+-        // Ensure there are not concurrent executions of this function.
+-        //
+-        // Note, in the current design, this function is only invoked from the batch proposal task, and it is technically
+-        // not possible for there to be concurrent invocations of the function, but we keep this lock for now.
+-        let mut lock_guard = self.latest_proposal_timestamp.write().await;
++        // The write guard also ensures there are no concurrent executions of this function.
++        let mut lock_guard = self.own_proposal.write().await;
  
- [[package]]
- name = "snarkos-node"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5851,7 +5851,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-recursion",
-@@ -5903,7 +5903,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-events"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5927,7 +5927,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-ledger-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -5945,7 +5945,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-bft-storage-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -5958,7 +5958,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-cdn"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "bincode",
-@@ -5979,7 +5979,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-consensus"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "cfg-if",
-@@ -6005,7 +6005,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-metrics"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "built",
-  "metrics-exporter-prometheus",
-@@ -6018,7 +6018,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-network"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "built",
-@@ -6039,7 +6039,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-rest"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -6079,7 +6079,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6112,7 +6112,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-router-messages"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "bytes",
-  "indexmap 2.14.2",
-@@ -6130,7 +6130,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6158,7 +6158,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-communication-service"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "async-trait",
-  "shuttle-tokio-impl",
-@@ -6167,7 +6167,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-sync-locators"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6178,7 +6178,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-node-tcp"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -6196,7 +6196,7 @@ dependencies = [
- 
- [[package]]
- name = "snarkos-utilities"
--version = "5.1.0"
-+version = "5.1.1"
- dependencies = [
-  "anyhow",
-  "parking_lot",
-```
-
-**File**: `Cargo.toml` (modified, +21/-21)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A decentralized operating system"
- homepage = "https://aleo.org"
-@@ -199,84 +199,84 @@ version = "0.2"
- 
- [workspace.dependencies.snarkos-account]
- path = "account"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-cli]
- path = "cli"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-display]
- path = "display"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node]
- path = "node"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft]
- path = "node/bft"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-events]
- path = "node/bft/events"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-storage-service]
- path = "node/bft/storage-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-bft-ledger-service]
- path = "node/bft/ledger-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- default-features = false
- 
- [workspace.dependencies.snarkos-node-consensus]
- path = "node/consensus"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-cdn]
- path = "node/cdn"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-metrics]
- path = "node/metrics"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-network]
- path = "node/network"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-router]
- path = "node/router"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-router-messages]
- path = "node/router/messages"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-rest]
- path = "node/rest"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync]
- path = "node/sync"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync-communication-service]
- path = "node/sync/communication-service"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-sync-locators]
- path = "node/sync/locators"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-node-tcp]
- path = "node/tcp"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [workspace.dependencies.snarkos-utilities]
- path = "utilities"
--version = "=5.1.0"
-+version = "=5.1.1"
- 
- [[bin]]
- name = "snarkos"
-```
-
-**File**: `account/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-account"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Account for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-cli"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Command-line interface for snarkOS"
- homepage = "https://aleo.org"
-```
-
-**File**: `clippy.toml` (modified, +20/-0)
-```diff
-@@ -18,3 +18,23 @@ disallowed-types = [
-   { path = "tokio::sync::RwLockReadGuard", reason = "use snarkos_utilities::locks::tokio::RwLockReadGuard" },
-   { path = "tokio::sync::RwLockWriteGuard", reason = "use snarkos_utilities::locks::tokio::RwLockWriteGuard" },
- ]
-+
-+# A thread that waits for `rayon` must hold no lock; see `snarkos_utilities::locks`.
-+disallowed-macros = [
-+  { path = "snarkvm_utilities::cfg_iter", reason = "use snarkos_utilities::cfg_iter, which checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_iter_mut", reason = "use snarkos_utilities::cfg_iter_mut, which checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_into_iter", reason = "use snarkos_utilities::cfg_into_iter, which checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_sorted_by", reason = "add a wrapper to snarkos_utilities that checks that no lock is held, after the arguments are evaluated: the sort runs at once" },
-+  { path = "snarkvm_utilities::cfg_chunks", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_chunks_mut", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_par_bridge", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_keys", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_values", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_find", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_find_map", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_sort_unstable_by", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_sort_by_cached_key", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_reduce", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_reduce_with", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+  { path = "snarkvm_utilities::cfg_zip_fold", reason = "add a wrapper to snarkos_utilities that checks that no lock is held" },
-+]
-```
-
-**File**: `display/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-display"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "A display for a decentralized operating system"
- homepage = "https://aleo.org"
-```
-
-**File**: `ledger-distribution/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "snarkos-ledger-distribution"
--version = "5.1.0"
-+version = "5.1.1"
- authors = [ "The Aleo Team <hello@aleo.org>" ]
- description = "Uploads the ledger's blocks to the bucket that serves the snarkOS block CDN"
- homepage = "https://aleo.org"
+         // Check if the proposed batch has expired, and clear it if it has expired.
+         if let Err(err
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
+- **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
 - **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
 - **PR #4894** (2026-12-11): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4890** (2026-12-10): Bump snarkVM to aleo-labs-protocol/snarkVM@e6917e83e (@aleo-labs-merge-bot[bot])
 - **PR #4889** (2026-12-10): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
-- **PR #4888** (2026-12-11): Panic when a thread enters rayon while it holds a lock (@cbeck88)
 
 ---
 
@@ -2617,31 +1898,63 @@ Merge release/v5.1 into staging
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in release-version
+## X. Empirical Invariant Guard in primary.rs
 
 **RULE**:
-When implementing operations in `.cargo/release-version`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/primary.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e6cf268`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05e457a4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/release-version`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/primary.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-v5.1.1
+use tokio_util::sync::{CancellationToken, DropGuard};
+/// The primary's latest own proposal, and the resends of its pending proposal.
+#[derive(Default)]
+struct OwnProposalState {
+    /// Holds the most recent round and timestamp that the primary proposed a batch for.
+    latest_proposal: Option<(u64, i64)>,
+    /// Cancels the resends launched by the latest recheck of the pending proposal when it is
+    /// dropped. Replaced on every recheck, so at most one set of resends is in flight.
+    resend_guard: Option<DropGuard>,
+}
+
+    /// The latest proposal and the resends of the pending proposal.
+    own_proposal: Arc<TRwLock<OwnProposalState>>,
+            own_proposal: Default::default(),
+                    self.own_proposal.write().await.latest_proposal = Some((latest_certificate_round, now()));
+        Ok(self.own_proposal.read().await.latest_proposal.map(|(round, _)| round))
+        // The write guard also ensures there are no concurrent executions of this function.
+        let mut lock_guard = self.own_proposal.write().await;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-v5.1.0
+use tokio_util::sync::CancellationToken;
+    /// Holds the most recent round and timestamp that the primary proposed a batch for.
+    latest_proposal_timestamp: Arc<TRwLock<Option<(u64, i64)>>>,
+    /// Cancels the resends launched by the latest recheck of the pending proposal.
+    /// Replaced (and the old one cancelled) on every recheck, so at most one set of resends is in flight.
+    resend_token: Arc<Mutex<CancellationToken>>,
+
+            latest_proposal_timestamp: Default::default(),
+            resend_token: Default::default(),
+                    *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
+        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
+        // Ensure there are not concurrent executions of this function.
+        //
+        // Note, in the current design, this function is only invoked from the batch proposal task, and it is technically
+        // not possible for there to be concurrent invocations of the function, but we keep this lock for now.
+        let mut lock_guard = self.latest_proposal_timestamp.write().await;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e6cf268` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05e457a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

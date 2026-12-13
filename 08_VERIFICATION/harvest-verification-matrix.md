@@ -18700,3 +18700,6 @@
 | `CYCLE-20261213-81DV` | `2026-12-13T19:18:15.043Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`37e2b4a7...`) |
 | `CYCLE-20261213-8773` | `2026-12-13T19:18:22.575Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13880` | Yes (`a5968b8d...`) |
 | `CYCLE-20261213-NVEL` | `2026-12-13T19:30:33.789Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`6ee45365...`) |
+| `CYCLE-20261213-338Y` | `2026-12-13T19:42:23.794Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`b5640c39...`) |
+| `CYCLE-20261213-3C30` | `2026-12-13T19:42:35.244Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`2679b0d6...`) |
+| `CYCLE-20261213-3FX5` | `2026-12-13T19:42:40.217Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13881` | Yes (`1ce79f0a...`) |

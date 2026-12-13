@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T19:30:45.278Z",
-    "lastVerified": "2026-12-13T19:30:45.278Z",
+    "lastChecked": "2026-12-13T19:42:43.897Z",
+    "lastVerified": "2026-12-13T19:42:43.897Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T18:53:12.291Z",
-    "lastVerified": "2026-12-13T18:53:12.291Z",
+    "lastChecked": "2026-12-13T19:42:34.991Z",
+    "lastVerified": "2026-12-13T19:42:34.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1791,11 +1791,21 @@
     "lastVerified": "2026-12-13T13:06:44.361Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "lastChecked": "2026-12-13T13:06:46.908Z",
-    "revisionIdentifier": "9e6cf268",
-    "lastVerified": "2026-12-13T13:06:46.908Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T19:42:34.050Z",
+    "lastVerified": "2026-12-13T19:42:34.050Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "2679b0d66cbe5ba553e869b435aa2c1a266ee03b8a36c80b269497c87de466ef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb",
@@ -3155,5 +3165,60 @@
     "lastChecked": "2026-12-13T19:30:42.769Z",
     "revisionIdentifier": "b30f3716",
     "lastVerified": "2026-12-13T19:30:42.769Z"
+  },
+  "aome510-spotify-player": {
+    "name": "spotify-player",
+    "officialUrl": "https://github.com/aome510/spotify-player",
+    "lastChecked": "2026-12-13T19:42:20.082Z",
+    "revisionIdentifier": "8d17edec",
+    "lastVerified": "2026-12-13T19:42:20.082Z"
+  },
+  "hf-compvis-stable-diffusion-v1-4": {
+    "name": "CompVis/stable-diffusion-v1-4",
+    "officialUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T19:42:22.848Z",
+    "lastVerified": "2026-12-13T19:42:22.848Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "b5640c39721ec9d9e6bdc74a4d880f9b9949d15cbea224d20aaa7adecc220f75",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dylanvann-react-native-fast-image": {
+    "name": "react-native-fast-image",
+    "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
+    "lastChecked": "2026-12-13T19:42:25.182Z",
+    "revisionIdentifier": "93623d57",
+    "lastVerified": "2026-12-13T19:42:25.182Z"
+  },
+  "apptainer-singularity": {
+    "name": "singularity",
+    "officialUrl": "https://github.com/apptainer/singularity",
+    "lastChecked": "2026-12-13T19:42:27.530Z",
+    "revisionIdentifier": "9dceb424",
+    "lastVerified": "2026-12-13T19:42:27.530Z"
+  },
+  "risingwavelabs-risingwave": {
+    "name": "risingwavelabs/risingwave",
+    "officialUrl": "https://github.com/risingwavelabs/risingwave",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T19:42:38.600Z",
+    "lastVerified": "2026-12-13T19:42:38.600Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "1ce79f0a09f6870b7a0c5720caebbf5081f024317388f0fbe9d1f419d173217f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
