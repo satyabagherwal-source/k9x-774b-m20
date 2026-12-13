@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T09:49:28.169Z",
+  "last_updated": "2026-12-13T10:05:41.549Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35090,
+  "total_items": 35096,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225450,8 +225450,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "58353ec0",
-      "content_hash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
+      "source_version": "0edc0437",
+      "content_hash": "f7c0c7b2994c65310731799affb388a0f7806b31165ed6d644505a80a602b24d",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -225489,6 +225489,11 @@
           "number": 12650,
           "title": "harden container and Kubernetes defaults",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13845,
+          "title": "drop hop-by-hop headers from proxied responses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225496,7 +225501,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T19:07:56.075Z",
+      "verified_at": "2026-12-13T10:05:25.709Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225538,10 +225543,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "3427c94f",
-      "content_hash": "e222c30323f5cdeafd569bd9be6bba9a85c733edd50d51ff6064fc177dad4f56",
+      "source_version": "0edc0437",
+      "content_hash": "8e01f300c86105f6a8573f9bd48a51df3111ed9b46708d0672cd3da0f3634f0e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T19:15:53.116Z"
+      "persisted_at": "2026-12-13T10:05:27.039Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -225550,10 +225555,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "58353ec0",
-      "content_hash": "d3acea8b499e22847aec67efaa743aecee7e6c73251cfa8dccc638313409141e",
+      "source_version": "0edc0437",
+      "content_hash": "d6fa250136debb50ecd7d394a0fc944095ce644bfa2bb5b9ae2c967d9146b3d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:07:57.191Z"
+      "persisted_at": "2026-12-13T10:05:27.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -225611,9 +225616,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e21fe4c27863997dd0c457589913021093bbc37e5a00b96a505d6d7636372a3",
+      "content_hash": "8498c7d005a1e65a57f25d4428d87280c92b80c730977147ac00b77f2ef3c9c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T19:16:30.435Z"
+      "persisted_at": "2026-12-13T10:05:41.179Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -225623,9 +225628,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc09a21cd669640ecd3ce3c5bd3c8a52a4407102acfd9adafb7621828d454161",
+      "content_hash": "c987056bdec14075e88b5b80b17353e04fbe8077e0abb949de197cc5323ca91b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:08:04.696Z"
+      "persisted_at": "2026-12-13T10:05:41.549Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -236300,8 +236305,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f061d326",
-      "content_hash": "82fccdb8c6d65f41e27f528165f6650bc05d6ea803120e4df6424929b88dfd62",
+      "source_version": "fb0e8c33",
+      "content_hash": "314ac1ae00da512199893fae6940b863d521df6b48205c0c2509be28d17a2610",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236861,7 +236866,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T01:26:22.833Z",
+      "verified_at": "2026-12-13T10:05:31.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236903,10 +236908,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f061d326",
-      "content_hash": "2978116b0e6cfad8635c90d2ea170ba1936c0248a0905c7450cac08ad289feac",
+      "source_version": "fb0e8c33",
+      "content_hash": "13c854b16b8aff4b8f43f0e5a514fe1ca01954672c6fc869166848ea22aae4d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T01:26:24.258Z"
+      "persisted_at": "2026-12-13T10:05:33.384Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -236915,10 +236920,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f061d326",
-      "content_hash": "66e05c18d8d6c02e9fdb768aebf17fb487c7e7686b410b62dba93d859bd44044",
+      "source_version": "fb0e8c33",
+      "content_hash": "d226d1ff3ab087b0bac8a6c8311e765dcbec3e8a34c913b6f8f4016cf11b71d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T01:26:24.613Z"
+      "persisted_at": "2026-12-13T10:05:33.736Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -297321,13 +297326,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z9AS-.md",
-      "title": "统一请求体字段体积网关",
-      "repository": "lioensky-vcptoolbox-learnings",
-      "source_version": "HEAD",
-      "content_hash": "b01706cbd202a56a7f7c4d639e4b94104887a1f303ebcc290b8e0c42f641d6a7",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:43:43.067Z"
+      "relative_path": "11_INBOX/candidate-directives/CD-H1SI-.md",
+      "title": "英文界面窄屏下工具行与右侧值不再截断",
+      "repository": "maotoumao/MusicFree",
+      "source_version": "831d6eda",
+      "content_hash": "0215a54da8d224611dbbfef334d5fcd576acd03c6e02a8a2d8313100f7a6b53a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:05:23.162Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -299458,7 +299463,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "b895c147bc47a41647fe4bfe16e8e444fd6931018955d2d815afb34922138ba4",
+      "content_hash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -299467,7 +299472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:37:32.387Z",
+      "verified_at": "2026-12-13T10:05:14.811Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299484,9 +299489,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "89d61ac1803f7c30e6d2640ff13f7cc27cb36169cb3b2efd089612ad92cd17e7",
+      "content_hash": "cdac9b32fa30599e381c6a24ce0906412a48e52720b9e3f748b5289661d428a0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:37:32.959Z"
+      "persisted_at": "2026-12-13T10:05:15.675Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -299522,9 +299527,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "349534f67bc26aa097f010f6fe716b856d62c4005bd5712863e22468b4829a5f",
+      "content_hash": "f998e66fe477cb007b6e220ccbed6faddd3229cc760300ba5502e43042f45b7f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:37:44.695Z"
+      "persisted_at": "2026-12-13T10:05:37.365Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -422750,8 +422755,8 @@
       "slug": "maotoumao-musicfree",
       "platform": "github",
       "source_url": "https://github.com/maotoumao/MusicFree",
-      "source_version": "d9e3ccae",
-      "content_hash": "fad0d6ffb6db304dc99ada6a2435c3cbc3ef1f1790c4f5d09a2c59fd10e9f021",
+      "source_version": "831d6eda",
+      "content_hash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
       "dossier_path": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "promoted_rules": [
@@ -422774,6 +422779,11 @@
           "number": 13514,
           "title": "Android 与 iOS 播放缓存按链接分桶",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13844,
+          "title": "英文界面窄屏下工具行与右侧值不再截断",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -422781,7 +422791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:37:39.491Z",
+      "verified_at": "2026-12-13T10:05:22.267Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -422835,10 +422845,10 @@
       "relative_path": "08_VERIFICATION/maotoumao-musicfree-verification-protocol-empirical-defect-shield-for-maotoumao-.md",
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao/MusicFree",
       "repository": "maotoumao/MusicFree",
-      "source_version": "d9e3ccae",
-      "content_hash": "68375b57ff8dc9ed97bf907810052efd77091661c2232e3ab6f001e3b91913af",
+      "source_version": "831d6eda",
+      "content_hash": "422aa7c5b2d3a18872438f96737495bbc637af7a778c0db41ab12ace437b64d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:37:40.585Z"
+      "persisted_at": "2026-12-13T10:05:23.979Z"
     },
     "rule-12086": {
       "learning_id": "rule-12086",
@@ -422886,9 +422896,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao-musicfree-learnings",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01700b5f19ddeb92e4584a81c01169aa52da5597bcdf841e7cc62a3c564b2f3",
+      "content_hash": "57b360dd501488f6523047f50b7152e19a09fe75e74e82beccae74158d91d114",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:37:46.108Z"
+      "persisted_at": "2026-12-13T10:05:39.055Z"
     },
     "rule-12087": {
       "learning_id": "rule-12087",
@@ -463423,10 +463433,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-maotoumao-musicfree-architecture-intelligence-maotoumao-musicfree-core-invariant.md",
       "title": "Architecture Intelligence: maotoumao/MusicFree Core Invariants",
       "repository": "maotoumao/MusicFree",
-      "source_version": "723c61bf",
-      "content_hash": "03d672a3ff154ecf8bcd3c6fbb4e000d598600188cee436d892a05247ee00d65",
+      "source_version": "831d6eda",
+      "content_hash": "4fb639bcdedeebe8fff17eaa4c7293ae3a7f50983a000188df757a8dac064fb3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:49:30.998Z"
+      "persisted_at": "2026-12-13T10:05:23.608Z"
     },
     "rule-13154": {
       "learning_id": "rule-13154",
@@ -463486,9 +463496,9 @@
       "title": "Architecture Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "9939c69e9caa70ee9fe588a48b64a8e4dee5b3b57257b4a1b41a1369232467ff",
+      "content_hash": "89f9570d7920e8ef4ba487ebdd40219da14ad14fe2cc77d3b21677a344dc5fe0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:49:46.772Z"
+      "persisted_at": "2026-12-13T10:05:38.709Z"
     },
     "learn-huggingface-syzygyresearch-majorana-1": {
       "learning_id": "learn-huggingface-syzygyresearch-majorana-1",
@@ -490252,6 +490262,82 @@
       "content_hash": "77cf15b6883a5f0157f7916a75369166edd712c23061c6462cbc7b17186ffe05",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T09:49:26.000Z"
+    },
+    "rule-13844": {
+      "learning_id": "rule-13844",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13844,
+      "title": "英文界面窄屏下工具行与右侧值不再截断",
+      "source_url": "https://github.com/maotoumao/MusicFree",
+      "source_version": "831d6eda",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T10:05:22.267Z"
+    },
+    "rule-13845": {
+      "learning_id": "rule-13845",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13845,
+      "title": "drop hop-by-hop headers from proxied responses",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "0edc0437",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T10:05:25.709Z"
+    },
+    "candidate_directive-drop-hop-by-hop-headers-from-proxied-responses": {
+      "item_id": "candidate_directive-drop-hop-by-hop-headers-from-proxied-responses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H4H1-drop-hop-by-hop-headers-from-proxied-responses.md",
+      "title": "drop hop-by-hop headers from proxied responses",
+      "repository": "zeromicro/go-zero",
+      "source_version": "0edc0437",
+      "content_hash": "d22c4b21621a061157fecdf206f85052675925f282179cbe58ed336925045750",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:05:26.631Z"
+    },
+    "candidate_directive-nuc-200-throw-expressions": {
+      "item_id": "candidate_directive-nuc-200-throw-expressions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H9EB-nuc-200-throw-expressions.md",
+      "title": "NUC 200 Throw Expressions",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "fb0e8c33",
+      "content_hash": "89a655696802359390b7b09ee9bff6a68200b95ac3ff47390439727703b0faa2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:05:33.019Z"
+    },
+    "candidate_directive-ui": {
+      "item_id": "candidate_directive-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HDID-ui.md",
+      "title": "ui): 英文界面窄屏下工具行与右侧值不再截断",
+      "repository": "maotoumao-musicfree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c605658903452105f4455f0ca9702942b56101836685fb84d36a76534207b7be",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:05:38.349Z"
+    },
+    "candidate_directive-gateway-drop-hop-by-hop-headers-from-proxied-responses": {
+      "item_id": "candidate_directive-gateway-drop-hop-by-hop-headers-from-proxied-responses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HFEU-gateway-drop-hop-by-hop-headers-from-proxied-responses.md",
+      "title": "gateway): drop hop-by-hop headers from proxied responses",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d63c420a26e91f6842d6ddbb6fc3b80187c29459b0ce2aa9e9e3defdba63920",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:05:40.807Z"
     }
   },
   "ai-builder-brain": {

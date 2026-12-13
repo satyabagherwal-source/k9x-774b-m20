@@ -18652,3 +18652,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-efff0850` | `project://hmbown-codewhale` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md` | 2026-12-13T09:47:51.661Z |
 | `learn-dom-h-34187930` | `project://hf-qwen-qwen-image-2.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | 2026-12-13T09:48:31.926Z |
 | `learn-dom-h-185bac17` | `project://hf-qwen-qwen-image-2.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | 2026-12-13T09:49:20.130Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-13T10:05:15.225Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `831d6eda` | Multi-dimensional audit evidence | 2026-12-13T10:05:22.695Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `0edc0437` | Multi-dimensional audit evidence | 2026-12-13T10:05:26.154Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fb0e8c33` | Multi-dimensional audit evidence | 2026-12-13T10:05:32.438Z |

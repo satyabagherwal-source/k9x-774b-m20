@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T09:49:27.531Z",
+  "last_updated": "2026-12-13T10:05:40.807Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142876,6 +142876,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-230D31-postgres-typing-move-the-rows-that-the-r.md",
       "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-H1SI",
+      "directive_title": "英文界面窄屏下工具行与右侧值不再截断",
+      "source_repo": "maotoumao/MusicFree",
+      "source_commit": "831d6eda",
+      "staged_file": "11_INBOX/candidate-directives/CD-H1SI-.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-H4H1",
+      "directive_title": "drop hop-by-hop headers from proxied responses",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "0edc0437",
+      "staged_file": "11_INBOX/candidate-directives/CD-H4H1-drop-hop-by-hop-headers-from-proxied-responses.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-H9EB",
+      "directive_title": "NUC 200 Throw Expressions",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "fb0e8c33",
+      "staged_file": "11_INBOX/candidate-directives/CD-H9EB-nuc-200-throw-expressions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HDID",
+      "directive_title": "ui): 英文界面窄屏下工具行与右侧值不再截断",
+      "source_repo": "maotoumao-musicfree-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HDID-ui.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HFEU",
+      "directive_title": "gateway): drop hop-by-hop headers from proxied responses",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HFEU-gateway-drop-hop-by-hop-headers-from-proxied-responses.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
     }
   ]
 }

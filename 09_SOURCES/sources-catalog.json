@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "b895c147bc47a41647fe4bfe16e8e444fd6931018955d2d815afb34922138ba4",
-    "lastHarvestedAt": "2026-12-11T15:37:32.657Z",
+    "contentHash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
+    "lastHarvestedAt": "2026-12-13T10:05:15.225Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f061d326",
+    "sourceVersion": "fb0e8c33",
     "license": "Apache-2.0",
-    "contentHash": "82fccdb8c6d65f41e27f528165f6650bc05d6ea803120e4df6424929b88dfd62",
-    "lastHarvestedAt": "2026-12-13T01:26:23.272Z",
+    "contentHash": "314ac1ae00da512199893fae6940b863d521df6b48205c0c2509be28d17a2610",
+    "lastHarvestedAt": "2026-12-13T10:05:32.438Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "d9e3ccae",
+    "sourceVersion": "831d6eda",
     "license": "AGPL-3.0",
-    "contentHash": "fad0d6ffb6db304dc99ada6a2435c3cbc3ef1f1790c4f5d09a2c59fd10e9f021",
-    "lastHarvestedAt": "2026-12-11T15:37:39.764Z",
+    "contentHash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
+    "lastHarvestedAt": "2026-12-13T10:05:22.695Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "58353ec0",
+    "sourceVersion": "0edc0437",
     "license": "MIT",
-    "contentHash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
-    "lastHarvestedAt": "2026-12-06T19:07:56.404Z",
+    "contentHash": "f7c0c7b2994c65310731799affb388a0f7806b31165ed6d644505a80a602b24d",
+    "lastHarvestedAt": "2026-12-13T10:05:26.154Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {

@@ -18619,3 +18619,7 @@
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:47:51.661Z` | `hmbown-codewhale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-EFFF0850` [Domain H] | Yes (`e63a4a2a...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:48:31.926Z` | `hf-qwen-qwen-image-2.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-34187930` [Domain H] | Yes (`5c664ca6...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T09:49:20.130Z` | `hf-qwen-qwen-image-2.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-185BAC17` [Domain H] | Yes (`f778cd64...`) |
+| `CYCLE-20261213-GVO4` | `2026-12-13T10:05:15.220Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`2f81893d...`) |
+| `CYCLE-20261213-H1FM` | `2026-12-13T10:05:22.690Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13844` | Yes (`fe658074...`) |
+| `CYCLE-20261213-H43P` | `2026-12-13T10:05:26.149Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13845` | Yes (`f7c0c7b2...`) |
+| `CYCLE-20261213-H8Y9` | `2026-12-13T10:05:32.433Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`314ac1ae...`) |

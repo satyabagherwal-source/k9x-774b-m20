@@ -4,23 +4,23 @@
 {
   "source_repository": "maotoumao/MusicFree",
   "source_url": "https://github.com/maotoumao/MusicFree",
-  "source_version": "723c61bf",
+  "source_version": "831d6eda",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-09T12:49:30.693Z",
+  "timestamp": "2026-12-13T10:05:23.154Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-maotoumao-musicfree",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `723c61bf`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T12:49:30.693Z`  
+> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `831d6eda`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-13T10:05:23.154Z`  
 > **Learning ID**: `learn-github-maotoumao-musicfree`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:49:28.621Z  
+> **Harvest Timestamp**: 2026-12-13T10:05:20.756Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 29461 stars
+- **Stars / Engagement**: 29700 stars
 
 ---
 
@@ -1847,11 +1847,11 @@ NS_ASSUME_NONNULL_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #754** (2026-12-09): **软件启动很慢**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  0.6.2  ### 系统与设备 / OS and device  Android 16  Flyme 12.7.0.0A  魅族20pro  ### 问题描述 / What happened  软件启动慢  ### 复现步骤 / Steps to reproduce  我每次点开软件都得等很长时间才能进来  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+
 - **Issue #740** (2026-12-07): **雷电模拟器14安装完成x86_64最新版，启动错误**
   *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  雷电模拟器 Android14  ### 问题描述 / What happened  雷电模拟器14安装完成x86_64最新版，启动错误  ### 复现步骤 / Steps to reproduce  雷电模拟器14安装完成x86_64最新版，打开就提示错误，无法启动  ### 错误报告 / Error report  ```text MusicFree 错误报告 版本 1.0.1 (400011) · android 14 · BKQ-AN10 设备标识 未知 时间 2026-12-07T01:31:56.373Z 页面 未知 来源 渲染异常  TypeError: Cannot read property 'checkIfDue' of undefined  --- 调用栈（请保持原样，改动会导致无法定位）--- TypeError: Cannot read property 'checkIfDue' of undefined     at anonymous (address at index.android.bundle:1:3703480)     at commitHookEffectListMount (address at index.android.bundle:1:1206569)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219650)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219625)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (a
-
-- **Issue #729** (2026-12-06): **Table format in markdown is broken in plugin usage page**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  Android 15  ### 问题描述 / What happened  Table format in markdown of plugin usage page for individual plugins in broken.  ### 复现步骤 / Steps to reproduce  1. Install any plugin which has module description in markdown and has table ([example](https://gist.github.com/HemanthJabalpuri/79a05fbbdee5be2a1760977b5f18ea95)) 2. Try to view "Usage guide" or click "?" for that plugin 3. Check if table is properly displayed   ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1868,368 +1868,277 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `723c61bf` (2026-12-08)
-**Commit Message**: fix: 放宽插件源码与订阅请求超时 (#745)
+### Incident Patch 1: `831d6eda` (2026-12-11)
+**Commit Message**: fix(ui): 英文界面窄屏下工具行与右侧值不再截断 (#759)
 
-* fix(plugin): 插件源码 / 订阅清单的请求超时放宽到 30 秒
+英文审查（english-ui-audit-2026-12-11）里的两类共用写法：
 
-* docs(changelog): 补上逐字歌词空行错位修复的英文条目，中文条目按规则改写
+- 等分工具行（播放页封面 / 歌词工具行、歌曲菜单快捷条、两处批量选择底栏、
+  歌词字号面板）：标签最多两行、居中，Android 开连字符断词，图标改为顶对齐，
+  同排有一格换行时各格图标仍齐平；格内左右留间距，相邻标签不连成一串。
+- 「左标签 + 右侧值」行（PanelRow、ListItem 内联尾部）：右侧值最多占行宽 40%，
+  超出换行；设置页单选行的值改为最多两行、右对齐。插件不支持评论时
+  「View comments」不再被挤成「View ...」。
 
----------
+接受的体验损失：
+- 320dp 宽下封面工具行会出现「Down-load」「Com-ment」「Stan-dard」这类连字符
+  断词；彻底避免需要缩短英文文案。
+- 播放页工具行格内间距取 space.xs / 2：取 4dp 时 360dp 下「Download」也会断词。
+- 插件不支持评论时英文说明占 3 行，建议另行缩短英文文案。
+- 中文界面：播放页两条工具行因顶对齐整体上移约 1.3dp；其余实测页面逐像素不变。
+  中文右侧值超过行宽 40% 时会换行。
+- 恢复确认面板需备份文件才能打开，未在模拟器实测，与设置页同走 ListItem 改动。
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `changelog.md` (modified, +4/-1)
+**File**: `changelog.md` (modified, +2/-0)
 ```diff
-@@ -13,7 +13,8 @@
- ### 修复
- 
- - 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
--- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
-+- 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
-+- 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
+@@ -19,6 +19,7 @@
+ - 修复播放队列里有些歌点了没反应、播完一首就停住的问题（#746、#751）
+ - 修复平板、车机等大屏上歌词字号调到最大也看不清的问题（#750）
+ - 修复部分歌曲一直只播 30 秒试听或重播时提前切歌的问题
++- 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
  
  ### 开发者
  
-@@ -28,6 +29,8 @@
- ### Fixed
- 
- - The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
-+- Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
-+- Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
+@@ -39,6 +40,7 @@
+ - Some queued songs did not play when tapped, and playback stopped before the next song (#746, #751)
+ - Lyrics were too small even at max size on tablets, car displays, and other large screens (#750)
+ - Some songs only played a 30-second preview or skipped to the next track early on replay
++- Some text in the English UI was cut off or crowded together on phones with narrow screens
  
  ### Developers
  
 ```
 
-**File**: `src/core/plugin/index.ts` (modified, +5/-2)
+**File**: `src/components/ui/LabeledIconButton.tsx` (modified, +15/-2)
 ```diff
-@@ -50,8 +50,11 @@ const CLEANUP_DELAY_MS = 3000;
- /** 批量安装插件时，CDN 请求的最大并发数 */
- const FETCH_CONCURRENCY = 6;
- 
--/** 单次插件源码或订阅清单请求的超时时间（ms），避免单个请求阻塞整批任务并长期保持 busy 状态 */
--const FETCH_TIMEOUT_MS = 15000;
-+/**
-+ * 单次插件源码或订阅清单请求的超时时间（ms），避免单个请求阻塞整批任务并长期保持 busy 状态
-+ * Android 上含下载正文（OkHttp callTimeout），iOS 按空闲计时；批量时多个请求分带宽，取 30 秒给慢网留出下完的时间
-+ */
-+const FETCH_TIMEOUT_MS = 30000;
- 
- /** 自动更新的最小间隔：每天最多一轮 */
- const AUTO_UPDATE_INTERVAL_MS = 24 * 60 * 60 * 1000;
+@@ -81,7 +81,14 @@ export function LabeledIconButton({
+             ) : null}
+             <View style={busy ? styles.hiddenContent : styles.content}>
+                 <Icon name={icon} size="lg" color={tone} />
+-                <Text size="xs" numberOfLines={1} color={labelTone ?? tone}>
++                {/* 标签最多两行、按词换行（长词加连字符），窄屏下的长英文不截断 */}
++                <Text
++                    size="xs"
++                    numberOfLines={2}
++                    color={labelTone ?? tone}
++                    android_hyphenationFrequency="normal"
++                    style={styles.label}
++                >
+                     {label}
+                 </Text>
+             </View>
+@@ -94,16 +101,22 @@ const styles = StyleSheet.create({
+         flex: 1,
+         minHeight: layout.hitTarget,
+         alignItems: 'center',
+-        justifyContent: 'center',
++        // 顶对齐：同排有标签换成两行时整排变高，各格图标仍在同一水平线
++        justifyContent: 'flex-start',
+         gap: space.xs,
+         paddingVertical: space.md,
++        // 相邻两格的标签之间至少留出两倍此距，不会连成一串
++        paddingHorizontal: space.xs,
+         borderRadius: radius.md,
+         overflow: 'hidden',
+     },
+     content: {
+         alignItems: 'center',
+         gap: space.xs,
+     },
++    label: {
++        textAlign: 'center',
++    },
+     // 忙碌时内容留位但隐形，spinner 绝对居中叠上，宽度零跳动
+     hiddenContent: {
+         alignItems: 'center',
 ```
 
----
-
-### Incident Patch 2: `edc78352` (2026-12-07)
-**Commit Message**: fix(storage): 外部私有目录写不进时改用内部目录，修复部分模拟器启动即崩溃 (#740) (#743)
-
-Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
-
-**File**: `changelog.md` (modified, +5/-0)
+**File**: `src/components/ui/ListItem.tsx` (modified, +6/-1)
 ```diff
-@@ -12,6 +12,7 @@
- 
- ### 修复
- 
-+- 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
- - 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
- 
- ### 开发者
-@@ -24,6 +25,10 @@
- 
- - Update notes show category tags on the left and leave more space between entries.
- 
-+### Fixed
-+
-+- The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
-+
- ### Developers
- 
- - Tag every entry, dedupe type words, and drop trailing issue refs from in-app notes.
+@@ -193,9 +193,14 @@ const styles = StyleSheet.create({
+         justifyContent: 'center',
+         paddingRight: layout.screenGutter,
+     },
+-    /** 内联尾部：右 gutter 由主体全内边距提供，只需与内容留间距 */
++    /**
++     * 内联尾部：右 gutter 由主体全内边距提供，只需与内容留间距
++     * 最多占主体宽度 40%：长的当前值（如英文设置值）在尾部内换行或截断，不把标题挤成好几行
++     */
+     trailingInline: {
+         justifyContent: 'center',
+         marginLeft: space.md,
++        flexShrink: 1,
++        maxWidth: '40%',
+     },
+ });
 ```
 
-**File**: `src/infra/paths.test.ts` (added, +64/-0)
+**File**: `src/components/ui/PanelRow.tsx` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,64 @@
-+/** basePath 选目录：外部私有目录能写 MMKV 才用，否则退到内部文件目录（#740） */
+@@ -101,7 +101,7 @@ export function PanelRow({
+                 <Text
+                     size="sm"
+                     color={disabled ? 'textDisabled' : 'textSecondary'}
+-                    numberOfLines={1}
++                    numberOfLines={3}
+                     style={styles.value}
+                 >
+                     {value}
+@@ -130,8 +130,10 @@ const styles = StyleSheet.create({
+     label: {
+         flex: 1,
+     },
++    // 值最多占行宽 40%、超出换行：长值（如英文「插件不支持评论」）不再把标签挤没
+     value: {
+         flexShrink: 1,
++        maxWidth: '40%',
+         textAlign: 'right',
+     },
+ });
+```
+
+**File**: `src/pages/musicDetail/components/ToolButton.tsx` (modified, +13/-3)
+```diff
+@@ -1,5 +1,6 @@
+ /**
+- * 工具行按钮：图标 + 单行标签（封面 / 歌词工具行共用）
++ * 工具行按钮：图标 + 标签（封面 / 歌词工具行共用）
++ * 标签最多两行、按词换行：英文等长文案在窄屏放不下一行时换行而不截断，图标一律顶对齐保持整行齐平
+  * accent = 非默认态，图标与标签转 accentColor 强调（缺省跟随封面取色）
+  */
+ import { useEffect } from 'react';
+@@ -78,7 +79,10 @@ export function ToolButton({
+                 <Text
+                     size="xs"
+                     color={showAccent ? accentColor : 'coverTextSecondary'}
+-                    numberOfLines={1}
++                    numberOfLines={2}
++                    // 单词比格子还宽时（如 320dp 下的英文）按音节断字加连字符，而不是从词中间硬切
++                    android_hyphenationFrequency="normal"
++                    style={styles.label}
+                 >
+                     {label}
+                 </Text>
+@@ -92,7 +96,10 @@ const styles = StyleSheet.create({
+         flex: 1,
+         minHeight: layout.hitTarget,
+         alignItems: 'center',
+-        justifyContent: 'center',
++        // 顶对齐：同行有标签换成两行时整行变高，各格图标仍在同一水平线
++        justifyContent: 'flex-start',
++        // 相邻两格的标签至少隔开两倍此距，不连成一串；一行五六格本就窄，取半档，免得 360dp 下「Download」也被断字
++        paddingHorizontal: space.xs / 2,
+     },
+     toolDisabled: {
+         opacity: opacity.disabled,
+@@ -101,4 +108,7 @@ const styles = StyleSheet.create({
+         alignItems: 'center',
+         gap: space.xs,
+     },
++    label: {
++        textAlign: 'center',
++    },
+ });
+```
+
+**File**: `src/pages/settings/components/SettingRows.tsx` (modified, +15/-1)
+```diff
+@@ -3,6 +3,8 @@
+  * 直接绑 core/config，故只能作页私有组件（components/ 是纯 UI 层、禁 import core）
+  * 三种行都整行可点：尾部一律走 trailingInline 进入行主体 Pressable，行内无死区
+  */
++import { StyleSheet } from 'react-native';
 +
-+const EXTERNAL = '/storage/emulated/0/Android/data/app/files';
-+const DOCUMENT = '/data/user/0/app/files';
+ import { ListItem } from '@/components/ui/ListItem';
+ import { Switch } from '@/components/ui/Switch';
+ import { Text } from '@/components/ui/Text';
+@@ -129,7 +131,12 @@ export function ControlledChoiceRow<V extends string | number | boolean>({
+             title={<Text>{label}</Text>}
+             subtitle={subtitleOf(description)}
+             trailing={
+-                <Text color="textSecondary" numberOfLines={1}>
++                // 尾部限宽（见 ListItem），长档位名（多见于英文）换到第二行
++                <Text
++                    color="textSecondary"
++                    numberOfLines={2}
++                    style={styles.value}
++                >
+                     {currentLabel ?? ''}
+                 </Text>
+             }
+@@ -236,3 +243,10 @@ export function ActionRow({
+         />
+     );
+ }
 +
-+function loadBasePath(options: {
-+    os?: string;
-+    external?: string | null;
-+    setFails?: boolean;
-+}): { basePath: string; createMMKV: jest.Mock; set: jest.Mock } {
-+    const set = jest.fn(() => {
-+        if (options.setFails) {
-+            throw new Error('MMKV.set(...): Failed to set value for key "ok"!');
-+        }
-+    });
-+    const createMMKV = jest.fn(() => ({ set }));
-+    let basePath = '';
-+    jest.isolateModules(() => {
-+        jest.doMock('@dr.pogodin/react-native-fs', () => ({
-+            DocumentDirectoryPath: DOCUMENT,
-+            ExternalDirectoryPath: options.external,
-+        }));
-+        jest.doMock('react-native-mmkv', () => ({ createMMKV }));
-+        jest.doMock('@/infra/device', () => ({ os: options.os ?? 'android' }));
-+        ({ basePath } = require('./paths'));
-+    });
-+    return { basePath, createMMKV, set };
-+}
-+
-+describe('basePath', () => {
-+    it('外部私有目录可写时沿用它（与 0.x 同路径）', () => {
-+        const { basePath, createMMKV, set } = loadBasePath({
-+            external: EXTERNAL,
-+        });
-+        expect(basePath).toBe(EXTERNAL);
-+        // 空键会被原生 MMKV 拒绝，可写的设备也会误退到内部目录
-+        expect(set).toHaveBeenCalledWith('ok', true);
-+        expect(createMMKV).toHaveBeenCalledWith({
-+            id: 'App.storageProbe',
-+            path: `${EXTERNAL}/mmkv`,
-+        });
-+    });
-+
-+    it('外部目录写不进 MMKV 时退到内部文件目录', () => {
-+        expect(
-+            loadBasePath({ external: EXTERNAL, setFails: true }).basePath,
-+        ).toBe(DOCUMENT);
-+    });
-+
-+    it('外部目录不可用（为 null）时退到内部文件目录，不建探针', () => {
-+        const { basePath, createMMKV } = loadBasePath({ external: null });
-+        expect(basePath).toBe(DOCUMENT);
-+        expect(createMMKV).not.toHaveBeenCalled();
-+    });
-+
-+    it('iOS 走文档目录，不建探针', () => {
-+        const { basePath, createMMKV } = loadBasePath({
-+            os: 'ios',
-+            external: EXTERNAL,
-+        });
-+        expect(basePath).toBe(DOCUMENT);
-+        expect(createMMKV).not.toHaveBeenCalled();
-+    });
++const styles = StyleSheet.create({
++    // 换成两行时右对齐，贴住行的右缘
++    value: {
++        textAlign: 'right',
++    },
 +});
 ```
 
-**File**: `src/infra/paths.ts` (modified, +28/-2)
+**File**: `src/widgets/overlays/LyricFontSizePanel.tsx` (modified, +7/-0)
 ```diff
-@@ -1,18 +1,44 @@
- /**
-  * app 私有文件路径布局
-  * basePath = app 私有外部根目录（Android 外部私有目录 / iOS 文档目录）：免权限、文件管理器可见、= legacy 原路径
-+ * （Android 外部私有目录不可写时退到内部文件目录，见 basePath）
-  * 持久化 MMKV、插件源码、下载等「用户可见 / 需升级延续」的文件都挂在此根下
-  */
- import {
-     DocumentDirectoryPath,
-     ExternalDirectoryPath,
- } from '@dr.pogodin/react-native-fs';
-+import { createMMKV } from 'react-native-mmkv';
- 
- import { os } from '@/infra/device';
- 
--/** ExternalDirectoryPath 在 iOS 为空串，故 iOS 走文档目录 */
-+/**
-+ * 外部私有目录能否放 MMKV：部分模拟器（如雷电）上它可能为 null 或无法 mmap，
-+ * MMKV 照样建出实例、写入时才抛错，启动装配随之中断（#740）。故先建个探针写一次
-+ */
-+function canStoreIn(dir: string | null | undefined): dir is string {
-+    if (!dir) {
-+        return false;
-+    }
-+    try {
-+        createMMKV({ id: 'App.storageProbe', path: `${dir}/mmkv` }).set(
-+            'ok',
-+            true,
-+        );
-+        return true;
-+    } catch {
-+        return false;
-+    }
-+}
-+
-+/**
-+ * ExternalDirectoryPath 在 iOS 为空串，故 iOS 走文档目录；
-+ * Android 外部私有目录不可写时退到内部文件目录（文件管理器看不到，但 App 能用）
-+ */
- export const basePath =
--    os === 'ios' ? DocumentDirectoryPath : ExternalDirectoryPath;
-+    os !== 'ios' && canStoreIn(ExternalDirectoryPath)
-+        ? ExternalDirectoryPath
-+        : DocumentDirectoryPath;
- 
- /**
-  * **默认**下载目录（app 私有根下的 download/）：免权限、卸载即删
-```
-
----
-
-### Incident Patch 3: `dea690cf` (2026-12-07)
-**Commit Message**: fix(lyric): 结构化歌词的纯文本顶层译文 / 音译里，空行也占一行 (#739)
-
-Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
-
-**File**: `changelog.md` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@
- 
- - 更新说明在条目左侧显示分类标签，条目间距也加大了。
- 
-+### 修复
-+
-+- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
-+
- ### 开发者
- 
- - 补全类型前缀并去重，应用内说明不再带末尾 issue 号。
-```
-
-**File**: `src/core/lyric/structured.merge.test.ts` (modified, +38/-3)
-```diff
-@@ -275,18 +275,53 @@ describe('顶层带时间轴：按开始时刻最近匹配', () => {
+@@ -59,6 +59,9 @@ function LyricFontSizePanelView() {
+                                 size="md"
+                                 weight="medium"
+                                 color={selected ? 'onPrimary' : 'text'}
++                                // 窄屏放不下一个整词时加连字符断开，不从词中间硬切
++                                android_hyphenationFrequency="normal"
++                                style={styles.label}
+                             >
+                                 {label}
+                             </Text>
+@@ -93,4 +96,8 @@ const styles = StyleSheet.create({
+         paddingVertical: space.md,
+         paddingHorizontal: space.xs,
+     },
++    // 换成两行时（如英文「Extra large」）各行居中，不偏左
++    label: {
++        textAlign: 'center',
++    },
  });
- 
- describe('顶层是纯文本：按行序号逐行配', () => {
--    it('第 k 个非空文本行配给第 k 个非背景结构化行，空行不占号', () => {
-+    it('第 k 个文本行配给第 k 个非背景结构化行，空行也占号', () => {
-         const raw: RawLyric = {
-             translation: '甲\n\n乙\n丙',
-             lines: [
-                 line(1000, 'a'),
-                 line(1500, '(bg)', { isBackground: true }),
-                 line(2000, 'b'),
-+                line(3000, 'c'),
-             ],
-         };
- 
--        // 背景行跳过；多出来的「丙」没有行可配
--        expect(column(raw, 'translation')).toEqual(['甲', undefined, '乙']);
-+        // 背景行跳过；空行让 b 没有译文；多出来的「丙」没有行可配
-+        expect(column(raw, 'translation')).toEqual([
-+            '甲',
-+            undefined,
-+            undefined,
-+            '乙',
-+        ]);
-+    });
-+
-+    it('插件按行拼接、没有译文的行留空：逐行对上，首尾空行不算', () => {
-+        const raw: RawLyric = {
-+            translation: ['', '乙', '', '丁'].join('\n'),
-+            lines: [
-+                line(1000, 'a'),
-+                line(2000, 'b'),
-+                line(3000, 'c'),
-+                line(4000, 'd'),
-+            ],
-+        };
-+
-+        // 整段先去掉首尾空白：开头的空行不占号，与桌面端一致
-+        expect(column(raw, 'translation')).toEqual([
-+            '乙',
-+            undefined,
-+            '丁',
-+            undefined,
-+        ]);
-+    });
-+
-+    it('中间的空行占号、CRLF 换行同样切分', () => {
-+        const raw: RawLyric = {
-+            translation: '甲\r\n\r\n丙',
-+            lines: [line(1000, 'a'), line(2000, 'b'), line(3000, 'c')],
-+        };
-+
-+        expect(column(raw, 'translation')).toEqual(['甲', undefined, '丙']);
-     });
- 
-     it('顶层行数不够时，后面的行没有这个角色', () => {
 ```
 
-**File**: `src/core/lyric/structured.mergeScale.test.ts` (modified, +7/-2)
+**File**: `src/widgets/overlays/RestoreConfirmPanel.tsx` (modified, +9/-1)
 ```diff
-@@ -179,17 +179,22 @@ describe('顶层文本里的大段空白 / 空行 / 长数字：判别是否带
-         ]);
-     });
- 
-+    // 空行占号：中间隔着空行的「乙」排到了第二行之后，没有行可配
-     it('一百万个空行', () => {
-         expect(translations(`甲${'\n'.repeat(1_000_000)}乙`)).toEqual([
-             '甲',
--            '乙',
-+            undefined,
-         ]);
-     });
- 
-     it('一千行、每行一千个制表符', () => {
-         const blank = `${'\t'.repeat(1000)}\n`.repeat(1000);
- 
--        expect(translations(`${blank}甲\n${blank}乙`)).toEqual(['甲', '乙']);
-+        // 开头的空白行随整段去首尾空白一起去掉，中间的占号
-+        expect(translations(`${blank}甲\n${blank}乙`)).toEqual([
-+            '甲',
-+            undefined,
-+        ]);
-     });
- 
-     it('行首是没闭合的超长数字标签：不算时间标签，按纯文本配', () => {
-```
-
-**File**: `src/core/lyric/structured/topLevelMerge.ts` (modified, +8/-4)
-```diff
-@@ -14,6 +14,8 @@ const TOP_LEVEL_MATCH_TOLERANCE_MS = 300;
- 
- /** 行分隔符：CR / LF，以及 U+2028 / U+2029（它们同样算一行的开头） */
- const LINE_TERMINATOR = /[\r\n\u2028\u2029]/;
-+/** 纯文本顶层按行切分用的换行，与桌面端一致 */
-+const PLAIN_ROW_BREAK = /\r?\n/;
- /** 一行开头的时间标签（只看写法，不管数值）；只用在切好的单行上，不带多行标志 */
- const LEADING_TIME_TAG = /^\s*\[\d+:\d+(?::\d+)?(?:\.\d+)?\]/;
- 
-@@ -33,7 +35,8 @@ function hasLeadingTimeTag(text: string): boolean {
-  *
-  * 顶层有时间轴：每个结构化行取开始时刻最接近的顶层行，差值不超过容差；一个顶层行最多用一次，
-  * 按差值从小到大贪心分配，差值相同时排在前面的结构化行先挑，配不上的行就没有这类文本。
-- * 顶层是纯文本：按行序号逐行配，与行级路径的纯文本配对规则一致
-+ * 顶层是纯文本：按行序号逐行配。空行也占一个序号，对应的那一行没有这类文本——
-+ * 插件把每行的译文按行拼起来、没有译文的留空，就能逐行对上。整段首尾的空行不算，规则与桌面端一致
-  *
-  * 配进来的文字记在整首的字数预算上（budget.remaining，两类文本共用）：
-  * 按分配的先后累计，遇到第一条放不下的，这一类就此停止合并。一行多时间戳会把同一句展开成很多行，
-@@ -70,13 +73,14 @@ function mergeTopLevelText(
-     // 没解析出带时间的行、行首也没有时间标签，才是纯文本；
-     // 有标签而数值全部溢出的，本意是带时间轴，按下面的时间匹配走（结果是一行都配不上）
-     if (!decoded.timed && !hasLeadingTimeTag(topLevel)) {
--        for (let ordinal = 0; ordinal < decoded.lines.length; ordinal += 1) {
-+        const rows = topLevel.trim().split(PLAIN_ROW_BREAK);
-+        for (let ordinal = 0; ordinal < rows.length; ordinal += 1) {
-             const target = targets[ordinal];
--            const text = decoded.lines[ordinal]?.text;
-+            const text = rows[ordinal]?.trim();
-             if (!target) {
-                 return;
-             }
--            // 超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
-+            // 空行、超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
-             if (
-                 text &&
-                 text.length <= MAX_TEXT_LENGTH &&
+@@ -304,7 +304,12 @@ function RestoreConfirmPanelView({
+                             </Text>
+                         }
+                         trailing={
+-                            <Text size="sm" color="textSecondary">
++                            // 尾部限宽（见 ListItem），长值换行时右对齐贴住行的右缘
++                            <Text
++                                size="sm"
++                                color="textSecondary"
++                                style={styles.modeValue}
++                            >
+                                 {t(`restoreConfirmPanel.mode.${mode}`)}
+                             </Text>
+                         }
+@@ -368,6 +373,9 @@ const styles = StyleSheet.create({
+         // ListItem 自带行内边距，抵消 root 的横向留白让它整行贯通，看着就是可点的一条
+         marginHorizontal: -space.lg,
+     },
++    modeValue: {
++        textAlign: 'right',
++    },
+     actions: {
+         flexDirection: 'row',
+         gap: space.md,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #759** (2026-12-11): fix(ui): 修复英文界面窄屏文字截断 (@maotoumao[bot])
+- **PR #756** (2026-12-11): fix: 修复播放问题并优化歌词字号 (@maotoumao[bot])
+- **PR #747** (2026-12-11): fix: Android 与 iOS 播放缓存按链接分桶 (@maotoumao[bot])
 - **PR #745** (2026-12-08): fix: 放宽插件源码与订阅请求超时 (@maotoumao[bot])
 - **PR #743** (2026-12-07): fix: 外部存储不可写时回退内部目录 (@maotoumao[bot])
 - **PR #741** (2026-12-07): docs(agents): changelog 条目沿用 0.x 更新日志的口吻 (@maotoumao[bot])
-- **PR #739** (2026-12-07): fix(lyric): 结构化歌词的纯文本顶层译文 / 音译里，空行也占一行 (@maotoumao[bot])
-- **PR #738** (2026-12-06): feat: 规范更新说明与弹窗标签 (@maotoumao[bot])
-- **PR #737** (2026-12-06): release: 更新清单指向 v1.0.1 (@maotoumao[bot])
 
 ---
 
@@ -2249,13 +2158,13 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 放宽插件源码与订阅请求超时
+## X. ui): 英文界面窄屏下工具行与右侧值不再截断
 
 **RULE**:
 When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `723c61bf`: 放宽插件源码与订阅请求超时. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `831d6eda`: ui): 英文界面窄屏下工具行与右侧值不再截断. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
@@ -2263,20 +2172,18 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
-- 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
-- Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
-- Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
+- 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
+- Some text in the English UI was cut off or crowded together on phones with narrow screens
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `723c61bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `831d6eda` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

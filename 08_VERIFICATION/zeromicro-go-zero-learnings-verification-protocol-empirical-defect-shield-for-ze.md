@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T19:08:04.067Z",
+  "timestamp": "2026-12-13T10:05:40.623Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T19:08:04.067Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T10:05:40.623Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `58353ec0`  
+> **Source Version**: `0edc0437`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T19:07:54.930Z  
+> **Timestamp**: 2026-12-13T10:05:24.164Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T19:07:54.752Z  
+> **Harvest Timestamp**: 2026-12-13T10:05:24.156Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33455 stars
+- **Stars / Engagement**: 33466 stars
 
 ---
 
@@ -1330,328 +1330,395 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58353ec0` (2026-12-06)
-**Commit Message**: fix(goctl): harden container and Kubernetes defaults (#5927)
+### Incident Patch 1: `0edc0437` (2026-12-13)
+**Commit Message**: fix(gateway): drop hop-by-hop headers from proxied responses (#5911)
 
-**File**: `tools/goctl/docker/docker.tpl` (modified, +3/-1)
-```diff
-@@ -28,9 +28,11 @@ ENV TZ {{.Timezone}}
- WORKDIR /app
- COPY --from=builder /app/{{.ExeFile}} /app/{{.ExeFile}}
- {{if .Argument -}}
--COPY {{.GoRelPath}}/etc /app/etc
-+COPY --chown=10001:10001 {{.GoRelPath}}/etc /app/etc
- {{- end}}
- {{if .HasPort}}
- EXPOSE {{.Port}}
- {{end}}
-+# Default non-root UID:GID. Numeric IDs work in scratch without user or group entries.
-+USER 10001:10001
- CMD ["./{{.ExeFile}}"{{.Argument}}]
-```
+Co-authored-by: kevin <[REDACTED_EMAIL]>
 
-**File**: `tools/goctl/docker/docker_test.go` (modified, +15/-0)
+**File**: `gateway/headers.go` (added, +57/-0)
 ```diff
-@@ -3,7 +3,9 @@ package docker
- import (
- 	"os"
- 	"path/filepath"
-+	"strings"
- 	"testing"
-+	"text/template"
- 
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-@@ -374,3 +376,16 @@ func TestPR4343_BugFixes(t *testing.T) {
- 		}
- 	})
- }
-+
-+func TestDockerTemplateConfigOwnership(t *testing.T) {
-+	tmpl, err := template.New("docker").Parse(dockerTemplate)
-+	require.NoError(t, err)
-+
-+	var out strings.Builder
-+	require.NoError(t, tmpl.Execute(&out, Docker{
-+		BaseImage: "scratch", GoRelPath: ".", GoMainFrom: "main.go", ExeFile: "main",
-+		Argument: `, "-f", "etc/main.yaml"`,
-+	}))
-+	require.Contains(t, out.String(), "COPY --chown=10001:10001 ./etc /app/etc\n")
-+	require.Contains(t, out.String(), "USER 10001:10001\n")
-+}
-```
-
-**File**: `tools/goctl/kube/deployment.tpl` (modified, +30/-6)
-```diff
-@@ -17,9 +17,33 @@ spec:
-         app: {{.Name}}
-     spec:{{if .ServiceAccount}}
-       serviceAccountName: {{.ServiceAccount}}{{end}}
-+      securityContext:
-+        runAsNonRoot: true
-+        # Match the non-root UID and GID in the generated Dockerfile.
-+        runAsUser: 10001
-+        runAsGroup: 10001
-+        # Give this group access to writable volumes such as emptyDir.
-+        fsGroup: 10001
-+        seccompProfile:
-+          type: RuntimeDefault
-+        {{- $lowestPort := .Port}}
-+        {{- if and (gt .TargetPort 0) (lt .TargetPort $lowestPort)}}
-+        {{- $lowestPort = .TargetPort}}
-+        {{- end}}
-+        {{- if and (gt $lowestPort 0) (lt $lowestPort 1024)}}
-+        # Allow the configured low port without adding Linux capabilities.
-+        sysctls:
-+        - name: net.ipv4.ip_unprivileged_port_start
-+          value: "{{$lowestPort}}"
-+        {{- end}}
-       containers:
-       - name: {{.Name}}
-         image: {{.Image}}
-+        securityContext:
-+          allowPrivilegeEscalation: false
-+          readOnlyRootFilesystem: true
-+          capabilities:
-+            drop: ["ALL"]
-         {{if .ImagePullPolicy}}imagePullPolicy: {{.ImagePullPolicy}}
-         {{end}}ports:
-         - containerPort: {{.Port}}
-@@ -40,15 +64,15 @@ spec:
-           limits:
-             cpu: {{.LimitCpu}}m
-             memory: {{.LimitMem}}Mi
-+        # For file logging, mount a writable volume outside /app and set Log.Path to its mount path.
-         volumeMounts:
--        - name: timezone
--          mountPath: /etc/localtime
-+        - name: tmp
-+          mountPath: /tmp
-       {{if .Secret}}imagePullSecrets:
-       - name: {{.Secret}}
-       {{end}}volumes:
--        - name: timezone
--          hostPath:
--            path: /usr/share/zoneinfo/Asia/Shanghai
-+      - name: tmp
-+        emptyDir: {}
- 
- ---
- 
-@@ -94,7 +118,7 @@ spec:
- 
- ---
- 
--apiVersion: autoscaling/v2beta2
-+apiVersion: autoscaling/v2
- kind: HorizontalPodAutoscaler
- metadata:
-   name: {{.Name}}-hpa-m
-```
-
-**File**: `tools/goctl/kube/job.tpl` (modified, +20/-6)
-```diff
-@@ -11,9 +11,23 @@ spec:
-       template:
-         spec:{{if .ServiceAccount}}
-           serviceAccountName: {{.ServiceAccount}}{{end}}
--	      {{end}}containers:
-+          securityContext:
-+            runAsNonRoot: true
-+            # Match the non-root UID and GID in the generated Dockerfile.
-+            runAsUser: 10001
-+            runAsGroup: 10001
-+            # Give this group access to writable volumes such as emptyDir.
-+            fsGroup: 10001
-+            seccompProfile:
-+              type: RuntimeDefault
-+          containers:
-           - name: {{.Name}}
-             image: # todo image url
-+            securityContext:
-+              allowPrivilegeEscalation: false
-+              readOnlyRootFilesystem: true
-+              capabilities:
-+                drop: ["ALL"]
-             resources:
-               requests:
-                 cpu: {{.RequestCpu}}m
-@@ -25,13 +39,13 @@ spec:
-             - ./{{.ServiceName}}
-             - -f
-             - ./{{.Name}}.yaml
-+            # For file logging, mount a writable volume outside /app and set Log.Path to its mount path.
-             volumeMounts:
--            - name: timezone
--              mountPath: /etc/localtime
-+            - name: tmp
-+              mountPath: /tmp
-           imagePullSecrets:
-           - name: # registry secret, if no, remove this
-           restartPolicy: OnFailure
-           volumes:
--          - name: timezone
--            hostPath:
--              path: /usr/share/zoneinfo/Asia/Shanghai
-+          - name: tmp
-+            emptyDir: {}
-```
-
-**File**: `tools/goctl/kube/kube.go` (modified, +4/-0)
-```diff
-@@ -135,6 +135,10 @@ func GenTemplates() error {
- 
- // RevertTemplate reverts the given template file to the default value.
- func RevertTemplate(name string) error {
-+	if name == jobTemplateFile {
-+		return pathx.CreateTemplate(category, name, jobTemplate)
-+	}
-+
- 	return pathx.CreateTemplate(category, name, deploymentTemplate)
- }
- 
-```
-
-**File**: `tools/goctl/kube/kube_test.go` (added, +128/-0)
-```diff
-@@ -0,0 +1,128 @@
-+package kube
+@@ -0,0 +1,57 @@
++package gateway
 +
 +import (
-+	"bytes"
-+	"testing"
-+	"text/template"
-+
-+	"github.com/stretchr/testify/require"
-+	"gopkg.in/yaml.v2"
++	"net/http"
++	"strings"
 +)
 +
-+func TestWorkloadTemplateSecurityContext(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		template string
-+		podPath  []string
-+	}{
-+		{"deployment", deploymentTemplate, []string{"spec", "template", "spec"}},
-+		{"job", jobTemplate, []string{"spec", "jobTemplate", "spec", "template", "spec"}},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			tmpl, err := template.New(test.name).Parse(test.template)
-+			require.NoError(t, err)
++// hopByHopHeaders are the connection-specific header fields that only apply to
++// a single connection, so a proxy must not forward them, see
++// https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1
++var hopByHopHeaders = []string{
++	"Connection",
++	"Proxy-Connection",
++	"Keep-Alive",
++	"Proxy-Authenticate",
++	"Proxy-Authorization",
++	"TE",
++	"Trailer",
++	"Transfer-Encoding",
++	"Upgrade",
++}
 +
-+			for _, account := range []string{"", "service-account"} {
-+				var out bytes.Buffer
-+				err = tmpl.Execute(&out, struct {
-+					Deployment
-+					SuccessfulJobsHistoryLimit int
-+					Schedule                   string
-+					ServiceName                string
-+				}{
-+					Deployment: Deployment{
-+						Name: "service", Namespace: "default", Image: "example/service",
-+						ServiceAccount: account, Secret: "registry-secret",
-+					},
-+					SuccessfulJobsHistoryLimit: 1,
-+					Schedule:                   "0 0 * * *",
-+					ServiceName:                "logs",
-+				})
-+				require.NoError(t, err)
-+
-+				var pod map[any]any
-+				require.NoError(t, yaml.NewDecoder(&out).Decode(&pod))
-+				for _, key := range test.podPath {
-+					require.IsType(t, map[any]any{}, pod[key])
-+					pod = pod[key].(map[any]any)
-+				}
-+
-+				if account == "" {
-+					require.NotContains(t, pod, "serviceAccountName")
-+				} else {
-+					require.Equal(t, account, pod["serviceAccountName"])
-+				}
-+				require.Equal(t, map[any]any{
-+					"runAsNonRoot": true, "runAsUser": 10001, "runAsGroup": 10001, "fsGroup": 10001,
-+					"seccompProfile": map[any]any{"type": "RuntimeDefault"},
-+				}, pod["securityContext"])
-+
-+				require.IsType(t, []any{}, pod["containers"])
-+				containers := pod["containers"].([]any)
-+				require.Len(t, containers, 1)
-+				require.IsType(t, map[any]any{}, containers[0])
-+				container := containers[0].(map[any]any)
-+				require.Equal(t, map[any]any{
-+					"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true,
-+					"capabilities": map[any]any{"drop": []any{"ALL"}},
-+				}, container["securityContext"])
-+				require.Equal(t, []any{
-+					map[any]any{"name": "tmp", "mountPath": "/tmp"},
-+				}, container["volumeMounts"])
-+				require.Equal(t, []any{
-+					map[any]any{"name": "tmp", "emptyDir": map[any]any{}},
-+				}, pod["volumes"])
++// copyResponseHeaders copies the headers of the upstream response to the
++// client, leaving out the connection-specific ones. The client only talks to
++// the gateway, so "Keep-Alive" or "Proxy-Authenticate" of the upstream would
++// describe a connection it does not have.
++func copyResponseHeaders(dst, src http.Header) {
++	connectionHeaders := make(map[string]struct{})
++	for _, value := range src.Values("Connection") {
++		for option := range strings.SplitSeq(value, ",") {
++			if option = strings.TrimSpace(option); len(option) > 0 {
++				connectionHeaders[http.CanonicalHeaderKey(option)] = struct{}{}
 +			}
-+		})
++		}
++	}
++
++	for key, values := range src {
++		_, connectionSpecific := connectionHeaders[http.CanonicalHeaderKey(key)]
++		if connectionSpecific || isHopByHopHeader(key) {
++			continue
++		}
++
++		for _, value := range values {
++			dst.Add(key, value)
++		}
 +	}
 +}
 +
-+func TestDeploymentTemplateLowPorts(t *testing.T) {
-+	tmpl, err := template.New("deployment").Parse(deploymentTemplate)
-+	require.NoError(t, err)
-+
-+	tests := []struct {
-+		name       string
-+		port       int
-+		targetPort int
-+		threshold  string
-+	}{
-+		{"low container port", 80, 8080, "80"},
-+		{"low target port", 8080, 443, "443"},
-+		{"two low ports", 443, 80, "80"},
-+		{"unprivileged ports", 1024, 8080, ""},
++func isHopByHopHeader(key string) bool {
++	for _, hopByHop := range hopByHopHeaders {
++		if strings.EqualFold(key, hopByHop) {
++			return true
++		}
 +	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			var out bytes.Buffer
-+			require.NoError(t, tmpl.Execute(&out, Deployment{
-+				Name: "service", Namespace: "default", Image: "example/service",
-+				Port: test.port, TargetPort: test.targetPort,
-+			}))
 +
-+			var deployment struct {
-+				Spec struct {
-+					Template struct {
-+						Spec struct {
-+							SecurityContext struct {
-+								Sysctls []map[string]string
-+							} `yaml:"securityContext"`
-+						}
-+					}
-+				}
-+			}
-+			require.NoError(t, yaml.NewDecoder(&out).Decode(&deployment))
-+			sysctls := deployment.Spec.Template.Spec.SecurityContext.Sysctls
-+			if test.threshold == "" {
-+				require.Empty(t, sysctls)
++	return false
++}
+```
+
+**File**: `gateway/headers_test.go` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++package gateway
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++func TestCopyResponseHeadersDropsHopByHop(t *testing.T) {
++	src := http.Header{}
++	src.Set("Content-Type", "text/csv")
++	src.Set("X-Request-Id", "abc")
++	src.Add("Connection", "keep-alive, x-UPSTREAM-Hop")
++	src.Add("Connection", " X-Second-Hop ")
++	src.Set("X-Upstream-Hop", "upstream-only")
++	src.Set("X-Second-Hop", "upstream-only")
++	src.Set("Keep-Alive", "timeout=5")
++	src.Set("Proxy-Authenticate", "Basic realm=upstream")
++	src.Set("Proxy-Authorization", "Basic dXNlcjpwYXNz")
++	src.Set("Upgrade", "h2c")
++	src.Set("TE", "trailers")
++	src.Set("Trailer", "X-Checksum")
++	src.Set("Transfer-Encoding", "chunked")
++	src.Set("Proxy-Connection", "keep-alive")
++
++	dst := http.Header{}
++	dst.Set("X-Second-Hop", "gateway")
++	copyResponseHeaders(dst, src)
++
++	assert.Equal(t, "text/csv", dst.Get("Content-Type"))
++	assert.Equal(t, "abc", dst.Get("X-Request-Id"))
++	assert.Equal(t, []string{"gateway"}, dst.Values("X-Second-Hop"))
++	for _, key := range []string{
++		"Connection", "Keep-Alive", "Proxy-Authenticate", "Proxy-Authorization",
++		"Upgrade", "TE", "Trailer", "Transfer-Encoding", "Proxy-Connection", "X-Upstream-Hop",
++	} {
++		assert.Empty(t, dst.Values(key), key)
++	}
++}
++
++func TestCopyResponseHeadersKeepsEveryValue(t *testing.T) {
++	src := http.Header{}
++	src.Add("Set-Cookie", "a=1")
++	src.Add("Set-Cookie", "b=2")
++
++	dst := http.Header{}
++	copyResponseHeaders(dst, src)
++
++	assert.Equal(t, []string{"a=1", "b=2"}, dst.Values("Set-Cookie"))
++}
++
++func TestHttpToHttpDropsHopByHopResponseHeaders(t *testing.T) {
++	upstream := httptest.NewServer(http.HandlerFunc(
++		func(w http.ResponseWriter, _ *http.Request) {
++			w.Header().Set("Content-Type", "text/plain")
++			w.Header().Set("X-Request-Id", "abc")
++			w.Header().Set("Connection", "keep-alive, x-upstream-hop")
++			w.Header().Set("X-Upstream-Hop", "upstream-only")
++			w.Header().Set("Keep-Alive", "timeout=5")
++			w.Header().Set("Proxy-Authenticate", "Basic realm=upstream")
++			w.Header().Set("Upgrade", "h2c")
++			w.WriteHeader(http.StatusOK)
++			_, _ = w.Write([]byte("body"))
++		}))
++	defer upstream.Close()
++
++	handler := new(Server).buildHttpHandler(&HttpClientConf{
++		Target: upstream.Listener.Addr().String(),
++	})
++
++	w := httptest.NewRecorder()
++	r := httptest.NewRequest(http.MethodGet, "/test", nil)
++	handler.ServeHTTP(w, r)
++
++	resp := w.Result()
++	defer resp.Body.Close()
++
++	assert.Equal(t, http.StatusOK, resp.StatusCode)
++	assert.Equal(t, "text/plain", resp.Header.Get("Content-Type"))
++	assert.Equal(t, "abc", resp.Header.Get("X-Request-Id"))
++	// The client keeps its connection to the gateway, not to the upstream.
++	for _, key := range []string{"Connection", "Keep-Alive", "Proxy-Authenticate", "Upgrade", "X-Upstream-Hop"} {
++		assert.Empty(t, resp.Header.Values(key), key)
++	}
++	assert.Equal(t, "body", w.Body.String())
++}
+```
+
+**File**: `gateway/server.go` (modified, +1/-5)
+```diff
+@@ -207,11 +207,7 @@ func (s *Server) buildHttpHandler(target *HttpClientConf) http.HandlerFunc {
+ 		}
+ 		defer resp.Body.Close()
+ 
+-		for key, values := range resp.Header {
+-			for _, value := range values {
+-				w.Header().Add(key, value)
+-			}
+-		}
++		copyResponseHeaders(w.Header(), resp.Header)
+ 
+ 		w.WriteHeader(resp.StatusCode)
+ 		if _, err = io.Copy(w, resp.Body); err != nil {
+```
+
+---
+
+### Incident Patch 2: `a4b41763` (2026-12-13)
+**Commit Message**: fix(goctl): allow multiple hyphens in API prefixes (#5917)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `tools/goctl/pkg/parser/api/parser/analyzer_test.go` (modified, +31/-0)
+```diff
+@@ -109,6 +109,37 @@ func Test_Parse(t *testing.T) {
+ 	)
+ }
+ 
++func TestParsePrefixWithMultipleHyphens(t *testing.T) {
++	const api = `syntax = "v1"
++
++@server (
++	prefix: %s
++)
++service demo-api {
++	@handler PingHandler
++	get /ping
++}
++`
++	for _, prefix := range []string{
++		"/second-certification-audit",
++		"/agent/second-certification-audit",
++		"agent/second-certification-audit",
++		"second-certification-audit/agent",
++	} {
++		t.Run(prefix, func(t *testing.T) {
++			apiSpec, err := Parse("demo.api", fmt.Sprintf(api, prefix))
++			if !assert.NoError(t, err) {
 +				return
 +			}
 +
-+			require.Equal(t, []map[string]string{{
-+				"name":  "net.ipv4.ip_unprivileged_port_start",
-+				"value": test.threshold,
-+			}}, sysctls)
++			routes := apiSpec.Service.JoinPrefix().Routes()
++			if assert.Len(t, routes, 1) {
++				assert.Equal(t, "/"+strings.TrimPrefix(prefix, "/")+"/ping", routes[0].Path)
++			}
 +		})
 +	}
 +}
++
+ func TestParse_importedGroupOrderIsStable(t *testing.T) {
+ 	dir := t.TempDir()
+ 	for i, prefix := range []string{"/s1", "/s2", "/s3", "/s4"} {
+```
+
+**File**: `tools/goctl/pkg/parser/api/parser/parser.go` (modified, +2/-8)
+```diff
+@@ -1177,7 +1177,7 @@ func (p *Parser) parseAtServerKVExpression() *ast.KVExpr {
+ 		}
+ 
+ 		pathText += p.curTok.Text
+-		if p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
++		for p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
+ 			if !p.nextToken() {
+ 				return nil
+ 			}
+@@ -1285,12 +1285,6 @@ func (p *Parser) parseAtServerKVExpression() *ast.KVExpr {
+ 					break
+ 				}
+ 			}
+-
+-			valueTok.Type = token.PATH
+-			node := ast.NewTokenNode(valueTok)
+-			node.SetLeadingCommentGroup(leadingCommentGroup)
+-			expr.Value = node
+-			return expr
+ 		}
+ 	}
+ 
+@@ -1317,7 +1311,7 @@ func (p *Parser) parseAtServerKVExpression() *ast.KVExpr {
+ 			}
+ 
+ 			pathText += p.curTok.Text
+-			if p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
++			for p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
+ 				if !p.nextToken() {
+ 					return nil
+ 				}
+```
+
+---
+
+### Incident Patch 3: `929f26de` (2026-12-13)
+**Commit Message**: fix(mapping): reject NaN in range validation (#5930)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/mapping/unmarshaler_test.go` (modified, +59/-0)
+```diff
+@@ -4061,6 +4061,65 @@ func TestUnmarshalNumberRangeFloatOutOfRange(t *testing.T) {
+ 	}, &in4))
+ }
+ 
++func TestUnmarshalNumberRangeFloatNaN(t *testing.T) {
++	type formReq struct {
++		Ratio float64 `form:"ratio,range=[0:1]"`
++	}
++	type pathReq struct {
++		Ratio float64 `path:"ratio,range=[0:1]"`
++	}
++	type jsonReq struct {
++		Ratio float64 `json:"ratio,string,range=[0:1]"`
++	}
++
++	formUnmarshaler := NewUnmarshaler("form", WithStringValues(), WithOpaqueKeys(), WithFromArray())
++	pathUnmarshaler := NewUnmarshaler("path", WithStringValues(), WithOpaqueKeys())
++
++	tests := []struct {
++		value   string
++		wantErr bool
++	}{
++		{value: "0.5"},
++		{value: "2", wantErr: true},
++		{value: "Inf", wantErr: true},
++		{value: "-Inf", wantErr: true},
++		{value: "NaN", wantErr: true},
++		{value: "nan", wantErr: true},
++	}
++
++	for _, test := range tests {
++		t.Run(test.value, func(t *testing.T) {
++			var f formReq
++			err := formUnmarshaler.Unmarshal(map[string]any{
++				"ratio": []string{test.value},
++			}, &f)
++			if test.wantErr {
++				assert.ErrorIs(t, err, errNumberRange, "form")
++			} else {
++				assert.NoError(t, err, "form")
++			}
++
++			var p pathReq
++			err = pathUnmarshaler.Unmarshal(map[string]any{
++				"ratio": test.value,
++			}, &p)
++			if test.wantErr {
++				assert.ErrorIs(t, err, errNumberRange, "path")
++			} else {
++				assert.NoError(t, err, "path")
++			}
++
++			var j jsonReq
++			err = UnmarshalJsonBytes([]byte(`{"ratio":"`+test.value+`"}`), &j)
++			if test.wantErr {
++				assert.ErrorIs(t, err, errNumberRange, "json")
++			} else {
++				assert.NoError(t, err, "json")
++			}
++		})
++	}
++}
++
+ func TestUnmarshalRangeError(t *testing.T) {
+ 	type inner1 struct {
+ 		Value int `key:",range="`
+```
+
+**File**: `core/mapping/utils.go` (modified, +5/-0)
+```diff
+@@ -632,6 +632,11 @@ func validateNumberRange(fv float64, nr *numberRange) error {
+ 		return nil
+ 	}
+ 
++	// NaN is not comparable, so it can't be within any range.
++	if math.IsNaN(fv) {
++		return errNumberRange
++	}
++
+ 	if (nr.leftInclude && fv < nr.left) || (!nr.leftInclude && fv <= nr.left) {
+ 		return errNumberRange
+ 	}
+```
+
+**File**: `core/mapping/utils_test.go` (modified, +10/-0)
+```diff
+@@ -1,6 +1,7 @@
+ package mapping
+ 
+ import (
++	"math"
+ 	"reflect"
+ 	"testing"
+ 
+@@ -311,6 +312,15 @@ func TestValidateValueRange(t *testing.T) {
+ 		assert.NoError(t, validateNumberRange(1.2, nil))
+ 	})
+ 
++	t.Run("nan number range", func(t *testing.T) {
++		assert.ErrorIs(t, validateNumberRange(math.NaN(), &numberRange{
++			left:         0,
++			leftInclude:  true,
++			right:        1,
++			rightInclude: true,
++		}), errNumberRange)
++	})
++
+ 	t.Run("bad float", func(t *testing.T) {
+ 		assert.Error(t, validateValueRange("a", &fieldOptionsWithContext{
+ 			Range: &numberRange{},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5927** (2026-12-06): fix(goctl): harden container and Kubernetes defaults (@kevwan)
-- **PR #5921** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.2 in /tools/goctl (@dependabot[bot])
-- **PR #5920** (closed): chore(deps): update Go 1.25 compatible dependencies (@kevwan)
-- **PR #5919** (2026-12-01): chore(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #5918** (2026-12-05): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0 in /tools/goctl (@dependabot[bot])
-- **PR #5916** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.0 (@dependabot[bot])
+- **PR #5935** (closed): chore(deps): bump k8s.io/apimachinery from 0.35.9 to 0.37.3 (@dependabot[bot])
+- **PR #5934** (2026-12-13): chore(deps): bump github.com/alicebob/miniredis/v2 from 2.40.0 to 2.41.0 (@dependabot[bot])
+- **PR #5933** (closed): chore(deps): bump k8s.io/client-go from 0.35.9 to 0.37.3 (@dependabot[bot])
+- **PR #5932** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/zipkin from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5931** (2026-12-13): chore(deps): bump github.com/modelcontextprotocol/go-sdk from 1.8.0 to 1.9.0 (@dependabot[bot])
+- **PR #5930** (2026-12-13): fix(mapping): reject NaN in range validation (@aliassar)
 
 ---
 
@@ -1671,33 +1738,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. goctl): harden container and Kubernetes defaults
+## X. gateway): drop hop-by-hop headers from proxied responses
 
 **RULE**:
-When implementing operations in `tools/goctl/docker/docker.tpl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gateway/headers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58353ec0`: goctl): harden container and Kubernetes defaults. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0edc0437`: gateway): drop hop-by-hop headers from proxied responses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/docker/docker.tpl`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `gateway/headers.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-COPY --chown=10001:10001 {{.GoRelPath}}/etc /app/etc
-# Default non-root UID:GID. Numeric IDs work in scratch without user or group entries.
-USER 10001:10001
+package gateway
+
+import (
+	"net/http"
+	"strings"
+)
+
+// hopByHopHeaders are the connection-specific header fields that only apply to
+// a single connection, so a proxy must not forward them, see
+// https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1
+var hopByHopHeaders = []string{
+	"Connection",
+	"Proxy-Connection",
+	"Keep-Alive",
+	"Proxy-Authenticate",
+	"Proxy-Authorization",
+	"TE",
+	"Trailer",
+	"Transfer-Encoding",
+	"Upgrade",
+}
+
+// copyResponseHeaders copies the headers of the upstream response to the
+// client, leaving out the connection-specific ones. The client only talks to
+// the gateway, so "Keep-Alive" or "Proxy-Authenticate" of the upstream would
+// describe a connection it does not have.
+func copyResponseHeaders(dst, src http.Header) {
+	connectionHeaders := make(map[string]struct{})
+	for _, value := range src.Values("Connection") {
+		for option := range strings.SplitSeq(value, ",") {
+			if option = strings.TrimSpace(option); len(option) > 0 {
+				connectionHeaders[http.CanonicalHeaderKey(option)] = struct{}{}
+			}
+		}
+	}
+
+	for key, values := range src {
+		_, connectionSpecific := connectionHeaders[http.CanonicalHeaderKey(key)]
+		if connectionSpecific || isHopByHopHeader
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-COPY {{.GoRelPath}}/etc /app/etc
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58353ec0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0edc0437` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

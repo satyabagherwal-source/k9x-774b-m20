@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T09:47:22.612Z",
-    "lastVerified": "2026-12-13T09:47:22.612Z",
+    "lastChecked": "2026-12-13T10:05:36.595Z",
+    "lastVerified": "2026-12-13T10:05:36.595Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -226,11 +226,21 @@
     "lastVerified": "2026-12-13T07:09:21.305Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-13T08:53:58.327Z",
-    "revisionIdentifier": "f061d326",
-    "lastVerified": "2026-12-13T08:53:58.327Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T10:05:31.418Z",
+    "lastVerified": "2026-12-13T10:05:31.418Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "314ac1ae00da512199893fae6940b863d521df6b48205c0c2509be28d17a2610",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -923,5 +933,77 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ajeetdsouza-zoxide": {
+    "name": "zoxide",
+    "officialUrl": "https://github.com/ajeetdsouza/zoxide",
+    "lastChecked": "2026-12-13T10:05:11.325Z",
+    "revisionIdentifier": "155acd3c",
+    "lastVerified": "2026-12-13T10:05:11.325Z"
+  },
+  "hf-contrastive-lm-clm-v0.1-8b": {
+    "name": "Contrastive-LM/CLM-v0.1-8B",
+    "officialUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T10:05:13.989Z",
+    "lastVerified": "2026-12-13T10:05:13.989Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+    "contentHash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "maotoumao-musicfree": {
+    "name": "maotoumao/MusicFree",
+    "officialUrl": "https://github.com/maotoumao/MusicFree",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T10:05:20.756Z",
+    "lastVerified": "2026-12-13T10:05:20.756Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-maotoumao-musicfree",
+    "contentHash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zeromicro-go-zero": {
+    "name": "zeromicro/go-zero",
+    "officialUrl": "https://github.com/zeromicro/go-zero",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-13T10:05:24.156Z",
+    "lastVerified": "2026-12-13T10:05:24.156Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "f7c0c7b2994c65310731799affb388a0f7806b31165ed6d644505a80a602b24d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "cryfs-cryfs": {
+    "name": "cryfs",
+    "officialUrl": "https://github.com/cryfs/cryfs",
+    "lastChecked": "2026-12-13T10:05:21.322Z",
+    "revisionIdentifier": "e2da97b1",
+    "lastVerified": "2026-12-13T10:05:21.322Z"
+  },
+  "neondatabase-neon": {
+    "name": "neon",
+    "officialUrl": "https://github.com/neondatabase/neon",
+    "lastChecked": "2026-12-13T10:05:24.390Z",
+    "revisionIdentifier": "fa504217",
+    "lastVerified": "2026-12-13T10:05:24.390Z"
   }
 }
