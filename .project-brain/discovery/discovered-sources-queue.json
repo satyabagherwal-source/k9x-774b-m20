@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T16:50:06.978Z",
+  "updated_at": "2026-12-13T17:03:56.709Z",
   "stats": {
-    "total_discovered": 17949,
-    "approved_pending_harvest": 17077,
+    "total_discovered": 17953,
+    "approved_pending_harvest": 17081,
     "harvested_count": 0,
     "rejected_count": 872,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17018,
+      "COMMUNITY_AND_EXPERT": 17022,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -388804,6 +388804,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
         "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-1C55EE86E183": {
+      "id": "SRC-1C55EE86E183",
+      "url": "https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021",
+      "title": "https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T17:03:56.380Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-EB3A8B08B8A2": {
+      "id": "SRC-EB3A8B08B8A2",
+      "url": "https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de",
+      "title": "https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T17:03:56.493Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-D8DC58C4647E": {
+      "id": "SRC-D8DC58C4647E",
+      "url": "https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03",
+      "title": "https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T17:03:56.602Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-6D474609362D": {
+      "id": "SRC-6D474609362D",
+      "url": "https://github.com/user-attachments/assets/19557fd6-6745-4907-9090",
+      "title": "https://github.com/user-attachments/assets/19557fd6-6745-4907-9090",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T17:03:56.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
       }
     }
   }

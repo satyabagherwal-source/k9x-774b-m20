@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T16:50:10.829Z",
+  "last_updated": "2026-12-13T17:03:59.189Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35184,
+  "total_items": 35187,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215880,7 +215880,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "1778b036cbf7b534a1e0182caf7fb74326743cfbd775347b50b18ae77728576d",
+      "content_hash": "380d4855f324f1b209ea7bf82178f4f64fca8ef0202c0182436d6bd983b52653",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -215889,7 +215889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:15:06.046Z",
+      "verified_at": "2026-12-13T17:03:41.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215906,9 +215906,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "0a47f54f6cc18e12f36e1ee578ed5c3695f226eda468dac695d9d4b5a9a77331",
+      "content_hash": "8f1e8e93138cff8e3e059350f651da17f52aa5c5b6c0a63134068d4961dc03b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T21:15:06.971Z"
+      "persisted_at": "2026-12-13T17:03:42.355Z"
     },
     "learn-github-karakeep-app-karakeep": {
       "learning_id": "learn-github-karakeep-app-karakeep",
@@ -216046,9 +216046,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d9874c4f74ff28811d3a2d5cb58db8ca2f91b3e5bc1d0edff958d847eb0b942",
+      "content_hash": "9a65229c9e95b80eb959cb98274974749c6b54a68440b3655bcaf570d3aff91f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T21:15:27.828Z"
+      "persisted_at": "2026-12-13T17:03:56.014Z"
     },
     "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release": {
       "item_id": "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release",
@@ -235100,9 +235100,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "652098b4ae404b4a91ccdf6da6231afc59080ccc6eb6284e6446751162ec98c9",
+      "content_hash": "40251ba1de8ef5700e60c5dc2696d6867847ef47fcd51dc1053c5875580cffd8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T16:50:10.519Z"
+      "persisted_at": "2026-12-13T17:03:58.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235112,9 +235112,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dac486fa13c6b5dbb015030090652983d28e00e8a5ced8bd4a855d51d1a52ab0",
+      "content_hash": "f9199aba542e25e4e8dbe83eeff18d5d5aac81dc8d4ee9b604eebf546f53bc02",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:50:10.829Z"
+      "persisted_at": "2026-12-13T17:03:59.189Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -235597,8 +235597,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "6acffa52",
-      "content_hash": "e07404b9cee81ca8d78bc8dfde370323d1323b9cad1f3d827a2491d90d6755e7",
+      "source_version": "25e19f35",
+      "content_hash": "dc972be78ec29ac669b5cf041f9e45f5560fb1e2c915735d72a9d25ce4dca80a",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -235741,6 +235741,11 @@
           "number": 13753,
           "title": "Restore the blue accent, keep the new dark surfaces",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13877,
+          "title": "keep the namespace pick when opening GitOps objects",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235748,7 +235753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T20:22:51.189Z",
+      "verified_at": "2026-12-13T17:03:51.429Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235790,10 +235795,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "6acffa52",
-      "content_hash": "fddc2479c85782738b6cbc93dbda75c5b1d10405ac23587eb6edb29ec13a96f2",
+      "source_version": "25e19f35",
+      "content_hash": "7aa7562a90374afa3485cfe05c3af8354247f9409a7333bb5a73dceab4f2fd61",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T20:22:52.472Z"
+      "persisted_at": "2026-12-13T17:03:52.390Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -235802,10 +235807,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "6acffa52",
-      "content_hash": "1405111cea25278d352fc9bba0f97877c0fe45e8d77379ce369b7ba26a065313",
+      "source_version": "25e19f35",
+      "content_hash": "d298021788264e47a4248c48b9c62d94b59697c03a574237f4c4c9a3ac3533d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:22:53.150Z"
+      "persisted_at": "2026-12-13T17:03:52.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -235839,9 +235844,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "7350fa8d9a331dfc093a5f60090bad8a6a5452c200f1f602491cec9b2b1530d7",
+      "content_hash": "8bc1619c021990de75d3c5c91fe20ba9503c87482bb8dde7ed96bc9268a13141",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T20:23:02.034Z"
+      "persisted_at": "2026-12-13T17:03:57.380Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -235851,9 +235856,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d9cb33ae163ebcef3715a3e267508bb5d9937028d7b76449ea3b970f3c79b4f",
+      "content_hash": "31261bd155ede4d328c1e00f61b270ab3729ffc2fef88d7f6d3fab8d36c17f0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:23:02.733Z"
+      "persisted_at": "2026-12-13T17:03:57.649Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -454600,13 +454605,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XLSG-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FCYC-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5d5d2fc7accc835f198592decb5e22f2ac5d9601d964543c77b56f6d1a3ebca",
+      "content_hash": "9deb39aecc8019d1f43cfbedf692fb2e47882a94c5c6bc278745a215d8662df0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T16:50:10.193Z"
+      "persisted_at": "2026-12-13T17:03:58.548Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -491613,6 +491618,44 @@
       "content_hash": "9529f69030dd26a231e46d1e0cf013530379763e6e49ad922d3ee09f5f9ad725",
       "domain_letter": "K",
       "persisted_at": "2026-12-13T16:09:45.977Z"
+    },
+    "rule-13877": {
+      "learning_id": "rule-13877",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13877,
+      "title": "keep the namespace pick when opening GitOps objects",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "25e19f35",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T17:03:51.429Z"
+    },
+    "candidate_directive-keep-the-namespace-pick-when-opening-gitops-objects": {
+      "item_id": "candidate_directive-keep-the-namespace-pick-when-opening-gitops-objects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F7XE-keep-the-namespace-pick-when-opening-gitops-objects.md",
+      "title": "keep the namespace pick when opening GitOps objects",
+      "repository": "skyhook-io/radar",
+      "source_version": "25e19f35",
+      "content_hash": "93f8caf0c6c896b65209aff0dd7eea6b460f43f4d0c9de891788a3a7499ce25a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T17:03:52.041Z"
+    },
+    "candidate_directive-gitops-keep-the-namespace-pick-when-opening-gitops-objects": {
+      "item_id": "candidate_directive-gitops-keep-the-namespace-pick-when-opening-gitops-objects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FBU9-gitops-keep-the-namespace-pick-when-opening-gitops-objects.md",
+      "title": "gitops): keep the namespace pick when opening GitOps objects",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40289b1c29a2b3858e6028353cf1133de7220fdf3583539c40e46f692536663c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T17:03:57.112Z"
     }
   },
   "ai-builder-brain": {

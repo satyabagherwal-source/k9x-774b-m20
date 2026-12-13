@@ -18715,3 +18715,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-13T16:49:19.472Z |
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `f26f752a` | Multi-dimensional audit evidence | 2026-12-13T16:49:25.242Z |
 | `learn-dom-h-4dd8e169` | `project://i18next-react-i18next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md` | 2026-12-13T16:50:02.338Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-13T17:03:42.047Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `25e19f35` | Multi-dimensional audit evidence | 2026-12-13T17:03:51.728Z |

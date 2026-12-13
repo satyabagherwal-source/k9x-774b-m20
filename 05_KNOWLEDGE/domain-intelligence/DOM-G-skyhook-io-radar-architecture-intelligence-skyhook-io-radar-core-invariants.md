@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "6acffa52",
+  "source_version": "25e19f35",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T20:22:52.089Z",
+  "timestamp": "2026-12-13T17:03:52.034Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `6acffa52`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T20:22:52.089Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `25e19f35`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T17:03:52.034Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), E (Creative Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T20:22:49.432Z  
+> **Harvest Timestamp**: 2026-12-13T17:03:50.379Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4421 stars
+- **Stars / Engagement**: 4422 stars
 
 ---
 
@@ -2326,11 +2326,11 @@ func (s *Store) saveLocked(st State) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3087** (2026-12-03): **"Missing ConfigMap" reported as critical for a volume no container mounts**
-  *Symptoms*: ## Describe the bug  Radar reports a critical `missing_config_ref` issue, with the cause "so the pod can't start", for a pod volume that references a nonexistent ConfigMap even when no container mounts that volume. The kubelet skips volumes that no container references, so the pod starts and runs normally. The finding's cause and suggested action are wrong in this case.  ## To reproduce  1. Apply a workload whose pod spec declares a ConfigMap volume that no container mounts, where the ConfigMap does not exist. The upstream SeaweedFS Helm chart (4.20.0) does this out of the box: its filer StatefulSet always declares `db-schema-config-volume` pointing at `<fullname>-db-init-config`, never creates that ConfigMap, and no container mounts the volume. 2. Confirm the pod is Running and Ready. 3. Call the `issues` MCP tool on `/mcp-readonly` (or open the Issues view). 4. See a critical "Missing ConfigMap" issue for the workload:  ```json {   "severity": "critical",   "source": "missing_ref",   "category": "missing_config_ref",   "kind": "StatefulSet",   "reason": "Missing ConfigMap",   "message": "volume references ConfigMap \"seaweedfs-seaweedfs-db-init-config\" which does not exist",   "cause": "ConfigMap \"seaweedfs-seaweedfs-db-init-config\", referenced by the pod's volume, doesn't exist — so the pod can't start.",   "action": "Update the pod template (or recreate this Pod) to point the volume reference at an existing ConfigMap ..." } ```  A minimal pod showing the kubelet behavi
+- **Issue #3234** (2026-12-13): **GitOps list: the row menu (⋮) is off-screen in windows up to 1440 px wide**
+  *Symptoms*: ## Describe the bug  Each row of the GitOps list has a ⋮ menu (for Flux: Reconcile, Reconcile with source, Suspend / Resume). In windows up to 1440 px wide it is off-screen. The table is at least 1040 px wide. With the sidebar and the Filters panel open, a 1280 px window leaves 816 px for it, and a 1440 px window 976 px. The ⋮ column shows only after you scroll the table sideways. On macOS, where scrollbars stay hidden until you scroll, nothing on screen shows it is there.  We thought the list had no actions, so we opened each object's page to suspend it. That page then runs into #3233.  ## To reproduce  1. Make the window 1440 px wide. 2. Open GitOps in list view, with the sidebar and the Filters panel open. 3. The rows have no ⋮. Scroll the table sideways and it appears.  ## Expected behavior  The row menu can be reached without scrolling sideways, e.g. as a sticky last column, or next to the name.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/c0fb9453-c6b0-4a7c-ad34-8fbdd4727021" />  <img width="2880" height="1800" alt="2-row-menu-after-side-scroll-1440" src="https://github.com/user-attachments/assets/54c348b4-1f06-435e-bd26-48eb9dfa83de" />  <img width="3024" height="1800" alt="2-row-menu-visible-1512" src="https://github.com/user-attachments/assets/fcb43ae0-3fc6-4505-b13f-9a5118fa0d03" />  - Radar version: v1.23.1 and main 6acffa5, same result - Measured in Chrome: the ⋮ is hidde
 
-- **Issue #2784** (2026-11-27): **GitOps tree: a nested Flux HelmRelease or Kustomization reads Radar's estimate, not its own status (suspended shows Healthy)**
-  *Symptoms*: ## Describe the bug  In the GitOps tree of a Flux Kustomization, the Flux objects it applies (a child HelmRelease or Kustomization) are graded by Radar's topology instead of by their own status. A suspended child HelmRelease reads **Healthy**, and the header counts it among the healthy resources; on a real cluster we also saw one read **Unknown** while it upgraded. On its own page the same object reads Suspended.  The child is a declared node: `nodeFromTopology` gets the empty health of the Flux inventory entry and falls back to `healthFromTopology` ([builder.go#L311](https://github.com/skyhook-io/radar/blob/e02bbdaa3c06e36e13bdc02d7dc85975290f0b7c/pkg/gitops/tree/builder.go#L311)). The tree API shows it: the child's `healthSource` is `radar`, while the GitRepository and HelmRepository in the same tree read `controller`. The child's own `Ready` condition and `spec.suspend` are recorded only as data (`recordFluxReady`), never as its health.  On one cluster, 24 nested Flux nodes read this way.  ## To reproduce  1. A cluster with Flux, for example `./scripts/gitops-demo.sh up`. 2. Apply a Kustomization that applies a HelmRelease. This uses Flux's own example, pinned to a commit that works with Flux v2.4:     ```yaml    apiVersion: source.toolkit.fluxcd.io/v1    kind: GitRepository    metadata:      name: nested-example      namespace: flux-system    spec:      interval: 10m      url: https://github.com/fluxcd/flux2-kustomize-helm-example      ref:        commit: 386ef7488e05575d
+- **Issue #3233** (2026-12-13): **GitOps: opening an object resets the namespace picker to "All namespaces"**
+  *Symptoms*: ## Describe the bug  With one namespace picked in the header, opening a Flux object from the GitOps list switches Radar to "All namespaces". The empty pick is also sent to the server (`POST /api/cluster/namespace` with `{"namespaces":[]}`). The "GitOps" breadcrumb then leads back to a list of all namespaces. Browser Back restores the pick, because the previous URL still has `?namespaces=`.  Two more links that open a GitOps object do the same: - Applications → an app → "View Flux HelmRelease" - Helm → a release → `Managed by Flux · <namespace>/<name>`  In #2778 the team said most users stay in one namespace while they move between views, so the pick stays applied. These links drop it. This is how we run into it: pick our namespace, open GitOps, open a HelmRelease to suspend it, go back - the namespace is gone.  ## To reproduce  1. Pick one namespace, e.g. `podinfo`. The URL is `/gitops?namespaces=podinfo`. 2. On the GitOps list, click a HelmRelease row. 3. The detail page opens at `/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io`. The picker shows "All namespaces". 4. Click the "GitOps" breadcrumb: `/gitops`, still "All namespaces".  ## Expected behavior  The pick stays when an object is opened and when you go back. Some cross-view links already keep it, e.g. Applications → a Helm source.  ## Additional context  <img width="2880" height="1800" alt="1-namespace-picked-list-1440" src="https://github.com/user-attachments/assets/19557fd6-6745-4907-9090
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2347,241 +2347,506 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6acffa52` (2026-12-12)
-**Commit Message**: Restore the blue accent, keep the new dark surfaces (#3232)
+### Incident Patch 1: `99624e2b` (2026-12-13)
+**Commit Message**: fix(gitops): keep the namespace pick when opening GitOps objects (#3238)
 
-## Summary
+## Description
 
-Restores Radar's blue accent while the colour direction is reconsidered.
-Only the hue changes back; the rest of #3218 stays: the Radar Cloud dark
-surfaces, the neutral nav pill and the figure typeface.
+Opening a GitOps object reset the header namespace pick to "All
+namespaces". These links navigated to a URL without `?namespaces=`,
+which the app reads as an empty pick and saves.
 
-## What changed
+They now use the existing `useWorkspaceNavigate` / `withCrossViewParams`
+helpers, which carry `namespaces` and `ai-run`:
 
-- `--brand-50`…`--brand-900` return to the blue scale, and
-`--color-brand` / `--color-brand-light` to their earlier picks
-(`brand-600` / `brand-400`, `brand-700` / `--brand-text-on-dark`).
-- `--on-brand` is white again in both themes: the blue fills are dark
-enough to carry white, which is why it had dark ink only for bright
-emerald.
-- Topology's view switch, the GitOps, Traffic and filter-rail toggles,
-the filter count and Checks' cluster checkbox return to their fixed
-`skyhook-500/600` fills. In dark mode the blue accent (`#6A9FE0`) is too
-light for white text on a small toggle.
-- Everything else that reads the accent (buttons, the nav icon,
-selection tints, the topology focus ring) follows from the tokens.
-- DESIGN.md's accent description and tables follow.
+- GitOps list row, tree node, "GitOps" breadcrumb and parent link
+- Applications GitOps source link
+- "Managed by Flux" link in both Helm release drawers
+- Timeline app link and lane labels
+- Topology node click
+- GitOps links in the workload and investigation views
 
-## Testing
+The issue also lists the `WorkspaceFrame` kind links. Those already keep
+the pick, so they are unchanged.
 
-- `tsc` clean; k8s-ui topology, gitops, shared and checks tests and web
-traffic tests pass.
+## Type of change
 
-**File**: `DESIGN.md` (modified, +6/-6)
+- [x] Bug fix (non-breaking change that fixes an issue)
+- [ ] New feature (non-breaking change that adds functionality)
+- [ ] Breaking change (fix or feature that would cause existing
+functionality to change)
+- [ ] Documentation update
+
+## How has this been tested?
+
+- Added tests for the row click, the breadcrumb and the Helm drawer
+link. All three fail without the fix and pass with it. The other changed
+links
+
+**File**: `web/src/App.tsx` (modified, +2/-2)
 ```diff
-@@ -6,7 +6,7 @@ Source files: `packages/k8s-ui/src/theme/variables.css` (tokens), `tailwind-them
+@@ -1616,7 +1616,7 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+     // everything else falls back to the drawer.
+     const gitOpsPath = gitOpsRouteForKind(resourceKind, namespace, node.name, nodeGroup, true)
+     if (gitOpsPath) {
+-      navigate(gitOpsPath)
++      navigateToPath(gitOpsPath)
+       return
+     }
  
- ## 1. Visual Theme & Atmosphere
+@@ -1626,7 +1626,7 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+       name: node.name,
+       group: nodeGroup,
+     })
+-  }, [navigate, navigateToResource])
++  }, [navigateToPath, navigateToResource])
  
--Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
-+Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
- 
- **Key characteristics:**
- - Light/dark via `light-dark()` CSS function + `.dark` class toggle
-@@ -50,12 +50,12 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
- ### Brand & Accent
- | Token | CSS Variable | Light | Dark | Use for |
- |-------|-------------|-------|------|---------|
--| `bg-accent` / `text-accent` | `--accent` | brand-700 `#047857` | brand-500 `#10B981` | Primary actions, active states, links |
--| `bg-accent-light` | `--accent-light` | brand-800 `#065F46` | brand-400 `#34D399` | Hover on accent elements |
--| `bg-accent-muted` | `--accent-muted` | brand-600 at 12% | brand-400 at 18% | Subtle accent backgrounds |
--| `text-accent-text` | `--accent-text` | brand-800 `#065F46` | brand-400 `#34D399` | Accent-colored text |
-+| `bg-accent` / `text-accent` | `--accent` | `#4A7CC9` | `#6A9FE0` | Primary actions, active states, links |
-+| `bg-accent-light` | `--accent-light` | `#3B66A8` | `#8BB5EA` | Hover on accent elements |
-+| `bg-accent-muted` | `--accent-muted` | `rgba(74,124,201,0.12)` | `rgba(106,159,224,0.18)` | Subtle accent backgrounds |
-+| `text-accent-text` | `--accent-text` | `#3B66A8` | `#8BB5EA` | Accent-colored text |
- 
--Full brand scale (emerald): `--brand-50` (`#ECFDF5`) through `--brand-900` (`#064E3B`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glow tokens, the `skyhook-*` utilities and the topology focus ring all read from it. Never write a brand hex or `rgba(74, 124, 201, …)` elsewhere; mix from the scale (`color-mix(in srgb, var(--brand-600) 12%, transparent)`).
-+Full brand scale: `--brand-50` (`#EBF2FA`) through `--brand-900` (`#1F365C`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glow tokens, the `skyhook-*` utilities and the topology focus ring all read from it. Never write a brand hex or `rgba(74, 124, 201, …)` elsewhere; mix from the scale (`color-mix(in srgb, var(--brand-600) 12%, transparent)`).
- 
- ### Where each part of the look is set
- One place each, so a change of look is a change there, not at every use:
+   // Serialize namespaces for stable dependency tracking
+   const namespacesKey = namespaces.join(',')
 ```
 
-**File**: `packages/k8s-ui/src/components/checks/ChecksView.tsx` (modified, +1/-1)
+**File**: `web/src/components/applications/ApplicationsView.tsx` (modified, +1/-1)
 ```diff
-@@ -1042,7 +1042,7 @@ function ClusterFilter({
-                   onClick={() => onToggle(o.id)}
-                   className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-theme-text-secondary transition-colors hover:bg-theme-hover hover:text-theme-text-primary"
-                 >
--                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-on-brand' : 'border-theme-border'}`}>
-+                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-white' : 'border-theme-border'}`}>
-                     {on && <span className="text-[9px] leading-none">✓</span>}
-                   </span>
-                   <span className="min-w-0 truncate">
+@@ -567,7 +567,7 @@ function AppDetailRoute({
+           source.name,
+           source.group,
+         );
+-        if (path) navigate(path);
++        if (path) navigate(withCrossViewParams(path, searchParams.toString()));
+         return;
+       }
+       if (source.type === "helm") {
 ```
 
-**File**: `packages/k8s-ui/src/components/gitops/GitOpsGraphFilterRail.tsx` (modified, +1/-1)
+**File**: `web/src/components/diagnose/InvestigationView.tsx` (modified, +2/-2)
 ```diff
-@@ -100,7 +100,7 @@ export function GitOpsGraphFilterRail({
-               onClick={() => onPresetChange(value)}
-               className={`rounded-md px-2 py-1.5 text-left text-[11px] font-medium transition-colors ${
-                 preset === value
--                  ? 'bg-accent text-on-brand'
-+                  ? 'bg-skyhook-500 text-on-brand'
-                   : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
-               }`}
-             >
+@@ -60,7 +60,7 @@ import {
+   type KeyboardEvent,
+ } from "react";
+ import { useQueryClient } from "@tanstack/react-query";
+-import { useNavigate } from "react-router-dom";
++import { useWorkspaceNavigate } from "../workspace/useWorkspaceNavigate";
+ import { Badge, Collapse, CollapseChevron, gitOpsRouteForOwner, useDisclosure, type GitOpsOwnerRef, type GitOpsWrite } from "@skyhook-io/k8s-ui";
+ import { useResource } from "../../api/client";
+ import { getApiBase } from "../../api/config";
+@@ -1114,7 +1114,7 @@ export function InvestigationView({
+     run.group || undefined,
+     { enabled: applyDialogOpen, cacheScope: getApiBase() },
+   );
+-  const navigateRouter = useNavigate();
++  const navigateRouter = useWorkspaceNavigate();
+   const {
+     owner: applyOwner,
+     ownerVerified: applyOwnerVerified,
 ```
 
-**File**: `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx` (modified, +3/-3)
+**File**: `web/src/components/gitops/GitOpsView.namespacePick.test.tsx` (added, +82/-0)
 ```diff
-@@ -997,7 +997,7 @@ function GitOpsFilterSidebar({
-                 onClick={() => onModeChange(item)}
-                 className={`rounded-md px-2 py-1.5 text-left text-[11px] transition-colors ${
-                   mode === item
--                    ? 'bg-accent text-on-brand'
-+                    ? 'bg-skyhook-500 text-on-brand'
-                     : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
-                 }`}
-               >
-@@ -1057,7 +1057,7 @@ function GitOpsFilterSidebar({
-                     lifecycleFilter === value
-                       ? value === 'terminating'
-                         ? 'bg-orange-500 text-white'
--                        : 'bg-accent text-on-brand'
-+                        : 'bg-skyhook-500 text-on-brand'
-                       : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
-                   }`}
-                 >
-@@ -1113,7 +1113,7 @@ export function GitOpsIconToggle({ active, label, icon: Icon, onClick }: { activ
-         type="button"
-         onClick={onClick}
-         className={`inline-flex h-8 w-8 items-center justify-center transition-colors ${
--          active ? 'bg-accent text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
-+          active ? 'bg-skyhook-500 text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
-         }`}
-       >
-         <Icon className="h-3.5 w-3.5" />
-```
-
-**File**: `packages/k8s-ui/src/components/gitops/tree/GitOpsTreeGraph.tsx` (modified, +1/-1)
-```diff
-@@ -344,7 +344,7 @@ function GitOpsTreeToolbar({
-             className={clsx(
-               'rounded-md px-2.5 py-1 text-xs transition-colors',
-               preset === value
--                ? 'bg-accent text-on-brand'
-+                ? 'bg-skyhook-600 text-on-brand'
-                 : 'text-theme-text-secondary hover:bg-theme-elevated hover:text-theme-text-primary'
-             )}
-           >
-```
-
-**File**: `packages/k8s-ui/src/components/shared/FilterRailPanel.tsx` (modified, +1/-1)
-```diff
-@@ -44,7 +44,7 @@ export function FilterRailPanel({
-           <SlidersHorizontal className="h-4 w-4 text-theme-text-secondary" aria-hidden />
-           Filters
-           {activeCount > 0 && (
--            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-on-brand">
-+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-skyhook-500 px-1 text-[10px] font-semibold leading-none text-on-brand">
-               {activeCount}
-             </span>
-           )}
-```
-
-**File**: `packages/k8s-ui/src/components/topology/TopologyControls.tsx` (modified, +3/-3)
-```diff
-@@ -168,7 +168,7 @@ export function TopologyControls({
-           onClick={() => onViewModeChange('resources')}
-           className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
-             viewMode === 'resources'
--              ? 'bg-accent text-on-brand'
-+              ? 'bg-skyhook-600 text-on-brand'
-               : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
-           }`}
-         >
-@@ -201,7 +201,7 @@ export function TopologyControls({
-             onClick={() => onViewModeChange('traffic')}
-             className={`px-2.5 py-1 text-xs rounded-md transition-colors whitespace-nowrap ${
-               viewMode === 'traffic'
--                ? 'bg-accent text-on-brand'
-+                ? 'bg-skyhook-600 text-on-brand'
-                 : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
-             }`}
-           >
-@@ -213,7 +213,7 @@ export function TopologyControls({
-             onClick={() => onViewModeChange('fleet')}
-             className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
-               viewMode === 'fleet'
--                ? 'bg-accent text-on-brand'
-+                ? 'bg-skyhook-600 text-on-brand'
-                 : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
-             }`}
-             title="Cluster API fleet view — shows only CAPI resources and nodes"
-```
-
-**File**: `packages/k8s-ui/src/theme/variables.css` (modified, +17/-19)
-```diff
-@@ -13,31 +13,29 @@
- :root {
-   color-scheme: light;
- 
--  /* ── Brand (emerald, as Radar Cloud) ──
-+  /* ── Brand (refined blue — more life than slate, less generic than tech blue) ──
-      The one place the product's hue is set. Everything brand-coloured reads
-      from this scale: the `skyhook-*` utilities (tailwind-theme.css), the
-      brand/accent roles below, selection tints, glows and the topology focus
-      ring. To try another hue, change the scale and the two role picks under
-      it; nothing else hardcodes it. */
--  --brand-50: #ECFDF5;
--  --brand-100: #D1FAE5;
--  --brand-200: #A7F3D0;
--  --brand-300: #6EE7B7;
--  --brand-400: #34D399;
--  --brand-500: #10B981;
--  --brand-600: #059669;
--  --brand-700: #047857;
--  --brand-800: #065F46;
--  --brand-900: #064E3B;
--  /* Brand-coloured text on dark surfaces. */
--  --brand-text-on-dark: #6EE7B7;
--
--  /* White on #10B981 is 2.5:1, so light mode fills one step darker and dark
--     mode puts dark ink on the bright emerald. */
--  --color-brand: light-dark(var(--brand-700), var(--brand-500));
--  --color-brand-light: light-dark(var(--brand-800), var(--brand-400));
-+  --brand-50: #EBF2FA;
-+  --brand-100: #D2E2F4;
-+  --brand-200: #A8C7E8;
-+  --brand-300: #7EACDC;
-+  --brand-400: #6A9FE0;
-+  --brand-500: #5088CC;
-+  --brand-600: #4A7CC9;
-+  --brand-700: #3B66A8;
-+  --brand-800: #2D4E82;
-+  --brand-900: #1F365C;
-+  /* Brand-coloured text on dark surfaces sits between 200 and 300. */
-+  --brand-text-on-dark: #8BB5EA;
+@@ -0,0 +1,82 @@
++// @vitest-environment jsdom
++import { act } from 'react'
++import { createRoot } from 'react-dom/client'
++import { MemoryRouter, useLocation } from 'react-router-dom'
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
++import { afterEach, expect, it, vi } from 'vitest'
++import { GitOpsView } from './GitOpsView'
 +
-+  --color-brand: light-dark(var(--brand-600), var(--brand-400));
-+  --color-brand-light: light-dark(var(--brand-700), var(--brand-text-on-dark));
-   /* Text and icons on a brand-coloured fill (brand buttons, current-step chips, count pills). */
--  --on-brand: light-dark(#FFFFFF, #04120C);
-+  --on-brand: white;
++// App reads a URL without ?namespaces= as "All namespaces" and saves that as
++// the user's pick, so every navigation inside GitOps has to carry it.
++
++vi.mock('../../api/client', async (importOriginal) => ({
++  ...(await importOriginal<typeof import('../../api/client')>()),
++  fetchResourceList: (kind: string) => Promise.resolve({
++    items: kind === 'helmreleases'
++      ? [{ apiVersion: 'helm.toolkit.fluxcd.io/v2', kind: 'HelmRelease', metadata: { name: 'podinfo', namespace: 'podinfo' }, spec: {}, status: {} }]
++      : [],
++    coverage: { status: 'complete' },
++  }),
++  useResource: () => ({ isLoading: true, error: null, data: undefined }),
++  useGitOpsTree: () => ({ isLoading: true, error: null, data: undefined }),
++  useGitOpsInsights: () => ({ isLoading: false, error: null, data: undefined }),
++}))
++vi.mock('../../api/apiResources', async (importOriginal) => ({
++  ...(await importOriginal<typeof import('../../api/apiResources')>()),
++  useAPIResources: () => ({ data: [{ name: 'helmreleases', group: 'helm.toolkit.fluxcd.io' }], isLoading: false }),
++}))
++vi.mock('../ui/Toast', () => ({ useToast: () => ({ showError: vi.fn(), showSuccess: vi.fn(), showToast: vi.fn() }) }))
++vi.mock('../../context/ConnectionContext', () => ({ useConnection: () => ({ connection: { state: 'connected' } }) }))
++vi.mock('../../context/RadarUpgradeHost', () => ({ useRadarUpgradeHost: () => ({}) }))
++vi.mock('../useContextSwitchFlow', () => ({ useContextSwitchFlow: () => ({ confirmDialog: null, requestSwitch: vi.fn() }) }))
++vi.mock('./useDestinationCluster', () => ({ useDestinationCluster: () => ({}) }))
++vi.mock('../../hooks/useKeyboardShortcuts', () => ({ useRegisterShortcut: () => {} }))
++vi.mock('../../hooks/usePreviousIntegrationSettings', () => ({ usePreviousIntegrationSettings: () => ({}), previousSettingsNote: () => undefined }))
++vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
++
++afterEach(() => { document.body.innerHTML = '' })
++
++const location = vi.fn<(url: string) => void>()
++function Location() {
++  const { pathname, search } = useLocation()
++  location(pathname + search)
++  return null
++}
++
++async function mount(entry: string) {
++  vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(() => {})))
++  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
++  const host = document.createElement('div')
++  document.body.append(host)
++  const root = createRoot(host)
++  await act(async () => root.render(
++    <MemoryRouter initialEntries={[entry]}>
++      <QueryClientProvider client={client}>
++        <GitOpsView namespaces={['podinfo']} onOpenResource={() => {}} />
++        <Location />
++      </QueryClientProvider>
++    </MemoryRouter>,
++  ))
++  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
++  return { host, unmount: async () => { await act(async () => root.unmount()); client.clear() } }
++}
++
++function clickText(host: HTMLElement, selector: string, text: string) {
++  const el = [...host.querySelectorAll<HTMLElement>(selector)].find((node) => node.textContent?.trim() === text)
++  if (!el) throw new Error(`no ${selector} with text ${text}`)
++  return act(async () => el.click())
++}
++
++it('keeps the namespace pick when a row is opened', async () => {
++  const view = await mount('/gitops?namespaces=podinfo')
++  await clickText(view.host, 'tbody tr td *', 'podinfo')
++  expect(location).toHaveBeenLastCalledWith('/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io&namespaces=podinfo')
++  await view.unmount()
++})
++
++it('keeps the namespace pick on the way back through the breadcrumb', async () => {
++  const view = await mount('/gitops/detail/helmreleases/podinfo/podinfo?apiGroup=helm.toolkit.fluxcd.io&namespaces=podinfo')
++  await clickText(view.host, 'button', 'GitOps')
++  expect(location).toHaveBeenLastCalledWith('/gitops?namespaces=podinfo')
++  await view.unmount()
++})
+```
+
+**File**: `web/src/components/gitops/GitOpsView.tsx` (modified, +7/-9)
+```diff
+@@ -1,6 +1,7 @@
+ import type { ResourceCoverage } from '@skyhook-io/k8s-ui'
+ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+-import { useLocation, useNavigate } from 'react-router-dom'
++import { useLocation } from 'react-router-dom'
++import { useWorkspaceNavigate } from '../workspace/useWorkspaceNavigate'
+ import { useQuery } from '@tanstack/react-query'
+ import yaml from 'yaml'
+ import { hasHealthSettingsHint } from '@skyhook-io/k8s-ui/components/gitops/GitOpsHealthSourceNotice'
+@@ -147,7 +148,7 @@ export function GitOpsView({ namespaces, onOpenResource, onClearNamespaces, onOp
+ }
  
-   /* ── Semantic status (theme-independent) ── */
-   --color-success: #22C55E;
+ function GitOpsTableView({ namespaces, onClearNamespaces }: { namespaces: string[]; onClearNamespaces?: () => void }) {
+-  const navigate = useNavigate()
++  const navigate = useWorkspaceNavigate()
+   const { connection } = useConnection()
+   const namespacesParam = namespaces.join(',')
+   const { data: apiResources, isLoading: apiResourcesLoading } = useAPIResources()
+@@ -386,7 +387,7 @@ function GitOpsTableView({ namespaces, onClearNamespaces }: { namespaces: string
+           const ns = row.namespace || '_'
+           const params = new URLSearchParams()
+           params.set('apiGroup', row.group)
+-          navigate({ pathname: gitOpsDetailPath(row.kindName, ns, row.name), search: params.toString() })
++          navigate(`${gitOpsDetailPath(row.kindName, ns, row.name)}?${params}`)
+         }}
+         renderRowActions={(row, items) => <GitOpsPermissionRowActions row={row} items={items} />}
+         onRowAction={handleRowAction}
+@@ -434,7 +435,7 @@ function GitOpsTableView({ namespaces, onClearNamespaces }: { namespaces: string
+ 
+ function GitOpsDetailView({ namespaces, onOpenResource, onOpenSettings }: GitOpsViewProps) {
+   const location = useLocation()
+-  const navigate = useNavigate()
++  const navigate = useWorkspaceNavigate()
+   const { connection } = useConnection()
+   const { showError, showSuccess, showToast } = useToast()
+   const parts = location.pathname.split('/').filter(Boolean)
+@@ -649,7 +650,7 @@ function GitOpsDetailView({ namespaces, onOpenResource, onOpenSettings }: GitOps
+       if (fromKind && name) {
+         params.set('from', `${fromKind}|${namespace || ''}|${name}`)
+       }
+-      navigate({ pathname: gitOpsDetailPath(detailKind, ref.namespace || '_', ref.name), search: params.toString() })
++      navigate(`${gitOpsDetailPath(detailKind, ref.namespace || '_', ref.name)}?${params}`)
+       return
+     }
+     onOpenResource({
+@@ -905,10 +906,7 @@ function GitOpsDetailView({ namespaces, onOpenResource, onOpenSettings }: GitOps
+       onNavigateParent={parent ? () => {
+         const params = new URLSearchParams()
+         if (parent.group) params.set('apiGroup', parent.group)
+-        navigate({
+-          pathname: gitOpsDetailPath(parent.kind, parent.namespace || '_', parent.name),
+-          search: params.toString(),
+-        })
++        navigate(`${gitOpsDetailPath(parent.kind, parent.namespace || '_', parent.name)}?${params}`)
+       } : undefined}
+       manageDocumentTitle={false /* title handled centrally in App's radarPageTitle */}
+       renderTabBarCounts={({ tab }) => (
+```
+
+**File**: `web/src/components/helm/HelmReleaseDrawer.tsx` (modified, +2/-2)
+```diff
+@@ -6,7 +6,7 @@ import { startViewTransitionSafe } from '@skyhook-io/k8s-ui/utils/view-transitio
+ import { useRefreshAnimation } from '../../hooks/useRefreshAnimation'
+ import { X, Copy, Check, RefreshCw, Package, Code, History, Settings, Link2, Anchor, GitFork, BookOpen, ArrowUpCircle, Trash2, GitBranch, AlertTriangle, RotateCcw, Clock, GitCompare, ExternalLink, SlidersHorizontal, Eye, Loader2, Server } from 'lucide-react'
+ import yaml from 'yaml'
+-import { useNavigate } from 'react-router-dom'
++import { useWorkspaceNavigate } from '../workspace/useWorkspaceNavigate'
+ import { clsx } from 'clsx'
+ import { useHelmRelease, useHelmManifest, useHelmValues, useHelmUpgradeInfo, useHelmReleaseVersions, useHelmUninstall, upgradeWithProgress, rollbackWithProgress, useHelmPreviewValues, useHelmSourceVersions, useRadarFeature, HelmSourceSelectionError, isHelmReleaseReadDenied, isHelmReleaseNotCollected } from '../../api/client'
+ import { ValuesDiffPreview } from './ValuesDiffPreview'
+@@ -167,7 +167,7 @@ export function HelmReleaseDrawer({ release, onClose, onNavigateToResource, isOp
+ }
+ 
+ function FullHelmRelease({ release, onClose, onNavigateToResource }: Pick<HelmReleaseDrawerProps, 'release' | 'onClose' | 'onNavigateToResource'>) {
+-  const navigate = useNavigate()
++  const navigate = useWorkspaceNavigate()
+   const [activeTab, setActiveTab] = useState<TabId>('overview')
+   const [copied, setCopied] = useState<string | null>(null)
+   const [selectedRevision, setSelectedRevision] = useState<number | undefined>(undefined)
+```
+
+**File**: `web/src/components/helm/ObservedHelmReleaseDrawer.test.tsx` (modified, +25/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // @vitest-environment jsdom
+ import { act, type ReactElement } from 'react'
+ import { createRoot, type Root } from 'react-dom/client'
+-import { MemoryRouter } from 'react-router-dom'
++import { MemoryRouter, useLocation } from 'react-router-dom'
+ import { afterEach, describe, expect, it, vi } from 'vitest'
+ import { ApiError } from '../../api/client'
+ import type { ObservedHelmReleaseDetail, SelectedHelmRelease } from '../../types'
+@@ -96,3 +96,27 @@ describe('versions on an observed release', () => {
+     expect(text).toContain('Mixed: 1.0, 2.0')
+   })
+ })
++
++describe('the link to the owning Flux HelmRelease', () => {
++  it('keeps the namespace pick', () => {
++    detail.current = { data: { ...seen, managedByFluxHelmRelease: 'flux-system/web' } }
++    let url = ''
++    function Location() {
++      const { pathname, search } = useLocation()
++      url = pathname + search
++      return null
++    }
++    const container = document.createElement('div')
++    document.body.appendChild(container)
++    root = createRoot(container)
++    act(() => root!.render(
++      <MemoryRouter initialEntries={['/helm?namespaces=team-a']}>
++        <ObservedHelmReleaseDrawer release={release} onClose={vi.fn()} />
++        <Location />
++      </MemoryRouter>,
++    ))
++    const link = [...container.querySelectorAll('button')].find((b) => b.textContent?.includes('Managed by Flux'))
++    act(() => link!.click())
++    expect(url).toBe('/gitops/detail/helmreleases/flux-system/web?namespaces=team-a')
++  })
++})
+```
+
+**File**: `web/src/components/helm/ObservedHelmReleaseDrawer.tsx` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ import { useEffect, useState, type ComponentType } from 'react'
+-import { useNavigate } from 'react-router-dom'
++import { useWorkspaceNavigate } from '../workspace/useWorkspaceNavigate'
+ import { clsx } from 'clsx'
+ import { GitBranch, History, Link2, Package, RefreshCw, X } from 'lucide-react'
+ import { FactGrid, FactRow, FactValue, FetchResult, type Fact } from '@skyhook-io/k8s-ui'
+@@ -50,7 +50,7 @@ interface ObservedHelmReleaseDrawerProps {
+  * those routes know stays visibly unknown.
+  */
+ export function ObservedHelmReleaseDrawer({ release, notCollected, onClose, onNavigateToResource }: ObservedHelmReleaseDrawerProps) {
+-  const navigate = useNavigate()
++  const navigate = useWorkspaceNavigate()
+   const [activeTab, setActiveTab] = useState<TabId>('overview')
+   const { data, isLoading, error, refetch: refetchRelease } = useObservedHelmRelease(release.namespace, release.name)
+   const [refetch, isRefreshAnimating] = useRefreshAnimation(refetchRelease)
+```
+
+---
+
+### Incident Patch 2: `25e19f35` (2026-12-13)
+**Commit Message**: fix(gitops): keep the row actions menu on screen on narrow windows (#3242)
+
+Fixes #3234
+
+## What is wrong today
+
+The GitOps table has a fixed minimum width of 1040px. With the sidebar
+and the Filters panel open, the table area is about 816px wide on a
+1280px window and about 976px on a 1440px window. The row actions column
+is the last one, so it sits past the right edge, and its menu opens off
+screen. You have to scroll the table sideways to reach Sync, Suspend or
+Resume.
+
+To see it: open GitOps with Flux or Argo CD objects in a 1280px wide
+window and look for the "..." button on a row.
+
+## What the change does
+
+- The actions column is pinned to the right edge of the table area
+(`sticky right-0`), in the header and in every row. The other columns
+scroll under it.
+- The row menu opens in a portal, using the `portal` mode
+`RowActionMenu` already has. A pinned cell is its own stacking context,
+so a menu opened inside it would be painted over by the rows below.
+- When there is no Destination column, the table minimum drops from
+1040px to 880px. With the Destination column it stays 1040px.
+
+## Where to look hardest
+
+- `GitOpsTableView.tsx`, the actions `<td>`. It needs an opaque
+backgro
+
+**File**: `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx` (modified, +12/-5)
+```diff
+@@ -1307,6 +1307,13 @@ function StatusDistribution({ rows }: { rows: GitOpsRow[] }) {
+   )
+ }
+ 
++// The row menu stays at the table's right edge while the other columns scroll
++// under it, so it needs its own opaque background. A sticky cell is a stacking
++// context, and the cells of the rows below would paint over a menu opened
++// inside one, so the menu is portaled out of the table. A host's own menu
++// rendered inside the cell is raised above those rows instead.
++const ROW_ACTIONS_STICKY = 'sticky right-0 bg-theme-base'
++
+ function GitOpsTable({
+   rows,
+   sort,
+@@ -1338,7 +1345,7 @@ function GitOpsTable({
+ }) {
+   const showActions = !!onRowAction
+   return (
+-    <table className="w-full min-w-[1040px] table-fixed border-separate border-spacing-0 text-sm">
++    <table className={clsx('w-full table-fixed border-separate border-spacing-0 text-sm', showDestination ? 'min-w-[1040px]' : 'min-w-[880px]')}>
+       <thead className="sticky top-0 z-10 bg-theme-base">
+         <tr>
+           <SortableTh label="Application" sortKey="name" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className={showActions ? 'w-[16%]' : 'w-[22%]'} />
+@@ -1349,7 +1356,7 @@ function GitOpsTable({
+           {showDestination && <th className={clsx(TH_CLASS, 'w-[14%]')}>Destination</th>}
+           <SortableTh label="Activity" sortKey="lastSync" activeKey={sort?.key ?? null} direction={sort?.dir ?? 'asc'} onSort={onSort} className="w-[10%]" />
+           {showActions && (
+-            <th className={clsx(TH_CLASS, 'w-[6%] text-right')}>
++            <th className={clsx(TH_CLASS, ROW_ACTIONS_STICKY, 'w-[6%] text-right')}>
+               <span className="sr-only">Actions</span>
+             </th>
+           )}
+@@ -1363,7 +1370,7 @@ function GitOpsTable({
+               key={row.id}
+               onClick={href ? undefined : () => onOpen(row)}
+               className={clsx(
+-                'border-b border-theme-border bg-theme-base hover:bg-theme-hover',
++                'group/row border-b border-theme-border bg-theme-base hover:bg-theme-hover',
+                 !href && 'cursor-pointer',
+                 row.terminating && 'opacity-70',
+               )}
+@@ -1438,10 +1445,10 @@ function GitOpsTable({
+               </TableCell>
+               {showActions && onRowAction && (
+                 <td
+-                  className="overflow-visible border-b border-theme-border px-2 py-2 text-right align-middle"
++                  className={clsx(ROW_ACTIONS_STICKY, 'overflow-visible border-b border-theme-border px-2 py-2 text-right align-middle group-hover/row:bg-theme-hover has-[[role=menu]]:z-20')}
+                   onClick={(e) => e.stopPropagation()}
+                 >
+-                  {renderRowActions ? renderRowActions(row, buildRowActionItems(row, onRowAction, pendingRowActions, argoResumeUpgrade, argoResumeBlockedReason)) : <RowActionMenu items={buildRowActionItems(row, onRowAction, pendingRowActions, argoResumeUpgrade, argoResumeBlockedReason)} />}
++                  {renderRowActions ? renderRowActions(row, buildRowActionItems(row, onRowAction, pendingRowActions, argoResumeUpgrade, argoResumeBlockedReason)) : <RowActionMenu portal items={buildRowActionItems(row, onRowAction, pendingRowActions, argoResumeUpgrade, argoResumeBlockedReason)} />}
+                 </td>
+               )}
+             </tr>
+```
+
+**File**: `web/src/components/gitops/GitOpsPermissionRowActions.test.tsx` (modified, +10/-9)
+```diff
+@@ -47,20 +47,21 @@ async function openMenu() {
+   await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Row actions"]')!.click())
+   await act(async () => { await vi.advanceTimersByTimeAsync(1) })
+ }
+-const action = () => host.querySelector<HTMLButtonElement>('[role="menuitem"]')!
++// The menu is portaled to the body, outside the row it opens from.
++const action = () => document.body.querySelector<HTMLButtonElement>('[role="menuitem"]')!
+ 
+ it('shows the unavailable note only in the open menu after a failed check and permits the action', async () => {
+   let reject: (error: Error) => void
+   answer = () => new Promise((_, fail) => { reject = fail })
+   expect(requests.mock.calls.some(([url]) => String(url).includes('/gitops/capabilities/'))).toBe(false)
+-  expect(host.textContent).not.toContain(note)
++  expect(document.body.textContent).not.toContain(note)
+   await openMenu()
+-  expect(host.textContent).not.toContain(note)
++  expect(document.body.textContent).not.toContain(note)
+   await act(async () => {
+     reject!(new Error('Permission check failed'))
+     await vi.advanceTimersByTimeAsync(1)
+   })
+-  const menu = host.querySelector('[role="menu"]')!
++  const menu = document.body.querySelector('[role="menu"]')!
+   expect(menu.querySelector('p')!.textContent).toBe(note)
+   expect(menu.querySelector('p')!.className).toContain('text-theme-text-secondary')
+   expect(menu.querySelectorAll('button')).toHaveLength(1)
+@@ -69,20 +70,20 @@ it('shows the unavailable note only in the open menu after a failed check and pe
+   await act(async () => action().click())
+   expect(sync).toHaveBeenCalledOnce()
+   await act(async () => { await vi.advanceTimersByTimeAsync(1000) })
+-  expect(host.querySelector('[role="menu"]')).toBeNull()
+-  expect(host.textContent).not.toContain(note)
++  expect(document.body.querySelector('[role="menu"]')).toBeNull()
++  expect(document.body.textContent).not.toContain(note)
+ })
+ 
+ it('shows the unavailable note and enables an expired denial while checks remain pending', async () => {
+   answer = async () => Response.json({ actions: { sync: { allowed: false, denied: [{ verb: 'patch', resource: 'applications', group: 'argoproj.io', namespace: 'argocd', name: 'demo' }] } } })
+   await openMenu()
+   expect(action().getAttribute('aria-disabled')).toBe('true')
+-  expect(host.textContent).not.toContain(note)
++  expect(document.body.textContent).not.toContain(note)
+   answer = () => new Promise<Response>(() => {})
+   await act(async () => { await vi.advanceTimersByTimeAsync(119_998) })
+   expect(action().getAttribute('aria-disabled')).toBe('true')
+   await act(async () => { await vi.advanceTimersByTimeAsync(2) })
+-  expect(host.querySelector('[role="menu"]')!.textContent).toContain(note)
++  expect(document.body.querySelector('[role="menu"]')!.textContent).toContain(note)
+   expect(action().disabled).toBe(false)
+   expect(action().getAttribute('aria-disabled')).not.toBe('true')
+   await act(async () => action().click())
+@@ -95,6 +96,6 @@ it('keeps a denied action disabled while the row menu closes', async () => {
+   expect(action().getAttribute('aria-disabled')).toBe('true')
+ 
+   await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Row actions"]')!.click())
+-  expect(host.querySelector('[role="menu"]')?.hasAttribute('inert')).toBe(true)
++  expect(document.body.querySelector('[role="menu"]')?.hasAttribute('inert')).toBe(true)
+   expect(action().getAttribute('aria-disabled')).toBe('true')
+ })
+```
+
+**File**: `web/src/components/gitops/GitOpsPermissionRowActions.tsx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ import { useGitOpsActionCapabilities } from '../../api/client'
+ 
+ export function GitOpsPermissionRowActions({ row, items }: { row: GitOpsRow; items: RowActionItem[] }) {
+   return (
+-    <RowActionMenu items={items} renderOpenItems={(render, open) => (
++    <RowActionMenu portal items={items} renderOpenItems={(render, open) => (
+       <PermissionItems row={row} items={items} render={render} open={open} />
+     )} />
+   )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3242** (2026-12-13): fix(gitops): keep the row actions menu on screen on narrow windows (@hisco)
+- **PR #3240** (2026-12-13): Keep the namespace pick when opening a resource from the Timeline or a resource page (@hisco)
+- **PR #3238** (2026-12-13): fix(gitops): keep the namespace pick when opening GitOps objects (@mkhlz)
 - **PR #3232** (2026-12-12): Restore the blue accent, keep the new dark surfaces (@nadaverell)
-- **PR #3222** (2026-12-10): Show a Flux HelmRelease mid-upgrade as Progressing, not Released (@nadaverell)
-- **PR #3221** (2026-12-10): Pod problem filters for Failing and Degraded pods (@nadaverell)
-- **PR #3220** (2026-12-10): Treat a DaemonSet with no matching nodes as healthy (@nadaverell)
-- **PR #3219** (2026-12-11): Drawings on page headers (@nadaverell)
-- **PR #3218** (2026-12-11): Emerald accent and Radar Cloud dark surfaces across the app (@nadaverell)
+- **PR #3231** (2026-12-13): Show legacy kagent installations in the Resources sidebar (@hisco)
+- **PR #3230** (2026-12-13): Say what GPUs the Home Capacity card found instead of 'N keys' (@arlenvasconcelos)
 
 ---
 
@@ -2601,41 +2866,33 @@ traffic tests pass.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore the blue accent, keep the new dark surfaces
+## X. gitops): keep the namespace pick when opening GitOps objects
 
 **RULE**:
-When implementing operations in `DESIGN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/App.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6acffa52`: Restore the blue accent, keep the new dark surfaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99624e2b`: gitops): keep the namespace pick when opening GitOps objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `DESIGN.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/App.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
-| `bg-accent` / `text-accent` | `--accent` | `#4A7CC9` | `#6A9FE0` | Primary actions, active states, links |
-| `bg-accent-light` | `--accent-light` | `#3B66A8` | `#8BB5EA` | Hover on accent elements |
-| `bg-accent-muted` | `--accent-muted` | `rgba(74,124,201,0.12)` | `rgba(106,159,224,0.18)` | Subtle accent backgrounds |
-| `text-accent-text` | `--accent-text` | `#3B66A8` | `#8BB5EA` | Accent-colored text |
-Full brand scale: `--brand-50` (`#EBF2FA`) through `--brand-900` (`#1F365C`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glow tokens, the `skyhook-*` utilities and the
+      navigateToPath(gitOpsPath)
+  }, [navigateToPath, navigateToResource])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
-| `bg-accent` / `text-accent` | `--accent` | brand-700 `#047857` | brand-500 `#10B981` | Primary actions, active states, links |
-| `bg-accent-light` | `--accent-light` | brand-800 `#065F46` | brand-400 `#34D399` | Hover on accent elements |
-| `bg-accent-muted` | `--accent-muted` | brand-600 at 12% | brand-400 at 18% | Subtle accent backgrounds |
-| `text-accent-text` | `--accent-text` | brand-800 `#065F46` | brand-400 `#34D399` | Accent-colored text |
-Full brand scale (emerald): `--brand-50` (`#ECFDF5`) through `--brand-900` (`#064E3B`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glo
+      navigate(gitOpsPath)
+  }, [navigate, navigateToResource])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6acffa52` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99624e2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
