@@ -18597,3 +18597,6 @@ Every entry in this ledger must capture:
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `881860ef` | Multi-dimensional audit evidence | 2026-12-13T04:04:35.866Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `52d85db6` | Multi-dimensional audit evidence | 2026-12-13T04:17:36.330Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `acbcea57` | Multi-dimensional audit evidence | 2026-12-13T04:29:09.556Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `b5d32e8c` | Multi-dimensional audit evidence | 2026-12-13T05:04:28.055Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3970a748` | Multi-dimensional audit evidence | 2026-12-13T05:04:38.590Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `959839ee` | Multi-dimensional audit evidence | 2026-12-13T05:04:42.445Z |

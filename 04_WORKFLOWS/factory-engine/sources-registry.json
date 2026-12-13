@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T04:17:32.509Z",
-    "lastVerified": "2026-12-13T04:17:32.509Z",
+    "lastChecked": "2026-12-13T05:04:37.321Z",
+    "lastVerified": "2026-12-13T05:04:37.321Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T04:53:20.442Z",
-    "lastVerified": "2026-12-13T04:53:20.442Z",
+    "lastChecked": "2026-12-13T05:04:46.107Z",
+    "lastVerified": "2026-12-13T05:04:46.107Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1962,14 +1962,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T23:26:08.337Z",
-    "lastVerified": "2026-12-12T23:26:08.337Z",
+    "lastChecked": "2026-12-13T05:04:36.956Z",
+    "lastVerified": "2026-12-13T05:04:36.956Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "415ef4eb883dd9d88fb5a962508f12af6b1b686460b30e6a0017f65ebffbc032",
+    "contentHash": "6a9fca8421b6f36a9e6c6ea0915f662b43bb7967daef298f2b00ae1b8961cbc4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2725,11 +2725,21 @@
     "lastVerified": "2026-12-12T21:07:09.856Z"
   },
   "o2sh-onefetch": {
-    "name": "onefetch",
+    "name": "o2sh/onefetch",
     "officialUrl": "https://github.com/o2sh/onefetch",
-    "lastChecked": "2026-12-11T20:15:11.042Z",
-    "revisionIdentifier": "d1043280",
-    "lastVerified": "2026-12-11T20:15:11.042Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T05:04:26.251Z",
+    "lastVerified": "2026-12-13T05:04:26.251Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "0f20122bdc68c9ea446864b105d949d9ee0c66aa31f16322d4d5bc771b74ab46",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -5051,14 +5061,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-12T04:10:49.556Z",
-    "lastVerified": "2026-12-12T04:10:49.556Z",
+    "lastChecked": "2026-12-13T05:04:40.821Z",
+    "lastVerified": "2026-12-13T05:04:40.821Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
+    "contentHash": "1606bdef7a55274025357ed734bce90f2eaed3403aba8344a28bd13bc09b7bd0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5676,9 +5686,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-12T06:07:54.011Z",
+    "lastChecked": "2026-12-13T05:04:29.972Z",
     "revisionIdentifier": "04cccc39",
-    "lastVerified": "2026-12-12T06:07:54.011Z"
+    "lastVerified": "2026-12-13T05:04:29.972Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -9568,5 +9578,19 @@
     "lastChecked": "2026-12-13T04:53:10.414Z",
     "revisionIdentifier": "c7ba0b05",
     "lastVerified": "2026-12-13T04:53:10.414Z"
+  },
+  "crawlcove-crawlcove-robots-txt-tester": {
+    "name": "crawlcove-robots-txt-tester",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
+    "lastChecked": "2026-12-13T05:04:24.775Z",
+    "revisionIdentifier": "01567811",
+    "lastVerified": "2026-12-13T05:04:24.775Z"
+  },
+  "shifthackz-stable-diffusion-kmp": {
+    "name": "Stable-Diffusion-KMP",
+    "officialUrl": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
+    "lastChecked": "2026-12-13T05:04:27.284Z",
+    "revisionIdentifier": "83f38992",
+    "lastVerified": "2026-12-13T05:04:27.284Z"
   }
 }

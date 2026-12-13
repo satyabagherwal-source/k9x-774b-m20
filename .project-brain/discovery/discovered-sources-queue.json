@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T04:17:42.257Z",
+  "updated_at": "2026-12-13T05:04:47.911Z",
   "stats": {
-    "total_discovered": 17796,
+    "total_discovered": 17797,
     "approved_pending_harvest": 16930,
     "harvested_count": 0,
-    "rejected_count": 866,
+    "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16871,
+      "COMMUNITY_AND_EXPERT": 16872,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -385480,6 +385480,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
         "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-A4271E991394": {
+      "id": "SRC-A4271E991394",
+      "url": "http://local-tailscaled.sock/localapi/v0/status/n",
+      "title": "http://local-tailscaled.sock/localapi/v0/status/n",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-13T05:04:47.911Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

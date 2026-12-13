@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2165",
-    "timestamp": "2026-12-11T09:50:22.061Z",
-    "repository": "Cactus-Compute/whistle",
-    "learningId": "learn-huggingface-cactus-compute-whistle",
-    "contentHash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-28FE",
-    "timestamp": "2026-12-11T09:50:31.466Z",
-    "repository": "easegress-io/easegress",
-    "learningId": "learn-github-easegress-io-easegress",
-    "contentHash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-2DRG",
-    "timestamp": "2026-12-11T09:50:38.380Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "53fefa5fc6e11a34aea7f159e9a77d47fffd8a2c48ad630ae241125d660f5103",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-GMQR",
     "timestamp": "2026-12-11T10:01:43.203Z",
     "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "ec7d5416dbf0596b88d56bf3751150a23a2bb3da8aadcf528b75a8146cc4329c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-Q2DT",
+    "timestamp": "2026-12-13T05:04:28.049Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "0f20122bdc68c9ea446864b105d949d9ee0c66aa31f16322d4d5bc771b74ab46",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-QAIH",
+    "timestamp": "2026-12-13T05:04:38.585Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "6a9fca8421b6f36a9e6c6ea0915f662b43bb7967daef298f2b00ae1b8961cbc4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-QDHJ",
+    "timestamp": "2026-12-13T05:04:42.439Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "1606bdef7a55274025357ed734bce90f2eaed3403aba8344a28bd13bc09b7bd0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T04:53:27.602Z",
+  "last_updated": "2026-12-13T05:04:49.586Z",
   "directives": [
     {
       "id": "CD-001",
@@ -40203,14 +40203,14 @@
     },
     {
       "id": "CD-Q2N2",
-      "directive_title": "add capture variants of toggle, dialog and command events",
-      "source_repo": "preactjs/preact",
-      "source_commit": "39d353a8",
-      "staged_file": "11_INBOX/candidate-directives/CD-Q2N2-add-capture-variants-of-toggle-dialog-and-command-events.md",
+      "directive_title": "parse multi-digit color indicators",
+      "source_repo": "o2sh/onefetch",
+      "source_commit": "b5d32e8c",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q2N2-parse-multi-digit-color-indicators.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-21",
-      "domain_letter": "G"
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
     },
     {
       "id": "CD-QE6Z",
@@ -141879,6 +141879,59 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E51879-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-QARO",
+      "directive_title": "fix misspelled Referrer-Policy response header",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "3970a748",
+      "staged_file": "11_INBOX/candidate-directives/CD-QARO-fix-misspelled-referrer-policy-response-header.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-QIZY",
+      "directive_title": "incorrect DataNode prefix for alphanumeric sharding suffixes",
+      "source_repo": "apache-shardingsphere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QIZY-incorrect-datanode-prefix-for-alphanumeric-sharding-suffixes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-QGX5",
+      "directive_title": "ascii): parse multi-digit color indicators",
+      "source_repo": "o2sh-onefetch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QGX5-ascii-parse-multi-digit-color-indicators.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-QI00",
+      "directive_title": "safeweb: fix misspelled Referrer-Policy response header",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QI00-safeweb-fix-misspelled-referrer-policy-response-header.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-913C35",
+      "directive_title": "incorrect DataNode prefix for alphanumeric sharding suffixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-shardingsphere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-913C35-incorrect-datanode-prefix-for-alphanumer.md",
       "staged_date": "2026-12-13"
     }
   ]

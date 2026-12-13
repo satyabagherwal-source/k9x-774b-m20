@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "ebd3c03f",
+    "sourceVersion": "3970a748",
     "license": "BSD-3-Clause",
-    "contentHash": "415ef4eb883dd9d88fb5a962508f12af6b1b686460b30e6a0017f65ebffbc032",
-    "lastHarvestedAt": "2026-12-12T23:26:09.926Z",
+    "contentHash": "6a9fca8421b6f36a9e6c6ea0915f662b43bb7967daef298f2b00ae1b8961cbc4",
+    "lastHarvestedAt": "2026-12-13T05:04:38.590Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "d1043280",
+    "sourceVersion": "b5d32e8c",
     "license": "MIT",
-    "contentHash": "1ddca9ef0f328ef424bb2542ae44bdfc5d1b0ed028d44477eb44c19bdda800b1",
-    "lastHarvestedAt": "2026-12-11T08:58:07.075Z",
+    "contentHash": "0f20122bdc68c9ea446864b105d949d9ee0c66aa31f16322d4d5bc771b74ab46",
+    "lastHarvestedAt": "2026-12-13T05:04:28.055Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "960b5c32",
+    "sourceVersion": "959839ee",
     "license": "Apache-2.0",
-    "contentHash": "d412187e00a76b18ab9d90f7bfb9986216dec9f8e4b65cba3e7b7e1bafabc6c9",
-    "lastHarvestedAt": "2026-12-12T04:10:51.135Z",
+    "contentHash": "1606bdef7a55274025357ed734bce90f2eaed3403aba8344a28bd13bc09b7bd0",
+    "lastHarvestedAt": "2026-12-13T05:04:42.445Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {

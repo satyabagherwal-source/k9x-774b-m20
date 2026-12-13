@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "ebd3c03f",
+  "source_version": "3970a748",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-12T23:26:10.259Z",
+  "timestamp": "2026-12-13T05:04:38.916Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `ebd3c03f`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-12T23:26:10.259Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `3970a748`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-13T05:04:38.916Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `ebd3c03f`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `3970a748`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T23:26:08.337Z  
+> **Harvest Timestamp**: 2026-12-13T05:04:36.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40727 stars
+- **Stars / Engagement**: 40733 stars
 
 ---
 
@@ -811,11 +811,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23147** (2026-12-13): **Exit node killswitch blocks IPv6 Router Advertisements on Windows**
+  *Symptoms*: With an exit node in use on Windows, inbound Router Advertisements (and Redirects) from the LAN router are dropped, so IPv6 default routes and SLAAC addresses stop being refreshed.  `permitNDP` in `wf/firewall.go` ignores the remote address it is passed and always matches `ff02::2`. For RAs and Redirects that should be a source in `fe80::/10`, so those two rules never match. It has been like this since 7027fa06c3 (#1751).  It only shows when no link-local prefix is among the permitted local routes; with "allow LAN access" and a `fe80::/64` route, the local-route permits hide it.
+
 - **Issue #23120** (2026-12-12): **VC 299393140 of the `arm64_v8a` APK `SigAbrt`’d, via `Si_tKill`, on `FP5:15/AQ3A.240912.001/VT34`.**
   *Symptoms*: ### What is the issue?  ~~~ASM 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Build fingerprint: 'Fairphone/FP5/FP5:15/AQ3A.240912.001/VT34:user/release-keys' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Revision: '0' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: ABI: 'arm64' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Timestamp: 2026-12-07 18:35:00.113316468+0000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Process uptime: 18716s 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Cmdline: com.tailscale.ipn 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: pid: 9567, tid: 9614, name: Thread-21  >>> com.tailscale.ipn <<< 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: uid: 10415 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr -------- 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x0  0000000000000000  x1  000000000000258e  x2  0000000000000006  x3  0000000000000008 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x4  0000000000000001  x5  0000000000000001  x6  0000000000000000  x7  0000000000000000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x8  0000
-
-- **Issue #23088** (2026-12-11): **controlclient: data race on Direct.serverLegacyKey when a login and a logout overlap**
-  *Symptoms*: ### What is the issue?  `(*Direct).doLogin` in `control/controlclient/direct.go` reads `c.serverLegacyKey` without holding `c.mu` when it signs the register request:  ```go err = signRegisterRequest(c.polc, &request, c.serverURL, c.serverLegacyKey, machinePrivKey.Public()) ```  (line 787 at v1.106.4). The same function writes that field under `c.mu` when it first fetches the control server's keys (lines 694–697), and it already copies the field into a local `serverKey` under the lock at the top (line 648). When two `doLogin` calls run at once, the race detector flags it. That happens with a login (`TryLogin` from `authRoutine`) and a logout (`TryLogout`) that both start before the server keys have been fetched.  We hit it with `tsnet`. A program starts a `tsnet.Server` whose state already exists, which kicks off the background login, then immediately calls `LocalClient().Logout()`:  ``` WARNING: DATA RACE Read by goroutine 11620:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:813   tailscale.com/control/controlclient.(*Direct).doLoginOrRegen() direct.go:576   tailscale.com/control/controlclient.(*Direct).TryLogin()       direct.go:564   tailscale.com/control/controlclient.(*Auto).authRoutine()      auto.go:355  Previous write by goroutine 11632:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:717   tailscale.com/control/controlclient.(*Direct).TryLogout()      direct.go:549   tailscale.com/control/controlclient.(*Auto).Lo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -832,253 +832,214 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b4b13bf` (2026-11-28)
-**Commit Message**: util/httphdr: reject overflowing range lengths and endpoints
+### Incident Patch 1: `d9790ed3` (2026-07-20)
+**Commit Message**: safeweb: fix misspelled Referrer-Policy response header
 
-Reject inclusive byte ranges whose computed length cannot fit in int64,
-instead of returning a negative length with ok=true. Reject formatter
-inputs whose computed endpoint exceeds the int64 domain used by the
-parsers, and calculate inclusive endpoints without intermediate overflow.
+serveBrowser set the header under the name Referer-Policy, but the
+response header browsers honor is Referrer-Policy; the single-r
+spelling only exists as the legacy request header. Browsers ignored
+the misspelled name and fell back to their default policy, so the
+same-origin policy the package documents never took effect. Fix the
+name in serveBrowser and the doc comments, and update the test to
+assert the correct header so it fails without the code change.
 
-Add regression tests for unrepresentable lengths and endpoints while
-preserving valid ranges at the int64 boundaries.
+Updates #cleanup
 
-Fixes #22707
+Signed-off-by: basavaraj-sm05 <[REDACTED_EMAIL]>
 
-Change-Id: I0ccd2d72909fe6a7ac282dbf854f35d12a5c6a4d
-Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
-
-**File**: `util/httphdr/httphdr.go` (modified, +9/-7)
+**File**: `safeweb/http.go` (modified, +3/-3)
 ```diff
-@@ -7,6 +7,7 @@ package httphdr
- 
- import (
- 	"bytes"
-+	"math"
- 	"strconv"
- 	"strings"
- )
-@@ -63,7 +64,7 @@ func ParseRange(hdr string) (ranges []Range, ok bool) {
- 			prefix, suffix, hasDash := strings.Cut(elem, "-")
- 			n, ok2 := parseNumber(prefix)
- 			m, ok3 := parseNumber(suffix)
--			if !hasDash || !ok2 || !ok3 || m < n {
-+			if !hasDash || !ok2 || !ok3 || m < n || m-n == math.MaxInt64 {
- 				return ranges, false
- 			}
- 			ranges = append(ranges, Range{n, m - n + 1})
-@@ -80,12 +81,12 @@ func FormatRange(ranges []Range) (hdr string, ok bool) {
- 	for _, r := range ranges {
- 		switch {
- 		case r.Length > 0: // i.e., first-byte-pos "-" last-byte-pos
--			if r.Start < 0 {
-+			if r.Start < 0 || r.Length-1 > math.MaxInt64-r.Start {
- 				return string(b), false
- 			}
- 			b = strconv.AppendUint(b, uint64(r.Start), 10)
- 			b = append(b, '-')
--			b = strconv.AppendUint(b, uint64(r.Start+r.Length-1), 10)
-+			b = strconv.AppendUint(b, uint64(r.Start+(r.Length-1)), 10)
- 			b = append(b, ',')
- 		case r.Length == 0: // i.e., first-byte-pos "-"
- 			if r.Start < 0 {
-@@ -144,7 +145,7 @@ func ParseContentRange(hdr string) (start, length, completeLength int64, ok bool
- 		if suffix == "*" {
- 			o, ok2 = -1, true
- 		}
--		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || (o >= 0 && o <= m) {
-+		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || m-n == math.MaxInt64 || (o >= 0 && o <= m) {
- 			return start, length, completeLength, false
- 		}
- 		start = n
-@@ -171,14 +172,15 @@ func FormatContentRange(start, length, completeLength int64) (hdr string, ok boo
- 		b = append(b, "*/"...)
- 		b = strconv.AppendUint(b, uint64(completeLength), 10)
- 		ok = true
--	case start >= 0 && length > 0: // i.e., byte-range "/" (complete-length | "*")
-+	case start >= 0 && length > 0 && length-1 <= math.MaxInt64-start: // i.e., byte-range "/" (complete-length | "*")
-+		end := start + (length - 1)
- 		b = strconv.AppendUint(b, uint64(start), 10)
- 		b = append(b, '-')
--		b = strconv.AppendUint(b, uint64(start+length-1), 10)
-+		b = strconv.AppendUint(b, uint64(end), 10)
- 		b = append(b, '/')
- 		if completeLength >= 0 {
- 			b = strconv.AppendUint(b, uint64(completeLength), 10)
--			ok = completeLength >= start+length && start+length > 0
-+			ok = completeLength > end
- 		} else {
- 			b = append(b, '*')
- 			ok = true
+@@ -6,7 +6,7 @@
+ // used in place of an http.Server. A safeweb.Server adds mitigations for
+ // Cross-Site Request Forgery (CSRF) attacks, and annotates requests with
+ // appropriate Cross-Origin Resource Sharing (CORS), Content-Security-Policy,
+-// X-Content-Type-Options, and Referer-Policy headers.
++// X-Content-Type-Options, and Referrer-Policy headers.
+ //
+ // To use safeweb, the application must separate its "browser" routes from "API"
+ // routes, with each on its own http.ServeMux. When serving requests, the
+@@ -24,7 +24,7 @@
+ // In addition, browser routes will also have the following applied:
+ //   - Content-Security-Policy header that disallows inline scripts, framing, and third party resources.
+ //   - X-Content-Type-Options header on responses set to "nosniff" to prevent MIME type sniffing attacks.
+-//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
++//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
+ //
+ // By default the Content-Security-Policy header will disallow inline styles.
+ // This can be overridden by setting the CSPAllowInlineStyles field to true in
+@@ -376,7 +376,7 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request) {
+ func (s *Server) serveBrowser(w http.ResponseWriter, r *http.Request) {
+ 	w.Header().Set("Content-Security-Policy", s.csp)
+ 	w.Header().Set("X-Content-Type-Options", "nosniff")
+-	w.Header().Set("Referer-Policy", "same-origin")
++	w.Header().Set("Referrer-Policy", "same-origin")
+ 	w.Header().Set("Cross-Origin-Opener-Policy", "same-origin")
+ 	if s.SecureContext {
+ 		w.Header().Set("Strict-Transport-Security", cmp.Or(s.StrictTransportSecurityOptions, DefaultStrictTransportSecurityOptions))
 ```
 
-**File**: `util/httphdr/httphdr_test.go` (modified, +39/-0)
+**File**: `safeweb/http_test.go` (modified, +12/-12)
 ```diff
-@@ -4,6 +4,7 @@
- package httphdr
- 
- import (
-+	"math"
- 	"testing"
- 
- 	"github.com/google/go-cmp/cmp"
-@@ -41,6 +42,10 @@ func TestRange(t *testing.T) {
- 		{"bytes=0-5,2-3", []Range{{0, 6}, {2, 2}}, true, true},
- 		{"bytes=2-3,0-5", []Range{{2, 2}, {0, 6}}, true, true},
- 		{"bytes=0-5,2-,-5", []Range{{0, 6}, {2, 0}, {0, -5}}, true, true},
-+		{"bytes=0-9223372036854775806", []Range{{0, math.MaxInt64}}, true, true},
-+		{"bytes=1-9223372036854775807", []Range{{1, math.MaxInt64}}, true, true},
-+		{"bytes=9223372036854775807-9223372036854775807", []Range{{math.MaxInt64, 1}}, true, true},
-+		{"bytes=0-9223372036854775807", nil, false, false},
- 	}
- 
- 	for _, tt := range tests {
-@@ -78,6 +83,11 @@ func TestContentRange(t *testing.T) {
- 		{"bytes #-5/6", contentRange{}, false, false},
- 		{"bytes 5-#/6", contentRange{}, false, false},
- 		{"bytes 5-5/#", contentRange{}, false, false},
-+		{"bytes 0-9223372036854775806/*", contentRange{0, math.MaxInt64, -1}, true, true},
-+		{"bytes 1-9223372036854775807/*", contentRange{1, math.MaxInt64, -1}, true, true},
-+		{"bytes 9223372036854775807-9223372036854775807/*", contentRange{math.MaxInt64, 1, -1}, true, true},
-+		{"bytes 0-9223372036854775806/9223372036854775807", contentRange{0, math.MaxInt64, math.MaxInt64}, true, true},
-+		{"bytes 0-9223372036854775807/*", contentRange{}, false, false},
- 	}
- 
- 	for _, tt := range tests {
-@@ -94,3 +104,32 @@ func TestContentRange(t *testing.T) {
- 		}
+@@ -336,21 +336,21 @@ func TestCSRFCookieSecureMode(t *testing.T) {
  	}
  }
+ 
+-func TestRefererPolicy(t *testing.T) {
++func TestReferrerPolicy(t *testing.T) {
+ 	tests := []struct {
+-		name              string
+-		browserRoute      bool
+-		wantRefererPolicy bool
++		name               string
++		browserRoute       bool
++		wantReferrerPolicy bool
+ 	}{
+ 		{
+-			name:              "BrowserMux-gets-Referer-Policy",
+-			browserRoute:      true,
+-			wantRefererPolicy: true,
++			name:               "BrowserMux-gets-Referrer-Policy",
++			browserRoute:       true,
++			wantReferrerPolicy: true,
+ 		},
+ 		{
+-			name:              "APIMux-no-Referer-Policy",
+-			browserRoute:      false,
+-			wantRefererPolicy: false,
++			name:               "APIMux-no-Referrer-Policy",
++			browserRoute:       false,
++			wantReferrerPolicy: false,
+ 		},
+ 	}
+ 
+@@ -377,8 +377,8 @@ func TestRefererPolicy(t *testing.T) {
+ 			s.h.Handler.ServeHTTP(w, req)
+ 			resp := w.Result()
+ 
+-			if (resp.Header.Get("Referer-Policy") == "") == tt.wantRefererPolicy {
+-				t.Fatalf("referer policy want: %v; got: %v", tt.wantRefererPolicy, resp.Header.Get("Referer-Policy"))
++			if (resp.Header.Get("Referrer-Policy") == "") == tt.wantReferrerPolicy {
++				t.Fatalf("referrer policy want: %v; got: %v", tt.wantReferrerPolicy, resp.Header.Get("Referrer-Policy"))
+ 			}
+ 		})
+ 	}
+```
+
+---
+
+### Incident Patch 2: `34e0ff94` (2026-11-11)
+**Commit Message**: cmd/tailscale/cli: honor --socket in debug local-creds
+
+Use the configured local client socket in the generated curl command.
+Add a Linux regression test covering default and custom socket paths.
+
+Fixes #14613
+
+Change-Id: I089b1cf98b223ceba8f5f08f54b1f5981c76d5b6
+Signed-off-by: Alex Castillo <[REDACTED_EMAIL]>
+
+**File**: `cmd/tailscale/cli/debug.go` (modified, +1/-2)
+```diff
+@@ -44,7 +44,6 @@ import (
+ 	"tailscale.com/net/netutil"
+ 	"tailscale.com/net/tsaddr"
+ 	"tailscale.com/net/tsdial"
+-	"tailscale.com/paths"
+ 	"tailscale.com/safesocket"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/key"
+@@ -520,7 +519,7 @@ func runLocalCreds(ctx context.Context, args []string) error {
+ 		runLocalAPIProxy()
+ 		return nil
+ 	}
+-	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", paths.DefaultTailscaledSocket())
++	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", localClient.Socket)
+ 	return nil
+ }
+ 
+```
+
+**File**: `cmd/tailscale/cli/debug_test.go` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
-+func TestFormatRangeOverflow(t *testing.T) {
-+	for _, r := range []Range{
-+		{math.MaxInt64, 2},
-+		{2, math.MaxInt64},
-+		{math.MaxInt64, math.MaxInt64},
-+	} {
-+		if got, ok := FormatRange([]Range{r}); ok {
-+			t.Errorf("FormatRange(%v) = %q, true; want ok=false", r, got)
-+		}
-+	}
-+	if got, ok := FormatRange([]Range{{0, math.MinInt64}}); !ok || got != "bytes=-9223372036854775808" {
-+		t.Errorf("FormatRange with MinInt64 suffix = %q, %v", got, ok)
-+	}
-+}
++package cli
 +
-+func TestFormatContentRangeOverflow(t *testing.T) {
-+	for _, r := range []contentRange{
-+		{math.MaxInt64, 2, -1},
-+		{2, math.MaxInt64, -1},
-+		{math.MaxInt64, math.MaxInt64, -1},
-+		{math.MaxInt64, 2, math.MaxInt64},
-+		{2, math.MaxInt64, math.MaxInt64},
-+	} {
-+		if got, ok := FormatContentRange(r.Start, r.Length, r.CompleteLength); ok {
-+			t.Errorf("FormatContentRange(%v) = %q, true; want ok=false", r, got)
-+		}
++import (
++	"bytes"
++	"context"
++	"io"
++	"runtime"
++	"testing"
++
++	"tailscale.com/paths"
++	"tailscale.com/tstest"
++)
++
++func TestLocalCredsSocket(t *testing.T) {
++	if runtime.GOOS != "linux" {
++		t.Skip("tests the Linux Unix socket output")
++	}
++	for _, socket := range []string{paths.DefaultTailscaledSocket(), "local/foo.sock"} {
++		t.Run(socket, func(t *testing.T) {
++			var out bytes.Buffer
++			tstest.Replace[io.Writer](t, &Stdout, &out)
++			tstest.Replace(t, &localClient.Socket, paths.DefaultTailscaledSocket())
++			tstest.Replace(t, &localClient.UseSocketOnly, false)
++			if err := newRootCmd().ParseAndRun(context.Background(), []string{"--socket", socket, "debug", "local-creds"}); err != nil {
++				t.Fatal(err)
++			}
++			want := "curl --unix-socket " + socket + " http://local-tailscaled.sock/localapi/v0/status\n"
++			if got := out.String(); got != want {
++				t.Errorf("output = %q; want %q", got, want)
++			}
++		})
 +	}
 +}
 ```
 
 ---
 
-### Incident Patch 2: `ff18edbe` (2026-11-09)
-**Commit Message**: cmd/tailscaled: fix darwin launch daemon plist
+### Incident Patch 3: `0f90d6bd` (2026-06-06)
+**Commit Message**: cmd/tailscale/tailscaled: fix linux panic on install-system-daemon
 
-In `install_darwin.go` the contents of the plist (property list) file
-to define the tailscaled launch daemon is defined inline. However, the
-contents is specified starting with a newline character, which is
-invalid XML (see https://www.w3.org/TR/xml/#NT-prolog).
+`subCommands[sub]` returns a pointer variable, which will never be `nil`
+here; in order to check if the requested subcommand has been defined, we
+must dereference the returned pointer variable to see whether the value it
+points to is `nil`.
 
-Not all XML readers will have a problem with this, but it turns out that
-Apple's own Xcode (which is the default application to open plist files
-on macOS) won't open this file, giving the error:
-
+On Linux `tailscaled install-system-daemon` panics when it subsequently
+attempts to execute the `nil` function instead of returning an error
+message saying the command is not available, e.g.:
 ```
-Failed to open property list: XML Parse Error on line 2: XML declaration
-allowed only at the start of the document
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0xffaa1f]
 ```
 
-Note that the launch daemon system itself reads the file just fine,
-which is why this incorrect file isn't a large issue.
+Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
 
-This change removes the newline so that the file contents start with the
-XML declaration (`<?xml ...`) and Xcode is happy to open it.
-
-Fixes: #22263
-Signed-off-by: Hayden Stainsby <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/install_darwin.go` (modified, +1/-2)
+**File**: `cmd/tailscaled/tailscaled.go` (modified, +1/-1)
 ```diff
-@@ -25,8 +25,7 @@ func init() {
- // future) a user-specific location.
- //
- // See man launchd.plist.
--const darwinLaunchdPlist = `
--<?xml version="1.0" encoding="UTF-8"?>
-+const darwinLaunchdPlist = `<?xml version="1.0" encoding="UTF-8"?>
- <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
- <plist version="1.0">
- <dict>
-```
-
----
-
-### Incident Patch 3: `ebd3c03f` (2026-12-10)
-**Commit Message**: feature/capture/dissector: fix disco DERP flag, Pong port, message types
-
-The DERP check called hasbit(flags, 0), which is always false since
-hasbit became bit.band(x, p) ~= 0 in #16089. Use the 0x01 mask that
-disco.ToPCAPFrame sets, so DERP frames and their DERP key are shown.
-
-Read the Pong source port big-endian to match Pong.AppendMarshal.
-It was read little-endian, so ports showed byte-swapped.
-
-Add names for disco message types 8 and 9 (Allocate UDP Relay
-Endpoint Request and Response).
-
-Updates #16089
-
-Signed-off-by: austinabell <[REDACTED_EMAIL]>
-
-**File**: `feature/capture/dissector/ts-dissector.lua` (modified, +4/-2)
-```diff
-@@ -75,7 +75,7 @@ function tsdisco_meta.dissector(buffer, pinfo, tree)
-     local subtree = tree:add(tsdisco_meta, buffer(), "DISCO metadata")
- 
-     -- Parse flags
--    local from_derp = hasbit(buffer(offset, 1):le_uint(), 0)
-+    local from_derp = hasbit(buffer(offset, 1):le_uint(), 1)
-     subtree:add(DISCO_IS_DERP, from_derp) -- Flag bit 0
-     offset = offset + 1
-     -- Parse DERP public key
-@@ -132,6 +132,8 @@ function tsdisco_frame.dissector(buffer, pinfo, tree)
-     elseif message_type == 5 then subtree:add(DISCO_TYPE, "Bind UDP Relay Endpoint Challenge")
-     elseif message_type == 6 then subtree:add(DISCO_TYPE, "Bind UDP Relay Endpoint Answer")
-     elseif message_type == 7 then subtree:add(DISCO_TYPE, "Call me maybe via")
-+    elseif message_type == 8 then subtree:add(DISCO_TYPE, "Allocate UDP Relay Endpoint Request")
-+    elseif message_type == 9 then subtree:add(DISCO_TYPE, "Allocate UDP Relay Endpoint Response")
-     end
- 
-     -- Message version
-@@ -158,7 +160,7 @@ function tsdisco_frame.dissector(buffer, pinfo, tree)
-     end
-     -- Src port (Pong)
-     if message_type == 2 then
--        subtree:add(DISCO_PONG_SRC_PORT, buffer(offset, 2):le_uint())
-+        subtree:add(DISCO_PONG_SRC_PORT, buffer(offset, 2):uint())
-         offset = offset + 2
-     end
- 
+@@ -253,7 +253,7 @@ store state on filesystem.`)
+ 	if len(os.Args) > 1 {
+ 		sub := os.Args[1]
+ 		if fp, ok := subCommands[sub]; ok {
+-			if fp == nil {
++			if *fp == nil {
+ 				log.SetFlags(0)
+ 				log.Fatalf("%s not available on %v", sub, runtime.GOOS)
+ 			}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23163** (2026-12-13): util/eventbus/eventbuscheck: speed up whole-module type checking (@bradfitz)
 - **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
+- **PR #23150** (2026-12-13): clientupdate: fall back to the tarball on QNAP outside the App Center (@misal1337)
 - **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
+- **PR #23148** (2026-12-13): wf: permit inbound router advertisements and redirects from link-local addresses (@nickkhyl)
 - **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #23138** (2026-12-12): control/controlhttp: wait for synctest bubble goroutines before test completion (@raggi)
-- **PR #23134** (2026-12-11): go.mod: bump golang.org/x/net (@tailscale-code-updater[bot])
-- **PR #23133** (closed): flake.nix,tool: refresh vendor hash after import changes (@mikeodr)
 
 ---
 
@@ -1098,45 +1059,35 @@ Signed-off-by: austinabell <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. util/httphdr: reject overflowing range lengths and endpoints
+## X. safeweb: fix misspelled Referrer-Policy response header
 
 **RULE**:
-When implementing operations in `util/httphdr/httphdr.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `safeweb/http.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b4b13bf`: util/httphdr: reject overflowing range lengths and endpoints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9790ed3`: safeweb: fix misspelled Referrer-Policy response header. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/httphdr/httphdr.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `safeweb/http.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"math"
-			if !hasDash || !ok2 || !ok3 || m < n || m-n == math.MaxInt64 {
-			if r.Start < 0 || r.Length-1 > math.MaxInt64-r.Start {
-			b = strconv.AppendUint(b, uint64(r.Start+(r.Length-1)), 10)
-		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || m-n == math.MaxInt64 || (o >= 0 && o <= m) {
-	case start >= 0 && length > 0 && length-1 <= math.MaxInt64-start: // i.e., byte-range "/" (complete-length | "*")
-		end := start + (length - 1)
-		b = strconv.AppendUint(b, uint64(end), 10)
-			ok = completeLength > end
+// X-Content-Type-Options, and Referrer-Policy headers.
+//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
+	w.Header().Set("Referrer-Policy", "same-origin")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if !hasDash || !ok2 || !ok3 || m < n {
-			if r.Start < 0 {
-			b = strconv.AppendUint(b, uint64(r.Start+r.Length-1), 10)
-		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || (o >= 0 && o <= m) {
-	case start >= 0 && length > 0: // i.e., byte-range "/" (complete-length | "*")
-		b = strconv.AppendUint(b, uint64(start+length-1), 10)
-			ok = completeLength >= start+length && start+length > 0
+// X-Content-Type-Options, and Referer-Policy headers.
+//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
+	w.Header().Set("Referer-Policy", "same-origin")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b4b13bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9790ed3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

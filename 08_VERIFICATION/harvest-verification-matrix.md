@@ -18564,3 +18564,6 @@
 | `CYCLE-20261213-L2MU` | `2026-12-13T04:04:35.862Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13788` | Yes (`6baccd51...`) |
 | `CYCLE-20261213-1SUC` | `2026-12-13T04:17:36.324Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13789` | Yes (`2402c5c4...`) |
 | `CYCLE-20261213-GNP7` | `2026-12-13T04:29:09.499Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`ec7d5416...`) |
+| `CYCLE-20261213-Q2DT` | `2026-12-13T05:04:28.049Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13790` | Yes (`0f20122b...`) |
+| `CYCLE-20261213-QAIH` | `2026-12-13T05:04:38.585Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13791` | Yes (`6a9fca84...`) |
+| `CYCLE-20261213-QDHJ` | `2026-12-13T05:04:42.439Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13792` | Yes (`1606bdef...`) |

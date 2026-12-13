@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `d1043280`  
+> **Source Version**: `b5d32e8c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T08:58:05.163Z  
+> **Timestamp**: 2026-12-13T05:04:26.448Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T08:58:03.412Z  
+> **Harvest Timestamp**: 2026-12-13T05:04:26.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -301,12 +301,12 @@ fn token<'a, R>(s: &'a str, predicate: impl FnOnce(char) -> Option<R>) -> ParseR
 
 // Parsers
 
-/// Parses a color indicator of the format `{n}` where `n` is a digit.
+/// Parses a color indicator of the format `{n}` where `n` is a decimal number.
 fn color_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
-    let (s, ()) = token(s, succeed_when(|c| c == '{'))?;
-    let (s, color_index) = token(s, |c| c.to_digit(10))?;
-    let (s, ()) = token(s, succeed_when(|c| c == '}'))?;
-    Some((s, Token::Color(color_index)))
+    let s = s.strip_prefix('{')?;
+    let (number, rest) = s.split_once('}')?;
+    let color_index = number.parse::<u32>().ok()?;
+    Some((rest, Token::Color(color_index)))
 }
 
 /// Parses a space.
@@ -360,6 +360,23 @@ mod test {
     }
 
     #[test]
+    fn color_indicator_parses_multi_digit() {
+        assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
+        assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
+        assert_eq!(
+            Tokens("{10}ab").render(0, 2),
+            Line::from(vec![ascii("ab", Some(10))])
+        );
+    }
+
+    #[test]
+    fn color_indicator_handles_non_numeric_value() {
+        assert_eq!(color_token("{a} "), None);
+        assert_eq!(color_token("{1b} "), None);
+        assert_eq!(color_token("{10c}"), None);
+    }
+
+    #[test]
     fn leading_spaces_counts_correctly() {
         assert_eq!(Tokens("").leading_spaces(), 0);
         assert_eq!(Tokens("     ").leading_spaces(), 5);
@@ -372,22 +389,7 @@ mod test {
     }
 
     #[test]
-    fn render() {
-        assert_eq!(Tokens("").render(0, 0), Line::default());
-        assert_eq!(Tokens("     ").render(0, 0), Line::default());
-        assert_eq!(
-            Tokens("     ").render(0, 5),
-            Line::from(vec![ascii("     ", None)])
-        );
-        assert_eq!(
-            Tokens("     ").render(1, 5),
-            Line::from(vec![ascii("    ", None)])
-        );
-        assert_eq!(
-            Tokens("     ").render(3, 5),
-            Line::from(vec![ascii("  ", None)])
-        );
-        assert_eq!(
+    fn
 ```
 
 ### Core Architecture Module: `src/render/colors.rs`
@@ -1177,181 +1179,65 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40519053` (2026-12-10)
-**Commit Message**: refactor(printer): drop test-only PartialEq and Debug on PrinterKind
-
-The tests now check the kind with `matches!` instead.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/render/printer.rs` (modified, +4/-30)
-```diff
-@@ -211,32 +211,6 @@ impl PrinterKind {
-     }
- }
- 
--impl PartialEq for PrinterKind {
--    fn eq(&self, other: &Self) -> bool {
--        matches!(
--            (self, other),
--            (PrinterKind::Plain, PrinterKind::Plain)
--                | (PrinterKind::Json, PrinterKind::Json)
--                | (PrinterKind::Yaml, PrinterKind::Yaml)
--                | (PrinterKind::Ascii { .. }, PrinterKind::Ascii { .. })
--                | (PrinterKind::Image { .. }, PrinterKind::Image { .. })
--        )
--    }
--}
--
--impl std::fmt::Debug for PrinterKind {
--    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
--        let name = match self {
--            PrinterKind::Plain => "Plain",
--            PrinterKind::Json => "Json",
--            PrinterKind::Yaml => "Yaml",
--            PrinterKind::Ascii { .. } => "Ascii",
--            PrinterKind::Image { .. } => "Image",
--        };
--        write!(f, "PrinterKind::{name}")
--    }
--}
--
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -251,7 +225,7 @@ mod tests {
- 
-         let printer = Printer::new(Info::default(), &options).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Json);
-+        assert!(matches!(printer.kind, PrinterKind::Json));
-     }
- 
-     #[test]
-@@ -263,7 +237,7 @@ mod tests {
- 
-         let printer = Printer::new(Info::default(), &options).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Yaml);
-+        assert!(matches!(printer.kind, PrinterKind::Yaml));
-     }
- 
-     #[test]
-@@ -279,14 +253,14 @@ mod tests {
- 
-         let printer = Printer::new(info, &options).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Plain);
-+        assert!(matches!(printer.kind, PrinterKind::Plain));
-     }
- 
-     #[test]
-     fn test_create_plain_printer_when_no_main_language_no_ascii_input() {
-         let printer = Printer::new(Info::default(), &RenderOptions::default()).unwrap();
- 
--        assert_eq!(printer.kind, PrinterKind::Plain);
-+        assert!(matches!(printer.kind, PrinterKind::Plain));
-     }
- 
-     #[test]
-```
-
----
-
-### Incident Patch 2: `8b15c3cf` (2026-12-10)
-**Commit Message**: fix(ascii): trim leading blank rows like trailing ones (#1959)
-
-Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
-
-**File**: `src/render/ascii.rs` (modified, +12/-1)
-```diff
-@@ -44,7 +44,10 @@ pub struct AsciiArt<'a> {
- }
- impl<'a> AsciiArt<'a> {
-     pub fn new(input: &'a str) -> AsciiArt<'a> {
--        let mut lines: Vec<_> = input.lines().skip_while(|line| line.is_empty()).collect();
-+        let mut lines: Vec<_> = input
-+            .lines()
-+            .skip_while(|line| Tokens(line).is_empty())
-+            .collect();
-         while let Some(line) = lines.last() {
-             if Tokens(line).is_empty() {
-                 lines.pop();
-@@ -404,4 +407,12 @@ mod test {
-             Tokens("{1}{5} {9} a").collect::<Vec<_>>()
-         );
-     }
-+
-+    #[test]
-+    fn leading_blank_rows_are_trimmed_like_trailing_ones() {
-+        let with_leading: Vec<Line> = AsciiArt::new("  \n{0}ab").collect();
-+        let without: Vec<Line> = AsciiArt::new("{0}ab").collect();
-+        assert_eq!(with_leading.len(), 1);
-+        assert_eq!(with_leading, without);
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `cd0e7f4d` (2026-12-09)
-**Commit Message**: fix(project): strip only the .git suffix when deriving the repository name (#1957)
+### Incident Patch 1: `49c81d16` (2026-12-11)
+**Commit Message**: fix(ascii): parse multi-digit color indicators (#1961)
 
 Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
 Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
 
-**File**: `src/data/fields/project.rs` (modified, +16/-3)
+**File**: `src/render/ascii.rs` (modified, +22/-5)
 ```diff
-@@ -32,17 +32,16 @@ fn get_repo_name(repo_url: &str, manifest: Option<&Manifest>) -> Result<String>
-     let url = gix::url::parse(repo_url)?;
-     let path = gix::path::from_bstr(url.path.as_bstr())?;
-     let repo_name = path
--        .with_extension("")
-         .file_name()
-         .map(OsStr::to_string_lossy)
--        .map(std::borrow::Cow::into_owned)
-         .unwrap_or_default();
-+    let repo_name = repo_name.strip_suffix(".git").unwrap_or(repo_name.as_ref());
+@@ -249,12 +249,12 @@ fn token<'a, R>(s: &'a str, predicate: impl FnOnce(char) -> Option<R>) -> ParseR
  
-     if repo_name.is_empty() {
-         let repo_name_from_manifest = manifest.and_then(|m| m.name.clone()).unwrap_or_default();
-         Ok(repo_name_from_manifest)
-     } else {
--        Ok(repo_name)
-+        Ok(repo_name.to_owned())
-     }
+ // Parsers
+ 
+-/// Parses a color indicator of the format `{n}` where `n` is a digit.
++/// Parses a color indicator of the format `{n}` where `n` is a decimal number.
+ fn color_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
+-    let (s, ()) = token(s, succeed_when(|c| c == '{'))?;
+-    let (s, color_index) = token(s, |c| c.to_digit(10))?;
+-    let (s, ()) = token(s, succeed_when(|c| c == '}'))?;
+-    Some((s, Token::Color(color_index)))
++    let s = s.strip_prefix('{')?;
++    let (number, rest) = s.split_once('}')?;
++    let color_index = number.parse::<u32>().ok()?;
++    Some((rest, Token::Color(color_index)))
  }
  
-@@ -63,6 +62,20 @@ fn get_number_of_remote_branches(repo: &Repository) -> Result<usize> {
- mod test {
-     use super::*;
+ /// Parses a space.
+@@ -307,6 +307,23 @@ mod test {
+         assert_eq!(color_token("{9} "), Some((" ", Token::Color(9))));
+     }
  
 +    #[test]
-+    fn test_get_repo_name_strips_only_git_suffix() -> Result<()> {
++    fn color_indicator_parses_multi_digit() {
++        assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
++        assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
 +        assert_eq!(
-+            get_repo_name("https://github.com/o2sh/onefetch.git", None)?,
-+            "onefetch"
++            Tokens("{10}ab").render(0, 2),
++            Line::from(vec![ascii("ab", Some(10))])
 +        );
-+        assert_eq!(
-+            get_repo_name("https://github.com/o2sh/foo.bar", None)?,
-+            "foo.bar"
-+        );
++    }
 +
-+        Ok(())
++    #[test]
++    fn color_indicator_handles_non_numeric_value() {
++        assert_eq!(color_token("{a} "), None);
++        assert_eq!(color_token("{1b} "), None);
++        assert_eq!(color_token("{10c}"), None);
 +    }
 +
      #[test]
-     fn test_get_repo_name_when_no_remote() -> Result<()> {
-         let repo_name = get_repo_name("", None)?;
+     fn leading_spaces_counts_correctly() {
+         assert_eq!(Tokens("").leading_spaces(), 0);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1965** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1964** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1963** (2026-12-12): chore(deps): Update dependency @sveltejs/adapter-auto to v10 (@renovate[bot])
+- **PR #1962** (2026-12-12): chore(deps): Update site (@renovate[bot])
+- **PR #1961** (2026-12-11): fix(ascii): parse multi-digit color indicators (@passionworkeer)
 - **PR #1959** (2026-12-10): fix(ascii): trim leading blank rows like trailing ones (@passionworkeer)
-- **PR #1958** (2026-12-09): fix(project): skip symbolic refs when counting branches (@o2sh)
-- **PR #1957** (2026-12-09): fix(project): strip only the .git suffix when deriving the repository name (@passionworkeer)
-- **PR #1956** (2026-12-08): fix: convert ssh:// remote URLs with --http-url (@Mahan-Imanian)
-- **PR #1953** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1952** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
 
 ---
 
@@ -1371,60 +1257,53 @@ Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. printer): drop test-only PartialEq and Debug on PrinterKind
+## X. ascii): parse multi-digit color indicators
 
 **RULE**:
-When implementing operations in `src/render/printer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/render/ascii.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40519053`: printer): drop test-only PartialEq and Debug on PrinterKind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49c81d16`: ascii): parse multi-digit color indicators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/printer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/ascii.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        assert!(matches!(printer.kind, PrinterKind::Json));
-        assert!(matches!(printer.kind, PrinterKind::Yaml));
-        assert!(matches!(printer.kind, PrinterKind::Plain));
-        assert!(matches!(printer.kind, PrinterKind::Plain));
+/// Parses a color indicator of the format `{n}` where `n` is a decimal number.
+    let s = s.strip_prefix('{')?;
+    let (number, rest) = s.split_once('}')?;
+    let color_index = number.parse::<u32>().ok()?;
+    Some((rest, Token::Color(color_index)))
+    #[test]
+    fn color_indicator_parses_multi_digit() {
+        assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
+        assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
+        assert_eq!(
+            Tokens("{10}ab").render(0, 2),
+            Line::from(vec![ascii("ab", Some(10))])
+        );
+    }
+
+    #[test]
+    fn color_indicator_handles_non_numeric_value() {
+        assert_eq!(color_token("{a} "), None);
+        assert_eq!(color_token("{1b} "), None);
+        assert_eq!(color_token("{10c}"), None);
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-impl PartialEq for PrinterKind {
-    fn eq(&self, other: &Self) -> bool {
-        matches!(
-            (self, other),
-            (PrinterKind::Plain, PrinterKind::Plain)
-                | (PrinterKind::Json, PrinterKind::Json)
-                | (PrinterKind::Yaml, PrinterKind::Yaml)
-                | (PrinterKind::Ascii { .. }, PrinterKind::Ascii { .. })
-                | (PrinterKind::Image { .. }, PrinterKind::Image { .. })
-        )
-    }
-}
-
-impl std::fmt::Debug for PrinterKind {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let name = match self {
-            PrinterKind::Plain => "Plain",
-            PrinterKind::Json => "Json",
-            PrinterKind::Yaml => "Yaml",
-            PrinterKind::Ascii { .. } => "Ascii",
-            PrinterKind::Image { .. } => "Image",
-        };
-        write!(f, "PrinterKind::{name}")
-    }
-}
-
-        assert_eq!(printer.kind, PrinterKind::Json);
-        assert_eq!(printer.kind, PrinterKind::Yaml);
-        assert_eq!(printer.kind, PrinterKind::Plain);
-        assert_eq!(printer.kind, PrinterKind::Plain);
+/// Parses a color indicator of the format `{n}` where `n` is a digit.
+    let (s, ()) = token(s, succeed_when(|c| c == '{'))?;
+    let (s, color_index) = token(s, |c| c.to_digit(10))?;
+    let (s, ()) = token(s, succeed_when(|c| c == '}'))?;
+    Some((s, Token::Color(color_index)))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40519053` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49c81d16` are properly handled with clean fallback behavior.

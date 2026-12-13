@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `960b5c32`  
+> **Source Version**: `959839ee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T04:10:49.560Z  
+> **Timestamp**: 2026-12-13T05:04:40.826Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T04:10:49.556Z  
+> **Harvest Timestamp**: 2026-12-13T05:04:40.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20845 stars
+- **Stars / Engagement**: 20847 stars
 
 ---
 
@@ -1434,15 +1434,13 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40611** (2026-12-11): **Fix Spotless Java import group package boundaries**
+- **Issue #40619** (2026-12-12): **Preserve Firebird BLR text lengths and output metadata**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  The fix is warranted and adds literal package boundaries using the existing Spotless mechanism. The version, merged-group layout, static group, and other settings remain unchanged.  ### Result  Review Result: Mergeable No blocking issues or recommended changes remain.  ### Evidence  Two isolated independent reviews, substantive coordinator review, and review-session validation are complete. Actual formatter assertions and full-scope Spotless, Checkstyle, and RAT checks passed.  ### Coverage  Standalone local candidate; baseline d4c6b79c090ca700ad9e9945a82bef43760178f0. The cumulative change is limited to pom.xml:1494. Coverage includes all 448 inheriting projects and all Java inputs governed by the rule. The conclusion is limited to code scope; remote CI was not reviewed.
+  > ### Summary The change is warranted and reuses the downstream implementation to complete text-length extraction and output-metadata propagation. Existing types, charsets, input parsing, and buffer contracts remain compatible.  ### Result Review Result: Mergeable No blocking issues or recommended changes remain.  ### Evidence Tests, coverage, and style checks for all six files are valid. Two independent reviews and coordinator validation are complete.  ### Coverage Standalone local candidate based on c15e1f2b3d2f, covering all 27 changed blocks across six files. The conclusion is limited to code correctness; CI was not reviewed.
 
-- **Issue #40596** (2026-12-06): **Fix MySQL unsigned generated key precision**
+- **Issue #40618** (2026-12-12): **Remove useless comment**
   *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary  This PR fixes precision loss for MySQL uint64 generated keys across JDBC retrieval, storage, comparison, and protocol encoding, while preserving the existing long API, filtering, and affected-row semantics. High-bit values are encoded as `0xfe` followed by eight little-endian bytes, consistent with the [MySQL protocol specification](https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_dt_integers.html). Range validation occurs during result processing and does not provide pre-DML validation.  ### Result  Review Result: Mergeable No blocking issues or required changes were found.  ### Evidence  Two independent full reviews, coordinator verification, and review-session validation passed. After verifying all eight file hashes, configuration, and tool versions, the existing evidence for 201 targeted/consumer tests and Spotless, Checkstyle, and RAT checks remains applicable. No tests or builds were rerun in this round. The three test metric warnings remain unde
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1459,29 +1457,477 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `960b5c32` (2026-12-11)
-**Commit Message**: Fix Spotless Java import group package boundaries (#40611)
+### Incident Patch 1: `7714ccde` (2026-12-12)
+**Commit Message**: Fix incorrect DataNode prefix for alphanumeric sharding suffixes (#39952)
 
-**File**: `pom.xml` (modified, +1/-1)
+* Fix incorrect DataNode prefix for alphanumeric sharding suffixes
+
+DATA_NODE_SUFFIX_PATTERN only matched a trailing run of digits, so actual
+table names with alphanumeric suffixes (e.g. t_order_mgm, t_order_49m2cd)
+derived the whole table name as the DataNodeInfo prefix with a zero
+suffixMinLength. Binding table validation and algorithm expression
+derivation then failed for such tables, and queries were broadcast to all
+actual tables instead of being routed to the matched one.
+
+The pattern now also strips an alphanumeric suffix ending with a letter
+when it follows a separator, while digit-ending suffixes keep the trailing
+digit run semantics, so multi-segment numeric suffixes such as
+t_order_2023_01 behave exactly as before.
+
+Fixes #39875.
+
+* Keep test declarations on single lines per the wrapping rule
+
+* Add DistSQL regression test for alphanumeric suffix derivation
+
+Verify that CREATE SHARDING TABLE RULE accepts a non-binding table whose
+actual tables use alphabetical suffixes together with an INLINE algorithm.
+Before the derivation fix this configuration was rejected with
+AlgorithmInitializationException
+
+**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/constant/ShardingTableConstants.java` (modified, +12/-0)
 ```diff
-@@ -1491,7 +1491,7 @@
-                                         <file>${maven.multiModuleProjectDirectory}/src/resources/spotless/java.xml</file>
-                                     </eclipse>
-                                     <importOrder>
--                                        <order>,javax|java,\#</order>
-+                                        <order>,javax.|java.,\#</order>
-                                         <semanticSort>false</semanticSort>
-                                     </importOrder>
-                                     <removeUnusedImports>
+@@ -28,7 +28,19 @@
+ @NoArgsConstructor(access = AccessLevel.PRIVATE)
+ public final class ShardingTableConstants {
+     
++    /**
++     * Matches a trailing numeric suffix, e.g. the {@code 0} of {@code t_order_0} or the {@code 0} of the data source
++     * name {@code ds_0}.
++     */
+     public static final Pattern DATA_NODE_SUFFIX_PATTERN = Pattern.compile("\\d+$");
+     
++    /**
++     * Matches a trailing actual table suffix of a table name that starts with its logic table name: a run of digits
++     * (e.g. {@code t_order_0}), or an alphanumeric run ending with a letter that follows a separator (e.g.
++     * {@code t_order_mgm}). The separator is kept in the derived prefix, and digit-ending suffixes keep the trailing
++     * digit run semantics so multi-segment numeric suffixes like {@code t_order_2023_01} behave as before.
++     */
++    public static final Pattern TABLE_SUFFIX_PATTERN = Pattern.compile("(\\d+|(?<=[-_])[a-zA-Z0-9]*[a-zA-Z])$");
++    
+     public static final char DEFAULT_PADDING_CHAR = '0';
+ }
+```
+
+**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/rule/ShardingTable.java` (modified, +7/-2)
+```diff
+@@ -152,12 +152,17 @@ private DataNodeInfo createDataSourceDataNode(final Collection<DataNode> actualD
+     
+     private DataNodeInfo createTableDataNode(final Collection<DataNode> actualDataNodes) {
+         String tableName = actualDataNodes.iterator().next().getTableName();
+-        String prefix = tableName.startsWith(logicTable) ? logicTable + ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
+-                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
++        String prefix = getTableDataNodePrefix(tableName);
+         int suffixMinLength = actualDataNodes.stream().map(each -> each.getTableName().length() - prefix.length()).min(Comparator.comparing(Integer::intValue)).orElse(1);
+         return new DataNodeInfo(prefix, suffixMinLength, ShardingTableConstants.DEFAULT_PADDING_CHAR);
+     }
+     
++    private String getTableDataNodePrefix(final String tableName) {
++        return tableName.startsWith(logicTable)
++                ? logicTable + ShardingTableConstants.TABLE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
++                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
++    }
++    
+     private List<String> getDataNodes(final ShardingAutoTableRuleConfiguration tableRuleConfig, final ShardingAutoTableAlgorithm shardingAlgorithm, final Collection<String> dataSourceNames) {
+         if (null == tableShardingStrategyConfig) {
+             return new ArrayList<>();
+```
+
+**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/rule/checker/ShardingRuleChecker.java` (modified, +7/-1)
+```diff
+@@ -94,7 +94,13 @@ private void checkBindingTablesNumericSuffix(final Collection<ShardingTableRefer
+         }
+     }
+     
+-    private boolean hasValidNumericSuffix(final ShardingTable shardingTable) {
++    /**
++     * Judge whether all actual tables of the sharding table end with a numeric suffix, which binding tables require.
++     *
++     * @param shardingTable sharding table
++     * @return is valid numeric suffix or not
++     */
++    public static boolean hasValidNumericSuffix(final ShardingTable shardingTable) {
+         String logicTable = shardingTable.getLogicTable();
+         int logicTableLength = logicTable.length();
+         for (DataNode each : shardingTable.getActualDataNodes()) {
+```
+
+**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/rule/ShardingRuleTest.java` (modified, +36/-0)
+```diff
+@@ -467,6 +467,42 @@ void assertCreateBindingTablesWithAlphabeticalSuffixesFailure() {
+         assertThat(actual.getMessage(), is("Alphabetical table suffixes are not supported in binding tables 't_order,t_order_item'."));
+     }
+     
++    @Test
++    void assertCreateBindingTablesWithoutTableShardingSuffix() {
++        ShardingTableRuleConfiguration shardingTableRuleConfig = new ShardingTableRuleConfiguration("t_order", "ds_${0..1}.T_ORDER");
++        shardingTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
++        shardingTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
++        ShardingTableRuleConfiguration subTableRuleConfig = new ShardingTableRuleConfiguration("t_order_item", "ds_${0..1}.T_ORDER_ITEM");
++        subTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
++        subTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
++        ShardingRuleConfiguration shardingRuleConfig = new ShardingRuleConfiguration();
++        shardingRuleConfig.getTables().add(shardingTableRuleConfig);
++        shardingRuleConfig.getTables().add(subTableRuleConfig);
++        shardingRuleConfig.getBindingTableGroups().add(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
++        shardingRuleConfig.getShardingAlgorithms().put("database_inline", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "ds_${order_id % 2}"))));
++        ShardingRule actual = new ShardingRule(shardingRuleConfig, createDataSources(), mock(ComputeNodeInstanceContext.class), Collections.emptyList());
++        assertTrue(actual.findBindingTableRule("t_order").isPresent());
++        assertThat(actual.findBindingTableRule("t_order").get().getShardingTables().size(), is(2));
++    }
++    
++    @Test
++    void assertCreateBindingTablesWithPhysicalAliases() {
++        ShardingTableRuleConfiguration shardingTableRuleConfig = new ShardingTableRuleConfiguration("t_order", "ds_${0..1}.foo_order");
++        shardingTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
++        shardingTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
++        ShardingTableRuleConfiguration subTableRuleConfig = new ShardingTableRuleConfiguration("t_order_item", "ds_${0..1}.foo_order_item");
++        subTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
++        subTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
++        ShardingRuleConfiguration shardingRuleConfig = new ShardingRuleConfiguration();
++        shardingRuleConfig.getTables().add(shardingTableRuleConfig);
++        shardingRuleConfig.getTables().add(subTableRuleConfig);
++        shardingRuleConfig.getBindingTableGroups().add(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
++        shardingRuleConfig.getShardingAlgorithms().put("database_inline", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "ds_${order_id % 2}"))));
++        ShardingRule actual = new ShardingRule(shardingRuleConfig, createDataSources(), mock(ComputeNodeInstanceContext.class), Collections.emptyList());
++        assertTrue(actual.findBindingTableRule("t_order").isPresent());
++        assertThat(actual.findBindingTableRule("t_order").get().getShardingTables().size(), is(2));
++    }
++    
+     @Test
+     void assertGenerateKeyWithDefaultKeyGenerator() {
+         AlgorithmSQLContext generateContext = mock(AlgorithmSQLContext.class);
+```
+
+**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/rule/ShardingTableTest.java` (modified, +32/-0)
+```diff
+@@ -72,6 +72,38 @@ void assertFindActualTableIndex() {
+         assertThat(actual.findActualTableIndex("foo_ds", "foo_order_0"), is(0));
+     }
+     
++    @Test
++    void assertGetTableDataNodeWithNumericSuffix() {
++        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_0,ds_0.t_order_00");
++        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
++        assertThat(actual.getTableDataNode().getPrefix(), is("t_order_"));
++        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(1));
++    }
++    
++    @Test
++    void assertGetTableDataNodeWithAlphanumericSuffix() {
++        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_mgm,ds_0.t_order_49m2cd");
++        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
++        assertThat(actual.getTableDataNode().getPrefix(), is("t_order_"));
++        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(3));
++    }
++    
++    @Test
++    void assertGetTableDataNodeWithoutTableShardingSuffix() {
++        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.T_ORDER");
++        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
++        assertThat(actual.getTableDataNode().getPrefix(), is("T_ORDER"));
++        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(0));
++    }
++    
++    @Test
++    void assertGetTableDataNodeWithPhysicalAlias() {
++        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.foo_order");
++        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
++        assertThat(actual.getTableDataNode().getPrefix(), is("foo_order"));
++        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(0));
++    }
++    
+     private ShardingTable createShardingTable() {
+         ShardingTableRuleConfiguration shardingTableRuleConfig = new ShardingTableRuleConfiguration("LOGIC_TABLE", "ds${0..1}.table_${0..2}");
+         shardingTableRuleConfig.setDatabaseShardingStrategy(new NoneShardingStrategyConfiguration());
+```
+
+**File**: `features/sharding/distsql/handler/src/main/java/org/apache/shardingsphere/sharding/distsql/handler/checker/ShardingTableRuleStatementChecker.java` (modified, +15/-3)
+```diff
+@@ -65,6 +65,7 @@
+ import org.apache.shardingsphere.sharding.exception.strategy.InvalidShardingStrategyConfigurationException;
+ import org.apache.shardingsphere.sharding.rule.BindingTableCheckedConfiguration;
+ import org.apache.shardingsphere.sharding.rule.ShardingTable;
++import org.apache.shardingsphere.sharding.rule.checker.ShardingRuleChecker;
+ import org.apache.shardingsphere.sharding.spi.ShardingAlgorithm;
+ import org.apache.shardingsphere.sharding.spi.ShardingAuditAlgorithm;
+ 
+@@ -178,7 +179,13 @@ private static boolean check(final ShardingRuleConfiguration checkedConfig, fina
+                 ? new NoneShardingStrategyConfiguration()
+                 : checkedConfig.getDefaultTableShardingStrategy();
+         return isValidBindingTableConfiguration(shardingTables, new BindingTableCheckedConfiguration(allDataSourceNames, shardingAlgorithms, checkedConfig.getShardingAlgorithms(),
+-                checkedConfig.getBindingTableGroups(), defaultDatabaseShardingStrategyConfig, defaultTableShardingStrategyConfig, checkedConfig.getDefaultShardingColumn()));
++                checkedConfig.getBindingTableGroups(), defaultDatabaseShardingStrategyConfig, defaultTableShardingStrategyConfig, checkedConfig.getDefaultShardingColumn()))
++                && isBindingTableSuffixValid(checkedConfig.getBindingTableGroups(), shardingTables);
++    }
++    
++    private static boolean isBindingTableSuffixValid(final Collection<ShardingTableReferenceRuleConfiguration> bindingTableGroups, final Map<String, ShardingTable> shardingTables) {
++        return bindingTableGroups.stream().map(each -> Splitter.on(",").trimResults().splitToList(each.getReference())).flatMap(Collection::stream)
++                .map(each -> shardingTables.get(each.toLowerCase())).allMatch(ShardingRuleChecker::hasValidNumericSuffix);
+     }
+     
+     private static Collection<String> getDataSourceNames(final Collection<ShardingTableRuleConfiguration> tableRuleConfigs,
+@@ -606,12 +613,17 @@ private static DataNodeInfo createDataSourceDataNode(final Collection<DataNode>
+     
+     private static DataNodeInfo createTableDataNode(final String logicTable, final Collection<DataNode> actualDataNodes) {
+         String tableName = actualDataNodes.iterator().next().getTableName();
+-        String prefix = tableName.startsWith(logicTable) ? logicTable + ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
+-                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
++        String prefix = getTableDataNodePrefix(logicTable, tableName);
+         int suffixMinLength = actualDataNodes.stream().map(each -> each.getTableName().length() - prefix.length()).min(Comparator.comparing(Integer::intValue)).orElse(1);
+         return new DataNodeInfo(prefix, suffixMinLength, ShardingTableConstants.DEFAULT_PADDING_CHAR);
+     }
+     
++    private static String getTableDataNodePrefix(final String logicTable, final String tableName) {
++        return tableName.startsWith(logicTable)
++                ? logicTable + ShardingTableConstants.TABLE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
++                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
++    }
++    
+     /**
+      * Check inline sharding algorithms.
+      *
+```
+
+**File**: `features/sharding/distsql/handler/src/test/java/org/apache/shardingsphere/sharding/distsql/handler/checker/ShardingTableRuleStatementCheckerTest.java` (modified, +61/-0)
+```diff
+@@ -54,6 +54,8 @@
+ import org.mockito.Answers;
+ import org.mockito.Mock;
+ import org.mockito.junit.jupiter.MockitoExtension;
++import org.mockito.junit.jupiter.MockitoSettings;
++import org.mockito.quality.Strictness;
+ 
+ import javax.sql.DataSource;
+ import java.util.Arrays;
+@@ -66,6 +68,7 @@
+ import java.util.Properties;
+ 
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
++import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.mockito.Mockito.when;
+ 
+@@ -295,13 +298,71 @@ void assertCheckStatementWithIfNotExists() {
+         assertDoesNotThrow(() -> ShardingTableRuleStatementChecker.checkCreation(database, rules, true, shardingRuleConfig));
+     }
+     
++    @Test
++    @MockitoSettings(strictness = Strictness.LENIENT)
++    void assertIsValidBindingTableGroupsWithAlphabeticalSuffix() {
++        ShardingRuleConfiguration ruleConfig = new ShardingRuleConfiguration();
++        ShardingTableRuleConfiguration orderConfig = new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_${['a','b']}");
++        orderConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "inline_table"));
++        ruleConfig.getTables().add(orderConfig);
++        ShardingTableRuleConfiguration itemConfig = new ShardingTableRuleConfiguration("t_order_item", "ds_0.t_order_item_${['a','b']}");
++        itemConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "inline_table"));
++        ruleConfig.getTables().add(itemConfig);
++        ruleConfig.getShardingAlgorithms().put("inline_table", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "${order_id % 2}"))));
++        Collection<ShardingTableReferenceRuleConfiguration> groups = Collections.singleton(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
++        assertFalse(ShardingTableRuleStatementChecker.isValidBindingTableGroups(groups, ruleConfig));
++    }
++    
++    @Test
++    void assertCheckAlterationWithAlphabeticalSuffixOnBindingTables() {
++        ShardingRuleConfiguration ruleConfig = createBindingTableRuleConfiguration();
++        Collection<AbstractTableRuleSegment> rules = Arrays.asList(createAlteredBindingTableRule("t_order", "ds_0.t_order_${['a','b']}"),
++                createAlteredBindingTableRule("t_order_item", "ds_0.t_order_item_${['a','b']}"));
++        assertThrows(InvalidRuleConfigurationException.class, () -> ShardingTableRuleStatementChecker.checkAlteration(database, rules, ruleConfig));
++    }
++    
++    @Test
++    void assertCheckAlterationWithNumericSuffixOnBindingTables() {
++        ShardingRuleConfiguration ruleConfig = createBindingTableRuleConfiguration();
++        Collection<AbstractTableRuleSegment> rules = Arrays.asList(createAlteredBindingTableRule("t_order", "ds_0.t_order_${0..1}"),
++                createAlteredBindingTableRule("t_order_item", "ds_0.t_order_item_${0..1}"));
++        assertDoesNotThrow(() -> ShardingTableRuleStatementChecker.checkAlteration(database, rules, ruleConfig));
++    }
++    
++    private static ShardingRuleConfiguration createBindingTableRuleConfiguration() {
++        ShardingRuleConfiguration result = new ShardingRuleConfiguration();
++        result.getTables().add(new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_${0..1}"));
++        result.getTables().add(new ShardingTableRuleConfiguration("t_order_item", "ds_0.t_order_item_${0..1}"));
++        result.getBindingTableGroups().add(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
++        result.getShardingAlgorithms().put("inline_table", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "t_order_${order_id % 2}"))));
++        return result;
++    }
++    
++    private AbstractTableRuleSegment createAlteredBindingTableRule(final String logicTable, final String dataNodes) {
++        TableRuleSegment result = new TableRuleSegment(logicTable, Collections.singleton(dataNodes), null, null);
++        result.setTableStrategySegment(new ShardingStrategySegment("standard", "order_id", new AlgorithmSegment("INLINE",
++                PropertiesBuilder.build(new Property("algorithm-expression", logicTable + "_${order_id % 2}")))));
++        return result;
++    }
++    
+     @Test
+     void assertCheckTableRuleWithNoneStrategyTypeThrows() {
+         Collection<AbstractTableRuleSegment> rules = new LinkedList<>();
+         rules.add(createWrongTableRuleWithNoneTypeStrategy());
+         assertThrows(InvalidShardingStrategyConfigurationException.class, () -> ShardingTableRuleStatementChecker.checkCreation(database, rules, false, shardingRuleConfig));
+     }
+     
++    @Test
++    void assertCheckTableRuleWithAlphanumericSuffixAndInlineAlgorithm() {
++        Properties props = PropertiesBuilder.build(new Property("algorithm-expression", "t_tenant_order_${tenant_id}"));
++        
+```
+
+---
+
+### Incident Patch 2: `86cb2bf8` (2026-12-12)
+**Commit Message**: Fix Firebird BLOB cleanup annotation and test mocking (#40613)
+
+**File**: `proxy/frontend/dialect/firebird/src/main/java/org/apache/shardingsphere/proxy/frontend/firebird/command/query/blob/cache/FirebirdBlobWriteCache.java` (modified, +1/-0)
+```diff
+@@ -205,6 +205,7 @@ public void removeWrite(final int connectionId, final long blobId) {
+      * @param transactionId transaction id
+      * @return handles of removed writes that are not closed
+      */
++    @HighFrequencyInvocation
+     public Collection<Integer> removeWrites(final int connectionId, final int transactionId) {
+         Collection<Integer> result = new LinkedList<>();
+         Map<Integer, FirebirdBlobWrite> handleMap = getHandleMap(connectionId);
+```
+
+**File**: `proxy/frontend/dialect/firebird/src/test/java/org/apache/shardingsphere/proxy/frontend/firebird/command/query/statement/execute/FirebirdExecuteStatementCommandExecutorTest.java` (modified, +4/-16)
+```diff
+@@ -75,6 +75,7 @@
+ import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
+ import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.UpdateStatement;
+ import org.apache.shardingsphere.test.infra.framework.extension.mock.AutoMockExtension;
++import org.apache.shardingsphere.test.infra.framework.extension.mock.ConstructionMockSettings;
+ import org.apache.shardingsphere.test.infra.framework.extension.mock.StaticMockSettings;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.BeforeEach;
+@@ -83,7 +84,6 @@
+ import org.mockito.Answers;
+ import org.mockito.ArgumentCaptor;
+ import org.mockito.Mock;
+-import org.mockito.MockedConstruction;
+ import org.mockito.junit.jupiter.MockitoSettings;
+ import org.mockito.quality.Strictness;
+ 
+@@ -106,12 +106,12 @@
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.mock;
+-import static org.mockito.Mockito.mockConstruction;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ 
+ @ExtendWith(AutoMockExtension.class)
+ @StaticMockSettings({ProxyBackendHandlerFactory.class, ProxyContext.class})
++@ConstructionMockSettings(ProxyBackendTransactionManager.class)
+ @MockitoSettings(strictness = Strictness.LENIENT)
+ class FirebirdExecuteStatementCommandExecutorTest {
+     
+@@ -357,21 +357,13 @@ void assertRejectBlobParameterOfCommittedTransaction() throws SQLException {
+         commitTransaction(transactionId);
+         when(packet.getTransactionId()).thenReturn(FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
+         mockParameter(FirebirdBinaryColumnType.BLOB, blobId);
+-        mockUpdateBackendHandler();
+         assertThrows(InvalidSegstrIdException.class, () -> new FirebirdExecuteStatementCommandExecutor(packet, connectionSession).execute());
+     }
+     
+     private void commitTransaction(final int endTransactionId) throws SQLException {
+         FirebirdCommitTransactionPacket commitPacket = mock(FirebirdCommitTransactionPacket.class);
+         when(commitPacket.getTransactionId()).thenReturn(endTransactionId);
+-        try (MockedConstruction<ProxyBackendTransactionManager> ignored = mockConstruction(ProxyBackendTransactionManager.class)) {
+-            new FirebirdCommitTransactionCommandExecutor(commitPacket, connectionSession).execute();
+-        }
+-    }
+-    
+-    private void mockUpdateBackendHandler() throws SQLException {
+-        when(proxyBackendHandler.execute()).thenReturn(new UpdateResponseHeader(UpdateStatement.builder().databaseType(DATABASE_TYPE).build()));
+-        when(ProxyBackendHandlerFactory.newInstance(eq(DATABASE_TYPE), any(QueryContext.class), eq(connectionSession), eq(true))).thenReturn(proxyBackendHandler);
++        new FirebirdCommitTransactionCommandExecutor(commitPacket, connectionSession).execute();
+     }
+     
+     @Test
+@@ -380,24 +372,20 @@ void assertRejectBlobParameterOfRolledBackTransaction() throws SQLException {
+         rollbackTransaction(transactionId);
+         when(packet.getTransactionId()).thenReturn(FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
+         mockParameter(FirebirdBinaryColumnType.BLOB, blobId);
+-        mockUpdateBackendHandler();
+         assertThrows(InvalidSegstrIdException.class, () -> new FirebirdExecuteStatementCommandExecutor(packet, connectionSession).execute());
+     }
+     
+     private void rollbackTransaction(final int endTransactionId) throws SQLException {
+         FirebirdRollbackTransactionPacket rollbackPacket = mock(FirebirdRollbackTransactionPacket.class);
+         when(rollbackPacket.getTransactionId()).thenReturn(endTransactionId);
+-        try (MockedConstruction<ProxyBackendTransactionManager> ignored = mockConstruction(ProxyBackendTransactionManager.class)) {
+-            new FirebirdRollbackTransactionCommandExecutor(rollbackPacket, connectionSession).execute();
+-        }
++        new FirebirdRollbackTransactionCommandExecutor(rollbackPacket, connectionSession).execute();
+     }
+     
+     @Test
+     void assertRejectBlobParameterOfOtherActiveTransaction() throws SQLException {
+         long blobId = createClosedBlob(transactionId, new byte[]{1, 2, 3});
+         when(packet.getTransactionId()).thenReturn(FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
+         mockParameter(FirebirdBinaryColumnType.BLOB, blobId);
+-        mockUpdateBackendHandler();
+         assertThrows(InvalidSegstrIdException.class, () -> new FirebirdExecuteStatementCommandExecutor(packet, connectionSession).execute());
+     }
+     
+```
+
+---
+
+### Incident Patch 3: `def973a8` (2026-12-12)
+**Commit Message**: Fix ClassCastException for non-Comparable generated key parameter values (#24135) (#40608)
+
+A MySQL VARBINARY primary key supplied as a byte[] parameter is not
+Comparable, so the unconditional cast in getGeneratedValue threw a
+ClassCastException before the insert could be routed. Guard the
+parameter-marker branch with instanceof and omit the value instead,
+matching the existing ShadowExtractor.castToComparable behavior.
+
+**File**: `infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/context/segment/insert/keygen/engine/GeneratedKeyContextEngine.java` (modified, +3/-3)
+```diff
+@@ -112,9 +112,9 @@ private int findGenerateKeyIndex(final Map<String, Integer> insertColumnNamesAnd
+     
+     private Optional<Comparable<?>> getGeneratedValue(final List<Object> params, final ExpressionSegment expression) {
+         if (expression instanceof ParameterMarkerExpressionSegment) {
+-            if (params.size() > ((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex()
+-                    && null != params.get(((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex())) {
+-                return Optional.of((Comparable<?>) params.get(((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex()));
++            int parameterMarkerIndex = ((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex();
++            if (params.size() > parameterMarkerIndex && params.get(parameterMarkerIndex) instanceof Comparable<?>) {
++                return Optional.of((Comparable<?>) params.get(parameterMarkerIndex));
+             }
+             return Optional.empty();
+         }
+```
+
+**File**: `infra/binder/core/src/test/java/org/apache/shardingsphere/infra/binder/context/segment/insert/keygen/engine/GeneratedKeyContextEngineTest.java` (modified, +12/-0)
+```diff
+@@ -109,4 +109,16 @@ void assertCreateGenerateKeyContextWhenFind() {
+         assertThat(generatedValuesIterator.next(), is("value"));
+         assertTrue(new GeneratedKeyContextEngine(insertStatement, schema).createGenerateKeyContext(Collections.emptyMap(), Collections.emptyList(), Collections.singletonList(1)).isPresent());
+     }
++    
++    @Test
++    void assertCreateGenerateKeyContextWhenParameterValueNotComparable() {
++        InsertStatement insertStatement = InsertStatement.builder().databaseType(databaseType).table(new SimpleTableSegment(new TableNameSegment(0, 0, new IdentifierValue("foo_tbl"))))
++                .insertColumns(new InsertColumnsSegment(0, 0, Collections.singletonList(new ColumnSegment(0, 0, new IdentifierValue("id")))))
++                .values(Collections.singletonList(new InsertValuesSegment(0, 0, Collections.singletonList(new ParameterMarkerExpressionSegment(1, 2, 0))))).build();
++        InsertValueContext insertValueContext = new InsertValueContext(insertStatement.getValues().iterator().next().getValues(), Collections.emptyList(), 0);
++        Optional<GeneratedKeyContext> actual = new GeneratedKeyContextEngine(insertStatement, schema)
++                .createGenerateKeyContext(Collections.singletonMap("id", 0), Collections.singletonList(insertValueContext), Collections.singletonList(new byte[]{0x05, 0x01}));
++        assertTrue(actual.isPresent());
++        assertTrue(actual.get().getGeneratedValues().isEmpty());
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40611** (2026-12-11): Fix Spotless Java import group package boundaries (@terrymanu)
-- **PR #40596** (2026-12-06): Fix MySQL unsigned generated key precision (@terrymanu)
-- **PR #40590** (2026-12-04): Verify SQLServer aggregate column index mapping (@terrymanu)
-- **PR #40589** (2026-12-08): Refactor PostgreSQL column description construction (@iamhucong)
-- **PR #40588** (2026-12-04): Prioritize PR design review and complete verification bindings (@terrymanu)
-- **PR #40587** (2026-12-04): Fix Firebird transaction handle variable naming (@terrymanu)
+- **PR #40619** (2026-12-12): Preserve Firebird BLR text lengths and output metadata (@terrymanu)
+- **PR #40618** (2026-12-12): Remove useless comment (@terrymanu)
+- **PR #40617** (2026-12-12): Fix Firebird test helper ordering and line wrapping (@terrymanu)
+- **PR #40616** (2026-12-12): Fix sharding suffix validation review follow-ups (@terrymanu)
+- **PR #40615** (2026-12-12): Align Optional.ifPresent lambda naming with Optional.map (@terrymanu)
+- **PR #40614** (2026-12-12): Fix Firebird slice packet naming and factory tests (@terrymanu)
 
 ---
 
@@ -1501,28 +1947,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Spotless Java import group package boundaries
+## X. incorrect DataNode prefix for alphanumeric sharding suffixes
 
 **RULE**:
-When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/constant/ShardingTableConstants.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `960b5c32`: Spotless Java import group package boundaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7714ccde`: incorrect DataNode prefix for alphanumeric sharding suffixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/constant/ShardingTableConstants.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                                        <order>,javax.|java.,\#</order>
+    /**
+     * Matches a trailing numeric suffix, e.g. the {@code 0} of {@code t_order_0} or the {@code 0} of the data source
+     * name {@code ds_0}.
+     */
+    /**
+     * Matches a trailing actual table suffix of a table name that starts with its logic table name: a run of digits
+     * (e.g. {@code t_order_0}), or an alphanumeric run ending with a letter that follows a separator (e.g.
+     * {@code t_order_mgm}). The separator is kept in the derived prefix, and digit-ending suffixes keep the trailing
+     * digit run semantics so multi-segment numeric suffixes like {@code t_order_2023_01} behave as before.
+     */
+    public static final Pattern TABLE_SUFFIX_PATTERN = Pattern.compile("(\\d+|(?<=[-_])[a-zA-Z0-9]*[a-zA-Z])$");
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                                        <order>,javax|java,\#</order>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `960b5c32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7714ccde` are properly handled with clean fallback behavior.

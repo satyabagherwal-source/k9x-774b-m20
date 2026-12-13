@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T04:53:26.095Z",
+  "last_updated": "2026-12-13T05:04:49.862Z",
   "total_records": 3969,
   "domains": {
     "A": {
@@ -24732,8 +24732,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "7c26692b395eb0f35caac15319aa003358556f9e3eeb50a5dcd2f3d7db0cc5f1",
-      "created_at": "2026-12-12T04:10:51.740Z"
+      "content_hash": "000c26c8837c09f7b53285f61a000faf427a849099e45238e86197cdc864f393",
+      "created_at": "2026-12-13T05:04:43.057Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -24759,8 +24759,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "d2987fe270f8e62b56f830c0b8ac9df097008927e86f0f86da8f2bbf80f757f3",
-      "created_at": "2026-12-07T02:29:28.027Z"
+      "content_hash": "397d7ed0dc2b5d12d06c413a1cd693bbf131c529eebf4c2a7a70786fefda2bc6",
+      "created_at": "2026-12-13T05:04:49.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",
@@ -32153,8 +32153,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "a950f5e4c15a41190077fd85af6c69e8388a975c41f5c682f3f19275e7cb2d92",
-      "created_at": "2026-12-09T14:21:27.480Z"
+      "content_hash": "3b3dde59f14420ee1aeee8d8fb9748ec4fe1d9ab00f9d0000b965c4a337cda2b",
+      "created_at": "2026-12-13T05:04:28.670Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -32204,8 +32204,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "5aa739ac7310723a196e2957c4fff801556dda18889b6452d9aadab65645d453",
-      "created_at": "2026-12-09T14:21:45.367Z"
+      "content_hash": "51567673be9e4f4e7fb7d1604f437bd5e8d0c66caee0c6b8cf4edf5f061e8a96",
+      "created_at": "2026-12-13T05:04:47.170Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -33611,8 +33611,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "297b5b83d3827e996de2dd4839eb4e5a27c95778ebb74d74db051f309c6bdd8b",
-      "created_at": "2026-12-12T23:26:10.544Z"
+      "content_hash": "9f73a2052ff987f9315e6e9bcf124727b868a6c6222798530660c79e919dd641",
+      "created_at": "2026-12-13T05:04:39.213Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33662,8 +33662,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "44c0de409bcc86287f5e570d14106855c0c2071ce5404b9d81dd14915b504381",
-      "created_at": "2026-12-12T23:26:16.014Z"
+      "content_hash": "9ebf845b6bd625a8101aa3870467ba42a0e59827555d887c04535b1b5b903890",
+      "created_at": "2026-12-13T05:04:48.589Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",
