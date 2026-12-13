@@ -18680,3 +18680,6 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `a0576825` | Multi-dimensional audit evidence | 2026-12-13T12:09:04.273Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `d7575307` | Multi-dimensional audit evidence | 2026-12-13T12:09:17.229Z |
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-13T12:23:21.304Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-13T12:38:32.433Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `7cd8c452` | Multi-dimensional audit evidence | 2026-12-13T12:38:43.549Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `d9010138` | Multi-dimensional audit evidence | 2026-12-13T12:38:45.714Z |

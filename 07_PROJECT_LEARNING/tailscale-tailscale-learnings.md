@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `3970a748`  
+> **Source Version**: `d9010138`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:04:36.962Z  
+> **Timestamp**: 2026-12-13T12:38:43.691Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:04:36.956Z  
+> **Harvest Timestamp**: 2026-12-13T12:38:43.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40733 stars
+- **Stars / Engagement**: 40751 stars
 
 ---
 
@@ -800,11 +800,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23167** (2026-12-13): **Docker latest and stable tags not updated**
+  *Symptoms*: ### What is the issue?  The Tailscale container on docker hub gets updated with the new versions of Tailscale and the version tags are created. However, the latest and stable tags are not updated to point to the newest version tag.   ### Steps to reproduce  Look at the tags in docker hub and see a tag for the latest version (currently v1.106.5) but the latest and stable tags have the same hash as v1.104.7 which is many versions old.   ### Are there any recent changes that introduced the issue?  No  ### OS  Linux  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+
 - **Issue #23147** (2026-12-13): **Exit node killswitch blocks IPv6 Router Advertisements on Windows**
   *Symptoms*: With an exit node in use on Windows, inbound Router Advertisements (and Redirects) from the LAN router are dropped, so IPv6 default routes and SLAAC addresses stop being refreshed.  `permitNDP` in `wf/firewall.go` ignores the remote address it is passed and always matches `ff02::2`. For RAs and Redirects that should be a source in `fe80::/10`, so those two rules never match. It has been like this since 7027fa06c3 (#1751).  It only shows when no link-local prefix is among the permitted local routes; with "allow LAN access" and a `fe80::/64` route, the local-route permits hide it.
-
-- **Issue #23120** (2026-12-12): **VC 299393140 of the `arm64_v8a` APK `SigAbrt`’d, via `Si_tKill`, on `FP5:15/AQ3A.240912.001/VT34`.**
-  *Symptoms*: ### What is the issue?  ~~~ASM 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Build fingerprint: 'Fairphone/FP5/FP5:15/AQ3A.240912.001/VT34:user/release-keys' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Revision: '0' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: ABI: 'arm64' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Timestamp: 2026-12-07 18:35:00.113316468+0000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Process uptime: 18716s 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Cmdline: com.tailscale.ipn 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: pid: 9567, tid: 9614, name: Thread-21  >>> com.tailscale.ipn <<< 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: uid: 10415 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr -------- 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x0  0000000000000000  x1  000000000000258e  x2  0000000000000006  x3  0000000000000008 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x4  0000000000000001  x5  0000000000000001  x6  0000000000000000  x7  0000000000000000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x8  0000
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,205 +821,487 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9790ed3` (2026-07-20)
-**Commit Message**: safeweb: fix misspelled Referrer-Policy response header
+### Incident Patch 1: `d9010138` (2026-12-13)
+**Commit Message**: cmd/k8s-operator: keep reconciling other ProxyGroups when one ProxyClass is missing (#22561)
 
-serveBrowser set the header under the name Referer-Policy, but the
-response header browsers honor is Referrer-Policy; the single-r
-spelling only exists as the legacy request header. Browsers ignored
-the misspelled name and fell back to their default policy, so the
-same-origin policy the package documents never took effect. Fix the
-name in serveBrowser and the doc comments, and update the test to
-assert the correct header so it fails without the code change.
+nodeHandlerForProxyGroup returned nil as soon as one ProxyGroup referenced a
+ProxyClass that doesn't exist (or had an invalid static endpoints selector),
+dropping reconcile requests for every ProxyGroup after it. Skip just that
+ProxyGroup with continue, as nodeHandlerForConnector already does.
 
-Updates #cleanup
+Fixes #22499
 
-Signed-off-by: basavaraj-sm05 <[REDACTED_EMAIL]>
+Signed-off-by: Alex <[REDACTED_EMAIL]>
 
-**File**: `safeweb/http.go` (modified, +3/-3)
+**File**: `cmd/k8s-operator/operator.go` (modified, +2/-2)
 ```diff
-@@ -6,7 +6,7 @@
- // used in place of an http.Server. A safeweb.Server adds mitigations for
- // Cross-Site Request Forgery (CSRF) attacks, and annotates requests with
- // appropriate Cross-Origin Resource Sharing (CORS), Content-Security-Policy,
--// X-Content-Type-Options, and Referer-Policy headers.
-+// X-Content-Type-Options, and Referrer-Policy headers.
- //
- // To use safeweb, the application must separate its "browser" routes from "API"
- // routes, with each on its own http.ServeMux. When serving requests, the
-@@ -24,7 +24,7 @@
- // In addition, browser routes will also have the following applied:
- //   - Content-Security-Policy header that disallows inline scripts, framing, and third party resources.
- //   - X-Content-Type-Options header on responses set to "nosniff" to prevent MIME type sniffing attacks.
--//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-+//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
- //
- // By default the Content-Security-Policy header will disallow inline styles.
- // This can be overridden by setting the CSPAllowInlineStyles field to true in
-@@ -376,7 +376,7 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request) {
- func (s *Server) serveBrowser(w http.ResponseWriter, r *http.Request) {
- 	w.Header().Set("Content-Security-Policy", s.csp)
- 	w.Header().Set("X-Content-Type-Options", "nosniff")
--	w.Header().Set("Referer-Policy", "same-origin")
-+	w.Header().Set("Referrer-Policy", "same-origin")
- 	w.Header().Set("Cross-Origin-Opener-Policy", "same-origin")
- 	if s.SecureContext {
- 		w.Header().Set("Strict-Transport-Security", cmp.Or(s.StrictTransportSecurityOptions, DefaultStrictTransportSecurityOptions))
-```
-
-**File**: `safeweb/http_test.go` (modified, +12/-12)
-```diff
-@@ -336,21 +336,21 @@ func TestCSRFCookieSecureMode(t *testing.T) {
- 	}
- }
- 
--func TestRefererPolicy(t *testing.T) {
-+func TestReferrerPolicy(t *testing.T) {
- 	tests := []struct {
--		name              string
--		browserRoute      bool
--		wantRefererPolicy bool
-+		name               string
-+		browserRoute       bool
-+		wantReferrerPolicy bool
- 	}{
- 		{
--			name:              "BrowserMux-gets-Referer-Policy",
--			browserRoute:      true,
--			wantRefererPolicy: true,
-+			name:               "BrowserMux-gets-Referrer-Policy",
-+			browserRoute:       true,
-+			wantReferrerPolicy: true,
- 		},
- 		{
--			name:              "APIMux-no-Referer-Policy",
--			browserRoute:      false,
--			wantRefererPolicy: false,
-+			name:               "APIMux-no-Referrer-Policy",
-+			browserRoute:       false,
-+			wantReferrerPolicy: false,
- 		},
- 	}
- 
-@@ -377,8 +377,8 @@ func TestRefererPolicy(t *testing.T) {
- 			s.h.Handler.ServeHTTP(w, req)
- 			resp := w.Result()
- 
--			if (resp.Header.Get("Referer-Policy") == "") == tt.wantRefererPolicy {
--				t.Fatalf("referer policy want: %v; got: %v", tt.wantRefererPolicy, resp.Header.Get("Referer-Policy"))
-+			if (resp.Header.Get("Referrer-Policy") == "") == tt.wantReferrerPolicy {
-+				t.Fatalf("referrer policy want: %v; got: %v", tt.wantReferrerPolicy, resp.Header.Get("Referrer-Policy"))
+@@ -1043,7 +1043,7 @@ func nodeHandlerForProxyGroup(cl client.Client, defaultProxyClass string, logger
+ 				if !apierrors.IsNotFound(err) {
+ 					logger.Debugf("error getting ProxyClass %q: %v", pg.Spec.ProxyClass, err)
+ 				}
+-				return nil
++				continue
  			}
- 		})
- 	}
+ 
+ 			stat := proxyClass.Spec.StaticEndpoints
+@@ -1063,7 +1063,7 @@ func nodeHandlerForProxyGroup(cl client.Client, defaultProxyClass string, logger
+ 			})
+ 			if err != nil {
+ 				logger.Debugf("error converting `spec.staticEndpoints.nodePort.selector` to Selector: %v", err)
+-				return nil
++				continue
+ 			}
+ 
+ 			if selector.Matches(klabels.Set(o.GetLabels())) {
 ```
 
----
-
-### Incident Patch 2: `34e0ff94` (2026-11-11)
-**Commit Message**: cmd/tailscale/cli: honor --socket in debug local-creds
-
-Use the configured local client socket in the generated curl command.
-Add a Linux regression test covering default and custom socket paths.
-
-Fixes #14613
-
-Change-Id: I089b1cf98b223ceba8f5f08f54b1f5981c76d5b6
-Signed-off-by: Alex Castillo <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscale/cli/debug.go` (modified, +1/-2)
+**File**: `cmd/k8s-operator/operator_test.go` (modified, +50/-0)
 ```diff
-@@ -44,7 +44,6 @@ import (
- 	"tailscale.com/net/netutil"
- 	"tailscale.com/net/tsaddr"
- 	"tailscale.com/net/tsdial"
--	"tailscale.com/paths"
- 	"tailscale.com/safesocket"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/types/key"
-@@ -520,7 +519,7 @@ func runLocalCreds(ctx context.Context, args []string) error {
- 		runLocalAPIProxy()
- 		return nil
- 	}
--	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", paths.DefaultTailscaledSocket())
-+	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", localClient.Socket)
- 	return nil
+@@ -2351,6 +2351,56 @@ func TestNodeHandlerForConnector(t *testing.T) {
+ 	})
  }
  
-```
-
-**File**: `cmd/tailscale/cli/debug_test.go` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package cli
-+
-+import (
-+	"bytes"
-+	"context"
-+	"io"
-+	"runtime"
-+	"testing"
-+
-+	"tailscale.com/paths"
-+	"tailscale.com/tstest"
-+)
-+
-+func TestLocalCredsSocket(t *testing.T) {
-+	if runtime.GOOS != "linux" {
-+		t.Skip("tests the Linux Unix socket output")
++func TestNodeHandlerForProxyGroup(t *testing.T) {
++	pc := &tsapi.ProxyClass{
++		ObjectMeta: metav1.ObjectMeta{Name: "static-endpoints"},
++		Spec: tsapi.ProxyClassSpec{
++			StaticEndpoints: &tsapi.StaticEndpointsConfig{
++				NodePort: &tsapi.NodePortConfig{
++					Ports:    []tsapi.PortRange{{Port: 30001, EndPort: 30003}},
++					Selector: map[string]string{"zone": "eu"},
++				},
++			},
++		},
 +	}
-+	for _, socket := range []string{paths.DefaultTailscaledSocket(), "local/foo.sock"} {
-+		t.Run(socket, func(t *testing.T) {
-+			var out bytes.Buffer
-+			tstest.Replace[io.Writer](t, &Stdout, &out)
-+			tstest.Replace(t, &localClient.Socket, paths.DefaultTailscaledSocket())
-+			tstest.Replace(t, &localClient.UseSocketOnly, false)
-+			if err := newRootCmd().ParseAndRun(context.Background(), []string{"--socket", socket, "debug", "local-creds"}); err != nil {
-+				t.Fatal(err)
-+			}
-+			want := "curl --unix-socket " + socket + " http://local-tailscaled.sock/localapi/v0/status\n"
-+			if got := out.String(); got != want {
-+				t.Errorf("output = %q; want %q", got, want)
-+			}
-+		})
++	pgs := []*tsapi.ProxyGroup{
++		{
++			ObjectMeta: metav1.ObjectMeta{Name: "b-matching"},
++			Spec:       tsapi.ProxyGroupSpec{ProxyClass: pc.Name},
++		},
++		// References a ProxyClass that does not exist. This must not
++		// prevent other ProxyGroups from being reconciled.
++		{
++			ObjectMeta: metav1.ObjectMeta{Name: "a-missing-proxyclass"},
++			Spec:       tsapi.ProxyGroupSpec{ProxyClass: "does-not-exist"},
++		},
++		// Also matches the node, listed after the ProxyGroup with the
++		// missing ProxyClass.
++		{
++			ObjectMeta: metav1.ObjectMeta{Name: "c-matching-after-missing"},
++			Spec:       tsapi.ProxyGroupSpec{ProxyClass: pc.Name},
++		},
++	}
++	fc := fake.NewClientBuilder().
++		WithScheme(tsapi.GlobalScheme).
++		WithObjects(pc).
++		Build()
++	for _, pg := range pgs {
++		mustCreate(t, fc, pg)
++	}
++	handler := nodeHandlerForProxyGroup(fc, "", zap.Must(zap.NewDevelopment()).Sugar())
++
++	node := &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "node-a", Labels: map[string]string{"zone": "eu"}}}
++	got := handler(t.Context(), node)
++	want := []reconcile.Request{
++		{NamespacedName: types.NamespacedName{Name: "b-matching"}},
++		{NamespacedName: types.NamespacedName{Name: "c-matching-after-missing"}},
++	}
++	if diff := cmp.Diff(want, got); diff != "" {
++		t.Fatalf("unexpected reconcile requests (-want +got):\n%s", diff)
 +	}
 +}
++
+ func TestStateSecretHandlerForProxyGroup(t *testing.T) {
+ 	for _, tc := range []struct {
+ 		name   string
 ```
 
 ---
 
-### Incident Patch 3: `0f90d6bd` (2026-06-06)
-**Commit Message**: cmd/tailscale/tailscaled: fix linux panic on install-system-daemon
+### Incident Patch 2: `903eec7d` (2026-12-11)
+**Commit Message**: feature/acme,ipn/ipnlocal: tighten Funnel TLS-ALPN-01 and BYO domain checks
 
-`subCommands[sub]` returns a pointer variable, which will never be `nil`
-here; in order to check if the requested subcommand has been defined, we
-must dereference the returned pointer variable to see whether the value it
-points to is `nil`.
+Never classify *.ts.net hostnames as bring-your-own Funnel domains when
+they are absent from the netmap's CertDomains; those are stale serve
+configs (for example after a node rename) that previously caused hourly
+tls-alpn-01 NXDOMAIN failures against Let's Encrypt.
 
-On Linux `tailscaled install-system-daemon` panics when it subsequently
-attempts to execute the `nil` function instead of returning an error
-message saying the command is not available, e.g.:
-```
-panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0xffaa1f]
-```
+Also check before attempting tls-alpn-01 that the node has the Funnel
+capability and that LocalBackend's Serve TLS stack actually terminates
+port 443 (excluding tsnet.ListenFunnel, raw TCP forwarding, and plain
+HTTP), and skip challenge fulfillment for already-valid authorizations.
 
-Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
+Updates tailscale/corp#41736
 
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +1/-1)
+Change-Id: I7b77f49e7e99e519059daa0f378a7a0c0b6e4beb
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `feature/acme/cert.go` (modified, +28/-7)
 ```diff
-@@ -253,7 +253,7 @@ store state on filesystem.`)
- 	if len(os.Args) > 1 {
- 		sub := os.Args[1]
- 		if fp, ok := subCommands[sub]; ok {
--			if fp == nil {
-+			if *fp == nil {
- 				log.SetFlags(0)
- 				log.Fatalf("%s not available on %v", sub, runtime.GOOS)
- 			}
+@@ -309,8 +309,13 @@ func (e *extension) shouldUseACMETLSALPN01(b *ipnlocal.LocalBackend, domain stri
+ 		logf("acme: using dns-01: tls-alpn-01 does not support wildcard certificates")
+ 		return false
+ 	}
+-	if !b.HasFunnelForHostPort(domain, 443) {
+-		logf("acme: using dns-01: Funnel is not enabled for %s:443", domain)
++	nm := b.NetMapNoPeers()
++	if nm == nil || !nm.AllCaps.Contains(nodecap.Funnel) {
++		logf("acme: using dns-01: Funnel capability is not enabled for this node")
++		return false
++	}
++	if !b.CanServeACMETLSALPN01(domain) {
++		logf("acme: using dns-01: Funnel TLS-ALPN-01 is not served for %s:443", domain)
+ 		return false
+ 	}
+ 	if e.isBYOFunnelDomain(b, domain) {
+@@ -329,19 +334,32 @@ func (e *extension) shouldUseACMETLSALPN01(b *ipnlocal.LocalBackend, domain stri
+ }
+ 
+ // isBYOFunnelDomain reports whether domain is a "bring your own" Funnel
+-// hostname: a domain that is not in the netmap's CertDomains but is
+-// referenced as a Funnel target on :443 by the local serve config.
++// hostname: a non-ts.net domain that is not in the netmap's CertDomains
++// but is served over Funnel with TLS termination on :443 by the local
++// serve config while the node has the Funnel capability.
+ // BYO domains can only be issued via tls-alpn-01 because control does
+ // not own their DNS zone.
+ func (e *extension) isBYOFunnelDomain(b *ipnlocal.LocalBackend, domain string) bool {
+-	if domain == "" || isWildcardDomain(domain) {
++	if domain == "" || isWildcardDomain(domain) || isTSNetDomain(domain) {
+ 		return false
+ 	}
+ 	nm := b.NetMapNoPeers()
+-	if nm != nil && slices.Contains(nm.DNS.CertDomains, domain) {
++	if nm == nil || !nm.AllCaps.Contains(nodecap.Funnel) {
++		return false
++	}
++	if slices.Contains(nm.DNS.CertDomains, domain) {
+ 		return false
+ 	}
+-	return b.HasFunnelForHostPort(domain, 443)
++	return b.CanServeACMETLSALPN01(domain)
++}
++
++// isTSNetDomain reports whether domain is in the Tailscale-managed ts.net
++// zone. A ts.net hostname absent from the netmap's CertDomains is a stale
++// serve config entry (for example after a node rename or tailnet change),
++// never a bring-your-own Funnel domain.
++func isTSNetDomain(domain string) bool {
++	d := strings.ToLower(strings.TrimSuffix(domain, "."))
++	return d == "ts.net" || strings.HasSuffix(d, ".ts.net")
+ }
+ 
+ func challengeByType(challenges []*xacme.Challenge, typ string) *xacme.Challenge {
+@@ -683,6 +701,9 @@ func (e *extension) issueACMECert(ctx context.Context, b *ipnlocal.LocalBackend,
+ 			return nil, err
+ 		}
+ 		args.traceACME(az)
++		if az.Status == xacme.StatusValid {
++			continue
++		}
+ 		switch args.challengeType {
+ 		case acmeChallengeTLSALPN01:
+ 			ch := challengeByType(az.Challenges, string(acmeChallengeTLSALPN01))
+```
+
+**File**: `feature/acme/cert_test.go` (modified, +179/-27)
+```diff
+@@ -20,6 +20,8 @@ import (
+ 	"errors"
+ 	"maps"
+ 	"math/big"
++	"net"
++	"net/netip"
+ 	"os"
+ 	"path/filepath"
+ 	"slices"
+@@ -302,41 +304,141 @@ func TestShouldUseACMETLSALPN01(t *testing.T) {
+ 	)
+ 	previous := &ipnlocal.TLSCertKeyPair{}
+ 
+-	setFunnel := func(b *ipnlocal.LocalBackend, hosts ...string) {
++	httpsTCP := map[uint16]*ipn.TCPPortHandler{443: {HTTPS: true}}
++	terminateTLSTCP := map[uint16]*ipn.TCPPortHandler{443: {TCPForward: "127.0.0.1:8080", TerminateTLS: tsNetDomain}}
++	rawForwardTCP := map[uint16]*ipn.TCPPortHandler{443: {TCPForward: "127.0.0.1:8080"}}
++	plainHTTPTCP := map[uint16]*ipn.TCPPortHandler{443: {HTTP: true}}
++
++	setServe := func(b *ipnlocal.LocalBackend, tcp map[uint16]*ipn.TCPPortHandler, hosts ...string) {
+ 		funnel := map[ipn.HostPort]bool{}
+ 		for _, h := range hosts {
+ 			funnel[ipn.HostPort(h+":443")] = true
+ 		}
+-		b.ForTest().SetServeConfig((&ipn.ServeConfig{AllowFunnel: funnel}).View())
++		b.ForTest().SetServeConfig((&ipn.ServeConfig{
++			TCP:         tcp,
++			AllowFunnel: funnel,
++		}).View())
+ 	}
+-	setNetmap := func(b *ipnlocal.LocalBackend, certDomains ...string) {
++	setNetmap := func(b *ipnlocal.LocalBackend, caps []nodecap.Cap, certDomains ...string) {
+ 		b.ForTest().SetNetMap(&netmap.NetworkMap{
+ 			SelfNode: (&tailcfg.Node{}).View(),
++			AllCaps:  set.SetOf(caps),
+ 			DNS:      tailcfg.DNSConfig{CertDomains: certDomains},
+ 		})
+ 	}
+ 
++	funnelCap := []nodecap.Cap{nodecap.Funnel}
++
+ 	tests := []struct {
+-		name     string
+-		domain   string
+-		previous *ipnlocal.TLSCertKeyPair
+-		funnel   []string
+-		netmap   []string // CertDomains; if nil, no netmap installed
+-		want     bool
++		name             string
++		domain           string
++		previous         *ipnlocal.TLSCertKeyPair
++		funnel           []string
++		tcp              map[uint16]*ipn.TCPPortHandler
++		caps             []nodecap.Cap
++		netmap           []string // CertDomains; if nil, no netmap installed
++		customFunnelPort uint16   // if non-zero, install a custom Funnel flow handler for this port
++		want             bool
+ 	}{
+ 		{
+ 			name:     "tsnet_renewal",
+ 			domain:   tsNetDomain,
+ 			previous: previous,
+ 			funnel:   []string{tsNetDomain},
++			tcp:      httpsTCP,
++			caps:     funnelCap,
+ 			netmap:   []string{tsNetDomain},
+ 			want:     true,
+ 		},
++		{
++			name:     "tsnet_renewal_terminate_tls",
++			domain:   tsNetDomain,
++			previous: previous,
++			funnel:   []string{tsNetDomain},
++			tcp:      terminateTLSTCP,
++			caps:     funnelCap,
++			netmap:   []string{tsNetDomain},
++			want:     true,
++		},
++		{
++			name:     "tsnet_renewal_no_funnel_cap",
++			domain:   tsNetDomain,
++			previous: previous,
++			funnel:   []string{tsNetDomain},
++			tcp:      httpsTCP,
++			caps:     nil,
++			netmap:   []string{tsNetDomain},
++			want:     false,
++		},
++		{
++			name:     "tsnet_renewal_no_tcp443",
++			domain:   tsNetDomain,
++			previous: previous,
++			funnel:   []string{tsNetDomain},
++			tcp:      nil,
++			caps:     funnelCap,
++			netmap:   []string{tsNetDomain},
++			want:     false,
++		},
++		{
++			name:     "tsnet_renewal_raw_tcp_forward",
++			domain:   tsNetDomain,
++			previous: previous,
++			funnel:   []string{tsNetDomain},
++			tcp:      rawForwardTCP,
++			caps:     funnelCap,
++			netmap:   []string{tsNetDomain},
++			want:     false,
++		},
++		{
++			name:     "tsnet_renewal_plain_http",
++			domain:   tsNetDomain,
++			previous: previous,
++			funnel:   []string{tsNetDomain},
++			tcp:      plainHTTPTCP,
++			caps:     funnelCap,
++			netmap:   []string{tsNetDomain},
++			want:     false,
++		},
++		{
++			name:             "tsnet_renewal_custom_funnel_handler_443",
++			domain:           tsNetDomain,
++			previous:         previous,
++			funnel:           []string{tsNetDomain},
++			tcp:              httpsTCP,
++			caps:             funnelCap,
++			netmap:           []string{tsNetDomain},
++			customFunnelPort: 443,
++			want:             false,
++		},
++		{
++			name:             "tsnet_renewal_custom_funnel_handler_other_port",
++			domain:           tsNetDomain,
++			previous:         previous,
++			funnel:           []string{tsNetDomain},
++			tcp:              httpsTCP,
++			caps:             funnelCap,
++			netmap:           []string{tsNetDomain},
++			customFunnelPort: 8443,
++			want:             true,
++		},
+ 		{
+ 			name:     "tsnet_first_issuance_prefers_dns01",
+ 			domain:   tsNetDomain,
+ 			previous: nil,
+ 			funnel:   []string{tsNetDomain},
++			tcp:      httpsTCP,
++			caps:     funnelCap,
++			netmap:   []string{tsNetDomain},
++			want:     false,
++		},
++		{
++			name:     "stale_tsnet_not_byo",
++			domain:   "old-node.tail123.ts.net",
++			previous: nil,
++			funnel:   []string{"old-node.tail123.ts.net"},
++			tcp:      httpsTCP,
++			caps:     funnelCap,
+ 			netmap:   []string{tsNetDomain},
+ 			want:     false,
+ 		},
+@@ -345,6 +447,8 @@ func TestShouldUseACMETLSALPN01(t *testing.T) {
+ 			domain:   "*." + tsNetDomain,
+ 			previous: previous,
+ 			funnel:   []string{tsNetDomain},
++			tcp:      httpsTCP,
++			caps:     funnelCap,
+ 			netmap: 
+```
+
+**File**: `feature/acme/issue_test.go` (modified, +52/-0)
+```diff
+@@ -761,6 +761,58 @@ func TestEnsureAccount_RolloverPersistFailureReturnsError(t *testing.T) {
+ 	}
+ }
+ 
++// TestIssueACMECertSkipsValidAuthorization verifies that when an order reuses
++// an already-valid authorization (whose Challenges list only contains the
++// completed dns-01 challenge), tls-alpn-01 issuance skips challenge fulfillment
++// and succeeds instead of failing with "tls-alpn-01 challenge not offered".
++func TestIssueACMECertSkipsValidAuthorization(t *testing.T) {
++	const domain = "example.com"
++	var (
++		s              *acmetest.Server
++		clientChalReqs atomic.Int64
++	)
++	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if strings.HasPrefix(r.URL.Path, "/challenge/") {
++			clientChalReqs.Add(1)
++		}
++		s.ServeHTTP(w, r)
++		if r.URL.Path == "/new-order" {
++			// Pre-validate the order's authorization (ID 2, challenge ID 3)
++			// to simulate a cached dns-01 authorization from an earlier order.
++			req := httptest.NewRequest(httpm.POST, "/challenge/3", strings.NewReader("{}"))
++			rec := httptest.NewRecorder()
++			s.ServeHTTP(rec, req)
++			if rec.Code != http.StatusOK {
++				t.Errorf("pre-validating challenge 3: status %d: %s", rec.Code, rec.Body.String())
++			}
++		}
++	}))
++	t.Cleanup(ts.Close)
++	s = acmetest.New(ts.URL)
++	s.ChallengeType = "dns-01"
++	s.Validate = func(string, string) error { return nil }
++
++	e := &extension{logf: t.Logf}
++	roots := x509.NewCertPool()
++	roots.AddCert(s.Root())
++	cs := certStateStore{StateStore: new(mem.Store), testRoots: roots}
++	pair, err := e.issueACMECert(t.Context(), nil, newTestACMEClient(t, s), acmeCertIssueArgs{
++		cs:            cs,
++		logf:          t.Logf,
++		domain:        domain,
++		challengeType: acmeChallengeTLSALPN01,
++	})
++	if err != nil {
++		t.Fatalf("issueACMECert: %v", err)
++	}
++	if pair == nil || len(pair.CertPEM) == 0 || len(pair.KeyPEM) == 0 {
++		t.Fatalf("issueACMECert returned incomplete pair: %+v", pair)
++	}
++	if n := clientChalReqs.Load(); n != 0 {
++		t.Errorf("client posted to /challenge/ %d times; want 0 for already-valid authorization", n)
++	}
++}
++
+ func TestEnsureAccount_ConcurrentP256RolloverRotatesOnce(t *testing.T) {
+ 	oldKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+ 	if err != nil {
+```
+
+**File**: `ipn/ipnlocal/serve.go` (modified, +40/-0)
+```diff
+@@ -1629,6 +1629,46 @@ func (b *LocalBackend) HasFunnelForHostPort(host string, port uint16) bool {
+ 	return b.serveConfig.HasFunnelForTarget(hp)
+ }
+ 
++// CanServeACMETLSALPN01 reports whether incoming Funnel connections for
++// domain:443 will be terminated by this LocalBackend's Serve TLS stack,
++// which answers ACME tls-alpn-01 challenges via [LocalBackend.serveTLSConfig].
++//
++// It returns false when Funnel is not enabled for domain:443, when a
++// custom Funnel flow handler (such as tsnet's ListenFunnel) owns port 443,
++// or when port 443 is not configured to terminate TLS in tailscaled (such
++// as raw TCP forwarding or plain HTTP).
++func (b *LocalBackend) CanServeACMETLSALPN01(domain string) bool {
++	if domain == "" {
++		return false
++	}
++	b.mu.Lock()
++	sc := b.serveConfig
++	getFunnel := b.getTCPHandlerForFunnelFlow
++	b.mu.Unlock()
++
++	if !sc.Valid() {
++		return false
++	}
++	hp := ipn.HostPort(net.JoinHostPort(domain, "443"))
++	if !sc.HasFunnelForTarget(hp) {
++		return false
++	}
++	if getFunnel != nil {
++		// HandleIngressTCPConn dispatches to getTCPHandlerForFunnelFlow before
++		// tcpHandlerForServe, so serveTLSConfig never sees port 443 handshakes
++		// when a custom Funnel handler (such as tsnet.ListenFunnel) owns it.
++		if getFunnel(netip.AddrPortFrom(netip.IPv4Unspecified(), 443), 443) != nil ||
++			getFunnel(netip.AddrPortFrom(netip.IPv6Unspecified(), 443), 443) != nil {
++			return false
++		}
++	}
++	tcph, ok := sc.FindTCP(443)
++	if !ok {
++		return false
++	}
++	return tcph.HTTPS() || (tcph.TCPForward() != "" && tcph.TerminateTLS() != "")
++}
++
+ // setServeProxyHandlersLocked ensures there is an http proxy handler for each
+ // backend specified in serveConfig. It expects serveConfig to be valid and
+ // up-to-date, so should be called after reloadServeConfigLocked.
+```
+
+**File**: `ipn/ipnlocal/serve_disabled.go` (modified, +4/-0)
+```diff
+@@ -41,6 +41,10 @@ func (*LocalBackend) HasFunnelForHostPort(host string, port uint16) bool {
+ 	return false
+ }
+ 
++func (*LocalBackend) CanServeACMETLSALPN01(domain string) bool {
++	return false
++}
++
+ func (b *LocalBackend) vipServicesFromPrefsLocked(prefs ipn.PrefsView) []*tailcfg.VIPService {
+ 	return nil
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1048,32 +1330,30 @@ Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. safeweb: fix misspelled Referrer-Policy response header
+## X. cmd/k8s-operator: keep reconciling other ProxyGroups when one ProxyClass is miss
 
 **RULE**:
-When implementing operations in `safeweb/http.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-operator/operator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9790ed3`: safeweb: fix misspelled Referrer-Policy response header. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9010138`: cmd/k8s-operator: keep reconciling other ProxyGroups when one ProxyClass is missing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `safeweb/http.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/operator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// X-Content-Type-Options, and Referrer-Policy headers.
-//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-	w.Header().Set("Referrer-Policy", "same-origin")
+				continue
+				continue
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// X-Content-Type-Options, and Referer-Policy headers.
-//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-	w.Header().Set("Referer-Policy", "same-origin")
+				return nil
+				return nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9790ed3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9010138` are properly handled with clean fallback behavior.

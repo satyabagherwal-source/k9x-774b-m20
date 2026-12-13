@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T12:23:21.316Z",
+  "last_updated": "2026-12-13T12:38:45.727Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -530,14 +530,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "9ba0d97187604786197bb6e6a76ec99c66497a4f42eb4449a8aa0acb7afd5aaa",
-      "verified_at": "2026-12-11T17:37:30.182Z",
+      "content_hash": "54112606288e2e83640b5e52eb16b4e533760d7bd674a5c20cd27bb817aeb273",
+      "verified_at": "2026-12-13T12:38:32.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:37:30.182Z"
+      "last_updated": "2026-12-13T12:38:32.446Z"
     },
     "orcarouter/OrcaSAQ-2-27B": {
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "8ef7513743fac156ccaf662e258a20523c7b6dc2db6bc0c434c33c819382729e",
-      "verified_at": "2026-12-11T17:37:40.118Z",
+      "content_hash": "73243a90dd7747afa31b18c304d10f12d41bf81ae2bba5bd6909b13c9754c173",
+      "verified_at": "2026-12-13T12:38:43.561Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:37:40.118Z"
+      "last_updated": "2026-12-13T12:38:43.561Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "6a9fca8421b6f36a9e6c6ea0915f662b43bb7967daef298f2b00ae1b8961cbc4",
-      "verified_at": "2026-12-13T05:04:38.598Z",
+      "content_hash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
+      "verified_at": "2026-12-13T12:38:45.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:04:38.598Z"
+      "last_updated": "2026-12-13T12:38:45.726Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

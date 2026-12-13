@@ -18647,3 +18647,6 @@
 | `CYCLE-20261213-W3YJ` | `2026-12-13T12:09:04.267Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`cdb60717...`) |
 | `CYCLE-20261213-WDYF` | `2026-12-13T12:09:17.223Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13861` | Yes (`a65ebedd...`) |
 | `CYCLE-20261213-EH8Y` | `2026-12-13T12:23:21.298Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`7156a637...`) |
+| `CYCLE-20261213-Y0A2` | `2026-12-13T12:38:32.426Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`54112606...`) |
+| `CYCLE-20261213-Y8UV` | `2026-12-13T12:38:43.543Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13862` | Yes (`73243a90...`) |
+| `CYCLE-20261213-YAJ0` | `2026-12-13T12:38:45.708Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13863` | Yes (`f3b45cbf...`) |

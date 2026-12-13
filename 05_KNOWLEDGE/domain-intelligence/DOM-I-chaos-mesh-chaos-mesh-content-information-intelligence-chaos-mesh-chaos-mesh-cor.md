@@ -4,23 +4,23 @@
 {
   "source_repository": "chaos-mesh/chaos-mesh",
   "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-  "source_version": "f30e5570",
+  "source_version": "7cd8c452",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T17:37:40.485Z",
+  "timestamp": "2026-12-13T12:38:44.062Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chaos-mesh-chaos-mesh",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `f30e5570`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T17:37:40.485Z`  
+> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `7cd8c452`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T12:38:44.062Z`  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:37:38.424Z  
+> **Harvest Timestamp**: 2026-12-13T12:38:41.540Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8012 stars
+- **Stars / Engagement**: 8013 stars
 
 ---
 
@@ -931,11 +931,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5322** (2026-12-11): **feat(chaosdaemon): add containerfs root helper for scoped container file access**
-  *Symptoms*: ## What problem does this PR solve?  Multiple chaos injectors (such as DNSChaos in #4986 and JVMChaos in #4971) need to read, modify, or copy files inside a target container's root filesystem via `/proc/<pid>/root` to support minimal/distroless containers without relying on shell utilities inside the target mount namespace.  Currently there is no shared, symlink-safe abstraction in `chaos-daemon` for container rootfs operations: each injector would otherwise re-implement ad-hoc `/proc/<pid>/root` path joining (risking symlink escape back into `chaos-daemon`'s own filesystem) and ad-hoc global test hooks.  ## What's changed and how does it work?  - Added `pkg/chaosdaemon/containerfs` backed by Go's `os.OpenRoot`, which confines all file operations to the target root and rejects `..` traversal, absolute symlinks, and escaping relative symlinks:   - Constructors: `Open(pid)`, `OpenDir(dir)`, and `OpenForTarget(pid, enterNS)`   - Minimal operations matching DNSChaos and JVMChaos needs: `Close`, `ReadFile`, `WriteFile` (in-place truncate/write for bind-mounted files), `WriteFileExclusive` (atomic `O_CREATE|O_EXCL` creation), `Remove`, `MkdirAll`, and `CopyIn` (streaming copy from daemon filesystem with automatic parent directory creation) - Added an unexported `containerRootOpener` field and `openContainerRoot(pid, enterNS)` helper on `DaemonServer` (defaulting to `containerfs.OpenForTarget`) so downstream injectors can share the helper and override the root directory per server i
+- **Issue #5328** (2026-12-13): **fix(iochaos): package Toda v0.5.1**
+  *Symptoms*: ## What problem does this PR solve?  During IOChaos, Toda v0.5.0 ignores rename flags. An application that requests an atomic exchange with `RENAME_EXCHANGE` can overwrite the destination instead of swapping the two paths.  ## What's changed and how does it work?  Package [Toda v0.5.1](https://github.com/chaos-mesh/toda/releases/tag/v0.5.1) in the amd64 and arm64 chaos-daemon images. Toda now forwards rename flags to the backing filesystem and tracks both paths after an exchange. It also speeds up replacement of open file descriptors and memory mappings.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [ ] Unit test - [ ] E2E test - [x] Manual test  Verified both archives against their published SHA-256 digests and confirmed that `/usr/local/bin/toda --version` reports `0.5.1` on amd64 and arm64 Debian Bookworm.  ### Side effects  - [ ] **Breaking backward compatibility**
 
-- **Issue #5321** (2026-12-11): **fix(workflow): prevent serial and parallel nodes from advancing on abort**
-  *Symptoms*: ## What problem does this PR solve?  Supersedes #4286 (rebased onto `master` with original author attribution preserved).  When a workflow `StatusCheck` node with `abortWithStatusCheck: true` fails, `StatusCheckReconciler` marks the node both `Accomplished=True` and `Aborted=True` in the same status update. Before `AbortNodeReconciler` and `AbortWorkflowReconciler` finish propagating the abort annotation to the parent `Workflow` and back down to ancestor `WorkflowNode`s, `SerialNodeReconciler` can observe the finished child and immediately spawn the next step (for example, triggering a chaos experiment on an already unhealthy target).  Similarly, when an aborted `StatusCheck` is the final child of a nested `Serial` or `Parallel` node, that parent node can be marked `Accomplished=True` before the abort propagates, allowing an outer `Serial` node to advance to the next step.  ## What's changed and how does it work?  - Add a `findAbortedChildNode` helper in `pkg/workflow/controllers/utils.go` using `ConditionEqualsTo`. - Update `SerialNodeReconciler` and `ParallelNodeReconciler` so that:   - `syncChildNodes` skips spawning new children when any finished child already has `ConditionAborted=True` or when the fetched parent `Workflow` already has `workflow.chaos-mesh.org/abort: "true"`.   - Status updates do not set `ConditionAccomplished=True` (or emit `NodeAccomplished`) when a finished child has `ConditionAborted=True`, keeping nested `Serial`/`Parallel` nodes from unblocking an
+- **Issue #5327** (2026-12-13): **feat(iochaos): make the toda startup timeout configurable**
+  *Symptoms*: ## What problem does this PR solve?  IOChaos can fail on workloads with many open files or memory mappings. The daemon gives toda two seconds to apply the initial rules and report readiness. The large workload in [chaos-mesh/toda#69](https://github.com/chaos-mesh/toda/pull/69) took 2.33 seconds for file and mapping replacement alone.  Related to #4550  ## What's changed and how does it work?  Increase the default startup timeout to 10 seconds. Operators can set a positive duration with `--toda-startup-timeout` or the Helm value `chaosDaemon.todaStartupTimeout`, for example `30s`. The chart omits the flag when the value is empty so existing image overrides keep working.  The initial `update` and `get_status` calls share a single deadline. On timeout, the daemon reports the configured duration and the failed call, then stops toda using the existing cleanup path.  The daemon lifecycle tests cover an unresponsive helper and a retry on the same mount. A delayed helper also verified successful startup beyond two seconds and timeout during the readiness check.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tes
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -952,35 +952,20 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f30e5570` (2026-12-11)
-**Commit Message**: feat(chaosdaemon): add containerfs root helper for scoped container file access (#5322)
+### Incident Patch 1: `7cd8c452` (2026-12-13)
+**Commit Message**: feat(iochaos): make the toda startup timeout configurable (#5327)
 
-* feat(chaosdaemon): add containerfs root helper for scoped container file access
-
-Add pkg/chaosdaemon/containerfs backed by Go's os.Root to provide
-symlink-contained filesystem operations on target containers via
-/proc/<pid>/root without invoking shell utilities inside the target
-mount namespace.
-
-Also wire an unexported containerRootOpener hook on DaemonServer
-(defaulting to containerfs.OpenForTarget) so chaos injectors such as
-DNSChaos and JVMChaos can share the helper and inject temporary root
-directories per server instance in unit tests.
+* feat(iochaos): make the toda startup timeout configurable
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* docs: add CHANGELOG entry for containerfs helper
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
-* docs(chaosdaemon): clarify containerfs Root comment and link PR #5322 in CHANGELOG
+* docs(changelog): link the IOChaos startup timeout change to #5327
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ---------
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -988,405 +973,256 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
  
  ### Added
  
-+- Add the `pkg/chaosdaemon/containerfs` package backed by `os.Root` to provide symlink-contained filesystem access to target containers via `/proc/<pid>/root` [#5322](https://github.com/chaos-mesh/chaos-mesh/pull/5322)
++- Make the IOChaos startup timeout configurable with `chaosDaemon.todaStartupTimeout` and increase the default from 2s to 10s [#5327](https://github.com/chaos-mesh/chaos-mesh/pull/5327)
+ - Add the `pkg/chaosdaemon/containerfs` package backed by `os.Root` to provide symlink-contained filesystem access to target containers via `/proc/<pid>/root` [#5322](https://github.com/chaos-mesh/chaos-mesh/pull/5322)
  - Add IPv6 and dual-stack support for NetworkChaos (when upgrading, update CRDs first, wait for `chaos-daemon` rollout, then upgrade `chaos-controller-manager`) [#4966](https://github.com/chaos-mesh/chaos-mesh/pull/4966)
  - Support a CEL `expression` in HTTP StatusCheck criteria, evaluated against the JSON response body [#5283](https://github.com/chaos-mesh/chaos-mesh/pull/5283)
- - PodChaos container-kill now supports targeting init containers when container names are explicitly specified. Only init containers with `restartPolicy: Always` are eligible [#4803](https://github.com/chaos-mesh/chaos-mesh/pull/4803)
 ```
 
-**File**: `pkg/chaosdaemon/containerfs/root.go` (added, +210/-0)
+**File**: `cmd/chaos-daemon/main.go` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,210 @@
-+// Copyright 2026 Chaos Mesh Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+
-+// Package containerfs provides symlink-contained filesystem access to a target
-+// container's root filesystem through Go's os.Root.
-+package containerfs
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"io"
-+	"os"
-+	"strings"
-+
-+	"github.com/chaos-mesh/chaos-mesh/pkg/bpm"
-+)
-+
-+var (
-+	// ErrInvalidPID indicates that a container PID is zero.
-+	ErrInvalidPID = errors.New("container pid must be greater than 0")
-+	// ErrInvalidPath indicates that a container path is empty or refers to the root itself.
-+	ErrInvalidPath = errors.New("container path must not be empty or root")
-+)
-+
-+const defaultDirPerm os.FileMode = 0o755
-+
-+// Root provides scoped filesystem operations rooted at a target container's
-+// root directory (typically /proc/<pid>/root). Path resolution rejects
-+// traversal above the root and does not follow absolute symlinks or relative
-+// symlinks that escape the root. Remove may unlink a trailing symlink itself
-+// without affecting its target.
-+type Root struct {
-+	root *os.Root
-+}
-+
-+// Open opens the root filesystem of the container process identified by pid
-+// via /proc/<pid>/root.
-+func Open(pid uint32) (*Root, error) {
-+	if pid == 0 {
-+		return nil, ErrInvalidPID
+@@ -53,6 +53,7 @@ func init() {
+ 	flag.StringVar(&conf.Key, "key", "", "key of grpc server")
+ 	flag.BoolVar(&conf.Profiling, "pprof", false, "enable pprof")
+ 	flag.StringVar(&iptablesMode, "iptables-mode", string(chaosdaemon.IPTablesModeAuto), "iptables backend to use: auto, legacy or nft. auto detects the backend used by the host")
++	flag.DurationVar(&conf.TodaStartupTimeout, "toda-startup-timeout", chaosdaemon.DefaultTodaStartupTimeout, "maximum time to wait for toda to apply the initial IOChaos rules and report readiness")
+ 
+ 	flag.Parse()
+ }
+@@ -64,6 +65,10 @@ func main() {
+ 		os.Exit(0)
+ 	}
+ 
++	if conf.TodaStartupTimeout <= 0 {
++		stdlog.Fatal("--toda-startup-timeout must be positive")
 +	}
-+	return OpenDir(fmt.Sprintf("%s/%d/root", bpm.DefaultProcPrefix, pid))
-+}
 +
-+// OpenDir opens an arbitrary directory as a scoped root. It is used both for
-+// local filesystem access (when enterNS is false) and for isolated unit tests.
-+func OpenDir(dir string) (*Root, error) {
-+	root, err := os.OpenRoot(dir)
-+	if err != nil {
-+		return nil, fmt.Errorf("open root %q: %w", dir, err)
-+	}
-+	return &Root{root: root}, nil
-+}
+ 	rootLogger, err := log.NewDefaultZapLogger()
+ 	if err != nil {
+ 		stdlog.Fatal("failed to create root logger", err)
+```
+
+**File**: `helm/chaos-mesh/README.md` (modified, +1/-0)
+```diff
+@@ -126,6 +126,7 @@ Key component settings:
+ | `controllerManager.localHelmChart.enabled` | `false` | Mounts a local chart for offline multi-cluster installation |
+ | `chaosDaemon.imagePullPolicy` | `IfNotPresent` | Chaos daemon image pull policy |
+ | `chaosDaemon.runtime` | `docker` | Container runtime adapter |
++| `chaosDaemon.todaStartupTimeout` | `""` | Maximum wait for toda to apply the initial IOChaos rules and report readiness. Set a positive duration such as `30s` or leave empty for the daemon default of `10s`. |
+ | `chaosDaemon.socketPath` | `/var/run/docker.sock` | Host container runtime socket |
+ | `chaosDaemon.privileged` | `true` | Runs the daemon as a privileged container |
+ | `chaosDaemon.mtls.enabled` | `true` | Enables mTLS between the controller manager and daemon |
+```
+
+**File**: `helm/chaos-mesh/templates/chaos-daemon-daemonset.yaml` (modified, +4/-0)
+```diff
+@@ -75,6 +75,10 @@ spec:
+           {{- if .Values.chaosDaemon.iptablesMode }}
+             - --iptables-mode
+             - {{ .Values.chaosDaemon.iptablesMode }}
++          {{- end }}
++          {{- with .Values.chaosDaemon.todaStartupTimeout }}
++            - --toda-startup-timeout
++            - {{ . | quote }}
+           {{- end }}
+             - --http-port
+             - !!str {{ .Values.chaosDaemon.httpPort }}
+```
+
+**File**: `helm/chaos-mesh/values.schema.json` (modified, +3/-0)
+```diff
+@@ -139,6 +139,9 @@
+                 "socketPath": {
+                     "type": "string"
+                 },
++                "todaStartupTimeout": {
++                    "type": "string"
++                },
+                 "tolerations": {
+                     "type": "array"
+                 },
+```
+
+**File**: `helm/chaos-mesh/values.yaml` (modified, +3/-0)
+```diff
+@@ -218,6 +218,9 @@ chaosDaemon:
+   # Available values: auto, legacy, nft.
+   # "auto" detects the backend used by the host at startup.
+   iptablesMode: auto
++  # Maximum time for toda to apply the initial IOChaos rules and report readiness.
++  # Leave empty to use the daemon default (10s), or set a positive duration such as 30s.
++  todaStartupTimeout: ""
+   # socketPath specifies the path of container runtime socket on the host.
+   socketPath: /var/run/docker.sock
+ 
+```
+
+**File**: `pkg/chaosdaemon/iochaos_server.go` (modified, +25/-19)
+```diff
+@@ -34,6 +34,9 @@ import (
+ 
+ const (
+ 	todaBin = "/usr/local/bin/toda"
 +
-+// OpenForTarget opens /proc/<pid>/root when enterNS is true, or "/" when
-+// enterNS is false.
-+func OpenForTarget(pid uint32, enterNS bool) (*Root, error) {
-+	if enterNS {
-+		return Open(pid)
-+	}
-+	return OpenDir("/")
-+}
-+
-+// Close releases the underlying root directory handle.
-+func (r *Root) Close() error {
-+	if r == nil || r.root == nil {
-+		return nil
-+	}
-+	return r.root.Close()
-+}
-+
-+// ReadFile reads the named file inside the container root.
-+func (r *Root) ReadFile(containerPath string) ([]byte, error) {
-+	rel, err := normalizePath(containerPath)
-+	if err != nil {
++	// DefaultTodaStartupTimeout covers the initial update and readiness check.
++	DefaultTodaStartupTimeout = 10 * time.Second
+ )
+ 
+ func (s *DaemonServer) ApplyIOChaos(ctx context.Context, in *pb.ApplyIOChaosRequest) (*pb.ApplyIOChaosResponse, error) {
+@@ -96,30 +99,19 @@ func (s *DaemonServer) ApplyIOChaos(ctx context.Context, in *pb.ApplyIOChaosRequ
+ 	ch := channel.Line(proc.Pipes.Stdout, proc.Pipes.Stdin)
+ 	client := jrpc2.NewClient(ch, nil)
+ 
+-	var result string
+-	log.Info("Waiting for toda to start")
+-	var rpcError error
+-	maxWaitTime := time.Millisecond * 2000
+-	timeOut, cancel := context.WithTimeout(ctx, maxWaitTime)
+-	defer cancel()
+-	if err := client.CallResult(timeOut, "update", todaUpdateParams(actions), &result); err != nil {
+-		log.Error(err, "update RPC call failed")
++	log.Info("Waiting for toda to start", "timeout", s.todaStartupTimeout)
++	startupCtx, cancelStartup := context.WithTimeout(ctx, s.todaStartupTimeout)
++	defer cancelStartup()
+ 
+-		if kerr := s.killIOChaos(ctx, proc.UID); kerr != nil {
+-			log.Error(kerr, "kill toda", "request", in)
++	if err := waitForToda(startupCtx, client, actions); err != nil {
++		if startupCtx.Err() == context.DeadlineExceeded {
++			err = errors.Wrapf(err, "toda startup timed out after %s", s.todaStartupTimeout)
+ 		}
+-
+-		return nil, errors.Wrap(err, "toda update RPC failed")
+-	}
+-	rpcError = client.CallResult(timeOut, "get_status", []any{"ping"}, &result)
+-	if rpcError != nil || result != "ok" {
+-		log.Info("Starting toda takes too long or encounter an error")
+-
++		log.Error(err, "Failed to start toda")
+ 		if kerr := s.killIOChaos(ctx, proc.UID); kerr != nil {
+ 			log.Error(kerr, "kill toda", "request", in)
+ 		}
+-
+-		return nil, errors.Errorf("toda startup takes too long or an error occurs: %s", result)
 +		return nil, err
+ 	}
+ 
+ 	return &pb.ApplyIOChaosResponse{
+@@ -129,6 +121,20 @@ func (s *DaemonServer) ApplyIOChaos(ctx context.Context, in *pb.ApplyIOChaosRequ
+ 	}, nil
+ }
+ 
++func waitForToda(ctx context.Context, client *jrpc2.Client, actions []v1alpha1.IOChaosAction) error {
++	var result string
++	if err := client.CallResult(ctx, "update", todaUpdateParams(actions), &result); err != nil {
++		return errors.Wrap(err, "toda update RPC failed")
 +	}
-+	data, err := r.root.ReadFile(rel)
-+	if err != nil {
-+		return nil, fmt.Errorf("read container file %q: %w", containerPath, err)
++	if err := client.CallResult(ctx, "get_status", []any{"ping"}, &result); err != nil {
++		return errors.Wrap(err, "toda get_status RPC failed")
 +	}
-+	return data, nil
-+}
-+
-+// WriteFile writes data to the named file inside the container root, creating
-+// it if necessary and truncating in place if it already exists. Writing in
-+// place preserves bind-mounted files such as /etc/resolv.conf without EBUSY.
-+func (r *Root) WriteFile(containerPath string, data []byte, perm os.FileMode) error {
-+	rel, err := normalizePath(containerPath)
-+	if err != nil {
-+		return err
-+	}
-+	if err := r.root.WriteFile(rel, data, perm); err != nil {
-+		return fmt.Errorf("write container file %q: %w", containerPath, err)
-+	}
-+	return nil
-+}
-+
-+// WriteFileExclusive atomically creates the named file inside the container
-+// root and writes data to it. If the file (or a symlink, including a dangling
-+// symlink) already exists at containerPath, it fails with an error matching
-+// os.ErrExist without modifying the existing entry.
-+func (r *Root) WriteFileExclusive(containerPath string, data []byte, perm os.FileMode) error {
-+	rel, err := normalizePath(containerPath)
-+	if err != nil {
-+		return err
-+	}
-+	f, err := r.root.OpenFile(rel, os.O_WRONLY|os.O_CREATE|os.O_EXCL, perm)
-+	if err != nil {
-+		return fmt.Errorf("create container file %q: %w", containerPath, err)
-+	}
-+	_, writeErr := f.Write(data)
-+	closeErr := f.Close()
-+	if writeErr != nil {
-+		_ = r.root.Remove(rel)
-+		return fmt.Errorf("write container file %q: %w", containerPath, writeErr)
-+	}
-+	if closeErr != nil {
-+		_ = r.root.Remove(rel)
-+		return fmt.Errorf("close container file %q: %w", containerPath, closeErr)
++	if result != "ok" {
++		return errors.Errorf("toda startup takes too long or an error occurs: %s", result)
 +	}
 +	return nil
 +}
 +
-+// Remove deletes the named file or empty directory inside the container root.
-+func (r *Root) Remove(containerPath string) error {
-+	rel, err := normalizePath(containerPath)
-+	if err != nil {
-+		return err
-+	}
-+	if err := r.root.Remove(rel); err != nil {
-+		return fmt.Errorf("remove container file %q: %w", containerPath, err)
-+	}
-+	return nil
-+}
-+
-+// MkdirAll creates a directory named containerPath inside the container root,
-+// along with any necessary parent
+ func (s *DaemonServer) killIOChaos(ctx context.Context, uid string) error {
+ 	log := s.getLoggerFromContext(ctx)
+ 
 ```
 
-**File**: `pkg/chaosdaemon/containerfs/root_test.go` (added, +298/-0)
+**File**: `pkg/chaosdaemon/process_lifecycle_linux_test.go` (modified, +10/-2)
 ```diff
-@@ -0,0 +1,298 @@
-+// Copyright 2026 Chaos Mesh Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+
-+package containerfs_test
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"runtime"
-+	"testing"
-+
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+
-+	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
-+)
-+
-+func TestContainerFS(t *testing.T) {
-+	RegisterFailHandler(Fail)
-+	RunSpecs(t, "containerfs Suite")
-+}
-+
-+var _ = Describe("containerfs.Root", func() {
-+	var (
-+		rootDir    string
-+		outsideDir string
-+		root       *containerfs.Root
-+	)
-+
-+	BeforeEach(func() {
-+		parent := GinkgoT().TempDir()
-+		rootDir = filepath.Join(parent, "container-root")
-+		outsideDir = filepath.Join(parent, "outside")
-+		Expect(os.MkdirAll(rootDir, 0o755)).To(Succeed())
-+		Expect(os.MkdirAll(outsideDir, 0o755)).To(Succeed())
-+
-+		var err error
-+		root, err = containerfs.OpenDir(rootDir)
-+		Expect(err).NotTo(HaveOccurred())
-+		DeferCleanup(func() {
-+			Expect(root.Close()).To(Succeed())
-+		})
-+	})
-+
-+	Context("Open and OpenForTarget", func() {
-+		It("rejects pid 0", func() {
-+			r, err := containerfs.Open(0)
-+			Expect(err).To(MatchError(containerfs.ErrInvalidPID))
-+			Expect(r).To(BeNil())
-+
-+			r, err = containerfs.OpenForTarget(0, true)
-+			Expect(err).To(MatchError(containerfs.ErrInvalidPID))
-+			Expect(r).To(BeNil())
-+		})
-+
-+		It("returns an error when opening a missing directory", func() {
-+			r, err := containerfs.OpenDir(filepath.Join(outsideDir, "does-not-exist"))
-+			Expect(err).To(MatchError(os.ErrNotExist))
-+			Expect(r).To(BeNil())
-+		})
-+
-+		It("opens the local root when enterNS is false", func() {
-+			r, err := containerfs.OpenForTarget(0, false)
-+			Expect(err).NotTo(HaveOccurred())
-+			defer r.Close()
-+
-+			// Read a temporary file inside the host root to confirm "/" was opened.
-+			hostFile := filepath.Join(outsideDir, "host-probe.txt")
-+			Expect(os.WriteFile(hostFile, []byte("ok"), 0o644)).To(Succeed())
-+			data, err := r.ReadFile(hostFile)
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(string(data)).To(Equal("ok"))
-+		})
-+
-+		It("opens /proc/<pid>/root on Linux", func() {
-+			if runtime.GOOS != "linux" {
-+				Skip("/proc/<pid>/root requires Linux")
+@@ -192,7 +192,7 @@ wait "$worker"
+ 		Expect(runtimeClient.containerCalls).To(Equal(1))
+ 	})
+ 
+-	for _, mode := range []string{"ready", "reject update", "not ready"} {
++	for _, mode := range []string{"ready", "reject update", "not ready", "unresponsive"} {
+ 		It("manages the I/O helper when it is "+mode, func(ctx SpecContext) {
+ 			executable, err := os.Executable()
+ 			Expect(err).NotTo(HaveOccurred())
+@@ -206,13 +206,19 @@ wait "$worker"
+ 			Expect(mock.On("MockProcessBuild")).NotTo(BeNil(), "run with the repository's failpoint instrumentation")
+ 
+ 			req := &pb.ApplyIOChaosRequest{ContainerId: "fixture", Volume: "/fixture", Actions: `[{"type":"latency","path":"/sample","percent":100,"latency":"5ms"}]`}
++			if mode == "unresponsive" {
++				server.todaStartupTimeout = 100 * time.Millisecond
 +			}
-+
-+			r, err := containerfs.Open(uint32(os.Getpid()))
-+			Expect(err).NotTo(HaveOccurred())
-+			defer r.Close()
-+
-+			probe := filepath.Join(rootDir, "proc-probe.txt")
-+			Expect(os.WriteFile(probe, []byte("from-proc"), 0o644)).To(Succeed())
-+
-+			data, err := r.ReadFile(probe)
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(string(data)).To(Equal("from-proc"))
-+		})
-+
-+		It("allows closing a nil Root safely", func() {
-+			var nilRoot *containerfs.Root
-+			Expect(nilRoot.Close()).To(Succeed())
-+		})
-+	})
-+
-+	Context("ReadFile, WriteFile, and Remove", func() {
-+		It("reads, overwrites in place without changing file identity, and removes files", func() {
-+			Expect(root.MkdirAll("/etc", 0o755)).To(Succeed())
-+			Expect(root.WriteFile("/etc/resolv.conf", []byte("nameserver 1.1.1.1\n"), 0o644)).To(Succeed())
-+
-+			beforeInfo, err := os.Stat(filepath.Join(rootDir, "etc", "resolv.conf"))
-+			Expect(err).NotTo(HaveOccurred())
-+
-+			data, err := root.ReadFile("/etc/resolv.conf")
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(string(data)).To(Equal("nameserver 1.1.1.1\n"))
-+
-+			Expect(root.WriteFile("/etc/resolv.conf", []byte("nameserver 8.6.4.2\n"), 0o644)).To(Succeed())
-+
-+			afterInfo, err := os.Stat(filepath.Join(rootDir, "etc", "resolv.conf"))
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(os.SameFile(beforeInfo, afterInfo)).To(BeTrue(), "WriteFile must overwrite in place to stay compatible with bind mounts")
-+
-+			data, err = root.ReadFile("etc/resolv.conf")
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(string(data)).To(Equal("nameserver 8.6.4.2\n"))
-+
-+			Expect(root.Remove("/etc/resolv.conf")).To(Succeed())
-+			_, err = root.ReadFile("/etc/resolv.conf")
-+			Expect(err).To(MatchError(os.ErrNotExist))
-+		})
-+
-+		It("returns os.ErrNotExist when removing a missing file", func() {
-+			err := root.Remove("/etc/missing.bak")
-+			Expect(err).To(MatchError(os.ErrNotExist))
-+		})
-+
-+		It("rejects empty and root paths across operations", func() {
-+			for _, badPath := range []string{"", "/", "///", "."} {
-+				_, err := root.ReadFile(badPath)
-+				Expect(err).To(MatchError(containerfs.ErrInvalidPath))
-+
-+				Expect(root.WriteFile(badPath, []byte("x"), 0o644)).To(MatchError(containerfs.ErrInvalidPath))
-+				Expect(root.WriteFil
+ 			if mode != "ready" {
+ 				for range 2 {
+ 					response, err := server.ApplyIOChaos(ctx, req)
+ 					Expect(response).To(BeNil())
+ 					msg := "toda update RPC failed"
+-					if mode == "not ready" {
++					switch mode {
++					case "not ready":
+ 						msg = "startup takes too long"
++					case "unresponsive":
++						msg = "toda startup timed out after 100ms"
+ 					}
+ 					Expect(err).To(MatchError(ContainSubstring(msg)))
+ 				}
+@@ -277,6 +283,8 @@ func TestIOHelperFixture(t *testing.T) {
+ 		}
+ 		body := map[string]any{"jsonrpc": "2.0", "id": request.ID}
+ 		switch {
++		case mode == "unresponsive":
++			continue
+ 		case request.Method == "update" && mode != "reject update":
+ 			var params [][]v1alpha1.IOChaosAction
+ 			if err := json.Unmarshal(request.Params, &params); err != nil {
 ```
 
-**File**: `pkg/chaosdaemon/server.go` (modified, +12/-0)
+---
+
+### Incident Patch 2: `f8fdd47d` (2026-12-13)
+**Commit Message**: fix(iochaos): package Toda v0.5.1 (#5328)
+
+* fix(iochaos): package Toda v0.5.1
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* docs(changelog): link the Toda v0.5.1 upgrade PR
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -39,6 +39,7 @@ import (
- 	"google.golang.org/grpc/reflection"
+@@ -31,6 +31,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
- 	"github.com/chaos-mesh/chaos-mesh/pkg/bpm"
-+	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/pb"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/tasks"
-@@ -94,6 +95,17 @@ type DaemonServer struct {
+ ### Changed
  
- 	// iptablesMode is the resolved iptables backend used to manage rules.
- 	iptablesMode IPTablesMode
-+
-+	// containerRootOpener opens a target container's root filesystem.
-+	// Nil defaults to containerfs.OpenForTarget; tests may override per instance.
-+	containerRootOpener func(pid uint32, enterNS bool) (*containerfs.Root, error)
-+}
-+
-+func (s *DaemonServer) openContainerRoot(pid uint32, enterNS bool) (*containerfs.Root, error) {
-+	if s.containerRootOpener != nil {
-+		return s.containerRootOpener(pid, enterNS)
-+	}
-+	return containerfs.OpenForTarget(pid, enterNS)
- }
- 
- func (s *DaemonServer) getLoggerFromContext(ctx context.Context) logr.Logger {
++- Package [Toda v0.5.1](https://github.com/chaos-mesh/toda/releases/tag/v0.5.1) in the chaos-daemon image to honor rename flags and speed up file descriptor and memory mapping replacement during IOChaos [#5328](https://github.com/chaos-mesh/chaos-mesh/pull/5328)
+ - Package [Toda v0.5.0](https://github.com/chaos-mesh/toda/releases/tag/v0.5.0) in the chaos-daemon image to support read-only ioctl passthrough and fault injection, fix inode identity, and preserve operations on open files after unlink or rename-overwrite [#5311](https://github.com/chaos-mesh/chaos-mesh/pull/5311)
+ - Package [Toda v0.4.1](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) in the chaos-daemon image to support IOChaos on ARM64 nodes and preserve rules that use symlinked mount paths [#5304](https://github.com/chaos-mesh/chaos-mesh/pull/5304)
+ - Detect the host iptables backend (`nft` or `legacy`) at runtime in `chaos-daemon` instead of forcing `iptables-legacy` at image build time, with a `--iptables-mode` / `chaosDaemon.iptablesMode` (`auto`, `legacy`, `nft`) override. Stale Chaos Mesh rules left in the other backend are cleaned up automatically, though finishing active `NetworkChaos` experiments before upgrading is still recommended [#4959](https://github.com/chaos-mesh/chaos-mesh/pull/4959)
 ```
 
-**File**: `pkg/chaosdaemon/server_test.go` (modified, +33/-0)
+**File**: `images/chaos-daemon/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -30,6 +30,7 @@ import (
- 	"github.com/prometheus/client_golang/prometheus"
- 	"google.golang.org/grpc/metadata"
+@@ -16,7 +16,7 @@ RUN mkdir -p /tmp/bin && \
+     mv /usr/local/byteman-chaos-mesh-download-v4.0.27-0.12 /tmp/byteman && \
+     rm /usr/local/byteman.tar.gz
  
-+	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients/test"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/log"
-@@ -169,3 +170,35 @@ func TestMetadataExtractorCarriesExperimentIdentity(t *testing.T) {
- 	ctx := metadata.NewIncomingContext(t.Context(), metadata.Pairs(string(log.MetaNamespacedName), "work/experiment", string(log.MetaNamespacedName), "ignored"))
- 	g.Expect(extract(ctx, request, nil, handler)).To(Equal("work/experiment"))
- }
-+
-+func TestDaemonServerOpenContainerRoot(t *testing.T) {
-+	g := NewWithT(t)
-+
-+	// Default opener validates pid when enterNS is true.
-+	defaultServer := &DaemonServer{}
-+	root, err := defaultServer.openContainerRoot(0, true)
-+	g.Expect(err).To(MatchError(containerfs.ErrInvalidPID))
-+	g.Expect(root).To(BeNil())
-+
-+	// Per-instance override isolates tests to a temporary directory without global state.
-+	rootDir := t.TempDir()
-+	var gotPID uint32
-+	var gotEnterNS bool
-+	server := &DaemonServer{
-+		containerRootOpener: func(pid uint32, enterNS bool) (*containerfs.Root, error) {
-+			gotPID = pid
-+			gotEnterNS = enterNS
-+			return containerfs.OpenDir(rootDir)
-+		},
-+	}
-+
-+	root, err = server.openContainerRoot(4242, true)
-+	g.Expect(err).NotTo(HaveOccurred())
-+	t.Cleanup(func() { g.Expect(root.Close()).To(Succeed()) })
-+	g.Expect(gotPID).To(Equal(uint32(4242)))
-+	g.Expect(gotEnterNS).To(BeTrue())
-+
-+	g.Expect(root.MkdirAll("/etc", 0o755)).To(Succeed())
-+	g.Expect(root.WriteFile("/etc/resolv.conf", []byte("nameserver 8.6.4.2\n"), 0o644)).To(Succeed())
-+	g.Expect(os.ReadFile(filepath.Join(rootDir, "etc", "resolv.conf"))).To(Equal([]byte("nameserver 8.6.4.2\n")))
-+}
+-RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.5.0/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
++RUN curl -L "https://github.com/chaos-mesh/toda/releases/download/v0.5.1/toda-linux-${TARGET_PLATFORM}.tar.gz" | tar xz -C /tmp/bin
+ RUN case "$TARGET_PLATFORM" in \
+     'amd64') \
+     export NSEXEC_ARCH='x86_64'; \
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5328** (2026-12-13): fix(iochaos): package Toda v0.5.1 (@g1eny0ung)
+- **PR #5327** (2026-12-13): feat(iochaos): make the toda startup timeout configurable (@g1eny0ung)
 - **PR #5322** (2026-12-11): feat(chaosdaemon): add containerfs root helper for scoped container file access (@g1eny0ung)
 - **PR #5321** (2026-12-11): fix(workflow): prevent serial and parallel nodes from advancing on abort (@g1eny0ung)
 - **PR #5320** (2026-12-10): fix(auth): align physical machine experiment permissions (@g1eny0ung)
 - **PR #5319** (2026-12-10): fix(workflow): return chaos CR creation failures so the node is retried (@arpitjain099)
-- **PR #5311** (2026-12-07): fix(iochaos): package Toda v0.5.0 (@g1eny0ung)
-- **PR #5310** (2026-12-07): refactor(stresschaos): build daemon arguments in the controller (@g1eny0ung)
 
 ---
 
@@ -1406,13 +1242,13 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chaosdaemon): add containerfs root helper for scoped container file access
+## X. iochaos): make the toda startup timeout configurable
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f30e5570`: chaosdaemon): add containerfs root helper for scoped container file access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7cd8c452`: iochaos): make the toda startup timeout configurable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1420,7 +1256,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Add the `pkg/chaosdaemon/containerfs` package backed by `os.Root` to provide symlink-contained filesystem access to target containers via `/proc/<pid>/root` [#5322](https://github.com/chaos-mesh/chaos-mesh/pull/5322)
+- Make the IOChaos startup timeout configurable with `chaosDaemon.todaStartupTimeout` and increase the default from 2s to 10s [#5327](https://github.com/chaos-mesh/chaos-mesh/pull/5327)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1430,7 +1266,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f30e5570` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7cd8c452` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

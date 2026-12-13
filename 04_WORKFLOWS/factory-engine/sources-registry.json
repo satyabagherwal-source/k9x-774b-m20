@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T12:23:25.252Z",
-    "lastVerified": "2026-12-13T12:23:25.252Z",
+    "lastChecked": "2026-12-13T12:38:49.786Z",
+    "lastVerified": "2026-12-13T12:38:49.786Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -100,9 +100,9 @@
   "dathere-qsv": {
     "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-13T11:37:39.659Z",
+    "lastChecked": "2026-12-13T12:38:43.827Z",
     "revisionIdentifier": "968b7dc4",
-    "lastVerified": "2026-12-13T11:37:39.659Z"
+    "lastVerified": "2026-12-13T12:38:43.827Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1594,5 +1594,77 @@
     "lastChecked": "2026-12-13T12:23:22.969Z",
     "revisionIdentifier": "b030e1bd",
     "lastVerified": "2026-12-13T12:23:22.969Z"
+  },
+  "flox-flox": {
+    "name": "flox",
+    "officialUrl": "https://github.com/flox/flox",
+    "lastChecked": "2026-12-13T12:38:28.833Z",
+    "revisionIdentifier": "30a24c58",
+    "lastVerified": "2026-12-13T12:38:28.833Z"
+  },
+  "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T12:38:31.288Z",
+    "lastVerified": "2026-12-13T12:38:31.288Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "54112606288e2e83640b5e52eb16b4e533760d7bd674a5c20cd27bb817aeb273",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "danilowoz-react-content-loader": {
+    "name": "react-content-loader",
+    "officialUrl": "https://github.com/danilowoz/react-content-loader",
+    "lastChecked": "2026-12-13T12:38:34.070Z",
+    "revisionIdentifier": "c8a6b6c6",
+    "lastVerified": "2026-12-13T12:38:34.070Z"
+  },
+  "chaos-mesh-chaos-mesh": {
+    "name": "chaos-mesh/chaos-mesh",
+    "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-13T12:38:41.540Z",
+    "lastVerified": "2026-12-13T12:38:41.540Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "73243a90dd7747afa31b18c304d10f12d41bf81ae2bba5bd6909b13c9754c173",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tailscale-tailscale": {
+    "name": "tailscale/tailscale",
+    "officialUrl": "https://github.com/tailscale/tailscale",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-13T12:38:43.685Z",
+    "lastVerified": "2026-12-13T12:38:43.685Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oceanbase-oceanbase": {
+    "name": "oceanbase",
+    "officialUrl": "https://github.com/oceanbase/oceanbase",
+    "lastChecked": "2026-12-13T12:38:41.214Z",
+    "revisionIdentifier": "d375c6d7",
+    "lastVerified": "2026-12-13T12:38:41.214Z"
   }
 }

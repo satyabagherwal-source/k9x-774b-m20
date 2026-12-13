@@ -435,8 +435,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "9ba0d97187604786197bb6e6a76ec99c66497a4f42eb4449a8aa0acb7afd5aaa",
-    "lastHarvestedAt": "2026-12-11T17:37:30.172Z",
+    "contentHash": "54112606288e2e83640b5e52eb16b4e533760d7bd674a5c20cd27bb817aeb273",
+    "lastHarvestedAt": "2026-12-13T12:38:32.433Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-orcarouter-orcasaq-2-27b": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "f30e5570",
+    "sourceVersion": "7cd8c452",
     "license": "Apache-2.0",
-    "contentHash": "8ef7513743fac156ccaf662e258a20523c7b6dc2db6bc0c434c33c819382729e",
-    "lastHarvestedAt": "2026-12-11T17:37:40.109Z",
+    "contentHash": "73243a90dd7747afa31b18c304d10f12d41bf81ae2bba5bd6909b13c9754c173",
+    "lastHarvestedAt": "2026-12-13T12:38:43.549Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "3970a748",
+    "sourceVersion": "d9010138",
     "license": "BSD-3-Clause",
-    "contentHash": "6a9fca8421b6f36a9e6c6ea0915f662b43bb7967daef298f2b00ae1b8961cbc4",
-    "lastHarvestedAt": "2026-12-13T05:04:38.590Z",
+    "contentHash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
+    "lastHarvestedAt": "2026-12-13T12:38:45.714Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
