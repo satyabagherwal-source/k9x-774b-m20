@@ -18729,3 +18729,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-13T18:40:13.419Z |
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-13T18:53:01.089Z |
 | `learn-github-timvisee-ffsend` | `https://github.com/timvisee/ffsend` | `a6d489e4` | Multi-dimensional audit evidence | 2026-12-13T18:53:02.852Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-13T19:06:25.666Z |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-R204",
-    "timestamp": "2026-12-11T17:37:43.396Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "2ff516ce74a79c2fc520da221dcc626e923c3b61fec66e540abcbe14a592dcff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-5S21",
     "timestamp": "2026-12-11T17:49:10.345Z",
     "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -7492,6 +7477,21 @@
     "contentHash": "1f09e34e8a38de316ae571ca497a6c59577877508106521fcdc6ca1399a88785",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-SU0S",
+    "timestamp": "2026-12-13T19:06:25.660Z",
+    "repository": "amazon/chronos-2",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "68b6161b887f9f47de431a6957d15b3b6b8164947a04e9ac95567cb5cac7b6c4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

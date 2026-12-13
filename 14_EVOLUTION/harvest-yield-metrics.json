@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T18:53:02.860Z",
-  "total_cycles_completed": 17621,
-  "total_learnings_persisted": 17621,
+  "last_updated": "2026-12-13T19:06:25.672Z",
+  "total_cycles_completed": 17622,
+  "total_learnings_persisted": 17622,
   "total_rules_promoted": 15024,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:34:34.756Z",
-      "repository": "pyannote/speaker-diarization-community-1",
-      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:34:35.907Z",
       "repository": "tw93/Pake",
@@ -1403,6 +1396,13 @@
       "repository": "timvisee/ffsend",
       "learningId": "learn-github-timvisee-ffsend",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T19:06:25.672Z",
+      "repository": "amazon/chronos-2",
+      "learningId": "learn-huggingface-amazon-chronos-2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
