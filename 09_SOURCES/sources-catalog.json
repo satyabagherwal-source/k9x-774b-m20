@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "70d48665b519ac91aa4d471ba0fa41fac46694db34a35df166f976089f1c9593",
-    "lastHarvestedAt": "2026-12-11T23:22:10.425Z",
+    "contentHash": "37e2b4a7a567eadce1d84030674e16bbf48d57a9b25ee8f0c4ac2071e3a0afd9",
+    "lastHarvestedAt": "2026-12-13T19:18:15.047Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "f4945228",
+    "sourceVersion": "f0f9029c",
     "license": "MIT",
-    "contentHash": "6ebdcd2b0d9fb8e49c0e4574b37baada93e3fe0d9a4127d1ca939622c4b530b1",
-    "lastHarvestedAt": "2026-12-09T21:12:39.368Z",
+    "contentHash": "a5968b8d66085752279e0f3f0ceeca007d442910441bc6d56176b99437355510",
+    "lastHarvestedAt": "2026-12-13T19:18:22.580Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {

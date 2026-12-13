@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T19:06:40.564Z",
+  "last_updated": "2026-12-13T19:18:30.111Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -13199,8 +13199,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "4f9c5f3048cd58c6e79460e45e9cdf4ff3d216cbcf480c389f7112fd2224783c",
-      "created_at": "2026-12-11T23:22:10.755Z"
+      "content_hash": "d160cf17026fe6cc88a40f7523a1218182621277016990209e02a393f74d47c0",
+      "created_at": "2026-12-13T19:18:15.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -13277,8 +13277,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "c22657a5c36a35357cccf0ece08e9a3603110392739e83c3a846ad2ae6f1e2c4",
-      "created_at": "2026-12-11T23:22:26.952Z"
+      "content_hash": "88c8f393b49a1b54e8438761c69d57a1a1b8c31aba055cab1059894c723b69e4",
+      "created_at": "2026-12-13T19:18:27.210Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -15936,8 +15936,8 @@
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "b2af82644eecb6b4b558789db490d44ffdf688bdb5dd3a628525e4000399f5b9",
-      "created_at": "2026-12-09T21:12:40.056Z"
+      "content_hash": "91a524bd5ea474231f4f83ca17ec59a24d83f2bdd27af8d7d9cfa54a0649567a",
+      "created_at": "2026-12-13T19:18:23.338Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -16047,8 +16047,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "a9e7ebc5e20ce91cdb2144bade9b114a93fc2649761e89fd44d1016bb4879a80",
-      "created_at": "2026-12-09T21:12:53.264Z"
+      "content_hash": "6c7a92e82ac5949f85c764be111e0fbe605c6b2f35050f4a11b1f8a40c772053",
+      "created_at": "2026-12-13T19:18:28.551Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -16809,8 +16809,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c4b247088458b6f822478c37a95a686d2db4adf837633f7bf072592ff3a17405",
-      "created_at": "2026-12-13T18:24:48.123Z"
+      "content_hash": "85d24b9b0e6dda4de07cddc78a22401cf74910adb05639a1359f96daf2baecac",
+      "created_at": "2026-12-13T19:18:30.111Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

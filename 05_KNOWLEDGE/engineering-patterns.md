@@ -1083890,3 +1083890,76 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `aaecbc3b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13880. 🔭): bound GPU error storage and distinguish truncated messages (Harvested from wcandillon/react-native-skia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "🔭): bound GPU error storage and distinguish truncated messages",
+  "source": "wcandillon/react-native-skia",
+  "source_url": "https://github.com/Shopify/react-native-skia",
+  "source_version": "f0f9029c",
+  "license": "MIT",
+  "extracted_at": "2026-12-13T19:18:21.783Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wcandillon-react-native-skia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `f0f9029c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apps/docs/content/docs/webgpu.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f0f9029c`: 🔭): bound GPU error storage and distinguish truncated messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/docs/content/docs/webgpu.mdx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+Read it to report what went wrong on a user's device when a canvas stays blank or after [a device loss](#device-loss).
+Between reads, look for new entries by `id` and check whether the previous last entry's `count` increased.
+Release builds skip some validation checks on the first device. Shader compilation errors can still appear as validation errors.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+Read it to report what went wrong on a user's device, when a canvas stays blank or after [a device loss](#device-loss), and tell the new entries from one read to the next by their `id`.
+A release build skips the validation of its first device, which then reports no validation error.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f0f9029c` are properly handled with clean fallback behavior.

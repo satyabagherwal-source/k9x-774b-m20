@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T19:06:25.672Z",
-  "total_cycles_completed": 17622,
-  "total_learnings_persisted": 17622,
-  "total_rules_promoted": 15024,
+  "last_updated": "2026-12-13T19:18:22.585Z",
+  "total_cycles_completed": 17624,
+  "total_learnings_persisted": 17624,
+  "total_rules_promoted": 15025,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:34:35.907Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T17:34:44.524Z",
-      "repository": "goodrain/rainbond",
-      "learningId": "learn-github-goodrain-rainbond",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:34:47.489Z",
       "repository": "alibaba/zvec",
@@ -1403,6 +1389,20 @@
       "repository": "amazon/chronos-2",
       "learningId": "learn-huggingface-amazon-chronos-2",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T19:18:15.053Z",
+      "repository": "Comfy-Org/MiniMax-H3",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T19:18:22.585Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

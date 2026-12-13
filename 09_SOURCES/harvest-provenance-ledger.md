@@ -18730,3 +18730,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-13T18:53:01.089Z |
 | `learn-github-timvisee-ffsend` | `https://github.com/timvisee/ffsend` | `a6d489e4` | Multi-dimensional audit evidence | 2026-12-13T18:53:02.852Z |
 | `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-13T19:06:25.666Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-13T19:18:15.047Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `f0f9029c` | Multi-dimensional audit evidence | 2026-12-13T19:18:22.580Z |
