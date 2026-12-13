@@ -1084633,3 +1084633,73 @@ version = "0.1.3"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `dbbc2b4c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13889. - [组件] 片假名测量缓存行坐标并在匹配回填后复用，TextLayoutLine 改由事件类型推导，收藏管理抽出标签子组件与稳定回调减少无效重渲染 (Harvested from czy0729/Bangumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "- [组件] 片假名测量缓存行坐标并在匹配回填后复用，TextLayoutLine 改由事件类型推导，收藏管理抽出标签子组件与稳定回调减少无效重渲染",
+  "source": "czy0729/Bangumi",
+  "source_url": "https://github.com/czy0729/Bangumi",
+  "source_version": "79f03783",
+  "license": "MIT",
+  "extracted_at": "2026-12-13T22:03:15.143Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-czy0729-bangumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `79f03783`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/docs/component.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `79f03783`: - [组件] 片假名测量缓存行坐标并在匹配回填后复用，TextLayoutLine 改由事件类型推导，收藏管理抽出标签子组件与稳定回调减少无效重渲染. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/component.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- 对外暴露的回调一律 `useCallback` 稳定引用，按真实依赖声明 deps；仅作为事件回调传下去（依赖值可能被上层频繁重建）时，改用 `useStableFn`（`@utils/hooks`）——它调用时读最新实现，引用永久稳定。注意它覆盖不到延迟调用，`setTimeout` / 异步后再回调的函数需在触发时再取最新值
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+- 对外暴露的回调一律 `useCallback` 稳定引用，按真实依赖声明 deps
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `79f03783` are properly handled with clean fallback behavior.

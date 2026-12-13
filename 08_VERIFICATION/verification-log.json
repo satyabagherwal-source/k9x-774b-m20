@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-MJHW",
-    "timestamp": "2026-12-11T19:54:10.868Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "996ec7630bf5714fcfbbe07aac6816f1626b4b5e91f3ab66680ac6ce5a14efb7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-MOQY",
-    "timestamp": "2026-12-11T19:54:17.674Z",
-    "repository": "software-mansion/react-native-reanimated",
-    "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "856b59a8d25d99ccaa7b37786954da208b5a719f221503334e43c556dc814383",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-MRQK",
-    "timestamp": "2026-12-11T19:54:21.548Z",
-    "repository": "DefGuard/defguard",
-    "learningId": "learn-github-defguard-defguard",
-    "contentHash": "e32a5b104b8af343bdab4dab7a34a3221cecabd23d92cebbf09f3149b8746280",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-ZF7V",
     "timestamp": "2026-12-11T20:04:11.851Z",
     "repository": "Alissonerdx/BFS-Best-Face-Swap",
@@ -7490,6 +7445,51 @@
     "repository": "ZSeven-W/openpencil",
     "learningId": "learn-github-zseven-w-openpencil",
     "contentHash": "c287eae985f1147001d450648d6371cb9b88c63272e753e4ef9d3c84ce42f9ba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-41UJ",
+    "timestamp": "2026-12-13T22:03:06.715Z",
+    "repository": "zai-org/GLM-5.2",
+    "learningId": "learn-huggingface-zai-org-glm-5-2",
+    "contentHash": "ad2e5c23a51f6321afa4622026aaa50a60871bcee7ed518e0a2014e015055d05",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-43Z8",
+    "timestamp": "2026-12-13T22:03:09.476Z",
+    "repository": "webrtc-rs/webrtc",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "0f28a65ed278b611500dfb0339aa124fdb22aa3fec4adb490f81ce79d682e1f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-494Y",
+    "timestamp": "2026-12-13T22:03:16.162Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "cebd32d2374844a3900490dacdf9d0d0b76e8d3e0892064651919f2421c9def3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

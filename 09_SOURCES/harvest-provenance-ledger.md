@@ -18758,3 +18758,6 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `70938e8a` | Multi-dimensional audit evidence | 2026-12-13T21:35:20.828Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T21:49:31.837Z |
 | `learn-github-zseven-w-openpencil` | `https://github.com/ZSeven-W/openpencil` | `82c3ba55` | Multi-dimensional audit evidence | 2026-12-13T21:49:38.785Z |
+| `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-13T22:03:06.722Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `8e79a67a` | Multi-dimensional audit evidence | 2026-12-13T22:03:09.482Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `79f03783` | Multi-dimensional audit evidence | 2026-12-13T22:03:16.170Z |

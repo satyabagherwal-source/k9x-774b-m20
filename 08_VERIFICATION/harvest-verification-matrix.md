@@ -18725,3 +18725,6 @@
 | `CYCLE-20261213-4CFO` | `2026-12-13T21:35:20.820Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13887` | Yes (`2b927524...`) |
 | `CYCLE-20261213-ML2V` | `2026-12-13T21:49:31.831Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`536574de...`) |
 | `CYCLE-20261213-MQFV` | `2026-12-13T21:49:38.779Z` | `ZSeven-W/openpencil` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13888` | Yes (`c287eae9...`) |
+| `CYCLE-20261213-41UJ` | `2026-12-13T22:03:06.715Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`ad2e5c23...`) |
+| `CYCLE-20261213-43Z8` | `2026-12-13T22:03:09.476Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`0f28a65e...`) |
+| `CYCLE-20261213-494Y` | `2026-12-13T22:03:16.162Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13889` | Yes (`cebd32d2...`) |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T21:49:43.192Z",
-    "lastVerified": "2026-12-13T21:49:43.192Z",
+    "lastChecked": "2026-12-13T22:03:20.207Z",
+    "lastVerified": "2026-12-13T22:03:20.207Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T21:08:02.809Z",
+    "lastChecked": "2026-12-13T22:03:18.251Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T21:08:02.809Z"
+    "lastVerified": "2026-12-13T22:03:18.251Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -677,9 +677,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-13T15:49:40.552Z",
+    "lastChecked": "2026-12-13T22:03:13.049Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-13T15:49:40.552Z"
+    "lastVerified": "2026-12-13T22:03:13.049Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -3760,5 +3760,70 @@
     "lastChecked": "2026-12-13T21:49:41.038Z",
     "revisionIdentifier": "481af058",
     "lastVerified": "2026-12-13T21:49:41.038Z"
+  },
+  "webrtc-rs-webrtc": {
+    "name": "webrtc-rs/webrtc",
+    "officialUrl": "https://github.com/webrtc-rs/webrtc",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T22:03:07.883Z",
+    "lastVerified": "2026-12-13T22:03:07.883Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "0f28a65ed278b611500dfb0339aa124fdb22aa3fec4adb490f81ce79d682e1f2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-zai-org-glm-5.2": {
+    "name": "zai-org/GLM-5.2",
+    "officialUrl": "https://huggingface.co/zai-org/GLM-5.2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T22:03:05.540Z",
+    "lastVerified": "2026-12-13T22:03:05.540Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-zai-org-glm-5-2",
+    "contentHash": "ad2e5c23a51f6321afa4622026aaa50a60871bcee7ed518e0a2014e015055d05",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "czy0729-bangumi": {
+    "name": "czy0729/Bangumi",
+    "officialUrl": "https://github.com/czy0729/Bangumi",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T22:03:14.096Z",
+    "lastVerified": "2026-12-13T22:03:14.096Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "cebd32d2374844a3900490dacdf9d0d0b76e8d3e0892064651919f2421c9def3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hashicorp-terraform": {
+    "name": "terraform",
+    "officialUrl": "https://github.com/hashicorp/terraform",
+    "lastChecked": "2026-12-13T22:03:10.704Z",
+    "revisionIdentifier": "ff79b3b4",
+    "lastVerified": "2026-12-13T22:03:10.704Z"
+  },
+  "vlcn-io-cr-sqlite": {
+    "name": "cr-sqlite",
+    "officialUrl": "https://github.com/vlcn-io/cr-sqlite",
+    "lastChecked": "2026-12-13T22:03:15.357Z",
+    "revisionIdentifier": "43ab94ca",
+    "lastVerified": "2026-12-13T22:03:15.357Z"
   }
 }

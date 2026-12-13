@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T21:49:45.116Z",
+  "updated_at": "2026-12-13T22:03:21.451Z",
   "stats": {
-    "total_discovered": 17998,
-    "approved_pending_harvest": 17125,
+    "total_discovered": 18002,
+    "approved_pending_harvest": 17129,
     "harvested_count": 0,
     "rejected_count": 873,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17061,
+      "COMMUNITY_AND_EXPERT": 17063,
       "OFFICIAL_DOCUMENTATION": 539,
-      "STANDARDS_AND_SPECIFICATIONS": 222,
+      "STANDARDS_AND_SPECIFICATIONS": 224,
       "ENGINEERING_BLOGS": 9,
       "SECURITY_ADVISORIES": 147,
       "LEGAL_AND_REGULATORY": 3,
@@ -389875,6 +389875,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
         "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-D7625AD0FA0B": {
+      "id": "SRC-D7625AD0FA0B",
+      "url": "https://github.com/webrtc-rs/webrtc/issues/839",
+      "title": "https://github.com/webrtc-rs/webrtc/issues/839",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:03:20.822Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-EEAF0146CEC6": {
+      "id": "SRC-EEAF0146CEC6",
+      "url": "https://github.com/webrtc-rs/rtc/issues/128",
+      "title": "https://github.com/webrtc-rs/rtc/issues/128",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:03:21.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-5755E46859EE": {
+      "id": "SRC-5755E46859EE",
+      "url": "https://www.rfc-editor.org/rfc/rfc8445",
+      "title": "IETF RFC 8445",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:03:21.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-099B5F69B9C9": {
+      "id": "SRC-099B5F69B9C9",
+      "url": "https://www.rfc-editor.org/rfc/rfc4571",
+      "title": "IETF RFC 4571",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T22:03:21.451Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
       }
     }
   }

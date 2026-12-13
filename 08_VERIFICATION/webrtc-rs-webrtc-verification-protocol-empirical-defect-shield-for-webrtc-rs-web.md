@@ -4,22 +4,22 @@
 {
   "source_repository": "webrtc-rs/webrtc",
   "source_url": "https://github.com/webrtc-rs/webrtc",
-  "source_version": "20928618",
+  "source_version": "8e79a67a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T13:06:46.058Z",
+  "timestamp": "2026-12-13T22:03:09.962Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-webrtc-rs-webrtc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `20928618`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T13:06:46.058Z`  
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `8e79a67a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T22:03:09.962Z`  
 > **Learning ID**: `learn-github-webrtc-rs-webrtc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `webrtc-rs/webrtc` (Commit: `20928618`)
+- **Target Repository**: `webrtc-rs/webrtc` (Commit: `8e79a67a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:06:43.909Z  
+> **Harvest Timestamp**: 2026-12-13T22:03:07.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Async-friendly WebRTC implementation in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5196 stars
+- **Stars / Engagement**: 5199 stars
 
 ---
 
@@ -676,6 +676,277 @@ pub fn interval(period: Duration) -> Box<dyn webrtc::runtime::AsyncInterval> {
     runtime().interval(period)
 }
 
+```
+
+### Core Architecture Module: `examples/common/mux.rs`
+```
+//! Shared HTTP signaling and peer lifecycle for the UDP and TCP mux demos.
+
+use crate::common::{runtime, timeout};
+use crate::{DEMO_HTML, GREETING};
+use anyhow::Result;
+use futures::FutureExt;
+use hyper::service::{make_service_fn, service_fn};
+use hyper::{Body, Method, Request, Response, Server, StatusCode};
+use log::{error, info};
+use std::collections::HashMap;
+use std::net::SocketAddr;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+use webrtc::data_channel::{DataChannel, DataChannelEvent};
+use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
+use webrtc::peer_connection::{
+    RTCIceCandidateInit, RTCIceGatheringState, RTCPeerConnectionState, RTCSessionDescription,
+};
+use webrtc::runtime::{Runtime, Sender, channel};
+
+const MAX_PENDING_CANDIDATES: usize = 256;
+const DISCONNECTED_TIMEOUT: Duration = Duration::from_secs(60);
+const PENDING_CANDIDATE_TTL: Duration = Duration::from_secs(30);
+const INVALID_SESSION_ID: &str = "session_id must contain 1 to 128 bytes and no control characters";
+
+fn valid_session_id(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 128 && !id.chars().any(char::is_control)
+}
+
+#[derive(Default)]
+struct DisconnectWatchdog {
+    since: Mutex<Option<Instant>>,
+}
+
+impl DisconnectWatchdog {
+    fn update(&self, state: RTCPeerConnectionState, now: Instant) {
+        let mut since = self.since.lock().unwrap();
+        if state == RTCPeerConnectionState::Disconnected {
+            since.get_or_insert(now);
+        } else {
+            *since = None;
+        }
+    }
+
+    fn expired(&self, now: Instant) -> bool {
+        self.since
+            .lock()
+            .unwrap()
+            .is_some_and(|since| now.duration_since(since) >= DISCONNECTED_TIMEOUT)
+    }
+}
+
+struct Session {
+    generation: u64,
+    pc: Arc<dyn PeerConnection>,
+    watchdog: Arc<DisconnectWatchdog>,
+}
+
+type PendingCandidates = HashMap<String, Vec<(Instant, RTCIceCandidateInit)>>;
+
+fn prune_pending(candidates: &mut PendingCandidates, now: Instant) {
+    candidates.retain(|_, entries| {
+        entries.retain(|(received, _)| now.duration_since(*received) < PENDING_CANDIDATE_TTL);
+        !entries.is_empty()
+    });
+}
+
+// ── Shared state for HTTP handlers ─────────────────────────────────────────────
+
+/// A session's offer on its way to the WebRTC loop: session id, the offer, and where to send
+/// the answer (or the error).
+type OfferJob = (
+    String,
+    RTCSessionDescription,
+    Sender<Result<RTCSessionDescription, String>>,
+);
+
+#[derive(Clone)]
+struct AppState {
+    offer_tx: Sender<OfferJob>,
+    candidate_tx: Sender<(String, RTCIceCandidateInit)>,
+}
+
+#[derive(serde::Deserialize)]
+struct OfferRequest {
+    session_id: String,
+    offer: RTCSessionDescription,
+}
+
+#[derive(serde::Deserialize)]
+struct CandidateRequest {
+    session_id: String,
+    candidate: RTCIceCandidateInit,
+}
+
+// ── WebRTC event handler ───────────────────────────────────────────────────────
+
+struct Handler {
+    id: String,
+    generation: u64,
+    stopped_tx: async_channel::Sender<(String, u64)>,
+    watchdog: Arc<DisconnectWatchdog>,
+    gather_complete_tx: Sender<()>,
+    runtime: Arc<dyn Runtime>,
+}
+
+#[async_trait::async_trait]
+impl PeerConnectionEventHandler for Handler {
+    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
+        if state == RTCIceGatheringState::Complete {
+            let _ = self.gather_complete_tx.try_send(());
+        }
+    }
+
+    async fn on_connection_state_change(&self, state: RTCPeerConnectionState) {
+        self.watchdog.update(state, Instant::now());
+        info!("[session {}] connection state: {}", self.id, state);
+        if matches!(
+            state,
+            RTCPeerConnectionState::Failed | RTCPeerConnectionState::Closed
+        ) {
+            let _ = self.stopped_tx.try_send((self.id.clone(), self.generation));
+        }
+    }
+
+    async fn on_data_channel(&self, dc: Arc<dyn DataChannel>) {
+        let id = self.id.clone();
+        self.runtime.spawn(Box::pin(async move {
+            let label = dc.label().await.unwrap_or_default();
+            info!("[session {id}] data channel '{label}' open");
+            while let Some(event) = dc.poll().await {
+                match event {
+                    DataChannelEvent::OnOpen => {
+                        if let Err(e) = dc.send_text(GREETING).await {
+                            error!("[session {id}] failed to greet: {e}");
+                        }
+                    }
+                    DataChannelEvent::OnMessage(msg) => {
+                        info!(
+                            "[session {id}] '{label}': {}",
+                            String::from_utf8_lossy(&msg.data)
+                        );
+                    }
+                    DataChannelEvent::OnClose => break,
+                    _ => {}
+                }
+            }
+            info!("[session {id}] data channel '{label}' closed");
+        }));
+    }
+}
+
+// ── Entry point ────────────────────────────────────────────────────────────────
+
+pub async fn serve(
+    endpoint: String,
+    configure: impl Fn(PeerConnectionBuilder<String>) -> PeerConnectionBuilder<String>,
+) -> Result<()> {
+    let (ctrlc_tx, mut ctrlc_rx) = channel::<()>(1);
+    ctrlc::set_handler(move || {
+        let _ = ctrlc_tx.try_send(());
+    })?;
+    let runtime = runtime();
+
+    let (offer_tx, mut offer_rx) = channel::<OfferJob>(8);
+    let (candidate_tx, mut candidate_rx) = channel::<(String, RTCIceCandidateInit)>(64);
+    let (stopped_tx, stopped_rx) = async_channel::unbounded::<(String, u64)>();
+
+    let state = Arc::new(AppState {
+        offer_tx,
+        candidate_tx,
+    });
+
+    let addr: SocketAddr = "127.0.0.1:8080".parse()?;
+    info!("Signaling server on http://{addr} — open it in several tabs and connect them all");
+
+    {
+        let server = Server::try_bind(&addr)?;
+        let state = state.clone();
+        runtime.spawn(Box::pin(async move {
+            let make_svc = make_service_fn(move |_| {
+                let state = state.clone();
+                async move {
+                    Ok::<_, hyper::Error>(service_fn(move |req| handle_request(req, state.clone())))
+                }
+            });
+            if let Err(e) = server.serve(make_svc).await {
+                error!("HTTP server error: {e}");
+            }
+        }));
+    }
+
+    // Every peer connection is built on the same mux. Candidates are routed by the client
+    // supplied session ID, so concurrent sessions cannot steal each other's candidates.
+    let mut peers: HashMap<String, Session> = HashMap::new();
+    let mut pending_candidates = PendingCandidates::new();
+    let mut cleanup = runtime.interval(Duration::from_secs(1));
+    let mut next_generation = 0u64;
+
+    loop {
+        futures::select! {
+            _ = ctrlc_rx.recv().fuse() => break,
+
+            msg = offer_rx.recv().fuse() => {
+                let Some((id, offer, response_tx)) = msg else { break };
+
+                if peers.contains_key(&id) {
+                    let _ = response_tx.try_send(Err("session ID already exists".to_owned()));
+                    continue;
+                }
+
+                let generation = next_generation;
+                next_generation += 1;
+                let (gather_tx, mut gather_rx) = channel::<()>(1);
+                let watchdog = Arc::new(DisconnectWatchdog::default());
+                let handler = Arc::new(Handler {
+                    id: id.clone(),
+                    generation,
+                    stopped_tx: stopped_tx.clone(),
+                    watchdog: watchdog.clone(),
+                    gather_complete_tx: gather_tx,
+                    runtime: runtime.clone(),
+                });
+
+                let result = async {
+                    let builder = PeerConnectionBuilder::<String>::new()
+                        .with_handler(handler)
+                        .with_runtime(runtime.clone());
+                    let pc = configure(builder).build().await?;
+                    let result = async {
+                        pc.set_remote_description(offer).await?;
+                        let answer = pc.create_answer(None).await?;
+                        pc.set_local_description(answer).await?;
+                        let _ = timeout(Duration::from_secs(5), gather_rx.recv()).await;
+                        pc.local_description()
+                            .await
+                            .ok_or_else(|| anyhow::anyhow!("no local description"))
+                    }
+                    .await;
+                    match result {
+                        Ok(answer) => Ok::<(Arc<dyn PeerConnection>, RTCSessionDescription), anyhow::Error>((Arc::new(pc), answer)),
+                        Err(e) => {
+                            if let Err(close_error) = pc.close().await {
+                                error!("[session {id}] failed to close peer after setup error: {close_error}");
+                            }
+                            Err(e)
+                        }
+                    }
+                }
+                .await;
+
+                match result {
+                    Ok((pc, answer)) => {
+                        info!("[session {id}] answered; {} session(s) on {endpoint}", peers.len() + 1);
+                        peers.insert(id.clone(), Session { generation, pc: pc.clone(), watchdog });
+                        prune_pending(&mut pending_candidates, Instant::now());
+                        if let Some(candidates) = pending_candidates.remove(&id) {
+                            for (_, candidate) in candidates {
+                                if let Err(e) = pc.add_ice_candidate(candidate).await {
+                                    error!("[session {id}] failed to add pending ICE candidate: {e}");
+                                }
+                            }
+                        }
+                        response_tx.try_send(Ok(answer)).ok();
+                    }
+                    Err(e) => {
+          
 ```
 
 ### Core Architecture Module: `examples/custom-runtime/custom-runtime.rs`
@@ -2130,240 +2401,6 @@ async fn async_main() -> anyhow::Result<()> {
         .with_interceptor_registry(req_regist
 ```
 
-### Core Architecture Module: `examples/data-channels-offer-answer/data-channels-answer.rs`
-```
-//! Answer side of the offer/answer example.
-//!
-//! Run `answer` first, then `offer`.  They exchange SDP over HTTP and send
-//! random messages to each other via a WebRTC data channel every 5 seconds.
-//!
-//! Usage:
-//!   cargo run --example answer -- [--answer-address 0.0.0.0:60000] [--offer-address localhost:50000] [-d]
-
-use std::io::Write;
-use std::sync::Arc;
-use std::time::Duration;
-
-use anyhow::Result;
-use bytes::BytesMut;
-use clap::Parser;
-use futures::FutureExt;
-use hyper::{Body, Client, Method, Request};
-use signal::get_local_ip;
-use webrtc::data_channel::{DataChannel, DataChannelEvent};
-use webrtc::peer_connection::{
-    MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, RTCIceServer,
-    RTCPeerConnectionState, Registry, register_default_interceptors,
-};
-use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
-use webrtc::runtime::{Runtime, Sender, channel};
-
-#[path = "../common/mod.rs"]
-mod common;
-use common::{block_on, runtime, sleep};
-
-#[derive(Parser)]
-#[command(name = "answer", about = "WebRTC answer side")]
-struct Cli {
-    #[arg(long, default_value = "0.0.0.0:60000")]
-    answer_address: String,
-    #[arg(long, default_value = "localhost:50000")]
-    offer_address: String,
-    #[arg(short, long)]
-    debug: bool,
-}
-
-#[derive(Clone)]
-struct AnswerHandler {
-    runtime: Arc<dyn Runtime>,
-    gather_complete_tx: Sender<()>,
-    done_tx: Sender<()>,
-}
-
-#[async_trait::async_trait]
-impl PeerConnectionEventHandler for AnswerHandler {
-    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
-        if state == RTCIceGatheringState::Complete {
-            let _ = self.gather_complete_tx.try_send(());
-        }
-    }
-
-    async fn on_connection_state_change(&self, state: RTCPeerConnectionState) {
-        println!("Peer connection state: {state}");
-        if state == RTCPeerConnectionState::Failed {
-            let _ = self.done_tx.try_send(());
-        }
-    }
-
-    async fn on_data_channel(&self, dc: Arc<dyn DataChannel>) {
-        let done_tx = self.done_tx.clone();
-        // Must spawn: blocking here would stall the driver.
-        self.runtime.spawn(Box::pin(async move {
-            let mut opened = false;
-            let label = dc.label().await.unwrap_or_default();
-            let id = dc.id();
-            let mut count = 0u32;
-            let mut send_timer = Box::pin(sleep(Duration::from_secs(5)));
-
-            loop {
-                if opened {
-                    futures::select! {
-                        event = dc.poll().fuse() => {
-                            match event {
-                                Some(DataChannelEvent::OnMessage(msg)) => {
-                                    let text = String::from_utf8(msg.data.to_vec())
-                                        .unwrap_or_default();
-                                    println!("Message from DataChannel '{label}': '{text}'");
-                                }
-                                Some(DataChannelEvent::OnClose) | None => {
-                                    let _ = done_tx.try_send(());
-                                    break;
-                                }
-                                _ => {}
-                            }
-                        }
-                        _ = send_timer.as_mut().fuse() => {
-                            let message = format!("answer-{count}");
-                            count += 1;
-                            println!("Sending '{message}'");
-                            let _ = dc.send(BytesMut::from(message.as_bytes())).await;
-                            send_timer = Box::pin(sleep(Duration::from_secs(5)));
-                        }
-                    }
-                } else {
-                    match dc.poll().await {
-                        Some(DataChannelEvent::OnOpen) => {
-                            println!("Data channel '{label}'-'{id}' open");
-                            opened = true;
-                            send_timer = Box::pin(sleep(Duration::from_secs(5)));
-                        }
-                        Some(DataChannelEvent::OnClose) | None => {
-                            let _ = done_tx.try_send(());
-                            break;
-                        }
-                        _ => {}
-                    }
-                }
-            }
-
-            println!("exit loop for DataChannel '{label}'-'{id}'");
-        }));
-    }
-}
-
-fn main() -> Result<()> {
-    let cli = Cli::parse();
-    if cli.debug {
-        env_logger::Builder::new()
-            .format(|buf, record| {
-                writeln!(
-                    buf,
-                    "{}:{} [{}] {} - {}",
-                    record.file().unwrap_or("unknown"),
-                    record.line().unwrap_or(0),
-                    record.level(),
-                    chrono::Local::now().format("%H:%M:%S.%6f"),
-                    record.args()
-                )
-            })
-            .filter(None, log::LevelFilter::Trace)
-            .init();
-    }
-    block_on(async_main(cli))
-}
-
-async fn async_main(cli: Cli) -> Result<()> {
-    let (done_tx, mut done_rx) = channel::<()>(1);
-    let (ctrlc_tx, mut ctrlc_rx) = channel::<()>(1);
-    ctrlc::set_handler(move || {
-        let _ = ctrlc_tx.try_send(());
-    })?;
-
-    let runtime = runtime();
-
-    let (gather_tx, mut gather_rx) = channel::<()>(1);
-
-    let mut media = MediaEngine::default();
-    media.register_default_codecs()?;
-    let registry = register_default_interceptors(Registry::new(), &mut media)?;
-
-    let pc = PeerConnectionBuilder::new()
-        .with_configuration(
-            RTCConfigurationBuilder::new()
-                .with_ice_servers(vec![RTCIceServer {
-                    urls: vec!["stun:stun.l.google.com:19302".to_owned()],
-                    ..Default::default()
-                }])
-                .build(),
-        )
-        .with_media_engine(media)
-        .with_interceptor_registry(registry)
-        .with_handler(Arc::new(AnswerHandler {
-            runtime: runtime.clone(),
-            gather_complete_tx: gather_tx,
-            done_tx: done_tx.clone(),
-        }))
-        .with_runtime(runtime.clone())
-        .with_udp_addrs(vec![format!("{}:0", get_local_ip())])
-        .build()
-        .await?;
-
-    // Start HTTP server to receive the offer SDP
-    let answer_port = cli
-        .answer_address
-        .split(':')
-        .last()
-        .and_then(|p| p.parse::<u16>().ok())
-        .unwrap_or(60000);
-    let mut sdp_rx = signal::http_sdp_server(answer_port).await;
-    println!("Listening on http://{}", cli.answer_address);
-    println!("Waiting for offer...");
-
-    // Wait for offer SDP
-    let offer_str = sdp_rx
-        .recv()
-        .await
-        .ok_or_else(|| anyhow::anyhow!("offer channel closed"))?;
-    let offer_sdp = serde_json::from_str(&offer_str)?;
-
-    // Complete the exchange
-    pc.set_remote_description(offer_sdp).await?;
-    let answer = pc.create_answer(None).await?;
-    pc.set_local_description(answer).await?;
-
-    // Wait for ICE gathering to complete (non-trickle)
-    gather_rx.recv().await;
-
-    let answer_sdp = pc
-        .local_description()
-        .await
-        .ok_or_else(|| anyhow::anyhow!("no local description"))?;
-
-    // POST the answer SDP back to the offer side
-    let payload = serde_json::to_string(&answer_sdp)?;
-    let req = Request::builder()
-        .method(Method::POST)
-        .uri(format!("http://{}/sdp", cli.offer_address))
-        .header("content-type", "application/json; charset=utf-8")
-        .body(Body::from(payload))?;
-    Client::new().request(req).await?;
-
-    println!("Press ctrl-c to stop");
-    futures::select! {
-        _ = done_rx.recv().fuse() => {
-            println!("Peer connection failed or data channel closed.");
-        }
-        _ = ctrlc_rx.recv().fuse() => {
-            println!();
-        }
-    }
-
-    pc.close().await?;
-    Ok(())
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2393,815 +2430,1532 @@ async fn async_main(cli: Cli) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0006d5fd` (2026-12-07)
-**Commit Message**: fix(webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN URL isolation (#939)
+### Incident Patch 1: `5ec11128` (2026-12-13)
+**Commit Message**: feat(webrtc): multiplex peer connections over a single UDP socket (UDPMux) (#942)
 
-* fix(webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN URL isolation
+* feat(webrtc): re-land UDP multiplexing over a single shared socket
 
-Surfaced by a production deployment report (binbat/live777#499).
+This re-lands webrtc-rs/webrtc#918 (approved, merged as a53d7ac4),
+which was reverted in webrtc-rs/webrtc#940 because the rtc submodule
+pointer referenced a commit that only existed on the contributor's
+fork. The code is unchanged from the approved branch; the submodule
+will be bumped to upstream master once webrtc-rs/rtc#285 (the
+local_ice_credentials accessor this depends on) merges.
 
-- Both gatherers resolved server hostnames one at a time with no
-  timeout, inline in the driver loop: a slow or black-holed resolver
-  stalled gathering — and with it the peer — unboundedly, and N slow
-  servers cost N times the delay. Resolutions now run concurrently and
-  each is capped at a 5s DNS_RESOLUTION_TIMEOUT; literal addresses still
-  resolve inline so no timer is built outside a reactor context. A
-  server that never answers is skipped with a warning while the rest
-  gather normally.
-- RTCTurnRelayer::gather propagated RTCIceServer::urls() errors, so one
-  entry failing validation — a turn: URL without credentials, a
-  malformed URL — aborted gathering for every entry and produced no
-  relay candidates at all. The entry is skipped instead, matching the
-  STUN gatherer's per-URL behavior.
+* refactor: learn mux credentials from the local description, drop the rtc API addition
 
-MockRuntime grows DNS hooks (delayed and never-answering resolutions)
-and a clock-driving block_on helper, so both
+webrtc-rs/rtc#285 was closed: no non-W3C methods on RTCPeerConnection.
+Per the review there, the driver now reads the connection's ICE
+credentials from its local description (which every gathering phase
+follows), instead of a new accessor on the rtc core:
 
-**File**: `CHANGELOG.md` (modified, +15/-0)
+- UDPMux::register_conn no longer takes credentials; the first ufrag
+  registration goes through add_ufrag like restart rotations do.
+- The driver syncs credentials from the local description at every
+  gathering: first gather performs the first registration (no check can
+  arrive before the peer has our SDP a
+
+**File**: `CHANGELOG.md` (modified, +19/-0)
 ```diff
-@@ -59,6 +59,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
+ ### Added
  
-+- **ICE server hostnames resolve concurrently, off the driver loop, with a per-server timeout,
-+  and one invalid TURN server entry no longer aborts the gather** (surfaced by
-+  [live777#499](https://github.com/binbat/live777/issues/499)). Both gatherers resolved server
-+  hostnames one at a time with no bound, inside the driver's event loop, so a slow or
-+  black-holed resolver froze the whole peer — candidate delivery, media, consent checks —
-+  unboundedly, and N slow servers cost N times the delay. Resolutions now run concurrently in a
-+  task of their own, each capped at a 5 s `DNS_RESOLUTION_TIMEOUT`, and report back to the
-+  driver when done; literal addresses still resolve inline. Host candidates go out at once,
-+  and a STUN or TURN server that never answers is skipped with a warning while the rest gather
-+  normally.
-+  Separately, `RTCTurnRelayer::gather` propagated `RTCIceServer::urls()` validation errors, so
-+  one entry that fails validation — a `turn:` URL without credentials, a malformed URL — cost
-+  the relay candidates of *every* entry; the entry is now skipped, matching the STUN
-+  gatherer's per-URL behavior. Crate-internal DNS hooks on `MockRuntime` (delayed and
-+  never-answering resolutions) test this on virtual time; they are not public API.
- - STUN Binding requests sent while gathering server-reflexive candidates now use a random
-   transaction ID instead of an all-zero one, as RFC 8489 section 5 requires
-   ([rtc#283](https://github.com/webrtc-rs/rtc/issues/283)).
++- **UDP multiplexing: many peer connections over one shared UDP socket** — new
++  `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
++  `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
++  number of connections from a single fixed UDP port (the SRS/mediamtx deployment shape),
++  where a pinned `with_udp_addrs` port fails the second connection's bind with `EADDRINUSE`.
++  The mux's reader demultiplexes inbound datagrams by the local ICE ufrag in each STUN check,
++  trusted only when its `MESSAGE-INTEGRITY` verifies against that connection's ICE password,
++  and by learnt peer address for ufrag-less traffic (DTLS/SRTP/SRTCP). Candidates are
++  advertised per interface on the mux's port, with inbound packets attributed to an interface
++  via `RecvMeta::dst_ip` (packet info) and outbound ones pinned with `Transmit::src_ip` on a
++  wildcard listen. Muxed connections gather host candidates only (the restriction Pion's
++  `ICEUDPMux` documents). A connection registers the ICE credentials its local description
++  carries, at each gathering phase, so an ICE restart rotates the mux's routing ufrag as
++  RFC 8445 §9 requires; the previous ufrag stays routable for a grace period (30 s by
++  default). A fully pinned pair is registered at `build`, so a duplicate pinned ufrag
++  fails `build`. Muxed connections reject ICE restarts when either credential is pinned.
++  The mux verifies STUN checks with the crypto provider the application passes to
++  `UDPMuxDefault::new`. Socket readiness wakes all waiting senders. `tests/udp_mux.rs` runs two connections on one
++  fixed port end to end, including an ICE restart.
+ - **Crypto provider selection** ([webrtc#839](https://github.com/webrtc-rs/webrtc/issues/839),
+   [rtc#128](https://github.com/webrtc-rs/rtc/issues/128)). New `crypto-ring` (default) and `crypto-aws-lc-rs`
+   Cargo features forward to `rtc`. They are additive: enabling both compiles both providers and
 ```
 
-**File**: `rtc` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +6/-0)
 ```diff
-@@ -1 +1 @@
--Subproject commit db11a5ea1afde29b273fdc386fbba1d3231428cc
-+Subproject commit 4b5b47fabd74291fce6da7d79ea2621b712ad1ab
+@@ -61,6 +61,7 @@ clap = { version = "4.6.1", features = ["derive"] }
+ anyhow = "1.0.103"
+ ctrlc = "3.5.2"
+ serde_json = "1.0.150"
++serde = { version = "1.0.228", features = ["derive"] }
+ hyper = { version = "0.14.32", features = ["full"] }
+ rand = "0.10.1"
+ base64 = "0.22.1"
+@@ -274,3 +275,8 @@ required-features = ["runtime-tokio"]
+ name = "stats"
+ path = "examples/stats/stats.rs"
+ bench = false
++
++[[example]]
++name = "udp-mux"
++path = "examples/udp-mux/udp-mux.rs"
++bench = false
 ```
 
-**File**: `src/peer_connection/driver.rs` (modified, +84/-8)
+**File**: `examples/udp-mux/demo.html` (added, +52/-0)
 ```diff
-@@ -6,6 +6,7 @@ use super::transport::stun_gatherer::{
-     RTCStunGatherEventIn, RTCStunGatherEventOut, RTCStunGatherer,
- };
- use super::transport::turn_relayer::{RTCTurnRelayEventIn, RTCTurnRelayEventOut, RTCTurnRelayer};
-+use super::transport::{Resolution, ResolutionRequest, resolve_ice_servers};
- use crate::data_channel::{DataChannelEvent, DataChannelImpl, RTCDataChannelId};
- use crate::media_stream::track_local::TrackLocalEvent;
- use crate::media_stream::track_remote::static_rtp::TrackRemoteStaticRTP;
-@@ -500,6 +501,14 @@ pub(crate) enum PeerConnectionDriverEvent {
-         generation: u64,
-         stream: Option<(FourTuple, Arc<dyn AsyncTcpStream>)>,
-     },
-+    /// The outcomes of resolving the ICE servers in a gatherer's `ResolutionRequest` `id`, in
-+    /// request order. Resolution runs in a task of its own so a slow resolver never holds up
-+    /// this loop, which also carries the peer's media and keepalives.
-+    IceServersResolved {
-+        gatherer: IceServerGatherer,
-+        id: u64,
-+        resolutions: Vec<Resolution>,
-+    },
-     WriteNotify,
-     UpdateIceConfiguration {
-         ice_servers: Vec<RTCIceServer>,
-@@ -509,6 +518,13 @@ pub(crate) enum PeerConnectionDriverEvent {
-     Close,
- }
- 
-+/// Which gatherer an [`IceServersResolved`](PeerConnectionDriverEvent::IceServersResolved) is for.
-+#[derive(Debug, Clone, Copy)]
-+pub(crate) enum IceServerGatherer {
-+    Stun,
-+    Turn,
-+}
-+
- /// The driver for a peer connection
- ///
- /// Runs the event loop following rtc's EventLoop pattern with select!
-@@ -1778,17 +1794,33 @@ where
-                     }
-                 }
- 
--                if self.stun_gatherer.state() != RTCIceGatheringState::Gathering
--                    && let Err(err) = self.stun_gatherer.gather().await
--                {
--                    error!("Failed to gather ice gathering: {}", err);
-+                // Server hostnames are resolved off this loop; see `resolve_ice_servers`.
-+                if self.stun_gatherer.state() != RTCIceGatheringState::Gathering {
-+                    match self.stun_gatherer.begin_gather() {
-+                        Ok(Some(request)) => {
-+                            self.resolve_ice_servers(IceServerGatherer::Stun, request)
-+                        }
-+                        Ok(None) => {}
-+                        Err(err) => error!("Failed to gather ice gathering: {}", err),
-+                    }
-                 }
--                if self.turn_relayer.state() != RTCIceGatheringState::Gathering
--                    && let Err(err) = self.turn_relayer.gather().await
--                {
--                    error!("Failed to gather relay candidates: {}", err);
-+                if self.turn_relayer.state() != RTCIceGatheringState::Gathering {
-+                    match self.turn_relayer.begin_gather() {
-+                        Ok(Some(request)) => {
-+                            self.resolve_ice_servers(IceServerGatherer::Turn, request)
-+                        }
-+                        Ok(None) => {}
-+                        Err(err) => error!("Failed to gather relay candidates: {}", err),
-+                    }
-                 }
-             }
-+            PeerConnectionDriverEvent::IceServersResolved {
-+                gatherer,
-+                id,
-+                resolutions,
-+            } => {
-+                self.finish_ice_server_resolution(gatherer, id, resolutions);
-+            }
-             PeerConnectionDriverEvent::RemoteIceTcpPassiveCandidates {
-                 candidates,
-                 remote_restarted,
-@@ -1823,6 +1855,50 @@ where
-         false
-     }
- 
-+    /// Resolve a gatherer's ICE servers and hand the outcomes back to it.
-+    ///
-+    /// Literal addresses are answered on the spot. Anything that needs DNS goes to a task of its
-+    /// own, which reports back with `IceServersResolved`: lookups are bounded by
-+    /// `DNS_RESOLUTION_TIMEOUT`, but even that long a stall here would hold up the media,
-+    /// consent checks and DTLS/SCTP timers this loop drives. A gatherer reset or rebuilt before
-+    /// the answer arrives has moved on to a different request id and ignores it.
-+    fn resolve_ice_servers(&mut self, gatherer: IceServerGatherer, request: ResolutionRequest) {
-+        if let Some(resolutions) = request.resolve_literals() {
-+            self.finish_ice_server_resolution(gatherer, request.id, resolutions);
-+            return;
-+        }
-+        let runtime = self.inner.runtime.clone();
-+        let tx = self.inner.driver_event_tx.clone();
-+        self.inner.runtime.spawn(Box::pin(async move {
-+            let resolutions = resolve_ice_servers(&runtime, &request.server_addrs).await;
-+            // overflow: detached — this is a per-gather task whose only remaining job is to hand
-+            // the outcomes over. A full channel parks this task alone; the driver is unaffected.
-+            let _ = tx
-+                .send(PeerConnectionDriverEvent::IceServersResolved {
-+           
+@@ -0,0 +1,52 @@
++<!DOCTYPE html>
++<html>
++<head>
++  <meta charset="utf-8">
++  <title>UDP Mux DataChannel Test</title>
++</head>
++<body>
++  <h2>WebRTC DataChannel Test</h2>
++  <input id="msg" placeholder="Message">
++  <button id="sendBtn" disabled onclick="sendMsg()">Send</button>
++  <pre id="log"></pre>
++  <script>
++    const sessionId = crypto.randomUUID();
++    const pc = new RTCPeerConnection({iceServers: []});
++    const channel = pc.createDataChannel("chat");
++    const log = msg => document.getElementById("log").textContent += msg + "\n";
++    pc.onconnectionstatechange = () => log(`Connection state: ${pc.connectionState}`);
++    channel.onopen = () => {
++      log("DataChannel opened");
++      document.getElementById("sendBtn").disabled = false;
++    };
++    channel.onmessage = event => log(`Server: ${event.data}`);
++    pc.onicecandidate = event => {
++      if (event.candidate) fetch("/candidate", {
++        method: "POST",
++        headers: {"Content-Type": "application/json"},
++        body: JSON.stringify({session_id: sessionId, candidate: event.candidate})
++      });
++    };
++    async function start() {
++      const offer = await pc.createOffer();
++      await pc.setLocalDescription(offer);
++      const response = await fetch("/offer", {
++        method: "POST",
++        headers: {"Content-Type": "application/json"},
++        body: JSON.stringify({session_id: sessionId, offer})
++      });
++      if (!response.ok) throw new Error(`HTTP ${response.status}`);
++      await pc.setRemoteDescription(await response.json());
++    }
++    function sendMsg() {
++      const input = document.getElementById("msg");
++      if (input.value.trim() && channel.readyState === "open") {
++        channel.send(input.value);
++        log(`You: ${input.value}`);
++        input.value = "";
++      }
++    }
++    start().catch(error => log(`Connection failed: ${error.message}`));
++  </script>
++</body>
++</html>
 ```
 
-**File**: `src/peer_connection/transport/mod.rs` (modified, +93/-0)
+**File**: `examples/udp-mux/udp-mux.rs` (added, +507/-0)
 ```diff
-@@ -57,6 +57,99 @@ pub(crate) mod turn_relayer;
- /// Plain single-datagram UDP receive buffer size (no GRO coalescing).
- pub(crate) const UDP_RECV_BUF_LEN: usize = 2000;
- 
-+/// Upper bound on one ICE server hostname resolution during gathering.
-+///
-+/// Gathering resolves every STUN/TURN server before it can start the
-+/// transactions, and the resolver itself is unbounded (a black-holed resolver
-+/// answers never). Capping each lookup keeps the whole phase bounded: all
-+/// servers resolve concurrently, so a stuck server costs this once — not once
-+/// per server — and the remaining servers gather normally.
-+pub(crate) const DNS_RESOLUTION_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
-+
-+/// The outcome of one ICE server hostname resolution.
-+#[derive(Debug)]
-+pub(crate) enum Resolution {
-+    Resolved(Vec<SocketAddr>),
-+    Failed(io::Error),
-+    TimedOut,
-+}
-+
-+/// Resolve one ICE server `host:port`, bounded by [`DNS_RESOLUTION_TIMEOUT`].
-+///
-+/// Literal addresses are answered inline without the timer: they never reach
-+/// DNS, and building the timer would need a reactor context that mock-driven
-+/// tests deliberately do not have.
-+pub(crate) async fn resolve_ice_server(
-+    runtime: &std::sync::Arc<dyn crate::runtime::Runtime>,
-+    server_addr: &str,
-+) -> Resolution {
-+    if let Ok(addr) = server_addr.parse::<SocketAddr>() {
-+        return Resolution::Resolved(vec![addr]);
-+    }
-+    match crate::runtime::timeout(
-+        &**runtime,
-+        DNS_RESOLUTION_TIMEOUT,
-+        runtime.resolve_host(server_addr),
-+    )
-+    .await
-+    {
-+        Ok(Ok(addrs)) => Resolution::Resolved(addrs),
-+        Ok(Err(err)) => Resolution::Failed(err),
-+        Err(_) => Resolution::TimedOut,
-+    }
-+}
-+
-+/// The ICE server addresses a gatherer needs resolved before it can start its transactions.
-+///
-+/// Gathering is split in two so the lookups never run inside the driver's event loop: the
-+/// gatherer's `begin_gather` hands out this request, the driver resolves it off-loop (see
-+/// [`resolve_ice_servers`]) and passes the outcomes, in the same order, to `finish_gather`.
-+/// `id` ties the outcomes to the request; a gatherer reset or replaced in the meantime holds a
-+/// different id, or none, and ignores them.
-+#[derive(Debug)]
-+pub(crate) struct ResolutionRequest {
-+    pub(crate) id: u64,
-+    pub(crate) server_addrs: Vec<String>,
-+}
-+
-+impl ResolutionRequest {
-+    /// A request with an id unique across every gatherer in the process, so outcomes meant for
-+    /// a gatherer that has since been rebuilt can never match its replacement.
-+    pub(crate) fn new(server_addrs: Vec<String>) -> Self {
-+        static NEXT_ID: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
-+        Self {
-+            id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
-+            server_addrs,
-+        }
-+    }
-+
-+    /// The outcomes, if every address is a literal: those need no DNS, so the caller can finish
-+    /// gathering inline instead of handing an instant answer to a task.
-+    pub(crate) fn resolve_literals(&self) -> Option<Vec<Resolution>> {
-+        self.server_addrs
-+            .iter()
-+            .map(|addr| {
-+                addr.parse::<SocketAddr>()
-+                    .ok()
-+                    .map(|addr| Resolution::Resolved(vec![addr]))
-+            })
-+            .collect()
-+    }
-+}
-+
-+/// Resolve every address concurrently, each bounded by [`DNS_RESOLUTION_TIMEOUT`], returning
-+/// the outcomes in the same order. A stuck server costs the timeout once, not once per server.
-+pub(crate) async fn resolve_ice_servers(
-+    runtime: &std::sync::Arc<dyn crate::runtime::Runtime>,
-+    server_addrs: &[String],
-+) -> Vec<Resolution> {
-+    futures::future::join_all(server_addrs.iter().map(|server_addr| {
-+        log::debug!("Resolving ICE server: {}", server_addr);
-+        resolve_ice_server(runtime, server_addr)
-+    }))
-+    .await
-+}
-+
- /// Upper bound on the number of datagrams the kernel may coalesce into one UDP GRO
- /// receive (`UDP_SEGMENT`/GRO cap is 64 per buffer).
- pub(crate) const MAX_GRO_SEGMENTS: usize = 64;
-```
-
-**File**: `src/peer_connection/transport/stun_gatherer.rs` (modified, +236/-40)
-```diff
-@@ -4,6 +4,7 @@
- //! Unlike the old async version, this gatherer is a configuration object that holds
- //! the ICE servers and state.
- 
-+use super::{Resolution, ResolutionRequest};
- use crate::runtime::Runtime;
- use rtc::ice::candidate::CandidateConfig;
- use rtc::ice::url::{SchemeType, Url as IceUrl};
-@@ -56,6 +57,9 @@ pub(crate) struct RTCStunGatherer {
-     runtime: Arc<dyn Runtime>,
- 
-     stun_clients: HashMap<FourTuple, StunClient>,
-+    /// The resolution `begin_gather` handed out and `finish_gather` has yet to receive, with
-+    /// the server addresses it covers.
-+    pending_resolution: Option<(u64, Vec<String>)>,
- 
-     wouts: VecDeque<TaggedBytesMut>,
-     events: VecDeque<RTCStunGatherEventOut>,
-@@ -77,6 +81,7 @@ impl RTCStunGatherer {
-             runtime,
- 
-             stun_clients: HashMap::new(),
-+            pending_resolution: None,
- 
-             wouts: VecDeque::new(),
-             events: VecDeque::new(),
-@@ -95,6 +100,7 @@ impl RTCStunGatherer {
-         for (_, mut stun_client) in self.stun_clients.drain() {
-             let _ = stun_client.close();
-         }
-+        self.pending_resolution = None;
-         self.wouts.clear();
-         self.events.clear();
-         self.ice_servers = ice_servers;
-@@ -114,18 +120,61 @@ impl RTCStunGatherer {
-         false
-     }
- 
--    pub(crate) async fn gather(&mut self) -> Result<(), Error> {
-+    /// Start gathering: emit the host candidates and return the STUN servers that must be
-+    /// resolved before any server-reflexive candidate can be gathered, if there are any.
-+    ///
-+    /// Performs no I/O. The caller resolves the request (off the driver loop) and hands the
-+    /// outcomes to [`finish_gather`](Self::finish_gather); until then the gatherer stays in
-+    /// `Gathering`.
-+    pub(crate) fn begin_gather(&mut self) -> Result<Option<ResolutionRequest>, Error> {
-         self.state = RTCIceGatheringState::Gathering;
-+        self.pending_resolution = None;
-         if self.ice_gather_policy != RTCIceTransportPolicy::Relay {
-             self.gather_host_candidates()?;
--            self.gather_srflx_candidates().await?;
-+            let server_addrs = self.stun_server_addrs();
-+            if !server_addrs.is_empty() {
-+                let request = ResolutionRequest::new(server_addrs);
-+                self.pending_resolution = Some((request.id, request.server_addrs.clone()));
-+                return Ok(Some(request));
-+            }
-         }
-+        self.complete_if_idle();
-+        Ok(None)
-+    }
-+
-+    /// Finish gathering with the outcomes of the request `begin_gather` returned, in its order:
-+    /// start a Binding transaction to every server that resolved. Outcomes for any other request
-+    /// — one made before a reset — are ignored.
-+    pub(crate) fn finish_gather(&mut self, id: u64, resolutions: Vec<Resolution>) {
-+        let server_addrs = match self.pending_resolution.take() {
-+            Some((pending_id, server_addrs)) if pending_id == id => server_addrs,
-+            other => {
-+                debug!("Ignoring a stale STUN server resolution");
-+                self.pending_resolution = other;
-+                return;
-+            }
-+        };
-+        self.gather_srflx_candidates(&server_addrs, resolutions);
-+        self.complete_if_idle();
-+    }
-+
-+    /// Run a whole gather, resolving inline. For tests, which drive a gatherer on its own.
-+    #[cfg(test)]
-+    pub(crate) async fn gather(&mut self) -> Result<(), Error> {
-+        if let Some(request) = self.begin_gather()? {
-+            let resolutions =
-+                super::resolve_ice_servers(&self.runtime, &request.server_addrs).await;
-+            self.finish_gather(request.id, resolutions);
-+        }
-+        Ok(())
-+    }
-+
-+    fn complete_if_idle(&mut self) {
-         if self.stun_clients.is_empty() && self.state != RTCIceGatheringState::Complete {
-             self.state = RTCIceGatheringState::Complete;
-             self.events
-                 .push_back(RTCStunGatherEventOut::StunGatheringComplete);
-         }
--        Ok(())
-     }
- 
-     /// Gather host ICE candidates from a local socket address
-@@ -153,13 +202,11 @@ impl RTCStunGatherer {
-         Ok(())
-     }
- 
--    /// Gather server reflexive (srflx) ICE candidates via STUN
--    ///
--    /// This performs actual I/O to query STUN servers and should be called
--    /// in an async context.
--    async fn gather_srflx_candidates(&mut self) -> Result<(), Error> {
--        // Clone the handle up front so the per-server borrows below stay disjoint.
--        let runtime = Arc::clone(&self.runtime);
-+    /// The `host:port` of every usable `stun:` server, to be resolved before gathering
-+    /// server-reflexive candidates. All of them are resolved together, so one slow or hung
-+    /// resolver bounds the phase by DNS_RESOLUTION_TIMEOUT once instead of once per server.
-+    fn stun_server_addrs(&self) -> Vec<String> {
-+        let mut server_addrs = Vec::new();
-         for ice_server in &se
-```
-
-**File**: `src/peer_connection/transport/turn_relayer.rs` (modified, +230/-66)
-```diff
-@@ -1,9 +1,10 @@
- //! TURN relayer for async peer connections.
- 
-+use super::{Resolution, ResolutionRequest};
- use crate::runtime::Runtime;
- use log::{debug, error, trace, warn};
- use rtc::crypto::RTCCryptoProvider;
--use rtc::ice::url::SchemeType;
-+use rtc::ice::url::{SchemeType, Url as IceUrl};
- use rtc::peer_connection::configuration::{RTCIceServer, RTCIceTransportPolicy};
- use rtc::peer_connection::state::RTCIceGatheringState;
- use rtc::peer_connection::transport::{
-@@ -76,6 +77,9 @@ pub(crate) struct RTCTurnRelayer {
-     wouts: VecDeque<TaggedBytesMut>,
-     routs: VecDeque<TaggedBytesMut>,
-     events: VecDeque<RTCTurnRelayEventOut>,
-+    /// The resolution `begin_gather` handed out and `finish_gather` has yet to receive, with
-+    /// the TURN URLs it covers, in the same order.
-+    pending_resolution: Option<(u64, Vec<(IceUrl, String)>)>,
- }
- 
- impl RTCTurnRelayer {
-@@ -104,6 +108,7 @@ impl RTCTurnRelayer {
-             wouts: VecDeque::new(),
-             routs: VecDeque::new(),
-             events: VecDeque::new(),
-+            pending_resolution: None,
-         }
-     }
- 
-@@ -135,6 +140,7 @@ impl RTCTurnRelayer {
-         self.wouts.clear();
-         self.routs.clear();
-         self.events.clear();
-+        self.pending_resolution = None;
-         self.ice_servers = ice_servers;
-         self.ice_gather_policy = ice_gather_policy;
-         self.state = RTCIceGatheringState::New;
-@@ -190,25 +196,44 @@ impl RTCTurnRelayer {
-         self.relay_addrs.contains_key(&local_addr)
-     }
- 
--    pub(crate) async fn gather(&mut self) -> Result<()> {
-+    /// Start gathering and return the TURN servers that must be resolved before any
-+    /// allocation can start, if there are any.
-+    ///
-+    /// Performs no I/O. The caller resolves the request (off the driver loop) and hands the
-+    /// outcomes to [`finish_gather`](Self::finish_gather); until then the relayer stays in
-+    /// `Gathering`.
-+    pub(crate) fn begin_gather(&mut self) -> Result<Option<ResolutionRequest>> {
-         if self.state == RTCIceGatheringState::Gathering {
--            return Ok(());
-+            return Ok(None);
-         }
- 
-         if self.state == RTCIceGatheringState::Complete {
-             self.emit_existing_candidates()?;
-             self.events
-                 .push_back(RTCTurnRelayEventOut::TurnGatheringComplete);
--            return Ok(());
-+            return Ok(None);
-         }
- 
-         self.state = RTCIceGatheringState::Gathering;
--
--        // Clone the handle up front so the per-server borrows below stay disjoint.
--        let runtime = Arc::clone(&self.runtime);
--
-+        self.pending_resolution = None;
-+
-+        // Parse and filter every TURN URL before resolving anything, so the lookups run
-+        // concurrently: one slow or hung resolver bounds the phase by DNS_RESOLUTION_TIMEOUT
-+        // once instead of stalling it per server. A server entry whose URLs do not validate
-+        // (e.g. a `turn:` URL without credentials) skips that entry — it must not abort
-+        // gathering for the remaining servers.
-+        let mut servers: Vec<(IceUrl, String)> = vec![];
-         for ice_server in &self.ice_servers {
--            let urls = ice_server.urls()?;
-+            let urls = match ice_server.urls() {
-+                Ok(urls) => urls,
-+                Err(err) => {
-+                    warn!(
-+                        "Skipping ICE server with invalid urls {:?}: {}",
-+                        ice_server.urls, err
-+                    );
-+                    continue;
-+                }
-+            };
- 
-             for url in urls {
-                 if !matches!(url.scheme, SchemeType::Turn | SchemeType::Turns) {
-@@ -225,79 +250,133 @@ impl RTCTurnRelayer {
-                     continue;
-                 }
- 
--                let turn_server_addr = format!("{}:{}", url.host, url.port);
--                let resolved_addrs = match runtime.resolve_host(&turn_server_addr).await {
--                    Ok(addrs) => addrs,
--                    Err(err) => {
--                        error!(
--                            "Failed to resolve TURN server {}: {}",
--                            turn_server_addr, err
--                        );
--                        continue;
--                    }
--                };
-+                let server_addr = format!("{}:{}", url.host, url.port);
-+                servers.push((url, server_addr));
-+            }
-+        }
- 
--                for local_addr in &self.local_addrs {
--                    let Some(peer_addr) = resolved_addrs
--                        .iter()
--                        .copied()
--                        .find(|addr| addr.is_ipv4() == local_addr.is_ipv4())
--                    else {
--                        continue;
--                    };
-+        if servers.is_empty() {
-+            self.complete_if_idle();
-+            return Ok(None);
-+        }
-+        let request =
-+            ResolutionRequest::new(servers.iter().map(|(_, addr)| addr
-```
-
-**File**: `src/runtime/mock.rs` (modified, +85/-5)
-```diff
-@@ -142,6 +142,22 @@ impl VirtualClock {
-         self.state.lock().expect("clock poisoned").timers.len()
-     }
- 
-+    /// Spawn a thread that advances this clock in small steps until `stop` is
-+    /// set, for tests whose body blocks on a future gated by virtual timers
-+    /// (e.g. a DNS resolution bounded by a runtime timeout). The thread paces
-+    /// itself with a short real sleep per step so woken tasks can re-poll and
-+    /// register their next timer between advances.
-+    pub(crate) fn drive(self: &Arc<Self>, stop: Arc<AtomicBool>) -> std::thread::JoinHandle<()> {
-+        let clock = Arc::clone(self);
-+        std::thread::spawn(move || {
-+            let step = Duration::from_millis(50);
-+            while !stop.load(Ordering::Relaxed) {
-+                clock.advance(step);
-+                std::thread::sleep(Duration::from_millis(1));
-+            }
-+        })
-+    }
-+
-     /// Register a timer `delay` from the current time, returning its id. A `delay` of zero
-     /// is already due and yields `None`.
-     fn register(&self, delay: Duration) -> Option<u64> {
-@@ -411,13 +427,26 @@ impl AsyncUdpSocket for MockUdpSocket {
-     }
- }
- 
-+/// What `resolve_host` should do for a registered hostname.
-+#[derive(Debug, Clone)]
-+enum MockDnsEntry {
-+    /// Answer with these addresses after `delay` of virtual time — a slow resolver.
-+    Answer {
-+        delay: Duration,
-+        addrs: Vec<SocketAddr>,
-+    },
-+    /// Never answer, for exercising the caller's resolution timeout.
-+    Pending,
-+}
-+
- /// A deterministic [`Runtime`] backed by a [`VirtualClock`].
- ///
- /// See the [module docs](self) for usage and scope.
- #[derive(Debug, Default)]
- pub struct MockRuntime {
-     clock: Arc<VirtualClock>,
-     udp_network: Arc<MockUDPNetwork>,
-+    dns: Arc<Mutex<HashMap<String, MockDnsEntry>>>,
- }
- 
- impl MockRuntime {
-@@ -436,6 +465,7 @@ impl MockRuntime {
-         Self {
-             clock: Arc::new(VirtualClock::new()),
-             udp_network: network,
-+            dns: Arc::new(Mutex::new(HashMap::new())),
-         }
-     }
- 
-@@ -448,6 +478,46 @@ impl MockRuntime {
-     pub fn network(&self) -> Arc<MockUDPNetwork> {
-         Arc::clone(&self.udp_network)
-     }
-+
-+    /// Make `resolve_host(host)` answer with `addrs` after `delay` of virtual
-+    /// time. The delay is clock-driven, so it elapses only when the clock is
-+    /// advanced — a test blocks on the resolution while another thread (or the
-+    /// test body, between polls) advances time.
-+    pub(crate) fn register_dns_answer(&self, host: &str, delay: Duration, addrs: Vec<SocketAddr>) {
-+        self.dns
-+            .lock()
-+            .expect("dns poisoned")
-+            .insert(host.to_owned(), MockDnsEntry::Answer { delay, addrs });
-+    }
-+
-+    /// Make `resolve_host(host)` never answer, for exercising the caller's
-+    /// resolution timeout.
-+    pub(crate) fn register_dns_pending(&self, host: &str) {
-+        self.dns
-+            .lock()
-+            .expect("dns poisoned")
-+            .insert(host.to_owned(), MockDnsEntry::Pending);
-+    }
-+
-+    /// Block on `future` while a background thread advances the clock,
-+    /// returning its output and the virtual time it took.
-+    ///
-+    /// For tests whose future waits on virtual timers — a bounded DNS
-+    /// resolution, say — which would otherwise need every caller to wire the
-+    /// clock-driving thread by hand.
-+    pub(crate) fn block_on_driving_clock<T>(
-+        &self,
-+        future: impl Future<Output = T>,
-+    ) -> (T, Duration) {
-+        let stop = Arc::new(AtomicBool::new(false));
-+        let driver = self.clock().drive(stop.clone());
-+        let start = self.clock.elapsed();
-+        let value = futures::executor::block_on(future);
-+        let elapsed = self.clock.elapsed() - start;
-+        stop.store(true, Ordering::Relaxed);
-+        driver.join().expect("clock driver thread");
-+        (value, elapsed)
-+    }
- }
- 
- impl Runtime for MockRuntime {
-@@ -505,12 +575,22 @@ impl Runtime for MockRuntime {
-         host: &'a str,
-     ) -> Pin<Box<dyn Future<Output = io::Result<Vec<SocketAddr>>> + Send + 'a>> {
-         // Accept literal addresses so tests can exercise ICE paths without DNS.
--        Box::pin(async move {
--            match host.parse::<SocketAddr>() {
--                Ok(addr) => Ok(vec![addr]),
--                Err(_) => Err(unsupported("resolve_host (non-literal address)")),
-+        if let Ok(addr) = host.parse::<SocketAddr>() {
-+            return Box::pin(async move { Ok(vec![addr]) });
-+        }
-+
-+        let entry = self.dns.lock().expect("dns poisoned").get(host).cloned();
-+        match entry {
-+            Some(MockDnsEntry::Answer { delay, addrs }) => {
-+                let sleep = self.sleep(delay);
-+                Box::pin(async move {
-+                    sleep.await;
-+                    Ok(addrs)
-+                })
-             }
--        })
-+            Some(MockDnsEntry::Pending) => Box::pin(futures::future::pending()
-```
-
-**File**: `tests/ice_server_dns_off_loop.rs` (added, +189/-0)
-```diff
-@@ -0,0 +1,189 @@
-+//! An ICE server whose hostname never resolves must not hold up the peer connection.
+@@ -0,0 +1,507 @@
++//! udp-mux serves any number of browser data-channel sessions over **one** UDP port.
 +//!
-+//! Gathering resolves every STUN/TURN hostname before it can start the server transactions.
-+//! Each lookup is bounded by a 5 s timeout, but it used to be awaited inside the driver's event
-+//! loop, the same loop that delivers candidates, media, consent checks and DTLS/SCTP timers. A
-+//! black-holed resolver therefore froze the whole peer for the timeout: once for the STUN
-+//! servers, then again for the TURN servers. Even the host candidates, which need no network at
-+//! all, came out only after it.
++//! This example demonstrates:
++//! - `UDPMuxDefault` sharing one UDP socket across every peer connection
++//! - HTTP signaling (offer → answer, trickle ICE), one browser tab per connection
++//! - Why: with per-connection binds (`with_udp_addrs`), pinning one port fails the second
++//!   connection with `EADDRINUSE`; with a mux, only the mux binds, so one firewall/forward
++//!   rule covers every session — the deployment shape of servers like SRS or mediamtx.
 +//!
-+//! The offerer here runs on a runtime that never answers for `blackhole.test` and is configured
-+//! with both a STUN and a TURN server there. Its host candidate has to arrive at once, and its
-+//! gathering still has to complete when the timeout ends the stuck lookups, once rather than
-+//! once per gatherer.
++//! Run it, open http://127.0.0.1:8080 in several browser tabs, and connect them all:
++//! every session's media arrives on UDP port 9002.
 +
 +use anyhow::Result;
-+use std::future::Future;
-+use std::io;
++use futures::FutureExt;
++use hyper::service::{make_service_fn, service_fn};
++use hyper::{Body, Method, Request, Response, Server, StatusCode};
++use log::{error, info};
++use std::collections::HashMap;
 +use std::net::SocketAddr;
-+use std::pin::Pin;
-+use std::sync::Arc;
++use std::sync::{Arc, Mutex};
 +use std::time::{Duration, Instant};
-+
++use webrtc::data_channel::{DataChannel, DataChannelEvent};
++use webrtc::peer_connection::transport::udp_mux::{UDPMux, UDPMuxDefault};
++use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
 +use webrtc::peer_connection::{
-+    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCConfigurationBuilder,
-+    RTCIceCandidateType, RTCIceGatheringState, RTCIceServer, RTCPeerConnectionIceEvent,
++    RTCIceCandidateInit, RTCIceGatheringState, RTCPeerConnectionState, RTCSessionDescription,
 +};
-+use webrtc::runtime::{
-+    AsyncInterval, AsyncTcpListener, AsyncTcpStream, AsyncUdpSocket, JoinHandle, Runtime, Sender,
-+    channel,
-+};
++use webrtc::runtime::{Runtime, Sender, channel};
 +
++#[path = "../common/mod.rs"]
 +mod common;
 +use common::{block_on, runtime, timeout};
 +
-+const BLACKHOLE: &str = "blackhole.test";
++const DEMO_HTML: &str = include_str!("demo.html");
 +
-+/// The runtime under test, except that lookups of [`BLACKHOLE`] never answer.
-+#[derive(Debug)]
-+struct StuckDnsRuntime(Arc<dyn Runtime>);
++/// The UDP port every session shares.
++const MUX_UDP_PORT: u16 = 9002;
++const MAX_PENDING_CANDIDATES: usize = 256;
++const DISCONNECTED_TIMEOUT: Duration = Duration::from_secs(60);
++const PENDING_CANDIDATE_TTL: Duration = Duration::from_secs(30);
++const INVALID_SESSION_ID: &str = "session_id must contain 1 to 128 bytes and no control characters";
 +
-+impl Runtime for StuckDnsRuntime {
-+    fn spawn(&self, future: Pin<Box<dyn Future<Output = ()> + Send>>) -> Box<dyn JoinHandle> {
-+        self.0.spawn(future)
-+    }
++fn valid_session_id(id: &str) -> bool {
++    !id.is_empty() && id.len() <= 128 && !id.chars().any(char::is_control)
++}
 +
-+    fn spawn_reactor(
-+        &self,
-+        reactor_pool_size: usize,
-+        future: Pin<Box<dyn Future<Output = ()> + Send>>,
-+    ) -> Box<dyn JoinHandle> {
-+        self.0.spawn_reactor(reactor_pool_size, future)
-+    }
++#[derive(Default)]
++struct DisconnectWatchdog {
++    since: Mutex<Option<Instant>>,
++}
 +
-+    fn wrap_udp_socket(&self, socket: std::net::UdpSocket) -> io::Result<Arc<dyn AsyncUdpSocket>> {
-+        self.0.wrap_udp_socket(socket)
-+    }
-+
-+    fn wrap_tcp_listener(
-+        &self,
-+        listener: std::net::TcpListener,
-+    ) -> io::Result<Arc<dyn AsyncTcpListener>> {
-+        self.0.wrap_tcp_listener(listener)
-+    }
-+
-+    fn connect_tcp<'a>(
-+        &'a self,
-+        remote_addr: SocketAddr,
-+    ) -> Pin<Box<dyn Future<Output = io::Result<Arc<dyn AsyncTcpStream>>> + Send + 'a>> {
-+        self.0.connect_tcp(remote_addr)
-+    }
-+
-+    fn resolve_host<'a>(
-+        &'a self,
-+        host: &'a str,
-+    ) -> Pin<Box<dyn Future<Output = io::Result<Vec<SocketAddr>>> + Send + 'a>> {
-+        if host.starts_with(BLACKHOLE) {
-+            Box::pin(futures::future::pending())
++impl DisconnectWatchdog {
++    fn update(&self, state: RTCPeerConnectionState, now: Instant) {
++        let mut since = self.since.lock().unwrap();
++        if state == RTCPeerConnectionState::Disconnected {
++            since.get_or_insert(now);
 +        } else {
-+            self.0.resolve_host(host)
++            *since = None;
 +        }
 +    }
 +
-+    fn now(&self) -> Instant {
-+        self.0.now()
-+    }
-+
-+    fn sleep(&self, duration: Duration) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>> {
-+        self.0.sleep(duration)
-+    }
-+
-+    fn interval(&self, period: Duration) -> Box<dyn AsyncInterval> {
-+        self.0.interval(period)
-+    }
-+
-+    fn block_on(&self, future: Pin<Box<dyn Future<Output = ()> + '_>>) {
-+        self.0.block_on(future)
-+    }
-+
-+    fn yield_now(&self) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>> {
-+        self.0.yield_now()
-+    }
-+
-+    fn name(&self) -> &'static str {
-+        "stuck-dns"
++    fn expired(&self, now: Instant) -> bool {
++        self.since
++            .lock()
++            .unwrap()
++            .is_some_and(|since| now.duration_since(since) >= DISCONNECTED_TIMEOUT)
 +    }
 +}
 +
++struct Session {
++    generation: u64,
++    pc: Arc<dyn PeerConnection>,
++    watchdog: Arc<DisconnectWatchdog>,
++}
++
++type PendingCandidates = HashMap<String, Vec<(Instant, RTCIceCandidateInit)>>;
++
++fn prune_pending(candidates: &mut PendingCandidates, now: Instant) {
++    candidates.retain(|_, entries| {
++        entries.retain(|(received, _)| now.duration_since(*received) < PENDING_CANDIDATE_TTL);
++        !entries.is_empty()
++    });
++}
++
++// ── Shared state for HTTP handlers ─────────────────────────────────────────────
++
++/// A session's offer on its way to the WebRTC loop: session id, the offer, and where to send
++/// the answer (or the error).
++type OfferJob = (
++    String,
++    RTCSessionDescription,
++    Sender<Result<RTCSessionDescription, String>>,
++);
++
++#[derive(Clone)]
++struct AppState {
++    offer_tx: Sender<OfferJob>,
++    candidate_tx: Sender<(String, RTCIceCandidateInit)>,
++}
++
++#[derive(serde::Deserialize)]
++struct OfferRequest {
++    session_id: String,
++    offer: RTCSessionDescription,
++}
++
++#[derive(serde::Deserialize)]
++struct CandidateRequest {
++    session_id: String,
++    candidate: RTCIceCandidateInit,
++}
++
++// ── WebRTC event handler ───────────────────────────────────────────────────────
++
 +struct Handler {
-+    host_candidate_tx: Sender<Instant>,
-+    gathering_complete_tx: Sender<Instant>,
++    id: String,
++    generation: u64,
++    stopped_tx: async_channel::Sender<(String, u64)>,
++    watchdog: Arc<DisconnectWatchdog>,
++    gather_complete_tx: Sender<()>,
++    runtime: Arc<dyn Runtime>,
 +}
 +
 +#[async_trait::async_trait]
 +impl PeerConnectionEventHandler for Handler {
-+    async fn on_ice_candidate(&self, event: RTCPeerConnectionIceEvent) {
-+        if event.candidate.typ == RTCIceCandidateType::Host {
-+            let _ = self.host_candidate_tx.try_send(Instant::now());
-+        }
-+    }
-+
 +    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
 +        if state == RTCIceGatheringState::Complete {
-+            let _ = self.gathering_complete_tx.try_send(Instant::now());
++            let _ = self.gather_complete_tx.try_send(());
 +        }
++    }
++
++    async fn on_connection_state_change(&self, state: RTCPeerConnectionState) {
++        self.watchdog.update(state, Instant::now());
++        info!("[session {}] connection state: {}", self.id, state);
++        if matches!(
++            state,
++            RTCPeerConnectionState::Failed | RTCPeerConnectionState::Closed
++        ) {
++            let _ = self.stopped_tx.try_send((self.id.clone(), self.generation));
++        }
++    }
++
++    async fn on_data_channel(&self, dc: Arc<dyn DataChannel>) {
++        let id = self.id.clone();
++        self.runti
+```
+
+**File**: `src/peer_connection/driver.rs` (modified, +521/-78)
+```diff
+@@ -12,15 +12,17 @@ use crate::media_stream::track_local::TrackLocalEvent;
+ use crate::media_stream::track_remote::static_rtp::TrackRemoteStaticRTP;
+ use crate::media_stream::track_remote::{TrackRemote, TrackRemoteEvent};
+ use crate::peer_connection::PeerConnectionRef;
++use crate::peer_connection::ice_credentials;
+ use crate::peer_connection::transport::tcp_transport::{RTCTcpTransport, TcpPassiveDialer};
++use crate::peer_connection::transport::udp_mux::{UDPMux, UDPMuxConnHandle};
+ use crate::peer_connection::transport::{
+     MAX_GSO_BATCH_BYTES, MAX_GSO_SEGMENTS, MIN_GSO_RUN, SocketRecvResult, UDP_RECV_BUF_LEN,
+     gro_recv_buf_len, is_retryable_socket_recv_error,
+ };
+ use crate::rtp_transceiver::rtp_receiver::RtpReceiverImpl;
+ use crate::rtp_transceiver::{RtpReceiver, RtpTransceiverImpl};
+ use crate::runtime::{
+-    AsyncTcpStream, AsyncUdpSocket, EcnCodepoint, Receiver, RecvMeta, Sender, Transmit,
++    AsyncTcpStream, AsyncUdpSocket, EcnCodepoint, Receiver, RecvMeta, Runtime, Sender, Transmit,
+     TrySendError, channel,
+ };
+ use bytes::{Bytes, BytesMut};
+@@ -344,13 +346,15 @@ fn restage_retained_data_channel_events(
+ /// boxed-future convenience (`send_to`), which would cost one heap allocation per datagram
+ /// on the hot path. `segment_size` of `0` sends a single datagram; non-zero requests UDP
+ /// GSO — only valid when the socket reports `max_gso_segments() > 1`. `ecn` carries the raw
+-/// two codepoint bits.
++/// two codepoint bits. `src_ip` pins the datagram's source address on a wildcard socket (a
++/// shared mux socket is the case that needs it); `None` leaves the choice to the kernel.
+ async fn send_datagrams(
+     socket: &dyn AsyncUdpSocket,
+     buf: &[u8],
+     segment_size: usize,
+     target: SocketAddr,
+     ecn: Option<u8>,
++    src_ip: Option<IpAddr>,
+ ) -> Result<usize> {
+     let transmit = Transmit {
+         destination: target,
+@@ -359,7 +363,7 @@ async fn send_datagrams(
+         // `0` means "no segmentation": hand the whole buffer over as one datagram rather
+         // than asking the kernel to shred it into 0-byte segments.
+         segment_size: (segment_size != 0).then_some(segment_size),
+-        src_ip: None,
++        src_ip,
+     };
+     futures::future::poll_fn(|cx| socket.poll_send(cx, &transmit))
+         .await
+@@ -568,6 +572,24 @@ pub(crate) struct PeerConnectionDriver<A = SocketAddr> {
+     /// than the ones that existed when the connection was built.
+     udp_addrs: Vec<A>,
+     tcp_addrs: Vec<A>,
++    /// The shared socket this connection rides on, when it is muxed. Mutually exclusive with
++    /// binding `udp_addrs` per connection; see
++    /// [`udp_mux`](crate::peer_connection::transport::udp_mux).
++    udp_mux: Option<Arc<dyn UDPMux>>,
++    /// Register a complete pinned pair at first bind so a duplicate ufrag fails
++    /// `build`. When either value is generated, [`Self::sync_mux_credentials`]
++    /// registers the completed pair from the local description instead.
++    mux_pinned_credentials: Option<(String, String)>,
++    /// The connection's registration in `udp_mux`, registered once at first bind. On an ICE
++    /// restart the same registration gains the new ufrag via `add_ufrag` — its queue and
++    /// socket view never change. Kept separately from `udp_sockets`: that map keys the conn by
++    /// every advertised interface address for the write path, while the receive loop wants
++    /// exactly one entry for it.
++    mux_conn: Option<(UDPMuxConnHandle, Arc<dyn AsyncUdpSocket>)>,
++    /// The exact credential pair used by the mux to verify this generation.
++    mux_active_credentials: Option<(String, String)>,
++    /// ufrags a restart rotated away from, still routable until their grace ends.
++    mux_ufrag_expiry: VecDeque<(Instant, String)>,
+     mdns: MulticastDNS,
+     ice_servers: Vec<RTCIceServer>,
+     ice_gather_policy: RTCIceTransportPolicy,
+@@ -593,6 +615,8 @@ where
+         inner: Arc<PeerConnectionRef>,
+         udp_addrs: Vec<A>,
+         tcp_addrs: Vec<A>,
++        udp_mux: Option<Arc<dyn UDPMux>>,
++        mux_pinned_credentials: Option<(String, String)>,
+         mdns: MulticastDNS,
+         ice_servers: Vec<RTCIceServer>,
+         ice_gather_policy: RTCIceTransportPolicy,
+@@ -630,6 +654,11 @@ where
+             pending_data_channel_events: HashMap::new(),
+             udp_addrs,
+             tcp_addrs,
++            udp_mux,
++            mux_pinned_credentials,
++            mux_conn: None,
++            mux_active_credentials: None,
++            mux_ufrag_expiry: VecDeque::new(),
+             mdns,
+             ice_servers,
+             ice_gather_policy,
+@@ -667,6 +696,10 @@ where
+     async fn bind_transports(&mut self) -> Result<()> {
+         let runtime = Arc::clone(&self.inner.runtime);
+ 
++        if let Some(mux) = self.udp_mux.clone() {
++            return self.bind_muxed_transports(&mux).await;
++        }
++
+         // Release TURN allocations while the old UDP sockets still exist. Rebinding drops them
+         // below, a
+```
+
+**File**: `src/peer_connection/mod.rs` (modified, +100/-1)
+```diff
+@@ -89,6 +89,7 @@ use crate::media_stream::track_local::TrackLocalEvent;
+ use crate::media_stream::track_local::static_rtp::TrackLocalStaticRTP;
+ use crate::media_stream::track_remote::TrackRemoteEvent;
+ use crate::peer_connection::driver::PeerConnectionDriverEvent;
++use crate::peer_connection::transport::udp_mux;
+ use crate::rtp_transceiver::rtp_sender::RtpSenderImpl;
+ pub use rtc::interceptor::Registry;
+ 
+@@ -187,6 +188,7 @@ pub struct PeerConnectionBuilder<A: ToSocketAddrs> {
+     handler: Option<Arc<dyn PeerConnectionEventHandler>>,
+     udp_addrs: Vec<A>,
+     tcp_addrs: Vec<A>,
++    udp_mux: Option<Arc<dyn udp_mux::UDPMux>>,
+     dedicated_reactor_pool_size: usize,
+     data_channel_send_buffer_limit: usize,
+     /// Held rather than forwarded immediately, so [`build`](Self::build) can resolve the crypto
+@@ -202,6 +204,7 @@ impl<A: ToSocketAddrs> Default for PeerConnectionBuilder<A> {
+             handler: None,
+             udp_addrs: vec![],
+             tcp_addrs: vec![],
++            udp_mux: None,
+             dedicated_reactor_pool_size: 0,
+             setting_engine: SettingEngine::default(),
+             // `usize::MAX` = unbounded: no send back-pressure unless the application
+@@ -288,6 +291,26 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+         self
+     }
+ 
++    /// Shares one UDP socket across connections instead of binding per connection.
++    ///
++    /// The mux owns the socket; this connection registers on it under its ICE ufrag and
++    /// receives the datagrams routed to that ufrag. This is the deployment shape of servers
++    /// like SRS or mediamtx: exactly one UDP port to open or forward, however many
++    /// connections the process serves. See [`udp_mux`] for how routing works and the
++    /// constraints (host candidates only).
++    ///
++    /// Mutually exclusive with [`with_udp_addrs`](Self::with_udp_addrs): the mux owns the
++    /// socket, so there is nothing left for a per-connection bind. ICE credentials are not
++    /// pinned by the mux — the driver registers the pair the local description carries at
++    /// each gathering phase, and re-registers under the rotated pair on an ICE restart.
++    /// Leave both ICE credentials unset to support restarts. When either value is pinned,
++    /// the core reuses it, so muxed connections reject local and remote ICE restarts
++    /// before changing the active session (RFC 8445 §9).
++    pub fn with_udp_mux(mut self, udp_mux: Arc<dyn udp_mux::UDPMux>) -> Self {
++        self.udp_mux = Some(udp_mux);
++        self
++    }
++
+     /// Set the size of the dedicated reactor pool used. Defaults to `0`, means disabled.
+     /// Values above `1024` are clamped down to it.
+     ///
+@@ -367,6 +390,39 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+         };
+         self.setting_engine
+             .set_crypto_provider(crypto_provider.clone());
++
++        // A muxed connection registers its ICE credentials with the mux once they are
++        // observable: the agent-generated pair is read from the local description at each
++        // gathering phase (see `PeerConnectionDriver::sync_mux_credentials`), so an ICE
++        // restart rotates the mux's routing key per RFC 8445. Credentials the application
++        // pinned on the setting engine are known before any SDP exists, so they are handed to
++        // the driver here and registered eagerly at the first bind — a duplicate pinned ufrag
++        // then fails this `build` the way a failed bind does.
++        // A partial pair is completed by the agent and registered from SDP. Remember
++        // either pinned value because it would be reused on an ICE restart.
++        let mux_pinned_credentials = if self.udp_mux.is_some() {
++            let (ufrag, pwd) = self.setting_engine.ice_credentials();
++            if !ufrag.is_empty() || !pwd.is_empty() {
++                Some((ufrag.to_owned(), pwd.to_owned()))
++            } else {
++                None
++            }
++        } else {
++            None
++        };
++        let udp_mux = if let Some(mux) = self.udp_mux {
++            if !self.udp_addrs.is_empty() {
++                return Err(Error::Other(
++                    "`with_udp_addrs` and `with_udp_mux` are mutually exclusive: the mux owns \
++                     the socket, there is nothing left to bind"
++                        .to_owned(),
++                ));
++            }
++            Some(mux)
++        } else {
++            None
++        };
++
+         let mdns = self.setting_engine.multicast_dns().clone();
+         let turn_allocation_refresh_interval_cap =
+             self.setting_engine.turn_allocation_refresh_interval_cap();
+@@ -402,6 +458,8 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+             discard_local_candidates_during_ice_restart,
+             self.udp_addrs,
+             self.tcp_addrs,
++            udp_mux,
++            mux_pinned_credentials,
+             self.dedicated_reactor_pool_size,
+             data_channel_send_buffer_limi
+```
+
+**File**: `src/peer_connection/transport/mod.rs` (modified, +7/-1)
+```diff
+@@ -2,7 +2,8 @@
+ //! objects an application reads through.
+ //!
+ //! Two layers share this module. Below: the plumbing that moves bytes — see `stun_gatherer`,
+-//! `tcp_transport`, `turn_relayer` and the GRO/GSO constants, all crate-private. Above:
++//! `tcp_transport`, `turn_relayer` and the GRO/GSO constants, all crate-private, plus the
++//! public [`udp_mux`] (many connections sharing one UDP socket). Above:
+ //! [`SctpTransport`], [`DtlsTransport`] and [`IceTransport`], the public handles mirroring the
+ //! W3C interfaces of the same names.
+ //!
+@@ -54,6 +55,8 @@ pub(crate) mod stun_gatherer;
+ pub(crate) mod tcp_transport;
+ pub(crate) mod turn_relayer;
+ 
++pub mod udp_mux;
++
+ /// Plain single-datagram UDP receive buffer size (no GRO coalescing).
+ pub(crate) const UDP_RECV_BUF_LEN: usize = 2000;
+ 
+@@ -213,6 +216,9 @@ pub(crate) enum SocketRecvResult {
+         stride: usize,
+         local_addr: SocketAddr,
+         peer_addr: SocketAddr,
++        /// The datagram's destination IP from packet info, where the platform supplies it.
++        /// Consulted only for muxed conns, whose socket's bound address names no interface.
++        dst_ip: Option<std::net::IpAddr>,
+         idx: usize,
+         buf: Vec<u8>,
+     },
+```
+
+**File**: `src/peer_connection/transport/udp_mux.rs` (added, +1855/-0)
+```diff
+@@ -0,0 +1,1855 @@
++//! UDP multiplexing: many peer connections sharing one UDP socket.
++//!
++//! A deployment that pins [`with_udp_addrs`](crate::peer_connection::PeerConnectionBuilder::with_udp_addrs)
++//! to a fixed port can serve exactly one connection at a time, because every connection binds
++//! that port for itself and the second bind fails with `EADDRINUSE`. Servers such as SRS or
++//! mediamtx instead expose a **single** UDP port for all of WebRTC: one socket is bound once,
++//! and inbound datagrams are demultiplexed to their connection by the ICE username fragment —
++//! every STUN connectivity check carries `USERNAME = "local-ufrag:remote-ufrag"`, whose first
++//! half names the *receiving* connection — and, once a flow is established, by the peer's
++//! address alone.
++//!
++//! [`UDPMuxDefault`] is that socket. Create it once at startup, hand it to every
++//! [`PeerConnectionBuilder`](crate::peer_connection::PeerConnectionBuilder) via
++//! [`with_udp_mux`](crate::peer_connection::PeerConnectionBuilder::with_udp_mux), and open or
++//! forward exactly one UDP port:
++//!
++//! ```no_run
++//! # use std::sync::Arc;
++//! # use webrtc::peer_connection::transport::udp_mux::UDPMuxDefault;
++//! # use webrtc::peer_connection::{PeerConnectionBuilder, PeerConnectionEventHandler};
++//! # use webrtc::peer_connection::SettingEngineBuilder;
++//! # struct MyHandler;
++//! # #[async_trait::async_trait]
++//! # impl PeerConnectionEventHandler for MyHandler {}
++//! # async fn example() -> webrtc::error::Result<()> {
++//! // The mux takes its runtime and crypto provider from the application, like the
++//! // connections it serves.
++//! let runtime = webrtc::runtime::default_runtime()
++//!     .ok_or_else(|| std::io::Error::other("no async runtime"))?;
++//! let crypto_provider = webrtc::peer_connection::crypto::default_provider()
++//!     .map_err(|err| std::io::Error::other(err.to_string()))?;
++//! let socket = std::net::UdpSocket::bind("0.0.0.0:8189")?;
++//! let mux = UDPMuxDefault::new(runtime.clone(), socket, crypto_provider.clone())?;
++//!
++//! let pc = PeerConnectionBuilder::<&'static str>::new()
++//!     .with_handler(Arc::new(MyHandler))
++//!     .with_runtime(runtime)
++//!     .with_setting_engine(
++//!         SettingEngineBuilder::new()
++//!             .with_crypto_provider(crypto_provider)
++//!             .build(),
++//!     )
++//!     .with_udp_mux(mux.clone())
++//!     .build()
++//!     .await?;
++//! # Ok(())
++//! # }
++//! ```
++//!
++//! # Constraints
++//!
++//! * **Routing is authenticated.** A STUN check is routed by its ufrag — and is allowed to
++//!   learn or move a peer-address route — only when it is a `BINDING_REQUEST` carrying a
++//!   `MESSAGE-INTEGRITY` that verifies against the connection's ICE password. Anything else
++//!   (forged checks, binding responses/indications, unauthenticated garbage) routes, if at
++//!   all, by peer address alone and never mutates the route table. A peer that holds valid
++//!   credentials for its *own* connection can still send correctly signed checks from a
++//!   spoofed source address and move another connection's peer-address route onto its own,
++//!   diverting that peer's (encrypted) DTLS/SRTP until the victim's next consent check moves
++//!   it back, within a few seconds. Address routing needs that move for NAT rebinding;
++//!   unmuxed connections, which share nothing, are not exposed to it.
++//! * **Credentials rotate on restart.** The driver learns a connection's ICE credentials from
++//!   its *local description* at each gathering phase — the agent's generated pair is only
++//!   visible there after the first `set_local_description`, which is also the earliest moment
++//!   an inbound check can name the connection (the peer needs our SDP first). On an ICE
++//!   restart the freshly rotated ufrag is registered alongside the previous one, which is
++//!   kept for a grace period. The peer observes normal RFC 8445 ufrag/pwd rotation.
++//!   Application-pinned credentials
++//!   ([`SettingEngineBuilder::with_ice_credentials`](rtc::peer_connection::configuration::setting_engine::SettingEngineBuilder::with_ice_credentials))
++//!   are registered eagerly at `build` instead — they are known before any SDP exists — so a
++//!   duplicate pinned ufrag fails `build` the way a failed bind does. If just one credential
++//!   is pinned, the complete pair becomes available at the first gathering. In either case
++//!   the core would reuse at least one credential, so the mux rejects ICE restarts. Leave
++//!   both credentials unset for restart support (RFC 8445 §9).
++//! * **Host candidates only.** Server-reflexive and relayed gathering send STUN/TURN traffic
++//!   to a small set of server addresses, and two connections behind one mux addressing the
++//!   same STUN server would collide in the address table. A muxed connection therefore
++//!   gathers host candidates only; configure TURN on the *peer* side (or not at all) instead.
++//!   This is the same restriction Pi
+```
+
+---
+
+### Incident Patch 2: `716c9cff` (2026-12-13)
+**Commit Message**: feat(webrtc): multiplex ICE-TCP over a single shared listener (TCPMux) (#919)
+
+* feat(webrtc): multiplex ICE-TCP over a single shared listener (TCPMux)
+
+The TCP sibling of the UDP mux (Pion's ICETCPMux equivalent), for
+networks that block UDP outright: one well-known passive ICE-TCP port
+for every connection, where pinning with_tcp_addrs to a fixed port fails
+the second connection's bind with EADDRINUSE.
+
+The demultiplexing differs from UDP in kind, not in principle: TCP hands
+each peer its own stream, so the mux dispatches once per accepted
+stream — it reads the first framed STUN message (RFC 4571 framing, the
+wire format tcp_framing already implements), whose USERNAME names the
+receiving connection, and hands the stream over with the peeked frame
+replayed (PrefixedTcpStream). Everything after is an ordinary
+point-to-point stream needing no muxing. Only the passive side is
+multiplexed; active ICE-TCP dials are outbound and unchanged.
+
+- New webrtc::peer_connection::transport::tcp_mux module: TCPMux trait +
+  TCPMuxDefault (accept loop + per-stream dispatch task + first-frame
+  peek with a bounded timeout). Registration mirrors the UDP mux:
+  register_conn() creates the channel, ad
+
+**File**: `CHANGELOG.md` (modified, +12/-0)
+```diff
+@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Added
+ 
++- **TCP multiplexing: many peer connections over one shared ICE-TCP listener** — the TCP
++  sibling of the UDP mux: new `webrtc::peer_connection::transport::tcp_mux` module with a
++  `TCPMux` trait, the built-in `TCPMuxDefault`, and `PeerConnectionBuilder::with_tcp_mux`.
++  The mux accepts on one listener and dispatches each stream to its connection by the ufrag in
++  the first framed STUN message (replaying the peeked frame), so a whole deployment can share
++  one passive ICE-TCP port. Only the passive side is multiplexed; active dials need no mux.
++  A connection may use both muxes; one credential pair is registered on each and rotates on
++  both at an ICE restart. Streams awaiting their first frame are bounded, and a failing
++  `accept` backs off. Custom muxes build their handles with `TCPMuxConnHandle::new` and
++  `TcpMuxedConn::channel`. `tests/tcp_mux.rs` runs two connections on one fixed TCP port end
++  to end (ICE-TCP-only peers, data-channel echo), an ICE restart, and one connection on both
++  muxes.
+ - **UDP multiplexing: many peer connections over one shared UDP socket** — new
+   `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
+   `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
+```
+
+**File**: `Cargo.toml` (modified, +6/-0)
+```diff
+@@ -280,3 +280,9 @@ bench = false
+ name = "udp-mux"
+ path = "examples/udp-mux/udp-mux.rs"
+ bench = false
++
++[[example]]
++name = "tcp-mux"
++path = "examples/tcp-mux/tcp-mux.rs"
++bench = false
++required-features = ["runtime-tokio"]
+```
+
+**File**: `examples/common/mux.rs` (added, +477/-0)
+```diff
+@@ -0,0 +1,477 @@
++//! Shared HTTP signaling and peer lifecycle for the UDP and TCP mux demos.
++
++use crate::common::{runtime, timeout};
++use crate::{DEMO_HTML, GREETING};
++use anyhow::Result;
++use futures::FutureExt;
++use hyper::service::{make_service_fn, service_fn};
++use hyper::{Body, Method, Request, Response, Server, StatusCode};
++use log::{error, info};
++use std::collections::HashMap;
++use std::net::SocketAddr;
++use std::sync::{Arc, Mutex};
++use std::time::{Duration, Instant};
++use webrtc::data_channel::{DataChannel, DataChannelEvent};
++use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
++use webrtc::peer_connection::{
++    RTCIceCandidateInit, RTCIceGatheringState, RTCPeerConnectionState, RTCSessionDescription,
++};
++use webrtc::runtime::{Runtime, Sender, channel};
++
++const MAX_PENDING_CANDIDATES: usize = 256;
++const DISCONNECTED_TIMEOUT: Duration = Duration::from_secs(60);
++const PENDING_CANDIDATE_TTL: Duration = Duration::from_secs(30);
++const INVALID_SESSION_ID: &str = "session_id must contain 1 to 128 bytes and no control characters";
++
++fn valid_session_id(id: &str) -> bool {
++    !id.is_empty() && id.len() <= 128 && !id.chars().any(char::is_control)
++}
++
++#[derive(Default)]
++struct DisconnectWatchdog {
++    since: Mutex<Option<Instant>>,
++}
++
++impl DisconnectWatchdog {
++    fn update(&self, state: RTCPeerConnectionState, now: Instant) {
++        let mut since = self.since.lock().unwrap();
++        if state == RTCPeerConnectionState::Disconnected {
++            since.get_or_insert(now);
++        } else {
++            *since = None;
++        }
++    }
++
++    fn expired(&self, now: Instant) -> bool {
++        self.since
++            .lock()
++            .unwrap()
++            .is_some_and(|since| now.duration_since(since) >= DISCONNECTED_TIMEOUT)
 +    }
 +}
 +
-+#[test]
-+fn an_unresolvable_ice_server_does_not_stall_the_peer() {
-+    block_on(run()).unwrap();
++struct Session {
++    generation: u64,
++    pc: Arc<dyn PeerConnection>,
++    watchdog: Arc<DisconnectWatchdog>,
 +}
 +
-+async fn run() -> Result<()> {
-+    let (host_candidate_tx, mut host_candidate_rx) = channel::<Instant>(8);
-+    let (gathering_complete_tx, mut gathering_complete_rx) = channel::<Instant>(1);
++type PendingCandidates = HashMap<String, Vec<(Instant, RTCIceCandidateInit)>>;
 +
-+    let config = RTCConfigurationBuilder::new()
-+        .with_ice_servers(vec![
-+            RTCIceServer {
-+                urls: vec![format!("stun:{BLACKHOLE}:3478")],
-+                ..Default::default()
-+            },
-+            RTCIceServer {
-+                urls: vec![format!("turn:{BLACKHOLE}:3478?transport=udp")],
-+                username: "user".to_owned(),
-+                credential: "pass".to_owned(),
-+       
++fn prune_pending(candidates: &mut PendingCandidates, now: Instant) {
++    candidates.retain(|_, entries| {
++        entries.retain(|(received, _)| now.duration_since(*received) < PENDING_CANDIDATE_TTL);
++        !entries.is_empty()
++    });
++}
++
++// ── Shared state for HTTP handlers ─────────────────────────────────────────────
++
++/// A session's offer on its way to the WebRTC loop: session id, the offer, and where to send
++/// the answer (or the error).
++type OfferJob = (
++    String,
++    RTCSessionDescription,
++    Sender<Result<RTCSessionDescription, String>>,
++);
++
++#[derive(Clone)]
++struct AppState {
++    offer_tx: Sender<OfferJob>,
++    candidate_tx: Sender<(String, RTCIceCandidateInit)>,
++}
++
++#[derive(serde::Deserialize)]
++struct OfferRequest {
++    session_id: String,
++    offer: RTCSessionDescription,
++}
++
++#[derive(serde::Deserialize)]
++struct CandidateRequest {
++    session_id: String,
++    candidate: RTCIceCandidateInit,
++}
++
++// ── WebRTC event handler ───────────────────────────────────────────────────────
++
++struct Handler {
++    id: String,
++    generation: u64,
++    stopped_tx: async_channel::Sender<(String, u64)>,
++    watchdog: Arc<DisconnectWatchdog>,
++    gather_complete_tx: Sender<()>,
++    runtime: Arc<dyn Runtime>,
++}
++
++#[async_trait::async_trait]
++impl PeerConnectionEventHandler for Handler {
++    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
++        if state == RTCIceGatheringState::Complete {
++            let _ = self.gather_complete_tx.try_send(());
++        }
++    }
++
++    async fn on_connection_state_change(&self, state: RTCPeerConnectionState) {
++        self.watchdog.update(state, Instant::now());
++        info!("[session {}] connection state: {}", self.id, state);
++        if matches!(
++            state,
++            RTCPeerConnectionState::Failed | RTCPeerConnectionState::Closed
++        ) {
++            let _ = self.stopped_tx.try_send((self.id.clone(), self.generation));
++        }
++    }
++
++    async fn on_data_channel(&self, dc: Arc<dyn DataChannel>) {
++        let id = self.id.clone();
++        self.runtime.spawn(Box::pin(async move {
++            let label = dc.label().await.unwrap_or_default();
++            info!("[session {id}] data channel '{label}' open");
++            while let Some(event) = dc.poll().await {
++                match event {
++                    DataChannelEvent::OnOpen => {
++                        if let Err(e) = dc.send_text(GREETING).await {
++                            error!("[session {id}] failed to greet: {e}");
++                        }
++                    }
++                    DataChannelEvent::OnMessage(msg) => {
++                        info!(
++                            "[session {id}] '{label}': {}",
++                            String::from_utf8_lossy(&msg.data)
++                        );
++                    }
++                    DataChannelEvent::OnClose => break,
++                    
+```
+
+**File**: `examples/tcp-mux/demo.html` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++<!DOCTYPE html>
++<html>
++<head>
++  <meta charset="utf-8">
++  <title>ICE-TCP mux</title>
++</head>
++<body>
++  <h2>Shared ICE-TCP listener</h2>
++  <p>Open this page in several tabs. Each tab starts a separate session on TCP port 9002.</p>
++  <p>Send a message and look for your session ID in the server log.</p>
++  <input id="msg" placeholder="Message">
++  <button id="sendBtn" disabled onclick="sendMsg()">Send</button>
++  <pre id="log"></pre>
++  <script>
++    const sessionId = crypto.randomUUID();
++    const pc = new RTCPeerConnection({iceServers: []});
++    const channel = pc.createDataChannel("chat");
++    const log = msg => document.getElementById("log").textContent += msg + "\n";
++    log(`Session: ${sessionId}`);
++    pc.onconnectionstatechange = () => {
++      log(`Connection state: ${pc.connectionState}`);
++      if (pc.connectionState === "failed") log("Check that your browser supports ICE-TCP and can reach TCP port 9002.");
++    };
++    channel.onclose = () => { document.getElementById("sendBtn").disabled = true; };
++    channel.onopen = () => {
++      log("DataChannel opened");
++      document.getElementById("sendBtn").disabled = false;
++    };
++    channel.onmessage = event => log(`Server: ${event.data}`);
++    pc.onicecandidate = event => {
++      if (event.candidate?.protocol === "tcp") fetch("/candidate", {
++        method: "POST",
++        headers: {"Content-Type": "application/json"},
++        body: JSON.stringify({session_id: sessionId, candidate: event.candidate})
++      }).then(response => {
++        if (!response.ok) log(`Candidate rejected (HTTP ${response.status})`);
++      }).catch(error => log(error.message));
++    };
++    async function start() {
++      const offer = await pc.createOffer();
++      await pc.setLocalDescription(offer);
++      const response = await fetch("/offer", {
++        method: "POST",
++        headers: {"Content-Type": "application/json"},
++        body: JSON.stringify({session_id: sessionId, offer})
++      });
++      if (!response.ok) throw new Error(`HTTP ${response.status}`);
++      await pc.setRemoteDescription(await response.json());
++    }
++    function sendMsg() {
++      const input = document.getElementById("msg");
++      if (input.value.trim() && channel.readyState === "open") {
++        channel.send(input.value);
++        log(`You: ${input.value}`);
++        input.value = "";
++      }
++    }
++    start().catch(error => log(`Connection failed: ${error.message}`));
++  </script>
++</body>
++</html>
+```
+
+**File**: `examples/tcp-mux/tcp-mux.rs` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++//! Run `cargo run --example tcp-mux` and open http://127.0.0.1:8080 in
++//! several tabs of a browser that supports ICE-TCP. Each tab creates a
++//! separate data channel. Send a message and check the session ID in the log.
++//! If your environment suppresses info logs, run with `RUST_LOG=tcp_mux=info`.
++//!
++//! All sessions share the passive TCP listener on port 9002. Active checks
++//! use outbound connections. ICE candidates are restricted to IPv4 TCP.
++
++use anyhow::Result;
++use rtc::ice::network_type::NetworkType;
++use std::net::TcpListener;
++use webrtc::peer_connection::SettingEngineBuilder;
++use webrtc::peer_connection::transport::tcp_mux::{TCPMux, TCPMuxDefault};
++
++#[path = "../common/mod.rs"]
++mod common;
++#[path = "../common/mux.rs"]
++mod signaling;
++
++const DEMO_HTML: &str = include_str!("demo.html");
++const GREETING: &str = "Hello from the shared TCP port!";
++const MUX_TCP_PORT: u16 = 9002;
++
++fn main() -> Result<()> {
++    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
++    common::block_on(async {
++        // Bind once, outside the per-offer builder.
++        let listener = TcpListener::bind(("0.0.0.0", MUX_TCP_PORT))?;
++        let mux = TCPMuxDefault::new(common::runtime(), listener)?;
++        log::info!("TCP mux: all sessions share {}", mux.local_addr()?);
++
++        let result = signaling::serve(format!("TCP/{MUX_TCP_PORT}"), |builder| {
++            builder
++                .with_setting_engine(
++                    SettingEngineBuilder::new()
++                        .with_network_types(vec![NetworkType::Tcp4])
++                        .build(),
++                )
++                .with_tcp_mux(mux.clone())
++        })
++        .await;
++        mux.close();
++        result
++    })
++}
+```
+
+**File**: `examples/udp-mux/udp-mux.rs` (modified, +20/-482)
+```diff
+@@ -11,497 +11,35 @@
+ //! every session's media arrives on UDP port 9002.
+ 
+ use anyhow::Result;
+-use futures::FutureExt;
+-use hyper::service::{make_service_fn, service_fn};
+-use hyper::{Body, Method, Request, Response, Server, StatusCode};
+-use log::{error, info};
+-use std::collections::HashMap;
+ use std::net::SocketAddr;
+-use std::sync::{Arc, Mutex};
+-use std::time::{Duration, Instant};
+-use webrtc::data_channel::{DataChannel, DataChannelEvent};
+ use webrtc::peer_connection::transport::udp_mux::{UDPMux, UDPMuxDefault};
+-use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
+-use webrtc::peer_connection::{
+-    RTCIceCandidateInit, RTCIceGatheringState, RTCPeerConnectionState, RTCSessionDescription,
+-};
+-use webrtc::runtime::{Runtime, Sender, channel};
+ 
+ #[path = "../common/mod.rs"]
+ mod common;
+-use common::{block_on, runtime, timeout};
++#[path = "../common/mux.rs"]
++mod signaling;
+ 
+ const DEMO_HTML: &str = include_str!("demo.html");
+-
+-/// The UDP port every session shares.
++const GREETING: &str = "Hello from the shared UDP port!";
+ const MUX_UDP_PORT: u16 = 9002;
+-const MAX_PENDING_CANDIDATES: usize = 256;
+-const DISCONNECTED_TIMEOUT: Duration = Duration::from_secs(60);
+-const PENDING_CANDIDATE_TTL: Duration = Duration::from_secs(30);
+-const INVALID_SESSION_ID: &str = "session_id must contain 1 to 128 bytes and no control characters";
+-
+-fn valid_session_id(id: &str) -> bool {
+-    !id.is_empty() && id.len() <= 128 && !id.chars().any(char::is_control)
+-}
+-
+-#[derive(Default)]
+-struct DisconnectWatchdog {
+-    since: Mutex<Option<Instant>>,
+-}
+-
+-impl DisconnectWatchdog {
+-    fn update(&self, state: RTCPeerConnectionState, now: Instant) {
+-        let mut since = self.since.lock().unwrap();
+-        if state == RTCPeerConnectionState::Disconnected {
+-            since.get_or_insert(now);
+-        } else {
+-            *since = None;
+-        }
+-    }
+-
+-    fn expired(&self, now: Instant) -> bool {
+-        self.since
+-            .lock()
+-            .unwrap()
+-            .is_some_and(|since| now.duration_since(since) >= DISCONNECTED_TIMEOUT)
+-    }
+-}
+-
+-struct Session {
+-    generation: u64,
+-    pc: Arc<dyn PeerConnection>,
+-    watchdog: Arc<DisconnectWatchdog>,
+-}
+-
+-type PendingCandidates = HashMap<String, Vec<(Instant, RTCIceCandidateInit)>>;
+-
+-fn prune_pending(candidates: &mut PendingCandidates, now: Instant) {
+-    candidates.retain(|_, entries| {
+-        entries.retain(|(received, _)| now.duration_since(*received) < PENDING_CANDIDATE_TTL);
+-        !entries.is_empty()
+-    });
+-}
+-
+-// ── Shared state for HTTP handlers ─────────────────────────────────────────────
+-
+-/// A session's offer on its way to the WebRTC loop: session id, the offer, and where to send
+-/// the answer (or the error).
+-type OfferJob = (
+-    String,
+-    RTCSessionDescription,
+-    Sender<Result<RTCSessionDescription, String>>,
+-);
+-
+-#[derive(Clone)]
+-struct AppState {
+-    offer_tx: Sender<OfferJob>,
+-    candidate_tx: Sender<(String, RTCIceCandidateInit)>,
+-}
+-
+-#[derive(serde::Deserialize)]
+-struct OfferRequest {
+-    session_id: String,
+-    offer: RTCSessionDescription,
+-}
+-
+-#[derive(serde::Deserialize)]
+-struct CandidateRequest {
+-    session_id: String,
+-    candidate: RTCIceCandidateInit,
+-}
+-
+-// ── WebRTC event handler ───────────────────────────────────────────────────────
+-
+-struct Handler {
+-    id: String,
+-    generation: u64,
+-    stopped_tx: async_channel::Sender<(String, u64)>,
+-    watchdog: Arc<DisconnectWatchdog>,
+-    gather_complete_tx: Sender<()>,
+-    runtime: Arc<dyn Runtime>,
+-}
+-
+-#[async_trait::async_trait]
+-impl PeerConnectionEventHandler for Handler {
+-    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
+-        if state == RTCIceGatheringState::Complete {
+-            let _ = self.gather_complete_tx.try_send(());
+-        }
+-    }
+-
+-    async fn on_connection_state_change(&self, state: RTCPeerConnectionState) {
+-        self.watchdog.update(state, Instant::now());
+-        info!("[session {}] connection state: {}", self.id, state);
+-        if matches!(
+-            state,
+-            RTCPeerConnectionState::Failed | RTCPeerConnectionState::Closed
+-        ) {
+-            let _ = self.stopped_tx.try_send((self.id.clone(), self.generation));
+-        }
+-    }
+-
+-    async fn on_data_channel(&self, dc: Arc<dyn DataChannel>) {
+-        let id = self.id.clone();
+-        self.runtime.spawn(Box::pin(async move {
+-            let label = dc.label().await.unwrap_or_default();
+-            info!("[session {id}] data channel '{label}' open");
+-            while let Some(event) = dc.poll().await {
+-                match event {
+-                    DataChannelEvent::OnOpen => {
+-                        if let Err(e) = dc.send_text("Hello from the shared UDP port!").await {
+-                            error!("[session {id}] failed to greet: {e}");
+-                        }
+-                    }
+-                    
+```
+
+**File**: `src/peer_connection/driver.rs` (modified, +290/-126)
+```diff
+@@ -13,7 +13,8 @@ use crate::media_stream::track_remote::static_rtp::TrackRemoteStaticRTP;
+ use crate::media_stream::track_remote::{TrackRemote, TrackRemoteEvent};
+ use crate::peer_connection::PeerConnectionRef;
+ use crate::peer_connection::ice_credentials;
+-use crate::peer_connection::transport::tcp_transport::{RTCTcpTransport, TcpPassiveDialer};
++use crate::peer_connection::transport::tcp_mux::{TCPMux, TCPMuxConnHandle, TcpMuxedConn};
++use crate::peer_connection::transport::tcp_transport::{self, RTCTcpTransport, TcpPassiveDialer};
+ use crate::peer_connection::transport::udp_mux::{UDPMux, UDPMuxConnHandle};
+ use crate::peer_connection::transport::{
+     MAX_GSO_BATCH_BYTES, MAX_GSO_SEGMENTS, MIN_GSO_RUN, SocketRecvResult, UDP_RECV_BUF_LEN,
+@@ -38,7 +39,7 @@ use rtc::peer_connection::configuration::setting_engine::MulticastDNS;
+ use rtc::peer_connection::configuration::{RTCIceServer, RTCIceTransportPolicy};
+ use rtc::peer_connection::event::{RTCDataChannelEvent, RTCPeerConnectionEvent, RTCTrackEvent};
+ use rtc::peer_connection::message::{RTCMessage, TaggedRTCMessage};
+-use rtc::peer_connection::state::RTCIceGatheringState;
++use rtc::peer_connection::state::{RTCIceConnectionState, RTCIceGatheringState};
+ use rtc::peer_connection::transport::RTCIceCandidateInit;
+ use rtc::rtp_transceiver::{RTCRtpReceiverId, RTCRtpSenderId};
+ use rtc::sansio::Protocol;
+@@ -538,8 +539,7 @@ pub(crate) struct PeerConnectionDriver<A = SocketAddr> {
+     stun_gatherer: RTCStunGatherer,
+     turn_relayer: RTCTurnRelayer,
+     tcp_transport: RTCTcpTransport,
+-    /// The remote's passive ICE-TCP addresses. Outlives `tcp_transport`, which every rebind
+-    /// replaces.
++    /// The remote's passive ICE-TCP addresses, retained across listener rebinds.
+     tcp_passive: TcpPassiveDialer,
+     mdns_socket: Option<MdnsSocket<Arc<dyn AsyncUdpSocket>>>,
+     udp_sockets: HashMap<SocketAddr, Arc<dyn AsyncUdpSocket>>,
+@@ -578,18 +578,27 @@ pub(crate) struct PeerConnectionDriver<A = SocketAddr> {
+     udp_mux: Option<Arc<dyn UDPMux>>,
+     /// Register a complete pinned pair at first bind so a duplicate ufrag fails
+     /// `build`. When either value is generated, [`Self::sync_mux_credentials`]
+-    /// registers the completed pair from the local description instead.
++    /// registers the completed pair from the local description instead. One pair covers both
++    /// muxes.
+     mux_pinned_credentials: Option<(String, String)>,
+     /// The connection's registration in `udp_mux`, registered once at first bind. On an ICE
+     /// restart the same registration gains the new ufrag via `add_ufrag` — its queue and
+     /// socket view never change. Kept separately from `udp_sockets`: that map keys the conn by
+     /// every advertised interface address for the write path, while the receive loop wants
+     /// exactly one entry for it.
+     mux_conn: Option<(UDPMuxConnHandle, Arc<dyn AsyncUdpSocket>)>,
+-    /// The exact credential pair used by the mux to verify this generation.
++    /// The exact credential pair registered on the mux(es) for this generation (a UDP mux and
++    /// a TCP mux share the connection's one pair).
+     mux_active_credentials: Option<(String, String)>,
+     /// ufrags a restart rotated away from, still routable until their grace ends.
+     mux_ufrag_expiry: VecDeque<(Instant, String)>,
++    /// The shared ICE-TCP listener this connection rides on, when it is muxed. Mutually
++    /// exclusive with binding `tcp_addrs` per connection; see
++    /// [`tcp_mux`](crate::peer_connection::transport::tcp_mux). Only the passive side is
++    /// muxed — active ICE-TCP connects are outbound dials and need no shared listener.
++    tcp_mux: Option<Arc<dyn TCPMux>>,
++    /// Poll the dispatch channel directly so its closure wakes the driver.
++    tcp_mux_conn: Option<(TCPMuxConnHandle, Arc<TcpMuxedConn>)>,
+     mdns: MulticastDNS,
+     ice_servers: Vec<RTCIceServer>,
+     ice_gather_policy: RTCIceTransportPolicy,
+@@ -616,6 +625,7 @@ where
+         udp_addrs: Vec<A>,
+         tcp_addrs: Vec<A>,
+         udp_mux: Option<Arc<dyn UDPMux>>,
++        tcp_mux: Option<Arc<dyn TCPMux>>,
+         mux_pinned_credentials: Option<(String, String)>,
+         mdns: MulticastDNS,
+         ice_servers: Vec<RTCIceServer>,
+@@ -645,7 +655,7 @@ where
+             mdns_socket: None,
+             udp_sockets: HashMap::new(),
+             gso_scratch: Vec::new(),
+-            tcp_transport: RTCTcpTransport::new(HashMap::new()),
++            tcp_transport: RTCTcpTransport::default(),
+             tcp_passive: TcpPassiveDialer::default(),
+             ice_gathering_active: false,
+             stun_gathering_complete: false,
+@@ -655,10 +665,12 @@ where
+             udp_addrs,
+             tcp_addrs,
+             udp_mux,
++            tcp_mux,
+             mux_pinned_credentials,
+             mux_conn: None,
+             mux_active_credentials: None,
+             mux_ufrag_expiry: VecDeque::new(),
++            tcp_mux_conn: None,
+             mdns,
+             
+```
+
+**File**: `src/peer_connection/mod.rs` (modified, +41/-15)
+```diff
+@@ -89,7 +89,7 @@ use crate::media_stream::track_local::TrackLocalEvent;
+ use crate::media_stream::track_local::static_rtp::TrackLocalStaticRTP;
+ use crate::media_stream::track_remote::TrackRemoteEvent;
+ use crate::peer_connection::driver::PeerConnectionDriverEvent;
+-use crate::peer_connection::transport::udp_mux;
++use crate::peer_connection::transport::{tcp_mux, udp_mux};
+ use crate::rtp_transceiver::rtp_sender::RtpSenderImpl;
+ pub use rtc::interceptor::Registry;
+ 
+@@ -189,6 +189,7 @@ pub struct PeerConnectionBuilder<A: ToSocketAddrs> {
+     udp_addrs: Vec<A>,
+     tcp_addrs: Vec<A>,
+     udp_mux: Option<Arc<dyn udp_mux::UDPMux>>,
++    tcp_mux: Option<Arc<dyn tcp_mux::TCPMux>>,
+     dedicated_reactor_pool_size: usize,
+     data_channel_send_buffer_limit: usize,
+     /// Held rather than forwarded immediately, so [`build`](Self::build) can resolve the crypto
+@@ -205,6 +206,7 @@ impl<A: ToSocketAddrs> Default for PeerConnectionBuilder<A> {
+             udp_addrs: vec![],
+             tcp_addrs: vec![],
+             udp_mux: None,
++            tcp_mux: None,
+             dedicated_reactor_pool_size: 0,
+             setting_engine: SettingEngine::default(),
+             // `usize::MAX` = unbounded: no send back-pressure unless the application
+@@ -311,6 +313,21 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+         self
+     }
+ 
++    /// Shares one ICE-TCP listener across connections instead of binding per connection.
++    ///
++    /// The TCP sibling of [`with_udp_mux`](Self::with_udp_mux), for networks that block UDP:
++    /// the mux owns the listener and dispatches each accepted stream to its connection by the
++    /// ufrag in its first STUN frame. Only the passive side is multiplexed — active ICE-TCP
++    /// connects are outbound dials and work with or without a mux. See [`tcp_mux`].
++    ///
++    /// Mutually exclusive with [`with_tcp_addrs`](Self::with_tcp_addrs), and combinable with
++    /// [`with_udp_mux`](Self::with_udp_mux): one connection may ride both muxes, and the same
++    /// credentials (pinned or agent-generated) are registered on both.
++    pub fn with_tcp_mux(mut self, tcp_mux: Arc<dyn tcp_mux::TCPMux>) -> Self {
++        self.tcp_mux = Some(tcp_mux);
++        self
++    }
++
+     /// Set the size of the dedicated reactor pool used. Defaults to `0`, means disabled.
+     /// Values above `1024` are clamped down to it.
+     ///
+@@ -399,8 +416,10 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+         // the driver here and registered eagerly at the first bind — a duplicate pinned ufrag
+         // then fails this `build` the way a failed bind does.
+         // A partial pair is completed by the agent and registered from SDP. Remember
+-        // either pinned value because it would be reused on an ICE restart.
+-        let mux_pinned_credentials = if self.udp_mux.is_some() {
++        // either pinned value because it would be reused on an ICE restart. One pinned pair
++        // covers both muxes.
++        let muxed = self.udp_mux.is_some() || self.tcp_mux.is_some();
++        let mux_pinned_credentials = if muxed {
+             let (ufrag, pwd) = self.setting_engine.ice_credentials();
+             if !ufrag.is_empty() || !pwd.is_empty() {
+                 Some((ufrag.to_owned(), pwd.to_owned()))
+@@ -410,18 +429,22 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+         } else {
+             None
+         };
+-        let udp_mux = if let Some(mux) = self.udp_mux {
+-            if !self.udp_addrs.is_empty() {
+-                return Err(Error::Other(
+-                    "`with_udp_addrs` and `with_udp_mux` are mutually exclusive: the mux owns \
+-                     the socket, there is nothing left to bind"
+-                        .to_owned(),
+-                ));
+-            }
+-            Some(mux)
+-        } else {
+-            None
+-        };
++        if self.udp_mux.is_some() && !self.udp_addrs.is_empty() {
++            return Err(Error::Other(
++                "`with_udp_addrs` and `with_udp_mux` are mutually exclusive: the mux owns \
++                 the socket, there is nothing left to bind"
++                    .to_owned(),
++            ));
++        }
++        if self.tcp_mux.is_some() && !self.tcp_addrs.is_empty() {
++            return Err(Error::Other(
++                "`with_tcp_addrs` and `with_tcp_mux` are mutually exclusive: the mux owns \
++                 the listener, there is nothing left to bind"
++                    .to_owned(),
++            ));
++        }
++        let udp_mux = self.udp_mux;
++        let tcp_mux = self.tcp_mux;
+ 
+         let mdns = self.setting_engine.multicast_dns().clone();
+         let turn_allocation_refresh_interval_cap =
+@@ -459,6 +482,7 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
+             self.udp_addrs,
+             self.tcp_addrs,
+             udp_mux,
++            tcp_mux,
+             mux_pinned_credentials,
+             self.dedicated_reactor_pool_size,
+             data_channel_send_buffer_limit,
+@@ -109
+```
+
+---
+
+### Incident Patch 3: `b38bd02d` (2026-12-13)
+**Commit Message**: fix(driver): flush outbound writes after polling events and reads (#1003)
+
+* fix(driver): flush outbound writes after polling events and reads
+
+Previously, PeerConnectionDriver::event_loop ran poll_writes() before poll_events() and poll_reads(), then immediately called poll_timeout() and slept in select!.
+
+Root cause:
+- core.poll_event() dispatches DTLSHandshakeComplete (starting the SCTP association and queuing SCTP INIT) and SCTPHandshakeComplete (dialing in-band data channels and queuing DCEP DATA_CHANNEL_OPEN). Because poll_writes() had already run, those newly queued packets stayed buffered in core until the next timer wakeup — typically the ICE keep-alive tick (2 s default).
+- turn_relayer.poll_read() delivered decapsulated TURN relay packets into core.handle_read() inside poll_reads(), after both poll_writes() and poll_events(). Furthermore, turn_relayer.handle_read() buffers DataIndication/ChannelData inside the client's event queue until turn_relayer.poll_event() moves them into poll_read().
+
+Fix:
+- Split poll_events() into poll_transport_events() (stun_gatherer + turn_relayer) and poll_core_events() so transport events decapsulate TURN traffic into turn_relayer.poll_read(
+
+**File**: `src/peer_connection/driver.rs` (modified, +78/-28)
+```diff
+@@ -721,7 +721,7 @@ where
+             // bind has no previous generation to release.
+             if self.turn_relayer.has_clients() {
+                 self.turn_relayer.close()?;
+-                self.poll_writes().await?;
++                let _ = self.poll_writes().await?;
+             }
+             // The relayer is replaced below; hand back its TCP connections first, or nothing
+             // ever closes them.
+@@ -1299,14 +1299,7 @@ where
+                 return Ok(());
+             }
+ 
+-            // Clear the coalescing write-flush gate BEFORE draining. `poll_writes`
+-            // drains the core unconditionally, so clearing here can never strand
+-            // data: a send that set the flag is either already enqueued (drained
+-            // this iteration) or enqueues a fresh `WriteNotify` for the next one.
+-            self.inner.write_pending.store(false, Ordering::Release);
+-            self.poll_writes().await?;
+-            self.poll_events().await;
+-            self.poll_reads().await?;
++            self.process_pending().await?;
+ 
+             // Wake senders blocked in `DataChannel::writable()`: the poll_* passes above
+             // applied any SCTP buffer releases (acked/abandoned bytes) to the per-channel
+@@ -2665,7 +2658,57 @@ where
+         }
+     }
+ 
+-    async fn poll_writes(&mut self) -> Result<()> {
++    /// One pass over everything a wakeup can have made ready, in dependency order, so the
++    /// whole reaction chain is sent before `poll_timeout()` arms timers and `select!` sleeps:
++    ///
++    /// 1. Gatherer and relayer events. `turn_relayer.poll_event()` moves decapsulated
++    ///    `DataIndication`/`ChannelData` into `turn_relayer.poll_read()`, and newly gathered
++    ///    local candidates reach the core.
++    /// 2. Relayed traffic into `core.handle_read()`.
++    /// 3. Core events. Taking them out of the core is protocol work (`DTLSHandshakeComplete`
++    ///    queues SCTP `INIT`, `SCTPHandshakeComplete` queues DCEP `DATA_CHANNEL_OPEN`), but
++    ///    dispatching them runs application callbacks, which the driver awaits. So everything
++    ///    already queued — a `DATA_CHANNEL_ACK` for an `OPEN` just read, an `INIT` — is sent
++    ///    first: a slow `on_data_channel()` must not hold back the peer's handshake.
++    /// 4. Core media and data, which can raise SCTP window-update SACKs.
++    /// 5. Everything queued since, including writes the callbacks made.
++    ///
++    /// A failed gatherer or relayer write retires that client and queues its completion
++    /// event, so the pass repeats until no write fails. Bounded by the number of clients.
++    async fn process_pending(&mut self) -> Result<()> {
++        loop {
++            self.poll_transport_events().await;
++            self.poll_turn_reads().await?;
++            let core_events = Self::drain_core_events(self.inner.clone()).await;
++            let mut write_failed = false;
++            if !core_events.is_empty() {
++                write_failed |= self.send_queued().await?;
++            }
++            for event in core_events {
++                self.handle_rtc_event(event).await;
++            }
++            self.poll_reads().await?;
++            write_failed |= self.send_queued().await?;
++            if !write_failed {
++                return Ok(());
++            }
++        }
++    }
++
++    /// Clears the coalescing write-flush gate, then sends everything queued. Clearing it right
++    /// before the drain keeps the invariant that a send racing with `drain_core_writes` is
++    /// either drained here or leaves a `WriteNotify` for the next iteration. Returns whether a
++    /// gatherer or relayer write failed.
++    async fn send_queued(&mut self) -> Result<bool> {
++        self.inner.write_pending.store(false, Ordering::Release);
++        self.poll_writes().await
++    }
++
++    /// Flushes outbound STUN, TURN, and core packets; returns `true` if any gatherer/relayer
++    /// write failed and queued a `SocketWriteFailure` completion event.
++    async fn poll_writes(&mut self) -> Result<bool> {
++        let mut had_write_failure = false;
++
+         // 1.a stun_gatherer poll_write()
+         while let Some(msg) = self.stun_gatherer.poll_write() {
+             let four_tuple: FourTuple = FourTuple::from(&msg.transport);
+@@ -2674,6 +2717,7 @@ where
+                     "Failed to write packet to {:?} from {:?}: {}",
+                     four_tuple.peer_addr, four_tuple.local_addr, err
+                 );
++                had_write_failure = true;
+                 if let Err(err) = self
+                     .stun_gatherer
+                     .handle_event(RTCStunGatherEventIn::SocketWriteFailure(four_tuple))
+@@ -2687,7 +2731,9 @@ where
+         }
+ 
+         // 1.b turn_relayer poll_write()
+-        self.flush_turn_relayer_writes().await;
++        if self.flush_turn_relayer_writes().await {
++            had_write_failure = true;
++        }
+ 
+         // 1.c peer_connection poll_write() - Send all outgoing packe
+```
+
+**File**: `tests/data_channel_opens_without_keepalive_tick.rs` (added, +416/-0)
+```diff
+@@ -0,0 +1,416 @@
++//! Regression test for webrtc#986: DataChannel opens must not wait for the next ICE keep-alive tick.
++//!
++//! When a handshake completes, `core.poll_event()` dispatches `DTLSHandshakeComplete` (which
++//! initiates the SCTP association) and `SCTPHandshakeComplete` (which emits DCEP
++//! `DATA_CHANNEL_OPEN`). If `poll_writes()` only runs before `poll_events()` / `poll_reads()`,
++//! those newly queued packets stay buffered inside the core until the next timer wakeup — on an
++//! idle connected link, the ICE keep-alive interval.
++//!
++//! With a long keep-alive interval (10 s), a stalled flush waits for whatever wakes the driver
++//! next — a retransmission timer, from about 1 s, or a stray packet. A healthy driver opens the
++//! channel within a millisecond or two of `Connected`, so the offerer's open is bounded at
++//! 500 ms: below the retransmission timers, with wide headroom for a loaded machine.
++//!
++//! The driver awaits application callbacks, so it must also send what the protocol already
++//! queued before running them: the slow-callback variants hold the answerer's
++//! `on_data_channel()` for 3 s, and the offerer's channel must still open within that bound,
++//! because its `DATA_CHANNEL_ACK` was queued before the callback ran.
++
++use anyhow::Result;
++use futures::FutureExt;
++use rtc::stun::attributes::{ATTR_NONCE, ATTR_REALM, ATTR_USERNAME};
++use rtc::stun::error_code::CODE_UNAUTHORIZED;
++use rtc::stun::integrity::MessageIntegrity;
++use rtc::stun::message::{
++    CLASS_ERROR_RESPONSE, CLASS_INDICATION, CLASS_SUCCESS_RESPONSE, Getter, METHOD_ALLOCATE,
++    METHOD_CHANNEL_BIND, METHOD_CREATE_PERMISSION, METHOD_DATA, METHOD_REFRESH, METHOD_SEND,
++    Message as StunMessage, MessageType, Setter, TransactionId,
++};
++use rtc::stun::textattrs::{Nonce, Realm, Username};
++use rtc::turn::proto::chandata::ChannelData;
++use rtc::turn::proto::channum::ChannelNumber;
++use rtc::turn::proto::data::Data;
++use rtc::turn::proto::lifetime::Lifetime;
++use rtc::turn::proto::peeraddr::PeerAddress;
++use rtc::turn::proto::relayaddr::RelayedAddress;
++use std::collections::HashMap;
++use std::net::SocketAddr;
++use std::sync::Arc;
++use std::time::Duration;
++
++use webrtc::data_channel::{DataChannel, DataChannelEvent};
++use webrtc::peer_connection::{
++    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCConfigurationBuilder,
++    RTCIceGatheringState, RTCIceServer, RTCIceTransportPolicy, RTCPeerConnectionState,
++    RTCSessionDescription, SettingEngineBuilder,
++};
++use webrtc::runtime::{Receiver, Runtime, Sender, channel};
++
++mod common;
++use common::{block_on, runtime, timeout};
++
++const LONG_KEEP_ALIVE: Duration = Duration::from_secs(10);
++const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
++const OPEN_TIMEOUT: Duration = Duration::from_secs(2);
++/// The bound under test: the offerer's channel opening, counted from `Connected`.
++const PROMPT_OPEN: Duration = Duration::from_millis(500);
++/// How long the slow-callback variants hold the answerer's `on_data_channel()`.
++const SLOW_CALLBACK: Duration = Duration::from_secs(3);
++const TURN_USER: &str = "user";
++const TURN_PASS: &str = "pass";
++const TURN_REALM: &str = "webrtc.rs";
++
++fn sign_turn_response(response: &mut StunMessage, request: &StunMessage) {
++    let mut username = Username::new(ATTR_USERNAME, String::new());
++    username.get_from(request).expect("authenticated request");
++    let provider = rtc::crypto::default_provider().expect("built-in crypto provider");
++    MessageIntegrity::new_long_term_integrity_with_provider(
++        username.text,
++        TURN_REALM.to_owned(),
++        TURN_PASS.to_owned(),
++        provider.crypto(),
++    )
++    .expect("derive TURN key")
++    .add_to(response)
++    .expect("sign TURN response");
++}
++
++async fn spawn_mock_turn_relay(runtime: &Arc<dyn Runtime>) -> Result<(SocketAddr, Sender<()>)> {
++    let client_std = std::net::UdpSocket::bind("127.0.0.1:0")?;
++    client_std.set_nonblocking(true)?;
++    let turn_addr = client_std.local_addr()?;
++    let client_sock = runtime.wrap_udp_socket(client_std)?;
++
++    let relay_std = std::net::UdpSocket::bind("127.0.0.1:0")?;
++    relay_std.set_nonblocking(true)?;
++    let relay_addr = relay_std.local_addr()?;
++    let relay_sock = runtime.wrap_udp_socket(relay_std)?;
++
++    let (stop_tx, mut stop_rx) = channel::<()>(1);
++    runtime.spawn(Box::pin(async move {
++        let mut client_buf = vec![0u8; 4096];
++        let mut relay_buf = vec![0u8; 4096];
++        let mut client_addr: Option<SocketAddr> = None;
++        let mut peer_to_chan: HashMap<SocketAddr, ChannelNumber> = HashMap::new();
++        let mut chan_to_peer: HashMap<ChannelNumber, SocketAddr> = HashMap::new();
++
++        loop {
++            futures::select! {
++                _ = stop_rx.recv().fuse() => break,
++                res = client_sock.recv_from(&mut client_buf).fuse() => {
++                    let Ok((n, from)) = res else { break; };
++                    client_addr 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1003** (2026-12-13): fix(driver): flush outbound writes after polling events and reads (@Speedyzyzz)
+- **PR #993** (2026-12-13): [v0.17.x] webrtc: deliver queued data channel messages on a local close (@akirilyuk)
+- **PR #991** (closed): [v0.17.x] sctp: read queued data before a stream reset and never miss the read wakeup (v0.17.x) (@akirilyuk)
+- **PR #990** (2026-12-13): fix(peer_connection): make mDNS socket binding opportunistic in bind_transports (@alinejun)
+- **PR #988** (closed): [v0.17.x] dtls: support ECDSA P-384 certificate keys (@max3584)
 - **PR #984** (2026-12-06): fix(util): enumerate interfaces on tvOS (@jmonster)
-- **PR #977** (closed): feat(peer_connection): with_udp_sockets for application-made UDP sockets (@Origami74)
-- **PR #974** (2026-11-30): [v0.22.x] fix(data_channel): reject closing channels before waiting for credit (@rainliu)
-- **PR #973** (2026-11-30): [v0.22.x] fix(data_channel): register local receivers before driver dispatch (@rainliu)
-- **PR #972** (2026-11-30): [v0.22.x] fix(ice): dial passive ICE-TCP candidates carried in the remote SDP (@rainliu)
-- **PR #971** (2026-11-30): Revert "fix(ice): dispatch passive tcp candidates from non-trickle sdp" (@rainliu)
 
 ---
 
@@ -3221,13 +3975,13 @@ and a clock-driving block_on helper, so both
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN 
+## X. webrtc): multiplex peer connections over a single UDP socket (UDPMux)
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0006d5fd`: webrtc): resilient ICE server gathering: bounded concurrent DNS, per-entry TURN URL isolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ec11128`: webrtc): multiplex peer connections over a single UDP socket (UDPMux). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3235,21 +3989,20 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **ICE server hostnames resolve concurrently, off the driver loop, with a per-server timeout,
-  and one invalid TURN server entry no longer aborts the gather** (surfaced by
-  [live777#499](https://github.com/binbat/live777/issues/499)). Both gatherers resolved server
-  hostnames one at a time with no bound, inside the driver's event loop, so a slow or
-  black-holed resolver froze the whole peer — candidate delivery, media, consent checks —
-  unboundedly, and N slow servers cost N times the delay. Resolutions now run concurrently in a
-  task of their own, each capped at a 5 s `DNS_RESOLUTION_TIMEOUT`, and report back to the
-  driver when done; literal addresses still resolve inline. Host candidates go out at once,
-  and a STUN or TURN server that never answers is skipped with a warning while the rest gather
-  normally.
-  Separately, `RTCTurnRelayer::gather` propagated `RTCIceServer::urls()` validation errors, so
-  one entry that fails validation — a `turn:` URL without credentials, a malformed URL — cost
-  the relay candidates of *every* entry; the entry is now skipped, matching the STUN
-  gatherer's per-URL behavior. Crate-internal DNS hooks on `MockRuntime` (delayed and
-  never-a
+- **UDP multiplexing: many peer connections over one shared UDP socket** — new
+  `webrtc::peer_connection::transport::udp_mux` module with a `UDPMux` trait and the built-in
+  `UDPMuxDefault`. Handing one mux to every `PeerConnectionBuilder::with_udp_mux` serves any
+  number of connections from a single fixed UDP port (the SRS/mediamtx deployment shape),
+  where a pinned `with_udp_addrs` port fails the second connection's bind with `EADDRINUSE`.
+  The mux's reader demultiplexes inbound datagrams by the local ICE ufrag in each STUN check,
+  trusted only when its `MESSAGE-INTEGRITY` verifies against that connection's ICE password,
+  and by learnt peer address for ufrag-less traffic (DTLS/SRTP/SRTCP). Candidates are
+  advertised per interface on the mux's port, with inbound packets attributed to an interface
+  via `RecvMeta::dst_ip` (packet info) and outbound ones pinned with `Transmit::src_ip` on a
+  wildcard listen. Muxed connections gather host candidates only (the restriction Pion's
+  `ICEUDPMux` documents). A connection registers the ICE credentials its local description
+  carries, at each gathering phase, so an ICE restart rotates the mux's routing ufrag as
+  RFC 8445 §9 requires
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3259,7 +4012,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0006d5fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ec11128` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -925,8 +925,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.2",
     "sourceVersion": "hf-zai-org-glm-5.2",
     "license": "Open-Source",
-    "contentHash": "db93f19af0f8d350d80284f80043ab280e988a125d0d3bf7489d24d62474a2f9",
-    "lastHarvestedAt": "2026-12-12T02:00:41.089Z",
+    "contentHash": "ad2e5c23a51f6321afa4622026aaa50a60871bcee7ed518e0a2014e015055d05",
+    "lastHarvestedAt": "2026-12-13T22:03:06.722Z",
     "learningId": "learn-huggingface-zai-org-glm-5-2"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
@@ -5043,10 +5043,10 @@
     "repository": "webrtc-rs/webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/webrtc-rs/webrtc",
-    "sourceVersion": "20928618",
+    "sourceVersion": "8e79a67a",
     "license": "Apache-2.0",
-    "contentHash": "02b78c202e12f38cc2f55f6b25da943c77c956d32418298c33d0a9e869dcbfa5",
-    "lastHarvestedAt": "2026-12-08T13:06:45.638Z",
+    "contentHash": "0f28a65ed278b611500dfb0339aa124fdb22aa3fec4adb490f81ce79d682e1f2",
+    "lastHarvestedAt": "2026-12-13T22:03:09.482Z",
     "learningId": "learn-github-webrtc-rs-webrtc"
   },
   "midudev-preguntas-entrevista-react": {
@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "bdaa084f",
+    "sourceVersion": "79f03783",
     "license": "MIT",
-    "contentHash": "50c1e7fbe401b1bae2f3f03b8eceeb88c4f7def4e390072513344eec7d07d4ff",
-    "lastHarvestedAt": "2026-12-12T02:00:48.887Z",
+    "contentHash": "cebd32d2374844a3900490dacdf9d0d0b76e8d3e0892064651919f2421c9def3",
+    "lastHarvestedAt": "2026-12-13T22:03:16.170Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {

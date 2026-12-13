@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T21:49:38.792Z",
-  "total_cycles_completed": 17647,
-  "total_learnings_persisted": 17647,
-  "total_rules_promoted": 15034,
+  "last_updated": "2026-12-13T22:03:16.177Z",
+  "total_cycles_completed": 17650,
+  "total_learnings_persisted": 17650,
+  "total_rules_promoted": 15036,
   "history": [
-    {
-      "timestamp": "2026-12-12T19:26:44.407Z",
-      "repository": "tencent/Hy-Memory-30B-A3B",
-      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T19:26:46.586Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T19:26:59.611Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T19:41:24.224Z",
       "repository": "xevrion/hatchzip",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-13T21:49:38.792Z",
       "repository": "ZSeven-W/openpencil",
       "learningId": "learn-github-zseven-w-openpencil",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T22:03:06.731Z",
+      "repository": "zai-org/GLM-5.2",
+      "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T22:03:09.490Z",
+      "repository": "webrtc-rs/webrtc",
+      "learningId": "learn-github-webrtc-rs-webrtc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T22:03:16.177Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
