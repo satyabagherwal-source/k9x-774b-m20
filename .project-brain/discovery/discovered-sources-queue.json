@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T02:06:13.916Z",
+  "updated_at": "2026-12-13T02:28:59.638Z",
   "stats": {
-    "total_discovered": 17757,
-    "approved_pending_harvest": 16891,
+    "total_discovered": 17761,
+    "approved_pending_harvest": 16895,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16832,
+      "COMMUNITY_AND_EXPERT": 16836,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -384622,6 +384622,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
         "fileName": "hf-bilgem-ai-bilge-9b-base-learnings.md"
+      }
+    },
+    "SRC-E3D1E7732200": {
+      "id": "SRC-E3D1E7732200",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "title": "https://github.com/wrong-nebula/sculta",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:28:57.905Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wrong-nebula-sculta-learnings.md",
+        "fileName": "wrong-nebula-sculta-learnings.md"
+      }
+    },
+    "SRC-4D029EE4116B": {
+      "id": "SRC-4D029EE4116B",
+      "url": "https://cluster-a.local/",
+      "title": "https://cluster-a.local/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:28:59.352Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-1AE9BF4C768E": {
+      "id": "SRC-1AE9BF4C768E",
+      "url": "https://github.com/meshery/meshery/nCheck",
+      "title": "https://github.com/meshery/meshery/nCheck",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:28:59.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-F046835E7225": {
+      "id": "SRC-F046835E7225",
+      "url": "https://kubernetes.io/blog/2020/04/02/improvements-to-the-ingress-api-in-kubernetes-1.18",
+      "title": "https://kubernetes.io/blog/2020/04/02/improvements-to-the-ingress-api-in-kubernetes-1.18",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T02:28:59.638Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

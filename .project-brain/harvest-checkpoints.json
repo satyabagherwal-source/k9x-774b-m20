@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T02:05:35.799Z",
+  "last_updated": "2026-12-13T02:28:53.946Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "0a80bd73bddcdc6639c30db9d3bbf2b5b2bad6a7eb57eb559e0a312bb60c48e7",
-      "verified_at": "2026-12-12T03:35:45.729Z",
+      "content_hash": "0381b58c54354c51f11820d2bd6e27a313df6e29c99cd8dc7e7df4b090019b16",
+      "verified_at": "2026-12-13T02:28:53.945Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T03:35:45.729Z"
+      "last_updated": "2026-12-13T02:28:53.945Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -22424,6 +22424,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-13T02:05:23.184Z"
+    },
+    "wrong-nebula/sculta": {
+      "repository": "wrong-nebula/sculta",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-wrong-nebula-sculta",
+      "content_hash": "4da960f2255d2eff498f45eaa9102835e1625971ec7b634d6a3446be12e9fc75",
+      "verified_at": "2026-12-13T02:28:40.760Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-13T02:28:40.760Z"
     }
   },
   "repos": {

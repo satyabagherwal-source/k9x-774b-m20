@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-RQX0",
-    "timestamp": "2026-12-11T08:18:23.364Z",
-    "repository": "3441293738/creatorhub",
-    "learningId": "learn-github-3441293738-creatorhub",
-    "contentHash": "d14a28cb8a48610cf8b5d4de4beffe22516a9256b533c55e59ebe0aae8e2d65c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-LQD0",
-    "timestamp": "2026-12-11T08:41:42.324Z",
-    "repository": "google/embeddinggemma-2",
-    "learningId": "learn-huggingface-google-embeddinggemma-2",
-    "contentHash": "145a95f8d96164c3261cdc335887d043899bb855659e4acd3f4a97d0d5893272",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-LW35",
     "timestamp": "2026-12-11T08:41:49.745Z",
     "repository": "rustls/rustls",
@@ -7490,6 +7460,36 @@
     "repository": "encoredev/encore",
     "learningId": "learn-github-encoredev-encore",
     "contentHash": "b04b9a484bb66ca639c317652636d1717a31fc7abead4e08d179152505433fa6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-5PYE",
+    "timestamp": "2026-12-13T02:28:40.742Z",
+    "repository": "wrong-nebula/sculta",
+    "learningId": "learn-github-wrong-nebula-sculta",
+    "contentHash": "4da960f2255d2eff498f45eaa9102835e1625971ec7b634d6a3446be12e9fc75",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-604R",
+    "timestamp": "2026-12-13T02:28:53.931Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "0381b58c54354c51f11820d2bd6e27a313df6e29c99cd8dc7e7df4b090019b16",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

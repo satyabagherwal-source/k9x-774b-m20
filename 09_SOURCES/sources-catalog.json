@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "17089818",
+    "sourceVersion": "4ded9e6a",
     "license": "Apache-2.0",
-    "contentHash": "0a80bd73bddcdc6639c30db9d3bbf2b5b2bad6a7eb57eb559e0a312bb60c48e7",
-    "lastHarvestedAt": "2026-12-12T03:35:45.713Z",
+    "contentHash": "0381b58c54354c51f11820d2bd6e27a313df6e29c99cd8dc7e7df4b090019b16",
+    "lastHarvestedAt": "2026-12-13T02:28:53.937Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -14808,5 +14808,15 @@
     "contentHash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
     "lastHarvestedAt": "2026-12-13T02:05:23.172Z",
     "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base"
+  },
+  "wrong-nebula-sculta": {
+    "repository": "wrong-nebula/sculta",
+    "platform": "github",
+    "sourceUrl": "https://github.com/wrong-nebula/sculta",
+    "sourceVersion": "e6abfe43",
+    "license": "GPL-3.0",
+    "contentHash": "4da960f2255d2eff498f45eaa9102835e1625971ec7b634d6a3446be12e9fc75",
+    "lastHarvestedAt": "2026-12-13T02:28:40.749Z",
+    "learningId": "learn-github-wrong-nebula-sculta"
   }
 }

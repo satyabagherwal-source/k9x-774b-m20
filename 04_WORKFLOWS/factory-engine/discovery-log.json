@@ -24100,5 +24100,20 @@
     "downloads": 2076,
     "qualityScore": 5100,
     "discoveredAt": "2026-12-13T02:03:08.389Z"
+  },
+  {
+    "name": "sculta",
+    "fullName": "wrong-nebula/sculta",
+    "url": "https://github.com/wrong-nebula/sculta",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+    "stars": 19878,
+    "forks": 1562,
+    "openIssues": 161,
+    "language": "Rust",
+    "qualityScore": 10858,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-13T02:24:57.922Z"
   }
 ]

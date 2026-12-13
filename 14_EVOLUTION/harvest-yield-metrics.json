@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T02:05:35.795Z",
-  "total_cycles_completed": 17493,
-  "total_learnings_persisted": 17493,
-  "total_rules_promoted": 14915,
+  "last_updated": "2026-12-13T02:28:53.943Z",
+  "total_cycles_completed": 17495,
+  "total_learnings_persisted": 17495,
+  "total_rules_promoted": 14917,
   "history": [
-    {
-      "timestamp": "2026-12-12T07:06:50.383Z",
-      "repository": "InsertKoinIO/koin",
-      "learningId": "learn-github-insertkoinio-koin",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T07:06:54.145Z",
-      "repository": "argoproj/argo-workflows",
-      "learningId": "learn-github-argoproj-argo-workflows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T07:07:01.072Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T02:05:35.795Z",
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T02:28:40.757Z",
+      "repository": "wrong-nebula/sculta",
+      "learningId": "learn-github-wrong-nebula-sculta",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T02:28:53.943Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T02:17:55.002Z",
-  "total_records": 3963,
+  "last_updated": "2026-12-13T02:29:01.857Z",
+  "total_records": 3965,
   "domains": {
     "A": {
       "total": 40,
@@ -3641,7 +3641,7 @@
       ]
     },
     "K": {
-      "total": 312,
+      "total": 314,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3954,7 +3954,9 @@
         "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g",
         "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate",
         "DOM-K-2421B851",
-        "DOM-K-AC3C0E39"
+        "DOM-K-AC3C0E39",
+        "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-learnings-core-invariants"
       ]
     },
     "L": {
@@ -10696,8 +10698,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "668808e7e4c1bcf8fd45235b2ba3ca8b8f3ca854c117ca68cbdda2c9e16ff0aa",
-      "created_at": "2026-12-13T02:17:51.634Z"
+      "content_hash": "97a19ede1bca3270e44593129ad55854ab6f8c9dbe96e8cd09933b70671e7048",
+      "created_at": "2026-12-13T02:29:01.857Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -28905,8 +28907,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "3da9d09f4a7ca05d29d000564a15cb3ecd9bef719098144ee61e673efb9cb952",
-      "created_at": "2026-12-10T08:06:47.589Z"
+      "content_hash": "c0e0f4b286bc40d777a86566e08a4dbbba37ad1b1292df1951c45285dcd24838",
+      "created_at": "2026-12-13T02:28:54.561Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -28932,8 +28934,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "f7afebb86e87c39a4bb5e68073c525537d62e5840379fdfa917ff3e6807b507d",
-      "created_at": "2026-12-10T08:07:48.849Z"
+      "content_hash": "a45cc6c2c594484faf22a84b8001ae1a91a0affec68301670446015db2998702",
+      "created_at": "2026-12-13T02:29:00.320Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -69971,6 +69973,24 @@
       "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
       "content_hash": "753026eada526dcdaeac4c43f03e3939a0811ab77c0f4d76ccded29cc0483794",
       "created_at": "2026-12-13T02:06:14.588Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: wrong-nebula/sculta Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-wrong-nebula-sculta-quality-verification-intelligence-wrong-nebula-sculta-core-i.md",
+      "repository": "wrong-nebula/sculta",
+      "content_hash": "238b0dfa6e2acdcb3f30906e69d1b0a4bae772a9e85b7d9fb96b4c3eb1a8e1dd",
+      "created_at": "2026-12-13T02:28:41.403Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: wrong-nebula-sculta-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-wrong-nebula-sculta-learnings-quality-verification-intelligence-wrong-nebula-scu.md",
+      "repository": "wrong-nebula-sculta-learnings",
+      "content_hash": "999a41fc3b3de3dc88de87961f7ae7b6033fee0aa8aa4cb19855cff0c9a186a1",
+      "created_at": "2026-12-13T02:28:58.594Z"
     }
   }
 }

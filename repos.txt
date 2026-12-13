@@ -5936,3 +5936,7 @@ https://huggingface.co/facebook/grog3d
 # --- Automatically Discovered by AI Scout Engine [2026-12-13T02:05:16.312Z] ---
 # [HUGGINGFACE-AI-MODELS] BILGEM-AI/Bilge-9B-base (5100 score) - Verified Hugging Face Model: BILGEM-AI/Bilge-9B-base (310 likes, 2076 downloads)
 https://huggingface.co/BILGEM-AI/Bilge-9B-base
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-13T02:28:35.298Z] ---
+# [AI-AGENTS] wrong-nebula/sculta (10858 score) - A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative 
+https://github.com/wrong-nebula/sculta

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T02:17:56.642Z",
+  "last_updated": "2026-12-13T02:29:02.384Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T02:17:52.324Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-13T02:17:50.469Z",
+      "processed_at": "2026-12-13T02:29:00.894Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1058,7 +1058,7 @@
       "staged_for_review": 0
     },
     "meshery-meshery-learnings.md": {
-      "processed_at": "2026-12-12T03:35:55.428Z",
+      "processed_at": "2026-12-13T02:28:59.179Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4826,9 +4826,14 @@
       "processed_at": "2026-12-13T02:06:13.825Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "wrong-nebula-sculta-learnings.md": {
+      "processed_at": "2026-12-13T02:28:57.840Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10287,
+  "total_dossiers_evaluated": 10290,
   "total_canonical_promoted": 924,
-  "total_staged_for_review": 7632
+  "total_staged_for_review": 7635
 }

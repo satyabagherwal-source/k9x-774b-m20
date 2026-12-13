@@ -18580,3 +18580,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bilgem-ai-bilge-9b-base` | `https://huggingface.co/BILGEM-AI/Bilge-9B-base` | `hf-bilgem-` | Multi-dimensional audit evidence | 2026-12-13T02:05:23.172Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `7ae97094` | Multi-dimensional audit evidence | 2026-12-13T02:05:35.788Z |
 | `learn-dom-d-c8017691` | `project://hf-bilgem-ai-bilge-9b-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | 2026-12-13T02:06:13.825Z |
+| `learn-github-wrong-nebula-sculta` | `https://github.com/wrong-nebula/sculta` | `e6abfe43` | Multi-dimensional audit evidence | 2026-12-13T02:28:40.749Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `4ded9e6a` | Multi-dimensional audit evidence | 2026-12-13T02:28:53.937Z |
