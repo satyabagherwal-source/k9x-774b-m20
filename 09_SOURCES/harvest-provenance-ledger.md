@@ -18572,3 +18572,5 @@ Every entry in this ledger must capture:
 | `learn-github-crawlseo-crawlseo` | `https://github.com/crawlseo/crawlseo` | `e60997df` | Multi-dimensional audit evidence | 2026-12-13T00:24:27.787Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b30f3716` | Multi-dimensional audit evidence | 2026-12-13T00:24:38.946Z |
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `5c0ca1a7` | Multi-dimensional audit evidence | 2026-12-13T00:37:25.908Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `5c9ec222` | Multi-dimensional audit evidence | 2026-12-13T01:13:17.054Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `ed9fa610` | Multi-dimensional audit evidence | 2026-12-13T01:13:30.581Z |

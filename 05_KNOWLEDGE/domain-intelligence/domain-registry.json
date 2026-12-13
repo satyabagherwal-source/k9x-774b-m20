@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T01:03:21.579Z",
+  "last_updated": "2026-12-13T01:13:39.464Z",
   "total_records": 3960,
   "domains": {
     "A": {
@@ -10693,8 +10693,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "60a1428ee968b29583bfc4f0649636c6c233b90ac1dc615426d95cb6aa272e14",
-      "created_at": "2026-12-13T01:03:18.627Z"
+      "content_hash": "2a6bb409e71ec5a5c15bdaed38e22429ec1657ebb97cb02abe4662c7b5ea18fc",
+      "created_at": "2026-12-13T01:13:39.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20949,8 +20949,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "b62e510405ade8726e8cc798ca5ada4a15587120031e83b08d395f2716866755",
-      "created_at": "2026-12-11T04:42:58.486Z"
+      "content_hash": "c4cd1466ad6578d9c541500c3df74d8a56b3d445e490f0915e8e2d7324dee97f",
+      "created_at": "2026-12-13T01:13:17.698Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -20976,8 +20976,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "010d972ebce926920c10577ff32e1fc95bc14386648f3202e967f4418cf346f8",
-      "created_at": "2026-12-11T04:43:07.891Z"
+      "content_hash": "1645d7cff3b5b75f462d49aa8b8ff70ae39988e4adcad050351512378c19556f",
+      "created_at": "2026-12-13T01:13:35.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -39072,8 +39072,8 @@
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "1a3fd83413388a4bbae392f63b16977b7f97024ee63e76af64033a17b2272110",
-      "created_at": "2026-12-02T17:04:44.244Z"
+      "content_hash": "335148da372243f0efc9b7f4bc341ea88a114c68059e1e9b5612e106b8d3350d",
+      "created_at": "2026-12-13T01:13:31.176Z"
     },
     "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-learnings-core-in",
@@ -39081,8 +39081,8 @@
       "title": "Technical Construction Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-learnings-technical-construction-intelligence-materia.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "7fcbb51bd0b7ce481ce03e53b64efa6c28a77ef49fa80c00fdb677a4f2eb6377",
-      "created_at": "2026-12-02T17:04:49.781Z"
+      "content_hash": "4eaf9415546604f9aaf397e1b1409f6388786e96d420fca722b80102463cb1a3",
+      "created_at": "2026-12-13T01:13:37.904Z"
     },
     "domain_intelligence-content-information-intelligence-shiguangschedule-shiguangschedule-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-shiguangschedule-shiguangschedule-core-invarian",

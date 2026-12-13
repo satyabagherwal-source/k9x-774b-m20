@@ -18539,3 +18539,5 @@
 | `CYCLE-20261213-PZ7O` | `2026-12-13T00:24:27.780Z` | `crawlseo/crawlseo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13771` | Yes (`1dc991c9...`) |
 | `CYCLE-20261213-Q7TN` | `2026-12-13T00:24:38.939Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13772` | Yes (`0acf64c7...`) |
 | `CYCLE-20261213-6NM6` | `2026-12-13T00:37:25.902Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13773` | Yes (`6d214264...`) |
+| `CYCLE-20261213-GRGA` | `2026-12-13T01:13:17.050Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13774` | Yes (`1c4d9e55...`) |
+| `CYCLE-20261213-H1W1` | `2026-12-13T01:13:30.577Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13775` | Yes (`f84acf9a...`) |

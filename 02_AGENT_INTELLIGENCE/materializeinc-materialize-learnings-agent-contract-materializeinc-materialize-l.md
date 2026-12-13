@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T00:25:11.867Z",
+  "timestamp": "2026-12-13T01:13:37.511Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T00:25:11.867Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T01:13:37.511Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `0d58f005`  
+> **Source Version**: `ed9fa610`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T00:25:01.473Z  
+> **Timestamp**: 2026-12-13T01:13:29.227Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T00:25:01.467Z  
+> **Harvest Timestamp**: 2026-12-13T01:13:29.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6425 stars
+- **Stars / Engagement**: 6424 stars
 
 ---
 
@@ -1107,11 +1107,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41584** (2026-12-11): **ci: Nightly & flake fixes (2026-12-11)**
-  *Symptoms*: Based on - https://buildkite.com/materialize/nightly/builds/19420 - https://buildkite.com/materialize/test/builds/146789#01a2605c-2919-4f22-b41d-94ae3f641aad - https://buildkite.com/materialize/nightly/builds/19415#01a260eb-6944-4433-a752-f9c6f67e826f - https://buildkite.com/materialize/test/builds/146840#01a261ed-8c1f-4e99-a4c0-438440a0a047
+- **Issue #41618** (2026-12-12): **adapter: Preserve the scope of mod and pow in FROM during upgrades**
+  *Symptoms*: Replanning a stored view with implicit lateral scope can bind an outer column to a preceding FROM item. This can change the result or prevent startup if the query no longer plans or its persisted type changes.  Make the old non-lateral subquery explicit in pre-v26.55 catalogs. Extend TableFunctionsOrdinality to check that the materialized view keeps its values and column type across upgrades.  Existing views and materialized views affected by [SQL-926](https://linear.app/materializeinc/issue/SQL-926) therefore keep their wrong results: a column in the arguments of `mod` or `pow` in `FROM` still binds to the outer query, even where a preceding `FROM` item has a column of that name. Re-creating such an object from its original SQL gives the corrected binding, which can also change a column type or make a column reference ambiguous. Re-creating it from `SHOW CREATE` output taken after the upgrade keeps the old binding.  The migration logs an `error!` with the item id for each object it rewrites, so that Sentry shows how many objects keep the old binding. For other options for these objects, see [this Slack thread](https://materializeinc.slack.com/archives/CTESPM7FU/p1797104813309979?thread_ts=1797102730.432669&cid=CTESPM7FU).  Caused by #41289  Marking as release blocker since this would be a regression in v26.55 
 
-- **Issue #41583** (2026-12-11): **ci: Run the nightly on AWS spot instead of Hetzner**
-  *Symptoms*: Moves Hetzner steps of Nightly pipeline over to AWS spot, currently as an experiment, but might stay permanent. Requires https://github.com/MaterializeInc/i2/pull/4743 to be merged first.
+- **Issue #41614** (2026-12-12): **tests: update Linear keys of issues that moved to the SQL team**
+  *Symptoms*: Five Linear issues that test annotations and comments cite moved from the Database team to the SQL team, which gave them new keys. This updates the five references.  (Nothing was broken in the meantime, because the old keys still resolve in Linear and the closed-issue check treats a key it cannot find as open.)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1128,411 +1128,772 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bea2ddc5` (2026-12-11)
-**Commit Message**: ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for C dependencies (#40601)
+### Incident Patch 1: `1f2e16fb` (2026-12-12)
+**Commit Message**: fix(deps): update dependency @stripe/react-stripe-js to v8 (#41605)
 
-The C and C++ libraries cargo builds from source (librdkafka, jemalloc,
-RocksDB, OpenSSL, zstd, lz4, ...) are compiled with none of the standard
-exploit mitigations: `clusterd` on `main` has no `__stack_chk_fail`
-reference and no fortified libc call. librdkafka parses untrusted broker
-responses in both environmentd and clusterd, so a memory-safety bug
-there is the most direct path to code execution inside a tenant's
-environment.
+This PR contains the following updates:
 
-The CI builder image now exports `CFLAGS` and `CXXFLAGS` with
-`-fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3`,
-plus `-mbranch-protection=standard` on aarch64. The cc and cmake crates
-and the configure-based build scripts all honor these variables, so one
-setting covers every vendored library. Rust code is unaffected. A build
-that sets `CFLAGS` itself, such as a sanitizer build, replaces them.
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+|
+[@stripe/react-stripe-js](https://redirect.github.com/stripe/react-stripe-js)
+| [`^7.0.1` →
+`^8.0.0`](https://renovatebot.com/diffs/npm/@stripe%2freact-stripe-js/7.1.0/8.0.0)
+|
+![age](https://developer.mend.io/api/mc/badges/age/npm/@stripe%2freact-stripe-js/8.0.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@stripe%2freact-stripe-js/7.1.0/8.0.0?slim=true)
+|
 
-The release profile needs `-flto=thin` on top. `xcompile.cargo` takes it
-as `extra_cflags` and appends it to the environment's `CFLAGS` and
-`CXXFLAGS` in a shell wrapper, so the image's flags stay in place
-whether mzbuild runs inside the b
+---
 
-**File**: `bin/ci-builder` (modified, +9/-1)
+### Release Notes
+
+<details>
+<summary>stripe/react-stripe-js
+(@&#8203;stripe/react-stripe-js)</summary>
+
+###
+[`v8.0.0`](https://redirect.github.com/stripe/react-stripe-js/releases/tag/v8.0.0)
+
+[Compare
+Source](https://redirect.github.com/stripe/react-stripe-js/compare/v7.1.0...v8.0.0)
+
+<!-- Please group the following commits into one of the sections below.
+-->
+
+<!-- Remove empty sections when done. -->
+
+##### Changed
+
+- \[breaking] Remove FinancialAccountDisclosure; use TreasuryDisclosure
+instead
+([#&#8203;744](https://re
+
+**File**: `console/package.json` (modified, +1/-1)
 ```diff
-@@ -121,14 +121,22 @@ case "$arch_gcc" in
-     *) die "unknown host architecture \"$arch\"" ;;
- esac
- 
-+# Return address signing for the C and C++ dependencies, appended to CFLAGS
-+# and CXXFLAGS in ci/builder/Dockerfile. Only aarch64 has it.
-+c_branch_protection=""
-+if [[ "$arch_gcc" = aarch64 ]]; then
-+    c_branch_protection="-mbranch-protection=standard"
-+fi
-+
- docker_build_args="\
- --build-arg ARCH_GCC=$arch_gcc \
- --build-arg ARCH_GO=$arch_go \
- --build-arg RUST_VERSION=$rust_version \
- --build-arg RUST_DATE=$rust_date \
- --build-arg RUST_COMPONENTS=$rust_components \
- --build-arg RUST_CPU_TARGET=$rust_cpu_target \
----build-arg RUST_TARGET_FEATURES=$rust_target_features"
-+--build-arg RUST_TARGET_FEATURES=$rust_target_features \
-+--build-arg C_BRANCH_PROTECTION=$c_branch_protection"
- 
- uid=$(id -u)
- gid=$(id -g)
+@@ -54,7 +54,7 @@
+     "@rehookify/datepicker": "^6.6.8",
+     "@segment/analytics-next": "^1.84.3",
+     "@sentry/react": "^11.0.0",
+-    "@stripe/react-stripe-js": "^7.0.1",
++    "@stripe/react-stripe-js": "^8.0.0",
+     "@stripe/stripe-js": "^10.2.1",
+     "@tanstack/db": "0.15.2",
+     "@tanstack/react-db": "0.5.12",
 ```
 
-**File**: `ci/builder/Dockerfile` (modified, +9/-0)
+**File**: `console/yarn.lock` (modified, +5/-5)
 ```diff
-@@ -148,6 +148,7 @@ FROM ci-builder-min AS ci-builder-full
+@@ -2929,16 +2929,16 @@ __metadata:
+   languageName: node
+   linkType: hard
  
- ARG ARCH_GCC
- ARG ARCH_GO
-+ARG C_BRANCH_PROTECTION
+-"@stripe/react-stripe-js@npm:^7.0.1":
+-  version: 7.1.0
+-  resolution: "@stripe/react-stripe-js@npm:7.1.0"
++"@stripe/react-stripe-js@npm:^8.0.0":
++  version: 8.0.0
++  resolution: "@stripe/react-stripe-js@npm:8.0.0"
+   dependencies:
+     prop-types: "npm:^15.7.2"
+   peerDependencies:
+     "@stripe/stripe-js": ">=10.3.0 <11.0.0"
+     react: ">=16.8.0 <20.0.0"
+     react-dom: ">=16.8.0 <20.0.0"
+-  checksum: 10c0/8af95131b2ea91b54de5eedada591c8505f0e80a32a6d25f5f92ee0369fa561e628246a973fd025340a930082ff427700f9e260b758c0041c8ed36ea821d28d8
++  checksum: 10c0/b1c156e8cbb9997e4a1cbab8f41ea80aca7ba3b4e0f827427ed37170cb733de295e5a0f1ce2579edf39804dbfad6819301519897cd39b7759940181ff14fcc9b
+   languageName: node
+   linkType: hard
  
- WORKDIR /workdir
- 
-@@ -507,6 +508,14 @@ RUN curl -fsSL https://github.com/duckdb/duckdb/releases/download/v1.5.6/libduck
- # trustworthy on the first connection.
- COPY ssh_known_hosts /etc/ssh/ssh_known_hosts
- 
-+# Hardening for the C and C++ libraries that cargo builds from source
-+# (librdkafka, jemalloc, RocksDB, OpenSSL, zstd, ...). The cc and cmake
-+# crates and the configure-based build scripts all honor these variables,
-+# and a build that sets CFLAGS itself, such as a sanitizer build, replaces
-+# them. Rust code is unaffected. _FORTIFY_SOURCE is inert below -O1, so
-+# it only takes effect in the optimized profiles.
-+ENV CFLAGS="-fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3 $C_BRANCH_PROTECTION"
-+ENV CXXFLAGS="$CFLAGS"
- ENV LDFLAGS="-fuse-ld=lld -static-libstdc++"
- ENV RUSTFLAGS="-Clink-arg=-Wl,--compress-debug-sections=zstd -Clink-arg=-Wl,-O3 -Clink-arg=-fuse-ld=lld -Clink-arg=-Wl,--icf=all -Csymbol-mangling-version=v0 -Ctarget-cpu=$RUST_CPU_TARGET -Ctarget-feature=$RUST_TARGET_FEATURES --cfg=tokio_unstable"
- ENV PATH=/opt/google-cloud-sdk/bin:$PATH
-```
-
-**File**: `misc/python/materialize/mzbuild.py` (modified, +9/-3)
-```diff
-@@ -257,6 +257,7 @@ def build(
-         rustflags: list[str],
-         channel: str | None = None,
-         extra_env: dict[str, str] = {},
-+        extra_cflags: list[str] = [],
-     ) -> list[str]:
-         """Start a build invocation for the configured architecture."""
-         return xcompile.cargo(
-@@ -265,6 +266,7 @@ def build(
-             subcommand=subcommand,
-             rustflags=rustflags,
-             extra_env=extra_env,
-+            extra_cflags=extra_cflags,
-         )
- 
-     def tool(self, name: str) -> list[str]:
-@@ -763,6 +765,7 @@ def generate_cargo_build_command(
-             if rd.sanitizer != Sanitizer.none
-             else {}
-         )
-+        extra_cflags: list[str] = []
- 
-         # clang/lld `-22` suffixes must match the LLVM version of the rustc in
-         # rust-version (root Cargo.toml) and the apt.llvm.org release in
-@@ -776,13 +779,12 @@ def generate_cargo_build_command(
-             rustflags += [
-                 "-Clinker-plugin-lto",
-             ]
-+            extra_cflags = ["-flto=thin"]
-             extra_env = {
-                 "CC": "clang-22",
-                 "CXX": "clang++-22",
-                 "AR": "llvm-ar-22",
-                 "RANLIB": "llvm-ranlib-22",
--                "CFLAGS": "-flto=thin",
--                "CXXFLAGS": "-flto=thin",
-                 # `-static-libstdc++` is unused when clang links a C program,
-                 # and jemalloc's configure runs its `strerror_r` link checks
-                 # with `-Werror`. Without `-Wno-unused-command-line-argument`
-@@ -801,7 +803,11 @@ def generate_cargo_build_command(
-             features = [*(features or []), "mz-ore/antithesis"]
- 
-         cargo_build = rd.build(
--            "build", channel=None, rustflags=rustflags, extra_env=extra_env
-+            "build",
-+            channel=None,
-+            rustflags=rustflags,
-+            extra_env=extra_env,
-+            extra_cflags=extra_cflags,
-         )
- 
-         packages = set()
-```
-
-**File**: `misc/python/materialize/xcompile.py` (modified, +20/-0)
-```diff
-@@ -91,6 +91,7 @@ def cargo(
-     rustflags: list[str],
-     channel: str | None = None,
-     extra_env: dict[str, str] = {},
-+    extra_cflags: list[str] = [],
- ) -> list[str]:
-     """Construct a Cargo invocation for cross compiling.
- 
-@@ -100,6 +101,11 @@ def cargo(
-         rustflags: Override the flags passed to the Rust compiler. If the list
-             is empty, the default flags are used.
-         channel: The Rust toolchain channel to use. Either None/"stable" or "nightly".
-+        extra_env: Environment variables to set for Cargo.
-+        extra_cflags: Flags to append to the `CFLAGS` and `CXXFLAGS` of the
-+            environment Cargo runs in. Setting those two in `extra_env`
-+            replaces their values, including the hardening flags of the
-+            ci-builder image.
- 
-     Returns:
-         A list of arguments specifying the beginning of the command to invoke.
-@@ -159,6 +165,7 @@ def cargo(
- 
-     return [
-         *_enter_builder(arch, channel),
-+        *_append_cflags(extra_cflags),
-         "env",
-         *(f"{k}={v}" for k, v in env.items()),
-         "cargo",
-@@ -168,6 +175,19 @@ def cargo(
-     ]
- 
- 
-+def _append_cflags(flags: list[str]) -> list[str]:
-+    """Construct a command prefix that appends `flags` to `CFLAGS` and `CXXFLAGS`.
-+
-+    A shell does the appending, because the command can run inside the
-+    ci-builder, whose environment this process cannot read.
-+    """
-+    if not flags:
-+        return []
-+    # The flags travel as `$0`, outside the script, so they need no quoting.
-+    script = 'exec env CFLAGS="$CFLAGS $0" CXXFLAGS="$CXXFLAGS $0" "$@"'
-+    return ["sh", "-c", script, " ".join(flags)]
-+
-+
- def tool(
-     arch: Arch, name: str, channel: str | None = None, prefix_name: bool = True
- ) -> list[str]:
+@@ -8993,7 +8993,7 @@ __metadata:
+     "@sentry/react": "npm:^11.0.0"
+     "@sentry/vite-plugin": "npm:^11.0.0"
+     "@storybook/react-vite": "npm:^10"
+-    "@stripe/react-stripe-js": "npm:^7.0.1"
++    "@stripe/react-stripe-js": "npm:^8.0.0"
+     "@stripe/stripe-js": "npm:^10.2.1"
+     "@svgr/babel-plugin-transform-svg-component": "npm:^8.0.0"
+     "@tanstack/db": "npm:0.15.2"
 ```
 
 ---
 
-### Incident Patch 2: `065e930b` (2026-12-11)
-**Commit Message**: Design docs: add guidance for LLM usage (#41475)
+### Incident Patch 2: `d3eb3894` (2026-12-12)
+**Commit Message**: Reland "CLO-477: frontegg-auth: reject tokens lacking a required permission" (#41588)
 
-### Motivation
-
-Authoring design documents requires context beyond the code,
-understanding the problem, weighing solutions, and communicating that to
-people. This document provides guidance on how to use LLMs in this
-context to create a successful document.
-
-### Description
-
-Adds a new document alongside `README.md` with guidance on LLM usage in
-authoring design documents. The criteria for deciding to author a design
-doc is merged into the README.md, and a link from
-`design_doc_guidance_llms.md` to that section is added. A link the LLM
-guidance doc (and a tl;dr) is added to the top of `README.md`.
-
-This also updates AGENTS.md to store plans in `llm/plan` rather than the
-design doc directory. LLMs can generate a plan to implement a multi-PR
-set of changes, and then remove those plans. Those plans are not meant
-for human consumption and shouldn't trigger a review process.
-
-[Original slack
-post](https://materializeinc.slack.com/archives/CM7ATT65S/p1796222719534359)
-
----------
-
-Co-authored-by: Chris Sims <[REDACTED_EMAIL]>
-
-**File**: `AGENTS.md` (modified, +8/-0)
+**File**: `src/balancerd/src/bin/balancerd.rs` (modified, +9/-7)
 ```diff
-@@ -25,6 +25,14 @@ reviewers, or submit a review only when the user explicitly asks. The user
- names the reviewers and chooses the review type. See
- `doc/developer/guide-changes.md#agent-authored-changes`.
- 
-+## Implementation plans
-+
-+Write a temporary plan that guides a series of changes to `llm/plan/`, never to
-+`doc/developer/design/`. A PR that adds a Markdown file directly in
-+`doc/developer/design/` posts to the `#rnd-design-docs` Slack channel once it
-+is ready for review. Add the plan in the first PR of a stack and remove it in
-+the last.
-+
- ## Guidance
- 
- * When designing specs or implementing features, preserve the full scope and
+@@ -75,9 +75,10 @@ pub struct ServiceArgs {
+     static_resolver_addr: Option<String>,
+     /// Frontegg resolver address template. `{}` is replaced with the user's frontegg tenant id to
+     /// get a DNS address. The first IP that address resolves to is the proxy destinations.
+-    #[clap(long,
++    #[clap(
++        long,
+         value_name = "HOST.{}.NAME:PORT",
+-        requires_all = &["frontegg_api_token_url", "frontegg_admin_role"],
++        requires = "frontegg_api_token_url"
+     )]
+     frontegg_resolver_template: Option<String>,
+     /// HTTPS resolver address template. `{}` is replaced with the first subdomain of the HTTPS SNI
+@@ -124,13 +125,15 @@ pub struct ServiceArgs {
+         requires = "frontegg_resolver_template"
+     )]
+     frontegg_api_token_url: Option<String>,
+-    /// The name of the admin role in Frontegg.
++    /// Ignored. Superuser status comes from `mz_frontegg_auth::SUPERUSER_PERMISSION`.
++    // TODO: remove once cloud stops passing it. Until then, removing it fails startup.
+     #[clap(
+-        long,
++        long = "frontegg-admin-role",
+         env = "FRONTEGG_ADMIN_ROLE",
+-        requires = "frontegg_resolver_template"
++        requires = "frontegg_resolver_template",
++        hide = true
+     )]
+-    frontegg_admin_role: Option<String>,
++    _frontegg_admin_role: Option<String>,
+     /// An SDK key for LaunchDarkly.
+     ///
+     /// Setting this will enable synchronization of LaunchDarkly features.
+@@ -252,7 +255,6 @@ pub async fn run(
+                     },
+                     tenant_id: None,
+                     now: mz_ore::now::SYSTEM_TIME.clone(),
+-                    admin_role: args.frontegg_admin_role.expect("clap enforced"),
+                     refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+                     refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+                 },
 ```
 
-**File**: `doc/developer/design/README.md` (modified, +9/-0)
+**File**: `src/balancerd/tests/server.rs` (modified, +1/-2)
 ```diff
-@@ -1,5 +1,11 @@
- # Design Process
+@@ -74,7 +74,7 @@ async fn test_balancer() {
+         description: None,
+         created_at: Utc::now(),
+     }];
+-    let roles = Vec::new();
++    let roles = vec!["MaterializePlatform".to_string()];
+     let users = BTreeMap::from([(
+         email.clone(),
+         UserConfig {
+@@ -119,7 +119,6 @@ async fn test_balancer() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+```
+
+**File**: `src/environmentd/src/http.rs` (modified, +11/-1)
+```diff
+@@ -86,7 +86,7 @@ use mz_auth::user::ExternalUserMetadata;
+ use mz_authenticator::Authenticator;
+ use mz_controller::ReplicaHttpLocator;
+ use mz_dyncfg::ConfigSet;
+-use mz_frontegg_auth::Error as FronteggError;
++use mz_frontegg_auth::{AuthSessionHandle, Error as FronteggError};
+ use mz_http_util::DynamicFilterTarget;
+ use mz_ore::cast::u64_to_usize;
+ use mz_ore::metrics::MetricsRegistry;
+@@ -820,6 +820,7 @@ async fn x_materialize_user_header_auth(mut req: Request, next: Next) -> impl In
+             authenticated: Authenticated,
+             authenticator_kind: mz_auth::AuthenticatorKind::None,
+             groups: None,
++            frontegg_session: None,
+         });
+     }
+     Ok(next.run(req).await)
+@@ -874,11 +875,14 @@ pub struct AuthedUser {
+     authenticator_kind: mz_auth::AuthenticatorKind,
+     /// Groups from JWT claims for OIDC group-to-role sync.
+     groups: Option<Vec<String>>,
++    /// The refreshing Frontegg session behind an app-password login.
++    frontegg_session: Option<AuthSessionHandle>,
+ }
  
-+For guidance on writing design documents with LLMs, see
-+[Design Document Guidance](design_doc_guidance_llms.md).
-+
-+**tl;dr** People write the design document and must be able to defend it.
-+LLMs support the author with research and review.
-+
- ## What's the purpose of a design document?
+ pub struct AuthedClient {
+     pub client: SessionClient,
+     pub connection_guard: Option<ConnectionHandle>,
++    pub frontegg_session: Option<AuthSessionHandle>,
+ }
  
- A design document is a tool we use to thoroughly discover problems and
-@@ -86,6 +92,9 @@ Definitely write a design document:
-    example, the API for implementing new sinks).
- 3. If the change is large/cross-cutting, e.g., will be spread over multiple PRs
-    and/or multiple teams.
-+4. If the change is not easily undone, because user-visible behavior or other
-+   components will come to depend on it.
-+5. If its tradeoffs constrain future architectural decisions.
+ impl AuthedClient {
+@@ -895,6 +899,7 @@ impl AuthedClient {
+     where
+         F: FnOnce(&mut AdapterSession),
+     {
++        let frontegg_session = user.frontegg_session;
+         let conn_id = adapter_client.new_conn_id()?;
+         let mut session = adapter_client.new_session(
+             AdapterSessionConfig {
+@@ -932,6 +937,7 @@ impl AuthedClient {
+         Ok(AuthedClient {
+             client: adapter_client,
+             connection_guard,
++            frontegg_session,
+         })
+     }
+ }
+@@ -1517,6 +1523,7 @@ pub(crate) async fn ensure_session_unexpired(
+         authenticated: session_data.authenticated,
+         authenticator_kind: session_data.authenticator_kind,
+         groups: None,
++        frontegg_session: None,
+     })
+ }
  
- Consider writing a design document:
+@@ -1526,6 +1533,7 @@ async fn auth(
+     challenges: &WwwAuthenticateChallenges,
+     group_claim: Option<&str>,
+ ) -> Result<AuthedUser, AuthError> {
++    let mut frontegg_session = None;
+     let (name, external_metadata_rx, authenticated, groups) = match authenticator {
+         Authenticator::Frontegg(frontegg) => match creds {
+             Some(Credentials::Password { username, password }) => {
+@@ -1535,6 +1543,7 @@ async fn auth(
+                 let name = auth_session.user().into();
+                 let groups = auth_session.groups();
+                 let external_metadata_rx = Some(auth_session.external_metadata_rx());
++                frontegg_session = Some(auth_session);
+                 (name, external_metadata_rx, authenticated, groups)
+             }
+             Some(Credentials::Token { token }) => {
+@@ -1613,6 +1622,7 @@ async fn auth(
+         authenticated,
+         authenticator_kind: authenticator.kind(),
+         groups,
++        frontegg_session,
+     })
+ }
  
 ```
 
-**File**: `doc/developer/design/design_doc_guidance_llms.md` (added, +59/-0)
+**File**: `src/environmentd/src/http/sql.rs` (modified, +21/-0)
 ```diff
-@@ -0,0 +1,59 @@
-+# Design Document Guidance: LLMs
-+
-+Well, we made it. A document about writing documents. This document offers some guidelines on writing design documents with LLMs. LLMs make generating text easy. Lots of text. Sometimes amazing text. Text that could be a design document. But people, not LLMs, should write design documents.
-+
-+## Is a design doc necessary?
-+
-+See [When should you make a design document?](README.md#when-should-you-make-a-design-document) in the design process README.
-+
-+## Why not just have the LLM write it?
-+
-+The information and context to identify and judge a design require more than just looking at code. The LLM doesn't know about customer commitments, org priorities, what was tried two years ago and why it failed, which team is understaffed, or what the roadmap looks like. People have a level of understanding that can dictate what the right path forward looks like.
-+
-+Beyond the context, writing is thinking. Much of the design doc’s value comes from the author working through the problem, considering alternatives and impact, and building out a mental model. If the LLM writes the prose, the author may never build that knowledge or confront the hard parts.
-+
-+LLMs work bottom-up (down-top sounds weird, right?), starting by building context from the current implementation and working towards an abstract, high level concept. The LLM ends up biased, as it will base solutions on what is there. That approach is reasonable for a number of reasons, but it does exclude some options (e.g. should we rethink a larger portion of this architecture, is it worth putting into the product given the effort and tradeoffs, etc.). People work top-down, starting at goals and abstract concepts, and working down into the details.
-+
-+To make this successful, each party should contribute based on individual strengths. What we would like to see is people communicating the design and weighing the tradeoffs, while LLMs perform the time/text intensive research and cross-checking.
-+
-+**Ultimately, the person, not the LLM, is responsible for the content and should be able to defend it.** A litmus test might include:
-+
-+- Can I defend each statement in review without an LLM?
-+- Does each statement say what I mean?
-+
-+## What contributions people are expected to make
-+
-+The prose of the document is expected to be written by people. This is where an engineer communicates the problem, potential solutions, and reasoning about the best course of action going forward. Examples include:
-+
-+- Problem statement
-+- Goals / Non-goals
-+- Architecture / Data Model
-+    - People decide on the architecture and data models, LLMs generate collateral
-+- Tradeoffs
-+- Definition of success
-+
-+If using an LLM, the other important role a person must fulfill is verifying the information an LLM provides. LLMs make confident claims about everything, regardless of evidence. While this might get you elected, it’s not of much use in a design doc. A person must ensure the information is correct (ask the AI to provide links, review them, etc.).
-+
-+## What contributions can come from LLMs
-+
-+LLMs should be used in support of developing that document. Here are some examples of places where LLMs would be appropriate.
-+
-+- Research
-+    - LLMs are good at searching through lots of code, and answering questions about what they find.
-+    - LLMs can identify similar problems and solutions beyond the code base
-+- Resources and references
-+    - Generating diagrams, graphics, code snippets, etc.
-+    - References to code (e.g. links to specific sections)
-+- Adversarial gap analysis
-+    - Ask the omission question: “Assume this design fails in production six months after launch. Based only on what is omitted or under-specified in this document, what caused the outage?”
-+    - Restrict the focus to specific areas: upgrade/migration, security, cascading failures
-+- Generating alternatives
-+    - Ask for approaches that don’t build on what’s in the document already
-+    - Ask for comparisons against the the selected approach
-+- Grammar, review, tightening/rewording
-+
-+## Appendix
-+
-+LLMs like to create design docs that are used as a guide to make a series of changes.  These temporary design docs act as a guide for LLMs. They are generally added as the first PR in a stack, and then removed by the final PR.  These are not meant for human consumption.
-+
-+[`AGENTS.md`](../../../AGENTS.md) directs agents to write these temporary design documents to `llm/plan/`. Only new Markdown files directly in `doc/developer/design/` trigger Slack notifications in `#rnd-design-docs`, and plans in `llm/plan/` do not.
-```
-
----
-
-### Incident Patch 3: `b05b3a58` (2026-12-11)
-**Commit Message**: tests: New SQLancer version to fix some expected errors (#41535)
-
-Seen in
-https://buildkite.com/materialize/nightly/builds/19346#01a25bc9-4e69-484c-974b-f07f9d6feacb
-
-**File**: `src/pgwire/src/protocol.rs` (modified, +7/-7)
-```diff
-@@ -2669,7 +2669,7 @@ where
-             ExecuteCount::Count(count) => count,
+@@ -35,6 +35,7 @@ use mz_adapter::{
+ };
+ use mz_auth::password::Password;
+ use mz_catalog::memory::objects::{Cluster, ClusterReplica};
++use mz_frontegg_auth::AuthSessionHandle;
+ use mz_interchange::encode::TypedDatum;
+ use mz_interchange::json::{JsonNumberPolicy, ToJson};
+ use mz_ore::cast::CastFrom;
+@@ -416,6 +417,19 @@ async fn run_ws(state: WsState, user: Option<ExistingUser>, peer_addr: IpAddr, m
+                 let _ = send_ws_response(&mut ws, WebSocketResponse::Error(err.into())).await;
+                 return;
+             },
++            // A Frontegg session expires when a refresh fails, for example because the user lost
++            // database access. Without this the socket keeps running SQL with the privileges the
++            // last successful refresh granted.
++            _ = frontegg_session_expired(&mut client.frontegg_session) => {
++                client.client.terminate().await;
++                let _ = ws
++                    .send(Message::Close(Some(CloseFrame {
++                        code: CloseCode::Policy.into(),
++                        reason: "authentication expired".into(),
++                    })))
++                    .await;
++                return;
++            },
+             message = ws.recv() => message,
          };
  
--        let mut rows_buffered = false;
-+        let mut unflushed = false;
-         // Send rows while the client still wants them and there are still rows to send.
-         loop {
-             // Fetch next batch of rows, waiting for a possible requested
-@@ -2717,9 +2717,9 @@ where
-                     _ = time::sleep_until(
-                         deadline.unwrap_or_else(tokio::time::Instant::now),
-                     ), if deadline.is_some() => FetchResult::Rows(None),
--                    // Flush buffered rows before waiting for the next batch. If EOF is
--                    // ready, the protocol can flush the final rows with the response.
--                    _ = std::future::ready(()), if rows_buffered => FetchResult::FlushRows,
-+                    // Flush buffered messages before waiting for the next batch. If EOF is
-+                    // ready, the protocol can flush them with the response.
-+                    _ = std::future::ready(()), if unflushed => FetchResult::FlushRows,
-                 }
-             };
+@@ -481,6 +495,13 @@ async fn run_ws(state: WsState, user: Option<ExistingUser>, peer_addr: IpAddr, m
+     }
+ }
  
-@@ -2765,7 +2765,7 @@ where
- 
-                     // An empty batch also needs a flush, for the messages buffered before this
-                     // loop, such as `BindComplete`.
--                    rows_buffered = true;
-+                    unflushed = true;
-                     total_sent_rows += sent_rows;
-                     total_sent_bytes += sent_bytes;
-                     want_rows -= sent_rows;
-@@ -2781,12 +2781,12 @@ where
-                 }
-                 FetchResult::FlushRows => {
-                     self.conn.flush().await?;
--                    rows_buffered = false;
-+                    unflushed = false;
-                 }
-                 FetchResult::Notice(notice) => {
-                     self.send(notice.into_response()).await?;
-                     self.conn.flush().await?;
--                    rows_buffered = false;
-+                    unflushed = false;
-                 }
-                 FetchResult::Error(err) => {
-                     let text = err.message.clone();
++async fn frontegg_session_expired(session: &mut Option<AuthSessionHandle>) {
++    match session {
++        Some(session) => session.expired().await,
++        None => std::future::pending().await,
++    }
++}
++
+ async fn run_ws_request(
+     req: Result<SqlRequest, Error>,
+     client: &mut AuthedClient,
 ```
 
-**File**: `test/sqlancer/Dockerfile` (modified, +1/-1)
+**File**: `src/environmentd/tests/auth.rs` (modified, +225/-35)
 ```diff
-@@ -26,7 +26,7 @@ RUN apt-get update && TZ=UTC DEBIAN_FRONTEND=noninteractive apt-get install -y -
- # ggevay: But in the meantime there have been more changes to our fork, see the `main` branch there.
- RUN git clone https://github.com/MaterializeInc/sqlancer \
-     && cd sqlancer \
--    && git checkout a22a122a7804c7ac347dc8f0247cc4c65d0b4047 \
-+    && git checkout 390892977d767d55826b2ffb51951df70c9a4cfe \
-     && rm -rf .git \
-     && mvn package -DskipTests
- # RUN git clone --single-branch https://github.com/sqlancer/sqlancer \
+@@ -43,6 +43,7 @@ use mz_environmentd::{WebSocketAuth, WebSocketResponse};
+ use mz_frontegg_auth::{
+     Authenticator as FronteggAuthentication, AuthenticatorConfig as FronteggConfig, ClaimMetadata,
+     ClaimTokenType, Claims, DEFAULT_REFRESH_DROP_FACTOR, DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
++    REQUIRED_PERMISSION, SUPERUSER_PERMISSION,
+ };
+ use mz_frontegg_mock::{
+     FronteggMockServer, models::ApiToken, models::TenantApiTokenConfig, models::UserConfig,
+@@ -488,7 +489,7 @@ async fn test_auth_expiry() {
+         description: None,
+         created_at: Utc::now(),
+     }];
+-    let roles = Vec::new();
++    let roles = vec!["MaterializePlatform".to_string()];
+     let users = BTreeMap::from([(
+         email.clone(),
+         UserConfig {
+@@ -531,7 +532,6 @@ async fn test_auth_expiry() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+@@ -559,6 +559,29 @@ async fn test_auth_expiry() {
+         .await
+         .unwrap();
+ 
++    let ws_uri = Uri::builder()
++        .scheme("wss")
++        .authority(&*format!(
++            "{}:{}",
++            Ipv4Addr::LOCALHOST,
++            server.http_local_addr().port()
++        ))
++        .path_and_query("/api/experimental/sql")
++        .build()
++        .unwrap();
++    let ws_stream = make_ws_tls(&ws_uri, |b| Ok(b.set_verify(SslVerifyMode::NONE)));
++    let (mut ws, _resp) =
++        tungstenite::client(ClientRequestBuilder::new(ws_uri.clone()), ws_stream).unwrap();
++    let ws_auth = WebSocketAuth::Basic {
++        user: frontegg_user.to_string(),
++        password: Password(frontegg_password.to_string()),
++        options: BTreeMap::new(),
++    };
++    ws.send(Message::Text(
++        serde_json::to_string(&ws_auth).unwrap().into(),
++    ))
++    .unwrap();
++
+     assert_eq!(
+         pg_client
+             .query_one("SELECT current_user", &[])
+@@ -591,6 +614,12 @@ async fn test_auth_expiry() {
+             .await
+             .is_err()
+     );
++    let close = loop {
++        if let Message::Close(frame) = ws.read().unwrap() {
++            break frame;
++        }
++    };
++    assert_eq!(close.unwrap().reason, "authentication expired");
+ }
+ 
+ #[allow(clippy::unit_arg)]
+@@ -635,7 +664,7 @@ async fn test_auth_base_require_tls_frontegg() {
+                 password,
+                 tenant_id,
+                 initial_api_tokens,
+-                roles: Vec::new(),
++                roles: vec!["MaterializePlatform".to_string()],
+                 auth_provider: None,
+                 verified: None,
+                 metadata: None,
+@@ -649,7 +678,7 @@ async fn test_auth_base_require_tls_frontegg() {
+                 password: system_password,
+                 tenant_id,
+                 initial_api_tokens: system_initial_api_tokens,
+-                roles: Vec::new(),
++                roles: vec!["MaterializePlatform".to_string()],
+                 auth_provider: None,
+                 verified: None,
+                 metadata: None,
+@@ -666,7 +695,7 @@ async fn test_auth_base_require_tls_frontegg() {
+             },
+             TenantApiTokenConfig {
+                 tenant_id,
+-                roles: vec![],
++                roles: vec!["MaterializePlatform".to_string()],
+                 metadata: Some(ClaimMetadata {
+                     user: Some("svc".into()),
+                 }),
+@@ -684,7 +713,7 @@ async fn test_auth_base_require_tls_frontegg() {
+             },
+             TenantApiTokenConfig {
+                 tenant_id,
+-                roles: vec![],
++                roles: vec!["MaterializePlatform".to_string()],
+                 metadata: Some(ClaimMetadata {
+                     user: Some("mz_system".into()),
+                 }),
+@@ -711,7 +740,7 @@ async fn test_auth_base_require_tls_frontegg() {
+         user_id: None,
+         tenant_id,
+         roles: Vec::new(),
+-        permissions: Vec::new(),
++        permissions: vec![REQUIRED_PERMISSION.to_string()],
+         token_type: ClaimTokenType::UserToken,
+         metadata: None,
+         unknown_claims: Default::default(),
+@@ -818,7 +847,6 @@ async fn test_auth_base_require_tls_frontegg() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now,
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+@@ -2713,7 +2741,7 @@ async fn test_auth_admin_non_superuser() {
+     let admin_frontegg_user = "admin@_.com";
+     let created_at = Utc::now();
+ 
+-    let admin_role = "mzadmin";
++    let admin_role = "MaterializePlatformAdmin";
+ 
+```
+
+**File**: `src/environmentd/tests/server.rs` (modified, +11/-5)
+```diff
+@@ -2263,8 +2263,16 @@ async fn test_max_connections_limits() {
+     let metrics_registry = MetricsRegistry::new();
+ 
+     let tenant_id = Uuid::new_v4();
+-    let regular_user = UserConfig::generate(tenant_id.clone(), "user@_.com", Vec::new());
+-    let admin_user = UserConfig::generate(tenant_id.clone(), "admin@_.com", vec!["mzadmin".into()]);
++    let regular_user = UserConfig::generate(
++        tenant_id.clone(),
++        "user@_.com",
++        vec!["MaterializePlatform".into()],
++    );
++    let admin_user = UserConfig::generate(
++        tenant_id.clone(),
++        "admin@_.com",
++        vec!["MaterializePlatformAdmin".into()],
++    );
+     let users = BTreeMap::from([
+         (regular_user.email.clone(), regular_user.clone()),
+         (admin_user.email.clone(), admin_user.clone()),
+@@ -2297,7 +2305,6 @@ async fn test_max_connections_limits() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+@@ -5615,7 +5622,7 @@ async fn test_cert_reloading() {
+         description: None,
+         created_at: Utc::now(),
+     }];
+-    let roles = Vec::new();
++    let roles = vec!["MaterializePlatform".to_string()];
+     let users = BTreeMap::from([(
+         email.clone(),
+         UserConfig {
+@@ -5660,7 +5667,6 @@ async fn test_cert_reloading() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+```
+
+**File**: `src/frontegg-auth/src/auth.rs` (modified, +26/-15)
+```diff
+@@ -42,6 +42,13 @@ pub const DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE: NonZeroUsize =
+ /// assumption that a new instance of this session will be started soon.
+ pub const DEFAULT_REFRESH_DROP_FACTOR: f64 = 0.05;
+ 
++/// The Frontegg permission a token must carry to connect to Materialize. Roles without it, like
++/// billing-only roles, are rejected.
++pub const REQUIRED_PERMISSION: &str = "materialize.database.access";
++
++/// The Frontegg permission that makes a user a Materialize superuser.
++pub const SUPERUSER_PERMISSION: &str = "materialize.database.superuser";
++
+ /// The maximum length of a user name.
+ pub const MAX_USER_NAME_LENGTH: usize = 255;
+ 
+@@ -58,8 +65,6 @@ pub struct AuthenticatorConfig {
+     pub tenant_id: Option<Uuid>,
+     /// Function to provide system time to validate exp (expires at) field of JWTs.
+     pub now: NowFn,
+-    /// Name of admin role.
+-    pub admin_role: String,
+     /// How many [`AppPassword`]s we'll track the last dropped time for.
+     ///
+     /// TODO(parkmycar): Wire this up to LaunchDarkly.
+@@ -114,7 +119,6 @@ impl Authenticator {
+                 validation,
+                 decoding_key: config.decoding_key,
+                 tenant_id: config.tenant_id,
+-                admin_role: config.admin_role,
+                 now: config.now,
+                 active_sessions,
+                 dropped_sessions,
+@@ -129,15 +133,11 @@ impl Authenticator {
+         args: FronteggCliArgs,
+         registry: &MetricsRegistry,
+     ) -> Result<Option<Self>, Error> {
+-        let config = match (
+-            args.frontegg_tenant,
+-            args.frontegg_api_token_url,
+-            args.frontegg_admin_role,
+-        ) {
+-            (None, None, None) => {
++        let config = match (args.frontegg_tenant, args.frontegg_api_token_url) {
++            (None, None) => {
+                 return Ok(None);
+             }
+-            (Some(tenant_id), Some(admin_api_token_url), Some(admin_role)) => {
++            (Some(tenant_id), Some(admin_api_token_url)) => {
+                 let decoding_key = match (args.frontegg_jwk, args.frontegg_jwk_file) {
+                     (None, Some(path)) => {
+                         let jwk = std::fs::read(&path)
+@@ -157,7 +157,6 @@ impl Authenticator {
+                     decoding_key,
+                     tenant_id: Some(tenant_id),
+                     now: mz_ore::now::SYSTEM_TIME.clone(),
+-                    admin_role,
+                     refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+                     refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+                 }
+@@ -319,6 +318,8 @@ impl Authenticator {
+     ///
+     ///   * The tenant ID in the token matches the `Authentication`'s tenant ID.
+     ///
++    ///   * The token carries [`REQUIRED_PERMISSION`].
++    ///
+     /// If `expected_user` is provided, the token's user name is additionally
+     /// validated to match `expected_user`.
+     pub fn validate_access_token(
+@@ -415,7 +416,6 @@ struct AuthenticatorInner {
+     #[derivative(Debug = "ignore")]
+     decoding_key: DecodingKey,
+     tenant_id: Option<Uuid>,
+-    admin_role: String,
+     now: NowFn,
+     /// Session tracking.
+     active_sessions: Mutex<BTreeMap<AppPassword, AuthSession>>,
+@@ -616,6 +616,15 @@ impl AuthenticatorInner {
+             }
+         }
+ 
++        if !msg
++            .claims
++            .permissions
++            .iter()
++            .any(|p| p == REQUIRED_PERMISSION)
++        {
++            return Err(Error::MissingPermission);
++        }
++
+         let user = msg.claims.user()?;
+ 
+         if let Some(expected_user) = expected_user {
+@@ -632,9 +641,11 @@ impl AuthenticatorInner {
+             user: user.to_string(),
+             user_id: msg.claims.user_id()?,
+             tenant_id: msg.claims.tenant_id,
+-            // The user is an administrator if they have the admin role that the
+-            // `Authenticator` has been configured with.
+-            is_admin: msg.claims.roles.contains(&self.admin_role),
++            is_admin: msg
++                .claims
++                .permissions
++                .iter()
++                .any(|p| p == SUPERUSER_PERMISSION),
+             groups,
+             _private: (),
+         })
+```
+
+**File**: `src/frontegg-auth/src/error.rs` (modified, +7/-2)
+```diff
+@@ -40,6 +40,8 @@ pub enum Error {
+     InvalidTenantApiTokenUser,
+     #[error("tenant access token does not declare a user")]
+     MissingTenantApiTokenUser,
++    #[error("access token lacks the permission required to connect")]
++    MissingPermission,
+     #[error("request timeout")]
+     Timeout(Arc<tokio::time::error::Elapsed>),
+     #[error("internal error")]
+@@ -48,7 +50,8 @@ pub enum Error {
+ 
+ impl Error {
+     /// Whether authentication failed because the client's credentials were rejected: Frontegg
+-    /// refused them, or they are malformed or belong to a different user or tenant.
++    /// refused them, they are malformed or belong to a different user or tenant, or the user
++    /// lacks the required permission.
+     ///
+     /// Every other failure is on the server side. That includes Frontegg throttling (`408`,
+     /// `429`) past the client's retries, and a token Frontegg issued for valid credentials that
+@@ -64,7 +67,8 @@ impl Error {
+             | Error::WrongUser
+             | Error::UserNameTooLong
+             | Error::InvalidTenantApiTokenUser
+-            | Error::MissingTenantApiTokenUser => true,
++            | Error::MissingTenantApiTokenUser
++            | Error::MissingPermission => true,
+             Error::InvalidTokenFormat(_)
+             | Error::MissingClaims
+             | Error::TokenExpired
+@@ -160,6 +164,7 @@ mod tests {
+         // Checks on what the client sent do not.
+         assert!(Error::WrongUser.is_credential_rejection());
+         assert!(Error::UserNameTooLong.is_credential_rejection());
++        assert!(Error::MissingPermission.is_credential_rejection());
+         // The user a tenant API token declares is set when the client creates it.
+         assert!(Error::MissingTenantApiTokenUser.is_credential_rejection());
+     }
+```
+
+---
+
+### Incident Patch 3: `9fbe489e` (2026-12-12)
+**Commit Message**: ci: Nightly fixes (2026-12-12) (#41602)
+
+Based on https://buildkite.com/materialize/nightly/builds/19448 &
+https://buildkite.com/materialize/test/builds/146955#01a26808-a592-454e-9748-596080479722
+
+Even if we keep Cargo Bench on Hetzner with perf counters we need the
+fallback to timing for the AWS fallback.
+
+**File**: `ci/nightly/pipeline.template.yml` (modified, +1/-1)
+```diff
+@@ -370,7 +370,7 @@ steps:
+               ci-builder: stable
+         agents:
+           # Dedicated hardware for stable timings.
+-          queue: linux-x86_64-medium-spot
++          queue: hetzner-x86-64-dedi-8cpu-32gb
+ 
+       - id: workload-replay
+         topics: [iceberg, kafka, mysql, postgres, sql-server, ssh-tunnel]
+```
+
+**File**: `misc/python/materialize/checks/scenarios_upgrade.py` (modified, +4/-0)
+```diff
+@@ -505,6 +505,8 @@ def actions(self) -> list[Action]:
+             ),
+             Initialize(self),
+             Manipulate(self, phase=1),
++            # TODO: Remove when DB-85 is fixed
++            Sleep(10),
+             KillMz(
+                 capture_logs=True
+             ),  #  We always use True here otherwise docker-compose will lose the pre-upgrade logs
+@@ -543,6 +545,8 @@ def actions(self) -> list[Action]:
+             ),
+             Initialize(self),
+             Manipulate(self, phase=1),
++            # TODO: Remove when DB-85 is fixed
++            Sleep(10),
+             KillMz(
+                 capture_logs=True
+             ),  #  We always use True here otherwise docker-compose will lose the pre-upgrade logs
+```
+
+**File**: `src/bench-util/src/lib.rs` (modified, +16/-10)
+```diff
+@@ -47,11 +47,12 @@ pub struct Measurement(Option<File>);
+ 
+ impl Measurement {
+     /// Reads `MZ_BENCH_MEASUREMENT`, panicking unless it is unset, `wall`, or
+-    /// `instructions` on a host that can count them.
++    /// `instructions`. Instructions fall back to wall time on a host without a
++    /// PMU, and panic when perf events are not permitted.
+     pub fn from_env() -> Self {
+         Measurement(match std::env::var("MZ_BENCH_MEASUREMENT").as_deref() {
+             Err(_) | Ok("wall") => None,
+-            Ok("instructions") => Some(open_instruction_counter()),
++            Ok("instructions") => open_instruction_counter(),
+             Ok(other) => panic!("MZ_BENCH_MEASUREMENT must be wall or instructions, not {other}"),
+         })
+     }
+@@ -109,7 +110,7 @@ impl ValueFormatter for Instructions {
+ }
+ 
+ #[cfg(target_os = "linux")]
+-fn open_instruction_counter() -> File {
++fn open_instruction_counter() -> Option<File> {
+     use std::os::fd::FromRawFd;
+ 
+     // `struct perf_event_attr`, which libc lacks: `type` (0, PERF_TYPE_HARDWARE)
+@@ -121,17 +122,22 @@ fn open_instruction_counter() -> File {
+     // SAFETY: `attr` is a `perf_event_attr` of the size it declares. pid 0 and
+     // cpu -1 count the calling thread on any CPU.
+     let fd = unsafe { libc::syscall(libc::SYS_perf_event_open, attr.as_ptr(), 0, -1, -1, 0) };
+-    assert!(
+-        fd >= 0,
+-        "perf_event_open: {}. It needs kernel.perf_event_paranoid <= 2, and CAP_PERFMON in Docker.",
+-        std::io::Error::last_os_error()
+-    );
++    if fd < 0 {
++        let error = std::io::Error::last_os_error();
++        if error.raw_os_error() == Some(libc::ENOENT) {
++            eprintln!("perf_event_open: {error}, measuring wall time");
++            return None;
++        }
++        panic!(
++            "perf_event_open: {error}. It needs kernel.perf_event_paranoid <= 2, and CAP_PERFMON in Docker."
++        );
++    }
+     // SAFETY: the kernel just returned `fd`, and nothing else owns it.
+-    unsafe { File::from_raw_fd(i32::try_from(fd).unwrap()) }
++    Some(unsafe { File::from_raw_fd(i32::try_from(fd).unwrap()) })
+ }
+ 
+ #[cfg(not(target_os = "linux"))]
+-fn open_instruction_counter() -> File {
++fn open_instruction_counter() -> Option<File> {
+     panic!("counting instructions needs Linux perf events")
+ }
+ 
+```
+
+**File**: `test/mcp/mzcompose.py` (modified, +1/-0)
+```diff
+@@ -443,6 +443,7 @@ def workflow_endpoints(c: Composition) -> None:
+                 FROM mz_internal.mz_recent_activity_log
+                 WHERE application_name = 'mz_mcp_agents'
+                   AND sql ILIKE '%dex27_routed_mv%'
++                  AND sql NOT ILIKE '%mz_mcp_data_products%'
+                   AND finished_status = 'success'
+                 ORDER BY began_at DESC
+                 LIMIT 1
+```
+
+**File**: `test/upsert/mzcompose.py` (modified, +5/-4)
+```diff
+@@ -318,10 +318,11 @@ def workflow_failpoint(c: Composition) -> None:
+             "fail_consolidate_chunk",
+             "upsert: Failed to rehydrate state: Error consolidating values",
+         ),
+-        (
+-            "fail_state_multi_put",
+-            "upsert: Failed to update records in state: Error putting values into state",
+-        ),
++        # TODO: Reenable fail_state_multi_put when SS-512 is fixed
++        # (
++        #     "fail_state_multi_put",
++        #     "upsert: Failed to update records in state: Error putting values into state",
++        # ),
+         (
+             "fail_state_multi_get",
+             "upsert: Failed to fetch records from state: Error getting values from state",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41584** (2026-12-11): ci: Nightly & flake fixes (2026-12-11) (@def-)
-- **PR #41583** (2026-12-11): ci: Run the nightly on AWS spot instead of Hetzner (@def-)
-- **PR #41581** (2026-12-11): release: bump to version v26.56.0-dev.0 and create its doc file (@materialize-bot)
-- **PR #41579** (2026-12-11): orchestratord: Use each key algorithm's default size for certificate overrides (@def-)
-- **PR #41578** (2026-12-10): storage: Override idle_in_transaction_session_timeout on PG snapshot sessions (@peterdukelarsen)
-- **PR #41577** (2026-12-11): doc: Fix AWS Context setup permissions and column node IDs (@def-)
+- **PR #41618** (2026-12-12): adapter: Preserve the scope of mod and pow in FROM during upgrades (@def-)
+- **PR #41614** (2026-12-12): tests: update Linear keys of issues that moved to the SQL team (@ggevay)
+- **PR #41610** (2026-12-12): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.30.4 (@materialize-renovate[bot])
+- **PR #41609** (2026-12-12): chore(deps): update dependency downshift to v9.5.2 (@materialize-renovate[bot])
+- **PR #41608** (2026-12-12): chore(deps): lock file maintenance (npm) (@materialize-renovate[bot])
+- **PR #41605** (2026-12-12): fix(deps): update dependency @stripe/react-stripe-js to v8 (@materialize-renovate[bot])
 
 ---
 
@@ -1552,39 +1913,31 @@ https://buildkite.com/materialize/nightly/builds/19346#01a25bc9-4e69-484c-974b-f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for
+## X. deps): update dependency @stripe/react-stripe-js to v8
 
 **RULE**:
-When implementing operations in `bin/ci-builder`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `console/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bea2ddc5`: ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for C dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f2e16fb`: deps): update dependency @stripe/react-stripe-js to v8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/ci-builder`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Return address signing for the C and C++ dependencies, appended to CFLAGS
-# and CXXFLAGS in ci/builder/Dockerfile. Only aarch64 has it.
-c_branch_protection=""
-if [[ "$arch_gcc" = aarch64 ]]; then
-    c_branch_protection="-mbranch-protection=standard"
-fi
-
---build-arg RUST_TARGET_FEATURES=$rust_target_features \
---build-arg C_BRANCH_PROTECTION=$c_branch_protection"
+    "@stripe/react-stripe-js": "^8.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "@stripe/react-stripe-js": "^7.0.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bea2ddc5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f2e16fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

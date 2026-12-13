@@ -4,24 +4,24 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "6a75f966",
+  "source_version": "5c9ec222",
   "license": "MIT",
-  "timestamp": "2026-12-11T04:42:58.089Z",
+  "timestamp": "2026-12-13T01:13:17.382Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `6a75f966`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T04:42:58.089Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `5c9ec222`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T01:13:17.382Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from metalbear-co/mirrord:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:42:55.602Z  
+> **Harvest Timestamp**: 2026-12-13T01:13:15.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5454 stars
+- **Stars / Engagement**: 5456 stars
 
 ---
 
@@ -1506,659 +1506,80 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05332245` (2026-12-10)
-**Commit Message**: layer: preserve unsent bytes in Linux sendfile (#5483)
+### Incident Patch 1: `5c9ec222` (2026-12-11)
+**Commit Message**: Remove --force from the preview environment docs (#5502)
 
-* layer: preserve unsent bytes in Linux sendfile
+From CLI 3.233.0, mirrord preview start replaces a preview with the
+same key and target by default, and --force is deprecated and has no
+effect. The docs still told users to pass --force. State the version
+behavior and drop the flag from the examples.
 
-The Linux hook used read and write even for local descriptors. If a
-write accepted fewer bytes than it was given, a socket could lose the
-rest because its file position could not be restored.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Delegate local transfers to libc. Before emulating a transfer without
-an explicit offset, check that the input supports seeking and
-positioned reads. An eventfd can accept lseek even though reading it
-clears its counter and seeking cannot restore it.
-
-Keep the partial-write tests on the emulated path with a remote source.
-Compare socket-to-pipe behavior with the kernel and check that a
-rejected transfer into a remote file leaves the input intact.
-
-Refs: COR-1986
-
-* layer: check sendfile input type before reading
-
-Some Linux drivers accept lseek and consume input even on a
-zero-length read. Use descriptor metadata to allow regular files and
-block devices before the emulation reads any data.
-
-Use a writable remote output in the regression so an output permission
-check cannot hide input loss.
-
-* changelog: specify supported remote sendfile inputs
-
-* layer: preserve zero-byte sendfile from lo
-
-**File**: `changelog.d/+sendfile-non-seekable.fixed.md` (added, +1/-0)
+**File**: `docs/docs/use-cases/preview-environments-in-ci.md` (modified, +4/-5)
 ```diff
-@@ -0,0 +1 @@
-+On Linux, `sendfile` from a local socket into a local pipe leaves unsent bytes in the socket. When either descriptor is remote, copying data requires a regular file or block device as input.
+@@ -228,11 +228,10 @@ mirrord preview start \
+   -f mirrord-preview.json \
+   -i "ghcr.io/org/my-app:preview-pr-123-abc1234" \
+   -k "pr-123" \
+-  --force \
+   --timeout 600
+ ```
+ 
+-The `--force` flag makes repeat runs with the same key replace the existing preview pod — which is exactly what you want when a PR gets a new push (see below).
++From CLI 3.233.0, a repeat run with the same key and target replaces the existing preview pod. Thus a new push to a PR replaces its preview (see below).
+ 
+ ## CI Workflow Best Practices
+ 
+@@ -243,11 +242,11 @@ The `--force` flag makes repeat runs with the same key replace the existing prev
+     cancel-in-progress: true
+   ```
+ 
+-- **New pushes:** Pass `--force` to `mirrord preview start` so a push to an open PR replaces the existing preview pod with the new image. Without it, the CLI refuses to start a session when one already exists for the same key and target.
++- **New pushes:** A push to an open PR runs `mirrord preview start` again with the same key, and the CLI replaces the existing preview pod with the new image. This needs CLI 3.233.0 or later. On CLI 3.194.0 to 3.232.x, pass `--force` to get the same behavior. In later versions, `--force` is deprecated and has no effect.
+ 
+ - **Image tags:** Include both PR number and commit SHA for traceability, e.g. `preview-pr-123-abc1234`.
+ 
+-- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see `--force` above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
++- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see **New pushes** above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
+ 
+ - **Idle previews:** Tests work against an [idle](preview-environments.md#auto-scaling-idle-mode) preview, but its first requests wait until its pods start. To skip that wait, run `mirrord preview wake` before the tests. It starts the pods and returns when they're ready. See [Waking Idle Previews](preview-environments.md#waking-idle-previews).
+   ```bash
+@@ -275,7 +274,7 @@ The `--force` flag makes repeat runs with the same key replace the existing prev
+ | Symptom | Cause and fix |
+ |---------|---------------|
+ | `ErrImagePull`, `failed to authorize` / `401 Unauthorized` | The cluster can't pull the preview image. Push preview tags to the same registry and repository the target already pulls from — see [Registry Authentication](#registry-authentication). One common trap: a brand-new `ghcr.io` package created by a workflow's `GITHUB_TOKEN` starts out private. |
+-| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive. Pass `--force` to replace it. |
++| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive, and the CLI is older than 3.233.0. Upgrade the CLI, which replaces the session by default. On CLI 3.194.0 to 3.232.x, you can also pass `--force`. |
+ | The preview fails or times out and the reason is in the application, not mirrord | `preview start` prints the last output from the preview pods alongside the error, which usually names the cause — a missing config file, a failed connection, a stack trace. If the job's log has scrolled away, `mirrord preview logs --key <key>` prints the same output for as long as the failed session is retained. |
+ | Preview pod never shows `Ready` | Intentional — mirrord inserts a readiness gate that never passes, so the target's Service doesn't route unfiltered traffic to the preview pod. See [Readiness](preview-environments.md#readiness). Use `mirrord preview status` to check the session's actual state. |
+ | Preview worked, then disappeared before the PR closed | Two causes look the same from the outside. Either the session's TTL elapsed, or the session failed and the Operator deleted it after `operator.preview.cleanupAfterMins`. While the failed session is still retained, `mirrord preview status --failed` lists it with its failure message. A common one is `no live mirrord-agent`: the target lost all its pods, for example when a spot node was reclaimed, and no replacement was ready within `noPodTargetsSessionTimeoutMillis`; see [What happens to an active
 ```
 
-**File**: `mirrord/layer-tests/tests/apps/sendfile_partial/sendfile_partial.c` (modified, +104/-8)
+**File**: `docs/docs/use-cases/preview-environments.md` (modified, +2/-2)
 ```diff
-@@ -9,10 +9,13 @@
- #include <unistd.h>
+@@ -128,10 +128,10 @@ one cannot answer the command.
+ mirrord preview stop --key <environment-key>
+ ```
  
- #ifdef __linux__
-+#include <sys/eventfd.h>
- #include <sys/sendfile.h>
-+#include <sys/socket.h>
-+#include <sys/syscall.h>
- #endif
+-4. **Replace:** Re-run `mirrord preview start` with the same key and target using `--force` (for example, after changing the image):
++4. **Replace:** Re-run `mirrord preview start` with the same key and target (for example, after changing the image). From CLI 3.233.0, the new start replaces the existing preview. On CLI 3.194.0 to 3.232.x, add `--force`. In later versions, `--force` is deprecated and has no effect.
  
--/// Writes a source file twice the size of a pipe, then `sendfile`s it into a non-blocking pipe
-+/// Writes a remote source file twice the size of a pipe, then `sendfile`s it into a non-blocking pipe
- /// that has room for less than what is asked:
- ///
- /// 1. With an offset, into a pipe with one free page. Checks that one page is sent, `*offset`
-@@ -26,20 +29,26 @@
- ///
- /// The pipe is filled one page at a time, so freeing one page leaves exactly one page of room.
- /// Only Linux accepts a pipe as the `sendfile` output, so elsewhere the app does nothing.
--static const char *SOURCE_PATH = "/tmp/sendfile_partial_source";
-+static const char *SOURCE_PATH = "/sendfile_partial_source";
-+static const char *DESTINATION_PATH = "/sendfile_partial_destination";
+ ```bash
+-mirrord preview start -f <mirrord.json> -i <image> -k <key> --force
++mirrord preview start -f <mirrord.json> -i <image> -k <key>
+ ```
  
- #ifdef __linux__
- 
- static size_t page;
- static size_t source_size;
- static unsigned char *source_data;
- 
--static void fill_pipe(int pipe_write, unsigned char *chunk)
-+static size_t fill_pipe(int pipe_write, unsigned char *chunk)
- {
--  while (write(pipe_write, chunk, page) > 0)
-+  size_t pages = 0;
-+  ssize_t written;
-+  while ((written = write(pipe_write, chunk, page)) > 0)
-   {
-+    assert(written == (ssize_t)page);
-+    pages++;
-   }
-   assert(errno == EAGAIN);
-+  return pages;
- }
- 
- static void drain_pipe(int pipe_read, unsigned char *chunk)
-@@ -50,12 +59,13 @@ static void drain_pipe(int pipe_read, unsigned char *chunk)
-   assert(errno == EAGAIN);
- }
- 
--/// Leaves the pipe with exactly one free page.
--static void fill_pipe_but_one_page(int pipe_read, int pipe_write, unsigned char *chunk)
-+/// Leaves one free pipe slot and returns the number of filler pages still in the pipe.
-+static size_t fill_pipe_but_one_page(int pipe_read, int pipe_write, unsigned char *chunk)
- {
-   drain_pipe(pipe_read, chunk);
--  fill_pipe(pipe_write, chunk);
-+  size_t pages = fill_pipe(pipe_write, chunk);
-   assert(read(pipe_read, chunk, page) == (ssize_t)page);
-+  return pages - 1;
- }
- 
- static void partial_write_with_offset(int source, int pipe_read, int pipe_write, unsigned char *chunk)
-@@ -160,6 +170,89 @@ static void copy_whole_file(int source, int pipe_read, int pipe_write, unsigned
-   free(received);
- }
- 
-+static void partial_socket_to_pipe(int pipe_read, int pipe_write, unsigned char *chunk)
-+{
-+  // Linux versions without socket-to-pipe sendfile support return EINVAL without consuming input.
-+  // Use the system call directly to determine what libc should do on this kernel.
-+  int reference[2];
-+  assert(socketpair(AF_UNIX, SOCK_STREAM, 0, reference) == 0);
-+  assert(write(reference[0], source_data, 2 * page) == (ssize_t)(2 * page));
-+  fill_pipe_but_one_page(pipe_read, pipe_write, chunk);
-+  ssize_t reference_result = syscall(SYS_sendfile, pipe_write, reference[1], NULL, 2 * page);
-+  int supported = reference_result >= 0;
-+  assert(supported || (reference_result == -1 && errno == EINVAL));
-+  close(reference[0]);
-+  close(reference[1]);
-+
-+  int sockets[2];
-+  assert(socketpair(AF_UNIX, SOCK_STREAM, 0, sockets) == 0);
-+  // The first socket fragment can fill the free pipe slot with less than a page.
-+  size_t first_chunk = page / 2;
-+  size_t second_chunk = 2 * page - first_chunk;
-+  assert(write(sockets[0], source_data, first_chunk) == (ssize_t)first_chunk);
-+  assert(write(sockets[0], source_data + first_chunk, second_chunk) == (ssize_t)second_chunk);
-+  close(sockets[0]);
-+  size_t filler_pages = fill_pipe_but_one_page(pipe_read, pipe_write, chunk);
-+
-+  ssize_t result = sendfile(pipe_write, sockets[1], NULL, 2 * page);
-+  if (supported)
-+  {
-+    assert(result > 0 && result < (ssize_t)(2 * page));
-+  }
-+  else
-+  {
-+    assert(result == -1 && errno == EINVAL);
-+  }
-+
-+  unsigned char *received = malloc(2 * page);
-+  assert(received != NULL);
-+  for (size_t i = 0; i < filler_pages; i++)
-+  {
-+    assert(read(pipe_read, chunk, page) == (ssize_t)page);
-+  }
-+  size_t sent = result > 0 ? (size_t)result : 0;
-+  if (sent > 0)
-+  {
-+    assert(read(pipe_read, received, sent) == (ssize_t)sent);
-+  }
-+  assert(read(pipe_read, chunk, 1) == -1 && errno == EAGAIN);
-+  assert(recv(sockets[1], received + sent, 2 * page - sent, MSG_WAITALL) == (ssize_t)(2 * page - sent));
-+  assert(recv(sockets[1], chunk, 1, MSG_DONTWAIT) == 0);
-+  assert(memcmp(received, source_data, 2 * page) == 0);
-+
-+  free(received);
-+  close(sockets[1]);
-+}
-+
-+static void unseekable_input_to_remote_file(unsigned char *chunk)
-+{
-+  int destination = open(DESTINATION_PATH, O_WRONLY);
-+  assert(destination >= 0);
-+
-+  int sockets[2];
-+  assert(socketpair(AF_UNIX, SOCK_STREAM, 0, sockets) == 0);
-+  assert(write(sockets[0], source_data, page) == (ssize_t)page);
-+  close(sockets[0]);
-+
-+  assert(sendfile(destination, sockets[1], NULL, 0) == 0);
-+  assert(sendfile(destination, sockets[1], NULL, page) == -1);
-+  assert(read(sockets[1], chunk, 
-```
-
-**File**: `mirrord/layer-tests/tests/sendfile_partial.rs` (modified, +86/-2)
-```diff
-@@ -1,5 +1,18 @@
- #![cfg(target_os = "linux")]
- 
-+use std::{
-+    io::{Read, Seek, Write},
-+    os::unix::fs::FileExt,
-+};
-+
-+use mirrord_protocol::{
-+    ClientMessage, DaemonMessage, FileRequest, FileResponse,
-+    file::{
-+        CloseFileRequest, OpenOptionsInternal, ReadFileRequest, ReadFileResponse,
-+        ReadLimitedFileRequest, SeekFileRequest, SeekFileResponse, WriteFileRequest,
-+        WriteFileResponse,
-+    },
-+};
- use rstest::rstest;
- 
- mod common;
-@@ -15,12 +28,12 @@ async fn sendfile_partial() {
-     let _tracing = init_tracing();
- 
-     let dir = tempfile::tempdir().unwrap();
--    let config_path = dir.path().join("sendfile_partial_local_fs.json");
-+    let config_path = dir.path().join("sendfile_partial.json");
-     let config = serde_json::json!({
-         "feature": {
-             "fs": {
-                 "mode": "localwithoverrides",
--                "local": ["^/tmp/sendfile_partial_.*"]
-+                "read_write": ["^/sendfile_partial_(source|destination)$"]
-             }
-         }
-     });
-@@ -32,6 +45,77 @@ async fn sendfile_partial() {
-         .start_process(Default::default(), Some(&config_path))
-         .await;
- 
-+    const SOURCE_FD: u64 = 1;
-+    const DESTINATION_FD: u64 = 2;
-+
-+    intproxy
-+        .expect_file_open_for_writing("/sendfile_partial_source", SOURCE_FD)
-+        .await;
-+    let mut source = tempfile::tempfile().unwrap();
-+    loop {
-+        let response = match intproxy.consume_xstats().await {
-+            ClientMessage::FileRequest(FileRequest::Write(WriteFileRequest {
-+                fd: SOURCE_FD,
-+                write_bytes,
-+            })) => FileResponse::Write(Ok(WriteFileResponse {
-+                written_amount: source.write(&write_bytes).unwrap() as u64,
-+            })),
-+            ClientMessage::FileRequest(FileRequest::Read(ReadFileRequest {
-+                remote_fd: SOURCE_FD,
-+                buffer_size,
-+            })) => {
-+                let mut bytes = Vec::new();
-+                Read::by_ref(&mut source)
-+                    .take(buffer_size)
-+                    .read_to_end(&mut bytes)
-+                    .unwrap();
-+                FileResponse::Read(Ok(ReadFileResponse {
-+                    read_amount: bytes.len() as u64,
-+                    bytes: bytes.into(),
-+                }))
-+            }
-+            ClientMessage::FileRequest(FileRequest::ReadLimited(ReadLimitedFileRequest {
-+                remote_fd: SOURCE_FD,
-+                buffer_size,
-+                start_from,
-+            })) => {
-+                let mut bytes = vec![0; buffer_size as usize];
-+                let read_amount = source.read_at(&mut bytes, start_from).unwrap();
-+                bytes.truncate(read_amount);
-+                FileResponse::ReadLimited(Ok(ReadFileResponse {
-+                    read_amount: read_amount as u64,
-+                    bytes: bytes.into(),
-+                }))
-+            }
-+            ClientMessage::FileRequest(FileRequest::Seek(SeekFileRequest {
-+                fd: SOURCE_FD,
-+                seek_from,
-+            })) => FileResponse::Seek(Ok(SeekFileResponse {
-+                result_offset: source.seek(seek_from.into()).unwrap(),
-+            })),
-+            ClientMessage::FileRequest(FileRequest::Close(CloseFileRequest { fd: SOURCE_FD })) => {
-+                break;
-+            }
-+            message => panic!("Unexpected request for the source file: {message:?}"),
-+        };
-+        intproxy.send(DaemonMessage::File(response)).await;
-+    }
-+
-+    intproxy
-+        .expect_file_open_with_options(
-+            "/sendfile_partial_destination",
-+            DESTINATION_FD,
-+            OpenOptionsInternal {
-+                write: true,
-+                ..Default::default()
-+            },
-+        )
-+        .await;
-+    // Only the zero-byte call may reach the remote destination.
-+    intproxy
-+        .consume_xstats_then_expect_file_write("", DESTINATION_FD)
-+        .await;
-+    intproxy.expect_file_close(DESTINATION_FD).await;
-     assert_eq!(intproxy.try_recv().await, None);
- 
-     test_process.wait_assert_success().await;
-```
-
-**File**: `mirrord/layer/src/file/hooks.rs` (modified, +35/-0)
-```diff
-@@ -267,6 +267,41 @@ pub(super) unsafe extern "C" fn sendfile_detour(
-     count: size_t,
- ) -> ssize_t {
-     unsafe {
-+        let Some(guard) = DetourGuard::new() else {
-+            return FN_SENDFILE(out_fd, in_fd, offset, count);
-+        };
-+        let (input_is_local, output_is_local) = crate::file::OPEN_FILES
-+            .lock()
-+            .map(|files| (!files.contains_key(&in_fd), !files.contains_key(&out_fd)))
-+            .unwrap_or_default();
-+        // The emulation needs the other file hooks to access remote descriptors.
-+        drop(guard);
-+        if input_is_local && output_is_local {
-+            return FN_SENDFILE(out_fd, in_fd, offset, count);
-+        }
-+
-+        // Some devices accept lseek even though reads consume data that a seek cannot restore.
-+        // Check the file type before reading, including when an explicit offset is given.
-+        let mut input_stat = std::mem::MaybeUninit::<stat>::uninit();
-+        if libc::fstat(in_fd, input_stat.as_mut_ptr()) != 0 {
-+            return -1;
-+        }
-+        let input_type = input_stat.assume_init().st_mode & libc::S_IFMT;
-+        match input_type {
-+            libc::S_IFREG | libc::S_IFBLK => {
-+                if offset.is_null() && libc::lseek(in_fd, 0, libc::SEEK_CUR) < 0 {
-+                    return -1;
-+                }
-+            }
-+            // A zero-byte read on a local socket or pipe checks the descriptor without consuming
-+            // input. A remote read can trigger read-ahead even when the caller asks for zero bytes.
-+            libc::S_IFSOCK | libc::S_IFIFO if input_is_local && count == 0 && offset.is_null() => {}
-+            _ => {
-+                Errno::EINVAL.set();
-+                return -1;
-+            }
-+        }
-+
-         let offset = offset.as_mut();
- 
-         match sendfile_impl(in_fd, out_fd, offset.as_deref().copied(), count) {
-```
-
----
-
-### Incident Patch 2: `6a75f966` (2026-12-11)
-**Commit Message**: Add a guide for testing Claude Ship pull requests against staging (#5398)
-
-* Add a guide for testing Claude Ship pull requests against staging
-
-A pull request check runs the changed services with mirrord up against
-staging, so Claude PR Steward fixes real failures. Claude Approvals cannot
-read CI results, so the guide keeps the check as a required status check.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Wait for the log lines, link the CI RBAC setup, and note fork pull requests
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Answer review comments on the Claude Ship guide
-
-Add a flow diagram, use a kubeconfig secret, add the port-forward option,
-and make the intro and the Claude Approvals text more exact.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Add a diagram of the example shop
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Use the Kafka and Postgres icons in the example shop diagram
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Follow DIAGRAMS.md in the Claude Ship diagrams
-
-Draw the cluster as a cloud with the Kubernetes logo, Postgres as a
-cylinder, and Kafka as a broker boundary with its logo. Use the role
-colors, the mirrord l
-
-**File**: `docs/docs/.gitbook/assets/claude-ship-staging-flow.svg` (added, +111/-0)
-```diff
-@@ -0,0 +1,111 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">A mirrord check for Claude Ship pull requests</title>
-+  <desc id="d">A pull request starts the check on a GitHub Actions runner. The workflow starts the pull request's orders and shipping with mirrord up and a session key KEY, and the services connect to the mirrord operator in the staging cluster. Then the workflow runs the test, which sends a request with the header baggage: mirrord-session=KEY through a port forward or an ingress of the staging cluster. The request goes to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the pull request's services on the runner, and all other requests to the deployed service. The operator also sends the queue messages with KEY to the pull request's services. The pull request's services send their outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster. The check result goes back to the pull request. When the check fails, PR Steward reads the log and pushes a fix, and the check runs again.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="k8s" viewBox="0 0 32 32">
-+      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
-+      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
-+        <circle cx="16" cy="16" r="7"/>
-+        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
-+      </g>
-+      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
-+    </symbol>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0
-```
-
-**File**: `docs/docs/.gitbook/assets/claude-ship-why.svg` (added, +108/-0)
-```diff
-@@ -0,0 +1,108 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">Claude Ship pull requests without and with a mirrord check</title>
-+  <desc id="d">Without mirrord, a pull request goes through Code Review, which reads the diff, and PR Steward, which has no failing check to fix, and merges. The change is deployed to staging and breaks there, after the merge. The failure is found, and a fix is opened. The fix goes through review, merge, and deploy again before it is tested in staging. With mirrord, a check runs the pull request's code against staging before the merge. When the check fails, PR Steward pushes a fix and the check runs again. The pull request merges after the check passes, and staging stays unchanged for everyone else while the check runs.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3L234,239c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L302.3,190.5z M280.1,399.6c1.8-2.1,1.5-4.7,1.5-5.6c-0.6-6.2-2.3-12.3-5-17.9c-0.9-1.8-2.9-2.3-4.7-1.5 c-1.8,0.9-2.3,2.9-1.5,4.7c2.3,4.4,3.8,9.4,4.4,14.1c-6.4-3.8-12.5-9.4-18.4-16.7c-4.7-6.2-8.8-12.9-12.3-19.1l-1.5-2.3 c-1.2-1.8-2-3.8-3.2-5.6c-1.5-2.3-2.9-5.3-5-8.2c0,0,0,0,0-0.3c-1.5-2.3-3.5-5-5.5-7.3c-5-5.9-13.1-13.2-24.2-15.6 c-10.8-2.1-21.9,2.1-27.4,10c-1.2,1.5-0.6,3.8,0.9,4.7c1.5,1.2,3.8,0.6,4.7-0.9c4.1-5.9,12.5-8.8,20.4-7.3 c7.3,1.5,13.1,5.9,17.5,10c-4.7-0.9-9.3-0.3-13.7,1.2c-8.8,3.5-14.6,12-16.9,24.1c-2,11.5-0.3,24.7,4.7,37.3 c1.2,2.6,2.3,5.3,3.5,7.6c-4.1-3.5-7.9-7.3-11.1-11.5c-1.2-1.5-3.5-1.8-5-0.6c-1.5,1.2-1.8,3.5-0.6,5c8.2,10,18.4,18.5,29.5,24.7 c7.9,7.6,16.9,11.7,25.7,11.7c2.9,0,6.1-0.6,8.8-1.8c12.5-5.3,19-20.6,17.5-39.3c2.6,2.1,5,3.8,7.9,5.3c1.5,0.9,2.9,1.2,4.4,1.2 C277.8,401.4,279.2
-```
-
-**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
-```diff
-@@ -29,6 +29,7 @@
-   * [mirrord MCP Server](using-mirrord-with-ai/mcp-server.md)
-   * [Agent Skills for mirrord](using-mirrord-with-ai/ai-skills-plugin.md)
-   * [Test Claude Code Changes Against Staging](using-mirrord-with-ai/claude-code.md)
-+  * [Test Claude Ship Pull Requests Against Staging](using-mirrord-with-ai/claude-ship.md)
-   * [Configure AI Agents to Use mirrord](using-mirrord-with-ai/the-meta-prompt.md)
-   * [Agent-Started Trials](using-mirrord-with-ai/agent-started-trials.md)
-   * [Using mirrord with Cloud Agents](using-mirrord-with-ai/cloud-agents.md)
-```
-
-**File**: `docs/docs/using-mirrord-with-ai/claude-ship.md` (added, +311/-0)
-```diff
-@@ -0,0 +1,311 @@
-+---
-+title: Test Claude Ship Pull Requests Against Staging
-+description: Add a pull request check that runs your services against your staging Kubernetes cluster with mirrord, so Claude PR Steward fixes real failures before a merge.
-+draft: false
-+toc: true
-+tags: ["enterprise"]
-+---
-+
-+# Test Claude Ship Pull Requests Against Staging
-+
-+[Claude Ship](https://code.claude.com/docs/en/claude-ship) takes a GitHub pull request through review, fixes, and approval. It reads the diff and the code around it, but it does not run the change against your real services. A change can pass review and still fail in staging.
-+
-+This guide adds a pull request check that runs the pull request's code in staging with mirrord. The check starts the services under test on the CI runner, and mirrord runs each process as if it were the service's pod in staging. A test sends requests with the run's session key, and mirrord sends the requests and queue messages with that key to the services on the runner. Nothing is built or deployed. When the check fails, PR Steward reads the failure, pushes a fix, and the check runs again.
-+
-+For example, a pull request changes `orders` to read a new field from the response of `stock`, a service that another team owns in another repository. The diff looks correct, but review cannot see what the `stock` in staging returns. The check sends a real order through that `stock` and fails with the real error. PR Steward reads the error and fixes `orders`.
-+
-+![Without mirrord, a change breaks staging after the merge, and each fix is merged and deployed to be tested. With mirrord, the check finds the failure before the merge, and PR Steward fixes it.](../.gitbook/assets/claude-ship-why.svg)
-+
-+## How it works
-+
-+![How the mirrord check tests a pull request against staging](../.gitbook/assets/claude-ship-staging-flow.svg)
-+
-+A GitHub Actions workflow starts the services under test with `mirrord up`, sends a test request through staging, and checks that the services on the runner handled it. A ruleset makes the check required, and a `CLAUDE.md` section tells Code Review and PR Steward what the check does. The workflow needs only a kubeconfig, a mirrord CI API key, the mirrord CLI, and your build tools, so the same steps work in other CI systems.
-+
-+{% hint style="info" %}
-+This guide targets services in Kubernetes. mirrord can also target Amazon ECS tasks. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md).
-+{% endhint %}
-+
-+## What you need
-+
-+- A Claude Team or Enterprise organization with Claude Ship on the repository. See [Set up Claude Ship](https://code.claude.com/docs/en/claude-ship#set-up-claude-ship). Start PR Steward on **Manual** (`@claude steward`), and set a spend limit for it: each fix that PR Steward pushes starts the check again.
-+- The mirrord Operator in the staging cluster, on the Enterprise plan or the 7-day trial. The check needs a CI API key, and both have CI API keys. To install the Operator, see [Install the Operator](../getting-started/install-the-operator.md).
-+- A Kubernetes API server that the CI runners can reach. If your API server is private, use self-hosted runners in the cluster network, or allow the addresses of the GitHub-hosted runners. The test reaches the services through a port forward, so the services need no public endpoint.
-+
-+The examples on this page test two services of a small shop: `orders`, which serves HTTP, and `shipping`, which consumes the Kafka topic `orders`. `stock`, Postgres, and Kafka run as deployed. The examples use the namespace `staging`. Change the names, the namespace, and the commands for your services. For a complete repository with the check in place, see [metalbear-co/claude-ship-demo](https://github.com/metalbear-co/claude-ship-demo). It uses the namespace `shop`.
-+
-+## 1. Give the workflow access to staging
-+
-+1. Make a service account for the workflow, bind it to the `mirrord-operator-ci` ClusterRole, and store a kubeconfig for it, base64-encoded, as the repository secret `KUBECONFIG_DATA`. See [Cluster Access for CI](../use-cases/preview-environments-in-ci.md#cluster-access-for-ci).
-+
-+2. Let the service account find the targets and forward a port to the service that the test calls. Change the subject `mirrord-ci` to the name of the service account from the previous step:
-+
-+   ```yaml
-+   apiVersion: rbac.authorization.k8s.io/v1
-+   kind: Role
-+   metadata:
-+     name: mirrord-ci-targets
-+     namespace: staging
-+   rules:
-+     - apiGroups: ["apps"]
-+       resources: ["deployments"]
-+       verbs: ["get"]
-+     - apiGroups: [""]
-+       resources: ["pods", "services"]
-+       verbs: ["get", "list"]
-+     - apiGroups: [""]
-+       resources: ["pods/portforward"]
-+       verbs: ["create"]
-+   ---
-+   apiVersion: rbac.authorization.k8s.io/v1
-+   kind: RoleBinding
-+   metadata:
-+     name: mirrord-ci-targets
-+     namespace: staging
-+   roleRef:
-+     apiGroup: rbac.authorization.k8s.io
-+     kind: Role
-```
-
----
-
-### Incident Patch 3: `4455deb3` (2026-12-10)
-**Commit Message**: Add a guide for testing Factory Droid changes against staging (#5379)
-
-* Add a guide for testing Factory Droid changes against staging
-
-Show how a local Droid, a Droid on Factory's cloud machines, and
-headless droid exec in CI verify a change with mirrord up against a
-shared staging cluster.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Fix review findings in the Factory guide
-
-Give each session its own log and PID file, decode the kubeconfig
-through a temporary file, and remove an old report before the CI run.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Use SVG diagrams in place of Mermaid
-
-Draw the flow diagrams as SVG files in the docs style that
-docs/DIAGRAMS.md describes.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Route session traffic through the operator in the flow diagrams
-
-The local service connects to the operator, and the operator connects to the agent. Requests with the key and outgoing calls use that path.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Name the traffic on the operator path in the flow diagrams
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Draw requests with the key and outgoing calls as separate arrows
-
-
-**File**: `docs/docs/.gitbook/assets/factory-droid-flow.svg` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">mirrord with a Factory Droid</title>
-+  <desc id="d">A Factory Droid runs on a laptop, a Factory computer, or a CI runner. The Droid starts the changed service with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The Droid then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the changed service on the Droid machine, and all other requests to the deployed service. The changed service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="k8s" viewBox="0 0 32 32">
-+      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
-+      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
-+        <circle cx="16" cy="16" r="7"/>
-+        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
-+      </g>
-+      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
-+    </symbol>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3
-```
-
-**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
-```diff
-@@ -33,6 +33,7 @@
-   * [Agent-Started Trials](using-mirrord-with-ai/agent-started-trials.md)
-   * [Using mirrord with Cloud Agents](using-mirrord-with-ai/cloud-agents.md)
-   * [Test Devin Changes Against Staging](using-mirrord-with-ai/devin.md)
-+  * [Test Factory Droid Changes Against Staging](using-mirrord-with-ai/factory.md)
-   * [Run AI Sandbox Code Against Staging](using-mirrord-with-ai/sandboxes.md)
-     * [Test E2B Sandbox Code Against Staging](using-mirrord-with-ai/e2b.md)
-     * [Test Modal Sandbox Code Against Staging](using-mirrord-with-ai/modal.md)
-```
-
-**File**: `docs/docs/using-mirrord-with-ai/factory.md` (added, +373/-0)
-```diff
-@@ -0,0 +1,373 @@
-+---
-+title: Test Factory Droid Changes Against Staging
-+description: Let Factory Droids run the code they change against the real services in your shared staging Kubernetes cluster with mirrord, on a laptop, in Factory cloud computers, and in CI.
-+draft: false
-+toc: true
-+tags: ["enterprise"]
-+---
-+
-+# Test Factory Droid Changes Against Staging
-+
-+[Factory](https://factory.ai) Droids write code changes on a developer laptop, in Factory cloud computers, and in CI with `droid exec`. To check a change to a microservice, a Droid needs the services, queues, and databases that the service talks to. Without them, the Droid can only check that the code compiles and that the unit tests pass.
-+
-+mirrord gives the Droid that connection. The Droid runs the changed service on its own machine, and mirrord connects the process to a target in your staging cluster. The Droid then sends real requests, reads the real results, and fixes what breaks. Nothing is deployed. Each Droid session steals only the requests that carry its own session key in the `baggage` header, so other developers and agents continue to use staging.
-+
-+A common alternative is a personal environment for each Droid session: a copy of the services, queues, and databases in a namespace, a separate cluster, or Docker Compose on the Droid machine. Each copy costs money and takes time to start, and it is not the same as staging. It often has old versions of the other services, test data, and mocks in place of the services that do not fit. With mirrord, all Droid sessions share one staging environment. Each session runs only the changed service, and it uses the real versions of all other services and data.
-+
-+## How it works
-+
-+The Droid reads the instructions in `AGENTS.md`, picks a session key, and starts the service with `mirrord up`. mirrord connects to the mirrord Operator in the staging cluster, and the Operator starts a session on the staging target. The target continues to serve all requests, except the requests whose `baggage` header holds `mirrord-session=` with the key of the Droid session. mirrord sends those requests to the service that the Droid runs.
-+
-+![How a Factory Droid runs a change against staging with mirrord](../.gitbook/assets/factory-droid-flow.svg)
-+
-+{% hint style="info" %}
-+This guide targets a service in Kubernetes. mirrord can also target Amazon ECS tasks. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md).
-+{% endhint %}
-+
-+## Prerequisites
-+
-+- The mirrord Operator in the staging cluster. The Operator lets many Droid sessions use the same target at the same time, each with its own session key. It also controls access with Kubernetes RBAC, and it gives queue splitting, DB branching, and CI API keys for machine sessions.
-+- A staging service with an HTTP endpoint that the Droid can reach, for example through an ingress. The ingress must forward the [OpenTelemetry `baggage`](https://opentelemetry.io/docs/concepts/signals/baggage/) header to the service. If the requests come through other services, those services must [propagate the header](../sharing-the-cluster/header-propagation.md).
-+- The source code of the service in the repository that the Droid works on.
-+- A Linux or macOS machine with glibc for the Droid. The mirrord Linux binary does not work on Alpine or other musl images.
-+
-+For Factory cloud computers and CI, you also need the Enterprise plan or the 7-day trial. These Droids use a CI API key, and only the Enterprise plan has CI API keys. The trial includes the Enterprise features, so you can follow this guide during the trial. To install the Operator, see [Install the Operator](../getting-started/install-the-operator.md). You also need `kubectl` access to the cluster as a cluster admin, to make the identity in [Give cloud and CI Droids access to staging](#give-cloud-and-ci-droids-access-to-staging). The Droid machines need network access to the Kubernetes API server of the staging cluster.
-+
-+## Add the mirrord files to the repository
-+
-+Save this file as `mirrord-up.yaml` at the root of the repository. Change the context, the target, and the command to match your service.
-+
-+```yaml
-+common:
-+  operator: true
-+  context: staging
-+services:
-+  orders-api:
-+    target:
-+      path: deployment/orders-api
-+      namespace: staging
-+    run:
-+      command: ["python3", "app.py"]
-+```
-+
-+- `context` is the name of the staging context in the kubeconfig. It keeps the session on staging after a context switch.
-+- With no `http_filter`, mirrord steals the requests whose `baggage` header has `mirrord-session=<key>`, where `<key>` is the value of `--key`. Each session steals only the requests with its own key. Without `--key`, `mirrord up` uses the OS username, so all Droids on the same machine image get the same key.
-+
-+Then add this section to `AGENTS.md` at the root of the repository. Droids read `AGENTS.md` from the current directory up to the git root, and also accept `CLAUDE.md` ([AGENT
+ ### GitHub Action
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5504** (closed): Fix Windows layer extraction for long paths (@linear-code[bot])
+- **PR #5502** (2026-12-11): Remove --force from the preview environment docs (@eyalb181)
 - **PR #5499** (closed): Print generated CI API key after progress completes (@linear-code[bot])
 - **PR #5498** (closed): Print the CI API key on stdout when no terminal is attached (@eyalb181)
 - **PR #5496** (closed): docs: describe chaos latency and percentage per read and write (@eyalb181)
 - **PR #5495** (2026-12-10): Add a self-contained Daytona sandbox guide (@eyalb181)
-- **PR #5487** (2026-12-10): Add a diagram showing why to test AI sandbox code against staging with mirrord (@eyalb181)
-- **PR #5484** (closed): COR-2306 Document routing a serverless session across every replica (MetalBear Cloud) (@itsamegraf)
 
 ---
 
@@ -2178,31 +1599,38 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layer: preserve unsent bytes in Linux sendfile
+## X. Remove --force from the preview environment docs
 
 **RULE**:
-When implementing operations in `changelog.d/+sendfile-non-seekable.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/use-cases/preview-environments-in-ci.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05332245`: layer: preserve unsent bytes in Linux sendfile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c9ec222`: Remove --force from the preview environment docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+sendfile-non-seekable.fixed.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/use-cases/preview-environments-in-ci.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-On Linux, `sendfile` from a local socket into a local pipe leaves unsent bytes in the socket. When either descriptor is remote, copying data requires a regular file or block device as input.
+From CLI 3.233.0, a repeat run with the same key and target replaces the existing preview pod. Thus a new push to a PR replaces its preview (see below).
+- **New pushes:** A push to an open PR runs `mirrord preview start` again with the same key, and the CLI replaces the existing preview pod with the new image. This needs CLI 3.233.0 or later. On CLI 3.194.0 to 3.232.x, pass `--force` to get the same behavior. In later versions, `--force` is deprecated and has no effect.
+- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see **New pushes** above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
+| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive, and the CLI is older than 3.233.0. Upgrade the CLI, whic
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  --force \
+The `--force` flag makes repeat runs with the same key replace the existing preview pod — which is exactly what you want when a PR gets a new push (see below).
+- **New pushes:** Pass `--force` to `mirrord preview start` so a push to an open PR replaces the existing preview pod with the new image. Without it, the CLI refuses to start a session when one already exists for the same key and target.
+- **TTL:** Set `ttl_mins` comfortably longer than your typical review session. The TTL is a leak guard, not the primary cleanup — the PR-close job is. Each push replaces the preview (see `--force` above), which also resets the TTL, but a preview on an untouched PR expires quietly once the TTL elapses; re-run the workflow to bring it back. If you want the preview to live exactly as long as the PR, set `"ttl_mins": "infinite"` and rely on the PR-close job for cleanup — just be aware there's no leak guard if that job ever fails to run.
+| `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive. Pass `--force` to replace it. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05332245` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c9ec222` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

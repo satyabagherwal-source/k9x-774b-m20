@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T01:03:22.354Z",
+  "last_updated": "2026-12-13T01:13:39.916Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T01:03:19.177Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-13T01:03:17.662Z",
+      "processed_at": "2026-12-13T01:13:38.601Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-11T04:43:05.987Z",
+      "processed_at": "2026-12-13T01:13:34.624Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -498,7 +498,7 @@
       "staged_for_review": 1
     },
     "materializeinc-materialize-learnings.md": {
-      "processed_at": "2026-12-12T00:25:09.516Z",
+      "processed_at": "2026-12-13T01:13:35.858Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4823,7 +4823,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10269,
+  "total_dossiers_evaluated": 10272,
   "total_canonical_promoted": 923,
-  "total_staged_for_review": 7615
+  "total_staged_for_review": 7618
 }

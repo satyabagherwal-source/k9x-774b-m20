@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T01:03:22.111Z",
+  "last_updated": "2026-12-13T01:13:39.711Z",
   "total_verified_learnings": 9306,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34876,
+  "total_items": 34881,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "60a1428ee968b29583bfc4f0649636c6c233b90ac1dc615426d95cb6aa272e14",
+      "content_hash": "2a6bb409e71ec5a5c15bdaed38e22429ec1657ebb97cb02abe4662c7b5ea18fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:03:18.627Z"
+      "persisted_at": "2026-12-13T01:13:39.464Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e841c93750563540dc57c146c830691b8960d3ae493e2dd088542c709fe6a2a",
+      "content_hash": "bb77e39b9b8492aa083fe880a540e89a7ecda223340ebc7d895b19a648708d5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T01:03:18.894Z"
+      "persisted_at": "2026-12-13T01:13:39.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232911,8 +232911,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "0d58f005",
-      "content_hash": "07d8154770fe118c2f25c0f6bae0e42a8a87c2ff634b795e0a7c55f9731c948b",
+      "source_version": "ed9fa610",
+      "content_hash": "f84acf9a9acc49ea560ff7533f3523280d61e32e5ccdf422f16a7811648a46c7",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -233055,6 +233055,11 @@
           "number": 13573,
           "title": "Enable stack protector, stack clash protection, fortify, and PAC for",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13775,
+          "title": "update dependency @stripe/react-stripe-js to v8",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233062,7 +233067,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:25:02.972Z",
+      "verified_at": "2026-12-13T01:13:30.234Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233116,10 +233121,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "0d58f005",
-      "content_hash": "b8e6b49a8e6bf8437c255e3ade6eef53b092ebd6e0bcf23626c1a6bd85a9215c",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-12T00:25:05.075Z"
+      "source_version": "ed9fa610",
+      "content_hash": "078ba5d98983e7266f15591c98c9673dbc5ad4928d91087b68ca54d1f3f6a8d6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T01:13:31.404Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -233128,10 +233133,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "0d58f005",
-      "content_hash": "78699cf95cc2eb44cd089a9b2115daf37162a47fdf440f1e906bcb13dea3ba34",
+      "source_version": "ed9fa610",
+      "content_hash": "c6c148c5f947ab92742a7fa48386c6a649529de3c1aad5fa8869f0fbead4ff7d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:25:05.426Z"
+      "persisted_at": "2026-12-13T01:13:31.617Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -252924,8 +252929,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "6a75f966",
-      "content_hash": "0cc985178625e226228d1fe6a137bb110459c5b1c05b49d38e6a7b46ae432d8e",
+      "source_version": "5c9ec222",
+      "content_hash": "1c4d9e558b94163b8b6cf3512b088b26e32cddbd32e20c4d88f0832dc46ecbc9",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -253038,6 +253043,11 @@
           "number": 13395,
           "title": "preserve unsent bytes in Linux sendfile",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13774,
+          "title": "Remove --force from the preview environment docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253045,7 +253055,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:42:57.129Z",
+      "verified_at": "2026-12-13T01:13:16.700Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253087,10 +253097,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "6a75f966",
-      "content_hash": "b62e510405ade8726e8cc798ca5ada4a15587120031e83b08d395f2716866755",
+      "source_version": "5c9ec222",
+      "content_hash": "c4cd1466ad6578d9c541500c3df74d8a56b3d445e490f0915e8e2d7324dee97f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T04:42:58.486Z"
+      "persisted_at": "2026-12-13T01:13:17.698Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -253099,10 +253109,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "6a75f966",
-      "content_hash": "e3f7f0757314fa482a2e3e8e3b08c7e6786756a3881fefbfc704b933348022be",
+      "source_version": "5c9ec222",
+      "content_hash": "090689ff68893933803f93c06e3c89ac9b9c8e8d690f25a8124538d9efea2cf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:42:58.884Z"
+      "persisted_at": "2026-12-13T01:13:18.033Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -253273,9 +253283,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "010d972ebce926920c10577ff32e1fc95bc14386648f3202e967f4418cf346f8",
+      "content_hash": "1645d7cff3b5b75f462d49aa8b8ff70ae39988e4adcad050351512378c19556f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T04:43:07.891Z"
+      "persisted_at": "2026-12-13T01:13:35.394Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -253285,9 +253295,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "589f84b28dd8c90958a1984d17ed63155c4fc8ea35c9fed501ac2b58abc31c68",
+      "content_hash": "d194a02317a4d7c2a1ad2c9658764a169496cda031bd233e63aa4a96a74ec66b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:43:08.322Z"
+      "persisted_at": "2026-12-13T01:13:35.620Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -263827,9 +263837,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8d6ad951ebc8844de5789ad0202c1779b0bd64728e64d29df32106694c49d5b",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-12T00:25:13.257Z"
+      "content_hash": "666921ee86f0846ebf4006080fc129445062c5322a986c2b6a669a6e2fd65ef2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T01:13:38.130Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -263839,9 +263849,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "f86eaff05897b6efad752f20ed5170061fd9e9f71e33946ee836483d239e04b4",
+      "content_hash": "bb1836723f8df0fc401f67e7e1bd67b695e21e434c9c940b2aa3c2ea99d87731",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T00:25:13.604Z"
+      "persisted_at": "2026-12-13T01:13:38.334Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -329552,10 +329562,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "09b9d9a4",
-      "content_hash": "1a3fd83413388a4bbae392f63b16977b7f97024ee63e76af64033a17b2272110",
+      "source_version": "ed9fa610",
+      "content_hash": "335148da372243f0efc9b7f4bc341ea88a114c68059e1e9b5612e106b8d3350d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:04:44.244Z"
+      "persisted_at": "2026-12-13T01:13:31.176Z"
     },
     "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security": {
       "item_id": "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security",
@@ -329577,9 +329587,9 @@
       "title": "Technical Construction Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fcbb51bd0b7ce481ce03e53b64efa6c28a77ef49fa80c00fdb677a4f2eb6377",
+      "content_hash": "4eaf9415546604f9aaf397e1b1409f6388786e96d420fca722b80102463cb1a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:04:49.781Z"
+      "persisted_at": "2026-12-13T01:13:37.904Z"
     },
     "rule-9716": {
       "learning_id": "rule-9716",
@@ -479172,13 +479182,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3XH5-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-H8IS-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e7d7f4afe47862580572b5e9d8d1f601ed8c61a09596954e92aaa207eaefbf8",
+      "content_hash": "439b0af3092755df5ca5f0957bfeac4a12a78783e88c5ad19f33c4473a13b35c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:03:18.332Z"
+      "persisted_at": "2026-12-13T01:13:39.179Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -487137,6 +487147,70 @@
       "content_hash": "6cb117e73d127da3f4167020993b9bfde47b78b350126bb25470a7157b0b152a",
       "domain_letter": "D",
       "persisted_at": "2026-12-13T00:37:36.166Z"
+    },
+    "rule-13774": {
+      "learning_id": "rule-13774",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13774,
+      "title": "Remove --force from the preview environment docs",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "5c9ec222",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T01:13:16.700Z"
+    },
+    "candidate_directive-remove-force-from-the-preview-environment-docs": {
+      "item_id": "candidate_directive-remove-force-from-the-preview-environment-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H5CZ-remove-force-from-the-preview-environment-docs.md",
+      "title": "Remove --force from the preview environment docs",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f91505621b8401e2ad240082eb7548d8ec8a668ca8887d99fe587d14da6df527",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T01:13:35.076Z"
+    },
+    "rule-13775": {
+      "learning_id": "rule-13775",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13775,
+      "title": "update dependency @stripe/react-stripe-js to v8",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "ed9fa610",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T01:13:30.234Z"
+    },
+    "candidate_directive-update-dependency-stripe-react-stripe-js-to-v8": {
+      "item_id": "candidate_directive-update-dependency-stripe-react-stripe-js-to-v8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H24K-update-dependency-stripe-react-stripe-js-to-v8.md",
+      "title": "update dependency @stripe/react-stripe-js to v8",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "ed9fa610",
+      "content_hash": "d0fb165b45f552a0f5491f54920584375cb1d8566c74bdc86dbef99f43553ce2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T01:13:30.891Z"
+    },
+    "candidate_directive-deps-update-dependency-stripe-react-stripe-js-to-v8": {
+      "item_id": "candidate_directive-deps-update-dependency-stripe-react-stripe-js-to-v8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7C2-deps-update-dependency-stripe-react-stripe-js-to-v8.md",
+      "title": "deps): update dependency @stripe/react-stripe-js to v8",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3772e70fda61c673aae1e36ef2a9fb2ed560852e57fe74ebb0f4b1df9a5348b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T01:13:37.641Z"
     }
   },
   "ai-builder-brain": {
