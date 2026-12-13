@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T18:24:48.404Z",
+  "last_updated": "2026-12-13T18:40:28.522Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3842ee9673d64a2fdfa037c812ded69f797d3ff32854f156dff71487e62cfaa5",
+      "content_hash": "3dca948ed56287709d125f44db43e3c402e6a488e2de250078c7ab08472bdb5e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T17:42:36.670Z"
+      "persisted_at": "2026-12-13T18:40:28.043Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "398b90ce9d1fc6fc8edec5342dfa57c1699195d022b3683402688d0ba58aca10",
+      "content_hash": "80c67e6495e60bc864de29f19b4e9e9fecc8c2a531092802e73d63e71e415672",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:42:37.249Z"
+      "persisted_at": "2026-12-13T18:40:28.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cfdcdcb86823c5f62075b460dfbdd8a881a0f6b8fec61778d8aa6adb19e5e83",
+      "content_hash": "22132bb8a07130c05a6b3e11b3413dcc23b7c44112a9bb3893501a1b85a39f86",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T17:55:32.569Z"
+      "persisted_at": "2026-12-13T18:40:26.691Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "32a4cde26820596a3ce9dfb83d43c169087424b69a566e76fdac2a51f8c540a3",
+      "content_hash": "b8232b7dfe4c25802f922ea19804106b82e6870231c0ef139120493b218cd397",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:55:32.923Z"
+      "persisted_at": "2026-12-13T18:40:26.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -219437,7 +219437,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
+      "content_hash": "017af70b76db87a226eb22c9913825fdec53401afb7039e869925c23ae509890",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "promoted_rules": [
@@ -219462,7 +219462,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:48:36.734Z",
+      "verified_at": "2026-12-13T18:40:13.138Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219479,9 +219479,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "e6932ca87961bc9b66113f39f1be5c8cad156bfa09b2ab3b13aef2e9e5ac5160",
+      "content_hash": "0cdaddc773f1c52026c4a4ac3396417651743a56759a0c503989fb9564200261",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:48:37.697Z"
+      "persisted_at": "2026-12-13T18:40:13.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants",
@@ -219491,9 +219491,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "09b52bf303c9d7e912bb77c4a959948b1e3bbc96132969ad4d8ed36c2e13d790",
+      "content_hash": "928a573341845beb51494f4ca31444559e2a91c06d93f58cc6c2d9a996784a65",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:48:56.670Z"
+      "persisted_at": "2026-12-13T18:40:25.443Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
@@ -463802,9 +463802,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd80033c390f33be2b7447a29e75164d948d3b2b9ec49f70621bbc212836d9a5",
+      "content_hash": "caef1cd8457c800f283be8380857320086281a99586ab5eea31d4adbaf0bf7db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T17:42:36.985Z"
+      "persisted_at": "2026-12-13T18:40:28.306Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -479699,13 +479699,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9O07-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VEW1-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fdf0ae29fe7a3200452ec3298eefaf8344bff0bd03d3e7a28c5ce4a2fc80d1f",
+      "content_hash": "931cb89404eeb4070a272c3f0431b9a3f3f62e0921faf6214e32b7bb91595e75",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T17:55:32.174Z"
+      "persisted_at": "2026-12-13T18:40:26.407Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -490562,13 +490562,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T1BS-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFXY-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0aad267415d79a133428e2c25fea88443aac9a2b3fa5549b9e6ed69904867890",
+      "content_hash": "06de5eb2e92a7baf57d09b87b75221d128ff6d67af00545c9cebca1d206ed53d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T17:42:36.281Z"
+      "persisted_at": "2026-12-13T18:40:27.766Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",

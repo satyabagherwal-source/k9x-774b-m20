@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T18:24:44.116Z",
-    "lastVerified": "2026-12-13T18:24:44.116Z",
+    "lastChecked": "2026-12-13T18:40:24.907Z",
+    "lastVerified": "2026-12-13T18:40:24.907Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T17:42:32.745Z",
+    "lastChecked": "2026-12-13T18:40:24.900Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T17:42:32.745Z"
+    "lastVerified": "2026-12-13T18:40:24.900Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1469,12 +1469,12 @@
     "lastVerified": "2026-12-13T11:53:09.779Z"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T11:53:17.623Z",
-    "lastVerified": "2026-12-13T11:53:17.623Z",
+    "lastChecked": "2026-12-13T18:40:20.082Z",
+    "lastVerified": "2026-12-13T18:40:20.082Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1483,7 +1483,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "debef23d"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -2908,5 +2909,50 @@
     "lastChecked": "2026-12-13T18:24:41.541Z",
     "revisionIdentifier": "0768657e",
     "lastVerified": "2026-12-13T18:24:41.541Z"
+  },
+  "mufeedvh-code2prompt": {
+    "name": "code2prompt",
+    "officialUrl": "https://github.com/mufeedvh/code2prompt",
+    "lastChecked": "2026-12-13T18:40:09.885Z",
+    "revisionIdentifier": "d762d9bb",
+    "lastVerified": "2026-12-13T18:40:09.885Z"
+  },
+  "hf-qwen-qwen3-0.6b": {
+    "name": "Qwen/Qwen3-0.6B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T18:40:12.576Z",
+    "lastVerified": "2026-12-13T18:40:12.576Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "017af70b76db87a226eb22c9913825fdec53401afb7039e869925c23ae509890",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "builderio-builder": {
+    "name": "builder",
+    "officialUrl": "https://github.com/BuilderIO/builder",
+    "lastChecked": "2026-12-13T18:40:15.182Z",
+    "revisionIdentifier": "1f524040",
+    "lastVerified": "2026-12-13T18:40:15.182Z"
+  },
+  "go-dev-frame-sponge": {
+    "name": "sponge",
+    "officialUrl": "https://github.com/go-dev-frame/sponge",
+    "lastChecked": "2026-12-13T18:40:17.374Z",
+    "revisionIdentifier": "beef9eec",
+    "lastVerified": "2026-12-13T18:40:17.374Z"
+  },
+  "parthsarthi03-raptor": {
+    "name": "raptor",
+    "officialUrl": "https://github.com/parthsarthi03/raptor",
+    "lastChecked": "2026-12-13T18:40:22.404Z",
+    "revisionIdentifier": "7da1d48a",
+    "lastVerified": "2026-12-13T18:40:22.404Z"
   }
 }

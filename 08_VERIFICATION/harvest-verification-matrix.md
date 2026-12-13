@@ -18693,3 +18693,4 @@
 | `CYCLE-20261213-9H9Y` | `2026-12-13T17:55:23.446Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13878` | Yes (`db36fb44...`) |
 | `CYCLE-20261213-UAZK` | `2026-12-13T18:11:35.072Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`aea9c0c1...`) |
 | `CYCLE-20261213-AZ3N` | `2026-12-13T18:24:32.819Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`e2adf794...`) |
+| `CYCLE-20261213-V4VB` | `2026-12-13T18:40:13.415Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`017af70b...`) |

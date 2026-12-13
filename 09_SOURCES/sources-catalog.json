@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
-    "lastHarvestedAt": "2026-12-11T22:48:37.249Z",
+    "contentHash": "017af70b76db87a226eb22c9913825fdec53401afb7039e869925c23ae509890",
+    "lastHarvestedAt": "2026-12-13T18:40:13.419Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {

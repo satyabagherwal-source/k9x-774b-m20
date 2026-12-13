@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T18:24:48.123Z",
+  "last_updated": "2026-12-13T18:40:28.043Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -9833,8 +9833,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3842ee9673d64a2fdfa037c812ded69f797d3ff32854f156dff71487e62cfaa5",
-      "created_at": "2026-12-13T17:42:36.670Z"
+      "content_hash": "3dca948ed56287709d125f44db43e3c402e6a488e2de250078c7ab08472bdb5e",
+      "created_at": "2026-12-13T18:40:28.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10751,8 +10751,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3cfdcdcb86823c5f62075b460dfbdd8a881a0f6b8fec61778d8aa6adb19e5e83",
-      "created_at": "2026-12-13T17:55:32.569Z"
+      "content_hash": "22132bb8a07130c05a6b3e11b3413dcc23b7c44112a9bb3893501a1b85a39f86",
+      "created_at": "2026-12-13T18:40:26.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12851,8 +12851,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "e6932ca87961bc9b66113f39f1be5c8cad156bfa09b2ab3b13aef2e9e5ac5160",
-      "created_at": "2026-12-11T22:48:37.697Z"
+      "content_hash": "0cdaddc773f1c52026c4a4ac3396417651743a56759a0c503989fb9564200261",
+      "created_at": "2026-12-13T18:40:13.734Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -12902,8 +12902,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "09b52bf303c9d7e912bb77c4a959948b1e3bbc96132969ad4d8ed36c2e13d790",
-      "created_at": "2026-12-11T22:48:56.670Z"
+      "content_hash": "928a573341845beb51494f4ca31444559e2a91c06d93f58cc6c2d9a996784a65",
+      "created_at": "2026-12-13T18:40:25.443Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
