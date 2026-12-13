@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T10:05:41.549Z",
+  "last_updated": "2026-12-13T10:22:27.779Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35096,
+  "total_items": 35102,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4087cf727b8bdfa224eb7df5be1bd4a0c86b3a654ab356ae433ecdc1fcbf44f",
+      "content_hash": "c03b95ef05c16cd57121129d59cc8fa565c8bce2f1a4dc31bb7dd32dc52465f8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:09:31.013Z"
+      "persisted_at": "2026-12-13T10:22:24.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccdb588409b32bb9ea85fe5333c2fffda016df4f49b897e7a514b60912301e94",
+      "content_hash": "3aa2854f482f7e1567a08f9babfe0558896671afc12743f061761531a202c959",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T09:34:43.847Z"
+      "persisted_at": "2026-12-13T10:22:25.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -215577,8 +215577,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "9823850b",
-      "content_hash": "56aef603927cb6b833d7e2b0de3d7a789e9471acea05b13a23d122e519181df9",
+      "source_version": "227c92e6",
+      "content_hash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215736,6 +215736,11 @@
           "number": 13725,
           "title": "窗口变窄时保持工作区可用（#16570）",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13847,
+          "title": "show closed folder icon for collapsed schema nodes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215743,7 +215748,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:42:40.721Z",
+      "verified_at": "2026-12-13T10:22:17.589Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215785,10 +215790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "9823850b",
-      "content_hash": "1a67a1140230b5d9c1c56b8ec32f0a36818064ea9516e47034f8f00c3872aedb",
+      "source_version": "227c92e6",
+      "content_hash": "b884e735290c548c2af24108aebbf6df3d91e4a5ef4b44d510b052ec30ec59ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T16:42:41.721Z"
+      "persisted_at": "2026-12-13T10:22:18.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215797,10 +215802,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "9823850b",
-      "content_hash": "874e8de973bacdba10afcd5ce7fbc4732974ff226fe40e762b9a1fbd167be957",
+      "source_version": "227c92e6",
+      "content_hash": "b53000541301ed5b2af60ac43f97c3ca290df9a42ffbea761c6fe80676b64d7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:42:42.229Z"
+      "persisted_at": "2026-12-13T10:22:19.407Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -216499,8 +216504,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "e42f7457",
-      "content_hash": "a5c60d71de6c3259fbfeeb64f552d23ac852138866a48c94a3d14949a394da07",
+      "source_version": "15c6f9ae",
+      "content_hash": "663ae6c36d5db4db885d29c19083433a8f922e2607dff4481f641f22c7341eb4",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -216553,6 +216558,11 @@
           "number": 13155,
           "title": "Fix duplicate and missing rows in partly rendered lists.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13846,
+          "title": "Fix missing archive icon for archived channels.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216560,7 +216570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:05:24.017Z",
+      "verified_at": "2026-12-13T10:22:09.380Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216602,10 +216612,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "e42f7457",
-      "content_hash": "7259ed64212db5c0ad2b2ae5c4be6d065a5a7f36aaee24cad0c294033f805840",
+      "source_version": "15c6f9ae",
+      "content_hash": "a4ee79c3ce07fb5c9a9ee7432af32f64c56a2083da105504abe6c75858b664ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T13:05:24.927Z"
+      "persisted_at": "2026-12-13T10:22:10.921Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip",
@@ -216614,10 +216624,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "4b5ef42d",
-      "content_hash": "cb577230786aa752d0f6f4c7d7a9cd52b0f5b00ebc1eea4ee3a892bdf43462b4",
+      "source_version": "15c6f9ae",
+      "content_hash": "5ce71dcc3cca12af153c9989bd3c705fed07b0bef9ed2a084db09b2b2f89e30a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:49:23.908Z"
+      "persisted_at": "2026-12-13T10:22:11.689Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -257035,9 +257045,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "93dd10fa9acf61aad9ddbe5a7326c4c8b9f840a8b9c8294cc3c84e84c6d6c344",
+      "content_hash": "405fc467b03345cfeaca6203749697b6e10a9b79c853eedef353a3b939107339",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T16:42:48.814Z"
+      "persisted_at": "2026-12-13T10:22:27.338Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -257047,9 +257057,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "8dff9a5de74ea1005ffc7c53797ba83459e9d78d0d221d12fc76dd3644567911",
+      "content_hash": "d5d1d0882ba313eaf09fe2fef4ebe83f5c50eea1f9945bab3a542d2c4d2becd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:42:49.303Z"
+      "persisted_at": "2026-12-13T10:22:27.779Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -299923,7 +299933,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "8d249d08735bcc2a4fa7550b48b5e86d91953d617ff926359d061001f9612459",
+      "content_hash": "cd7e7bb2c4217be08a2f105de5cae50123d59681036c636b7d08ef77860ec271",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -299932,7 +299942,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:49:11.157Z",
+      "verified_at": "2026-12-13T10:22:01.173Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299949,9 +299959,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "5794a6cf4fabf076fe3ae05b70e689141dbc018f4fb5bfab56353313b64caca5",
+      "content_hash": "d1a981c74dabb114c182778fa7632b6d1a568a4aa67ed9ac273dbca8ec869f34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:49:11.993Z"
+      "persisted_at": "2026-12-13T10:22:02.170Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -299987,9 +299997,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e463cccdfa5859660657c3889a15e06f2e57c74dc68fbaaf1fa14738e4a6efd",
+      "content_hash": "47ded41fc1b8734758e79da9d1c463034b9a1170487b889dc9f8a3f17ccfa4b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:49:31.867Z"
+      "persisted_at": "2026-12-13T10:22:23.131Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -463572,10 +463582,10 @@
       "relative_path": "03_SKILLS/zulip-zulip-skill-operational-integration-playbook-for-zulip-zulip.md",
       "title": "Skill: Operational & Integration Playbook for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "4b5ef42d",
-      "content_hash": "bca273518589e7ce915e16518e5ffe70985285aada6bc384768fb9d7a601708e",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:49:23.446Z"
+      "source_version": "15c6f9ae",
+      "content_hash": "25ccdbea90461e50f5700126cf082c75a034b1b167b0271ffd7b506ef33f27e1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:22:11.331Z"
     },
     "rule-13156": {
       "learning_id": "rule-13156",
@@ -463635,9 +463645,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4df94680b331be31fc853d46096fbe1073ab410aff349d79971fd89adf1e1724",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-13T09:34:43.504Z"
+      "content_hash": "7dda384ecb88882d62d1b62280771be66647d13f44d952fd6c4dc126333b14bb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:22:25.426Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -490338,6 +490348,82 @@
       "content_hash": "7d63c420a26e91f6842d6ddbb6fc3b80187c29459b0ce2aa9e9e3defdba63920",
       "domain_letter": "G",
       "persisted_at": "2026-12-13T10:05:40.807Z"
+    },
+    "rule-13846": {
+      "learning_id": "rule-13846",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13846,
+      "title": "Fix missing archive icon for archived channels.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "15c6f9ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T10:22:09.380Z"
+    },
+    "candidate_directive-fix-missing-archive-icon-for-archived-channels": {
+      "item_id": "candidate_directive-fix-missing-archive-icon-for-archived-channels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2MZK-fix-missing-archive-icon-for-archived-channels.md",
+      "title": "Fix missing archive icon for archived channels.",
+      "repository": "zulip/zulip",
+      "source_version": "15c6f9ae",
+      "content_hash": "25f1664cc33e89819c7aeb62b1cce558258f0ad7d3316f07c539f9a572e1f15e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:22:10.402Z"
+    },
+    "rule-13847": {
+      "learning_id": "rule-13847",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13847,
+      "title": "show closed folder icon for collapsed schema nodes",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "227c92e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T10:22:17.589Z"
+    },
+    "candidate_directive-show-closed-folder-icon-for-collapsed-schema-nodes": {
+      "item_id": "candidate_directive-show-closed-folder-icon-for-collapsed-schema-nodes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2T9O-show-closed-folder-icon-for-collapsed-schema-nodes.md",
+      "title": "show closed folder icon for collapsed schema nodes",
+      "repository": "t8y2/dbx",
+      "source_version": "227c92e6",
+      "content_hash": "91ab6f12cf7ce5ded9fc06c2475deb123857d85e273a451d2a2b2c816d484af8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T10:22:18.546Z"
+    },
+    "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels": {
+      "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2XVW-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "title": "stream_popover: Fix missing archive icon for archived channels.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb49ed1babfaafc2fe175f734b3d4cf22da1dfc9707931a07c2ccce849e12346",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T10:22:24.525Z"
+    },
+    "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
+      "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZQ1-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes.md",
+      "title": "sidebar): show closed folder icon for collapsed schema nodes",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcba2e9728813bb701b89021b29f5dbf11289c8e9390ea0269db61707c11eb4b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-13T10:22:26.911Z"
     }
   },
   "ai-builder-brain": {

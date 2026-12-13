@@ -18623,3 +18623,6 @@
 | `CYCLE-20261213-H1FM` | `2026-12-13T10:05:22.690Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13844` | Yes (`fe658074...`) |
 | `CYCLE-20261213-H43P` | `2026-12-13T10:05:26.149Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13845` | Yes (`f7c0c7b2...`) |
 | `CYCLE-20261213-H8Y9` | `2026-12-13T10:05:32.433Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`314ac1ae...`) |
+| `CYCLE-20261213-2GAE` | `2026-12-13T10:22:01.718Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`cd7e7bb2...`) |
+| `CYCLE-20261213-2MMX` | `2026-12-13T10:22:09.945Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13846` | Yes (`663ae6c3...`) |
+| `CYCLE-20261213-2SWT` | `2026-12-13T10:22:18.077Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13847` | Yes (`877ce300...`) |

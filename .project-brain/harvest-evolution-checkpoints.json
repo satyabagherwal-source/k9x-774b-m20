@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T10:05:41.858Z",
+  "last_updated": "2026-12-13T10:22:28.153Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-13T09:34:39.756Z",
+      "processed_at": "2026-12-13T10:22:23.648Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1213,7 +1213,7 @@
       "staged_for_review": 0
     },
     "t8y2-dbx-learnings.md": {
-      "processed_at": "2026-12-12T16:42:47.971Z",
+      "processed_at": "2026-12-13T10:22:26.300Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1843,7 +1843,7 @@
       "staged_for_review": 1
     },
     "hf-nvidia-nemotron-3-diarization-learnings.md": {
-      "processed_at": "2026-12-11T15:49:31.419Z",
+      "processed_at": "2026-12-13T10:22:22.593Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10392,
+  "total_dossiers_evaluated": 10395,
   "total_canonical_promoted": 936,
-  "total_staged_for_review": 7718
+  "total_staged_for_review": 7720
 }

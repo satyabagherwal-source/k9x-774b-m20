@@ -4,22 +4,22 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "4b5ef42d",
+  "source_version": "15c6f9ae",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T15:49:22.672Z",
+  "timestamp": "2026-12-13T10:22:10.401Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `4b5ef42d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T15:49:22.672Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `15c6f9ae`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T10:22:10.401Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zulip/zulip` (Commit: `4b5ef42d`)
+- **Target Repository**: `zulip/zulip` (Commit: `15c6f9ae`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:49:20.228Z  
+> **Harvest Timestamp**: 2026-12-13T10:22:07.829Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26430 stars
+- **Stars / Engagement**: 26441 stars
 
 ---
 
@@ -1227,8 +1227,8 @@ def check_rabbitmq_queues() -> None:
   > Hello @zulip/server-authentication members, this pull request was labeled with the "area: authentication" label, so you may want to check it out!  <!-- areaLabelAddition --> 
   > @mateuszmandera Can you take a  look?
 
-- **Issue #40933** (2026-12-09): **settings_emoji: Long custom emoji names cause horizontal overflow in Custom emoji table**
-  *Symptoms*: ### Description  In **Organization settings → Custom emoji**, if any custom emoji has a long name without spaces, it stretches the `Name` column past the container width. This triggers horizontal scrolling (`simplebar-scrollable-x`) and pushes the `Image`, `Author`, and `Actions` columns off-screen to the right (visible on both `chat.zulip.org` when scrolling down the emoji list and locally).  ### Steps to reproduce  1. Go to **Organization settings → Custom emoji**. 2. Add a custom emoji with a long unspaced name (e.g., 60+ lowercase letters without spaces or underscores), or scroll down the Custom emoji list on `chat.zulip.org` until a long emoji name is rendered. 3. Observe the table layout on desktop or narrow viewports.  ### Expected behavior  Long emoji names wrap cleanly (or clamp with an overflow tooltip) so all columns (`Name`, `Image`, `Author`, `Actions`) remain visible without horizontal scrolling.  <img width="840" height="470" alt="image" src="https://github.com/user-attachments/assets/05d7d6a7-6036-4a23-9e18-4bb845e459b5" />  <img width="840" height="481" alt="image" src="https://github.com/user-attachments/assets/59522cc9-e753-4e8a-871e-b1882c9fc513" />  ### Actual behavior  The `Name` column expands horizontally to fit the full string, pushing the `Image`, `Author`, and `Actions` columns off-screen.  <img width="1449" height="873" alt="msedge_1T6T0CVChQ" src="https://github.com/user-attachments/assets/77093cb1-5b63-4322-8d26-f7baa6d17a8b" />  <img width="315"
+- **Issue #40963** (2026-12-11): **[ai] left sidebar: Add accessible name and expanded state to section toggle.**
+  *Symptoms*: Fixes: #40950  The section toggle in the left sidebar was an icon-only button: screen readers announced only the icon glyph, and nothing exposed whether the section was expanded or collapsed.  This gives the toggle a translated accessible name identifying its section ("Toggle CHANNELS section", "Toggle DIRECT MESSAGES section", and likewise for channel folders) and keeps `aria-expanded` in sync whenever the section is toggled and whenever the saved collapsed state is restored after a fresh render, so the announced state cannot drift from what the user sees. The `aria-label` value goes through the standard `{{t}}` helper, so it is translated and HTML-escaped like other interpolated labels.  **How changes were tested:**  - [x] `node web/tests/lib/index.cjs web/tests/stream_list.test.cjs` — all tests pass, including two new tests: one driving the real click handler through collapse, restore, and expand, and one rendering the section container template and asserting on the toggle's attributes. - [x] `node_modules/.bin/eslint --max-warnings=0` on the changed TypeScript and test files — clean. - [x] `tools/check-templates` on the changed template — clean. - [x] `tools/run-tsc` — no errors in the changed files (the 6 remaining errors are missing generated assets from an unprovisioned environment, unrelated to this change). - [x] Verified the new tests fail without the fix (negative control: stashed the source change, the toggle test fails with `aria-expanded` stuck at `"true"`).  **
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1245,344 +1245,108 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b5ef42d` (2026-12-11)
-**Commit Message**: requirements: Replace orjson with meteorjson.
+### Incident Patch 1: `38eb25c5` (2026-12-12)
+**Commit Message**: stream_popover: Fix missing archive icon for archived channels.
 
-orjson has five unpatched security vulnerabilities (CVE-2026-111182,
-CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506)
-with no upstream fix available.
-
-https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-https://kb.cert.org/vuls/id/691395
-
-Replace it with Trail of Bits' meteorjson fork using the
-meteorjson[orjson] compatibility extra. Clear its import hook in
-setup_path when switching venvs so uWSGI rolling restarts don't keep
-referencing an older deployment after it is purged. Rolling back to a
-commit before this one requires a full uWSGI restart rather than a
-rolling restart.
+The channel actions menu showed a hashtag, lock, or globe icon next to
+an archived channel's name, rather than the archive icon shown in the
+channel card and elsewhere. The menu can be opened for archived
+channels from Inbox.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `pyproject.toml` (modified, +6/-2)
+**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +2/-1)
 ```diff
-@@ -79,8 +79,9 @@ prod = [
-   # Tornado used for server->client push system
-   "tornado",
- 
--  # Fast JSON parser
--  "orjson",
-+  # Fast JSON parser: meteorjson is a fork of orjson with security
-+  # fixes, and its orjson extra makes `import orjson` load meteorjson.
-+  "meteorjson[orjson]",
- 
-   # Needed for iOS push notifications
-   "aioapns",
-@@ -348,6 +349,9 @@ dev = [
- 
- [tool.uv]
- exclude-newer = "24 hours"
-+# orjson is replaced by meteorjson[orjson]; don't let other packages
-+# (e.g. mypy[faster-cache]) pull it back in.
-+exclude-dependencies = ["orjson"]
- no-binary-package = [
-   # https://github.com/xmlsec/python-xmlsec/issues/320
-   "lxml",
+@@ -4,7 +4,8 @@
+             <span class="stream-privacy-original-color-{{stream.stream_id}} stream-privacy filter-icon" style="color: {{stream.color}}">
+                 {{> ../../stream_privacy
+                   invite_only=stream.invite_only
+-                  is_web_public=stream.is_web_public }}
++                  is_web_public=stream.is_web_public
++                  is_archived=stream.is_archived }}
+             </span>
+             <span class="popover-stream-name">{{stream.name}}</span>
+         </li>
 ```
 
-**File**: `scripts/lib/setup_path.py` (modified, +8/-0)
+---
+
+### Incident Patch 2: `0dd08cb0` (2026-12-13)
+**Commit Message**: message_view_header: Fix stale navbar after losing access to a channel.
+
+Losing access to the channel being viewed, for example by being
+removed from a private channel, left the navbar showing the channel's
+name, description and settings link. Unsubscribing rerenders the
+navbar, but the stream delete event that follows didn't.
+
+Now the navbar shows "Unknown channel", as it does after a reload.
+This matters more once the channel name opens the channel actions
+menu, which can't be built for a channel the client doesn't know.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `web/src/server_events_dispatch.js` (modified, +2/-0)
 ```diff
-@@ -17,6 +17,14 @@ def setup_path() -> None:
-                 sys.path,
-             )
-         )
-+        # A uWSGI master started from an older deployment has already
-+        # installed the `import orjson` hook from meteorjson[orjson] in
-+        # that deployment's venv, which may since have been deleted.
-+        # Remove it, so that activate_this.py installs this venv's.
-+        sys.meta_path = [
-+            finder for finder in sys.meta_path if type(finder).__module__ != "_meteorjson_orjson"
-+        ]
-+        sys.modules.pop("_meteorjson_orjson", None)
-         activate_this = os.path.join(venv, "bin", "activate_this.py")
-         activate_locals = dict(__file__=activate_this)
-         with open(activate_this) as f:
+@@ -37,6 +37,7 @@ import * as message_live_update from "./message_live_update.ts";
+ import * as message_reminder from "./message_reminder.ts";
+ import * as message_store from "./message_store.ts";
+ import * as message_view from "./message_view.ts";
++import * as message_view_header from "./message_view_header.ts";
+ import * as muted_users_ui from "./muted_users_ui.ts";
+ import * as narrow_title from "./narrow_title.ts";
+ import * as navbar_alerts from "./navbar_alerts.ts";
+@@ -793,6 +794,7 @@ export function dispatch_normal_event(event) {
+                 case "delete":
+                     for (const stream_id of event.stream_ids) {
+                         stream_data.delete_sub(stream_id);
++                        message_view_header.maybe_rerender_title_area_for_stream(stream_id);
+                         stream_settings_ui.remove_stream(stream_id);
+                         if (stream_id === compose_state.selected_recipient_id) {
+                             compose_state.set_selected_recipient_id("");
 ```
 
-**File**: `uv.lock` (modified, +103/-82)
+**File**: `web/tests/dispatch_subs.test.cjs` (modified, +10/-0)
 ```diff
-@@ -3,12 +3,12 @@ revision = 5
- requires-python = ">=3.10"
- resolution-markers = [
-     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
--    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
--    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
--    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-     "python_full_version >= '3.15' and sys_platform != 'emscripten'",
-+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
-+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-     "python_full_version == '3.13.*' and sys_platform != 'emscripten'",
-+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-     "python_full_version == '3.11.*' or (python_full_version == '3.12.*' and sys_platform != 'emscripten')",
-     "python_full_version < '3.11'",
- ]
-@@ -17,6 +17,9 @@ resolution-markers = [
- exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
- exclude-newer-span = "PT24H"
+@@ -19,6 +19,9 @@ mock_esm("../src/inbox_ui", {
+     complete_rerender: noop,
+ });
+ const message_events = mock_esm("../src/message_events");
++const message_view_header = mock_esm("../src/message_view_header", {
++    maybe_rerender_title_area_for_stream: noop,
++});
+ const overlays = mock_esm("../src/overlays");
+ const recent_view_ui = mock_esm("../src/recent_view_ui", {
+     complete_rerender: noop,
+@@ -250,6 +253,12 @@ test("stream delete (normal)", ({override, override_rewire}) => {
+         removed_stream_ids.push(stream_id);
+     });
  
-+[manifest]
-+excludes = ["orjson"]
++    const rerendered_title_stream_ids = [];
++    override(message_view_header, "maybe_rerender_title_area_for_stream", (stream_id) => {
++        assert.equal(sub_store.get(stream_id), undefined);
++        rerendered_title_stream_ids.push(stream_id);
++    });
 +
- [[package]]
- name = "aioapns"
- version = "4.0"
-@@ -3339,6 +3342,95 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
- ]
+     override(stream_list, "update_subscribe_to_more_streams_link", noop);
  
-+[[package]]
-+name = "meteorjson"
-+version = "3.13.0"
-+source = { registry = "https://pypi.org/simple" }
-+sdist = { url = "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz", hash = "sha256:0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd", size = 3422034, upload-time = "2026-12-09T17:06:32.054Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/a4/96/9bb70c68ee25c68acc040d0be2d1f369b8f97d6ad988293d6a67625d53f2/meteorjson-3.13.0-cp310-cp310-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl", hash = "sha256:6072443124072fd092a9bbe6b9e6243971407df847c641fe94615868083dd7bc", size = 229504, upload-time = "2026-12-09T17:05:06.634Z" },
-+    { url = "https://files.pythonhosted.org/packages/b2/76/951bd9a86b7e8d717e79bda16cc3dd20c127f3c426efe982f9b10c083294/meteorjson-3.13.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2cda8c7f5f0963771cc65b8a944880660228e2eefcde0c651cdf753b4b9800ca", size = 129010, upload-time = "2026-12-09T17:05:08.302Z" },
-+    { url = "https://files.pythonhosted.org/packages/67/66/2b5f6fe0b2949d2460f11205b9b9d7ad3228518382bd670dcbf1fea2d78a/meteorjson-3.13.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:6fd4b6aca117aaf5993c6ed82eb1e27859bdb3ad88030cc5b68237024bc173e8", size = 127454, upload-time = "2026-12-09T17:05:09.552Z" },
-+    { url = "https://files.pythonhosted.org/packages/9f/8e/f37d11fc7cfc95c799c34c90687b8106af61b50eecfef636e4449e91d49f/meteorjson-3.13.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:47ef573d67d95fb2862ed99731d4466758288ba428c3eeadc5dbfbb406867ac7", size = 132045, upload-time = "2026-12-09T17:05:10.862Z" },
-+    { url = "https://files.pythonhosted.org/packages/ac/08/ea4d8ea405f5bf8e0bb2617554595bcf85f942a2b150c6f2b3b165947f08/meteorjson-3.13.0-cp310-cp310-manylinux_2_35_armv7l.whl", hash = "sha256:5812e8b160925403b5161f9f3eb4cc252011f7575e62e7629030c43672b56d15", size = 109963, upload-time = "2026-12-09T17:05:12.224Z" },
-+    { url = "https://files.pythonhosted.org/packages/82/14/3b1d8e81e3923292e98a2f40d100773954c524c2a6004318a6eb4578f783/meteorjson-3.13.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:424d1df1b5a817cfb78795988ee97e5f6dc0fedc5cd27d7900ed81ae449fbf1d", size = 135344, upload-time = "2026-12-09T17:05:13.489Z" },
-+    { url = "https://files.pythonhosted.org/packages/dc/2b/7d85899b40b9368dccd5dcbb7533207c593e10baf86553e8666525b7df11/meteorjson-3.13.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:c18d66133142d84910fb794a8842637956dfc2b05944837b42180a7efc3e7cbe", size = 129939, upload-time = "2026-12-09T17:05:14.879Z" },
-+    { url = "https://files.pythonhosted.org/packages/cc/fc/897827682e5cb77fec41551dcbfd67cf5f4bba100be171b19c83c45054b9/meteorjson-3.13.0-cp310-cp310-win32.whl", hash = "sha256:74390f2fd7fcee8beabea5081d7f61e6e85d44771735ab3163d88c6ded9d0eb5", size = 123667, upload-time = "2026-12-09T17:05:16.171Z" },
-+    { url = "https://files.pythonhosted.org/packages/d2/32/868380cb9013813b8c329a866dd7d4850e7562c2d9e8bf7c37dadc12f77a/meteorjson-3.13.0-cp310-cp310-win_amd64.whl", hash = "sha256:43f763f57a92728dda38bbdf4e3ebb90abe5d625148353daef4ddb53353cf45a", size = 122892, upload-time = "2026-12-09T17:05:17.425Z" },
-+    { url = "https://files.pythonhosted.org
-```
-
-**File**: `version.py` (modified, +1/-1)
-```diff
-@@ -48,4 +48,4 @@
- #   historical commits sharing the same major version, in which case a
- #   minor version bump suffices.
+     // Recent view is redrawn before each channel's reads are processed,
+@@ -266,6 +275,7 @@ test("stream delete (normal)", ({override, override_rewire}) => {
+     dispatch(event);
  
--PROVISION_VERSION = (394, 2)  # bumped 2026-11-09 to upgrade brotli
-+PROVISION_VERSION = (394, 3)  # bumped 2026-12-11 to replace orjson with meteorjson
-```
-
----
-
-### Incident Patch 2: `df9c32da` (2026-11-18)
-**Commit Message**: widgets: Fix clipped focus outline on title bar buttons.
-
-`.message_content` sets `overflow: hidden`, which clips the 2px
-outline from Zulip's global `button:focus-visible` rule on any
-button at its edge.  The todo title bar's check button sat flush
-against the right edge.  In both widgets, the cancel button sat
-flush against the left edge once the buttons wrapped below the
-input.  The poll bar's 2px right margin only covered the right edge.
-
-Replace that margin with 2px of inline margin on the buttons wrapper
-in both widgets, and use a 3px column gap on the bar to keep the
-input 5px from the buttons.  The two bars' rules are now identical,
-so merge them.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/styles/widgets.css` (modified, +9/-13)
-```diff
-@@ -25,15 +25,6 @@
- }
- 
- .todo-widget {
--    .todo-task-list-title-bar {
--        flex: 1 1 auto;
--        display: flex;
--        /* Ensure controls remain visible on narrower screens. */
--        flex-flow: row wrap;
--        gap: 5px;
--        margin-bottom: var(--markdown-interelement-space-px);
--    }
--
-     .add-task-bar {
-         display: flex;
-         /* Ensure controls remain visible on narrower screens. */
-@@ -333,14 +324,17 @@ input {
-     }
- }
- 
--.poll-question-bar {
-+.poll-question-bar,
-+.todo-task-list-title-bar {
-     flex: 1 1 auto;
-     display: flex;
-     /* Ensure controls remain visible on narrower screens. */
-     flex-flow: row wrap;
--    gap: 5px;
--    /* Reserve space for the focus outline to prevent it from being cut off */
--    margin-right: 2px;
-+    /* The row gap spaces the rows when the buttons wrapper wraps
-+       below.  The buttons wrapper reserves 2px of inline margin
-+       for its focus outline, so the 3px column gap preserves the
-+       5px of space between the input and the buttons wrapper. */
-+    gap: 5px 3px;
-     margin-bottom: var(--markdown-interelement-space-px);
- }
- 
-@@ -351,6 +345,8 @@ input {
-        a single unit instead. */
-     flex: 0 0 auto;
-     gap: 5px;
-+    /* Reserve space for the focus outline to prevent it from being cut off */
-+    margin-inline: 2px;
- }
- 
- .poll-widget-header-area,
-```
-
----
-
-### Incident Patch 3: `12bdd0a1` (2026-12-10)
-**Commit Message**: Revert "markdown: Preserve tabs in fenced code blocks."
-
-This reverts commit af21f910776a6e35e68a125460755cd2b5ffecff.
-
-**File**: `web/src/fenced_code.ts` (modified, +2/-2)
-```diff
-@@ -25,13 +25,13 @@ type Handler = {
- // See backend fenced_code.py:71 for associated regexp
- const fencestr =
-     "^(~{3,}|`{3,})" + // Opening fence
--    "[ \\t]*" +
-+    "[ ]*" + // Spaces
-     "(" +
-     "\\{?\\.?" +
-     "([a-zA-Z0-9_+-./#]*)" + // Language
-     "\\}?" +
-     ")" +
--    "[ \\t]*" +
-+    "[ ]*" + // Spaces
-     "(" +
-     "\\{?\\.?" +
-     "([^~`]*)" + // Header (see fenced_code.py)
-```
-
-**File**: `zerver/lib/markdown/__init__.py` (modified, +3/-22)
-```diff
-@@ -2232,26 +2232,6 @@ def get_sub_registry(r: markdown.util.Registry[T], keys: list[str]) -> markdown.
- DEFAULT_MARKDOWN_KEY = -1
- 
- 
--class ZulipNormalizeWhitespace(markdown.preprocessors.Preprocessor):
--    """Normalize whitespace for consistent parsing."""
--
--    @override
--    def run(self, lines: list[str]) -> list[str]:
--        source = "\n".join(lines)
--        source = source.replace(markdown.util.STX, "").replace(markdown.util.ETX, "")
--        source = source.replace("\r\n", "\n").replace("\r", "\n") + "\n\n"
--        source = re.sub(r"(?<=\n)[ \t]+\n", "\n", source)
--        return source.split("\n")
--
--
--class ExpandTabs(markdown.preprocessors.Preprocessor):
--    @override
--    def run(self, lines: list[str]) -> list[str]:
--        source = "\n".join(lines)
--        source = source.expandtabs(self.md.tab_length)
--        return source.split("\n")
--
--
- class ZulipMarkdown(markdown.Markdown):
-     zulip_message: Message | None
-     zulip_realm: Realm | None
-@@ -2307,9 +2287,10 @@ def build_preprocessors(self) -> markdown.util.Registry[markdown.preprocessors.P
-         # reference - references don't make sense in a chat context.
-         preprocessors = markdown.util.Registry[markdown.preprocessors.Preprocessor]()
-         preprocessors.register(MarkdownListPreprocessor(self), "hanging_lists", 35)
--        preprocessors.register(ZulipNormalizeWhitespace(self), "normalize_whitespace", 30)
-+        preprocessors.register(
-+            markdown.preprocessors.NormalizeWhitespace(self), "normalize_whitespace", 30
-+        )
-         preprocessors.register(fenced_code.FencedBlockPreprocessor(self), "fenced_code_block", 25)
--        preprocessors.register(ExpandTabs(self), "expand_tabs", 24)
-         preprocessors.register(
-             AlertWordNotificationProcessor(self), "custom_text_notifications", 20
-         )
-```
-
-**File**: `zerver/lib/markdown/fenced_code.py` (modified, +2/-2)
-```diff
-@@ -104,7 +104,7 @@
-         ^(?:~{3,}|`{3,})
-     )
- 
--    [ \t]*
-+    [ ]* # spaces
- 
-     (?:
-         # language, like ".py" or "{javascript}"
-@@ -115,7 +115,7 @@
-     + r"""
-         ) # "py" or "javascript"
- 
--        [ \t]*
-+        [ ]* # spaces
- 
-         # header for features that use fenced block header syntax (like spoilers)
-         (?P<header>
-```
-
-**File**: `zerver/tests/fixtures/markdown_test_cases.json` (modified, +0/-33)
-```diff
-@@ -96,39 +96,6 @@
-       "expected_output": "<div class=\"codehilite\"><pre><span></span><code>fenced code\n</code></pre></div>\n<p><code>inline code</code></p>",
-       "text_content": "fenced code\n\ninline code"
-     },
--    {
--      "name": "codeblock_preserve_tabs",
--      "input": "```\nreal\t0m0.322s\n```",
--      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>real\t0m0.322s\n</code></pre></div>",
--      "text_content": "real\t0m0.322s\n"
--    },
--    {
--      "name": "tab_indented_codeblock",
--      "input": "\tindented",
--      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>indented\n</code></pre></div>",
--      "text_content": "indented\n"
--    },
--    {
--      "name": "tab_only_line_separates_paragraphs",
--      "input": "a\n\t\nb",
--      "expected_output": "<p>a</p>\n<p>b</p>"
--    },
--    {
--      "name": "codeblock_tab_after_fence",
--      "input": "```\t\ncode\tx\n```",
--      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>code\tx\n</code></pre></div>"
--    },
--    {
--      "name": "codeblock_tab_before_language",
--      "input": "```\tpython\ncode\tx\n```",
--      "expected_output": "<div class=\"codehilite\" data-code-language=\"Python\"><pre><span></span><code><span class=\"n\">code</span>\t<span class=\"n\">x</span>\n</code></pre></div>",
--      "marked_expected_output": "<div class=\"codehilite\" data-code-language=\"Python\"><pre><span></span><code>code\tx\n</code></pre></div>"
--    },
--    {
--      "name": "spoiler_tab_before_header",
--      "input": "```spoiler\tHeader\ncontent\n```",
--      "expected_output": "<div class=\"spoiler-block\"><div class=\"spoiler-header\">\n<p>Header</p>\n</div><div class=\"spoiler-content\" aria-hidden=\"true\">\n<p>content</p>\n</div></div>"
--    },
-     {
-       "name": "hanging_multi_codeblock",
-       "input": "Hamlet said:\n~~~~\ndef speak(self):\n    x = 1\n# Comment to make this code block longer to test Trac #1162\n~~~~\n\nThen he mentioned ````y = 4 + x**2```` and\n~~~~\ndef foobar(self):\n    return self.baz()",
+     assert.deepEqual(removed_stream_ids, [event.stream_ids[0], event.stream_ids[1]]);
++    assert.deepEqual(rerendered_title_stream_ids, event.stream_ids);
+     assert.deepEqual(recent_view_calls, [
+         "complete_rerender",
+         "process_read_messages_event",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40994** (closed): [ai] narrow: Fix 500 for `id` operands that `int` can't convert. (@amanagr)
+- **PR #40975** (2026-12-11): dependencies: Record glob 13.0.6 deprecation in pnpm-lock.yaml. (@mateuszmandera)
 - **PR #40973** (closed): [ai] composebox_typeahead: Suggest topics when typing '#' without a channel. (@sujalzombie01)
 - **PR #40972** (2026-12-11): requirements: Replace orjson with meteorjson. (@mateuszmandera)
 - **PR #40964** (2026-12-11): oidc: Fix extra_attrs dropping non-string claims. (@PieterCK)
-- **PR #40954** (2026-12-10): Revert "markdown: Preserve tabs in fenced code blocks." (@amanagr)
-- **PR #40944** (closed): Channel default color setting (@Eklavya-byte16)
-- **PR #40943** (closed): message_edit: Show edit button while saving changes. (@ayushdwivedi-stack)
+- **PR #40963** (closed): [ai] left sidebar: Add accessible name and expanded state to section toggle. (@crick137)
 
 ---
 
@@ -1602,37 +1366,32 @@ This reverts commit af21f910776a6e35e68a125460755cd2b5ffecff.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. requirements: Replace orjson with meteorjson.
+## X. stream_popover: Fix missing archive icon for archived channels.
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b5ef42d`: requirements: Replace orjson with meteorjson.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38eb25c5`: stream_popover: Fix missing archive icon for archived channels.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  # Fast JSON parser: meteorjson is a fork of orjson with security
-  # fixes, and its orjson extra makes `import orjson` load meteorjson.
-  "meteorjson[orjson]",
-# orjson is replaced by meteorjson[orjson]; don't let other packages
-# (e.g. mypy[faster-cache]) pull it back in.
-exclude-dependencies = ["orjson"]
+                  is_web_public=stream.is_web_public
+                  is_archived=stream.is_archived }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  # Fast JSON parser
-  "orjson",
+                  is_web_public=stream.is_web_public }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b5ef42d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38eb25c5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

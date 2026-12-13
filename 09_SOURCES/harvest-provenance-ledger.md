@@ -18656,3 +18656,6 @@ Every entry in this ledger must capture:
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `831d6eda` | Multi-dimensional audit evidence | 2026-12-13T10:05:22.695Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `0edc0437` | Multi-dimensional audit evidence | 2026-12-13T10:05:26.154Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fb0e8c33` | Multi-dimensional audit evidence | 2026-12-13T10:05:32.438Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-13T10:22:01.726Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `15c6f9ae` | Multi-dimensional audit evidence | 2026-12-13T10:22:09.952Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `227c92e6` | Multi-dimensional audit evidence | 2026-12-13T10:22:18.084Z |

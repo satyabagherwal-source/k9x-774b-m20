@@ -335,8 +335,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
     "sourceVersion": "hf-nvidia-nemotron-3-diarization",
     "license": "Open-Source",
-    "contentHash": "8d249d08735bcc2a4fa7550b48b5e86d91953d617ff926359d061001f9612459",
-    "lastHarvestedAt": "2026-12-11T15:49:11.602Z",
+    "contentHash": "cd7e7bb2c4217be08a2f105de5cae50123d59681036c636b7d08ef77860ec271",
+    "lastHarvestedAt": "2026-12-13T10:22:01.726Z",
     "learningId": "learn-huggingface-nvidia-nemotron-3-diarization"
   },
   "hf-lightricks-ltx-2.5": {
@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "4b5ef42d",
+    "sourceVersion": "15c6f9ae",
     "license": "Apache-2.0",
-    "contentHash": "5384a4bd467d527385d998c9ec40ffd60a8721788c9862cc971e291ed13730b5",
-    "lastHarvestedAt": "2026-12-11T15:49:22.126Z",
+    "contentHash": "663ae6c36d5db4db885d29c19083433a8f922e2607dff4481f641f22c7341eb4",
+    "lastHarvestedAt": "2026-12-13T10:22:09.952Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "9823850b",
+    "sourceVersion": "227c92e6",
     "license": "Apache-2.0",
-    "contentHash": "56aef603927cb6b833d7e2b0de3d7a789e9471acea05b13a23d122e519181df9",
-    "lastHarvestedAt": "2026-12-12T16:42:41.074Z",
+    "contentHash": "877ce3001166b245b41b0450a410884aa022fedc91fe89820ad03087424860c3",
+    "lastHarvestedAt": "2026-12-13T10:22:18.084Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {

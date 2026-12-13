@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `9823850b`  
+> **Source Version**: `227c92e6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T16:42:39.508Z  
+> **Timestamp**: 2026-12-13T10:22:15.977Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:42:39.502Z  
+> **Harvest Timestamp**: 2026-12-13T10:22:15.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33095 stars
+- **Stars / Engagement**: 33118 stars
 
 ---
 
@@ -2025,14 +2025,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16888** (2026-12-12): **[Bug] OceanBase MySQL 模式连接失败提示中的用户名与输入不一致**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  OceanBase MySQL 模式。现场数据库版本和 DBX 完整版本号待确认。  ### 问题描述 / Problem description  在用户名字段填入包含租户和集群的登录名，例如 `dbx_user9@tenant_2#demo_cluster_v44440005`（虚构账号）。服务端返回 `1045 (42000)` 时，连接失败 Toast 只显示 `Access denied for user 'dbx_user9'@'…'`，看起来与表单中提交的用户名不一致。  期望在提示中同时看到服务端报错和本次提交的完整登录用户名。  ### 验证 / Validation  本地握手测试确认模拟服务收到完整登录名。用户现场返回 `1045` 的原因仍待确认。显示问题由 Draft PR #16889 跟进。 
-
-- **Issue #16884** (2026-12-12): **[Bug] SQL 悬停表名展示表结构时表注释遮挡**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：oah🍃  ### AI 摘要 鼠标悬停 SQL 语句中的表名时，展示的表结构中表注释出现遮挡，影响查看。  ### 原始描述 sql语句 鼠标悬停表名 展示表结构 中的表注释出现遮挡
+- **Issue #16954** (2026-12-13): **[Bug] 侧栏和 MCP 权限树的空分组仍显示展开箭头**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  通用  ### 问题描述 / Problem description  1. 复现步骤　在侧栏创建一个不包含连接的分组，并在 MCP 权限树查看空分组。也可以在侧栏选择已加载且没有子项的节点，分别点击箭头或按右方向键。 2. 期望结果　确认没有子项的节点隐藏展开箭头，右方向键遵循相同规则。尚未加载的节点仍可尝试展开。连接组展开或折叠时保留已加载的子节点。 3. 实际结果　部分空节点仍显示展开箭头，按钮与节点状态不一致。侧栏切换连接组展开状态时会重建连接树。  ### 支持信息 / Support information  DBX v0.6.78  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
-  > <img width="950" height="82" alt="image" src="https://github.com/user-attachments/assets/8c6ecb09-b6e9-4e81-893a-52119738ea0b" />
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16583  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
   > /claim
+
+- **Issue #16953** (2026-12-13): **[Bug] SAP HANA 复制和导出 INSERT 时省略可安全省略的双引号**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  SAP HANA  ### 问题描述 / Problem description  1. 复现步骤　打开一张包含 MANDT、"MixedCase" 和 "ORDER" 列的表，在网格中选择多行并「复制为 SQL INSERT」，或按源数据库方言导出 INSERT。 2. 期望结果　普通大写标识符可省略双引号，混合大小写、保留字和特殊名称保留必要的引号。大批量复制时，大小预估应计入每条 INSERT 重复输出的表名和列名。 3. 实际结果　生成的 INSERT 仍会给可安全省略引号的普通大写标识符加引号。大小预估也可能低估逐行生成语句的开销。  ### 支持信息 / Support information  DBX v0.6.78  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > /claim
+  > ✅ @Evvvvvvvan 已认领 #16953，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2049,1180 +2052,1125 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70bd50ba` (2026-12-12)
-**Commit Message**: fix(layout): 窗口变窄时保持工作区可用（#16570） (#16671)
+### Incident Patch 1: `c8b95290` (2026-12-13)
+**Commit Message**: fix(sidebar): show closed folder icon for collapsed schema nodes (#14911) (#16998)
 
-* fix(layout): keep the workspace usable when the window narrows (#16570)
+* fix(sidebar): show closed folder icon for collapsed schema nodes (#14911)
 
-Panel widths are stored in pixels and were only capped while dragging, so
-they kept their old size after the window shrank and the flex-1 editor
-collapsed to zero width.
+* test(sidebar): cover collapsed schema folder icons and PostgreSQL schema defaults
 
-Reserve 320px for the editor, let the sidebar and the SQL panels shrink
-(min 200px / 240px, restoring their stored width when the window grows
-again), and keep the panels' own width the preferred size.
-
-* fix(layout): keep the workspace minimums off narrow Web (#16570)
-
-The 200/320/240px minimums came from the 760px Tauri window floor
-(`minWidth` in tauri.conf.json), but App.vue also renders the Web build:
-there a phone is about 390px, the sidebar is an overlay, and a right panel
-still sits next to the editor, so the editor's 320px plus the panel's 240px
-could not both hold and the last panel was pushed out of the window. A
-desktop window with several right panels open had the same problem.
-
-Measure the workspace row, count the right panels that are actually visible
-and apply the minimums only in the desktop shell while they fit. Narrow Web
-and crowded rows keep the pre-#16570 shrink layout instea
-
-**File**: `apps/desktop/src/App.vue` (modified, +69/-11)
+**File**: `apps/desktop/src/components/sidebar/TreeItem.vue` (modified, +2/-2)
 ```diff
-@@ -88,6 +88,7 @@ import { readSyncMethod, readWebDavAutoUploadConfig, readWebDavBackupSelection,
- import { readS3AutoUploadConfig, readS3BackupSelection, recordS3SyncSuccess, s3SyncTarget, writeS3LastUploadAt } from "@/lib/s3/s3AutoUploadConfig";
- import { useScheduledDatabaseBackups } from "@/composables/useScheduledDatabaseBackups";
- import { appShellMinSizeStyleForScale, shouldDrawDesktopWindowFrame, shouldDrawLinuxFloatingFrame, useWindowControls } from "@/composables/useWindowControls";
-+import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
- import { createOpenTabsRestorationBarrier, initializeDesktopOpenTabs, initializeOpenTabs, type OpenTabsRestorationBarrier } from "@/lib/app/openTabsStartup";
- import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
- import { useSaveSqlFolderSelection } from "@/composables/useSaveSqlFolderSelection";
-@@ -668,6 +669,57 @@ function updateNarrowWebLayout(event: MediaQueryListEvent) {
-   narrowWebLayout.value = event.matches;
-   narrowSidebarOpen.value = false;
- }
-+
-+// Width budget of the workspace row (sidebar | editor | right panels), measured
-+// from the row itself so padding and window chrome are already excluded. The
-+// 200/320/240px minimums are the desktop 760px floor, so they stay off in the
-+// Web build and whenever the visible panels cannot fit them; the row then keeps
-+// its original shrink layout instead of overflowing (see lib/layout/workspaceMinimums).
-+const workspaceLayoutRef = ref<HTMLDivElement | null>(null);
-+const workspaceLayoutWidth = ref(0);
-+const workspaceColumnGap = ref(0);
-+const workspaceShortcutWidths = ref<number[]>([]);
-+let workspaceLayoutResizeObserver: ResizeObserver | undefined;
-+let workspaceLayoutChildObserver: MutationObserver | undefined;
-+const workspaceRightPanelCount = computed(() => {
-+  if (isZenMode.value || isSpecialPageActive.value) return 0;
-+  // A maximized right panel takes the whole row and hides the editor.
-+  if (isAiPanelMaximized.value || isHistoryPanelMaximized.value) return 0;
-+  // The AI panel also exists in detached windows; the SQL panels do not.
-+  const panels = [showAiPanel.value, !isDetachedWindowContext && showHistory.value, !isDetachedWindowContext && showSqlLibraryPanel.value, !isDetachedWindowContext && showSqlFilePanel.value];
-+  return panels.filter(Boolean).length;
-+});
-+const workspaceMinimumsActive = computed(() =>
-+  shouldApplyWorkspaceMinimums({
-+    availableWidth: workspaceLayoutWidth.value,
-+    // Detached windows never render the sidebar in the row.
-+    sidebarInFlow: !isDetachedWindowContext && sidebarOpen.value && !narrowWebLayout.value && !isZenMode.value,
-+    rightPanelCount: workspaceRightPanelCount.value,
-+    columnGap: workspaceColumnGap.value,
-+    fixedColumnWidths: workspaceShortcutWidths.value,
-+    desktop: isDesktop,
-+  }),
-+);
-+
-+function observeWorkspaceLayout() {
-+  const element = workspaceLayoutRef.value;
-+  if (!isDesktop || !element || typeof ResizeObserver === "undefined") return;
-+  const measureRowOverhead = () => {
-+    workspaceColumnGap.value = Number.parseFloat(getComputedStyle(element).columnGap) || 0;
-+    workspaceShortcutWidths.value = Array.from(element.querySelectorAll<HTMLElement>(":scope > nav[data-plugin-shortcut-position]"), (bar) => bar.getBoundingClientRect().width);
-+  };
-+  // `contentRect` already excludes the row's own padding, so the measurement is
-+  // the space the panels actually share. ResizeObserver callbacks run before
-+  // paint, so the row never paints the wrong variant after 0 has been measured.
-+  workspaceLayoutResizeObserver = new ResizeObserver(([entry]) => {
-+    workspaceLayoutWidth.value = entry?.contentRect.width ?? 0;
-+    measureRowOverhead();
-+  });
-+  workspaceLayoutResizeObserver.observe(element);
-+  // The shortcut rail can mount after plugins load without resizing the row.
-+  workspaceLayoutChildObserver = new MutationObserver(measureRowOverhead);
-+  workspaceLayoutChildObserver.observe(element, { childList: true });
-+}
- const aiPanelReady = ref(false);
- void loadUiTuning();
- const { sidebarWidth, aiPanelWidth, historyWidth, sqlLibraryWidth, sqlFilePanelWidth, tabBarWidth, tabBarCollapsed, startSidebarResize, startAiPanelResize, startHistoryResize, startSqlLibraryResize, startSqlFilePanelResize, startLeftTabBarResize, startRightTabBarResize, setTabBarCollapsed } =
-@@ -1570,6 +1622,8 @@ useScheduledDatabaseBackups({ scheduler: true });
- 
- const appVersion = ref("");
- const isClassicLayout = computed(() => settingsStore.editorSettings.appLayout === "classic");
-+const workspaceEditorClass = computed(() => workspaceEditorClasses({ minimumsActive: workspaceMinimumsActive.value, classic: isClassicLayout.value, detached: isDetachedWindowContext }));
-+const workspacePanelClass = computed(() => workspacePanelClasses({ minimumsActive: workspaceMinimumsActive.value }));
- const isVerticalTabPlacement = computed(() => settings
+@@ -299,12 +299,12 @@ function getIconInfo(node: TreeNode): { icon: any; colorClass: string } | null {
+     case "linked-server-catalog":
+       return { icon: Database, colorClass: "text-yellow-500" };
+     case "linked-server-schema":
+-      return { icon: FolderOpen, colorClass: "text-sky-400" };
++      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-sky-400" };
+     case "schema": {
+       const databaseType = node.connectionId ? effectiveDatabaseTypeForConnection(connectionStore.getConfig(node.connectionId)) : undefined;
+       if (isXuguPublicSynonymTreeNode(databaseType, node.type, node.schema)) return { icon: Link2, colorClass: "text-sky-500" };
+       if (isXuguSchedulerJobTreeNode(databaseType, node.type, node.schema)) return { icon: CalendarClock, colorClass: "text-primary" };
+-      return { icon: FolderOpen, colorClass: "text-amber-500" };
++      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-amber-500" };
+     }
+     case "table":
+       if (externalTableKind(node)) return { icon: Link2, colorClass: "text-cyan-500" };
 ```
 
-**File**: `apps/desktop/src/components/layout/AppSidebar.vue` (modified, +1/-1)
+**File**: `apps/desktop/src/components/sidebar/__tests__/TreeItem.schemaFolderIcon.spec.ts` (added, +194/-0)
 ```diff
-@@ -243,7 +243,7 @@ defineExpose({ focusSearch, locateTabInSidebar, disconnectAllActiveConnections,
- </script>
- 
- <template>
--  <div data-app-sidebar class="app-sidebar-panel h-full shrink-0 relative select-none" :class="classicLayout ? '' : 'dbx-panel bg-background'" :style="{ width: sidebarWidth + 'px' }" @keydown="onSidebarKeydown">
-+  <div data-app-sidebar class="app-sidebar-panel h-full shrink-0 relative select-none max-w-full" :class="classicLayout ? '' : 'dbx-panel bg-background'" :style="{ width: sidebarWidth + 'px' }" @keydown="onSidebarKeydown">
-     <div class="h-full flex flex-col overflow-hidden rounded-[inherit]">
-       <div class="app-sidebar-toolbar flex items-center gap-px px-3 text-xs font-medium text-muted-foreground border-b bg-muted/20" :class="classicLayout ? 'h-9' : 'h-10'">
-         <span v-if="showConnectionMultiSelectToolbar" class="flex min-w-0 self-stretch items-center" data-tauri-drag-region>
-```
-
-**File**: `apps/desktop/src/components/layout/SidebarReveal.vue` (modified, +4/-2)
-```diff
-@@ -2,8 +2,10 @@
- import { computed, onUnmounted, ref, watch } from "vue";
- import { SIDEBAR_HOVER_DELAY_DEFAULT, normalizeSidebarHoverDelay } from "@/lib/sidebar/sidebarHoverSettings";
- import { isPanelResizing } from "@/lib/app/panelResizeState";
-+import { workspaceSidebarPanelClasses } from "@/lib/layout/workspaceMinimums";
- 
--const props = withDefaults(defineProps<{ pinned: boolean; enabled: boolean; classicLayout: boolean; overlayPinned?: boolean; hoverEnabled?: boolean; hoverDelay?: number }>(), { hoverEnabled: true, hoverDelay: SIDEBAR_HOVER_DELAY_DEFAULT });
-+const props = withDefaults(defineProps<{ pinned: boolean; enabled: boolean; classicLayout: boolean; overlayPinned?: boolean; workspaceMinimums?: boolean; hoverEnabled?: boolean; hoverDelay?: number }>(), { hoverEnabled: true, hoverDelay: SIDEBAR_HOVER_DELAY_DEFAULT });
-+const pinnedPanelClass = computed(() => workspaceSidebarPanelClasses({ minimumsActive: props.workspaceMinimums === true }));
- const panel = ref<HTMLElement | null>(null);
- const revealed = ref(false);
- const visible = computed(() => props.enabled && (props.pinned || revealed.value));
-@@ -110,7 +112,7 @@ defineExpose({ dismiss });
-       ref="panel"
-       data-sidebar-reveal-panel
-       :data-sidebar-preview="!pinned && revealed ? '' : undefined"
--      :class="pinned && !overlayPinned ? 'h-full shrink-0' : ['sidebar-reveal-overlay bg-background-solid', { 'sidebar-reveal-inset': !classicLayout }]"
-+      :class="pinned && !overlayPinned ? pinnedPanelClass : ['sidebar-reveal-overlay bg-background-solid', { 'sidebar-reveal-inset': !classicLayout }]"
-       @pointerenter="enterPanel"
-       @pointerleave="leave"
-     >
-```
-
-**File**: `apps/desktop/src/components/layout/__tests__/SidebarReveal.spec.ts` (modified, +20/-2)
-```diff
-@@ -7,7 +7,7 @@ import { beginPanelResize, endPanelResize } from "@/lib/app/panelResizeState";
- let app: ReturnType<typeof createApp>;
- let host: HTMLDivElement;
- let mountedCount: number;
--const props = reactive({ pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300 });
-+const props = reactive({ pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300, workspaceMinimums: false, overlayPinned: false });
- const edge = () => host.querySelector<HTMLElement>("[data-sidebar-reveal-edge]")!;
- const panel = () => host.querySelector<HTMLElement>("[data-sidebar-reveal-panel]")!;
- const preview = () => panel().hasAttribute("data-sidebar-preview");
-@@ -25,7 +25,7 @@ async function reveal() {
- 
- beforeEach(() => {
-   vi.useFakeTimers();
--  Object.assign(props, { pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300 });
-+  Object.assign(props, { pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300, workspaceMinimums: false, overlayPinned: false });
-   mountedCount = 0;
-   host = document.createElement("div");
-   document.body.append(host);
-@@ -191,6 +191,24 @@ describe("sidebar hover preview", () => {
-     expect(preview()).toBe(false);
-   });
- 
-+  it("keeps the pinned sidebar at its stored width unless the row enforces minimums", async () => {
-+    props.pinned = true;
-+    await nextTick();
-+    expect(panel().classList.contains("shrink-0")).toBe(true);
-+    expect(panel().classList.contains("min-w-[200px]")).toBe(false);
-+    props.workspaceMinimums = true;
-+    await nextTick();
-+    expect(panel().classList.contains("shrink")).toBe(true);
-+    expect(panel().classList.contains("min-w-[200px]")).toBe(true);
-+  });
-+
-+  it("leaves the narrow-Web overlay unconstrained even when minimums are on", async () => {
-+    Object.assign(props, { pinned: true, overlayPinned: true, workspaceMinimums: true });
-+    await nextTick();
-+    expect(panel().classList.contains("sidebar-reveal-overlay")).toBe(true);
-+    expect(panel().classList.contains("min-w-[200px]")).toBe(false);
-+  });
-+
-   it("disables reveal and cancels pending opening in zen mode", async () => {
-     pointer(edge(), "pointerenter");
-     props.enabled = false;
-```
-
-**File**: `apps/desktop/src/lib/layout/__tests__/workspaceMinimums.spec.ts` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+import { readFileSync } from "node:fs";
-+import { describe, expect, it } from "vitest";
-+import { requiredWorkspaceMinWidth, shouldApplyWorkspaceMinimums, WORKSPACE_EDITOR_MIN_WIDTH, WORKSPACE_PANEL_MIN_WIDTH, WORKSPACE_SIDEBAR_MIN_WIDTH, workspaceEditorClasses, workspacePanelClasses, workspaceSidebarPanelClasses } from "../workspaceMinimums";
-+
-+// The row's content box, i.e. what the panels share. On desktop the 760px Tauri
-+// floor leaves 752px after the panel gutter's 4px padding, and the Web build can
-+// be a phone at 390px.
-+const desktopMinimumWindowRow = 752;
-+const phoneRow = 390;
-+
-+describe("workspace minimum width budget", () => {
-+  it("needs the documented 760px floor for sidebar + editor + one panel", () => {
-+    expect(requiredWorkspaceMinWidth(true, 1)).toBe(760);
-+    expect(WORKSPACE_SIDEBAR_MIN_WIDTH + WORKSPACE_EDITOR_MIN_WIDTH + WORKSPACE_PANEL_MIN_WIDTH).toBe(760);
-+    expect(requiredWorkspaceMinWidth(false, 1)).toBe(560);
-+    expect(requiredWorkspaceMinWidth(false, 0)).toBe(320);
-+  });
-+
-+  it("never applies to the Web build, however wide the browser is", () => {
-+    for (const availableWidth of [phoneRow, 760, 1440, 2560]) {
-+      expect(shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow: false, rightPanelCount: 1, desktop: false })).toBe(false);
-+      expect(shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow: true, rightPanelCount: 1, desktop: false })).toBe(false);
-+    }
-+  });
-+
-+  it("falls back to the original layout when a narrow desktop row cannot fit the minimums", () => {
-+    // A side-by-side editor + panel at phone width is exactly the case the review
-+    // rejected: 390 < 320 + 240, so the panels must keep their own layout.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: phoneRow, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(false);
-+    // Sidebar pushes it further over the budget.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 500, sidebarInFlow: true, rightPanelCount: 1, desktop: true })).toBe(false);
-+    // One pixel short of the budget is still short.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 559, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(false);
-+  });
-+
-+  it("applies once the visible panels fit", () => {
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 560, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: desktopMinimumWindowRow, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1440, sidebarInFlow: true, rightPanelCount: 2, desktop: true })).toBe(true);
-+  });
-+
-+  it("reserves the panel gaps and rendered shortcut rail before enabling minimums", () => {
-+    const panels = { sidebarInFlow: true, rightPanelCount: 1, desktop: true, columnGap: 4 };
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, availableWidth: 760 })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, availableWidth: 768 })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, fixedColumnWidths: [40], availableWidth: 811 })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, fixedColumnWidths: [40], availableWidth: 812 })).toBe(true);
-+  });
-+
-+  it("falls back as soon as one more panel would overflow the row", () => {
-+    // 200 + 320 + 3 * 240 = 1240 > 1200: the fourth panel used to be pushed out.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1200, sidebarInFlow: true, rightPanelCount: 3, desktop: true })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1240, sidebarInFlow: true, rightPanelCount: 3, desktop: true })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1440, sidebarInFlow: true, rightPanelCount: 4, desktop: true })).toBe(false);
-+  });
-+
-+  it("stays off until the row has been measured", () => {
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 0, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: Number.NaN, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(false);
-+    expect(requiredWorkspaceMinWidth(true, Number.NaN)).toBe(520);
-+    expect(requiredWorkspaceMinWidth(true, -2)).toBe(520);
-+  });
-+});
-+
-+describe("workspace minimum classes", () => {
-+  it("keeps the pre-#16570 shrink layout when the minimums are inactive", () => {
-+    expect(workspaceEditorClasses({ minimumsActive: false, classic: false, detached: false })).toBe("flex-1 min-w-0 overflow-hidden dbx-panel bg-background");
-+    expect(workspaceEditorClasses({ minimumsActive: false, classic: true, detached: false })).toBe("flex-1 min-w-0 overflow-hidden");
-+    expect(workspaceEditorClasses({ minimumsActive: false, classic: false, detached: true })).toBe("flex-1 min-w-0 overflow-hidden bg-background");
-+  
-```
-
-**File**: `apps/desktop/src/lib/layout/workspaceMinimums.ts` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+/**
-+ * Width budget for the workspace row: sidebar | editor | right-hand panels.
-+ *
-+ * 760 CSS px is the Tauri window floor (`src-tauri/tauri.conf.json` minWidth) and
-+ * the arithmetic behind it is 200 sidebar + 320 editor + 240 right panel. That
-+ * floor is a desktop-only guarantee: App.vue also renders the Web build, which
-+ * can be a phone (≈390 px) and where the sidebar is an overlay instead of a
-+ * column. On top of that, the desktop can open several right panels at once, so
-+ * a hard min-width either squeezes the editor to nothing or pushes the last
-+ * panel out of the window.
-+ *
-+ * The minimums therefore only apply while they still fit in the row, and only in
-+ * the desktop shell; otherwise the row keeps its original layout (the flexible
-+ * editor absorbs the missing width, the panels keep their stored width).
-+ */
-+export const WORKSPACE_SIDEBAR_MIN_WIDTH = 200;
-+export const WORKSPACE_EDITOR_MIN_WIDTH = 320;
-+export const WORKSPACE_PANEL_MIN_WIDTH = 240;
-+
-+export interface WorkspaceRowWidths {
-+  /** Content-box width of the workspace row measured from the DOM; 0 while unmeasured. */
-+  availableWidth: number;
-+  /** The sidebar is pinned in the flex row (not the narrow-Web overlay). */
-+  sidebarInFlow: boolean;
-+  /** Right-hand panels visible next to the editor. */
-+  rightPanelCount: number;
-+  /** Flex gap between columns, in CSS pixels. */
-+  columnGap?: number;
-+  /** Rendered widths of additional fixed columns, such as the shortcut rail. */
-+  fixedColumnWidths?: readonly number[];
-+  /** Tauri shell, i.e. the only place the 760px floor exists. */
-+  desktop: boolean;
-+}
-+
-+/** Smallest row width the minimums need, given what is currently visible. */
-+export function requiredWorkspaceMinWidth(sidebarInFlow: boolean, rightPanelCount: number): number {
-+  const panels = Number.isFinite(rightPanelCount) ? Math.max(0, Math.trunc(rightPanelCount)) : 0;
-+  return (sidebarInFlow ? WORKSPACE_SIDEBAR_MIN_WIDTH : 0) + WORKSPACE_EDITOR_MIN_WIDTH + panels * WORKSPACE_PANEL_MIN_WIDTH;
-+}
-+
-+export function shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow, rightPanelCount, columnGap = 0, fixedColumnWidths = [], desktop }: WorkspaceRowWidths): boolean {
-+  if (!desktop) return false;
-+  if (!Number.isFinite(availableWidth) || availableWidth <= 0) return false;
-+  const panels = Number.isFinite(rightPanelCount) ? Math.max(0, Math.trunc(rightPanelCount)) : 0;
-+  const fixedColumns = fixedColumnWidths.filter((width) => Number.isFinite(width) && width > 0);
-+  const gapCount = panels + fixedColumns.length + Number(sidebarInFlow);
-+  const overhead = gapCount * columnGap + fixedColumns.reduce((sum, width) => sum + width, 0);
-+  return availableWidth >= requiredWorkspaceMinWidth(sidebarInFlow, panels) + overhead;
-+}
-+
-+/**
-+ * `data-editor-content` classes. `minimumsActive` off keeps the pre-#16570
-+ * layout: `min-w-0` lets the editor give its width to the panels.
-+ */
-+export function workspaceEditorClasses({ minimumsActive, classic, detached }: { minimumsActive: boolean; classic: boolean; detached: boolean }): string {
-+  const sizing = `flex-1 ${minimumsActive ? "min-w-[320px]" : "min-w-0"} overflow-hidden`;
-+  if (detached) return `${sizing} bg-background`;
-+  return classic ? sizing : `${sizing} dbx-panel bg-background`;
-+}
-+
-+/**
-+ * Right-hand panel classes without the surface background, which differs
-+ * between the classic layout and the panel layout. `shrink-0` is the original
-+ * behaviour and is what the fallback returns to.
-+ */
-+export function workspacePanelClasses({ minimumsActive }: { minimumsActive: boolean }): string {
-+  return `h-full ${minimumsActive ? "shrink min-w-[240px]" : "shrink-0"} relative z-30 isolate`;
-+}
-+
-+/** Pinned `SidebarReveal` panel classes; the overlay branch is untouched. */
-+export function workspaceSidebarPanelClasses({ minimumsActive }: { minimumsActive: boolean }): string {
-+  return minimumsActive ? "h-full shrink min-w-[200px]" : "h-full shrink-0";
-+}
-```
-
----
-
-### Incident Patch 2: `b00584e7` (2026-12-12)
-**Commit Message**: fix(grid): stop prompting uncommitted result changes after commit (#16677) (#16716)
-
-* fix(grid): keep pending-changes guard synced with live editor and commit lifecycle
-
-* fix(grid): resync detail draft on discard and clear multi-result snapshots on reload
-
-* test(grid): add regression tests for committed result set pending-changes guard
-
-* fix(grid): guard multi-result reload and skip auto-refresh with pending drafts
-
-**File**: `apps/desktop/src/App.vue` (modified, +4/-1)
-```diff
-@@ -1329,6 +1329,7 @@ const {
-   dangerSql,
-   showResultChangesDialog,
-   onResultChangesConfirm,
-+  confirmReplaceResultGroupChanges,
-   showDangerDialog,
-   suppressDangerConfirm,
-   tryExecute,
-@@ -1594,7 +1595,9 @@ async function requestMultiDbExecute() {
- const dialogs = useDialogSources();
- const { getDatabaseOptions } = useDatabaseOptions({ activate: false });
- const { openLineageTarget, openDatabaseSearchTarget, openDiagramTarget, openObjectBrowserTableTarget, onStructureEditorSaved, openTableTarget } = useNavigationTargets(dialogs);
--const { onExecuteSql, onReloadData, onPaginate, onSort } = useDataGridActions(activeTab);
-+const { onExecuteSql, onReloadData, onPaginate, onSort } = useDataGridActions(activeTab, {
-+  confirmReplacePendingResultChanges: confirmReplaceResultGroupChanges,
-+});
- const { setupTauriListeners, cleanupTauriListeners } = useTauriEvents({
-   openTableTarget,
-   openSqlFilePath,
-```
-
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +21/-1)
-```diff
-@@ -429,6 +429,7 @@ import { parseDataGridOrderByInput } from "@/lib/dataGrid/dataGridOrderByParser"
- import type { CellPosition } from "@/lib/dataGrid/gridSelection";
- import type { GridSnapshotSource } from "@/lib/gridSnapshot/gridSnapshot";
- import { createDataGridRuntimeScope } from "@/lib/dataGrid/dataGridRuntime";
-+import { tabResultGroupPendingChangesState } from "@/lib/dataGrid/dataGridPendingChanges";
- import { useDataGridEditor } from "@/composables/useDataGridEditor";
- import { useDataGridSort } from "@/composables/useDataGridSort";
- import { buildDataGridStructuredOrderBy, combineDataGridOrderByInputs, useDataGridSortBuilder } from "@/composables/useDataGridSortBuilder";
-@@ -859,7 +860,7 @@ const emit = defineEmits<{
- }>();
- 
- const autoRefresh = useDataGridAutoRefresh({
--  canRefresh: computed(() => !isSaving.value && !props.loading),
-+  canRefresh: computed(() => !isSaving.value && !props.loading && !hasPendingChanges.value && !hasPendingDataEditorDraft.value),
-   refresh: () => reloadTableData("auto-refresh"),
- });
- const autoRefreshIntervalSeconds = autoRefresh.intervalSeconds;
-@@ -5411,6 +5412,8 @@ watch(saveConfirmOpen, (isOpen) => {
-   void connectionStore.loadSalesforceCurrentUser(props.connectionId);
- });
- 
-+let resyncDetailEditOnDiscard: (() => void) | undefined;
-+
- const editor = useDataGridEditor({
-   result: computed(() => props.result),
-   editable: computed(() => effectiveEditable.value),
-@@ -5430,6 +5433,7 @@ const editor = useDataGridEditor({
-   onSaveConflict: (message) => toast(message, 5000),
-   onAdoptedSaveCompleted: () => toast(t("grid.saveCompleted"), 3000),
-   hasPendingEditorDraft: () => hasPendingDataEditorDraft.value,
-+  onChangesDiscarded: () => resyncDetailEditOnDiscard?.(),
-   sql: computed(() => props.sql),
-   searchText,
-   whereFilterInput,
-@@ -6068,6 +6072,19 @@ async function onToolbarRefresh() {
- }
- 
- async function reloadTableData(intent: DataGridReloadIntent) {
-+  const currentResultTab = props.context === "results" && props.tabId ? queryStore.tabs.find((candidate) => candidate.id === props.tabId) : undefined;
-+  const groupPendingState = currentResultTab?.mode === "query" ? tabResultGroupPendingChangesState(currentResultTab) : undefined;
-+  if (intent === "auto-refresh" && (isSaving.value || props.loading || hasPendingChanges.value || hasPendingDataEditorDraft.value || groupPendingState !== undefined)) {
-+    return;
-+  }
-+  const deferReloadPreparation = (intent === "refresh" || intent === "row-identifier-change") && currentResultTab?.mode === "query" && (currentResultTab.results?.length ?? 0) > 1 && groupPendingState !== undefined;
-+  if (deferReloadPreparation) {
-+    // Whole-group refresh goes through the shared pending-changes guard first,
-+    // so avoid arming the busy overlay or discarding local transaction state
-+    // before the user confirms replacement.
-+    emit("reload", props.sql, searchText.value, currentWhereInput(), effectiveOrderBy(), pageSize.value, hasPendingConditionInputs() ? 0 : (currentPage.value - 1) * pageSize.value, intent);
-+    return;
-+  }
-   if (transactionActive.value) {
-     discardChanges();
-   }
-@@ -8873,6 +8890,7 @@ const {
-   canCompareDetailJson,
-   activeValueEditorActions,
-   resetDetailEdit,
-+  resyncDetailEdit,
-   syncEditorFromDetailEdit,
-   startDetailEdit,
-   commitDetailEdit,
-@@ -8887,6 +8905,7 @@ const {
-   openDetailJsonCompare,
-   setDetailNull,
- } = detailEdit;
-+resyncDetailEditOnDiscard = resyncDetailEdit;
- 
- const hasPendingDataEditorDraft = computed(() => hasPendingDetailEditorDraft.value || hasPendingInlineEditorDraft.value);
- const oracleLoadAllWouldDiscardEdits = computed(() => {
-@@ -12440,6 +12459,7 @@ function applyGeneratedDetailValue(kind: CellValueGenerationKind, generationOpti
-     preserveEmptyString: kind === "empty",
-   });
-   detailEditValue.value = cellEditorTextForValue(value, detail.colIndex);
-+  detailEditOriginalValue.value = detailEditValue.value;
-   syncEditorFromDetailEdit();
-   isEditingDetail.value = activeCellDetailTab.value === "valueEditor";
-   detailCell.value = { ...detailCell.value! };
-```
-
-**File**: `apps/desktop/src/components/grid/__tests__/DataGridCommittedPendingGuard.spec.ts` (added, +741/-0)
-```diff
-@@ -0,0 +1,741 @@
+@@ -0,0 +1,194 @@
 +// @vitest-environment happy-dom
 +
-+import { computed, createApp, defineComponent, h, KeepAlive, markRaw, nextTick, ref, type App, type PropType } from "vue";
-+import { createPinia, setActivePinia } from "pinia";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { createApp, defineComponent, h, nextTick, reactive, type App } from "vue";
++import { afterEach, describe, expect, it, vi } from "vitest";
 +import i18n from "@/i18n";
-+import type { ColumnInfo, ConnectionConfig, QueryResult, QueryTab } from "@/types/database";
-+import { TooltipProvider } from "@/components/ui/tooltip";
++import TreeItem from "@/components/sidebar/TreeItem.vue";
++import { createSidebarTreeRuntime, sidebarTreeRuntimeKey, type SidebarTreeRuntimeHost } from "@/lib/sidebar/sidebarTreeRuntime";
++import { XUGU_PUBLIC_SYNONYM_SCOPE, XUGU_SCHEDULER_JOB_SCOPE } from "@/lib/sidebar/xuguPublicSynonyms";
++import type { DatabaseType, TreeNode } from "@/types/database";
 +
-+const apiMocks = vi.hoisted(() => ({
-+  prepareDataGridSave: vi.fn(),
-+  executeBatch: vi.fn(),
-+  executeInTransaction: vi.fn(),
-+  executeInManualTransaction: vi.fn(),
-+  executeQuery: vi.fn(),
-+  executeMultiWithProgress: vi.fn(),
-+  analyzeEditableQueryEditability: vi.fn(),
-+  prepareQueryPaginationExecutionPlan: vi.fn(),
-+  cancelQuery: vi.fn(),
-+  closeQuerySession: vi.fn(),
-+  closeClientConnectionSession: vi.fn(),
++let databaseType: DatabaseType = "postgres";
++
++const connectionStore = {
++  activeConnectionId: "conn-1",
++  connectedIds: new Set(["conn-1"]),
++  connectingIds: new Set<string>(),
++  connectionMultiSelectActive: false,
++  connections: [],
++  sidebarLayout: { groups: [], order: [] },
++  getConfig: vi.fn(() => ({ id: "conn-1", db_type: databaseType, name: "PG" })),
++  isDefaultDatabase: () => false,
++  isDefaultSchema: () => false,
++  isPinnedTreeNodeReorderTarget: () => false,
++  isTreeNodeChildrenLoaded: () => false,
++  isTreeNodePinned: () => false,
++  selectedTreeNodeId: null as string | null,
++  selectedTreeNodeIds: [] as string[],
++  selectedTreeNodeIdsSet: new Set<string>(),
++  sidebarTableSearchQueries: {} as Record<string, string>,
++  tableNameFilterForScope: () => null,
++  treeNodes: [] as TreeNode[],
++  treeSelectionAnchorId: null as string | null,
++};
++
++vi.mock("@/stores/connectionStore", () => ({ useConnectionStore: () => connectionStore }));
++vi.mock("@/stores/queryStore", () => ({ useQueryStore: () => ({ openDatabaseKeys: new Set<string>() }) }));
++vi.mock("@/stores/settingsStore", () => ({
++  useSettingsStore: () => ({
++    editorSettings: {
++      shortcuts: { openDataInNewTab: "" },
++      sidebarActivation: "double",
++      sidebarAllowHorizontalScroll: false,
++      sidebarHiddenTablePrefixes: [],
++      sidebarObjectInfoMode: "none",
++      sidebarShowGroupConnectionCounts: false,
++    },
++  }),
 +}));
++vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 +
-+vi.mock("@/lib/backend/api", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("@/lib/backend/api")>();
++const mountedApps: App[] = [];
++
++function runtimeHost(): SidebarTreeRuntimeHost {
 +  return {
-+    ...actual,
-+    prepareDataGridSave: apiMocks.prepareDataGridSave,
-+    executeBatch: apiMocks.executeBatch,
-+    executeInTransaction: apiMocks.executeInTransaction,
-+    executeInManualTransaction: apiMocks.executeInManualTransaction,
-+    executeQuery: apiMocks.executeQuery,
-+    executeMultiWithProgress: apiMocks.executeMultiWithProgress,
-+    analyzeEditableQueryEditability: apiMocks.analyzeEditableQueryEditability,
-+    prepareQueryPaginationExecutionPlan: apiMocks.prepareQueryPaginationExecutionPlan,
-+    cancelQuery: apiMocks.cancelQuery,
-+    closeQuerySession: apiMocks.closeQuerySession,
-+    closeClientConnectionSession: apiMocks.closeClientConnectionSession,
-+    saveEditorSettings: vi.fn().mockResolvedValue(undefined),
-+    saveOpenTabsState: vi.fn().mockResolvedValue(undefined),
-+    saveHistory: vi.fn().mockResolvedValue(undefined),
-+    getTablePartitionStatus: vi.fn().mockResolvedValue(null),
-+    listObjectStatistics: vi.fn().mockResolvedValue([]),
-+    getTableComment: vi.fn().mockResolvedValue(null),
-+    buildDataGridContextFilterCondition: vi.fn().mockResolvedValue(null),
-+    buildTableSelectSql: vi.fn().mockResolvedValue("SELECT id, name FROM users"),
-+    unlockConnectionWrites: vi.fn(),
-+    lockConnectionWrites: vi.fn(),
-+    connectionWriteUnlockState: vi.fn().mockResolvedValue(0),
++    buildContextMenu: vi.fn(() => []),
++    handleRowClick: vi.fn(),
++    handleRowDoubleClick: vi.fn(),
++    handleRowKeydown: vi.fn(),
++    openPrimaryVisibleFilter: vi.fn(),
++    openDataInNewTab: vi.fn(),
++    requestPaste: vi.fn(() => false),
++    toggleNode: vi.fn(),
 +  };
++}
++
++async function mountTreeItem(node: TreeNode, depth = 2) {
++  const container = document.createElement("div");
++  document.body.append(container);
++  const runtime = createSidebarTreeRuntime();
++  runtime.bindHost(runtimeHost());
++  const app = createApp(defineComponent({ setup: () => () => h(TreeItem, { node, depth }) }));
++  mountedApps.push(app);
++  app.use(i18n);
++  app.provide(sidebarTreeRuntimeKey, runtime);
++  app.mount(container);
++  await nextTick();
++  return container;
++}
++
++function nodeIconSvg(container: HTMLElement): SVGSVGElement | null {
++  const row = container.querySelector<HTMLElement>("[data-node-id]");
++  const iconWrapper = row?.querySelector<HTMLElement>("span.relative.flex.shrink-0");
++  return iconWrapper?.querySelector<SVGSVGElement>("svg") ?? null;
++}
++
++afterEach(() => {
++  for (const app of mountedApps.splice(0)) app.unmount();
++  document.body.replaceChildren();
++  databaseType = "postgres";
 +});
 +
-+vi.mock("vue-virtual-scroller", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  return {
-+    RecycleScroller: defineComponent({
-+      props: {
-+        items: {
-+          type: Array as PropType<unknown[]>,
-+          default: () => [],
-+        },
-+      },
-+      setup(props, { attrs, slots }) {
-+        return () =>
-+          h(
-+            "div",
-+            attrs,
-+            props.items.map((item) => slots.default?.({ item })),
-+          );
-+      },
-+    }),
-+  };
-+});
++describe("TreeItem schema folder icon state", () => {
++  it.each(["postgres", "opengauss", "gaussdb", "sqlserver", "oracle", "duckdb"] as const)("renders FolderClosed while collapsed and toggles to FolderOpen when expanded for %s schemas", async (dbType) => {
++    databaseType = dbType;
++    const schemaNode = reactive<TreeNode>({
++      id: `conn-1:app:public`,
++      label: "public",
++      type: "schema",
++      connectionId: "conn-1",
++      database: "app",
++      schema: "public",
++      isExpanded: false,
++      children: [],
++    });
 +
-+vi.mock("@/composables/useDataGridColumnResize", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("@/composables/useDataGridColumnResize")>();
-+  const { ref } = await import("vue");
-+  return {
-+    ...actual,
-+    useDataGridColumnResize: () => ({
-+      initColumnWidths: vi.fn(),
-+      onResizeStart: vi.fn(),
-+      autoFitColumn: vi.fn(),
-+      hasUserSizedColumns: ref(false),
-+      renderedColumnWidths: ref([100, 160]),
-+      totalWidth: ref(260),
-+      columnVars: ref({ "--total-w": "260px" }),
-+      getIsResizing: () => false,
-+    }),
-+  };
-+});
++    const container = await mountTreeItem(schemaNode);
++    const collapsedIcon = nodeIconSvg(container);
++    expect(collapsedIcon?.classList.contains("lucide-folder-closed")).toBe(true);
++    expect(collapsedIcon?.classList.contains("lucide-folder-open")).toBe(false);
++    expect(collapsedIcon?.classList.contains("text-amber-500")).toBe(true);
 +
-+import DataGrid from "../DataGrid.vue";
-+import { clearDataGridPendingSnapshotsForTab, dataGridPendingChangesState } from "@/composables/useDataGridEditor";
-+import { useDataGridActions } from "@/composables/useDataGridActions";
-+import { useSqlExecution } from "@/composables/useSqlExecution";
-+import type { DataGridReloadIntent } from "@/lib/dataGrid/dataGridToolbar";
-+import { resultGridCacheKey, resultGridInstanceKey, resultSqlForGrid } from "@/lib/tabs/tabPresentation";
-+import { useConnectionStore } from "@/stores/connectionStore";
-+import { useHistoryStore } from "@/stores/historyStore";
-+import { useQueryStore } from "@/stores/queryStore";
-+import { useSettingsStore } from "@/stores/settingsStore";
++    schemaNode.isExpanded = true;
++    await nextTick();
++    const expandedIcon = nodeIconSvg(container);
++    expect(expandedIcon?.classList.contains("lucide-folder-open")).toBe(true);
++    expect(expandedIcon?.classList.contains("lucide-folder-closed")).toBe(false);
++    expect(expandedIcon?.classList.contains("text-amber-500")).toBe(true);
 +
-+const mountedApps: Array<{ app: App; host: HTMLElement; tabId: string }> = [];
++    schemaNode.isExpanded = false;
++    await nextTick();
++    const recollapsedIcon = nodeIconSvg(container);
++    expect(recollapsedIcon?.classList.contains("lucide-folder-closed")).toBe(true);
++    expect(recollapsedIcon?.classList.contains("lucide-folder-open")).toBe(false);
++  });
 +
-+function createResult(rows: QueryResult["rows"]): QueryResult {
-+  return markRaw<QueryResult>({
-+    columns: ["id", "name"],
-+    rows,
-+    affected_rows: rows.length,
-+    execution_time_ms: 1,
++  it("to
+```
+
+**File**: `apps/desktop/src/lib/sidebar/treeNodeIcon.ts` (modified, +2/-1)
+```diff
+@@ -25,8 +25,9 @@ export function getTreeNodeIconInfo(node: TreeNode): TreeNodeIconInfo | null {
+       return { icon: Network, colorClass: "text-blue-500" };
+     case "linked-server":
+       return { icon: Server, colorClass: "text-blue-400" };
+-    case "linked-server-catalog":
+     case "linked-server-schema":
++      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-sky-400" };
++    case "linked-server-catalog":
+     case "mq-tenant":
+       return { icon: FolderOpen, colorClass: "text-sky-400" };
+     case "doris-catalog":
+```
+
+**File**: `apps/desktop/src/stores/__tests__/connectionStore.schemaDefaultCollapsed.spec.ts` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++import { createPinia, setActivePinia } from "pinia";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import type { ConnectionConfig, TreeNode } from "@/types/database";
++
++function installLocalStorage() {
++  const data = new Map<string, string>();
++  vi.stubGlobal("localStorage", {
++    getItem: vi.fn((key: string) => data.get(key) ?? null),
++    setItem: vi.fn((key: string, value: string) => data.set(key, value)),
++    removeItem: vi.fn((key: string) => data.delete(key)),
 +  });
 +}
 +
-+function mountResultGridWithExecution(options: { keepAlive?: boolean; tabId?: string } = {}) {
-+  const pinia = createPinia();
-+  setActivePinia(pinia);
-+  const settingsStore = useSettingsStore();
-+  settingsStore.updateEditorSettings({
-+    dataGridRenderMode: "canvas",
-+    dataGridMultiRowTranspose: false,
-+    dataGridHideNullColumns: false,
-+    dataGridStripedRows: true,
-+    dataGridQuickEntry: false,
-+    dataGridCellDetailDialogDefaul
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.refreshActiveResultRun.spec.ts` (modified, +139/-4)
-```diff
-@@ -69,10 +69,20 @@ vi.mock("@/stores/settingsStore", () => ({
-   }),
- }));
- 
--vi.mock("@/composables/useDataGridEditor", () => ({
--  clearDataGridPendingSnapshot: mocks.clearDataGridPendingSnapshot,
--  clearDataGridPendingSnapshotsForTab: mocks.clearDataGridPendingSnapshotsForTab,
--}));
-+vi.mock("@/composables/useDataGridEditor", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("@/composables/useDataGridEditor")>();
-+  return {
-+    ...actual,
-+    clearDataGridPendingSnapshot: vi.fn((cacheKey: string) => {
-+      mocks.clearDataGridPendingSnapshot(cacheKey);
-+      actual.clearDataGridPendingSnapshot(cacheKey);
-+    }),
-+    clearDataGridPendingSnapshotsForTab: vi.fn((tabId: string) => {
-+      mocks.clearDataGridPendingSnapshotsForTab(tabId);
-+      actual.clearDataGridPendingSnapshotsForTab(tabId);
-+    }),
-+  };
-+});
- 
- vi.mock("@/composables/useToast", () => ({
-   useToast: () => ({ toast: mocks.toast }),
-@@ -278,4 +288,129 @@ describe("useDataGridActions refreshActiveResultRun integration", () => {
-     expect(tab().result?.rows).toEqual([[7]]);
-     expect(tab().result?.sourceLabel).toBe("app.t");
-   });
-+
-+  it("clears cached pending snapshots for every replaced result set when refreshing a multi-result query (#16677)", async () => {
-+    mocks.executeMulti.mockResolvedValueOnce([resultOf([[1]]), resultOf([[2]])]).mockResolvedValueOnce([resultOf([[10]]), resultOf([[20]])]);
-+    const { useQueryStore } = await import("@/stores/queryStore");
-+    const { useDataGridActions } = await import("@/composables/useDataGridActions");
-+    const { resultGridInstanceKey } = await import("@/lib/tabs/tabPresentation");
-+    const store = useQueryStore();
-+    const tabId = store.createTab("mysql-1", "app", "Query");
-+    const tab = () => store.tabs.find((item) => item.id === tabId)!;
-+    const actions = useDataGridActions(computed(() => tab()));
-+
-+    await store.executeCurrentSql("SELECT 1; SELECT 2");
-+    expect(tab().results).toHaveLength(2);
-+    store.setActiveResultIndex(tabId, 1);
-+    const firstResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 0 });
-+    const secondResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 1 });
-+    mocks.clearDataGridPendingSnapshot.mockClear();
-+
-+    await actions.onReloadData(tabId, "SELECT 2", "", "", "", undefined, undefined, "refresh");
-+
-+    expect(mocks.clearDataGridPendingSnapshot).toHaveBeenCalledWith(firstResultKey);
-+    expect(mocks.clearDataGridPendingSnapshot).toHaveBeenCalledWith(secondResultKey);
++describe("connectionStore PostgreSQL schema default collapsed state", () => {
++  beforeEach(() => {
++    vi.resetModules();
++    vi.unstubAllGlobals();
++    installLocalStorage();
++    setActivePinia(createPinia());
 +  });
 +
-+  it("guards whole-group manual refresh and skips auto-refresh when a non-active result carries a real cached draft", async () => {
-+    mocks.executeMulti.mockResolvedValueOnce([resultOf([[1]]), resultOf([[2]])]).mockResolvedValueOnce([resultOf([[10]]), resultOf([[20]])]);
-+    const { ref } = await import("vue");
-+    const { useQueryStore } = await import("@/stores/queryStore");
-+    const { useDataGridActions } = await import("@/composables/useDataGridActions");
-+    const { clearDataGridPendingSnapshotsForTab, dataGridPendingChangesState, useDataGridEditor } = await import("@/composables/useDataGridEditor");
-+    const { resultGridInstanceKey } = await import("@/lib/tabs/tabPresentation");
-+    const { tabResultGroupPendingChangesState } = await import("@/lib/dataGrid/dataGridPendingChanges");
-+    const store = useQueryStore();
-+    const tabId = store.createTab("mysql-1", "app", "Query");
-+    const tab = () => store.tabs.find((item) => item.id === tabId)!;
++  async function setup(cachedPayload: unknown = null) {
++    const listSchemaInfos = vi.fn().mockResolvedValue([{ name: "public" }, { name: "analytics" }, { name: "billing" }]);
++    const listTables = vi.fn().mockResolvedValue([]);
++    const loadSchemaCache = vi.fn().mockResolvedValue(cachedPayload);
++    vi.doMock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => false }));
++    vi.doMock("@/lib/backend/api", () => ({
++      checkConnectionHealth: vi.fn().mockResolvedValue(undefined),
++      deleteSchemaCachePrefix: vi.fn().mockResolvedValue(undefined),
++      listSchemaInfos,
++      listTables,
++      loadSchemaCache,
++      saveConnections: vi.fn().mockResolvedValue(undefined),
++      saveSchemaCache: vi.fn().mockResolvedValue(undefined),
++      saveSidebarLayout: vi.fn().mockResolvedValue(undefined),
++    }));
 +
-+    let decision: "proceed" | "cancelled" | "busy" = "cancelled";
-+    const confirmReplacePendingResultChanges = vi.fn(async (candidateTab, options?: { allowPrompt?: boolean }) => {
-+      const state = tabResultGroupPendingChangesState(candidateTab);
-+      if (options?.allowPrompt === false) return state ? "busy" : "proceed";
-+      return state === "pending" ? decision : state === "saving" ? "busy" : "proceed";
-+    });
-+    const actions = useDataGridActions(
-+      computed(() => tab()),
-+      { confirmReplacePendingResultChanges },
-+    );
-+
-+    try {
-+      await store.executeCurrentSql("SELECT 1; SELECT 2");
-+      expect(tab().results).toHaveLength(2);
-+      const firstResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 0 });
-+      const secondResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 1 });
-+
-+      // Stage a genuine uncommitted edit in Result 0 and cache it as if switching away to Result 1.
-+      const firstResultEditor = useDataGridEditor({
-+        result: computed(() => tab().results![0]!),
-+        editable: computed(() => true),
-+        tableMeta: computed(() => ({
-+          tableName: "t1",
-+          columns: [{ name: "value", data_type: "int", is_nullable: false, column_default: null, is_primary_key: true, extra: null }],
-+          primaryKeys: ["value"],
-+        })),
-+        connectionId: computed(() => "mysql-1"),
-+        database: computed(() => "app"),
-+    
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.spec.ts` (modified, +1/-0)
-```diff
-@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
- 
- vi.mock("vue-i18n", () => ({
-   useI18n: () => ({ t: (key: string) => key }),
-+  createI18n: () => ({ install: () => {}, global: { t: (key: string) => key, locale: { value: "en" } } }),
- }));
- 
- vi.mock("@/lib/backend/api", () => ({
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridCellDetailEdit.spec.ts` (modified, +41/-0)
-```diff
-@@ -250,4 +250,45 @@ describe("useDataGridCellDetailEdit", () => {
- 
-     expect(editor.detailEditValue.value).toBe("plain text");
-   });
-+
-+  it("resyncs or resets stale drafts when grid changes are discarded or reloaded (#16677)", async () => {
-+    const activeDetail = ref<DataGridCellDetail | null>(detail("original"));
-+    const activeTab = ref<"details" | "valueEditor">("valueEditor");
-+    const syncEditor = vi.fn();
-+    const editor = useDataGridCellDetailEdit({
-+      activeDetail: computed(() => activeDetail.value),
-+      activeTab,
-+      jsonFormatted: computed(() => false),
-+      databaseType: computed(() => "mysql"),
-+      resultRows: computed(() => [["id", "original"]]),
-+      getColumnInfo: () => undefined,
-+      getRowItem: () => ({ sourceIndex: 0, isNew: false, isDeleted: false }),
-+      hydrateLargeValueCell: async () => true,
-+      applyCellValue: vi.fn(),
-+      restoreCellValue: vi.fn(),
-+      syncEditor,
-+      refreshDetail: vi.fn(),
-+      warnFormattedJsonEdit: vi.fn(),
-+    });
-+
-+    await editor.startDetailEdit();
-+    editor.detailEditValue.value = "unsaved draft";
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(true);
-+
-+    activeDetail.value = detail("reloaded");
-+    editor.resyncDetailEdit();
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(false);
-+    expect(editor.detailEditValue.value).toBe("reloaded");
-+    expect(editor.detailEditOriginalValue.value).toBe("reloaded");
-+    expect(syncEditor).toHaveBeenLastCalledWith("reloaded", "");
-+
-+    activeTab.value = "details";
-+    await Promise.resolve();
-+    await editor.startDetailEdit();
-+    editor.detailEditValue.value = "details draft";
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(true);
-+    editor.resyncDetailEdit();
-+    expect(editor.isEditingDetail.value).toBe(false);
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(false);
-+  });
- });
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridEditor.spec.ts` (modified, +163/-1)
-```diff
-@@ -1,5 +1,5 @@
- // @vitest-environment happy-dom
--import { computed, createApp, nextTick, ref, type Ref } from "vue";
-+import { computed, createApp, defineComponent, h, KeepAlive, nextTick, ref, type Ref } from "vue";
- import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { clearDataGridPendingSnapshot, dataGridPendingChangesState, DATA_GRID_QUICK_ENTRY_DRAFT_ROW_ID, useDataGridEditor, type CustomSaveHandler } from "@/composables/useDataGridEditor";
- import { clearDataGridClipboardCopy, parseDataGridClipboard, rememberDataGridClipboardCopy } from "@/lib/dataGrid/dataGridClipboard";
-@@ -207,6 +207,168 @@ describe("pending result changes before execution", () => {
-     app = undefined;
-     expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-   });
-+
-+  it("clears pending state after committing when a snapshot was captured while editing (#16677)", async () => {
-+    mocks.prepareDataGridSave.mockReset().mockResolvedValue({ statements: ["UPDATE people SET last='CC'"], rollbackStatements: [] });
-+    mocks.executeBatch.mockReset().mockResolvedValue({ affected_rows: 1 });
-+    mocks.getConfig.mockReset().mockReturnValue(undefined);
-+    mocks.addHistory.mockReset().mockResolvedValue(undefined);
-+
-+    const editor = mountEditor();
-+    editor.startEdit(0, 2);
-+    editor.editValue.value = "CC";
-+    // Simulate a scroll or tab-switch snapshot landing while the cell editor is open.
-+    editor.savePendingSnapshot(true, true);
-+    editor.commitEdit();
-+    expect(editor.hasPendingChanges.value).toBe(true);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+
-+    await editor.saveChanges();
-+    expect(editor.hasPendingChanges.value).toBe(false);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // Unmounting afterwards must not resurrect the stale cached editingCell either.
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+  });
-+
-+  it("clears stale cached state after KeepAlive reactivation and commit, undo, or rollback (#16677)", async () => {
-+    const show = ref(true);
-+    let editor!: ReturnType<typeof useDataGridEditor>;
-+    host = document.createElement("div");
-+    document.body.append(host);
-+    const GridChild = defineComponent({
-+      setup() {
-+        editor = createEditor(undefined, true, key, undefined, [["AA", null, "BB"]]);
-+        editor.discardChanges();
-+        return () => h("div");
-+      },
-+    });
-+    app = createApp({
-+      setup() {
-+        return () => h(KeepAlive, null, { default: () => (show.value ? h(GridChild) : null) });
-+      },
-+    });
-+    app.mount(host);
-+
-+    editor.applyCellValue(0, 2, "CC");
-+    show.value = false;
-+    await nextTick();
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+
-+    show.value = true;
-+    await nextTick();
-+    editor.undoPendingChange();
-+    expect(editor.hasPendingChanges.value).toBe(false);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // Even after a subsequent unmount, the old deactivated snapshot is gone.
-+    app.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+  });
-+
-+  it("ignores untouched blank rows and unmodified cell editors while protecting modified inline drafts (#16677)", async () => {
-+    const editor = mountEditor();
-+    editor.addRow();
-+    await nextTick();
-+    expect(editor.hasPendingChanges.value).toBe(false);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // Unmounting with only an untouched blank row and unmodified editor must stay clean.
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    const second = mountEditor();
-+    second.startEdit(0, 2);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // A genuinely modified inline draft must still block query execution after unmount.
-+    const third = mountEditor();
-+    third.startEdit(0, 2);
-+    third.editValue.value = "CC";
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+  });
-+
-+  it("cancels a debounced scroll snapshot when saving so stale edits cannot be written back (#16677)", async () => {
-+    vi.useFakeTimers();
-+    try {
-+      mocks.prepareDataGridSave.mockReset().mockResolvedValue({ statements: ["UPDATE people SET last='CC'"], rollbackStatements: [] });
-+      mocks.executeBatch.mockReset().mockResolvedValue({ affe
-```
-
-**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +29/-1)
-```diff
-@@ -15,6 +15,8 @@ import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
- import * as api from "@/lib/backend/api";
- import type { ColumnInfo, QueryTab } from "@/types/database";
- import { useToast } from "@/composables/useToast";
-+import { dataGridPendingChangesState } from "@/composables/useDataGridEditor";
-+import { tabResultGroupPendingChangesState } from "@/lib/dataGrid/dataGridPendingChanges";
- import { effectiveDatabaseTypeForConnection, metadataSchemaForConnection } from "@/lib/database/jdbcDialect";
- import { invalidateTableMetadataCache, loadTableColumns, loadTableMetadata, TABLE_METADATA_CACHE_TTL_MS } from "@/lib/metadata/tableMetadataCache";
- import { isDataTabMetadataLifecycleStale } from "@/lib/sidebar/dataTabOpenPolicy";
-@@ -45,7 +47,11 @@ function visibleQuerySortColumns(columns: string[], hiddenColumnIndexes: number[
-   return { resultColumns, columnIndex: visibleColumnIndex };
- }
- 
--export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>) {
-+export interface UseDataGridActionsOptions {
-+  confirmReplacePendingResultChanges?: (tab: QueryTab, options?: { allowPrompt?: boolean }) => Promise<"proceed" | "cancelled" | "busy">;
-+}
-+
-+export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>, options: UseDataGridActionsOptions = {}) {
-   const { t } = useI18n();
-   const { toast } = useToast();
-   const connectionStore = useConnectionStore();
-@@ -54,6 +60,20 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-   const pendingDataReloads = new Set<QueryTab>();
-   const metadataRequests = new WeakMap<QueryTab, object>();
- 
-+  async function allowResultGroupReload(tab: QueryTab, intent?: DataGridReloadIntent): Promise<boolean> {
-+    const allowPrompt = intent !== "auto-refresh";
-+    if (options.confirmReplacePendingResultChanges) {
-+      return (await options.confirmReplacePendingResultChanges(tab, { allowPrompt })) === "proceed";
-+    }
-+    const state = tabResultGroupPendingChangesState(tab);
-+    if (!allowPrompt) return state === undefined;
-+    if (state === "saving") {
-+      toast(t("grid.queryWhileSaving"), 5000);
-+      return false;
-+    }
-+    return state === undefined;
++    const { useConnectionStore } = await import("@/stores/connectionStore");
++    const store = useConnectionStore();
++    const connection = { id: "pg", name: "PG", db_type: "postgres", host: "127.0.0.1", port: 5432, username: "postgres", password: "", database: "app" } as ConnectionConfig;
++    store.connections = [connection];
++    store.connectedIds.add("pg");
++    store.sidebarLayout = { groups: [], order: [{ type: "connection", id: "pg" }] };
++    const dbNode: TreeNode = { id: "pg:app", label: "app", type: "database", connectionId: "pg", database: "app", isExpanded: false, children: [] };
++    store.treeNodes = [{ id: "pg", label: "PG", type: "connection", connectionId: "pg", isExpanded: true, children: [dbNode] }];
++    return { store, dbNode, listSchemaInfos, listTables };
 +  }
 +
-   // A data-grid action names the tab that emitted the event, so a queued
-   // or late-routed event cannot fall back to whichever tab is active now.
-   function resolveActionTab(tabId: string | undefined): QueryTab | undefined {
-@@ -328,6 +348,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-     const startedAt = performance.now();
-     const elapsed = () => `${Math.round(performance.now() - startedAt)}ms`;
-     if (tab.mode === "data" && tableMetaForDataTab(tab)) {
-+      if (intent === "auto-refresh" && dataGridPendingChangesState(tab.id, tab.id, tab.resultViewGeneration)) return;
-       if (pendingDataReloads.has(tab)) return;
-       pendingDataReloads.add(tab);
-       const registered = queryStore.tabs.includes(tab);
-@@ -556,6 +577,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-     if ((intent === "refresh" || intent === "auto-refresh" || intent === "row-identifier-change") && tab.mode === "query" && (tab.results?.length ?? 0) > 1) {
-       const resultGroupSql = tab.resultBaseSql || tab.lastExecutedSql || tab.sql;
-       if (!resultGroupSql.trim()) return;
-+      if (!(await allowResultGroupReload(tab, intent))) return;
-       tab.resultSortColumn = undefined;
-       tab.resultSortColumnIndex = undefined;
-       tab.resultSortDirection = undefined;
-@@ -571,6 +593,9 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-       });
-       return;
-     }
-+    if (tab.mode === "query" && intent === "auto-refresh" && !(await allowResultGroupReload(tab, intent))) {
-+      return;
-+    }
-     if (tab.resultSortedSql) {
-       const sortColumns = visibleQuerySortColumns(tab.result?.columns ?? [], tab.result?.hidden_column_indexes, tab.resultSortColumnIndex ?? -1);
-       const rebuildHiddenKeySort = !!tab.result?.hidden_column_indexes?.length && tab.resultSortMode === "database" && !!tab.resultSortDirection && !!tab.resultSortColumn && !!sortColumns;
-@@ -605,6 +630,9 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-       });
-       return;
-     }
-+    if (tab.mode === "query" && (tab.results?.length ?? 0) > 1 && !(await allowResultGroupReload(tab, intent))) {
-+      return;
-+    }
-     await queryStore.executeCurrentTab();
-   }
++  it("keeps all PostgreSQL schemas collapsed and unloaded when expanding a database", async () => {
++    const { store, dbNode, listSchemaInfos, listTables } = await setup();
++
++    await store.loadSchemas("pg", "app");
++
++    expect(listSchemaInfos).toHaveBeenCalledTimes(1);
++    expect(listTables).not.toHaveBeenCalled();
++    expect(dbNode.isExpanded).toBe(true);
++    const schemas = (dbNode.children ?? []).filter((child) => child.type === "schema");
++    expect(schemas.map((node) => node.label)).toEqual(["analytics", "billing", "public"]);
++    expect(schemas.every((node) => node.isExpanded === false)).toBe(true);
++    expect(schemas.every((node) => (node.children?.length ?? 0) === 0)).toBe(true);
++  });
++
++  it("strips persisted schema expansion flags when restoring from tree cache", async () => {
++    const { store, dbNode, listSchemaInfos, listTables } = await setup({
++      version: 3,
++      cachedAt: new Date().toISOString(),
++      children: [
++        { id: "pg:app:public", label: "public", type: "schema", connectionId: "pg", database: "app", schema: "public", isExpanded: true, children: [] },
++        { id: "pg:app:analytics", label: "analytics", type: "schema", connectionId: "pg", database: "app", schema: "analytics", isExpanded: true, children: [] },
++      ],
++    });
++
++    await store.loadSchemas("pg", "app");
++
++    expect(listSchemaInfos).not.toHaveBeenCalled();
++    expect(listTables).not.toHaveBeenCalled();
++    expect(dbNode.isExpanded).toBe(true);
++    const schemas = (dbNode.children ?? []).filter((child) => child.type === "schema");
++    expect(schemas.map((node) => node.label)).toEqual(["analytics", "public"]);
++    expect(schemas.every((node) => node.isExpanded === false)).toBe(true);
++  });
++});
+```
+
+**File**: `packages/app-tests/treeNodeIcon.test.ts` (modified, +19/-4)
+```diff
+@@ -1,18 +1,20 @@
+ import assert from "node:assert/strict";
+ import { readFileSync } from "node:fs";
++import { FolderClosed, FolderOpen } from "@lucide/vue";
+ import { test } from "vitest";
+ import { getTreeNodeIconInfo } from "../../apps/desktop/src/lib/sidebar/treeNodeIcon.ts";
+ import type { TreeNode } from "../../apps/desktop/src/types/database.ts";
  
+ const treeItemSource = readFileSync(new URL("../../apps/desktop/src/components/sidebar/TreeItem.vue", import.meta.url), "utf8");
+ 
+-function treeItemIconColorClass(nodeType: "schema" | "table", iconName: "FolderOpen" | "Table"): string {
++function treeItemIconColorClass(nodeType: "schema" | "linked-server-schema" | "table", iconExpr: string): string {
+   const caseStart = treeItemSource.indexOf(`case "${nodeType}"`);
+   assert.notEqual(caseStart, -1, `Could not find TreeItem ${nodeType} mapping`);
+   const nextCase = treeItemSource.indexOf("\n    case ", caseStart + 1);
+   const caseBlock = treeItemSource.slice(caseStart, nextCase === -1 ? undefined : nextCase);
+-  const colorClass = caseBlock.match(new RegExp(`return \\{ icon: ${iconName}, colorClass: "([^"]+)" \\}`))?.[1];
+-  assert.ok(colorClass, `Could not find TreeItem ${nodeType} color`);
++  const escapedExpr = iconExpr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++  const colorClass = caseBlock.match(new RegExp(`return \\{ icon: ${escapedExpr}, colorClass: "([^"]+)" \\}`))?.[1];
++  assert.ok(colorClass, `Could not find TreeItem ${nodeType} color for ${iconExpr}`);
+   return colorClass;
+ }
+ 
+@@ -34,10 +36,23 @@ test("GridFS sidebar icon mapping stays distinct from Mongo collections", () =>
+ test("schema and table sidebar icon colors stay consistent and distinct", () => {
+   const schema = getTreeNodeIconInfo({ type: "schema" } as TreeNode);
+   const table = getTreeNodeIconInfo({ type: "table" } as TreeNode);
+-  const treeItemSchemaColor = treeItemIconColorClass("schema", "FolderOpen");
++  const treeItemSchemaColor = treeItemIconColorClass("schema", "node.isExpanded ? FolderOpen : FolderClosed");
+   const treeItemTableColor = treeItemIconColorClass("table", "Table");
+ 
+   assert.equal(treeItemSchemaColor, schema?.colorClass);
+   assert.equal(treeItemTableColor, table?.colorClass);
+   assert.notEqual(treeItemSchemaColor, treeItemTableColor);
+ });
++
++test("schema and linked-server-schema icons show FolderClosed when collapsed and FolderOpen when expanded", () => {
++  for (const nodeType of ["schema", "linked-server-schema"] as const) {
++    const collapsed = getTreeNodeIconInfo({ type: nodeType, isExpanded: false } as TreeNode);
++    const implicitCollapsed = getTreeNodeIconInfo({ type: nodeType } as TreeNode);
++    const expanded = getTreeNodeIconInfo({ type: nodeType, isExpanded: true } as TreeNode);
++
++    assert.equal(collapsed?.icon, FolderClosed);
++    assert.equal(implicitCollapsed?.icon, FolderClosed);
++    assert.equal(expanded?.icon, FolderOpen);
++    assert.equal(treeItemIconColorClass(nodeType, "node.isExpanded ? FolderOpen : FolderClosed"), collapsed?.colorClass);
++  }
++});
 ```
 
 ---
 
-### Incident Patch 3: `2878b9bd` (2026-12-12)
-**Commit Message**: fix(web): start table exports without waiting for progress events (#16895)
+### Incident Patch 2: `4fccba71` (2026-12-13)
+**Commit Message**: fix(postgres): avoid tableoid errors on Hologres queries and table operations (#15066) (#16983)
 
-Submit the export before subscribing to SSE so a proxy waiting for the first event cannot block the request. Replay the latest progress for fast exports and keep existing subscribers connected for older clients.
+* fix(postgres): detect Hologres and avoid tableoid in SQL builders and catalog queries
 
-Fixes #16893
+* fix(query): disable tableoid locator connection-wide on Hologres rejection and cover missing fallback paths
 
-**File**: `apps/desktop/src/lib/backend/__tests__/tableExportStart.spec.ts` (added, +55/-0)
+**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.spec.ts` (modified, +40/-0)
 ```diff
-@@ -0,0 +1,55 @@
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+import { startTableExport } from "@/lib/backend/http";
-+import type { TableExportRequest } from "@/lib/backend/tauri";
+@@ -1925,6 +1925,46 @@ describe("useDataGridActions", () => {
+     expect(mocks.buildTableSelectSql).toHaveBeenCalledWith(expect.objectContaining({ includeRowId: true }));
+   });
+ 
++  it("retries a failed DataGrid WHERE/ORDER BY execute-sql query without the locator and remembers Hologres connection-wide (#15066)", async () => {
++    const { rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
++    const keylessColumn = { name: "payload", data_type: "text", is_nullable: true, column_default: null, is_primary_key: false, extra: null };
++    const tab = tableDataTab({
++      whereInput: "payload = 'a'",
++      resultPageLimit: 100,
++      tableMeta: {
++        schema: "public",
++        tableName: "holo_events",
++        tableType: "TABLE",
++        columns: [keylessColumn],
++        primaryKeys: [],
++      },
++    });
++    mocks.tabs.push(tab);
++    const locatorSql = `SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS "__DBX_ROWID", * FROM "public"."holo_events" WHERE (payload = 'a') LIMIT 100;`;
++    const fallbackSql = `SELECT * FROM "public"."holo_events" WHERE (payload = 'a') LIMIT 100;`;
++    mocks.buildTableSelectSql.mockResolvedValue(fallbackSql);
++    mocks.executeTabSql.mockImplementation(async (_id: string, sql: string) => {
++      tab.result = sql.includes("__DBX_ROWID")
++        ? ({
++            columns: ["Error"],
++            rows: [["ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation"]],
++            affected_rows: 0,
++            execution_time_ms: 1,
++            execution_error: true,
++          } as QueryTab["result"])
++        : ({ columns: ["payload"], rows: [["a"]], affected_rows: 0, execution_time_ms: 1 } as QueryTab["result"]);
++    });
++    const actions = useDataGridActions(computed(() => tab));
 +
-+const request: TableExportRequest = { exportId: "export-1", connectionId: "local", database: "test", tableName: "orders", filePath: "orders.csv", format: "csv" };
++    await actions.onExecuteSql(tab.id, locatorSql);
 +
-+describe("web table export", () => {
-+  afterEach(() => vi.unstubAllGlobals());
-+
-+  it.each(["Done", "Error", "Cancelled"] as const)("starts before opening the progress stream and handles an immediate %s", async (status) => {
-+    const post = vi.fn().mockResolvedValue(Response.json({ exportId: request.exportId }));
-+    vi.stubGlobal("fetch", post);
-+    const link = { href: "", click: vi.fn() };
-+    vi.stubGlobal("document", { createElement: () => link });
-+
-+    const streams: ProgressStream[] = [];
-+    class ProgressStream {
-+      close = vi.fn();
-+      onmessage?: (event: { data: string }) => void;
-+      constructor(readonly url: string) {
-+        streams.push(this);
-+      }
-+    }
-+    vi.stubGlobal("EventSource", ProgressStream);
-+
-+    const onProgress = vi.fn();
-+    const result = startTableExport(request, onProgress);
-+    expect(post).toHaveBeenCalledWith("/api/export/table", expect.objectContaining({ method: "POST", body: JSON.stringify({ request }) }));
-+    expect(streams).toHaveLength(0);
-+    await vi.waitFor(() => expect(streams).toHaveLength(1));
-+    const [source] = streams;
-+    expect(source.url).toBe("/api/export/table/progress/export-1");
-+
-+    const progress = { exportId: request.exportId, tableName: request.tableName, status, rowsExported: 12, totalRows: 12, errorMessage: status === "Error" ? "export interrupted" : undefined };
-+    source.onmessage?.({ data: JSON.stringify(progress) });
-+    if (status === "Error") {
-+      await expect(result).rejects.toThrow("export interrupted");
-+    } else {
-+      await expect(result).resolves.toEqual(progress);
-+    }
-+    expect(post).toHaveBeenCalledOnce();
-+    expect(onProgress).toHaveBeenCalledWith(progress);
-+    expect(source.close).toHaveBeenCalledOnce();
-+    expect(link.click).toHaveBeenCalledTimes(status === "Done" ? 1 : 0);
-+    if (status === "Done") expect(link.href).toBe("/api/export/table/download/export-1");
++    expect(mocks.executeTabSql).toHaveBeenCalledTimes(2);
++    expect(mocks.executeTabSql).toHaveBeenNthCalledWith(2, "tab-1", fallbackSql, expect.objectContaining({ preserveResultDuringExecution: true }));
++    expect(mocks.buildTableSelectSql).toHaveBeenCalledWith(expect.objectContaining({ includeRowId: false, whereInput: "payload = 'a'" }));
++    expect(tab.result?.execution_error).toBeUndefined();
++    expect(rowIdLocatorUnsupported("postgres-1")).toBe(true);
 +  });
 +
-+  it("does not subscribe when the server rejects the export", async () => {
-+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ message: "rejected" }, { status: 400 })));
-+    const stream = vi.fn();
-+    vi.stubGlobal("EventSource", stream);
-+    await expect(startTableExport(request, vi.fn())).rejects.toThrow("rejected");
-+    expect(stream).not.toHaveBeenCalled();
+   it("forwards discrete SQL query page offsets past page 100 without append options (#16521)", async () => {
+     mocks.infiniteScroll = false;
+     mocks.queryResultMaxRowsEnabled = true;
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useNavigationTargets.spec.ts` (modified, +37/-0)
+```diff
+@@ -387,4 +387,41 @@ describe("useNavigationTargets openTableTarget", () => {
+     expect(rowIdLocatorUnsupported("connection-1", rowIdLocatorTableKey("connection-1", "app", undefined, undefined, "users"))).toBe(true);
+     resetRowIdLocatorStateForTests();
+   });
++
++  it("recovers when the post-metadata row-id requery is rejected by Hologres (#15066)", async () => {
++    const { resetRowIdLocatorStateForTests, rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
++    resetRowIdLocatorStateForTests();
++    mocks.databaseType = "postgres";
++    // Eager metadata fails transiently while the first plain query succeeds;
++    // the post-metadata refresh then learns the table is keyless and issues a
++    // locator-bearing second SELECT that Hologres rejects.
++    mocks.getColumns.mockRejectedValueOnce(new Error("transient metadata failure")).mockResolvedValue([{ ...column("payload"), is_primary_key: false }]);
++    mocks.listIndexes.mockResolvedValue([]);
++    mocks.buildTableSelectSql.mockImplementation(async ({ tableName, includeRowId }: { tableName: string; includeRowId?: boolean }) => (includeRowId ? `SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS "__DBX_ROWID", * FROM ${tableName}` : `SELECT * FROM ${tableName}`));
++    mocks.executeTabSql.mockImplementation(async (id: string, sql?: string) => {
++      const tab = mocks.tabs.find((item) => item.id === id);
++      if (!tab || typeof sql !== "string") return;
++      if (sql.includes("__DBX_ROWID")) {
++        tab.result = {
++          columns: ["Error"],
++          rows: [["ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation"]],
++          affected_rows: 0,
++          execution_time_ms: 1,
++          execution_error: true,
++        } as QueryTab["result"];
++      } else {
++        tab.result = { columns: ["payload"], rows: [["ok"]], affected_rows: 0, execution_time_ms: 1 } as QueryTab["result"];
++      }
++    });
++
++    await useNavigationTargets(dialogs).openTableTarget({ connectionId: "connection-1", database: "app", tableName: "holo_events", tableType: "TABLE" });
++
++    const executedSql = mocks.executeTabSql.mock.calls.map((call) => String(call[1]));
++    expect(executedSql).toEqual(["SELECT * FROM holo_events", "SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS \"__DBX_ROWID\", * FROM holo_events", "SELECT * FROM holo_events"]);
++    const tab = mocks.tabs[0];
++    expect(tab?.result?.execution_error).toBeUndefined();
++    expect(tab?.result?.rows).toEqual([["ok"]]);
++    expect(rowIdLocatorUnsupported("connection-1")).toBe(true);
++    resetRowIdLocatorStateForTests();
++  });
+ });
+```
+
+**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +21/-5)
+```diff
+@@ -8,8 +8,8 @@ import { buildTableSelectSql, quoteTableDataIdentifier } from "@/lib/table/table
+ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
+ import { tableDataLargeValuePreviewOptions, tableDataPreviewRowBudget } from "@/lib/dataGrid/dataGridLargeValues";
+ import { elasticsearchCursorPageJumpRequestCount } from "@/lib/dataGrid/dataGridPagination";
+-import { editablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { DBX_ROWID_COLUMN, editablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
++import { markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { tableMetaForDataTab } from "@/lib/table/tableDataTabMeta";
+ import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
+ import * as api from "@/lib/backend/api";
+@@ -180,13 +180,16 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
+   // 定位器。重试失败不改共享能力状态，让真实的服务端错误可见。
+   async function executeTableDataSqlWithRowIdFallback(tab: QueryTab, sql: string, executeOptions: Parameters<typeof queryStore.executeTabSql>[2], rebuildSql: () => Promise<string>): Promise<void> {
+     await queryStore.executeTabSql(tab.id, sql, executeOptions);
+-    if (!shouldRetryWithoutRowIdLocator(sql, tabResultFor(tab))) return;
++    const failedResult = tabResultFor(tab);
++    if (!shouldRetryWithoutRowIdLocator(sql, failedResult)) return;
+     try {
+       const fallbackSql = await rebuildSql();
+       queryStore.updateSql(tab.id, fallbackSql);
+       await queryStore.executeTabSql(tab.id, fallbackSql, executeOptions);
+       const fallbackMeta = tableMetaForDataTab(tab);
+-      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) markRowIdLocatorUnsupported(tab.connectionId, fallbackMeta ? rowIdLocatorTableKey(tab.connectionId, fallbackMeta.database, fallbackMeta.schema, fallbackMeta.catalog, fallbackMeta.tableName) : undefined);
++      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) {
++        markRowIdLocatorUnsupportedForError(tab.connectionId, fallbackMeta ? rowIdLocatorTableKey(tab.connectionId, fallbackMeta.database, fallbackMeta.schema, fallbackMeta.catalog, fallbackMeta.tableName) : undefined, queryResultErrorText(failedResult));
++      }
+     } catch {
+       // Keep the fallback/build error visible without changing shared capability memory.
+     }
+@@ -338,7 +341,20 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>,
+     const tab = resolveActionTab(tabId);
+     if (!tab) return;
+     queryStore.updateSql(tab.id, sql);
+-    await queryStore.executeTabSql(tab.id, sql, { preserveResultDuringExecution: true });
++    const executeOptions = { preserveResultDuringExecution: true };
++    if (tab.mode === "data" && sql.includes(DBX_ROWID_COLUMN) && tableMetaForDataTab(tab)) {
++      await executeTableDataSqlWithRowIdFallback(tab, sql, executeOptions, () =>
++        buildTableSql(tab, {
++          whereInput: tab.whereInput,
++          orderBy: combineDataGridOrderByInputs(tab.orderByInput, tab.structuredOrderByInput),
++          limit: tableDataPageLimit(tab),
++          offset: 0,
++          includeRowId: false,
++        }),
++      );
++      return;
++    }
++    await queryStore.executeTabSql(tab.id, sql, executeOptions);
+   }
+ 
+   async function onReloadData(tabId: string | undefined, sql?: string, _searchText?: string, whereInput?: string, orderBy?: string, limit?: number, offset?: number, intent?: DataGridReloadIntent) {
+```
+
+**File**: `apps/desktop/src/composables/useDataGridLargeValues.ts` (modified, +16/-6)
+```diff
+@@ -4,8 +4,8 @@ import type { CellValue } from "@/lib/dataGrid/cellValue";
+ import { chunkLegacyLargeValueRequests, fetchLegacyLargeValueRequestChunk, legacyLargeValueRowPredicate, resolveCapturedLegacyLargeValueCells, type LegacyLargeValueContext } from "@/lib/dataGrid/legacyLargeValueExport";
+ import { useConnectionStore } from "@/stores/connectionStore";
+ import { buildTableSelectSql } from "@/lib/table/tableSelectSql";
+-import { postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { DBX_ROWID_COLUMN, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
++import { isPostgresTupleLocatorRejection, markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { queryTimeoutSecsForConnection } from "@/lib/sql/queryTimeout";
+ import { SnapshotCompletionError } from "@/lib/export/snapshotCompletion";
+ import { connectionConfigFingerprint } from "@/lib/connection/connectionDatabaseInfo";
+@@ -399,14 +399,24 @@ export function useDataGridLargeValues(options: UseDataGridLargeValuesOptions) {
+           tableDataPreview: true,
+           timeoutSecs: queryTimeoutSecsForConnection(connection, options.globalQueryTimeoutSecs.value),
+         });
+-      results = await executePreview(sql);
++      try {
++        results = await executePreview(sql);
++      } catch (error) {
++        const errorText = error instanceof Error ? error.message : String(error);
++        if (!sql.includes(DBX_ROWID_COLUMN) || !isPostgresTupleLocatorRejection(errorText)) throw error;
++        const fallbackResults = await executePreview(await buildPreviewSql(false));
++        if (!shouldKeepRowIdLocatorDisabled(fallbackResults[0])) throw error;
++        if (options.connectionId.value) markRowIdLocatorUnsupportedForError(options.connectionId.value, locatorTableKey, errorText);
++        results = fallbackResults;
++      }
+       // Engines that reject the tuple locator (PolarDB column-store tables,
+-      // #15865) fail this preview outright; retry once without it, mirroring
+-      // the grid's main load fallback, and remember the table on success.
++      // #15865; Hologres, #15066) fail this preview outright; retry once without
++      // it, mirroring the grid's main load fallback, and remember the failure.
+       if (shouldRetryWithoutRowIdLocator(sql, results[0])) {
++        const failedPreviewResult = results[0];
+         const fallbackResults = await executePreview(await buildPreviewSql(false));
+         if (shouldKeepRowIdLocatorDisabled(fallbackResults[0]) && options.connectionId.value) {
+-          markRowIdLocatorUnsupported(options.connectionId.value, locatorTableKey);
++          markRowIdLocatorUnsupportedForError(options.connectionId.value, locatorTableKey, queryResultErrorText(failedPreviewResult));
+           results = fallbackResults;
+         }
+       }
+```
+
+**File**: `apps/desktop/src/composables/useNavigationTargets.ts` (modified, +24/-7)
+```diff
+@@ -8,7 +8,7 @@ import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWi
+ import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
+ import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
+ import { editableRowIdentifierColumns, isViewTableType, physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
+ import { uuid } from "@/lib/common/utils";
+ import { beginDataTabNavigation, endDataTabNavigation, isCurrentDataTabNavigation } from "@/lib/tabs/dataTabNavigationGeneration";
+@@ -317,7 +317,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+       await queryStore.executeTabSql(tabId, fallbackSql, { pagination: { limit: pageLimit, offset: 0 } });
+       if (!isCurrentTarget()) return;
+       const retryTab = queryStore.tabs.find((tab) => tab.id === tabId);
+-      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupported(target.connectionId, locatorTableKey);
++      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupportedForError(target.connectionId, locatorTableKey, queryResultErrorText(firstResult));
+     }
+     // 保存的默认筛选/排序随首查执行失败（列被删/改名，schema 漂移）：镜像
+     // #12647 的降级契约——清掉过期默认值并不带它们重试一次，表仍能打开；
+@@ -390,7 +390,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+         ...(metadata.accessMethod ? { accessMethod: metadata.accessMethod } : {}),
+       });
+       if (!fellBackToLimitZero && !firstQueryFailed && ((useRowId && !eagerIncludeRowId) || config.db_type === "tdengine")) {
+-        const newSql = await buildTableSelectSql({
++        const postMetaSqlOptions = {
+           databaseType: effectiveDbType,
+           driverProfile: config.driver_profile,
+           serverVersion: connectionStore.getConfig(target.connectionId)?.database_info?.productVersion,
+@@ -406,14 +406,31 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+           primaryKeys,
+           columns: columns.map((column) => column.name),
+           ...tableDataLargeValuePreviewOptions(effectiveDbType, columns, primaryKeys, pageLimit, config.db_type === "jdbc"),
+-          includeRowId: true,
++          includeRowId: useRowId,
+           orderBy: savedOrderBy ?? defaultSort.orderBy,
+           limit: pageLimit,
+-        });
+-        if (!isCurrentTarget()) return;
++        };
++        const newSql = await buildTableSelectSql(postMetaSqlOptions);
++        if (!isCurrentTarget() || !isCurrentGeneration()) return;
++        const cancelCountBeforeSecondExecute = queryStore.tabs.find((tab) => tab.id === tabId)?.cancelRequestCount ?? 0;
+         queryStore.updateSql(tabId, newSql);
+         await queryStore.executeTabSql(tabId, newSql, { pagination: { limit: pageLimit, offset: 0 } });
+-        if (!savedOrderBy && isCurrentTarget() && targetTab) applyTableDefaultSortResult(targetTab, defaultSort, queryStore.sortTabResultLocally);
++        if (!isCurrentTarget()) return;
++        const tabAfterSecondExecute = queryStore.tabs.find((tab) => tab.id === tabId);
++        const secondResult = tabAfterSecondExecute?.result;
++        const cancelRequestedDuringSecondExecute = (tabAfterSecondExecute?.cancelRequestCount ?? 0) > cancelCountBeforeSecondExecute;
++        if (!cancelRequestedDuringSecondExecute && tabAfterSecondExecute?.isCancelling !== true && shouldRetryWithoutRowIdLocator(newSql, secondResult)) {
++          const fallbackSql = await buildTableSelectSql({ ...postMetaSqlOptions, includeRowId: false });
++          if (!isCurrentTarget() || !isCurrentGeneration()) return;
++          queryStore.updateSql(tabId, fallbackSql);
++          await queryStore.executeTabSql(tabId, fallbackSql, { pagination: { limit: pageLimit, offset: 0 } });
++          if (!isCurrentTarget()) return;
++          const retryTab = queryStore.tabs.find((tab) => tab.id === tabId);
++          if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupportedForError(target.connectionId, locatorTableKey, queryResultErrorText(secondResult));
++        }
++        const finalTab = queryStore.tabs.find((tab) => tab.id === tabId);
++        const secondQueryFailed = cancelRequestedDuringSecondExecute || finalTab?.isCancelling === true || (finalTab?.result !== undefined && isQueryExecutionErrorResult(finalTab.result));
++        if (!savedOrderBy && !secondQueryFailed && isCurrentTa
+```
+
+**File**: `apps/desktop/src/composables/useSidebarDataOpenRuntime.ts` (modified, +2/-2)
+```diff
+@@ -16,7 +16,7 @@ import { buildTableSelectSql, requiresEagerTableMetadataForDataOpen } from "@/li
+ import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWithoutTableDataQueryDefaults } from "@/lib/table/tableDataQueryDefaults";
+ import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
+ import { physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { markRowIdLocatorUnsupportedForError, queryResultErrorText, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
+ import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
+ import { canActivateExistingDataTableTab } from "@/lib/tabs/dataTabActivation";
+@@ -552,7 +552,7 @@ export function useSidebarDataOpenRuntime() {
+             return;
+           }
+           finalExecutedSql = fallbackSql;
+-          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupported(node.connectionId, locatorTableKey);
++          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupportedForError(node.connectionId, locatorTableKey, queryResultErrorText(publishedResult));
+         } catch {
+           // Fallback execution keeps its own error result visible and must not
+           // change the connection capability memory.
+```
+
+**File**: `apps/desktop/src/lib/table/__tests__/postgresTupleLocatorEngine.spec.ts` (modified, +6/-1)
+```diff
+@@ -10,8 +10,13 @@ describe("postgresTupleLocatorUnsupportedEngine (#14745)", () => {
+   it("blocks Greenplum, Cloudberry, and Hologres postgres connections", () => {
+     expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", "Greenplum", "PostgreSQL 9.4.24 (Greenplum Database 6.18.2 build commit)"))).toBe(true);
+     expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", "Apache Cloudberry", "PostgreSQL 14.4 (Apache Cloudberry 1.2.0)"))).toBe(true);
+-    // Hologres connections reject tableoid outright (#12647).
++    // Hologres connections reject tableoid outright (#12647, #15066).
+     expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", undefined, "PostgreSQL 14.x (Hologres 2.x)"))).toBe(true);
++    expect(postgresTupleLocatorUnsupportedEngine(connection("postgres", "Hologres", "PostgreSQL 11.12"))).toBe(true);
++    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "postgres", driver_profile: "hologres" })).toBe(true);
++    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "plugin", driver_profile: "hologres" })).toBe(true);
++    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "jdbc", database_info: { productName: "Hologres", productVersion: "PostgreSQL 11.12 (Hologres 2.1)" } })).toBe(true);
++    expect(postgresTupleLocatorUnsupportedEngine({ db_type: "postgres", database_info: { serverComment: "Hologres 2.2" } })).toBe(true);
+   });
+ 
+   it("keeps vanilla PostgreSQL and engines without product info on the locator", () => {
+```
+
+**File**: `apps/desktop/src/lib/table/__tests__/tableRowIdSupport.spec.ts` (modified, +46/-2)
+```diff
+@@ -1,5 +1,17 @@
+ import { beforeEach, describe, expect, it } from "vitest";
+-import { isPostgresTupleLocatorRejection, markRowIdLocatorSupported, markRowIdLocatorUnsupported, resetRowIdLocatorStateForTests, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import {
++  isConnectionWidePostgresTupleLocatorRejection,
++  isPostgresTupleLocatorRejection,
++  markRowIdLocatorSupported,
++  markRowIdLocatorUnsupported,
++  markRowIdLocatorUnsupportedForError,
++  queryResultErrorText,
++  resetRowIdLocatorStateForTests,
++  rowIdLocatorTableKey,
++  rowIdLocatorUnsupported,
++  shouldKeepRowIdLocatorDisabled,
++  shouldRetryWithoutRowIdLocator,
++} from "@/lib/table/tableRowIdSupport";
+ import type { QueryResult } from "@/types/database";
+ 
+ const locatorSql = `SELECT tableoid::text || ':' || ctid::text || ':' || xmin::text AS "__DBX_ROWID", * FROM "public"."events" LIMIT 200;`;
+@@ -74,8 +86,40 @@ describe("isPostgresTupleLocatorRejection", () => {
+   });
+ 
+   it("matches Hologres-style query-translation failures for locator variables", () => {
++    const issue15066Error = "ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation";
++    expect(isPostgresTupleLocatorRejection(issue15066Error)).toBe(true);
++    expect(isConnectionWidePostgresTupleLocatorRejection(issue15066Error)).toBe(true);
+     expect(isPostgresTupleLocatorRejection("ERROR: Variable tableoid can't be found in query translation")).toBe(true);
+-    expect(isPostgresTupleLocatorRejection("ERROR: Variable ctid can't be found in query translation")).toBe(true);
++    expect(isPostgresTupleLocatorRejection("ERROR: Variable ctid cannot be found in query translation")).toBe(true);
++    // Storage-engine rejections stay per table rather than disabling the connection (#15071, #15865).
++    expect(isConnectionWidePostgresTupleLocatorRejection('System column "xmin" is not supported for crunchy_lake_analytics table "dim_zip3"')).toBe(false);
++  });
++
++  it("marks Hologres query-translation failures connection-wide while keeping storage rejections per table (#15066, #15865)", () => {
++    resetRowIdLocatorStateForTests();
++    const tableA = rowIdLocatorTableKey("holo-1", "app", "public", undefined, "events");
++    const tableB = rowIdLocatorTableKey("holo-1", "app", "public", undefined, "other_events");
++    markRowIdLocatorUnsupportedForError("holo-1", tableA, "ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation");
++    expect(rowIdLocatorUnsupported("holo-1")).toBe(true);
++    expect(rowIdLocatorUnsupported("holo-1", tableA)).toBe(true);
++    expect(rowIdLocatorUnsupported("holo-1", tableB)).toBe(true);
++
++    const duckdbTable = rowIdLocatorTableKey("polar-1", "app", "chat", undefined, "room_messages");
++    const heapTable = rowIdLocatorTableKey("polar-1", "app", "chat", undefined, "heap_rows");
++    markRowIdLocatorUnsupportedForError("polar-1", duckdbTable, 'System column "xmin" is not supported for crunchy_lake_analytics table "room_messages"');
++    expect(rowIdLocatorUnsupported("polar-1")).toBe(false);
++    expect(rowIdLocatorUnsupported("polar-1", duckdbTable)).toBe(true);
++    expect(rowIdLocatorUnsupported("polar-1", heapTable)).toBe(false);
++
++    const structuredErrorResult = {
++      columns: ["Error"],
++      rows: [["数据库返回了 SQL 错误（阶段：execute）。"]],
++      affected_rows: 0,
++      execution_time_ms: 1,
++      execution_error: true,
++      error: { detail: "ERROR: Variable tableoid with absolute query level 0, varno 1, varattno -7 can't be found in query translation" },
++    } as unknown as QueryResult;
++    expect(isConnectionWidePostgresTupleLocatorRejection(queryResultErrorText(structuredErrorResult))).toBe(true);
+   });
+ 
+   it("does not match permission failures, transport errors, or ordinary column errors", () => {
+```
+
+---
+
+### Incident Patch 3: `58419014` (2026-12-13)
+**Commit Message**: feat(sql): auto-qualify multi-table UPDATE column prefixes across clauses and dialects (#16787) (#16965)
+
+* feat(sql): parse multi-table UPDATE sources and modifiers in semantic model
+
+* feat(sql): handle multi-table UPDATE column prefixes across clauses and dialects
+
+* test(sql): cover multi-table UPDATE prefix completion across dialects and editor acceptance (#16787)
+
+---------
+
+Co-authored-by: zipg <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/components/editor/__tests__/useQueryEditorCompletion.spec.ts` (modified, +47/-0)
+```diff
+@@ -1302,3 +1302,50 @@ describe("auto-alias column prefix acceptance (#16222)", () => {
+     expect(currentView.state.doc.toString()).toBe("SELECT t.id, t.user_id, t.user_name, t.created_at FROM user_detail t");
+   });
+ });
++
++describe("multi-table UPDATE prefix completion acceptance (#16787)", () => {
++  beforeEach(() => vi.useRealTimers());
++
++  const ordersColumns: SqlCompletionColumn[] = [
++    { name: "id", table: "orders", dataType: "bigint" },
++    { name: "user_id", table: "orders", dataType: "bigint" },
++    { name: "status", table: "orders", dataType: "varchar(32)" },
++    { name: "amount", table: "orders", dataType: "decimal(10,2)" },
++  ];
++
++  const usersColumns: SqlCompletionColumn[] = [
++    { name: "id", table: "users", dataType: "bigint" },
++    { name: "email", table: "users", dataType: "varchar(128)" },
++    { name: "status", table: "users", dataType: "varchar(32)" },
++  ];
++
++  function setupMultiTableUpdate(markedSql: string, databaseType: "mysql" | "postgres" = "mysql") {
++    const cursor = markedSql.indexOf("|");
++    const modelValue = markedSql.replace("|", "");
++    const harness = createHarness({ databaseType, dialect: databaseType, modelValue }, undefined, true);
++    harness.settings.editorSettings.autoAliasTables = true;
++    (harness.settings.editorSettings as Record<string, unknown>).qualifyColumnCompletions = true;
++    const byTable = (table: string) => (table === "orders" ? ordersColumns : table === "users" ? usersColumns : []);
++    harness.store.lookupLocalCompletionColumns.mockImplementation((_connId: string, _db: string, table: string) => byTable(table));
++    harness.store.listCompletionColumns.mockImplementation(async (_connId: string, _db: string, table: string) => byTable(table));
++    harness.currentView.dispatch({ selection: { anchor: cursor } });
++    return { ...harness, cursor };
++  }
++
++  it.each([
++    ["mysql", "MySQL JOIN SET LHS", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET a|", "o.amount", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.amount"],
++    ["mysql", "MySQL comma SET RHS", "UPDATE orders o, users u SET o.status = e|", "u.email", "UPDATE orders o, users u SET o.status = u.email"],
++    ["mysql", "MySQL comma SET 2nd LHS", "UPDATE orders o, users u SET o.status = u.status, a|", "o.amount", "UPDATE orders o, users u SET o.status = u.status, o.amount"],
++    ["mysql", "MySQL comma WHERE", "UPDATE orders o, users u SET o.status = u.status WHERE e|", "u.email", "UPDATE orders o, users u SET o.status = u.status WHERE u.email"],
++    ["postgres", "PostgreSQL UPDATE FROM SET LHS stays bare", "UPDATE orders o SET a| FROM users u WHERE o.user_id = u.id", "amount", "UPDATE orders o SET amount FROM users u WHERE o.user_id = u.id"],
++    ["postgres", "PostgreSQL UPDATE FROM SET RHS qualifies", "UPDATE orders o SET status = e| FROM users u WHERE o.user_id = u.id", "u.email", "UPDATE orders o SET status = u.email FROM users u WHERE o.user_id = u.id"],
++  ] as const)("applies the expected prefix when accepting a completion in %s (%s)", async (databaseType, _label, markedSql, displayLabel, expectedDoc) => {
++    const { currentView, provide, cursor } = setupMultiTableUpdate(markedSql, databaseType);
++    const result = await provide(true);
++    const option = result?.options.find((candidate) => (candidate.displayLabel ?? candidate.label) === displayLabel);
++    expect(option).toBeDefined();
++    expect(typeof option?.apply).toBe("function");
++    (option!.apply as (view: EditorView, completion: unknown, from: number, to: number) => void)(currentView, option, result!.from, cursor);
++    expect(currentView.state.doc.toString()).toBe(expectedDoc);
 +  });
 +});
 ```
 
-**File**: `apps/desktop/src/lib/backend/http.ts` (modified, +3/-9)
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlCompletion.updateTablePrefix.spec.ts` (added, +287/-0)
 ```diff
-@@ -4047,9 +4047,11 @@ export async function recordDatabaseExportDestination(_directory: string): Promi
- 
- export async function startTableExport(request: TableExportRequest, onProgress: (progress: TableExportProgress) => void): Promise<TableExportProgress> {
-   const { exportId } = request;
-+  // A proxy may hold the SSE response until the first progress event. The server
-+  // replays the latest event even if a small table finishes before we subscribe.
-+  await post("/api/export/table", { request });
- 
-   return new Promise((resolve, reject) => {
--    let started = false;
-     let settled = false;
-     const eventSource = new EventSource(apiUrl(`/api/export/table/progress/${exportId}`));
- 
-@@ -4060,14 +4062,6 @@ export async function startTableExport(request: TableExportRequest, onProgress:
-       callback();
-     };
- 
--    eventSource.onopen = () => {
--      if (started) return;
--      started = true;
--      post("/api/export/table", { request }).catch((error) => {
--        finish(() => reject(error));
--      });
--    };
--
-     eventSource.onmessage = (event) => {
-       const progress: TableExportProgress = JSON.parse(event.data);
-       onProgress(progress);
+@@ -0,0 +1,287 @@
++import { describe, expect, it } from "vitest";
++import { analyzeSqlCompletion } from "@/lib/sql/sqlCompletionAnalysis";
++import { buildSqlCompletionItems, buildSqlCompletionItemsFromContext, type SqlCompletionColumn, type SqlCompletionTable } from "@/lib/sql/sqlCompletion";
++import type { DatabaseType } from "@/types/database";
++
++const ordersColumns: SqlCompletionColumn[] = [
++  { name: "id", table: "orders", dataType: "bigint" },
++  { name: "user_id", table: "orders", dataType: "bigint" },
++  { name: "status", table: "orders", dataType: "varchar(32)" },
++  { name: "amount", table: "orders", dataType: "decimal(10,2)" },
++];
++
++const usersColumns: SqlCompletionColumn[] = [
++  { name: "id", table: "users", dataType: "bigint" },
++  { name: "name", table: "users", dataType: "varchar(64)" },
++  { name: "status", table: "users", dataType: "varchar(32)" },
++  { name: "email", table: "users", dataType: "varchar(128)" },
++];
++
++const paymentsColumns: SqlCompletionColumn[] = [
++  { name: "id", table: "payments", dataType: "bigint" },
++  { name: "order_id", table: "payments", dataType: "bigint" },
++  { name: "paid_at", table: "payments", dataType: "datetime" },
++];
++
++const tables: SqlCompletionTable[] = [
++  { name: "orders", type: "table" },
++  { name: "users", type: "table" },
++  { name: "payments", type: "table" },
++];
++
++const columnsByTable = new Map<string, SqlCompletionColumn[]>([
++  ["orders", ordersColumns],
++  ["users", usersColumns],
++  ["payments", paymentsColumns],
++]);
++
++function completeAtMarker(
++  markedSql: string,
++  options: {
++    databaseType?: DatabaseType;
++    dialect?: "mysql" | "postgres" | "sqlserver";
++    autoAliasTables?: boolean;
++    qualifyColumnCompletions?: boolean;
++    semantic?: boolean;
++    customColumnsByTable?: Map<string, SqlCompletionColumn[]>;
++  } = {},
++) {
++  const cursor = markedSql.indexOf("|");
++  expect(cursor).toBeGreaterThanOrEqual(0);
++  const sql = markedSql.slice(0, cursor) + markedSql.slice(cursor + 1);
++  const activeColumns = options.customColumnsByTable ?? columnsByTable;
++
++  if (options.semantic === false) {
++    const items = buildSqlCompletionItems(sql, cursor, {
++      tables,
++      columnsByTable: activeColumns,
++      autoAliasTables: options.autoAliasTables ?? true,
++      qualifyColumnCompletions: options.qualifyColumnCompletions ?? true,
++      databaseType: options.databaseType,
++      dialect: options.dialect,
++    });
++    return { items, context: null };
++  }
++
++  const analysis = analyzeSqlCompletion({
++    sql,
++    cursor,
++    semanticCompletionEnabled: true,
++    databaseType: options.databaseType,
++    dialect: options.dialect,
++  });
++  const items = buildSqlCompletionItemsFromContext(analysis.completionContext, {
++    tables,
++    columnsByTable: activeColumns,
++    autoAliasTables: options.autoAliasTables ?? true,
++    qualifyColumnCompletions: options.qualifyColumnCompletions ?? true,
++    databaseType: options.databaseType,
++    dialect: options.dialect,
++  });
++  return { items, context: analysis.completionContext };
++}
++
++describe("SQL completion UPDATE multi-table prefix handling (#16787)", () => {
++  it.each([
++    ["INNER JOIN ON", "UPDATE orders o INNER JOIN users u ON o.user_id = |", "u.id", "id"],
++    ["LEFT JOIN SET LHS", "UPDATE orders o LEFT JOIN users u ON o.user_id = u.id SET a|", "o.amount", "amount"],
++    ["JOIN SET RHS", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.status = e|", "u.email", "email"],
++    ["JOIN SET 2nd LHS", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.status = u.status, a|", "o.amount", "amount"],
++    ["JOIN WHERE", "UPDATE orders o INNER JOIN users u ON o.user_id = u.id SET o.status = 'paid' WHERE e|", "u.email", "email"],
++    ["STRAIGHT_JOIN SET", "UPDATE orders o STRAIGHT_JOIN users u ON o.user_id = u.id SET a|", "o.amount", "amount"],
++    ["comma UPDATE SET LHS", "UPDATE orders o, users u SET a|", "o.amount", "amount"],
++    ["comma UPDATE SET RHS empty", "UPDATE orders o, users u SET o.status = |", "u.email", "email"],
++    ["comma UPDATE SET RHS prefix", "UPDATE orders o, users u SET o.status = e|", "u.email", "email"],
++    ["comma UPDATE SET 2nd LHS", "UPDATE orders o, users u SET o.status = u.status, a|", "o.amount", "amount"],
++    ["comma UPDATE WHERE empty", "UPDATE orders o, users u SET o.status = u.status WHERE |", "u.email", "email"],
++    ["comma UPDATE WHERE prefix", "UPDATE orders o, users u SET o.status = u.status WHERE e|", "u.email", "email"],
++    ["comma UPDATE WHERE RHS", "UPDATE orders o, users u SET o.status = u.status WHERE o.user_id = |", "u.id", "id"],
++    ["3-table comma UPDATE SET", "UPDATE orders o, users u, payments p SET p|", "p.paid_at", "paid_at"],
++    ["comma then JOIN UPDATE SET", "UPDATE orders o, users u JOIN payments p ON p.order_id = o.id SET e|", "u.email", "email"],
++    ["JOIN then comma UPDATE SET", "UPDATE orders o JOIN users u ON o.user_id = u.id, payments p SET p|", "p.paid_at", "paid_at"
 ```
 
-**File**: `crates/dbx-web/src/routes/table_export.rs` (modified, +74/-18)
+**File**: `apps/desktop/src/lib/sql/semantic/completion.ts` (modified, +4/-1)
 ```diff
-@@ -17,6 +17,7 @@ use serde::Deserialize;
+@@ -1,4 +1,4 @@
+-import { removeActiveTableCompletionReference, type SqlCompletionColumn, type SqlCompletionContext, type SqlCompletionReferencedTable } from "@/lib/sql/sqlCompletion";
++import { normalizeUpdateReferencedTables, removeActiveTableCompletionReference, type SqlCompletionColumn, type SqlCompletionContext, type SqlCompletionReferencedTable } from "@/lib/sql/sqlCompletion";
+ import { SQL_SEMANTIC_DIALECTS } from "@/lib/sql/semantic/dialect";
+ import type { SqlSemanticModel, SqlSemanticRowSource, SqlSemanticSpan, SqlSemanticToken } from "@/lib/sql/semantic/types";
  
- use crate::error::AppError;
- use crate::routes::export_download::{attachment_content_disposition, export_download_filename};
-+use crate::sse::{TransferProgressChannel, TransferReplayEventKind};
- use crate::state::{WebExportFile, WebState};
- 
- #[derive(Deserialize)]
-@@ -31,6 +32,23 @@ pub struct CancelExportRequest {
-     pub export_id: String,
+@@ -353,6 +353,9 @@ export function sqlCompletionContextFromSemantic(model: SqlSemanticModel, base:
+   const qualifierParts = model.cursorIntent.qualifierParts.length > 0 ? [...model.cursorIntent.qualifierParts] : useBaseTrailingIdentifier ? base.qualifierParts : undefined;
+   const qualifier = qualifierParts?.join(".");
+   let referencedTables = sqlSemanticReferencedTables(model);
++  if (model.statement.kind === "update" || base.statementKind === "update" || base.updateTarget) {
++    referencedTables = normalizeUpdateReferencedTables(referencedTables, model.dialectId === "sqlserver");
++  }
+   const suggestTables = scope.kind === "table" || scope.kind === "schema" || scope.kind === "catalog";
+   const activePrefixIsCte = model.rowSources.some((source) => source.kind === "cte" && source.name.toLowerCase() === prefix.toLowerCase());
+   if (suggestTables && prefix && referencedTables.length > 1 && !activePrefixIsCte) {
+```
+
+**File**: `apps/desktop/src/lib/sql/semantic/model.ts` (modified, +55/-10)
+```diff
+@@ -70,6 +70,8 @@ const TABLE_FUNCTION_INTRODUCERS = new Set(["from", "join", "straight_join", "ap
+ const TOP_LEVEL_STATEMENT_WORDS = new Set(["select", "insert", "delete", "merge", "create", "alter", "drop", "truncate", "call", "exec", "execute", "grant", "revoke"]);
+ const SQLSERVER_DEFAULT_SCHEMA = "dbo";
+ const SQLSERVER_UPDATE_STATISTICS_SCOPES = new Set(["all", "index", "table"]);
++const UPDATE_LEADING_MODIFIERS = new Set(["low_priority", "ignore", "only"]);
++const SQLITE_UPDATE_CONFLICT_ACTIONS = new Set(["abort", "fail", "ignore", "replace", "rollback"]);
+ // CTE navigation enrichment (body projection origins + body row sources) is best-effort; on very
+ // large statements it is skipped entirely so click/hover parsing stays cheap.
+ const CTE_ENRICHMENT_STATEMENT_TOKEN_LIMIT = 20_000;
+@@ -176,6 +178,40 @@ function sqlServerMaintenanceTableTarget(tokens: readonly SqlSemanticToken[], ta
+   return target;
  }
  
-+// Older web clients subscribe before starting the export. Both requests must
-+// use the same channel regardless of which arrives first.
-+async fn table_export_channel(state: &WebState, key: &str) -> Arc<TransferProgressChannel> {
-+    let mut channels = state.transfer_progress_channels.write().await;
-+    channels.entry(key.to_string()).or_insert_with(|| Arc::new(TransferProgressChannel::new())).clone()
-+}
-+
-+fn send_table_export_progress(channel: &TransferProgressChannel, progress: &TableExportProgress) {
-+    if let Ok(json) = serde_json::to_string(progress) {
-+        let kind = match progress.status {
-+            ExportStatus::Done | ExportStatus::Error | ExportStatus::Cancelled => TransferReplayEventKind::Terminal,
-+            _ => TransferReplayEventKind::Progress,
-+        };
-+        channel.send(json, kind);
++function skipUpdateTargetModifiers(tokens: readonly SqlSemanticToken[], target: number, introducer: string, dialect: SqlSemanticDialectAdapter): number {
++  let cursor = sqlServerMaintenanceTableTarget(tokens, target, introducer, dialect);
++  if (introducer !== "update" || cursor !== target) return cursor;
++  while (cursor < tokens.length) {
++    const token = tokens[cursor];
++    if (!token || token.kind !== "word") break;
++    const next = tokens[cursor + 1];
++    if (UPDATE_LEADING_MODIFIERS.has(token.normalized) && next && !(next.kind === "word" && CLAUSE_BOUNDARIES.has(next.normalized))) {
++      cursor += 1;
++      continue;
 +    }
++    if (token.normalized === "or" && next?.kind === "word" && SQLITE_UPDATE_CONFLICT_ACTIONS.has(next.normalized) && tokens[cursor + 2] && !(tokens[cursor + 2]?.kind === "word" && CLAUSE_BOUNDARIES.has(tokens[cursor + 2]!.normalized))) {
++      cursor += 2;
++      continue;
++    }
++    if (dialect.id === "sqlserver" && token.normalized === "top") {
++      let afterTop = cursor;
++      if (next?.text === "(") {
++        const close = findMatchingParenToken(tokens, cursor + 1);
++        if (close > cursor + 1) afterTop = close + 1;
++      } else if (next?.kind === "number") {
++        afterTop = cursor + 2;
++      }
++      if (afterTop > cursor) {
++        if (tokens[afterTop]?.kind === "word" && tokens[afterTop]?.normalized === "percent") afterTop += 1;
++        cursor = afterTop;
++        continue;
++      }
++    }
++    break;
++  }
++  return cursor;
 +}
 +
- pub async fn start_table_export(
-     State(state): State<Arc<WebState>>,
-     Json(body): Json<StartExportRequest>,
-@@ -65,10 +83,8 @@ pub async fn start_table_export(
-         .await
-         .insert(export_id.clone(), WebExportFile { file_path, download_filename, format: ext.to_string() });
+ function updateIntroducesMutationTarget(tokens: readonly SqlSemanticToken[], updateIndex: number): boolean {
+   const update = tokens[updateIndex];
+   if (update?.kind !== "word" || update.normalized !== "update") return false;
+@@ -220,16 +256,17 @@ function collectTableAndSchemaSpans(tokens: readonly SqlSemanticToken[], dialect
+       continue;
+     }
+     const commaContinuesTableList = item.text === "," && commaContinuesTableListByDepth.get(item.depth) === true;
++    const isUpdateMutation = item.kind === "word" && item.normalized === "update" && updateIntroducesMutationTarget(tokens, index);
+     if (item.kind === "word") {
+-      if (item.normalized === "from") commaContinuesTableListByDepth.set(item.depth, true);
++      if (item.normalized === "from" || isUpdateMutation) commaContinuesTableListByDepth.set(item.depth, true);
+       else if (item.normalized === "select" || item.normalized === "join" || TABLE_INTRODUCERS.has(item.normalized) || CLAUSE_BOUNDARIES.has(item.normalized)) commaContinuesTableListByDepth.set(item.depth, false);
+     }
+-    const introduced = item?.kind === "word" && TABLE_INTRODUCERS.has(item.normalized) && (item.normalized !== "update" || updateIntroducesMutationTarget(tokens, index));
++    const introduced = item?.kind === "word" && TABLE_INTRODUCERS.has(item.normalized) && (item.normalized !== "update" || isUpdateMutation);
+     if (!introduced && !commaContinuesTableList) continue;
  
--    let tx = {
--        let mut channels = state.sse_channels.write().await;
--        channels.entry(export_id.clone()).or_insert_with(|| tokio::sync::broadcast::channel::<String>(256).0).clone()
--    };
-+    let channel_key = format!("table-export:{export_id}");
-+    let tx = table_export_channel(&state, &channel_key).await;
+     let target = index + 1;
+     while (TABLE_TARGET_MODIFIERS.has(tokens[target]?.normalized ?? "")) target += 1;
+-    target = sqlServerMaintenanceTableTarget(tokens, target, item?.normalized ?? "", dialect);
++    target = skipUpdateTargetModifiers(tokens, target, item?.normalized ?? "", dialect);
+     if (tokens[target]?.text === "(" || isBracedPlaceholderStart(tokens, target)) continue;
  
-     let app = state.app.clone();
-     let state_clone = state.clone();
-@@ -82,9 +98,7 @@ pub async fn start_table_export(
-             if matches!(progress.status, ExportStatus::Cancelled) {
-                 cancelled_progress.store(true, Ordering::SeqCst);
-             }
--            if let Ok(json) = serde_json::to_string(&progress) {
--                let _ = tx.send(json);
--            }
-+            send_table_export_progress(&tx, &progress);
-         })
-         .await;
+     const qualified = readQualifiedName(tokens, target, dialect);
+@@ -1018,16 +1055,20 @@ function parseDorisLateralView(state: ParseState, index: number, sourceIndex: nu
  
-@@ -99,17 +113,21 @@ pub async fn start_table_export(
-                 status: ExportStatus::Error,
-                 error_message: Some(e),
-             };
--            if let Ok(json) = serde_json::to_string(&progress) {
--                let _ = tx.send(json);
--            }
-+            send_table_export_progress(&tx, &progress);
-         } else if cancelled.load(Ordering::SeqCst) {
-             let _ = tokio::fs::remove_file(&req.file_path).await;
-             state_clone.export_files.write().await.remove(&req.export_id);
-         }
+ function parseRowSourcesAtDepth(state: ParseState, sourceDepth: number, sourceIndexOffset = 0): SqlSemanticRowSource[] {
+   const sources: SqlSemanticRowSource[] = [];
+-  let inSelectFromClause = false;
++  let inCommaTableClause = false;
+   for (let index = 0; index < state.tokens.length; index += 1) {
+     const item = state.tokens[index];
+     if (!item) continue;
+     if (item.depth !== sourceDepth) continue;
++    const isUpdateMutation = item.kind === "word" && item.normalized === "update" && updateIntroducesMutationTarget(state.token
+```
+
+**File**: `apps/desktop/src/lib/sql/sqlCompletion.ts` (modified, +339/-39)
+```diff
+@@ -2006,6 +2006,8 @@ export interface SqlCompletionContext {
+   selectListWildcardAfterCursor?: boolean;
+   preferredKeywords: string[];
+   updateTarget?: { table: string; schema?: string };
++  /** Whether the cursor sits on the assignment target (LHS) of an UPDATE SET clause. */
++  updateSetTargetColumn?: boolean;
+   deleteTarget?: { table: string; schema?: string };
+   oracleTableFunctionContext?: boolean;
+   autoAliasTableCompletions: boolean;
+@@ -2323,7 +2325,8 @@ class SqlCompletionProvider {
+       this.items.push(...buildPreferredKeywordItems(context.prefix, context.preferredKeywords, this.input.keywordCase, this.matchMode));
+     }
  
-         dbx_core::database_export::clear_export_cancelled(&req.export_id).await;
--        tokio::time::sleep(Duration::from_secs(5)).await;
--        state_clone.remove_sse_channel(&req.export_id).await;
-+        // A small export may finish before the browser opens its progress stream.
-+        tokio::spawn(async move {
-+            tokio::time::sleep(Duration::from_secs(30)).await;
-+            let mut channels = state_clone.transfer_progress_channels.write().await;
-+            if channels.get(&channel_key).is_some_and(|current| Arc::ptr_eq(current, &tx)) {
-+                channels.remove(&channel_key);
-+            }
-+        });
-     });
+-    if (!pendingJoinKeyword && context.suggestColumns && !context.qualifier && !context.insertTable && context.prefix) {
++    const suppressAliasesForUpdateSetLhs = !!context.updateSetTargetColumn && requiresUnqualifiedUpdateSetTargetColumns(this.databaseType, this.dialect);
++    if (!pendingJoinKeyword && !suppressAliasesForUpdateSetLhs && context.suggestColumns && !context.qualifier && !context.insertTable && context.prefix) {
+       this.items.push(...buildReferencedAliasItems(context, this.t, this.matchMode));
+     }
  
-     Ok(Json(serde_json::json!({ "exportId": export_id })))
-@@ -119,12 +137,8 @@ pub async fn table_export_progress(
-     State(state): State<Arc<WebState>>,
-     Path(export_id): Path<String>,
- ) -> Result<Sse<impl Stream<Item = Result<axum::response::sse::Event, std::convert::Infallible>>>, AppError> {
--    let tx = {
--        let mut channels = state.sse_channels.write().await;
--        channels.entry(export_id).or_insert_with(|| tokio::sync::broadcast::channel::<String>(256).0).clone()
--    };
--    let rx = tx.subscribe();
--    Ok(crate::sse::sse_from_channel(rx))
-+    let channel = table_export_channel(&state, &format!("table-export:{export_id}")).await;
-+    Ok(crate::sse::sse_from_transfer_channel(channel))
+@@ -2608,7 +2611,7 @@ function shouldAutoOpenColumnCompletion(context: SqlCompletionContext, sql: stri
+ function isColumnCompletionExpressionStart(beforeCursor: string, databaseType: DatabaseType | undefined, parameterOptions?: SqlBracedParameterOptions): boolean {
+   const cleaned = maskSqlLiteralsAndComments(beforeCursor, databaseType, parameterOptions).trimEnd();
+   if (!cleaned) return false;
+-  return /(?:\b(?:where|on|having|and|or|not|is|like|in|between|by)\b|[,(])$/i.test(cleaned);
++  return /(?:\b(?:where|on|having|and|or|not|is|like|in|between|by|returning)\b|[,(])$/i.test(cleaned);
  }
  
- pub async fn cancel_table_export(
-@@ -172,10 +186,52 @@ pub async fn table_export_download(
- mod tests {
-     use super::*;
-     use axum::body::to_bytes;
-+    use axum::response::IntoResponse;
-     use dbx_core::connection::AppState;
-+    use futures::StreamExt;
+ export function isSqlCompletionSuppressedContext(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): boolean {
+@@ -3710,7 +3713,7 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
  
-     use crate::state::WebExportFile;
+   // Detect INSERT INTO table (column list) context
+   const insertInfo = detectInsertColumnListContext(beforeCursor);
+-  const updateInfo = detectUpdateCompletionContext(beforeCursor);
++  const updateInfo = detectUpdateCompletionContext(beforeCursor, options.databaseType, options.parameterOptions);
+   const deleteInfo = detectDeleteCompletionContext(beforeCursor);
+   const oracleTableFunctionContext = detectOracleTableFunctionContext(beforeCursor, options.databaseType, options.parameterOptions);
  
-+    async fn subscribe(state: &Arc<WebState>, id: &str) -> axum::body::BodyDataStream {
-+        table_export_progress(State(state.clone()), Path(id.to_string()))
-+            .await
-+            .unwrap_or_else(|error| panic!("{}", error.message))
-+            .into_response()
-+            .into_body()
-+            .into_data_stream()
-+    }
+@@ -3724,6 +3727,10 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
+   const exclusiveTableSuggestions = showCreateTableSlot || EXCLUSIVE_TABLE_TRIGGER_KEYWORDS.has(lastWord) || applyTableTrigger || (JOIN_MODIFIERS.has(lastWord) && isFollowedByJoin(beforeToken)) || inTableListContext;
+   const scopedReferences = exclusiveTableSuggestions ? undefined : scopedQueryCompletionReferences(fullStatement, cursorInStatement, referencedTables, cteDefs, options);
+   if (scopedReferences) referencedTables = scopedReferences;
++  const statementKind = detectStatementKind(beforeCursor || fullStatement);
++  if (updateInfo || statementKind === "update") {
++    referencedTables = normalizeUpdateReferencedTables(referencedTables, resolveSqlDialectId(options) === "sqlserver");
++  }
+   const tableAliasAfterCursor = hasTableAliasAfterCursor(sql, cursor);
+   const autoAliasTableCompletions = (lastWord === "from" || lastWord === "join" || (JOIN_MODIFIERS.has(lastWord) && isFollowedByJoin(beforeToken)) || inTableListContext) && !tableAliasAfterCursor;
+   const exclusiveColumnSuggestions = !!qualifier && !exclusiveTableSuggestions && !insertInfo;
+@@ -3744,7 +3751,6 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
+   const suggestColumns = !showCreateTarget && !dataTypeContext && (!!qualifier || !!updateInfo?.inSetClause || !!insertInfo || (inColumnContext && referencedTables.length > 0));
+   const suggestRoutines = !dataTypeContext && (inCallRoutineContext || oracleTableFunctionContext || inPotentialPackageMemberContext || (!exclusiveTableSuggestions && !exclusiveColumnSuggestions && !insertInfo && !updateInfo?.inSetClause && prefix.length >= 2));
+ 
+-  const statementKind = detectStatementKind(beforeCursor || fullStatement);
+   const inSelectQuery = isInSelectQueryContext(beforeCursor || fullStatement, options.databaseType, options.parameterOptions);
+   const selectListWildcardAfterCursor = isStandaloneSelectWildcard(rawStatement, cursor - statementSpan.start, selectListColumnContext, statementKind, resolveSqlDialectId(options), options.parameterOptions);
+   const preferredValueKeywords = sqlServerDatepartCompletionValues(beforeCursor, options.databaseType);
+@@ -3811,6 +3817,7 @@ export function getSqlCompletionContext(sql: string, cursor: number, options: Sq
+     selectListWildcardAfterCursor,
+     preferredKeywords,
+     updateTarget: updateInfo?.target,
++    ...(updateInfo?.inSetTarge
+```
+
+**File**: `packages/app-tests/sqlCompletion.test.ts` (modified, +66/-0)
+```diff
+@@ -5135,6 +5135,72 @@ test("table and column completions can be searched by comments (#12033)", () =>
+   assert.ok(userLogIndex < historyIndex, "Name match should rank ahead of comment match");
+ });
+ 
++test("qualifies multi-table UPDATE columns across MySQL JOIN/comma forms and keeps PostgreSQL SET LHS bare (#16787)", () => {
++  const updateTables = [
++    { name: "orders", type: "table" as const },
++    { name: "users", type: "table" as const },
++  ];
++  const updateColumns = new Map([
++    [
++      "orders",
++      [
++        { name: "id", table: "orders", dataType: "bigint" },
++        { name: "user_id", table: "orders", dataType: "bigint" },
++        { name: "status", table: "orders", dataType: "varchar(32)" },
++        { name: "amount", table: "orders", dataType: "decimal(10,2)" },
++      ],
++    ],
++    [
++      "users",
++      [
++        { name: "id", table: "users", dataType: "bigint" },
++        { name: "status", table: "users", dataType: "varchar(32)" },
++        { name: "email", table: "users", dataType: "varchar(128)" },
++      ],
++    ],
++  ]);
 +
-+    #[tokio::test]
-+    async fn table_export_reports_the_same
++  const commaSetRhs = "UPDATE orders o, users u SET o.status = e";
++  const commaSetRhsItems = buildSqlCompletionItems(commaSetRhs, commaSetRhs.length, {
++    tables: updateTables,
++    columnsByTable: updateColumns,
++    databaseType: "mysql",
++    dialect: "mysql",
++  });
++  assert.equal(commaSetRhsItems.find((item) => item.type === "column" && item.label === "u.email")?.apply, "u.email");
++
++  const commaWhere = "UPDATE orders o, users u SET o.status = u.status WHERE e";
++  const commaWhereItems = buildSqlCompletionItems(commaWhere, commaWhere.length, {
++    tables: updateTables,
++    columnsByTable: updateColumns,
++    databaseType: "mysql",
++    dialect: "mysql",
++  });
++  assert.equal(commaWhereItems.find((item) => item.type === "column" && item.label === "u.email")?.apply, "u.email");
++
++  const pgSetLhs = "UPDATE orders o SET s FROM users u WHERE o.user_id = u.id";
++  const pgSetLhsItems = buildSqlCompletionItems(pgSetLhs, "UPDATE orders o SET s".length, {
++    tables: updateTables,
++    columnsByTable: updateColumns,
++    databaseType: "postgres",
++    dialect: "postgres",
++  });
++  assert.equal(pgSetLhsItems.find((item) => item.type === "column" && item.label === "status")?.apply, "status");
++  assert.equal(
++    pgSetLhsItems.some((item) => item.type === "column" && item.label.includes(".")),
++    false,
++  );
++
++  const singleUpdate = "UPDATE orders o SET a";
++  const singleUpdateItems = buildSqlCompletionItems(singleUpdate, singleUpdate.length, {
++    tables: updateTables,
++    columnsByTable: updateColumns,
++    databaseType: "mysql",
++    dialect: "mysql",
++  });
++  assert.equal(singleUpdateItems.find((item) => item.type === "column" && item.label === "amount")?.apply, "amount");
++});
++
+ test("offers SAP HANA regex templates, MySQL 8 window/JSON functions, and FROM JSON_TABLE (#16951)", () => {
+   const hanaRegex = buildSqlCompletionItems("SELECT SUBSTRING_REG", "SELECT SUBSTRING_REG".length, {
+     tables: [],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16913** (2026-12-12): docs(import): 说明表数据导入的三个入口 (@dienaso)
-- **PR #16906** (closed): fix(connection): preserve saved configurations and database write identity (@efeire)
-- **PR #16905** (closed): feat(editor): preserve transactions and drafts across execution and debugging (@efeire)
-- **PR #16902** (closed): feat(settings): organize preferences, typography and translated controls (@efeire)
-- **PR #16901** (closed): feat(export): preserve export options, paged results and safe downloads (@efeire)
-- **PR #16900** (closed): fix(transfer): preserve Xugu table structure during copies (@efeire)
+- **PR #16998** (2026-12-13): fix(sidebar): show closed folder icon for collapsed schema nodes (#14911) (@Evvvvvvvan)
+- **PR #16987** (2026-12-13): feat(kafka): support server-side keyword filtering when peeking messages (#14839) (@Evvvvvvvan)
+- **PR #16986** (2026-12-13): fix(grid): apply cell filters without losing pending filter rules (@furina1365)
+- **PR #16983** (2026-12-13): fix(postgres): avoid tableoid errors on Hologres queries and table operations (#15066) (@Evvvvvvvan)
+- **PR #16972** (2026-12-13): fix(grid): respect filter operator order and prefill the selected column (@furina1365)
+- **PR #16965** (2026-12-13): feat(sql): auto-qualify multi-table UPDATE column prefixes across clauses and dialects (#16787) (@Evvvvvvvan)
 
 ---
 
@@ -3242,46 +3190,30 @@ Fixes #16893
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layout): 窗口变窄时保持工作区可用（#16570）
+## X. sidebar): show closed folder icon for collapsed schema nodes
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/sidebar/TreeItem.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70bd50ba`: layout): 窗口变窄时保持工作区可用（#16570）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8b95290`: sidebar): show closed folder icon for collapsed schema nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/sidebar/TreeItem.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
-
-// Width budget of the workspace row (sidebar | editor | right panels), measured
-// from the row itself so padding and window chrome are already excluded. The
-// 200/320/240px minimums are the desktop 760px floor, so they stay off in the
-// Web build and whenever the visible panels cannot fit them; the row then keeps
-// its original shrink layout instead of overflowing (see lib/layout/workspaceMinimums).
-const workspaceLayoutRef = ref<HTMLDivElement | null>(null);
-const workspaceLayoutWidth = ref(0);
-const workspaceColumnGap = ref(0);
-const workspaceShortcutWidths = ref<number[]>([]);
-let workspaceLayoutResizeObserver: ResizeObserver | undefined;
-let workspaceLayoutChildObserver: MutationObserver | undefined;
-const workspaceRightPanelCount = computed(() => {
-  if (isZenMode.value || isSpecialPageActive.value) return 0;
-  // A maximized right panel takes the whole row and hides the editor.
-  if (isAiPanelMaximized.value || isHistoryPanelMaximized.value) return 0;
-  // The AI panel also exists in detached windows; the SQL panels do not.
-  const panels = [show
+      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-sky-400" };
+      return { icon: node.isExpanded ? FolderOpen : FolderClosed, colorClass: "text-amber-500" };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      return { icon: FolderOpen, colorClass: "text-sky-400" };
+      return { icon: FolderOpen, colorClass: "text-amber-500" };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70bd50ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8b95290` are properly handled with clean fallback behavior.

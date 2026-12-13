@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T11:09:30.586Z",
+  "timestamp": "2026-12-13T10:22:24.309Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T11:09:30.586Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T10:22:24.309Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip-zulip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `e42f7457`  
+> **Source Version**: `15c6f9ae`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:05:22.804Z  
+> **Timestamp**: 2026-12-13T10:22:07.835Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:05:22.798Z  
+> **Harvest Timestamp**: 2026-12-13T10:22:07.829Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26407 stars
+- **Stars / Engagement**: 26441 stars
 
 ---
 
@@ -1238,11 +1238,14 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40896** (2026-12-07): **message_edit: Keep editing available while an earlier edit is saving.**
-  *Symptoms*: This keeps "Edit message" available while an earlier edit to the same message is still being saved, as described in #29028.  - While an edit is locally echoed but not yet acknowledged by the server, `is_content_editable` now returns true, so the hover pencil and the message actions popover offer "Edit message" instead of "View original message". Topic and channel moves still wait for the server, as before. - If the edit form is opened in that state, the Save button is disabled with the existing loading spinner, and its tooltip reads "Saving previous changes." It is enabled again when the server acknowledges the earlier edit. - The server's `update_message` event for the earlier edit used to close any open edit form for the message (`message_edit.end_message_edit`). It now leaves open an edit form that was opened while that edit was being saved, matched by the earlier edit's content; any other update closes it as before. - If the earlier edit fails, the text in the open edit form is kept, and the form's base content is reset to the restored message, so saving it doesn't fail with "Message was edited by another client."  Fixes: #29028  **How changes were tested:**  - New node tests for `is_content_editable` with a pending edit (`web/tests/message_edit.test.cjs`) and for the disabled Save button and its tooltip (`web/tests/compose_validate.test.cjs`). Both fail without the change. The full node suite, `./tools/lint` and `./tools/run-tsc` pass. - In the development en
+- **Issue #40964** (2026-12-11): **oidc: Fix extra_attrs dropping non-string claims.**
+  *Symptoms*: CZO: [#issues > OIDC extra_attrs drops non-string values @ 💬](https://chat.zulip.org/#narrow/channel/9-issues/topic/OIDC.20extra_attrs.20drops.20non-string.20values/near/2567585)  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [ ] Each commit is a coherent idea. - [ ] Commit message(s) explain reasoning and motivation for changes.  Completed manual rev
+  **Post-Mortem & Fix Analysis**:
+  > Hello @zulip/server-authentication members, this pull request was labeled with the "area: authentication" label, so you may want to check it out!  <!-- areaLabelAddition --> 
+  > @mateuszmandera Can you take a  look?
 
-- **Issue #40889** (2026-12-09): **message_edit: Fix edit mentions of soft-deactivated users.**
-  *Symptoms*: Read issues descriptions of #40863 and #40850 for details.  Fixes #40863. Fixes #40850.    **How changes were tested:**  Manual testing for #40850 ; backend tests for the rest.  <!-- If the PR makes UI changes, you must include screenshots. Detailed guide: https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html -->  **Screenshots and screen captures:**  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for r
+- **Issue #40963** (2026-12-11): **[ai] left sidebar: Add accessible name and expanded state to section toggle.**
+  *Symptoms*: Fixes: #40950  The section toggle in the left sidebar was an icon-only button: screen readers announced only the icon glyph, and nothing exposed whether the section was expanded or collapsed.  This gives the toggle a translated accessible name identifying its section ("Toggle CHANNELS section", "Toggle DIRECT MESSAGES section", and likewise for channel folders) and keeps `aria-expanded` in sync whenever the section is toggled and whenever the saved collapsed state is restored after a fresh render, so the announced state cannot drift from what the user sees. The `aria-label` value goes through the standard `{{t}}` helper, so it is translated and HTML-escaped like other interpolated labels.  **How changes were tested:**  - [x] `node web/tests/lib/index.cjs web/tests/stream_list.test.cjs` — all tests pass, including two new tests: one driving the real click handler through collapse, restore, and expand, and one rendering the section container template and asserting on the toggle's attributes. - [x] `node_modules/.bin/eslint --max-warnings=0` on the changed TypeScript and test files — clean. - [x] `tools/check-templates` on the changed template — clean. - [x] `tools/run-tsc` — no errors in the changed files (the 6 remaining errors are missing generated assets from an unprovisioned environment, unrelated to this change). - [x] Verified the new tests fail without the fix (negative control: stashed the source change, the toggle test fails with `aria-expanded` stuck at `"true"`).  **
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1259,295 +1262,108 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c529310` (2026-11-19)
-**Commit Message**: buddy_list: Fix duplicate and missing rows in partly rendered lists.
+### Incident Patch 1: `38eb25c5` (2026-12-12)
+**Commit Message**: stream_popover: Fix missing archive icon for archived channels.
 
-The buddy list renders users lazily, in sorted order, as it's
-scrolled. When a user's position changed, for example after a
-presence update, insert_or_move assumed that both their old and new
-positions were in the rendered part of the list.
-
-A user who wasn't rendered yet was left at their old position too, so
-they showed up twice once the list was scrolled down to them. A user
-who moved below the rendered part of the list was shown out of order
-at the end of it, and again once the list was scrolled down to them,
-while the first user below the rendered part was never shown.
-Likewise, a user who was deactivated or became inaccessible before
-being rendered was still shown once the list was scrolled down to
-them.
-
-Fix this by removing users from the list whether or not they're
-rendered, and by leaving users who move below the rendered part for
-render_more. Since that can leave room on the screen, insert_or_move
-now calls fill_screen_with_content, which also does the avatar and
-section header updates insert_or_move did before.
+The channel actions menu showed a hashtag, lock, or globe icon next to
+an archived channel's name, rather than the archive icon shown in the
+channel card and elsewhere. The menu can be opened for archived
+channels from Inbox.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `web/src/buddy_list.ts` (modified, +25/-18)
+**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +2/-1)
 ```diff
-@@ -1041,32 +1041,30 @@ export class BuddyList extends BuddyListConf {
-     }
- 
-     maybe_remove_user_id(opts: {user_id: number}): void {
--        let was_removed = false;
--        for (const user_id_list of [
--            this.participants_section.user_ids,
--            this.users_matching_view_section.user_ids,
--            this.other_users_section.user_ids,
--        ]) {
--            const pos = user_id_list.indexOf(opts.user_id);
--            if (pos !== -1) {
--                user_id_list.splice(pos, 1);
--                was_removed = true;
--                break;
--            }
--        }
--        if (!was_removed) {
-+        const pos = this.all_user_ids.indexOf(opts.user_id);
-+        if (pos === -1) {
-             return;
-         }
--        const pos = this.all_user_ids.indexOf(opts.user_id);
-         this.all_user_ids.splice(pos, 1);
- 
-         if (pos < this.render_count) {
-+            for (const user_id_list of [
-+                this.participants_section.user_ids,
-+                this.users_matching_view_section.user_ids,
-+                this.other_users_section.user_ids,
-+            ]) {
-+                const section_pos = user_id_list.indexOf(opts.user_id);
-+                if (section_pos !== -1) {
-+                    user_id_list.splice(section_pos, 1);
-+                    break;
-+                }
-+            }
-             this.render_count -= 1;
-             const $li = this.find_li({key: opts.user_id});
-             assert($li !== undefined);
-             $li.remove();
--            this.update_padding();
-         }
-+        this.update_padding();
-     }
- 
-     find_position(opts: {user_id: number; user_id_list: number[]}): number {
-@@ -1196,6 +1194,14 @@ export class BuddyList extends BuddyListConf {
-                 user_id_list: this.all_user_ids,
-             });
- 
-+            if (new_pos_in_all_users > this.render_count) {
-+                // render_more will render this user when the list is
-+                // scrolled down to them.
-+                this.all_user_ids.splice(new_pos_in_all_users, 0, user_id);
-+                this.update_padding();
-+                continue;
-+            }
-+
-             const stream_id = narrow_state.stream_id(narrow_state.filter(), true);
-             const pm_ids_set = narrow_state.pm_ids_set();
-             const is_subscribed_user = buddy_data.user_matches_narrow_using_loaded_data(
-@@ -1234,11 +1240,12 @@ export class BuddyList extends BuddyListConf {
-         }
- 
-         this.display_or_hide_sections();
--        this.clear_avatar_preload_backgrounds();
-+        // Users who moved below the rendered part of the list may have
-+        // left room on the screen for more users.
-+        this.fill_screen_with_content();
-         background_task.run_async_function_without_await(
-             this.update_empty_list_placeholders.bind(this),
-         );
--        background_task.run_async_function_without_await(this.render_section_headers.bind(this));
-     }
- 
-     rerender_participants(user_filter_text: string): void {
-```
-
-**File**: `web/tests/buddy_list.test.cjs` (modified, +79/-0)
-```diff
-@@ -81,6 +81,12 @@ const bot = make_user({
-     is_bot: true,
- });
- people.add_active_user(bot);
-+const eve = make_user({
-+    email: "eve@zulip.com",
-+    user_id: 35,
-+    full_name: "Eve Smith",
-+});
-+people.add_active_user(eve);
- const $alice_li = $.create("alice-stub");
- const $bob_li = $.create("bob-stub");
- 
-@@ -637,3 +643,76 @@ run_test("counts outside channel and direct message views", async () => {
- 
-     muted_users.set_muted_users([]);
- });
-+
-+function set_sort_order(sort_order, users) {
-+    sort_order.splice(0, sort_order.length, ...users.map((user) => user.user_id));
-+}
-+
-+// Makes a buddy list that sorts users by their position in `sort_order`,
-+// on a screen with room for `rows_on_screen` users.
-+let padded_rows;
-+
-+function make_buddy_list(override, sort_order, rows_on_screen) {
-+    const buddy_list = new BuddyList();
-+    init_simulated_scrolling();
-+    stub_buddy_list_elements();
-+    override(padded_widget, "update_padding", ({shown_rows, total_rows}) => {
-+        padded_rows = {shown_rows, total_rows};
-+    });
-+    override(background_task, "run_async_function_without_await", noop);
-+    override(buddy_list, "items_to_html", () => "<html-stub>");
-+    override(buddy_list, "item_to_html", () => "<html-stub>");
-+    override(buddy_list, "find_li", () => ({before: noop, remove: noop}));
-+    override(buddy_list, "fill_screen_with_content", () => {
-+        const rows_to_fill = rows_on_screen - buddy_list.render_count;
-+        if (rows_to_fill > 0) {
-+            buddy_list.render_more({chunk_size: rows_to_fill});
-+        }
-+    });
-+    override(
-+        buddy_list,
-+        "compare_function",
-+        (a, b) => sort_order.indexOf(a) - sort_order.indexOf(b),
-+    );
-+    buddy_list.populate({all_user_ids: [...sort_order]});
-+    return buddy_list;
-+}
-+
-+function assert_sorted_and_rendered(buddy_list, sort_order, render_count) {
-+    assert.deepEqual(buddy_list.all_user_ids, sort_order);
-+    assert.equal(buddy_list.render_count, render_count);
-+    assert.deepEqual(padded_rows, {shown_rows: render_count, total_rows: sort_order.length});
-+    assert.deepEqual(buddy_list.other_users_section.user_ids, sort_order.slice(0, render_count));
-+}
-+
-+run_test("insert_or_move users who are not rendered", ({override}) => {
-+    const sort_order = [];
-+    set_sort_order(sort_order, [alice, bob, chris, dave, eve]);
-+    const buddy_list = make_buddy_list(override, sort_order, 3);
-+    assert_sorted_and_rendered(buddy_list, sort_order, 3);
-+
-+    // Eve isn't rendered yet, and moves to the top.
-+    set_sort_order(sort_order, [eve, alice, bob, chris, dave]);
-+    buddy_list.insert_or_move([eve.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 4);
-+
-+    // Alice moves below the rendered users, so she isn't rendered until
-+    // the list is scrolled down to her.
-+    set_sort_order(sort_order, [eve, bob, chris, dave, alice]);
-+    buddy_list.insert_or_move([alice.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 3);
-+
-+    // When Eve moves below the rendered users, Dave is rendered to fill
-+    // the screen.
-+    set_sort_order(sort_order, [bob, chris, dave, alice, eve]);
-+    buddy_list.insert_or_move([eve.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 3);
-+
-+    buddy_list.render_more({chunk_size: 10});
-+    assert_sorted_and_rendered(buddy_list, sort_order, 5);
-+
-+    // Once everyone is rendered, users moved to the bottom are rendered.
-+    set_sort_order(sort_order, [chris, dave, alice, eve, bob]);
-+    buddy_list.insert_or_move([bob.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 5);
-+});
+@@ -4,7 +4,8 @@
+             <span class="stream-privacy-original-color-{{stream.stream_id}} stream-privacy filter-icon" style="color: {{stream.color}}">
+                 {{> ../../stream_privacy
+                   invite_only=stream.invite_only
+-                  is_web_public=stream.is_web_public }}
++                  is_web_public=stream.is_web_public
++                  is_archived=stream.is_archived }}
+             </span>
+             <span class="popover-stream-name">{{stream.name}}</span>
+         </li>
 ```
 
 ---
 
-### Incident Patch 2: `6540f8c4` (2026-12-03)
-**Commit Message**: stream_popover: Fix Pin and Mute failing for archived channels.
+### Incident Patch 2: `0dd08cb0` (2026-12-13)
+**Commit Message**: message_view_header: Fix stale navbar after losing access to a channel.
 
-Inbox lists archived channels with unread messages, so users can open
-the channel actions menu for them. The server rejects pinning or
-muting an archived channel, so these menu items didn't work. Hide
-them, like Unsubscribe and Change color already are.
+Losing access to the channel being viewed, for example by being
+removed from a private channel, left the navbar showing the channel's
+name, description and settings link. Unsubscribing rerenders the
+navbar, but the stream delete event that follows didn't.
+
+Now the navbar shows "Unknown channel", as it does after a reload.
+This matters more once the channel name opens the channel actions
+menu, which can't be built for a channel the client doesn't know.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +1/-1)
+**File**: `web/src/server_events_dispatch.js` (modified, +2/-0)
 ```diff
-@@ -54,6 +54,7 @@
-                 <span class="popover-menu-label">{{t "Channel settings" }}</span>
-             </a>
-         </li>
-+        {{#unless stream.is_archived}}
-         <li role="none" class="link-item popover-menu-list-item hidden-for-spectators">
-             <a role="menuitem" class="pin_to_top popover-menu-link" tabindex="0">
-                 {{#if stream.pin_to_top}}
-@@ -76,7 +77,6 @@
-                 {{/if}}
-             </a>
-         </li>
--        {{#unless stream.is_archived}}
-         <li role="none" class="link-item popover-menu-list-item hidden-for-spectators">
-             <a role="menuitem" class="popover_sub_unsub_button popover-menu-link" tabindex="0">
-                 <i class="popover-menu-icon zulip-icon zulip-icon-circle-x" aria-hidden="true"></i>
+@@ -37,6 +37,7 @@ import * as message_live_update from "./message_live_update.ts";
+ import * as message_reminder from "./message_reminder.ts";
+ import * as message_store from "./message_store.ts";
+ import * as message_view from "./message_view.ts";
++import * as message_view_header from "./message_view_header.ts";
+ import * as muted_users_ui from "./muted_users_ui.ts";
+ import * as narrow_title from "./narrow_title.ts";
+ import * as navbar_alerts from "./navbar_alerts.ts";
+@@ -793,6 +794,7 @@ export function dispatch_normal_event(event) {
+                 case "delete":
+                     for (const stream_id of event.stream_ids) {
+                         stream_data.delete_sub(stream_id);
++                        message_view_header.maybe_rerender_title_area_for_stream(stream_id);
+                         stream_settings_ui.remove_stream(stream_id);
+                         if (stream_id === compose_state.selected_recipient_id) {
+                             compose_state.set_selected_recipient_id("");
 ```
 
----
-
-### Incident Patch 3: `60085f6e` (2026-12-05)
-**Commit Message**: popover_menus: Fix popovers not opening on targets with a tooltip.
-
-toggle_popover_menu treated any Tippy instance on its target as an
-open popover. If the target had a tooltip instead, it hid the tooltip
-and returned without opening the popover.
-
-Check whether the instance is a popover, and otherwise destroy the
-tooltip, since an element can have only one Tippy instance. Existing
-callers whose targets can have a tooltip, like the buddy list's rows,
-call popovers.hide_all first, and those tooltips destroy themselves
-when hidden, so this doesn't change their behavior.
-
-This addresses the code comment about this problem, but doesn't remove
-any of the popovers.hide_all calls it mentions, since they also hide
-other popovers and tooltips.
-
-This is a prep commit for opening the channel actions menu from the
-channel name in the navbar, which has a tooltip.
-
-Co-Authored-By: Pratik Chanda <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/src/popover_menus.ts` (modified, +4/-7)
+**File**: `web/tests/dispatch_subs.test.cjs` (modified, +10/-0)
 ```diff
-@@ -499,16 +499,13 @@ export function toggle_popover_menu(
-     },
- ): tippy.Instance {
-     const instance = target._tippy;
--    if (instance) {
--        // Ideally, we'd check that the _tippy object is a
--        // popover. For elements that host both a Tippy tooltip and a
--        // popover, this can incorrectly return early after hiding the
--        // Tippy tooltip.
--        //
--        // If we fix this, we can remove a few popovers.hide_all calls.
-+    if (instance !== undefined && popovers.is_popover(instance)) {
-         hide_current_popover_if_visible(instance);
-         return instance;
-     }
-+    // An element can have only one Tippy instance, so replace its
-+    // tooltip with the popover.
-+    instance?.destroy();
+@@ -19,6 +19,9 @@ mock_esm("../src/inbox_ui", {
+     complete_rerender: noop,
+ });
+ const message_events = mock_esm("../src/message_events");
++const message_view_header = mock_esm("../src/message_view_header", {
++    maybe_rerender_title_area_for_stream: noop,
++});
+ const overlays = mock_esm("../src/overlays");
+ const recent_view_ui = mock_esm("../src/recent_view_ui", {
+     complete_rerender: noop,
+@@ -250,6 +253,12 @@ test("stream delete (normal)", ({override, override_rewire}) => {
+         removed_stream_ids.push(stream_id);
+     });
  
-     let mobile_popover_props = {};
++    const rerendered_title_stream_ids = [];
++    override(message_view_header, "maybe_rerender_title_area_for_stream", (stream_id) => {
++        assert.equal(sub_store.get(stream_id), undefined);
++        rerendered_title_stream_ids.push(stream_id);
++    });
++
+     override(stream_list, "update_subscribe_to_more_streams_link", noop);
  
+     // Recent view is redrawn before each channel's reads are processed,
+@@ -266,6 +275,7 @@ test("stream delete (normal)", ({override, override_rewire}) => {
+     dispatch(event);
+ 
+     assert.deepEqual(removed_stream_ids, [event.stream_ids[0], event.stream_ids[1]]);
++    assert.deepEqual(rerendered_title_stream_ids, event.stream_ids);
+     assert.deepEqual(recent_view_calls, [
+         "complete_rerender",
+         "process_read_messages_event",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40935** (2026-12-09): [ai] Channel actions menu fixes and prep for opening it from the navbar. (@amanagr)
-- **PR #40932** (2026-12-09): api: Increment API feature level to 529. (@prakhar1144)
-- **PR #40929** (closed): [ai] settings: Fix cramped sidebar lock icons. (@ary4t)
-- **PR #40927** (2026-12-08): test_timezone: Fix test failure with tzdata 2026f. (@mateuszmandera)
-- **PR #40914** (2026-12-08): attachments: Fix deadlock deleting an attachment during an edit. (@amanagr)
-- **PR #40911** (2026-12-07): Don't log Slack import tokens. (@amanagr)
+- **PR #40994** (closed): [ai] narrow: Fix 500 for `id` operands that `int` can't convert. (@amanagr)
+- **PR #40975** (2026-12-11): dependencies: Record glob 13.0.6 deprecation in pnpm-lock.yaml. (@mateuszmandera)
+- **PR #40973** (closed): [ai] composebox_typeahead: Suggest topics when typing '#' without a channel. (@sujalzombie01)
+- **PR #40972** (2026-12-11): requirements: Replace orjson with meteorjson. (@mateuszmandera)
+- **PR #40964** (2026-12-11): oidc: Fix extra_attrs dropping non-string claims. (@PieterCK)
+- **PR #40963** (closed): [ai] left sidebar: Add accessible name and expanded state to section toggle. (@crick137)
 
 ---
 
@@ -1567,72 +1383,32 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. buddy_list: Fix duplicate and missing rows in partly rendered lists.
+## X. stream_popover: Fix missing archive icon for archived channels.
 
 **RULE**:
-When implementing operations in `web/src/buddy_list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c529310`: buddy_list: Fix duplicate and missing rows in partly rendered lists.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38eb25c5`: stream_popover: Fix missing archive icon for archived channels.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/buddy_list.ts`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        const pos = this.all_user_ids.indexOf(opts.user_id);
-        if (pos === -1) {
-            for (const user_id_list of [
-                this.participants_section.user_ids,
-                this.users_matching_view_section.user_ids,
-                this.other_users_section.user_ids,
-            ]) {
-                const section_pos = user_id_list.indexOf(opts.user_id);
-                if (section_pos !== -1) {
-                    user_id_list.splice(section_pos, 1);
-                    break;
-                }
-            }
-        this.update_padding();
-            if (new_pos_in_all_users > this.render_count) {
-                // render_more will render this user when the list is
-                // scrolled down to them.
-                this.all_user_ids.splice(new_pos_in_all_users, 0, user_id);
-                this.update_padding();
-                continue;
-            }
-
-        // Users who moved below the rendered part of the list may have
-        // left room on the screen for more users.
-        this.fill_screen_with_content();
+                  is_web_public=stream.is_web_public
+                  is_archived=stream.is_archived }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        let was_removed = false;
-        for (const user_id_list of [
-            this.participants_section.user_ids,
-            this.users_matching_view_section.user_ids,
-            this.other_users_section.user_ids,
-        ]) {
-            const pos = user_id_list.indexOf(opts.user_id);
-            if (pos !== -1) {
-                user_id_list.splice(pos, 1);
-                was_removed = true;
-                break;
-            }
-        }
-        if (!was_removed) {
-        const pos = this.all_user_ids.indexOf(opts.user_id);
-            this.update_padding();
-        this.clear_avatar_preload_backgrounds();
-        background_task.run_async_function_without_await(this.render_section_headers.bind(this));
+                  is_web_public=stream.is_web_public }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c529310` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38eb25c5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
