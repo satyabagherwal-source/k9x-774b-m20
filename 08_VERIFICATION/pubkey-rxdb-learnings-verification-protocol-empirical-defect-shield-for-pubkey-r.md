@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T16:23:47.981Z",
+  "timestamp": "2026-12-13T11:07:12.750Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pubkey-rxdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pubkey-rxdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T16:23:47.981Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T11:07:12.750Z`  
 > **Learning ID**: `LEARN-EVO-pubkey-rxdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source**: github ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
-> **Source Version**: `d5356fd8`  
+> **Source Version**: `c3d9190e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T16:23:40.747Z  
+> **Timestamp**: 2026-12-13T11:02:05.955Z  
 > **Learning ID**: `learn-github-pubkey-rxdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:23:40.742Z  
+> **Harvest Timestamp**: 2026-12-13T11:02:05.840Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23455 stars
+- **Stars / Engagement**: 23460 stars
 
 ---
 
@@ -983,11 +983,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10183** (2026-12-11): **Fix master CI: flaky appwrite batchSize test and out-of-order FoundationDB bulkWrite()**
-  *Symptoms*: ## This PR contains: Fixes for the two jobs that failed on master in run 48805563351 (head f159729293):  1. **storage-mongodb**: `replicateAppwrite() must use the push.batchSize and push.modifier options` failed with `[1,1]` instead of `[1,1,1]`. 2. **storage-foundationdb**: `attachments-compression.test.ts` (gzip) `must not reorder bulkWrite() calls so that getChangedDocumentsSince() does not miss a document` got `['b']` instead of `['a','b']`.  ## Describe the problem you have without this PR  ### 1. appwrite test (test-only, flaky test data) The test docs come from `humanWithTimestampData()`, which sets `age: randomNumber(1, 100)`. The test then patches all docs to `age: 99`. In about 3% of runs a doc already has `age: 99`, so the patch does not change its data, `persistToMaster` correctly skips it, and only 2 push calls happen. This is not an RxDB bug. The test now patches to `999` and keeps the exact `deepStrictEqual(listedIdAmounts, [1, 1, 1])`, so it still fails with `[3]` when `push.batchSize` is dropped.  (The first commit relaxed the assertion; the second commit replaces that with the deterministic data and restores the exact assertion. Please squash-merge.)  ### 2. FoundationDB RxStorage (src fix) `bulkWrite()` awaits `att.data.arrayBuffer()` for new attachments **before** it opens its transaction. Since #10133 the attachments-compression wrapper passes writes down in call order, but two concurrent `bulkWrite()` calls then run as two independent FDB transactions: w
+- **Issue #10208** (2026-12-13): **Update vue monorepo to v3.5.47**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@vue/compiler-sfc](https://redirect.github.com/vuejs/core/tree/main/packages/compiler-sfc#readme) ([source](https://redirect.github.com/vuejs/core/tree/HEAD/packages/compiler-sfc)) | [`3.5.46` → `3.5.47`](https://renovatebot.com/diffs/npm/@vue%2fcompiler-sfc/3.5.46/3.5.47) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@vue%2fcompiler-sfc/3.5.47?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@vue%2fcompiler-sfc/3.5.46/3.5.47?slim=true) | | [vue](https://vuejs.org/) ([source](https://redirect.github.com/vuejs/core)) | [`3.5.46` → `3.5.47`](https://renovatebot.com/diffs/npm/vue/3.5.46/3.5.47) | ![age](https://developer.mend.io/api/mc/badges/age/npm/vue/3.5.47?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/vue/3.5.46/3.5.47?slim=true) |  ---  ### Release Notes  <details> <summary>vuejs/core (@&#8203;vue/compiler-sfc)</summary>  ### [`v3.5.47`](https://redirect.github.com/vuejs/core/blob/HEAD/CHANGELOG.md#3547-2026-12-03)  [Compare Source](https://redirect.github.com/vuejs/core/compare/v3.5.46...v3.5.47)  ##### Bug Fixes  - **compiler-core:** keep svg, math and foreignObject as blocks in stable v-for ([#&#8203;15894](https://redirect.github.com/vuejs/core/issues/15894)) ([1fdc438](https://redirect.githu
 
-- **Issue #10182** (2026-12-11): **Close the renderer message channel in the destroyed-renderer test**
-  *Symptoms*: ## This PR contains: - A fix for a test that leaked a RemoteMessageChannel. Test-only, no src change.  ## Describe the problem you have without this PR  Since #10172, `last.test.ts` > `ensure all RemoteMessageChannels have been closed` fails on master and on every open PR, for example on the `storage-localstorage` and `storage-remote` jobs:  ``` 1) last.test.ts (remote)    Error: not all RemoteMessageChannels have been closed (1) ```  The leaked channel has the identifier `electron-ipc-renderer|<key>`. It is the renderer-side channel of the new test `should close the storage instances of a destroyed renderer in the main process`. The test simulates a destroyed renderer, so the renderer-side storage instance is never closed. In a real Electron app that channel lives in the renderer process and goes away with it. The in-process mock keeps it alive. `rendererInstance.close()` cannot be used for cleanup because it would wait forever for an answer from the main side, which no longer listens to that renderer. So the test now calls `closeMessageChannel()` on the renderer instance's channel at the end.  ## Test  `init`, `rx-storage-remote` and `last`: - With `test/unit/rx-storage-remote.test.ts` from master, on the memory storage: 26 passing, 1 failing (`not all RemoteMessageChannels have been closed (1)`). - With this change: 30 passing on memory and 42 passing on remote. - Lint and `check-types` pass.   ## Todos - [x] Tests - [x] Changelog  ## Assisted by - YES, CLAUDE CODE  --- _G
+- **Issue #10207** (2026-12-13): **Update dependency react-native-gesture-handler to v3.5.1**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/) ([source](https://redirect.github.com/software-mansion/react-native-gesture-handler)) | [`3.5.0` → `3.5.1`](https://renovatebot.com/diffs/npm/react-native-gesture-handler/3.5.0/3.5.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/react-native-gesture-handler/3.5.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/react-native-gesture-handler/3.5.0/3.5.1?slim=true) |  ---  ### Release Notes  <details> <summary>software-mansion/react-native-gesture-handler (react-native-gesture-handler)</summary>  ### [`v3.5.1`](https://redirect.github.com/software-mansion/react-native-gesture-handler/releases/tag/v3.5.1)  [Compare Source](https://redirect.github.com/software-mansion/react-native-gesture-handler/compare/v3.5.0...v3.5.1)  #### 👍 Improvements  - Declare `sideEffects` in package.json by [@&#8203;retyui](https://redirect.github.com/retyui) in [#&#8203;4675](https://redirect.github.com/software-mansion/react-native-gesture-handler/pull/4675) - Warn when a `Native` gesture wraps RNGH component by [@&#8203;m-bert](https://redirect.github.com/m-bert) in [#&#8203;4696](https://redirect.github.com/software-mansion/react-native-gesture-handler/pull/4696)  #### 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1004,464 +1004,608 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `311179ac` (2026-12-11)
-**Commit Message**: FIX remote storage exposed from an RxDatabase rewrote the revision of client writes
- (#10138)
+### Incident Patch 1: `851e37b0` (2026-12-12)
+**Commit Message**: FIX unhandled rejections when Google Drive or OneDrive signaling messages cannot be sent (#10191)
 
-* FIX remote storage exposed from an RxDatabase rewrote the revision of client writes
+* FIX unhandled rejections in Google Drive and OneDrive signaling
 
-exposeRxStorageRemote({ database }) handed the client the storage instance
-from database.storageInstances, which is the RxDB wrapper of the exposed
-database. Its bulkWrite() sets _rev and _meta.lwt again with the token and the
-time of the server database, while the client RxDatabase had already set them.
-The client then kept a revision in its document cache that the storage did not
-have, so the next non-incremental write like doc.patch() threw CONFLICT.
+SignalingState sent the "exist" message in its constructor and the
+WebRTC signal messages in the peer "signal" handler without handling
+a failed request. When the drive API is not reachable, for example
+while the network is down, each of these sends caused an unhandled
+promise rejection, which crashes Node.js and Electron by default.
 
-getWrappedStorageInstance() now has bulkWriteUnchanged(), the part of its
-bulkWrite() that runs the preStorageWrite hooks, database.lockedRun() and the
-pendingWrites tracking without changing the rows. The remote storage gives
-the client the wrapped instance with bulkWrite replaced by bulkWriteUnchanged,
-so every other method, close() and remove() still go through the wrapper.
+The failed sends are now ignored, the same as the read loop,
+cleanupOldSignalingMessages() and the resync message of notifyPeers()
+already do. Signaling is best effort: the next read or resync message
+creates the peer connection again.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
 
-* Add PR link to changelog
+* Link changelog entry to #10191
 
-Co-Authored-By: Claude Opu
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
 
-**File**: `orga/changelog/fix-remote-storage-database-mode-revision.json` (added, +11/-0)
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `orga/changelog/fix-google-drive-onedrive-signaling-unhandled-rejection.json` (added, +11/-0)
 ```diff
 @@ -0,0 +1,11 @@
 +{
 +    "$schema": "./schema.json",
-+    "text": "FIX the remote RxStorage and the remote WebSocket storage stored a different `_rev` and `_meta.lwt` than the client wrote when the remote side was exposed from an `RxDatabase`. The exposed collection rewrote the revision of each write, so `doc.patch()` and other non-incremental writes on the client threw a `CONFLICT` error after the first write of a document",
++    "text": "FIX Google Drive and OneDrive replication caused unhandled promise rejections that crash Node.js and Electron when a WebRTC signaling message could not be sent, for example while the network is down",
 +    "links": [
 +        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10138",
-+            "linkText": "#10138"
++            "url": "https://github.com/pubkey/rxdb/pull/10191",
++            "linkText": "#10191"
 +        }
 +    ],
 +    "priority": 5
 +}
 ```
 
-**File**: `src/plugins/storage-remote/remote.ts` (modified, +3/-1)
+**File**: `src/plugins/replication-google-drive/signaling.ts` (modified, +3/-3)
 ```diff
-@@ -85,7 +85,9 @@ export function exposeRxStorageRemote(settings: RxStorageRemoteExposeSettings):
-                     existingSchema: storageInstance.schema
-                 }));
-             }
--            return Promise.resolve(storageInstance);
-+            return Promise.resolve(Object.assign({}, storageInstance, {
-+                bulkWrite: ensureNotFalsy(storageInstance.bulkWriteUnchanged)
-+            }));
-         } else {
-             throw new Error('no base given');
-         }
+@@ -99,7 +99,7 @@ export class SignalingState {
+         ).catch(() => { });
+ 
+         // Send "i exist" message
+-        this.sendMessage({ i: 'exist' });
++        this.sendMessage({ i: 'exist' }).catch(() => { });
+         this.processNewMessages();
+ 
+         if (typeof window !== 'undefined') {
+@@ -199,8 +199,8 @@ export class SignalingState {
+                         wrtc: this.signalingOptions.wrtc,
+                         config: this.signalingOptions.config
+                     })
+-                    peer.on("signal", async (signalData: any) => {
+-                        await this.sendMessage(Object.assign({ to: senderId }, signalData));
++                    peer.on("signal", (signalData: any) => {
++                        this.sendMessage(Object.assign({ to: senderId }, signalData)).catch(() => { });
+                     });
+                     peer.on('connect', () => {
+                         this._resync$.next();
 ```
 
-**File**: `src/rx-storage-helper.ts` (modified, +25/-14)
+**File**: `src/plugins/replication-microsoft-onedrive/signaling.ts` (modified, +3/-3)
 ```diff
-@@ -571,6 +571,13 @@ export type WrappedRxStorageInstance<RxDocumentType, Internals, InstanceCreation
-      * change events, but it always emits them before bulkWrite() resolves.
-      */
-     pendingWrites?: Set<Promise<unknown>>;
-+    /**
-+     * Writes the rows to the original storage instance as they are,
-+     * without setting a new _rev and _meta.lwt.
-+     * Used when the rows already come from another RxDatabase,
-+     * like from the client of the remote storage.
-+     */
-+    bulkWriteUnchanged?: RxStorageInstance<RxDocumentType, Internals, InstanceCreationOptions>['bulkWrite'];
- };
+@@ -97,7 +97,7 @@ export class SignalingState {
+         ).catch(() => { });
  
- /**
-@@ -605,9 +612,26 @@ export function getWrappedStorageInstance<
-         return writePromise;
-     }
+         // Send "i exist" message
+-        this.sendMessage({ i: 'exist' });
++        this.sendMessage({ i: 'exist' }).catch(() => { });
+         this.processNewMessages();
  
-+    function bulkWriteUnchanged(
-+        rows: BulkWriteRow<RxDocType>[],
-+        context: string
-+    ) {
-+        if (HOOKS.preStorageWrite.length > 0) {
-+            runPluginHooks('preStorageWrite', {
-+                storageInstance,
-+                rows,
-+                context
-+            });
-+        }
-+        return trackPendingWrite(database.lockedRun(
-+            () => storageInstance.bulkWrite(rows, context)
-+        ));
-+    }
-+
-     const ret: WrappedRxStorageInstance<RxDocType, Internals, InstanceCreationOptions> = {
-         originalStorageInstance: storageInstance,
-         pendingWrites,
-+        bulkWriteUnchanged,
-         schema: storageInstance.schema,
-         internals: storageInstance.internals,
-         collectionName: storageInstance.collectionName,
-@@ -696,20 +720,7 @@ export function getWrappedStorageInstance<
-                 }
-             }
- 
--            if (HOOKS.preStorageWrite.length > 0) {
--                runPluginHooks('preStorageWrite', {
--                    storageInstance: this.originalStorageInstance,
--                    rows: toStorageWriteRows,
--                    context
--                });
--            }
--
--            const writeResult = await trackPendingWrite(database.lockedRun(
--                () => storageInstance.bulkWrite(
--                    toStorageWriteRows,
--                    context
--                )
--            ));
-+            const writeResult = await bulkWriteUnchanged(toStorageWriteRows, context);
- 
-             /**
-              * The RxStorageInstance MUST NOT allow to insert already _deleted documents,
+         if (typeof window !== 'undefined') {
+@@ -239,8 +239,8 @@ export class SignalingState {
+                         wrtc: this.signalingOptions.wrtc,
+                         config: this.signalingOptions.config
+                     });
+-                    peer.on("signal", async (signalData: any) => {
+-                        await this.sendMessage(Object.assign({ to: senderId }, signalData));
++                    peer.on("signal", (signalData: any) => {
++                        this.sendMessage(Object.assign({ to: senderId }, signalData)).catch(() => { });
+                     });
+                     peer.on('connect', () => {
+                         this._resync$.next();
 ```
 
-**File**: `test/unit/rx-storage-remote.test.ts` (modified, +85/-0)
+**File**: `test/replication-google-drive.test.ts` (modified, +43/-0)
 ```diff
-@@ -861,6 +861,91 @@ describe('rx-storage-remote.test.ts', () => {
-             await dbLocal.close();
-             await colServer.database.close();
+@@ -1221,6 +1221,49 @@ describe('replication-google-drive.test.ts', function () {
+             );
+             await state.close();
          });
-+        it('should store the revision of the client so that a document can be patched after the insert', async () => {
-+            const port = await nextPort();
-+            const colServer = await humansCollection.create(0, undefined, false, false, memoryStorageWithValidation);
-+            await startRxStorageRemoteWebsocketServer({
-+                port,
-+                database: colServer.database
++        it('should not cause unhandled rejections when sending signaling messages fails', async () => {
++            const unhandled: any[] = [];
++            const onUnhandled = (err: any) => unhandled.push(err);
++            process.on('unhandledRejection', onUnhandled);
++
++            const offlinePort = await getPort();
++            const offlineServer = startServer(offlinePort);
++            if (!offlineServer.listening) {
++                await new Promise(res => offlineServer.once('listening', res));
++            }
++            const offlineOptions = Object.assign({}, options, {
++                apiEndpoint: 'http://localhost:' + offlinePort
 +            });
-+            const colClient = await humansCollection.create(
-+                0, undefined, false, false,
-+                wrappedValidateAjvStorage({
-+                    storage: getRxStorageRemoteWebsocket({
-+                        url: 'ws://localhost:' + port,
-+                        mode: 'storage'
-+                    })
-+                })
++            const initData = await initDriveStructure(offlineOptions);
++
++            /**
++             * A sender id that is bigger than every session id,
++             * so the new state is the initiator and sends a signal to it.
++             */
++            const otherSenderId = 'z'.repeat(13);
++            await insertMultipartFile(
++                offlineOptions,
++                initData.signalingFolderId,
++                otherSenderId + '_1794000000000_' + randomToken(12) + '.json',
++                { i: 'exist' }
 +            );
 +
-+            const doc = await colClient.insert(schemaObjects.humanData('foobar'));
-+            const docOnServer = await colServer.findOne('foobar').exec(true);
-+            assert.strictEqual(docOnServer.revision, doc.revision);
++            const state = new SignalingState(offlineOptions, initData, { wrtc, config: { iceServers: [] } });
++            const sub = state.resync$.subscribe(() => {
++                offlineServer.close();
++                offlineServer.closeAllConnections();
++            });
++            await waitUntil(() => state.peerBySenderId.has(otherSenderId));
 +
-+            const patched = await doc.patch({ firstName: 'Alice' });
-+            assert.strictEqual(patched.firstName, 'Alice');
-+            const patchedOnServer = await colServer.findOne('foobar').exec(true);
-+            assert.strictEqual(patchedOnServer.firstName, 'Alice');
-+            assert.strictEqual(patchedOnServer.revision, patched.revision);
++            const stateWhileOffline = new SignalingState(offlineOptions, initData, { wrtc });
++            await wait(1000);
 +
-+            await colClient.database.close();
-+            await colServer.database.close();
++            sub.unsubscribe();
++            state.close();
++            stateWhileOffline.close();
++            process.off('unhandledRejection', onUnhandled);
++            assert.deepStrictEqual(unhandled.map(err => String(err)), []);
 +        });
-+        it('should not let requestIdlePromise() of the exposed RxDatabase resolve while a write of the client is running', async () => {
-+            const colServer = await humansCollection.create(
-+                0, undefined, false, false,
-+                wrappedValidateAjvStorage({
-+                    storage: getRxStorageDexie({
-+                        indexedDB: fakeIndexedDB,
-+                        IDBKeyRange: fakeIDBKeyRange
-+                    })
-+                })
-+            );
-+            const toRemote$ = new Subject<MessageToRemote>();
-+            const fromRemote$ = new Subject<MessageFromRemote>();
-+            const answeredRequestIds = new Set<string>();
-+            const checks: Promise<boolean>[] = [];
-+            exposeRxStorageRemote({
-+                database: colServer.database,
-+                messages$: toRemote$,
-+                send(msg) {
-+                    answeredRequestIds.add(msg.answerTo);
-+                    fromRemote$.next(msg);
+         it('should not read new messages on visibilitychange after close()', async () => {
+             const g: any = globalThis;
+             const hadWindow = Object.prototype.hasOwnProperty.call(g, 'window');
+```
+
+**File**: `test/replication-microsoft-onedrive.test.ts` (modified, +50/-0)
+```diff
+@@ -1097,6 +1097,56 @@ describe('replication-microsoft-onedrive.test.ts', function () {
+             );
+             await state.close();
+         });
++        it('should not cause unhandled rejections when sending signaling messages fails', async () => {
++            const unhandled: any[] = [];
++            const onUnhandled = (err: any) => unhandled.push(err);
++            process.on('unhandledRejection', onUnhandled);
++
++            const offlinePort = await getPort();
++            const offlineServer = startServer(offlinePort);
++            if (!offlineServer.listening) {
++                await new Promise(res => offlineServer.once('listening', res));
++            }
++            const offlineOptions = Object.assign({}, options, {
++                apiEndpoint: 'http://localhost:' + offlinePort + '/v1.0'
++            });
++            const initData = await initDriveStructure(offlineOptions);
++
++            /**
++             * A sender id that is bigger than every session id,
++             * so the new state is the initiator and sends a signal to it.
++             */
++            const otherSenderId = 'z'.repeat(13);
++            const fileName = otherSenderId + '_1794000000000_' + randomToken(12) + '.json';
++            const response = await fetch(
++                getDriveBaseUrl(offlineOptions) + '/items/' + initData.signalingFolderId + ':/' + encodeURIComponent(fileName) + ':/content',
++                {
++                    method: 'PUT',
++                    headers: {
++                        Authorization: 'Bearer ' + offlineOptions.authToken,
++                        'Content-Type': 'application/json'
++                    },
++                    body: JSON.stringify({ i: 'exist' })
 +                }
++            );
++            assert.ok(response.ok);
++
++            const state = new SignalingState(offlineOptions, initData, { wrtc, config: { iceServers: [] } });
++            const sub = state.resync$.subscribe(() => {
++                offlineServer.close();
++                offlineServer.closeAllConnections();
 +            });
-+            const colClient = await humansCollection.create(
-+                0, undefined, false, false,
-+                wrappedValidateAjvStorage({ storage: getRxStorageRemote({
-+                    identifier: 'in-process-' + randomToken(10),
-+                    mode: 'storage',
-+                    messageChannelCreator: () => Promise.resolve({
-+                        messages$: fromRemote$,
-+                        send(msg) {
-+                            toRemote$.next(msg);
-+                            if (msg.method === 'bulkWrite') {
-+                                checks.push(
-+                                    colServer.database.requestIdlePromise()
-+                                        .then(() => answeredRequestIds.has(msg.requestId))
-+                                );
-+                            }
-+                        },
-+                        close() {
-+                            return Promise.resolve();
-+                        }
-+                    })
-+                }) })
-+            );
++            await waitUntil(() => state.peerBySenderId.has(otherSenderId));
 +
-+            await colClient.bulkInsert(
-+                new Array(500).fill(0).map(() => schemaObjects.humanData())
-+            );
-+            const writeDoneBeforeIdle = await Promise.all(checks);
-+            assert.ok(writeDoneBeforeIdle.length > 0);
-+            assert.ok(writeDoneBeforeIdle.every(done => done));
++            const stateWhileOffline = new SignalingState(offlineOptions, initData, { wrtc });
++            await wait(1000);
 +
-+            await colClient.database.close();
-+            await colServer.database.close();
++            sub.unsubscribe();
++            state.close();
++            stateWhileOffline.close();
++            process.off('unhandledRejection', onUnhandled);
++            assert.deepStrictEqual(unhandled.map(err => String(err)), []);
 +        });
-     });
-     describe('mode setting with RemoteMessageChannel reuse', () => {
-         const getStorage = (port: number) => wrappedValidateAjvStorage({
+         it('should not read new messages on visibilitychange after close()', async () => {
+             const g: any = globalThis;
+             const hadWindow = Object.prototype.hasOwnProperty.call(g, 'window');
 ```
 
 ---
 
-### Incident Patch 2: `cde952c0` (2026-12-11)
-**Commit Message**: FIX database.close() never resolved when called during the migration of the replication meta storage (#10154)
+### Incident Patch 2: `93270d2e` (2026-12-12)
+**Commit Message**: FIX FoundationDB bulkWrite() returned the same 409 error twice when a transaction was retried (#10188)
 
-* FIX close() hung when the database was closed while the schema migration migrated the replication state
+* FIX FoundationDB bulkWrite() returned duplicate errors on a retried transaction
 
-When a collection that was replicated before is migrated, the migration
-also migrates the replication meta storage (a connected storage). When the
-database was closed during that step, the canceled migration closed its
-storage instances while the push batch of its internal replication was still
-running:
+doTransaction() of the foundationdb bindings runs the callback again when
+the commit conflicts with another transaction. bulkWrite() added the write
+errors to the result inside the callback, so every retry added the errors
+of the attempt again. The errors are now taken from the last attempt after
+the transaction has committed. cleanup() had the same pattern with
+noMoreUndeleted and now returns the value of the committed attempt.
 
-- migrateStorage() returns early on cancel, and the connected-storage branch
-  of migrateOldCollections() then closed the new meta storage directly.
-- runStartedMigration() closed all open storage instances in its finally
-  block without waiting for the canceled replications, which cancel() waits
-  for before it closes them.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
 
-The running batch then called findDocumentsById() or bulkWrite() on a closed
-storage instance. On the remote storage such a request is never answered, so
-cancel() waited forever for the replication queue and database.close() never
-resolved. Now both places leave the storage instances to cancel(), or wait
-until the canceled replications have finis
+* FoundationDB query(): create the bounds and the collector outside of the retried transaction
 
-**File**: `orga/changelog/fix-migration-close-hangs-with-replication-meta.json` (added, +11/-0)
+doTransaction() runs the callback again on a retryable read error.
+The query shifted the outer range bounds inside the callback and
+pushed into a collector that was created outside of it, so a retry
+moved the bounds twice and kept the documents of the failed attempt.
+Also name the right trial SQLite limit in the new test.
+
+Co-Authored-By: Claude Opus 5.5 <[
+
+**File**: `orga/changelog/fix-foundationdb-retried-transaction-duplicate-errors.json` (added, +11/-0)
 ```diff
 @@ -0,0 +1,11 @@
 +{
 +    "$schema": "./schema.json",
-+    "text": "FIX `close()` never resolved on the remote storage when the database was closed while the schema migration migrated the replication state of the collection, because the canceled migration closed its storage instances before the running batch had finished",
++    "text": "FIX FoundationDB RxStorage `bulkWrite()` returned the same `409` conflict error twice, and `cleanup()` and `query()` could return a wrong result, when FoundationDB retried a transaction that conflicted with a parallel write",
 +    "links": [
 +        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10154",
-+            "linkText": "#10154"
++            "url": "https://github.com/pubkey/rxdb/pull/10188",
++            "linkText": "#10188"
 +        }
 +    ],
-+    "priority": 3
++    "priority": 5
 +}
 ```
 
-**File**: `src/plugins/migration-schema/rx-migration-state.ts` (modified, +7/-1)
+**File**: `src/plugins/storage-foundationdb/foundationdb-query.ts` (modified, +21/-27)
 ```diff
-@@ -115,6 +115,7 @@ export class RxMigrationState {
-      */
-     public openStorageInstances = new Set<RxStorageInstance<any, any, any>>();
-     public canceled: boolean = false;
-+    private replicationsStopped: Promise<unknown> = PROMISE_RESOLVE_TRUE;
-     private resolveCanceled: () => void = () => { };
-     /**
-      * Resolves when the migration is canceled,
-@@ -274,6 +275,7 @@ export class RxMigrationState {
-         } finally {
-             this.stopHeartbeat();
-             if (this.canceled) {
-+                await this.replicationsStopped;
-                 await this.closeOpenStorageInstances();
-             }
-             /**
-@@ -432,6 +434,9 @@ export class RxMigrationState {
-                         connectedInstance.newStorage,
-                         batchSize
-                     );
-+                    if (this.canceled) {
-+                        return;
-+                    }
-                     this.openStorageInstances.delete(connectedInstance.newStorage);
-                     await connectedInstance.newStorage.close();
-                 })
-@@ -924,7 +929,7 @@ export class RxMigrationState {
-         this.stopHeartbeat();
-         const interrupted = this.collection.migrationInProgress;
-         this.collection.migrationInProgress = false;
--        await Promise.all(
-+        this.replicationsStopped = Promise.all(
-             Array.from(this.replicationStates.values())
-                 .map(async (state) => {
-                     await cancelRxStorageReplication(state).catch(() => { });
-@@ -947,6 +952,7 @@ export class RxMigrationState {
-                     }
-                 })
-         );
-+        await this.replicationsStopped;
-         await this.updateStatusQueue.catch(() => { });
+@@ -60,30 +60,30 @@ export async function queryFoundationDB<RxDocType>(
+         indexForName,
+         upperBound
+     );
+-    /**
+-     * When the index does not provide the sort order,
+-     * only the first skip+limit documents in sort order are kept
+-     * while iterating over the range.
+-     */
+-    const collector = mustManuallyResort
+-        ? createTopKDocumentsCollector<RxDocumentData<RxDocType>>(
+-            getSortComparator(instance.schema, preparedQuery.query),
+-            skip,
+-            query.limit
+-        )
+-        : undefined;
+-    let result: RxDocumentData<RxDocType>[] = await dbs.root.doTransaction(async (tx: any) => {
++    if (!queryPlan.inclusiveStart) {
++        lowerBoundString = changeIndexableStringByOneQuantum(lowerBoundString, 1);
++    }
++    if (queryPlan.inclusiveEnd) {
++        upperBoundString = changeIndexableStringByOneQuantum(upperBoundString, +1);
++    }
++    const sortComparator = mustManuallyResort ? getSortComparator(instance.schema, preparedQuery.query) : undefined;
++    const result: RxDocumentData<RxDocType>[] = await dbs.root.doTransaction(async (tx: any) => {
+         const innerResult: RxDocumentData<RxDocType>[] = [];
++        /**
++         * When the index does not provide the sort order,
++         * only the first skip+limit documents in sort order are kept
++         * while iterating over the range.
++         */
++        const collector = sortComparator
++            ? createTopKDocumentsCollector<RxDocumentData<RxDocType>>(
++                sortComparator,
++                skip,
++                query.limit
++            )
++            : undefined;
+         const indexTx = tx.at(indexDB.subspace);
+         const mainTx = tx.at(dbs.main.subspace);
  
-         /**
+-        if (!queryPlan.inclusiveStart) {
+-            lowerBoundString = changeIndexableStringByOneQuantum(lowerBoundString, 1);
+-        }
+-        if (queryPlan.inclusiveEnd) {
+-            upperBoundString = changeIndexableStringByOneQuantum(upperBoundString, +1);
+-        }
+-
+         const range = indexTx.getRangeBatch(
+             lowerBoundString,
+             upperBoundString,
+@@ -145,14 +145,8 @@ export async function queryFoundationDB<RxDocType>(
+                 }
+             });
+         }
+-        return innerResult;
++        return collector ? collector.getResult() : innerResult.slice(skip, skipPlusLimit);
+     });
+-    if (collector) {
+-        result = collector.getResult();
+-    } else {
+-        // apply skip and limit boundaries.
+-        result = result.slice(skip, skipPlusLimit);
+-    }
+ 
+     return {
+         documents: result
 ```
 
-**File**: `test/unit/migration-schema.test.ts` (modified, +39/-0)
+**File**: `src/plugins/storage-foundationdb/rx-storage-instance-foundationdb.ts` (modified, +4/-5)
 ```diff
-@@ -4287,6 +4287,45 @@ describe('migration-schema.test.ts', function () {
-                 assert.strictEqual(await isSettled(startPromise), true, 'startMigration() must settle');
-                 await state.db.close();
+@@ -148,7 +148,6 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
+                     writeBatch,
+                     context
+                 );
+-                ret.error = ret.error.concat(categorized.errors);
  
-+                await ensureMigrationContinuesAfterReopen(dbName, storage);
-+            });
-+            it('must settle close() when the database is closed while the replication state of the collection is migrated', async () => {
-+                const dbName = randomToken(10);
-+                const storage = config.storage.getStorage();
-+                await createClosingTestState(dbName, storage);
-+
-+                const dbWithReplication = await createRxDatabase({
-+                    name: dbName,
-+                    storage
-+                });
-+                await dbWithReplication.addCollections({
-+                    items: { schema: schema0 }
-+                });
-+                const replicationState = replicateRxCollection<any, any>({
-+                    collection: dbWithReplication.items,
-+                    replicationIdentifier: 'close-during-migration',
-+                    live: false,
-+                    waitForLeadership: false,
-+                    push: {
-+                        handler: () => Promise.resolve([])
-+                    }
-+                });
-+                ensureReplicationHasNoErrors(replicationState);
-+                await replicationState.awaitInitialReplication();
-+                await replicationState.cancel();
-+                await dbWithReplication.close();
-+
-+                const state = await openWithHeldStrategy(dbName, storage);
-+                const startPromise = state.db.items.startMigration();
-+                startPromise.catch(() => { });
-+                await state.started;
-+
-+                const closePromise = state.db.close();
-+                await Promise.race([closePromise, wait(100)]);
-+                state.release();
-+                assert.strictEqual(await isSettled(closePromise), true, 'close() must settle');
-+                assert.strictEqual(await isSettled(startPromise), true, 'startMigration() must settle');
-+
-                 await ensureMigrationContinuesAfterReopen(dbName, storage);
+                 // INSERTS
+                 categorized.bulkInsertDocs.forEach(writeRow => {
+@@ -203,6 +202,7 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
+                 });
              });
+             categorized = ensureNotFalsy(categorized);
++            ret.error = ret.error.concat(categorized.errors);
+             /**
+              * The events must be emitted AFTER the transaction
+              * has finished.
+@@ -313,8 +313,8 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
+                 maxDeletionTime
+             ]
+         );
+-        let noMoreUndeleted: boolean = true;
+-        await dbs.root.doTransaction(async (tx: any) => {
++        return dbs.root.doTransaction(async (tx: any) => {
++            let noMoreUndeleted = true;
+             const batchSize = ensureNotFalsy(this.settings.batchSize);
+             const indexTx = tx.at(indexMeta.db.subspace);
+             const mainTx = tx.at(dbs.main.subspace);
+@@ -343,9 +343,8 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
+                     });
+                 });
+             docIds.forEach((id: string) => mainTx.delete(id));
++            return noMoreUndeleted;
          });
+-
+-        return noMoreUndeleted;
+     }
+     async close() {
+         if (this.closed) {
+```
+
+**File**: `test/unit/rx-storage-implementations.test.ts` (modified, +55/-0)
+```diff
+@@ -1250,6 +1250,61 @@ describe('rx-storage-implementations.test.ts (implementation: ' + config.storage
+                 await instanceA.close();
+                 await instanceB.close();
+             });
++            it('parallel bulkWrite() calls from two instances must return each conflict error only once', async () => {
++                const databaseName = randomToken(12);
++                const collectionName = randomToken(12);
++                const storage = config.storage.getStorage();
++                const createInstance = () => storage.createStorageInstance<TestDocType>({
++                    databaseInstanceToken: randomToken(10),
++                    databaseName,
++                    collectionName,
++                    schema: getPseudoSchemaForVersion<TestDocType>(0, 'key'),
++                    options: {},
++                    multiInstance: true,
++                    devMode: true
++                });
++                const instanceA = await createInstance();
++                const instanceB = await createInstance();
++
++                /**
++                 * The trial SQLite storage throws SQL2
++                 * when it contains more than 500 documents.
++                 */
++                const rounds = 10;
++                const docsPerRound = config.storage.name === 'sqlite-trial' ? 20 : 200;
++
++                const existingDoc = getWriteData({ key: 'existing' });
++                const insertResult = await instanceA.bulkWrite([{ document: existingDoc }], testContext);
++                assert.deepStrictEqual(insertResult.error, []);
++
++                for (let round = 0; round < rounds; round++) {
++                    const ids = new Array(docsPerRound).fill(0).map((_v, i) => 'r' + round + '-' + i);
++                    const results = await Promise.all(
++                        [instanceA, instanceB].map(instance => instance.bulkWrite(
++                            [
++                                { document: getWriteData({ key: existingDoc.key }) },
++                                ...ids.map(key => ({ document: getWriteData({ key }) }))
++                            ],
++                            testContext
++                        ))
++                    );
++                    results.forEach(result => {
++                        const errorIds = result.error.map(err => {
++                            assert.strictEqual(err.status, 409);
++                            return err.documentId;
++                        });
++                        assert.strictEqual(new Set(errorIds).size, errorIds.length, 'round ' + round + ' has duplicate errors');
++                        assert.ok(errorIds.includes(existingDoc.key));
++                    });
++                    assert.strictEqual(
++                        results[0].error.length + results[1].error.length,
++                        docsPerRound + 2
++                    );
++                }
++
++                await instanceA.close();
++                await instanceB.close();
++            });
+             it('must store a document that is inserted as already deleted', async () => {
+                 const storageInstance = await config.storage.getStorage().createStorageInstance<TestDocType>({
+                     databaseInstanceToken: randomToken(10),
 ```
 
 ---
 
-### Incident Patch 3: `d5356fd8` (2026-12-11)
-**Commit Message**: Fix master CI: flaky appwrite batchSize test and out-of-order FoundationDB bulkWrite() (#10183)
+### Incident Patch 3: `b17c82fe` (2026-12-11)
+**Commit Message**: Fix two master CI flakes: onCancel test timing and outdated RxMigrationState status replay (#10186)
 
-* Make the appwrite push.batchSize test independent of how the push batches are timed
+* Fix flaky onCancel tests: start the settle window after the stop finished
 
-On the mongodb storage the test failed in CI with listedIdAmounts [1, 1]
-instead of [1, 1, 1]. The test now checks that every listDocuments()
-request asks for exactly one id, which is what push.batchSize: 1 controls,
-instead of the exact number of requests.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
-* Fix master CI: deterministic appwrite batchSize test, ordered FoundationDB bulkWrite()
-
-- replicateAppwrite() test: the random test data has age 1..100, so a doc with
-  age 99 was not changed by the patch to 99 and not pushed again, which gave
-  [1, 1] instead of [1, 1, 1]. Patch to 999 instead.
-- FoundationDB RxStorage: bulkWrite() awaits attachment data before its
-  transaction, so concurrent calls could commit out of order. Queue the
-  writes like the DenoKV and MongoDB storages do.
+With the random-delay memory storage, remove() can take longer than the
+200ms window in which the awaitInSync() promises were allowed to settle,
+so the default call was still pending when the test read it.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
 
-* Link changelo
+* FIX RxMigrationState.$ replayed an outdated status to new subscribers
 
-**File**: `orga/changelog/foundationdb-bulkwrite-order.json` (added, +11/-0)
+shareReplay() was placed after the async concatMap() that releases the
+write block, so a subscriber that joined while the DONE status was still
+in the concatMap() got the previous RUNNING status replayed. This made
+getStatus() return RUNNING after migratePromise() had resolved.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+* Link changelog to #10186
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `orga/changelog/fix-migration-state-replays-outdated-status.json` (added, +11/-0)
 ```diff
 @@ -0,0 +1,11 @@
 +{
 +    "$schema": "./schema.json",
-+    "text": "FIX FoundationDB RxStorage could commit a later `bulkWrite()` before an earlier one that had to read attachment data first, so `getChangedDocumentsSince()` could miss a document",
++    "text": "FIX `RxMigrationState.getStatus()` and new subscribers of `RxMigrationState.$` could get an outdated `RUNNING` status after `migratePromise()` had already resolved with `DONE`",
 +    "links": [
 +        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10183",
-+            "linkText": "#10183"
++            "url": "https://github.com/pubkey/rxdb/pull/10186",
++            "linkText": "#10186"
 +        }
 +    ],
 +    "priority": 4
 +}
 ```
 
-**File**: `src/plugins/storage-foundationdb/rx-storage-instance-foundationdb.ts` (modified, +11/-1)
+**File**: `src/plugins/migration-schema/rx-migration-state.ts` (modified, +7/-2)
 ```diff
-@@ -66,6 +66,7 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
- 
-     public closed?: Promise<void>;
-     private changes$: Subject<EventBulk<RxStorageChangeEvent<RxDocumentData<RxDocType>>, RxStorageDefaultCheckpoint>> = new Subject();
-+    private writeQueue: Promise<any> = PROMISE_RESOLVE_VOID;
- 
-     constructor(
-         public readonly storage: RxStorageFoundationDB,
-@@ -79,7 +80,16 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
-         this.primaryPath = getPrimaryFieldOfPrimaryKey(this.schema.primaryKey);
+@@ -175,6 +175,12 @@ export class RxMigrationState {
+              * without changing its data, which must not emit here.
+              */
+             distinctUntilChanged((a, b) => deepEqual(a, b)),
++            /**
++             * The replay must be placed before the async concatMap(),
++             * otherwise a new subscriber would get the previous status replayed
++             * while the newer status still waits inside of the concatMap().
++             */
++            shareReplay(RXJS_SHARE_REPLAY_DEFAULTS),
+             /**
+              * When another instance has finished the migration,
+              * the write block must be released before the DONE status
+@@ -184,8 +190,7 @@ export class RxMigrationState {
+             concatMap(async (status) => {
+                 await this.releaseWriteBlockWhenDoneElsewhere(status);
+                 return status;
+-            }),
+-            shareReplay(RXJS_SHARE_REPLAY_DEFAULTS)
++            })
+         );
      }
  
--    async bulkWrite(
-+    bulkWrite(
-+        documentWrites: BulkWriteRow<RxDocType>[],
-+        context: string
-+    ): Promise<RxStorageBulkWriteResponse<RxDocType>> {
-+        const ret = this.writeQueue.then(() => this._bulkWrite(documentWrites, context));
-+        this.writeQueue = ret.catch(() => { });
-+        return ret;
-+    }
-+
-+    private async _bulkWrite(
-         documentWrites: BulkWriteRow<RxDocType>[],
-         context: string
-     ): Promise<RxStorageBulkWriteResponse<RxDocType>> {
 ```
 
-**File**: `test/unit/replication.test.ts` (modified, +2/-2)
+**File**: `test/unit/replication.test.ts` (modified, +38/-19)
 ```diff
-@@ -4918,11 +4918,11 @@ describe('replication.test.ts', () => {
-             assert.strictEqual(serverDocs.size, 3);
+@@ -1416,24 +1416,35 @@ describe('replication.test.ts', () => {
+         });
+         describe('.awaitInSync() and .awaitInitialReplication() with onCancel', () => {
+             type Settled = 'resolved' | 'pending' | string;
+-            async function getSettled(promise: Promise<any>): Promise<Settled> {
++            function trackSettled(promise: Promise<any>): () => Settled {
+                 let settled: Settled = 'pending';
+                 promise.then(
+                     () => settled = 'resolved',
+                     (err: any) => settled = 'rejected:' + err.code
+                 );
+-                await wait(isFastMode() ? 200 : 500);
+-                return settled;
++                return () => settled;
+             }
++            /**
++             * Calls awaitFn() once per onCancel value, then runs beforeWait()
++             * and only afterwards waits for the promises to settle,
++             * so that a slow beforeWait() (like remove() on a slow storage)
++             * does not use up the time in which the promises can settle.
++             */
+             async function getSettledByOnCancel(
+-                awaitFn: (onCancel?: ReplicationAwaitOnCancel) => Promise<any>
++                awaitFn: (onCancel?: ReplicationAwaitOnCancel) => Promise<any>,
++                beforeWait?: () => Promise<any>
+             ) {
+-                const [defaultResult, resolveResult, rejectResult, pendingResult] = await Promise.all([
+-                    getSettled(awaitFn()),
+-                    getSettled(awaitFn('resolve')),
+-                    getSettled(awaitFn('reject')),
+-                    getSettled(awaitFn('pending'))
+-                ]);
++                const getters = [
++                    trackSettled(awaitFn()),
++                    trackSettled(awaitFn('resolve')),
++                    trackSettled(awaitFn('reject')),
++                    trackSettled(awaitFn('pending'))
++                ];
++                if (beforeWait) {
++                    await beforeWait();
++                }
++                await wait(isFastMode() ? 200 : 500);
++                const [defaultResult, resolveResult, rejectResult, pendingResult] = getters.map(getSettled => getSettled());
+                 return {
+                     default: defaultResult,
+                     resolve: resolveResult,
+@@ -1513,10 +1524,13 @@ describe('replication.test.ts', () => {
+                     await localCollection.insert(schemaObjects.humanWithTimestampData());
+                     await firstValueFrom(replicationState.error$);
  
-             const localDocs = await localCollection.find().exec();
--            await Promise.all(localDocs.map(doc => doc.incrementalPatch({ age: 99 })));
-+            await Promise.all(localDocs.map(doc => doc.incrementalPatch({ age: 999 })));
-             await runPush();
- 
-             const serverDocsArray = Array.from(serverDocs.values());
--            assert.ok(serverDocsArray.every(doc => doc.age === 99 && doc.modified === true));
-+            assert.ok(serverDocsArray.every(doc => doc.age === 999 && doc.modified === true));
-             assert.deepStrictEqual(listedIdAmounts, [1, 1, 1]);
- 
-             await localCollection.database.close();
+-                    const awaitedBeforeStop = getSettledByOnCancel(onCancel => replicationState.awaitInSync(onCancel));
+-                    await replicationState[stopMethod]();
+-
+-                    assert.deepStrictEqual(await awaitedBeforeStop, CANCELED_AFTER_INITIAL);
++                    assert.deepStrictEqual(
++                        await getSettledByOnCancel(
++                            onCancel => replicationState.awaitInSync(onCancel),
++                            () => replicationState[stopMethod]()
++                        ),
++                        CANCELED_AFTER_INITIAL
++                    );
+                     assert.deepStrictEqual(
+                         await getSettledByOnCancel(onCancel => replicationState.awaitInSync(onCancel)),
+                         CANCELED_AFTER_INITIAL
+@@ -1535,11 +1549,16 @@ describe('replication.test.ts', () => {
+                         pull: { handler: getPullHandler(remoteCollection) },
+                         push: { handler: () => new Promise<any>(() => { }) }
+                     });
+-                    const awaitedBeforeStop = getSettledByOnCancel(onCancel => replicationState.awaitInitialReplication(onCancel));
+-                    await wait(50);
+-                    await replicationState[stopMethod]();
+-
+-                    assert.deepStrictEqual(await awaitedBeforeStop, CANCELED_BEFORE_INITIAL);
++                    assert.deepStrictEqual(
++                        await getSettledByOnCancel(
++                            onCancel => replicationState.awaitInitialReplication(onCancel),
++                            async () => {
++                                await wait(50);
++                                await replicationState[stopMethod]();
++                            }
++                        ),
++                        CANCELED_BEFORE_INITIAL
++                    );
+                     assert.deepStrictEqual(
+                         await getSettledByOnCancel(onCancel => replicationState.awaitInitialReplication(onCancel)),
+                         CANCELED_BEFORE_INITIAL
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10183** (2026-12-11): Fix master CI: flaky appwrite batchSize test and out-of-order FoundationDB bulkWrite() (@pubkey)
-- **PR #10182** (2026-12-11): Close the renderer message channel in the destroyed-renderer test (@pubkey)
-- **PR #10181** (2026-12-11): FIX schema migration kept closed collections in memory while the database stayed open (@pubkey)
-- **PR #10180** (2026-12-11): FIX wrong text in the SC1 error message (@pubkey)
-- **PR #10179** (2026-12-11): FIX replicateAppwrite() ignored the push options batchSize, modifier, initialCheckpoint and waitBeforePersist (@pubkey)
-- **PR #10178** (2026-12-11): FIX addState() with validate-ajv-standalone threw VD3 (@pubkey)
+- **PR #10208** (2026-12-13): Update vue monorepo to v3.5.47 (@renovate[bot])
+- **PR #10207** (2026-12-13): Update dependency react-native-gesture-handler to v3.5.1 (@renovate[bot])
+- **PR #10206** (2026-12-13): Update dependency playwright-core to v1.65.2 (@renovate[bot])
+- **PR #10194** (2026-12-12): Update dependency fake-indexeddb to v6.2.9 (@renovate[bot])
+- **PR #10193** (2026-12-12): Update dependency @ionic/angular to v9.0.15 (@renovate[bot])
+- **PR #10192** (2026-12-12): FIX Google Drive and OneDrive replication stops pulling when many files share one modified time (@pubkey)
 
 ---
 
@@ -1481,27 +1625,27 @@ Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remote storage exposed from an RxDatabase rewrote the revision of client writes
+## X. unhandled rejections when Google Drive or OneDrive signaling messages cannot be 
 
 **RULE**:
-When implementing operations in `orga/changelog/fix-remote-storage-database-mode-revision.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `orga/changelog/fix-google-drive-onedrive-signaling-unhandled-rejection.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `311179ac`: remote storage exposed from an RxDatabase rewrote the revision of client writes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `851e37b0`: unhandled rejections when Google Drive or OneDrive signaling messages cannot be sent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/fix-remote-storage-database-mode-revision.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/fix-google-drive-onedrive-signaling-unhandled-rejection.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 {
     "$schema": "./schema.json",
-    "text": "FIX the remote RxStorage and the remote WebSocket storage stored a different `_rev` and `_meta.lwt` than the client wrote when the remote side was exposed from an `RxDatabase`. The exposed collection rewrote the revision of each write, so `doc.patch()` and other non-incremental writes on the client threw a `CONFLICT` error after the first write of a document",
+    "text": "FIX Google Drive and OneDrive replication caused unhandled promise rejections that crash Node.js and Electron when a WebRTC signaling message could not be sent, for example while the network is down",
     "links": [
         {
-            "url": "https://github.com/pubkey/rxdb/pull/10138",
-            "linkText": "#10138"
+            "url": "https://github.com/pubkey/rxdb/pull/10191",
+            "linkText": "#10191"
         }
     ],
     "priority": 5
@@ -1515,7 +1659,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `311179ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `851e37b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

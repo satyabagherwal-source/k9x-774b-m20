@@ -18665,3 +18665,7 @@ Every entry in this ledger must capture:
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `2efa8c75` | Multi-dimensional audit evidence | 2026-12-13T10:48:39.694Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `1d46c491` | Multi-dimensional audit evidence | 2026-12-13T10:48:41.849Z |
 | `learn-dom-h-a9a95fcc` | `project://react-navigation-react-navigation` | `2efa8c75` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-13T10:49:20.016Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `c3d9190e` | Multi-dimensional audit evidence | 2026-12-13T11:02:07.722Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2bb05acf` | Multi-dimensional audit evidence | 2026-12-13T11:02:17.440Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `7eef1589` | Multi-dimensional audit evidence | 2026-12-13T11:03:35.220Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-13T11:07:00.777Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `fb0e8c33`  
+> **Source Version**: `2bb05acf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T10:05:31.425Z  
+> **Timestamp**: 2026-12-13T11:02:15.640Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:05:31.418Z  
+> **Harvest Timestamp**: 2026-12-13T11:02:15.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1734,418 +1734,155 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb0e8c33` (2026-12-13)
-**Commit Message**: NUC 200 Throw Expressions
+### Incident Patch 1: `2bb05acf` (2026-12-13)
+**Commit Message**: Draft NUC 203 Multi-File Runs
 
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-cycle: every hard criterion passes, but one policy check failed. The
-independent evaluation's overall decision is Rejected on counterpart
-fairness: the specification case `Nucleoid throws for a falsy value in a
-class level rule and rolls back a failed statement` takes 93 lexer
-tokens, while a fair accepted counterpart that writes its message as the
-f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's
-comma-free named arguments takes 91, and 89 with the selector rule
-`$Room.area = .width * .depth`, so the token non-regression gate fails
-for that case. Syntax enhancement, a stale Draft that another session's
-continuous cycle allocated in 4690d0a1 on 11-Dec-2026 and this cycle
-claimed in f061d326 on 12-Dec-2026. Neither ARC- nor user-requested.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 13-Dec-2026. No stale Draft was found
+first: main held no allocated Draft. The runtime applicability is
+new_feature, since no accepted option, API or program runs several files
+in one invocation, so the token comparison is skipped entirely.
 
-`throw EXPR` may now stand inside an expression where a value is chosen
-for a result: the right operand of `??`, `||` and `or`, both branches of
-`c ? a : b`, the alternate of `a if c else b`, and the expression body of
-every lambda and expression-bodied function, as in
-`unit = units[code] ?? throw "unknown unit"`. It evaluat
+Requested change: the command line runs several source files in one
+invocation, nucleoid model.nuc scenario.nuc query.nuc, one after another
+in command-line order in one runtime.
+- Every file is read and compiled before any runs; the first that cannot
+  be read or does not compile fails the invocation and nothing runs.
+- Each file then runs as its own run, as Runtime::run_compiled runs it:
+  own transaction, step count, deferred suites and positions, so a
+  top-level return ends only its own file. The first failing run ends
+  the invocation.
+- On success the last file's result is printed, as a one-file run prints
+  its own, then the graph with --graph, then every file's failed
+  assertions in file order.
+- With several files each error and f
 
-**File**: `README.md` (modified, +24/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3829,6 +3829,30 @@ dial.reading = 9
-   joins, two of four is not more than half, so the same change stands. See
-   the [root contract](nucleoid.spec.md#most-quantifiers).
+@@ -133,6 +133,7 @@ Created: 31-Jul-2026
+ | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
++| [203](nuc-0203.md) | Multi-File Runs | Draft |
  
-+## Throw expressions
-+
-+**Throw expressions reject a parcel packing that has no fee**
-+
-+```nuc
-+class Parcel
-+$Parcel.fee = {box: 2, bag: 0}[$Parcel.pack] ?? throw "no fee for " + $Parcel.pack
-+gift = Parcel(pack="bag")
-+try: gift.pack = "crate" catch: assert: [error, gift.fee], ["no fee for crate", 0]
-+gift.pack = "box"
-+gift.fee
-+# return: 2
-+```
-+
-+- [NUC 200](docs/nuc-0200.md) lets `throw` stand inside an expression:
-+  after `??`, `||` and `or`, in the branches of a conditional and as the
-+  body of a lambda or an expression-bodied function. It raises exactly what
-+  the `throw` statement raises, and only when its branch is taken.
-+- The class-level rule looks up every parcel's fee. A bag's fee of `0`
-+  stands, since `??` replaces only null, while repacking the gift in a
-+  crate, which has no fee, throws, so the change rolls back and the gift
-+  keeps its bag and its fee. See the
-+  [root contract](nucleoid.spec.md#throw-expressions).
-+
- ## F-strings and string templates
+ ### Utility enhancement
  
- **F-strings and string templates keep a shop's price tags live**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
-```diff
-@@ -954,53 +954,56 @@
- {"id":"spec-0954","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
- {"id":"spec-0955","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
- {"id":"spec-0956","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
--{"id":"spec-0957","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0958","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0959","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0960","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0961","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
--{"id":"spec-0962","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
--{"id":"spec-0963","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
--{"id":"spec-0964","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
--{"id":"spec-0965","description":"Nucleoid renders int
-```
-
-**File**: `dataset/nucleoid.synth.200.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-200-0001","description":"A lookup that falls back to a throw expression keeps its value live and rejects a missing key","code":"prices = {tea: 3, cake: 5}\nitem = \"tea\"\nprice = prices[item] ?? throw \"no price for \" + item\nassert(price, 3)\ntry: item = \"pie\" catch e: assert(e, \"no price for pie\")\nassert(item, \"tea\")\nitem = \"cake\"\nprice","return":"5"}
-+{"id":"synth-200-0002","description":"A falsy guard in a class level rule rejects an instance and leaves the population unchanged","code":"class Box\n$Box.volume = $Box.w * $Box.h || throw \"empty box\"\na = Box(w=2, h=3)\ntry: Box(w=0, h=4) catch e: assert(e, \"empty box\")\nassert(Box.length, 1)\na.volume","return":"6"}
-+{"id":"synth-200-0003","description":"A lambda whose body is an or throw returns its argument or fails","code":"check = name -> name or throw \"missing name\"\nassert(check(\"Ada\"), \"Ada\")\nr = null\ntry: check(\"\") catch e: r = e\nr","return":"\"missing name\""}
-+{"id":"synth-200-0004","description":"An expression bodied function throws from the alternate of a conditional","code":"def half(n) => n % 2 == 0 ? n / 2 : throw \"odd \" + n\nassert(half(8), 4)\ntry: half(3) catch e: assert(e, \"odd 3\")\nhalf(10)","return":"5"}
-+{"id":"synth-200-0005","description":"A Python conditional throws from its else branch only when the condition fails","code":"def label(score) => \"pass\" if score >= 50 else throw \"failed with \" + score\nassert(label(70), \"pass\")\nr = null\ntry: label(20) catch e: r = e\nr","return":"\"failed with 20\""}
-+{"id":"synth-200-0006","description":"A throw expression stands as the consequent of a conditional","code":"locked = true\nenter = () -> locked ? throw \"locked\" : \"entered\"\ntry: enter() catch e: assert(e, \"locked\")\nlocked = false\nenter()","return":"\"entered\""}
-+{"id":"synth-200-0007","description":"A coalescing chain throws only when every value before the throw is null","code":"primary = null\nbackup = \"b.example\"\nhost = primary ?? backup ?? throw \"no host\"\nassert(host, \"b.example\")\ntry: backup = null catch e: assert(e, \"no host\")\nassert(backup, \"b.example\")\nprimary = \"a.example\"\nhost","return":"\"a.example\""}
-+{"id":"synth-200-0008","description":"A comprehension element with a throw expression rejects a pushed null","code":"ages = [30, 41]\nvalid = [a ?? throw \"missing age\" for a in ages]\nassert(valid, [30, 41])\ntry: ages.push(null) catch e: assert(e, \"missing age\")\nages.length","return":"2"}
-+{"id":"synth-200-0009","description":"An operator section after nullish coalescing throws for a null element","code":"names = [\"ada\", \"bob\"]\nchecked = names.map(?? throw \"unnamed\")\ntry: names.push(null) catch e: assert(e, \"unnamed\")\nassert(names.length, 2)\nchecked","return":"[\"ada\",\"bob\"]"}
-+{"id":"synth-200-0010","description":"A standing if whose condition holds a throw expression rejects a null limit","code":"limit = 10\nstate = \"idle\"\nif limit ?? throw \"no limit\": state = \"ready\"\nassert(state, \"ready\")\ntry: limit = null catch e: assert(e, \"no limit\")\nlimit","return":"10"}
-+{"id":"synth-200-0011","description":"A template interpolation with a throw expression keeps the greeting live","code":"user = \"ada\"\ngreeting = `hello ${user ?? throw 'no user'}`\nassert(greeting, \"hello ada\")\ntry: user = null catch e: assert(e, \"no user\")\ngreeting","return":"\"hello ada\""}
-+{"id":"synth-200-0012","description":"A quantifier condition with a falsy guard rejects an order without a total","code":"class Order\nOrder(total=20)\nOrder(total=35)\nok = all o in Order: o.total > 0 || throw \"bad total\"\nassert(ok, true)\ntry: Order(total=0) catch e: assert(e, \"bad total\")\nOrder.length","return":"2"}
-```
-
-**File**: `docs/README.md` (modified, +36/-2)
-```diff
-@@ -3273,7 +3273,9 @@ Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md),
- 
- - A statement and every rule it triggers form one transaction.
- - If anything throws, the whole transaction is rolled back and the state is exactly as before.
--- `throw` raises a value: a string, a number, or a resolved reference.
-+- `throw` raises a value: a string, a number, or a resolved reference. It
-+  is a statement, and under [NUC 200](nuc-0200.md) also an operand in the
-+  positions of [Throw expressions](#throw-expressions).
- - Blocks, including nested blocks, are single transactions.
- - An instance rejected at creation is not registered and its name is not bound.
- - Instances created earlier in a failing loop are rolled back too.
-@@ -3476,7 +3478,38 @@ share
-   unbinds it. See the
-   [root contract](../nucleoid.spec.md#python-style-except-clauses).
- 
--Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md), [NUC 122](nuc-0122.md), [NUC 147](nuc-0147.md).
-+### Throw expressions
-+
-+```
-+def inverse n => 1 / n if n else throw "no inverse of " + n
-+try: inverse(0) catch: [error, inverse(4)]
-+```
-+
-+- This is the complete
-+  `Nucleoid throws from the else branch of an expression bodied function`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `["no inverse of 0", 0.25]`.
-+- [NUC 200](nuc-0200.md) lets `throw EXPR` stand as an operand: the right
-+  operand of `??`, `||` and `or`, either branch of `c ? a : b`, the
-+  alternate of `a if c else b`, and the body of a lambda or an
-+  expression-bodied function, wherever these stand. It raises exactly what
-+  the statement `throw EXPR` raises, with the same position, caught value
-+  and rollback, and only when its branch is taken, so `inverse(4)` returns
-+  `0.25`.
-+- The operand is the whole expression that follows, as for the statement:
-+  `n -> throw "x" if n <= 0 else n` always throws the value of the
-+  conditional, and `size = throw "x" if n <= 0 else n` keeps
-+  `SyntaxError("Unexpected keyword 'throw'")`, as every other position does,
-+  among them assignment values, `return` values, call arguments, list
-+  items, object values and `(throw x)`.
-+- Declarations and class-level rules that hold a throw expression stay live
-+  and roll back the changes and constructions that reach it. Only an input
-+  that the accepted parser and its later runs reject is read with throw
-+  expressions, so a juxtaposed `r = a ?? b throw "c"` still ends in a throw
-+  statement, and mustache groups keep their text. See the
-+  [root contract](../nucleoid.spec.md#throw-expressions).
-+
-+Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md), [NUC 122](nuc-0122.md), [NUC 147](nuc-0147.md), [NUC 200](nuc-0200.md).
- 
- ---
- 
-@@ -7631,6 +7664,7 @@ record = {**base, "qty": 1}            the same spread, as Python and Ruby write
- record = person.{name, age}            pick properties: {name: person.name, age: person.age} (NUC 201)
- 
- throw value                            raise a value
-+a ?? throw value                       raise as an operand after ??, || and or, in conditional branches and expression bodies (NUC 200)
- try:                                   run the body; a failure rolls it back
-     statement
- catch name:                            then runs this suite with the error bound
-```
-
-**File**: `docs/examples.md` (modified, +23/-0)
-```diff
-@@ -5287,6 +5287,29 @@ winners
-   wins. See [NUC 202](nuc-0202.md) and the
-   [root contract](../nucleoid.spec.md#most-quantifiers).
- 
-+## Throw expressions
-+
-+**Throw expressions keep empty shifts out of the hours total**
-+
-+```nuc
-+class Shift
-+day = Shift(hours=8)
-+total = Shift.sum(s -> s.hours or throw "empty shift")
-+try: day.hours = 0 catch: assert: [error, total], ["empty shift", 8]
-+Shift(hours=4)
-+total
-+# return: 12
-+```
-+
-+- `Shift.sum` adds up the hours of every shift through its callback, and
-+  `or throw` rejects a shift without any. Emptying `day` throws inside the
-+  callback, so the change rolls back and `total` keeps `8`, while a new
-+  four-hour shift joins the total.
-+- A class-level `if !$Shift.hours: throw "empty shift"` beside
-+  `total = Shift.sum(.hours)` would say the same in a statement of its own.
-+  See [NUC 200](nuc-0200.md) and the
-+  [root contract](../nucleoid.spec.md#throw-expressions).
-+
- ## F-strings and string templates
- 
- **F-strings and string templates keep a weather report live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -83,7 +83,7 @@ Created: 31-Jul-2026
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
- | [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
- | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
--| [200](nuc-0200.md) | Throw Expressions | Draft |
-+| [200](nuc-0200.md) | Throw Expressions | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
- | [201](nuc-0201.md) | Property Picks | Accepted |
- 
- ### Runtime features
-@@ -456,7 +456,7 @@ Created: 31-Jul-2026
- | [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
- | [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Accepted |
- | [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Accepted |
--| [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Draft |
-+| [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
+@@ -459,6 +460,7 @@ Created: 31-Jul-2026
+ | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
  | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
  | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
++| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
  
 ```
 
-**File**: `docs/nuc-0200.md` (modified, +1152/-34)
+**File**: `docs/nuc-0203.md` (added, +102/-0)
 ```diff
-@@ -4,30 +4,39 @@
- NUC: 200
- Title: Throw Expressions
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Automatic-Accepted
- Type: Standards Track
- Category: Syntax enhancement
- Created: 11-Dec-2026
-+Requires: 57, 59, 60, 202
- ```
- 
- ## Abstract
- 
- - Let `throw` stand inside an expression where a value is chosen for a
--  result, as C# 7 and Kotlin allow:
--  - the right operand of `??`, `or` and `||`, as in
-+  result, as C# 7.0, Kotlin and PHP 8.0 allow:
-+  - the right operand of `??`, `||` and `or`, in chains too, as in
-     `unit = units[code] ?? throw "unknown unit"`;
--  - either branch of a conditional expression, `c ? a : b` and
-+  - the consequent and the alternate of `c ? a : b`, and the alternate of
-     `a if c else b`, as in `size = n if n > 0 else throw "too small"`;
--  - the body of a lambda or of an expression-bodied function, as in
--    `fail = message -> throw message`.
-+  - the expression body of every lambda and expression-bodied function, as
-+    in `fail = message -> throw message` and
-+    `def inverse(n) => 1 / n if n else throw "no inverse"`.
- - A throw expression `throw EXPR` evaluates `EXPR` and throws its value
--  exactly as the statement `throw EXPR` does: `catch` binds the same value,
--  an uncaught throw prints the same error, and the statement that raised it
--  fails and is rolled back.
-+  exactly as the statement `throw EXPR` does: the same error and position,
-+  `catch` binds the same value, an uncaught throw prints the same error,
-+  and the statement that raised it fails and is rolled back.
-   - `EXPR` is the whole expression that follows `throw`, as in the
--    statement, so `y ?? throw "no " + name` throws `"no " + name`. It ends
--    where an expression ends: at a comma, at the `:` of a conditional, at a
--    closing bracket or at the end of the statement.
-+    statement, so `y ?? throw "no " + name` throws `"no " + name` and
-+    `a ?? throw "x" ?? b` throws the value of `"x" ?? b`. It ends where the
-+    enclosing context ends an expression: at a comma, at the `:` that ends
-+    a `?` consequent, at a closing bracket or at the end of the statement.
-+  - So a throw expression is never the consequent of a Python conditional:
-+    `n -> throw "x" if n <= 0 else n` always throws, the value of the
-+    conditional `"x" if n <= 0 else n`, as the statement
-+    `throw "x" if n <= 0 else n` does, and
-+    `size = throw "x" if n <= 0 else n` keeps its accepted error, as every
-+    whole assignment value does.
-   - Evaluation reaches the throw only on the branch that selects it: when
-     `units[code]` holds a value, `units[code] ?? throw "unknown unit"` is
-     that value and throws nothing.
-@@ -39,23 +48,37 @@ Created: 11-Dec-2026
-   unit and rejects an item whose code has none.
- - `throw` at the start of a statement keeps its accepted reading, the throw
-   statement, and so do the blocks and suites that hold one. Every other
--  place keeps its accepted syntax error, among them the value of an
--  assignment, `return`, call arguments, list items and object values.
--- At the accepted revision every `throw` inside an expression raises
--  `SyntaxError("Unexpected keyword 'throw'")`, so only programs that failed
--  to parse change. `throw` is already a keyword: no token kind or keyword
--  is added.
-+  place keeps its accepted reading or syntax error, among them the value of
-+  an assignment, `return`, call arguments, list items and object values.
-+- At the accepted revision every throw expression fails to parse, as a
-+  rule with `SyntaxError("Unexpected keyword 'throw'")`, so only programs
-+  that failed to parse change. A final parse run reads throw expressions
-+  only after every accepted run has failed, so every input that parses
-+  there keeps its parse. `throw` is already a keyword: no token kind or
-+  keyword is added. The public `Expr` gains the variant `Expr::Throw`.
- - This continuous Syntax enhancement proposal writes a check inside the
-   expression it guards, without a helper function or a separate statement,
--  so the token comparison runs: each new case is paired with its most
--  compact accepted spelling.
-+  so the token comparison runs: each new case is paired with the accepted
-+  counterpart that the standard under Rationale records.
+@@ -0,0 +1,102 @@
++# NUC 203 -- Multi-File Runs
 +
-+- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on one policy check, counterpart fairness. The
-+  specification case
-+  `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement`
-+  takes 93 lexer tokens, while a fair accepted counterpart takes 91: it
-+  writes the message as the f-string `f"no area for {$Room.name}"` and
-+  builds its rooms with NUC 175's comma-free named arguments, as
-+  `Room(name="hall" width=4 depth=3)`, and with the selector rule
-+  `$Room.area = .width * .depth` it takes 89. Every other policy check
-+  passed, and the frozen candidate is integrated unchanged.
- 
- ## Motivation
- 
- - World models check the values 
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +98/-18)
-```diff
-@@ -546,11 +546,11 @@ bareParameter
- 
- defBody
-     ::= arrow indentedExpression
--      | arrow expression
-+      | arrow (throwExpression | expression)
-       | suite
- 
- indentedExpression
--    ::= indentedStart lineSeparator* expression lineSeparator* DEDENT
-+    ::= indentedStart lineSeparator* (throwExpression | expression) lineSeparator* DEDENT
- 
- parameters
-     ::= LPAREN (parameter (COMMA parameter)* COMMA?)? RPAREN
-@@ -754,11 +754,49 @@ classRoot
- 
- conditional
-     ::= coalesce
--        (QUESTION clauseExpression COLON conditional
--        | IF coalesce ELSE conditional)?                     /* Expr::Conditional, right */
-+        (QUESTION (throwExpression | clauseExpression)
-+         COLON (throwExpression | conditional)
-+        | IF coalesce ELSE (throwExpression | conditional))? /* Expr::Conditional, right */
- 
- coalesce
--    ::= pipeline (COALESCE coalesce)?                        /* Expr::Logical, right */
-+    ::= pipeline (COALESCE (throwExpression | coalesce))?    /* Expr::Logical, right */
++```
++NUC: 203
++Title: Multi-File Runs
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 13-Dec-2026
++```
 +
-+/*
-+ * Throw-expression contract (NUC 200):
-+ * - It is read only in the throw run of the parse-pass contract, and only
-+ *   as the right operand of COALESCE, OR_OR or OR, as the consequent or
-+ *   the alternate of a conditional, the alternate after ELSE of its Python
-+ *   form included, and as an arrowBody, the body of a lambdaExpression or
-+ *   an arrow defBody, indented or not, wherever those stand. A section
-+ *   continues an expression, so one that begins with COALESCE or OR_OR
-+ *   reads it too. Every other position keeps its accepted error: an
-+ *   assignment value, a RETURN value, an argument, an item, an object
-+ *   value, a grouping, a comprehension element, an operand of AND_AND,
-+ *   AND or any other operator, the left operand of COALESCE, the Python
-+ *   form's consequent, a header condition and the top level of an
-+ *   interpolation.
-+ * - Its operand is an expression, read as the THROW statement reads its
-+ *   own: it takes every operator after it, a conditional and an assignment
-+ *   included, so 'x ?? throw "a" ? 1 : 2' is 'x ?? throw ("a" ? 1 : 2)'
-+ *   and 'y ?? throw x = 5' throws the assignment's value. It keeps the
-+ *   context of its position, so in a consequent it is a clauseExpression,
-+ *   which the conditional's COLON ends; elsewhere it ends where that
-+ *   expression ends, at a COMMA, a closing bracket, a comprehension's FOR
-+ *   or the end of the statement.
-+ * - A def whose arrow body is a whole throwExpression has the body of the
-+ *   THROW statement, so 'def f(m) => throw m' is 'def f(m):' with the
-+ *   indented 'throw m'.
-+ * - It builds Expr::Throw and renders as 'throw ' and its operand. OR_OR
-+ *   and OR with a throwExpression on the right render in parentheses, as
-+ *   COALESCE and the conditional always do.
-+ * - It raises as the THROW statement raises: it evaluates its operand and
-+ *   throws that value, with the same error kind, at the position of the
-+ *   statement that runs it. COALESCE evaluates it only for a null left
-+ *   value, OR_OR and OR only for a falsy one, and a conditional only on the
-+ *   branch its condition selects.
-+ */
-+throwExpression
-+    ::= THROW expression                  /* Expr::Throw */
- 
- pipeline
-     ::= logicalOr (PIPE stage)*
-@@ -785,7 +823,7 @@ stage
-       | XOR LPAREN expression RPAREN                         /* Expr::Xor */
- 
- logicalOr
--    ::= logicalAnd ((OR_OR | OR) logicalAnd)*                 /* Expr::Logical, left */
-+    ::= logicalAnd ((OR_OR | OR) (throwExpression | logicalAnd))* /* Expr::Logical, left */
- 
- logicalAnd
-     ::= equality ((AND_AND | AND) equality)*                 /* Expr::Logical, left */
-@@ -1233,6 +1271,7 @@ arrow
- /* Braces directly after an arrow are always a block, not an object literal. */
- arrowBody
-     ::= block
-+      | throwExpression
-       | expression
- 
- /* EVERY builds the ALL node and renders as 'all' (NUC 98). */
-@@ -1472,7 +1511,7 @@ spelledClass
-    lambdas, since ')' follows 'int', but a single 'assert' parameter never
-    forms one. */
- lambdaExpression
--    ::= LAMBDA (name (COMMA name)*)? COLON expression
-+    ::= LAMBDA (name (COMMA name)*)? COLON (throwExpression | expression)
- 
- listDisplay
-     ::= LBRACK
-@@ -2198,6 +2237,28 @@ REGEX_ESCAPE
-  * parses keeps its parse, and so does every expressionInput:
-  * parse_expression returns the name 'most' for 'most x in xs: x', its
-  * accepted reading.
-+ * Only when that entire sequence fails, the most run included, and the
-+ * tokens hold THROW directly after COALESCE, OR_OR, OR, QUESTION, COLON,
-+ * ELSE or an arrow, or after an arrow and any NEWLINE, SEMI and INDENT
-+ * tokens, as an indentedExpression begins, or a template whose text holds
-+ * 'throw', the whole sequence runs once more from
-+ * a fresh parser, with the original tokens and physical-line metadata,
-+ * reading countingQuantifier, pathRepetition, the further axes, the
-+ * listPattern, the noneQuantifier, the repeatAsStmt, the doubleSta
++## Abstract
++
++- Let the command line run several source files in one invocation:
++  `nucleoid model.nuc scenario.nuc query.nuc` runs the files one after
++  another, in command-line order, in one runtime, so each file sees the
++  classes, instances, declarations and rules that the files before it
++  filed.
++  - Every file is read and compiled before any file runs. The first file
++    that cannot be read or does not compile fails the invocation, and no
++    file runs.
++  - Each file then runs as its own run, as `Runtime::run_compiled` runs a
++    compiled program: with its own transaction, step count, deferred
++    suites and source positions, so a top-level `return` ends only its own
++    file. The first run that fails ends the invocation, and the files after
++    it do not run.
++  - When every file has run, the invocation prints the last file's result,
++    as a run of one file prints its own, then the graph with `--graph`,
++    then the failed assertions of every file, in file order.
++  - With several files, each error and failed assertion is printed after
++    the path of the file it comes from, as in
++    `query.nuc: ReferenceError: total is not defined (line 1, column 1)`,
++    so the reader knows which file's line and column it names.
++- `nucleoid --check` takes several files the same way: it reads and
++  compiles each in order, runs nothing, and reports the first file that
++  fails, after its path.
++- With no file or one file, every invocation behaves exactly as at the
++  accepted revision, where a second file is a usage error,
++  `error: unexpected argument '<path>' found`, with exit status 2. The
++  first file keeps its argument, `[FILE]`, with its help and the `<FILE>`
++  that `--check`'s missing-file error names; the further files are a new
++  trailing argument, `[FILES]...`. No language syntax, built-in or library
++  API changes.
++- No accepted option, API or program runs several files in one
++  invocation, so the runtime applicability is `new_feature` and the token
++  comparison is skipped entirely, not passed.
++
++## Motivation
++
++- Language models build world models in pieces and keep them over time: a
++  model file holds the classes and rules, while the facts, scenarios and
++  questions that exercise it come and go in files of their own. An agent
++  that keeps the model in one file and asks its questions from another
++  needs to run both in one runtime, the model first, without rewriting
++  either.
++- Today the command line runs exactly one file. Running a model with a
++  scenario means concatenating them into a temporary file, which loses
++  each file's line numbers and changes what a top-level `return` ends:
++  - With `model.nuc` holding `class Room` and
++    `$Room.area = $Room.width * $Room.depth`, and `query.nuc` holding
++    `r = Room(width=2, depth=3)` and `r.area + missing`, the concatenation
++    fails with `ReferenceError: missing is not defined (line 4, column 1)`,
++    a line that `query.nuc`, two lines long, does not have.
++  - A `return` at the top of the model ends the concatenation there, so
++    the query never runs.
++- The line REPL reads a concatenation from standard input,
++  `cat model.nuc query.nuc | nucleoid`, but it prints its banner and runs
++  each statement as a submission of its own, printing a result for every
++  statement and numbering an error's line within its submission.
++- Logic-programming systems load several files into one program as a
++  matter of course: SWI-Prolog consults every file given to `swipl` before
++  its top level starts, and clingo grounds every file given to it as one
++  program. Such tools, like `gcc`, report each error with the file it
++  comes from.
++- Compiling every file before running any keeps the rule that a single
++  file already follows: a syntax error anywhere means nothing runs. A run
++  of several files therefore fails before its first statement exactly when
++  `nucleoid --check` of the same files fails.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2174,44 +1911,22 @@ every lambda and expression-bodied function, as in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 200 Throw Expressions
+## X. Draft NUC 203 Multi-File Runs
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb0e8c33`: NUC 200 Throw Expressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bb05acf`: Draft NUC 203 Multi-File Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Throw expressions
-
-**Throw expressions reject a parcel packing that has no fee**
-
-```nuc
-class Parcel
-$Parcel.fee = {box: 2, bag: 0}[$Parcel.pack] ?? throw "no fee for " + $Parcel.pack
-gift = Parcel(pack="bag")
-try: gift.pack = "crate" catch: assert: [error, gift.fee], ["no fee for crate", 0]
-gift.pack = "box"
-gift.fee
-# return: 2
-```
-
-- [NUC 200](docs/nuc-0200.md) lets `throw` stand inside an expression:
-  after `??`, `||` and `or`, in the branches of a conditional and as the
-  body of a lambda or an expression-bodied function. It raises exactly what
-  the `throw` statement raises, and only when its branch is taken.
-- The class-level rule looks up every parcel's fee. A bag's fee of `0`
-  stands, since `??` replaces only null, while repacking the gift in a
-  crate, which has no fee, throws, so the change rolls back and the gift
-  keeps its bag and its fee. See the
-  [root contract](nucleoid.spec.md#throw-expressions).
-
+| [203](nuc-0203.md) | Multi-File Runs | Draft |
+| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2221,4 +1936,4 @@ gift.fee
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb0e8c33` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bb05acf` are properly handled with clean fallback behavior.

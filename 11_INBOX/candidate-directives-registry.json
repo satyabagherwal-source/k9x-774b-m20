@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T10:49:20.851Z",
+  "last_updated": "2026-12-13T11:07:12.915Z",
   "directives": [
     {
       "id": "CD-001",
@@ -143015,6 +143015,79 @@
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-13",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-OK9E",
+      "directive_title": "unhandled rejections when Google Drive or OneDrive signaling messages cannot be",
+      "source_repo": "pubkey-rxdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OK9E-unhandled-rejections-when-google-drive-or-onedrive-signaling-messages-cannot-be.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I8KX",
+      "directive_title": "Draft NUC 203 Multi-File Runs",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "2bb05acf",
+      "staged_file": "11_INBOX/candidate-directives/CD-I8KX-draft-nuc-203-multi-file-runs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ODYZ",
+      "directive_title": "Invariant Link-Ordering Law for Unidirectional Linkers (GNU ld)",
+      "source_repo": "falkordb-falkordb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ODYZ-invariant-link-ordering-law-for-unidirectional-linkers-gnu-ld.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ODZ0",
+      "directive_title": "Invariant Prefix-Compression Page Growth Paradox Prevention",
+      "source_repo": "falkordb-falkordb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ODZ0-invariant-prefix-compression-page-growth-paradox-prevention.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ODZ1",
+      "directive_title": "Binary Mutation Isolation Rule for Foreign Toolchains",
+      "source_repo": "falkordb-falkordb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ODZ1-binary-mutation-isolation-rule-for-foreign-toolchains.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-3FDD1F",
+      "directive_title": "Link Order Undefined References on aarch64 (BUG-BUILD-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "falkordb-falkordb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3FDD1F-link-order-undefined-references-on-aarch.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-286073",
+      "directive_title": "unhandled rejections when Google Drive or OneDrive signaling messages cannot be",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pubkey-rxdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-286073-unhandled-rejections-when-google-drive-o.md",
+      "staged_date": "2026-12-13"
     }
   ]
 }

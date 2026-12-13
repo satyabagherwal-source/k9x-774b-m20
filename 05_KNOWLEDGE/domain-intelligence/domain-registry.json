@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T10:49:21.259Z",
+  "last_updated": "2026-12-13T11:07:13.266Z",
   "total_records": 4007,
   "domains": {
     "A": {
@@ -9741,8 +9741,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "f48783244f23be913b5202176412cca8089286d4d46b26b8f78700bd496f3cfb",
-      "created_at": "2026-12-11T16:23:34.541Z"
+      "content_hash": "00775a536b7dec031392f41e8ec040c1fdeed13996273d8d1f9aaa17623bb91a",
+      "created_at": "2026-12-13T11:07:01.173Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -9759,8 +9759,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "f6808b052341086bb0b935d78285392f20b1747c3780ead2f09443b96ca7bb25",
-      "created_at": "2026-12-11T16:23:46.752Z"
+      "content_hash": "3605ab6c930eff6c87649f0823c84a8077839156ee10d4254726f3c473f53413",
+      "created_at": "2026-12-13T11:07:06.915Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -12597,8 +12597,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "8ffae55b53f51b07b18796caa3dfabbad19c944f1ae57e6cb76462fbd8775e10",
-      "created_at": "2026-12-11T16:23:42.940Z"
+      "content_hash": "acf11256d5670c38db39f0a95b8805dfb12be67485390d23479ad19ba22a1c12",
+      "created_at": "2026-12-13T11:02:08.582Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -12708,8 +12708,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "bd0795211ed7736ff883f9855d593d1eaca0430a80632cc913a806b53229d2ba",
-      "created_at": "2026-12-11T16:23:48.438Z"
+      "content_hash": "9999385084908a6710aa75f2903248ca14eb236c11e312fc3ddc4df9d606534a",
+      "created_at": "2026-12-13T11:07:13.266Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -17086,8 +17086,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "13c854b16b8aff4b8f43f0e5a514fe1ca01954672c6fc869166848ea22aae4d1",
-      "created_at": "2026-12-13T10:05:33.384Z"
+      "content_hash": "49217c52ecf6b1fb1721b799de811863d0482a179faf3c0f03a0a3b1b449b12a",
+      "created_at": "2026-12-13T11:02:18.246Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -26649,8 +26649,8 @@
       "title": "Quality & Verification Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-quality-verification-intelligence-falkordb-falkordb-core-invar.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "1d10d807fb482bfbf3235c62593afc9941cebee282a9affaf00ddacfc088102b",
-      "created_at": "2026-12-03T19:16:43.276Z"
+      "content_hash": "c4038bb04165d42edecaf4e2d78313b96cf6a473f88f79cbeabf76371ca85f32",
+      "created_at": "2026-12-13T11:03:36.782Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-core-invariants",
@@ -26676,8 +26676,8 @@
       "title": "Quality & Verification Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-falkordb-falkordb-learnings-quality-verification-intelligence-falkordb-falkordb-.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "58d19de8570eb0fab8f52798848fb6d816c0e8ffc5a3510721d0a4097a566ed1",
-      "created_at": "2026-12-03T19:16:54.767Z"
+      "content_hash": "4d03f390d3d9988dca478fb7f3718b0dfeb6150e77af308113b0ba23095bada4",
+      "created_at": "2026-12-13T11:07:05.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-lear",

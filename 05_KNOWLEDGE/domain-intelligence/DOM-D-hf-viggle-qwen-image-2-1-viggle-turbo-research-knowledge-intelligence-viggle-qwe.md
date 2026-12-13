@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
   "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T16:23:34.540Z",
+  "timestamp": "2026-12-13T11:07:01.172Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Viggle/Qwen-Image-2.1-viggle-turbo](https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo) (Revision: `hf-viggle-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T16:23:34.540Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T11:07:01.172Z`  
 > **Learning ID**: `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo](https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:23:33.355Z  
+> **Harvest Timestamp**: 2026-12-13T11:01:59.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 214637 downloads | 793 likes
+- **Stars / Engagement**: 215741 downloads | 794 likes
 
 ---
 
