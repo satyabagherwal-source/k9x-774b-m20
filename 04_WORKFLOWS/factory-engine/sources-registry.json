@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T23:48:42.104Z",
-    "lastVerified": "2026-12-12T23:48:42.104Z",
+    "lastChecked": "2026-12-12T23:59:57.351Z",
+    "lastVerified": "2026-12-12T23:59:57.351Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -115,9 +115,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T23:15:08.548Z",
+    "lastChecked": "2026-12-12T23:59:57.343Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T23:15:08.548Z"
+    "lastVerified": "2026-12-12T23:59:57.343Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1144,9 +1144,9 @@
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-11T15:37:29.200Z",
+    "lastChecked": "2026-12-12T23:59:42.459Z",
     "revisionIdentifier": "155acd3c",
-    "lastVerified": "2026-12-11T15:37:29.200Z"
+    "lastVerified": "2026-12-12T23:59:42.459Z"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
     "name": "Contrastive-LM/CLM-v0.1-8B",
@@ -2166,9 +2166,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-12T18:25:59.281Z",
+    "lastChecked": "2026-12-12T23:59:52.371Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-12T18:25:59.281Z"
+    "lastVerified": "2026-12-12T23:59:52.371Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3557,9 +3557,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-11T23:11:25.745Z",
+    "lastChecked": "2026-12-12T23:59:54.846Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-11T23:11:25.745Z"
+    "lastVerified": "2026-12-12T23:59:54.846Z"
   },
   "timvisee-ffsend": {
     "name": "ffsend",
@@ -4102,12 +4102,12 @@
     "lastVerified": "2026-12-12T01:10:55.787Z"
   },
   "clastix-kamaji": {
-    "name": "clastix/kamaji",
+    "name": "kamaji",
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T01:11:02.260Z",
-    "lastVerified": "2026-12-12T01:11:02.260Z",
+    "lastChecked": "2026-12-12T23:59:49.833Z",
+    "lastVerified": "2026-12-12T23:59:49.833Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
@@ -4116,7 +4116,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e3935ec4"
   },
   "typedb-typedb": {
     "name": "typedb",
@@ -9077,5 +9078,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "seobserver-crawlobserver": {
+    "name": "crawlobserver",
+    "officialUrl": "https://github.com/SEObserver/crawlobserver",
+    "lastChecked": "2026-12-12T23:59:44.841Z",
+    "revisionIdentifier": "64b6a78344",
+    "lastVerified": "2026-12-12T23:59:44.841Z"
+  },
+  "productdevbook-port-killer": {
+    "name": "port-killer",
+    "officialUrl": "https://github.com/productdevbook/port-killer",
+    "lastChecked": "2026-12-12T23:59:47.287Z",
+    "revisionIdentifier": "2209b0fd",
+    "lastVerified": "2026-12-12T23:59:47.287Z"
   }
 }
