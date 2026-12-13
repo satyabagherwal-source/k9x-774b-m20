@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T19:18:30.111Z",
+  "last_updated": "2026-12-13T19:30:48.706Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -9833,8 +9833,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "039aec42b240d18cc145e3e927936a5f2e267ffacf900cf8787aab2c7ad5af9b",
-      "created_at": "2026-12-13T19:06:40.564Z"
+      "content_hash": "cd792ce3a9d9d6932544ae59644b67864f64ef1e83e36596074955673d7586ec",
+      "created_at": "2026-12-13T19:30:48.706Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10751,8 +10751,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6f22a247399d3c4f981c9674e7d0101cc4ef9ccf9a2fde4777ce48b557feb1a6",
-      "created_at": "2026-12-13T19:06:39.122Z"
+      "content_hash": "f16d50275bd04bd338025c3ea2378e65d30836c0191886ec8a7b161e1dbfea6c",
+      "created_at": "2026-12-13T19:30:47.225Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13295,8 +13295,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "440759c3b9c3376a9c6bb26eea1d711c8974c032421169261c9a568b4a811ffb",
-      "created_at": "2026-12-11T23:33:57.930Z"
+      "content_hash": "3fadf0099d0a050a203bdc279f8c72599d5b6a3392fb08a947d9cefa6c7ebd61",
+      "created_at": "2026-12-13T19:30:34.138Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -13382,8 +13382,8 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
-      "content_hash": "87676e7d0b52c4d45ab70e039b337b26ef88e2926e2a78947008bc1d1d89ac13",
-      "created_at": "2026-12-11T23:34:13.927Z"
+      "content_hash": "579782c09e07dc7eadc999f0fc3c3e072ffb27f09ae8f4becd362dc7bfcbcc07",
+      "created_at": "2026-12-13T19:30:45.852Z"
     },
     "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant",

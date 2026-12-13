@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T19:18:26.611Z",
-    "lastVerified": "2026-12-13T19:18:26.611Z",
+    "lastChecked": "2026-12-13T19:30:45.278Z",
+    "lastVerified": "2026-12-13T19:30:45.278Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T18:40:24.900Z",
+    "lastChecked": "2026-12-13T19:30:45.271Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T18:40:24.900Z"
+    "lastVerified": "2026-12-13T19:30:45.271Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1731,9 +1731,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-13T12:52:23.751Z",
+    "lastChecked": "2026-12-13T19:30:40.265Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-13T12:52:23.751Z"
+    "lastVerified": "2026-12-13T19:30:40.265Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3110,5 +3110,50 @@
     "lastChecked": "2026-12-13T19:18:24.393Z",
     "revisionIdentifier": "338fd687",
     "lastVerified": "2026-12-13T19:18:24.393Z"
+  },
+  "wasm-bindgen-wasm-pack": {
+    "name": "wasm-pack",
+    "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
+    "lastChecked": "2026-12-13T19:30:30.261Z",
+    "revisionIdentifier": "c262c330",
+    "lastVerified": "2026-12-13T19:30:30.261Z"
+  },
+  "hf-timm-mobilenetv3_small_100.lamb_in1k": {
+    "name": "timm/mobilenetv3_small_100.lamb_in1k",
+    "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T19:30:32.799Z",
+    "lastVerified": "2026-12-13T19:30:32.799Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "6ee45365c6a654c299bf7cb68dd071698ea98976ba4f31665414b4344cce5a5d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-mmkv": {
+    "name": "react-native-mmkv",
+    "officialUrl": "https://github.com/margelo/react-native-mmkv",
+    "lastChecked": "2026-12-13T19:30:35.435Z",
+    "revisionIdentifier": "da64d5ae",
+    "lastVerified": "2026-12-13T19:30:35.435Z"
+  },
+  "krakend-krakend-ce": {
+    "name": "krakend-ce",
+    "officialUrl": "https://github.com/krakend/krakend-ce",
+    "lastChecked": "2026-12-13T19:30:37.752Z",
+    "revisionIdentifier": "143c08f4",
+    "lastVerified": "2026-12-13T19:30:37.752Z"
+  },
+  "pixeltable-pixeltable": {
+    "name": "pixeltable",
+    "officialUrl": "https://github.com/pixeltable/pixeltable",
+    "lastChecked": "2026-12-13T19:30:42.769Z",
+    "revisionIdentifier": "b30f3716",
+    "lastVerified": "2026-12-13T19:30:42.769Z"
   }
 }
