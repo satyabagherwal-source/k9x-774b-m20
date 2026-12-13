@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T16:38:30.097Z",
-  "total_records": 4016,
+  "last_updated": "2026-12-13T16:50:10.519Z",
+  "total_records": 4017,
   "domains": {
     "A": {
       "total": 40,
@@ -2296,7 +2296,7 @@
       ]
     },
     "H": {
-      "total": 1050,
+      "total": 1051,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3347,7 +3347,8 @@
         "DOM-H-A9A95FCC",
         "DOM-H-8739E7EE",
         "domain_intelligence-technical-construction-intelligence-psrben-visionhope-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-psrben-visionhope-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-hf-psrben-visionhope-learnings-core-invarian",
+        "DOM-H-4DD8E169"
       ]
     },
     "I": {
@@ -12039,8 +12040,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-research-knowledge-intelligence-unsloth-qwen3-8-27b-.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "564df9301a0ea68783427e5c32b54978cc4d42fe031f5e4b1f5fc71e3a6b76cf",
-      "created_at": "2026-12-11T21:02:14.302Z"
+      "content_hash": "02412c0cd76be911cebbe7d941d7d50d6f43aa0d07232683a1089fe1c1901d96",
+      "created_at": "2026-12-13T16:49:19.789Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants",
@@ -12108,8 +12109,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-learnings-research-knowledge-intelligence-hf-unsloth.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "44d1447a85fde92ffe63249820b71300f450f7ae2e0d0cf63ecb2229a05187ef",
-      "created_at": "2026-12-11T21:02:32.502Z"
+      "content_hash": "c5d02e41f4dcb40c945745881a98b347f3e65e5a6dd147dba7e731fe0dd6a07b",
+      "created_at": "2026-12-13T16:49:31.671Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria",
@@ -14712,8 +14713,8 @@
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "repository": "i18next/react-i18next",
-      "content_hash": "73c6b4f65dd5048ed2db04d4ea3a6ae9b699bbfa1867ef6a1968c94ca071e095",
-      "created_at": "2026-12-09T18:57:32.831Z"
+      "content_hash": "38c4a0e76397ee94a00aaf4538ccf68f999c5626c5212cf286e95dee8a71f668",
+      "created_at": "2026-12-13T16:49:25.575Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants",
@@ -14834,8 +14835,8 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-learnings-technical-construction-intelligence-i18next-reac.md",
       "repository": "i18next-react-i18next-learnings",
-      "content_hash": "98cd2ed09eca577e95d5ff126cfd60584167cf28849c20307eff4a46a9481861",
-      "created_at": "2026-12-09T18:59:59.253Z"
+      "content_hash": "98d754098eb213cdebd940604c1a50780f7a24f892a2a5d2427ad0bd75ced937",
+      "created_at": "2026-12-13T16:50:07.854Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -16807,8 +16808,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "551857e008a1fbb907cac7593c29298cd18bbc655282332effe2b7a981ba23a0",
-      "created_at": "2026-12-13T15:21:29.249Z"
+      "content_hash": "652098b4ae404b4a91ccdf6da6231afc59080ccc6eb6284e6446751162ec98c9",
+      "created_at": "2026-12-13T16:50:10.519Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -71046,6 +71047,54 @@
       "repository": "hf-psrben-visionhope-learnings",
       "content_hash": "f5f4e8cecfa6adfd98a4387823c6e879361f5a60a0d0a3b8938c9166a6173c79",
       "created_at": "2026-12-13T16:09:45.674Z"
+    },
+    "DOM-H-4DD8E169": {
+      "record_id": "DOM-H-4DD8E169",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): i18next/react-i18next",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  \n> **Source Version**: `f26f752a`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structu",
+      "content_hash": "cdd54bab8b6f08cbfdb2e124e9222e8f0cd57608f8c35e9177733dae54c75dd6",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18n",
+      "provenance": {
+        "source_uri": "project://i18next-react-i18next/i18next-react-i18next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T16:49:31.961Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (i18next-react-i18next)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of i18next-react-i18next"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T16:50:02.271Z"
     }
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-ZY03",
-    "timestamp": "2026-12-11T16:48:38.884Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "5bf4ee1b4330e5776d2849196ebf0834ced9178026493414c3574b5a338c310b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-FXOJ",
-    "timestamp": "2026-12-11T17:01:04.963Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "41bb7c261635219ad6750f006e024d54d9345e5c4b6ca3f0526d158dfec98a72",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-FZWR",
     "timestamp": "2026-12-11T17:01:07.851Z",
     "repository": "unhappychoice/gitlogue",
@@ -7492,6 +7462,36 @@
     "contentHash": "1094d492ed9e5d9e6ff499fc77d513286e3d27d198db0957fab79c5598ca6839",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-WINE",
+    "timestamp": "2026-12-13T16:49:19.466Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "985df78cc01225c6c00633751c8b890b1dc8598c83ac93612b5a18971a8027b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-WN3P",
+    "timestamp": "2026-12-13T16:49:25.237Z",
+    "repository": "i18next/react-i18next",
+    "learningId": "learn-github-i18next-react-i18next",
+    "contentHash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

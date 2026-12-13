@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "e5325f6295e088a9baa25743de51dd052a093b1320f9d2e248b03483d7723216",
-    "lastHarvestedAt": "2026-12-11T21:02:13.890Z",
+    "contentHash": "985df78cc01225c6c00633751c8b890b1dc8598c83ac93612b5a18971a8027b9",
+    "lastHarvestedAt": "2026-12-13T16:49:19.472Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
@@ -4103,10 +4103,10 @@
     "repository": "i18next/react-i18next",
     "platform": "github",
     "sourceUrl": "https://github.com/i18next/react-i18next",
-    "sourceVersion": "13de8605",
+    "sourceVersion": "f26f752a",
     "license": "MIT",
-    "contentHash": "f2bf40e2ec6b43bb2036af71130f06459b62a7619fb898623eaeeccbf9197d42",
-    "lastHarvestedAt": "2026-12-09T18:57:32.227Z",
+    "contentHash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
+    "lastHarvestedAt": "2026-12-13T16:49:25.242Z",
     "learningId": "learn-github-i18next-react-i18next"
   },
   "clastix-kamaji": {

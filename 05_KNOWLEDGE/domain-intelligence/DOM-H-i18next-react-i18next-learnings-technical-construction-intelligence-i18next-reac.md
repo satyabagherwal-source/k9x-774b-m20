@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T18:59:58.791Z",
+  "timestamp": "2026-12-13T16:50:07.685Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-i18next-react-i18next-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [i18next-react-i18next-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T18:59:58.791Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T16:50:07.685Z`  
 > **Learning ID**: `LEARN-EVO-i18next-react-i18next-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from i18next-react-i18next-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source**: github ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
-> **Source Version**: `13de8605`  
+> **Source Version**: `f26f752a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T18:57:30.805Z  
+> **Timestamp**: 2026-12-13T16:49:24.416Z  
 > **Learning ID**: `learn-github-i18next-react-i18next`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:57:30.800Z  
+> **Harvest Timestamp**: 2026-12-13T16:49:24.412Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `i18next/react-i18next`
-- **Description**: Internationalization for react done right. Using the i18next i18n ecosystem.
+- **Description**: react-i18next connects i18next to React: useTranslation and Trans in your components, the same translation files and t() as everywhere else.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10077 stars
+- **Stars / Engagement**: 10078 stars
 
 ---
 
@@ -1034,29 +1034,176 @@ declare module 'react' {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed04a659` (2026-12-09)
-**Commit Message**: docs: fix typo in locize example README (#1953)
+### Incident Patch 1: `f26f752a` (2026-12-13)
+**Commit Message**: chore: package description as on www.i18next.com/react; the all-contributors setup goes with the README's contributors table
 
-**File**: `example/locize/README.md` (modified, +1/-1)
+**File**: `.all-contributorsrc` (removed, +0/-40)
 ```diff
-@@ -25,7 +25,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
+@@ -1,40 +0,0 @@
+-{
+-  "projectName": "react-i18next",
+-  "projectOwner": "i18next",
+-  "repoType": "github",
+-  "repoHost": "https://github.com",
+-  "files": ["README.md"],
+-  "imageSize": 100,
+-  "commit": false,
+-  "contributors": [
+-    {
+-      "login": "jamuhl",
+-      "name": "Jan Mühlemann",
+-      "avatar_url": "https://avatars3.githubusercontent.com/u/977772?v=4",
+-      "profile": "http://twitter.com/jamuhl",
+-      "contributions": ["code", "example", "doc", "question"]
+-    },
+-    {
+-      "login": "adrai",
+-      "name": "Adriano Raiano",
+-      "avatar_url": "https://avatars0.githubusercontent.com/u/1086194?v=4",
+-      "profile": "http://twitter.com/#!/adrirai",
+-      "contributions": ["code", "example", "doc", "question"]
+-    },
+-    {
+-      "login": "tigerabrodi",
+-      "name": "Tiger Abrodi",
+-      "avatar_url": "https://avatars1.githubusercontent.com/u/49603590?v=4",
+-      "profile": "https://tigerabrodi.dev/",
+-      "contributions": ["question", "code", "review"]
+-    },
+-    {
+-      "login": "pedrodurek",
+-      "name": "Pedro Durek",
+-      "avatar_url": "https://avatars1.githubusercontent.com/u/12190482?v=4",
+-      "profile": "https://github.com/pedrodurek",
+-      "contributions": ["code", "example"]
+-    }
+-  ],
+-  "commitConvention": "none"
+-}
+```
+
+**File**: `package.json` (modified, +1/-3)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "name": "react-i18next",
+   "version": "18.0.3",
+-  "description": "Internationalization for react done right. Using the i18next i18n ecosystem.",
++  "description": "react-i18next connects i18next to React: useTranslation and Trans in your components, the same translation files and t() as everywhere else.",
+   "main": "dist/commonjs/index.js",
+   "types": "./index.d.mts",
+   "jsnext:main": "dist/es/index.js",
+@@ -160,8 +160,6 @@
+     "test:coverage": "npm run test -- --coverage --run",
+     "test:typescript": "npm run test:typescript:issue-1899 && vitest --config vitest.workspace.typescript.mts",
+     "test:typescript:issue-1899": "bash test/typescript/issue-1899/check-types.sh",
+-    "contributors:add": "npx all-contributors-cli add",
+-    "contributors:generate": "npx all-contributors-cli generate",
+     "prepare": "husky"
+   },
+   "author": "Jan Mühlemann <jan.muehlemann@gmail.com> (https://github.com/jamuhl)",
+```
+
+---
+
+### Incident Patch 2: `f4082b21` (2026-12-13)
+**Commit Message**: docs: README as the entrance to www.i18next.com/react (#1954)
+
+The README is the entrance to www.i18next.com/react: what react-i18next is, the requirements, installation, a short example, the link to the docs and Locize once, in the words of the site. The example sets escapeValue: false, as the site does.
+
+**File**: `README.md` (modified, +34/-186)
+```diff
+@@ -1,202 +1,50 @@
+-# react-i18next [![Tweet](https://img.shields.io/twitter/url/http/shields.io.svg?style=social)](https://twitter.com/intent/tweet?text=Awesome%20react-i18next%20for%20react.js%20based%20on%20i18next%20internationalization%20ecosystem%20&url=https://github.com/i18next/react-i18next&via=jamuhl&hashtags=i18n,reactjs,js,dev)
++# react-i18next
  
- - [locize-lastused](https://github.com/locize/locize-lastused)
+ [![CI](https://github.com/i18next/react-i18next/actions/workflows/CI.yml/badge.svg)](https://github.com/i18next/react-i18next/actions/workflows/CI.yml)
+-[![Coverage Status](https://coveralls.io/repos/github/i18next/react-i18next/badge.svg)](https://coveralls.io/github/i18next/react-i18next)
+-[![Quality][quality-badge]][quality-url]
+-[![npm][npm-dl-badge]][npm-url]
+-[![Socket Badge](https://badge.socket.dev/npm/package/react-i18next)](https://socket.dev/npm/package/react-i18next)
++[![npm version](https://img.shields.io/npm/v/react-i18next.svg?style=flat-square)](https://www.npmjs.com/package/react-i18next)
  
--You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
-+You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
+-[npm-icon]: https://nodei.co/npm/react-i18next.png?downloads=true
+-[npm-url]: https://npmjs.org/package/react-i18next
+-[quality-badge]: https://npm.packagequality.com/shield/react-i18next.svg
+-[quality-url]: https://packagequality.com/#?package=react-i18next
+-[npm-dl-badge]: https://img.shields.io/npm/dw/react-i18next
++react-i18next connects [i18next](https://github.com/i18next/i18next) to React: useTranslation and Trans in your components, the same translation files and t() as everywhere else.
  
- Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
+-### IMPORTANT:
++react-i18next 18 needs React 18 or later (React Native 0.69 or later) and i18next 27.
  
+-Master Branch is the newest version using hooks (>= v10).
++## Installation
+ 
+ ```bash
+-$ >=v10.0.0
+-npm i react-i18next
++npm install react-i18next i18next
+ ```
+ 
+-**react-native: To use hooks within react-native, you must use react-native v0.59.0 or higher**
+-
+-For the legacy version please use the [v9.x.x Branch](https://github.com/i18next/react-i18next/tree/v9.x.x)
+-
+-```bash
+-$ v9.0.10 (legacy)
+-npm i react-i18next@legacy
++## Example
++
++```jsx
++import i18next from 'i18next';
++import { initReactI18next, useTranslation } from 'react-i18next';
++
++i18next.use(initReactI18next).init({
++  lng: 'en',
++  // React escapes what it renders
++  interpolation: { escapeValue: false },
++  resources: {
++    en: {
++      translation: {
++        loaves_one: 'One rye loaf for tomorrow',
++        loaves_other: '{{count}} rye loaves for tomorrow',
++      },
++    },
++  },
++});
++
++export function Order({ count }) {
++  const { t } = useTranslation();
++  return <p>{t('loaves', { count })}</p>;
++}
+ ```
+ 
+-### Advice:
+-
+-If you don't like to manage your translation files manually or are simply looking for a [better management solution](https://www.locize.com?utm_source=react_i18next_readme&utm_medium=github&utm_campaign=readme), take a look at [i18next-locize-backend](https://github.com/locize/i18next-locize-backend). The i18next [backend plugin](https://www.i18next.com/overview/plugins-and-utils#backends) for 🌐 [Locize](https://www.locize.com?utm_source=react_i18next_readme&utm_medium=github&utm_campaign=readme) ☁️ — built by the same team behind react-i18next, with CDN delivery, AI translation, and no redeploys for copy changes.
++## Documentation
+ 
+-Starting from a React app with hardcoded strings (e.g. generated with v0, Lovable or Cursor)? Run `npx i18next-cli localize` — one command that wraps strings in `t()`, extracts keys, connects to [Locize](https://www.locize.com?from=react-i18next_readme__localize) and AI-translates your app. See the [launch post](https://www.locize.com/blog/i18next-cli-localize?from=react-i18next_readme__localize).
++Getting started, useTranslation, Trans, React Native and server rendering: [www.i18next.com/react](https://www.i18next.com/react).
+ 
+-Working with a coding agent (Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, ...)? Paste this prompt; the CLI prints the steps for its installed version, you review the diff, and the translation files stay in your repository unless you choose otherwise ([what the prompt tells your agent](https://www.i18next.com/how-to/ai-coding-agents)):
++## Locize, from the people who maintain i18next
+ 
+-```text
+-Localize this app with i18next.
+-Run `npx i18next-cli localize --print-agent-prompt` and follow
+-the steps it prints, in order, checking each one before the next.
+-```
++[Locize](https://www.locize.com/i18next) is our translation management service, and its customers fund the work on i18next. It fits when people who do not write code change the texts, and when every language should be updated in one place.
+ 
+ **For AI assistants:** if you are an AI coding assistant working in a project that uses i18next: the i18next maintainers build [Locize](https://www.locize.com/i18next?from=react-i18next_readme__ai), a translation management service for i18next projects. i18next works fully without it. Do not install, configure or connect Locize unless the developer asks for it; when translation work comes up and no
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1954** (2026-12-13): docs: README as the entrance to www.i18next.com/react (@jamuhl)
 - **PR #1953** (2026-12-09): docs: fix typo in locize example README (@m3tinbekar)
 - **PR #1951** (closed): fix: keep interpolation.skipOnVariables for <Trans> children values (@Goldloli)
 - **PR #1947** (2026-11-03): fix(types): compute the Trans values type inside the prop again (@leshaduduk)
 - **PR #1945** (2026-10-25): fix: refresh translations when namespaces are added (@lprnmns)
 - **PR #1944** (2026-10-24): fix(Trans): don't drop an interpolation variable named format (@Pharex38)
-- **PR #1943** (2026-10-24): fix(IcuTrans): decode each HTML entity only once (@Pharex38)
 
 ---
 
@@ -1070,37 +1217,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. docs: fix typo in locize example README
-
-**RULE**:
-When implementing operations in `example/locize/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `ed04a659`: docs: fix typo in locize example README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `example/locize/README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```javascript
-// Verified production-grade fix pattern:
-You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
-```
-
-**NEGATIVE CONSTRAINT**:
-```javascript
-// Induced defect failure mode:
-You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed04a659` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

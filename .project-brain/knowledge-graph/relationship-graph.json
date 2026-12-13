@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T16:09:43.402Z",
+  "updated_at": "2026-12-13T16:50:02.332Z",
   "statistics": {
-    "total_nodes": 952,
-    "total_edges": 347,
+    "total_nodes": 953,
+    "total_edges": 349,
     "domain_distribution": {
       "D": 490,
       "M": 1,
-      "H": 233,
+      "H": 234,
       "J": 29,
       "K": 80,
       "L": 22,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 336,
+      "CONSTRAINED_BY_ARCHITECTURE": 338,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -21228,6 +21228,30 @@
       ],
       "created_at": "2026-12-13T16:09:43.401Z",
       "updated_at": "2026-12-13T16:09:43.401Z"
+    },
+    "DOM-H-4DD8E169": {
+      "id": "DOM-H-4DD8E169",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): i18next/react-i18next",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  \n> **Source**: github ([https://github.com/i18n",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://i18next-react-i18next/i18next-react-i18next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T16:49:31.961Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (i18next-react-i18next)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-13T16:50:02.332Z",
+      "updated_at": "2026-12-13T16:50:02.332Z"
     }
   },
   "edges": [
@@ -24700,6 +24724,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-4F2FB995 [H] with Domain G",
       "created_at": "2026-12-13T06:47:20.404Z"
+    },
+    {
+      "id": "EDGE-74304EAD4C63",
+      "sourceId": "DOM-H-4DD8E169",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-4DD8E169 [H] with Domain M",
+      "created_at": "2026-12-13T16:50:02.332Z"
+    },
+    {
+      "id": "EDGE-3B7820AA622E",
+      "sourceId": "DOM-H-4DD8E169",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-4DD8E169 [H] with Domain D",
+      "created_at": "2026-12-13T16:50:02.332Z"
     }
   ]
 }

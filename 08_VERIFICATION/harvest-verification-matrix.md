@@ -18679,3 +18679,6 @@
 | `CYCLE-20261213-0WLY` | `2026-12-13T16:24:44.566Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`1e8d0c77...`) |
 | `CYCLE-20261213-I7CX` | `2026-12-13T16:38:11.649Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`b0c3ccd0...`) |
 | `CYCLE-20261213-IGHS` | `2026-12-13T16:38:23.488Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`1094d492...`) |
+| `CYCLE-20261213-WINE` | `2026-12-13T16:49:19.466Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`985df78c...`) |
+| `CYCLE-20261213-WN3P` | `2026-12-13T16:49:25.237Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md` | Yes (`55f06282...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T16:50:02.338Z` | `i18next-react-i18next` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4DD8E169` [Domain H] | Yes (`cdd54bab...`) |

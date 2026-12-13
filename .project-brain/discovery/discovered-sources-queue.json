@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T16:24:50.159Z",
+  "updated_at": "2026-12-13T16:50:06.978Z",
   "stats": {
-    "total_discovered": 17922,
-    "approved_pending_harvest": 17052,
+    "total_discovered": 17949,
+    "approved_pending_harvest": 17077,
     "harvested_count": 0,
-    "rejected_count": 870,
+    "rejected_count": 872,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16991,
+      "COMMUNITY_AND_EXPERT": 17018,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -388224,6 +388224,586 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
         "fileName": "lioensky-vcptoolbox-learnings.md"
+      }
+    },
+    "SRC-5A4A3DD23CCC": {
+      "id": "SRC-5A4A3DD23CCC",
+      "url": "https://avatars3.githubusercontent.com/u/977772?v=4",
+      "title": "https://avatars3.githubusercontent.com/u/977772?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:02.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-78D35FBAB79A": {
+      "id": "SRC-78D35FBAB79A",
+      "url": "http://twitter.com/jamuhl",
+      "title": "http://twitter.com/jamuhl",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-13T16:50:03.100Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-C7212C58339C": {
+      "id": "SRC-C7212C58339C",
+      "url": "https://avatars0.githubusercontent.com/u/1086194?v=4",
+      "title": "https://avatars0.githubusercontent.com/u/1086194?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:03.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-9629BAD98E2E": {
+      "id": "SRC-9629BAD98E2E",
+      "url": "http://twitter.com/",
+      "title": "http://twitter.com/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-13T16:50:03.407Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-E5433492511F": {
+      "id": "SRC-E5433492511F",
+      "url": "https://avatars1.githubusercontent.com/u/49603590?v=4",
+      "title": "https://avatars1.githubusercontent.com/u/49603590?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:03.556Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-F7FD851D5770": {
+      "id": "SRC-F7FD851D5770",
+      "url": "https://tigerabrodi.dev/",
+      "title": "https://tigerabrodi.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:03.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-68B630287209": {
+      "id": "SRC-68B630287209",
+      "url": "https://avatars1.githubusercontent.com/u/12190482?v=4",
+      "title": "https://avatars1.githubusercontent.com/u/12190482?v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:03.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-89F5DB452033": {
+      "id": "SRC-89F5DB452033",
+      "url": "https://github.com/pedrodurek",
+      "title": "https://github.com/pedrodurek",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.006Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-C6D1278ECA51": {
+      "id": "SRC-C6D1278ECA51",
+      "url": "https://github.com/jamuhl",
+      "title": "https://github.com/jamuhl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-76D859E5127D": {
+      "id": "SRC-76D859E5127D",
+      "url": "https://img.shields.io/twitter/url/http/shields.io.svg?style=social",
+      "title": "https://img.shields.io/twitter/url/http/shields.io.svg?style=social",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-AEBD245B5101": {
+      "id": "SRC-AEBD245B5101",
+      "url": "https://twitter.com/intent/tweet?text=Awesome+react-i18next+for+react.js+based+on+i18next+internationalization+ecosystem+&url=https%3A%2F%2Fgithub.com%2Fi18next%2Freact-i18next&via=jamuhl&hashtags=i18n%2Creactjs%2Cjs%2Cdev",
+      "title": "https://twitter.com/intent/tweet?text=Awesome+react-i18next+for+react.js+based+on+i18next+internationalization+ecosystem+&url=https%3A%2F%2Fgithub.com%2Fi18next%2Freact-i18next&via=jamuhl&hashtags=i18n%2Creactjs%2Cjs%2Cdev",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.458Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-1581BA35069B": {
+      "id": "SRC-1581BA35069B",
+      "url": "https://github.com/i18next/react-i18next/actions/workflows/CI.yml/badge.svg",
+      "title": "https://github.com/i18next/react-i18next/actions/workflows/CI.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-FA8080810CFA": {
+      "id": "SRC-FA8080810CFA",
+      "url": "https://github.com/i18next/react-i18next/actions/workflows/CI.yml",
+      "title": "https://github.com/i18next/react-i18next/actions/workflows/CI.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-884688EE989A": {
+      "id": "SRC-884688EE989A",
+      "url": "https://coveralls.io/repos/github/i18next/react-i18next/badge.svg",
+      "title": "https://coveralls.io/repos/github/i18next/react-i18next/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:04.904Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-08FB422061C3": {
+      "id": "SRC-08FB422061C3",
+      "url": "https://coveralls.io/github/i18next/react-i18next",
+      "title": "https://coveralls.io/github/i18next/react-i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-830F38EC2BDF": {
+      "id": "SRC-830F38EC2BDF",
+      "url": "https://badge.socket.dev/npm/package/react-i18next",
+      "title": "https://badge.socket.dev/npm/package/react-i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-DBEFA31D69B6": {
+      "id": "SRC-DBEFA31D69B6",
+      "url": "https://socket.dev/npm/package/react-i18next",
+      "title": "https://socket.dev/npm/package/react-i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.355Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-A71746F2BBD0": {
+      "id": "SRC-A71746F2BBD0",
+      "url": "https://img.shields.io/npm/v/react-i18next.svg?style=flat-square",
+      "title": "https://img.shields.io/npm/v/react-i18next.svg?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.504Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-719AF8A1C828": {
+      "id": "SRC-719AF8A1C828",
+      "url": "https://www.npmjs.com/package/react-i18next",
+      "title": "https://www.npmjs.com/package/react-i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-6B7C8F15AD4E": {
+      "id": "SRC-6B7C8F15AD4E",
+      "url": "https://nodei.co/npm/react-i18next.png?downloads=true",
+      "title": "https://nodei.co/npm/react-i18next.png?downloads=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.800Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-8430F57C01FE": {
+      "id": "SRC-8430F57C01FE",
+      "url": "https://npmjs.org/package/react-i18next",
+      "title": "https://npmjs.org/package/react-i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:05.949Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-1162FC5B38E2": {
+      "id": "SRC-1162FC5B38E2",
+      "url": "https://npm.packagequality.com/shield/react-i18next.svg",
+      "title": "https://npm.packagequality.com/shield/react-i18next.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:06.097Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-51C8D19A017F": {
+      "id": "SRC-51C8D19A017F",
+      "url": "https://packagequality.com/",
+      "title": "https://packagequality.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:06.247Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-C5DD0CD9E14A": {
+      "id": "SRC-C5DD0CD9E14A",
+      "url": "https://img.shields.io/npm/dw/react-i18next",
+      "title": "https://img.shields.io/npm/dw/react-i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:06.394Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-F8288D6633C4": {
+      "id": "SRC-F8288D6633C4",
+      "url": "https://github.com/i18next/react-i18next/tree/v9.x.x",
+      "title": "https://github.com/i18next/react-i18next/tree/v9.x.x",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:06.613Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-E8131E2E9B2D": {
+      "id": "SRC-E8131E2E9B2D",
+      "url": "https://github.com/locize/i18next-locize-backend",
+      "title": "https://github.com/locize/i18next-locize-backend",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:06.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
+      }
+    },
+    "SRC-71012EEB2A7C": {
+      "id": "SRC-71012EEB2A7C",
+      "url": "https://www.i18next.com/overview/plugins-and-utils",
+      "title": "https://www.i18next.com/overview/plugins-and-utils",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T16:50:06.978Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
+        "fileName": "i18next-react-i18next-learnings.md"
       }
     }
   }

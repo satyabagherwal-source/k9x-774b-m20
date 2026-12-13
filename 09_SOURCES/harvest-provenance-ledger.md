@@ -18712,3 +18712,6 @@ Every entry in this ledger must capture:
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `76181568` | Multi-dimensional audit evidence | 2026-12-13T16:24:44.572Z |
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-13T16:38:11.655Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `05e457a4` | Multi-dimensional audit evidence | 2026-12-13T16:38:23.493Z |
+| `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-13T16:49:19.472Z |
+| `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `f26f752a` | Multi-dimensional audit evidence | 2026-12-13T16:49:25.242Z |
+| `learn-dom-h-4dd8e169` | `project://i18next-react-i18next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/i18next-react-i18next-learnings.md` | 2026-12-13T16:50:02.338Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T16:38:30.614Z",
+  "last_updated": "2026-12-13T16:50:10.829Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -214977,7 +214977,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "e5325f6295e088a9baa25743de51dd052a093b1320f9d2e248b03483d7723216",
+      "content_hash": "985df78cc01225c6c00633751c8b890b1dc8598c83ac93612b5a18971a8027b9",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -215007,7 +215007,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:02:13.438Z",
+      "verified_at": "2026-12-13T16:49:19.146Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215024,9 +215024,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "564df9301a0ea68783427e5c32b54978cc4d42fe031f5e4b1f5fc71e3a6b76cf",
+      "content_hash": "02412c0cd76be911cebbe7d941d7d50d6f43aa0d07232683a1089fe1c1901d96",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T21:02:14.302Z"
+      "persisted_at": "2026-12-13T16:49:19.789Z"
     },
     "learn-github-open-policy-agent-opa": {
       "learning_id": "learn-github-open-policy-agent-opa",
@@ -215831,9 +215831,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "44d1447a85fde92ffe63249820b71300f450f7ae2e0d0cf63ecb2229a05187ef",
+      "content_hash": "c5d02e41f4dcb40c945745881a98b347f3e65e5a6dd147dba7e731fe0dd6a07b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T21:02:32.502Z"
+      "persisted_at": "2026-12-13T16:49:31.671Z"
     },
     "candidate_directive-ast-fix-negative-number-location-text-for": {
       "item_id": "candidate_directive-ast-fix-negative-number-location-text-for",
@@ -227082,8 +227082,8 @@
       "slug": "i18next-react-i18next",
       "platform": "github",
       "source_url": "https://github.com/i18next/react-i18next",
-      "source_version": "13de8605",
-      "content_hash": "f2bf40e2ec6b43bb2036af71130f06459b62a7619fb898623eaeeccbf9197d42",
+      "source_version": "f26f752a",
+      "content_hash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
       "dossier_path": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "promoted_rules": [
@@ -227123,7 +227123,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:57:31.883Z",
+      "verified_at": "2026-12-13T16:49:24.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227165,10 +227165,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "repository": "i18next/react-i18next",
-      "source_version": "13de8605",
-      "content_hash": "73c6b4f65dd5048ed2db04d4ea3a6ae9b699bbfa1867ef6a1968c94ca071e095",
+      "source_version": "f26f752a",
+      "content_hash": "38c4a0e76397ee94a00aaf4538ccf68f999c5626c5212cf286e95dee8a71f668",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:57:32.831Z"
+      "persisted_at": "2026-12-13T16:49:25.575Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next",
@@ -228017,9 +228017,9 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "98cd2ed09eca577e95d5ff126cfd60584167cf28849c20307eff4a46a9481861",
+      "content_hash": "98d754098eb213cdebd940604c1a50780f7a24f892a2a5d2427ad0bd75ced937",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:59:59.253Z"
+      "persisted_at": "2026-12-13T16:50:07.854Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning",
@@ -235100,9 +235100,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "551857e008a1fbb907cac7593c29298cd18bbc655282332effe2b7a981ba23a0",
+      "content_hash": "652098b4ae404b4a91ccdf6da6231afc59080ccc6eb6284e6446751162ec98c9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:21:29.249Z"
+      "persisted_at": "2026-12-13T16:50:10.519Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235112,9 +235112,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c94e1afd6b357e29a28c2bb6dcb77a7bc8c27aa65d8bfab8475f77366792ba73",
+      "content_hash": "dac486fa13c6b5dbb015030090652983d28e00e8a5ced8bd4a855d51d1a52ab0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T15:21:29.630Z"
+      "persisted_at": "2026-12-13T16:50:10.829Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -454600,13 +454600,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RJTZ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XLSG-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b0e7bc585bd3573811bc273070a2418ca6051624c6aafa9200e14818f7ab091",
+      "content_hash": "b5d5d2fc7accc835f198592decb5e22f2ac5d9601d964543c77b56f6d1a3ebca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T15:21:28.871Z"
+      "persisted_at": "2026-12-13T16:50:10.193Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
