@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T18:52:41.200Z",
+  "timestamp": "2026-12-13T12:52:39.743Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T18:52:41.200Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T12:52:39.743Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `42439f41`  
+> **Source Version**: `62731fa8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T18:52:31.985Z  
+> **Timestamp**: 2026-12-13T12:52:31.608Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T18:52:31.979Z  
+> **Harvest Timestamp**: 2026-12-13T12:52:31.601Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9526 stars
+- **Stars / Engagement**: 9527 stars
 
 ---
 
@@ -1103,11 +1103,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21438** (2026-12-12): **fix(storage): name index v2 objects by segment_block_timestamp**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  VACUUM can remove an inverted or vector index v2 object that a later snapshot still references. Reads of that block then fail with `StorageNotFound` (seen in production from `OPTIMIZE TABLE ... RECLUSTER` merging inverted indexes).  **Cause.** Vacuum removes `h`-prefixed objects that the gc root does not reference and whose name timestamp is before the gc root's. That is only safe if a name is never older than a snapshot committed while the writing statement runs.  | Object | Name timestamp on `main` | Safe | |---|---|---| | block, segment | `segment_block_timestamp` (snapshot timestamp + delta, checked at commit) | yes | | `_i_i_v2` inverted index | `Uuid::now_v7()` | no | | `_i_v_v2` vector index | `Uuid::now_v7()` | no |  ``` writer A: write h<T1>.index ................. commit (references h<T1>.index) writer B:        start > T1 ... commit S vacuum later picks S as gc root: h<T1>.index is unreferenced by S and T1 < S.timestamp -> removed ```  **Changes.**  - `gen_inverted_index_v2_location` and `gen_vector_index_v2_location` name objects from `segment_block_timestamp`, as blocks are. The timestamps are passed to the four write paths: index build with the block, stream block builder, recluster index merge, `REFRESH ... INDEX`. - `REFRESH INVERTED INDEX` now rebuilds an index whose file is missing or has another size than the metadata records, as vector index refres
+- **Issue #21444** (2026-12-13): **feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Accelerates `REFRESH <INVERTED|NGRAM|VECTOR|SPATIAL> INDEX` by unifying it onto the distributed `RefreshSource` 3-stage pipeline (shared with `REFRESH VIRTUAL COLUMN`, keeping in-place `NGRAM` local on the coordinator for bloom cache coherence), parallelizing planning with bounded adaptive prefix `LIST` and `LIMIT <n>` early-stop, and enabling per-segment OCC rebase on commit so concurrent `INSERT`/compaction/DML no longer aborts long refreshes.  ### Execution Paths (`main` vs `this PR`, 3-host cluster example)  ```text 3 physical hosts (N1..N3) refreshing 2,928 blocks across 59 segments (while concurrent DML runs):  main (coordinator-only, serial scan, strict prev_snapshot_id):   Plan (N1 only):     serial 59× segment GET + 59× stats GET + 2,928× S3 HEAD          [ignores LIMIT]   Build (N1 only):     N1: read ─> duplicate ─> build(blocking S3 PUT) ─> join ─> assemble     N2, N3: idle                                                     [2 hosts wasted]   Commit:     prev_snapshot_id = Some(S0) ──> any concurrent INSERT aborts (code 4025)  this PR (parallel plan + bounded prefix LIST, unified distributed RefreshSource, per-segment OCC rebase):   Plan (N1):     parallel segment GET (skip stats) + bounded S3 LIST (1,000 keys/req) + LIMIT early-stop   Build (RefreshSource Mod-reshuffled across N1..N3, 3-stage prefetch/CPU/async-PUT; NGRAM stays loc
 
-- **Issue #21434** (2026-12-12): **fix(storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Fixes three issues observed when `VACUUM ALL` hung in stage 2 (`VACUUM DROP TABLE`) on S3-compatible object storage:  - **Guard OpenDAL `0.55.0` `Deleter::close()` infinite loop & deduplicate delete batches**:   - In OpenDAL `0.55.0`, `Deleter` counts every `delete()` call in `cur_size` while `BatchDeleter` deduplicates into a `HashSet` and skips its `debug_assert!` checks in release builds, so duplicate listed keys, zero-progress `Ok(0)` flushes, or mismatched batch-delete responses can cause `Deleter::close()` to spin forever with no error or timeout.   - Added a `queued` progress guard in `RuntimeIO::<oio::Delete>` (`src/common/storage/src/runtime_layer.rs`) protecting all storage operators without adding another OpenDAL layer: reporting more deleted paths than `queued` fails immediately with a permanent `ErrorKind::Unexpected`, while reporting zero progress with queued paths remaining returns a temporary `ErrorKind::Unexpected` so an outer `RetryLayer` still retries recoverable all-temporary S3 `DeleteObjects` responses with backoff and terminates stuck/duplicate batches once retries are exhausted.   - Deduplicated per-batch paths in `AdaptiveDeleter::delete_batch` while preserving input order (so `remove_files` callers keep directories and manifests after their contents, reporting unique deleted count for `remove_all` and input-prefix accounting for `remove_files
+- **Issue #21443** (2026-12-13): **feat(query): support single-node range-partitioned RECLUSTER FINAL**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Extends the pure in-memory range-partitioned `RECLUSTER FINAL` engine (#21436) to single-node deployments and renames `enable_distributed_range_recluster` → `enable_range_recluster` (default `1`).  ### Why  On a single node, linear `RECLUSTER FINAL` caps each round to uncompressed `min(recluster_block_size, 30% RAM)` (`~5.8 GiB` on a 32 GiB node), forcing large tables into dozens of overlapping rounds with `1.4–3.1×` write amplification and incomplete depth convergence (`avg 1.7–3.0`). Running the compressed-bucket range engine locally lets a single node pack larger waves in RAM, stream tight single-range blocks directly from S3 in Phase B, and converge in far fewer rounds to `depth 1.00 / 1`.  ### Execution Path (`nodes == 1`)  ```text Multi-node (unchanged):   ReclusterRangeSource ─> Exchange(GlobalShuffle) ─> ReclusterRangeSink ─> Exchange(Merge) ─> CommitSink  Single-node (this PR, when wave > memory_threshold):   ReclusterRangeSource ─> ReclusterRangeSink (local Phase-A scatter + FastZstd RAM buffer, shared Phase-B sort/write) ─> CommitSink ```  - **Small tables (`total_bytes <= memory_threshold`)** stay on the 1-round linear path (no sampling or compression overhead). - **Large tables (`total_bytes > memory_threshold`)** run local Phase-A range routing (per-worker transient buffer capped at `32 MiB`) + tight-block direct S3 streaming + Phase-B streaming bucket s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1124,1405 +1124,898 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42439f41` (2026-12-12)
-**Commit Message**: fix(storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace (#21434)
+### Incident Patch 1: `3c6634fa` (2026-12-12)
+**Commit Message**: fix(query): skip inactive rows in concat and concat_ws (#21439)
 
-* fix(storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace
+concat ignored the evaluation context and copied every argument into
+every row, so a wide prefix inside a sparse CASE branch was materialized
+for all rows of the block.
 
-* fix(storage): make zero-progress delete guard retryable and refine vacuum/backtrace fixes
+Fixes #21367
 
-* fix(storage): preserve input order when deduplicating delete batches
-
-**File**: `src/common/storage/src/adaptive_deleter.rs` (modified, +42/-10)
+**File**: `src/query/functions/src/scalars/string_multi_args.rs` (modified, +40/-3)
 ```diff
-@@ -12,6 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -113,7 +113,7 @@ pub fn register(registry: &mut FunctionRegistry) {
+                                 max: None,
+                             }))
+                         }),
+-                        eval: scalar_evaluator(|args, _| {
++                        eval: scalar_evaluator(|args, ctx| {
+                             let len = args.iter().find_map(|arg| match arg {
+                                 Value::Column(col) => Some(col.len()),
+                                 _ => None,
+@@ -124,11 +124,19 @@ pub fn register(registry: &mut FunctionRegistry) {
+                                 .collect::<Vec<_>>();
  
-+use std::collections::HashSet;
- use std::sync::Arc;
- use std::time::Instant;
+                             let size = len.unwrap_or(1);
++                            let active_rows = string_active_rows(len, ctx);
++                            let inactive = |idx: usize| {
++                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
++                            };
+                             let mut builder = StringColumnBuilder::with_capacity(size);
  
-@@ -210,7 +211,11 @@ impl AdaptiveDeleter {
-                 break;
-             }
-             let slot = self.shared.acquire().await;
--            let outcome = self.shared.clone().delete_batch(slot, batch, true).await;
-+            let outcome = self
-+                .shared
-+                .clone()
-+                .delete_batch(slot, batch, BatchCount::Input)
-+                .await;
-             report.absorb(self.shared.complete(outcome));
-             if report.error.is_some() {
-                 break;
-@@ -286,6 +291,7 @@ impl AdaptiveDeleter {
-         // Directories only exist on filesystem-style backends: deepest first, the prefix last.
-         if run.first_error.is_none() {
-             dirs.sort_unstable_by(|a, b| b.len().cmp(&a.len()).then_with(|| b.cmp(a)));
-+            dirs.dedup();
-             if prefix_is_dir && prefix != "/" {
-                 dirs.push(prefix);
-             }
-@@ -305,24 +311,50 @@ impl AdaptiveDeleter {
+                             match &args[0] {
+                                 Value::Scalar(sep) => {
+                                     for idx in 0..size {
++                                        if inactive(idx) {
++                                            builder.commit_row();
++                                            continue;
++                                        }
+                                         for (arg_index, arg) in args.iter().skip(1).enumerate() {
+                                             if arg_index != 0 {
+                                                 builder.put_str(sep);
+@@ -140,6 +148,10 @@ pub fn register(registry: &mut FunctionRegistry) {
+                                 }
+                                 Value::Column(c) => {
+                                     for idx in 0..size {
++                                        if inactive(idx) {
++                                            builder.commit_row();
++                                            continue;
++                                        }
+                                         for (arg_index, arg) in args.iter().skip(1).enumerate() {
+                                             if arg_index != 0 {
+                                                 builder.put_str(unsafe { c.index_unchecked(idx) });
+@@ -179,14 +191,18 @@ pub fn register(registry: &mut FunctionRegistry) {
+                     },
+                     eval: FunctionEval::Scalar {
+                         calc_domain: Box::new(FunctionDomain::Full),
+-                        eval: scalar_evaluator(|args, _| {
++                        eval: scalar_evaluator(|args, ctx| {
+                             type T = NullableType<StringType>;
+                             let len = args.iter().find_map(|arg| match arg {
+                                 Value::Column(col) => Some(col.len()),
+                                 _ => None,
+                             });
+ 
+                             let size = len.unwrap_or(1);
++                            let active_rows = string_active_rows(len, ctx);
++                            let inactive = |idx: usize| {
++                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
++                            };
+                             let new_args = args
+                                 .iter()
+                                 .map(|arg| arg.try_downcast::<T>().unwrap())
+@@ -202,6 +218,10 @@ pub fn register(registry: &mut FunctionRegistry) {
+                                     nullable_builder.validity.extend_constant(size, true);
+ 
+                                     for idx in 0..size {
++                                        if inactive(idx) {
++                                            builder.commit_row();
++                                            continue;
++                                        }
+                                         for (i, s) in new_args
+                                             .iter()
+                                             .skip(1)
+@@ -221,6 +241,11 @@ pub fn register(registry: &mut FunctionRegistry) {
+                                     let validity = &mut nullable_builder.validity;
+ 
+                                     for idx in 0..size {
++                                        if inactive(idx) {
++                                            builder.commit_row();
++                                            validity.push(false);
++                                            continue;
++                                        }
+                                         unsafe {
+                                             match new_args[0].index_unchecked(idx) {
+                                                 Some(sep) => {
+@@ -700,7 +725,14 @@ fn inner_regexp_extract(
      }
  }
  
-+#[derive(Clone, Copy)]
-+enum BatchCount {
-+    None,
-+    Input,
-+    Unique,
-+}
-+
- impl Shared {
-     /// One delete request's worth of paths. The slot travels with the outcome and is
-     /// released only once the policy has seen the result, or by `Drop` on cancellation.
-     async fn delete_batch(
-         self: Arc<Self>,
-         slot: Slot,
-         paths: Vec<String>,
--        counted: bool,
-+        count: BatchCount,
-     ) -> BatchOutcome {
--        let n = if counted { paths.len() } else { 0 };
-+        let input_len = paths.len();
-         let mut attempted = 0;
-         let before = self.retry_stats.retried();
-         let result = async {
-             let mut deleter = self.operator.deleter().await?;
--            attempted = paths.len();
--            deleter.delete_iter(paths).await?;
-+            attempted = input_len;
-+            // Deduplicate per batch while preserving input order (remove_files callers rely
-+            // on directories and manifests following their contents): OpenDAL 0.55's
-+            // BatchDeleter uses a HashSet while Deleter counts every delete() call, so
-+            // duplicates make Deleter::close() loop forever.
-+            let unique: Vec<&str> = if paths.len() > 1 {
-+                let mut seen = HashSet::with_capacity(paths.len());
-+                paths
-+                    .iter()
-+                    .map(String::as_str)
-+                    .filter(|path| seen.insert(*path))
-+                    .collect()
-+            } else {
-+                paths.iter().map(String::as_str).collect()
-+            };
-+            let unique_len = unique.len();
-+            deleter.delete_iter(unique).await?;
-             deleter.close().await?;
--            Ok(n)
-+            Ok(match count {
-+                BatchCount::None => 0,
-+                BatchCount::Input => input_len,
-+                BatchCount::Unique => unique_len,
-+            })
-         }
-         .await;
-         let retried = self.retry_stats.retried().saturating_sub(before) as usize;
-@@ -430,17 +462,17 @@ impl Run {
- 
-     /// Start deleting the objects at `paths` once a slot is free.
-     async fn push(&mut self, paths: Vec<String>) {
--        self.admit(paths, true).await
-+        self.admit(paths, BatchCount::Unique).await
-     }
- 
-     /// Start removing a directory entry once a slot is free; not counted as an object.
-     async fn push_dir(&mut self, dir: String) {
--        self.admit(vec![dir], false).await
-+        self.admit(vec![dir], BatchCount::None).await
-     }
- 
-     /// Wait for a slot, settling this call's own finished batches meanwhile so their outcome
-     /// reaches the policy promptly. Nothing is admitted once a batch has failed.
--    async fn admit(&mut self, paths: Vec<String>, counted: bool) {
-+    async fn admit(&mut self, paths: Vec<String>, count: BatchCount) {
-         let slot = loop {
-             if self.first_error.is_some() {
-                 return;
-@@ -461,7 +493,7 @@ impl Run {
-             return;
-         }
-         self.batches.push(Box::pin(
--            self.shared.clone().delete_batch(slot, paths, counted),
-+            self.shared.clone().delete_batch(slot, paths, count),
-         ));
-     }
- 
+-fn concat_fn(args: &[Value<AnyType>], _: &mut EvalContext) -> Value<AnyType> {
++// Rows of a column call that the caller reads, `N
 ```
 
-**File**: `src/common/storage/src/runtime_layer.rs` (modified, +283/-20)
+**File**: `src/query/functions/tests/it/scalars/string.rs` (modified, +125/-0)
 ```diff
-@@ -19,6 +19,8 @@ use std::sync::Arc;
- use databend_common_base::runtime::Runtime;
- use databend_common_base::runtime::ThreadTracker;
- use opendal::Buffer;
-+use opendal::Error;
-+use opendal::ErrorKind;
- use opendal::Metadata;
- use opendal::Result;
- use opendal::raw::Access;
-@@ -214,6 +216,7 @@ pub struct RuntimeIO<R: 'static> {
-     inner: Option<R>,
-     runtime: Arc<Runtime>,
-     spawn_task_name: String,
-+    queued: usize,
- }
+@@ -14,16 +14,26 @@
  
- impl<R> RuntimeIO<R> {
-@@ -230,6 +233,7 @@ impl<R> RuntimeIO<R> {
-             inner: Some(inner),
-             runtime,
-             spawn_task_name,
-+            queued: 0,
-         }
-     }
- }
-@@ -377,34 +381,66 @@ impl<R: oio::List> oio::List for RuntimeIO<R> {
+ use std::io::Write;
  
- impl<R: oio::Delete> oio::Delete for RuntimeIO<R> {
-     fn delete(&mut self, path: &str, args: OpDelete) -> Result<()> {
--        self.inner.as_mut().unwrap().delete(path, args)
-+        self.inner
-+            .as_mut()
-+            .expect("deleter must be valid")
-+            .delete(path, args)?;
-+        self.queued += 1;
-+        Ok(())
-     }
++use databend_common_expression::Column;
++use databend_common_expression::DataBlock;
++use databend_common_expression::EvaluateOptions;
++use databend_common_expression::Evaluator;
+ use databend_common_expression::FromData;
++use databend_common_expression::FunctionContext;
++use databend_common_expression::Value;
++use databend_common_expression::type_check;
++use databend_common_expression::types::Bitmap;
+ use databend_common_expression::types::BooleanType;
+ use databend_common_expression::types::Decimal128Type;
+ use databend_common_expression::types::Decimal256Type;
+ use databend_common_expression::types::DecimalSize;
+ use databend_common_expression::types::StringType;
+ use databend_common_expression::types::i256;
+ use databend_common_expression::types::number::*;
++use databend_common_functions::BUILTIN_FUNCTIONS;
+ use goldenfile::Mint;
  
-     async fn flush(&mut self) -> Result<usize> {
--        if self.runtime.is_current() {
--            return self
--                .inner
-+        let res = if self.runtime.is_current() {
-+            self.inner
-                 .as_mut()
-                 .expect("deleter must be valid")
-                 .flush()
--                .await;
--        }
--
--        let mut r = self.inner.take().expect("deleter must be valid");
--        let runtime = self.runtime.clone();
-+                .await
-+        } else {
-+            let mut r = self.inner.take().expect("deleter must be valid");
-+            let runtime = self.runtime.clone();
-+
-+            let (r, res) = runtime
-+                .spawn_named(
-+                    async move {
-+                        let res = r.flush().await;
-+                        (r, res)
-+                    },
-+                    self.spawn_task_name.clone(),
-+                )
-+                .await
-+                .expect("join must success");
-+            self.inner = Some(r);
-+            res
-+        };
++use super::parser;
+ use super::run_ast;
  
--        let (r, res) = runtime
--            .spawn_named(
--                async move {
--                    let res = r.flush().await;
--                    (r, res)
--                },
--                self.spawn_task_name.clone(),
-+        // Guard OpenDAL 0.55's Deleter::close() against looping forever or underflowing
-+        // cur_size when the inner deleter deduplicates paths or reports zero progress.
-+        let deleted = res?;
-+        if deleted > self.queued {
-+            return Err(Error::new(
-+                ErrorKind::Unexpected,
-+                format!(
-+                    "deleter flush reported {} deleted paths exceeding {} queued",
-+                    deleted, self.queued
-+                ),
-+            ));
-+        }
-+        if deleted == 0 && self.queued > 0 {
-+            // Mark temporary so an outer RetryLayer retries recoverable all-temporary
-+            // batch delete responses with backoff, while permanently stuck or duplicate
-+            // batches terminate once retries are exhausted instead of looping forever.
-+            return Err(Error::new(
-+                ErrorKind::Unexpected,
-+                format!(
-+                    "deleter flush made no progress with {} queued path(s) remaining",
-+                    self.queued
-+                ),
-             )
--            .await
--            .expect("join must success");
--        self.inner = Some(r);
--        res
-+            .set_temporary());
-+        }
-+        self.queued -= deleted;
-+        Ok(deleted)
-     }
- }
- 
-@@ -537,4 +573,231 @@ mod tests {
-         );
-         Ok(())
-     }
-+
-+    #[derive(Debug)]
-+    struct MockBatchDeleteAccess;
-+
-+    #[derive(Clone, Debug)]
-+    struct MockBatchDelete;
-+
-+    impl oio::BatchDelete for MockBatchDelete {
-+        async fn delete_once(&self, _path: String, _args: OpDelete) -> Result<()> {
-+            Ok(())
-+        }
-+
-+        async fn delete_batch(
-+            &self,
-+            batch: Vec<(String, OpDelete)>,
-+        ) -> Result<oio::BatchDeleteResult> {
-+            Ok(oio::BatchDeleteResult {
-+                succeeded: batch,
-+                failed: Vec::new(),
-+            })
-+        }
-+    }
-+
-+    impl Access for MockBatchDeleteAccess {
-+        type Reader = ();
-+        type Writer = ();
-+        type Lister = ();
-+        type Deleter = oio::BatchDeleter<MockBatchDelete>;
-+
-+        fn info(&self) -> Arc<AccessorInfo> {
-+            let info = AccessorInfo::default();
-+            info.set_native_capability(opendal::Capability {
-+                delete: true,
-+                delete_max_size: Some(100),
-+                ..Default::default()
-+            });
-+            Arc::new(info)
-+        }
-+
-+        async fn delete(&self) -> Result<(RpDelete, Self::Deleter)> {
-+            Ok((RpDelete::default(), oio::BatchDeleter::new(MockBatchDelete)))
-+        }
-+    }
-+
-+
-```
-
-**File**: `src/common/storage/tests/it/adaptive_deleter.rs` (modified, +170/-0)
-```diff
-@@ -1067,3 +1067,173 @@ impl<D: opendal::raw::oio::Delete> opendal::raw::oio::Delete for GateDeleter<D>
-         self.inner.flush().await
-     }
+ #[test]
+@@ -845,3 +855,118 @@ fn test_to_uuid(file: &mut impl Write) {
+         ),
+     )]);
  }
 +
-+#[derive(Debug)]
-+struct DuplicateListingBatchAccess {
-+    entries: Vec<(String, opendal::EntryMode)>,
-+    submitted: Arc<Mutex<Vec<String>>>,
-+    deleted: Arc<Mutex<Vec<String>>>,
-+}
++#[test]
++fn test_concat_skips_inactive_rows() {
++    // The rows that select another branch, e.g. of a `CASE`, must not copy the wide
++    // argument into the result.
++    let wide = "x".repeat(4096);
++    let columns = [
++        ("s", StringType::from_data(vec!["a", "b", "c", "d"])),
++        (
++            "n",
++            StringType::from_data_with_validity(vec!["a", "b", "c", "d"], vec![
++                true, true, false, true,
++            ]),
++        ),
++        (
++            "sep",
++            StringType::from_data_with_validity(vec!["-", "-", "-", "-"], vec![
++                true, true, true, false,
++            ]),
++        ),
++    ];
++    let active = Bitmap::from_iter([true, false, true, true]);
++    let cases = [
++        (format!("concat('{wide}', s)"), vec![
++            Some(format!("{wide}a")),
++            None,
++            Some(format!("{wide}c")),
++            Some(format!("{wide}d")),
++        ]),
++        (format!("concat('{wide}', n)"), vec![
++            Some(format!("{wide}a")),
++            None,
++            None,
++            Some(format!("{wide}d")),
++        ]),
++        (format!("concat_ws(',', '{wide}', s)"), vec![
++            Some(format!("{wide},a")),
++            None,
++            Some(format!("{wide},c")),
++            Some(format!("{wide},d")),
++        ]),
++        (format!("concat_ws(',', '{wide}', n)"), vec![
++            Some(format!("{wide},a")),
++            None,
++            Some(wide.clone()),
++            Some(format!("{wide},d")),
++        ]),
++        (format!("concat_ws(sep, '{wide}', s)"), vec![
++            Some(format!("{wide}-a")),
++            None,
++            Some(format!("{wide}-c")),
++            None,
++        ]),
++    ];
 +
-+struct VecEntryLister(std::collections::VecDeque<opendal::raw::oio::Entry>);
-+
-+impl opendal::raw::oio::List for VecEntryLister {
-+    async fn next(&mut self) -> opendal::Result<Option<opendal::raw::oio::Entry>> {
-+        Ok(self.0.pop_front())
-+    }
-+}
-+
-+#[derive(Clone, Debug)]
-+struct RecordingBatchDelete {
-+    deleted: Arc<Mutex<Vec<String>>>,
-+}
-+
-+impl opendal::raw::oio::BatchDelete for RecordingBatchDelete {
-+    async fn delete_once(
-+        &self,
-+        path: String,
-+        _args: opendal::raw::OpDelete,
-+    ) -> opendal::Result<()> {
-+        self.deleted.lock().push(path);
-+        Ok(())
-+    }
-+
-+    async fn delete_batch(
-+        &self,
-+        batch: Vec<(String, opendal::raw::OpDelete)>,
-+    ) -> opendal::Result<opendal::raw::oio::BatchDeleteResult> {
-+        self.deleted
-+            .lock()
-+            .extend(batch.iter().map(|(path, _)| path.clone()));
-+        Ok(opendal::raw::oio::BatchDeleteResult {
-+            succeeded: batch,
-+            failed: Vec::new(),
-+        })
-+    }
-+}
-+
-+struct BoundedFlushDeleter<D> {
-+    inner: D,
-+    submitted: Arc<Mutex<Vec<String>>>,
-+    flushes: usize,
-+    max_flushes: usize,
-+}
-+
-+impl<D: opendal::raw::oio::Delete> opendal::raw::oio::Delete for BoundedFlushDeleter<D> {
-+    fn delete(&mut self, path: &str, args: opendal::raw::OpDelete) -> opendal::Result<()> {
-+        self.submitted.lock().push(path.to_owned());
-+        self.inner.delete(path, args)
-+    }
-+
-+    async fn flush(&mut self) -> opendal::Result<usize> {
-+        self.flushes += 1;
-+        if self.flushes > self.max_flushes {
-+            return Err(opendal::Error::new(
-+                ErrorKind::Unexpected,
-+                "deleter flush exceeded budget (possible infinite loop)",
-+            ));
-+        }
-+        self.inner.flush().await
-+    }
-+}
-+
-+impl opendal::raw::Access for DuplicateListingBatchAccess {
-+    type Reader = ();
-+    type Writer = ();
-+    type Lister = VecEntryLister;
-+    type Deleter = BoundedFlushDeleter<opendal::raw::oio::BatchDeleter<RecordingBatchDelete>>;
-+
-+    fn info(&self) -> Arc<opendal::raw::AccessorInfo> {
-+        let info = opendal::raw::AccessorInfo::default();
-+        info.set_native_capability(opendal::Capability {
-+            stat: true,
-+            list: true,
-+            list_with_recursive: true,
-+            delete: true,
-+            delete_max_size: Some(100),
-+            ..Default::default()
-+        });
-+        Arc::new(info)
-+    }
-+
-+    async fn stat(
-+        &self,
-+        path: &str,
-+        _args: opendal::raw::OpStat,
-+    ) -> opendal::Result<opendal::raw::RpStat> {
-+        let mode = if path.ends_with('/') {
-+            opendal::EntryMode::DIR
-+        } else {
-+            opendal::EntryMode::FILE
-+        };
-+        Ok(opendal::raw::RpStat::new(opendal::Metadata::new(mode)))
-+    }
-+
-+    async fn list(
-+        &self,
-+        _path: &str,
-+        _args: opendal::raw::OpList,
-+    ) -> opendal::Result<(opendal::raw::RpList, Self::Lister)> {
-+        let entries = self
-+            .entries
++    let block = DataBlock::new(
++        columns
 +            .iter()
-+            .map(|(path, mode)| opendal::raw::oio::Entry::new(path, opendal::Metadata::new(*mode)))
-+            .collect();
-+        Ok((opendal::raw::RpList::default(), VecEntryLister(entries)))
-+    }
++            .map(|(_, column)| column.clone().into())
++            .collect(),
++        4,
++    );
++    let func_ctx = FunctionContext::default();
++    let evaluator = Evaluator::new(&block, &func_ctx, &BUILTIN_FUNCTIONS);
++    for (text, expected) in cases {
++        let raw_expr = parser::parse_raw_expr(
++            &text,
++            &columns
++                .iter()
++                .map(|(name, column)| (*name, column.data_type()))
++                .collect::<Vec<_>>(),
++            &BUILTIN_FUNCTIONS,
++        );
++        let expr = type_check::check(raw_expr, &BUILTIN_FUNCTIONS).unwrap();
++        let Value::Column(result) = evaluator
++            .partial_run(
++                &expr,
++                Some(active.clone()),
++                &mut EvaluateOptions::default(),
++                false,
++            )
++            .unwrap()
++        else {
++            panic!("expected a column result for {}", &text[..12]);
++        };
 +
-+    async fn delete(&self) -> opendal::Result<(opendal::raw::RpDelete, Self::Deleter)> {
-+        Ok((opendal::raw::RpDelete::default(), BoundedFlushDeleter {
-+            inner: opendal::raw::oio::BatchDeleter::new(RecordingBatchDelete {
-+                deleted: self.deleted.clone(),
-+            }),
-+            submitted: self.submitted.clone(),
-+            flushes: 0,
-+            max_flushes: 8,
-+        }))
-+    }
-+}
-+
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_dedup_duplicate_paths_in_batch_deleter() {
-+    let submitted = Arc::new(Mutex::new(Vec::new()));
-+    let deleted = Arc::new(Mutex::new(Vec::new()));
-+    let op = opendal::OperatorBuilder::new(DuplicateListingBatchAccess {
-+        entries: vec![
-+            ("t/b".to_string(), opendal::EntryMode::FILE),
-+            ("t/a".to_string(), opendal::EntryMode::FILE),
-+            ("t/b".to_string(), opendal::EntryMode::FILE),
-+            ("t/sub/".to_string(), opendal::EntryMode::DIR),
-+            ("t/sub/".to_string(), opendal::EntryMode::DIR),
-+        ],
-+        submitted: submitted.clone(),
-+        deleted: deleted.clone(),
-+    })
-+    .finish();
-+    let deleter = AdaptiveDeleter::new(op, Arc::new(RetryStats::default()), config()).unwrap();
-+
-+    // Without batch deduplication, OpenDAL 0.55's Deleter::close() would loop until
-+    // BoundedFlushDelet
-```
-
-**File**: `src/query/ee/src/storages/fuse/operations/handler.rs` (modified, +2/-1)
-```diff
-@@ -44,11 +44,12 @@ impl VacuumHandler for RealVacuumHandler {
- 
-     async fn do_vacuum_drop_tables(
-         &self,
-+        ctx: Arc<dyn TableContext>,
-         threads_nums: usize,
-         tables: Vec<TableInfo>,
-         safe_clone_table_ids: HashSet<u64>,
-     ) -> VacuumDropTablesResult {
--        vacuum_drop_tables(threads_nums, tables, safe_clone_table_ids).await
-+        vacuum_drop_tables(ctx, threads_nums, tables, safe_clone_table_ids).await
-     }
- 
-     async fn do_vacuum_temporary_files(
-```
-
-**File**: `src/query/ee/src/storages/fuse/operations/vacuum_drop_tables.rs` (modified, +107/-10)
-```diff
-@@ -13,39 +13,96 @@
- // limitations under the License.
- 
- use std::collections::HashSet;
-+use std::pin::pin;
-+use std::sync::Arc;
- use std::time::Instant;
- 
- use databend_common_base::runtime::execute_futures_in_parallel;
-+use databend_common_catalog::table_context::TableContext;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_exception::ResultExt;
- use databend_common_meta_app::schema::TableInfo;
- use databend_common_meta_app::schema::parse_clone_group_id;
-+use databend_common_storage::AdaptiveConcurrencyConfig;
-+use databend_common_storage::AdaptiveDeleter;
-+use databend_common_storage::RetryStats;
- use databend_common_storages_fuse::FuseTable;
- use databend_enterprise_vacuum_handler::vacuum_handler::VacuumDropTablesResult;
- use databend_storages_common_table_meta::table::is_fuse_backed_engine;
- use log::error;
- use log::info;
- use opendal::Operator;
- 
-+fn check_aborting(ctx: Option<&dyn TableContext>) -> Result<()> {
-+    if let Some(ctx) = ctx {
-+        ctx.check_aborting()
-+            .with_context(|| "vacuum drop table aborted")?;
-+    }
-+    Ok(())
-+}
-+
-+#[async_backtrace::framed]
-+pub async fn do_vacuum_drop_table(
-+    ctx: Option<Arc<dyn TableContext>>,
-+    tables: Vec<(TableInfo, Operator)>,
-+) -> VacuumDropTablesResult {
-+    do_vacuum_drop_table_inner(ctx, tables, true).await
-+}
-+
- #[async_backtrace::framed]
--pub async fn do_vacuum_drop_table(tables: Vec<(TableInfo, Operator)>) -> VacuumDropTablesResult {
-+async fn do_vacuum_drop_table_inner(
-+    ctx: Option<Arc<dyn TableContext>>,
-+    tables: Vec<(TableInfo, Operator)>,
-+    report_per_table_status: bool,
-+) -> VacuumDropTablesResult {
-     let mut failed_tables = HashSet::new();
-     for (table_info, operator) in tables {
--        let result = vacuum_drop_single_table(&table_info, operator).await;
--        if result.is_err() {
--            let table_id = table_info.ident.table_id;
--            failed_tables.insert(table_id);
-+        check_aborting(ctx.as_deref())?;
-+        match vacuum_drop_single_table(
-+            ctx.as_deref(),
-+            &table_info,
-+            operator,
-+            report_per_table_status,
-+        )
-+        .await
-+        {
-+            Ok(()) => {}
-+            Err(err) => {
-+                // Never swallow query abort into failed_tables; exit immediately so the caller
-+                // skips metadata GC and leaves un-vacuumed tables intact for the next run.
-+                if err.is_abort() {
-+                    return Err(err);
-+                }
-+                check_aborting(ctx.as_deref())?;
-+                let table_id = table_info.ident.table_id;
-+                failed_tables.insert(table_id);
++        // Only the active rows hold the expected values; inactive rows are unspecified.
++        for (row, expected) in expected.iter().enumerate() {
++            if !active.get_bit(row) {
++                continue;
 +            }
-         }
-     }
-     Ok(failed_tables)
- }
- 
--async fn vacuum_drop_single_table(table_info: &TableInfo, operator: Operator) -> Result<()> {
-+async fn vacuum_drop_single_table(
-+    ctx: Option<&dyn TableContext>,
-+    table_info: &TableInfo,
-+    operator: Operator,
-+    report_per_table_status: bool,
-+) -> Result<()> {
-     let dir = format!(
-         "{}/",
-         FuseTable::parse_storage_prefix_from_table_info(table_info)?
-     );
- 
-+    if report_per_table_status {
-+        if let Some(ctx) = ctx {
-+            ctx.set_status_info(&format!(
-+                "Vacuuming dropped table {:?} dir {:?}",
-+                table_info.name, dir
-+            ));
-+        }
-+    }
-+
-     info!(
-         "vacuum drop table {:?} dir {:?}, is_external_table:{:?}",
-         table_info.name,
-@@ -55,7 +112,35 @@ async fn vacuum_drop_single_table(table_info: &TableInfo, operator: Operator) ->
- 
-     let start = Instant::now();
- 
--    operator.remove_all(&dir).await.inspect_err(|err| {
-+    // Use single-request AdaptiveDeleter so each batch is deduplicated before OpenDAL's
-+    // Deleter without adding inner request concurrency on top of the outer worker pool.
-+    let deleter = AdaptiveDeleter::new(
-+        operator,
-+        Arc::new(RetryStats::default()),
-+        AdaptiveConcurrencyConfig {
-+            initial: 1,
-+            min: 1,
-+            max: 1,
-+            ..Default::default()
-+        },
-+    )
-+    .expect("single-request adaptive delete bounds must be valid");
-+
-+    let remove_fut = deleter.remove_all(&dir);
-+    let res = if let Some(ctx) = ctx {
-+        let abort_notify = ctx.get_abort_notify();
-+        match futures::future::select(pin!(abort_notify.notified()), pin!(remove_fut)).await {
-+            futures::future::Either::Left(((), _)) => {
-+                check_aborting(Some(ctx))?;
-+                return Err(ErrorCode::aborting().with_context("vacuum drop table aborted"));
-+            }
-+            futures::future::Either::Right((res, _)) => res,
-+        }
-+    } else {
-+        remove_fut.await
-+    };
-+
-+    res.inspect_err(|err| {
-         error!("failed to remove all in directory {}: {}", dir, err);
-     })?;
- 
-@@ -70,9 +155,11 @@ async fn vacuum_drop_single_table(table_info: &TableInfo, operator: O
-```
-
-**File**: `src/query/ee/tests/it/storages/fuse/operations/vacuum.rs` (modified, +217/-8)
-```diff
-@@ -114,6 +114,7 @@ async fn test_fuse_do_vacuum_drop_tables() -> anyhow::Result<()> {
- 
-     {
-         vacuum_drop_tables(
-+            ctx.clone(),
-             threads_nums,
-             vec![table.get_table_info().clone()],
-             HashSet::new(),
-@@ -182,20 +183,31 @@ async fn test_vacuum_drop_clone_group_reclaims_only_authorized_leaf() -> anyhow:
-         OPT_KEY_CLONE_GROUP_ID.to_string(),
-         "not-a-table-id".to_string(),
-     );
--    let failed =
--        vacuum_drop_tables(1, vec![malformed_info], HashSet::from([source.get_id()])).await?;
-+    let failed = vacuum_drop_tables(
-+        ctx.clone(),
-+        1,
-+        vec![malformed_info],
-+        HashSet::from([source.get_id()]),
-+    )
-+    .await?;
-     assert_eq!(failed, HashSet::from([source.get_id()]));
-     source_fuse.get_operator_ref().stat(&source_marker).await?;
- 
-     // An ancestor is deferred unless the coordinator proves it has no existing clone child.
--    let failed =
--        vacuum_drop_tables(1, vec![source.get_table_info().clone()], HashSet::new()).await?;
-+    let failed = vacuum_drop_tables(
-+        ctx.clone(),
-+        1,
-+        vec![source.get_table_info().clone()],
-+        HashSet::new(),
-+    )
-+    .await?;
-     assert_eq!(failed, HashSet::from([source.get_id()]));
-     source_fuse.get_operator_ref().stat(&source_marker).await?;
-     clone_fuse.get_operator_ref().stat(&clone_marker).await?;
- 
-     // A leaf clone can be reclaimed independently while its live source directory remains.
-     let failed = vacuum_drop_tables(
-+        ctx.clone(),
-         1,
-         vec![clone.get_table_info().clone()],
-         HashSet::from([clone.get_id()]),
-@@ -676,7 +688,7 @@ async fn test_fuse_do_vacuum_drop_table_deletion_error() -> anyhow::Result<()> {
-     let operator = OperatorBuilder::new(faulty_accessor.clone()).finish();
- 
-     let tables = vec![(table_info, operator)];
--    let failed_tables = do_vacuum_drop_table(tables).await?;
-+    let failed_tables = do_vacuum_drop_table(None, tables).await?;
-     assert!(!failed_tables.is_empty());
-     // verify that accessor.delete() was called
-     assert!(faulty_accessor.hit_delete_operation());
-@@ -704,7 +716,7 @@ async fn test_fuse_vacuum_drop_tables_in_parallel_with_deletion_error() -> anyho
-         // with one table and one thread, `vacuum_drop_tables_by_table_info` will NOT run in parallel
-         let tables = vec![table];
-         let num_threads = 1;
--        let failed_tables = vacuum_drop_tables_by_table_info(num_threads, tables).await?;
-+        let failed_tables = vacuum_drop_tables_by_table_info(None, num_threads, tables).await?;
-         // verify that accessor.delete() was called
-         assert!(faulty_accessor.hit_delete_operation());
- 
-@@ -721,7 +733,7 @@ async fn test_fuse_vacuum_drop_tables_in_parallel_with_deletion_error() -> anyho
-         // with 2 tables and 2 threads, `vacuum_drop_tables_by_table_info` will run in parallel (one table per thread)
-         let tables = vec![table.clone(), table];
-         let num_threads = 2;
--        let failed_tables = vacuum_drop_tables_by_table_info(num_threads, tables).await?;
-+        let failed_tables = vacuum_drop_tables_by_table_info(None, num_threads, tables).await?;
-         // verify that accessor.delete() was called
-         assert!(faulty_accessor.hit_delete_operation());
-         // verify that errors of deletions are not swallowed
-@@ -752,7 +764,7 @@ async fn test_fuse_do_vacuum_drop_table_external_storage() -> anyhow::Result<()>
-     let operator = OperatorBuilder::new(accessor.clone()).finish();
- 
-     let tables = vec![(table_info, operator)];
--    let failed_tables = do_vacuum_drop_table(tables).await?;
-+    let failed_tables = do_vacuum_drop_table(None, tables).await?;
-     assert!(!failed_tables.is_empty());
- 
-     // verify that accessor.delete() was NOT called
-@@ -761,6 +773,203 @@ async fn test_fuse_do_vacuum_drop_table_external_storage() -> anyhow::Result<()>
-     Ok(())
- }
- 
-+#[tokio::test(flavor = "multi_thread")]
-+async fn test_fuse_vacuum_drop_tables_abort_and_status() -> anyhow::Result<()> {
-+    use databend_common_catalog::table_context::TableContext;
-+    use opendal::raw::OpList;
-+    use opendal::raw::RpList;
-+    use opendal::raw::oio;
-+
-+    #[derive(Debug)]
-+    struct BlockingListAccessor {
-+        started: Arc<tokio::sync::Notify>,
-+    }
-+
-+    struct PendingLister;
-+    impl oio::List for PendingLister {
-+        async fn next(&mut self) -> opendal::Result<Option<oio::Entry>> {
-+            std::future::pending().await
-+        }
-+    }
-+
-+    impl Access for BlockingListAccessor {
-+        type Reader = ();
-+        type Writer = ();
-+        type Lister = PendingLister;
-+        type Deleter = ();
-+
-+        fn info(&self) -> Arc<AccessorInfo> {
-+            let info = AccessorInfo::default();
-+            info.set_native_capability(opendal::Capability {
-+                stat: true,
-+                list: true,
-+                list_with_recursive: true,
-+        
-```
-
-**File**: `src/query/ee_features/vacuum_handler/src/vacuum_handler.rs` (modified, +3/-1)
-```diff
-@@ -36,6 +36,7 @@ pub trait VacuumHandler: Sync + Send {
- 
-     async fn do_vacuum_drop_tables(
-         &self,
-+        ctx: Arc<dyn TableContext>,
-         threads_nums: usize,
-         tables: Vec<TableInfo>,
-         safe_clone_table_ids: HashSet<u64>,
-@@ -88,12 +89,13 @@ impl VacuumHandlerWrapper {
-     #[async_backtrace::framed]
-     pub async fn do_vacuum_drop_tables(
-         &self,
-+        ctx: Arc<dyn TableContext>,
-         threads_nums: usize,
-         tables: Vec<TableInfo>,
-         safe_clone_table_ids: HashSet<u64>,
-     ) -> VacuumDropTablesResult {
-         self.handler
--            .do_vacuum_drop_tables(threads_nums, tables, safe_clone_table_ids)
-+            .do_vacuum_drop_tables(ctx, threads_nums, tables, safe_clone_table_ids)
-             .await
-     }
- 
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_vacuum_drop_tables.rs` (modified, +19/-1)
-```diff
-@@ -20,6 +20,7 @@ use chrono::Duration;
- use databend_common_catalog::catalog::Catalog;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_exception::ResultExt;
- use databend_common_license::license::Feature::Vacuum;
- use databend_common_license::license_manager::LicenseManagerSwitch;
- use databend_common_meta_api::GarbageCollectionApi;
-@@ -44,6 +45,7 @@ use crate::sessions::TableContextLicense;
- use crate::sessions::TableContextQueryState;
- use crate::sessions::TableContextSettings;
- use crate::sessions::TableContextTableAccess;
-+use crate::sessions::TableContextTelemetry;
- 
- pub struct VacuumDropTablesInterpreter {
-     ctx: Arc<QueryContext>,
-@@ -112,6 +114,9 @@ impl VacuumDropTablesInterpreter {
- 
-         // first gc drop table ids
-         for c in drop_db_table_ids.chunks(chunk_size) {
-+            self.ctx
-+                .check_aborting()
-+                .with_context(|| "vacuum drop table aborted")?;
-             info!("vacuum drop {} table ids: {:?}", c.len(), c);
-             let req = GcDroppedTableReq {
-                 tenant: self.ctx.get_tenant(),
-@@ -128,6 +133,9 @@ impl VacuumDropTablesInterpreter {
- 
-         // then gc drop db ids
-         for c in drop_db_ids.chunks(chunk_size) {
-+            self.ctx
-+                .check_aborting()
-+                .with_context(|| "vacuum drop table aborted")?;
-             info!("vacuum drop {} db ids: {:?}", c.len(), c);
-             let req = GcDroppedTableReq {
-                 tenant: self.ctx.get_tenant(),
-@@ -162,6 +170,8 @@ impl Interpreter for VacuumDropTablesInterpreter {
-                 .check_enterprise_enabled(self.ctx.get_license_key(), Vacuum)?;
- 
-             let ctx = self.ctx.clone();
-+            ctx.check_aborting()
-+                .with_context(|| "vacuum drop table aborted")?;
-             let duration =
-                 Duration::days(ctx.get_settings().get_data_retention_time_in_days()? as i64);
- 
-@@ -202,6 +212,8 @@ impl Interpreter for VacuumDropTablesInterpreter {
-                     None,
-                 ))
-                 .await?;
-+            ctx.check_aborting()
-+                .with_context(|| "vacuum drop table aborted")?;
- 
-             // map: table id to its belonging db id
-             let mut containing_db = BTreeMap::new();
-@@ -278,6 +290,8 @@ impl Interpreter for VacuumDropTablesInterpreter {
-             let mut deferred_clone_ids = HashSet::new();
-             let mut safe_clone_table_ids = HashSet::new();
-             for (group_id, candidate_ids) in candidate_clone_groups {
-+                ctx.check_aborting()
-+                    .with_context(|| "vacuum drop table aborted")?;
-                 let bindings = catalog.list_clone_group_bindings(group_id).await?;
-                 let members = match FuseTable::clone_descendant_ids(group_id, group_id, &bindings) {
-                     Ok(members) => members,
-@@ -308,7 +322,7 @@ impl Interpreter for VacuumDropTablesInterpreter {
-             let handler = get_vacuum_handler();
-             let threads_nums = self.ctx.get_settings().get_max_vacuum_threads()? as usize;
-             let unreclaimed_fuse_table_ids = handler
--                .do_vacuum_drop_tables(threads_nums, fuse_tables, safe_clone_table_ids)
-+                .do_vacuum_drop_tables(ctx.clone(), threads_nums, fuse_tables, safe_clone_table_ids)
-                 .await?;
-             // A clone member that still has descendants is deferred, not failed: its metadata is
-             // retained until the lineage lets it go, so do not warn about it on every run.
-@@ -370,6 +384,10 @@ impl Interpreter for VacuumDropTablesInterpreter {
-                 info!("failed table ids: {:?}", failed_table_ids);
-             }
- 
-+            ctx.set_status_info(&format!(
-+                "Cleaning metadata for {} dropped items",
-+                success_dropped_ids.len()
-+            ));
-             let num_meta_keys_removed = self.gc_drop_tables(catalog, success_dropped_ids).await?;
-             let reclaimed_count = tables_count - unreclaimed_table_ids.len();
- 
-```
-
----
-
-### Incident Patch 2: `17ee84ec` (2026-12-12)
-**Commit Message**: fix(storage): name index v2 objects by segment_block_timestamp (#21438)
-
-* fix(storage): name index v2 objects by segment_block_timestamp
-
-Vacuum removes unreferenced `h`-prefixed objects named before its gc root.
-Inverted and vector index v2 objects were named from the wall clock, so a
-snapshot committed while the writing statement ran could later become the
-gc root and have the still-referenced index object removed.
-
-Name them from `segment_block_timestamp`, as blocks and segments are, and
-let REFRESH rebuild an inverted index whose file is gone.
-
-* refactor(storage): rename collect_inverted_index_metas to collect_block_index_metas
-
-It also orders vector index metas.
-
-**File**: `src/query/service/src/physical_plans/physical_recluster.rs` (modified, +1/-0)
-```diff
-@@ -583,6 +583,7 @@ impl Recluster {
-                     builder.ctx.clone(),
-                     index_merge_table.clone(),
-                     index_merge.clone(),
-+                    self.table_meta_timestamps,
-                 )
-             });
-         }
-```
-
-**File**: `src/query/service/src/pipelines/processors/horizontal_recluster.rs` (modified, +18/-6)
-```diff
-@@ -1515,8 +1515,12 @@ mod tests {
-         use databend_common_storages_fuse::operations::ReclusterIndexRowRange;
-         use databend_common_storages_fuse::operations::TransformReclusterIndexMerge;
-         let inputs = ReclusterIndexMergeInputs::try_create(fuse, &task)?.unwrap();
--        let mut collector =
--            TransformReclusterIndexMerge::new(admission_ctx.clone(), fuse.clone(), inputs);
-+        let mut collector = TransformReclusterIndexMerge::new(
-+            admission_ctx.clone(),
-+            fuse.clone(),
-+            inputs,
-+            TestFixture::default_table_meta_timestamps(),
-+        );
-         for source_row in (0..2).rev() {
-             let mut meta = blocks[0].1.as_ref().clone();
-             meta.row_count = 2;
-@@ -1566,12 +1570,20 @@ mod tests {
-             assert!(block_meta.block_meta.inverted_index_size.unwrap() >= meta.size);
-         }
-         let inputs = ReclusterIndexMergeInputs::try_create(fuse, &task)?.unwrap();
--        let mut cancelled =
--            TransformReclusterIndexMerge::new(admission_ctx.clone(), fuse.clone(), inputs.clone());
-+        let mut cancelled = TransformReclusterIndexMerge::new(
-+            admission_ctx.clone(),
-+            fuse.clone(),
-+            inputs.clone(),
-+            TestFixture::default_table_meta_timestamps(),
-+        );
-         assert!(cancelled.on_finish(false)?.is_empty());
-         let cancelled_ctx = fixture.new_query_ctx().await?;
--        let mut cancelled =
--            TransformReclusterIndexMerge::new(cancelled_ctx.clone(), fuse.clone(), inputs);
-+        let mut cancelled = TransformReclusterIndexMerge::new(
-+            cancelled_ctx.clone(),
-+            fuse.clone(),
-+            inputs,
-+            TestFixture::default_table_meta_timestamps(),
-+        );
-         cancelled_ctx.kill(ErrorCode::aborting());
-         assert!(cancelled.on_finish(true).is_err());
-         let source_metas = task.inverted_index_sources.clone();
-```
-
-**File**: `src/query/storages/fuse/src/io/locations.rs` (modified, +53/-6)
-```diff
-@@ -222,16 +222,24 @@ impl TableMetaLocationGenerator {
-     }
- 
-     /// Generates a new immutable vector-index bundle location for one index build,
--    /// `_i_v_v2/{index_version}/h{uuid}.index`, mirroring inverted-index V2. The
--    /// `h`-prefixed object UUID lets vacuum select candidates by name and age.
--    pub fn gen_vector_index_v2_location(&self, index_version: &str) -> Location {
-+    /// `_i_v_v2/{index_version}/h{uuid}.index`, mirroring inverted-index V2.
-+    ///
-+    /// The `h`-prefixed object UUID carries `segment_block_timestamp`, as a block's does:
-+    /// vacuum removes unreferenced objects named before its gc root, so the name must not
-+    /// be older than a snapshot committed while this statement runs.
-+    pub fn gen_vector_index_v2_location(
-+        &self,
-+        index_version: &str,
-+        table_meta_timestamps: TableMetaTimestamps,
-+    ) -> Location {
-+        let index_object_id = uuid_from_date_time(table_meta_timestamps.segment_block_timestamp);
-         (
-             format!(
-                 "{}{}/{}{}.index",
-                 self.vector_index_v2_location_prefix(),
-                 index_version,
-                 VACUUM2_OBJECT_KEY_PREFIX,
--                Uuid::now_v7().as_simple(),
-+                index_object_id.as_simple(),
-             ),
-             u64::from(VECTOR_BUNDLE_VERSION),
-         )
-@@ -441,8 +449,15 @@ impl TableMetaLocationGenerator {
-     ///
-     /// The `h`-prefixed object UUID is independent from the data block UUID, so rebuilding the
-     /// same index generation never overwrites an object still referenced by an older snapshot.
--    pub fn gen_inverted_index_v2_location(&self, index_version: &str) -> String {
--        let index_object_id = Uuid::now_v7();
-+    /// It carries `segment_block_timestamp`, as a block's does: vacuum removes unreferenced
-+    /// objects named before its gc root, so the name must not be older than a snapshot
-+    /// committed while this statement runs.
-+    pub fn gen_inverted_index_v2_location(
-+        &self,
-+        index_version: &str,
-+        table_meta_timestamps: TableMetaTimestamps,
-+    ) -> String {
-+        let index_object_id = uuid_from_date_time(table_meta_timestamps.segment_block_timestamp);
-         format!(
-             "{}{}/{}{}.index",
-             self.inverted_index_v2_location_prefix(),
-@@ -558,4 +573,36 @@ mod tests {
-         assert!(generation.chars().all(|ch| ch.is_ascii_hexdigit()));
-         assert!(!first.contains("block_v4"));
-     }
-+
-+    /// Vacuum removes unreferenced index objects named before its gc root. A name from the
-+    /// wall clock is older than a snapshot committed while the writing statement runs.
-+    #[test]
-+    fn test_index_v2_locations_carry_segment_block_timestamp() {
-+        use chrono::Duration;
-+        use databend_storages_common_table_meta::meta::try_extract_uuid_v7_timestamp_from_path;
-+
-+        let generator = TableMetaLocationGenerator::new("table".to_string());
-+        let timestamps = TableMetaTimestamps::new(None, Duration::hours(1));
-+        let expected = timestamps.segment_block_timestamp.timestamp_millis();
-+        let (block, _) = generator.gen_block_location(timestamps).0;
-+
-+        let inverted = generator.gen_inverted_index_v2_location("version", timestamps);
-+        let (vector, _) = generator.gen_vector_index_v2_location("version", timestamps);
-+        for location in [&block, &inverted, &vector] {
-+            let timestamp = try_extract_uuid_v7_timestamp_from_path(location)
-+                .unwrap()
-+                .unwrap();
-+            assert_eq!(timestamp.timestamp_millis(), expected, "{location}");
-+        }
-+        assert_ne!(
-+            inverted,
-+            generator.gen_inverted_index_v2_location("version", timestamps)
-+        );
-+        assert_ne!(
-+            vector,
-+            generator
-+                .gen_vector_index_v2_location("version", timestamps)
-+                .0
-+        );
-+    }
- }
-```
-
-**File**: `src/query/storages/fuse/src/io/write/block_index.rs` (modified, +6/-2)
-```diff
-@@ -35,6 +35,7 @@ use databend_storages_common_table_meta::meta::BlockMeta;
- use databend_storages_common_table_meta::meta::Location;
- use databend_storages_common_table_meta::meta::StatisticsOfSpatialColumns;
- use databend_storages_common_table_meta::meta::StatisticsOfVectorColumns;
-+use databend_storages_common_table_meta::meta::TableMetaTimestamps;
- use opendal::Buffer;
- use opendal::Operator;
- 
-@@ -52,6 +53,7 @@ pub struct BlockIndexWriteContext {
-     pub func_ctx: FunctionContext,
-     pub physical_schema: TableSchemaRef,
-     pub meta_locations: TableMetaLocationGenerator,
-+    pub table_meta_timestamps: TableMetaTimestamps,
-     pub bloom_location: Location,
-     pub operator: Operator,
-     pub write_settings: WriteSettings,
-@@ -106,8 +108,9 @@ impl WrittenInvertedIndex {
-     }
- }
- 
--/// Builds the per-block inverted index metas in the deterministic order `BlockMeta` expects.
--pub fn collect_inverted_index_metas(
-+/// Builds the per-block metas of inverted or vector indexes in the deterministic order
-+/// `BlockMeta` expects.
-+pub fn collect_block_index_metas(
-     metas: impl IntoIterator<Item = BlockIndexMeta>,
- ) -> Vec<BlockIndexMeta> {
-     let mut metas = metas.into_iter().collect::<Vec<_>>();
-@@ -184,6 +187,7 @@ pub type BlockIndexMergeCheck = Box<dyn Fn() -> io::Result<()> + Send + Sync>;
- pub struct BlockIndexMergeContext {
-     pub operator: Operator,
-     pub locations: TableMetaLocationGenerator,
-+    pub table_meta_timestamps: TableMetaTimestamps,
-     pub outputs: Vec<Vec<BlockIndexSourceRows>>,
-     pub check_interrupt: BlockIndexMergeCheck,
- }
-```
-
-**File**: `src/query/storages/fuse/src/io/write/block_writer.rs` (modified, +4/-3)
-```diff
-@@ -75,7 +75,7 @@ use crate::io::write::block_index::BlockIndexSpec;
- use crate::io::write::block_index::BlockIndexWriteContext;
- use crate::io::write::block_index::PendingBlockIndexOutput;
- use crate::io::write::block_index::PendingIndexFile;
--use crate::io::write::block_index::collect_inverted_index_metas;
-+use crate::io::write::block_index::collect_block_index_metas;
- use crate::operations::column_parquet_metas;
- use crate::statistics::ClusterStatsGenerator;
- use crate::statistics::ClusterStatsState;
-@@ -191,6 +191,7 @@ impl BlockBuilder {
-             func_ctx: self.ctx.get_function_context()?,
-             physical_schema: self.source_schema.clone(),
-             meta_locations: self.meta_locations.clone(),
-+            table_meta_timestamps: self.table_meta_timestamps,
-             bloom_location: self.meta_locations.block_bloom_index_location(&block_id),
-             operator: self.operator.clone(),
-             write_settings: self.write_settings.clone(),
-@@ -290,7 +291,7 @@ impl BlockBuilder {
-             inverted_index_size = Some(inverted_index_size.unwrap_or(0) + inverted.total_size);
-             inverted_index_metas.push(inverted.to_block_index_meta());
-         }
--        let inverted_index_metas = collect_inverted_index_metas(inverted_index_metas);
-+        let inverted_index_metas = collect_block_index_metas(inverted_index_metas);
-         let block_meta = BlockMeta {
-             row_count,
-             block_size,
-@@ -316,7 +317,7 @@ impl BlockBuilder {
-                 .filter(|v| !v.files.is_empty())
-                 .map(|v| v.files.iter().map(|(_, file)| file.size()).sum()),
-             vector_index_location: None,
--            vector_index_metas: Some(collect_inverted_index_metas(
-+            vector_index_metas: Some(collect_block_index_metas(
-                 block_indexes
-                     .vector
-                     .as_ref()
-```
-
-**File**: `src/query/storages/fuse/src/io/write/inverted_index_merge.rs` (modified, +6/-1)
-```diff
-@@ -90,7 +90,7 @@ impl BlockIndexMerge for InvertedIndexMerge {
-         for rows in context.outputs {
-             let location = context
-                 .locations
--                .gen_inverted_index_v2_location(&self.version);
-+                .gen_inverted_index_v2_location(&self.version, context.table_meta_timestamps);
-             locations.push((location.clone(), INVERTED_INDEX_FILE_FORMAT_VERSION));
-             let rows = rows
-                 .into_iter()
-@@ -218,6 +218,11 @@ mod tests {
-             func_ctx: Default::default(),
-             physical_schema: schema,
-             meta_locations: locations,
-+            table_meta_timestamps:
-+                databend_storages_common_table_meta::meta::TableMetaTimestamps::new(
-+                    None,
-+                    chrono::Duration::hours(1),
-+                ),
-             bloom_location: ("bloom.parquet".into(), 0),
-             operator: Operator::new(Memory::default()).unwrap().finish(),
-             write_settings: WriteSettings::default(),
-```
-
-**File**: `src/query/storages/fuse/src/io/write/inverted_index_writer.rs` (modified, +7/-3)
-```diff
-@@ -39,6 +39,7 @@ use databend_storages_common_io::BLOCKING_WRITE_MAX_CHUNKS;
- use databend_storages_common_io::BlockingWrite;
- use databend_storages_common_io::create_blocking_write;
- use databend_storages_common_table_meta::meta::Location;
-+use databend_storages_common_table_meta::meta::TableMetaTimestamps;
- use databend_storages_common_table_meta::table::INVERTED_INDEX_OPT_FILTERS;
- use databend_storages_common_table_meta::table::INVERTED_INDEX_OPT_INDEX_RECORD;
- use databend_storages_common_table_meta::table::INVERTED_INDEX_OPT_MODE;
-@@ -102,8 +103,9 @@ impl InvertedIndexBuilder {
-     pub fn gen_inverted_index_location(
-         &self,
-         location_generator: &TableMetaLocationGenerator,
-+        table_meta_timestamps: TableMetaTimestamps,
-     ) -> String {
--        location_generator.gen_inverted_index_v2_location(&self.version)
-+        location_generator.gen_inverted_index_v2_location(&self.version, table_meta_timestamps)
-     }
- 
-     pub(crate) fn into_write_spec(self) -> InvertedIndexWriteSpec {
-@@ -129,8 +131,10 @@ impl BlockIndexSpec for InvertedIndexWriteSpec {
- 
-     fn new_writer(&self, context: BlockIndexWriteContext) -> Result<Box<dyn BlockIndexWriter>> {
-         let location = (
--            self.builder
--                .gen_inverted_index_location(&context.meta_locations),
-+            self.builder.gen_inverted_index_location(
-+                &context.meta_locations,
-+                context.table_meta_timestamps,
-+            ),
-             INVERTED_INDEX_FILE_FORMAT_VERSION,
-         );
-         Ok(Box::new(InvertedIndexBlockWriter {
-```
-
-**File**: `src/query/storages/fuse/src/io/write/stream/block_builder.rs` (modified, +17/-12)
-```diff
-@@ -70,7 +70,7 @@ use crate::io::write::block_index::PendingIndexFile;
- use crate::io::write::block_index::PendingSpatialIndex;
- use crate::io::write::block_index::PendingVectorIndex;
- use crate::io::write::block_index::WrittenInvertedIndex;
--use crate::io::write::block_index::collect_inverted_index_metas;
-+use crate::io::write::block_index::collect_block_index_metas;
- use crate::io::write::stream::ColumnStatisticsState;
- use crate::io::write::stream::block_builder::ArrowParquetWriter::Initialized;
- use crate::operations::column_parquet_metas;
-@@ -208,7 +208,10 @@ impl StreamBlockBuilder {
-         let mut inverted_index_writers =
-             Vec::with_capacity(properties.inverted_index_builders.len());
-         for builder in &properties.inverted_index_builders {
--            let location = builder.gen_inverted_index_location(&properties.meta_locations);
-+            let location = builder.gen_inverted_index_location(
-+                &properties.meta_locations,
-+                properties.table_meta_timestamps,
++            let value = result.index(row).unwrap();
++            assert_eq!(
++                value.as_string().map(|s| s.to_string()),
++                expected.clone(),
++                "{}.., row {row}",
++                &text[..12]
 +            );
-             let writer = InvertedIndexWriter::try_create(
-                 Arc::new(builder.schema.clone()),
-                 &builder.options,
-@@ -389,19 +392,21 @@ impl StreamBlockBuilder {
-                     .as_ref()
-                     .and_then(|state| state.draft_virtual_block_meta.path_statistics.clone())
-             });
--        let (vector_index_state, vector_stats) = if let Some(ref mut vector_index_builder) =
--            self.vector_index_builder
--        {
--            let result = vector_index_builder.finalize_block(&self.properties.meta_locations)?;
--            (result.files, result.statistics)
--        } else {
--            (Vec::new(), None)
--        };
-+        let (vector_index_state, vector_stats) =
-+            if let Some(ref mut vector_index_builder) = self.vector_index_builder {
-+                let result = vector_index_builder.finalize_block(
-+                    &self.properties.meta_locations,
-+                    self.properties.table_meta_timestamps,
-+                )?;
-+                (result.files, result.statistics)
-+            } else {
-+                (Vec::new(), None)
-+            };
++        }
++
++        let Column::String(strings) = result.remove_nullable() else {
++            panic!("expected a string column for {}", &text[..12]);
++        };
++        let active_bytes: usize = (0..strings.len())
++            .filter(|row| active.get_bit(*row))
++            .map(|row| strings.index(row).unwrap().len())
++            .sum();
++        assert_eq!(
++            strings.total_bytes_len(),
++            active_bytes,
++            "{}.. copies inactive rows",
++            &text[..12]
++        );
++    }
++}
+```
+
+**File**: `src/query/functions/tests/it/scalars/testdata/string.txt` (modified, +1/-1)
+```diff
+@@ -1937,7 +1937,7 @@ evaluation (internal):
+ | Column | Data                                                                                |
+ +--------+-------------------------------------------------------------------------------------+
+ | a      | Column(NullableColumn { column: StringColumn[a, b, c, d], validity: [0b____1011] }) |
+-| Output | NullableColumn { column: StringColumn[a3, b3, c3, d3], validity: [0b____1011] }     |
++| Output | NullableColumn { column: StringColumn[a3, b3, , d3], validity: [0b____1011] }       |
+ +--------+-------------------------------------------------------------------------------------+
  
-         let vector_index_size = (!vector_index_state.is_empty())
-             .then(|| vector_index_state.iter().map(|(meta, _)| meta.size).sum());
-         let vector_index_metas =
--            collect_inverted_index_metas(vector_index_state.iter().map(|(meta, _)| meta.clone()));
-+            collect_block_index_metas(vector_index_state.iter().map(|(meta, _)| meta.clone()));
  
-         let (spatial_index_state, spatial_stats) =
-             if let Some(ref mut spatial_index_builder) = self.spatial_index_builder {
-@@ -427,7 +432,7 @@ impl StreamBlockBuilder {
-             inverted_index_size = Some(inverted_index_size.unwrap_or(0) + inverted.total_size);
-             inverted_index_metas.push(inverted.to_block_index_meta());
-         }
--        let inverted_index_metas = collect_inverted_index_metas(inverted_index_metas);
-+        let inverted_index_metas = collect_block_index_metas(inverted_index_metas);
-         let block_meta = BlockMeta {
-             row_count: self.row_count as u64,
-             block_size: self.block_size as u64,
+```
+
+**File**: `tests/sqllogictests/suites/query/functions/02_0031_function_strings_concat.test` (modified, +30/-0)
+```diff
+@@ -33,3 +33,33 @@ NULL
+ NULL
+ NULL
+ 
++
++# Rows that select another CASE branch skip the concat, and keep row alignment and NULLs.
++query IT
++SELECT id, CASE WHEN enabled THEN CONCAT('p-', s) ELSE 'other' END
++FROM (VALUES
++    (0, TRUE,  'a'),
++    (1, FALSE, 'b'),
++    (2, TRUE,  NULL),
++    (3, FALSE, NULL),
++    (4, TRUE,  'e')
++) AS t(id, enabled, s)
++ORDER BY id
++----
++0 p-a
++1 other
++2 NULL
++3 other
++4 p-e
++
++query IT
++SELECT number, CASE WHEN number % 3 = 1 THEN repeat('x', 3) || to_varchar(number) END
++FROM numbers(6)
++ORDER BY number
++----
++0 NULL
++1 xxx1
++2 NULL
++3 NULL
++4 xxx4
++5 NULL
+```
+
+**File**: `tests/sqllogictests/suites/query/functions/02_0033_function_strings_concat_ws.test` (modified, +32/-0)
+```diff
+@@ -36,3 +36,35 @@ NULL
+ statement ok
+ SELECT CONCAT_WS(',', NULL)
+ 
++
++# Rows that select another CASE branch skip the concat_ws, and keep row alignment and NULLs.
++query IT
++SELECT id, CASE WHEN enabled THEN CONCAT_WS(sep, 'p', s) ELSE 'other' END
++FROM (VALUES
++    (0, TRUE,  '-',  'a'),
++    (1, FALSE, '-',  'b'),
++    (2, TRUE,  NULL, 'c'),
++    (3, TRUE,  '-',  NULL),
++    (4, FALSE, NULL, NULL),
++    (5, TRUE,  '+',  'f')
++) AS t(id, enabled, sep, s)
++ORDER BY id
++----
++0 p-a
++1 other
++2 NULL
++3 p
++4 other
++5 p+f
++
++query IT
++SELECT number, CASE WHEN number % 3 = 1 THEN CONCAT_WS(',', 'x', to_varchar(number)) END
++FROM numbers(6)
++ORDER BY number
++----
++0 NULL
++1 x,1
++2 NULL
++3 NULL
++4 x,4
++5 NULL
 ```
 
 ---
 
-### Incident Patch 3: `37ff5d0d` (2026-12-12)
-**Commit Message**: fix(query): cascade removal of unused chained materialized CTEs (#21430)
+### Incident Patch 2: `62731fa8` (2026-12-13)
+**Commit Message**: feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase (#21444)
 
-**File**: `src/query/sql/src/planner/optimizer/optimizers/operator/cte/cleanup_unused_cte.rs` (modified, +94/-40)
+* feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase
+
+* fix(storage): rebase refresh segments per-segment under concurrent compaction/DML
+
+* fix(storage): match actual _i_i_v2/_i_v_v2 prefix constants in refresh presence checker
+
+* refactor(storage): slim refresh index diff, keep in-place NGRAM local, isolate rebase tests
+
+* fix(storage): bound prefix LIST entries and fix sqllogictest snapshot queries
+
+**File**: `src/query/service/src/interpreters/interpreter_table_index_refresh.rs` (modified, +51/-54)
 ```diff
-@@ -27,40 +27,20 @@ use crate::plans::PhysicalRelOperator;
- pub struct CleanupUnusedCTEOptimizer;
+@@ -24,10 +24,13 @@ use databend_common_expression::types::UInt64Type;
+ use databend_common_meta_app::schema::TableIndexType;
+ use databend_common_sql::plans::RefreshTableIndexPlan;
+ use databend_common_storages_fuse::FuseTable;
+-use databend_common_storages_fuse::operations::do_refresh_table_index;
++use databend_common_storages_fuse::operations::plan_refresh_table_index;
  
- impl CleanupUnusedCTEOptimizer {
--    /// Collect all CTE names that are referenced by MaterializeCTERef nodes and count their references
--    fn collect_referenced_ctes(s_expr: &PExpr) -> Result<HashMap<String, usize>> {
--        let mut referenced_ctes = HashMap::new();
--        Self::collect_referenced_ctes_recursive(s_expr, &mut referenced_ctes)?;
--        Ok(referenced_ctes)
--    }
--
--    /// Recursively traverse the expression tree to find MaterializeCTERef nodes and count references
-+    /// Remove unused CTEs bottom-up and accumulate surviving `MaterializedCTERef` counts
-+    /// visible to enclosing `Sequence` scopes into `referenced_ctes`.
-     #[recursive::recursive]
--    fn collect_referenced_ctes_recursive(
--        s_expr: &PExpr,
-+    fn remove_unused_ctes(
-+        mut s_expr: PExpr,
-         referenced_ctes: &mut HashMap<String, usize>,
--    ) -> Result<()> {
--        // Check if current node is a MaterializeCTERef
-+    ) -> Result<PExpr> {
-         if let PhysicalRelOperator::MaterializedCTERef(consumer) = s_expr.plan() {
-             *referenced_ctes
-                 .entry(consumer.cte_name.clone())
-                 .or_insert(0) += 1;
-+            return Ok(s_expr);
-         }
+ use crate::interpreters::Interpreter;
++use crate::physical_plans::RefreshKind;
++use crate::physical_plans::build_refresh_physical_plan;
+ use crate::pipelines::PipelineBuildResult;
++use crate::schedulers::build_query_pipeline_without_render_result_set;
+ use crate::sessions::QueryContext;
+ use crate::sessions::TableContextTableAccess;
  
--        // Recursively process children
--        for child in s_expr.children() {
--            Self::collect_referenced_ctes_recursive(child, referenced_ctes)?;
--        }
+@@ -63,88 +66,82 @@ impl Interpreter for RefreshTableIndexInterpreter {
+                 .ctx
+                 .get_table(&self.plan.catalog, &self.plan.database, &self.plan.table)
+                 .await?;
+-            // check mutability
+             table.check_mutable()?;
+ 
+             let index_name = self.plan.index_name.clone();
+-            let segment_locs = self.plan.segment_locs.clone();
+             let table_meta = &table.get_table_info().meta;
+             let Some(index) = table_meta.indexes.get(&index_name) else {
+                 return Err(ErrorCode::RefreshIndexError(format!(
+                     "{} index {} does not exist",
+                     self.plan.index_type, index_name
+                 )));
+             };
+-            let table_schema = &table_meta.schema;
+-            let mut field_indices = Vec::with_capacity(index.column_ids.len());
+-            for column_id in &index.column_ids {
+-                for (index, field) in table_schema.fields.iter().enumerate() {
+-                    if field.column_id() == *column_id {
+-                        field_indices.push(index);
+-                        break;
+-                    }
+-                }
++            let expected_type = match self.plan.index_type {
++                ast::TableIndexType::Inverted => TableIndexType::Inverted,
++                ast::TableIndexType::Ngram => TableIndexType::Ngram,
++                ast::TableIndexType::Vector => TableIndexType::Vector,
++                ast::TableIndexType::Spatial => TableIndexType::Spatial,
++            };
++            if index.index_type != expected_type {
++                return Err(ErrorCode::RefreshIndexError(format!(
++                    "Index {index_name} is not a {expected_type} index"
++                )));
+             }
+-            if field_indices.len() != index.column_ids.len() {
++            let table_schema = &table_meta.schema;
++            let valid_columns = index
++                .column_ids
++                .iter()
++                .all(|col_id| table_schema.fields.iter().any(|f| f.column_id() == *col_id));
++            if !valid_columns {
+                 return Err(ErrorCode::RefreshIndexError(format!(
+                     "{} index {} is invalid",
+                     self.plan.index_type, index_name
+                 )));
+             }
+-            let index_version = index.version.clone();
+-            let index_schema = table_schema.project(&field_indices);
+ 
+             let fuse_table = FuseTable::try_from_table(table.as_ref())?;
 -
--        Ok(())
--    }
--
--    /// Remove unused CTEs from the expression tree and update ref_count
--    #[recursive::recursive]
--    fn remove_unused_ctes(
--        mut s_expr: PExpr,
--        referenced_ctes: &HashMap<String, usize>,
--    ) -> Result<PExpr> {
-         if let PhysicalRelOperator::Sequence(_) = s_expr.plan()
-             && matches!(
-                 s_expr.left_child().plan(),
-@@ -76,37 +56,39 @@ impl CleanupUnusedCTEOptimizer {
-                 unreachable!()
+-            let index_type = match self.plan.index_type {
+-                ast::TableIndexType::Inverted => TableIndexType::Inverted,
+-                ast::TableIndexType::Ngram => TableIndexType::Ngram,
+-                ast::TableIndexType::Vector => TableIndexType::Vector,
+-                ast::TableIndexType::Spatial => TableIndexType::Spatial,
++            let Some(planned) = plan_refresh_table_index(
++                fuse_table,
++                self.ctx.clone(),
++                &[index_name],
++                self.plan.segment_locs.clone(),
++                self.plan.limit,
++            )
++            .await?
++            else {
++                let result_block =
++                    DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![0])]);
++                return PipelineBuildResult::from_blocks(vec![result_block]);
              };
  
--            let ref_count = referenced_ctes.get(&cte.cte_name).cloned().unwrap_or(0);
-+            let mut right_referenced_ctes = HashMap::new();
-+            let right_child_expr =
-+                Self::remove_unused_ctes(right_child, &mut right_referenced_ctes)?;
-+            let ref_count = right_referenced_ctes.remove(&cte.cte_name).unwrap_or(0);
-+            for (cte_name, count) in right_referenced_ctes {
-+                *referenced_ctes.entry(cte_name).or_insert(0) += count;
-+            }
-             if ref_count == 0 {
--                // Return the right child (main query) and skip the left child (CTE definition)
--                return Self::remove_unused_ctes(right_child, referenced_ctes);
-+                // Skip the unused CTE definition so references inside it do not keep upstream CTEs alive.
-+                return Ok(right_child_expr);
-             }
- 
-             cte.ref_count = ref_count;
--            // Rebuild the left child with updated ref_count
-             assert_eq!(left_child.children.len(), 1);
-             let left_input = Self::remove_unused_ctes(
-                 Arc::unwrap_or_clone(left_child.children.pop().unwrap()),
-                 referenced_ctes,
-             )?;
-             let left_child_expr = PExpr::create_unary(cte, left_input);
--            let right_child_expr = Self::remove_unused_ctes(right_child, referenced_ctes)?;
-             return Ok(PExpr::create_binary(
-                 s_expr.plan,
-                 left_child_expr,
-                 right_child_expr,
-             ));
-         }
- 
--        // Process children recursively
-         let mut optimized_children = Vec::with_capacity(s_expr.arity());
-         for child in std::mem::take(&mut s_expr.children) {
-             let optimized_child =
-                 Self::remove_unused_ctes(Arc::unwrap_or_clone(child), referenced_ctes)?;
-             optimized_children.push(Arc::new(optimized_child));
-         }
- 
--        // Create new expression with optimized children
-         Ok(s_expr.replace_children(optimized_children))
-     }
- }
-@@ -118,11 +100,8 @@ impl Optimizer<PExpr> for CleanupUnusedCTEOptimizer {
-     }
- 
-     async fn optimize(&mut self, s_expr: PExpr) -> Result<PExpr> {
--        // Collect all referenced CTEs and their ref_count
--        let referenced_ctes = Self::collect_referenced_ctes(&s_expr)?;
--
--        // Remove unused CTEs and update ref_count
--        Self::remove_unused_ctes(s_expr, &referenced_ctes)
-+        let mut referenced_ctes = HashMap::new();
-+        Self::remove_unused_ctes(s_expr, &mut referenced_ctes)
-     }
- }
- 
-@@ -202,11 +181,86 @@ mod tests {
-             Arc::new(cte_ref("outer")),
-         );
- 
--        let referenced_ctes = CleanupUnusedCTEOptimizer::collect_referenced_ctes(&root).unwrap();
-         let optimized =
--            CleanupUnusedCTEOptimizer::remove_unused_ctes(root, &referenced_ctes).unwrap();
-+            CleanupUnusedCTEOptimizer::remove_unused_ctes(root, &mut HashMap::new()).unwrap();
- 
-      
+-            let mut build_res = PipelineBuildResult::create();
+-            let refreshed_blocks = match self.plan.index_type {
+-                ast::TableIndexType::Inverted => {
+-                    // TODO: Refactor refresh inverted index
+-                    fuse_table
+-                        .do_refresh_inverted_index(
+-                            self.ctx.clone(),
+-                            index_name,
+-                            index_version,
+-                            &index.options,
+-                            index_schema.into(),
+-                            segment_locs,
+-                            &mut build_res.main_pipeline,
+-                        )
+-                        .await?
+-                }
+-                _ => {
+-                    do_refresh_table_index(
+-                        fuse_table,
+-                        self.ctx.clone(),
+
 ```
 
-**File**: `tests/sqllogictests/suites/query/cleanup_unused_cte.test` (modified, +42/-1)
+**File**: `src/query/service/src/interpreters/interpreter_virtual_column_refresh.rs` (modified, +17/-58)
 ```diff
-@@ -109,4 +109,45 @@ select number as c from numbers(3) order by c;
- ----
- 0
- 1
--2 
-\ No newline at end of file
-+2
+@@ -15,31 +15,22 @@
+ use std::sync::Arc;
+ 
+ use databend_common_catalog::lock::LockTableOption;
+-use databend_common_catalog::table::Table;
+ use databend_common_catalog::table::TableExt;
+ use databend_common_exception::Result;
+ use databend_common_expression::DataBlock;
+ use databend_common_expression::FromData;
+ use databend_common_expression::types::UInt64Type;
+-use databend_common_sql::executor::physical_plans::FragmentKind;
+-use databend_common_sql::executor::physical_plans::MutationKind;
+ use databend_common_sql::plans::RefreshVirtualColumnPlan;
+ use databend_common_storages_fuse::FuseTable;
+-use databend_common_storages_fuse::operations::PlannedVirtualColumnRefresh;
+ use databend_common_storages_fuse::operations::plan_refresh_virtual_column;
+ 
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::common::check_expected_table_id;
+-use crate::physical_plans::CommitSink;
+-use crate::physical_plans::CommitType;
+-use crate::physical_plans::Exchange;
+-use crate::physical_plans::PhysicalPlan;
+-use crate::physical_plans::PhysicalPlanMeta;
+-use crate::physical_plans::RefreshSource;
++use crate::physical_plans::RefreshKind;
++use crate::physical_plans::build_refresh_physical_plan;
+ use crate::pipelines::PipelineBuildResult;
+ use crate::schedulers::build_query_pipeline_without_render_result_set;
+ use crate::sessions::QueryContext;
+-use crate::sessions::TableContextCluster;
+ use crate::sessions::TableContextTableAccess;
+ use crate::sessions::TableContextTableManagement;
+ 
+@@ -52,52 +43,6 @@ impl RefreshVirtualColumnInterpreter {
+     pub fn try_create(ctx: Arc<QueryContext>, plan: RefreshVirtualColumnPlan) -> Result<Self> {
+         Ok(Self { ctx, plan })
+     }
+-
+-    fn build_physical_plan(
+-        &self,
+-        fuse_table: &FuseTable,
+-        planned: PlannedVirtualColumnRefresh,
+-    ) -> Result<PhysicalPlan> {
+-        let table_info = fuse_table.get_table_info().clone();
+-        let table_meta_timestamps = self
+-            .ctx
+-            .get_table_meta_timestamps(fuse_table, Some(planned.snapshot.clone()))?;
+-        let is_distributed = !self.ctx.get_cluster().is_empty() && planned.parts.len() > 1;
+-
+-        let mut root = PhysicalPlan::new(RefreshSource {
+-            meta: PhysicalPlanMeta::new("RefreshSource"),
+-            parts: planned.parts,
+-            table_info: table_info.clone(),
+-            segment_layouts: planned.segment_layouts,
+-            presampled_blocks: planned.presampled_blocks,
+-        });
+-        if is_distributed {
+-            root = PhysicalPlan::new(Exchange {
+-                input: root,
+-                kind: FragmentKind::Merge,
+-                keys: vec![],
+-                allow_adjust_parallelism: true,
+-                ignore_exchange: false,
+-                meta: PhysicalPlanMeta::new("Exchange"),
+-            });
+-        }
+-        let mut commit_plan = PhysicalPlan::new(CommitSink {
+-            input: root,
+-            table_info,
+-            snapshot: Some(planned.snapshot),
+-            commit_type: CommitType::Mutation {
+-                kind: MutationKind::Refresh,
+-                merge_meta: false,
+-            },
+-            update_stream_meta: vec![],
+-            recluster_info: None,
+-            table_meta_timestamps,
+-            meta: PhysicalPlanMeta::new("CommitSink"),
+-            expected_ttl: None,
+-        });
+-        commit_plan.adjust_plan_id(&mut 0);
+-        Ok(commit_plan)
+-    }
+ }
+ 
+ #[async_trait::async_trait]
+@@ -171,7 +116,21 @@ impl Interpreter for RefreshVirtualColumnInterpreter {
+             };
+ 
+             let refreshed_blocks = planned.parts.len() as u64;
+-            let physical_plan = self.build_physical_plan(fuse_table, planned)?;
++            let table_meta_timestamps = self
++                .ctx
++                .get_table_meta_timestamps(fuse_table, Some(planned.snapshot.clone()))?;
++            let physical_plan = build_refresh_physical_plan(
++                &self.ctx,
++                fuse_table,
++                planned.snapshot,
++                planned.parts,
++                RefreshKind::VirtualColumn {
++                    segment_layouts: planned.segment_layouts,
++                    presampled_blocks: planned.presampled_blocks,
++                },
++                vec![],
++                table_meta_timestamps,
++            )?;
+             let mut commit_res =
+                 build_query_pipeline_without_render_result_set(&self.ctx, &physical_plan).await?;
+ 
+```
+
+**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +2/-0)
+```diff
+@@ -119,7 +119,9 @@ pub use physical_recluster::Recluster;
+ pub use physical_recluster_range::RECLUSTER_RANGE_BUCKET_OVERFLOW;
+ pub use physical_recluster_range::ReclusterRangeSink;
+ pub use physical_recluster_range::ReclusterRangeSource;
++pub use physical_refresh_source::RefreshKind;
+ pub use physical_refresh_source::RefreshSource;
++pub use physical_refresh_source::build_refresh_physical_plan;
+ pub use physical_replace_async_source::ReplaceAsyncSourcer;
+ pub use physical_replace_deduplicate::*;
+ pub use physical_replace_into::ReplaceInto;
+```
+
+**File**: `src/query/service/src/physical_plans/physical_commit_sink.rs` (modified, +17/-4)
+```diff
+@@ -18,6 +18,7 @@ use std::sync::Arc;
+ use databend_common_catalog::plan::ReclusterInfoSideCar;
+ use databend_common_exception::Result;
+ use databend_common_expression::DataSchemaRef;
++use databend_common_meta_app::schema::TableIndex;
+ use databend_common_meta_app::schema::TableInfo;
+ use databend_common_meta_app::schema::UpdateStreamMetaReq;
+ use databend_common_pipeline::core::ExecutionInfo;
+@@ -149,13 +150,20 @@ impl IPhysicalPlan for CommitSink {
+                     )
+                 })
+             }
+-            CommitType::Mutation { kind, merge_meta } => {
++            CommitType::Mutation { .. } | CommitType::Refresh { .. } => {
++                let (kind, merge_meta, expected_indexes) = match &self.commit_type {
++                    CommitType::Mutation { kind, merge_meta } => (*kind, *merge_meta, &[][..]),
++                    CommitType::Refresh { expected_indexes } => {
++                        (MutationKind::Refresh, false, expected_indexes.as_slice())
++                    }
++                    CommitType::Truncate { .. } => unreachable!(),
++                };
+                 let cluster_key_info = table.cluster_key_info();
+                 let acquire_commit_lock = self
+                     .recluster_info
+                     .as_ref()
+                     .is_some_and(|info| info.acquire_commit_lock);
+-                if *merge_meta {
++                if merge_meta {
+                     builder.main_pipeline.add_accumulating_transformer(move || {
+                         TransformMergeCommitMeta::create(cluster_key_info.clone())
+                     });
+@@ -184,7 +192,7 @@ impl IPhysicalPlan for CommitSink {
+                                 vec![],
+                                 recluster_info.removed_segment_indexes,
+                                 recluster_info.removed_statistics,
+-                                *kind,
++                                kind,
+                                 self.table_meta_timestamps,
+                             )
+                             .with_retained_blocks(
+@@ -194,7 +202,8 @@ impl IPhysicalPlan for CommitSink {
+                         });
+                 }
+ 
+-                let snapshot_gen = MutationGenerator::new(self.snapshot.clone(), *kind);
++                let snapshot_gen = MutationGenerator::new(self.snapshot.clone(), kind)
++                    .with_expected_indexes(expected_indexes.to_vec());
+                 builder.main_pipeline.add_sink(|input| {
+                     FuseCommitSink::try_create(
+                         table,
+@@ -224,4 +233,8 @@ pub enum CommitType {
+         kind: MutationKind,
+         merge_meta: bool,
+     },
++    Refresh {
++        #[serde(default)]
++        expected_indexes: Vec<TableIndex>,
++    },
+ }
+```
+
+**File**: `src/query/service/src/physical_plans/physical_refresh_source.rs` (modified, +332/-87)
+```diff
+@@ -25,42 +25,144 @@ use databend_common_catalog::plan::VirtualColumnLayout;
+ use databend_common_catalog::table::Table;
+ use databend_common_exception::Result;
+ use databend_common_expression::DataBlock;
++use databend_common_meta_app::schema::TableIndex;
++use databend_common_meta_app::schema::TableIndexType;
+ use databend_common_meta_app::schema::TableInfo;
+ use databend_common_pipeline::sources::EmptySource;
+ use databend_common_pipeline::sources::PrefetchAsyncSourcer;
+ use databend_common_pipeline_transforms::TransformPipelineHelper;
++use databend_common_sql::executor::physical_plans::FragmentKind;
+ use databend_common_storages_fuse::FuseTable;
+ use databend_common_storages_fuse::io::VirtualColumnBuilder;
+ use databend_common_storages_fuse::operations::BuildVirtualColumnTransform;
++use databend_common_storages_fuse::operations::IndexRefreshPartSource;
+ use databend_common_storages_fuse::operations::VirtualColumnRefreshPartInfo;
+ use databend_common_storages_fuse::operations::VirtualColumnRefreshSource;
+ use databend_common_storages_fuse::operations::WriteVirtualColumnTransform;
+ use databend_common_storages_fuse::operations::virtual_column_source_fields;
++use databend_storages_common_table_meta::meta::TableMetaTimestamps;
++use databend_storages_common_table_meta::meta::TableSnapshot;
+ use parking_lot::Mutex;
+ 
++use crate::physical_plans::CommitSink;
++use crate::physical_plans::CommitType;
++use crate::physical_plans::Exchange;
+ use crate::physical_plans::physical_plan::IPhysicalPlan;
+ use crate::physical_plans::physical_plan::PhysicalPlan;
+ use crate::physical_plans::physical_plan::PhysicalPlanMeta;
+ use crate::pipelines::PipelineBuilder;
++use crate::sessions::QueryContext;
++use crate::sessions::TableContextCluster;
+ use crate::sessions::TableContextPartitionStats;
+ use crate::sessions::TableContextProgress;
+ 
++/// Block-level maintenance refresh flavor executed by [`RefreshSource`].
++#[derive(Clone, serde::Serialize, serde::Deserialize)]
++pub enum RefreshKind {
++    VirtualColumn {
++        segment_layouts: HashMap<usize, Arc<VirtualColumnLayout>>,
++        #[serde(skip, default)]
++        presampled_blocks: Arc<Mutex<HashMap<String, DataBlock>>>,
++    },
++    TableIndex {
++        /// Sorted active index names aligned with `IndexRefreshPartInfo::missing`.
++        index_names: Vec<String>,
++        table_meta_timestamps: TableMetaTimestamps,
++    },
++}
 +
-+# Test case 9: Chained auto-materialized CTEs whose middle CTE is eliminated by a false join
-+query I
-+SETTINGS (enable_auto_materialize_cte = 1)
-+WITH
-+    empty_t AS (SELECT 1 AS k WHERE 1 = 0),
-+    a AS (SELECT number AS k FROM numbers(5)),
-+    b AS (SELECT k FROM a UNION ALL SELECT k FROM a),
-+    c AS (
-+        SELECT t.k
-+        FROM (SELECT k FROM b UNION ALL SELECT k FROM b) t
-+        INNER JOIN empty_t e ON t.k = e.k
-+    )
-+SELECT k FROM c
-+UNION ALL
-+SELECT k FROM c
-+ORDER BY k;
-+----
++/// Unified distributed source for block-level Fuse refresh operations
++/// (`REFRESH VIRTUAL COLUMN` and `REFRESH <type> INDEX`).
+ #[derive(Clone, serde::Serialize, serde::Deserialize)]
+ pub struct RefreshSource {
+     pub meta: PhysicalPlanMeta,
+     pub parts: Partitions,
+     pub table_info: TableInfo,
+-    pub segment_layouts: HashMap<usize, Arc<VirtualColumnLayout>>,
+-    #[serde(skip, default)]
+-    pub presampled_blocks: Arc<Mutex<HashMap<String, DataBlock>>>,
++    pub kind: RefreshKind,
++}
 +
-+# Test case 10: Upstream auto-materialized CTE referenced by both an eliminated CTE and a live branch
-+query I
-+SETTINGS (enable_auto_materialize_cte = 1)
-+WITH
-+    empty_t AS (SELECT 1 AS k WHERE 1 = 0),
-+    a AS (SELECT number AS k FROM numbers(3)),
-+    b AS (SELECT k FROM a UNION ALL SELECT k FROM a),
-+    c AS (
-+        SELECT t.k
-+        FROM (SELECT k FROM b UNION ALL SELECT k FROM b) t
-+        INNER JOIN empty_t e ON t.k = e.k
-+    )
-+SELECT k FROM c
-+UNION ALL
-+SELECT k FROM c
-+UNION ALL
-+SELECT k FROM a
-+ORDER BY k;
-+----
-+0
-+1
-+2
++/// Whether a refresh plan can fan out across cluster workers.
++///
++/// NGRAM refresh rewrites fixed-path `_i_b/` files in place and only invalidates caches on the
++/// writing node, so it stays local on the coordinator to prevent stale bloom-footer offsets.
++fn should_distribute_refresh(
++    cluster_non_empty: bool,
++    part_count: usize,
++    expected_indexes: &[TableIndex],
++) -> bool {
++    let has_in_place_ngram = expected_indexes
++        .iter()
++        .any(|idx| idx.index_type == TableIndexType::Ngram);
++    !has_in_place_ngram && cluster_non_empty && part_count > 1
++}
++
++/// Builds the shared local/distributed `RefreshSource -> [Exchange(Merge)] -> CommitSink`
++/// physical plan used by both `REFRESH VIRTUAL COLUMN` and `REFRESH <type> INDEX`.
++pub fn build_refresh_physical_plan(
++    ctx: &Arc<QueryContext>,
++    fuse_table: &FuseTable,
++    snapshot: Arc<TableSnapshot>,
++    parts: Partitions,
++    kind: RefreshKind,
++    expected_indexes: Vec<TableIndex>,
++    table_meta_timestamps: TableMetaTimestamps,
++) -> Result<PhysicalPlan> {
++    let table_info = fuse_table.get_table_info().clone();
++    let is_distributed = should_distribute_refresh(
++        !ctx.get_cluster().is_empty(),
++        parts.len(),
++        &expected_indexes,
++    );
++
++    let mut root = PhysicalPlan::new(RefreshSource {
++        meta: PhysicalPlanMeta::new("RefreshSource"),
++        parts,
++        table_info: table_info.clone(),
++        kind,
++    });
++    if is_distributed {
++        root = PhysicalPlan::new(Exchange {
++            input: root,
++            kind: FragmentKind::Merge,
++            keys: vec![],
++            allow_adjust_parallelism: true,
++            ignore_exchange: false,
++            meta: PhysicalPlanMeta::new("Exchange"),
++        });
++    }
++    let mut commit_plan = PhysicalPlan::new(CommitSink {
++        input: root,
++        table_info,
++        snapshot: Some(snapshot),
++        commit_type: CommitType::Refresh { expected_indexes },
++        update_stream_meta: vec![],
++        recluster_info: None,
++        table_meta_timestamps,
++    
+```
+
+**File**: `src/query/service/tests/it/indexes/inverted_index/index_refresh.rs` (modified, +12/-22)
+```diff
+@@ -130,6 +130,7 @@ async fn test_fuse_do_refresh_inverted_index() -> anyhow::Result<()> {
+         table: fixture.default_table_name(),
+         index_name: index_name.clone(),
+         segment_locs: None,
++        limit: None,
+     };
+     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan)?;
+     let _ = interpreter
+@@ -382,16 +383,6 @@ async fn test_refresh_batch_shared_reads_and_hint_scope() -> anyhow::Result<()>
+                     .await?,
+                 segments.len() as u64
+             );
+-            // Retain the sum of per-index budgets after fan-in, not just the lane count.
+-            let indexes_per_block = if mode == RefreshBatchMode::VirtualMetadata {
+-                8
+-            } else {
+-                4
+-            };
+-            assert_eq!(
+-                pipeline.get_max_threads(),
+-                indexes_per_block * segments.len()
+-            );
+             PipelineCompleteExecutor::try_create(
+                 pipeline,
+                 ExecutorSettings::try_create(ctx.clone())?,
+@@ -564,26 +555,25 @@ async fn test_refresh_batch_conflict_does_not_publish_snapshot() -> anyhow::Resu
+         &mut pipeline,
+     )
+     .await?;
+-    // Metadata-only DDL invalidates the table version but does not publish a new snapshot.
++    // Replacing one of the refreshed indexes concurrently invalidates the refresh plan.
+     let catalog = ctx.get_catalog(&fixture.default_catalog_name()).await?;
+     catalog
+         .create_table_index(CreateTableIndexReq {
+-            create_option: CreateOption::Create,
++            create_option: CreateOption::CreateOrReplace,
+             tenant: ctx.get_tenant(),
+             table_id: table.get_id(),
+-            name: "concurrent".into(),
+-            column_ids: vec![8],
+-            sync_creation: true,
+-            options: BTreeMap::new(),
++            name: "inv1".into(),
++            column_ids: vec![1],
++            sync_creation: false,
++            options: BTreeMap::from([("tokenizer".into(), "whitespace".into())]),
+             index_type: TableIndexType::Inverted,
+         })
+         .await?;
+-    assert!(
+-        PipelineCompleteExecutor::try_create(pipeline, ExecutorSettings::try_create(ctx)?)?
+-            .execute()
+-            .await
+-            .is_err()
+-    );
++    let err = PipelineCompleteExecutor::try_create(pipeline, ExecutorSettings::try_create(ctx)?)?
++        .execute()
++        .await
++        .unwrap_err();
++    assert_eq!(err.code(), ErrorCode::REFRESH_INDEX_ERROR);
+     let (failed, _) = refresh_batch_blocks(&fixture).await?;
+     assert_eq!(failed.snapshot_id, before.snapshot_id);
+     // Preserve the old Ngram in-place behavior. This test promises metadata
+```
+
+**File**: `src/query/service/tests/it/indexes/inverted_index/pruning.rs` (modified, +1/-0)
+```diff
+@@ -550,6 +550,7 @@ async fn test_block_pruner() -> anyhow::Result<()> {
+         table: test_tbl_name.to_string(),
+         index_name: index_name.clone(),
+         segment_locs: None,
++        limit: None,
+     };
+     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan)?;
+     let _ = interpreter
+```
+
+**File**: `src/query/service/tests/it/indexes/spatial_index/index_refresh.rs` (modified, +2/-0)
+```diff
+@@ -153,6 +153,7 @@ async fn test_fuse_do_refresh_spatial_index() -> anyhow::Result<()> {
+         table: fixture.default_table_name(),
+         index_name: index_name1.clone(),
+         segment_locs: None,
++        limit: None,
+     };
+     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan1)?;
+     let _ = interpreter
+@@ -171,6 +172,7 @@ async fn test_fuse_do_refresh_spatial_index() -> anyhow::Result<()> {
+         table: fixture.default_table_name(),
+         index_name: index_name2.clone(),
+         segment_locs: None,
++        limit: None,
+     };
+     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan2)?;
+     let _ = interpreter
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21444** (2026-12-13): feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase (@bohutang)
+- **PR #21443** (2026-12-13): feat(query): support single-node range-partitioned RECLUSTER FINAL (@bohutang)
+- **PR #21439** (2026-12-12): fix(query): skip inactive rows in concat and concat_ws (@KKould)
 - **PR #21438** (2026-12-12): fix(storage): name index v2 objects by segment_block_timestamp (@zhang2014)
+- **PR #21436** (2026-12-13): feat(query): distributed range-partitioned RECLUSTER FINAL (@bohutang)
 - **PR #21434** (2026-12-12): fix(storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace (@SkyFan2002)
-- **PR #21432** (2026-12-11): chore(query): log optimizer_skip_list once per statement (@dqhl76)
-- **PR #21431** (closed): fix(query): skip HTTP queries closed while Starting and bound queue waits by the statement timeout (@youngsofun)
-- **PR #21430** (2026-12-12): fix(query): cascade removal of unused chained materialized CTEs (@SkyFan2002)
-- **PR #21426** (2026-12-11): fix(storage): share byte-bounded projected segment metadata in row fetch (@bohutang)
 
 ---
 
@@ -2542,72 +2035,52 @@ It also orders vector index metas.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace
+## X. query): skip inactive rows in concat and concat_ws
 
 **RULE**:
-When implementing operations in `src/common/storage/src/adaptive_deleter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/functions/src/scalars/string_multi_args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42439f41`: storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c6634fa`: query): skip inactive rows in concat and concat_ws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/storage/src/adaptive_deleter.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/functions/src/scalars/string_multi_args.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::collections::HashSet;
-            let outcome = self
-                .shared
-                .clone()
-                .delete_batch(slot, batch, BatchCount::Input)
-                .await;
-            dirs.dedup();
-#[derive(Clone, Copy)]
-enum BatchCount {
-    None,
-    Input,
-    Unique,
-}
-
-        count: BatchCount,
-        let input_len = paths.len();
-            attempted = input_len;
-            // Deduplicate per batch while preserving input order (remove_files callers rely
-            // on directories and manifests following their contents): OpenDAL 0.55's
-            // BatchDeleter uses a HashSet while Deleter counts every delete() call, so
-            // duplicates make Deleter::close() loop forever.
-            let unique: Vec<&str> = if paths.len() > 1 {
-                let mut seen = HashSet::with_capacity(paths.len());
-                paths
-                    .iter()
-                    .map(String::as_str)
-                    .filter(|path| seen.insert(*path))
-                    .collect()
-            } else {
-                paths.iter().map(String::as_str).collect()
-            };
-            let unique_len = unique.len();
-            deleter.delete_iter(
+                        eval: scalar_evaluator(|args, ctx| {
+                            let active_rows = string_active_rows(len, ctx);
+                            let inactive = |idx: usize| {
+                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
+                            };
+                                        if inactive(idx) {
+                                            builder.commit_row();
+                                            continue;
+                                        }
+                                        if inactive(idx) {
+                                            builder.commit_row();
+                                            continue;
+                                        }
+                        eval: scalar_evaluator(|args, ctx| {
+                            let active_rows = string_active_rows(len, ctx);
+                            let inactive = |idx: usize| {
+                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
+                            };
+                                        if inactive(idx) {
+                                            builder.commit_row(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            let outcome = self.shared.clone().delete_batch(slot, batch, true).await;
-        counted: bool,
-        let n = if counted { paths.len() } else { 0 };
-            attempted = paths.len();
-            deleter.delete_iter(paths).await?;
-            Ok(n)
-        self.admit(paths, true).await
-        self.admit(vec![dir], false).await
-    async fn admit(&mut self, paths: Vec<String>, counted: bool) {
-            self.shared.clone().delete_batch(slot, paths, counted),
+                        eval: scalar_evaluator(|args, _| {
+                        eval: scalar_evaluator(|args, _| {
+fn concat_fn(args: &[Value<AnyType>], _: &mut EvalContext) -> Value<AnyType> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42439f41` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c6634fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

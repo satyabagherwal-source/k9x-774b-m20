@@ -18650,3 +18650,5 @@
 | `CYCLE-20261213-Y0A2` | `2026-12-13T12:38:32.426Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`54112606...`) |
 | `CYCLE-20261213-Y8UV` | `2026-12-13T12:38:43.543Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13862` | Yes (`73243a90...`) |
 | `CYCLE-20261213-YAJ0` | `2026-12-13T12:38:45.708Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13863` | Yes (`f3b45cbf...`) |
+| `CYCLE-20261213-FP2R` | `2026-12-13T12:52:17.715Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`723e904c...`) |
+| `CYCLE-20261213-G1EE` | `2026-12-13T12:52:33.686Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13864` | Yes (`6021a1d7...`) |

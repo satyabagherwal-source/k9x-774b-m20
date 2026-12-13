@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-8MYE",
-    "timestamp": "2026-12-11T15:03:26.006Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-ME6M",
-    "timestamp": "2026-12-11T15:14:07.822Z",
-    "repository": "XingChen-AGI/TeleOCR",
-    "learningId": "learn-huggingface-xingchen-agi-teleocr",
-    "contentHash": "e4cdb66ba9b3bf872c4468410164b22f792bffb932fb652560390cd51f32c2d6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-MP4D",
     "timestamp": "2026-12-11T15:14:21.997Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-FP2R",
+    "timestamp": "2026-12-13T12:52:17.715Z",
+    "repository": "orcarouter/OrcaSAQ-2-27B",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+    "contentHash": "723e904cc1070ef514ec9587a032de40839d538040ae8420d3a86e67abb7cb52",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-G1EE",
+    "timestamp": "2026-12-13T12:52:33.686Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "6021a1d72e02dcef53f2b05c5e161b861722f42ce3d5b6e10876475a429186f8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T12:38:55.528Z",
+  "last_updated": "2026-12-13T12:52:42.452Z",
   "total_records": 4010,
   "domains": {
     "A": {
@@ -9825,8 +9825,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "77dd442a115016eec36db0fe21141374744383b37b8324549c7be0c1b04c56e2",
-      "created_at": "2026-12-13T12:23:27.724Z"
+      "content_hash": "cb5a39220d4ace73eca524cf2070686678e5ec1e6c0c32e9c79f5550a032f8ad",
+      "created_at": "2026-12-13T12:52:42.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10413,8 +10413,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "37533df2de3aed13075ea0f21f664fa4fc1793a5ef2381125273f7ecc0abfbef",
-      "created_at": "2026-12-11T17:49:10.660Z"
+      "content_hash": "38ec2264776cb88ec7115d96f77a5ddee4928904177e66d6c21c3448ea335e01",
+      "created_at": "2026-12-13T12:52:18.209Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -10464,8 +10464,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "3a95a1983b8fdea717db1de97845a6cf7a1745ccfb25a5c3c83ae7bb021c9b52",
-      "created_at": "2026-12-11T17:49:29.945Z"
+      "content_hash": "667d6d69b6d91dc036ec1f9eb3a8e9953fb26eb5473e169e57afcc8c104e3ad7",
+      "created_at": "2026-12-13T12:52:38.727Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -12999,8 +12999,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "fc48e86a236cd8f280b2627f2bd1306c831defe1e77667fb66a143644a5be22e",
-      "created_at": "2026-12-12T18:52:34.446Z"
+      "content_hash": "daca69b27caab2610a90b3e3806cb1c05f42838186b9e346761bc8d0ca6b7198",
+      "created_at": "2026-12-13T12:52:34.575Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -22790,8 +22790,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "888b2a48b27f25f66ddcbe37b9176237aaba933bf243c131199600ea89d93fa5",
-      "created_at": "2026-12-12T18:52:41.726Z"
+      "content_hash": "2464b05558f370363d37af778b2630846d0b7625f0af8e471c4e58fc120456a2",
+      "created_at": "2026-12-13T12:52:40.341Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",

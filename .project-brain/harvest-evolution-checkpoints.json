@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T12:38:56.227Z",
+  "last_updated": "2026-12-13T12:52:43.524Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-13T12:23:26.473Z",
+      "processed_at": "2026-12-13T12:52:41.172Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1968,7 +1968,7 @@
       "staged_for_review": 1
     },
     "hf-orcarouter-orcasaq-2-27b-learnings.md": {
-      "processed_at": "2026-12-11T17:49:29.593Z",
+      "processed_at": "2026-12-13T12:52:38.167Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2953,7 +2953,7 @@
       "staged_for_review": 0
     },
     "databendlabs-databend-learnings.md": {
-      "processed_at": "2026-12-12T18:52:40.746Z",
+      "processed_at": "2026-12-13T12:52:39.158Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4838,7 +4838,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10422,
+  "total_dossiers_evaluated": 10425,
   "total_canonical_promoted": 938,
-  "total_staged_for_review": 7736
+  "total_staged_for_review": 7738
 }
