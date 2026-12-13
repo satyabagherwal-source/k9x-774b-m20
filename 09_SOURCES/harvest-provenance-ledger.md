@@ -18769,3 +18769,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-13T22:46:07.905Z |
 | `learn-github-react-metro` | `https://github.com/react/metro` | `affa11e4` | Multi-dimensional audit evidence | 2026-12-13T22:46:15.026Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `2b5c3700` | Multi-dimensional audit evidence | 2026-12-13T22:46:18.675Z |
+| `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-13T22:57:18.241Z |

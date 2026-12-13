@@ -985,8 +985,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "sourceVersion": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
     "license": "Open-Source",
-    "contentHash": "cdce473c1d7feba2708ec08fe0c8940cca214b1cba470b1482ce44507a60e0e1",
-    "lastHarvestedAt": "2026-12-12T02:59:01.999Z",
+    "contentHash": "47c3d09eece74f7f75eaa0e02e3d8b45e2a3f9790aa17c6f6ca4c5715db595ca",
+    "lastHarvestedAt": "2026-12-13T22:57:18.241Z",
     "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1"
   },
   "hf-deepseek-ai-deepseek-v3": {

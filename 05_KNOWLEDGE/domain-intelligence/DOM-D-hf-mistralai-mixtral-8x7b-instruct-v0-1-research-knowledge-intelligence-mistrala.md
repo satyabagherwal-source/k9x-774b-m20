@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
   "source_version": "hf-mistralai-mixtral-8x7b-instruct-v0.1",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T02:59:02.454Z",
+  "timestamp": "2026-12-13T22:57:18.547Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mistralai/Mixtral-8x7B-Instruct-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1) (Revision: `hf-mistral`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T02:59:02.454Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T22:57:18.547Z`  
 > **Learning ID**: `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T02:59:00.866Z  
+> **Harvest Timestamp**: 2026-12-13T22:57:17.337Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 292863 downloads | 4702 likes
+- **Stars / Engagement**: 290310 downloads | 4705 likes
 
 ---
 

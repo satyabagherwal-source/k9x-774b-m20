@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T22:46:18.680Z",
-  "total_cycles_completed": 17658,
-  "total_learnings_persisted": 17658,
+  "last_updated": "2026-12-13T22:57:18.247Z",
+  "total_cycles_completed": 17659,
+  "total_learnings_persisted": 17659,
   "total_rules_promoted": 15040,
   "history": [
-    {
-      "timestamp": "2026-12-12T20:22:49.524Z",
-      "repository": "jacklandrin/OnlySwitch",
-      "learningId": "learn-github-jacklandrin-onlyswitch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T20:22:51.626Z",
       "repository": "skyhook-io/radar",
@@ -1403,6 +1396,13 @@
       "repository": "aws/aws-cdk",
       "learningId": "learn-github-aws-aws-cdk",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T22:57:18.247Z",
+      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

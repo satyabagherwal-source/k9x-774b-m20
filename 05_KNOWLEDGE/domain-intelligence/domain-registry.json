@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T22:46:25.650Z",
+  "last_updated": "2026-12-13T22:57:32.760Z",
   "total_records": 4026,
   "domains": {
     "A": {
@@ -9841,8 +9841,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "50b6b78b6e637adb107094b6dce16b9b835c04298c9875812346a34c963e0dd1",
-      "created_at": "2026-12-13T22:13:27.717Z"
+      "content_hash": "c400f8fdc3c8bb75bd8d3705f69fba70bce8d0870b901c8097fa7ff54c7a7e53",
+      "created_at": "2026-12-13T22:57:32.760Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10759,8 +10759,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "81c0d8ec8238efe538d0d7156f86055ab46c85e7219f97ffc5914c8fc3f0d6fc",
-      "created_at": "2026-12-13T22:36:30.563Z"
+      "content_hash": "b97a9b5e062eaaf59794733f2d5b6b40a6a2fdbd5c7a601e7ed7186120443f6f",
+      "created_at": "2026-12-13T22:57:31.371Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15138,8 +15138,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-research-knowledge-intelligence-mistrala.md",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "content_hash": "83f1542ee5d8e68259e9766dcd9050c9c2195bcf5230944427c6ae17922bf8ab",
-      "created_at": "2026-12-12T02:59:02.455Z"
+      "content_hash": "2a8772d825d12ebe048727de327edb06b99f4a97fec9af20d919a445a19b9ea5",
+      "created_at": "2026-12-13T22:57:18.548Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants",
@@ -15216,8 +15216,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
-      "content_hash": "acb4868cb4393f98d489d4f3b9d09dba9bc440a9bcd72145a875c14e08aa31c0",
-      "created_at": "2026-12-12T02:59:13.905Z"
+      "content_hash": "d4d221c0a048fa5b217ed3c54713b96421d22dba5d964ab3cb22754be769c340",
+      "created_at": "2026-12-13T22:57:30.083Z"
     },
     "DOM-K-F74DEC74": {
       "record_id": "DOM-K-F74DEC74",
