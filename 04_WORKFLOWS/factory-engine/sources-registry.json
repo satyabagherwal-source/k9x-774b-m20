@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T07:33:34.913Z",
-    "lastVerified": "2026-12-13T07:33:34.913Z",
+    "lastChecked": "2026-12-13T07:45:42.424Z",
+    "lastVerified": "2026-12-13T07:45:42.424Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -159,9 +159,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T06:57:53.933Z",
+    "lastChecked": "2026-12-13T07:45:42.386Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T06:57:53.933Z"
+    "lastVerified": "2026-12-13T07:45:42.386Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -355,5 +355,67 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "surrealdb-surrealdb": {
+    "name": "surrealdb",
+    "officialUrl": "https://github.com/surrealdb/surrealdb",
+    "lastChecked": "2026-12-13T07:45:27.270Z",
+    "revisionIdentifier": "1b73f91b",
+    "lastVerified": "2026-12-13T07:45:27.270Z"
+  },
+  "hf-baai-bge-small-en-v1.5": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T07:45:30.398Z",
+    "lastVerified": "2026-12-13T07:45:30.398Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "1bc07c88d417b317099f265d9aaccb8b432acd301f1b8ea5980f8853a5407cfd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "laurent22-joplin": {
+    "name": "laurent22/joplin",
+    "officialUrl": "https://github.com/laurent22/joplin",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-13T07:45:36.853Z",
+    "lastVerified": "2026-12-13T07:45:36.853Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "80011baae13b00564e37e849a3c0cce0a6f3657c084acc8250fd92327e763620",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-policy-agent-gatekeeper": {
+    "name": "gatekeeper",
+    "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
+    "lastChecked": "2026-12-13T07:45:34.777Z",
+    "revisionIdentifier": "134f98ca",
+    "lastVerified": "2026-12-13T07:45:34.777Z"
+  },
+  "nolabs-ai-nono": {
+    "name": "nono",
+    "officialUrl": "https://github.com/nolabs-ai/nono",
+    "lastChecked": "2026-12-13T07:45:37.236Z",
+    "revisionIdentifier": "4ce8e522",
+    "lastVerified": "2026-12-13T07:45:37.236Z"
+  },
+  "vectifyai-pageindex": {
+    "name": "PageIndex",
+    "officialUrl": "https://github.com/VectifyAI/PageIndex",
+    "lastChecked": "2026-12-13T07:45:40.064Z",
+    "revisionIdentifier": "34d3be8b",
+    "lastVerified": "2026-12-13T07:45:40.064Z"
   }
 }

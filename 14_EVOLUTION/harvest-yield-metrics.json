@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:33:30.914Z",
-  "total_cycles_completed": 17531,
-  "total_learnings_persisted": 17531,
-  "total_rules_promoted": 14945,
+  "last_updated": "2026-12-13T07:45:38.526Z",
+  "total_cycles_completed": 17533,
+  "total_learnings_persisted": 17533,
+  "total_rules_promoted": 14946,
   "history": [
-    {
-      "timestamp": "2026-12-12T10:10:18.159Z",
-      "repository": "react/react-native-web",
-      "learningId": "learn-github-react-react-native-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T10:10:26.447Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T10:11:42.651Z",
       "repository": "medialab/xan",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T07:33:30.914Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T07:45:31.437Z",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T07:45:38.526Z",
+      "repository": "laurent22/joplin",
+      "learningId": "learn-github-laurent22-joplin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

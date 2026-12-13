@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "d83a3f35d77342f74e794b5de10ab704c4d65d7d29649411cf9e8f4d467da20b",
-    "lastHarvestedAt": "2026-12-11T13:45:23.562Z",
+    "contentHash": "1bc07c88d417b317099f265d9aaccb8b432acd301f1b8ea5980f8853a5407cfd",
+    "lastHarvestedAt": "2026-12-13T07:45:31.430Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "138e60a8",
+    "sourceVersion": "24c86e8e",
     "license": "NOASSERTION",
-    "contentHash": "3673421442fea4def38044f7f4d4201a3238f3b61e20903c95e669c2f7971cb0",
-    "lastHarvestedAt": "2026-12-11T13:45:32.731Z",
+    "contentHash": "80011baae13b00564e37e849a3c0cce0a6f3657c084acc8250fd92327e763620",
+    "lastHarvestedAt": "2026-12-13T07:45:38.519Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {

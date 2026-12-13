@@ -18623,3 +18623,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-13T07:33:16.168Z |
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `3197dd4b` | Multi-dimensional audit evidence | 2026-12-13T07:33:23.554Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `3857d27e` | Multi-dimensional audit evidence | 2026-12-13T07:33:30.908Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-13T07:45:31.430Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `24c86e8e` | Multi-dimensional audit evidence | 2026-12-13T07:45:38.519Z |

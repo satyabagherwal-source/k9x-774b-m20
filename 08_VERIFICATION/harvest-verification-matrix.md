@@ -18590,3 +18590,5 @@
 | `CYCLE-20261213-1FCY` | `2026-12-13T07:33:16.162Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`a10c7693...`) |
 | `CYCLE-20261213-1L1I` | `2026-12-13T07:33:23.526Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13802` | Yes (`1572d338...`) |
 | `CYCLE-20261213-1QQF` | `2026-12-13T07:33:30.903Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13803` | Yes (`5b7a48ab...`) |
+| `CYCLE-20261213-H6OX` | `2026-12-13T07:45:31.425Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`1bc07c88...`) |
+| `CYCLE-20261213-HC5U` | `2026-12-13T07:45:38.514Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13804` | Yes (`80011baa...`) |

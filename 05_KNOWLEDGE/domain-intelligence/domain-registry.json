@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T07:33:40.670Z",
+  "last_updated": "2026-12-13T07:45:46.147Z",
   "total_records": 3978,
   "domains": {
     "A": {
@@ -10711,8 +10711,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "525e3471d25d8562ab310a219f3626847ce63926a3cf05825893afbb9c610a40",
-      "created_at": "2026-12-13T07:09:27.706Z"
+      "content_hash": "af95fed129a7817654710405e7d2bab6fa91347a6930d240b371521ea2dedfbb",
+      "created_at": "2026-12-13T07:45:46.147Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11335,8 +11335,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "bc4629ade017b3f33f4e8dbe01f0c73d51fe296b59ad24343604101a0072c66b",
-      "created_at": "2026-12-11T13:45:33.621Z"
+      "content_hash": "e8d911d325543e2610d7c440b48282968c7f50a3aef83d8ec0a156c8376649db",
+      "created_at": "2026-12-13T07:45:39.242Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -11413,8 +11413,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "eb2fcf11a27ef20c72e009777e3a58d9e5e66d85f4f8bc3d48a87b9594c68e62",
-      "created_at": "2026-12-11T13:45:46.756Z"
+      "content_hash": "413616f45a49a7c449f1adf84d5bec8b68b9e4b304001072001b8dc529fff10b",
+      "created_at": "2026-12-13T07:45:44.322Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -30814,8 +30814,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-research-knowledge-intelligence-baai-bge-small-en-v1-5.md",
       "repository": "BAAI/bge-small-en-v1.5",
-      "content_hash": "f9e65beabbb06a1739ddcd9513dd7a48f9909e6addb885bd712212e0f86561ba",
-      "created_at": "2026-12-11T13:45:24.005Z"
+      "content_hash": "18bd5909263e015b7b772e4578e7bcfb8ccf220670d1ea60f4d3c66cda3cbe8c",
+      "created_at": "2026-12-13T07:45:31.810Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria",
@@ -30823,8 +30823,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
-      "content_hash": "1c4812b5402667e4689a63b8dca257ad94bb8ab9f0ea9ca2f75ded68b48580f8",
-      "created_at": "2026-12-11T13:45:44.785Z"
+      "content_hash": "645ecc6178f561fed827e8fea089a8387ea007f6d4c1e3fcd0147ac297b2ef90",
+      "created_at": "2026-12-13T07:45:43.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants",

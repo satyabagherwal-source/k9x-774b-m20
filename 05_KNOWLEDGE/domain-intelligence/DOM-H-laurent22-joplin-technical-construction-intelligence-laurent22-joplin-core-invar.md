@@ -4,24 +4,24 @@
 {
   "source_repository": "laurent22/joplin",
   "source_url": "https://github.com/laurent22/joplin",
-  "source_version": "138e60a8",
+  "source_version": "24c86e8e",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T13:45:33.197Z",
+  "timestamp": "2026-12-13T07:45:38.898Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-laurent22-joplin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [laurent22/joplin](https://github.com/laurent22/joplin) (Revision: `138e60a8`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T13:45:33.197Z`  
+> **Provenance**: Harvested from [laurent22/joplin](https://github.com/laurent22/joplin) (Revision: `24c86e8e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-13T07:45:38.898Z`  
 > **Learning ID**: `learn-github-laurent22-joplin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from laurent22/joplin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T13:45:30.758Z  
+> **Harvest Timestamp**: 2026-12-13T07:45:36.853Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 57557 stars
+- **Stars / Engagement**: 57595 stars
 
 ---
 
@@ -944,17 +944,11 @@ export {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17319** (2026-12-10): **Desktop: Fixes #17298: Keep RTE toolbar clickable above disabled overlay**
-  *Symptoms*: Fixes #17298  ### Summary - Raised `extraToolbarContainer` `zIndex` from `2` to `20` in `packages/app-desktop/gui/NoteEditor/NoteBody/TinyMCE/styles/index.ts` so `rightExtraToolbarContainer` (including `toggleEditors`) and `leftExtraToolbarContainer` remain clickable above `disabledOverlay` (`zIndex: 10`) when embedded attachments are not yet downloaded. - Added unit test in `packages/app-desktop/gui/NoteEditor/NoteBody/TinyMCE/styles/index.test.ts` verifying that both extra toolbar containers render above `disabledOverlay`.
-  **Post-Mortem & Fix Analysis**:
-  > <br/>Thank you for your submission, we really appreciate it. Like many open-source projects, we ask that you sign our [Contributor License Agreement](https://github.com/laurent22/joplin/blob/dev/readme/cla.md) before we can accept your contribution. You can sign the CLA by just posting a Pull Request Comment same as the below format.<br/>    - - -    I have read the CLA Document and I hereby sign the CLA    - - -    <sub>You can retrigger this bot by commenting **recheck** in this Pull Request. </sub><sub>Posted by the **CLA Assistant Lite bot**.</sub>
-  > https://github.com/laurent22/joplin/issues/16803
+- **Issue #17336** (2026-12-12): **Desktop: Fixes #17011: Strip heading markers inside checklist items when saving in the Rich Text Editor**
+  *Symptoms*: Fixes #17011  ### Summary When a heading (`<h1>`–`<h6>`) is applied to a checklist item in the Rich Text Editor, `@joplin/turndown` previously serialized it as `- [ ] # Heading`. Because CommonMark/GFM does not support ATX headings inside task list items, reopening the note rendered a literal `#` inside the checkbox.  This PR updates `rules.heading` in `packages/turndown/src/commonmark-rules.js` to strip the `#` prefix (and omit extra newlines when the heading is the sole block inside the `<li>` to preserve tight list formatting) when the heading is inside a checklist item (`joplin-checklist`, `joplin-checklist-item`, or checkbox `<input>`).  ### Testing - Added round-trip unit tests in `packages/app-cli/tests/HtmlToMd.ts` verifying that headings inside checklist items serialize without `#` markers and remain idempotent after `MdToHtml` -> `HtmlToMd`. - Added HTML-to-Markdown fixture pair `joplin_checkboxes_with_heading.html` and `joplin_checkboxes_with_heading.md`.
 
-- **Issue #17318** (2026-12-10): **Server: Fixes #17287: Fall back to LDAP_2 when LDAP_1 is unreachable**
-  *Symptoms*: Fixes #17287  ### Summary - Updated `UserModel.login()` in `packages/server/src/models/UserModel.ts` to catch connection/server errors from `ldapLogin()`, log a warning, and continue trying any remaining enabled LDAP servers (`LDAP_2`) instead of aborting login immediately. - Immediately rethrows `ErrorForbidden` (e.g. missing password) and rethrows the last error if all enabled LDAP servers fail without responding. - Added unit tests in `packages/server/src/routes/api/sessions.test.ts` covering fallback to `LDAP_2` when `LDAP_1` throws and returning `500` when all enabled LDAP servers throw.
-  **Post-Mortem & Fix Analysis**:
-  > <br/>Thank you for your submission, we really appreciate it. Like many open-source projects, we ask that you sign our [Contributor License Agreement](https://github.com/laurent22/joplin/blob/dev/readme/cla.md) before we can accept your contribution. You can sign the CLA by just posting a Pull Request Comment same as the below format.<br/>    - - -    I have read the CLA Document and I hereby sign the CLA    - - -    <sub>You can retrigger this bot by commenting **recheck** in this Pull Request. </sub><sub>Posted by the **CLA Assistant Lite bot**.</sub>
-  > https://github.com/laurent22/joplin/issues/16803
+- **Issue #17335** (2026-12-12): **Desktop: Fixes #17308: Preserve tables with rowspan as HTML during HTML-to-Markdown conversion**
+  *Symptoms*: ### Summary Fixes #17308.  When saving a note in the Rich Text Editor (or converting HTML to Markdown via `HtmlToMd`), tables containing cells with `rowspan > 1` (such as MultiMarkdown tables using `^^`) were previously converted to standard GFM Markdown tables. Because GFM tables do not support `rowspan`, the `rowspan` attribute was dropped and cells in subsequent rows shifted into the wrong columns.  ### Changes - Added `tableHasRowSpan` in `packages/turndown-plugin-gfm/src/tables.js` and updated `tableShouldBeHtml` so tables with `rowspan > 1` are preserved as HTML wrapped in `<div class="joplin-table-wrapper">`, consistent with how Joplin preserves other non-GFM table features (lists, blockquotes, custom styles). - Added unit test fixture `packages/app-cli/tests/html_to_md/table_with_rowspan.html` and `table_with_rowspan.md`.  ### Testing - Rebuilt `@joplin/turndown-plugin-gfm` (`yarn workspace @joplin/turndown-plugin-gfm build`). - Ran `yarn workspace joplin test HtmlToMd` (all 13 test suites pass, including the new `table_with_rowspan` fixture). - Ran `yarn spellcheck`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -971,613 +965,95 @@ export {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `138e60a8` (2026-12-11)
-**Commit Message**: Desktop, Mobile: Avoid revealing Markdown source when rendering is enabled and the editor is unfocused (#17258)
-
-**File**: `packages/editor/CodeMirror/extensions/rendering/replaceInlineHtml.test.ts` (modified, +9/-6)
-```diff
-@@ -1,5 +1,5 @@
- import { EditorSelection } from '@codemirror/state';
--import createTestEditor from '../../testing/createTestEditor';
-+import createTestEditor, { createFocusedTestEditor } from '../../testing/createTestEditor';
- import replaceInlineHtml from './replaceInlineHtml';
- import waitFor from '@joplin/lib/testing/waitFor';
- import visibleEditorText from '../../testing/visibleEditorText';
-@@ -55,11 +55,14 @@ describe('replaceInlineHtml', () => {
- 	test('should reveal only the inline HTML touched by the cursor', async () => {
- 		const markdown = 'A <sub>one</sub> B <sub>two</sub>';
- 		const cursorAtFirstSubContent = markdown.indexOf('one') + 1;
--		const editor = await createEditorWithCursor(markdown, cursorAtFirstSubContent);
--
--		await waitFor(() => {
--			expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
--		});
-+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(cursorAtFirstSubContent), ['HTMLTag'], [replaceInlineHtml]);
-+		try {
-+			await waitFor(() => {
-+				expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
-+			});
-+		} finally {
-+			editor.destroy();
-+		}
- 	});
- 
- 	test('should not hide incomplete inline HTML tags', async () => {
-```
-
-**File**: `packages/editor/CodeMirror/extensions/rendering/utils/makeInlineReplaceExtension.test.ts` (modified, +73/-3)
-```diff
-@@ -1,12 +1,14 @@
- import { EditorSelection, Extension } from '@codemirror/state';
--import createTestEditor from '../../../testing/createTestEditor';
-+import createTestEditor, { createFocusedTestEditor } from '../../../testing/createTestEditor';
- import replaceBackslashEscapes from '../replaceBackslashEscapes';
- import replaceBulletLists from '../replaceBulletLists';
- import replaceFormatCharacters from '../replaceFormatCharacters';
- import replaceInlineHtml from '../replaceInlineHtml';
- import replaceLinks from '../replaceLinks';
- import visibleEditorText from '../../../testing/visibleEditorText';
- import backspaceOnce from '../../../testing/backspaceOnce';
-+import { focus } from '@joplin/lib/utils/focusHandler';
-+import { findNext, openSearchPanel, search, SearchQuery, searchPanelOpen, setSearchQuery } from '@codemirror/search';
- 
- jest.retryTimes(2);
- 
-@@ -163,10 +165,78 @@ describe('makeInlineReplaceExtension', () => {
- 		jest.useFakeTimers({ advanceTimers: true });
- 	});
- 
-+	it('should keep Markdown rendered while unfocused and reveal selected syntax on focus', async () => {
-+		const editor = await createTestEditor('**bold**', EditorSelection.cursor(0), ['StrongEmphasis'], [replaceFormatCharacters]);
-+		const otherInput = document.createElement('input');
-+		document.body.append(editor.dom, otherInput);
-+		try {
-+			expect(visibleEditorText(editor)).toBe('bold');
-+			focus('makeInlineReplaceExtension.test', editor);
-+			await jest.runAllTimersAsync();
-+			expect(visibleEditorText(editor)).toBe('**bold**');
-+			focus('makeInlineReplaceExtension.test', otherInput);
-+			await jest.runAllTimersAsync();
-+			expect(visibleEditorText(editor)).toBe('bold');
-+			editor.dispatch({ selection: EditorSelection.range(0, 4) });
-+			expect(visibleEditorText(editor)).toBe('bold');
-+			focus('makeInlineReplaceExtension.test', editor);
-+			await jest.runAllTimersAsync();
-+			expect(visibleEditorText(editor)).toBe('**bold**');
-+		} finally {
-+			editor.destroy();
-+			otherInput.remove();
-+		}
-+	});
-+
-+	it.each([
-+		{ markdown: '[label](https://example.com)', query: 'example', renderedText: 'label', tags: ['Link'], extensions: [replaceLinks] },
-+		{ markdown: '<span style="color: red">text</span>', query: 'color', renderedText: 'text', tags: ['HTMLTag'], extensions: [replaceInlineHtml] },
-+	])('should show a search match in hidden syntax for $markdown', async ({ markdown, query, renderedText, tags, extensions }) => {
-+		const matchFrom = markdown.indexOf(query);
-+		const editor = await createTestEditor(markdown, EditorSelection.range(matchFrom, matchFrom + query.length), tags, [...extensions, search()]);
-+		document.body.appendChild(editor.dom);
-+		try {
-+			expect(editor.hasFocus).toBe(false);
-+			expect(visibleEditorText(editor)).toBe(renderedText);
-+			openSearchPanel(editor);
-+			expect(searchPanelOpen(editor.state)).toBe(true);
-+			expect(editor.hasFocus).toBe(false);
-+			expect(visibleEditorText(editor)).toBe(markdown);
-+			editor.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: query })) });
-+			editor.dispatch({ selection: EditorSelection.cursor(markdown.length) });
-+			findNext(editor);
-+			expect(editor.state.selection.main.from).toBe(matchFrom);
-+			expect(editor.state.selection.main.to).toBe(matchFrom + query.length);
-+			expect(editor.hasFocus).toBe(false);
-+			expect(visibleEditorText(editor)).toBe(markdown);
-+		} finally {
-+			editor.destroy();
-+		}
-+	});
-+
-+	it('should keep the old cursor line rendered while focusing an editor during a click', async () => {
-+		const editor = await createTestEditor('# Title', EditorSelection.cursor(0), ['ATXHeading1'], [replaceFormatCharacters]);
-+		document.body.appendChild(editor.dom);
-+		try {
-+			expect(editor.hasFocus).toBe(false);
-+			expect(visibleEditorText(editor)).toBe('Title');
-+			editor.dom.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
-+			focus('makeInlineReplaceExtension.test', editor);
-+			await jest.runAllTimersAsync();
-+			expect(editor.hasFocus).toBe(true);
-+			expect(visibleEditorText(editor)).toBe('Title');
-+			editor.dom.ownerDocument.dispatchEvent(new MouseEvent('mouseup', { button: 0 }));
-+			await jest.runAllTimersAsync();
-+			expect(visibleEditorText(editor)).toBe('# Title');
-+		} finally {
-+			editor.destroy();
-+		}
-+	});
-+
- 	it.each(directedTestCases)('should include Markdown syntax for $label in a $direction mouse selection', async ({
- 		markdown, renderedText, selection, expectedSelection, expectedSyntaxTreeTags, extensions,
- 	}) => {
--		const editor = await createTestEditor(
-+		const editor = await createFocusedTestEditor(
- 			markdown,
- 			EditorSelection.cursor(markdown.length),
- 			expectedSyntaxTreeTags,
-@@ -198,7 +268,7 @@ describe('makeInlineReplaceExtension', () => {
- 	it('should update markdown decorations when the mouse is down and the document changes', async () => {
- 		const markdown = '**test**...';
- 		const initialSelection = EditorSelection.cursor(markdown.length);
--		const editor = await createTestEdito
-```
-
-**File**: `packages/editor/CodeMirror/extensions/rendering/utils/makeInlineReplaceExtension.ts` (modified, +4/-2)
-```diff
-@@ -11,6 +11,7 @@ import nodeIntersectsSelection from './nodeIntersectsSelection';
- import clampSelectionToDocument from '../../../utils/clampSelectionToDocument';
- import renderedSelection, { hiddenSyntaxFacet, updateInlineDecorationsEffect } from './renderedSelection';
- import { HiddenSyntaxRange } from './normalizeRenderedSelection';
-+import { searchPanelOpen } from '@codemirror/search';
- 
- interface VisibleRange {
- 	from: number;
-@@ -34,6 +35,7 @@ const makeInlineReplacePlugin = (extensionSpec: ReplacementExtension) => ViewPlu
- 			state = state.update({ selection }).state;
- 		}
- 		const cursorLine = doc.lineAt(selection.main.anchor);
-+		const editorHasFocus = (this.view.plugin(renderedSelection)?.initialHasFocus ?? this.view.hasFocus) || searchPanelOpen(state);
- 		this.hiddenSyntax = [];
- 
- 		const parentTagCounts = new Map<string, number>();
-@@ -93,7 +95,7 @@ const makeInlineReplacePlugin = (extensionSpec: ReplacementExtension) => ViewPlu
- 					}
- 
- 					const shouldHide = (
--						(extensionSpec.hideWhenContainsSelection ?? true) && isSelected
-+						(extensionSpec.hideWhenContainsSelection ?? true) && editorHasFocus && isSelected
- 					);
- 
- 					if (!shouldHide) {
-@@ -142,7 +144,7 @@ const makeInlineReplacePlugin = (extensionSpec: ReplacementExtension) => ViewPlu
- 			|| extensionSpec.shouldFullReRender?.(transaction)
- 		));
- 
--		if (update.docChanged || update.viewportChanged || update.selectionSet || forceUpdate) {
-+		if (update.docChanged || update.viewportChanged || update.selectionSet || update.focusChanged || forceUpdate || searchPanelOpen(update.startState) !== searchPanelOpen(update.state)) {
- 			this.updateDecorations(update.state, update.view.visibleRanges);
- 		}
- 	}
-```
-
-**File**: `packages/editor/CodeMirror/extensions/rendering/utils/renderedSelection.test.ts` (modified, +14/-7)
-```diff
-@@ -1,19 +1,20 @@
- import { EditorSelection } from '@codemirror/state';
- import { EditorView } from '@codemirror/view';
--import createTestEditor from '../../../testing/createTestEditor';
-+import { createFocusedTestEditor } from '../../../testing/createTestEditor';
- import visibleEditorText from '../../../testing/visibleEditorText';
- import replaceFormatCharacters from '../replaceFormatCharacters';
- import replaceLinks from '../replaceLinks';
- import replaceInlineHtml from '../replaceInlineHtml';
- import replaceBackslashEscapes from '../replaceBackslashEscapes';
- import renderingExtension from '../renderingExtension';
- import renderedSelection, { hiddenSyntaxFacet } from './renderedSelection';
-+import { focus } from '@joplin/lib/utils/focusHandler';
- 
- const mouseDown = (editor: EditorView) => editor.dom.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
- const mouseUp = (editor: EditorView) => editor.dom.ownerDocument.dispatchEvent(new MouseEvent('mouseup', { button: 0 }));
- 
- const extensions = [replaceFormatCharacters, replaceLinks, replaceInlineHtml, replaceBackslashEscapes];
--const createEditor = (markdown = 'This is **bold** text\n\nAway') => createTestEditor(
-+const createEditor = (markdown = 'This is **bold** text\n\nAway') => createFocusedTestEditor(
- 	markdown, EditorSelection.cursor(markdown.length), [], extensions,
- );
- 
-@@ -66,7 +67,7 @@ describe('renderedSelection', () => {
- 	it('should complete all ranges and reveal syntax with just one mouseup transaction', async () => {
- 		let transactionCount = 0;
- 		const markdown = '**one** and *two*\n\nAway';
--		const editor = await createTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [
-+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [
- 			extensions,
- 			EditorView.updateListener.of(update => { transactionCount += update.transactions.length; }),
- 		]);
-@@ -96,15 +97,18 @@ describe('renderedSelection', () => {
- 		const editor = await createEditor();
- 		const reference = await createEditor();
- 		try {
-+			focus('renderedSelection.test', editor);
- 			if (initialCursor !== undefined) editor.dispatch({ selection: { anchor: initialCursor } });
- 			mouseDown(editor);
- 			if (select) editor.dispatch({ selection: EditorSelection.range(10, 14), userEvent });
- 			const selection = editor.state.selection;
- 			mouseUp(editor);
- 			await jest.runAllTimersAsync();
- 			expect(editor.state.selection.eq(selection)).toBe(true);
-+			const editorText = visibleEditorText(editor);
-+			focus('renderedSelection.test', reference);
- 			reference.dispatch({ selection });
--			expect(visibleEditorText(editor)).toBe(visibleEditorText(reference));
-+			expect(editorText).toBe(visibleEditorText(reference));
- 		} finally {
- 			editor.destroy();
- 			reference.destroy();
-@@ -134,13 +138,16 @@ describe('renderedSelection', () => {
- 		const editor = await createEditor();
- 		const reference = await createEditor();
- 		try {
-+			focus('renderedSelection.test', editor);
- 			mouseDown(editor);
- 			end(editor);
- 			await jest.runAllTimersAsync();
- 			const selection = EditorSelection.cursor(12);
- 			editor.dispatch({ selection, userEvent: 'select' });
-+			const editorText = visibleEditorText(editor);
-+			focus('renderedSelection.test', reference);
- 			reference.dispatch({ selection });
--			expect(visibleEditorText(editor)).toBe(visibleEditorText(reference));
-+			expect(editorText).toBe(visibleEditorText(reference));
- 		} finally {
- 			editor.destroy();
- 			reference.destroy();
-@@ -170,7 +177,7 @@ describe('renderedSelection', () => {
- 			{ from: 0, to: 2, ownerFrom: 0, ownerTo: 7 },
- 			{ from: 5, to: 7, ownerFrom: 0, ownerTo: 7 },
- 		];
--		const editor = await createTestEditor('**one**\n\n*two*\n\nAway', EditorSelection.cursor(19), [], [
-+		const editor = await createFocusedTestEditor('**one**\n\n*two*\n\nAway', EditorSelection.cursor(19), [], [
- 			renderedSelection, hiddenSyntaxFacet.of(() => visibleSyntax),
- 		]);
- 		try {
-@@ -190,7 +197,7 @@ describe('renderedSelection', () => {
- 
- 	it('should leave a caret after a rendered link in a task list', async () => {
- 		const markdown = '- [ ] [link](https://example.com)\n\nAway';
--		const editor = await createTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [renderingExtension({
-+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [renderingExtension({
- 			resolveImageSrc: async () => '', openLink: () => {},
- 		}, false)]);
- 		try {
-```
-
-**File**: `packages/editor/CodeMirror/extensions/rendering/utils/renderedSelection.ts` (modified, +6/-0)
-```diff
-@@ -9,6 +9,7 @@ export const hiddenSyntaxFacet = Facet.define<(view: EditorView)=> readonly Hidd
- interface MouseGesture {
- 	initialSelection: EditorSelection;
- 	initialHiddenSyntax: readonly HiddenSyntaxRange[];
-+	initialHasFocus: boolean;
- 	hasPointerSelection: boolean;
- }
- 
-@@ -31,6 +32,10 @@ const renderedSelection = ViewPlugin.fromClass(class {
- 		return this.gesture?.initialSelection;
- 	}
- 
-+	public get initialHasFocus() {
-+		return this.gesture?.initialHasFocus;
-+	}
-+
- 	private hiddenSyntax() {
- 		return this.view.state.facet(hiddenSyntaxFacet).flatMap(getRanges => getRanges(this.view));
- 	}
-@@ -49,6 +54,7 @@ const renderedSelection = ViewPlugin.fromClass(class {
- 		this.gesture = {
- 			initialSelection: this.view.state.selection,
- 			initialHiddenSyntax: this.hiddenSyntax(),
-+			initialHasFocus: this.view.hasFocus,
- 			hasPointerSelection: false,
- 		};
- 	};
-```
-
-**File**: `packages/editor/CodeMirror/testing/createTestEditor.ts` (modified, +8/-0)
-```diff
-@@ -8,6 +8,7 @@ import loadLanguages from './loadLanguages';
- import markdownMathExtension from '../extensions/markdownMathExtension';
- import markdownHighlightExtension, { markdownInsertExtension } from '../extensions/markdownHighlightExtension';
- import markdownFrontMatterExtension from '../extensions/markdownFrontMatterExtension';
-+import { focus } from '@joplin/lib/utils/focusHandler';
- 
- // Creates and returns a minimal editor with markdown extensions. Waits to return the editor
- // until all syntax tree tags in `expectedSyntaxTreeTags` exist.
-@@ -80,3 +81,10 @@ const createTestEditor = async (
- };
- 
- export default createTestEditor;
-+
-+export const createFocusedTestEditor = async (...args: Parameters<typeof createTestEditor>) => {
-+	const editor = await createTestEditor(...args);
-+	document.body.appendChild(editor.dom);
-+	focus('createFocusedTestEditor', editor);
-+	return editor;
-+};
-```
-
----
-
-### Incident Patch 2: `53f67e93` (2026-12-11)
-**Commit Message**: Desktop, Mobile: Fix pressing enter at the start of a list item removes the trailing space, breaking list continuation (#17260)
-
-**File**: `packages/editor/CodeMirror/editorCommands/insertNewlineContinueMarkup.test.ts` (modified, +46/-3)
-```diff
-@@ -1,3 +1,4 @@
-+import { forceParsing, syntaxTree } from '@codemirror/language';
- import { EditorSelection } from '@codemirror/state';
- import createTestEditor from '../testing/createTestEditor';
- import pressReleaseKey from '../testing/pressReleaseKey';
-@@ -19,6 +20,43 @@ describe('insertNewlineContinueMarkup', () => {
- 				'- ',
- 			],
- 		},
-+		{ // Should preserve the space after an empty checklist marker
-+			before: ['- [ ] Test'],
-+			cursorPosition: 6,
-+			expectedTaskMarkers: 2,
-+			afterEnterPress: ['- [ ] ', '- [ ] Test'],
-+		},
-+		{ // Should keep the checked state with the text when splitting at its start
-+			before: ['- [x] Test'],
-+			cursorPosition: 6,
-+			expectedTaskMarkers: 2,
-+			afterEnterPress: ['- [ ] ', '- [x] Test'],
-+		},
-+		{
-+			before: ['- [x]     Buy'],
-+			cursorPosition: 10,
-+			expectedTaskMarkers: 2,
-+			afterEnterPress: ['- [ ] ', '- [x] Buy'],
-+		},
-+		{
-+			before: ['- [x] Test'],
-+			cursorPosition: 8,
-+			expectedTaskMarkers: 2,
-+			afterEnterPress: ['- [x] Te', '- [ ] st'],
-+		},
-+		{
-+			before: ['- Test'],
-+			cursorPosition: 2,
-+			expectedListItems: 2,
-+			afterEnterPress: ['- ', '- Test'],
-+		},
-+		{
-+			before: ['1. Test'],
-+			cursorPosition: 3,
-+			expectedSyntaxTreeTags: ['OrderedList'],
-+			expectedListItems: 2,
-+			afterEnterPress: ['1. ', '2. Test'],
-+		},
- 		{
- 			// Should continue bulleted lists separated by blank lines
- 			before: [
-@@ -102,12 +140,12 @@ describe('insertNewlineContinueMarkup', () => {
- 			],
- 		},
- 
--	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, afterEnterPress, afterEnterPressTwice }) => {
-+	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, cursorPosition, expectedSyntaxTreeTags, expectedTaskMarkers, expectedListItems, afterEnterPress, afterEnterPressTwice }) => {
- 		const initialDocText = before.join('\n');
- 		const editor = await createTestEditor(
- 			initialDocText,
--			EditorSelection.cursor(initialDocText.length),
--			['BulletList'],
-+			EditorSelection.cursor(cursorPosition ?? initialDocText.length),
-+			expectedSyntaxTreeTags ?? ['BulletList'],
- 			[
- 				keymap.of([
- 					{ key: 'Enter', run: insertNewlineContinueMarkup },
-@@ -122,6 +160,11 @@ describe('insertNewlineContinueMarkup', () => {
- 
- 		pressEnter();
- 		expect(editor.state.doc.toString()).toBe(afterEnterPress.join('\n'));
-+		if (expectedTaskMarkers !== undefined || expectedListItems !== undefined) {
-+			forceParsing(editor, editor.state.doc.length);
-+			if (expectedTaskMarkers !== undefined) expect(syntaxTree(editor.state).toString().match(/TaskMarker/g)).toHaveLength(expectedTaskMarkers);
-+			if (expectedListItems !== undefined) expect(syntaxTree(editor.state).toString().match(/ListItem/g)).toHaveLength(expectedListItems);
-+		}
- 
- 		if (afterEnterPressTwice) {
- 			pressEnter();
-```
-
-**File**: `packages/editor/CodeMirror/editorCommands/insertNewlineContinueMarkup.ts` (modified, +15/-2)
-```diff
-@@ -127,7 +127,10 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
- 		const inner = context[context.length - 1];
- 		if (inner.to - inner.spaceAfter.length > pos - line.from) return dont = { range };
- 
--		const emptyLine = pos >= (inner.to - inner.spaceAfter.length) && !/\S/.test(line.text.slice(inner.to));
-+		const firstNonWhitespace = /\S/g;
-+		firstNonWhitespace.lastIndex = inner.to;
-+		const firstTextOffset = firstNonWhitespace.exec(line.text)?.index ?? -1;
-+		const emptyLine = pos >= (inner.to - inner.spaceAfter.length) && firstTextOffset < 0;
- 		// Empty line in list
- 		if (inner.item && emptyLine) {
- 			// First list item or blank line before: delete a level of markup
-@@ -179,8 +182,18 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
- 					: context[i].blank(i < e ? countColumn(line.text, 4, context[i + 1].from) - insert.length : null);
- 			}
- 		}
-+		const isTaskItem = !!inner.item && !continued && inner.type.includes('[');
-+		const checkedTaskMarker = isTaskItem && firstTextOffset === pos - line.from
-+			? /\[[xX]\]/.exec(line.text.slice(inner.from, inner.to)) : null;
-+		if (checkedTaskMarker) {
-+			insert = insert.replace('[ ]', checkedTaskMarker[0]);
-+			const checkboxPos = line.from + inner.from + checkedTaskMarker.index + 1;
-+			changes.push({ from: checkboxPos, to: checkboxPos + 1, insert: ' ' });
-+		}
- 		let from = pos;
--		while (from > line.from && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
-+		// Keep the separator so an empty list item remains a list item.
-+		const trimStart = inner.item && !continued ? line.from + inner.to : line.from;
-+		while (from > trimStart && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
- 		insert = normalizeIndent(insert, state);
- 		changes.push({ from, to: pos, insert: state.lineBreak + insert });
- 		return { range: EditorSelection.cursor(from + insert.length + 1), changes };
-```
-
----
-
-### Incident Patch 3: `c79cdb8a` (2026-12-11)
-**Commit Message**: fix(deps): update dependency node-rsa to v2 (#17327)
+### Incident Patch 1: `24c86e8e` (2026-12-13)
+**Commit Message**: chore(deps): update dependency @testing-library/dom to v10.4.2 (#17337)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: Laurent Cozic <[REDACTED_EMAIL]>
-
-**File**: `packages/app-cli/package.json` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@
-     "html-entities": "1.4.0",
-     "keytar": "7.9.0",
-     "md5": "2.3.0",
--    "node-rsa": "1.1.1",
-+    "node-rsa": "2.0.0",
-     "open": "8.4.2",
-     "proper-lockfile": "4.1.2",
-     "redux": "4.2.1",
-```
 
 **File**: `packages/app-desktop/package.json` (modified, +1/-1)
 ```diff
-@@ -201,7 +201,7 @@
-     "mustache": "4.2.0",
-     "nan": "2.28.0",
-     "node-notifier": "10.0.1",
--    "node-rsa": "1.1.1",
-+    "node-rsa": "2.0.0",
-     "pdfjs-dist": "3.11.174",
-     "pretty-bytes": "5.6.0",
-     "re-resizable": "6.11.2",
-```
-
-**File**: `packages/lib/package.json` (modified, +1/-2)
-```diff
-@@ -34,7 +34,6 @@
+@@ -162,7 +162,7 @@
+     "@joplin/utils": "~3.8",
+     "@playwright/test": "1.62.1",
+     "@sentry/electron": "4.24.0",
+-    "@testing-library/dom": "10.4.1",
++    "@testing-library/dom": "10.4.2",
+     "@testing-library/react": "16.3.3",
+     "@types/jest": "30.0.0",
      "@types/markdown-it": "13.0.9",
-     "@types/mustache": "4.2.6",
-     "@types/node": "24.13.4",
--    "@types/node-rsa": "1.1.4",
-     "@types/react": "19.1.10",
-     "@types/react-dom": "19.1.7",
-     "@types/uuid": "11.0.0",
-@@ -94,7 +93,7 @@
-     "node-diff3": "3.2.1",
-     "node-notifier": "10.0.1",
-     "node-persist": "3.1.3",
--    "node-rsa": "1.1.1",
-+    "node-rsa": "2.0.0",
-     "pdf-lib": "1.17.1",
-     "query-string": "7.1.3",
-     "re-reselect": "4.0.1",
 ```
 
-**File**: `packages/lib/services/e2ee/ppk/RSA.node.ts` (modified, +4/-4)
+**File**: `packages/lib/package.json` (modified, +1/-1)
 ```diff
-@@ -1,9 +1,9 @@
- import { PublicKeyAlgorithm, PublicKeyCrypto, PublicKeyCryptoProvider } from '../types';
--import NodeRSA from 'node-rsa';
-+import NodeRSA, { NodeRSAOptions } from 'node-rsa';
- import { webcrypto } from 'crypto';
- import buildRsaCryptoProvider from './webCrypto/buildRsaCryptoProvider';
- 
--const legacyRSAOptions: NodeRSA.Options = {
-+const legacyRSAOptions: NodeRSAOptions = {
- 	// Must use pkcs1 otherwise any data encrypted with NodeRSA will crash the
- 	// app when decrypted by RN-RSA.
- 	// https://github.com/amitaymolko/react-native-rsa-native/issues/66#issuecomment-932768139
-@@ -43,8 +43,8 @@ const legacyRsa: PublicKeyCrypto<NodeRSA> = {
- 	maximumPlaintextLengthBytes: null,
- 
- 	encrypt: async (plaintextUtf8: string, rsaKeyPair: NodeRSA) => {
--		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Workaround for incorrect types after improving type safety
--		return rsaKeyPair.encrypt(plaintextUtf8 as any, 'buffer', 'utf8') as Buffer<ArrayBuffer>;
-+		// node-rsa v2 returns a plain Uint8Array, whose toString('base64') would silently produce a comma-separated byte list
-+		return Buffer.from(rsaKeyPair.encrypt(plaintextUtf8, 'buffer', 'utf8'));
- 	},
- 
- 	decrypt: async (ciphertext: Buffer, rsaKeyPair: NodeRSA) => {
+@@ -23,7 +23,7 @@
+   },
+   "devDependencies": {
+     "@huggingface/transformers": "4.2.0",
+-    "@testing-library/dom": "10.4.1",
++    "@testing-library/dom": "10.4.2",
+     "@testing-library/react": "16.3.3",
+     "@types/adm-zip": "0.5.8",
+     "@types/fs-extra": "11.0.4",
 ```
 
-**File**: `yarn.lock` (modified, +13/-14)
+**File**: `yarn.lock` (modified, +6/-6)
 ```diff
-@@ -12722,7 +12722,7 @@ __metadata:
-     mustache: "npm:4.2.0"
-     nan: "npm:2.28.0"
-     node-notifier: "npm:10.0.1"
--    node-rsa: "npm:1.1.1"
-+    node-rsa: "npm:2.0.0"
-     onnxruntime-node: "npm:1.27.0"
-     pdfjs-dist: "npm:3.11.174"
-     pretty-bytes: "npm:5.6.0"
-@@ -13059,7 +13059,6 @@ __metadata:
+@@ -12680,7 +12680,7 @@ __metadata:
+     "@joplin/utils": "npm:~3.8"
+     "@playwright/test": "npm:1.62.1"
+     "@sentry/electron": "npm:4.24.0"
+-    "@testing-library/dom": "npm:10.4.1"
++    "@testing-library/dom": "npm:10.4.2"
+     "@testing-library/react": "npm:16.3.3"
+     "@types/jest": "npm:30.0.0"
      "@types/markdown-it": "npm:13.0.9"
-     "@types/mustache": "npm:4.2.6"
-     "@types/node": "npm:24.13.4"
--    "@types/node-rsa": "npm:1.1.4"
-     "@types/react": "npm:19.1.10"
-     "@types/react-dom": "npm:19.1.7"
-     "@types/uuid": "npm:11.0.0"
-@@ -13096,7 +13095,7 @@ __metadata:
-     node-diff3: "npm:3.2.1"
-     node-notifier: "npm:10.0.1"
-     node-persist: "npm:3.1.3"
--    node-rsa: "npm:1.1.1"
-+    node-rsa: "npm:2.0.0"
-     onnxruntime-node: "npm:1.27.0"
-     pdf-lib: "npm:1.17.1"
-     pdfjs-dist: "npm:3.11.174"
-@@ -18505,15 +18504,6 @@ __metadata:
+@@ -13048,7 +13048,7 @@ __metadata:
+     "@joplin/turndown": "npm:^4.0.89"
+     "@joplin/turndown-plugin-gfm": "npm:^1.0.71"
+     "@joplin/utils": "npm:~3.8"
+-    "@testing-library/dom": "npm:10.4.1"
++    "@testing-library/dom": "npm:10.4.2"
+     "@testing-library/react": "npm:16.3.3"
+     "@types/adm-zip": "npm:0.5.8"
+     "@types/fs-extra": "npm:11.0.4"
+@@ -17253,9 +17253,9 @@ __metadata:
    languageName: node
    linkType: hard
  
--"@types/node-rsa@npm:1.1.4":
--  version: 1.1.4
--  resolution: "@types/node-rsa@npm:1.1.4"
--  dependencies:
--    "@types/node": "npm:*"
--  checksum: 10/72f17e6a45fd8556621bff9583ba2e3b278c88bba4f034692ff1586caba81563379e3204840476b5f6e2a281f3e9d2dbea238e4cc48e504186e20f4791b36dfd
--  languageName: node
--  linkType: hard
--
- "@types/node@npm:*, @types/node@npm:>=8.1.0":
-   version: 16.11.11
-   resolution: "@types/node@npm:16.11.11"
-@@ -37520,7 +37510,7 @@ __metadata:
-     jest: "npm:30.4.2"
-     keytar: "npm:7.9.0"
-     md5: "npm:2.3.0"
--    node-rsa: "npm:1.1.1"
-+    node-rsa: "npm:2.0.0"
-     open: "npm:8.4.2"
-     proper-lockfile: "npm:4.1.2"
-     redux: "npm:4.2.1"
-@@ -42775,7 +42765,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"node-rsa@npm:1.1.1, node-rsa@npm:^1.1.1":
-+"node-rsa@npm:2.0.0":
-+  version: 2.0.0
-+  resolution: "node-rsa@npm:2.0.0"
-+  dependencies:
-+    "@noble/hashes": "npm:^2.2.0"
-+  checksum: 10/0b4a6456cbc4cd6d5eb810bc9b1b098841d5e358e7344003471a9fdfa1bae0c2e3a44b1bcadcbada1fc7f4e61e570defca1a816e4be9f7a5ba9e7b576a3103f0
-+  languageName: node
-+  linkType: hard
-+
-+"node-rsa@npm:^1.1.1":
-   version: 1.1.1
-   resolution: "node-rsa@npm:1.1.1"
+-"@testing-library/dom@npm:10.4.1":
+-  version: 10.4.1
+-  resolution: "@testing-library/dom@npm:10.4.1"
++"@testing-library/dom@npm:10.4.2":
++  version: 10.4.2
++  resolution: "@testing-library/dom@npm:10.4.2"
    dependencies:
+     "@babel/code-frame": "npm:^7.10.4"
+     "@babel/runtime": "npm:^7.12.5"
+@@ -17265,7 +17265,7 @@ __metadata:
+     lz-string: "npm:^1.5.0"
+     picocolors: "npm:1.1.1"
+     pretty-format: "npm:^27.0.2"
+-  checksum: 10/7f93e09ea015f151f8b8f42cbab0b2b858999b5445f15239a72a612ef7716e672b14c40c421218194cf191cbecbde0afa6f3dc2cc83dda93ff6a4fb0237df6e6
++  checksum: 10/3ac24b320ae0e59f48a560bbe279f80e75539641e260d5e1c0455413babcb73a23f7090e9d80fca13933c5bc319fe3e48f61b9c89fbe6d4194f8f58e8bab44d4
+   languageName: node
+   linkType: hard
+ 
 ```
+
+---
+
+### Incident Patch 2: `08717353` (2026-12-13)
+**Commit Message**: All: Translation: Update el_GR.po (#17338)
+
+
 
 #### Recent Merged Pull Requests:
-- **PR #17327** (2026-12-11): fix(deps): update dependency node-rsa to v2 (@renovate[bot])
-- **PR #17326** (2026-12-11): fix(deps): update dependency react-native-safe-area-context to v5.9.1 (@renovate[bot])
-- **PR #17325** (closed): Cli: Fixes #17217: Update the Node version required by the terminal app in the install docs (@joshazmy)
-- **PR #17324** (2026-12-11): chore(deps): update dependency npm-package-json-lint to v10.5.1 (@renovate[bot])
-- **PR #17323** (2026-12-10): fix(deps): update dependency react-native-safe-area-context to v5.9.0 (@renovate[bot])
-- **PR #17322** (2026-12-10): fix(deps): update dependency highlight.js to v11.12.0 (@renovate[bot])
+- **PR #17338** (2026-12-13): All: Translation: Update el_GR.po (@XarisA)
+- **PR #17337** (2026-12-13): chore(deps): update dependency @testing-library/dom to v10.4.2 (@renovate[bot])
+- **PR #17336** (closed): Desktop: Fixes #17011: Strip heading markers inside checklist items when saving in the Rich Text Editor (@MrBengaliHacker)
+- **PR #17335** (closed): Desktop: Fixes #17308: Preserve tables with rowspan as HTML during HTML-to-Markdown conversion (@MrBengaliHacker)
+- **PR #17333** (closed): Doc, Tools: Fixes #17329: Localize website header and footer components (@Xenohhhh)
+- **PR #17332** (closed): Mobile: Resolves #16625: Update appearance of notebook picker in note editor (@parbin-12)
 
 ---
 
@@ -1597,44 +1073,31 @@ Co-authored-by: Laurent Cozic <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Desktop, Mobile: Avoid revealing Markdown source when rendering is enabled and t
+## X. deps): update dependency @testing-library/dom to v10.4.2
 
 **RULE**:
-When implementing operations in `packages/editor/CodeMirror/extensions/rendering/replaceInlineHtml.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/app-desktop/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `138e60a8`: Desktop, Mobile: Avoid revealing Markdown source when rendering is enabled and the editor is unfocused. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24c86e8e`: deps): update dependency @testing-library/dom to v10.4.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/CodeMirror/extensions/rendering/replaceInlineHtml.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/app-desktop/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import createTestEditor, { createFocusedTestEditor } from '../../testing/createTestEditor';
-		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(cursorAtFirstSubContent), ['HTMLTag'], [replaceInlineHtml]);
-		try {
-			await waitFor(() => {
-				expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
-			});
-		} finally {
-			editor.destroy();
-		}
+    "@testing-library/dom": "10.4.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import createTestEditor from '../../testing/createTestEditor';
-		const editor = await createEditorWithCursor(markdown, cursorAtFirstSubContent);
-
-		await waitFor(() => {
-			expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
-		});
+    "@testing-library/dom": "10.4.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `138e60a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24c86e8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

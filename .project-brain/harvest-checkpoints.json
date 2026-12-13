@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T07:33:30.918Z",
+  "last_updated": "2026-12-13T07:45:38.530Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "d83a3f35d77342f74e794b5de10ab704c4d65d7d29649411cf9e8f4d467da20b",
-      "verified_at": "2026-12-11T13:45:23.574Z",
+      "content_hash": "1bc07c88d417b317099f265d9aaccb8b432acd301f1b8ea5980f8853a5407cfd",
+      "verified_at": "2026-12-13T07:45:31.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:45:23.574Z"
+      "last_updated": "2026-12-13T07:45:31.440Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "3673421442fea4def38044f7f4d4201a3238f3b61e20903c95e669c2f7971cb0",
-      "verified_at": "2026-12-11T13:45:32.743Z",
+      "content_hash": "80011baae13b00564e37e849a3c0cce0a6f3657c084acc8250fd92327e763620",
+      "verified_at": "2026-12-13T07:45:38.529Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:45:32.743Z"
+      "last_updated": "2026-12-13T07:45:38.529Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
