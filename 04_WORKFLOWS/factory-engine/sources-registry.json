@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T04:29:13.584Z",
-    "lastVerified": "2026-12-13T04:29:13.584Z",
+    "lastChecked": "2026-12-13T04:38:58.014Z",
+    "lastVerified": "2026-12-13T04:38:58.014Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -278,8 +278,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T03:54:42.426Z",
-    "lastVerified": "2026-12-13T03:54:42.426Z",
+    "lastChecked": "2026-12-13T04:38:58.006Z",
+    "lastVerified": "2026-12-13T04:38:58.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1805,8 +1805,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T23:04:15.867Z",
-    "lastVerified": "2026-12-12T23:04:15.867Z",
+    "lastChecked": "2026-12-13T04:38:53.146Z",
+    "lastVerified": "2026-12-13T04:38:53.146Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2604,12 +2604,12 @@
     "lastVerified": "2026-12-12T20:45:26.530Z"
   },
   "clementtsang-bottom": {
-    "name": "ClementTsang/bottom",
+    "name": "bottom",
     "officialUrl": "https://github.com/ClementTsang/bottom",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T19:54:09.262Z",
-    "lastVerified": "2026-12-11T19:54:09.262Z",
+    "lastChecked": "2026-12-13T04:38:43.126Z",
+    "lastVerified": "2026-12-13T04:38:43.126Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clementtsang-bottom",
@@ -2618,7 +2618,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6d799b5d"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
     "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -4924,12 +4925,12 @@
     "lastVerified": "2026-12-13T02:40:54.524Z"
   },
   "etcd-io-etcd": {
-    "name": "etcd-io/etcd",
+    "name": "etcd",
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T03:47:00.168Z",
-    "lastVerified": "2026-12-12T03:47:00.168Z",
+    "lastChecked": "2026-12-13T04:38:55.777Z",
+    "lastVerified": "2026-12-13T04:38:55.777Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
@@ -4938,7 +4939,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "175b34a9"
   },
   "mlua-rs-mlua": {
     "name": "mlua",
@@ -5564,9 +5566,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-12T05:47:58.655Z",
+    "lastChecked": "2026-12-13T04:38:50.565Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-12T05:47:58.655Z"
+    "lastVerified": "2026-12-13T04:38:50.565Z"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -9538,5 +9540,19 @@
     "lastChecked": "2026-12-13T04:28:56.753Z",
     "revisionIdentifier": "fb166e0b",
     "lastVerified": "2026-12-13T04:28:56.753Z"
+  },
+  "aliarifsoydas-sitemap-checker": {
+    "name": "sitemap-checker",
+    "officialUrl": "https://github.com/aliarifsoydas/sitemap-checker",
+    "lastChecked": "2026-12-13T04:38:45.495Z",
+    "revisionIdentifier": "8eef8767",
+    "lastVerified": "2026-12-13T04:38:45.495Z"
+  },
+  "android-kotlin-multiplatform-samples": {
+    "name": "kotlin-multiplatform-samples",
+    "officialUrl": "https://github.com/android/kotlin-multiplatform-samples",
+    "lastChecked": "2026-12-13T04:38:47.964Z",
+    "revisionIdentifier": "6c1890ea",
+    "lastVerified": "2026-12-13T04:38:47.964Z"
   }
 }
