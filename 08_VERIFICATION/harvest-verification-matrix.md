@@ -18563,3 +18563,4 @@
 | `CYCLE-20261213-TX7H` | `2026-12-13T03:43:29.117Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13787` | Yes (`c91193e3...`) |
 | `CYCLE-20261213-L2MU` | `2026-12-13T04:04:35.862Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13788` | Yes (`6baccd51...`) |
 | `CYCLE-20261213-1SUC` | `2026-12-13T04:17:36.324Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13789` | Yes (`2402c5c4...`) |
+| `CYCLE-20261213-GNP7` | `2026-12-13T04:29:09.499Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`ec7d5416...`) |

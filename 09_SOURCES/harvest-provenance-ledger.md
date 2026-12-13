@@ -18596,3 +18596,4 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `d86d9146` | Multi-dimensional audit evidence | 2026-12-13T03:43:29.124Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `881860ef` | Multi-dimensional audit evidence | 2026-12-13T04:04:35.866Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `52d85db6` | Multi-dimensional audit evidence | 2026-12-13T04:17:36.330Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `acbcea57` | Multi-dimensional audit evidence | 2026-12-13T04:29:09.556Z |

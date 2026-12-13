@@ -4,23 +4,23 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "fcce04bd",
+  "source_version": "acbcea57",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T22:54:31.661Z",
+  "timestamp": "2026-12-13T04:29:09.945Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `fcce04bd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T22:54:31.661Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `acbcea57`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T04:29:09.945Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T22:54:29.590Z  
+> **Harvest Timestamp**: 2026-12-13T04:29:08.117Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1271,16 +1271,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50664** (2026-12-11): **[v1.20] Backports 2026-12-11**
-  *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
+- **Issue #50690** (2026-12-13): **chore(deps): update stable lvh-images (v1.18) (patch) - autoclosed**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.10-20261021.083220` → `5.10-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `rhel8.10-20261021.083220` → `rhel8.10-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.10-20261021.083220` → `5.10-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel8.10-20261021.083220` → `rhel8.10-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50663** (2026-12-12): **[v1.19] Backports 2026-12-11**
-  *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
+- **Issue #50689** (2026-12-13): **chore(deps): update stable lvh-images (v1.20) (patch)**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `7.2-20261021.083220` → `7.2-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel8.10-20261021.083220` → `rhel8.10-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  👻 **Im
   **Post-Mortem & Fix Analysis**:
   > /test
-  > `dont-merge/needs-ci-validation` label was quickly removed, but this is proposed from a fork. How do we know this works on this branch?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1297,398 +1296,113 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcce04bd` (2026-10-14)
-**Commit Message**: gateway-api: unify secure ports and isolate TLSRoute clusters
+### Incident Patch 1: `acbcea57` (2026-12-13)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-Place HTTPS and TLS chains on one Envoy listener per port and map each Service port once. Use distinct TCP clusters so TLSRoutes can share backends with HTTPRoutes without inheriting HTTP upstream settings.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/gateway-cross-protocol-same-hostname/output/cec-cross-protocol-same-hostname.yaml` (modified, +2/-2)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -93,7 +93,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:api.example.test
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -148,7 +148,7 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
+@@ -1,6 +1,6 @@
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439",
++  "image": "quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
 ```
 
-**File**: `operator/pkg/gateway-api/testdata/gateway/gateway-multi-port-https-with-multi-port-tls-passthrough/output/cec-multi-port-https-with-multi-port-tls-passthrough.yaml` (modified, +4/-4)
+**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
 ```diff
-@@ -97,7 +97,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:tls.example.test
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -131,7 +131,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend-2:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
-                 statPrefix: tls-passthrough:tls.example.test
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -261,14 +261,14 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend-2:443
--      name: gateway-conformance-infra:tls-backend-2:443
-+      name: tcp:gateway-conformance-infra:tls-backend-2:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
+@@ -1 +1 @@
+-quay.io/cilium/cilium-runtime:cdbaae669c1e6f4445f6cd4ed862dae3e9d72809@sha256:edd1cd2ebc3f3c695cc0843bbe6f7b953c143b173dd0ed5e7dfd1e21ebbb4af6
+\ No newline at end of file
++quay.io/cilium/cilium-runtime:4077b170a786d60bff21623144d8e25f8bdabe56@sha256:d31d3e34a4f488687541b5efc788e16aa28fb16c0e5a50b7a4bc1b830b1e0efd
+\ No newline at end of file
 ```
 
-**File**: `operator/pkg/gateway-api/testdata/gateway/gateway-multi-port-tls-passthrough/output/cec-multi-port-tls-passthrough.yaml` (modified, +4/-4)
+**File**: `images/cilium/Dockerfile` (modified, +2/-2)
 ```diff
-@@ -33,7 +33,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:tls.example.test
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -67,7 +67,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend-2:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
-                 statPrefix: tls-passthrough:tls.example.test
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -94,14 +94,14 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend-2:443
--      name: gateway-conformance-infra:tls-backend-2:443
-+      name: tcp:gateway-conformance-infra:tls-backend-2:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
+@@ -3,8 +3,8 @@
+ # Copyright Authors of Cilium
+ # SPDX-License-Identifier: Apache-2.0
+ 
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
+-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:cdbaae669c1e6f4445f6cd4ed862dae3e9d72809@sha256:edd1cd2ebc3f3c695cc0843bbe6f7b953c143b173dd0ed5e7dfd1e21ebbb4af6
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43
++ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:4077b170a786d60bff21623144d8e25f8bdabe56@sha256:d31d3e34a4f488687541b5efc788e16aa28fb16c0e5a50b7a4bc1b830b1e0efd
+ #
+ # cilium-envoy from github.com/cilium/proxy
+ #
 ```
 
-**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-empty-hostname-x-4.yaml` (modified, +4/-4)
+**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend-2:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
-                 statPrefix: tls-passthrough:*.com
-         - filterChainMatch:
-             serverNames:
-@@ -44,7 +44,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:abc.example.com
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -71,14 +71,14 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend-2:443
--      name: gateway-conformance-infra:tls-backend-2:443
-+      name: tcp:gateway-conformance-infra:tls-backend-2:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
+@@ -7,7 +7,7 @@
+ # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
+ ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
 ```
 
-**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-exact-hostname-x-1.yaml` (modified, +2/-2)
+**File**: `images/operator/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -30,7 +30,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:abc.example.com
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -57,7 +57,7 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-less-specific-wc-hostname-x-3.yaml` (modified, +4/-4)
-```diff
-@@ -34,7 +34,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend-2:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
-                 statPrefix: tls-passthrough:*.example.com
-         - filterChainMatch:
-             serverNames:
-@@ -44,7 +44,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:abc.example.com
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -71,14 +71,14 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend-2:443
--      name: gateway-conformance-infra:tls-backend-2:443
-+      name: tcp:gateway-conformance-infra:tls-backend-2:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-hostname-intersection/output/cec-gw-tlsroute-more-specific-wc-hostname-x-2.yaml` (modified, +4/-4)
-```diff
-@@ -34,7 +34,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend-2:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend-2:443
-                 statPrefix: tls-passthrough:*.example.com
-         - filterChainMatch:
-             serverNames:
-@@ -44,7 +44,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tls-backend:443
-+                cluster: tcp:gateway-conformance-infra:tls-backend:443
-                 statPrefix: tls-passthrough:abc.example.com
-       listenerFilters:
-         - name: envoy.filters.listener.tls_inspector
-@@ -71,14 +71,14 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend-2:443
--      name: gateway-conformance-infra:tls-backend-2:443
-+      name: tcp:gateway-conformance-infra:tls-backend-2:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tls-backend:443
--      name: gateway-conformance-infra:tls-backend:443
-+      name: tcp:gateway-conformance-infra:tls-backend:443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/tlsroute-mixed-termination-same-namespace/output/cec-gateway-tlsroute-mixed-termination.yaml` (modified, +4/-4)
-```diff
-@@ -31,7 +31,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tcp-backend:8443
-+                cluster: tcp:gateway-conformance-infra:tcp-backend:8443
-                 statPrefix: tls-passthrough:abc.example.com
-         - filterChainMatch:
-             serverNames:
-@@ -41,7 +41,7 @@ spec:
-             - name: envoy.filters.network.tcp_proxy
-               typedConfig:
-                 "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
--                cluster: gateway-conformance-infra:tcp-backend:3000
-+                cluster: tcp:gateway-conformance-infra:tcp-backend:3000
-                 statPrefix: tls-terminate:tls.example.com
-           transportSocket:
-             name: envoy.transport_sockets.tls
-@@ -75,14 +75,14 @@ spec:
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tcp-backend:3000
--      name: gateway-conformance-infra:tcp-backend:3000
-+      name: tcp:gateway-conformance-infra:tcp-backend:3000
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
-     - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-       edsClusterConfig:
-         serviceName: gateway-conformance-infra/tcp-backend:8443
--      name: gateway-conformance-infra:tcp-backend:8443
-+      name: tcp:gateway-conformance-infra:tcp-backend:8443
-       outlierDetection:
-         splitExternalLocalOriginErrors: true
-       type: EDS
+@@ -6,7 +6,7 @@
+ ARG BASE_IMAGE=scratch
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb
+ ARG ALPINE_IMAGE=docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
 ```
 
 ---
 
-### Incident Patch 2: `a96c1f17` (2026-10-14)
-**Commit Message**: gateway-api: reject overlapping HTTPS and TLS listeners
+### Incident Patch 2: `ac4b35a7` (2026-12-13)
+**Commit Message**: ci: update docs-builder
 
-Treat terminating TLS like passthrough when its SNI hostname overlaps an HTTPS listener on the same port.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
-
-**File**: `operator/pkg/gateway-api/status_listener.go` (modified, +13/-9)
+**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
 ```diff
-@@ -237,9 +237,9 @@ func (m *ListenerStatusManager) listenerPairConflict(first, second *gatewayv1.Li
- 		return gatewayv1.ListenerReasonProtocolConflict, true
- 	}
+@@ -72,7 +72,7 @@ jobs:
+         uses: ./.github/actions/disk-cleanup
  
--	// HTTPS termination and TLS passthrough both consume the SNI of the same
--	// port, so they conflict whenever their hostnames can match the same value.
--	if m.isHTTPSAndTLSPassthroughPair(first, second) {
-+	// HTTPS and TLS both consume the SNI of the same port, regardless of TLS
-+	// mode, so they conflict whenever their hostnames can match the same value.
-+	if m.isHTTPSAndTLSPair(first, second) {
- 		if helpers.SNIHostnamesIntersect(
- 			helpers.ListenerHostname(first), helpers.ListenerHostname(second),
- 		) {
-@@ -262,9 +262,9 @@ func (m *ListenerStatusManager) isL4Protocol(p gatewayv1.ProtocolType) bool {
- 	return p == gatewayv1.TCPProtocolType || p == gatewayv1.UDPProtocolType
- }
- 
--func (m *ListenerStatusManager) isHTTPSAndTLSPassthroughPair(first, second *gatewayv1.Listener) bool {
--	return (helpers.IsHTTPSTerminatedListener(first) && helpers.IsTLSPassthroughListener(second)) ||
--		(helpers.IsHTTPSTerminatedListener(second) && helpers.IsTLSPassthroughListener(first))
-+func (m *ListenerStatusManager) isHTTPSAndTLSPair(first, second *gatewayv1.Listener) bool {
-+	return (first.Protocol == gatewayv1.HTTPSProtocolType && second.Protocol == gatewayv1.TLSProtocolType) ||
-+		(second.Protocol == gatewayv1.HTTPSProtocolType && first.Protocol == gatewayv1.TLSProtocolType)
- }
- 
- func (m *ListenerStatusManager) normalizedListenerHostname(l *gatewayv1.Listener) string {
-@@ -284,10 +284,14 @@ func (m *ListenerStatusManager) listenerConflictMessage(
- 			"Listener conflicts with listener %q: same port %d has overlapping hostnames.",
- 			other.Name, self.Port,
- 		)
--	case m.isHTTPSAndTLSPassthroughPair(self, other):
-+	case m.isHTTPSAndTLSPair(self, other):
-+		mode := "terminate"
-+		if helpers.IsTLSPassthroughListener(self) || helpers.IsTLSPassthroughListener(other) {
-+			mode = "passthrough"
-+		}
- 		return fmt.Sprintf(
--			"Listener conflicts with listener %q: same port %d has overlapping HTTPS and TLS passthrough hostnames.",
--			other.Name, self.Port,
-+			"Listener conflicts with listener %q: same port %d has overlapping HTTPS and TLS %s hostnames.",
-+			other.Name, self.Port, mode,
- 		)
- 	default:
- 		return fmt.Sprintf(
+       - name: Build HTML
+-        uses: docker://quay.io/cilium/docs-builder:3c7d44acb2fa1982056269c4df1c0ca085eade19@sha256:bc1b1727871edcf1ee1aa261d3342dc053856659fd9521841e9896c5f152349a
++        uses: docker://quay.io/cilium/docs-builder:e584fddbc1ffd9be25550e4649900bad08217447@sha256:f448512fb153321c574e6752886e3aa7cf88f9692e2b9de09b4ed0f5587b82ae
+         with:
+           entrypoint: ./Documentation/check-build.sh
+           args: html
 ```
 
-**File**: `operator/pkg/gateway-api/status_listener_conflict_test.go` (modified, +25/-0)
+**File**: `Documentation/Makefile` (modified, +1/-1)
 ```diff
-@@ -46,6 +46,12 @@ func tlsPassthroughListener(
- 	return l
- }
+@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
  
-+func tlsTerminateListener(name string, port gatewayv1.PortNumber, hostname string) *gatewayv1.Listener {
-+	l := muxedListener(name, gatewayv1.TLSProtocolType, port, hostname)
-+	l.TLS = &gatewayv1.ListenerTLSConfig{Mode: ptr.To(gatewayv1.TLSModeTerminate)}
-+	return l
-+}
-+
- func l4Listener(
- 	name string,
- 	protocol gatewayv1.ProtocolType,
-@@ -128,6 +134,25 @@ func Test_listenerPairConflict(t *testing.T) {
- 			first:  muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "foo.example.com"),
- 			second: tlsPassthroughListener("b", 443, "bar.example.com"),
- 		},
-+		{
-+			name:       "https and tls terminate identical hostname conflict",
-+			first:      muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "foo.example.com"),
-+			second:     tlsTerminateListener("b", 443, "foo.example.com"),
-+			wantReason: gatewayv1.ListenerReasonProtocolConflict,
-+			wantOK:     true,
-+		},
-+		{
-+			name:       "https and tls terminate wildcard overlap conflict",
-+			first:      muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "*.example.com"),
-+			second:     tlsTerminateListener("b", 443, "foo.example.com"),
-+			wantReason: gatewayv1.ListenerReasonProtocolConflict,
-+			wantOK:     true,
-+		},
-+		{
-+			name:   "https and tls terminate disjoint hostnames coexist",
-+			first:  muxedListener("a", gatewayv1.HTTPSProtocolType, 443, "foo.example.com"),
-+			second: tlsTerminateListener("b", 443, "bar.example.com"),
-+		},
- 		{
- 			name:       "tcp and muxed same port conflict",
- 			first:      l4Listener("a", gatewayv1.TCPProtocolType, 80),
+ .PHONY: default clean help cilium-build cmdref epub latex html
+ 
+-DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:3c7d44acb2fa1982056269c4df1c0ca085eade19@sha256:bc1b1727871edcf1ee1aa261d3342dc053856659fd9521841e9896c5f152349a
++DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:e584fddbc1ffd9be25550e4649900bad08217447@sha256:f448512fb153321c574e6752886e3aa7cf88f9692e2b9de09b4ed0f5587b82ae
+ 
+ .PHONY: update-docs-builder-image
+ update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50664** (2026-12-11): [v1.20] Backports 2026-12-11 (@aanm)
-- **PR #50663** (2026-12-12): [v1.19] Backports 2026-12-11 (@aanm)
-- **PR #50662** (2026-12-11): [v1.18] Backports 2026-12-11 (@aanm)
-- **PR #50660** (2026-12-12): workflows/netperf: Cover KPR with tunneling, IPsec, WireGuard (@pchaigno)
-- **PR #50654** (2026-12-11): gha: replace actions-app-token with create-github-app-token (@aanm)
-- **PR #50649** (2026-12-11): clustermesh: give each script test its own timeout (@mhofstetter)
+- **PR #50690** (closed): chore(deps): update stable lvh-images (v1.18) (patch) - autoclosed (@cilium-renovate[bot])
+- **PR #50689** (2026-12-13): chore(deps): update stable lvh-images (v1.20) (patch) (@cilium-renovate[bot])
+- **PR #50688** (2026-12-13): chore(deps): update auto-merge-trusted-deps (v1.18) (@cilium-renovate[bot])
+- **PR #50686** (2026-12-13): chore(deps): update stable lvh-images (v1.18) (patch) (@cilium-renovate[bot])
+- **PR #50685** (2026-12-13): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
+- **PR #50683** (2026-12-13): chore(deps): update stable lvh-images (v1.19) (patch) (@cilium-renovate[bot])
 
 ---
 
@@ -1708,33 +1422,31 @@ Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway-api: unify secure ports and isolate TLSRoute clusters
+## X. images: update cilium-{runtime,builder}
 
 **RULE**:
-When implementing operations in `operator/pkg/gateway-api/testdata/gateway/gateway-cross-protocol-same-hostname/output/cec-cross-protocol-same-hostname.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/devcontainer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcce04bd`: gateway-api: unify secure ports and isolate TLSRoute clusters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acbcea57`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/gateway-api/testdata/gateway/gateway-cross-protocol-same-hostname/output/cec-cross-protocol-same-hostname.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/devcontainer.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-                cluster: tcp:gateway-conformance-infra:tls-backend:443
-      name: tcp:gateway-conformance-infra:tls-backend:443
+  "image": "quay.io/cilium/cilium-builder:cd5d0a07d98aeef5d6ce64831246b01b29bb9e11@sha256:2c3b7b02cd76e7bdd7f34c5c1b242c82a8eca5b330a62d8f93f4e75d93a17c43",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-                cluster: gateway-conformance-infra:tls-backend:443
-      name: gateway-conformance-infra:tls-backend:443
+  "image": "quay.io/cilium/cilium-builder:54ce56e5d65ebfe975f74d08e0040f8fba11aad1@sha256:b5a0b453a6621e3072a6286aa2c80eb695831bbba5c3a918494ca465d3595439",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcce04bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acbcea57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

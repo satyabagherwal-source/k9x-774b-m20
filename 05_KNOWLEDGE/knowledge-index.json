@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T04:17:49.583Z",
+  "last_updated": "2026-12-13T04:29:20.630Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "fcce04bd",
-      "content_hash": "216982bebe83962319f80783ff1a28235528941a4e32472488a25451a23823ac",
+      "source_version": "acbcea57",
+      "content_hash": "e4f84b0bb61ed8118f5ff1d4862aae8df301ac375c951e569563ccb1d3f2edee",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T22:54:31.955Z"
+      "persisted_at": "2026-12-13T04:29:10.322Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "fcce04bd",
-      "content_hash": "471a77e3c7db5fb462b8c805d55453dc2d73252ec2501c766012774c3787d118",
+      "source_version": "acbcea57",
+      "content_hash": "730b287ca73a604cbc1b29ba3d5bf83b0bf8f78548e06d4d87661c5037e4145b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:54:32.233Z"
+      "persisted_at": "2026-12-13T04:29:10.680Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "d81d2860de2f32137268767eb3e9256fcef6877637bb2b1099847ea9b07417d4",
+      "content_hash": "9331425d0cf6cb0357f60f725eb3320639246fe6c35b82c0c088deba1918f7b8",
       "domain_letter": "B",
-      "persisted_at": "2026-12-12T22:54:35.977Z"
+      "persisted_at": "2026-12-13T04:29:14.784Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "08218585f46f202230e4680caafa00c363b9aed7843c3d9fc879819df94f4613",
+      "content_hash": "b77cfee90db71fb482f99bbe78203933532aea56df30468e1c6a7668dc0592be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:54:36.252Z"
+      "persisted_at": "2026-12-13T04:29:15.081Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a493aec67eb35fd5e789795e29ad9394caabfb6a9544e133e8622a857781e89",
+      "content_hash": "3683eb47b0d7f94ab9b6772fecd680e0fb8e33c973a6b29e85594398d46f1a65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:17:49.583Z"
+      "persisted_at": "2026-12-13T04:29:20.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f7803031ce3ead1c86827bcf630238371eb028cc8604aa69443fa640dab4ba5",
+      "content_hash": "ec3aace4d1d7701956fcfa5afe11361a628cb8af9de823ed5d1ed26383324851",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:17:45.177Z"
+      "persisted_at": "2026-12-13T04:29:16.560Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "382c9eb33da30125388726769dc01e3439167ac5ff24dffd0028bc42d585501f",
+      "content_hash": "0236d3d202a3498a07dc96a85470c209c813f25e6e2f029f3f62da6470c81bec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:17:45.525Z"
+      "persisted_at": "2026-12-13T04:29:16.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -215148,8 +215148,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "fcce04bd",
-      "content_hash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
+      "source_version": "acbcea57",
+      "content_hash": "ec7d5416dbf0596b88d56bf3751150a23a2bb3da8aadcf528b75a8146cc4329c",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215499,7 +215499,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T22:54:30.965Z",
+      "verified_at": "2026-12-13T04:29:09.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273354,13 +273354,13 @@
       "item_id": "candidate_directive-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PSPH-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GO1L-update-cilium-runtime-builder.md",
       "title": "update cilium-{runtime,builder}",
       "repository": "cilium/cilium",
-      "source_version": "e1796995",
-      "content_hash": "193bde64a60f68827c934b74ee2ada855c880a9fecdbc72c6e02f11372325981",
+      "source_version": "acbcea57",
+      "content_hash": "9b4b369ef0726fe1b6d74b2c712e554e0e57aa3fbaeeb489509e4bb453f9596e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:45:09.270Z"
+      "persisted_at": "2026-12-13T04:29:09.946Z"
     },
     "learn-github-weaviate-weaviate": {
       "learning_id": "learn-github-weaviate-weaviate",
@@ -306582,9 +306582,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ff4aa3e6cdc2e6fe03c94c99670461ab3133b884dfaec76ea6ad3559769d2e1",
+      "content_hash": "c5628b9a9ed14048c86239dc0246a1f43ef4548bb8111c0c57793f0a63f5f9d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:17:48.909Z"
+      "persisted_at": "2026-12-13T04:29:19.985Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -340078,13 +340078,13 @@
       "item_id": "candidate_directive-images-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PXJR-images-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GRGT-images-update-cilium-runtime-builder.md",
       "title": "images: update cilium-{runtime,builder}",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f9cea6dd04192a37bf14b55af2b77881e5257668a99e3542ce6930f8eee377e",
+      "content_hash": "600f5067ce72d38d97a46db8a0f1505915be49ef1909a3ba6bf3f8fbd7b190f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:45:15.544Z"
+      "persisted_at": "2026-12-13T04:29:14.383Z"
     },
     "rule-9965": {
       "learning_id": "rule-9965",
@@ -463345,9 +463345,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6783428b2074aa1015800afe09bfa1580ddbeedc60ef6f118a7a2f833f167da4",
+      "content_hash": "87e754e904fdacbdd09f9684a6ce44e3171d25cd4416223affcf0951cc02872a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:17:49.278Z"
+      "persisted_at": "2026-12-13T04:29:20.365Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476844,13 +476844,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-229Q-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GVH7-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "866ef3bc5ad64c53826810800655d34433521f7c6061f5256e2a666e77a56ed6",
+      "content_hash": "93ed3176724d105f988e3fa89f2634d87d53c84b577f60f231e623c401fe1173",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:17:48.550Z"
+      "persisted_at": "2026-12-13T04:29:19.586Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -479242,13 +479242,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1ZDH-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GSUO-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa5b0599e7f62be84f841fca86fbe4eb113996849877abb6673d941a1b5a97e",
+      "content_hash": "b33dce622a00ad0f3f92632bc42deb618ff3630bc20a02ce59248549f46f043d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T04:17:44.796Z"
+      "persisted_at": "2026-12-13T04:29:16.182Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",

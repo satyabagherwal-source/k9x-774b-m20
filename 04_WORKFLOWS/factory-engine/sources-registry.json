@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T04:17:40.370Z",
-    "lastVerified": "2026-12-13T04:17:40.370Z",
+    "lastChecked": "2026-12-13T04:29:13.584Z",
+    "lastVerified": "2026-12-13T04:29:13.584Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -196,9 +196,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T03:43:38.453Z",
+    "lastChecked": "2026-12-13T04:29:06.673Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T03:43:38.453Z"
+    "lastVerified": "2026-12-13T04:29:06.673Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1733,14 +1733,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T22:54:29.590Z",
-    "lastVerified": "2026-12-12T22:54:29.590Z",
+    "lastChecked": "2026-12-13T04:29:08.117Z",
+    "lastVerified": "2026-12-13T04:29:08.117Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
+    "contentHash": "ec7d5416dbf0596b88d56bf3751150a23a2bb3da8aadcf528b75a8146cc4329c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2561,9 +2561,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-11T19:39:23.494Z",
+    "lastChecked": "2026-12-13T04:28:51.758Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-11T19:39:23.494Z"
+    "lastVerified": "2026-12-13T04:28:51.758Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -4858,12 +4858,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
-    "name": "sqlpage/SQLPage",
+    "name": "SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T03:35:48.194Z",
-    "lastVerified": "2026-12-12T03:35:48.194Z",
+    "lastChecked": "2026-12-13T04:29:04.214Z",
+    "lastVerified": "2026-12-13T04:29:04.214Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
@@ -4872,7 +4872,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "450c2a0b"
   },
   "nvidia-cuda-rust": {
     "name": "NVIDIA/cuda-rust",
@@ -5498,9 +5499,9 @@
   "checkmarx-kics": {
     "name": "kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
-    "lastChecked": "2026-12-12T05:36:55.520Z",
+    "lastChecked": "2026-12-13T04:28:59.338Z",
     "revisionIdentifier": "79706294",
-    "lastVerified": "2026-12-12T05:36:55.520Z"
+    "lastVerified": "2026-12-13T04:28:59.338Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -9523,5 +9524,19 @@
     "lastChecked": "2026-12-13T04:17:22.413Z",
     "revisionIdentifier": "b1edfdf3",
     "lastVerified": "2026-12-13T04:17:22.413Z"
+  },
+  "raghav453-multilipi-hreflang-generator": {
+    "name": "multilipi-hreflang-generator",
+    "officialUrl": "https://github.com/raghav453/multilipi-hreflang-generator",
+    "lastChecked": "2026-12-13T04:28:54.172Z",
+    "revisionIdentifier": "ca4d146c",
+    "lastVerified": "2026-12-13T04:28:54.172Z"
+  },
+  "rickclephas-kmp-nativecoroutines": {
+    "name": "KMP-NativeCoroutines",
+    "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
+    "lastChecked": "2026-12-13T04:28:56.753Z",
+    "revisionIdentifier": "fb166e0b",
+    "lastVerified": "2026-12-13T04:28:56.753Z"
   }
 }

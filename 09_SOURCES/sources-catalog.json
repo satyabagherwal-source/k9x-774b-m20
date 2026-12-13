@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "fcce04bd",
+    "sourceVersion": "acbcea57",
     "license": "Apache-2.0",
-    "contentHash": "336a19d8179d63d76d64a2e1b99d4f334d0fca75cd5fac33d34ac769e786fc0a",
-    "lastHarvestedAt": "2026-12-12T22:54:31.321Z",
+    "contentHash": "ec7d5416dbf0596b88d56bf3751150a23a2bb3da8aadcf528b75a8146cc4329c",
+    "lastHarvestedAt": "2026-12-13T04:29:09.556Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
