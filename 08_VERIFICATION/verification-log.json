@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-VTGS",
-    "timestamp": "2026-12-11T15:49:27.148Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "dcc7443f88dac6886867fe799271f793f5e377d523b66410926a8dfab4cd08f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-9WKK",
     "timestamp": "2026-12-11T16:00:24.356Z",
     "repository": "Lightricks/LTX-2.5",
@@ -7490,6 +7475,21 @@
     "repository": "unsloth/Qwen-Image-2.1-GGUF",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
     "contentHash": "f8c9136817f44452798528c00aa084e8d4a921fcf0af47de11f03c7efee27fa6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-2ENY",
+    "timestamp": "2026-12-13T15:01:55.774Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "1370d3a35fdacd2538ea0c2e757a7513cf52cad6f9a41f2bcea370a8b2555a35",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

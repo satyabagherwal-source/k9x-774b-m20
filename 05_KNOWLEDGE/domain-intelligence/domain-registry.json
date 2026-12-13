@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T14:47:41.217Z",
+  "last_updated": "2026-12-13T15:02:11.857Z",
   "total_records": 4012,
   "domains": {
     "A": {
@@ -11264,8 +11264,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Pro-RL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-research-knowledge-intelligence-xiaomimimo-mimo-v.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-      "content_hash": "95dd02a578d9baa6cb5b92b5d2ebf6f2c7a1ccb62b0f3c79c477a9e39683fee7",
-      "created_at": "2026-12-11T19:39:27.310Z"
+      "content_hash": "5b0e0257fe95fff15f3c772f509964fb53c68ae376ac9968a517f87f5963fa30",
+      "created_at": "2026-12-13T15:01:56.210Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-core-invariants",
@@ -11333,8 +11333,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-pro-rl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-research-knowledge-intelligence-hf-xiao.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-pro-rl-learnings",
-      "content_hash": "9254422e23cbdcdc02bfde66d13e71fbe0dff071e81d392e1bb32aeeba20a225",
-      "created_at": "2026-12-11T19:39:39.103Z"
+      "content_hash": "42c16e51f9dd7d4b86387d29e98c463420885fa84e51fce24969cc14a79e0da8",
+      "created_at": "2026-12-13T15:02:07.640Z"
     },
     "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -16803,8 +16803,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "6cffa47c62cd3d4d30d80b476a396f1c4551c99392a139d3adb312aef3b72f49",
-      "created_at": "2026-12-13T13:21:28.836Z"
+      "content_hash": "62b5e86b8f1e13222c5bf0f650979c97a3c9f74b8636a1099617dfa1a1eed79c",
+      "created_at": "2026-12-13T15:02:11.857Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19662,8 +19662,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "30859ef7cafdcc079b945d6884fec71747effcc76d6eaa74a701b7f19c19d409",
-      "created_at": "2026-12-13T13:21:27.197Z"
+      "content_hash": "41a68f47d2da4d006395f296a5df30ac0046b9e1626ec62f7efbca1ec0109207",
+      "created_at": "2026-12-13T15:02:10.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

@@ -545,8 +545,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-pro-rl",
     "license": "Open-Source",
-    "contentHash": "75b517fab12a9dfc4b3792da0422f62aff60ac397da72b9dbea73eab09960a1a",
-    "lastHarvestedAt": "2026-12-11T19:39:26.992Z",
+    "contentHash": "1370d3a35fdacd2538ea0c2e757a7513cf52cad6f9a41f2bcea370a8b2555a35",
+    "lastHarvestedAt": "2026-12-13T15:01:55.780Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
