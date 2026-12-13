@@ -18741,3 +18741,6 @@ Every entry in this ledger must capture:
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `89705cf2` | Multi-dimensional audit evidence | 2026-12-13T20:06:00.746Z |
 | `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `c69afbc6` | Multi-dimensional audit evidence | 2026-12-13T20:06:05.970Z |
 | `learn-dom-h-6bd79e79` | `project://midudev-preguntas-entrevista-react` | `c69afbc6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md` | 2026-12-13T20:06:46.504Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-13T20:16:40.634Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `1c793a9f` | Multi-dimensional audit evidence | 2026-12-13T20:16:56.211Z |
+| `learn-dom-k-489d44c8` | `project://materializeinc-materialize` | `1c793a9f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md` | 2026-12-13T20:17:29.944Z |

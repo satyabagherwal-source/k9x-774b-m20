@@ -18708,3 +18708,6 @@
 | `CYCLE-20261213-XGKL` | `2026-12-13T20:06:00.741Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13882` | Yes (`3c75be31...`) |
 | `CYCLE-20261213-XKLO` | `2026-12-13T20:06:05.964Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md` | Yes (`51afa62c...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T20:06:46.504Z` | `midudev-preguntas-entrevista-react` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6BD79E79` [Domain H] | Yes (`36f06fec...`) |
+| `CYCLE-20261213-B6BA` | `2026-12-13T20:16:40.630Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`11a1080d...`) |
+| `CYCLE-20261213-BIBZ` | `2026-12-13T20:16:56.207Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13883` | Yes (`6c52c4f8...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T20:17:29.944Z` | `materializeinc-materialize` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-489D44C8` [Domain K] | Yes (`334c10c8...`) |

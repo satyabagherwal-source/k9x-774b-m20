@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T01:13:37.511Z",
+  "timestamp": "2026-12-13T20:17:31.493Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T01:13:37.511Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T20:17:31.493Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `ed9fa610`  
+> **Source Version**: `1c793a9f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T01:13:29.227Z  
+> **Timestamp**: 2026-12-13T20:16:54.745Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T01:13:29.223Z  
+> **Harvest Timestamp**: 2026-12-13T20:16:54.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1107,11 +1107,13 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41618** (2026-12-12): **adapter: Preserve the scope of mod and pow in FROM during upgrades**
-  *Symptoms*: Replanning a stored view with implicit lateral scope can bind an outer column to a preceding FROM item. This can change the result or prevent startup if the query no longer plans or its persisted type changes.  Make the old non-lateral subquery explicit in pre-v26.55 catalogs. Extend TableFunctionsOrdinality to check that the materialized view keeps its values and column type across upgrades.  Existing views and materialized views affected by [SQL-926](https://linear.app/materializeinc/issue/SQL-926) therefore keep their wrong results: a column in the arguments of `mod` or `pow` in `FROM` still binds to the outer query, even where a preceding `FROM` item has a column of that name. Re-creating such an object from its original SQL gives the corrected binding, which can also change a column type or make a column reference ambiguous. Re-creating it from `SHOW CREATE` output taken after the upgrade keeps the old binding.  The migration logs an `error!` with the item id for each object it rewrites, so that Sentry shows how many objects keep the old binding. For other options for these objects, see [this Slack thread](https://materializeinc.slack.com/archives/CTESPM7FU/p1797104813309979?thread_ts=1797102730.432669&cid=CTESPM7FU).  Caused by #41289  Marking as release blocker since this would be a regression in v26.55 
+- **Issue #41635** (2026-12-13): **test: add regression tests for two fixed bugs**
+  *Symptoms*: Two bugs were fixed by changes that added no test for the reported case. This adds one test for each.  - **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed by #37833): `make_timestamp` with negative seconds returned a timestamp instead of an error. A new record in `dates-times.slt` expects the error. Fails on v26.35.0. - **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed when #39558 and #39559 moved read-then-writes to the OCC path): an `INSERT ... SELECT` that read a table through a view missed a write to that table that committed while it waited for its read. A new `test/cluster` workflow, adapted from the issue's repro, stalls the read on a cluster without a working replica, writes to the table, and checks that both rows were copied. Fails on v26.45.1 with the OCC path off, its production default then.  Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243) Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #41614** (2026-12-12): **tests: update Linear keys of issues that moved to the SQL team**
-  *Symptoms*: Five Linear issues that test annotations and comments cite moved from the Database team to the SQL team, which gave them new keys. This updates the five references.  (Nothing was broken in the meantime, because the old keys still resolve in Linear and the closed-issue check treats a key it cannot find as open.)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #41634** (2026-12-13): **limits: Verify that product limit tests exercise the intended operators**
+  *Symptoms*: Use join inputs without known unique keys and check optimized plans so tests fail if the optimizer removes the operators they measure.  Allow slow EXPLAINs to finish and isolate sink tables across runs to avoid false limits from timeouts or stale sink state.  Closes: [QAR-210](https://linear.app/materializeinc/issue/QAR-210)
+  **Post-Mortem & Fix Analysis**:
+  > ### 1. MEDIUM -- `RowsJoinCross` passes its new plan check without ever forming the cross product  `test/limits/mzcompose.py:1798`  `SELECT COUNT(*) FROM rows_input AS a1 CROSS JOIN rows_input AS a2` needs no columns, so projection pushdown arranges both inputs as `Project ()` (arity 0). Each input collapses to a single `()` record with diff N, and the `CrossJoin` multiplies two diffs. The `("CrossJoin",)` check passes and certifies the 2.0.0 series, but the find-limit result for this scenario measures `rows_input` hydration, not cross-join scaling.  <details> <summary>Details</summary>  Observed on a merge-base build (v26.56.0-dev, 1c026f7ad) with the PR's `create_rows_view` at 4M rows:  ``` cte l0 =   ArrangeBy keys=[[]] // { arity: 0 }     Project () // { arity: 0 }       ReadStorage materialize.public.rows_input ...     CrossJoin type=differential // { arity: 0 }       Get l0       Get l0 ```  The query returned `16000000000000` (1.6e13 pairs) in 71 ms. On the same data, the `RowsJ
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1128,772 +1130,318 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f2e16fb` (2026-12-12)
-**Commit Message**: fix(deps): update dependency @stripe/react-stripe-js to v8 (#41605)
+### Incident Patch 1: `fb6425bd` (2026-12-13)
+**Commit Message**: test: add regression tests for two fixed bugs (#41635)
 
-This PR contains the following updates:
+Two bugs were fixed by changes that added no test for the reported case.
+This adds one test for each.
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-|
-[@stripe/react-stripe-js](https://redirect.github.com/stripe/react-stripe-js)
-| [`^7.0.1` →
-`^8.0.0`](https://renovatebot.com/diffs/npm/@stripe%2freact-stripe-js/7.1.0/8.0.0)
-|
-![age](https://developer.mend.io/api/mc/badges/age/npm/@stripe%2freact-stripe-js/8.0.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@stripe%2freact-stripe-js/7.1.0/8.0.0?slim=true)
-|
+- **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed
+by #37833): `make_timestamp` with negative seconds returned a timestamp
+instead of an error. A new record in `dates-times.slt` expects the
+error. Fails on v26.35.0.
+- **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed
+when #39558 and #39559 moved read-then-writes to the OCC path): an
+`INSERT ... SELECT` that read a table through a view missed a write to
+that table that committed while it waited for its read. A new
+`test/cluster` workflow, adapted from the issue's repro, stalls the read
+on a cluster without a working replica, writes to the table, and checks
+that both rows were copied. Fails on v26.45.1 with the OCC path off, its
+production default then.
+
+Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243)
+Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `test/cluster/mzcompose.py` (modified, +73/-0)
+```diff
+@@ -3584,6 +3584,79 @@ def workflow_test_dropped_role_begin(c: Composition) -> None:
+             raise AssertionError("query succeeded after its role was dropped")
+ 
+ 
++def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
++    """A read-then-write that reads a table through a view must see a write to
++    that table that commits while the read-then-write waits for its read."""
++    c.down(destroy_volumes=True)
++    c.up("materialized")
++
++    c.sql("""
++        CREATE TABLE t (id int);
++        CREATE TABLE u (id int);
++        INSERT INTO u VALUES (1);
++        CREATE VIEW v AS SELECT * FROM u;
++        CREATE CLUSTER stalled REPLICAS (
++            dummy (
++                STORAGECTL ADDRESSES ['nowhere:2100'],
++                STORAGE ADDRESSES ['nowhere:2103'],
++                COMPUTECTL ADDRESSES ['nowhere:2101'],
++                COMPUTE ADDRESSES ['nowhere:2102'],
++                WORKERS 1
++            )
++        );
++        """)
++
++    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
++
++    # The reads that the coordinator waits for on `stalled`: a pending peek on
++    # the coordinator's path, a subscribe on the OCC path.
++    def pending_reads() -> set[str]:
++        dump = json.loads(
++            c.exec(
++                "materialized",
++                "curl",
++                "-s",
++                "localhost:6878/api/coordinator/dump",
++                capture=True,
++            ).stdout
++        )
++        reads = {
++            peek
++            for peek, state in dump.get("pending_peeks", {}).items()
++            if f"cluster_id: User({cluster_id[1:]})," in state
++        }
++        instance = dump["controller"]["compute"]["instances"][cluster_id]
++        return reads | set(instance["instance"]["subscribes"])
++
++    # The read waits until the cluster gets a real replica.
++    def insert_from_view() -> None:
++        with c.sql_connection() as conn:
++            conn.autocommit = True
++            conn.execute("SET cluster = stalled")
++            conn.execute("INSERT INTO t SELECT * FROM v")
++
++    reads_before = pending_reads()
++    thread = PropagatingThread(target=insert_from_view)
++    thread.start()
++    deadline = time.time() + 60
++    while not pending_reads() - reads_before:
++        assert time.time() < deadline, "the INSERT ... SELECT never started its read"
++        time.sleep(0.5)
++    c.sql("INSERT INTO u VALUES (2)")
++    assert thread.is_alive(), "the INSERT ... SELECT finished without a replica"
++
++    c.sql("CREATE CLUSTER REPLICA stalled.running SIZE 'scale=1,workers=1'")
++    thread.join(timeout=60)
++    assert not thread.is_alive(), "the INSERT ... SELECT did not finish"
++
++    # It commits after the write to u, so it must have copied both rows.
++    result = c.sql_query("SELECT id FROM t ORDER BY id")
++    assert result == [(1,), (2,)], result
++
++    # Leave no replica that points nowhere for the workflows that follow.
++    c.sql("DROP CLUSTER stalled CASCADE")
++
++
+ def workflow_test_pgwire_metrics(c: Composition) -> None:
+     """Test metrics collected in the Adapter frontend, i.e., `pgwire.rs`"""
+ 
+```
+
+**File**: `test/sqllogictest/dates-times.slt` (modified, +3/-0)
+```diff
+@@ -2017,6 +2017,9 @@ SELECT make_timestamp(2020, 13, 1, 0, 0, 0)
+ query error timestamp out of range
+ SELECT make_timestamp(2020, 1, 1, 12, 60, 0)
+ 
++query error timestamp out of range
++SELECT make_timestamp(2000, 1, 1, 0, 0, -0.5)
++
+ # Ambiguous all-numeric dates follow the pinned DateStyle 'ISO, MDY': a one- or
+ # two-digit leading field starts a month-day-year date, and a two-digit year is
+ # windowed into 1970..=2069 (SQL-461).
+```
 
 ---
 
-### Release Notes
+### Incident Patch 2: `f2db5e13` (2026-12-13)
+**Commit Message**: ci: Nightly fixes (2026-12-13) (#41622)
 
-<details>
-<summary>stripe/react-stripe-js
-(@&#8203;stripe/react-stripe-js)</summary>
+Based on https://buildkite.com/materialize/nightly/builds/19468 and
+https://buildkite.com/materialize/nightly/builds/19467
 
-###
-[`v8.0.0`](https://redirect.github.com/stripe/react-stripe-js/releases/tag/v8.0.0)
+Closes: [QAR-215](https://linear.app/materializeinc/issue/QAR-215)
 
-[Compare
-Source](https://redirect.github.com/stripe/react-stripe-js/compare/v7.1.0...v8.0.0)
-
-<!-- Please group the following commits into one of the sections below.
--->
-
-<!-- Remove empty sections when done. -->
-
-##### Changed
-
-- \[breaking] Remove FinancialAccountDisclosure; use TreasuryDisclosure
-instead
-([#&#8203;744](https://re
-
-**File**: `console/package.json` (modified, +1/-1)
+**File**: `ci/nightly/pipeline.template.yml` (modified, +2/-1)
 ```diff
-@@ -54,7 +54,7 @@
-     "@rehookify/datepicker": "^6.6.8",
-     "@segment/analytics-next": "^1.84.3",
-     "@sentry/react": "^11.0.0",
--    "@stripe/react-stripe-js": "^7.0.1",
-+    "@stripe/react-stripe-js": "^8.0.0",
-     "@stripe/stripe-js": "^10.2.1",
-     "@tanstack/db": "0.15.2",
-     "@tanstack/react-db": "0.5.12",
+@@ -555,7 +555,7 @@ steps:
+         label: "testdrive with AlloyDB"
+         depends_on: build-x86_64
+         timeout_in_minutes: 60
+-        parallelism: 2
++        parallelism: 3
+         inputs: [test/testdrive]
+         plugins:
+           - ./ci/plugins/mzcompose:
+@@ -1366,6 +1366,7 @@ steps:
+           - ./ci/plugins/mzcompose:
+               composition: platform-checks
+               args: [--scenario=PreflightCheckRollback, "--seed=$BUILDKITE_JOB_ID"]
++        skip: "flaky due to https://linear.app/materializeinc/issue/DB-85"
+ 
+       - id: checks-0dt-restart-entire-mz-forced-migrations
+         topics: [0dt-migration, copy-to-s3, debezium, iceberg, kafka, kafka-sink, mysql, postgres, sql-server, ssh-tunnel]
 ```
 
-**File**: `console/yarn.lock` (modified, +5/-5)
+**File**: `ci/plugins/cloudtest/hooks/command` (modified, +3/-8)
 ```diff
-@@ -2929,16 +2929,16 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -87,13 +87,7 @@ cleanup() {
+   trap '' SIGTERM SIGINT
  
--"@stripe/react-stripe-js@npm:^7.0.1":
--  version: 7.1.0
--  resolution: "@stripe/react-stripe-js@npm:7.1.0"
-+"@stripe/react-stripe-js@npm:^8.0.0":
-+  version: 8.0.0
-+  resolution: "@stripe/react-stripe-js@npm:8.0.0"
-   dependencies:
-     prop-types: "npm:^15.7.2"
-   peerDependencies:
-     "@stripe/stripe-js": ">=10.3.0 <11.0.0"
-     react: ">=16.8.0 <20.0.0"
-     react-dom: ">=16.8.0 <20.0.0"
--  checksum: 10c0/8af95131b2ea91b54de5eedada591c8505f0e80a32a6d25f5f92ee0369fa561e628246a973fd025340a930082ff427700f9e260b758c0041c8ed36ea821d28d8
-+  checksum: 10c0/b1c156e8cbb9997e4a1cbab8f41ea80aca7ba3b4e0f827427ed37170cb733de295e5a0f1ce2579edf39804dbfad6819301519897cd39b7759940181ff14fcc9b
-   languageName: node
-   linkType: hard
+   echo "--- Post command steps"
+-  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
+-  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
+-  END_TIME=$(date +%s)
+-  ELAPSED=$((END_TIME - START_TIME))
+-  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
+-    printf "\n%s" "$BUILDKITE_LABEL: test timed out" >> run.log
+-  fi
++  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
  
-@@ -8993,7 +8993,7 @@ __metadata:
-     "@sentry/react": "npm:^11.0.0"
-     "@sentry/vite-plugin": "npm:^11.0.0"
-     "@storybook/react-vite": "npm:^10"
--    "@stripe/react-stripe-js": "npm:^7.0.1"
-+    "@stripe/react-stripe-js": "npm:^8.0.0"
-     "@stripe/stripe-js": "npm:^10.2.1"
-     "@svgr/babel-plugin-transform-svg-component": "npm:^8.0.0"
-     "@tanstack/db": "npm:0.15.2"
+   if [ -n "${CI_COVERAGE_ENABLED:-}" ]; then
+       ci_uncollapsed_heading "cloudtest: Fetching binaries for coverage"
+@@ -215,7 +209,8 @@ cleanup() {
+   exit "$CI_ANNOTATE_ERRORS_RESULT"
+ }
+ 
+-trap cleanup EXIT SIGTERM SIGINT
++trap 'cleanup exit' EXIT
++trap 'cleanup signal' SIGTERM SIGINT
+ 
+ # When cancelled, always count as failed!
+ TEST_RESULT=1
 ```
 
----
-
-### Incident Patch 2: `d3eb3894` (2026-12-12)
-**Commit Message**: Reland "CLO-477: frontegg-auth: reject tokens lacking a required permission" (#41588)
-
-**File**: `src/balancerd/src/bin/balancerd.rs` (modified, +9/-7)
+**File**: `ci/plugins/mzcompose/hooks/command` (modified, +12/-23)
 ```diff
-@@ -75,9 +75,10 @@ pub struct ServiceArgs {
-     static_resolver_addr: Option<String>,
-     /// Frontegg resolver address template. `{}` is replaced with the user's frontegg tenant id to
-     /// get a DNS address. The first IP that address resolves to is the proxy destinations.
--    #[clap(long,
-+    #[clap(
-+        long,
-         value_name = "HOST.{}.NAME:PORT",
--        requires_all = &["frontegg_api_token_url", "frontegg_admin_role"],
-+        requires = "frontegg_api_token_url"
-     )]
-     frontegg_resolver_template: Option<String>,
-     /// HTTPS resolver address template. `{}` is replaced with the first subdomain of the HTTPS SNI
-@@ -124,13 +125,15 @@ pub struct ServiceArgs {
-         requires = "frontegg_resolver_template"
-     )]
-     frontegg_api_token_url: Option<String>,
--    /// The name of the admin role in Frontegg.
-+    /// Ignored. Superuser status comes from `mz_frontegg_auth::SUPERUSER_PERMISSION`.
-+    // TODO: remove once cloud stops passing it. Until then, removing it fails startup.
-     #[clap(
--        long,
-+        long = "frontegg-admin-role",
-         env = "FRONTEGG_ADMIN_ROLE",
--        requires = "frontegg_resolver_template"
-+        requires = "frontegg_resolver_template",
-+        hide = true
-     )]
--    frontegg_admin_role: Option<String>,
-+    _frontegg_admin_role: Option<String>,
-     /// An SDK key for LaunchDarkly.
-     ///
-     /// Setting this will enable synchronization of LaunchDarkly features.
-@@ -252,7 +255,6 @@ pub async fn run(
-                     },
-                     tenant_id: None,
-                     now: mz_ore::now::SYSTEM_TIME.clone(),
--                    admin_role: args.frontegg_admin_role.expect("clap enforced"),
-                     refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-                     refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-                 },
+@@ -139,13 +139,7 @@ cleanup() {
+   # Keep running cleanup, even if we get cancelled
+   trap '' SIGTERM SIGINT
+ 
+-  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
+-  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
+-  END_TIME=$(date +%s)
+-  ELAPSED=$((END_TIME - START_TIME))
+-  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
+-    printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
+-  fi
++  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
+ 
+   # A composition that holds resources outside of Docker, such as a Cloud
+   # region, can declare a `ci-cleanup` workflow. It runs here, before the Docker
+@@ -398,23 +392,17 @@ cleanup() {
+       fi
+   fi
+ 
+-  if [ "$BUILDKITE_STEP_KEY" = "terraform-aws" ]; then
+-      if ! mzcompose run aws-temporary --no-setup --no-test --no-run-mz-debug; then
+-          CI_ANNOTATE_ERRORS_RESULT=1
+-      fi
+-  elif [ "$BUILDKITE_STEP_KEY" = "terraform-aws-upgrade" ]; then
+-      if ! mzcompose run aws-upgrade --no-setup --no-test --no-run-mz-debug; then
+-          CI_ANNOTATE_ERRORS_RESULT=1
+-      fi
+-  elif [ "$BUILDKITE_STEP_KEY" = "terraform-gcp" ]; then
+-      if ! mzcompose run gcp-temporary --no-setup --no-test --no-run-mz-debug; then
+-          CI_ANNOTATE_ERRORS_RESULT=1
+-      fi
+-  elif [ "$BUILDKITE_STEP_KEY" = "terraform-azure" ]; then
+-      if ! mzcompose run azure-temporary --no-setup --no-test --no-run-mz-debug; then
++  case "$BUILDKITE_STEP_KEY" in
++    terraform-aws|terraform-aws-upgrade|terraform-gcp|terraform-azure)
++      # Docker forwards cancellation into the container despite the shell's
++      # trap. Ignore it there too so cleanup can finish terraform destroy.
++      if ! bin/ci-builder run "$builder" env --ignore-signal=TERM,INT \
++          bin/mzcompose --find "$BUILDKITE_PLUGIN_MZCOMPOSE_COMPOSITION" \
++          run "$service" --no-setup --no-test --no-run-mz-debug; then
+           CI_ANNOTATE_ERRORS_RESULT=1
+       fi
+-  fi
++      ;;
++  esac
+   rm -rf ~/.kube # Remove potential state from E2E Terraform tests
+ 
+   ci_unimportant_heading ":docker: Cleaning up after mzcompose"
+@@ -471,7 +459,8 @@ cleanup() {
+   exit "$CI_ANNOTATE_ERRORS_RESULT"
+ }
+ 
+-trap cleanup EXIT SIGTERM SIGINT
++trap 'cleanup exit' EXIT
++trap 'cleanup signal' SIGTERM SIGINT
+ 
+ # When cancelled, always count as failed!
+ TEST_RESULT=1
 ```
 
-**File**: `src/balancerd/tests/server.rs` (modified, +1/-2)
+**File**: `misc/shlib/shlib.bash` (modified, +26/-0)
 ```diff
-@@ -74,7 +74,7 @@ async fn test_balancer() {
-         description: None,
-         created_at: Utc::now(),
-     }];
--    let roles = Vec::new();
-+    let roles = vec!["MaterializePlatform".to_string()];
-     let users = BTreeMap::from([(
-         email.clone(),
-         UserConfig {
-@@ -119,7 +119,6 @@ async fn test_balancer() {
-             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
-             tenant_id: Some(tenant_id),
-             now: SYSTEM_TIME.clone(),
--            admin_role: "mzadmin".to_string(),
-             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-         },
-```
-
-**File**: `src/environmentd/src/http.rs` (modified, +11/-1)
-```diff
-@@ -86,7 +86,7 @@ use mz_auth::user::ExternalUserMetadata;
- use mz_authenticator::Authenticator;
- use mz_controller::ReplicaHttpLocator;
- use mz_dyncfg::ConfigSet;
--use mz_frontegg_auth::Error as FronteggError;
-+use mz_frontegg_auth::{AuthSessionHandle, Error as FronteggError};
- use mz_http_util::DynamicFilterTarget;
- use mz_ore::cast::u64_to_usize;
- use mz_ore::metrics::MetricsRegistry;
-@@ -820,6 +820,7 @@ async fn x_materialize_user_header_auth(mut req: Request, next: Next) -> impl In
-             authenticated: Authenticated,
-             authenticator_kind: mz_auth::AuthenticatorKind::None,
-             groups: None,
-+            frontegg_session: None,
-         });
-     }
-     Ok(next.run(req).await)
-@@ -874,11 +875,14 @@ pub struct AuthedUser {
-     authenticator_kind: mz_auth::AuthenticatorKind,
-     /// Groups from JWT claims for OIDC group-to-role sync.
-     groups: Option<Vec<String>>,
-+    /// The refreshing Frontegg session behind an app-password login.
-+    frontegg_session: Option<AuthSessionHandle>,
+@@ -128,6 +128,32 @@ ci_uncollapse_current_section() {
+     fi
  }
  
- pub struct AuthedClient {
-     pub client: SessionClient,
-     pub connection_guard: Option<ConnectionHandle>,
-+    pub frontegg_session: Option<AuthSessionHandle>,
- }
- 
- impl AuthedClient {
-@@ -895,6 +899,7 @@ impl AuthedClient {
-     where
-         F: FnOnce(&mut AdapterSession),
-     {
-+        let frontegg_session = user.frontegg_session;
-         let conn_id = adapter_client.new_conn_id()?;
-         let mut session = adapter_client.new_session(
-             AdapterSessionConfig {
-@@ -932,6 +937,7 @@ impl AuthedClient {
-         Ok(AuthedClient {
-             client: adapter_client,
-             connection_guard,
-+            frontegg_session,
-         })
-     }
- }
-@@ -1517,6 +1523,7 @@ pub(crate) async fn ensure_session_unexpired(
-         authenticated: session_data.authenticated,
-         authenticator_kind: session_data.authenticator_kind,
-         groups: None,
-+        frontegg_session: None,
-     })
- }
- 
-@@ -1526,6 +1533,7 @@ async fn auth(
-     challenges: &WwwAuthenticateChallenges,
-     group_claim: Option<&str>,
- ) -> Result<AuthedUser, AuthError> {
-+    let mut frontegg_session = None;
-     let (name, external_metadata_rx, authenticated, groups) = match authenticator {
-         Authenticator::Frontegg(frontegg) => match creds {
-             Some(Credentials::Password { username, password }) => {
-@@ -1535,6 +1543,7 @@ async fn auth(
-                 let name = auth_session.user().into();
-                 let groups = auth_session.groups();
-                 let external_metadata_rx = Some(auth_session.external_metadata_rx());
-+                frontegg_session = Some(auth_session);
-                 (name, external_metadata_rx, authenticated, groups)
-             }
-             Some(Credentials::Token { token }) => {
-@@ -1613,6 +1622,7 @@ async fn auth(
-         authenticated,
-         authenticator_kind: authenticator.kind(),
-         groups,
-+        frontegg_session,
-     })
- }
- 
-```
-
-**File**: `src/environmentd/src/http/sql.rs` (modified, +21/-0)
-```diff
-@@ -35,6 +35,7 @@ use mz_adapter::{
- };
- use mz_auth::password::Password;
- use mz_catalog::memory::objects::{Cluster, ClusterReplica};
-+use mz_frontegg_auth::AuthSessionHandle;
- use mz_interchange::encode::TypedDatum;
- use mz_interchange::json::{JsonNumberPolicy, ToJson};
- use mz_ore::cast::CastFrom;
-@@ -416,6 +417,19 @@ async fn run_ws(state: WsState, user: Option<ExistingUser>, peer_addr: IpAddr, m
-                 let _ = send_ws_response(&mut ws, WebSocketResponse::Error(err.into())).await;
-                 return;
-             },
-+            // A Frontegg session expires when a refresh fails, for example because the user lost
-+            // database access. Without this the socket keeps running SQL with the privileges the
-+            // last successful refresh granted.
-+            _ = frontegg_session_expired(&mut client.frontegg_session) => {
-+                client.client.terminate().await;
-+                let _ = ws
-+                    .send(Message::Close(Some(CloseFrame {
-+                        code: CloseCode::Policy.into(),
-+                        reason: "authentication expired".into(),
-+                    })))
-+                    .await;
-+                return;
-+            },
-             message = ws.recv() => message,
-         };
- 
-@@ -481,6 +495,13 @@ async fn run_ws(state: WsState, user: Option<ExistingUser>, peer_addr: IpAddr, m
-     }
- }
- 
-+async fn frontegg_session_expired(session: &mut Option<AuthSessionHandle>) {
-+    match session {
-+        Some(session) => session.expired().await,
-+        None => std::future::pending().await,
-+    }
++ci_log_timeout() {
++    local reason=$1 hook_start=$2 minutes=${BUILDKITE_TIMEOUT:-}
++    [[ $minutes =~ ^[1-9][0-9]*$ ]] || return 0
++
++    # Buildkite counts checkout time before the command hook starts. Capture
++    # the signal time before the lookup so it can't push a cancellation past
++    # the deadline.
++    local end start started_at token
++    end=$(date +%s%3N)
++    token=${BUILDKITE_CI_API_KEY:-${BUILDKITE_TOKEN:-}}
++    if [[ $reason == signal && -n $token ]]; then
++        if ! started_at=$(curl -fsS --max-time 5 --header @- \
++            "https://api.buildkite.com/v2/organizations/$BUILDKITE_ORGANIZATION_SLUG/jobs/$BUILDKITE_JOB_ID" \
++            <<<"Authorization: Bearer $token" | jq -er '.started_at | strings | select(length > 0)') ||
++            ! start=$(date -d "$started_at" +%s%3N); then
++            echo "Could not read job start time, using command hook start" >&2
++        fi
++    fi
++    if [[ -z ${start:-} ]]; then
++        start=$(date -d "$hook_start" +%s%3N)
++    fi
++    if (( end - start >= minutes * 60 * 1000 )); then
++        printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
++    fi
 +}
 +
- async fn run_ws_request(
-     req: Result<SqlRequest, Error>,
-     client: &mut AuthedClient,
-```
-
-**File**: `src/environmentd/tests/auth.rs` (modified, +225/-35)
-```diff
-@@ -43,6 +43,7 @@ use mz_environmentd::{WebSocketAuth, WebSocketResponse};
- use mz_frontegg_auth::{
-     Authenticator as FronteggAuthentication, AuthenticatorConfig as FronteggConfig, ClaimMetadata,
-     ClaimTokenType, Claims, DEFAULT_REFRESH_DROP_FACTOR, DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-+    REQUIRED_PERMISSION, SUPERUSER_PERMISSION,
- };
- use mz_frontegg_mock::{
-     FronteggMockServer, models::ApiToken, models::TenantApiTokenConfig, models::UserConfig,
-@@ -488,7 +489,7 @@ async fn test_auth_expiry() {
-         description: None,
-         created_at: Utc::now(),
-     }];
--    let roles = Vec::new();
-+    let roles = vec!["MaterializePlatform".to_string()];
-     let users = BTreeMap::from([(
-         email.clone(),
-         UserConfig {
-@@ -531,7 +532,6 @@ async fn test_auth_expiry() {
-             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
-             tenant_id: Some(tenant_id),
-             now: SYSTEM_TIME.clone(),
--            admin_role: "mzadmin".to_string(),
-             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-         },
-@@ -559,6 +559,29 @@ async fn test_auth_expiry() {
-         .await
-         .unwrap();
- 
-+    let ws_uri = Uri::builder()
-+        .scheme("wss")
-+        .authority(&*format!(
-+            "{}:{}",
-+            Ipv4Addr::LOCALHOST,
-+            server.http_local_addr().port()
-+        ))
-+        .path_and_query("/api/experimental/sql")
-+        .build()
-+        .unwrap();
-+    let ws_stream = make_ws_tls(&ws_uri, |b| Ok(b.set_verify(SslVerifyMode::NONE)));
-+    let (mut ws, _resp) =
-+        tungstenite::client(ClientRequestBuilder::new(ws_uri.clone()), ws_stream).unwrap();
-+    let ws_auth = WebSocketAuth::Basic {
-+        user: frontegg_user.to_string(),
-+        password: Password(frontegg_password.to_string()),
-+        options: BTreeMap::new(),
-+    };
-+    ws.send(Message::Text(
-+        serde_json::to_string(&ws_auth).unwrap().into(),
-+    ))
-+    .unwrap();
-+
-     assert_eq!(
-         pg_client
-             .query_one("SELECT current_user", &[])
-@@ -591,6 +614,12 @@ async fn test_auth_expiry() {
-             .await
-             .is_err()
-     );
-+    let close = loop {
-+        if let Message::Close(frame) = ws.read().unwrap() {
-+            break frame;
-+        }
-+    };
-+    assert_eq!(close.unwrap().reason, "authentication expired");
- }
- 
- #[allow(clippy::unit_arg)]
-@@ -635,7 +664,7 @@ async fn test_auth_base_require_tls_frontegg() {
-                 password,
-                 tenant_id,
-                 initial_api_tokens,
--                roles: Vec::new(),
-+                roles: vec!["MaterializePlatform".to_string()],
-                 auth_provider: None,
-                 verified: None,
-                 metadata: None,
-@@ -649,7 +678,7 @@ async fn test_auth_base_require_tls_frontegg() {
-                 password: system_password,
-                 tenant_id,
-                 initial_api_tokens: system_initial_api_tokens,
--                roles: Vec::new(),
-+                roles: vec!["MaterializePlatform".to_string()],
-                 auth_provider: None,
-                 verified: None,
-                 metadata: None,
-@@ -666,7 +695,7 @@ async fn test_auth_base_require_tls_frontegg() {
-             },
-             TenantApiTokenConfig {
-                 tenant_id,
--                roles: vec![],
-+                roles: vec!["MaterializePlatform".to_string()],
-                 metadata: Some(ClaimMetadata {
-                     user: Some("svc".into()),
-                 }),
-@@ -684,7 +713,7 @@ async fn test_auth_base_require_tls_frontegg() {
-             },
-             TenantApiTokenConfig {
-                 tenant_id,
--                roles: vec![],
-+                roles: vec!["MaterializePlatform".to_string()],
-                 metadata: Some(ClaimMetadata {
-                     user: Some("mz_system".into()),
-                 }),
-@@ -711,7 +740,7 @@ async fn test_auth_base_require_tls_frontegg() {
-         user_id: None,
-         tenant_id,
-         roles: Vec::new(),
--        permissions: Vec::new(),
-+        permissions: vec![REQUIRED_PERMISSION.to_string()],
-         token_type: ClaimTokenType::UserToken,
-         metadata: None,
-         unknown_claims: Default::default(),
-@@ -818,7 +847,6 @@ async fn test_auth_base_require_tls_frontegg() {
-             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
-             tenant_id: Some(tenant_id),
-             now,
--            admin_role: "mzadmin".to_string(),
-             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-         },
-@@ -2713,7 +2741,7 @@ async fn test_auth_admin_non_superuser() {
-     let admin_frontegg_user = "admin@_.com";
-     let created_at = Utc::now();
- 
--    let admin_role = "mzadmin";
-+    let admin_role = "MaterializePlatformAdmin";
+ ci_try_passed=0
+ ci_try_total=0
  
 ```
 
-**File**: `src/environmentd/tests/server.rs` (modified, +11/-5)
+**File**: `test/0dt/mzcompose.py` (modified, +1/-1)
 ```diff
-@@ -2263,8 +2263,16 @@ async fn test_max_connections_limits() {
-     let metrics_registry = MetricsRegistry::new();
+@@ -3092,6 +3092,7 @@ def workflow_ddl(c: Composition) -> None:
+         > CREATE TABLE t4 (a INT);
+         """))
  
-     let tenant_id = Uuid::new_v4();
--    let regular_user = UserConfig::generate(tenant_id.clone(), "user@_.com", Vec::new());
--    let admin_user = UserConfig::generate(tenant_id.clone(), "admin@_.com", vec!["mzadmin".into()]);
-+    let regular_user = UserConfig::generate(
-+        tenant_id.clone(),
-+        "user@_.com",
-+        vec!["MaterializePlatform".into()],
-+    );
-+    let admin_user = UserConfig::generate(
-+        tenant_id.clone(),
-+        "admin@_.com",
-+        vec!["MaterializePlatformAdmin".into()],
-+    );
-     let users = BTreeMap::from([
-         (regular_user.email.clone(), regular_user.clone()),
-         (admin_user.email.clone(), admin_user.clone()),
-@@ -2297,7 +2305,6 @@ async fn test_max_connections_limits() {
-             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
-             tenant_id: Some(tenant_id),
-             now: SYSTEM_TIME.clone(),
--            admin_role: "mzadmin".to_string(),
-             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-         },
-@@ -5615,7 +5622,7 @@ async fn test_cert_reloading() {
-         description: None,
-         created_at: Utc::now(),
-     }];
--    let roles = Vec::new();
-+    let roles = vec!["MaterializePlatform".to_string()];
-     let users = BTreeMap::from([(
-         email.clone(),
-         UserConfig {
-@@ -5660,7 +5667,6 @@ async fn test_cert_reloading() {
-             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
-             tenant_id: Some(tenant_id),
-             now: SYSTEM_TIME.clone(),
--            admin_role: "mzadmin".to_string(),
-             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-         },
-```
-
-**File**: `src/frontegg-auth/src/auth.rs` (modified, +26/-15)
-```diff
-@@ -42,6 +42,13 @@ pub const DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE: NonZeroUsize =
- /// assumption that a new instance of this session will be started soon.
- pub const DEFAULT_REFRESH_DROP_FACTOR: f64 = 0.05;
++    c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
+     with c.override(
+         Testdrive(
+             materialize_url="postgres://materialize@mz_new:6875",
+@@ -3156,7 +3157,6 @@ def workflow_ddl(c: Composition) -> None:
+             <TIMESTAMP> 1 2 a
+             """))
  
-+/// The Frontegg permission a token must carry to connect to Materialize. Roles without it, like
-+/// billing-only roles, are rejected.
-+pub const REQUIRED_PERMISSION: &str = "materialize.database.access";
-+
-+/// The Frontegg permission that makes a user a Materialize superuser.
-+pub const SUPERUSER_PERMISSION: &str = "materialize.database.superuser";
-+
- /// The maximum length of a user name.
- pub const MAX_USER_NAME_LENGTH: usize = 255;
- 
-@@ -58,8 +65,6 @@ pub struct AuthenticatorConfig {
-     pub tenant_id: Option<Uuid>,
-     /// Function to provide system time to validate exp (expires at) field of JWTs.
-     pub now: NowFn,
--    /// Name of admin role.
--    pub admin_role: String,
-     /// How many [`AppPassword`]s we'll track the last dropped time for.
-     ///
-     /// TODO(parkmycar): Wire this up to LaunchDarkly.
-@@ -114,7 +119,6 @@ impl Authenticator {
-                 validation,
-                 decoding_key: config.decoding_key,
-                 tenant_id: config.tenant_id,
--                admin_role: config.admin_role,
-                 now: config.now,
-                 active_sessions,
-                 dropped_sessions,
-@@ -129,15 +133,11 @@ impl Authenticator {
-         args: FronteggCliArgs,
-         registry: &MetricsRegistry,
-     ) -> Result<Option<Self>, Error> {
--        let config = match (
--            args.frontegg_tenant,
--            args.frontegg_api_token_url,
--            args.frontegg_admin_role,
--        ) {
--            (None, None, None) => {
-+        let config = match (args.frontegg_tenant, args.frontegg_api_token_url) {
-+            (None, None) => {
-                 return Ok(None);
-             }
--            (Some(tenant_id), Some(admin_api_token_url), Some(admin_role)) => {
-+            (Some(tenant_id), Some(admin_api_token_url)) => {
-                 let decoding_key = match (args.frontegg_jwk, args.frontegg_jwk_file) {
-                     (None, Some(path)) => {
-                         let jwk = std::fs::read(&path)
-@@ -157,7 +157,6 @@ impl Authenticator {
-                     decoding_key,
-                     tenant_id: Some(tenant_id),
-                     now: mz_ore::now::SYSTEM_TIME.clone(),
--                    admin_role,
-                     refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
-                     refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
-                 }
-@@ -319,6 +318,8 @@ impl Authenticator {
-     ///
-     ///   * The tenant ID in the token matches the `Authentication`'s tenant ID.
-     ///
-+    ///   * The token carries [`REQUIRED_PERMISSION`].
-+    ///
-     /// If `expected_user` is provided, the token's user name is additionally
-     /// validated to match `expected_user`.
-     pub fn validate_access_token(
-@@ -415,7 +416,6 @@ struct AuthenticatorInner {
-     #[derivative(Debug = "ignore")]
-     decoding_key: DecodingKey,
-     tenant_id: Option<Uuid>,
--    admin_role: String,
-     now: NowFn,
-     /// Session tracking.
-     active_sessions: Mutex<BTreeMap<AppPassword, AuthSession>>,
-@@ -616,6 +616,15 @@ impl AuthenticatorInner {
-             }
-         }
- 
-+        if !msg
-+            .claims
-+            .permissions
-+            .iter()
-+            .any(|p| p == REQUIRED_PERMISSION)
-+        {
-+            return Err(Error::MissingPermission);
-+        }
-+
-         let user = msg.claims.user()?;
- 
-         if let Some(expected_user) = expected_user {
-@@ -632,9 +641,11 @@ impl AuthenticatorInner {
-             user: user.to_string(),
-             user_id: msg.claims.user_id()?,
-             tenant_id: msg.claims.tenant_id,
--            // The user is an administrator if they have the admin role that the
--            // `Authenticator` has been configured with.
--            is_admin: msg.claims.roles.contains(&self.admin_role),
-+            is_admin: msg
-+                .claims
-+                .permissions
-+                .iter()
-+                .any(|p| p == SUPERUSER_PERMISSION),
-             groups,
-             _private: (),
-         })
-```
-
-**File**: `src/frontegg-auth/src/error.rs` (modified, +7/-2)
-```diff
-@@ -40,6 +40,8 @@ pub enum Error {
-     InvalidTenantApiTokenUser,
-     #[error("tenant access token does not declare a user")]
-     MissingTenantApiTokenUser,
-+    #[error("access token lacks the permission required to connect")]
-+    MissingPermission,
-     #[error("request timeout")]
-     Timeout(Arc<tokio::time::error::Elapsed>),
-     #[error("internal error")]
-@@ -48,7 +50,8 @@ pub enum Error {
- 
- impl Error {
-     /// Whether authentication failed because the client's credentials were rejected: Frontegg
--    /// refused them, or they are malformed or belong to a different user or tenant.
-+    /// refused them, they are malformed or belong to a different user or tenant, or the user
-+    /// lacks the required permission.
-     ///
-     /// Every other failure is on the server side. That includes Frontegg throttling (`408`,
-     /// `429`) past the client's retries, and a token Frontegg issued for valid credentials that
-@@ -64,7 +67,8 @@ impl Error {
-             | Error::WrongUser
-             | Error::UserNameTooLong
-             | Error::InvalidTenantApiTokenUser
--            | Error::MissingTenantApiTokenUser => true,
-+            | Error::MissingTenantApiTokenUser
-+            | Error::MissingPermission => true,
-             Error::InvalidTokenFormat(_)
-             | Error::MissingClaims
-             | Error::TokenExpired
-@@ -160,6 +164,7 @@ mod tests {
-         // Checks on what the client sent do not.
-         assert!(Error::WrongUser.is_credential_rejection());
-         assert!(Error::UserNameTooLong.is_credential_rejection());
-+        assert!(Error::MissingPermission.is_credential_rejection());
-         // The user a tenant API token declares is set when the client creates it.
-         assert!(Error::MissingTenantApiTokenUser.is_credential_rejection());
-     }
-```
-
----
-
-### Incident Patch 3: `9fbe489e` (2026-12-12)
-**Commit Message**: ci: Nightly fixes (2026-12-12) (#41602)
-
-Based on https://buildkite.com/materialize/nightly/builds/19448 &
-https://buildkite.com/materialize/test/builds/146955#01a26808-a592-454e-9748-596080479722
-
-Even if we keep Cargo Bench on Hetzner with perf counters we need the
-fallback to timing for the AWS fallback.
-
-**File**: `ci/nightly/pipeline.template.yml` (modified, +1/-1)
-```diff
-@@ -370,7 +370,7 @@ steps:
-               ci-builder: stable
-         agents:
-           # Dedicated hardware for stable timings.
--          queue: linux-x86_64-medium-spot
-+          queue: hetzner-x86-64-dedi-8cpu-32gb
- 
-       - id: workload-replay
-         topics: [iceberg, kafka, mysql, postgres, sql-server, ssh-tunnel]
-```
-
-**File**: `misc/python/materialize/checks/scenarios_upgrade.py` (modified, +4/-0)
-```diff
-@@ -505,6 +505,8 @@ def actions(self) -> list[Action]:
-             ),
-             Initialize(self),
-             Manipulate(self, phase=1),
-+            # TODO: Remove when DB-85 is fixed
-+            Sleep(10),
-             KillMz(
-                 capture_logs=True
-             ),  #  We always use True here otherwise docker-compose will lose the pre-upgrade logs
-@@ -543,6 +545,8 @@ def actions(self) -> list[Action]:
-             ),
-             Initialize(self),
-             Manipulate(self, phase=1),
-+            # TODO: Remove when DB-85 is fixed
-+            Sleep(10),
-             KillMz(
-                 capture_logs=True
-             ),  #  We always use True here otherwise docker-compose will lose the pre-upgrade logs
-```
-
-**File**: `src/bench-util/src/lib.rs` (modified, +16/-10)
-```diff
-@@ -47,11 +47,12 @@ pub struct Measurement(Option<File>);
- 
- impl Measurement {
-     /// Reads `MZ_BENCH_MEASUREMENT`, panicking unless it is unset, `wall`, or
--    /// `instructions` on a host that can count them.
-+    /// `instructions`. Instructions fall back to wall time on a host without a
-+    /// PMU, and panic when perf events are not permitted.
-     pub fn from_env() -> Self {
-         Measurement(match std::env::var("MZ_BENCH_MEASUREMENT").as_deref() {
-             Err(_) | Ok("wall") => None,
--            Ok("instructions") => Some(open_instruction_counter()),
-+            Ok("instructions") => open_instruction_counter(),
-             Ok(other) => panic!("MZ_BENCH_MEASUREMENT must be wall or instructions, not {other}"),
-         })
-     }
-@@ -109,7 +110,7 @@ impl ValueFormatter for Instructions {
- }
- 
- #[cfg(target_os = "linux")]
--fn open_instruction_counter() -> File {
-+fn open_instruction_counter() -> Option<File> {
-     use std::os::fd::FromRawFd;
- 
-     // `struct perf_event_attr`, which libc lacks: `type` (0, PERF_TYPE_HARDWARE)
-@@ -121,17 +122,22 @@ fn open_instruction_counter() -> File {
-     // SAFETY: `attr` is a `perf_event_attr` of the size it declares. pid 0 and
-     // cpu -1 count the calling thread on any CPU.
-     let fd = unsafe { libc::syscall(libc::SYS_perf_event_open, attr.as_ptr(), 0, -1, -1, 0) };
--    assert!(
--        fd >= 0,
--        "perf_event_open: {}. It needs kernel.perf_event_paranoid <= 2, and CAP_PERFMON in Docker.",
--        std::io::Error::last_os_error()
--    );
-+    if fd < 0 {
-+        let error = std::io::Error::last_os_error();
-+        if error.raw_os_error() == Some(libc::ENOENT) {
-+            eprintln!("perf_event_open: {error}, measuring wall time");
-+            return None;
-+        }
-+        panic!(
-+            "perf_event_open: {error}. It needs kernel.perf_event_paranoid <= 2, and CAP_PERFMON in Docker."
-+        );
-+    }
-     // SAFETY: the kernel just returned `fd`, and nothing else owns it.
--    unsafe { File::from_raw_fd(i32::try_from(fd).unwrap()) }
-+    Some(unsafe { File::from_raw_fd(i32::try_from(fd).unwrap()) })
- }
- 
- #[cfg(not(target_os = "linux"))]
--fn open_instruction_counter() -> File {
-+fn open_instruction_counter() -> Option<File> {
-     panic!("counting instructions needs Linux perf events")
- }
- 
-```
-
-**File**: `test/mcp/mzcompose.py` (modified, +1/-0)
-```diff
-@@ -443,6 +443,7 @@ def workflow_endpoints(c: Composition) -> None:
-                 FROM mz_internal.mz_recent_activity_log
-                 WHERE application_name = 'mz_mcp_agents'
-                   AND sql ILIKE '%dex27_routed_mv%'
-+                  AND sql NOT ILIKE '%mz_mcp_data_products%'
-                   AND finished_status = 'success'
-                 ORDER BY began_at DESC
-                 LIMIT 1
-```
-
-**File**: `test/upsert/mzcompose.py` (modified, +5/-4)
-```diff
-@@ -318,10 +318,11 @@ def workflow_failpoint(c: Composition) -> None:
-             "fail_consolidate_chunk",
-             "upsert: Failed to rehydrate state: Error consolidating values",
-         ),
--        (
--            "fail_state_multi_put",
--            "upsert: Failed to update records in state: Error putting values into state",
--        ),
-+        # TODO: Reenable fail_state_multi_put when SS-512 is fixed
-+        # (
-+        #     "fail_state_multi_put",
-+        #     "upsert: Failed to update records in state: Error putting values into state",
-+        # ),
-         (
-             "fail_state_multi_get",
-             "upsert: Failed to fetch records from state: Error getting values from state",
+-        c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
+         # mz_old runs without a restart policy, so its container exits once
+         # the fence stops environmentd. The loop below asserts exactly that.
+         c.promote_mz("mz_new", retire_mz_service=None)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41618** (2026-12-12): adapter: Preserve the scope of mod and pow in FROM during upgrades (@def-)
-- **PR #41614** (2026-12-12): tests: update Linear keys of issues that moved to the SQL team (@ggevay)
-- **PR #41610** (2026-12-12): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.30.4 (@materialize-renovate[bot])
-- **PR #41609** (2026-12-12): chore(deps): update dependency downshift to v9.5.2 (@materialize-renovate[bot])
-- **PR #41608** (2026-12-12): chore(deps): lock file maintenance (npm) (@materialize-renovate[bot])
-- **PR #41605** (2026-12-12): fix(deps): update dependency @stripe/react-stripe-js to v8 (@materialize-renovate[bot])
+- **PR #41635** (2026-12-13): test: add regression tests for two fixed bugs (@ggevay)
+- **PR #41634** (2026-12-13): limits: Verify that product limit tests exercise the intended operators (@def-)
+- **PR #41630** (2026-12-13): ci: Annotate SIGABRT in testdrive and balancerd (@def-)
+- **PR #41628** (2026-12-13): tests: Stop pinning system parameters in test harnesses (@def-)
+- **PR #41625** (2026-12-13): sqlsmith: Print queries that fail when the target replica exits (@def-)
+- **PR #41622** (2026-12-13): ci: Nightly fixes (2026-12-13) (@def-)
 
 ---
 
@@ -1913,31 +1461,63 @@ fallback to timing for the AWS fallback.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency @stripe/react-stripe-js to v8
+## X. test: add regression tests for two fixed bugs
 
 **RULE**:
-When implementing operations in `console/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f2e16fb`: deps): update dependency @stripe/react-stripe-js to v8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb6425bd`: test: add regression tests for two fixed bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cluster/mzcompose.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "@stripe/react-stripe-js": "^8.0.0",
+def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
+    """A read-then-write that reads a table through a view must see a write to
+    that table that commits while the read-then-write waits for its read."""
+    c.down(destroy_volumes=True)
+    c.up("materialized")
+
+    c.sql("""
+        CREATE TABLE t (id int);
+        CREATE TABLE u (id int);
+        INSERT INTO u VALUES (1);
+        CREATE VIEW v AS SELECT * FROM u;
+        CREATE CLUSTER stalled REPLICAS (
+            dummy (
+                STORAGECTL ADDRESSES ['nowhere:2100'],
+                STORAGE ADDRESSES ['nowhere:2103'],
+                COMPUTECTL ADDRESSES ['nowhere:2101'],
+                COMPUTE ADDRESSES ['nowhere:2102'],
+                WORKERS 1
+            )
+        );
+        """)
+
+    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
+
+    # The reads that the coordinator waits for on `stalled`: a pending peek on
+    # the coordinator's path, a subscribe on the OCC path.
+    def pending_reads() -> set[str]:
+        dump = json.loads(
+            c.exec(
+                "materialized",
+                "curl",
+                "-s",
+              
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "@stripe/react-stripe-js": "^7.0.1",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f2e16fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb6425bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T00:25:11.867Z",
+  "timestamp": "2026-12-13T20:17:31.493Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T00:25:11.867Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T20:17:31.493Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from materializeinc-materialize-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `0d58f005`  
+> **Source Version**: `1c793a9f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T00:25:01.473Z  
+> **Timestamp**: 2026-12-13T20:16:54.745Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T00:25:01.467Z  
+> **Harvest Timestamp**: 2026-12-13T20:16:54.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6425 stars
+- **Stars / Engagement**: 6424 stars
 
 ---
 
@@ -1109,11 +1109,13 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41584** (2026-12-11): **ci: Nightly & flake fixes (2026-12-11)**
-  *Symptoms*: Based on - https://buildkite.com/materialize/nightly/builds/19420 - https://buildkite.com/materialize/test/builds/146789#01a2605c-2919-4f22-b41d-94ae3f641aad - https://buildkite.com/materialize/nightly/builds/19415#01a260eb-6944-4433-a752-f9c6f67e826f - https://buildkite.com/materialize/test/builds/146840#01a261ed-8c1f-4e99-a4c0-438440a0a047
+- **Issue #41635** (2026-12-13): **test: add regression tests for two fixed bugs**
+  *Symptoms*: Two bugs were fixed by changes that added no test for the reported case. This adds one test for each.  - **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed by #37833): `make_timestamp` with negative seconds returned a timestamp instead of an error. A new record in `dates-times.slt` expects the error. Fails on v26.35.0. - **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed when #39558 and #39559 moved read-then-writes to the OCC path): an `INSERT ... SELECT` that read a table through a view missed a write to that table that committed while it waited for its read. A new `test/cluster` workflow, adapted from the issue's repro, stalls the read on a cluster without a working replica, writes to the table, and checks that both rows were copied. Fails on v26.45.1 with the OCC path off, its production default then.  Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243) Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #41583** (2026-12-11): **ci: Run the nightly on AWS spot instead of Hetzner**
-  *Symptoms*: Moves Hetzner steps of Nightly pipeline over to AWS spot, currently as an experiment, but might stay permanent. Requires https://github.com/MaterializeInc/i2/pull/4743 to be merged first.
+- **Issue #41634** (2026-12-13): **limits: Verify that product limit tests exercise the intended operators**
+  *Symptoms*: Use join inputs without known unique keys and check optimized plans so tests fail if the optimizer removes the operators they measure.  Allow slow EXPLAINs to finish and isolate sink tables across runs to avoid false limits from timeouts or stale sink state.  Closes: [QAR-210](https://linear.app/materializeinc/issue/QAR-210)
+  **Post-Mortem & Fix Analysis**:
+  > ### 1. MEDIUM -- `RowsJoinCross` passes its new plan check without ever forming the cross product  `test/limits/mzcompose.py:1798`  `SELECT COUNT(*) FROM rows_input AS a1 CROSS JOIN rows_input AS a2` needs no columns, so projection pushdown arranges both inputs as `Project ()` (arity 0). Each input collapses to a single `()` record with diff N, and the `CrossJoin` multiplies two diffs. The `("CrossJoin",)` check passes and certifies the 2.0.0 series, but the find-limit result for this scenario measures `rows_input` hydration, not cross-join scaling.  <details> <summary>Details</summary>  Observed on a merge-base build (v26.56.0-dev, 1c026f7ad) with the PR's `create_rows_view` at 4M rows:  ``` cte l0 =   ArrangeBy keys=[[]] // { arity: 0 }     Project () // { arity: 0 }       ReadStorage materialize.public.rows_input ...     CrossJoin type=differential // { arity: 0 }       Get l0       Get l0 ```  The query returned `16000000000000` (1.6e13 pairs) in 71 ms. On the same data, the `RowsJ
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1130,411 +1132,318 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bea2ddc5` (2026-12-11)
-**Commit Message**: ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for C dependencies (#40601)
+### Incident Patch 1: `fb6425bd` (2026-12-13)
+**Commit Message**: test: add regression tests for two fixed bugs (#41635)
 
-The C and C++ libraries cargo builds from source (librdkafka, jemalloc,
-RocksDB, OpenSSL, zstd, lz4, ...) are compiled with none of the standard
-exploit mitigations: `clusterd` on `main` has no `__stack_chk_fail`
-reference and no fortified libc call. librdkafka parses untrusted broker
-responses in both environmentd and clusterd, so a memory-safety bug
-there is the most direct path to code execution inside a tenant's
-environment.
+Two bugs were fixed by changes that added no test for the reported case.
+This adds one test for each.
 
-The CI builder image now exports `CFLAGS` and `CXXFLAGS` with
-`-fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3`,
-plus `-mbranch-protection=standard` on aarch64. The cc and cmake crates
-and the configure-based build scripts all honor these variables, so one
-setting covers every vendored library. Rust code is unaffected. A build
-that sets `CFLAGS` itself, such as a sanitizer build, replaces them.
+- **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed
+by #37833): `make_timestamp` with negative seconds returned a timestamp
+instead of an error. A new record in `dates-times.slt` expects the
+error. Fails on v26.35.0.
+- **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed
+when #39558 and #39559 moved read-then-writes to the OCC path): an
+`INSERT ... SELECT` that read a table through a view missed a write to
+that table that committed while it waited for its read. A new
+`test/cluster` workflow, adapted from the issue's repro, stalls the read
+on a cluster without a working replica, writes to the table, and checks
+that both rows were copied. Fails on v26.45.1 with the OCC path off, its
+production default then.
 
-The release profile needs `-flto=thin` on top. `xcompile.cargo` takes it
-as `extra_cflags` and appends it to the environment's `CFLAGS` and
-`CXXFLAGS` in a shell wrapper, so the image's flags stay in place
-whether mzbuild runs inside the b
+Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243)
+Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)
 
-**File**: `bin/ci-builder` (modified, +9/-1)
-```diff
-@@ -121,14 +121,22 @@ case "$arch_gcc" in
-     *) die "unknown host architecture \"$arch\"" ;;
- esac
- 
-+# Return address signing for the C and C++ dependencies, appended to CFLAGS
-+# and CXXFLAGS in ci/builder/Dockerfile. Only aarch64 has it.
-+c_branch_protection=""
-+if [[ "$arch_gcc" = aarch64 ]]; then
-+    c_branch_protection="-mbranch-protection=standard"
-+fi
-+
- docker_build_args="\
- --build-arg ARCH_GCC=$arch_gcc \
- --build-arg ARCH_GO=$arch_go \
- --build-arg RUST_VERSION=$rust_version \
- --build-arg RUST_DATE=$rust_date \
- --build-arg RUST_COMPONENTS=$rust_components \
- --build-arg RUST_CPU_TARGET=$rust_cpu_target \
----build-arg RUST_TARGET_FEATURES=$rust_target_features"
-+--build-arg RUST_TARGET_FEATURES=$rust_target_features \
-+--build-arg C_BRANCH_PROTECTION=$c_branch_protection"
- 
- uid=$(id -u)
- gid=$(id -g)
-```
-
-**File**: `ci/builder/Dockerfile` (modified, +9/-0)
-```diff
-@@ -148,6 +148,7 @@ FROM ci-builder-min AS ci-builder-full
- 
- ARG ARCH_GCC
- ARG ARCH_GO
-+ARG C_BRANCH_PROTECTION
- 
- WORKDIR /workdir
- 
-@@ -507,6 +508,14 @@ RUN curl -fsSL https://github.com/duckdb/duckdb/releases/download/v1.5.6/libduck
- # trustworthy on the first connection.
- COPY ssh_known_hosts /etc/ssh/ssh_known_hosts
- 
-+# Hardening for the C and C++ libraries that cargo builds from source
-+# (librdkafka, jemalloc, RocksDB, OpenSSL, zstd, ...). The cc and cmake
-+# crates and the configure-based build scripts all honor these variables,
-+# and a build that sets CFLAGS itself, such as a sanitizer build, replaces
-+# them. Rust code is unaffected. _FORTIFY_SOURCE is inert below -O1, so
-+# it only takes effect in the optimized profiles.
-+ENV CFLAGS="-fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3 $C_BRANCH_PROTECTION"
-+ENV CXXFLAGS="$CFLAGS"
- ENV LDFLAGS="-fuse-ld=lld -static-libstdc++"
- ENV RUSTFLAGS="-Clink-arg=-Wl,--compress-debug-sections=zstd -Clink-arg=-Wl,-O3 -Clink-arg=-fuse-ld=lld -Clink-arg=-Wl,--icf=all -Csymbol-mangling-version=v0 -Ctarget-cpu=$RUST_CPU_TARGET -Ctarget-feature=$RUST_TARGET_FEATURES --cfg=tokio_unstable"
- ENV PATH=/opt/google-cloud-sdk/bin:$PATH
-```
-
-**File**: `misc/python/materialize/mzbuild.py` (modified, +9/-3)
-```diff
-@@ -257,6 +257,7 @@ def build(
-         rustflags: list[str],
-         channel: str | None = None,
-         extra_env: dict[str, str] = {},
-+        extra_cflags: list[str] = [],
-     ) -> list[str]:
-         """Start a build invocation for the configured architecture."""
-         return xcompile.cargo(
-@@ -265,6 +266,7 @@ def build(
-             subcommand=subcommand,
-             rustflags=rustflags,
-             extra_env=extra_env,
-+            extra_cflags=extra_cflags,
-         )
- 
-     def tool(self, name: str) -> list[str]:
-@@ -763,6 +765,7 @@ def generate_cargo_build_command(
-             if rd.sanitizer != Sanitizer.none
-             else {}
-         )
-+        extra_cflags: list[str] = []
- 
-         # clang/lld `-22` suffixes must match the LLVM version of the rustc in
-         # rust-version (root Cargo.toml) and the apt.llvm.org release in
-@@ -776,13 +779,12 @@ def generate_cargo_build_command(
-             rustflags += [
-                 "-Clinker-plugin-lto",
-             ]
-+            extra_cflags = ["-flto=thin"]
-             extra_env = {
-                 "CC": "clang-22",
-                 "CXX": "clang++-22",
-                 "AR": "llvm-ar-22",
-                 "RANLIB": "llvm-ranlib-22",
--                "CFLAGS": "-flto=thin",
--                "CXXFLAGS": "-flto=thin",
-                 # `-static-libstdc++` is unused when clang links a C program,
-                 # and jemalloc's configure runs its `strerror_r` link checks
-                 # with `-Werror`. Without `-Wno-unused-command-line-argument`
-@@ -801,7 +803,11 @@ def generate_cargo_build_command(
-             features = [*(features or []), "mz-ore/antithesis"]
- 
-         cargo_build = rd.build(
--            "build", channel=None, rustflags=rustflags, extra_env=extra_env
-+            "build",
-+            channel=None,
-+            rustflags=rustflags,
-+            extra_env=extra_env,
-+            extra_cflags=extra_cflags,
-         )
- 
-         packages = set()
-```
-
-**File**: `misc/python/materialize/xcompile.py` (modified, +20/-0)
-```diff
-@@ -91,6 +91,7 @@ def cargo(
-     rustflags: list[str],
-     channel: str | None = None,
-     extra_env: dict[str, str] = {},
-+    extra_cflags: list[str] = [],
- ) -> list[str]:
-     """Construct a Cargo invocation for cross compiling.
- 
-@@ -100,6 +101,11 @@ def cargo(
-         rustflags: Override the flags passed to the Rust compiler. If the list
-             is empty, the default flags are used.
-         channel: The Rust toolchain channel to use. Either None/"stable" or "nightly".
-+        extra_env: Environment variables to set for Cargo.
-+        extra_cflags: Flags to append to the `CFLAGS` and `CXXFLAGS` of the
-+            environment Cargo runs in. Setting those two in `extra_env`
-+            replaces their values, including the hardening flags of the
-+            ci-builder image.
- 
-     Returns:
-         A list of arguments specifying the beginning of the command to invoke.
-@@ -159,6 +165,7 @@ def cargo(
- 
-     return [
-         *_enter_builder(arch, channel),
-+        *_append_cflags(extra_cflags),
-         "env",
-         *(f"{k}={v}" for k, v in env.items()),
-         "cargo",
-@@ -168,6 +175,19 @@ def cargo(
-     ]
- 
- 
-+def _append_cflags(flags: list[str]) -> list[str]:
-+    """Construct a command prefix that appends `flags` to `CFLAGS` and `CXXFLAGS`.
-+
-+    A shell does the appending, because the command can run inside the
-+    ci-builder, whose environment this process cannot read.
-+    """
-+    if not flags:
-+        return []
-+    # The flags travel as `$0`, outside the script, so they need no quoting.
-+    script = 'exec env CFLAGS="$CFLAGS $0" CXXFLAGS="$CXXFLAGS $0" "$@"'
-+    return ["sh", "-c", script, " ".join(flags)]
-+
-+
- def tool(
-     arch: Arch, name: str, channel: str | None = None, prefix_name: bool = True
- ) -> list[str]:
-```
-
----
-
-### Incident Patch 2: `065e930b` (2026-12-11)
-**Commit Message**: Design docs: add guidance for LLM usage (#41475)
-
-### Motivation
-
-Authoring design documents requires context beyond the code,
-understanding the problem, weighing solutions, and communicating that to
-people. This document provides guidance on how to use LLMs in this
-context to create a successful document.
-
-### Description
-
-Adds a new document alongside `README.md` with guidance on LLM usage in
-authoring design documents. The criteria for deciding to author a design
-doc is merged into the README.md, and a link from
-`design_doc_guidance_llms.md` to that section is added. A link the LLM
-guidance doc (and a tl;dr) is added to the top of `README.md`.
-
-This also updates AGENTS.md to store plans in `llm/plan` rather than the
-design doc directory. LLMs can generate a plan to implement a multi-PR
-set of changes, and then remove those plans. Those plans are not meant
-for human consumption and shouldn't trigger a review process.
-
-[Original slack
-post](https://materializeinc.slack.com/archives/CM7ATT65S/p1796222719534359)
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---------
 
-Co-authored-by: Chris Sims <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +8/-0)
+**File**: `test/cluster/mzcompose.py` (modified, +73/-0)
 ```diff
-@@ -25,6 +25,14 @@ reviewers, or submit a review only when the user explicitly asks. The user
- names the reviewers and chooses the review type. See
- `doc/developer/guide-changes.md#agent-authored-changes`.
+@@ -3584,6 +3584,79 @@ def workflow_test_dropped_role_begin(c: Composition) -> None:
+             raise AssertionError("query succeeded after its role was dropped")
  
-+## Implementation plans
-+
-+Write a temporary plan that guides a series of changes to `llm/plan/`, never to
-+`doc/developer/design/`. A PR that adds a Markdown file directly in
-+`doc/developer/design/` posts to the `#rnd-design-docs` Slack channel once it
-+is ready for review. Add the plan in the first PR of a stack and remove it in
-+the last.
-+
- ## Guidance
  
- * When designing specs or implementing features, preserve the full scope and
++def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
++    """A read-then-write that reads a table through a view must see a write to
++    that table that commits while the read-then-write waits for its read."""
++    c.down(destroy_volumes=True)
++    c.up("materialized")
++
++    c.sql("""
++        CREATE TABLE t (id int);
++        CREATE TABLE u (id int);
++        INSERT INTO u VALUES (1);
++        CREATE VIEW v AS SELECT * FROM u;
++        CREATE CLUSTER stalled REPLICAS (
++            dummy (
++                STORAGECTL ADDRESSES ['nowhere:2100'],
++                STORAGE ADDRESSES ['nowhere:2103'],
++                COMPUTECTL ADDRESSES ['nowhere:2101'],
++                COMPUTE ADDRESSES ['nowhere:2102'],
++                WORKERS 1
++            )
++        );
++        """)
++
++    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
++
++    # The reads that the coordinator waits for on `stalled`: a pending peek on
++    # the coordinator's path, a subscribe on the OCC path.
++    def pending_reads() -> set[str]:
++        dump = json.loads(
++            c.exec(
++                "materialized",
++                "curl",
++                "-s",
++                "localhost:6878/api/coordinator/dump",
++                capture=True,
++            ).stdout
++        )
++        reads = {
++            peek
++            for peek, state in dump.get("pending_peeks", {}).items()
++            if f"cluster_id: User({cluster_id[1:]})," in state
++        }
++        instance = dump["controller"]["compute"]["instances"][cluster_id]
++        return reads | set(instance["instance"]["subscribes"])
++
++    # The read waits until the cluster gets a real replica.
++    def insert_from_view() -> None:
++        with c.sql_connection() as conn:
++            conn.autocommit = True
++            conn.execute("SET cluster = stalled")
++            conn.execute("INSERT INTO t SELECT * FROM v")
++
++    reads_before = pending_reads()
++    thread = PropagatingThread(target=insert_from_view)
++    thread.start()
++    deadline = time.time() + 60
++    while not pending_reads() - reads_before:
++        assert time.time() < deadline, "the INSERT ... SELECT never started its read"
++        time.sleep(0.5)
++    c.sql("INSERT INTO u VALUES (2)")
++    assert thread.is_alive(), "the INSERT ... SELECT finished without a replica"
++
++    c.sql("CREATE CLUSTER REPLICA stalled.running SIZE 'scale=1,workers=1'")
++    thread.join(timeout=60)
++    assert not thread.is_alive(), "the INSERT ... SELECT did not finish"
++
++    # It commits after the write to u, so it must have copied both rows.
++    result = c.sql_query("SELECT id FROM t ORDER BY id")
++    assert result == [(1,), (2,)], result
++
++    # Leave no replica that points nowhere for the workflows that follow.
++    c.sql("DROP CLUSTER stalled CASCADE")
++
++
+ def workflow_test_pgwire_metrics(c: Composition) -> None:
+     """Test metrics collected in the Adapter frontend, i.e., `pgwire.rs`"""
+ 
 ```
 
-**File**: `doc/developer/design/README.md` (modified, +9/-0)
+**File**: `test/sqllogictest/dates-times.slt` (modified, +3/-0)
 ```diff
-@@ -1,5 +1,11 @@
- # Design Process
+@@ -2017,6 +2017,9 @@ SELECT make_timestamp(2020, 13, 1, 0, 0, 0)
+ query error timestamp out of range
+ SELECT make_timestamp(2020, 1, 1, 12, 60, 0)
  
-+For guidance on writing design documents with LLMs, see
-+[Design Document Guidance](design_doc_guidance_llms.md).
++query error timestamp out of range
++SELECT make_timestamp(2000, 1, 1, 0, 0, -0.5)
 +
-+**tl;dr** People write the design document and must be able to defend it.
-+LLMs support the author with research and review.
-+
- ## What's the purpose of a design document?
- 
- A design document is a tool we use to thoroughly discover problems and
-@@ -86,6 +92,9 @@ Definitely write a design document:
-    example, the API for implementing new sinks).
- 3. If the change is large/cross-cutting, e.g., will be spread over multiple PRs
-    and/or multiple teams.
-+4. If the change is not easily undone, because user-visible behavior or other
-+   components will come to depend on it.
-+5. If its tradeoffs constrain future architectural decisions.
- 
- Consider writing a design document:
- 
-```
-
-**File**: `doc/developer/design/design_doc_guidance_llms.md` (added, +59/-0)
-```diff
-@@ -0,0 +1,59 @@
-+# Design Document Guidance: LLMs
-+
-+Well, we made it. A document about writing documents. This document offers some guidelines on writing design documents with LLMs. LLMs make generating text easy. Lots of text. Sometimes amazing text. Text that could be a design document. But people, not LLMs, should write design documents.
-+
-+## Is a design doc necessary?
-+
-+See [When should you make a design document?](README.md#when-should-you-make-a-design-document) in the design process README.
-+
-+## Why not just have the LLM write it?
-+
-+The information and context to identify and judge a design require more than just looking at code. The LLM doesn't know about customer commitments, org priorities, what was tried two years ago and why it failed, which team is understaffed, or what the roadmap looks like. People have a level of understanding that can dictate what the right path forward looks like.
-+
-+Beyond the context, writing is thinking. Much of the design doc’s value comes from the author working through the problem, considering alternatives and impact, and building out a mental model. If the LLM writes the prose, the author may never build that knowledge or confront the hard parts.
-+
-+LLMs work bottom-up (down-top sounds weird, right?), starting by building context from the current implementation and working towards an abstract, high level concept. The LLM ends up biased, as it will base solutions on what is there. That approach is reasonable for a number of reasons, but it does exclude some options (e.g. should we rethink a larger portion of this architecture, is it worth putting into the product given the effort and tradeoffs, etc.). People work top-down, starting at goals and abstract concepts, and working down into the details.
-+
-+To make this successful, each party should contribute based on individual strengths. What we would like to see is people communicating the design and weighing the tradeoffs, while LLMs perform the time/text intensive research and cross-checking.
-+
-+**Ultimately, the person, not the LLM, is responsible for the content and should be able to defend it.** A litmus test might include:
-+
-+- Can I defend each statement in review without an LLM?
-+- Does each statement say what I mean?
-+
-+## What contributions people are expected to make
-+
-+The prose of the document is expected to be written by people. This is where an engineer communicates the problem, potential solutions, and reasoning about the best course of action going forward. Examples include:
-+
-+- Problem statement
-+- Goals / Non-goals
-+- Architecture / Data Model
-+    - People decide on the architecture and data models, LLMs generate collateral
-+- Tradeoffs
-+- Definition of success
-+
-+If using an LLM, the other important role a person must fulfill is verifying the information an LLM provides. LLMs make confident claims about everything, regardless of evidence. While this might get you elected, it’s not of much use in a design doc. A person must ensure the information is correct (ask the AI to provide links, review them, etc.).
-+
-+## What contributions can come from LLMs
-+
-+LLMs should be used in support of developing that document. Here are some examples of places where LLMs would be appropriate.
-+
-+- Research
-+    - LLMs are good at searching through lots of code, and answering questions about what they find.
-+    - LLMs can identify similar problems and solutions beyond the code base
-+- Resources and references
-+    - Generating diagrams, graphics, code snippets, etc.
-+    - References to code (e.g. links to specific sections)
-+- Adversarial gap analysis
-+    - Ask the omission question: “Assume this design fails in production six months after launch. Based only on what is omitted or under-specified in this document, what caused the outage?”
-+    - Restrict the focus to specific areas: upgrade/migration, security, cascading failures
-+- Generating alternatives
-+    - Ask for approaches that don’t build on what’s in the document already
-+    - Ask for comparisons against the the selected approach
-+- Grammar, review, tightening/rewording
-+
-+## Appendix
-+
-+LLMs like to create design docs that are used as a guide to make a series of changes.  These temporary design docs act as a guide for LLMs. They are generally added as the first PR in a stack, and then removed by the final PR.  These are not meant for human consumption.
-+
-+[`AGENTS.md`](../../../AGENTS.md) directs agents to write these temporary design documents to `llm/plan/`. Only new Markdown files directly in `doc/developer/design/` trigger Slack notifications in `#rnd-design-docs`, and plans in `llm/plan/` do not.
+ # Ambiguous all-numeric dates follow the pinned DateStyle 'ISO, MDY': a one- or
+ # two-digit leading field starts a month-day-year date, and a two-digit year is
+ # windowed into 1970..=2069 (SQL-461).
 ```
 
 ---
 
-### Incident Patch 3: `b05b3a58` (2026-12-11)
-**Commit Message**: tests: New SQLancer version to fix some expected errors (#41535)
+### Incident Patch 2: `f2db5e13` (2026-12-13)
+**Commit Message**: ci: Nightly fixes (2026-12-13) (#41622)
 
-Seen in
-https://buildkite.com/materialize/nightly/builds/19346#01a25bc9-4e69-484c-974b-f07f9d6feacb
+Based on https://buildkite.com/materialize/nightly/builds/19468 and
+https://buildkite.com/materialize/nightly/builds/19467
 
-**File**: `src/pgwire/src/protocol.rs` (modified, +7/-7)
+Closes: [QAR-215](https://linear.app/materializeinc/issue/QAR-215)
+
+**File**: `ci/nightly/pipeline.template.yml` (modified, +2/-1)
 ```diff
-@@ -2669,7 +2669,7 @@ where
-             ExecuteCount::Count(count) => count,
-         };
+@@ -555,7 +555,7 @@ steps:
+         label: "testdrive with AlloyDB"
+         depends_on: build-x86_64
+         timeout_in_minutes: 60
+-        parallelism: 2
++        parallelism: 3
+         inputs: [test/testdrive]
+         plugins:
+           - ./ci/plugins/mzcompose:
+@@ -1366,6 +1366,7 @@ steps:
+           - ./ci/plugins/mzcompose:
+               composition: platform-checks
+               args: [--scenario=PreflightCheckRollback, "--seed=$BUILDKITE_JOB_ID"]
++        skip: "flaky due to https://linear.app/materializeinc/issue/DB-85"
  
--        let mut rows_buffered = false;
-+        let mut unflushed = false;
-         // Send rows while the client still wants them and there are still rows to send.
-         loop {
-             // Fetch next batch of rows, waiting for a possible requested
-@@ -2717,9 +2717,9 @@ where
-                     _ = time::sleep_until(
-                         deadline.unwrap_or_else(tokio::time::Instant::now),
-                     ), if deadline.is_some() => FetchResult::Rows(None),
--                    // Flush buffered rows before waiting for the next batch. If EOF is
--                    // ready, the protocol can flush the final rows with the response.
--                    _ = std::future::ready(()), if rows_buffered => FetchResult::FlushRows,
-+                    // Flush buffered messages before waiting for the next batch. If EOF is
-+                    // ready, the protocol can flush them with the response.
-+                    _ = std::future::ready(()), if unflushed => FetchResult::FlushRows,
-                 }
-             };
- 
-@@ -2765,7 +2765,7 @@ where
- 
-                     // An empty batch also needs a flush, for the messages buffered before this
-                     // loop, such as `BindComplete`.
--                    rows_buffered = true;
-+                    unflushed = true;
-                     total_sent_rows += sent_rows;
-                     total_sent_bytes += sent_bytes;
-                     want_rows -= sent_rows;
-@@ -2781,12 +2781,12 @@ where
-                 }
-                 FetchResult::FlushRows => {
-                     self.conn.flush().await?;
--                    rows_buffered = false;
-+                    unflushed = false;
-                 }
-                 FetchResult::Notice(notice) => {
-                     self.send(notice.into_response()).await?;
-                     self.conn.flush().await?;
--                    rows_buffered = false;
-+                    unflushed = false;
-                 }
-                 FetchResult::Error(err) => {
-                     let text = err.message.clone();
+       - id: checks-0dt-restart-entire-mz-forced-migrations
+         topics: [0dt-migration, copy-to-s3, debezium, iceberg, kafka, kafka-sink, mysql, postgres, sql-server, ssh-tunnel]
 ```
 
-**File**: `test/sqlancer/Dockerfile` (modified, +1/-1)
+**File**: `ci/plugins/cloudtest/hooks/command` (modified, +3/-8)
 ```diff
-@@ -26,7 +26,7 @@ RUN apt-get update && TZ=UTC DEBIAN_FRONTEND=noninteractive apt-get install -y -
- # ggevay: But in the meantime there have been more changes to our fork, see the `main` branch there.
- RUN git clone https://github.com/MaterializeInc/sqlancer \
-     && cd sqlancer \
--    && git checkout a22a122a7804c7ac347dc8f0247cc4c65d0b4047 \
-+    && git checkout 390892977d767d55826b2ffb51951df70c9a4cfe \
-     && rm -rf .git \
-     && mvn package -DskipTests
- # RUN git clone --single-branch https://github.com/sqlancer/sqlancer \
+@@ -87,13 +87,7 @@ cleanup() {
+   trap '' SIGTERM SIGINT
+ 
+   echo "--- Post command steps"
+-  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
+-  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
+-  END_TIME=$(date +%s)
+-  ELAPSED=$((END_TIME - START_TIME))
+-  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
+-    printf "\n%s" "$BUILDKITE_LABEL: test timed out" >> run.log
+-  fi
++  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
+ 
+   if [ -n "${CI_COVERAGE_ENABLED:-}" ]; then
+       ci_uncollapsed_heading "cloudtest: Fetching binaries for coverage"
+@@ -215,7 +209,8 @@ cleanup() {
+   exit "$CI_ANNOTATE_ERRORS_RESULT"
+ }
+ 
+-trap cleanup EXIT SIGTERM SIGINT
++trap 'cleanup exit' EXIT
++trap 'cleanup signal' SIGTERM SIGINT
+ 
+ # When cancelled, always count as failed!
+ TEST_RESULT=1
+```
+
+**File**: `ci/plugins/mzcompose/hooks/command` (modified, +12/-23)
+```diff
+@@ -139,13 +139,7 @@ cleanup() {
+   # Keep running cleanup, even if we get cancelled
+   trap '' SIGTERM SIGINT
+ 
+-  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
+-  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
+-  END_TIME=$(date +%s)
+-  ELAPSED=$((END_TIME - START_TIME))
+-  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
+-    printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
+-  fi
++  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
+ 
+   # A composition that holds resources outside of Docker, such as a Cloud
+   # region, can declare a `ci-cleanup` workflow. It runs here, before the Docker
+@@ -398,23 +392,17 @@ cleanup() {
+       fi
+   fi
+ 
+-  if [ "$BUILDKITE_STEP_KEY" = "terraform-aws" ]; then
+-      if ! mzcompose run aws-temporary --no-setup --no-test --no-run-mz-debug; then
+-          CI_ANNOTATE_ERRORS_RESULT=1
+-      fi
+-  elif [ "$BUILDKITE_STEP_KEY" = "terraform-aws-upgrade" ]; then
+-      if ! mzcompose run aws-upgrade --no-setup --no-test --no-run-mz-debug; then
+-          CI_ANNOTATE_ERRORS_RESULT=1
+-      fi
+-  elif [ "$BUILDKITE_STEP_KEY" = "terraform-gcp" ]; then
+-      if ! mzcompose run gcp-temporary --no-setup --no-test --no-run-mz-debug; then
+-          CI_ANNOTATE_ERRORS_RESULT=1
+-      fi
+-  elif [ "$BUILDKITE_STEP_KEY" = "terraform-azure" ]; then
+-      if ! mzcompose run azure-temporary --no-setup --no-test --no-run-mz-debug; then
++  case "$BUILDKITE_STEP_KEY" in
++    terraform-aws|terraform-aws-upgrade|terraform-gcp|terraform-azure)
++      # Docker forwards cancellation into the container despite the shell's
++      # trap. Ignore it there too so cleanup can finish terraform destroy.
++      if ! bin/ci-builder run "$builder" env --ignore-signal=TERM,INT \
++          bin/mzcompose --find "$BUILDKITE_PLUGIN_MZCOMPOSE_COMPOSITION" \
++          run "$service" --no-setup --no-test --no-run-mz-debug; then
+           CI_ANNOTATE_ERRORS_RESULT=1
+       fi
+-  fi
++      ;;
++  esac
+   rm -rf ~/.kube # Remove potential state from E2E Terraform tests
+ 
+   ci_unimportant_heading ":docker: Cleaning up after mzcompose"
+@@ -471,7 +459,8 @@ cleanup() {
+   exit "$CI_ANNOTATE_ERRORS_RESULT"
+ }
+ 
+-trap cleanup EXIT SIGTERM SIGINT
++trap 'cleanup exit' EXIT
++trap 'cleanup signal' SIGTERM SIGINT
+ 
+ # When cancelled, always count as failed!
+ TEST_RESULT=1
+```
+
+**File**: `misc/shlib/shlib.bash` (modified, +26/-0)
+```diff
+@@ -128,6 +128,32 @@ ci_uncollapse_current_section() {
+     fi
+ }
+ 
++ci_log_timeout() {
++    local reason=$1 hook_start=$2 minutes=${BUILDKITE_TIMEOUT:-}
++    [[ $minutes =~ ^[1-9][0-9]*$ ]] || return 0
++
++    # Buildkite counts checkout time before the command hook starts. Capture
++    # the signal time before the lookup so it can't push a cancellation past
++    # the deadline.
++    local end start started_at token
++    end=$(date +%s%3N)
++    token=${BUILDKITE_CI_API_KEY:-${BUILDKITE_TOKEN:-}}
++    if [[ $reason == signal && -n $token ]]; then
++        if ! started_at=$(curl -fsS --max-time 5 --header @- \
++            "https://api.buildkite.com/v2/organizations/$BUILDKITE_ORGANIZATION_SLUG/jobs/$BUILDKITE_JOB_ID" \
++            <<<"Authorization: Bearer $token" | jq -er '.started_at | strings | select(length > 0)') ||
++            ! start=$(date -d "$started_at" +%s%3N); then
++            echo "Could not read job start time, using command hook start" >&2
++        fi
++    fi
++    if [[ -z ${start:-} ]]; then
++        start=$(date -d "$hook_start" +%s%3N)
++    fi
++    if (( end - start >= minutes * 60 * 1000 )); then
++        printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
++    fi
++}
++
+ ci_try_passed=0
+ ci_try_total=0
+ 
+```
+
+**File**: `test/0dt/mzcompose.py` (modified, +1/-1)
+```diff
+@@ -3092,6 +3092,7 @@ def workflow_ddl(c: Composition) -> None:
+         > CREATE TABLE t4 (a INT);
+         """))
+ 
++    c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
+     with c.override(
+         Testdrive(
+             materialize_url="postgres://materialize@mz_new:6875",
+@@ -3156,7 +3157,6 @@ def workflow_ddl(c: Composition) -> None:
+             <TIMESTAMP> 1 2 a
+             """))
+ 
+-        c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
+         # mz_old runs without a restart policy, so its container exits once
+         # the fence stops environmentd. The loop below asserts exactly that.
+         c.promote_mz("mz_new", retire_mz_service=None)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41584** (2026-12-11): ci: Nightly & flake fixes (2026-12-11) (@def-)
-- **PR #41583** (2026-12-11): ci: Run the nightly on AWS spot instead of Hetzner (@def-)
-- **PR #41581** (2026-12-11): release: bump to version v26.56.0-dev.0 and create its doc file (@materialize-bot)
-- **PR #41579** (2026-12-11): orchestratord: Use each key algorithm's default size for certificate overrides (@def-)
-- **PR #41578** (2026-12-10): storage: Override idle_in_transaction_session_timeout on PG snapshot sessions (@peterdukelarsen)
-- **PR #41577** (2026-12-11): doc: Fix AWS Context setup permissions and column node IDs (@def-)
+- **PR #41635** (2026-12-13): test: add regression tests for two fixed bugs (@ggevay)
+- **PR #41634** (2026-12-13): limits: Verify that product limit tests exercise the intended operators (@def-)
+- **PR #41630** (2026-12-13): ci: Annotate SIGABRT in testdrive and balancerd (@def-)
+- **PR #41628** (2026-12-13): tests: Stop pinning system parameters in test harnesses (@def-)
+- **PR #41625** (2026-12-13): sqlsmith: Print queries that fail when the target replica exits (@def-)
+- **PR #41622** (2026-12-13): ci: Nightly fixes (2026-12-13) (@def-)
 
 ---
 
@@ -1554,29 +1463,53 @@ https://buildkite.com/materialize/nightly/builds/19346#01a25bc9-4e69-484c-974b-f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for
+## X. test: add regression tests for two fixed bugs
 
 **RULE**:
-When implementing operations in `bin/ci-builder`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bea2ddc5`: ci-builder: Enable stack protector, stack clash protection, fortify, and PAC for C dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb6425bd`: test: add regression tests for two fixed bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/ci-builder`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cluster/mzcompose.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Return address signing for the C and C++ dependencies, appended to CFLAGS
-# and CXXFLAGS in ci/builder/Dockerfile. Only aarch64 has it.
-c_branch_protection=""
-if [[ "$arch_gcc" = aarch64 ]]; then
-    c_branch_protection="-mbranch-protection=standard"
-fi
+def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
+    """A read-then-write that reads a table through a view must see a write to
+    that table that commits while the read-then-write waits for its read."""
+    c.down(destroy_volumes=True)
+    c.up("materialized")
 
---build-arg RUST_TARGET_FEATURES=$rust_target_features \
---build-arg C_BRANCH_PROTECTION=$c_branch_protection"
+    c.sql("""
+        CREATE TABLE t (id int);
+        CREATE TABLE u (id int);
+        INSERT INTO u VALUES (1);
+        CREATE VIEW v AS SELECT * FROM u;
+        CREATE CLUSTER stalled REPLICAS (
+            dummy (
+                STORAGECTL ADDRESSES ['nowhere:2100'],
+                STORAGE ADDRESSES ['nowhere:2103'],
+                COMPUTECTL ADDRESSES ['nowhere:2101'],
+                COMPUTE ADDRESSES ['nowhere:2102'],
+                WORKERS 1
+            )
+        );
+        """)
+
+    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
+
+    # The reads that the coordinator waits for on `stalled`: a pending peek on
+    # the coordinator's path, a subscribe on the OCC path.
+    def pending_reads() -> set[str]:
+        dump = json.loads(
+            c.exec(
+                "materialized",
+                "curl",
+                "-s",
+              
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1586,7 +1519,7 @@ fi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bea2ddc5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb6425bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

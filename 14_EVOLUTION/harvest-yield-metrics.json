@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T20:06:06.064Z",
-  "total_cycles_completed": 17632,
-  "total_learnings_persisted": 17632,
-  "total_rules_promoted": 15028,
+  "last_updated": "2026-12-13T20:16:56.216Z",
+  "total_cycles_completed": 17634,
+  "total_learnings_persisted": 17634,
+  "total_rules_promoted": 15029,
   "history": [
-    {
-      "timestamp": "2026-12-12T18:11:27.745Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T18:25:52.914Z",
-      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T18:25:54.742Z",
       "repository": "matthart1983/netwatch",
@@ -1403,6 +1389,20 @@
       "repository": "midudev/preguntas-entrevista-react",
       "learningId": "learn-github-midudev-preguntas-entrevista-react",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:16:40.640Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:16:56.216Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

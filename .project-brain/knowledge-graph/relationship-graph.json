@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-13T20:06:46.500Z",
+  "updated_at": "2026-12-13T20:17:29.941Z",
   "statistics": {
-    "total_nodes": 956,
-    "total_edges": 350,
+    "total_nodes": 957,
+    "total_edges": 351,
     "domain_distribution": {
       "D": 491,
       "M": 1,
       "H": 235,
       "J": 30,
-      "K": 80,
+      "K": 81,
       "L": 22,
       "G": 1,
       "F": 60,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 339,
+      "CONSTRAINED_BY_ARCHITECTURE": 340,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -21310,6 +21310,29 @@
       "tags": [],
       "created_at": "2026-12-13T20:06:46.499Z",
       "updated_at": "2026-12-13T20:06:46.499Z"
+    },
+    "DOM-K-489D44C8": {
+      "id": "DOM-K-489D44C8",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test: add regression tests for two fixed bugs",
+      "summary": "Prevents defects observed in production commit `fb6425bd`: test: add regression tests for two fixed bugs. Unvalidated execution paths cause  -> When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, an",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://materializeinc-materialize/materializeinc-materialize-learnings.md",
+        "source_version": "1c793a9f",
+        "observed_at": "2026-12-13T20:16:54.745Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (materializeinc-materialize)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-13T20:17:29.940Z",
+      "updated_at": "2026-12-13T20:17:29.940Z"
     }
   },
   "edges": [
@@ -24812,6 +24835,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-6BD79E79 [H] with Domain J",
       "created_at": "2026-12-13T20:06:46.499Z"
+    },
+    {
+      "id": "EDGE-B3B4ECF40D57",
+      "sourceId": "DOM-K-489D44C8",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-489D44C8 [K] with Domain G",
+      "created_at": "2026-12-13T20:17:29.941Z"
     }
   ]
 }

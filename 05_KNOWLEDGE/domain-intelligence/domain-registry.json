@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T20:06:49.640Z",
-  "total_records": 4019,
+  "last_updated": "2026-12-13T20:17:33.899Z",
+  "total_records": 4020,
   "domains": {
     "A": {
       "total": 40,
@@ -3691,7 +3691,7 @@
       ]
     },
     "K": {
-      "total": 318,
+      "total": 319,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4010,7 +4010,8 @@
         "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-core-invariants",
         "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant",
         "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core"
+        "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core",
+        "DOM-K-489D44C8"
       ]
     },
     "L": {
@@ -10752,8 +10753,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f16d50275bd04bd338025c3ea2378e65d30836c0191886ec8a7b161e1dbfea6c",
-      "created_at": "2026-12-13T19:30:47.225Z"
+      "content_hash": "3a3edfe0b54ee5ebb2b45ba9adf684a2b554a83ddd5cf1142e73b74d09d4bebf",
+      "created_at": "2026-12-13T20:17:33.899Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16084,8 +16085,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "ec36cce43db0a65b077e695b6c6add4d7c0857aaef61b284457d58b0cb7a0a88",
-      "created_at": "2026-12-12T00:25:04.286Z"
+      "content_hash": "9f08867651f0c2c7bf1ce1430313ccaa48ef7ecd0dbdb466b38e403ab6589cc7",
+      "created_at": "2026-12-13T20:16:56.801Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -24069,8 +24070,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "2fa3af7e3116569f45594178acc53b6387987c105f9db7c9b52916fc89f9e649",
-      "created_at": "2026-12-12T00:25:12.519Z"
+      "content_hash": "1b4e07f68d0678d2b537251400fe1692c4f03fbaa1696df9339b8e39314bfb93",
+      "created_at": "2026-12-13T20:17:31.923Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -33817,8 +33818,8 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-research-knowledge-intelligence-openai-whisper-large-.md",
       "repository": "openai/whisper-large-v3",
-      "content_hash": "2af4ef4382740ee8f9d81d1e4ecb5631b853011337767f4efeec4cfbd7a8ebd4",
-      "created_at": "2026-12-12T00:24:48.163Z"
+      "content_hash": "b08f067c99fbd39a6a501ef2a5a74d2cfc988869b8e8d176f18a918ce1a72ab7",
+      "created_at": "2026-12-13T20:16:40.945Z"
     },
     "DOM-D-30CF6F55": {
       "record_id": "DOM-D-30CF6F55",
@@ -33868,8 +33869,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-learnings-research-knowledge-intelligence-hf-openai-w.md",
       "repository": "hf-openai-whisper-large-v3-learnings",
-      "content_hash": "149d50e8b62c526484d325937f8025af9442d8fe2df37dc9e6539c57ffc29975",
-      "created_at": "2026-12-12T00:25:09.070Z"
+      "content_hash": "7636df60b0cf5c4aca6a10e34b96e17ee2b5bf89a670a7d42334f7a00ace6328",
+      "created_at": "2026-12-13T20:17:00.728Z"
     },
     "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants",
@@ -71187,6 +71188,48 @@
       "confidence": 0.62,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-13T20:06:46.436Z"
+    },
+    "DOM-K-489D44C8": {
+      "record_id": "DOM-K-489D44C8",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test: add regression tests for two fixed bugs",
+      "content": "When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "334c10c87a4c9fbe4b8c6c09efb1c37361af6b87a73a711abaabff0ba636db83",
+      "summary": "Prevents defects observed in production commit `fb6425bd`: test: add regression tests for two fixed bugs. Unvalidated execution paths cause  -> When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, an",
+      "provenance": {
+        "source_uri": "project://materializeinc-materialize/materializeinc-materialize-learnings.md",
+        "source_version": "1c793a9f",
+        "observed_at": "2026-12-13T20:16:54.745Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (materializeinc-materialize)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of materializeinc-materialize"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T20:17:29.882Z"
     }
   }
 }
