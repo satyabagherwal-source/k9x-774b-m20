@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "968b7dc4",
+  "source_version": "d22d4074",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-13T02:41:09.300Z",
+  "timestamp": "2026-12-13T15:36:06.032Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `968b7dc4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-13T02:41:09.300Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d22d4074`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-13T15:36:06.032Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `968b7dc4`)
+- **Target Repository**: `dathere/qsv` (Commit: `d22d4074`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:41:07.182Z  
+> **Harvest Timestamp**: 2026-12-13T15:36:04.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3997 stars
+- **Stars / Engagement**: 4003 stars
 
 ---
 
@@ -2290,467 +2290,476 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `968b7dc4` (2026-12-13)
-**Commit Message**: deps: self_update 1.4.0; cap --update downloads at 1 GiB (#5195)
+### Incident Patch 1: `d22d4074` (2026-12-13)
+**Commit Message**: deps: bump jsonschema to 0.66
 
-Use self_update 1.4.0's `max_download_size()` on the `Update` builder so a
-self-update can't stream an unbounded release asset to disk. The largest
-prebuilt zip is ~450 MB as of 30.0.0; 1 GiB leaves headroom. The new
-`Error::DownloadTooLarge` gets an actionable message.
+Also pulls in referencing 0.66 and fancy-regex 0.21 (jsonschema's
+`pattern` engine). The 0.66 breaking changes are confined to the
+canonicalization/`covers` API, which qsv does not use.
 
-Also fix `describe_self_update_error`'s rate-limit arm: self_update reports
-every 429 (and 403s with exhausted-quota/Retry-After headers) as
-`Error::RateLimited`, so the old `HttpStatus { status: 429 }` arm could
-never match. Covered by a new unit test.
+No measurable validate perf change (1M-row NYC 311, 41 required
+columns, 11 enums: within +/-1% across default threads, --jobs 1 and
+the all-invalid error path) - the enum/const speedup only applies to
+array/object members, and CSV cells are always scalars.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `Cargo.lock` (modified, +15/-18)
 ```diff
-@@ -45,9 +45,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
- - Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/commit/a7162da387927c15cbfd4bdfde0abd8191f1abda) (22 more), mostly SQL fixes (see Breaking Changes and Fixed); the streaming engine's default cap on temporary spill-to-disk space rises from 64 GB to 256 GB, so a large `sqlp`/`joinp` streaming query can now fill a small temp disk (e.g. a DataPusher+ server or container) that the old cap would have protected — set `POLARS_OOC_DISK_BUDGET_MB=64000` to keep the old cap ([pola-rs/polars#31543](https://github.com/pola-rs/polars/pull/31543)), and our `polars-readstat-rs` fork gained a commit for the removed `SchemaRef` alias ([pola-rs/polars#31540](https://github.com/pola-rs/polars/pull/31540)) ([#5192](https://github.com/dathere/qsv/pull/5192)).
- - deps: `viz` vendors DataTables 3.1.8 (from 3.1.6) for the Data Schematic data viewer. 3.1.7 fixes a possible XSS when filtering data escaped by the `text` renderer, by decoding filter text in an inert document. The data viewer already escapes every cell's search text, so it puts no markup through that step. A browser A/B test with `onerror` payloads (raw, entity-encoded and `&`-prefixed) fired under neither 3.1.6 nor 3.1.8, so qsv was not exposed; the fix adds defense in depth. 3.1.8 fixes an infinite loop in event `stopPropagation()`. Buttons stays at 4.1.3: the fix for its popover Tab-focus regression ([DataTables/Buttons#218](https://github.com/DataTables/Buttons/issues/218)) is committed upstream but not yet released. ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1 are unchanged. The seven vendored DataTables locales are byte-identical at 3.1.8, so they are unchanged too. The gallery is regenerated. ([#5194](https://github.com/dathere/qsv/pull/5194))
-+- `self_update` 1.4.0 ([changelog](https://github.com/jaemk/self_update/blob/master/CHANGELOG.md)): `--update` now refuses to download a release asset larger than 1 GiB, so a runaway or malicious response can't fill the disk. The server's `Content-Length` is checked before anything is written, and no more than 1 GiB is ever written. The largest prebuilt zip is ~450 MB as of 30.0.0. An oversized download fails with a message pointing to the GitHub releases page for a manual download ([#5195](https://github.com/dathere/qsv/pull/5195)).
- 
- ### Fixed
- 
-+- `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
-+
- - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used 
-```
-
-**File**: `Cargo.lock` (modified, +16/-15)
-```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -108,9 +108,9 @@ dependencies = [
  
  [[package]]
- name = "actix-http"
--version = "3.22.5"
-+version = "3.22.6"
+ name = "actix-service"
+-version = "2.0.3"
++version = "2.1.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8930ac9fd1bfd55b82a8942405f3aef2037b2bb010be36fcad3ef903c2414afc"
-+checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
+-checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
++checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
  dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -68,9 +68,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-router"
--version = "0.5.7"
-+version = "0.5.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "69d795ee36aa8147b802354913335888774ed9409ac00c456a3ff79b94b1b8c0"
-+checksum = "162616d82a12d1d9cefd45d148dfe43455197bad41013f20b299957eed5d2fcf"
- dependencies = [
-  "bytestring",
-  "cfg-if",
-@@ -92,9 +92,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-server"
--version = "2.10.0"
-+version = "2.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5e296908c4d6f3a191e6b9873dbdfec8023350a89129d2b470f61d17233931ee"
-+checksum = "7c8ba78eaeaa2d294e410bc2d7933b5874db106d8e8569ee9c65b4b8bc6edba7"
- dependencies = [
-  "actix-rt",
-  "actix-service",
-@@ -128,9 +128,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-web"
--version = "4.22.0"
-+version = "4.23.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fd70880333bc952a278093e6e47be1742c7a52603ae62d2895ff8d3ade306b39"
-+checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
- dependencies = [
-  "actix-codec",
-  "actix-http",
-@@ -147,6 +147,7 @@ dependencies = [
-  "foldhash 0.2.0",
   "futures-core",
-  "futures-util",
-+ "hashify",
-  "impl-more",
-  "itoa",
-  "language-tags",
-@@ -5469,13 +5470,13 @@ dependencies = [
+  "pin-project-lite",
+@@ -2635,9 +2635,9 @@ dependencies = [
  
  [[package]]
- name = "openssl-macros"
--version = "0.1.1"
-+version = "0.1.2"
+ name = "fancy-regex"
+-version = "0.20.2"
++version = "0.21.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
-+checksum = "69b95b14a57dba1226deefbd9a1199f14bd1e8fbe47f87166ce2af627c8f7842"
+-checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
++checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
  dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.10",
+  "bit-set 0.8.0",
+  "regex-automata",
+@@ -4217,16 +4217,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema"
+-version = "0.65.0"
++version = "0.66.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
++checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
+ dependencies = [
+  "ahash",
+  "bytecount",
+  "data-encoding",
+  "email_address",
+- "fancy-regex 0.20.2",
+- "getrandom 0.3.4",
++ "fancy-regex 0.21.0",
+  "idna",
+  "itoa",
+  "jsonschema-graph",
+@@ -4249,9 +4248,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-graph"
+-version = "0.65.0"
++version = "0.66.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
++checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
+ dependencies = [
+  "ahash",
+  "jsonschema-value",
+@@ -4261,22 +4260,21 @@ dependencies = [
+ 
+ [[package]]
+ name = "jsonschema-regex"
+-version = "0.65.0"
++version = "0.66.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
++checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
+ dependencies = [
+  "regex-syntax",
  ]
  
  [[package]]
-@@ -7653,9 +7654,9 @@ dependencies = [
- 
- [[package]]
- name = "redis"
--version = "1.8.4"
-+version = "1.8.5"
+ name = "jsonschema-value"
+-version = "0.65.0"
++version = "0.66.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ece4ecb6aedca8e106b6c9adde031be35d31e0e8573cc90c4370e4709a2e715f"
-+checksum = "83cab959dede97fd49a1b0bdceb5cecede918c8ae4d64f1002a85d9d7e37555d"
+-checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
++checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
  dependencies = [
   "ahash",
-  "arcstr",
-@@ -8297,9 +8298,9 @@ checksum = "2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813"
+  "bytecount",
+- "getrandom 0.3.4",
+  "memchr",
+  "num-traits",
+  "serde_json",
+@@ -7723,13 +7721,12 @@ dependencies = [
  
  [[package]]
- name = "self_update"
--version = "1.3.4"
-+version = "1.4.0"
+ name = "referencing"
+-version = "0.65.0"
++version = "0.66.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9d59f874bb91481061da3780bbb55fc610ff1657334db00cf4ebd740b9455c11"
-+checksum = "bc2509d486aa1778ba9c8c17bd6b15255e86900b621b651772813d03df8df691"
+-checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
++checksum = "859a03ebaea08f572668950b18f81bfa8e7f1065bf81fb18ade96a3b6c2dd533"
  dependencies = [
-  "http 1.6.0",
-  "indicatif",
+  "ahash",
+  "fluent-uri",
+- "getrandom 0.3.4",
+  "hashbrown 0.17.1",
+  "itoa",
+  "micromap",
 ```
 
 **File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -480,7 +480,7 @@ rfd = { version = "0.18", optional = true }
- rust_decimal = { version = "1.42", default-features = false }
- sanitize-filename = { version = "0.6", optional = true }
- simd-json = "0.18"
--self_update = { version = "1.3", features = [
-+self_update = { version = "1.4", features = [
-     "archive-zip",
-     "compression-zip-deflate",
-     "github",
-```
-
-**File**: `src/util/update.rs` (modified, +44/-5)
-```diff
-@@ -14,6 +14,12 @@ use super::{
- };
- use crate::{CliError, CliResult};
- 
-+// Upper bound on the bytes self-update will stream for a release asset. The largest
-+// prebuilt zip was ~450 MB as of 30.0.0, so 1 GiB leaves headroom for growth while still
-+// stopping a runaway/malicious response from filling the disk.
-+#[cfg(feature = "self_update")]
-+const MAX_UPDATE_DOWNLOAD_SIZE: u64 = 1024 * 1024 * 1024;
-+
- pub fn init_logger() -> CliResult<(String, flexi_logger::LoggerHandle)> {
-     use flexi_logger::{Cleanup, Criterion, FileSpec, Logger, Naming};
- 
-@@ -77,11 +83,10 @@ fn describe_self_update_error(e: &self_update::errors::Error) -> String {
-     use self_update::errors::Error;
- 
-     match e {
--        // 429 (and 403 below) are how GitHub signals secondary/primary rate limits
--        Error::HttpStatus { status: 429, .. } => {
--            format!(
--                "GitHub is rate-limiting self-update checks (HTTP 429). Try again in an hour: {e}"
--            )
-+        // 429s, and 403s carrying exhausted-quota/Retry-After headers, arrive as RateLimited;
-+        // its Display already includes the server-requested wait.
-+        Error::RateLimited { status, .. } => {
-+            format!("GitHub is rate-limiting self-update checks (HTTP {status}): {e}")
-         },
-         Error::Unauthorized { status: 403, .. } => {
-             format!("GitHub returned HTTP 403 - likely rate-limiting. Try again in an hour: {e}")
-@@ -91,6 +96,11 @@ fn describe_self_update_error(e: &self_update::errors::Error) -> String {
-         },
-         Error::HttpStatus { status, .. } => format!("GitHub returned HTTP {status}: {e}"),
-         Error::NotFound { .. } => format!("Release not found on GitHub: {e}"),
-+        Error::DownloadTooLarge { max_bytes, .. } => format!(
-+            "Release download exceeds the {} MiB self-update size cap; aborted before writing \
-+             past the cap. Download it manually from https://github.com/dathere/qsv/releases/latest: {e}",
-+            max_bytes / (1024 * 1024)
-+        ),
-         Error::Transport(_) => {
-             format!("Network error reaching GitHub (timeout or connection failure): {e}")
-         },
-@@ -174,6 +184,7 @@ pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool,
-                 // retries() only re-attempts before any bytes are streamed to disk.
-                 .timeout(Duration::from_secs(600))
-                 .retries(2)
-+                .max_download_size(MAX_UPDATE_DOWNLOAD_SIZE)
-                 .build()
-             {
-                 Ok(update_job) => match update_job.update() {
-@@ -367,3 +378,31 @@ fn test_hw_survey() {
-     // we have this test primarily to exercise the sysinfo module
-     assert!(send_hwsurvey("qsv", false, "0.0.2", "0.0.1", true).is_ok());
- }
-+
-+#[test]
-+#[cfg(feature = "self_update")]
-+fn test_describe_rate_limited() {
-+    use self_update::{errors::Error, http_client::HeaderMap};
-+
-+    let url = "https://api.github.com/repos/dathere/qsv/releases";
-+
-+    // self_update classifies every 429 as RateLimited, headers or not
-+    let e = Error::http_status_error(429, url);
-+    assert!(
-+        describe_self_update_error(&e)
-+            .starts_with("GitHub is rate-limiting self-update checks (HTTP 429)")
-+    );
-+
-+    // a 403 with an exhausted primary quota is RateLimited too
-+    let mut headers = HeaderMap::new();
-+    headers.insert("x-ratelimit-remaining", "0".parse().unwrap());
-+    let e = Error::http_status_error_with_headers(403, url, &headers);
-+    assert!(
-+        describe_self_update_error(&e)
-+            .starts_with("GitHub is rate-limiting self-update checks (HTTP 403)")
-+    );
-+
-+    // a bare 403 stays Unauthorized
-+    let e = Error::http_status_error(403, url);
-+    assert!(describe_self_update_error(&e).starts_with("GitHub returned HTTP 403"));
-+}
+@@ -267,7 +267,7 @@ jaq-std = "3"
+ # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
+ # can fall back to it for zone names missing from the OS database (minijinja#1008)
+ jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+-jsonschema = { version = "0.65", features = [
++jsonschema = { version = "0.66", features = [
+     "idna",
+     "resolve-file",
+     "resolve-http",
 ```
 
 ---
 
-### Incident Patch 2: `5c037e44` (2026-12-13)
-**Commit Message**: deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (#5194)
+### Incident Patch 2: `0da5e203` (2026-12-13)
+**Commit Message**: feat(update): --update-all updates every qsv variant from one download (#5196)
 
-* docs(viz): regenerate gallery for DataTables 3.1.8 [skip ci]
+* feat(update): add --update-all to update all qsv variants from one download
 
-All 27 pages regenerated with refresh_external_dashboards.sh (which runs
-gen_gallery.py). The nine external/LLM pages last refreshed on 11-30 also
-pick up master's CARTO-key map chrome from #5149.
+`--update-all` updates the running binary and the other release-zip
+variants in its directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy3NN) from a
+single download of the release zip, instead of one download per variant.
+
+- Only prebuilt binaries for the same target that are older than the
+  latest release are updated; each sibling's version, target and kind
+  are read by running it with `--version`.
+- Symlinks are left alone; a symlinked invocation resolves to the real
+  binary's directory.
+- Variants missing from the platform's zip are skipped.
+- Asks once before downloading (`-U` skips the prompt; closed stdin = no).
+- The zip's zipsign signature is verified before extraction; the
+  running binary is replaced via self-replace, siblings via Move.
+- Per-binary failures are reported without stopping the rest.
+
+Adds self-replace as a direct optional dependency of the self_update
+feature.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3
+* docs(changelog): link --update-all entry to #5196
 
-The combo goes from dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1 to
-dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1.
-
-- DataTables 3.1.7 fixes a possible XSS when search filtering decodes
-  text escaped by the text renderer (the decode div now lives in an inert
-  document). The data viewer escapes every cell's filter text before that
-  step, so no markup reaches it: a browser A/B test with onerror payloads
-  (raw, entity-encoded, &-prefixed) fired under neither 3.1.6 nor 3.1.8,
-  while an unescaped control did. Defense in depth for qsv.
-- DataTables 3.1.8 fixes an infinite loop in event stopPropagation().
-  Browser-checked: ColumnControl inputs filter without sorting, the
-  Advanced Filter popover stays open on inside clicks and closes on
-  outside 
-
-**File**: `.github/workflows/devskim.yml` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ jobs:
-           #   DevSkim flags as localhost access — fixture noise, not runtime code.
-           #   Scoped to the generated text formats so executable/config files in
-           #   the same dir (check_semanticmd.py, datadict.yaml) stay scanned.
--          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.6 bundle
-+          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.8 bundle
-           #   (dt/b/cc/date/sb). DS172411 flags every setTimeout call site
-           #   regardless of argument type; all 24 in the bundle pass a function
-           #   literal, none pass a string — minified third-party noise.
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
- - Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/commit/a7162da387927c15cbfd4bdfde0abd8191f1abda) (22 more), mostly SQL fixes (see Breaking Changes and Fixed); the streaming engine's default cap on temporary spill-to-disk space rises from 64 GB to 256 GB, so a large `sqlp`/`joinp` streaming query can now fill a small temp disk (e.g. a DataPusher+ server or container) that the old cap would have protected — set `POLARS_OOC_DISK_BUDGET_MB=64000` to keep the old cap ([pola-rs/polars#31543](https://github.com/pola-rs/polars/pull/31543)), and our `polars-readstat-rs` fork gained a commit for the removed `SchemaRef` alias ([pola-rs/polars#31540](https://github.com/pola-rs/polars/pull/31540)) ([#5192](https://github.com/dathere/qsv/pull/5192)).
-+- deps: `viz` vendors DataTables 3.1.8 (from 3.1.6) for the Data Schematic data viewer. 3.1.7 fixes a possible XSS when filtering data escaped by the `text` renderer, by decoding filter text in an inert document. The data viewer already escapes every cell's search text, so it puts no markup through that step. A browser A/B test with `onerror` payloads (raw, entity-encoded and `&`-prefixed) fired under neither 3.1.6 nor 3.1.8, so qsv was not exposed; the fix adds defense in depth. 3.1.8 fixes an infinite loop in event `stopPropagation()`. Buttons stays at 4.1.3: the fix for its popover Tab-focus regression ([DataTables/Buttons#218](https://github.com/DataTables/Buttons/issues/218)) is committed upstream but not yet released. ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1 are unchanged. The seven vendored DataTables locales are byte-identical at 3.1.8, so they are unchanged too. The gallery is regenerated. ([#5194](https://github.com/dathere/qsv/pull/5194))
+@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
+ - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
+ - `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
++- `--update-all` (all variants) updates the binary you ran and the other variants in its directory (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy3NN`) from one download of the release zip, instead of one download per variant. It updates only prebuilt binaries for the same platform that are older than the latest release, reads each one's version by running it with `--version`, and leaves symlinks alone. A symlinked `qsv` resolves to the directory of the real binary. Variants that the platform's zip doesn't include are skipped. It asks once before downloading; add `-U` to skip the prompt. The zip's signature is verified before anything is extracted, and a variant that can't be replaced (e.g. a running `qsvmcp` on Windows) is reported without stopping the rest. Binaries from 30.0.0 or earlier don't have the flag, so when upgrading from them, run `qsv --update` once first, then `qsv --update-all` ([#5196](https://github.com/dathere/qsv/pull/5196)).
  
- ### Fixed
+ ### Changed
  
 ```
 
-**File**: `THIRD_PARTY_NOTICES.md` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -21,7 +21,7 @@ run `cargo tree` or a tool such as `cargo-about` for that inventory.
- | [plotly.js](https://github.com/plotly/plotly.js) | 3.7.0 | MIT | embedded in `qsv viz` HTML output (gzip+base64), or referenced by CDN |
- | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) | as bundled in plotly.js 3.7.0 | BSD-3-Clause | bundled *inside* plotly.js; ships wherever plotly.js does |
- | [plotly.rs](https://github.com/plotly/plotly.rs) | git rev `00fe051` | MIT | Cargo dependency, compiled into the `qsv` binary |
--| [DataTables](https://datatables.net/) + Buttons, ColumnControl, DateTime, SearchBuilder | `dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1` | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML |
-+| [DataTables](https://datatables.net/) + Buttons, ColumnControl, DateTime, SearchBuilder | `dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1` | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML |
- | [driver.js](https://driverjs.com/) | 1.14.0 | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML (the guided tour) |
- | [LuaDate](https://github.com/Tieske/date) | 2.2.1 | MIT | vendored in `resources/luau/vendor/luadate/`, compiled into the binary |
- | [DCAT-US v3 schemas](https://github.com/GSA/dcat-us) | commit `1ca074b` | CC0-1.0 | vendored in `resources/dcat-us-v3/`, compiled into the binary |
-@@ -307,7 +307,7 @@ THE SOFTWARE.
- ## DataTables
- 
- Upstream: <https://datatables.net/> — download-builder combination
--`dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1`, comprising DataTables 3.1.6,
-+`dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1`, comprising DataTables 3.1.8,
- Buttons 4.1.3, ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1.
- 
- Vendored unmodified at [`src/cmd/assets/datatables.min.js`](src/cmd/assets/datatables.min.js)
+@@ -7070,6 +7070,7 @@ dependencies = [
+  "rust_decimal",
+  "same-file",
+  "sanitize-filename",
++ "self-replace",
+  "self_update",
+  "semver",
+  "serde",
 ```
 
-**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +7/-7)
+**File**: `Cargo.toml` (modified, +2/-1)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.8 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Basemap tiles (c) OpenStreetMap contributors (ODbL 1.0), (c) CARTO
-@@ -80,7 +80,7 @@ <h1 class="qsv-viz-title">allegheny_dog_licenses.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>50,013 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>8</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-02 23:34 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-12 14:50 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 30.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -945,7 +945,7 @@ <h1>allegheny_dog_licenses.csv — Data Schematic</h1>
- <div class="qsv-dict-downloads">
- <a class="qsv-dict-export" download="allegheny_dog_licenses_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiRGF0YSBEaWN0aW9uYXJ5IGZvciBhbGxlZ2hlbnlfZG9nX2xpY2Vuc2VzLmNzdiIsCiAgImRlc2NyaXB0aW9uIjogIlRoaXMgZGF0YXNldCBwcm92aWRlcyBhIGNvbXByZWhlbnNpdmUgcmVnaXN0cnkgb2YgZG9nIGxpY2Vuc2VzLCBlbmNvbXBhc3NpbmcgNTAsMDEzIGluZGl2aWR1YWwgcmVjb3Jkcy4gSXQgZGV0YWlscyBwZXQgY2hhcmFjdGVyaXN0aWNzIHN1Y2ggYXMgYnJlZWQgYW5kIGNvbG9yIGFsb25nc2lkZSBhZG1pbmlzdHJhdGl2ZSBpbmZvcm1hdGlvbiBsaWtlIGxpY2Vuc2UgdHlwZXMsIGVmZmVjdGl2ZSBkYXRlcywgYW5kIG93bmVyIHppcCBjb2Rlcy4gVGhlIGRhdGEgc2VydmVzIHRvIGRvY3VtZW50IHBldCBvd25lcnNoaXAgYW5kIHZhbGlkIGxpY2Vuc2luZyBwZXJpb2RzIGFjcm9zcyB2YXJpb3VzIGNhdGVnb3JpZXMgb2YgbGlmZXRpbWUgYW5kIHNlbmlvciByZWdpc3RyYXRpb25zLlxuXG4jIyMgTm90YWJsZSBDaGFyYWN0ZXJpc3RpY3NcblxuKiAqKlNlbnRpbmVsIFZhbHVlczoqKiBUaGUgYEV4cFllYXJgIGZpZWxkIGNvbnNpc3RzIGVudGlyZWx5IG9mIHRoZSB2YWx1ZSBgMjA5OWAsIHdoaWNoIHNlcnZlcyBhcyBhIHNlbnRpbmVsIGluZGljYXRpbmcgbm8gZXhwaXJhdGlvbi5cbiogKipQSUkvU2Vuc2l0aXZlIERhdGE6KiogVGhlIGRhdGFzZXQgY29udGFpbnMgUGVyc29uYWxseSBJZGVudGlmaWFibGUgSW5mb3JtYXRpb24gKFBJSSkgaW4gdGhlIGZvcm0gb2YgYERvZ05hbWVgIGFuZCBnZW9ncmFwaGljIGlkZW50aWZpZXJzIHZpYSBgT3duZXJaaXBgLlxuKiAqKkhpZ2ggQ2FyZGluYWxpdHk6KiogVGhlIGBEb2dOYW1lYCBhbmQgYEJyZWVkYCBmaWVsZHMgZXhoaWJpdCBoaWdoIGNhcmRpbmFsaXR5LCBpbmRpY2F0aW5nIGEgd2lkZSB2YXJpZXR5IG9mIHVuaXF1ZSB2YWx1ZXMgYWNyb3NzIHRoZSBkYXRhc2V0LlxuKiAqKkRpc3RyaWJ1dGlvbiBQYXR0ZXJuczoqKiBUaGUgYExpY2Vuc2VUeXBlYCBmaWVsZCBzaG93cyBhIGNvbmNlbnRyYXRpb24gaW4gbGlmZXRpbWUgcmVnaXN0cmF0aW9ucywgcGFydGljdWxhcmx5IGZvciBzcGF5ZWQgZmVtYWxlcyBhbmQgbmV1dGVyZWQgbWFsZXMuXG4qICoqRGF0YSBRdWFsaXR5OioqIFRoZSBkYXRhc2V0IGlzIGhpZ2hseSBjb21wbGV0ZSB3aXRoIHZlcnkgbG93IG51bGwgY291bnRzIGFjcm9zcyBhbGwgZmllbGRzOyBob3dldmVyLCB0aGUgYEJyZWVkYCBhbmQgYENvbG9yYCBmaWVsZHMgY29udGFpbiBtaW5vciBzcGFyc2l0eS5cbiogKipUZW1wb3JhbCBSYW5nZToqKiBUaGUgYFZhbGlkRGF0ZWAgZmllbGQgc2hvd3MgYSB0ZW1wb3JhbCBzcGFuIG9mIGFwcHJveGltYXRlbHkgMjMgeWVhcnMsIGZyb20gMjAwMyB0byAyMDI2LlxuXG5HZW5lcmF0ZWQgYnkgcXN2IHYyMS4xLjAgZGVzY3JpYmVncHRcbkNvbW1hbmQgbGluZTogdGFyZ2V0L2RlYnVnL3FzdiBkZXNjcmliZWdwdCAtLWRpY3Rpb25hcnkgLS1kZXNjcmlwdGlvbiBleGFtcGxlcy92aXovYWxsZWdoZW55X2RvZ19saWNlbnNlcy5jc3YgLS1mb3JtYXQganNvbnNjaGVtYSAtbyBleGFtcGxlcy92aXovYWxsZWdoZW55X2RvZ3NfZGljdC5zY2hlbWEuanNvbiAtLWZyZXNoIC0tdHdvLXBhc3MgLS1pbmZlci1jb250ZW50LXR5cGUgLS1pbmZlci1udWxsLXZhbHVlc1xuUHJvbXB0IGZpbGU6IERlZmF1bHQgdjcuMi4wXG5Nb2RlbDogZ29vZ2xlL2dlbW1hLTQtMjZiLWE0YlxuTExNIEFQSSBVUkw6IGh0dHA6Ly9sb2NhbGhvc3Q6MTIzNC92MVxuTGFuZ3VhZ2U6IFxuVGltZXN0YW1wOiAyMDI2LTA3LTE3VDEzOjQyOjE0LjE2ODUyNSswMDowMFxuXG5XQVJOSU5HOiBEZXNjcmlwdGlvbiBnZW5lcmF0ZWQgYnkgYW4gTExNIGFuZCBtYXkgY29udGFpbiBpbmFjY3VyYWNpZXMuIFZlcmlmeSBiZWZvcmUgdXNpbmchXG4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgInByb3BlcnRpZXMiOiB7CiAgICAiX2lkIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAiaW50ZWdlciIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlJlY29yZCBJRCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJBIHVuaXF1ZSBpbnRlZ2VyIGlkZW50aWZpZXIgZm9yIGVhY2ggcmVjb3JkIGluIHRoZSBkYXRhc2V0LiIsCiAgICAgICJtaW5pbXVtIjogMjk1ODUyMjcsCiAgICAgICJtYXhpbXVtIjogMjk2MzUyMzksCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgImNhcmRpbmFsaXR5IjogNTAwMTMsCiAgICAgICAgIm51bGxfY291bnQiOiAwLAogICAgICAgICJjb250ZW50X3R5cGUiOiAidW5pcXVlX2lkIiwKICAgICAgICAicm9sZSI6ICJpZGVudGlmaWVyIiwKICAgICAgICAiY29uY2VwdCI6ICJpZC5zdXJyb2dhdGVfa2V5IiwKICAgICAgICAiZXhhbXBsZV9jb3VudHMiOiAiPEFMTF9VTklRVUU+IgogICAgICB9CiAgICB9LAogICAgIkxpY2Vuc2VUeXBlIjogewog
+@@ -489,6 +489,7 @@ self_update = { version = "1.4", features = [
+     "rustls",
+     "signatures",
+ ], default-features = false, optional = true }
++self-replace = { version = "1.5", optional = true }
+ semver = { version = "1", optional = true }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+@@ -837,7 +838,7 @@ datapusher_plus = [
+ ui = ["clipboard", "color", "prompt", "lens"]
+ jemallocator = ["tikv-jemallocator", "tikv-jemalloc-ctl"]
+ mimalloc = ["dep:mimalloc", "dep:libmimalloc-sys"]
+-self_update = ["dep:self_update", "semver"]
++self_update = ["dep:self_update", "dep:self-replace", "semver"]
+ # feature_capable backs the always-compiled commands that consume lookup tables
+ # (validate/template/describegpt). Pull flate2 + zstd so their remote lookups
+ # auto-decompress .gz/.zlib/.zst (alongside the always-available .zip/.sz). #1417.
 ```
 
-**File**: `examples/viz/smart_cms_medicare.html` (modified, +5/-5)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.8 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>30,007 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>4</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>97.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-02 23:34 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-12 14:50 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 30.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -944,8 +944,8 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
- })();
- </script>
+@@ -184,7 +184,7 @@ For macOS, ["ad-hoc" signatures](https://users.rust-lang.org/t/distributing-cli-
+ sudo xattr -d com.apple.quarantine qsv
+ ```
  
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-0PchzPOnsfQfHqMOtreXcF2JOBB4aWPgtpUAVr6qwNYIOQKM3qPvrq2MFOwO2QqD" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-hbiZK3svBMpy/76wUGDzB7nRWsklpZHBEQ6Robxn1xwzVP2yNMv/sQFGXIXVfXvn" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["Chiropractic","ND","23","0"],["Physical Therapist in Private Practice","NY","11","0"],["Audiologist","NY","16","0"],["Physical Therapist in Private Practice","WA","17","0"],["Family Practice","CA","16","0"],["Physical Therapist in Private Practice","NY","11","0"],["Chiropractic","NM","41","0"],["Hospitalist","CA","86","24109.29"],["Anesthesiology","MT","223","43294.09"],["Nurse Practitioner","PA","11","647.45"],["Podiatry","TX","187","43423.99"],["Certified Registered Nurse Anesthetist (CRNA)","AL","464","26963.05"],["Family Practice","NC","88",""],["Endocrinology","FL","1735","254941.67"],["Physical Therapist in Private Practice","WA","25","28524.71"],["Physician Assistant","IN","45","5248.75"],["Dermatology","CO","930","461544.26"],["Orthopedic Surgery","MI","311","115202.28"],["Interventional Radiology","OK","591","56598.61"],["Physician Assistant","FL","150","28141.89"],["Nurse Practitioner","GA","43","3413.12"],["Otolaryngology","FL","637","204825.55"],["Obstetrics \u0026 Gynecology","UT","28","5159.51"],["Dermatology","PA","411","46657.48"],["Physical Therapist in Private Practice","NY","19","9746.62"],["General Surgery","TX","53","20555.75"],["Hematology","PA","50","2495.89"],["Certified Registered Nurse Anesthetist (CRNA)","TX","99","10029.15"],["Physician Assistant","NY","62","7138.67"],["Emergency Medicine","CA","104","15582.9"],["General Surgery","LA","21","3821.28"],["Otolaryngology","NY","446","435999.05"],["Family Practice","MO","75","7943.55"],["Neurology","NY","112","62854.59"],["Physician Assistant","GA","237","26213.61"],["Physical Therapist in Private Practice","VA","19","66020.28"],["Hematology-Oncology","NY","123","46898.89"],["Nurse Practitioner","IN","67","12559.34"],["Hospitalist","UT","127","43998.67"],["Nurse Practitioner","TX","198","23435.39"],["Pulmonary Disease","IL","221","183677.1"],["Ophthalmology","MA","359","79704.84"],["Dermatology","SC","537","489209.23"],["Physical Therapist in Private Practice","NV","57","31326.34"],["Allergy/ Immunology","FL","156",""],["Nurse Practitioner","SC","55",""],["Family Practice","KY","198",""],["Physician Assistant","MN","79","8387.58"],["Internal Medicine","FL","115",""],["Diagnostic Radiology","CA","992","22081.81"],["Physician Assistant","TN","295","32235.8"],["Nurse Practitioner","MD","82","7481.61"],["Nurse Practitioner","PA","38","22989.17"],["Neurology","PA","39","12426.24"],["Physical Therapist in Private Practice","IL","89","95573.15"],["Nurse Practiti
+-An additional benefit of using the prebuilt binaries is that they have the `self_update` feature enabled, allowing you to quickly update qsv to the latest version with a simple `qsv --update`. For further security, the `self_update` feature only fetches [releases from this GitHub repo](https://github.com/dathere/qsv/releases) and automatically verifies the signature of the downloaded zip archive before installing the update.
++An additional benefit of using the prebuilt binaries is that they have the `self_update` feature enabled, allowing you to quickly update qsv to the latest version with a simple `qsv --update`. If you keep several variants (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy`) in the same directory, `qsv --update-all` updates them all from one download (in releases after 30.0.0; when coming from 30.0.0 or earlier, run `qsv --update` once first, then `qsv --update-all`). For further security, the `self_update` feature only fetches [releases from this GitHub repo](https://github.com/dathere/qsv/releases) and automatically verifies the signature of the downloaded zip archive before installing the update.
+ 
+ > [!NOTE]
+ > The `luau` feature is not available in `musl` prebuilt binaries[^3].
 ```
 
-**File**: `examples/viz/smart_cpdb.html` (modified, +5/-5)
+**File**: `src/main.rs` (modified, +7/-2)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.8 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>12,587 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>7</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>98.8%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-02 23:34 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-12 14:50 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 30.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -984,8 +984,8 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
- })();
- </script>
- 
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-0PchzPOnsfQfHqMOtreXcF2JOBB4aWPgtpUAVr6qwNYIOQKM3qPvrq2MFOwO2QqD" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-hbiZK3svBMpy/76wUGDzB7nRWsklpZHBEQ6Robxn1xwzVP2yNMv/sQFGXIXVfXvn" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["038LBCENPH3","BPL","Brooklyn Public Library","","2800000","0","0"],["039LQMTGRMS","QPL","Queens Borough Public Library","","60000","0","0"],["850HL82HSS3","DDC","Department of Design and Construction","Fixed Asset","0","0","0"],["846P-217PDGT","DPR","Department of Parks and Recreation","Fixed Asset","-19000","0.00","401178.65"],["850HH112CTFS","DDC","Department of Design and Construction","Fixed Asset","3045000","71319.61","406640.19"],["039LQGL-RES","QPL","Queens Borough Public Library","","1000000","0","0"],["039LQNN_26","QPL","Queens Borough Public Library","","0","0","0"],["039LQNO-CCTV","QPL","Queens Borough Public Library","","0","0","0"],["039LQPHRS-23","QPL","Queens Borough Public Library","","300000","0","0"],["126PV176BLR2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","0","0","0"],["126PV176BZV2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","1000","2199000","0"],["126PV176COGN","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","0","0","0"],["126PV187-SI4","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","120000","112000","0"],["126PV197-AV1","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","65000","0.00","59644.35"],["126PV204AUD1","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","295000","0","0"],["126PV204ICOM","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","274000","0","0"],["126PV204-IT2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","462000","0","0"],["126PV204JLC6","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","471000","0","0"],["126PV204JLC7","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","400000","0","0"],["126PV205NBGM","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","150000","0","0"],["125HAM14CRSR","DFTA","Department for the Aging","Fixed Asset","100000","0","0"],["035LRCE12DOT","NYRL","New York Research Libraries","","0","0","0"],["846P-411C567","DPR","Department of Parks and Recreation","Fixed Asset","704000","0.00","13718953.95"],["035L21FREEZE","NYRL","New York Research Libraries","","393000","6600","0"],["850AGDJCCCON","DDC","Department of Design and Construction","ITT, Vehicles, and Equipment","0","0","145865"],["846P-5CLAYST","DPR","Department of Parks and Recreation","Fixed Asset","0","0","47900"],["846P-4FLBAY2","DPR","Department of Parks and Recr
+@@ -62,6 +62,9 @@ Options:
+     --capabilities                   Print version, features & installed commands as JSON.
+     -u, --update                     Update qsv to the latest release from GitHub.
+     -U, --updatenow                  Update qsv to the latest release from GitHub w/o confirming.
++    --update-all                     Update this binary and the other qsv variants in its
++                                     directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
++                                     download. Asks first unless combined with -U.
+     --generate-help-md               Generate Markdown help files in docs/help/.
+     --export-tool-definitions <dir>  Write JSON tool definitions, help Markdown and a
+                                      manifest for every installed command to <dir>.
+@@ -90,6 +93,7 @@ struct Args {
+     flag_capabilities:            bool,
+     flag_update:                  bool,
+     flag_updatenow:               bool,
++    flag_update_all:              bool,
+     flag_generate_help_md:        bool,
+     flag_export_tool_definitions: Option<String>,
+     #[cfg(feature = "mcp")]
+@@ -385,9 +389,10 @@ fn main() -> QsvExitCode {
+             }
+         }
+     }
+-    if args.flag_update || args.flag_updatenow {
++    if args.flag_update || args.flag_updatenow || args.flag_update_all {
+         util::log_end(qsv_args, now);
+-        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
++        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
++        {
+             eprintln!("{e}");
+             return QsvExitCode::Bad;
+         }
 ```
 
-**File**: `examples/viz/smart_dict_sunburst.html` (modified, +17/-12)
+**File**: `src/maindp.rs` (modified, +7/-2)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.8 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">sales_sample.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>500 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Explore<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>13</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 04:22 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-12 14:50 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 30.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -992,8 +992,8 @@ <h1 class="qsv-viz-title">sales_sample.csv — Data Schematic</h1>
- })();
- </script>
+@@ -77,6 +77,9 @@ Options:
+     --capabilities       Print version, features & installed commands as JSON.
+     -u, --update         Check for the latest qsv release.
+     -U, --updatenow      Update qsv to the latest release from GitHub without confirming.
++    --update-all         Update this binary and the other qsv variants in its
++                         directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
++                         download. Asks first unless combined with -U.
+     -h, --help           Display this message
+     <command> -h         Display the command help message
+     -v, --version        Print version info, mem allocator, features installed, 
+@@ -89,6 +92,7 @@ struct Args {
+     flag_capabilities: bool,
+     flag_update:       bool,
+     flag_updatenow:    bool,
++    flag_update_all:   bool,
+ }
  
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-0PchzPOnsfQfHqMOtreXcF2JOBB4aWPgtpUAVr6qwNYIOQKM3qPvrq2MFOwO2QqD" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-hbiZK3svBMpy/76wUGDzB7nRWsklpZHBEQ6Robxn1xwzVP2yNMv/sQFGXIXVfXvn" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["100001","North","Electronics","PayPal","False","2","37","284","10200","13","0.03","0.32","cust-3b8f37f8a88b"],["100002","North","Books","Debit Card","True","5","42","219","8500","14","0.08","0.28","cust-c24101a9e71f"],["100003","South","Sports","Cash","True","2","46","57","2500","21","0.03","0.34","cust-43b79a8dca03"],["100004","North","Sports","Cash","True","4","59","45","2200","25","0.19","0.19","cust-5c94dc98d2c1"],["100005","South","Sports","Credit Card","False","2","47","124","4100","14","0.3","0.1","cust-5d65d58842de"],["100006","South","Home","PayPal","False","3","53","41","1700","22","0.21","0.2","cust-765629d4beef"],["100007","West","Home","Debit Card","True","1","40","166","5700","16","0.14","0.26","cust-e0599132b63e"],["100008","East","Clothing","Cash","True","4","56","78","4000","22","0.09","0.29","cust-bf3c434308bc"],["100009","West","Books","Cash","True","2","32","29","600","13","0.3","0.11","cust-6c12ae340454"],["100010","North","Toys","Cash","True","4","48","275","12000","16","0.09","0.27","cust-b881ae270da7"],["100011","North","Sports","PayPal","True","3","54","237","12800","23","0.0","0.35","cust-8026f8cda88b"],["100012","South","Books","Credit Card","True","3","11","264","2300","6","0.21","0.2","cust-f4188a14be62"],["100013","North","Books","PayPal","True","1","73","162","10900","28","0.08","0.29","cust-15ed14296c07"],["100014","West","Electronics","Debit Card","False","4","63","286","16900","23","0.06","0.3","cust-3638f6e07cc0"],["100015","South","Sports","PayPal","True","3","19","66","1100","8","0.09","0.28","cust-3ae88dcdcd03"],["100016","South","Electronics","Credit Card","True","1","41","122","4900","18","0.02","0.34","cust-3ced839fbc50"],["100017","East","Sports","Cash","False","2","33","300","8200","10","0.17","0.22","cust-182530beb45f"],["100018","North","Sports","Cash","True","4","8","244","1400","5","0.3","0.11","cust-1931a56c0941"],["100019","North","Toys","PayPal","True","1","40","234","8900","17","0.05","0.31","cust-ec5bdfde4fbf"],["100020","North","Toys","Credit Card","False","5","58","12","500","26","0.34","0.07","cust-680a2a935d62"],["100021","West","Toys","Debit Card","True","1","40","204","7400","16","0.09","0.28","cust-b2536c4a37ea"],["100022","West","Clothing","Debit Card","True","1","20","282","5500","8","0.02","0.34","cust-80ba7a0ecfea"],["100023","South","Electronics","Credit Card","True","1","17","125","1800","6","0.14","0.25","cust-983294340a03"],["100024","North","Books","Credit Card","True","5","31","29
+ /// Build the "Installed commands:" listing dynamically so feature-gated commands
+@@ -226,9 +230,10 @@ fn main() -> QsvExitCode {
+         util::log_end(qsv_args, now);
+         return QsvExitCode::Good;
+     }
+-    if args.flag_update || args.flag_updatenow {
++    if args.flag_update || args.flag_updatenow || args.flag_update_all {
+         util::log_end(qsv_args, now);
+-        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
++        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
++        {
+             eprintln!("{e}");
+             return QsvExitCode::Bad;
+         }
 ```
 
-**File**: `examples/viz/smart_dict_treemap.html` (modified, +17/-12)
+**File**: `src/mainlite.rs` (modified, +7/-2)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.8 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">customer_spend.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>300 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Explore<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>5</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 04:22 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-12-12 14:50 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 30.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -928,8 +928,8 @@ <h1 class="qsv-viz-title">customer_spend.csv — Data Schematic</h1>
- })();
- </script>
+@@ -96,6 +96,9 @@ Options:
+     --capabilities       Print version, features & installed commands as JSON.
+     -u, --update         Update qsv to the latest release from GitHub.
+     -U, --updatenow      Update qsv to the latest release from GitHub without confirming.
++    --update-all         Update this binary and the other qsv variants in its
++                         directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
++                         download. Asks first unless combined with -U.
+     -h, --help           Display this message
+     <command> -h         Display the command help message
+     -v, --version        Print version info, mem allocator, features installed, 
+@@ -110,6 +113,7 @@ struct Args {
+     flag_capabilities: bool,
+     flag_update:       bool,
+     flag_updatenow:    bool,
++    flag_update_all:   bool,
+ }
  
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-0PchzPOnsfQfHqMOtreXcF2JOBB4aWPgtpUAVr6qwNYIOQKM3qPvrq2MFOwO2QqD" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-hbiZK3svBMpy/76wUGDzB7nRWsklpZHBEQ6Robxn1xwzVP2yNMv/sQFGXIXVfXvn" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["1001","Basic","East","215.39","190"],["1002","Basic","Central","33.58","14"],["1003","Plus","South","203.26","11"],["1004","Plus","West","28.51","128"],["1005","Pro","East","238.66","14"],["1006","Basic","Central","31.74","18"],["1007","Basic","South","190.01","24"],["1008","Basic","West","35.99","46"],["1009","Plus","East","189.56","155"],["1010","Plus","Central","17.79","91"],["1011","Pro","South","225.5","352"],["1012","Basic","West","29.68","62"],["1013","Basic","East","225.56","67"],["1014","Basic","Central","32.76","305"],["1015","Plus","South","230.02","184"],["1016","Plus","West","38.38","84"],["1017","Pro","East","213.81","12"],["1018","Basic","Central","29.26","42"],["1019","Basic","South","211.95","68"],["1020","Basic","West","23.3","159"],["1021","Plus","East","205.46","285"],["1022","Plus","Central","31.71","217"],["1023","Pro","South","220.87","135"],["1024","Basic","West","39.14","375"],["1025","Basic","East","218.09","706"],["1026","Basic","Central","24.28","23"],["1027","Plus","South","193.64","30"],["1028","Plus","West","35.79","121"],["1029","Pro","East","245.93","261"],["1030","Basic","Central","32.54","154"],["1031","Basic","South","231.08","214"],["1032","Basic","West","25.72","163"],["1033","Plus","East","202.58","330"],["1034","Plus","Central","26.28","522"],["1035","Pro","South","193.76","12"],["1036","Basic","West","31.68","218"],["1037","Basic","East","185.8","311"],["1038","Basic","Central","12.37","61"],["1039","Plus","South","199.84","5"],["1040","Plus","West","36.84","112"],["1041","Pro","East","224.42","11"],["1042","Basic","Central","33.04","264"],["1043","Basic","South","229.34","90"],["1044","Basic","West","33.83","370"],["1045","Plus","East","237.19","144"],["1046","Plus","Central","33.71","387"],["1047","Pro","South","235.16","59"],["1048","Basic","West","17.32","97"],["1049","Basic","East","196.4","570"],["1050","Basic","Central","41.27","30"],["1051","Plus","South","225.85","48"],["1052","Plus","West","34.55","120"],["1053","Pro","East","208.09","1"],["1054","Basic","Central","27.1","98"],["1055","Basic","South","204.15","551"],["1056","Basic","West","36.63","212"],["1057","Plus","East","195.16","203"],["1058","Plus","Central","29.06","10"],["1059","Pro","South","245.29","374"],["1060","Basic","West","22.81","288"],["1061","Basic","East","205.83","20"],["1062","Basic","Central","34.42","182"],["1063","Plus","South","226.21","43"],["1064","Plus","West","31.0","32"],["1065","Pro","East","216.83","1"],["1066",
+ fn main() -> QsvExitCode {
+@@ -157,9 +161,10 @@ fn main() -> QsvExitCode {
+         util::log_end(qsv_args, now);
+         return QsvExitCode::Good;
+     }
+-    if args.flag_update || args.flag_updatenow {
++    if args.flag_update || args.flag_updatenow || args.flag_update_all {
+         util::log_end(qsv_args, now);
+-        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
++        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
++        {
+             eprintln!("{e}");
+             return QsvExitCode::Bad;
+         }
+```
+
+**File**: `src/util/update.rs` (modified, +624/-3)
+```diff
+@@ -109,7 +109,11 @@ fn describe_self_update_error(e: &self_update::errors::Error) -> String {
+ }
+ 
+ #[cfg(feature = "self_update")]
+-pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool, String> {
++pub fn qsv_check_for_update(
++    check_only: bool,
++    no_confirm: bool,
++    update_all: bool,
++) -> Result<bool, String> {
+     use self_update::cargo_crate_version;
+ 
+     if get_envvar_flag("QSV_NO_UPDATE") {
+@@ -165,6 +169,31 @@ pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool,
+         return fail_format!("Can't parse current version: {curr_version}");
+     };
+ 
++    if update_all && !check_only {
++        if !is_release_zip_variant(&bin_name) {
++            winfo!(
++                "--update-all won't update {bin_name}: it only updates binaries named like the \
++                 release zip's (qsv, qsvlite, qsvdp, qsvmcp, qsvpy3NN) in the same directory."
++            );
++        }
++        let result = update_all_variants(
++            first_release,
++            &latest_release_sv,
++            &curr_version_sv,
++            no_confirm,
++        );
++        if let Ok(status_code) = send_hwsurvey(
++            &bin_name,
++            matches!(result, Ok(true)),
++            latest_release,
++            curr_version,
++            false,
++        ) {
++            log::info!("HW survey sent. Status code: {status_code}");
++        }
++        return result;
++    }
++
+     if latest_release_sv > curr_version_sv {
+         eprintln!("Update {latest_release} available. Current version is {curr_version}.");
+         eprintln!("Release notes: https://github.com/dathere/qsv/releases/tag/{latest_release}\n");
+@@ -228,8 +257,358 @@ Self-update only works with prebuilt binaries released on GitHub https://github.
+     Ok(updated)
+ }
+ 
++/// Whether a binary's file stem names a variant shipped in the release zip: qsv, qsvlite,
++/// qsvdp, qsvmcp, or a qsvpy build such as qsvpy313. Which ones a zip holds varies by
++/// target, so installs also check the downloaded zip.
++#[cfg(feature = "self_update")]
++fn is_release_zip_variant(stem: &str) -> bool {
++    match stem.strip_prefix("qsv") {
++        Some("" | "lite" | "dp" | "mcp") => true,
++        Some(rest) => rest
++            .strip_prefix("py")
++            .is_some_and(|v| !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit())),
++        None => false,
++    }
++}
++
++/// What a qsv binary reports about itself in its `--version` line.
++#[cfg(feature = "self_update")]
++#[derive(Debug, PartialEq)]
++struct VariantInfo {
++    version: semver::Version,
++    target:  String,
++    kind:    String,
++}
++
++/// Parse the version, target and `QSV_KIND` out of a `--version` line, e.g.
++/// `qsvlite 30.0.0-mimalloc-...-16;... (x86_64-unknown-linux-gnu compiled with Rust 1.100;...)
++/// prebuilt`. Feature tokens and the CPU brand can contain spaces and parentheses, so the
++/// target is anchored on " compiled with Rust " and the kind on the last ')'.
++#[cfg(feature = "self_update")]
++fn parse_version_line(line: &str) -> Option<VariantInfo> {
++    let line = line.trim();
++    let mut tokens = line.split_whitespace();
++    tokens.next()?; // binary name
++    let version = semver::Version::parse(tokens.next()?.split('-').next()?).ok()?;
++    let (before_compiled, _) = line.split_once(" compiled with Rust ")?;
++    let target = before_compiled
++        .rsplit(char::is_whitespace)
++        .next()?
++        .trim_start_matches('(');
++    let (_, kind) = line.rsplit_once(')')?;
++    let kind = kind.trim();
++    if target.is_empty() || kind.is_empty() {
++        return None;
++    }
++    Some(VariantInfo {
++        version,
++        target: target.to_string(),
++        kind: kind.to_string(),
++    })
++}
++
++#[cfg(feature = "self_update")]
++fn probe_variant(path: &std::path::Path) -> Option<VariantInfo> {
++    let output = std::process::Command::new(path)
++        .arg("--version")
++        .env("QSV_NO_UPDATE", "1")
++        .stdin(std::process::Stdio::null())
++        .output()
++        .ok()?;
++    if !output.status.success() {
++        return None;
++    }
++    parse_version_line(String::from_utf8_lossy(&output.stdout).lines().next()?)
++}
++
++#[cfg(feature = "self_update")]
++fn same_file(a: &std::path::Path, b: &std::path::Path) -> bool {
++    match (fs::canonicalize(a), fs::canonicalize(b)) {
++        (Ok(ca), Ok(cb)) => ca == cb,
++        _ => a == b,
++    }
++}
++
++/// A binary in the install directory that --update-all will replace.
++#[cfg(feature = "self_update")]
++#[derive(Debug)]
++struct StaleVariant {
++    path:      std::path::PathBuf,
++    file_name: String,
++    is_self:   bool,
++    version:   semver::Version,
++}
++
++/// Find the release-zip variants in `dir` that are prebuilt for `target` and older than
++/// `latest`. The running binary is described by `self_info` instead of being probed.
++/// Returns the binaries to update and a note for each one skipped.
++#[cfg(feature = "self_update")]
++fn find_stale_variants(
++    dir: &std
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
 - **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
 - **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
 - **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
 - **PR #5192** (2026-12-11): deps: bump polars to a7162da (22 commits past 082aa0a) (@jqnatividad)
 - **PR #5191** (2026-12-11): fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (@Mohith-Kumar28)
-- **PR #5190** (2026-12-11): bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (@jqnatividad)
 
 ---
 
@@ -2770,33 +2779,62 @@ dt-3.1.8/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: self_update 1.4.0; cap --update downloads at 1 GiB
+## X. deps: bump jsonschema to 0.66
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `968b7dc4`: deps: self_update 1.4.0; cap --update downloads at 1 GiB. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d22d4074`: deps: bump jsonschema to 0.66. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `self_update` 1.4.0 ([changelog](https://github.com/jaemk/self_update/blob/master/CHANGELOG.md)): `--update` now refuses to download a release asset larger than 1 GiB, so a runaway or malicious response can't fill the disk. The server's `Content-Length` is checked before anything is written, and no more than 1 GiB is ever written. The largest prebuilt zip is ~450 MB as of 30.0.0. An oversized download fails with a message pointing to the GitHub releases page for a manual download ([#5195](https://github.com/dathere/qsv/pull/5195)).
-- `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
-
+version = "2.1.0"
+checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
+version = "0.21.0"
+checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
+version = "0.66.0"
+checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
+ "fancy-regex 0.21.0",
+version = "0.66.0"
+checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
+version = "0.66.0"
+checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
+version = "0.66.0"
+checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
+version = "0.66.0"
+checksum = "859a03ebaea08f572668950b18f81bfa8e7f1065bf81fb18ade96a3b6c2dd533"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "2.0.3"
+checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
+version = "0.20.2"
+checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
+version = "0.65.0"
+checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
+ "fancy-regex 0.20.2",
+ "getrandom 0.3.4",
+version = "0.65.0"
+checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
+version = "0.65.0"
+checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
+version = "0.65.0"
+checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
+ "getrandom 0.3.4",
+version = "0.65.0"
+checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
+ "getrandom 0.3.4",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `968b7dc4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d22d4074` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

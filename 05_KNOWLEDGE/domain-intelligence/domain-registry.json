@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T15:21:29.249Z",
+  "last_updated": "2026-12-13T15:36:13.923Z",
   "total_records": 4012,
   "domains": {
     "A": {
@@ -10745,8 +10745,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4e29f8bf67ea52904d2c7a8d0c22568b5200591b4a5ec0fba9939e9e4fad1131",
-      "created_at": "2026-12-13T14:47:39.966Z"
+      "content_hash": "aa99cb871abd23570f7c7ab95f1d91f2497c13b29b572e32d50ed094d76ffe2e",
+      "created_at": "2026-12-13T15:36:13.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11519,8 +11519,8 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-bfs-best-face-swap-research-knowledge-intelligence-alissonerdx-bf.md",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
-      "content_hash": "c1187b8f4380f755ed9eae2154bb433ec0d1792841b12fa7c6a0cce2d285d501",
-      "created_at": "2026-12-11T20:04:12.167Z"
+      "content_hash": "f5f291a26474ce762f166f0803198fa8dc1b7c7ff242378f0c55eb3db454ff52",
+      "created_at": "2026-12-13T15:35:48.647Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-core-invariants",
@@ -14069,8 +14069,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "3218a71972b0d413da52e98eda5edd6e3b5368a88f9c54dc78ee9182ef9750a2",
-      "created_at": "2026-12-13T02:41:09.730Z"
+      "content_hash": "990a882420f4dd054bc3334f0041ed71380070f2ff9a09c3f1f47a28e45948c9",
+      "created_at": "2026-12-13T15:36:06.288Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14138,8 +14138,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "ccdb244b4a8be415a6dc913303fbd90257275971064ab2348b16d7199dcdeb8b",
-      "created_at": "2026-12-13T02:41:19.497Z"
+      "content_hash": "37a09594f438381371f29fd539224e0ff05bceb3137b65c6e8525dfceeb1276d",
+      "created_at": "2026-12-13T15:36:12.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -31890,8 +31890,8 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-bfs-best-face-swap-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
-      "content_hash": "9c3be152472fb4a61b44024786f19efafda060694fa08d93ca98ac426d46a165",
-      "created_at": "2026-12-11T20:04:28.095Z"
+      "content_hash": "b322ce72ec686a28d97f73f233553248599cb741ae4e99acbbb9a943b4d16941",
+      "created_at": "2026-12-13T15:36:09.919Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-core-invariants",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T15:21:20.706Z",
-  "total_cycles_completed": 17596,
-  "total_learnings_persisted": 17596,
-  "total_rules_promoted": 15015,
+  "last_updated": "2026-12-13T15:36:05.711Z",
+  "total_cycles_completed": 17598,
+  "total_learnings_persisted": 17598,
+  "total_rules_promoted": 15016,
   "history": [
-    {
-      "timestamp": "2026-12-12T15:45:21.938Z",
-      "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T15:45:24.529Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T15:57:27.727Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-13T15:21:20.706Z",
       "repository": "software-mansion/react-native-reanimated",
       "learningId": "learn-github-software-mansion-react-native-reanimated",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T15:35:48.338Z",
+      "repository": "Alissonerdx/BFS-Best-Face-Swap",
+      "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T15:36:05.711Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

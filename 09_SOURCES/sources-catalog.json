@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "90403bbe231eee2dbef2b42c8f6df33a2e8d3188ca84935358dfb48655b41b08",
-    "lastHarvestedAt": "2026-12-11T20:04:11.855Z",
+    "contentHash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
+    "lastHarvestedAt": "2026-12-13T15:35:48.333Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "968b7dc4",
+    "sourceVersion": "d22d4074",
     "license": "NOASSERTION",
-    "contentHash": "74a0f0b579b784ed3f21acbbb79f86217de320ab56255578e0fbae4c1089c3d9",
-    "lastHarvestedAt": "2026-12-13T02:41:08.904Z",
+    "contentHash": "2c0dcabeddc1b801059219c909e5d09b349f8deaab1f14cee79b74f9058a75f3",
+    "lastHarvestedAt": "2026-12-13T15:36:05.706Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {

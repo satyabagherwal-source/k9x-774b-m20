@@ -18667,3 +18667,5 @@
 | `CYCLE-20261213-2ENY` | `2026-12-13T15:01:55.774Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`1370d3a3...`) |
 | `CYCLE-20261213-R718` | `2026-12-13T15:21:12.284Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`acfb27f0...`) |
 | `CYCLE-20261213-RDIT` | `2026-12-13T15:21:20.693Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13872` | Yes (`8712285f...`) |
+| `CYCLE-20261213-9YZT` | `2026-12-13T15:35:48.329Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`abb6d7b2...`) |
+| `CYCLE-20261213-ACEE` | `2026-12-13T15:36:05.702Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13873` | Yes (`2c0dcabe...`) |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T15:21:24.772Z",
-    "lastVerified": "2026-12-13T15:21:24.772Z",
+    "lastChecked": "2026-12-13T15:36:09.344Z",
+    "lastVerified": "2026-12-13T15:36:09.344Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,11 +98,21 @@
     "lastVerified": "2026-12-13T06:46:49.980Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-13T14:35:58.158Z",
-    "revisionIdentifier": "968b7dc4",
-    "lastVerified": "2026-12-13T14:35:58.158Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T15:36:04.213Z",
+    "lastVerified": "2026-12-13T15:36:04.213Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "2c0dcabeddc1b801059219c909e5d09b349f8deaab1f14cee79b74f9058a75f3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -614,9 +624,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-13T08:24:30.185Z",
+    "lastChecked": "2026-12-13T15:35:54.787Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-13T08:24:30.185Z"
+    "lastVerified": "2026-12-13T15:35:54.787Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2242,5 +2252,50 @@
     "lastChecked": "2026-12-13T15:21:20.935Z",
     "revisionIdentifier": "bea6675e",
     "lastVerified": "2026-12-13T15:21:20.935Z"
+  },
+  "orf-gping": {
+    "name": "gping",
+    "officialUrl": "https://github.com/orf/gping",
+    "lastChecked": "2026-12-13T15:35:44.788Z",
+    "revisionIdentifier": "32c80e01",
+    "lastVerified": "2026-12-13T15:35:44.788Z"
+  },
+  "hf-alissonerdx-bfs-best-face-swap": {
+    "name": "Alissonerdx/BFS-Best-Face-Swap",
+    "officialUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T15:35:47.433Z",
+    "lastVerified": "2026-12-13T15:35:47.433Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
+    "contentHash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "akveo-react-native-ui-kitten": {
+    "name": "react-native-ui-kitten",
+    "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
+    "lastChecked": "2026-12-13T15:35:49.938Z",
+    "revisionIdentifier": "e73dce62",
+    "lastVerified": "2026-12-13T15:35:49.938Z"
+  },
+  "beclab-olares": {
+    "name": "Olares",
+    "officialUrl": "https://github.com/beclab/Olares",
+    "lastChecked": "2026-12-13T15:35:52.382Z",
+    "revisionIdentifier": "4a598bf2",
+    "lastVerified": "2026-12-13T15:35:52.382Z"
+  },
+  "liyupi-yu-ai-agent": {
+    "name": "yu-ai-agent",
+    "officialUrl": "https://github.com/liyupi/yu-ai-agent",
+    "lastChecked": "2026-12-13T15:35:57.243Z",
+    "revisionIdentifier": "8b08b4bd",
+    "lastVerified": "2026-12-13T15:35:57.243Z"
   }
 }
