@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-RDZS",
-    "timestamp": "2026-12-11T19:29:57.400Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "a965ef72feba4c3d01ee8c91a28540baeeef532f93ca57445aec0c498dd87dcb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-RFKL",
-    "timestamp": "2026-12-11T19:29:59.445Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-3LHL",
     "timestamp": "2026-12-11T19:39:26.985Z",
     "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -7492,6 +7462,36 @@
     "contentHash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-49U8",
+    "timestamp": "2026-12-13T21:35:17.456Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "ad27c844474adce4ed2a573ec8b73057100495cc0046190c38585f5c5ad7ff09",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-4CFO",
+    "timestamp": "2026-12-13T21:35:20.820Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "2b9275245ae3e10fb45fd0ee76edf1ad171fed2bb9b2c3f44707577f8226bb08",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

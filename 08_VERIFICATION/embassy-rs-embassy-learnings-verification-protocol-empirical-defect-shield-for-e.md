@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T01:48:29.562Z",
+  "timestamp": "2026-12-13T21:35:29.944Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-embassy-rs-embassy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [embassy-rs-embassy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T01:48:29.562Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T21:35:29.944Z`  
 > **Learning ID**: `LEARN-EVO-embassy-rs-embassy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `7a3c6226`  
+> **Source Version**: `70938e8a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T01:48:17.526Z  
+> **Timestamp**: 2026-12-13T21:35:18.671Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T01:48:17.517Z  
+> **Harvest Timestamp**: 2026-12-13T21:35:18.664Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10216 stars
+- **Stars / Engagement**: 10220 stars
 
 ---
 
@@ -1551,14 +1551,14 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7814** (2026-12-11): **executor: fix several unsoundnesses**
-  *Symptoms*: - **executor: read poll_fn before clearing RUN_QUEUED** - **executor: don't poll a task again if its future's destructor panics** - **executor: initialize InterruptExecutor before publishing started** - **executor: access the Cortex-M task state only with inline assembly** - **executor: add the unsafe-assume-single-core feature** 
-
-- **Issue #7813** (2026-12-11): **Fix typo in AI guidelines**
-  *Symptoms*: 
+- **Issue #7817** (2026-12-13): **fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR**
+  *Symptoms*: The RADIO can report CrcOk for a frame whose PHR is shorter than the FCS. receive() then returned Ok, and Packet::len() underflowed and panicked.  Check the PHR before the CRC status and return the new Error::InvalidLength(u8) for a PHR outside 2..=127.  Fixes [#7816](https://github.com/embassy-rs/embassy/issues/7816)
   **Post-Mortem & Fix Analysis**:
-  > 👋 Hi @Finomnis, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
-  > @embassy-bot thanks for reminding me we now have AI guidelines, I didn't know.
+  > 👋 Hi @bobsrac, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
+  > Yes, it was drafted by AI, but I edited and reviewed.  I'll not use AI to draft such PR text in the future.  Thanks for the heads up on that policy.  
+
+- **Issue #7816** (2026-12-13): **embassy-nrf ieee802154: `receive()` returns `Ok` for frames with PHR < 2, then `Packet::len()` underflows and panics**
+  *Symptoms*: ### Summary  `Radio::receive()` returns `Ok(())` whenever `CRCSTATUS == CrcOk` and never checks the received PHY header (PHR), which is packet length. `Packet::len()` then computes `buffer[PHY_HDR] - CRC` in `u8`.  The nRF52840 RADIO occasionally reports `CrcOk` for a received frame whose PHR is 0 or 1. On such a frame:  - **With `overflow-checks = true`,** `len()` panics. - **Without overflow checks,** `len()` wraps to 254 or 255, and `Deref`   (`&self.buffer[DATA][..len]`) panics on the out-of-range slice.  Either way, a single stray frame on the channel can take down any device that uses `Radio::receive`.  Affected code on `main` (86c47b42db84f41dc104373cd9b1ddfe1a2f92da), and identically in 0.8.0 and 0.9.0:  - `receive()`: https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs#L317-L352 - `Packet::len()`: https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs#L492-L494 - `Deref`: https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs#L523-L525  ### How it was observed  The test used [nRF52840 dongles](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle) on channel 26, with embassy-nrf 0.8.0 receivers.  **Source.** One dongle switched its RADIO to a raw layout: no length field (`LFLEN = 0`), CRC disabled, static length 3. It then sent `[PHR, a, b]`, with PHR = 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1575,339 +1575,85 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45aac93f` (2026-12-11)
-**Commit Message**: executor: don't poll a task again if its future's destructor panics
+### Incident Patch 1: `6d5e71db` (2026-12-12)
+**Commit Message**: fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR
 
-Switch poll_fn to poll_exited before dropping the future. If the
-destructor panics, the task stays spawned forever instead of polling the
-dropped future again.
+The RADIO can report CrcOk for a frame whose PHR is shorter than the FCS.
+receive() then returned Ok, and Packet::len() underflowed and panicked.
 
-**File**: `embassy-executor/CHANGELOG.md` (modified, +1/-0)
+Check the PHR before the CRC status and return the new
+Error::InvalidLength(u8) for a PHR outside 2..=127.
+
+Fixes #7816
+
+**File**: `embassy-nrf/CHANGELOG.md` (modified, +1/-0)
 ```diff
 @@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  <!-- next-header -->
  ## Unreleased - ReleaseDate
  
-+- Fix a task's future being polled again after its destructor panicked, when the panic is caught and the executor is polled again.
- - Fix a race where an executor could poll a task that another executor or interrupt had just spawned again in the same task storage.
- - Expose `raw::try_task_from_waker` to identify the task in a trace callback that accepts arbitrary wakers.
- - With the `metadata-name` feature, `#[task]` names the task after its function, or after the
++- fixed: `radio::ieee802154`: `Radio::receive` returns the new `Error::InvalidLength` for a received PHR outside 2..=127 instead of `Ok`, so `Packet::len` can no longer underflow and panic on a false `CrcOk` (#7816).
+ - changed: USB: the `usbhs` driver makes a high-speed device. It needs the `high-speed` feature of embassy-usb; without it `embassy_usb::Builder::new` panics.
+ - fixed: clear inherited GPIO wake sources in `init()` so unhandled pins do not block async GPIO PORT interrupts.
+ - added: support for nrf54lm20b (`nrf54lm20b-app-s` feature). It shares the nrf54lm20a drivers and additionally has the `AXONS` interrupt.
 ```
 
-**File**: `embassy-executor/src/raw/mod.rs` (modified, +6/-4)
+**File**: `embassy-nrf/src/radio/ieee802154.rs` (modified, +9/-1)
 ```diff
-@@ -277,14 +277,16 @@ impl<F: Future + 'static> TaskStorage<F> {
-                 #[cfg(feature = "trace")]
-                 let exec_ptr: *const SyncExecutor = this.raw.executor.load(Ordering::Relaxed);
- 
--                // As the future has finished and this function will not be called
--                // again, we can safely drop the future here.
--                this.future.drop_in_place();
--
-                 // We replace the poll_fn with a despawn function, so that the task is cleaned up
-                 // when the executor polls it next.
-+                // We do it before dropping the future, so it is never polled or dropped again if drop panics.
-+                // If that happens we just leak the task for now.
-                 this.raw.poll_fn.set(Some(poll_exited));
- 
-+                // As the future has finished and this function will not be called
-+                // again, we can safely drop the future here.
-+                this.future.drop_in_place();
-+
-                 // Make sure we despawn last, so that other threads can only spawn the task
-                 // after we're done with it.
-                 this.raw.state.despawn();
-```
-
----
-
-### Incident Patch 2: `7a3c6226` (2026-12-11)
-**Commit Message**: Merge pull request #7814 from embassy-rs/executor-unsoundness-fixes
-
-executor: fix several unsoundnesses
-
-**File**: `docs/examples/basic/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
- 
- publish = false
- [dependencies]
--embassy-executor = { version = "0.10.0", path = "../../../embassy-executor", features = ["defmt", "platform-cortex-m", "executor-thread", "executor-interrupt"] }
-+embassy-executor = { version = "0.10.0", path = "../../../embassy-executor", features = ["defmt", "platform-cortex-m", "executor-thread"] }
- embassy-time = { version = "0.5.2", path = "../../../embassy-time", features = ["defmt"] }
- embassy-nrf = { version = "0.11.0", path = "../../../embassy-nrf", features = ["defmt", "nrf52840", "time-driver-rtc1"] }
- 
-```
-
-**File**: `docs/examples/layer-by-layer/blinky-async/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ publish = false
- cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
- cortex-m-rt = "0.7"
- embassy-stm32 = { version = "0.6.0", path = "../../../../embassy-stm32", features = ["stm32l475vg", "memory-x"]  }
--embassy-executor = { version = "0.10.0", path = "../../../../embassy-executor", features = ["platform-cortex-m", "executor-thread", "executor-interrupt"] }
-+embassy-executor = { version = "0.10.0", path = "../../../../embassy-executor", features = ["platform-cortex-m", "executor-thread"] }
- 
- defmt = "1.0.1"
- defmt-rtt = "1.0.0"
-```
-
-**File**: `embassy-executor/CHANGELOG.md` (modified, +5/-0)
-```diff
-@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- <!-- next-header -->
- ## Unreleased - ReleaseDate
- 
-+- Added the `unsafe-assume-single-core` feature, which removes memory barriers from polling and waking tasks on Cortex-M when the program runs on a single core.
-+- `executor-interrupt` and the RISC-V thread executor now require `unsafe-assume-single-core`.
-+- Fix `InterruptExecutor::spawner()` returning a spawner for an uninitialized executor when called while `start()` runs, for example from a higher-priority interrupt.
-+- Fix a task's future being polled again after its destructor panicked, when the panic is caught and the executor is polled again.
-+- Fix a race where an executor could poll a task that another executor or interrupt had just spawned again in the same task storage.
- - Expose `raw::try_task_from_waker` to identify the task in a trace callback that accepts arbitrary wakers.
- - With the `metadata-name` feature, `#[task]` names the task after its function, or after the
-   new `name = "..."` argument. A name set on the token afterwards overrides it. The default is set
-```
-
-**File**: `embassy-executor/Cargo.toml` (modified, +48/-35)
-```diff
-@@ -18,54 +18,58 @@ build = [
-     {target = "thumbv7em-none-eabi", features = ["log"]},
-     {target = "thumbv7em-none-eabi", features = ["defmt"]},
-     {target = "thumbv6m-none-eabi", features = ["defmt"]},
--    {target = "thumbv6m-none-eabi", features = ["platform-cortex-m", "defmt", "executor-interrupt", "executor-thread"]},
-+    {target = "thumbv6m-none-eabi", features = ["platform-cortex-m", "defmt", "executor-interrupt", "executor-thread", "unsafe-assume-single-core"]},
-     {target = "thumbv7em-none-eabi", features = ["platform-cortex-m"]},
-     {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "trace"]},
-     {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-thread"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-priority"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-priority", "scheduler-deadline"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-deadline"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "scheduler-priority", "scheduler-deadline"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "scheduler-deadline"]},
--    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-priority", "scheduler-deadline", "trace"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-priority", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-priority", "scheduler-deadline", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-deadline", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "scheduler-priority", "scheduler-deadline", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "scheduler-deadline", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-interrupt", "executor-thread", "embassy-time-driver", "scheduler-priority", "scheduler-deadline", "trace", "unsafe-assume-single-core"]},
-+    {target = "thumbv7em-none-eabi", features = ["platform-cortex-m", "executor-thread", "unsafe-assume-single-core"]},
-+    {target = "thumbv8m.main-none-eabihf", features = ["platform-cortex-m", "executor-thread"]},
-+    {target = "thumbv8m.main-none-eabihf", features = ["platform-cortex-m", "executor-thread", "unsafe-assume-single-core"]},
-     {target = "thumbv7em-none-eabi", features = ["platform-spin"]},
-     {target = "thumbv7em-none-eabi", features = ["platform-spin", "scheduler-deadline"]},
-     {target = "armv7a-none-eabi", features = ["platform-aarch32", "executor-thread"]},
--    {target = "armv7a-none-eabi", features = ["platform-aarch32", "executor-interrupt"]},
--    {target = "armv7a-none-eabi", features = ["platform-aarch32", "executor-thread", "executor-interrupt"]},
--    {target = "armv7r-none-eabi", features = ["platform-aarch32", "executor-thread", "executor-interrupt"]},
-+    {target = "armv7a-none-eabi", features = ["platform-aarch32", "executor-interrupt", "unsafe-assume-single-core"]},
-+    {target = "armv7a-none-eabi", features = ["platform-aarch32", "executor-thread", "executor-interrupt", "unsafe-assume-single-core"]},
-+    {target = "armv7r-none-eabi", features = ["platform-aarch32", "executor-thread", "executor-interrupt", "unsafe-assume-single-core"]},
-     {target = "armv7r-none-eabi", features = ["
-```
-
-**File**: `embassy-executor/src/platform/aarch32.rs` (modified, +23/-12)
-```diff
-@@ -1,3 +1,8 @@
-+// A wake sends the SGI to the core that wakes the task, so the interrupt
-+// executor only works if the program runs on a single core.
-+#[cfg(all(feature = "executor-interrupt", not(feature = "unsafe-assume-single-core")))]
-+compile_error!("`executor-interrupt` requires the `unsafe-assume-single-core` feature.");
-+
- #[cfg(arm_profile = "legacy")]
- compile_error!("`platform-aarch32` does not support the legacy ARM profile, WFE/SEV are not available.");
- 
-@@ -192,6 +197,9 @@ mod interrupt {
+@@ -313,7 +313,8 @@ impl<'d> Radio<'d> {
      ///
-     /// It is somewhat more complex to use, it's recommended to use the thread-mode
-     /// [`Executor`](crate::Executor) instead, if it works for your use case.
-+    ///
-+    /// It requires the `unsafe-assume-single-core` feature: a wake pends the interrupt on the
-+    /// core that wakes the task, so it only works if the program runs on a single core.
-     pub struct InterruptExecutor {
-         started: Mutex<Cell<bool>>,
-         inner: UnsafeCell<MaybeUninit<Inner>>,
-@@ -265,18 +273,21 @@ mod interrupt {
-         pub fn start(&'static self, gicd_base: usize, sgi_id: u8) -> crate::SendSpawner {
-             assert!(sgi_id < 16, "SGI interrupt ID must be in the range 0..=15");
+     /// This methods returns the `Ok` variant if the CRC included the packet was successfully
+     /// validated by the hardware; otherwise it returns the `Err` variant. In either case, `packet`
+-    /// will be updated with the received packet's data
++    /// will be updated with the received packet's data. If the received PHR (length) is invalid,
++    /// `Err(Error::InvalidLength)` is returned and `packet` must not be used.
+     pub async fn receive(&mut self, packet: &mut Packet) -> Result<(), Error> {
+         let s = self.state;
+         let r = self.r;
+@@ -343,6 +344,13 @@ impl<'d> Radio<'d> {
+         dma_end_fence();
+         DropGuard::dismiss(dropper);
  
--            if critical_section::with(|cs| self.started.borrow(cs).replace(true)) {
--                panic!("InterruptExecutor::start() called multiple times on the same executor.");
--            }
--
--            let inner = unsafe {
--                let inner = (*self.inner.get()).as_mut_ptr();
--                // Initialize the target first: the executor's pender context points to it.
--                (&raw mut (*inner).target).write(SgiTarget::new(gicd_base, sgi_id));
--                let target = &raw const (*inner).target;
--                (&raw mut (*inner).executor).write(raw::Executor::new(target as *mut ()));
--                &*inner
--            };
-+            // Initialize the executor in the same critical section that sets `started`, so that
-+            // `spawner()` never sees `started` before the executor is written.
-+            let inner = critical_section::with(|cs| {
-+                if self.started.borrow(cs).replace(true) {
-+                    panic!("InterruptExecutor::start() called multiple times on the same executor.");
-+                }
-+                unsafe {
-+                    let inner = (*self.inner.get()).as_mut_ptr();
-+                    // Initialize the target first: the executor's pender context points to it.
-+                    (&raw mut (*inner).target).write(SgiTarget::new(gicd_base, sgi_id));
-+                    let target = &raw const (*inner).target;
-+                    (&raw mut (*inner).executor).write(raw::Executor::new(target as *mut ()));
-+                    &*inner
-+                }
-+            });
- 
-             inner.target.enable();
- 
++        // The PHR is checked before the CRC: with a PHR shorter than the FCS the hardware CRC
++        // compare is meaningless and can report `CrcOk`, and `Packet::len` would underflow.
++        let phr = packet.buffer[Packet::PHY_HDR];
++        if !(Packet::CRC..=Packet::MAX_PSDU_LEN).contains(&phr) {
++            return Err(Error::InvalidLength(phr));
++        }
++
+         let crc = r.rxcrc().read().rxcrc() as u16;
+         if r.crcstatus().read().crcstatus() == vals::Crcstatus::CrcOk {
+             Ok(())
 ```
 
-**File**: `embassy-executor/src/platform/cortex_m.rs` (modified, +20/-9)
+**File**: `embassy-nrf/src/radio/mod.rs` (modified, +3/-0)
 ```diff
-@@ -1,3 +1,8 @@
-+// A wake pends the interrupt on the core that wakes the task, so the interrupt
-+// executor only works if the program runs on a single core.
-+#[cfg(all(feature = "executor-interrupt", not(feature = "unsafe-assume-single-core")))]
-+compile_error!("`executor-interrupt` requires the `unsafe-assume-single-core` feature.");
-+
- #[cfg(any(feature = "executor-thread", feature = "executor-interrupt"))]
- struct CortexMPender;
+@@ -39,6 +39,8 @@ pub enum Error {
+     ChannelInUse,
+     /// CRC check failed
+     CrcFailed(u16),
++    /// Received PHY header (length) is invalid
++    InvalidLength(u8),
+ }
  
-@@ -152,6 +157,9 @@ mod interrupt {
-     ///
-     /// It is somewhat more complex to use, it's recommended to use the thread-mode
-     /// [`Executor`](crate::Executor) instead, if it works for your use case.
-+    ///
-+    /// It requires the `unsafe-assume-single-core` feature: a wake pends the interrupt on the
-+    /// core that wakes the task, so it only works if the program runs on a single core.
-     pub struct InterruptExecutor {
-         started: Mutex<Cell<bool>>,
-         executor: UnsafeCell<MaybeUninit<raw::Executor>>,
-@@ -205,15 +213,18 @@ mod interrupt {
-         ///
-         /// [`SendSpawner`]: crate::SendSpawner
-         pub fn start(&'static self, irq: impl InterruptNumber) -> crate::SendSpawner {
--            if critical_section::with(|cs| self.started.borrow(cs).replace(true)) {
--                panic!("InterruptExecutor::start() called multiple times on the same executor.");
--            }
--
--            unsafe {
--                (&mut *self.executor.get())
--                    .as_mut_ptr()
--                    .write(raw::Executor::new(irq.number() as *mut ()))
--            }
-+            // Initialize the executor in the same critical section that sets `started`, so that
-+            // `spawner()` never sees `started` before the executor is written.
-+            critical_section::with(|cs| {
-+                if self.started.borrow(cs).replace(true) {
-+                    panic!("InterruptExecutor::start() called multiple times on the same executor.");
-+                }
-+                unsafe {
-+                    (&mut *self.executor.get())
-+                        .as_mut_ptr()
-+                        .write(raw::Executor::new(irq.number() as *mut ()))
-+                }
-+            });
- 
-             let executor = unsafe { (&*self.executor.get()).assume_init_ref() };
- 
-```
-
-**File**: `embassy-executor/src/platform/riscv.rs` (modified, +5/-0)
-```diff
-@@ -1,3 +1,8 @@
-+// A wake from another hart does not end the executor's `WFI`, so the thread
-+// executor only works if the program runs on a single core.
-+#[cfg(all(feature = "executor-thread", not(feature = "unsafe-assume-single-core")))]
-+compile_error!("`executor-thread` on RISC-V requires the `unsafe-assume-single-core` feature.");
-+
- #[cfg(feature = "executor-interrupt")]
- compile_error!("`executor-interrupt` is not supported on RISC-V.");
- 
-```
-
-**File**: `embassy-executor/src/raw/mod.rs` (modified, +14/-6)
-```diff
-@@ -100,7 +100,7 @@ embassy_executor_timer_queue::timer_queue_item_provider_impl!(TimerQueueItemProv
- ///
- /// Transitions:
- /// - 1: Task is spawned - `AvailableTask::claim -> Executor::spawn`
--/// - 2: During poll - `RunQueue::dequeue_all -> State::run_dequeue`
-+/// - 2: During poll - `SyncExecutor::poll -> State::run_dequeue`
- /// - 3: Task wakes itself, waker wakes task, or task exits - `Waker::wake -> wake_task -> State::run_enqueue`
- /// - 4: A run-queued task exits - `TaskStorage::poll -> Poll::Ready`
- /// - 5: Task is dequeued. The task's future is not polled, because exiting the task replaces its `poll_fn`.
-@@ -277,14 +277,16 @@ impl<F: Future + 'static> TaskStorage<F> {
-                 #[cfg(feature = "trace")]
-                 let exec_ptr: *const SyncExecutor = this.raw.executor.load(Ordering::Relaxed);
- 
--                // As the future has finished and this function will not be called
--                // again, we can safely drop the future here.
--                this.future.drop_in_place();
--
-                 // We replace the poll_fn with a despawn function, so that the task is cleaned up
-                 // when the executor polls it next.
-+                // We do it before dropping the future, so it is never polled or dropped again if drop panics.
-+                // If that happens we just leak the task for now.
-                 this.raw.poll_fn.set(Some(poll_exited));
- 
-+                // As the future has finished and this function will not be called
-+                // again, we can safely drop the future here.
-+                this.future.drop_in_place();
-+
-                 // Make sure we despawn last, so that other threads can only spawn the task
-                 // after we're done with it.
-                 this.raw.state.despawn();
-@@ -514,8 +516,14 @@ impl SyncExecutor {
-             #[cfg(feature = "trace")]
-             trace::TraceImpl::task_exec_begin(self.id(), p);
- 
-+            // Read `poll_fn` before clearing RUN_QUEUED. If the task has exited, clearing
-+            // RUN_QUEUED makes it free, and another context can spawn it again and write
-+            // `poll_fn` immediately.
-+            let poll_fn = task.poll_fn.get().unwrap_unchecked();
-+            run_queue::run_dequeue(&p);
-+
-             // Run the task
--            task.poll_fn.get().unwrap_unchecked()(p);
-+            poll_fn(p);
- 
-             #[cfg(feature = "trace")]
-             trace::TraceImpl::task_exec_end(self.id(), p);
-```
-
----
-
-### Incident Patch 3: `6214e0b9` (2026-12-11)
-**Commit Message**: Fix typo: 'himan' to 'human' in guidelines
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ AI is just a tool you use to help you write code. It is not an author. You are r
- 
- Embassy is not just a repo on GitHub, it is a *community* of people. When you open an issue or submit a pull request you are participating in this community.
- 
--We believe our community is as valuable as our code. Using AI to automate yourself away from human interactions threatens its existence: nobody will want to participate in a community which is all LLM bots. It is also disrespectful towards the himan maintainers who are dedicating time to triage your issue or review your pull request.
-+We believe our community is as valuable as our code. Using AI to automate yourself away from human interactions threatens its existence: nobody will want to participate in a community which is all LLM bots. It is also disrespectful towards the human maintainers who are dedicating time to triage your issue or review your pull request.
- 
- Therefore, it is **NOT allowed** to use LLM output in the following places:
- 
+ impl core::fmt::Display for Error {
+@@ -51,6 +53,7 @@ impl core::fmt::Display for Error {
+             }
+             Self::ChannelInUse => f.write_str("channel in use"),
+             Self::CrcFailed(v0) => write!(f, "CRC check failed: {v0:#06x}"),
++            Self::InvalidLength(v0) => write!(f, "invalid received length: {v0}"),
+         }
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7817** (2026-12-13): fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR (@bobsrac)
 - **PR #7814** (2026-12-11): executor: fix several unsoundnesses (@Dirbaio)
 - **PR #7813** (2026-12-11): Fix typo in AI guidelines (@Finomnis)
 - **PR #7809** (2026-12-11): more cleanup (@Dirbaio)
 - **PR #7808** (2026-12-10): Remove unreviewed/unneeded/nonworking features (@Dirbaio)
 - **PR #7807** (2026-12-10): stm32: remove suspend traits, cleanup crypto so they're not needed (@Dirbaio)
-- **PR #7806** (closed): crypto: use native tls provider for test crate (@xoviat)
 
 ---
 
@@ -1927,21 +1673,21 @@ executor: fix several unsoundnesses
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: don't poll a task again if its future's destructor panics
+## X. embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR
 
 **RULE**:
-When implementing operations in `embassy-executor/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-nrf/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45aac93f`: executor: don't poll a task again if its future's destructor panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d5e71db`: embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-executor/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-nrf/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix a task's future being polled again after its destructor panicked, when the panic is caught and the executor is polled again.
+- fixed: `radio::ieee802154`: `Radio::receive` returns the new `Error::InvalidLength` for a received PHR outside 2..=127 instead of `Ok`, so `Packet::len` can no longer underflow and panic on a false `CrcOk` (#7816).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1951,7 +1697,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45aac93f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d5e71db` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

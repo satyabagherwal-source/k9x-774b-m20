@@ -915,8 +915,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceVersion": "hf-openai-gpt-oss-120b",
     "license": "Open-Source",
-    "contentHash": "1eafbfe0859c2a8116b9c96305a03cce18e416769e192c8bc1ab3be381a1db95",
-    "lastHarvestedAt": "2026-12-12T01:35:47.700Z",
+    "contentHash": "ad27c844474adce4ed2a573ec8b73057100495cc0046190c38585f5c5ad7ff09",
+    "lastHarvestedAt": "2026-12-13T21:35:17.463Z",
     "learningId": "learn-huggingface-openai-gpt-oss-120b"
   },
   "hf-zai-org-glm-5.2": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "7a3c6226",
+    "sourceVersion": "70938e8a",
     "license": "Apache-2.0",
-    "contentHash": "09601134be7344e7874fcbc7fa954b5a95824496205b7b4a19632974429f9b19",
-    "lastHarvestedAt": "2026-12-12T01:48:19.470Z",
+    "contentHash": "2b9275245ae3e10fb45fd0ee76edf1ad171fed2bb9b2c3f44707577f8226bb08",
+    "lastHarvestedAt": "2026-12-13T21:35:20.828Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T21:08:41.026Z",
+  "updated_at": "2026-12-13T21:35:29.509Z",
   "stats": {
-    "total_discovered": 17991,
-    "approved_pending_harvest": 17118,
+    "total_discovered": 17994,
+    "approved_pending_harvest": 17121,
     "harvested_count": 0,
     "rejected_count": 873,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17054,
+      "COMMUNITY_AND_EXPERT": 17057,
       "OFFICIAL_DOCUMENTATION": 539,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -389721,6 +389721,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
         "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-80E948EFE032": {
+      "id": "SRC-80E948EFE032",
+      "url": "https://github.com/embassy-rs/embassy/issues/7816",
+      "title": "https://github.com/embassy-rs/embassy/issues/7816",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:35:28.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
+        "fileName": "embassy-rs-embassy-learnings.md"
+      }
+    },
+    "SRC-79CF57335072": {
+      "id": "SRC-79CF57335072",
+      "url": "https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs",
+      "title": "https://github.com/embassy-rs/embassy/blob/86c47b42db84f41dc104373cd9b1ddfe1a2f92da/embassy-nrf/src/radio/ieee802154.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:35:29.263Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
+        "fileName": "embassy-rs-embassy-learnings.md"
+      }
+    },
+    "SRC-643861F2B80A": {
+      "id": "SRC-643861F2B80A",
+      "url": "https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle",
+      "title": "https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:35:29.509Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
+        "fileName": "embassy-rs-embassy-learnings.md"
       }
     }
   }

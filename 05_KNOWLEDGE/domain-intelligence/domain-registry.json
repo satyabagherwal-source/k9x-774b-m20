@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T21:21:54.414Z",
+  "last_updated": "2026-12-13T21:35:33.862Z",
   "total_records": 4024,
   "domains": {
     "A": {
@@ -10757,8 +10757,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7ecd68b71bd18745eae3c12df567947da4426a0cef39e6163dd9bb6a7fe38380",
-      "created_at": "2026-12-13T20:56:21.868Z"
+      "content_hash": "3ef5a401ee8b52a5b50e268ced5cbe9f964f68176ad110e3fedd5b0818c0b847",
+      "created_at": "2026-12-13T21:35:33.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11837,8 +11837,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "dcd9d9f101e6aaa483333e8279b605ce5e1209d301921984ca0bb277bb97fc5c",
-      "created_at": "2026-12-12T01:48:20.289Z"
+      "content_hash": "f0d21a38841d9b581696f50a9a9566213c889134e65b803f10e5399167a036f1",
+      "created_at": "2026-12-13T21:35:21.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11882,8 +11882,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "b359fb052c5e2422c305da82d6f03561a715ef5a644f07dc2ef0b7f6ddb556ba",
-      "created_at": "2026-12-12T01:48:30.116Z"
+      "content_hash": "d990edd155cae3e924e4c064e10d13b85887711a2a8ef7324b5b0a8b89a15c31",
+      "created_at": "2026-12-13T21:35:30.621Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -14429,8 +14429,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "ddba4eedec26eabfac44862c4b7965e7fab7b0c8b4de0d2ae98ecfd56c7d7ac2",
-      "created_at": "2026-12-12T01:35:48.183Z"
+      "content_hash": "52de19625dfb638fccbde7b46357b6d23aa64ae262ff57438a18c78500c85a39",
+      "created_at": "2026-12-13T21:35:17.890Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -14540,8 +14540,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "d29b7ff78220e9c8618c3200a365eed1e3c35f6dc4f1769b847f88958f4fb7c1",
-      "created_at": "2026-12-12T01:36:01.428Z"
+      "content_hash": "ccf4d49f644897c2e3ae9a1bb21b213b0492c51d16b29ebfa20e760d4b273358",
+      "created_at": "2026-12-13T21:35:31.947Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",

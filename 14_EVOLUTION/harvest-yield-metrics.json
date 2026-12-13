@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T21:21:39.601Z",
-  "total_cycles_completed": 17643,
-  "total_learnings_persisted": 17643,
-  "total_rules_promoted": 15032,
+  "last_updated": "2026-12-13T21:35:20.836Z",
+  "total_cycles_completed": 17645,
+  "total_learnings_persisted": 17645,
+  "total_rules_promoted": 15033,
   "history": [
-    {
-      "timestamp": "2026-12-12T19:02:40.601Z",
-      "repository": "momenbasel/PureMac",
-      "learningId": "learn-github-momenbasel-puremac",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T19:02:43.078Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T19:02:49.165Z",
       "repository": "paradedb/paradedb",
@@ -1403,6 +1389,20 @@
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:17.472Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T21:35:20.836Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

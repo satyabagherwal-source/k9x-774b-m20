@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T21:21:39.606Z",
+  "last_updated": "2026-12-13T21:35:20.841Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1190,14 +1190,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-120b",
-      "content_hash": "1eafbfe0859c2a8116b9c96305a03cce18e416769e192c8bc1ab3be381a1db95",
-      "verified_at": "2026-12-12T01:35:47.714Z",
+      "content_hash": "ad27c844474adce4ed2a573ec8b73057100495cc0046190c38585f5c5ad7ff09",
+      "verified_at": "2026-12-13T21:35:17.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:35:47.714Z"
+      "last_updated": "2026-12-13T21:35:17.476Z"
     },
     "zai-org/GLM-5.2": {
       "repository": "zai-org/GLM-5.2",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "09601134be7344e7874fcbc7fa954b5a95824496205b7b4a19632974429f9b19",
-      "verified_at": "2026-12-12T01:48:19.482Z",
+      "content_hash": "2b9275245ae3e10fb45fd0ee76edf1ad171fed2bb9b2c3f44707577f8226bb08",
+      "verified_at": "2026-12-13T21:35:20.840Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:48:19.482Z"
+      "last_updated": "2026-12-13T21:35:20.840Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
