@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T05:04:46.107Z",
-    "lastVerified": "2026-12-13T05:04:46.107Z",
+    "lastChecked": "2026-12-13T05:17:24.279Z",
+    "lastVerified": "2026-12-13T05:17:24.279Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -196,9 +196,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T04:29:06.673Z",
+    "lastChecked": "2026-12-13T05:17:17.512Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T04:29:06.673Z"
+    "lastVerified": "2026-12-13T05:17:17.512Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2022,9 +2022,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-12T23:36:21.114Z",
+    "lastChecked": "2026-12-13T05:17:12.765Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-12T23:36:21.114Z"
+    "lastVerified": "2026-12-13T05:17:12.765Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -2794,14 +2794,14 @@
     "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T20:26:26.201Z",
-    "lastVerified": "2026-12-11T20:26:26.201Z",
+    "lastChecked": "2026-12-13T05:17:07.313Z",
+    "lastVerified": "2026-12-13T05:17:07.313Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
+    "contentHash": "8194f9181d9fb7fdb183235e1bec5dedb2cf6f06dfe84cfb49bcb5120b586126",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5116,14 +5116,14 @@
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T04:23:26.380Z",
-    "lastVerified": "2026-12-12T04:23:26.380Z",
+    "lastChecked": "2026-12-13T05:17:18.875Z",
+    "lastVerified": "2026-12-13T05:17:18.875Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "18d04226420a1494345fb69e5d1b06b60e390982090b5cc2d99ebbb614ed9a5d",
+    "contentHash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5741,9 +5741,9 @@
   "kcl-lang-kcl": {
     "name": "kcl",
     "officialUrl": "https://github.com/kcl-lang/kcl",
-    "lastChecked": "2026-12-12T06:20:05.453Z",
+    "lastChecked": "2026-12-13T05:17:10.387Z",
     "revisionIdentifier": "ebd6893b",
-    "lastVerified": "2026-12-12T06:20:05.453Z"
+    "lastVerified": "2026-12-13T05:17:10.387Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -9592,5 +9592,29 @@
     "lastChecked": "2026-12-13T05:04:27.284Z",
     "revisionIdentifier": "83f38992",
     "lastVerified": "2026-12-13T05:04:27.284Z"
+  },
+  "crawlcove-crawlcove-sitemap-validator": {
+    "name": "crawlcove-sitemap-validator",
+    "officialUrl": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
+    "lastChecked": "2026-12-13T05:17:04.999Z",
+    "revisionIdentifier": "34a27c6f",
+    "lastVerified": "2026-12-13T05:17:04.999Z"
+  },
+  "simonschubert-kai": {
+    "name": "SimonSchubert/Kai",
+    "officialUrl": "https://github.com/SimonSchubert/Kai",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-13T05:17:11.859Z",
+    "lastVerified": "2026-12-13T05:17:11.859Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-simonschubert-kai",
+    "contentHash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

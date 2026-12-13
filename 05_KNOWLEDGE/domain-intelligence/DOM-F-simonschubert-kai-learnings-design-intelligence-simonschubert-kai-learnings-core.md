@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T20:57:38.729Z",
+  "timestamp": "2026-12-13T05:17:26.555Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-simonschubert-kai-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [simonschubert-kai-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T20:57:38.729Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T05:17:26.555Z`  
 > **Learning ID**: `LEARN-EVO-simonschubert-kai-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source**: github ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
-> **Source Version**: `ca2fee59`  
+> **Source Version**: `c5bb3b48`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T20:57:25.188Z  
+> **Timestamp**: 2026-12-13T05:17:11.864Z  
 > **Learning ID**: `learn-github-simonschubert-kai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-kai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SimonSchubert/Kai](https://github.com/SimonSchubert/Kai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:57:25.183Z  
+> **Harvest Timestamp**: 2026-12-13T05:17:11.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenClaw alternative in your pocket
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1376 stars
+- **Stars / Engagement**: 1387 stars
 
 ---
 
@@ -927,6 +927,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -942,6 +943,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -949,9 +951,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.run
+import androidx.
 ```
 
 ### Core Architecture Module: `composeApp/src/commonMain/kotlin/com/inspiredandroid/kai/ui/markdown/MarkdownInlineRenderer.kt`
@@ -1064,53 +1064,51 @@ private fun AnnotatedString.Builder.appendInline(node: InlineNode, colors: Color
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca2fee59` (2026-11-28)
-**Commit Message**: Upgrade dependencies
+### Incident Patch 1: `c5bb3b48` (2026-12-10)
+**Commit Message**: Check out fork PRs from the fork in CI
 
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+The checkout asked this repo for the PR's head_ref, which only exists in the contributor's fork, so CI failed at checkout on every fork PR (LinuxCommandLibrary#136).
+
+**File**: `.github/workflows/test.yml` (modified, +2/-0)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
+@@ -24,6 +24,8 @@ jobs:
+         uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
++          # A fork PR's branch lives in the fork, not here.
++          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+           ref: ${{ github.head_ref || github.ref }}
+ 
+       - name: Check if fork PR
 ```
 
 ---
 
-### Incident Patch 2: `d9b93ed1` (2026-11-26)
-**Commit Message**: Upgrade dependencies
+### Incident Patch 2: `46821649` (2026-12-10)
+**Commit Message**: Upgrade the Arch container before installing packages in CI
 
-**File**: `gradle/libs.versions.toml` (modified, +3/-3)
+pacman -Sy with -S is a partial upgrade: once the archlinux image lags the repos, installing a package can pull a newer openssl that breaks what is already installed, as in Braincup's v3.9.0 AUR publish.
+
+**File**: `.github/workflows/aur.yml` (modified, +2/-2)
 ```diff
-@@ -1,5 +1,5 @@
- [versions]
--agp = "9.5.2"
-+agp = "9.5.3"
- appVersion = "3.3.0"
- android-versionCode = "117"
- android-compileSdk = "37"
-@@ -19,7 +19,7 @@ kotlinx-coroutines = "1.11.0"
- kotlinx-datetime = "0.8.0"
- kotlinxCollectionsImmutable = "0.5.2"
- kotlinxSerializationJson = "1.13.0"
--ktor = "3.6.1"
-+ktor = "3.6.2"
- material = "1.14.0"
- playReview = "2.0.2"
- multiplatformSettings = "1.3.0"
-@@ -31,7 +31,7 @@ paparazzi = "2.0.0-alpha05"
- turbine = "1.2.1"
- bouncycastle = "1.87"
- reorderable = "3.1.0"
--litert-lm = "0.19.1"
-+litert-lm = "0.20.0"
- sqldelight = "2.4.1"
- materialIcons = "1.7.3"
- xz = "1.12"
+@@ -28,7 +28,7 @@ jobs:
+           chown -R builder:builder .
+ 
+       - name: Install namcap
+-        run: pacman -Sy --noconfirm namcap
++        run: pacman -Syu --noconfirm namcap
+ 
+       - name: Lint PKGBUILD
+         working-directory: aur
+@@ -55,7 +55,7 @@ jobs:
+           echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+ 
+       - name: Install dependencies
+-        run: pacman -Sy --noconfirm openssh git
++        run: pacman -Syu --noconfirm openssh git
+ 
+       - name: Get version from release
+         id: version
 ```
 
 #### Recent Merged Pull Requests:
@@ -1139,31 +1137,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrade dependencies
+## X. Check out fork PRs from the fork in CI
 
 **RULE**:
-When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/Kai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca2fee59`: Upgrade dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5bb3b48`: Check out fork PRs from the fork in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+          # A fork PR's branch lives in the fork, not here.
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca2fee59` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5bb3b48` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

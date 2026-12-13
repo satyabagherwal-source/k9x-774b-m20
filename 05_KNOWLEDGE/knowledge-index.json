@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T05:04:50.152Z",
+  "last_updated": "2026-12-13T05:17:28.961Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34940,
+  "total_items": 34947,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239512,8 +239512,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "41179656",
-      "content_hash": "879e3051ac339d34a8b05ebacf39e80a73441ec6d29abbe7b35184f515d3d639",
+      "source_version": "d602346b",
+      "content_hash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -239586,6 +239586,11 @@
           "number": 12648,
           "title": "MakeDSN test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13794,
+          "title": "Use default Raft timeouts in Test_MultiNodeNode_CommitIndexes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239593,7 +239598,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T01:49:09.019Z",
+      "verified_at": "2026-12-13T05:17:20.196Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239635,10 +239640,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "2c050ceb",
-      "content_hash": "ac9de000c43afebe57a26ccf2d1ddbeacce19e2d6b8c35783b6314732cf0b70f",
+      "source_version": "d602346b",
+      "content_hash": "278899c1935bd9b6b76742d44b97595bc30c8a4bbfdee7f7a5ef256c2adfb78d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T04:23:29.186Z"
+      "persisted_at": "2026-12-13T05:17:21.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -239647,10 +239652,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "2c050ceb",
-      "content_hash": "a943bcee2d7c764755cbb4edfe363f44717fdd29eda24de4672248e1f3d0674e",
+      "source_version": "d602346b",
+      "content_hash": "f9d9dde48164bf400b28e56656d8f850363ee2540a13f2c7eff873534b94f12a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:23:29.530Z"
+      "persisted_at": "2026-12-13T05:17:21.528Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -258254,8 +258259,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "95ab164f",
-      "content_hash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
+      "source_version": "8a1abeed",
+      "content_hash": "8194f9181d9fb7fdb183235e1bec5dedb2cf6f06dfe84cfb49bcb5120b586126",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -258388,6 +258393,11 @@
           "number": 13549,
           "title": "build(deps): bump serde from 1.0.229 to 1.0.230",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13793,
+          "title": "lock the target of a symlinked index during discard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258395,7 +258405,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T20:26:27.407Z",
+      "verified_at": "2026-12-13T05:17:08.879Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258437,10 +258447,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "95ab164f",
-      "content_hash": "81f6b0b29f88c411fde522262b992a0e189a8b6b4bedd48cc7a9bd8bc7f144ac",
+      "source_version": "8a1abeed",
+      "content_hash": "8db6309fb8bfbd5093fa3fcba8cb874bbb1eff87cac4572aca7f1434b6399b30",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T20:26:28.346Z"
+      "persisted_at": "2026-12-13T05:17:09.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -258449,10 +258459,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "95ab164f",
-      "content_hash": "2935fe9349b6a49af78cc92fa58120b85eb78d7916deddbe3636e475e8cc5ed0",
+      "source_version": "8a1abeed",
+      "content_hash": "f20e16a88f6f0776951dcaff6b5e9173d2c6061fa68fb62dc59f773b001354a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:26:28.613Z"
+      "persisted_at": "2026-12-13T05:17:10.598Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -258634,9 +258644,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "f91dd931a4d4f3431abd445e9323afe48fcc563aba482f3e84bd4085a8ce316a",
+      "content_hash": "34ad3b150a43db5a540b197b7fea2bd235412e2a6e480d11c4ec7884d7703c24",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T20:26:42.297Z"
+      "persisted_at": "2026-12-13T05:17:25.368Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -258646,9 +258656,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6b0ac99cb7ffe429417b3dd63e93c6d25f143af44be34b1ffa62dedea778fc7",
+      "content_hash": "5d0f88516a40b6c632746f00ab3473b203b952956ba82f393927fe893029f8d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:26:42.553Z"
+      "persisted_at": "2026-12-13T05:17:25.851Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -266771,9 +266781,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfca1d1bd6972d4556c7417a2c4534cf1babb08e783ecca265ffeecff4af65a7",
+      "content_hash": "82dc06b8c46ccb20be74adf07f60c4e4b7709bd80e49cf65b2e48bf0a24ec022",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T04:23:37.624Z"
+      "persisted_at": "2026-12-13T05:17:28.698Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -266783,9 +266793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed160af4fe110250825a8e2f044a9575c4c6a8241ae61ce923d44f68befbc561",
+      "content_hash": "395ece7b5b590e4588117081f402c094d2fdadb0f569147378ae81c145278b3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:23:37.967Z"
+      "persisted_at": "2026-12-13T05:17:28.961Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -320390,8 +320400,8 @@
       "slug": "simonschubert-kai",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/Kai",
-      "source_version": "b071c20c",
-      "content_hash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
+      "source_version": "c5bb3b48",
+      "content_hash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-kai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-kai-learnings.md",
       "promoted_rules": [
@@ -320409,6 +320419,11 @@
           "number": 12408,
           "title": "Multi-Format Binary Payload Discrimination & Degradation Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13714,
+          "title": "Check out fork PRs from the fork in CI",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -320416,7 +320431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:39:38.212Z",
+      "verified_at": "2026-12-13T05:17:12.679Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320444,10 +320459,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-design-intelligence-simonschubert-kai-core-invariants.md",
       "title": "Design Intelligence: SimonSchubert/Kai Core Invariants",
       "repository": "SimonSchubert/Kai",
-      "source_version": "ca2fee59",
-      "content_hash": "5188f094a1963c1fd338672b393fb87c8c49d2314e1ffad760c4dea30093c014",
+      "source_version": "c5bb3b48",
+      "content_hash": "763b72dae2c73f52d264bd6a27648bb9f40f287b7ca8f549f6472395064776c7",
       "domain_letter": "F",
-      "persisted_at": "2026-12-02T20:57:26.498Z"
+      "persisted_at": "2026-12-13T05:17:13.652Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai",
@@ -320456,10 +320471,10 @@
       "relative_path": "08_VERIFICATION/simonschubert-kai-verification-protocol-empirical-defect-shield-for-simonschuber.md",
       "title": "Verification Protocol: Empirical Defect Shield for SimonSchubert/Kai",
       "repository": "SimonSchubert/Kai",
-      "source_version": "b071c20c",
-      "content_hash": "55ff4e9011dd5eef8b4b601b0231df534012d2626d709ccee155fe362889aee5",
+      "source_version": "c5bb3b48",
+      "content_hash": "1c248293a77c7dced54696b10c4f2ecc8a80cbc229eafa0bbee1cf095ea03321",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:39:39.795Z"
+      "persisted_at": "2026-12-13T05:17:13.926Z"
     },
     "rule-9527": {
       "learning_id": "rule-9527",
@@ -320495,9 +320510,9 @@
       "title": "Design Intelligence: simonschubert-kai-learnings Core Invariants",
       "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c7eabffe53c1e4858f5c58c7cd37463b5a8f6c47ad3027889d40ec910992b8a",
+      "content_hash": "9d0fc0c3313648112ee7e9cbf2b0d819b78d7bdbd4e91400bc55f05c2e352ad1",
       "domain_letter": "F",
-      "persisted_at": "2026-12-02T20:57:39.065Z"
+      "persisted_at": "2026-12-13T05:17:27.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-simonschubert-kai-learnings",
@@ -320507,9 +320522,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for simonschubert-kai-learnings",
       "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "8487da863d2408aa0a97c237fef1b70073e6f58fb9eb204c96f26a74dfee65a7",
+      "content_hash": "5b46691621e3411d5d1e4d45f3039a881242b6304b94da9417d539ef2d6cf155",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:41:10.969Z"
+      "persisted_at": "2026-12-13T05:17:27.298Z"
     },
     "learn-github-tmolavi-siteprobe": {
       "learning_id": "learn-github-tmolavi-siteprobe",
@@ -484584,26 +484599,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13714,
       "title": "Check out fork PRs from the fork in CI",
-      "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-      "source_version": "341da706",
+      "source_url": "https://github.com/SimonSchubert/Kai",
+      "source_version": "c5bb3b48",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T15:31:56.921Z"
+      "verified_at": "2026-12-13T05:17:12.679Z"
     },
     "candidate_directive-check-out-fork-prs-from-the-fork-in-ci": {
       "item_id": "candidate_directive-check-out-fork-prs-from-the-fork-in-ci",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PI41-check-out-fork-prs-from-the-fork-in-ci.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6R7O-check-out-fork-prs-from-the-fork-in-ci.md",
       "title": "Check out fork PRs from the fork in CI",
-      "repository": "simonschubert-linuxcommandlibrary-learnings",
+      "repository": "simonschubert-kai-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ecdb201af0a457c3dc72c05566e989ae891dd2fc916486c6fa867cae208ac79",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:32:12.913Z"
+      "content_hash": "6b11f58e84fd80e5f6dcfe5cfaffa7b4bd03f86104d0b6451c7f36a83ddaf7c1",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-13T05:17:26.725Z"
     },
     "rule-13715": {
       "learning_id": "rule-13715",
@@ -488085,6 +488100,94 @@
       "content_hash": "f582dc75960960308471ac73f74f85baeb5513bbb7c77f57658558f2e8e18e5c",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T05:04:48.288Z"
+    },
+    "rule-13793": {
+      "learning_id": "rule-13793",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13793,
+      "title": "lock the target of a symlinked index during discard",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "8a1abeed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T05:17:08.879Z"
+    },
+    "candidate_directive-lock-the-target-of-a-symlinked-index-during-discard": {
+      "item_id": "candidate_directive-lock-the-target-of-a-symlinked-index-during-discard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6E02-lock-the-target-of-a-symlinked-index-during-discard.md",
+      "title": "lock the target of a symlinked index during discard",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "8a1abeed",
+      "content_hash": "62e62735a060ce141ae6c04efc3607112985a5c47756f063f397bfae64c7ebe7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T05:17:09.606Z"
+    },
+    "agent_contract-agent-contract-gitoxidelabs-gitoxide-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-gitoxidelabs-gitoxide-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/gitoxidelabs-gitoxide-agent-contract-gitoxidelabs-gitoxide-autonomous-specialist.md",
+      "title": "Agent Contract: GitoxideLabs/gitoxide Autonomous Specialist Persona",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "8a1abeed",
+      "content_hash": "04a92c9c69b65abe4fb8463ab7f5d4ecd9c358763dd83d43c4fffe50a16be57d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T05:17:10.355Z"
+    },
+    "rule-13794": {
+      "learning_id": "rule-13794",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13794,
+      "title": "Use default Raft timeouts in Test_MultiNodeNode_CommitIndexes",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "d602346b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T05:17:20.196Z"
+    },
+    "candidate_directive-use-default-raft-timeouts-in-test_multinodenode_commitindexes": {
+      "item_id": "candidate_directive-use-default-raft-timeouts-in-test_multinodenode_commitindexes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6SHJ-use-default-raft-timeouts-in-test_multinodenode_commitindexes.md",
+      "title": "Use default Raft timeouts in Test_MultiNodeNode_CommitIndexes",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e8deb890d556dbfea2f0d498e1ab6889f885df43a814f7f96e08433e998d6f4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T05:17:28.378Z"
+    },
+    "candidate_directive-gix-lock-the-target-of-a-symlinked-index-during-discard": {
+      "item_id": "candidate_directive-gix-lock-the-target-of-a-symlinked-index-during-discard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6PWM-gix-lock-the-target-of-a-symlinked-index-during-discard.md",
+      "title": "gix): lock the target of a symlinked index during discard",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c432517e454bb40ef544d92e3a9175c1eafe344c343a349b1e9a802bfc16f086",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T05:17:25.035Z"
+    },
+    "agent_contract-agent-contract-gitoxidelabs-gitoxide-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-gitoxidelabs-gitoxide-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/gitoxidelabs-gitoxide-learnings-agent-contract-gitoxidelabs-gitoxide-learnings-a.md",
+      "title": "Agent Contract: gitoxidelabs-gitoxide-learnings Autonomous Specialist Persona",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffc60b34a6006ac0592c6c56ec03c9fadeff14859bf6ef7ef0ae58425a55a69f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T05:17:25.627Z"
     }
   },
   "ai-builder-brain": {

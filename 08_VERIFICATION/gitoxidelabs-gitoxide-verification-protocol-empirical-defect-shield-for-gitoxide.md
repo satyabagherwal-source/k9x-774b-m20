@@ -4,22 +4,22 @@
 {
   "source_repository": "GitoxideLabs/gitoxide",
   "source_url": "https://github.com/GitoxideLabs/gitoxide",
-  "source_version": "95ab164f",
+  "source_version": "8a1abeed",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T20:26:28.068Z",
+  "timestamp": "2026-12-13T05:17:09.605Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gitoxidelabs-gitoxide",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `95ab164f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T20:26:28.068Z`  
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `8a1abeed`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T05:17:09.605Z`  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `95ab164f`)
+- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `8a1abeed`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:26:26.201Z  
+> **Harvest Timestamp**: 2026-12-13T05:17:07.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12224 stars
+- **Stars / Engagement**: 12235 stars
 
 ---
 
@@ -1647,11 +1647,13 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3324** (2026-12-11): **Fix typos in documentation and comments, and make `typos` pass cleanly**
-  *Symptoms*: # Fix typos in documentation and comments, and make `typos` pass cleanly  Prepared by an AI agent (Kilo) on behalf of the fork owner for upstream review; the fork owner has not reviewed or approved this change.  ## Problem  The tree contained real typos in user-facing documentation and code comments — `paricularly` in the `README`, `hunman-readable`, `chekced`, `compatibilty`/`troble`, `inconcistent`, `negotations`, `dependeing`, and similar — while running the `typos` checker reported over a thousand findings, mostly in test-fixture data, historical monthly reports, and fixture scripts whose contents must not change. With that much noise, the checker cannot be used to catch new typos.  ## Fix  - Correct the real typos in documentation, comments, assertion messages, and a few test-local names (the `rela_path` parameter of `Repository::workdir_path`, the `all_sortings` test helper renamed to `sorting_variants`, `null_byt_in_sub_section`, the `52nd`-insertion test, and a `pn` local renamed to `partial_name`). - Record the deliberate exceptions in `_typos.toml`: historical reports and generated/transcribed artifacts, fixture data and fixture scripts, percent-encoded/Latin-1 `café` test vectors, crate names such as `flate2`, and short test-data tokens (glob patterns, hex digests, the `fpr:::` signature marker). - The public field `reject_temrinal_symlinks` intentionally keeps its spelling: renaming it would be a breaking API change and does not belong in a typo fix. It is whiteli
+- **Issue #3329** (2026-12-12): **gix: add Repository::reset() with soft, mixed and hard modes**
+  *Symptoms*: # gix: add `Repository::reset()` with soft, mixed and hard modes  > **Note:** This pull request was prepared by an AI coding agent (opencode-go/glm-5.3 via omp) on behalf of the account holder, as permitted by the repository's agent-impersonation policy. Everything below is the agent's own account of the change and the verification it ran; the account holder has not reviewed, tested or approved this work.  ## What  Adds the `reset` workflow orchestration to the `gix` crate, which `crate-status.md` lists under "common workflows that still need plumbing":  - `Repository::reset(spec, mode)` with `Mode::Soft`, `Mode::Mixed` (default) and `Mode::Hard`, moving `HEAD` to the commit resolved by any revision specification. - A `gix reset [--mode soft|mixed|hard] [<revspec>]` plumbing command that reports `HEAD is now at <abbrev> <summary>` on hard resets.  ## Behavior  - `Soft` moves `HEAD` only, and fails in the middle of a merge like `git` does. - `Mixed` rebuilds the index from the target tree while preserving stat data of unchanged entries, collapsing unmerged entries, leaving the worktree untouched. - `Hard` additionally checks out the target tree into the worktree, deletes files that are tracked but absent from the target (pruning directories that become empty, keeping those with remaining content), and leaves untracked files alone. - All modes set `ORIG_HEAD` to the previous `HEAD` position and write `reset: moving to <spec-as-typed>` reflog entries, on the moved branch *and* o
 
-- **Issue #3323** (2026-12-11): **build(deps): bump serde from 1.0.229 to 1.0.230**
-  *Symptoms*: # build(deps): bump serde from 1.0.229 to 1.0.230  Prepared by an AI agent (Kilo) on behalf of the fork owner for upstream review; the fork owner has not reviewed or approved this change.  ## Problem  `serde` 1.0.229, `serde_core` 1.0.229, and `serde_derive` 1.0.229 are yanked on crates.io. `cargo audit` warns about the yanked versions pinned in `Cargo.lock`, and new resolutions can no longer select them.  ## Fix  Move the lockfile entries for the three crates to the yank-free 1.0.230 patch releases (`cargo update -p serde -p serde_core -p serde_derive`). No `Cargo.toml` requirements change; the diff touches only the three version/checksum entries in `Cargo.lock`.  ## Tests  - `cargo audit` — no yanked-`serde` warning anymore (only the pre-existing, already-ignored unmaintained-crate advisories from `deny.toml` remain) - `cargo deny --workspace --all-features --locked check advisories bans` — ok - `cargo nextest run -p gix-date -p gix-config -p gix-object -p gix-hash` — 760 passed  No related issue; searched upstream issues/PRs for yanked-`serde` reports (none open; prior yanked-dependency issues #1204/#2013 are closed). 
+- **Issue #3328** (2026-12-12): **various improvements **
+  *Symptoms*: All related to alternates and path handling 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"9a2f7be39ac68835f8db530f12f49a971ece81ac","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-12T05:05:28.415202Z">2026-12-12T05:05:28.415202Z</relative-time> | `9a2f7be` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1668,432 +1670,746 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe8c54b1` (2026-12-11)
-**Commit Message**: build(deps): bump serde from 1.0.229 to 1.0.230
+### Incident Patch 1: `469fa787` (2026-12-11)
+**Commit Message**: fix(gix): lock the target of a symlinked index during discard
 
-`serde` 1.0.229, `serde_core` 1.0.229, and `serde_derive` 1.0.229 are
-yanked on crates.io, so `cargo audit` warns about the versions pinned in
-`Cargo.lock` and fresh resolutions cannot select them anymore. Move the
-lockfile to the yank-free 1.0.230 patch releases of the same three crates;
-no `Cargo.toml` requirements change.
+<!-- agent -->
+Git coordinates updates through the target lock. Read the resource returned by
+that lock and protect its lock path during cleanup so discard can commit without
+replacing the configured symlink.
 
-Verified with `cargo audit` (no yanked-`serde` warning), `cargo deny check
-advisories bans` (ok), and `cargo nextest run -p gix-date -p gix-config
--p gix-object -p gix-hash` (760 passed).
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
-Assisted-by: Kilo (AI agent)
-
-**File**: `Cargo.lock` (modified, +6/-6)
+**File**: `gix/src/discard.rs` (modified, +3/-6)
 ```diff
-@@ -5264,28 +5264,28 @@ dependencies = [
- 
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
+@@ -41,19 +41,16 @@ impl Repository {
+             .workdir()
+             .ok_or_raise(|| unsupported("Discard requires a worktree"))?;
+         let index_path = repo.index_path();
+-        let mut lock = gix_lock::File::acquire_to_update_resource(
++        let mut lock = gix_lock::File::acquire(
+             &index_path,
+             gix_lock::acquire::Fail::Immediately,
+             None,
+             repo.config.shared_repository_permissions,
++            Some(&gix_lock::acquire::resolve_symlink),
+         )
+         .or_raise(|| message("Could not acquire the index lock for discard"))?;
+         let (skip_hash, decode) = repo.index_options()?;
+-        let mut index = if index_path.try_exists().or_error()? {
+-            gix_index::File::at(index_path, repo.object_hash(), skip_hash, decode)?
+-        } else {
+-            gix_index::File::from_state(gix_index::State::new(repo.object_hash()), index_path)
+-        };
++        let mut index = gix_index::File::at_or_default(lock.resource_path(), repo.object_hash(), skip_hash, decode)?;
+         if index.is_sparse() {
+             let fs = repo.config.fs_capabilities(None)?;
+             let paths = changes.iter().map(|&change| match change {
 ```
 
----
-
-### Incident Patch 2: `f8d13d2e` (2026-12-11)
-**Commit Message**: Fix typos in documentation and comments, and make `typos` pass cleanly
-
-The tree had accumulated real typos in user-facing documentation and code
-comments (for example `paricularly` in the `README`, `hunman-readable` and
-`chekced` in doc comments, and `compatibilty`/`troble` in `gix-pack`), while
-the `typos` checker flagged over a thousand findings, most of them in test
-fixture data, historical monthly reports, and fixture scripts whose contents
-must not change. A checker that always complains teaches contributors to
-ignore it, so the remaining typo classes can never be spotted.
-
-Fix the real typos in documentation, comments, assertion messages, and a few
-test-local names (`rela_path` parameter, `all_sortings` test helper,
-`null_byt_in_sub_section`, and the `52nd` insertion test). Then record the
-deliberate exceptions in `_typos.toml`: historical reports and generated
-artifacts, fixture data and fixture scripts, encoded `café` test vectors,
-crate names like `flate2`, and short test-data tokens.
-
-The public field `reject_temrinal_symlinks` keeps its spelling on purpose:
-renaming it would be a breaking API change and does not belong in a typo fix.
-
-Verified with `typos` (exit 0), `ca
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `gix/src/repository/dirwalk.rs` (modified, +6/-1)
 ```diff
-@@ -352,7 +352,7 @@ Project non-goals can change over time as we learn more, and they can be challen
- 
- ## Contributions
- 
--If what you have seen so far sparked your interest to contribute, then let us say: We are happy to have you and help you to get started. What's paricularly welcome is the discovery of deviations from Git, or the prodding 
-+If what you have seen so far sparked your interest to contribute, then let us say: We are happy to have you and help you to get started. What's particularly welcome is the discovery of deviations from Git, or the prodding 
- and probing to find bugs and other forms of undesirable behaviour.
- 
- Please read the [contribution guide] before starting. It covers when prior discussion is required and how to prepare a submission.
+@@ -182,7 +182,12 @@ impl Repository {
+         precompose_unicode: bool,
+     ) -> Result<BTreeSet<BString>> {
+         let index = self.index_path();
++        // `gix_index::File::write()` can lock and replace the configured symlink, while `Repository::discard()`
++        // locks and updates its target. Preserve both lockfiles during cleanup even though these writers
++        // don't contend for the same lock when the index is a symlink.
+         let lock = gix_lock::acquire::lock_path(&index);
++        let resource = gix_lock::acquire::resolve_symlink(&index);
++        let target_lock = (resource != index).then(|| gix_lock::acquire::lock_path(&resource));
+         let mut paths = BTreeSet::new();
+         let real_git_dir = git_dir.canonicalize().ok();
+         let mut protect = |path: &Path| {
+@@ -192,7 +197,7 @@ impl Repository {
+             }
+             add_protected_path(&mut paths, real_workdir, path, precompose_unicode)
+         };
+-        for path in [&index, &lock] {
++        for path in [&index, &lock].into_iter().chain(target_lock.as_ref()) {
+             let real_path = match path.canonicalize() {
+                 Ok(path) => path,
+                 Err(err) if err.kind() == io::ErrorKind::NotFound => continue,
 ```
 
-**File**: `_typos.toml` (modified, +46/-0)
+**File**: `gix/tests/gix/repository/discard.rs` (modified, +46/-0)
 ```diff
-@@ -7,6 +7,18 @@ extend-exclude = [
-     "gix-config/tests/fixtures/clusterfuzz-testcase-minimized-gix-config-parse-6431708583690240",
-     "gix-glob/tests/wildmatch/mod.rs",
-     "gix-path/tests/fixtures/fuzzed/54k-path-components.path",
-+    # Historical records and generated or transcribed artifacts.
-+    "etc/reports/**",
-+    "etc/speak/**",
-+    "etc/gix-asciicast.svg",
-+    # Test fixture data and fixture scripts whose contents must not change.
-+    "gix/tests/fixtures/assets/**",
-+    "gix/tests/fixtures/make_rev_parse_repo.sh",
-+    "gix-ref/tests/fixtures/make_repo_for_reflog.sh",
-+    "gix-merge/tests/fixtures/clusterfuzz-testcase-minimized-gix-merge-blob-5577413097750528",
-+    "gix-merge/tests/fixtures/text-baseline.sh",
-+    "gix-merge/tests/fixtures/tree-baseline.sh",
-+    ".git/**",
- ]
- ignore-hidden = false
- 
-@@ -20,6 +32,30 @@ extend-ignore-re = [
-     '"FO", "FO", &\[\], "FO"',
-     '"(BarFoO|BarFoOo|FoO|FoOo)"',
-     "\\|pn: &BStr\\| pn !=",
-+    # Percent-encoded or Latin-1 "café" in URL and encoding tests.
-+    "caf%C3%A9",
-+    "caf\\\\xe9",
-+    # Crate names that contain a dictionary-word prefix.
-+    "flate2",
-+    "libflate",
-+    # Hyphenated compound split into a misleading token.
-+    "mis-configuration",
-+    # Public field name; renaming it would be a breaking API change.
-+    "reject_temrinal_symlinks",
-+    # Test-data markers and truncated glob patterns.
-+    "fpr::+",
-+    '"onfig"',
-+    "\\*\\*/onfig",
-+    '"\\*ba\\*"',
-+    '"fo"',
-+    '"firt',
-+    # Intentional spellings in tests and scripts.
-+    '"TrUe"',
-+    "FulLRefName",
-+    "-Fwe",
-+    # Glob character-class test patterns.
-+    "singl\\[e\\]",
-+    "summar\\[y\\]",
- ]
- extend-ignore-identifiers-re = [
-     # Git commit hash
-@@ -30,3 +66,13 @@ extend-ignore-identifiers-re = [
- [default.extend-identifiers]
- _pn = "_pn"
- ein = "ein"
-+# Algorithm and ordinal notation, hex digest bytes, and test-only names.
-+ND = "ND"
-+nd = "nd"
-+BA = "BA"
-+cpy = "cpy"
-+ba = "ba"
-+firt = "firt"
-+sortings = "sortings"
-+SORTINGS = "SORTINGS"
-+Ratatui = "Ratatui"
-```
-
-**File**: `crate-status.md` (modified, +2/-2)
-```diff
-@@ -687,7 +687,7 @@ A mechanism to associate metadata with any object, and keep revisions of it usin
- 
- ### gix-error
- 
--A basic crate for comon error types and utilities, changed as needed to replace `thiserror`.
-+A basic crate for common error types and utilities, changed as needed to replace `thiserror`.
- 
- ### gix-credentials
- * [x] launch git credentials helpers with a given action
-@@ -1044,7 +1044,7 @@ See its [README.md](https://github.com/GitoxideLabs/gitoxide/blob/main/gix-lock/
-     - [ ] tags
-     - [ ] tree-cache in the `index` or any entry within
- * [ ] validate object hashes during connectivity traversal
--* [ ] progress reporting and interruptability
-+* [ ] progress reporting and interruptibility
- * [ ] skipList to exclude objects which are known to be broken
- * [ ] validate blob hashes (connectivity check
- * [ ] identify objects that exist but are not reachable (i.e. what remains after a full graph traversal from all valid starting points)
-```
-
-**File**: `etc/plan/performance.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- Imported on: 2026-04-30
- 
--Fully generated as overview, intiial motivation is to keep track of `gix-index` performance and possible improvements.
-+Fully generated as overview, initial motivation is to keep track of `gix-index` performance and possible improvements.
- 
- Source basis:
- 
-```
-
-**File**: `gix-command/tests/command/spawn.rs` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ mod with_shell {
- 
-     #[test]
-     fn command_in_path_with_args() -> TestResult {
--        // `ls` is occasionaly a builtin, as in busybox ash, but it is usually external.
-+        // `ls` is occasionally a builtin, as in busybox ash, but it is usually external.
-         assert!(
-             gix_command::prepare(if cfg!(unix) { "ls -l" } else { "attrib.exe /d" })
-                 .command_may_be_shell_script()
-```
-
-**File**: `gix-config/src/parse/from_bytes/tests.rs` (modified, +1/-1)
-```diff
-@@ -278,7 +278,7 @@ mod section_headers {
-     }
- 
-     #[test]
--    fn null_byt_in_sub_section() {
-+    fn null_byte_in_sub_section() {
-         assert_eq!(
-             section_header.parse_peek(b"[hello \"hello\0\"]").unwrap(),
-             fully_consumed(parsed_section_header("hello", (" ", "hello\0"))),
-```
-
-**File**: `gix-credentials/src/program/mod.rs` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ use gix_error::Result;
- 
- use crate::{Program, helper};
- 
--/// Correctly quotes `git_progarm`, while assuming `name_and_args` are good to be put into a script.
-+/// Correctly quotes `git_program`, while assuming `name_and_args` are good to be put into a script.
- fn external_name_command(
-     git_program: &Path,
-     name_and_args: &bstr::BStr,
-```
-
-**File**: `gix-diff/src/blob/unified_diff/impls.rs` (modified, +1/-1)
-```diff
-@@ -233,7 +233,7 @@ impl ConsumeBinaryHunkDelegate for Vec<u8> {
-     }
+@@ -22,6 +22,52 @@ fn discarding_another_path_preserves_resolve_undo() -> TestResult {
+     Ok(())
  }
  
--/// An implementation that writes hunks into a hunman-readable byte buffer.
-+/// An implementation that writes hunks into a human-readable byte buffer.
- impl ConsumeBinaryHunkDelegate for BString {
-     fn consume_binary_hunk(&mut self, _header: HunkHeader, header_str: &str, hunk: &[u8]) -> std::io::Result<()> {
-         self.push_str(header_str);
++#[cfg(unix)]
++#[test]
++fn discard_uses_the_lock_and_target_of_a_symlinked_index() -> TestResult {
++    let fixture = scripted_fixture_writable_with_args("discard.sh", ["alternate-index"], Creation::CopyFromReadOnly)?;
++    let root = fixture.path();
++    let target = root.join("scratch/metadata/alternate.index");
++    let alias = root.join("scratch/index-link");
++    std::os::unix::fs::symlink("metadata/alternate.index", &alias)?;
++    let repo = gix::open_opts(
++        root,
++        gix::open::Options::isolated().config_overrides(["gitoxide.core.indexFile=../scratch/index-link"]),
++    )?;
++    let hold = gix::lock::Marker::acquire_to_hold_resource(
++        &target,
++        gix::lock::acquire::Fail::Immediately,
++        None,
++        Default::default(),
++    )?;
++    let changes = [RestoreFromHead("tracked".into()), RemoveAddition("scratch/".into())];
++    let err = repo.discard(&changes).expect_err("the target's lock excludes discard");
++    assert!(err.classify().is_retryable(), "the target is already locked: {err}");
++    assert_eq!(
++        fs::read(root.join("tracked"))?,
++        b"edited",
++        "a lock conflict precedes worktree changes"
++    );
++    drop(hold);
++
++    repo.discard(&changes)?;
++
++    assert!(
++        alias.symlink_metadata()?.is_symlink(),
++        "discard keeps the configured link"
++    );
++    let disk = gix::index::File::at(&target, repo.object_hash(), false, Default::default())?;
++    assert!(
++        disk.entry_by_path("tracked".into()).is_none(),
++        "discard committed the edit to the target"
++    );
++    assert!(
++        !root.join("scratch/metadata/drop").try_exists()?,
++        "cleanup removed the untracked sibling"
++    );
++    Ok(())
++}
++
+ #[test]
+ fn keeps_racy_unselected_edits_visible_after_rewriting_the_index() -> TestResult {
+     // Copying the fixture can change the file and index timestamps set by the script.
 ```
 
 ---
 
-### Incident Patch 3: `537804b9` (2026-12-11)
-**Commit Message**: Merge pull request #3324 from gabrielvfonseca/docs/fix-typos
+### Incident Patch 2: `27294b8a` (2026-12-11)
+**Commit Message**: fix(gix): resolve exact worktree paths and validate backlinks like Git
 
-Fix typos in documentation and comments, and make `typos` pass cleanly
+<!-- agent -->
+A forgiving exact lookup could match a path only after erasing a
+missing parent, or fail because an unrelated registration could not
+be resolved. Keep the unique suffix lookup first, then resolve exact
+paths strictly and skip registrations that do not resolve. Keep
+reporting ambiguous matches rather than choosing one arbitrarily.
 
-**File**: `README.md` (modified, +1/-1)
+An existing `.git` file could point to the expected path and still
+refer to an invalid Git directory. Check `HEAD` and the common
+`objects` and `refs` layout before resolving and comparing its target,
+as Git does for worktree removal. Apply the same check to deferred
+checkout without changing how it recreates a missing link or how
+removal cleans up a missing checkout.
+
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
+
+**File**: `gix/src/worktree/checkout.rs` (modified, +7/-7)
 ```diff
-@@ -352,7 +352,7 @@ Project non-goals can change over time as we learn more, and they can be challen
- 
- ## Contributions
- 
--If what you have seen so far sparked your interest to contribute, then let us say: We are happy to have you and help you to get started. What's paricularly welcome is the discovery of deviations from Git, or the prodding 
-+If what you have seen so far sparked your interest to contribute, then let us say: We are happy to have you and help you to get started. What's particularly welcome is the discovery of deviations from Git, or the prodding 
- and probing to find bugs and other forms of undesirable behaviour.
- 
- Please read the [contribution guide] before starting. It covers when prior discussion is required and how to prepare a submission.
+@@ -6,8 +6,9 @@ impl Worktree<'_> {
+     /// Perform the initial checkout of a persisted linked worktree's current `HEAD`.
+     ///
+     /// Unlike an unpersisted worktree preparation, failure never removes the registration or
+-    /// partial checkout. The destination must be absent or contain only its correct `.git` link,
+-    /// and no index may exist. This prevents overwriting user data or a previous checkout.
++    /// partial checkout. The destination must be absent or contain only its `.git` link to the
++    /// valid private Git directory, and no index may exist. This prevents overwriting user data
++    /// or a previous checkout.
+     /// Missing directories and links are recreated, including relative registrations.
+     /// Relative repository paths use the current directory captured when the repository was opened.
+     /// Main worktrees are rejected. Callers must prevent concurrent changes to the destination.
+@@ -65,11 +66,10 @@ impl Worktree<'_> {
+                     meta.is_file() && !meta.file_type().is_symlink(),
+                     validation("The worktree link must be a regular file")
+                 );
+-                let target = gix_discover::path::from_gitdir_file(&dot_git).or_error()?;
+-                ensure!(
+-                    gix_path::realpath(&target).or_error()? == gix_path::realpath(&git_dir).or_error()?,
+-                    validation("The worktree link points to another repository")
+-                );
++                super::gitfile::validate(repo, &dot_git, &git_dir, |_, _| {
++                    validation("The worktree link points to another repository").raise()
++                })
++                .or_raise(|| message("Could not validate the worktree link"))?;
+                 false
+             }
+             Err(err) if err.kind() == std::io::ErrorKind::NotFound => true,
 ```
 
-**File**: `_typos.toml` (modified, +43/-0)
+**File**: `gix/src/worktree/mod.rs` (modified, +84/-0)
 ```diff
-@@ -7,6 +7,18 @@ extend-exclude = [
-     "gix-config/tests/fixtures/clusterfuzz-testcase-minimized-gix-config-parse-6431708583690240",
-     "gix-glob/tests/wildmatch/mod.rs",
-     "gix-path/tests/fixtures/fuzzed/54k-path-components.path",
-+    # Historical records and generated or transcribed artifacts.
-+    "etc/reports/**",
-+    "etc/speak/**",
-+    "etc/gix-asciicast.svg",
-+    # Test fixture data and fixture scripts whose contents must not change.
-+    "gix/tests/fixtures/assets/**",
-+    "gix/tests/fixtures/make_rev_parse_repo.sh",
-+    "gix-ref/tests/fixtures/make_repo_for_reflog.sh",
-+    "gix-merge/tests/fixtures/clusterfuzz-testcase-minimized-gix-merge-blob-5577413097750528",
-+    "gix-merge/tests/fixtures/text-baseline.sh",
-+    "gix-merge/tests/fixtures/tree-baseline.sh",
-+    ".git",
- ]
- ignore-hidden = false
- 
-@@ -20,6 +32,28 @@ extend-ignore-re = [
-     '"FO", "FO", &\[\], "FO"',
-     '"(BarFoO|BarFoOo|FoO|FoOo)"',
-     "\\|pn: &BStr\\| pn !=",
-+    # Percent-encoded or Latin-1 "café" in URL and encoding tests.
-+    "caf%C3%A9",
-+    "caf\\\\xe9",
-+    # Crate names that contain a dictionary-word prefix.
-+    "flate2",
-+    "libflate",
-+    # Hyphenated compound split into a misleading token.
-+    "mis-configuration",
-+    # Test-data markers and truncated glob patterns.
-+    "fpr::+",
-+    '"onfig"',
-+    "\\*\\*/onfig",
-+    '"\\*ba\\*"',
-+    '"fo"',
-+    '"firt\\nsecond\\n"',
-+    # Intentional spellings in tests and scripts.
-+    '"TrUe"',
-+    "FulLRefName",
-+    "-Fwe",
-+    # Glob character-class test patterns.
-+    "singl\\[e\\]",
-+    "summar\\[y\\]",
- ]
- extend-ignore-identifiers-re = [
-     # Git commit hash
-@@ -30,3 +64,12 @@ extend-ignore-identifiers-re = [
- [default.extend-identifiers]
- _pn = "_pn"
- ein = "ein"
-+# Algorithm and ordinal notation, hex digest bytes, and test-only names.
-+ND = "ND"
-+nd = "nd"
-+BA = "BA"
-+cpy = "cpy"
-+ba = "ba"
-+sortings = "sortings"
-+SORTINGS = "SORTINGS"
-+Ratatui = "Ratatui"
+@@ -14,6 +14,90 @@ pub use gix_worktree_stream as stream;
+ pub mod add;
+ #[cfg(feature = "worktree-mutation")]
+ mod checkout;
++#[cfg(feature = "worktree-mutation")]
++mod gitfile {
++    use std::path::{Path, PathBuf};
++
++    use gix_path::realpath::MAX_SYMLINKS;
++
++    use crate::{
++        Error, Repository, Result,
++        error::{ResultExt, ensure, message, validation},
++    };
++
++    pub(super) fn validate(
++        repo: &Repository,
++        path: &Path,
++        expected_git_dir: &Path,
++        mismatch: impl FnOnce(PathBuf, PathBuf) -> Error,
++    ) -> Result<()> {
++        let cwd = repo.current_dir();
++        let path = cwd.join(path);
++        ensure!(
++            path.is_absolute(),
++            validation("A relative gitfile path must be anchored to an absolute working directory")
++        );
++        ensure!(
++            path.metadata().or_error()?.is_file(),
++            validation(format!("Expected a regular gitfile at \"{}\"", path.display()))
++        );
++        let git_dir = gix_discover::path::from_gitdir_file(&path)?;
++        ensure!(
++            git_dir.is_absolute(),
++            validation(format!(
++                "The gitfile at \"{}\" has a target that cannot be anchored to its containing directory",
++                path.display()
++            ))
++        );
++
++        // Check the layout as written, so normalization can't hide an invalid component.
++        let common_dir = gix_discover::path::from_plain_file_relative_to_file(&git_dir.join("commondir"))
++            .transpose()
++            .or_error()?
++            .unwrap_or_else(|| git_dir.clone());
++        ensure!(
++            common_dir.is_absolute(),
++            validation(format!(
++                "Cannot anchor the common directory at \"{}\"",
++                common_dir.display()
++            ))
++        );
++        // Git creates a `refs` directory as a discovery marker even for reftable repositories.
++        for directory in [common_dir.join("objects"), common_dir.join("refs")] {
++            ensure!(
++                directory.is_dir(),
++                message!("Expected a directory at \"{}\"", directory.display()).not_found()
++            );
++        }
++
++        let actual = gix_path::realpath_strict(&git_dir, cwd, MAX_SYMLINKS)?;
++        let expected = gix_path::realpath_strict(expected_git_dir, cwd, MAX_SYMLINKS).or_raise(|| {
++            message!(
++                "Could not resolve the private Git directory \"{}\"",
++                expected_git_dir.display()
++            )
++        })?;
++        if !super::remove::path_eq(&actual, &expected, repo.config.ignore_case) {
++            return Err(mismatch(expected, actual));
++        }
++
++        // Use the repository's hash kind only once we know the target belongs to it. Look up HEAD without following it:
++        // an unborn branch or a detached ID that doesn't exist yet does not make the gitfile invalid.
++        let refs = crate::RefStore::for_linked_worktree(git_dir, common_dir, repo.object_hash());
++        let head = refs
++            .find("HEAD")
++            .or_raise(|| message!("Could not read HEAD for the worktree at \"{}\"", path.display()))?;
++        let valid_target = head
++            .target
++            .try_name()
++            .is_none_or(|name| name.as_bstr().starts_with(b"refs/"));
++        ensure!(
++            head.name.as_bstr() == "HEAD" && valid_target,
++            message!("Expected a valid HEAD for the worktree at \"{}\"", path.display()).corrupted()
++        );
++        Ok(())
++    }
++}
+ /// Remove linked worktrees.
+ #[cfg(feature = "worktree-mutation")]
+ pub mod remove;
 ```
 
-**File**: `crate-status.md` (modified, +2/-2)
+**File**: `gix/src/worktree/remove.rs` (modified, +29/-33)
 ```diff
-@@ -687,7 +687,7 @@ A mechanism to associate metadata with any object, and keep revisions of it usin
+@@ -62,7 +62,8 @@ impl Target<'_> {
+     /// untracked files and initialized submodules prevent removal. [`Force::DiscardChanges`] permits their
+     /// deletion. Locked worktrees require [`Force::OverrideLock`], which also permits discarding changes.
+     ///
+-    /// The worktree's attached branch, if any, is retained.
++    /// Even with force, an existing checkout's `.git` file must point back to a valid private Git directory.
++    /// A missing checkout does not require a backlink. The worktree's attached branch, if any, is retained.
+     ///
+     /// `status.showUntrackedFiles` does not affect the untracked-file safety check.
+     ///
+@@ -76,15 +77,15 @@ impl Target<'_> {
+     ///
+     /// Obtain a target with [`Repository::prepare_remove_worktree()`][crate::Repository::prepare_remove_worktree()],
+     /// which accepts an absolute or relative worktree path or a unique suffix of whole path components.
+-    /// Relative target paths use the process's current directory, while registered paths use the directory
+-    /// captured when the repository was opened.
++    /// Relative target and registered paths use the [working directory captured when the repository was opened][crate::Repository::current_dir()].
++    /// If no suffix uniquely matches, exact lookup uses strict path resolution and skips registrations whose paths fail to resolve.
+     /// On Windows, existing paths also match their equivalent short-name and verbatim forms.
+     /// The returned target can be inspected with [`Target::repository()`] before it is consumed by this method.
+     ///
+     /// # Examples
+     ///
+     /// Suppose the main worktree is `/projects/main`, the linked worktrees are `/projects/feature/topic`
+-    /// and `/projects/release/topic`, and the current directory is `/projects/main`.
++    /// and `/projects/release/topic`, and the repository was opened from `/projects/main`.
+     /// These targets all select `/projects/feature/topic` without removing it:
+     ///
+     /// ```no_run
+@@ -116,7 +117,6 @@ impl Target<'_> {
+         let mut validation = progress.add_child("validate");
+         validation.init(Some(1), gix_utils::progress::count("worktree"));
+         let git_dir = proxy.parent.current_dir().join(proxy.git_dir());
+-        let ignore_case = proxy.parent.config.ignore_case;
  
- ### gix-error
- 
--A basic crate for comon error types and utilities, changed as needed to replace `thiserror`.
-+A basic crate for common error types and utilities, changed as needed to replace `thiserror`.
- 
- ### gix-credentials
- * [x] launch git credentials helpers with a given action
-@@ -1044,7 +1044,7 @@ See its [README.md](https://github.com/GitoxideLabs/gitoxide/blob/main/gix-lock/
-     - [ ] tags
-     - [ ] tree-cache in the `index` or any entry within
- * [ ] validate object hashes during connectivity traversal
--* [ ] progress reporting and interruptability
-+* [ ] progress reporting and interruptibility
- * [ ] skipList to exclude objects which are known to be broken
- * [ ] validate blob hashes (connectivity check
- * [ ] identify objects that exist but are not reachable (i.e. what remains after a full graph traversal from all valid starting points)
-```
-
-**File**: `etc/plan/performance.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- Imported on: 2026-04-30
- 
--Fully generated as overview, intiial motivation is to keep track of `gix-index` performance and possible improvements.
-+Fully generated as overview, initial motivation is to keep track of `gix-index` performance and possible improvements.
- 
- Source basis:
- 
-```
-
-**File**: `gix-command/tests/command/spawn.rs` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ mod with_shell {
- 
-     #[test]
-     fn command_in_path_with_args() -> TestResult {
--        // `ls` is occasionaly a builtin, as in busybox ash, but it is usually external.
-+        // `ls` is occasionally a builtin, as in busybox ash, but it is usually external.
-         assert!(
-             gix_command::prepare(if cfg!(unix) { "ls -l" } else { "attrib.exe /d" })
-                 .command_may_be_shell_script()
-```
-
-**File**: `gix-config/src/parse/from_bytes/tests.rs` (modified, +1/-1)
-```diff
-@@ -278,7 +278,7 @@ mod section_headers {
+         if matches!(force, Force::Never | Force::DiscardChanges)
+             && let Some(reason) = proxy.lock_reason()?
+@@ -133,7 +133,16 @@ impl Target<'_> {
+                 bail!(err.and_raise(message("Could not read the location of a linked worktree")));
+             }
+             Ok(_) => {
+-                validate_backlink(&work_dir, &git_dir, ignore_case)?;
++                let path = work_dir.join(gix_discover::DOT_GIT_DIR);
++                super::gitfile::validate(proxy.parent, &path, &git_dir, |expected, actual| {
++                    Error::BacklinkMismatch {
++                        path: path.clone(),
++                        expected,
++                        actual,
++                    }
++                    .raise()
++                })
++                .or_raise(|| message!("Could not validate the .git file at \"{}\"", path.display()))?;
+                 if force == Force::Never {
+                     let linked_repo = proxy
+                         .into_repo_with_possibly_inaccessible_worktree()
+@@ -357,21 +366,22 @@ fn resolve<'repo>(repo: &'repo crate::Repository, target: &Path) -> Result<Targe
+         };
      }
  
-     #[test]
--    fn null_byt_in_sub_section() {
-+    fn null_byte_in_sub_section() {
-         assert_eq!(
-             section_header.parse_peek(b"[hello \"hello\0\"]").unwrap(),
-             fully_consumed(parsed_section_header("hello", (" ", "hello\0"))),
+-    let resolved_target =
+-        gix_path::realpath(target).or_raise(|| message!("Could not resolve worktree path \"{}\"", target.display()))?;
++    let cwd = repo.current_dir();
+     let mut exact_matches = Vec::new();
+-    if let Some(path) = main {
+-        let resolved = gix_path::realpath_opts(&path, repo.current_dir(), MAX_SYMLINKS)
+-            .or_raise(|| message!("Could not resolve worktree path \"{}\"", path.display()))?;
+-        if path_eq(&resolved, &resolved_target, ignore_case) {
++    if let Ok(resolved_target) = gix_path::realpath_strict(target, cwd, MAX_SYMLINKS) {
++        let matches = |path: &Path| {
++            gix_path::realpath_strict(path, cwd, MAX_SYMLINKS)
++                .is_ok_and(|resolved| path_eq(&resolved, &resolved_target, ignore_case))
++        };
++        if let Some(path) = main
++            && matches(&path)
++        {
+             exact_matches.push(Match::Main(path));
+         }
+-    }
+-    for candidate in linked {
+-        let resolved = gix_path::realpath_opts(&candidate.base, repo.current_dir(), MAX_SYMLINKS)
+-            .or_raise(|| message!("Could not resolve worktree path \"{}\"", candidate.base.display()))?;
+-        if path_eq(&resolved, &resolved_target, ignore_case) {
+-            exact_matches.push(Match::Linked(candidate));
++        for candidate in linked {
++            if matches(&candidate.base) {
++                exact_matches.push(Match::Linked(candidate));
++            }
+         }
+     }
+ 
+@@ -409,21 +419,7 @@ fn resolve<'repo>(repo: &
 ```
 
-**File**: `gix-config/tests/config/file/impls.rs` (modified, +1/-1)
+**File**: `gix/tests/gix/repository/worktree.rs` (modified, +99/-9)
 ```diff
-@@ -36,7 +36,7 @@ fn can_reconstruct_non_empty_config() {
+@@ -504,6 +504,40 @@ mod add {
+         Ok(())
+     }
+ 
++    #[test]
++    fn later_checkout_refuses_a_link_to_an_invalid_git_directory() -> gix_testtools::TestResult {
++        let (repo, _fixture) = crate::basic_rw_repo()?;
++        let destinations = gix_testtools::tempfile::TempDir::new()?;
++        let path = destinations.path().join("invalid-git-directory");
++        let linked = repo
++            .prepare_add_worktree(
++                &path,
++                gix::worktree::add::Head::Detached(repo.head_id()?.detach()),
++                &|| false,
++            )?
++            .persist()?;
++        let dot_git = path.join(".git");
++        let gitfile = std::fs::read(&dot_git)?;
++        std::fs::remove_file(linked.git_dir().join("commondir"))?;
++        let err = linked
++            .worktree()
++            .expect("linked repository has a worktree")
++            .checkout(gix::progress::Discard, &|| false)
++            .expect_err("a link to the expected path is not enough if the Git directory is invalid");
++        assert!(
++            err.is_not_found(),
++            "the private directory lacks the common Git layout: {err:?}"
++        );
++        assert_eq!(std::fs::read(&dot_git)?, gitfile, "the existing link is left intact");
++        assert!(!linked.index_path().exists(), "refusal writes no index");
++        assert_eq!(
++            std::fs::read_dir(&path)?.count(),
++            1,
++            "refusal writes nothing into the checkout"
++        );
++        Ok(())
++    }
++
+     #[cfg(unix)]
+     #[test]
+     fn later_checkout_refuses_symlink_destinations_and_links() -> gix_testtools::TestResult {
+@@ -2243,21 +2277,33 @@ mod remove {
+         }
+         let linked = gix::open_opts("one/shared", crate::restricted())?;
+         let _moved_cwd = gix_testtools::set_current_dir(first_path.parent().expect("nested checkout"))?;
++        let relative_target = std::path::Path::new("one/../one/shared");
+ 
+         for repo in [&repo, &linked] {
+-            for target in [first_path.as_path(), std::path::Path::new("shared")] {
++            for target in [first_path.as_path(), relative_target] {
+                 let target = repo.prepare_remove_worktree(target)?;
+                 assert_eq!(
+                     target.base().canonicalize()?,
+                     first_path.canonicalize()?,
+-                    "absolute paths and ambiguous suffixes select the registered checkout after changing CWD"
++                    "absolute and relative exact paths select the registered checkout after changing CWD"
+                 );
+                 assert_eq!(
+                     target.repository()?.head_id()?,
+                     source.head_id()?,
+                     "the selected repository remains inspectable after changing CWD"
+                 );
+             }
++            let err = repo
++                .prepare_remove_worktree("shared")
++                .err()
++                .expect("changing the process CWD must not disambiguate a suffix");
++            assert!(
++                matches!(
++                    err.downcast_any_ref::<gix::worktree::remove::Error>(),
++                    Some(gix::worktree::remove::Error::Ambiguous { .. })
++                ),
++                "the process CWD does not break the suffix tie: {err:?}"
++            );
+             let err = repo
+                 .remove_worktree(repo.current_dir(), Force::OverrideLock, gix::progress::Discard)
+                 .expect_err("the main worktree is still recognized after changing CWD");
+@@ -2270,8 +2316,11 @@ mod remove {
+             );
+         }
+ 
+-        repo.remove_worktree("shared", Force::Never, gix::progress::Discard)?;
+-        assert!(!first_path.exists(), "the exact match in the process CWD was removed");
++        repo.remove_worktree(relative_target, Force::Never, gix::progress::Discard)?;
++        assert!(
++            !first_path.exists(),
++            "the exact match from the repository CWD was removed"
++        );
+         assert!(second_path.exists(), "the other suffix match remains");
+         Ok(())
+     }
+@@ -2560,7 +2609,9 @@ mod remove {
+             &|| false,
+         )?;
+         let private_git_dir = invalid.git_dir().to_owned();
+-        std::fs::write(invalid_path.join(".git"), "gitdir: ../elsewhere\n")?;
++        let dot_git = invalid_path.join(".git");
++        let original_gitfile = std::fs::read(&dot_git)?;
++        std::fs::write(&dot_git, format!("gitdir: {}\n", repo.git_dir().display()))?;
+         drop(invalid);
+         let err = repo
+             .remove_worktree(&invalid_path, Force::OverrideLock, gix::progress::Discard)
+@@ -2570,6 +2621,30 @@ mod remove {
+             err.downcast_any_ref::<gix::worktree::remove::Error>(),
+             Some(gix::worktree::remove::Error::BacklinkMismatch { .. })
+         ));
++        std::fs::write(&dot_git, original_gitfile)?;
++        let wrong_hex_len = if repo.object_hash().len_in_hex() == 40 { 64 } else { 40 };
++        for contents in [
++        
+```
+
+---
+
+### Incident Patch 3: `7d0cc24c` (2026-12-12)
+**Commit Message**: fix(gix-path): use native Windows resolution and preserve verbatim paths
+
+<!-- agent -->
+Git for Windows can open an alternate through `missing/..`, which the
+strict component walker rejects. Walking components first also changes
+the meaning of `link/..` and can retain casing that misses a
+case-sensitive `gitdir:` include.
+
+Try native whole-path lookup first at the default symlink limit to
+match Git's resolution order and recover the filesystem's spelling.
+Preserve the verbatim namespace and resolve missing leaves through
+their existing parents. Use the component walker if native lookup
+fails or the caller supplies a custom symlink limit.
+
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2536,6 +2536,7 @@ name = "gix-path"
+ version = "0.14.2"
+ dependencies = [
+  "bstr",
++ "dunce",
+  "gix-error",
+  "gix-testtools",
+  "gix-trace",
+```
+
+**File**: `gix-path/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ serial_test = { version = "4.0.1", default-features = false }
+ tempfile = "3.26.0"
+ 
+ [target.'cfg(windows)'.dependencies]
++dunce = "1.0.5"
+ winreg = "0.56.0"
+ 
+ [target.'cfg(windows)'.dev-dependencies]
+```
+
+**File**: `gix-path/src/realpath.rs` (modified, +116/-19)
+```diff
+@@ -1,34 +1,39 @@
+-/// The default amount of symlinks we may follow when resolving a path in [`realpath()`][crate::realpath()].
++/// The default symlink limit for the component walker in [`realpath()`][crate::realpath()].
+ pub const MAX_SYMLINKS: u8 = 32;
+ 
+ pub(crate) mod function {
+     #[cfg(windows)]
+     use bstr::ByteSlice;
+     use gix_error::{Result, ResultExt, bail, validation};
+     use std::io;
+-    #[cfg(windows)]
+-    use std::path::Prefix as PathPrefix;
+     use std::path::{
+         Component::{CurDir, Normal, ParentDir, Prefix, RootDir},
+         Path, PathBuf,
+     };
+     #[cfg(windows)]
+     use std::{
++        borrow::Cow,
+         ffi::OsString,
+         os::windows::ffi::{OsStrExt, OsStringExt},
++        path::{Prefix as PathPrefix, PrefixComponent},
+     };
+ 
+     use crate::realpath::MAX_SYMLINKS;
+ 
+-    /// Check each component of `path` and see if it is a symlink. If so, resolve it.
++    /// Make `path` absolute and resolve its symlinks.
+     /// Like Git's `strbuf_realpath_forgiving()`, allow missing components anywhere in the path,
+     /// but propagate lookup errors other than [`io::ErrorKind::NotFound`].
+     /// Windows invalid-name errors for virtual drive paths are treated as missing components.
+     ///
+     /// If `path` is relative, the current working directory is used to make it absolute. On Windows, drive-relative
+     /// paths such as `C:repo` use the current directory on the specified drive.
+-    /// Note that the returned path will be verbatim, and repositories with `core.precomposeUnicode`
+-    /// set will probably want to precompose the paths unicode.
++    ///
++    /// Path resolution does not read Git configuration or precompose Unicode. On macOS, the resolved path can
++    /// contain decomposed names, such as `e` followed by a combining acute accent instead of `é`.
++    /// If the repository enables `core.precomposeUnicode`, use `gix_utils::str::precompose_path` on the result
++    /// before comparing it with paths Git has precomposed.
++    // TODO: remove this invocation in favor of just `realpath` that also takes all opts, as repository has its own cwd attached
++    //       probably include unicode precompisition as well while at it, and consider unifying the spelling in case-insensitive cases
+     pub fn realpath(path: impl AsRef<Path>) -> Result<PathBuf> {
+         let path = path.as_ref();
+         let cwd = path
+@@ -39,20 +44,24 @@ pub(crate) mod function {
+         realpath_opts(path, &cwd, MAX_SYMLINKS)
+     }
+ 
+-    /// The same as [`realpath()`], but allow to configure `max_symlinks` to configure how many symbolic links we are going to follow.
+-    /// This serves to avoid running into cycles or doing unreasonable amounts of work.
++    /// Like [`realpath()`], but with an explicit `cwd` and limit on the number of symlinks followed.
+     ///
+     /// `cwd` supplies the base for relative paths and should be absolute. On Windows, a drive-relative path uses
+     /// `cwd` if its drive matches; otherwise Windows supplies that drive's current directory which queries
+     /// the CWD from the operating system independently.
+     /// Virtual drive prefixes created with `subst`, such as `1:` or `ä:`, are recognized too.
++    ///
++    /// On Windows with [`MAX_SYMLINKS`], try native whole-path resolution first, as Git for Windows does.
++    /// The native lookup can cancel parent components before following links and uses the operating system's link
++    /// limit. The component walker uses `max_symlinks` when the native lookup fails or a custom limit is supplied.
++    /// Native resolution preserves the verbatim namespace of the input or the base it uses.
+     pub fn realpath_opts(path: &Path, cwd: &Path, max_symlinks: u8) -> Result<PathBuf> {
+         resolve(path, cwd, max_symlinks, true)
+     }
+ 
+     /// Like [`realpath_opts()`], but allow only the final component to be missing, as in Git's `strbuf_realpath()`.
+-    /// A component followed by a separator, `.` or `..` is not final. As in Git, `.` and `..` themselves
+-    /// are handled lexically and don't require the preceding component to be a directory.
++    /// When walking components, one followed by a separator, `.` or `..` is not final. As in Git, `.` and `..`
++    /// themselves are handled lexically and don't require the preceding component to be a directory.
+     /// For paths relative to a directory, `cwd` must be an existing, canonical directory.
+     pub fn realpath_strict(path: &Path, cwd: &Path, max_symlinks: u8) -> Result<PathBuf> {
+         resolve(path, cwd, max_symlinks, false)
+@@ -69,10 +78,104 @@ pub(crate) mod function {
+                 Some(b"" | b".")
+             )
+         }
++        #[cfg(windows)]
++        fn windows_drive_base<'a>(prefix: PrefixComponent<'_>, cwd: &'a Path) -> io::Result<Cow<'a, Path>> {
++            let same_drive = matches!(cwd.components().next(), Some(Prefix(base))
++                if matches!(base.kind(), PathPrefix::Disk(drive) | PathPrefix::Verbatim
+```
+
+**File**: `gix-path/tests/path/realpath.rs` (modified, +87/-12)
+```diff
+@@ -140,6 +140,69 @@ fn non_directory_components() -> gix_testtools::TestResult {
+     Ok(())
+ }
+ 
++#[test]
++#[cfg(windows)]
++fn native_lookup_can_normalize_away_missing_components() -> gix_testtools::TestResult {
++    let cwd = canonicalized_tempdir()?;
++    let existing = cwd.path().join("Existing");
++    std::fs::create_dir(&existing)?;
++    let detour = Path::new(r"missing\..\existing");
++    let verbatim_cwd = cwd.path().canonicalize()?;
++    let mut verbatim_detour = verbatim_cwd.clone();
++    verbatim_detour.as_mut_os_string().push(r"\missing\..\existing");
++    let limit = gix_path::realpath::MAX_SYMLINKS;
++    let verbatim_existing = verbatim_cwd.join("Existing");
++    for (path, base, expected) in [
++        (detour, cwd.path(), &existing),
++        (detour, verbatim_cwd.as_path(), &verbatim_existing),
++        (verbatim_detour.as_path(), Path::new(""), &verbatim_existing),
++    ] {
++        for resolve in [realpath_strict, realpath_opts] {
++            assert_eq!(
++                resolve(path, base, limit)?,
++                *expected,
++                "native resolution recovers the directory's case in the supplied namespace for {path:?}"
++            );
++        }
++    }
++    assert_eq!(
++        realpath_strict(&detour.join("MissingLeaf"), cwd.path(), limit)?,
++        existing.join("MissingLeaf"),
++        "native strict resolution recovers the existing parent's spelling and preserves a missing leaf"
++    );
++    assert_eq!(
++        realpath_strict(&detour.join("MissingLeaf"), &verbatim_cwd, limit)?,
++        verbatim_existing.join("MissingLeaf"),
++        "a missing leaf stays in the verbatim namespace of its base directory"
++    );
++    assert!(
++        realpath_strict(detour, cwd.path(), 0).is_err(),
++        "a custom symlink limit keeps the component-wise resolver"
++    );
++    assert!(
++        realpath_strict(Path::new(r"missing\leaf"), cwd.path(), limit).is_err(),
++        "native lookup does not allow a missing parent unless it is normalized away"
++    );
++    Ok(())
++}
++
++#[test]
++#[cfg(windows)]
++fn default_lookup_resolves_dangling_symlinks() -> gix_testtools::TestResult {
++    let cwd = canonicalized_tempdir()?;
++    let destination = Path::new("missing-target");
++    let link = Path::new("link");
++    create_symlink(cwd.path().join(link), destination)?;
++    for resolve in [realpath_strict, realpath_opts] {
++        assert_eq!(
++            resolve(link, cwd.path(), gix_path::realpath::MAX_SYMLINKS)?,
++            cwd.path().join(destination),
++            "a dangling link still resolves to its target rather than the link itself"
++        );
++    }
++    Ok(())
++}
++
+ #[test]
+ #[cfg(windows)]
+ fn drive_relative_paths_use_the_supplied_directory_on_the_same_drive() -> gix_testtools::TestResult {
+@@ -224,24 +287,36 @@ fn drive_relative_paths_use_windows_drive_directories_when_needed() -> gix_testt
  }
  
  #[test]
--fn can_reconstruct_configs_with_implicits() {
-+fn can_reconstruct_configs_with_implicit_values() {
-     let config = r#"
-         [user]
-             email
-```
-
-**File**: `gix-credentials/src/program/mod.rs` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ use gix_error::Result;
- 
- use crate::{Program, helper};
- 
--/// Correctly quotes `git_progarm`, while assuming `name_and_args` are good to be put into a script.
-+/// Correctly quotes `git_program`, while assuming `name_and_args` are good to be put into a script.
- fn external_name_command(
-     git_program: &Path,
-     name_and_args: &bstr::BStr,
+-fn parent_components_are_resolved_after_symlinks() -> gix_testtools::TestResult {
++fn parent_components_and_symlinks_follow_platform_order() -> gix_testtools::TestResult {
+     let tmp = canonicalized_tempdir()?;
+     let target = tmp.path().join("target/nested");
+     std::fs::create_dir_all(&target)?;
+     let link = tmp.path().join("link");
++    #[cfg(windows)]
++    std::os::windows::fs::symlink_dir(&target, &link)?;
++    #[cfg(not(windows))]
+     create_symlink(&link, &target)?;
+     let path = link.join("../file");
+-    let expected = tmp.path().join("target/file");
+-    assert_eq!(
+-        gix_path::realpath(&path)?,
+-        expected,
+-        "making paths absolute must not normalize away a parent component before resolving its preceding symlink"
+-    );
+-    assert_eq!(
+-        realpath_strict(&path, tmp.path(), 1)?,
+-        expected,
+-        "strict resolution also follows the symlink before handling the parent component"
+-    );
++    let component_wise = tmp.path().join("target/file");
++    let native = if cfg!(windows) {
++        tmp.path().join("file")
++    } else {
++        component_wise.clone()
++    };
++    std::fs::write(&component_wise, [])?;
++    std::fs::write(tmp.path().join("file"), [])?;
++    for resolve in [realpath_strict, realpath_opts] {
++        assert_eq!(
++            resolve(&path, tmp.path(), gix_path::realpath::MAX_SYMLINKS)?,
++            native,
++            "default lookup matches Git's path on this platform"
++        );
++        assert_eq!(
++            resolve(&path, tmp.path(), 1)?,
++            component_wise,
++            "a custom limit follows the symlink before handling the parent component"
++        );
++    }
+     assert!(
+         realpath_strict(&link.join("missing/../file"), tmp.path(), 1).is_err(),
+         "a symlink does not relax validation of the remaining path"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3329** (closed): gix: add Repository::reset() with soft, mixed and hard modes (@matthew-b-payne)
+- **PR #3328** (2026-12-12): various improvements  (@Byron)
+- **PR #3327** (closed): gix: add Repository::reset() with soft, mixed and hard modes (@matthew-b-payne)
+- **PR #3326** (2026-12-11): Override `css-what` to 8.1.0 in the `wasm_github_fetch` example (@EliahKagan)
+- **PR #3325** (2026-12-12): fix(gix-date): parse dates with Git's component grammar (@Byron)
 - **PR #3324** (2026-12-11): Fix typos in documentation and comments, and make `typos` pass cleanly (@gabrielvfonseca)
-- **PR #3323** (2026-12-11): build(deps): bump serde from 1.0.229 to 1.0.230 (@gabrielvfonseca)
-- **PR #3320** (2026-12-11): Run signing tests in 32-bit Linux QA containers (@EliahKagan)
-- **PR #3319** (2026-12-11): Honor absolute and relative shallow fetch depths in Git protocols V0 and V1 (@Byron)
-- **PR #3318** (2026-12-11): Check that a `PATH` miss never runs a planted script in `gix-command` (@EliahKagan)
-- **PR #3316** (2026-12-11): Use `TestResult` in `gix-reqwest` without a second `gix-error` (@EliahKagan)
 
 ---
 
@@ -2113,41 +2429,38 @@ Fix typos in documentation and comments, and make `typos` pass cleanly
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump serde from 1.0.229 to 1.0.230
+## X. gix): lock the target of a symlinked index during discard
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix/src/discard.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe8c54b1`: build(deps): bump serde from 1.0.229 to 1.0.230. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `469fa787`: gix): lock the target of a symlinked index during discard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix/src/discard.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.230"
-checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
-version = "1.0.230"
-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
-version = "1.0.230"
-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+        let mut lock = gix_lock::File::acquire(
+            Some(&gix_lock::acquire::resolve_symlink),
+        let mut index = gix_index::File::at_or_default(lock.resource_path(), repo.object_hash(), skip_hash, decode)?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.229"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-version = "1.0.229"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-version = "1.0.229"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+        let mut lock = gix_lock::File::acquire_to_update_resource(
+        let mut index = if index_path.try_exists().or_error()? {
+            gix_index::File::at(index_path, repo.object_hash(), skip_hash, decode)?
+        } else {
+            gix_index::File::from_state(gix_index::State::new(repo.object_hash()), index_path)
+        };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe8c54b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `469fa787` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

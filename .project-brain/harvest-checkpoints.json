@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T05:04:42.455Z",
+  "last_updated": "2026-12-13T05:17:20.590Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
-      "verified_at": "2026-12-11T20:26:27.743Z",
+      "content_hash": "8194f9181d9fb7fdb183235e1bec5dedb2cf6f06dfe84cfb49bcb5120b586126",
+      "verified_at": "2026-12-13T05:17:09.263Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:26:27.744Z"
+      "last_updated": "2026-12-13T05:17:09.263Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "18d04226420a1494345fb69e5d1b06b60e390982090b5cc2d99ebbb614ed9a5d",
-      "verified_at": "2026-12-12T04:23:28.379Z",
+      "content_hash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
+      "verified_at": "2026-12-13T05:17:20.590Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:23:28.379Z"
+      "last_updated": "2026-12-13T05:17:20.590Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -13011,14 +13011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-kai",
-      "content_hash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
-      "verified_at": "2026-12-05T09:39:38.528Z",
+      "content_hash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
+      "verified_at": "2026-12-13T05:17:13.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:39:38.528Z"
+      "last_updated": "2026-12-13T05:17:13.009Z"
     },
     "a4csi/schema-org-validate": {
       "repository": "a4csi/schema-org-validate",

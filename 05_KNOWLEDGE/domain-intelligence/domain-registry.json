@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T05:04:49.862Z",
+  "last_updated": "2026-12-13T05:17:28.698Z",
   "total_records": 3969,
   "domains": {
     "A": {
@@ -17846,8 +17846,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "ac9de000c43afebe57a26ccf2d1ddbeacce19e2d6b8c35783b6314732cf0b70f",
-      "created_at": "2026-12-12T04:23:29.186Z"
+      "content_hash": "278899c1935bd9b6b76742d44b97595bc30c8a4bbfdee7f7a5ef256c2adfb78d",
+      "created_at": "2026-12-13T05:17:21.215Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -22359,8 +22359,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "81f6b0b29f88c411fde522262b992a0e189a8b6b4bedd48cc7a9bd8bc7f144ac",
-      "created_at": "2026-12-11T20:26:28.346Z"
+      "content_hash": "8db6309fb8bfbd5093fa3fcba8cb874bbb1eff87cac4572aca7f1434b6399b30",
+      "created_at": "2026-12-13T05:17:09.991Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22377,8 +22377,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "f91dd931a4d4f3431abd445e9323afe48fcc563aba482f3e84bd4085a8ce316a",
-      "created_at": "2026-12-11T20:26:42.297Z"
+      "content_hash": "34ad3b150a43db5a540b197b7fea2bd235412e2a6e480d11c4ec7884d7703c24",
+      "created_at": "2026-12-13T05:17:25.368Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -24846,8 +24846,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "cfca1d1bd6972d4556c7417a2c4534cf1babb08e783ecca265ffeecff4af65a7",
-      "created_at": "2026-12-12T04:23:37.624Z"
+      "content_hash": "82dc06b8c46ccb20be74adf07f60c4e4b7709bd80e49cf65b2e48bf0a24ec022",
+      "created_at": "2026-12-13T05:17:28.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",
@@ -37063,8 +37063,8 @@
       "title": "Design Intelligence: SimonSchubert/Kai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-design-intelligence-simonschubert-kai-core-invariants.md",
       "repository": "SimonSchubert/Kai",
-      "content_hash": "5188f094a1963c1fd338672b393fb87c8c49d2314e1ffad760c4dea30093c014",
-      "created_at": "2026-12-02T20:57:26.498Z"
+      "content_hash": "763b72dae2c73f52d264bd6a27648bb9f40f287b7ca8f549f6472395064776c7",
+      "created_at": "2026-12-13T05:17:13.652Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-simonschubert-kai-learnings-core-invariants",
@@ -37072,8 +37072,8 @@
       "title": "Design Intelligence: simonschubert-kai-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-simonschubert-kai-learnings-design-intelligence-simonschubert-kai-learnings-core.md",
       "repository": "simonschubert-kai-learnings",
-      "content_hash": "8c7eabffe53c1e4858f5c58c7cd37463b5a8f6c47ad3027889d40ec910992b8a",
-      "created_at": "2026-12-02T20:57:39.065Z"
+      "content_hash": "9d0fc0c3313648112ee7e9cbf2b0d819b78d7bdbd4e91400bc55f05c2e352ad1",
+      "created_at": "2026-12-13T05:17:27.033Z"
     },
     "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-core-invariants",

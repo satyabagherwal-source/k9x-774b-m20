@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "95ab164f",
+    "sourceVersion": "8a1abeed",
     "license": "Apache-2.0",
-    "contentHash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
-    "lastHarvestedAt": "2026-12-11T20:26:27.735Z",
+    "contentHash": "8194f9181d9fb7fdb183235e1bec5dedb2cf6f06dfe84cfb49bcb5120b586126",
+    "lastHarvestedAt": "2026-12-13T05:17:09.254Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "2c050ceb",
+    "sourceVersion": "d602346b",
     "license": "MIT",
-    "contentHash": "18d04226420a1494345fb69e5d1b06b60e390982090b5cc2d99ebbb614ed9a5d",
-    "lastHarvestedAt": "2026-12-12T04:23:28.367Z",
+    "contentHash": "cf17be825166bb53df8798d88b2c9ba1b3b19c8e29e7633f61f58f3b8dfabe62",
+    "lastHarvestedAt": "2026-12-13T05:17:20.580Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -8643,10 +8643,10 @@
     "repository": "SimonSchubert/Kai",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/Kai",
-    "sourceVersion": "b071c20c",
+    "sourceVersion": "c5bb3b48",
     "license": "Apache-2.0",
-    "contentHash": "f15f8011b5ffefae2d8ff97b0e838684a7924fdf31bfd13d4966144234bced47",
-    "lastHarvestedAt": "2026-12-05T09:39:38.520Z",
+    "contentHash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
+    "lastHarvestedAt": "2026-12-13T05:17:13.000Z",
     "learningId": "learn-github-simonschubert-kai"
   },
   "a4csi-schema-org-validate": {

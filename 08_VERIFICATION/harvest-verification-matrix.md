@@ -18567,3 +18567,6 @@
 | `CYCLE-20261213-Q2DT` | `2026-12-13T05:04:28.049Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13790` | Yes (`0f20122b...`) |
 | `CYCLE-20261213-QAIH` | `2026-12-13T05:04:38.585Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13791` | Yes (`6a9fca84...`) |
 | `CYCLE-20261213-QDHJ` | `2026-12-13T05:04:42.439Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13792` | Yes (`1606bdef...`) |
+| `CYCLE-20261213-6DQ9` | `2026-12-13T05:17:09.249Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13793` | Yes (`8194f918...`) |
+| `CYCLE-20261213-6GMB` | `2026-12-13T05:17:12.995Z` | `SimonSchubert/Kai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13714` | Yes (`ba7c644c...`) |
+| `CYCLE-20261213-6MGV` | `2026-12-13T05:17:20.575Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13794` | Yes (`cf17be82...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T05:04:49.586Z",
+  "last_updated": "2026-12-13T05:17:28.378Z",
   "directives": [
     {
       "id": "CD-001",
@@ -139407,15 +139407,15 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-PI41",
+      "id": "CD-6R7O",
       "directive_title": "Check out fork PRs from the fork in CI",
-      "source_repo": "simonschubert-linuxcommandlibrary-learnings",
+      "source_repo": "simonschubert-kai-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PI41-check-out-fork-prs-from-the-fork-in-ci.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6R7O-check-out-fork-prs-from-the-fork-in-ci.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-12",
-      "domain_letter": "H"
+      "date_staged": "2026-12-13",
+      "domain_letter": "F"
     },
     {
       "id": "CD-PAAH",
@@ -141932,6 +141932,57 @@
       "source_repo": "apache-shardingsphere",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-913C35-incorrect-datanode-prefix-for-alphanumer.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-6E02",
+      "directive_title": "lock the target of a symlinked index during discard",
+      "source_repo": "GitoxideLabs/gitoxide",
+      "source_commit": "8a1abeed",
+      "staged_file": "11_INBOX/candidate-directives/CD-6E02-lock-the-target-of-a-symlinked-index-during-discard.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6SHJ",
+      "directive_title": "Use default Raft timeouts in Test_MultiNodeNode_CommitIndexes",
+      "source_repo": "rqlite-rqlite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6SHJ-use-default-raft-timeouts-in-test_multinodenode_commitindexes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6PWM",
+      "directive_title": "gix): lock the target of a symlinked index during discard",
+      "source_repo": "gitoxidelabs-gitoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6PWM-gix-lock-the-target-of-a-symlinked-index-during-discard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-BB9845",
+      "directive_title": "Check out fork PRs from the fork in CI",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "simonschubert-kai",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BB9845-check-out-fork-prs-from-the-fork-in-ci.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-REV-F61A2B",
+      "directive_title": "Use default Raft timeouts in Test_MultiNodeNode_CommitIndexes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rqlite-rqlite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F61A2B-use-default-raft-timeouts-in-test-multin.md",
       "staged_date": "2026-12-13"
     }
   ]
