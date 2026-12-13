@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T15:36:09.344Z",
-    "lastVerified": "2026-12-13T15:36:09.344Z",
+    "lastChecked": "2026-12-13T15:49:51.889Z",
+    "lastVerified": "2026-12-13T15:49:51.889Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -169,9 +169,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T14:47:38.170Z",
+    "lastChecked": "2026-12-13T15:49:45.573Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T14:47:38.170Z"
+    "lastVerified": "2026-12-13T15:49:45.573Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -676,9 +676,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-13T08:41:35.372Z",
+    "lastChecked": "2026-12-13T15:49:40.552Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-13T08:41:35.372Z"
+    "lastVerified": "2026-12-13T15:49:40.552Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -2297,5 +2297,60 @@
     "lastChecked": "2026-12-13T15:35:57.243Z",
     "revisionIdentifier": "8b08b4bd",
     "lastVerified": "2026-12-13T15:35:57.243Z"
+  },
+  "o2sh-onefetch": {
+    "name": "o2sh/onefetch",
+    "officialUrl": "https://github.com/o2sh/onefetch",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T15:49:33.347Z",
+    "lastVerified": "2026-12-13T15:49:33.347Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "5bcd6a31943c33af48211c3559cea53a3a24d7bf7d2d8dc778aa0ce8fa48f316",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
+    "name": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "lastChecked": "2026-12-13T15:49:32.984Z",
+    "revisionIdentifier": "hf-ukisai-sw",
+    "lastVerified": "2026-12-13T15:49:32.984Z"
+  },
+  "leecade-react-native-swiper": {
+    "name": "react-native-swiper",
+    "officialUrl": "https://github.com/leecade/react-native-swiper",
+    "lastChecked": "2026-12-13T15:49:35.709Z",
+    "revisionIdentifier": "98cc9060",
+    "lastVerified": "2026-12-13T15:49:35.709Z"
+  },
+  "taubyte-tau": {
+    "name": "tau",
+    "officialUrl": "https://github.com/taubyte/tau",
+    "lastChecked": "2026-12-13T15:49:38.057Z",
+    "revisionIdentifier": "59816f6f",
+    "lastVerified": "2026-12-13T15:49:38.057Z"
+  },
+  "xerj-org-xerj": {
+    "name": "xerj-org/xerj",
+    "officialUrl": "https://github.com/xerj-org/xerj",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-13T15:49:46.385Z",
+    "lastVerified": "2026-12-13T15:49:46.385Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -575,8 +575,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "0af26c5249f4cb633b751cfc0f73bb8091e6260933b24211f8f86bcba0a530a1",
-    "lastHarvestedAt": "2026-12-11T20:15:14.831Z",
+    "contentHash": "69e3c7defbce69b1ec0229756a2ffd3d7f2da24519f568b4df1e596727288c1f",
+    "lastHarvestedAt": "2026-12-13T15:49:34.024Z",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "3067f6fa",
+    "sourceVersion": "897e3b0d",
     "license": "Apache-2.0",
-    "contentHash": "d7d471ff213cb677d9c638d81401505f5b3ec31c42fbe0b9e7dbd88958fb414f",
-    "lastHarvestedAt": "2026-12-12T21:18:23.233Z",
+    "contentHash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
+    "lastHarvestedAt": "2026-12-13T15:49:47.963Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "b5d32e8c",
+    "sourceVersion": "a1b03e41",
     "license": "MIT",
-    "contentHash": "0f20122bdc68c9ea446864b105d949d9ee0c66aa31f16322d4d5bc771b74ab46",
-    "lastHarvestedAt": "2026-12-13T05:04:28.055Z",
+    "contentHash": "5bcd6a31943c33af48211c3559cea53a3a24d7bf7d2d8dc778aa0ce8fa48f316",
+    "lastHarvestedAt": "2026-12-13T15:49:34.188Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {

@@ -18669,3 +18669,7 @@
 | `CYCLE-20261213-RDIT` | `2026-12-13T15:21:20.693Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13872` | Yes (`8712285f...`) |
 | `CYCLE-20261213-9YZT` | `2026-12-13T15:35:48.329Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`abb6d7b2...`) |
 | `CYCLE-20261213-ACEE` | `2026-12-13T15:36:05.702Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13873` | Yes (`2c0dcabe...`) |
+| `CYCLE-20261213-RO3M` | `2026-12-13T15:49:34.018Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`69e3c7de...`) |
+| `CYCLE-20261213-RO86` | `2026-12-13T15:49:34.182Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | Yes (`5bcd6a31...`) |
+| `CYCLE-20261213-RYUT` | `2026-12-13T15:49:47.957Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13874` | Yes (`7be940d7...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T15:50:25.701Z` | `o2sh-onefetch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-51D0A6C7` [Domain D] | Yes (`c207c552...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "xerj-org/xerj",
   "source_url": "https://github.com/xerj-org/xerj",
-  "source_version": "6abd8ee2",
+  "source_version": "897e3b0d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T20:15:30.148Z",
+  "timestamp": "2026-12-13T15:49:48.296Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xerj-org-xerj",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `6abd8ee2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T20:15:30.148Z`  
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `897e3b0d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T15:49:48.296Z`  
 > **Learning ID**: `learn-github-xerj-org-xerj`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xerj-org/xerj:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xerj-org/xerj](https://github.com/xerj-org/xerj))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:15:28.279Z  
+> **Harvest Timestamp**: 2026-12-13T15:49:46.385Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26999 stars
+- **Stars / Engagement**: 27101 stars
 
 ---
 
@@ -1410,11 +1410,11 @@ impl BertIntermediate {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3805** (2026-12-13): **[bug]: 一个文件刚更新，xerj正在创建索引，文件又更新了，于是xerj重新创建索引，此时xerj发现该文件的key已经存在，创建索引失败，反复尝试，反复失败，后续所有索引都无法再更新，整个索引库过期**
+  *Symptoms*: ### XERJ version  1.0.0-rc.105  ### How did you install / run XERJ?  Prebuilt release binary  ### Operating system & architecture  Windows 10 x86_64  ### Steps to reproduce  ```shell 1. xerj运行中 2. 一个文件被更新，xerj的watch模式检测到文件更新，为它创建索引，索引尚未创建完成 3. 立即再更新刚才那个文件，xerj会重新创建索引，发现该文件的key已经存在，索引失败 watch: pass 0 FAILED after 73.0s: catalog projection contains duplicate document ID file:ms-v3:axf2-55afa01b91e8a622cf36fdb8514e5c23-276e 4. 后续整个代码仓库的所有文件都被此阻挡，无法再更新，整个代码仓库的索引过期 ```  ### Expected behavior  索引失效，因为一个文件高频反复修改，导致整个索引库失效。除了删除state目录重建索引，别无它法，重启xerj索引进程都没用。  ### Actual behavior  应当避免出现这种情况，能正常索引才对  ### Is this an Elasticsearch wire-compatibility divergence?  Unknown / not sure  ### Elasticsearch reference (if a compat divergence)  _No response_  ### Relevant logs  ```shell  ```  ### Confirmations  - [x] I searched existing issues and did not find a duplicate. - [x] I can reproduce this with a minimal example on a clean data directory.
+
 - **Issue #3640** (2026-11-29): **keyword normalizer residuals after #3565: fields/docvalue_fields/sort values, query_string terms, nested template paths**
   *Symptoms*: Left out of #3565 (#3529) and listed in its body:  1. `fields` / `docvalue_fields` output and sort values can show the original value. ES shows the normalized one. 2. Terms in `query_string` and `simple_query_string` on a normalized keyword are not normalized. 3. Dynamic templates are applied only when a new top-level string maps to a normalized keyword. Object leaves, other mappings and `path_match` on nested paths are not applied. 4. Race: if a flush is draining the first document a template maps at the moment the schema gains the field, that segment can be written unnormalized. 5. Cost: `resolve_keyword_query` rebuilds `KeywordNormalizers::from_schema` on every query. It could be cached with the schema version.  Expected: ES answers for 1-3, before and after `_flush`, with YAML cases beside `search/640_keyword_normalizer.yml`; 4 closed by building the normalizers under the same lock as the drain.
-
-- **Issue #3496** (2026-11-23): **cluster_metadata_replicates: election/backfill wall-clock waits still fail at load ~150 (after #3494)**
-  *Symptoms*: Residual of #3489 after PR #3494. That PR moves the metadata waits in `engine/crates/xerj-api/tests/cluster_metadata_replicates.rs` onto the raft applied index. At 12 runs at a time and load 53 -> 154, the whole file still failed 18 of 120 runs, all on wall-clock waits the applied index does not cover:  | wait | deadline | failures | |---|---|---| | `wait_leader` ("timed out waiting for one raft leader") | 10 s | 10 | | `wait_replica_title` (late member backfill) | 10 s | 9 | | `wait_refilled` (restarted replica refill) | 15 s | 5 | | async `_update_by_query` task poll (`update_by_query_from_a_non_owner_…`) | 5 s | 5 |  At 10 runs at a time (load 96 -> 117) the file passed 80 of 80.  Elections run on wall-clock timers, and backfill and refill run as async tasks off the raft step, so neither has a raft index to wait on. A deterministic fix needs an observable completion signal for each of them, for example a backfill or refill generation counter on the engine or handle that a test can wait on. Bumping these deadlines would only be a timeout bump. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1431,1082 +1431,1565 @@ impl BertIntermediate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d154b6eb` (2026-12-11)
-**Commit Message**: fix(rc.106): no model load for a create, mapping or index without a semantic_text field
+### Incident Patch 1: `91670111` (2026-12-13)
+**Commit Message**: fix(engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, and companion-omitting BM25 hydration (#3689)
 
-Under the rc.106 default (`embedding.mode = "auto"`, which prefers the
-built-in neural model for new semantic indexes) four paths loaded MiniLM
-(download ~90 MB on first use, the load and a 32-passage ingest probe)
-for work that embeds nothing. Found by the rc.106 respin verification;
-reproduced offline on aarch64 (bwrap --unshare-net, fresh HOME, one fresh
-node per request, a load attempt logs at once) with the respin-2 binary:
+Rebased from PR #3689 onto rc.107 main, preserving rc.107 narrow column
+cache and dynamic_templates context, and gating hydrate_deferred_cold_sources
+warm in-place fast path on omit.is_none() so unmerged semantic segments
+skip embedding companion columns.
 
-  PUT /p (no body)                       load attempted
-  PUT /p keyword / text mapping           load attempted
-  PUT /p settings only                    load attempted
-  PUT /p dense_vector mapping             load attempted
-  PUT /p/_mapping keyword                 load attempted
-  restart with a dense_vector index       load attempted at startup
-  xerj index into a plain index (CLI)     load attempted
-  _doc / _bulk auto-create                no load (unchanged)
+Verified:
+- bash scripts/glibc-baseline.sh --self-test: ok
+- python3 .github/scripts/workflow-timeout-guard.py: 41/41 ok
+- cargo test -p xerj-engine --lib -- governor::tests hydration_source_columns_drop_embedding_companions first_bulk_maps_repeated_fields_once_and_rejects_a_real_explosion bm25_over_an_unmerged_semantic_segment_skips_vector_columns: 91 passed, 0 failed
+- cargo fmt --all: clean
 
-With the model cached a plain PUT answered in 7.38 s instead of 0.35 s.
-The notes promise the opposite: the model loads "when the first semantic
-index needs it, not at startup, so a node that never builds 
-
-**File**: `engine/crates/xerj-api/src/embed_warning.rs` (modified, +62/-5)
+**File**: `.github/workflows/release.yml` (modified, +29/-3)
 ```diff
-@@ -44,6 +44,23 @@ pub fn semantic_embedder_warnings(body: &Value, resolved: &ResolvedEmbedder) ->
-     warnings
- }
+@@ -54,8 +54,18 @@ jobs:
+       fail-fast: false
+       matrix:
+         include:
++          # gnu is pinned to Ubuntu 22.04 (glibc 2.35), not ubuntu-latest.
++          # ubuntu-latest moved to Ubuntu 26.04 in November 2026; a binary
++          # linked there requires GLIBC_2.43 (libm) and does not start on
++          # Debian 13 (2.41) or Ubuntu 24.04 (2.39). glibc keeps old symbol
++          # versions, so 2.35 runs on Debian 12+, Ubuntu 22.04+, and current
++          # Fedora/RHEL 10. The check below fails the job if a newer symbol
++          # sneaks in. 22.04 runners are deprecated and retire 2027-04-17;
++          # before that, move this leg to a 2.35 sysroot (container or
++          # zigbuild) rather than back to ubuntu-latest.
+           - target: x86_64-unknown-linux-gnu
+-            os: ubuntu-latest
++            os: ubuntu-22.04
++            glibc_max: "2.35"
+           - target: x86_64-unknown-linux-musl
+             os: ubuntu-latest
+             # Same-arch musl: `musl-tools` is enough (musl-gcc wraps
+@@ -65,8 +75,11 @@ jobs:
+             linker_env: |
+               CC_x86_64_unknown_linux_musl=musl-gcc
+               CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc
++          # Same glibc floor as the x86_64 gnu leg: the cross libc is the
++          # runner's libc6-dev-arm64-cross, so this image must be 22.04 too.
+           - target: aarch64-unknown-linux-gnu
+-            os: ubuntu-latest
++            os: ubuntu-22.04
++            glibc_max: "2.35"
+             # Build jemalloc with a 64 KiB page (LG_PAGE=16). jemalloc refuses
+             # to start when the runtime page size exceeds its compile-time page,
+             # so a default 4 KiB build SIGABRTs on 16 KiB-page aarch64 kernels
+@@ -213,6 +226,19 @@ jobs:
+             cargo build --release --locked --target ${{ matrix.target }} -p xerj-server
+           fi
  
-+/// `true` when a `semantic_text` field in `body` names an embedder
-+/// (`inference_id`, `model_id` or `inference_endpoint`): the only mapping
-+/// [`semantic_embedder_warnings`] can warn about. It reads the body alone, so
-+/// a caller asks it before resolving the server's embedder, which under the
-+/// rc.106 default `auto` loads the neural model.
-+pub fn names_an_embedder(body: &Value) -> bool {
-+    let Some(properties) = properties_of(body) else {
-+        return false;
-+    };
-+    let mut fields = Vec::new();
-+    collect(properties, "", &mut fields);
-+    fields.iter().any(|(_, spec)| {
-+        let (inference_id, endpoint) = requested_embedder(spec);
-+        inference_id.is_some() || endpoint.is_some()
-+    })
-+}
++      # The gnu legs are built on Ubuntu 22.04 so the shipped binary's
++      # newest GLIBC_* version stays <= 2.35. This fails the job if a
++      # toolchain or a C dependency links a newer symbol anyway.
++      - name: Check glibc baseline (linux-gnu)
++        if: matrix.glibc_max
++        shell: bash
++        working-directory: engine
++        run: |
++          set -euo pipefail
++          ../scripts/glibc-baseline.sh --self-test
++          ../scripts/glibc-baseline.sh --max "${{ matrix.glibc_max }}" \
++            "target/${{ matrix.target }}/release/xerj"
 +
- fn properties_of(body: &Value) -> Option<&Map<String, Value>> {
-     body.get("mappings")
-         .and_then(|mappings| mappings.get("properties"))
-@@ -74,11 +91,10 @@ fn collect<'a>(
-     }
- }
- 
--fn field_warning(
--    field: &str,
--    spec: &Map<String, Value>,
--    resolved: &ResolvedEmbedder,
--) -> Option<String> {
-+/// The embedder one `semantic_text` field asks for: its `inference_id` (or
-+/// `model_id`) and its `inference_endpoint`, each trimmed, `None` when absent
-+/// or blank.
-+fn requested_embedder(spec: &Map<String, Value>) -> (Option<&str>, Option<&str>) {
-     let inference_id = spec
-         .get("inference_id")
-         .or_else(|| spec.get("model_id"))
-@@ -90,6 +106,15 @@ fn field_warning(
-         .and_then(Value::as_str)
-         .map(str::trim)
-         .filter(|endpoint| !endpoint.is_empty());
-+    (inference_id, endpoint)
-+}
-+
-+fn field_warning(
-+    field: &str,
-+    spec: &Map<String, Value>,
-+    resolved: &ResolvedEmbedder,
-+) -> Option<String> {
-+    let (inference_id, endpoint) = requested_embedder(spec);
-     if inference_id.is_none() && endpoint.is_none() {
-         return None;
-     }
-@@ -251,4 +276,36 @@ mod tests {
-         assert!(warnings[0].contains("other.example"));
-         assert!(!warnings[0].contains("inference_id/model_id"));
-     }
-+
-+    /// The gate a create or mapping update checks before it resolves the
-+    /// server's embedder: only a `semantic_text` that names one can warn, so
-+    /// only that mapping may pay for the resolution.
-+    #[test]
-+    fn only_a_semantic_text_that_names_an_embedder_needs_the_server_embedder() {
-+        for quiet in [
-+            Value::Null,
-+            json!({}),
-+            json!({"settings": {"number_of_replicas": 0}}),
-+            json!({"mappings": {"properties": {"k": {"type": "keyword"}}}}),
-+            json!({"mappings": {"properties": {"v": {"type": "dense_vector", "dims": 3}}}}),
-+            json!({"mappings": {"properties": {"body": {"type": "semantic_text"}}}}),
-+            json!({"properties": {"body": {"type": "semantic_text", "inference_id": "  "}}}),
-+            // Only a semantic_text field's keys count.
-+            json!({"properties": {"t": {"type": "text", "inference_id": "lexical"}}}),
-+        ] {
-+            assert!(!names_an_embedder(&quiet), "{quiet}");
-+            assert!(semantic_embedder_warnings(&quiet, &lexical()).is_empty());
-+        }
-+        for named in [
-+            json!({"mappings": {"properties": {
-+                "body": {"type": "semantic_text", "inference_id": "lexical"}
-+            }}}),
-+            json!({"properties": {"body": {"type": "semantic_text", "model_id": "m"}}}),
-+            json!({"properties": {"obj": {"properties": {
-+                "body": {"type": "semantic_text", "inference_endpoint": "https://e.test/v1"}
-+            }}}}),
-+        ] {
-+            assert!(names_an_embedder(&named), "{named}");
-+        }
-+    }
- }
+       - name: Stage artifacts (Unix)
+         if: matrix.windows != true
+         shell: bash
+@@ -235,7 +261,7 @@ jobs:
+           # .deb for the linux-gnu targets (issue #810), packed from the SAME
+           # staged binary the tar.gz above just packed — same file, no rebuild,
+           # so the two assets cannot drift. musl targets stay tar.gz-only.
+-          # These legs all run on ubuntu-latest, where dpkg-deb is preinstalled.
++          # The gnu legs run on ubuntu-22.04, where dpkg-deb is preinstalled.
+           # The control-file version must be a real Debian version string: on a
+           # tag that is the tag; on a main-push canary the ref name ("main") is
+           # not, so the engine workspace version ships instead while the ASSET
 ```
 
-**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +156/-0)
+**File**: `docs/PACKAGING_DEBIAN.md` (modified, +7/-7)
 ```diff
-@@ -2816,6 +2816,152 @@ mod runtime_field_type_tests {
-         assert_eq!(body["acknowledged"], true, "{body}");
-     }
+@@ -44,13 +44,13 @@ Properties, all enforced at build time by `scripts/build-deb.sh`:
+   anything outside the glibc set appears (a `libssl.so.3` here would mean a
+   feature regression, not a packaging tweak), and derives the `libc6` floor
+   from the newest `GLIBC_*` symbol version the binary actually references.
+-  Consequence worth knowing before you install on anything old: the floor is
+-  the CI runner's glibc (at the time of writing the official linux-gnu
+-  binaries reference symbols up to `GLIBC_2.39`, measured by running
+-  `scripts/verify-release.sh` on a glibc-2.35 host and reading its failure),
+-  so the `.deb` will not install-and-run on Debian 12 (bookworm, glibc 2.36)
+-  or older — this is a property of the binaries we already ship, not of the
+-  `.deb` format.
++  The gnu release is built on Ubuntu 22.04 and
++  `scripts/glibc-baseline.sh --max 2.35` fails the job if the binary
++  references anything newer, so the floor is glibc 2.35: the `.deb` installs
++  on Debian 12 (bookworm, glibc 2.36), Debian 13 (glibc 2.41), Ubuntu 22.04
++  and newer. It will not install on anything older than glibc 2.35. A binary
++  built on `ubuntu-latest` (Ubuntu 26.04, glibc 2.43) required `GLIBC_2.43`
++  and did not start on Debian 13; that image is no longer the gnu builder.
+ - The musl targets stay tar.gz-only (a static-musl `.deb` is unusual and
+   nobody asked); macOS and Windows are unaffected.
  
-+    /// A node on the rc.106 default: `auto` prefers the neural model, as
-+    /// `load_config` sets it. The empty local model directory makes any
-+    /// load attempt fail at once instead of downloading, in a build with the
-+    /// `neural` feature.
-+    fn auto_neural_state() -> AppState {
-+        let dir = tempfile::tempdir().expect("tempdir").keep();
-+        let models = tempfile::tempdir().expect("tempdir").keep();
-+        let mut config = Config::default();
-+        config.server.data_dir = dir.to_string_lossy().into_owned();
-+        config.storage.wal_sync = WalSync::Async;
-+        config.embedding.auto_prefers_neural = true;
-+        config.embedding.local_model_dir = models.to_string_lossy().into_owned();
-+        let metrics = Metrics::new().expect("metrics");
-+        let engine = Engine::new(config.clone()).expect("engine");
-+        AppState::new(config, engine, metrics)
-+    }
+```
+
+**File**: `engine/crates/xerj-common/src/config.rs` (modified, +7/-1)
+```diff
+@@ -1970,7 +1970,13 @@ pub struct LimitsConfig {
+     ///   64 GiB ≤ effective < 128 GiB   → 16 GiB cap
+     ///   effective ≥ 128 GiB            → 32 GiB cap
+     ///
+-    /// so a laptop is never sized for ~20 GiB of memtables and a big server is
++    /// That tier is then lowered to resident memory plus three quarters of
++    /// what is free right now (`MemAvailable`, and on Linux the cgroup
++    /// headroom `memory.max - memory.current` when that is tighter). A 16 GiB
++    /// box with 5 GiB free no longer keeps an 8 GiB cap and grows until the
++    /// OOM killer fires. The tier still wins when more than that is free, so
++    /// a quiet server is unchanged. An explicit `0` or `N` below does not
++    /// take this step. A laptop is never sized for ~20 GiB of memtables and a big server is
+     /// no longer starved by a flat 8 GiB. A host under 16 GiB used to take the
+     /// 8 GiB step and then the machine, so an 8 GiB box's budget was all of
+     /// its RAM; half of RAM leaves room for the OS during a merge (#1122).
+```
+
+**File**: `engine/crates/xerj-engine/src/governor.rs` (modified, +251/-1)
+```diff
+@@ -2281,6 +2281,49 @@ fn cap_memory_limit(machine_limit: u64, cap_mb: u64) -> u64 {
+     machine_limit.min(cap_mb.saturating_mul(1024 * 1024))
+ }
+ 
++/// Share of memory that is free *right now* the AUTO cap may still claim.
++/// The rest stays for the kernel, page cache, and other processes, so the
++/// breaker trips before the OOM killer. Three quarters of a 5 GiB
++/// `MemAvailable` is 3.75 GiB — an 8 GiB tier on that box was killed at
++/// about 4 GiB RSS, and an explicit 3500 MiB cap was not.
++const AVAILABLE_MEMORY_CAP_NUMERATOR: u64 = 3;
++const AVAILABLE_MEMORY_CAP_DENOMINATOR: u64 = 4;
 +
-+    /// How many `auto` embedder decisions (the step that loads the neural
-+    /// model under the rc.106 default) one request made on this thread.
-+    async fn auto_decisions(
-+        router: &axum::Router,
-+        method: &str,
-+        path: &str,
-+        body: Option<Value>,
-+    ) -> u64 {
-+        let before = xerj_engine::index::auto_embedder_decisions_on_this_thread();
-+        let request = Request::builder().method(method).uri(path);
-+        let request = match &body {
-+            Some(body) => request
-+                .header("content-type", "application/json")
-+                .body(Body::from(body.to_string())),
-+            None => request.body(Body::empty()),
-+        }
-+        .expect("request");
-+        let response = router.clone().oneshot(request).await.expect("response");
-+        let status = response.status();
-+        let bytes = to_bytes(response.into_body(), usize::MAX)
-+            .await
-+            .expect("response bytes");
-+        assert!(
-+            status.is_success(),
-+            "{method} {path} {body:?}: {status} {}",
-+            String::from_utf8_lossy(&bytes)
-+        );
-+        xerj_engine::index::auto_embedder_decisions_on_this_thread() - before
-+    }
++/// Lower an AUTO tier to what is actually free.
++///
++/// `free_bytes` is the room for a *new* allocation (`MemAvailable`, or the
++/// cgroup headroom when that is tighter), not memory this process already
++/// holds. The ceiling is the resident set plus that fraction of `free_bytes`,
++/// and it never raises the tier. `None` leaves the tier alone. An explicit
++/// cap does not call this — `auto_tier` is the caller's gate.
++fn apply_available_memory_ceiling(
++    tiered_limit: u64,
++    free_bytes: Option<u64>,
++    rss_bytes: u64,
++) -> u64 {
++    let Some(free) = free_bytes else {
++        return tiered_limit;
++    };
++    let claim =
++        free.saturating_mul(AVAILABLE_MEMORY_CAP_NUMERATOR) / AVAILABLE_MEMORY_CAP_DENOMINATOR;
++    let ceiling = rss_bytes.saturating_add(claim).max(1);
++    tiered_limit.min(ceiling).max(1)
++}
 +
-+    /// rc.106: under the default `auto` every `PUT /<index>` and `PUT
-+    /// /<index>/_mapping` resolved the server embedder for the
-+    /// `semantic_text` warning, and the resolution loads the neural model,
-+    /// so a create with no body, a keyword, text or `dense_vector` mapping or
-+    /// settings alone answered only after a ~90 MB download, the load and an
-+    /// ingest probe. A `dense_vector` index also loaded it at creation and at
-+    /// every startup through its embedder. None of them reaches the `auto`
-+    /// decision now; every mapping with a `semantic_text` field still does.
-+    /// Current-thread runtime: the count is per thread.
-+    #[tokio::test(flavor = "current_thread")]
-+    async fn only_a_semantic_text_mapping_reaches_the_auto_embedder() {
-+        let router = crate::router::build_es_compat_router(auto_neural_state());
-+        let vector = json!({"type": "dense_vector", "dims": 3});
-+        let plain = [
-+            ("PUT", "/no-model-nobody", None),
-+            (
-+                "PUT",
-+                "/no-model-keyword",
-+                Some(json!({"mappings": {"properties": {"k": {"type": "keyword"}}}})),
-+            ),
-+            (
-+                "PUT",
-+                "/no-model-text",
-+                Some(json!({"mappings": {"properties": {"t": {"type": "text"}}}})),
-+            ),
-+            (
-+                "PUT",
-+                "/no-model-settings",
-+                Some(json!({"settings": {"number_of_replicas": 0}})),
-+            ),
-+            (
-+                "PUT",
-+                "/no-model-vector",
-+                Some(json!({"mappings": {"properties": {"v": vector}}})),
-+            ),
-+            (
-+                "PUT",
-+                "/no-model-text/_mapping",
-+                Some(json!({"properties": {"k": {"type": "keyword"}}})),
-+            ),
-+            (
-+                "PUT",
-+                "/no-model-keyword/_mapping",
-+                Some(json!({"properties": {"v": vector}})),
-+            ),
-+            (
-+                "POST",
-+                "/no-model-doc/_doc",
-+                Some(json!({"t": "hello", "n": 1})),
-+            ),
-+        ];
-+        for (method, path, body) in plain {
-+            let decisions = auto_decisions(&router, method, path, body.clone()).await;
-+            assert_eq!(
-+                decisions, 0,
-+                "{method} {path} {body:?} has no semantic_text field and must not reach the \
-+                 auto embedder"
++/// AUTO caps move with free memory. A fixed cap (`auto_tier == false`) is
++/// the operator's number and is returned unchanged.
++fn maybe_lower_auto_cap_to_free(
++    auto_tier: bool,
++    tiered_limit: u64,
++    free_bytes: Option<u64>,
++    rss_bytes: u64,
++) -> u64 {
++    if !auto_tier {
++        return tiered_limit;
++    }
++    apply_available_memory_ceiling(tiered_limit, free_bytes, rss_bytes)
++}
++
+ /// Lower a tiered cap to the Windows commit ceiling. `None` (Linux, macOS, a
+ /// failed probe) returns `tiered_limit` unchanged.
+ fn apply_windows_commit_ceiling(
+@@ -2631,7 +2674,32 @@ fn build(config: &Config) -> ResourceGovernor {
+     if let Some(warning) = &resolved_process_cap.warning {
+         tracing::warn!("{warning}");
+     }
+-    let tiered_memory_limit = cap_memory_limit(effective_memory_bytes, resolved_process_cap.cap_mb);
++    let tier_before_availability =
++        cap_memory_limit(effective_memory_bytes, resolved_process_cap.cap_mb);
++    // The tier is a fraction of *total* RAM (or the cgroup limit). On a
++    // shared box that total is not free: a 16 GiB host with 5 GiB available
++    // still picked an 8 GiB cap, the process grew until the kernel OOM
++    // killer fired, and the breaker never tripped. Only the AUTO tier moves;
++    // an explicit `XERJ_MAX_PROCESS_MEMORY_MB` stays what the operator set.
++    let free_for_auto = free_bytes_for_auto_cap();
++    let tiered_memory_limit = maybe_lower_auto_cap_to_free(
++        resolved_process_cap.auto_tier,
++        tier_before_availability,
++        free_for_auto,
++        current_process_memory_bytes(),
++    );
++    if resolved_process_cap.auto_tier && tiered_memory_limit < tier_before_availability {
++        if let Some(free) = free_for_auto {
++            tracing::info!(
++                "memory: {} is free right now (MemAvailable, and the cgroup headroom when \
++                 one is set), so the auto cap is {} instead of the {} tier. Set \
++                 limits.max_process_memory_mb or XERJ_MAX_PROCESS_MEMORY_MB for a fixed ceiling",
++                format_gib(free),
++                format_gib(tiered_memory_limit),
++                format_gib(tier_before_availability),
 +            );
 +        }
-+        let semantic = [
-+            (
-+                "PUT",
-+                "/model-bare",
-+                json!({"mappings": {"properties": {"b": {"type": "semantic_text"}}}}),
-+            )
-```
-
-**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +103/-7)
-```diff
-@@ -34874,10 +34874,18 @@ impl Index {
-         self.validate_mapping_analyzers(&fields)?;
-         let mut schema = self.schema.write().await;
-         let current = schema.clone();
--        let activates_embedder =
--            schema_needs_embedder(&fields) && !schema_needs_embedder(&current.schema.fields);
-+        let needed = schema_needs_embedder(&current.schema.fields);
-+        let embedded = schema_has_embeddings(&current.schema.fields);
-+        let needs = needed || schema_needs_embedder(&fields);
-+        let embeds = embedded || schema_has_embeddings(&fields);
-+        // An index with no embedder until now, or a vector-only index that
-+        // kept the lexical embedder under `auto` (`make_embedder_for`) and
-+        // gains its first semantic field: that field embeds with what `auto`
-+        // resolves to, the backend the identity check below records.
-+        let activates_embedder = (needs && !needed)
-+            || (embeds && !embedded && vector_only_schema_stays_lexical(&self.embedding_config));
-         let activated = if activates_embedder {
--            Some(make_embedder(&self.embedding_config)?)
-+            Some(make_embedder_for(needs, embeds, &self.embedding_config)?)
-         } else {
-             None
-         };
-@@ -49270,14 +49278,36 @@ pub fn auto_prefers_neural(cfg: &xerj_common::config::EmbeddingConfig) -> bool {
- /// `--embed-mode neural` does at startup); the outcome is kept for the life
- /// of the process. A node that never builds a semantic index never loads it.
- pub fn auto_resolves_to_neural(cfg: &xerj_common::config::EmbeddingConfig) -> bool {
-+    note_auto_embedder_decision();
-     auto_prefers_neural(cfg) && auto_neural_model_ready(cfg)
++    }
+     // Windows only: the tier above is still physical RAM / cgroup. A no-pagefile
+     // box's commit limit is about that RAM, and other processes have already
+     // charged most of it. Lower the cap to what this process can still commit,
+@@ -3039,6 +3107,108 @@ fn cgroup_memory_limit_bytes() -> Option<u64> {
+     None
  }
  
-+thread_local! {
-+    static AUTO_EMBEDDER_DECISIONS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-+}
-+
-+/// How many times this thread reached the `auto` embedder decision, the step
-+/// that loads the neural model on a node whose `auto` prefers it
-+/// ([`auto_resolves_to_neural`] and the semantic branch of
-+/// `resolve_index_embedding`). Counted in every build, with or without the
-+/// `neural` feature, so a test can prove a request never got that far
-+/// without loading a model: a create or mapping update with no
-+/// `semantic_text` field must leave it unchanged. Per thread, so tests
-+/// running side by side do not see each other's requests.
-+pub fn auto_embedder_decisions_on_this_thread() -> u64 {
-+    AUTO_EMBEDDER_DECISIONS.with(std::cell::Cell::get)
-+}
-+
-+fn note_auto_embedder_decision() {
-+    AUTO_EMBEDDER_DECISIONS.with(|count| count.set(count.get() + 1));
-+}
-+
- /// Load the neural model for `auto` once per process. On failure (offline, a
- /// blocked Hub, a broken cache) new indexes use the lexical embedder for the
- /// rest of this process and say so; nothing that already has vectors changes.
- fn auto_neural_model_ready(cfg: &xerj_common::config::EmbeddingConfig) -> bool {
-     static READY: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-+    note_auto_embedder_decision();
-     *READY.get_or_init(|| {
-         let mut neural = cfg.clone();
-         neural.mode = "neural".to_string();
-@@ -50857,6 +50887,44 @@ mod embedding_identity_tests {
-             .to_string();
-         assert!(error.contains("readable FP32 model"), "{error}");
++/// Bytes this cgroup can still allocate under the tightest finite limit on
++/// the path: that limit minus the usage recorded at the same level
++/// (`memory.current` on v2, `memory.usage_in_bytes` on v1). `None` when no
++/// finite limit is visible or that level has no usage file — the caller
++/// then uses `MemAvailable` alone, which on a host with no cgroup is the
++/// right number and inside a container can be the host's.
++#[cfg(target_os = "linux")]
++fn tightest_headroom_up_hierarchy(
++    root: &str,
++    rel: &str,
++    limit_file: &str,
++    usage_file: &str,
++) -> Option<u64> {
++    let mut rel = rel.trim().to_string();
++    let mut best_limit: Option<u64> = None;
++    let mut best_usage: Option<Option<u64>> = None;
++    loop {
++        let dir = format!("{root}{rel}");
++        if let Ok(raw) = std::fs::read_to_string(format!("{dir}/{limit_file}")) {
++            if let Some(limit) = fold_cgroup_memory_limit(None, &raw) {
++                if best_limit.is_none_or(|bes
+```
+
+**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +405/-112)
+```diff
+@@ -4267,7 +4267,7 @@ mod flush_publication_recovery_tests {
+         assert_eq!(row_projected.len(), cold.hits.len());
+         for h in &cold.hits {
+             let (seg, pos) = &row_projected[&h.id];
+-            let mut rows = idx.hydrate_fts_rows_cold(seg, &[*pos], None).unwrap();
++            let mut rows = idx.hydrate_fts_rows_cold(seg, &[*pos], None, None).unwrap();
+             let doc = rows.remove(pos).unwrap();
+             assert_eq!(doc["_id"].as_str(), Some(h.id.as_str()));
+             assert!(doc["_source"]["body_vector_chunks"].is_array());
+@@ -10741,6 +10741,209 @@ mod semantic_deadline_regression_tests {
+         );
      }
-+
-+    /// rc.106: vector fields with no semantic field embed nothing at ingest
-+    /// (the vectors come with the documents). Under `auto` such a schema
-+    /// gets the lexical embedder in every build, as through rc.105, without
-+    /// reaching the `auto` decision that loads the neural model, so creating
-+    /// or opening a `dense_vector` index never loads it. A semantic schema
-+    /// still reaches the decision, and an endpoint keeps the proxy.
-+    #[test]
-+    fn a_vector_only_schema_never_reaches_the_auto_embedder() {
-+        let models = tempfile::tempdir().unwrap();
-+        let prefers_neural = xerj_common::config::EmbeddingConfig {
-+            local_model_dir: models.path().to_string_lossy().into_owned(),
-+            ..auto_neural_cfg()
-+        };
-+        let mut vectors = Schema::empty();
-+        vectors
-+            .add_field(FieldConfig::new("v", FieldType::Vector))
+ 
++    /// A first `_bulk` into an index with no mapping used to count one
++    /// "new field" per document. Three fields times a couple of hundred
++    /// documents crossed `max_fields_per_index` (500), the evolve returned
++    /// without writing a mapping, and the bulk still reported success.
++    /// Search then matched every document at the same score. Distinct
++    /// names are what the limit counts, and a bulk that really does not
++    /// fit fails before those documents are published.
++    #[tokio::test]
++    async fn first_bulk_maps_repeated_fields_once_and_rejects_a_real_explosion() {
++        let dir = TempDir::new().unwrap();
++        let mut config = xerj_common::config::Config::default();
++        config.server.data_dir = dir.path().to_string_lossy().into_owned();
++        let engine_instance = Engine::new(config).expect("engine");
++        engine_instance
++            .create_index("pubmed", Schema::empty())
 +            .unwrap();
-+        let before = auto_embedder_decisions_on_this_thread();
-+        let embedder = make_embedder_for_schema(&vectors, &prefers_neural).unwrap();
-+        assert!(!embedder.is_active(), "{}", embedder.describe());
-+        assert_eq!(auto_embedder_decisions_on_this_thread(), before);
++        let index = engine_instance.get_index("pubmed").unwrap();
 +
-+        // The decision itself is counted whether or not this build can load
-+        // the model; without the preference it stops before any load.
-+        let historical = xerj_common::config::EmbeddingConfig::default();
-+        let mut semantic = semantic_schema();
-+        semantic.fields[0].options.dimensions = Some(384);
-+        make_embedder_for_schema(&semantic, &historical).unwrap();
-+        assert!(auto_embedder_decisions_on_this_thre
++        // 200 documents x 3 fields = 600 entries, over the default limit of
++        // 500 if each occurrence is counted, and 3 distinct names if not.
++        let docs: Vec<(String, Arc<[u8]>)> = (0..200)
++            .map(|i| {
++                let title = if i == 0 {
++                    "crispr landmark paper"
++                } else {
++                    "unrelated mitochondria review"
++                };
++                let source = serde_json::json!({
++                    "pmid": format!("{i}"),
++                    "title": title,
++                    "abstract": "a gene editing abstract"
++                });
++                (
++                    format!("doc-{i}"),
++                    Arc::<[u8]>::from(serde_json::to_vec(&source).unwrap()),
++                )
++            })
++            .collect();
++        index
++            .index_batch_turbo_raw(docs)
++            .await
++            .expect("repeated fields in one bulk must map, not trip the field limit");
++        let schema = index.schema().await;
++        assert!(
++            schema.field("title").is_some(),
++            "dynamic mapping must record title, got {schema:?}"
++        );
++        assert!(schema.field("abstract").is_some());
++        assert!(schema.field("pmid").is_some());
++        let found = index
++            .search(
++                &xerj_query::parse_request(&serde_json::json!({
++                    "query": {"match": {"title": "crispr"}},
++                    "size": 10
++                }))
++                .unwrap(),
++            )
++            .await
++            .unwrap();
++        assert_eq!(
++            found.hits.len(),
++            1,
++            "only the one title that contains the term is a hit, got {:?}",
++            found.hits.iter().map(|h| &h.id).collect::<Vec<_>>()
++        );
++        assert_eq!(found.hits[0].id, "doc-0");
++        assert!(
++            found.hits[0].score != 1.0,
++            "a mapped match must not be the unmapped constant score 1.0"
++        );
++
++        // A bulk whose distinct new fields do not fit must fail, and must
++        // not leave the documents searchable under an empty mapping.
++        let dir = TempDir::new().unwrap();
++        let mut config = xerj_common::config::Config::default();
++        config.server.data_dir = dir.path().to_string_lossy().into_owned();
++        config.limits.max_fields_per_index = 4;
++        let engine_instance = Engine::new(config).expect("engine");
++        engine_instance
++            .create_index("explode", Schema::empty())
++            .unwrap();
++        let index = engine_instance.get_index("explode").unwrap();
++        let mut wide = serde_json::Map::new();
++        for i in 0..8 {
++            wide.insert(
++                format!("field_{i}"),
++                serde_json::json!(format!("value {i}")),
++            );
++        }
++        let err = index
++            .index_batch_turbo_raw(vec![(
++                "wide".into(),
++                Arc::<[u8]>::from(serde_json::to_vec(&serde_json::Value::Object(wide)).unwrap()),
++            )])
++            .await
++            .expect_err("more distinct fields than the limit must fail the bulk");
++        assert!(
++            err.to_string().contains("Limit of total fields"),
++            "unexpected error: {err}"
++        )
 ```
 
-**File**: `engine/crates/xerj-server/src/main.rs` (modified, +37/-2)
+**File**: `landing/docs/analyzers.html` (modified, +15/-0)
 ```diff
-@@ -2721,15 +2721,22 @@ fn index_help_text(feedback: bool) -> String {
+@@ -250,6 +250,21 @@ <h2>english</h2>
+   <h2>stemmer</h2>
+   <p>Standard + English stemming, without the stop-word list. Use it when you want stemming but short words such as "not" or "it" still matter.</p>
  
- /// `xerj index` on a neural node: say how long embedding this file might take,
- /// from the startup probe, before the ingest loop starts.
-+///
-+/// Under the rc.106 default (`auto` preferring the neural model) the node
-+/// identity loads the model, so an index with no `semantic_text` field,
-+/// which embeds nothing, returns before asking for it.
- async fn warn_neural_cli_index(engine: &Engine, index: &xerj_engine::Index, file_bytes: u64) {
-+    let schema = index.schema().await;
-+    let embeds = schema.fields.iter().any(|field| field.embedding.is_some());
-+    if !embeds && xerj_engine::index::auto_prefers_neural(&engine.config().embedding) {
-+        return;
-+    }
-     let Ok(identity) = engine.embedding_execution_identity() else {
-         return;
-     };
-     if identity.backend != "neural" {
-         return;
-     }
--    let schema = index.schema().await;
--    let embeds = schema.fields.iter().any(|field| field.embedding.is_some());
-     if !embeds {
-         eprintln!(
-             "warning: embedding.mode=neural is fixed per index at ingest time. This index has no \
-@@ -2766,6 +2773,34 @@ async fn warn_neural_cli_index(engine: &Engine, index: &xerj_engine::Index, file
-     }
- }
- 
-+#[cfg(all(test, feature = "neural"))]
-+mod cli_index_embedder_tests {
-+    /// `xerj index` into an index with no `semantic_text` field resolved the
-+    /// node identity first, which under the rc.106 default loads the neural
-+    /// model. It must not reach the `auto` decision. The empty local model
-+    /// directory keeps a regression from downloading anything. Current-thread
-+    /// runtime: the count is per thread. A build without the `neural` feature
-+    /// has no model to load and still asks for the identity.
-+    #[tokio::test(flavor = "current_thread")]
-+    async fn a_plain_index_never_reaches_the_auto_embedder() {
-+        let data = tempfile::tempdir().expect("tempdir");
-+        let models = tempfile::tempdir().expect("tempdir");
-+        let mut cfg = xerj_common::config::Config::default();
-+        cfg.server.data_dir = data.path().to_string_lossy().into_owned();
-+        cfg.embedding.auto_prefers_neural = true;
-+        cfg.embedding.local_model_dir = models.path().to_string_lossy().into_owned();
-+        let engine = xerj_engine::Engine::new(cfg).expect("engine");
-+        let index = engine.get_or_create_index("plain").expect("index");
-+        let before = xerj_engine::index::auto_embedder_decisions_on_this_thread();
-+        super::warn_neural_cli_index(&engine, &index, 1 << 20).await;
-+        assert_eq!(
-+            xerj_engine::index::auto_embedder_decisions_on_this_thread(),
-+            before,
-+            "a plain index must not resolve the auto embedder"
-+        );
-+    }
++  <h2 id="stemmer-language">Stemming languages other than English</h2>
++  <p>A custom <code class="inline">stemmer</code> token filter takes ES's <code class="inline">language</code> option, so one index can stem Russian, German, Spanish and the rest of the Snowball set. Declare the filter and the analyzer that uses it when the index is created, and make it the index default — this build does not apply a per-field <code class="inline">analyzer</code> from the mapping (see below):</p>
++<pre class="code">$ curl -sX PUT http://localhost:9200/ru-docs \
++    -H 'Content-Type: application/json' \
++    -d '{
++      "settings": { "analysis": {
++        "filter":   { "ru_stem": { "type": "stemmer", "language": "russian" } },
++        "analyzer": { "default":  { "type": "custom", "tokenizer": "standard",
++                                    "filter": ["lowercase", "ru_stem"] } }
++      } },
++      "mappings": { "properties": { "body": { "type": "text" } } }
++    }'</pre>
++  <p>Supported languages are the 18 Snowball algorithms bundled by <code class="inline">rust-stemmers</code>: arabic, danish, dutch, english (also <code class="inline">porter</code> and <code class="inline">porter2</code>), finnish, french, german, greek, hungarian, italian, norwegian, portuguese, romanian, russian, spanish, swedish, tamil, turkish. Any other name is refused at index-create time instead of silently building a filter that stems nothing.</p>
++  <p>Snowball is a suffix stripper, not a dictionary lemmatizer. Russian <code class="inline">рыба</code> and <code class="inline">рыбы</code> both become <code class="inline">рыб</code>, but the full noun paradigm is not conflated: <code class="inline">минтай</code> becomes <code class="inline">минта</code> while <code class="inline">минтая</code> becomes <code class="inline">минт</code>. Where that matters, expand the query with the word forms or pre-lemmatize the text before indexing.</p>
++
+   <h2 id="stemming">Turn on stemming for English prose</h2>
+   <p>The default analyzer does not stem, and that costs BM25 relevance on English prose. On the BEIR NFCorpus test set, XERJ BM25 scores nDCG@10 <strong>0.3016</strong> with the default analyzer and <strong>0.3195</strong> with the <code class="inline">stemmer</code> analyzer (<a href="https://github.com/xerj-org/xerj/blob/main/benchmarks/query-1-2026-11/README.md">Query-1 benchmark, 2026-11-06</a>). For articles, docs, tickets or chat, set an English analyzer as the index default when you create the index:</p>
+ <pre class="code">$ curl -sX PUT http://localhost:9200/articles \
+```
+
+**File**: `scripts/glibc-baseline.sh` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++#!/usr/bin/env bash
++# ─────────────────────────────────────────────────────────────────────────────
++# glibc-baseline.sh — fail a linux-gnu release binary whose GLIBC_* symbol
++# versions are newer than the floor we promise.
++#
++# ubuntu-latest became Ubuntu 26.04 (glibc 2.43) in November 2026. A gnu
++# binary linked there references GLIBC_2.43 (libm: the new versions of
++# acosf/sqrtf/…) and does not start on Debian 13 (glibc 2.41) or Ubuntu
++# 24.04 (glibc 2.39). The release workflow builds the gnu targets on
++# Ubuntu 22.04, whose glibc is 2.35, and this script is the gate that the
++# floor did not creep back up: glibc keeps old symbol versions, so a binary
++# whose newest requirement is 2.35 runs on 2.35 and on everything newer
++# (Debian 12, Ubuntu 22.04, Debian 13, Ubuntu 24.04/26.04).
++#
++# Usage:
++#   scripts/glibc-baseline.sh --self-test
++#   scripts/glibc-baseline.sh --max 2.35 path/to/xerj
++# ─────────────────────────────────────────────────────────────────────────────
++set -euo pipefail
++
++die() { echo "glibc-baseline.sh: $*" >&2; exit 1; }
++
++# True (exit 0) when version $1 is strictly newer than $2. `sort -V` so
++# 2.9 sorts before 2.35.
++version_gt() {
++  [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n1)" != "$1" ]
 +}
 +
- /// Run the `xerj index` subcommand — direct NDJSON → engine ingest.
- ///
- /// Memory-maps the file, finds newline boundaries in parallel via rayon,
++# Newest GLIBC_x.y token on stdin, without the GLIBC_ prefix. Empty when
++# the input names none.
++newest_glibc() {
++  grep -oE 'GLIBC_[0-9]+(\.[0-9]+)*' | sed 's/^GLIBC_//' | sort -Vu | tail -n1
++}
++
++self_test() {
++  local newest
++  newest=$(printf '%s\n' 'memcpy@GLIBC_2.17' 'sqrtf@GLIBC_2.35' 'GLIBC_2.34' | newest_glibc)
++  [ "$newest" = "2.35" ] || die "self-test: newest was ${newest:-<empty>}, expected 2.35"
++  version_gt 2.43 2.35 || die "self-test: 2.43 should be newer than 2.35"
++  if version_gt 2.35 2.35; then
++    die "self-test: equal versions must not compare newer"
++  fi
++  if version_gt 2.35 2.39; then
++    die "self-test: 2.35 must not compare newer than 2.39"
++  fi
++  if version_gt 2.9 2.35; then
++    die "self-test: 2.9 must not compare newer than 2.35"
++  fi
++  echo "glibc-baseline.sh: self-test ok"
++}
++
++MAX=""
++BIN=""
++SELF_TEST=0
++while [ $# -gt 0 ]; do
++  case "$1" in
++    --max) MAX="${2:-}"; shift ;;
++    --self-test) SELF_TEST=1 ;;
++    -h|--help)
++      awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 {exit}' "$0"
++      exit 0
++      ;;
++    *)
++      if [ -n "$BIN" ]; then
++        die "unexpected argument: $1"
++      fi
++      BIN="$1"
++      ;;
++  esac
++  shift
++done
++
++if [ "$SELF_TEST" -eq 1 ]; then
++  self_test
++  [ -z "$BIN" ] && exit 0
++fi
++
++[ -n "$MAX" ] || die "--max VERSION is required (for example 2.35)"
++[ -n "$BIN" ] || die "binary path is required"
++[ -f "$BIN" ] || die "not a file: $BIN"
++command -v objdump >/dev/null 2>&1 || die "objdump is not on PATH (binutils)"
++
++newest=$(objdump -T "$BIN" 2>/dev/null | newest_glibc || true)
++[ -n "$newest" ] || die "no GLIBC_* symbols in $BIN — objdump failed, or this is not a glibc ELF"
++if version_gt "$newest" "$MAX"; then
++  die "$BIN requires GLIBC_${newest}, newer than the ${MAX} baseline. Build the gnu release on an older glibc (Ubuntu 22.04) so it starts on Debian 12/13 and Ubuntu 22.04+"
++fi
++echo "glibc-baseline.sh: $BIN newest GLIBC_${newest} (baseline ${MAX})"
 ```
 
 ---
 
-### Incident Patch 2: `abb1b43d` (2026-12-11)
-**Commit Message**: fix(rc.106): help and docs say what embedding auto runs; lean xerj_search lists index and query_dsl
+### Incident Patch 2: `c365fc6c` (2026-12-13)
+**Commit Message**: fix(npm): honor byte and timeout limits for memory-only hooks (#3960)
 
-Release blockers from the rc.106 first-time-agent bench (BENCH-106/ftx).
+Author: @RahulAdyaa (PR #3960, CLA signed in #3962).
 
-F1 (honest-claims rule). rc.106 builds a NEW semantic index with the
-neural model under the default `embedding.mode = "auto"` (#3909), but
-`xerj --help` still said "lexical  built-in feature-hash (default ...)",
-"Lexical is the fast default." and "auto  proxy if
-embedding.default_endpoint is set, else lexical". Every user-facing string
-outside the llms.txt PR (#3886) now says what runs, as the ingest-embed
-lane verified it (PR #3909 body):
-- the proxy when embedding.default_endpoint is set;
-- otherwise a new semantic_text index gets all-MiniLM-L6-v2 on the CPU,
-  loaded on first use after a one-time ~90 MB download;
-- offline the load fails, the log has a WARN, and new indexes are lexical
-  until restart;
-- XERJ_AUTO_NEURAL=0 keeps lexical with no load attempt;
-- an existing index keeps the embedder it recorded.
+Verified:
+- node --test packaging/npm/xerj/test/*.cjs: 52 passed, 0 failed (3 integration skipped without XERJ_IT_URL)
 
-Code (strings only):
-- xerj-server main.rs: --embed-mode help names auto as the default and
-  says the above; XERJ_AUTO_NEURAL is listed under ENVIRONMENT. New test
-  `embed_mode_help_says_what_auto_r
-
-**File**: `CHANGELOG.md` (modified, +38/-0)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ## [Unreleased]
  
-+- **`xerj --help`, `xerj.default.toml` and the docs say what `embedding.mode = "auto"` runs (rc.106 first-time-agent bench).**
-+  The rc.106 help still listed lexical as the default and said `auto` meant
-+  "proxy if embedding.default_endpoint is set, else lexical", while from rc.106
-+  (#3909) `auto` gives a new `semantic_text` index the built-in neural model.
-+  The help, the shipped config file, the autoindex catalog gotchas and notes,
-+  `landing/docs` (config, env, recipes, the vector-search playbook), the public
-+  agent skill, the recipes and the README translations now say what runs:
-+  the proxy when `embedding.default_endpoint` is set; otherwise a NEW semantic
-+  index gets all-MiniLM-L6-v2 on the CPU, loaded on first use after a one-time
-+  ~90 MB download; offline, new indexes are lexical until restart and the log
-+  has a WARN; `XERJ_AUTO_NEURAL=0` keeps lexical with no load attempt; an
-+  existing index keeps the embedder it recorded. `XERJ_AUTO_NEURAL` is listed
-+  under ENVIRONMENT in `xerj --help` and in `landing/docs/env.html`.
-+- **MCP: the default `xerj_search` schema lists `index` and `query_dsl` again (rc.106 first-time-agent bench).**
-+  The lean `tools/list` had dropped both. The server still took them, but an
-+  MCP-only agent cannot pass an argument it cannot see, so an exact-record
-+  lookup went through the plain-words query and cited the wrong row. The
-+  `query_dsl` description shows an exact lookup (`{"term":{"id":"…"}}`, field
-+  names from `xerj_map`). Shorter wording of other lean arguments keeps the
-+  default `tools/list` at 7,965 bytes (7,970 before; budget 8,000). The full
-+  catalog (`--tools all`, `mcp-tools.json`) is unchanged.
-+- **Known issue (not fixed in rc.106): a JSON or JSONL row with one sentence-length value can be unreachable by plain-words search.**
-+  In a data file where most rows hold only short values, a row with one
-+  prose-like string (24 or more characters and 4 or more words, such as a
-+  six-word `summary`) gets no synthesized `text` passage, and inference maps
-+  that field `keyword` because the other rows' values are short. The row then
-+  has no analysed field. A plain-words `xerj search` or `xerj_search` for its
-+  id (`INC-1042 owner severity`) cannot match it, and the compact answer shows
-+  the file's first row (`incidents.jsonl#b0`), which ties with every other row
-+  on the shared words. The compact passage does not pick the wrong block: the
-+  right row is not among the hits. Look up an exact record with `query_dsl`
-+  (`{"term":{"id":"INC-1042"}}`; `xerj_map` lists the fields) or a `term`
-+  query on `POST /<index>/_search`. The fix belongs at ingest (synthesize the
-+  passage when the prose sits in a field the dataset maps `keyword`). It
-+  changes the documents of mixed JSON datasets in both the full run and the
-+  generation path, whose prepared artifacts are reused by identity, and takes
-+  effect only after a re-index, so it is not a respin change.
++### Fixed
 +
- - **MCP `xerj_search` adds a semantic leg when the searched indexes embed with a trained model (`mode`, from rc106-candidate3).** With `mode: "auto"` (the default), a sentence-shaped plain query over indexes whose embedder is `neural`, `proxy` or `onnx-experimental` runs the BM25 request and one `semantic` kNN leg per `semantic_text` field group together, and fuses them per file with RRF (k = 60); BM25's first three files keep a place near the top. Identifier-shaped queries, `sort` / `rerank` / `judge`, indices pinned to the lexical embedder and deferred-vector indices still backfilling stay on BM25 (an index re-scanning with every vector present keeps its leg). The embedder is read for the searched indexes (`GET /v1/embedding/identity?index=<searched>`, below), not the node's choice for a new index, and a selector holding any lexical index answers lexical: a corpus built under rc.105, or on a node with `embedding.mode = "lexical"`, runs no semantic leg and its answer is the BM25 answer it was. When the legs ran, the count line of the text answer says `(ranked by bm25 + semantic, embedder neural)`. `mode: "bm25" | "hybrid"` overrides; `mode` is refused before any node request when it is not one of the three. The tool description and the MCP instructions no longer say the ranking is always lexical.
- - **The rg floor: a plain `xerj_search` text answer and `xerj prefetch` hold what a literal search of the query's words finds on disk (from rc106-candidate3).** Beside the ranked search, the words are matched in the indexed folder with ripgrep's walker and regex engine (700 ms deadline; the folder roots are read from the autoindex catalog and cached for 10 minutes under `~/.cache/xerj/rg-floor/`). Its files join the page by the candidate's rules: the ranked first three files stay, files holding most of the query's rare words alternate with the ranked ones, a keyword list 
++- The npm hook installer now passes `--prefetch-bytes` and `--prefetch-ms` to memory recall even without index prefetch. The hook also waits for the configured recall timeout instead of cutting it short at 4.5 seconds.
++
+ ## [1.0.0-rc.107] - 2026-12-12
+ 
+ <!-- notes-exempt: #3931 (rc.106 field-report rows, docs only) #3886 (agent wiring & llms.txt docs) -->
 ```
 
-**File**: `README.ar.md` (modified, +4/-4)
+**File**: `packaging/npm/xerj/README.md` (modified, +3/-2)
 ```diff
-@@ -21,8 +21,8 @@
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single static binary](https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
- 
- <div dir="rtl">
- 
-@@ -180,7 +180,7 @@ irm https://xerj.org/get.ps1 | iex
- أوامر أولى بعد التثبيت (يطبع المثبت أين استقر `xerj`؛ أضفه إلى PATH إن لزم): `xerj --insecure --data-dir ~/xerj-data &`، انتظر حتى يجيب `http://localhost:9200`، ثم `xerj autoindex ~/my-project`. انظر [فهرسة مجلد](#فهرسة-مجلد).
- 
- لمضيف بلا وصول إلى الإنترنت وقت التشغيل، اتبع
--[وصفة النشر المعزول](./docs/recipes/air-gapped-deployment.md). المضمّن المعجمي الافتراضي يعمل بلا شبكة؛ الوضع العصبي يحتاج ملفات النموذج الثلاثة مجهزة محليا قبل أول عملية دلالية.
-+[وصفة النشر المعزول](./docs/recipes/air-gapped-deployment.md). منذ rc.106 يُضمَّن كل فهرس دلالي جديد بالنموذج العصبي المدمج (all-MiniLM-L6-v2، على المعالج المركزي)، ويُنزَّل مرة واحدة (نحو 90 ميغابايت) أول مرة يحتاجه فيها فهرس. بلا شبكة تسجل العقدة تحذيرا وتستخدم الفهارس الجديدة المضمّن المعجمي الذي يعمل بلا شبكة؛ جهّز ملفات النموذج الثلاثة محليا للوضع العصبي، أو ابدأ بـ `--embed-mode lexical` لتخطي محاولة التنزيل. الفهرس المبني قبل rc.106 يحتفظ بالمضمّن المعجمي الذي بُني به.
- 
- ## فهرسة مجلد
- 
-@@ -299,7 +299,7 @@ xerj mcp                                # 2. MCP stdio server (your client runs
- | الأداة | ماذا تفعل |
- |---|---|
- | `xerj_search` | بحث بلغة استعلام ES على فهرس |
--| `xerj_semantic_search` | استرجاع بالمعنى على حقل `semantic_text`، والاستعلام يُضمَّن في الخادم (المضمّن الافتراضي تجزئة سمات معجمية لا عصبية، ما لم تعمل العقدة بـ `--embed-mode neural`) |
-+| `xerj_semantic_search` | استرجاع بالمعنى على حقل `semantic_text`، والاستعلام يُضمَّن في الخادم بمضمّن الفهرس نفسه (النموذج العصبي المدمج لفهرس جديد على عقدة rc.106 استطاعت تحميله؛ وتجزئة سمات معجمية لا عصبية لفهرس أقدم أو لعقدة بلا شبكة أو مع `--embed-mode lexical`) |
- | `xerj_vector_search` | kNN على حقل `dense_vector` |
- | `xerj_hybrid_search` | دمج RRF أو خطي لاستعلامات فرعية |
- | `xerj_memory_store` / `xerj_memory_recall` | ذاكرة وكيل دائمة في فضاء أسماء، تُسترجع بالنص أو المعنى أو المتجه |
+@@ -103,8 +103,9 @@ Two prefixes on the same root count as ambiguous, and the hook stays silent unle
+ - It fails open. Any error, a node that does not answer within 150 ms connect /
+   300 ms catalog / 700 ms search, a non-loopback URL, malformed input or an
+   unindexed root prints nothing and exits 0. A 1.5 s watchdog bounds the whole
+-  process (4.5 s for `rewrite`/`compact`, and `--prefetch-ms` + 1.5 s for
+-  `prefetch`, which run the xerj binary).
++  process. Modes that run the xerj binary get at least 4.5 s. Both `prefetch`
++  and `memory` extend this to `--prefetch-ms` + 1.5 s when longer. Each uses
++  its own `--prefetch-bytes` budget, even when combined.
+ - It never emits `allow`, so it cannot widen permissions. Only `rewrite` and the
+   shell guard emit `updatedInput`, and the host's permission rules still apply to
+   the result. Only `redirect`, `--grep deny` and the shell guard (for a wait loop
 ```
 
-**File**: `README.es.md` (modified, +10/-6)
+**File**: `packaging/npm/xerj/bin/xerj.cjs` (modified, +5/-4)
 ```diff
-@@ -21,8 +21,8 @@
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single static binary](https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
+@@ -146,8 +146,8 @@ function command(o, mcp) {
+   if (mcp) parts.push('--mcp', mcp);
+   if (o.mode === 'redirect') parts.push('--max-redirects', String(o.maxRedirects));
+   if (usesBinary(o)) parts.push('--xerj-cmd', sq(o.xerjCmd));
+-  if (modeHas(o, 'prefetch') && o.prefetchBytes !== null) parts.push('--prefetch-bytes', String(o.prefetchBytes));
+-  if (modeHas(o, 'prefetch') && o.prefetchMs !== null) parts.push('--prefetch-ms', String(o.prefetchMs));
++  if (usesPrefetch(o) && o.prefetchBytes !== null) parts.push('--prefetch-bytes', String(o.prefetchBytes));
++  if (usesPrefetch(o) && o.prefetchMs !== null) parts.push('--prefetch-ms', String(o.prefetchMs));
+   if (!o.shellGuard) parts.push('--shell-guard', 'off');
+   if (modeHas(o, 'memory') && o.memoryDir !== null) parts.push('--memory-dir', sq(o.memoryDir));
+   if (modeHas(o, 'memory') && o.memoryNs !== null) parts.push('--memory-ns', o.memoryNs);
+@@ -156,10 +156,11 @@ function command(o, mcp) {
  
- > Esta página es la traducción al español del [README en inglés](./README.md). Si hay diferencias, prevalece la versión en inglés. Las cifras, los costes y las salidas de ejemplo se toman del original y de los registros que cita; esta traducción no los volvió a medir.
+ const modeHas = (o, m) => String(o.mode).split(',').includes(m);
+ const usesBinary = (o) => BINARY.some((m) => modeHas(o, m));
++const usesPrefetch = (o) => modeHas(o, 'prefetch') || modeHas(o, 'memory');
+ // Seconds the host waits for the hook: above the hook's own watchdog.
+ const hookTimeout = (o) => {
+   if (!usesBinary(o)) return 3;
+-  const ms = modeHas(o, 'prefetch') || modeHas(o, 'memory') ? (o.prefetchMs ?? 4000) : 0;
++  const ms = usesPrefetch(o) ? (o.prefetchMs ?? 4000) : 0;
+   return Math.max(6, Math.ceil((ms + 2500) / 1000));
+ };
  
-@@ -219,9 +219,13 @@ tu PATH si hace falta): `xerj --insecure --data-dir ~/xerj-data &`, espera a que
- [Indexar una carpeta](#indexar-una-carpeta).
- 
- En un host sin acceso a internet en tiempo de ejecución, sigue la
--[receta de despliegue aislado](./docs/recipes/air-gapped-deployment.md). El embedder
--léxico predeterminado funciona sin red; el modo neuronal necesita los tres archivos del
--modelo preparados en local antes de la primera operación semántica.
-+[receta de despliegue aislado](./docs/recipes/air-gapped-deployment.md). Desde rc.106 un
-+índice semántico nuevo se embebe con el modelo neuronal integrado (all-MiniLM-L6-v2, en la
-+CPU), que se descarga una vez (~90 MB) la primera vez que un índice lo necesita. Sin red, el
-+nodo registra un aviso y los índices nuevos usan el embedder léxico, que funciona sin red;
-+prepara en local los tres archivos del modelo para el modo neuronal, o arranca con
-+`--embed-mode lexical` para no intentar la descarga. Un índice creado antes de rc.106
-+conserva el embedder léxico con el que se creó.
- 
- ## Indexar una carpeta
- 
-@@ -366,7 +370,7 @@ Se exponen trece herramientas. Once son proxies finos sobre un endpoint que XERJ
- | Herramienta | Qué hace |
- |---|---|
- | `xerj_search` | búsqueda con el DSL de consultas de ES sobre un índice |
--| `xerj_semantic_search` | recuperación por significado sobre un campo `semantic_text`; la consulta se embebe en el servidor (el embedder predeterminado es hashing de rasgos léxico, no neuronal, salvo que el nodo corra con `--embed-mode neural`) |
-+| `xerj_semantic_search` | recuperación por significado sobre un campo `semantic_text`; la consulta se embebe en el servidor con el embedder propio del índice (el modelo neuronal integrado para un índice nuevo en un nodo rc.106 que pudo cargarlo; hashing de rasgos léxico, no neuronal, para un índice anterior, un nodo sin red o `--embed-mode lexical`) |
- | `xerj_vector_search` | kNN sobre un campo `dense_vector` |
- | `xerj_hybrid_search` | fusión RRF o lineal de subconsultas |
- | `xerj_memory_store` / `xerj_memory_recall` | memoria durable del agente en un espacio de nombres, recuperada por texto, significado o vector |
+@@ -174,7 +175,7 @@ function groupsFor(o, mcp, withToolHook) {
+     if (modeHas(o, 'rewrite')) g.push(['PreToolUse', { matcher: 'Bash', hooks: [hook] }]);
+     if (modeHas(o, 'rewrite') || modeHas(o, 'compact')) g.push(['PostToolUse', { matcher: 'Grep', hooks: [hook] }]);
+     if (modeHas(o, 'memory')) g.push(['PostToolUse', { matcher: 'Write|Edit|MultiEdit', hooks: [hook] }]);
+-    if (modeHas(o, 'prefetch') || modeHas(o, 'memory')) g.push(['UserPromptSubmit', { hooks: [hook] }]);
++    if (usesPrefetch(o)) g.push(['UserPromptSubmit', { hooks: [hook] }]);
+     // The shell guard rides on PreToolUse Bash; `rewrite` already has that group.
+     // A delegated `xerj init --hooks` installs the engine's own guard instead.
+     if (o.shellGuard && !modeHas(o, 'rewrite')) g.push(['PreToolUse', { matcher: 'Bash', hooks: [hook] }]);
 ```
 
-**File**: `README.fa.md` (modified, +4/-4)
+**File**: `packaging/npm/xerj/lib/hook.cjs` (modified, +1/-1)
 ```diff
-@@ -46,8 +46,8 @@ XERJ با ابزارهایی مانند <bdi>Claude Code</bdi>، <bdi>Cursor</bd
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single static binary](https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20\~90%20MB-9c6ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
- 
- </div>
- 
-@@ -373,7 +373,7 @@ done in 158.1s, 593 datasets, 83103 records live, 790 junk records</code></pre>
- </p>
- 
- <p dir="rtl" align="right">
--موتور تعبیه‌سازی واژگانی (<span dir="ltr" style="direction: ltr; unicode-bidi: isolate;">Lexical Embedder</span>) به‌صورت پیش‌فرض بدون نیاز به اینترنت کار می‌کند؛ اما برای استفاده از حالت عصبی (<span dir="ltr" style="direction: ltr; unicode-bidi: isolate;">Neural Mode</span>)، باید سه فایل مدل موردنیاز را پیش از اولین عملیات معنایی، به‌صورت محلی آماده کرده باشید.
-+از rc.106، هر نمایهٔ معنایی جدید با مدل عصبی داخلی (<span dir="ltr" style="direction: ltr; unicode-bidi: isolate;">all-MiniLM-L6-v2</span>، روی CPU) تعبیه می‌شود که نخستین بار که نمایه‌ای به آن نیاز دارد، یک‌بار (حدود ۹۰ مگابایت) دانلود می‌شود. بدون اینترنت، نود یک هشدار ثبت می‌کند و نمایه‌های جدید از موتور تعبیه‌سازی واژگانی (<span dir="ltr" style="direction: ltr; unicode-bidi: isolate;">Lexical Embedder</span>) استفاده می‌کنند که بدون اینترنت کار می‌کند؛ برای حالت عصبی (<span dir="ltr" style="direction: ltr; unicode-bidi: isolate;">Neural Mode</span>) سه فایل مدل را به‌صورت محلی آماده کنید، یا برای صرف‌نظر از تلاش دانلود، نود را با <span dir="ltr" style="direction: ltr; unicode-bidi: isolate;">--embed-mode lexical</span> اجرا کنید. نمایه‌ای که پیش از rc.106 ساخته شده، تعبیه‌ساز واژگانی خود را نگه می‌دارد.
- </p>
- 
- <h2 dir="rtl" align="right">ایندکس کردن یک پوشه</h2>
-@@ -889,7 +889,7 @@ DeepSeek Harness هر سرور MCP را به‌عنوان یک افزونه مس
- </tr>
- <tr>
- <td><code>xerj_semantic_search</code></td>
--<td>بازیابی بر اساس معنا در یک فیلد <code>semantic_text</code>؛ تبدیل پرس‌وجو به بردار در سمت سرور انجام می‌شود. به‌صورت پیش‌فرض، از روش واژگانی مبتنی بر هش‌گذاری ویژگی‌ها استفاده می‌شود، نه مدل عصبی؛ مگر اینکه نود با گزینه <code>--embed-mode neural</code> اجرا شده باشد.</td>
-+<td>بازیابی بر اساس معنا در یک فیلد <code>semantic_text</code>؛ تبدیل پرس‌وجو به بردار در سمت سرور و با تعبیه‌ساز خود همان نمایه انجام می‌شود: برای نمایهٔ جدید روی نودی با نسخهٔ rc.106 که توانسته مدل را بارگذاری کند، مدل عصبی داخلی؛ و برای نمایهٔ قدیمی‌تر، نود بدون اینترنت یا با گزینهٔ <code>--embed-mode lexical</code>، روش واژگانی مبتنی بر هش‌گذاری ویژگی‌ها، نه مدل عصبی.</td>
- </tr>
- <tr>
- <td><code>xerj_vector_search</code></td>
+@@ -1044,7 +1044,7 @@ async function main() {
+   try {
+     const pre = parseArgs(process.argv.slice(2));
+     if (BINARY_MODES.some((m) => pre.modes.has(m))) wd = PREFETCH_WATCHDOG_MS;
+-    if (pre.modes.has('prefetch')) wd = Math.max(wd, pre.prefetchMs + CATALOG_MS + 1200);
++    if (pre.modes.has('prefetch') || pre.modes.has('memory')) wd = Math.max(wd, pre.prefetchMs + CATALOG_MS + 1200);
+   } catch { /* parse again below */ }
+   const watchdog = setTimeout(() => { metrics.outcome = 'watchdog'; logMetrics(metrics); process.exit(0); }, wd);
+   try {
 ```
 
-**File**: `README.ja-JP.md` (modified, +9/-5)
+**File**: `packaging/npm/xerj/test/install.test.cjs` (modified, +11/-0)
 ```diff
-@@ -21,8 +21,8 @@
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single static binary](https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
+@@ -196,6 +196,17 @@ test('install memory: PostToolUse on Write|Edit|MultiEdit and UserPromptSubmit,
+   assert.equal(cli(project(null), ['install', '--mode', 'memory']).status, 1, 'memory needs the binary');
+ });
  
- XERJ は、任意のフォルダを自動でインデックス化する、コミュニティに信頼されたローカル AI 検索です。
- コーディングエージェントがファイルを 1 つずつ読んでトークンを浪費する代わりに、必要なコードだけを
-@@ -201,8 +201,12 @@ Elasticsearch API を話すため、既存のクライアント、ダッシュ
- 
- 実行時にインターネットへ接続できないホストでは、
- [エアギャップ環境へのデプロイ手順](./docs/recipes/air-gapped-deployment.md) に従ってください。
--デフォルトの lexical 埋め込みはオフラインで動作します。neural モードでは、最初のセマンティック操作の前に
--3 つのモデルファイルをローカルに配置しておく必要があります。
-+rc.106 からは、新しいセマンティックインデックスは組み込みの neural モデル（all-MiniLM-L6-v2、CPU 上）で
-+埋め込まれ、インデックスが最初に必要としたときに一度だけ（約 90 MB）ダウンロードされます。ネットワークが
-+ない場合、ノードは警告をログに出し、新しいインデックスはオフラインで動く lexical 埋め込みを使います。
-+neural を使うには 3 つのモデルファイルをローカルに配置し、ダウンロードの試行を省くには
-+`--embed-mode lexical` で起動してください。rc.106 より前に作られたインデックスは、作成時の lexical
-+埋め込みを使い続けます。
- 
- ## フォルダをインデックスする
- 
-@@ -335,7 +339,7 @@ xerj mcp                                # 2. MCP stdio server (your client runs
- | ツール | 機能 |
- |---|---|
- | `xerj_search` | インデックスに対する ES クエリ DSL 検索 |
--| `xerj_semantic_search` | `semantic_text` フィールドに対する意味による想起。クエリはサーバー側で埋め込まれる（ノードが `--embed-mode neural` で動いていない限り、デフォルトの埋め込みは neural ではなく lexical feature-hashing） |
-+| `xerj_semantic_search` | `semantic_text` フィールドに対する意味による想起。クエリはサーバー側でインデックス自身の埋め込みで埋め込まれる（モデルを読み込めた rc.106 ノード上の新しいインデックスでは組み込みの neural モデル、古いインデックス・オフラインのノード・`--embed-mode lexical` では neural ではなく lexical feature-hashing） |
- | `xerj_vector_search` | `dense_vector` フィールドに対する kNN |
- | `xerj_hybrid_search` | サブクエリの RRF または線形融合 |
- | `xerj_memory_store` / `xerj_memory_recall` | 名前空間ごとの永続的なエージェントメモリ。テキスト、意味、またはベクトルで想起 |
-```
-
-**File**: `README.ko.md` (modified, +9/-6)
-```diff
-@@ -26,8 +26,8 @@ MCP 클라이언트에서 사용할 수 있습니다.
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single static binary](https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c8ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
- 
- XERJ는 커뮤니티의 신뢰를 받는 로컬 AI 검색 엔진으로, 어떤 폴더든 자동으로 색인합니다. 덕분에
- 코딩 에이전트는 파일을 하나씩 읽으며 토큰을 낭비하는 대신, 정확히 필요한 코드를 바로 가져올 수
-@@ -199,9 +199,12 @@ irm https://xerj.org/get.ps1 | iex
- `xerj autoindex ~/my-project`. [폴더 색인](#폴더-색인)을 참고하세요.
- 
- 런타임 인터넷 접근이 없는 호스트는
--[에어갭 배포 레시피](./docs/recipes/air-gapped-deployment.md)를 따르세요. 기본 어휘(lexical)
--임베더는 오프라인입니다; 뉴런(neural) 모드는 첫 시맨틱 연산 전에 모델 파일 세 개를 로컬에
--준비해야 합니다.
-+[에어갭 배포 레시피](./docs/recipes/air-gapped-deployment.md)를 따르세요. rc.106부터 새
-+시맨틱 인덱스는 내장 뉴런(neural) 모델(all-MiniLM-L6-v2, CPU)로 임베딩하며, 인덱스가 처음
-+필요로 할 때 한 번(~90 MB) 내려받습니다. 네트워크가 없으면 노드가 경고를 기록하고 새 인덱스는
-+오프라인 어휘(lexical) 임베더를 씁니다. 뉴런 모드에는 모델 파일 세 개를 로컬에 준비하고, 다운로드
-+시도를 건너뛰려면 `--embed-mode lexical`로 시작하세요. rc.106 이전에 만든 인덱스는 만들 때의
-+어휘 임베더를 유지합니다.
- 
- ## 폴더 색인
- 
-@@ -460,7 +463,7 @@ Grok CLI에는 있으며, 그것이 위의 `grok` 행입니다.
- | 도구 | 하는 일 |
- |---|---|
- | `xerj_search` | 인덱스에 대한 ES query-DSL 검색 |
--| `xerj_semantic_search` | `semantic_text` 필드에 대한 의미 검색, 질의는 서버 쪽에서 임베딩 (노드가 `--embed-mode neural`로 실행하지 않는 한 기본 임베더는 뉴런이 아닌 어휘 feature-hashing) |
-+| `xerj_semantic_search` | `semantic_text` 필드에 대한 의미 검색, 질의는 서버 쪽에서 인덱스 자신의 임베더로 임베딩 (모델을 로드할 수 있는 rc.106 노드의 새 인덱스는 내장 뉴런 모델, 이전 인덱스·오프라인 노드·`--embed-mode lexical`에서는 뉴런이 아닌 어휘 feature-hashing) |
- | `xerj_vector_search` | `dense_vector` 필드에 대한 kNN |
- | `xerj_hybrid_search` | 하위 질의들의 RRF 또는 선형 융합 |
- | `xerj_memory_store` / `xerj_memory_recall` | 네임스페이스의 영속적 에이전트 메모리, 텍스트·의미·벡터로 재소환 |
-```
-
-**File**: `README.tr.md` (modified, +4/-4)
-```diff
-@@ -20,8 +20,8 @@
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-0%20failed%20(1448%2F1458)-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single binary](https://img.shields.io/badge/single%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
- 
- <a href="https://trendshift.io/repositories/116361?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-116361" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/116361" alt="xerj-org%2Fxerj | Trendshift" width="250" height="55"/></a>
- <a href="https://trendshift.io/repositories/116361#achievements" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/116361/daily?language=Rust" alt="XERJ | #1 Rust Repository Of The Day | Trendshift" width="250" height="55"/></a>
-@@ -222,7 +222,7 @@ Tek bir statik çalıştırılabilir dosya; JVM veya ek bağımlılık gerekmez.
- 
- Kurulumdan sonraki ilk komutlar (kurucu `xerj` dosyasının konumunu yazdırır; gerekirse PATH’e ekleyin): `xerj --insecure --data-dir ~/xerj-data &` çalıştırın, `http://localhost:9200` yanıt verene kadar bekleyin, ardından `xerj autoindex ~/my-project` çalıştırın. Bkz. [Bir klasörü indeksleme](#index-a-folder).
- 
--Çalışma sırasında internete çıkamayan makineler için [çevrimdışı dağıtım kılavuzuna](./docs/recipes/air-gapped-deployment.md) bakın. Varsayılan sözcüksel vektörleştirici çevrimdışı çalışır. Sinir ağı modunda ilk anlamsal işlemden önce üç model dosyasını yerel olarak hazırlamanız gerekir.
-+Çalışma sırasında internete çıkamayan makineler için [çevrimdışı dağıtım kılavuzuna](./docs/recipes/air-gapped-deployment.md) bakın. rc.106'dan itibaren yeni bir anlamsal dizin, yerleşik sinir ağı modeliyle (all-MiniLM-L6-v2, CPU üzerinde) vektörleştirilir; model, bir dizin ona ilk ihtiyaç duyduğunda bir kez (~90 MB) indirilir. Ağ yoksa düğüm bir uyarı kaydeder ve yeni dizinler çevrimdışı çalışan sözcüksel vektörleştiriciyi kullanır. Sinir ağı modu için üç model dosyasını yerel olarak hazırlayın ya da indirme denemesini atlamak için `--embed-mode lexical` ile başlatın. rc.106'dan önce kurulan bir dizin, kurulduğu sözcüksel vektörleştiriciyi korur.
- 
- <a id="index-a-folder"></a>
- 
-@@ -455,7 +455,7 @@ Ana dalda Hub araçları etkinken 25 araç, Hub anahtarı olmadan derlendiğinde
- | Araç | İşlevi |
- |---|---|
- | `xerj_search` | Düz metin (`query`) veya ES sorgu dili ifadesiyle (`query_dsl`) bir indekste anahtar sözcük arar. |
--| `xerj_semantic_search` | `semantic_text` alanında anlama göre arar. Sorgu sunucuda vektöre dönüştürülür. Düğüm `--embed-mode neural` ile çalışmıyorsa varsayılan yöntem sinir ağı değil, sözcüksel özelliklerin özetlenmesidir. |
-+| `xerj_semantic_search` | `semantic_text` alanında anlama göre arar. Sorgu sunucuda, dizinin kendi vektörleştiricisiyle vektöre dönüştürülür: modeli yükleyebilen bir rc.106 düğümündeki yeni bir dizinde yerleşik sinir ağı modeli; daha eski bir dizinde, çevrimdışı bir düğümde veya `--embed-mode lexical` ile sinir ağı değil, sözcüksel özellik karması (feature hashing). |
- | `xerj_vector_search` | `dense_vector` alanında kNN araması yapar. |
- | `xerj_hybrid_search` | Alt sorguları RRF veya doğrusal birleştirmeyle bir araya getirir. |
- | `xerj_memory_store` / `xerj_memory_recall` | Ajanın kalıcı belleğini bir ad alanında saklar; metin, anlam veya vektörle geri çağırır. |
-```
-
-**File**: `README.zh-CN.md` (modified, +4/-4)
-```diff
-@@ -23,8 +23,8 @@
- [![llms.txt](https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square)](https://xerj.org/llms.txt)
- [![ES-YAML conformance](https://img.shields.io/badge/ES--YAML%20conformance-0%20failed%20(1448%2F1458)-brightgreen?style=flat-square)](https://xerj.org/benchmarks)
- [![Single static binary](https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square)](https://xerj.org/docs/install.html)
--[![Default embedder](https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square)](https://xerj.org/docs/vectors.html)
--[![Neural](https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square)](https://xerj.org/docs/vectors.html)
-+[![Default embedder](https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square)](./docs/recipes/semantic-search-rag.md#three-embedding-backends-lexical-built-in-neural-or-bring-your-own)
-+[![Neural](https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square)](./docs/recipes/air-gapped-deployment.md)
- 
- > 本文是 [英文 README](./README.md) 的简体中文译本；如有差异，以英文版为准。文中的测量数据、费用和示例输出均沿用原文及其引用记录，并非本次翻译重新实测的结果。
- 
-@@ -190,7 +190,7 @@ irm https://xerj.org/get.ps1 | iex
- 
- 安装器会输出 `xerj` 的安装位置，必要时将其加入 `PATH`。安装后先运行 `xerj --insecure --data-dir ~/xerj-data &`，等待 `http://localhost:9200` 能响应，再执行 `xerj autoindex ~/my-project`。详见[索引文件夹](#索引文件夹)。
- 
--运行环境无法访问互联网时，请参考[离线部署指南](./docs/recipes/air-gapped-deployment.md)。默认词法嵌入器可离线运行；神经模式则需要在首次语义操作前，将三个模型文件准备在本地。
-+运行环境无法访问互联网时，请参考[离线部署指南](./docs/recipes/air-gapped-deployment.md)。从 rc.106 起，新的语义索引使用内置神经模型（all-MiniLM-L6-v2，在 CPU 上运行）嵌入，首次有索引需要时下载一次（约 90 MB）。没有网络时，节点会记录一条警告，新索引改用离线的词法嵌入器；如需神经模式，请把三个模型文件准备在本地，或用 `--embed-mode lexical` 启动以跳过下载尝试。rc.106 之前建立的索引保留建立时的词法嵌入器。
- 
- ## 索引文件夹
- 
-@@ -415,7 +415,7 @@ DeepSeek Harness 在 `$DSH_HOME/cordis.patch.yml`（或某个 profile 的 `$DSH_
- | 工具 | 用途 |
- |---|---|
- | `xerj_search` | 对索引执行 ES 查询 DSL 搜索 |
--| `xerj_semantic_search` | 在 `semantic_text` 字段上检索，由服务端嵌入查询；默认使用词法特征哈希，只有节点以 `--embed-mode neural` 运行时才使用神经嵌入 |
-+| `xerj_semantic_search` | 在 `semantic_text` 字段上按语义检索，由服务端用该索引自己的嵌入器嵌入查询（rc.106 节点能加载模型时，新索引使用内置神经模型；旧索引、离线节点或 `--embed-mode lexical` 使用词法特征哈希，而非神经嵌入） |
- | `xerj_vector_search` | 对 `dense_vector` 字段执行 kNN 搜索 |
- | `xerj_hybrid_search` | 使用 RRF 或线性融合合并子查询 |
- | `xerj_memory_store` / `xerj_memory_recall` | 在命名空间中持久保存智能体记忆，通过文本、语义或向量检索 |
++test('install memory without index prefetch forwards both recall limits', () => {
++  const dir = project(null);
++  const r = cli(dir, ['install', '--mode', 'memory', '--xerj-bin', '/opt/xerj',
++    '--prefetch-bytes', '1024', '--prefetch-ms', '9000']);
++  assert.equal(r.status, 0, r.stderr);
++  const h = settings(dir).hooks.UserPromptSubmit[0].hooks[0];
++  assert.match(h.command, /--prefetch-bytes 1024\b/);
++  assert.match(h.command, /--prefetch-ms 9000\b/);
++  assert.equal(h.timeout, 12);
++});
++
+ test('unknown subcommand prints usage', () => {
+   const r = spawnSync(process.execPath, [BIN, 'autoindex', '.'], { encoding: 'utf8' });
+   assert.equal(r.status, 2);
 ```
 
 ---
 
-### Incident Patch 3: `64c622ac` (2026-12-11)
-**Commit Message**: fix(rc.106): every help page and MCP tool says what the embedder does; the opt-out does not open a neural index
+### Incident Patch 3: `1c8a4f15` (2026-12-13)
+**Commit Message**: fix(autoindex,engine,api): land rebased #3858 (#3805), #3819 (snapshots), and #3782 (#3487, #3764)
 
-Why. The rc.106 respin was judged NO-GO (B1, B2). `xerj code --help`
-still stated rc.105's rule, "--mode semantic and --mode hybrid embed with
-lexical feature hashing unless the node was started with --embed-mode
-neural" (xc.rs:322-325), in all seven platform binaries. #3918 fixed the
-other help texts, but its audit grepped the source for phrases instead of
-running every help page. And the help, the startup line, the shipped
-config and the catalog gotchas put "XERJ_AUTO_NEURAL=0 keeps lexical" next
-to "an existing index keeps the embedder it recorded", which reads as if
-the opt-out kept every index working. It does not (B2, measured on the
-dist-two aarch64 binaries on armishe, LAND-106/logs/respin/verify/arm/rb,
-rb2 and the new rb3 runs):
+Rebased three CLA-signed PRs onto post-rc.107 main (resolving only
+CHANGELOG.md:7 and an already-landed index.rs test hunk):
+- #3858 (closes #3805): publish autoindex generations whose plan repeats
+  a content key when files update mid-index.
+- #3819: list persisted snapshots and read committed manifests after
+  node restart.
+- #3782 (closes #3487, #3764): enforce exact boolean matching in
+  match/match_phrase/multi_match before flush and align filtered-alias
+  selectors with ES.
 
-  index built by          | rc.106 auto | rc.106 opt-out* | rc.106 --embed-mode neural | rc.105 | rc.105 --embed-mode neural
-  rc.106 auto (neural)    | opens       | 503             | opens                      | 503    | opens
-  rc.105 / opt-out (lex)  | opens       | opens           | 503                        | opens  | 503
-  * XE
+Verified locally:
+- cargo test -p xerj-autoindex --lib -- incremental_reconcile sync:: (118 passed)
+- cargo test -p xerj-engine --lib -- boolean bool_flush (passed)
+- cargo test -p xerj-api --test boolean_match_in_filter_context_3487 --test snapshot_listing + all 5 alias_filter suites (passed)
+- cargo fmt --all -- --check (0 diffs)
 
-**File**: `engine/crates/xerj-autoindex/src/catalog.rs` (modified, +1/-1)
+**File**: `docs/SNAPSHOT_AND_RESTORE.md` (modified, +13/-12)
 ```diff
-@@ -182,7 +182,7 @@ pub fn catalog_mapping() -> Value {
- pub const GOTCHAS: &[&str] = &[
-     "hybrid search: use {\"query\":{\"hybrid\":{\"queries\":[…]}}} ONLY — retriever.rrf is a silent stub and rank.rrf is ignored on this engine",
-     "indexes CREATED by this build stem English text fields (Snowball, via a declared `analysis.analyzer.default`) whenever the profiler marked the dataset's prose semantic — plurals and inflections match (`databases` ↔ `database`) on `text`/`semantic_text` fields of THOSE indexes; keyword fields are never stemmed, and indexes an older build created keep the unstemmed `standard` analyzer (analysis settings are fixed at index creation — reindex into a fresh index to change them)",
--    "semantic_text fields are embedded server-side by the embedder each index recorded when it was built: from rc.106 the default (`embedding.mode = auto`, no endpoint) gives a NEW index the built-in neural model (all-MiniLM-L6-v2 on the CPU, loaded on first use after a one-time ~90 MB download), and the built-in LEXICAL feature-hash embedder (384-dim hybrid lexical+vector, NOT neural) when that model cannot load (offline, logged as a WARN) or with `XERJ_AUTO_NEURAL=0` / `--embed-mode lexical`; an index built before rc.106 stays lexical. `GET /v1/embedding/identity?index=<name>` says which (`data.backend`). Other backends: `--embed-mode proxy`, or an ONNX-enabled build with `--embed-mode onnx-experimental --onnx-model … --onnx-tokenizer …`; ONNX runs only when this map shows a semantic_field, and its first real inference is confirmed by the server activation log. `--embed-mode` is fixed per index at ingest: changing it does not re-embed documents already written; re-index into a new index. A mapping inference_id or inference_endpoint does not switch the embedder",
-+    "semantic_text fields are embedded server-side by the embedder each index recorded when it was built: from rc.106 the default (`embedding.mode = auto`, no endpoint) gives a NEW index the built-in neural model (all-MiniLM-L6-v2 on the CPU, loaded on first use after a one-time ~90 MB download), and the built-in LEXICAL feature-hash embedder (384-dim hybrid lexical+vector, NOT neural) when that model cannot load (offline, logged as a WARN) or with `XERJ_AUTO_NEURAL=0` / `--embed-mode lexical`; an index built before rc.106 stays lexical. `GET /v1/embedding/identity?index=<name>` says which (`data.backend`). Other backends: `--embed-mode proxy`, or an ONNX-enabled build with `--embed-mode onnx-experimental --onnx-model … --onnx-tokenizer …`; ONNX runs only when this map shows a semantic_field, and its first real inference is confirmed by the server activation log. `--embed-mode` is fixed per index at ingest: changing it does not re-embed documents already written, and an index built with another embedder does not open under a fixed mode or `XERJ_AUTO_NEURAL=0` (503); re-index into a new index from the source documents (`_reindex` copies the stored vectors). A mapping inference_id or inference_endpoint does not switch the embedder",
-     "semantic queries ignore _source filtering and return the ~8KB *_vector field in _source — strip client-side",
-     "exact filters use TOP-LEVEL keyword fields (term on .keyword subfields returns 0 hits on this engine)",
-     "all dates are normalized to RFC3339 UTC millis; mappings use strict_date_optional_time||epoch_millis",
-```
-
-**File**: `engine/crates/xerj-autoindex/src/cli.rs` (modified, +3/-2)
-```diff
-@@ -733,8 +733,9 @@ pub fn help_text_with(feedback: bool) -> String {
-          EMBEDDINGS:\n\
-          \x20\x20\x20\x20autoindex sends semantic_text to the running server; it does not choose the\n\
-          \x20\x20\x20\x20server's embedding backend. From rc.106 a server builds new semantic indexes\n\
--         \x20\x20\x20\x20with its built-in neural model (lexical for indexes built earlier, and with\n\
--         \x20\x20\x20\x20--embed-mode lexical or XERJ_AUTO_NEURAL=0). For the\n\
-+         \x20\x20\x20\x20with its built-in neural model when the model loads (lexical when it cannot,\n\
-+         \x20\x20\x20\x20for indexes built earlier, and with --embed-mode lexical or XERJ_AUTO_NEURAL=0,\n\
-+         \x20\x20\x20\x20under which an index built neural does not open). For the\n\
-          \x20\x20\x20\x20experimental ONNX backend, start xerj with `--embed-mode onnx-experimental\n\
-          \x20\x20\x20\x20--onnx-model MODEL.onnx --onnx-tokenizer tokenizer.json`, then run autoindex.\n\
-          \x20\x20\x20\x20ONNX runs only for fields inferred as semantic_text (normally long body text;\n\
-```
-
-**File**: `engine/crates/xerj-autoindex/src/xc.rs` (modified, +20/-2)
-```diff
-@@ -321,8 +321,12 @@ retrieval over a reference corpus (see `xerj corpus list`):
-   --mode MODE     bm25 (default, measured 12/12 top-3), semantic, or hybrid
-                   Default ranking is lexical: it matches the words you typed,
-                   and it is not a neural reading of the code. --mode semantic
--                  and --mode hybrid embed with lexical feature hashing unless
--                  the node was started with --embed-mode neural.
-+                  and --mode hybrid embed the query with the embedder each
-+                  corpus index was built with: the built-in neural model for
-+                  an index an rc.106 node built while its model loaded (the
-+                  default) or with --embed-mode neural; lexical feature
-+                  hashing for an index built before rc.106, or with
-+                  --embed-mode lexical or XERJ_AUTO_NEURAL=0.
-   --hybrid        shorthand for --mode hybrid
-   --lang LG       filter to one language field (e.g. rust, go)
-   --full N        max chars per passage (default 800; 0 = file head only)
-@@ -4131,6 +4135,20 @@ mod tests {
-                 && CODE_USAGE.contains("--embed-mode neural"),
-             "{CODE_USAGE}"
-         );
-+        // rc.106: the vector leg embeds with each index's recorded embedder,
-+        // and a new index gets the neural model by default. rc.105's rule
-+        // ("lexical unless the node was started with --embed-mode neural")
-+        // stayed here after #3918; the help must name both cases.
-+        let flat = CODE_USAGE.split_whitespace().collect::<Vec<_>>().join(" ");
-+        assert!(
-+            !flat.contains("unless the node was started with --embed-mode neural"),
-+            "{CODE_USAGE}"
-+        );
-+        assert!(
-+            flat.contains("the embedder each corpus index was built with")
-+                && flat.contains("XERJ_AUTO_NEURAL=0"),
-+            "{CODE_USAGE}"
-+        );
-     }
+@@ -28,7 +28,7 @@ Everything below was read out of the source. The handlers are in
+ | `GET` | `/_snapshot/{repo}` | read a repository config (`*` or `_all` returns all of them) |
+ | `DELETE` | `/_snapshot/{repo}` | deregister a repository |
+ | `PUT` | `/_snapshot/{repo}/{snapshot}` | take a snapshot |
+-| `GET` | `/_snapshot/{repo}/{snapshot}` | read one snapshot's info |
++| `GET` | `/_snapshot/{repo}/{snapshot}` | read one snapshot's info (`_all` or `*` lists snapshots) |
+ | `POST` | `/_snapshot/{repo}/{snapshot}/_restore` | restore |
+ | `GET` | `/_cat/repositories` | plain-text `name type` lines, one per repository, no header row |
  
-     /// The `--from` name swap: explicit beats the manifest, the manifest
+@@ -267,14 +267,15 @@ Returns `{"snapshots": [<manifest>]}`, or 404
+ `index_not_found_exception` if either the repository or the snapshot is unknown
+ (`es_compat.rs:23265-23283`).
+ 
+-This handler reads an in-memory map keyed by `"{repo}/{snapshot}"`, populated
+-when the snapshot was taken in this process (`es_compat.rs:23257-23258`). After
+-a restart it returns 404 even though the files are still on disk. Restore does
+-not use that map: it reads `manifest.json` from the repository directory, so
+-restoring a snapshot taken before a restart still works.
++The handler reads committed `manifest.json` files from the registered
++filesystem repository. An exact name remains readable after restarting and
++re-registering the repository. Internal file checksums are omitted from the
++response.
+ 
+-There is no `GET /_snapshot/{repo}/_all` and no wildcard listing of snapshots;
+-the lookup is an exact key match.
++`GET /_snapshot/{repo}/_all` and `GET /_snapshot/{repo}/*` return snapshots
++sorted by name. An empty repository returns `{"snapshots":[]}`. Unpublished
++build and replacement directories are excluded. A corrupt manifest fails the
++request so a partial list cannot be mistaken for a complete inventory.
+ 
+ ## Restore replaces index directories
+ 
+@@ -527,8 +528,8 @@ Confirmed absent from the code, not merely undocumented:
+   them.
+ - **`GET /_snapshot`** with no repository. The route is `/_snapshot/:repo`; use
+   `GET /_snapshot/_all` or `GET /_snapshot/*` to list repositories.
+-- **Listing snapshots in a repository.** `GET /_snapshot/{repo}/{snapshot}` is
+-  an exact key lookup; `_all` and wildcards are not handled.
++- **Snapshot selector patterns.** Only exact names, `_all`, and `*` are
++  supported. Partial patterns and comma-separated selectors are not expanded.
+ - **Anything but a local filesystem repository.** The `type` field you send is
+   stored and echoed by `_cat/repositories` but is never acted on. There is no
+   S3, GCS, Azure or HDFS implementation; the engine always does a local
+@@ -543,8 +544,8 @@ Confirmed absent from the code, not merely undocumented:
+   Rejected with 400, as listed above.
+ - **`ignore_unavailable`, `include_global_state`, `partial`,
+   `include_aliases`.** Not parsed on either verb.
+-- **Persistent repository and snapshot metadata.** Both maps are in-memory and
+-  are lost on restart.
++- **Persistent repository registration.** Repository configurations are lost
++  on restart. Re-register the same location to list and restore its snapshots.
+ - **Cluster-wide coordination.** Both operations act on the local node's
+   `data_dir`.
+ - **Compression or encryption of the copy.** Files are copied as they are on
 ```
 
-**File**: `engine/crates/xerj-mcp/src/hybrid.rs` (modified, +3/-3)
+**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +126/-19)
 ```diff
-@@ -70,9 +70,9 @@ pub(crate) fn mode_schema() -> Value {
-         "type": "string",
-         "enum": ["auto", "bm25", "hybrid"],
-         "description": "Plain-string queries only. auto (default): BM25 + semantic kNN fused \
--         by RRF when the node embeds with a real model (neural/proxy) and the query reads as \
--         a sentence; BM25 for identifiers or the lexical embedder. bm25: lexical only. \
--         hybrid: always add the semantic leg."
-+         by RRF when the searched indexes embed with a real model (neural/proxy) and the \
-+         query reads as a sentence; BM25 for identifiers or lexical indexes. bm25: lexical \
-+         only. hybrid: always add the semantic leg."
-     })
+@@ -20664,7 +20664,7 @@ async fn search_impl(
+     // time, before any member is searched.
+     let mut parsed_alias_filters: HashMap<String, Vec<xerj_query::ast::QueryNode>> = HashMap::new();
+     for (member, filters) in &member_alias_filters {
+-        match parse_alias_filters(filters) {
++        match parse_alias_filters(body.query.as_ref(), filters) {
+             Ok(parsed) => {
+                 parsed_alias_filters.insert(member.clone(), parsed);
+             }
+@@ -32015,24 +32015,73 @@ pub async fn get_aliases(State(state): State<AppState>) -> impl IntoResponse {
+ /// two-member alias with a filter on one member answered only the filtered
+ /// member's slice). Parts are the selector names as written, so an alias
+ /// still resolves after expansion removed its name from the member list.
++///
++/// A member that several selector parts reach is filtered the way ES filters
++/// it, and as `resolve_reindex_sources` already does for `_reindex` (#3764):
++///
++/// * reached through a concrete name, a wildcard or `_all`, or through an
++///   alias that has no filter, it is unfiltered: the caller asked for the
++///   whole index, and a filtered alias beside it cannot narrow that;
++/// * otherwise it is filtered by the UNION of the filters of the aliases that
++///   reach it, one `bool.should` clause with `minimum_should_match: 1`, so a
++///   document visible through any of them is visible through the pair. The
++///   same filter reached twice counts once.
++///
++/// Unfiltered members are absent from the map, as members that no alias
++/// filters always were.
+ fn collect_alias_filters_by_member<'a>(
+     state: &AppState,
+     parts: impl Iterator<Item = &'a str>,
+ ) -> HashMap<String, Vec<Value>> {
+     let mut by_member: HashMap<String, Vec<Value>> = HashMap::new();
++    // Members an alias with no filter exposes whole, and the parts that name
++    // indices rather than aliases (concrete names, wildcards, `_all`).
++    let mut whole: HashSet<String> = HashSet::new();
++    let mut direct: Vec<&str> = Vec::new();
+     for part in parts {
+         let part = part.trim();
+         if part.is_empty() {
+             continue;
+         }
+-        if let Some(entry) = state.engine.aliases.get(part) {
+-            for backing in entry.value().iter() {
+-                if let Some(filter) = alias_filter_for(state, backing, part) {
+-                    by_member.entry(backing.clone()).or_default().push(filter);
++        let Some(entry) = state.engine.aliases.get(part) else {
++            direct.push(part);
++            continue;
++        };
++        for backing in entry.value().iter() {
++            match alias_filter_for(state, backing, part) {
++                Some(filter) => {
++                    let filters = by_member.entry(backing.clone()).or_default();
++                    if !filters.contains(&filter) {
++                        filters.push(filter);
++                    }
++                }
++                None => {
++                    whole.insert(backing.clone());
+                 }
+             }
+         }
+     }
++    // Only a member some alias filters can be reached whole, so the direct
++    // parts are tested against those, not against every index in the node.
++    by_member.retain(|member, _| {
++        !whole.contains(member)
++            && !direct.iter().any(|part| {
++                if *part == "_all" {
++                    true
++                } else if part.contains('*') {
++                    glob_match_simple(part, member)
++                } else {
++                    part == member
++                }
++            })
++    });
++    for filters in by_member.values_mut() {
++        if filters.len() > 1 {
++            *filters = vec![json!({
++                "bool": { "should": std::mem::take(filters), "minimum_should_match": 1 }
++            })];
++        }
++    }
+     by_member
  }
  
+@@ -32060,9 +32109,28 @@ fn apply_alias_filters(
+ /// Parse one member's alias filters into query nodes (#3065). A malformed
+ /// filter is the same 400 the combined query used to produce at parse time,
+ /// before any member is searched.
++///
++/// `query` is the request's own query, the one these filters are ANDed onto.
++/// ES counts the clauses of the query a shard runs, so the query and its
++/// filters spend one `MAX_CLAUSE_COUNT` budget (#3764). They are parsed apart
++/// here, each well inside the cap on its own, so the pair is first parsed as
++/// the one `bool` that `_count` and the by-query paths send the engine
++/// (`must` the query, `filter` the filters), and only to charge that budget.
++/// A query and filters that do not fit the cap together answer ES's 400
++/// `too_many_clauses` on every path, not only on the ones that build the joined
++/// query.
+ fn parse_alias_filters(
++    query: Option<&Value>,
+     filters: &[Value],
+ ) -> std::result::Result<Vec<xerj_query::ast::QueryNode>, xerj_common::XerjError> {
++    let joined = json!({
++        "bool": {
++            "must": [query.cloned().unwrap_
 ```
 
-**File**: `engine/crates/xerj-mcp/src/lib.rs` (modified, +9/-6)
+**File**: `engine/crates/xerj-api/tests/alias_filter_selector_semantics_3764.rs` (added, +383/-0)
 ```diff
-@@ -1468,9 +1468,11 @@ pub fn tool_specs_with(include_hub: bool) -> Value {
-             "name": "xerj_memory_store",
-             "description":
-                 "Store a durable agent memory in a namespace. The text is BM25-indexed \
--                 and (via a semantic_text field) auto-embedded so it can later be recalled \
--                 by meaning. Proxies POST /_memory/{namespace}. Set `dedup:true` to skip \
--                 writing a near-identical existing memory.",
-+                 and (via a semantic_text field) embedded by the memory index's own \
-+                 embedder, so `semantic:true` recall can find it: by meaning when that \
-+                 index embeds with the neural model, by word features when it is lexical. \
-+                 Proxies POST /_memory/{namespace}. Set `dedup:true` to skip writing a \
-+                 near-identical existing memory.",
-             "inputSchema": {
-                 "type": "object",
-                 "properties": {
-@@ -1493,8 +1495,9 @@ pub fn tool_specs_with(include_hub: bool) -> Value {
-             "name": "xerj_memory_recall",
-             "description":
-                 "Recall the most relevant memories from a namespace. Default is BM25 text \
--                 recall; set `semantic:true` to embed the query server-side and recall by \
--                 meaning; set `hybrid:true` to run both over the same `query` and fuse them \
-+                 recall; set `semantic:true` to embed the query server-side with the memory \
-+                 index's own embedder (by meaning when it is neural, by word features when \
-+                 it is lexical); set `hybrid:true` to run both over the same `query` and fuse them \
-                  by reciprocal rank; supply `vector` for pure vector recall. Proxies \
-                  POST /_memory/{namespace}/_recall. \
-                  Pass `max_tokens` to cap the response at a token budget (never exceeded; \
-@@ -1504,7 +1507,7 @@ pub fn tool_specs_with(include_hub: bool) -> Value {
-                 "properties": {
-                     "namespace": { "type": "string" },
-                     "query": { "type": "string", "description": "Query text (BM25, or embedded when semantic:true)." },
--                    "semantic": { "type": "boolean", "description": "Embed `query` server-side and recall by meaning." },
-+                    "semantic": { "type": "boolean", "description": "Embed `query` server-side with the memory index's own embedder and recall by vector similarity (meaning only when that index embeds with the neural model)." },
-                     "hybrid": {
-                         "type": "boolean",
-                         "description":
-```
-
-**File**: `engine/crates/xerj-mcp/src/profile.rs` (modified, +1/-1)
-```diff
-@@ -156,7 +156,7 @@ const LEAN: &[Lean] = &[
-             ("namespace", "Namespace the memories were stored in."),
-             ("query", "What to recall, in plain words."),
-             ("k", "Memories to return (default 10)."),
--            ("semantic", "true: recall by the node's embedder instead of words."),
-+            ("semantic", "true: recall with the index's embedder instead of words."),
-             ("max_tokens", "Answer budget. A token is counted as 4 bytes."),
-         ],
-         always_load: false,
-```
-
-**File**: `engine/crates/xerj-server/src/main.rs` (modified, +34/-9)
-```diff
-@@ -465,7 +465,10 @@ fn help_text(feedback: bool) -> String {
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20Or set HF_ENDPOINT to a Hub mirror and start again.\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20The mode is fixed per index at ingest time. Documents keep\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20the vectors written when they were indexed. Changing\n\
--         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20--embed-mode does not re-embed an existing index; re-index.\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20--embed-mode does not re-embed an existing index; re-index\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20from the source (_reindex copies the stored vectors). An\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20index built with another embedder does not open under a\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20fixed mode: its requests answer 503.\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20proxy    external OpenAI-compatible embeddings endpoint.\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20embedding.default_endpoint may be a /v1 base, a bare host,\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20or the full /v1/embeddings URL (a trailing slash is ignored).\n\
-@@ -475,8 +478,11 @@ fn help_text(feedback: bool) -> String {
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20above, loaded on first use: a one-time ~90 MB download, then\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20it runs on the CPU (macOS builds may use Metal). If it cannot\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20load (offline), new indexes are lexical until restart and the\n\
--         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20log has a WARN. XERJ_AUTO_NEURAL=0 keeps lexical with no load\n\
--         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20attempt. An existing index keeps the embedder it recorded.\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20log has a WARN. An existing index keeps the embedder it\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20recorded. XERJ_AUTO_NEURAL=0 keeps new indexes lexical with\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20no load attempt. An index built neural does not open (503)\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20under XERJ_AUTO_NEURAL=0, --embed-mode lexical or rc.105;\n\
-+         \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20run the default again to open it.\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20onnx-experimental  local all-MiniLM-L6-v2-compatible FP32\n\
-          \x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
-```
-
-**File**: `engine/crates/xerj-server/tests/help_embedder_claims.rs` (added, +379/-0)
-```diff
-@@ -0,0 +1,379 @@
-+//! rc.106 respin: every `--help` page of the binary and the MCP tool list say
-+//! what the embedder really does.
+@@ -0,0 +1,383 @@
++//! Issue #3764 items 1, 4 and 5, from the review of #3185: how an index that
++//! several selectors reach is filtered, and what the filter costs the query.
 +//!
-+//! From rc.106 the default `embedding.mode = auto` gives a NEW semantic index
-+//! the built-in neural model, and an index keeps the embedder it was built
-+//! with. rc.105's rule, "semantic search embeds with lexical feature hashing
-+//! unless the node was started with --embed-mode neural", stayed in `xerj code
-+//! --help` after #3918, because that audit grepped the source for phrases
-+//! instead of running each help text. The opt-out was also described as
-+//! keeping rc.105's behaviour, while an index the default built neural does
-+//! not open under it (503).
++//! * Item 4: an index selected through two filtered aliases
++//!   (`index=fa,fb`) is filtered by BOTH filters ORed (`bool.should`,
++//!   `minimum_should_match: 1`), as ES does and as `_reindex` already does.
++//!   xerj ANDed them, so two aliases over disjoint slices answered nothing.
++//! * Item 5: an index named directly, or through an unfiltered alias, and
++//!   also through a filtered alias (`index=t,fa`) is not filtered: the
++//!   caller asked for the whole index. xerj filtered it.
++//! * Item 1: ES counts the clauses of the query the shard runs, which is the
++//!   user query plus the alias filter ANDed onto it. xerj parsed them apart,
++//!   so each stayed under `MAX_CLAUSE_COUNT` (1,024) while the query that ran
++//!   did not, and `_search` answered 200 where `_count` (which builds one
++//!   combined query) and ES answer 400 `too_many_clauses`.
 +//!
-+//! This test runs the help of every subcommand `main` dispatches and every
-+//! verb their own dispatchers accept, checks that the help texts name no
-+//! command this list misses, and reads `tools/list` from `xerj mcp` (default
-+//! and `--tools all`). It fails on any of the stale phrases below.
-+//!
-+//! No node is needed: help pages and `tools/list` answer locally. HOME and the
-+//! working directory are throwaway, and the environment turns off feedback,
-+//! node autostart and the neural default, so nothing loads a model.
++//! These go through the real HTTP routes: the selector resolution, the
++//! per-member filter and the clause budget only meet there.
++#![allow(
++    clippy::disallowed_methods,
++    reason = "integration test; the #1122 rule (engine/clippy.toml) guards the shipped node"
++)]
 +
-+use std::collections::BTreeSet;
-+use std::io::Write;
-+use std::path::Path;
-+use std::process::{Command, Stdio};
++use axum::body::Body;
++use axum::http::{Request, StatusCode};
++use serde_json::{json, Value};
++use tower::ServiceExt;
 +
-+use serde_json::Value;
-+
-+/// Every top-level subcommand: `is_top_level_command` in `src/main.rs`, plus
-+/// `connect`, which `async_main` dispatches without listing it there.
-+const TOP_LEVEL: &[&str] = &[
-+    "index",
-+    "search",
-+    "prefetch",
-+    "rg",
-+    "grep",
-+    "find",
-+    "refs",
-+    "batch-search",
-+    "eval",
-+    "sessions",
-+    "def",
-+    "status",
-+    "init",
-+    "gain",
-+    "autoindex",
-+    "sources",
-+    "brain",
-+    "share",
-+    "feedback",
-+    "storage",
-+    "memory",
-+    "code",
-+    "corpus",
-+    "hub",
-+    "ask",
-+    "trace",
-+    "mcp",
-+    "service",
-+    "connect",
-+];
-+
-+/// The verbs each command's own dispatcher accepts: `xerj_autoindex::cli::parse`
-+/// (autoindex), `xerj_autoindex::xc::run_corpus_cli` (corpus),
-+/// `xerj_hub::cli::run_hub_cli` (hub), `xerj_common::service::run_cli`
-+/// (service), `storage_cli::run` (storage), `memory_cli` (memory),
-+/// `sessions::run_cli` (sessions) and the `init hook` branch of `main`
-+/// (the hook runner: it has no help page and prints nothing, see
-+/// [`SILENT_PAGES`]).
-+const NESTED: &[(&str, &[&str])] = &[
-+    ("autoindex", &["map", "status", "remove"]),
-+    (
-+        "corpus",
-+        &["add", "own", "build", "sign", "keygen", "index", "list"],
-+    ),
-+    (
-+        "hub",
-+        &[
-+            "build-pack",
-+            "build-catalogue",
-+            "sync",
-+            "pull",
-+            "find",
-+            "feedback",
-+            "status",
-+            "stop",
-+            "config",
-+        ],
-+    ),
-+    ("service", &["install", "uninstall", "status"]),
-+    ("storage", &["gc"]),
-+    ("memory", &["store"]),
-+    ("sessions", &["import"]),
-+    ("init", &["hook"]),
-+];
-+
-+/// Pages that may print nothing and still exit 0: `init hook` is what the
-+/// installed agent hooks run, and it fails open in silence.
-+const SILENT_PAGES: &[&[&str]] = &[&["init", "hook", "--help"]];
-+
-+/// Help pages reached with a flag instead of `--help` after a verb.
-+const FLAG_PAGES: &[&[&str]] = &[
-+    &["autoindex", "--help-vector"],
-+    &["sources", "--types", "--help"],
-+];
-+
-+/// rc.105's embedder rule and its opt-out claim. Compared lowercased, with
-+/// line breaks folded to single spaces.
-+const RC105_PHRASES: &[&str] = &[
-+    "unless the node was started with --embed-mode neural",
-+    "unless the node is started with --embed-mode neural",
-+    "unless you start the node with --embed-mode neural",
-+    "embed with lexical feature hashing unless",
-+    "the default embedding mode is lexical",
-+    "the default embedder is lexical",
-+    "default is lexical feature hashing",
-+    "lexical by default",
-+    "keeps rc.105's behaviour",
-+    "keeps rc.105 behaviour",
-+    "keep rc.105's behaviour",
-+    "keeps lexical with no load attempt. an existing index keeps",
-+];
-+
-+/// rc.105's one-embedder-per-node model, where rc.106 decides per index.
-+const PER_NODE_PHRASES: &[&str] = &[
-+    "when the node embeds with a real model",
-+    "by the node's embedder",
-+];
-+
-+fn folded(text: &str) -> String {
-+    text.split_whitespace()
-+        .collect::<Vec<_>>()
-+        .join(" ")
-+        .to_lowercase()
++async fn app() -> (axum::Router, tempfile::TempDir) {
++    let dir = tempfile::tempdir().expect("tempdir");
++    let mut config = xerj_common::config::Config::default();
++    config.server.data_dir = dir.path().to_string_lossy().into_owned();
++    config.storage.wal_sync = xerj_common::config::WalSync::Async;
++    let metrics = xerj_common::metrics::Metrics::new().expect("metrics");
++    let engine = xerj_engine::Engine::new(config.clone()).expect("engine");
++    let state = xerj_api::state::AppState::new(config, engine, metrics);
++    (xerj_api::router::build_es_compat_router(state), dir)
 +}
 +
-+/// Run the binary with a throwaway HOME and working directory. Returns the
-+/// exit code, stdout and stderr.
-+fn xerj(home: &Path, args: &[&str], stdin: Option<&str>) -> (Option<i32>, String, String) {
-+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_xerj"));
-+    cmd.args(args)
-+        .current_dir(home.join("work"))
-+        .env("HOME", home)
-+        .env("USERPROFILE", home)
-+        .env("XERJ_AUTO_NEURAL", "0")
-+        .env("XERJ_DISABLE_FE
++async fn send(
++    app: &axum::Router,
++    method: &str,
++    path: &str,
++    ctype: &str,
++    body: String,
++) -> (StatusCode, Value) {
++    let mut req = Request::builder().method(method).uri(path);
++    if !body.is_empty() {
++        req = req.header("content-type", ctype);
++    }
++    let response = app
++        .clone()
++        .oneshot(req.body(Body::from(body)).unwrap())
++        .await
++        .unwrap();
++    let status = response.status();
++    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
++        .await
++        .unwrap();
++    (
++        status,
++        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
++    )
++}
++
++async fn call(app: &axum::Router, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
++    let text = if body.is_null() {
++        String::new()
++    } else {
++        body.to_string()
++    };
++    send(app, method, path, "application/json", text).await
++}
++
++/// Index `t` holds docs 1..=4 with `cat` a, b, c, d; index `u` holds docs 5
++/// and 6 with `cat` a and z. Aliases: `fa` (t, `cat: a`), `fb` (t,
++/// `cat: b`), `un` (t, no filter), `mix` (t with `cat: a`, u unfiltered).
++async fn seed(app: &axum::Router) {
++    for (index, docs) in [
++        ("t", vec![("1", "a"), ("2", "b"), ("3", "c"), ("4", "d")]),
++        ("u", vec![("5", "a"), ("6", "z")]),
++    ] {
++        let (st, body) = call(
++            app,
++            "PUT",
++            &format!("/{index}"),
++            json!({"mappings": {"properties": {"cat": {"type": "keyword"}}}}),
++        )
++        .await;
++        assert_eq!(st, StatusCode::OK, "create {index}: {body}");
++        for (id, cat) in docs {
++            let (st, body) = call(
++                app,
++                "POST",
++                &format!("/{index}/_doc/{id}"),
++                json!({"cat": cat}),
++            )
++            .await;
++            assert_eq!(st, StatusCode::CREATED, "index doc {id}: {body}");
++        }
++        let (st, body) = call(app, "POST", &format!("/{index}/_refresh"), Value::Null).await;
++        assert_eq!(st, StatusCode::OK, "refresh {index}: {body}");
++    }
++    let (st, body) = call(
++        app,
++        "POST",
++        "/_aliases",
++        json!({"actions": [
++            {"add": {"index": "t", "alias": "fa", "filter": {"term": {"cat": "a"}}}},
++            {"add": {"index": "t", "alias": "fb", "filter": {"term": {"cat": "b"}}}},
++            {"add": {"index": "t", "alias": "un"}},
++            {"add": {"index": "t", "alias": "mix", "filter": {"term": {"cat": "a"}}}},
++            {"add": {"index": "u", "alias": "mix"}},
++        ]}),
++    )
++    .await;
++    assert_eq!(st, StatusCode::OK, "create aliases: {body}");
++}
++
++async fn ids_of(app: &axum::Router, selector: &str, query: &Value) -> Vec<String> {
++    let (st, body) = call(
++        app,
++        "POST",
++        &format!("/{selector}/_search"),
++        json!({"query": query, "size": 50
+```
+
+**File**: `engine/crates/xerj-api/tests/boolean_exact_spelling_3764.rs` (added, +278/-0)
+```diff
+@@ -0,0 +1,278 @@
++//! Issue #3764 item 7: a `boolean` field accepts exactly `true` / `false`.
++//!
++//! ES builds a term from the whole query value on a boolean field
++//! (`BooleanFieldMapper.indexedValueForSearch`), and a value that is not
++//! exactly `true` or `false` is refused. A lenient clause (a JSON `match` with
++//! `lenient: true`, and `query_string` when it names no `default_field`) turns
++//! the refusal into "matches nothing"; a strict one is a 400 (#3511).
++//!
++//! The engine used to tokenise the value with a case-folding analyzer, so
++//! `"TRUE"` was `true` and matched every `true` doc. #3178 made the JSON
++//! `match` rewrite exact, but that rewrite reads only the explicit mapping
++//! and never sees `query_string`, which lowers to the same `Match` node
++//! inside the parser. The engine answers it now, on the one node every
++//! spelling lowers to, so a dynamically mapped boolean and `query_string`
++//! agree with ES too.
++#![allow(
++    clippy::disallowed_methods,
++    reason = "integration test; the #1122 rule (engine/clippy.toml) guards the shipped node"
++)]
++
++use axum::body::Body;
++use axum::http::{Request, StatusCode};
++use serde_json::{json, Value};
++use tower::ServiceExt;
++
++async fn app() -> (axum::Router, tempfile::TempDir) {
++    let dir = tempfile::tempdir().expect("tempdir");
++    let mut config = xerj_common::config::Config::default();
++    config.server.data_dir = dir.path().to_string_lossy().into_owned();
++    config.storage.wal_sync = xerj_common::config::WalSync::Async;
++    let metrics = xerj_common::metrics::Metrics::new().expect("metrics");
++    let engine = xerj_engine::Engine::new(config.clone()).expect("engine");
++    let state = xerj_api::state::AppState::new(config, engine, metrics);
++    (xerj_api::router::build_es_compat_router(state), dir)
++}
++
++async fn send(
++    app: &axum::Router,
++    method: &str,
++    path: &str,
++    ctype: &str,
++    body: String,
++) -> (StatusCode, Value) {
++    let mut req = Request::builder().method(method).uri(path);
++    if !body.is_empty() {
++        req = req.header("content-type", ctype);
++    }
++    let response = app
++        .clone()
++        .oneshot(req.body(Body::from(body)).unwrap())
++        .await
++        .unwrap();
++    let status = response.status();
++    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
++        .await
++        .unwrap();
++    (
++        status,
++        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
++    )
++}
++
++/// Index `p`: `active` true on docs 1 and 3, false on 2 and 4; `tag` red on
++/// 1 and 2, blue on 3 and 4. `mapped` declares both fields; otherwise the
++/// engine infers them.
++async fn seeded(mapped: bool) -> (axum::Router, tempfile::TempDir) {
++    let (app, dir) = app().await;
++    if mapped {
++        let (st, body) = send(
++            &app,
++            "PUT",
++            "/p",
++            "application/json",
++            json!({"mappings": {"properties": {
++                "active": {"type": "boolean"},
++                "tag": {"type": "keyword"}
++            }}})
++            .to_string(),
++        )
++        .await;
++        assert_eq!(st, StatusCode::OK, "create index: {body}");
++    }
++    let ndjson = "{\"index\":{\"_id\":\"1\"}}\n{\"active\":true,\"tag\":\"red\"}\n\
++                  {\"index\":{\"_id\":\"2\"}}\n{\"active\":false,\"tag\":\"red\"}\n\
++                  {\"index\":{\"_id\":\"3\"}}\n{\"active\":true,\"tag\":\"blue\"}\n\
++                  {\"index\":{\"_id\":\"4\"}}\n{\"active\":false,\"tag\":\"blue\"}\n";
++    let (st, body) = send(
++        &app,
++        "POST",
++        "/p/_bulk?refresh=true",
++        "application/x-ndjson",
++        ndjson.to_string(),
++    )
++    .await;
++    assert_eq!(st, StatusCode::OK, "bulk index: {body}");
++    assert_eq!(body["errors"], json!(false), "bulk errors: {body}");
++    (app, dir)
++}
++
++async fn total(app: &axum::Router, path: &str, query: &Value) -> (StatusCode, Value) {
++    let (st, resp) = send(
++        app,
++        "POST",
++        path,
++        "application/json",
++        json!({ "query": query }).to_string(),
++    )
++    .await;
++    let got = if path.ends_with("_count") {
++        resp["count"].clone()
++    } else {
++        resp["hits"]["total"]["value"].clone()
++    };
++    (st, got)
++}
++
++fn qs(query: &str) -> Value {
++    json!({"query_string": {"query": query}})
++}
++
++fn lenient_match(value: &str) -> Value {
++    json!({"match": {"active": {"query": value, "lenient": true}}})
++}
++
++/// Exact spellings match, any other spelling matches nothing, and a clause
++/// that refuses the value inside a compound query behaves as an empty clause
++/// (`NOT` of it keeps every doc, as `MatchNoDocsQuery` does in ES).
++fn lenient_cases() -> Vec<(String, Value, u64)> {
++    let mut cases: Vec<(String, Value, u64)> = vec![
++        ("qs active:true".into(), qs("active:true"), 2),
++        ("qs active:false".into(), qs("active:false"), 2),
++        ("qs active:TRUE".into(), qs("active:TRUE"),
+```
+
+**File**: `engine/crates/xerj-api/tests/boolean_match_in_filter_context_3487.rs` (added, +234/-0)
+```diff
+@@ -0,0 +1,234 @@
++//! Issue #3487: a `match` on a `boolean` field inside `constant_score.filter`
++//! or `bool.filter` matched nothing until the first `_flush`, and `_count`
++//! disagreed with `_search`. Index `b` holds three docs (`active`: true,
++//! false, true).
++//!
++//! ```text
++//! index    query                                         _search  _count   after _flush
++//! dynamic  match {active: true}                          2        2        2 / 2
++//! dynamic  constant_score.filter.match {active: true}    0        0        2 / 2
++//! dynamic  bool.filter [match {active: true}]            0        0        2 / 2
++//! mapped   constant_score.filter.match {active: true}    2        0        2 / 2
++//! mapped   bool.filter [match {active: true}]            2        0        2 / 2
++//! ```
++//!
++//! Two causes. The wrapped clause is answered by the stored-doc scan, whose
++//! `Match` arm had no case for a JSON boolean doc value (#3178 added it). And
++//! the API-layer `match` to `term` rewrite reads only the explicit mapping,
++//! so it never saw a dynamically mapped boolean; the engine answered the
++//! clause as a tokenised `match` instead of the exact `term` ES runs.
++//!
++//! Every spelling of the value (`true`, `"true"`, `{"query": "true"}`) must
++//! give ES's answer on `_search` and `_count`, mapped and dynamic, before and
++//! after `_flush`.
++#![allow(
++    clippy::disallowed_methods,
++    reason = "integration test; the #1122 rule (engine/clippy.toml) guards the shipped node"
++)]
++
++use axum::body::Body;
++use axum::http::{Request, StatusCode};
++use serde_json::{json, Value};
++use tower::ServiceExt;
++
++async fn app() -> (axum::Router, tempfile::TempDir) {
++    let dir = tempfile::tempdir().expect("tempdir");
++    let mut config = xerj_common::config::Config::default();
++    config.server.data_dir = dir.path().to_string_lossy().into_owned();
++    config.storage.wal_sync = xerj_common::config::WalSync::Async;
++    let metrics = xerj_common::metrics::Metrics::new().expect("metrics");
++    let engine = xerj_engine::Engine::new(config.clone()).expect("engine");
++    let state = xerj_api::state::AppState::new(config, engine, metrics);
++    (xerj_api::router::build_es_compat_router(state), dir)
++}
++
++async fn send(
++    app: &axum::Router,
++    method: &str,
++    path: &str,
++    ctype: &str,
++    body: String,
++) -> (StatusCode, Value) {
++    let mut req = Request::builder().method(method).uri(path);
++    if !body.is_empty() {
++        req = req.header("content-type", ctype);
++    }
++    let response = app
++        .clone()
++        .oneshot(req.body(Body::from(body)).unwrap())
++        .await
++        .unwrap();
++    let status = response.status();
++    let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
++        .await
++        .unwrap();
++    (
++        status,
++        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
++    )
++}
++
++/// Index `b` with `active` true / false / true. `mapped` declares `active` as
++/// `boolean`; otherwise the field is inferred from the first document.
++async fn seeded(mapped: bool) -> (axum::Router, tempfile::TempDir) {
++    let (app, dir) = app().await;
++    if mapped {
++        let (st, body) = send(
++            &app,
++            "PUT",
++            "/b",
++            "application/json",
++            json!({"mappings": {"properties": {"active": {"type": "boolean"}}}}).to_string(),
++        )
++        .await;
++        assert_eq!(st, StatusCode::OK, "create index: {body}");
++    }
++    let ndjson = "{\"index\":{\"_id\":\"1\"}}\n{\"active\":true}\n\
++                  {\"index\":{\"_id\":\"2\"}}\n{\"active\":false}\n\
++                  {\"index\":{\"_id\":\"3\"}}\n{\"active\":true}\n";
++    let (st, body) = send(
++        &app,
++        "POST",
++        "/b/_bulk?refresh=true",
++        "application/x-ndjson",
++        ndjson.to_string(),
++    )
++    .await;
++    assert_eq!(st, StatusCode::OK, "bulk index: {body}");
++    assert_eq!(body["errors"], json!(false), "bulk errors: {body}");
++    (app, dir)
++}
++
++async fn total(app: &axum::Router, path: &str, query: &Value) -> (StatusCode, Value) {
++    let (st, resp) = send(
++        app,
++        "POST",
++        path,
++        "application/json",
++        json!({ "query": query }).to_string(),
++    )
++    .await;
++    let got = if path.ends_with("_count") {
++        resp["count"].clone()
++    } else {
++        resp["hits"]["total"]["value"].clone()
++    };
++    (st, got)
++}
++
++/// `match {active: <spelling>}` for every accepted spelling of `value`.
++fn match_clauses(value: bool) -> Vec<Value> {
++    let text = value.to_string();
++    vec![
++        json!({"match": {"active": value}}),
++        json!({"match": {"active": text}}),
++        json!({"match": {"active": {"query": text}}}),
++        json!({"match": {"active": {"query": value}}}),
++    ]
++}
++
++/// The clause wrapped the ways #3487 reports (`constant_score.filter`,
++/// `bool.filter`), plus the other `bool` slots and the bare clause so a
++/
+```
+
+**File**: `engine/crates/xerj-api/tests/snapshot_listing.rs` (added, +180/-0)
+```diff
+@@ -0,0 +1,180 @@
++use axum::body::Body;
++use axum::http::{Request, StatusCode};
++use http_body_util::BodyExt;
++use serde_json::{json, Value};
++use tower::ServiceExt;
++use xerj_api::{router::build_es_compat_router, state::AppState};
++use xerj_common::{config::Config, metrics::Metrics};
++use xerj_engine::Engine;
++
++fn app(config: &Config) -> axum::Router {
++    build_es_compat_router(AppState::new(
++        config.clone(),
++        Engine::new(config.clone()).unwrap(),
++        Metrics::new().unwrap(),
++    ))
++}
++
++async fn send(app: &axum::Router, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
++    let response = app
++        .clone()
++        .oneshot(
++            Request::builder()
++                .method(method)
++                .uri(path)
++                .header("content-type", "application/json")
++                .body(Body::from(body.to_string()))
++                .unwrap(),
++        )
++        .await
++        .unwrap();
++    let status = response.status();
++    let bytes = response.into_body().collect().await.unwrap().to_bytes();
++    (status, serde_json::from_slice(&bytes).unwrap())
++}
++
++#[tokio::test]
++async fn snapshot_listing_reads_committed_manifests_after_restart() {
++    let data = tempfile::tempdir().unwrap();
++    let mut config = Config::default();
++    config.server.data_dir = data.path().to_str().unwrap().into();
++    config.auth.enabled = false;
++    let repository = json!({"type": "fs", "settings": {"location": data.path().join("backups")}});
++    let first = app(&config);
++    assert_eq!(
++        send(&first, "PUT", "/_snapshot/backups", repository.clone())
++            .await
++            .0,
++        StatusCode::OK
++    );
++    assert_eq!(
++        send(&first, "GET", "/_snapshot/backups/_all", json!({})).await,
++        (StatusCode::OK, json!({"snapshots": []}))
++    );
++    assert_eq!(
++        send(&first, "PUT", "/docs", json!({})).await.0,
++        StatusCode::OK
++    );
++    for name in ["second", "first"] {
++        let (status, response) = send(
++            &first,
++            "PUT",
++            &format!("/_snapshot/backups/{name}"),
++            json!({"indices": "docs"}),
++        )
++        .await;
++        assert_eq!(status, StatusCode::OK, "{response}");
++    }
++    // A crash can leave a fully written manifest in an unpublished sibling.
++    for name in [
++        ".first.building-00000000000000000000000000000001",
++        ".first.replaced-00000000000000000000000000000002",
++    ] {
++        let work = data.path().join("backups").join(name);
++        std::fs::create_dir(&work).unwrap();
++        std::fs::copy(
++            data.path().join("backups/first/manifest.json"),
++            work.join("manifest.json"),
++        )
++        .unwrap();
++    }
++    std::fs::create_dir(data.path().join("backups/incomplete")).unwrap();
++    drop(first);
++    let restarted = app(&config);
++    send(&restarted, "PUT", "/_snapshot/backups", repository).await;
++    let (status, response) = send(&restarted, "GET", "/_snapshot/backups/_all", json!({})).await;
++    assert_eq!(status, StatusCode::OK, "{response}");
++    let snapshots = response["snapshots"].as_array().unwrap();
++    assert_eq!(snapshots.len(), 2);
++    assert_eq!(snapshots[0]["snapshot"], "first");
++    assert_eq!(snapshots[1]["snapshot"], "second");
++    let (status, wildcard) = send(&restarted, "GET", "/_snapshot/backups/*", json!({})).await;
++    assert_eq!(status, StatusCode::OK);
++    assert_eq!(wildcard, response);
++    struct NoIndices;
++    impl xerj_engine::index_guard::IndexVisibility for NoIndices {
++        fn visible(&self, _: &str) -> bool {
++            false
++        }
++    }
++    let hidden = xerj_engine::index_guard::scoped(
++        std::sync::Arc::new(NoIndices),
++        send(&restarted, "GET", "/_snapshot/backups/_all", json!({})),
++    )
++    .await;
++    assert_eq!(hidden, (StatusCode::OK, json!({"snapshots": []})));
++    let hidden = xerj_engine::index_guard::scoped(
++        std::sync::Arc::new(NoIndices),
++        send(&restarted, "GET", "/_snapshot/backups/first", json!({})),
++    )
++    .await;
++    assert_eq!(hidden.0, StatusCode::NOT_FOUND);
++    let special = ".published.building-00000000000000000000000000000003";
++    let (status, created) = send(
++        &restarted,
++        "PUT",
++        &format!("/_snapshot/backups/{special}"),
++        json!({"indices": "docs"}),
++    )
++    .await;
++    assert_eq!(status, StatusCode::OK, "{created}");
++    let (status, special_info) = send(
++        &restarted,
++        "GET",
++        &format!("/_snapshot/backups/{special}"),
++        json!({}),
++    )
++    .await;
++    assert_eq!(status, StatusCode::OK, "{special_info}");
++    assert_eq!(special_info["snapshots"][0]["snapshot"], special);
++    for snapshot in snapshots {
++        assert_eq!(snapshot["indices"], json!(["docs"]));
++        assert!(snapshot.get("xerj_files").is_none());
++    }
++    let (status, named) = send(&restarted, "GET", "/_snapshot/backups/first", json
+```
+
+**File**: `engine/crates/xerj-autoindex/src/generation_catalog.rs` (modified, +129/-11)
+```diff
+@@ -6,9 +6,11 @@
+ //! complete, retry-stable projection without performing HTTP I/O.
+ 
+ use crate::catalog;
++use crate::state::Plan;
+ use crate::sync::{CommittedManifest, GenerationManifest, SyncOperationKind};
+ use anyhow::{Context, Result};
+ use serde_json::{json, Value};
++use std::borrow::Cow;
+ use std::collections::{BTreeMap, BTreeSet};
+ 
+ #[derive(Debug, Clone, PartialEq)]
+@@ -170,6 +172,11 @@ pub fn project_generation(
+         .execution
+         .as_ref()
+         .context("catalog generation has no execution identity")?;
++    // #3805: a plan sealed before junk rows were required to own their catalog
++    // id can name one content key twice. Resolve that here, deterministically,
++    // instead of refusing a generation whose durable replay would then fail on
++    // every pass and every restart.
++    let desired_plan = settled_plan(&desired.plan);
+     let mut documents = BTreeMap::new();
+     let mut managed_ids = BTreeSet::new();
+     // #294 tripwire: counted from the sealed manifest, so a resumed or no-op
+@@ -214,7 +221,7 @@ pub fn project_generation(
+         .collect();
+ 
+     for group in &desired.groups {
+-        let assignment = desired.plan.files.get(&group.content_id).with_context(|| {
++        let assignment = desired_plan.files.get(&group.content_id).with_context(|| {
+             format!(
+                 "catalog group {} has no desired file assignment",
+                 group.group_id
+@@ -259,7 +266,7 @@ pub fn project_generation(
+         }
+     }
+ 
+-    for junk in &desired.plan.junk_files {
++    for junk in &desired_plan.junk_files {
+         // A junk/skipped file has no `plan.files` entry by construction, so
+         // these cannot double-count the groups above.
+         code.observe(&junk.format, 0);
+@@ -292,7 +299,7 @@ pub fn project_generation(
+         sum.checked_add(group.expected_junk_records)
+             .context("catalog total junk-record count overflow")
+     })?;
+-    for dataset in &desired.plan.datasets {
++    for dataset in &desired_plan.datasets {
+         let stats = dataset_stats.get(&dataset.slug).with_context(|| {
+             format!(
+                 "catalog generation has no exact statistics for dataset {}",
+@@ -342,7 +349,7 @@ pub fn project_generation(
+         .iter()
+         .map(|group| 1usize + group.aliases.len())
+         .sum::<usize>()
+-        .checked_add(desired.plan.junk_files.len())
++        .checked_add(desired_plan.junk_files.len())
+         .context("catalog file count overflow")?;
+     let mut run_doc = json!({
+         "doc_kind": "run",
+@@ -355,8 +362,8 @@ pub fn project_generation(
+         "files_total": files_total,
+         "unique_content_files": desired.groups.len(),
+         "files_indexed": desired.groups.len(),
+-        "duplicate_files": desired.plan.duplicate_files.len(),
+-        "files_junk": desired.plan.junk_files.len(),
++        "duplicate_files": desired_plan.duplicate_files.len(),
++        "files_junk": desired_plan.junk_files.len(),
+         "records_total": total_records,
+         "junk_records_total": total_junk_records,
+         // Code/AST coverage (`CodeCoverage`): `records_total` counts records,
+@@ -365,28 +372,27 @@ pub fn project_generation(
+         "code_files": code.files,
+         "code_files_indexed": code.indexed,
+         "code_files_junked": code.junked,
+-        "semantic": desired
+-            .plan
++        "semantic": desired_plan
+             .datasets
+             .iter()
+             .any(|dataset| dataset.semantic_field.is_some()),
+     });
+     // #2336: absent unless every PDF failed to start the isolated parser, so
+     // a generation with no such failure serializes the run document it always
+     // did. The terminal line reads this field back and exits 1.
+-    if let Some(n) = desired.plan.pdf_worker_unavailable_count() {
++    if let Some(n) = desired_plan.pdf_worker_unavailable_count() {
+         run_doc["pdf_worker_unavailable"] = json!(n);
+     }
+     // #2370: omitted when no family is entirely or mostly junked, so a clean
+     // generation serializes the run document it always did.
+-    let family_warnings = crate::family_junk::from_groups(&desired.plan, &desired.groups);
++    let family_warnings = crate::family_junk::from_groups(&desired_plan, &desired.groups);
+     if !family_warnings.is_empty() {
+         run_doc["family_junk_warnings"] = serde_json::to_value(&family_warnings)
+             .expect("family junk warnings are strings and counts");
+     }
+     // #929: a generation that lacks a dataset says so in the one document every
+     // reader of the corpus starts from (`Plan::refused_run_fields`).
+-    for (key, value) in desired.plan.refused_run_fields() {
++    for (key, value) in desired_plan.refused_run_fields() {
+         run_doc[key] = value;
+     }
+     managed_ids.insert(format!("run:{}", metadata.generation_id));
+@@ -508,6 +514,20 @@ fn insert_unique(documents: &mut BTreeMap<String, Value>, id: String, doc: Value
+     Ok(())
+ }
+ 
++/// The plan as the catalog mu
+```
+
+**File**: `engine/crates/xerj-autoindex/src/incremental_reconcile_http_tests.rs` (modified, +152/-0)
+```diff
+@@ -8166,3 +8166,155 @@ fn no_graph_batch_synced_snapshot_and_unsynced_committed_converge_end_to_end() {
+         "edited file content must be live in gen 2"
+     );
+ }
++
++/// Rewrite the pending generation's sealed plan the way builds before the
++/// junk-ownership rule sealed it: an indexed file whose content key also has a
++/// stale skipped row, and one junk file listed twice (its rejection, then the
++/// quarantine of the same content). The manifest digest is recomputed, so the
++/// journal stays internally valid — only the plan repeats keys.
++fn seal_repeated_junk_keys(state_dir: &Path, live_rel: &str, junk_rel: &str) {
++    let path = state_dir.join("journal.ndjson");
++    let mut lines: Vec<String> = fs::read_to_string(&path)
++        .unwrap()
++        .lines()
++        .map(str::to_owned)
++        .collect();
++    let index = lines
++        .iter()
++        .rposition(|line| {
++            serde_json::from_str::<Value>(line)
++                .ok()
++                .is_some_and(|event| event["kind"] == "sync_begin")
++        })
++        .expect("a pending generation was sealed");
++    let mut sync: crate::sync::PendingSync = serde_json::from_str(&lines[index]).unwrap();
++    let live_key = sync
++        .desired
++        .plan
++        .files
++        .iter()
++        .find(|(_, assignment)| assignment.rel == live_rel)
++        .map(|(key, _)| key.clone())
++        .expect("the changed file is indexed by the sealed generation");
++    let rejected = sync
++        .desired
++        .plan
++        .junk_files
++        .iter()
++        .find(|junk| junk.rel == junk_rel)
++        .cloned()
++        .expect("the binary file is junk in the sealed generation");
++    sync.desired.plan.junk_files.push(JunkFile {
++        file_key: live_key,
++        rel: live_rel.into(),
++        format: "csv".into(),
++        status: "skipped".into(),
++        reason: "changed while this run was reading it".into(),
++        bytes: 1,
++    });
++    sync.desired.plan.junk_files.push(JunkFile {
++        status: "skipped".into(),
++        reason: "changed while this run was reading it".into(),
++        ..rejected
++    });
++    sync.desired_manifest_digest = crate::sync::manifest_digest(&sync.desired).unwrap();
++    let mut record = serde_json::to_value(&sync).unwrap();
++    record["kind"] = Value::String("sync_begin".into());
++    lines[index] = record.to_string();
++    fs::write(&path, lines.join("\n") + "\n").unwrap();
++}
++
++/// #3805: `watch: pass 0 FAILED: catalog projection contains duplicate document
++/// ID file:…`. A generation sealed with a plan that names one content key twice
++/// is replayed from the journal, never rebuilt, so every pass and every restart
++/// died at the same catalog projection and the index stopped updating for good.
++/// The restart must publish that generation and converge on what a fresh run
++/// builds, keeping the newest bytes of the file that was being rewritten.
++#[test]
++fn a_sealed_generation_that_repeats_a_content_key_publishes_after_a_restart() {
++    let _guard = HTTP_E2E_LOCK.lock().unwrap_or_else(|p| p.into_inner());
++    let corpus = tempfile::tempdir().unwrap();
++    let state_dir = tempfile::tempdir().unwrap();
++    let root = corpus.path().canonicalize().unwrap();
++    fs::write(root.join("a.csv"), "id,value\n1,alpha\n").unwrap();
++    fs::write(root.join("b.csv"), "id,value\n2,beta\n").unwrap();
++    fs::write(
++        root.join("blob.bin"),
++        b"\x00\x01\x02\x03 not a document \x00",
++    )
++    .unwrap();
++    let endpoint = HttpEndpoint::start();
++    let config = cfg(&root, state_dir.path(), &endpoint.url, false);
++    let mut carry = crate::watch::Carry::default();
++    crate::watch::one_pass(&config, &root, &mut carry, &crate::watch::ChangeSet::full())
++        .0
++        .unwrap();
++
++    // The file is rewritten and the pass that publishes it is cut short after
++    // its generation was sealed.
++    fs::write(root.join("a.csv"), "id,value\n1,alpha-two\n").unwrap();
++    endpoint.state.lock().unwrap().fail_next_data_bulk = true;
++    let burst = crate::watch::ChangeSet::from_paths(&[root.join("a.csv")]);
++    let (outcome, _) = crate::watch::one_pass(&config, &root, &mut carry, &burst);
++    assert!(outcome.is_err(), "the injected bulk failure fails the pass");
++    assert_eq!(journal_events(state_dir.path(), "sync_begin"), 2);
++    assert_eq!(journal_events(state_dir.path(), "sync_commit"), 1);
++    seal_repeated_junk_keys(state_dir.path(), "a.csv", "blob.bin");
++
++    // `watch::run`'s pass 0 after a restart: an empty cache and a full burst.
++    let mut restarted = crate::watch::Carry::default();
++    let (outcome, _) = crate::watch::one_pass(
++        &config,
++        &root,
++        &mut restarted,
++        &crate::watch::ChangeSet::full(),
++    );
++    let message = outcome
++        .as_ref()
++        .err()
++        .map(|error| format!("{error:#}"))
++        .unwrap_or_default();
++    assert!(
++        !message.contains("duplicate document ID"),
++       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3929** (2026-12-11): hub: author-approved contribution candidates (14603 repos) (@xerj-team)
-- **PR #3927** (2026-12-11): hub: author-approved contribution candidates (14603 repos) (@xerj-team)
-- **PR #3926** (2026-12-11): hub: author-approved contribution candidates (14604 repos) (@xerj-team)
-- **PR #3925** (2026-12-11): fix(rc.106): no model load for a create, mapping or index without a semantic_text field (@xerj-team)
-- **PR #3924** (2026-12-11): hub: author-approved contribution candidates (14603 repos) (@xerj-team)
-- **PR #3923** (2026-12-11): fix(rc.106): every help page and MCP tool says what the embedder does; the opt-out does not open a neural index (@xerj-team)
+- **PR #3963** (2026-12-13): hub: author-approved contribution candidates (14605 repos) (@xerj-team)
+- **PR #3962** (closed): cla: add RahulAdyaa to .contributors (@RahulAdyaa)
+- **PR #3961** (2026-12-13): hub: author-approved contribution candidates (14605 repos) (@xerj-team)
+- **PR #3960** (closed): fix(npm): honor byte and timeout limits for memory-only hooks (@RahulAdyaa)
+- **PR #3959** (2026-12-13): hub: author-approved contribution candidates (14606 repos) (@xerj-team)
+- **PR #3958** (closed): fix(autoindex): recover sealed generations containing duplicate file statuses (#3805) (@ZuyVladislav)
 
 ---
 
@@ -2526,66 +3009,52 @@ rb2 and the new rb3 runs):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rc.106): no model load for a create, mapping or index without a semantic_text fi
+## X. engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, an
 
 **RULE**:
-When implementing operations in `engine/crates/xerj-api/src/embed_warning.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d154b6eb`: rc.106): no model load for a create, mapping or index without a semantic_text field. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91670111`: engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, and companion-omitting BM25 hydration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/crates/xerj-api/src/embed_warning.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// `true` when a `semantic_text` field in `body` names an embedder
-/// (`inference_id`, `model_id` or `inference_endpoint`): the only mapping
-/// [`semantic_embedder_warnings`] can warn about. It reads the body alone, so
-/// a caller asks it before resolving the server's embedder, which under the
-/// rc.106 default `auto` loads the neural model.
-pub fn names_an_embedder(body: &Value) -> bool {
-    let Some(properties) = properties_of(body) else {
-        return false;
-    };
-    let mut fields = Vec::new();
-    collect(properties, "", &mut fields);
-    fields.iter().any(|(_, spec)| {
-        let (inference_id, endpoint) = requested_embedder(spec);
-        inference_id.is_some() || endpoint.is_some()
-    })
-}
-
-/// The embedder one `semantic_text` field asks for: its `inference_id` (or
-/// `model_id`) and its `inference_endpoint`, each trimmed, `None` when absent
-/// or blank.
-fn requested_embedder(spec: &Map<String, Value>) -> (Option<&str>, Option<&str>) {
-    (inference_id, endpoint)
-}
-
-fn field_warning(
-    field: &str,
-    spec: &Map<String, Value>,
-    resolved: &ResolvedEmbedder,
-) -> Option<String> {
-    let (inference_id, endpoint) = requested_embedder(spec);
-
-    /// The g
+          # gnu is pinned to Ubuntu 22.04 (glibc 2.35), not ubuntu-latest.
+          # ubuntu-latest moved to Ubuntu 26.04 in November 2026; a binary
+          # linked there requires GLIBC_2.43 (libm) and does not start on
+          # Debian 13 (2.41) or Ubuntu 24.04 (2.39). glibc keeps old symbol
+          # versions, so 2.35 runs on Debian 12+, Ubuntu 22.04+, and current
+          # Fedora/RHEL 10. The check below fails the job if a newer symbol
+          # sneaks in. 22.04 runners are deprecated and retire 2027-04-17;
+          # before that, move this leg to a 2.35 sysroot (container or
+          # zigbuild) rather than back to ubuntu-latest.
+            os: ubuntu-22.04
+            glibc_max: "2.35"
+          # Same glibc floor as the x86_64 gnu leg: the cross libc is the
+          # runner's libc6-dev-arm64-cross, so this image must be 22.04 too.
+            os: ubuntu-22.04
+            glibc_max: "2.35"
+      # The gnu legs are built on Ubuntu 22.04 so the shipped binary's
+      # newest GLIBC_* version stays <= 2.35. This fails the job if a
+      # toolchain or a C dependency links a newer symbol anyway.
+      - name: Check glibc baseline (linux-gnu)
+        if: matrix.gli
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn field_warning(
-    field: &str,
-    spec: &Map<String, Value>,
-    resolved: &ResolvedEmbedder,
-) -> Option<String> {
+            os: ubuntu-latest
+            os: ubuntu-latest
+          # These legs all run on ubuntu-latest, where dpkg-deb is preinstalled.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d154b6eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91670111` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

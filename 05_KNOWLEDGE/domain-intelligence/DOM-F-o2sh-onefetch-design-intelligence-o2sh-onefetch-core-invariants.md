@@ -4,24 +4,24 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "b5d32e8c",
+  "source_version": "a1b03e41",
   "license": "MIT",
-  "timestamp": "2026-12-13T05:04:28.383Z",
+  "timestamp": "2026-12-13T15:49:34.510Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `b5d32e8c`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T05:04:28.383Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `a1b03e41`).  
+> **License**: MIT | **Timestamp**: `2026-12-13T15:49:34.510Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from o2sh/onefetch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:04:26.251Z  
+> **Harvest Timestamp**: 2026-12-13T15:49:33.347Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12106 stars
+- **Stars / Engagement**: 12105 stars
 
 ---
 
@@ -1193,56 +1193,19 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49c81d16` (2026-12-11)
-**Commit Message**: fix(ascii): parse multi-digit color indicators (#1961)
+### Incident Patch 1: `a1b03e41` (2026-12-13)
+**Commit Message**: remove trailing line swift ascii art
 
-Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
-Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
-
-**File**: `src/render/ascii.rs` (modified, +22/-5)
+**File**: `languages.yaml` (modified, +0/-1)
 ```diff
-@@ -249,12 +249,12 @@ fn token<'a, R>(s: &'a str, predicate: impl FnOnce(char) -> Option<R>) -> ParseR
- 
- // Parsers
- 
--/// Parses a color indicator of the format `{n}` where `n` is a digit.
-+/// Parses a color indicator of the format `{n}` where `n` is a decimal number.
- fn color_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
--    let (s, ()) = token(s, succeed_when(|c| c == '{'))?;
--    let (s, color_index) = token(s, |c| c.to_digit(10))?;
--    let (s, ()) = token(s, succeed_when(|c| c == '}'))?;
--    Some((s, Token::Color(color_index)))
-+    let s = s.strip_prefix('{')?;
-+    let (number, rest) = s.split_once('}')?;
-+    let color_index = number.parse::<u32>().ok()?;
-+    Some((rest, Token::Color(color_index)))
- }
- 
- /// Parses a space.
-@@ -307,6 +307,23 @@ mod test {
-         assert_eq!(color_token("{9} "), Some((" ", Token::Color(9))));
-     }
- 
-+    #[test]
-+    fn color_indicator_parses_multi_digit() {
-+        assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
-+        assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
-+        assert_eq!(
-+            Tokens("{10}ab").render(0, 2),
-+            Line::from(vec![ascii("ab", Some(10))])
-+        );
-+    }
-+
-+    #[test]
-+    fn color_indicator_handles_non_numeric_value() {
-+        assert_eq!(color_token("{a} "), None);
-+        assert_eq!(color_token("{1b} "), None);
-+        assert_eq!(color_token("{10c}"), None);
-+    }
-+
-     #[test]
-     fn leading_spaces_counts_correctly() {
-         assert_eq!(Tokens("").leading_spaces(), 0);
+@@ -2853,7 +2853,6 @@ Swift:
+     {8}        :::::::::::::::::::::::::::::::
+     {8}          ::::::::::::::::::::::   :::::
+     {9}             .::::::::::::::.         ::
+-    {9}
+   colors:
+     ansi:
+       - red
 ```
 
 #### Recent Merged Pull Requests:
@@ -1265,62 +1228,6 @@ Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ascii): parse multi-digit color indicators
-
-**RULE**:
-When implementing operations in `src/render/ascii.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `49c81d16`: ascii): parse multi-digit color indicators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/ascii.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-/// Parses a color indicator of the format `{n}` where `n` is a decimal number.
-    let s = s.strip_prefix('{')?;
-    let (number, rest) = s.split_once('}')?;
-    let color_index = number.parse::<u32>().ok()?;
-    Some((rest, Token::Color(color_index)))
-    #[test]
-    fn color_indicator_parses_multi_digit() {
-        assert_eq!(color_token("{10} "), Some((" ", Token::Color(10))));
-        assert_eq!(color_token("{15}rest"), Some(("rest", Token::Color(15))));
-        assert_eq!(
-            Tokens("{10}ab").render(0, 2),
-            Line::from(vec![ascii("ab", Some(10))])
-        );
-    }
-
-    #[test]
-    fn color_indicator_handles_non_numeric_value() {
-        assert_eq!(color_token("{a} "), None);
-        assert_eq!(color_token("{1b} "), None);
-        assert_eq!(color_token("{10c}"), None);
-    }
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-/// Parses a color indicator of the format `{n}` where `n` is a digit.
-    let (s, ()) = token(s, succeed_when(|c| c == '{'))?;
-    let (s, color_index) = token(s, |c| c.to_digit(10))?;
-    let (s, ()) = token(s, succeed_when(|c| c == '}'))?;
-    Some((s, Token::Color(color_index)))
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49c81d16` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

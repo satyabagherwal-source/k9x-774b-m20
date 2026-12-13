@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T15:36:05.714Z",
+  "last_updated": "2026-12-13T15:49:47.973Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -725,14 +725,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "0af26c5249f4cb633b751cfc0f73bb8091e6260933b24211f8f86bcba0a530a1",
-      "verified_at": "2026-12-11T20:15:14.840Z",
+      "content_hash": "69e3c7defbce69b1ec0229756a2ffd3d7f2da24519f568b4df1e596727288c1f",
+      "verified_at": "2026-12-13T15:49:34.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:15:14.840Z"
+      "last_updated": "2026-12-13T15:49:34.033Z"
     },
     "PSRben/VisionHOPE": {
       "repository": "PSRben/VisionHOPE",
@@ -4281,14 +4281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xerj-org-xerj",
-      "content_hash": "d7d471ff213cb677d9c638d81401505f5b3ec31c42fbe0b9e7dbd88958fb414f",
-      "verified_at": "2026-12-12T21:18:23.242Z",
+      "content_hash": "7be940d7a977ab7fece49e94e637fc0508a8db863bab2cb87f96e05f8f39fd41",
+      "verified_at": "2026-12-13T15:49:47.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T21:18:23.242Z"
+      "last_updated": "2026-12-13T15:49:47.972Z"
     },
     "markmead/hyperui": {
       "repository": "markmead/hyperui",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "0f20122bdc68c9ea446864b105d949d9ee0c66aa31f16322d4d5bc771b74ab46",
-      "verified_at": "2026-12-13T05:04:28.064Z",
+      "content_hash": "5bcd6a31943c33af48211c3559cea53a3a24d7bf7d2d8dc778aa0ce8fa48f316",
+      "verified_at": "2026-12-13T15:49:34.197Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:04:28.064Z"
+      "last_updated": "2026-12-13T15:49:34.197Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",

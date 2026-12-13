@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T15:36:13.923Z",
-  "total_records": 4012,
+  "last_updated": "2026-12-13T15:50:29.441Z",
+  "total_records": 4013,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1349,
+      "total": 1350,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1464,7 +1464,8 @@
         "DOM-D-C8017691",
         "domain_intelligence-research-knowledge-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-invari",
         "DOM-D-ED791678",
-        "DOM-D-0857ED2B"
+        "DOM-D-0857ED2B",
+        "DOM-D-51D0A6C7"
       ]
     },
     "E": {
@@ -11666,8 +11667,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "3aacb7eb24ffbb10c54b5ea3a78ca013eff7ba65edd12af89a7bee60d5e0a89a",
-      "created_at": "2026-12-11T20:15:34.251Z"
+      "content_hash": "6bdae3f2edb33fbfe2c68a73ae8a4e1f9199c495c88960ee5053bf368570bb01",
+      "created_at": "2026-12-13T15:50:27.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -32196,8 +32197,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "3b3dde59f14420ee1aeee8d8fb9748ec4fe1d9ab00f9d0000b965c4a337cda2b",
-      "created_at": "2026-12-13T05:04:28.670Z"
+      "content_hash": "5f6f4d56fbbddc5d594beaa5d7cc3457cc82eebe389bb3e527cbb71947c92535",
+      "created_at": "2026-12-13T15:49:34.511Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -32247,8 +32248,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "51567673be9e4f4e7fb7d1604f437bd5e8d0c66caee0c6b8cf4edf5f061e8a96",
-      "created_at": "2026-12-13T05:04:47.170Z"
+      "content_hash": "6035fee045a0305bd4c0f1efcf2e9986f7338b28b166d423eb684ef0d92239d2",
+      "created_at": "2026-12-13T15:50:26.333Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -33396,8 +33397,8 @@
       "title": "Technical Construction Intelligence: xerj-org/xerj Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-technical-construction-intelligence-xerj-org-xerj-core-invariants.md",
       "repository": "xerj-org/xerj",
-      "content_hash": "bf0662073c9611b616a18aa6af623abe424f8f96b4ebc952203ee597d95d1724",
-      "created_at": "2026-12-11T20:15:30.430Z"
+      "content_hash": "2de13b6f84c541ce9fba4b1aae69d605b0529fefeb6c7753e5cdd42eadbb5bd5",
+      "created_at": "2026-12-13T15:49:48.590Z"
     },
     "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants",
@@ -38723,8 +38724,8 @@
       "title": "Technical Construction Intelligence: xerj-org-xerj-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-learnings-technical-construction-intelligence-xerj-org-xerj-learni.md",
       "repository": "xerj-org-xerj-learnings",
-      "content_hash": "cd72cb919116c2996117a4c2047e1643191dba0531a55f3bee476a708a735eb7",
-      "created_at": "2026-12-11T20:15:38.634Z"
+      "content_hash": "888d8818f495dbd7528d1b09b10be85acf5ec705d55a445dd38f0bc8e370e926",
+      "created_at": "2026-12-13T15:50:29.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-core-invariants",
@@ -70948,6 +70949,48 @@
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "content_hash": "de769516ba4203ff22190a4903013c7525fcc8833eaa823b5c7682d1149e0df2",
       "created_at": "2026-12-13T13:50:25.176Z"
+    },
+    "DOM-D-51D0A6C7": {
+      "record_id": "DOM-D-51D0A6C7",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): o2sh/onefetch",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  \n> **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  \n> **Source Version**: `a1b03e41`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Ti",
+      "content_hash": "c207c5526c6bf577d69280feeb7a4ebd763f0647c14c03f3b2dc2398c0adb715",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  \n> **Source**: github ([https://github.com/o2sh/onefetc -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  \n> **Source**: github ([https://github.com/o2sh/onefetc",
+      "provenance": {
+        "source_uri": "project://o2sh-onefetch/o2sh-onefetch-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-13T15:49:52.078Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (o2sh-onefetch)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of o2sh-onefetch"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-13T15:50:25.648Z"
     }
   }
 }

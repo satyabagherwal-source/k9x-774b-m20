@@ -18702,3 +18702,7 @@ Every entry in this ledger must capture:
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `deddf4f2` | Multi-dimensional audit evidence | 2026-12-13T15:21:20.699Z |
 | `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-13T15:35:48.333Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d22d4074` | Multi-dimensional audit evidence | 2026-12-13T15:36:05.706Z |
+| `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-13T15:49:34.024Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `a1b03e41` | Multi-dimensional audit evidence | 2026-12-13T15:49:34.188Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `897e3b0d` | Multi-dimensional audit evidence | 2026-12-13T15:49:47.963Z |
+| `learn-dom-d-51d0a6c7` | `project://o2sh-onefetch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-13T15:50:25.701Z |

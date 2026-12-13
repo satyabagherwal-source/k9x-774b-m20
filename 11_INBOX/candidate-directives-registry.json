@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T15:36:13.630Z",
+  "last_updated": "2026-12-13T15:50:29.114Z",
   "directives": [
     {
       "id": "CD-001",
@@ -143651,6 +143651,26 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-83B24D-web-screen-local-serve-web-requests-by-h.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-SULN",
+      "directive_title": "engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, an",
+      "source_repo": "xerj-org-xerj-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SULN-engine-release-glibc-2-35-floor-distinct-field-bulk-mapping-free-ram-cap-an.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F60D52",
+      "directive_title": "engine,release): glibc 2.35 floor, distinct-field bulk mapping, free-RAM cap, an",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "xerj-org-xerj",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F60D52-engine-release-glibc-2-35-floor-distinct.md",
       "staged_date": "2026-12-13"
     }
   ]
