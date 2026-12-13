@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T05:57:46.337Z",
-    "lastVerified": "2026-12-13T05:57:46.337Z",
+    "lastChecked": "2026-12-13T06:10:39.733Z",
+    "lastVerified": "2026-12-13T06:10:39.733Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -171,9 +171,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-13T00:24:30.569Z",
+    "lastChecked": "2026-12-13T06:10:34.720Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-13T00:24:30.569Z"
+    "lastVerified": "2026-12-13T06:10:34.720Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -196,9 +196,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T05:17:17.512Z",
+    "lastChecked": "2026-12-13T06:10:39.725Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T05:17:17.512Z"
+    "lastVerified": "2026-12-13T06:10:39.725Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -3012,9 +3012,9 @@
   "kuberwastaken-claurst": {
     "name": "claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-11T21:15:02.758Z",
+    "lastChecked": "2026-12-13T06:10:24.719Z",
     "revisionIdentifier": "30f41829",
-    "lastVerified": "2026-12-11T21:15:02.758Z"
+    "lastVerified": "2026-12-13T06:10:24.719Z"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
     "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -5387,9 +5387,9 @@
   "apache-zookeeper": {
     "name": "zookeeper",
     "officialUrl": "https://github.com/apache/zookeeper",
-    "lastChecked": "2026-12-12T05:13:21.075Z",
+    "lastChecked": "2026-12-13T06:10:37.242Z",
     "revisionIdentifier": "2b86687b",
-    "lastVerified": "2026-12-12T05:13:21.075Z"
+    "lastVerified": "2026-12-13T06:10:37.242Z"
   },
   "u-root-u-root": {
     "name": "u-root/u-root",
@@ -5970,12 +5970,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "argoproj-argo-workflows": {
-    "name": "argoproj/argo-workflows",
+    "name": "argo-workflows",
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T07:06:52.480Z",
-    "lastVerified": "2026-12-12T07:06:52.480Z",
+    "lastChecked": "2026-12-13T06:10:32.230Z",
+    "lastVerified": "2026-12-13T06:10:32.230Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
@@ -5984,7 +5984,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ecb5fb96"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -9689,5 +9690,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
+    "name": "SEO-tools-by-Ammar-Imtiaz",
+    "officialUrl": "https://github.com/4mmar1mtiaz/SEO-tools-by-Ammar-Imtiaz",
+    "lastChecked": "2026-12-13T06:10:27.242Z",
+    "revisionIdentifier": "7ba4d0e7",
+    "lastVerified": "2026-12-13T06:10:27.242Z"
+  },
+  "badoo-reaktive": {
+    "name": "Reaktive",
+    "officialUrl": "https://github.com/badoo/Reaktive",
+    "lastChecked": "2026-12-13T06:10:29.736Z",
+    "revisionIdentifier": "9d6cb630",
+    "lastVerified": "2026-12-13T06:10:29.736Z"
   }
 }
