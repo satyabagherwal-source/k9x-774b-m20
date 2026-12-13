@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T19:42:47.056Z",
+  "last_updated": "2026-12-13T19:54:04.387Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -13418,8 +13418,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "cfa244565b46e4d31fefae43571806da519c06b107988e64200e7dd8071a199c",
-      "created_at": "2026-12-11T23:58:29.844Z"
+      "content_hash": "600b78dac02bb8d58c9de0d951a9213c10a75e826c072c0ce97fa5cd6314a05f",
+      "created_at": "2026-12-13T19:53:49.370Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -13505,8 +13505,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "a8ac97eafec67b37ca9569d1ab33f5359a7ec86babefd7ec7afe703abddbe768",
-      "created_at": "2026-12-11T23:58:42.729Z"
+      "content_hash": "fd28974c01d08af725e87358ffe41f9133824406bc06edeb92d9944b3461250d",
+      "created_at": "2026-12-13T19:54:00.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -16809,8 +16809,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "85d24b9b0e6dda4de07cddc78a22401cf74910adb05639a1359f96daf2baecac",
-      "created_at": "2026-12-13T19:18:30.111Z"
+      "content_hash": "a783917c305b6226792c8b491c8414b245a9cfdf7c30800e64dc756d4de8e0c3",
+      "created_at": "2026-12-13T19:54:04.387Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19668,8 +19668,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "1e6b99f39884be5296fc44b8e6a4aaed08052010b155c66e7a4bc35e5b162b3d",
-      "created_at": "2026-12-13T18:24:46.860Z"
+      "content_hash": "f762864673cdc41e8c1623087bda88cb9d8e9be7266837347fb6c09e87f203a0",
+      "created_at": "2026-12-13T19:54:03.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

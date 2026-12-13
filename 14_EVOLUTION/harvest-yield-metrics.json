@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T19:42:40.230Z",
-  "total_cycles_completed": 17628,
-  "total_learnings_persisted": 17628,
+  "last_updated": "2026-12-13T19:53:49.040Z",
+  "total_cycles_completed": 17629,
+  "total_learnings_persisted": 17629,
   "total_rules_promoted": 15027,
   "history": [
-    {
-      "timestamp": "2026-12-12T17:57:31.256Z",
-      "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T17:57:35.478Z",
       "repository": "vercel-labs/agent-desktop",
@@ -1403,6 +1396,13 @@
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T19:53:49.040Z",
+      "repository": "hexgrad/Kokoro-82M",
+      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

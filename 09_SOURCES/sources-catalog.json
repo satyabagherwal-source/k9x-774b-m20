@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "c340e6a239062b323812af27c66500db2c8174a9f185a0f7594c65a4b962c547",
-    "lastHarvestedAt": "2026-12-11T23:58:29.381Z",
+    "contentHash": "ae574e3087383ae8480d8b6634d03ea0d5076cb98babf4579f9662d2abb42386",
+    "lastHarvestedAt": "2026-12-13T19:53:49.034Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {

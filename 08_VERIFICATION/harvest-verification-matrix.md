@@ -18703,3 +18703,4 @@
 | `CYCLE-20261213-338Y` | `2026-12-13T19:42:23.794Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`b5640c39...`) |
 | `CYCLE-20261213-3C30` | `2026-12-13T19:42:35.244Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`2679b0d6...`) |
 | `CYCLE-20261213-3FX5` | `2026-12-13T19:42:40.217Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13881` | Yes (`1ce79f0a...`) |
+| `CYCLE-20261213-HRZ7` | `2026-12-13T19:53:49.027Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`ae574e30...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-0ZN8",
-    "timestamp": "2026-12-11T18:13:26.516Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "fed6e9379e22e722617828bc4ae3a90b5e4b713ed88a6d3b26293edab7b27f39",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-11GW",
     "timestamp": "2026-12-11T18:13:28.880Z",
     "repository": "zeronsh/zeron",
@@ -7492,6 +7477,21 @@
     "contentHash": "1ce79f0a09f6870b7a0c5720caebbf5081f024317388f0fbe9d1f419d173217f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-HRZ7",
+    "timestamp": "2026-12-13T19:53:49.027Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "ae574e3087383ae8480d8b6634d03ea0d5076cb98babf4579f9662d2abb42386",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
