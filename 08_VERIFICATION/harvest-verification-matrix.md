@@ -18716,3 +18716,7 @@
 | `CYCLE-20261213-VGY0` | `2026-12-13T20:32:27.528Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13885` | Yes (`67c99cbb...`) |
 | `CYCLE-20261213-9H60` | `2026-12-13T20:43:21.000Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`84d55d95...`) |
 | `CYCLE-20261213-PWZI` | `2026-12-13T20:56:07.998Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`9d9e35de...`) |
+| `CYCLE-20261213-4XQT` | `2026-12-13T21:07:48.821Z` | `Cloudflare/clef-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | Yes (`562c3ede...`) |
+| `CYCLE-20261213-4ZKT` | `2026-12-13T21:07:51.197Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`59c0142c...`) |
+| `CYCLE-20261213-56H8` | `2026-12-13T21:08:00.140Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13886` | Yes (`8fde726f...`) |
+| `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T21:08:38.324Z` | `hf-cloudflare-clef-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-37E10F32` [Domain D] | Yes (`2d960179...`) |

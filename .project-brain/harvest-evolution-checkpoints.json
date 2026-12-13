@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T20:56:24.890Z",
+  "last_updated": "2026-12-13T21:08:42.626Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T20:56:22.648Z",
@@ -943,7 +943,7 @@
       "staged_for_review": 1
     },
     "clastix-kamaji-learnings.md": {
-      "processed_at": "2026-12-12T01:11:09.442Z",
+      "processed_at": "2026-12-13T21:08:40.358Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2318,7 +2318,7 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-v4-pro-learnings.md": {
-      "processed_at": "2026-12-12T01:11:08.537Z",
+      "processed_at": "2026-12-13T21:08:39.395Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4836,9 +4836,14 @@
       "processed_at": "2026-12-13T02:52:55.743Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-cloudflare-clef-2-learnings.md": {
+      "processed_at": "2026-12-13T21:08:38.325Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10530,
-  "total_canonical_promoted": 944,
-  "total_staged_for_review": 7808
+  "total_dossiers_evaluated": 10533,
+  "total_canonical_promoted": 945,
+  "total_staged_for_review": 7809
 }

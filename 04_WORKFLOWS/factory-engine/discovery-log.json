@@ -24115,5 +24115,17 @@
     "qualityScore": 10858,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-13T02:24:57.922Z"
+  },
+  {
+    "name": "Cloudflare/clef-2",
+    "fullName": "Cloudflare/clef-2",
+    "url": "https://huggingface.co/Cloudflare/clef-2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Cloudflare/clef-2 (202 likes, 853 downloads)",
+    "likes": 202,
+    "downloads": 853,
+    "qualityScore": 2873,
+    "discoveredAt": "2026-12-13T21:05:34.179Z"
   }
 ]

@@ -5940,3 +5940,7 @@ https://huggingface.co/BILGEM-AI/Bilge-9B-base
 # --- Automatically Discovered by AI Scout Engine [2026-12-13T02:28:35.298Z] ---
 # [AI-AGENTS] wrong-nebula/sculta (10858 score) - A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative 
 https://github.com/wrong-nebula/sculta
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-13T21:07:42.061Z] ---
+# [HUGGINGFACE-AI-MODELS] Cloudflare/clef-2 (2873 score) - Verified Hugging Face Model: Cloudflare/clef-2 (202 likes, 853 downloads)
+https://huggingface.co/Cloudflare/clef-2

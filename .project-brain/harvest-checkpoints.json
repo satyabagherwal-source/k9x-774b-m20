@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T20:56:08.016Z",
+  "last_updated": "2026-12-13T21:08:00.156Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1145,14 +1145,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "7a304c4cb5a8c2b32bcce09bea997968fae3cfbd7b086157542aac84a58be837",
-      "verified_at": "2026-12-12T01:10:53.976Z",
+      "content_hash": "59c0142ce3eaf3c56321c3521a092704e3db0b2a1c43a02d479e444ea0d82375",
+      "verified_at": "2026-12-13T21:07:51.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:10:53.976Z"
+      "last_updated": "2026-12-13T21:07:51.212Z"
     },
     "Tongyi-MAI/Z-Image-Turbo": {
       "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "378b50f74a80f86b1ec38a41ab4b597846ee047b983f38e4baf8f042bd55cf79",
-      "verified_at": "2026-12-12T01:11:04.205Z",
+      "content_hash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
+      "verified_at": "2026-12-13T21:08:00.155Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T01:11:04.205Z"
+      "last_updated": "2026-12-13T21:08:00.155Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -22439,6 +22439,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-13T02:28:40.760Z"
+    },
+    "Cloudflare/clef-2": {
+      "repository": "Cloudflare/clef-2",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-cloudflare-clef-2",
+      "content_hash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
+      "verified_at": "2026-12-13T21:07:48.837Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-13T21:07:48.837Z"
     }
   },
   "repos": {

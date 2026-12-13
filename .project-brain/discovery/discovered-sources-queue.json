@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T20:32:38.390Z",
+  "updated_at": "2026-12-13T21:08:41.026Z",
   "stats": {
-    "total_discovered": 17986,
-    "approved_pending_harvest": 17113,
+    "total_discovered": 17991,
+    "approved_pending_harvest": 17118,
     "harvested_count": 0,
     "rejected_count": 873,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17049,
+      "COMMUNITY_AND_EXPERT": 17054,
       "OFFICIAL_DOCUMENTATION": 539,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -389611,6 +389611,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
         "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-DDAAF9106A6C": {
+      "id": "SRC-DDAAF9106A6C",
+      "url": "https://huggingface.co/Cloudflare/clef-2",
+      "title": "https://huggingface.co/Cloudflare/clef-2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:08:38.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md",
+        "fileName": "hf-cloudflare-clef-2-learnings.md"
+      }
+    },
+    "SRC-927B7E0ED59B": {
+      "id": "SRC-927B7E0ED59B",
+      "url": "https://github.com/onsi/gomega",
+      "title": "https://github.com/onsi/gomega",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:08:40.523Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-F75B311DC6CF": {
+      "id": "SRC-F75B311DC6CF",
+      "url": "https://github.com/onsi/gomega/releases",
+      "title": "https://github.com/onsi/gomega/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:08:40.691Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-423562855B12": {
+      "id": "SRC-423562855B12",
+      "url": "https://github.com/onsi/gomega/blob/master/CHANGELOG.md",
+      "title": "https://github.com/onsi/gomega/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:08:40.861Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-F8104421503A": {
+      "id": "SRC-F8104421503A",
+      "url": "https://github.com/onsi/gomega/compare/v1.44.0...v1.45.0",
+      "title": "https://github.com/onsi/gomega/compare/v1.44.0...v1.45.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T21:08:41.026Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
+        "fileName": "clastix-kamaji-learnings.md"
       }
     }
   }

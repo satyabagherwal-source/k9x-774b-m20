@@ -18749,3 +18749,7 @@ Every entry in this ledger must capture:
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `e97a3e6b` | Multi-dimensional audit evidence | 2026-12-13T20:32:27.535Z |
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-13T20:43:21.004Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-13T20:56:08.004Z |
+| `learn-huggingface-cloudflare-clef-2` | `https://huggingface.co/Cloudflare/clef-2` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-13T21:07:48.826Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-13T21:07:51.202Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `b7d8af5c` | Multi-dimensional audit evidence | 2026-12-13T21:08:00.145Z |
+| `learn-dom-d-37e10f32` | `project://hf-cloudflare-clef-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | 2026-12-13T21:08:38.324Z |

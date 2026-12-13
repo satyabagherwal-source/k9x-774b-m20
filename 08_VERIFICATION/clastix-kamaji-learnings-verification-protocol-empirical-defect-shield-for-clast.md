@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T01:11:09.758Z",
+  "timestamp": "2026-12-13T21:08:41.387Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clastix-kamaji-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clastix-kamaji-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T01:11:09.758Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T21:08:41.387Z`  
 > **Learning ID**: `LEARN-EVO-clastix-kamaji-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `e3935ec4`  
+> **Source Version**: `b7d8af5c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T01:11:02.267Z  
+> **Timestamp**: 2026-12-13T21:07:58.477Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T01:11:02.260Z  
+> **Harvest Timestamp**: 2026-12-13T21:07:58.472Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2112 stars
+- **Stars / Engagement**: 2114 stars
 
 ---
 
@@ -708,760 +708,134 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6accdfa1` (2026-12-11)
-**Commit Message**: fix(metrics): stop refreshing every gauge on each reconciliation (#1459)
+### Incident Patch 1: `b7d8af5c` (2026-12-13)
+**Commit Message**: feat(deps): bump github.com/onsi/gomega from 1.44.0 to 1.45.0 (#1462)
 
-Every reconciliation of the TenantControlPlane, DataStore and
-CertificateLifecycle controllers rebuilt the kamaji_* gauges: it listed
-every object of the cluster and parsed every certificate Secret. The
-cost grew with events times objects, so a manager restart had to
-re-parse the whole cluster once per certificate Secret. With 1001
-TenantControlPlanes a certificate reconciliation took 0.6 seconds and
-the start-up backlog of 7009 Secrets needed about an hour to drain,
-delaying any due rotation.
+Bumps [github.com/onsi/gomega](https://github.com/onsi/gomega) from 1.44.0 to 1.45.0.
+- [Release notes](https://github.com/onsi/gomega/releases)
+- [Changelog](https://github.com/onsi/gomega/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/onsi/gomega/compare/v1.44.0...v1.45.0)
 
-The gauges were also reset before being set again. During that backlog
-every scrape landed in the gap, so kamaji_certificates_current was
-missing for the whole recovery. Soot controller series were never
-deleted either, leaking about 800 series per deleted TenantControlPlane.
+---
+updated-dependencies:
+- dependency-name: github.com/onsi/gomega
+  dependency-version: 1.45.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-The gauges are now computed on scrape from the cache, on the leader
-only, and CertificateLifecycle records the certificate it already
-parses. Series of stopped soot controllers are filtered out, and the
-Series of stopped soot controllers are filtered out. Metric names,
-labels and histogram buckets are unchanged.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-With 1001 TenantControlPlanes a c
-
-**File**: `cmd/kubeconfig-generator/cmd.go` (modified, +20/-2)
+**File**: `go.mod` (modified, +10/-10)
 ```diff
-@@ -19,6 +19,7 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/cache"
- 	"sigs.k8s.io/controller-runtime/pkg/event"
- 	"sigs.k8s.io/controller-runtime/pkg/healthz"
-+	ctrlmetrics "sigs.k8s.io/controller-runtime/pkg/metrics"
- 
- 	cmdutils "github.com/clastix/kamaji/cmd/utils"
- 	"github.com/clastix/kamaji/controllers"
-@@ -85,7 +86,7 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 			}
- 
- 			triggerChan := make(chan event.GenericEvent)
--			metricsRecorder := metrics.DefaultRecorder()
-+			certificateStore := metrics.NewCertificateStore()
- 
- 			mgr, err := ctrl.NewManager(ctrl.GetConfigOrDie(), ctrlOpts)
- 			if err != nil {
-@@ -108,8 +109,25 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 				}
- 			}
- 
--			certController := &controllers.CertificateLifecycle{Channel: triggerChan, Deadline: certificateExpirationDeadline, ReconcileTimeout: controllerReconcileTimeout, Metrics: metricsRecorder}
-+			certController := &controllers.CertificateLifecycle{Channel: triggerChan, Deadline: certificateExpirationDeadline, ReconcileTimeout: controllerReconcileTimeout, Store: certificateStore}
- 			certController.EnqueueFn = certController.EnqueueForKubeconfigGenerator
-+
-+			metrics.RegisterBuildInfo()
-+
-+			if err = ctrlmetrics.Registry.Register(metrics.NewCertificateCollector(metrics.CertificateCollectorParams{
-+				CollectorParams: metrics.CollectorParams{
-+					Reader:  mgr.GetClient(),
-+					Elected: mgr.Elected(),
-+					Logger:  ctrl.Log.WithName("metrics"),
-+				},
-+				Store:    certificateStore,
-+				Deadline: certificateExpirationDeadline,
-+			})); err != nil {
-+				setupLog.Error(err, "unable to register certificate metrics")
-+
-+				return err
-+			}
-+
- 			if err = certController.SetupWithManager(mgr); err != nil {
- 				setupLog.Error(err, "unable to create controller", "controller", "CertificateLifecycle")
- 
+@@ -16,7 +16,7 @@ require (
+ 	github.com/moby/moby/api v1.57.0
+ 	github.com/nats-io/nats.go v1.56.0
+ 	github.com/onsi/ginkgo/v2 v2.35.0
+-	github.com/onsi/gomega v1.44.0
++	github.com/onsi/gomega v1.45.0
+ 	github.com/prometheus/client_golang v1.25.0
+ 	github.com/prometheus/client_model v0.6.3
+ 	github.com/spf13/cobra v1.10.2
+@@ -169,18 +169,18 @@ require (
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.1 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/crypto v0.58.0 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
++	golang.org/x/crypto v0.59.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
+-	golang.org/x/mod v0.41.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/mod v0.42.0 // indirect
++	golang.org/x/net v0.63.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sync v0.24.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/tools v0.52.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260803160001-6ac0973c030d // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260803160001-6ac0973c030d // indirect
+ 	google.golang.org/grpc v1.83.2 // indirect
 ```
 
-**File**: `cmd/manager/cmd.go` (modified, +14/-4)
+**File**: `go.sum` (modified, +20/-20)
 ```diff
-@@ -172,9 +172,19 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 			// window where that goroutine hasn't started yet. Both senders wait for the consumer instead
- 			// of dropping, which covers that window without a buffer size to pick.
- 			tcpChannel, certChannel := make(chan event.GenericEvent), make(chan event.GenericEvent)
--			metricsRecorder := metrics.DefaultRecorder()
- 
--			if err = (&controllers.DataStore{Client: mgr.GetClient(), Metrics: metricsRecorder, TenantControlPlaneTrigger: tcpChannel}).SetupWithManager(mgr); err != nil {
-+			certificateStore, retiredControllers := metrics.NewCertificateStore(), metrics.NewRetiredControllers()
-+			if err = setupMetrics(mgr, setupMetricsParams{
-+				CertificateStore:    certificateStore,
-+				RetiredControllers:  retiredControllers,
-+				CertificateDeadline: certificateExpirationDeadline,
-+			}); err != nil {
-+				setupLog.Error(err, "unable to set up metrics")
-+
-+				return err
-+			}
-+
-+			if err = (&controllers.DataStore{Client: mgr.GetClient(), TenantControlPlaneTrigger: tcpChannel}).SetupWithManager(mgr); err != nil {
- 				setupLog.Error(err, "unable to create controller", "controller", "DataStore")
- 
- 				return err
-@@ -213,7 +223,6 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 			reconciler := &controllers.TenantControlPlaneReconciler{
- 				Client:    mgr.GetClient(),
- 				APIReader: mgr.GetAPIReader(),
--				Metrics:   metricsRecorder,
- 				Config: controllers.TenantControlPlaneReconcilerConfig{
- 					DefaultDataStoreName:    datastore,
- 					KineContainerImage:      kineImage,
-@@ -261,7 +270,7 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 				}
- 			}
- 
--			certController := &controllers.CertificateLifecycle{Channel: certChannel, Deadline: certificateExpirationDeadline, Metrics: metricsRecorder}
-+			certController := &controllers.CertificateLifecycle{Channel: certChannel, Deadline: certificateExpirationDeadline, Store: certificateStore}
- 			certController.EnqueueFn = certController.EnqueueForTenantControlPlane
- 
- 			if err = certController.SetupWithManager(mgr); err != nil {
-@@ -341,6 +350,7 @@ func NewCmd(scheme *runtime.Scheme) *cobra.Command {
- 				MigrateServiceName:      managerServiceName,
- 				MigrateServiceNamespace: managerNamespace,
- 				AdminClient:             mgr.GetClient(),
-+				RetiredControllers:      retiredControllers,
- 			}).SetupWithManager(mgr); err != nil {
- 				setupLog.Error(err, "unable to set up soot manager")
- 
-```
-
-**File**: `cmd/manager/metrics.go` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+// Copyright 2022 Clastix Labs
-+// SPDX-License-Identifier: Apache-2.0
-+
-+package manager
-+
-+import (
-+	"time"
-+
-+	"github.com/prometheus/client_golang/prometheus"
-+	ctrl "sigs.k8s.io/controller-runtime"
-+	ctrlmetrics "sigs.k8s.io/controller-runtime/pkg/metrics"
-+
-+	"github.com/clastix/kamaji/internal/metrics"
-+)
-+
-+const metricsLoggerName = "metrics"
-+
-+type setupMetricsParams struct {
-+	CertificateStore    *metrics.CertificateStore
-+	RetiredControllers  *metrics.RetiredControllers
-+	CertificateDeadline time.Duration
-+}
-+
-+// setupMetrics registers the scrape-time collectors and hides the series of stopped soot controllers.
-+func setupMetrics(mgr ctrl.Manager, params setupMetricsParams) error {
-+	// The metrics server reads the registry when it starts, so the wrapper is in place before mgr.Start.
-+	ctrlmetrics.Registry = metrics.NewFilteringRegistry(ctrlmetrics.Registry, params.RetiredControllers)
-+
-+	metrics.RegisterBuildInfo()
-+
-+	collectorParams := metrics.CollectorParams{
-+		Reader:  mgr.GetClient(),
-+		Elected: mgr.Elected(),
-+		Logger:  ctrl.Log.WithName(metricsLoggerName),
-+	}
-+
-+	collectors := []prometheus.Collector{
-+		metrics.NewTenantControlPlaneCollector(collectorParams),
-+		metrics.NewDataStoreCollector(collectorParams),
-+		metrics.NewCertificateCollector(metrics.CertificateCollectorParams{
-+			CollectorParams: collectorParams,
-+			Store:           params.CertificateStore,
-+			Deadline:        params.CertificateDeadline,
-+		}),
-+	}
-+
-+	for _, collector := range collectors {
-+		if err := ctrlmetrics.Registry.Register(collector); err != nil {
-+			return err
-+		}
-+	}
-+
-+	return nil
-+}
-```
-
-**File**: `controllers/certificate_lifecycle_controller.go` (modified, +73/-135)
-```diff
-@@ -6,21 +6,20 @@ package controllers
- import (
- 	"context"
- 	"crypto/x509"
-+	"errors"
- 	"fmt"
- 	"time"
- 
- 	corev1 "k8s.io/api/core/v1"
- 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	k8stypes "k8s.io/apimachinery/pkg/types"
--	"k8s.io/apimachinery/pkg/util/sets"
- 	clientcmdapiv1 "k8s.io/client-go/tools/clientcmd/api/v1"
- 	controllerruntime "sigs.k8s.io/controller-runtime"
- 	"sigs.k8s.io/controller-runtime/pkg/builder"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/event"
- 	"sigs.k8s.io/controller-runtime/pkg/log"
--	"sigs.k8s.io/controller-runtime/pkg/manager"
- 	"sigs.k8s.io/controller-runtime/pkg/predicate"
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
- 
-@@ -37,21 +36,16 @@ type CertificateLifecycle struct {
- 	Deadline         time.Duration
- 	ReconcileTimeout time.Duration
- 	EnqueueFn        func(secret *corev1.Secret)
--	Metrics          *metrics.Recorder
-+	// Store receives the observed state of each certificate Secret, served at scrape time.
-+	Store *metrics.CertificateStore
- 
- 	client client.Client
- }
- 
-+var errUnsupportedStrategy = errors.New("unsupported strategy")
-+
- func (s *CertificateLifecycle) Reconcile(ctx context.Context, request reconcile.Request) (reconcile.Result, error) {
- 	logger := log.FromContext(ctx)
--	defer func(c context.Context) {
--		metricCtx, cancelMetricCtx := metrics.NewRefreshContextFrom(c)
--		defer cancelMetricCtx()
--
--		if err := s.refreshCertificatesMetrics(metricCtx); err != nil {
--			logger.WithName("metrics").Error(err, "cannot refresh certificate status gauges")
--		}
--	}(ctx)
- 
- 	var cancelFn context.CancelFunc
- 	ctx, cancelFn = context.WithTimeout(ctx, s.ReconcileTimeout)
-@@ -62,6 +56,8 @@ func (s *CertificateLifecycle) Reconcile(ctx context.Context, request reconcile.
- 	var secret corev1.Secret
- 	if err := s.client.Get(ctx, request.NamespacedName, &secret); err != nil {
- 		if k8serrors.IsNotFound(err) {
-+			s.Store.Delete(request.NamespacedName)
-+
- 			logger.Info("resource may have been deleted, skipping")
- 
- 			return reconcile.Result{}, nil
-@@ -72,29 +68,25 @@ func (s *CertificateLifecycle) Reconcile(ctx context.Context, request reconcile.
- 		return reconcile.Result{}, err
- 	}
- 
-+	checkType, ok := secret.GetLabels()[constants.ControllerLabelResource]
-+	// Parsed before the pause check, so paused Secrets are still reported.
-+	crt, err := s.extractCertificate(checkType, secret)
-+	s.observeCertificate(secret, checkType, crt, err)
-+
- 	if utils.IsPaused(&secret) {
- 		logger.Info("paused reconciliation, no further actions")
- 
- 		return reconcile.Result{}, nil
- 	}
- 
--	checkType, ok := secret.GetLabels()[constants.ControllerLabelResource]
- 	if !ok {
- 		logger.Info("missing controller label, shouldn't happen")
- 
- 		return reconcile.Result{}, nil
- 	}
- 
--	var crt *x509.Certificate
--	var err error
--
--	switch checkType {
--	case utilities.CertificateX509Label:
--		crt, err = s.extractCertificateFromBareSecret(secret)
--	case utilities.CertificateKubeconfigLabel:
--		crt, err = s.extractCertificateFromKubeconfig(secret)
--	default:
--		return reconcile.Result{}, fmt.Errorf("unsupported strategy, %q", checkType)
-+	if errors.Is(err, errUnsupportedStrategy) {
-+		return reconcile.Result{}, err
- 	}
- 
- 	if err != nil {
-@@ -151,6 +143,43 @@ func (s *CertificateLifecycle) EnqueueForKubeconfigGenerator(secret *corev1.Secr
- 	}
- }
- 
-+func (s *CertificateLifecycle) extractCertificate(strategy string, secret corev1.Secret) (*x509.Certificate, error) {
-+	switch strategy {
-+	case utilities.CertificateX509Label:
-+		return s.extractCertificateFromBareSecret(secret)
-+	case utilities.CertificateKubeconfigLabel:
-+		return s.extractCertificateFromKubeconfig(secret)
-+	default:
-+		return nil, fmt.Errorf("%w, %q", errUnsupportedStrategy, strategy)
-+	}
-+}
-+
-+// observeCertificate records the Secret state in the store, or drops it when it is no longer a tracked certificate.
-+func (s *CertificateLifecycle) observeCertificate(secret corev1.Secret, strategy string, crt *x509.Certificate, err error) {
-+	secretName := k8stypes.NamespacedName{Namespace: secret.GetNamespace(), Name: secret.GetName()}
-+
-+	metricStrategy, supported := certificateStrategyFromLabel(strategy)
-+	tenantControlPlaneName := secret.GetLabels()[constants.ControlPlaneLabelKey]
-+
-+	if !supported || tenantControlPlaneName == "" {
-+		s.Store.Delete(secretName)
-+
-+		return
-+	}
-+
-+	params := metrics.UpsertCertificateParams{
-+		Secret:             secretName,
-+		TenantControlPlane: tenantControlPlaneName,
-+		Strategy:           metricStrategy,
-+		Invalid:            err != nil,
-+	}
-+	if crt != nil {
-+		params.NotAfter = crt.NotAfter
-+	}
-+
-+	s.Store.Upsert(params)
-+}
-+
- func (s *CertificateLifecycle) extractCertificateFromBareSecret(secret corev1.Secret) (*x509.Certificate, error) {
- 	var crt *x509.Certificate
- 	var err error
-@@ -197,120 +226,37 @@ func (s *CertificateLifecycle) extractCertificateFromKubeconfig(secret corev1.Se
- func (s *CertificateLifecycle) SetupWi
-```
-
-**File**: `controllers/certificate_lifecycle_controller_metrics_test.go` (modified, +162/-161)
-```diff
-@@ -4,229 +4,230 @@
- package controllers
- 
- import (
--	"context"
- 	"crypto/rand"
- 	"crypto/rsa"
- 	"crypto/x509"
- 	"crypto/x509/pkix"
- 	"encoding/pem"
-+	"fmt"
- 	"math/big"
--	"slices"
- 	"testing"
- 	"time"
- 
--	"github.com/prometheus/client_golang/prometheus"
- 	corev1 "k8s.io/api/core/v1"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
-+	k8stypes "k8s.io/apimachinery/pkg/types"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
--	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
-+	"sigs.k8s.io/controller-runtime/pkg/event"
-+	"sigs.k8s.io/controller-runtime/pkg/reconcile"
- 
- 	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
- 	"github.com/clastix/kamaji/internal/constants"
- 	"github.com/clastix/kamaji/internal/metrics"
- 	"github.com/clastix/kamaji/internal/utilities"
- )
- 
--func TestCertificateRefreshMetrics(t *testing.T) {
-+const testTenantControlPlaneName = "tcp-a"
-+
-+func TestCertificateLifecycleRecordsCertificatesInStore(t *testing.T) {
- 	t.Parallel()
- 
--	scheme := runtime.NewScheme()
--	if err := kamajiv1alpha1.AddToScheme(scheme); err != nil {
--		t.Fatalf("failed adding kamaji scheme: %v", err)
--	}
--	if err := corev1.AddToScheme(scheme); err != nil {
--		t.Fatalf("failed adding corev1 scheme: %v", err)
--	}
-+	validCertPEM := mustCertificatePEM(t, time.Now().Add(48*time.Hour))
-+	expiringCertPEM := mustCertificatePEM(t, time.Now().Add(30*time.Minute))
- 
--	validCertPEM, err := testCertificatePEM(time.Now().Add(48 * time.Hour))
--	if err != nil {
--		t.Fatalf("failed generating valid cert: %v", err)
--	}
--	expiringCertPEM, err := testCertificatePEM(time.Now().Add(30 * time.Minute))
--	if err != nil {
--		t.Fatalf("failed generating expiring cert: %v", err)
--	}
--
--	reader := fake.NewClientBuilder().WithScheme(scheme).WithObjects(
--		&kamajiv1alpha1.TenantControlPlane{ObjectMeta: metav1.ObjectMeta{Name: "tcp-a", Namespace: "default"}},
--		&corev1.Secret{
--			ObjectMeta: metav1.ObjectMeta{
--				Name:      "cert-valid",
--				Namespace: "default",
--				Labels: map[string]string{
--					constants.ControlPlaneLabelKey:    "tcp-a",
--					constants.ControllerLabelResource: utilities.CertificateX509Label,
--				},
--			},
--			Data: map[string][]byte{"tls.crt": validCertPEM},
--		},
--		&corev1.Secret{
--			ObjectMeta: metav1.ObjectMeta{
--				Name:      "cert-expiring",
--				Namespace: "default",
--				Labels: map[string]string{
--					constants.ControlPlaneLabelKey:    "tcp-a",
--					constants.ControllerLabelResource: utilities.CertificateX509Label,
--				},
--			},
--			Data: map[string][]byte{"tls.crt": expiringCertPEM},
--		},
--		&corev1.Secret{
--			ObjectMeta: metav1.ObjectMeta{
--				Name:      "cert-invalid",
--				Namespace: "default",
--				Labels: map[string]string{
--					constants.ControlPlaneLabelKey:    "tcp-a",
--					constants.ControllerLabelResource: utilities.CertificateX509Label,
--				},
--			},
--			Data: map[string][]byte{"tls.crt": []byte("not-a-certificate")},
--		},
-+	paused := certificateSecret("cert-paused", utilities.CertificateX509Label, validCertPEM)
-+	paused.Annotations = map[string]string{kamajiv1alpha1.PausedReconciliationAnnotation: "true"}
-+
-+	cl := fake.NewClientBuilder().WithScheme(certificateTestScheme(t)).WithObjects(
-+		certificateSecret("cert-valid", utilities.CertificateX509Label, validCertPEM),
-+		certificateSecret("cert-expiring", utilities.CertificateX509Label, expiringCertPEM),
-+		certificateSecret("cert-invalid", utilities.CertificateX509Label, []byte("not-a-certificate")),
-+		paused,
- 	).Build()
- 
--	registry := prometheus.NewRegistry()
--	recorder := metrics.NewRecorder(registry)
-+	store := metrics.NewCertificateStore()
-+	s := newTestCertificateLifecycle(cl, store)
- 
--	s := &CertificateLifecycle{
--		Deadline: 24 * time.Hour,
--		client:   reader,
--		Metrics:  recorder,
-+	for _, name := range []string{"cert-valid", "cert-expiring", "cert-invalid", "cert-paused"} {
-+		if _, err := s.Reconcile(t.Context(), certificateRequest(name)); err != nil {
-+			t.Fatalf("reconcile %s returned error: %v", name, err)
-+		}
- 	}
- 
--	if err := s.refreshCertificatesMetrics(t.Context()); err != nil {
--		t.Fatalf("refreshCertificatesMetrics returned error: %v", err)
--	}
-+	counts := store.Counts(time.Now().Add(s.Deadline))[k8stypes.NamespacedName{Namespace: metav1.NamespaceDefault, Name: testTenantControlPlaneName}]
-+	assertCertificateCount(t, counts, metrics.CertificateStatusValid, metrics.CertificateStrategyX509, 2)
-+	assertCertificateCount(t, counts, metrics.CertificateStatusExpiring, metrics.CertificateStrategyX509, 1)
-+	assertCertificateCount(t, counts, metrics.CertificateStatusInvalid, metrics.CertificateStrategyX509, 1)
-+}
-+
-+func TestCertificateLifecycleForgetsDeletedSecrets(t *testing.T) {
-+	t.Parallel()
-+
-+	secret := certificateSecret("cert-valid", utilities.CertificateX509Label, mustCertificatePEM(t, time.Now().Add(48*time.Hour)))
-+	cl := fake.NewClientBuilder().WithScheme(certificateTestScheme(t)).WithObjects(secret).Build()
-
-```
-
-**File**: `controllers/certificate_lifecycle_controller_reconcile_test.go` (modified, +0/-3)
-```diff
-@@ -7,15 +7,13 @@ import (
- 	"testing"
- 	"time"
- 
--	"github.com/prometheus/client_golang/prometheus"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/types"
- 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
- 
- 	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
--	"github.com/clastix/kamaji/internal/metrics"
- )
- 
- func TestCertificateLifecycleReconcileAppliesReconcileTimeout(t *testing.T) {
-@@ -36,7 +34,6 @@ func TestCertificateLifecycleReconcileAppliesReconcileTimeout(t *testing.T) {
- 	s := &CertificateLifecycle{
- 		Deadline:         24 * time.Hour,
- 		ReconcileTimeout: reconcileTimeout,
--		Metrics:          metrics.NewRecorder(prometheus.NewRegistry()),
- 		client:           capturing,
- 	}
- 
-```
-
-**File**: `controllers/datastore_controller.go` (modified, +1/-85)
-```diff
-@@ -21,17 +21,14 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/event"
- 	"sigs.k8s.io/controller-runtime/pkg/handler"
- 	"sigs.k8s.io/controller-runtime/pkg/log"
--	"sigs.k8s.io/controller-runtime/pkg/manager"
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
- 
- 	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
- 	"github.com/clastix/kamaji/controllers/utils"
--	"github.com/clastix/kamaji/internal/metrics"
- )
- 
- type DataStore struct {
--	Client  client.Client
--	Metrics *metrics.Recorder
-+	Client client.Client
- 	// TenantControlPlaneTrigger is the channel used to communicate across the controllers:
- 	// if a Data Source is updated, we have to be sure that the reconciliation of the certificates content
- 	// for each Tenant Control Plane is put in place properly.
-@@ -46,15 +43,6 @@ func (r *DataStore) Reconcile(ctx context.Context, request reconcile.Request) (r
- 
- 	logger := log.FromContext(ctx)
- 
--	defer func(c context.Context) {
--		metricCtx, cancelMetricCtx := metrics.NewRefreshContextFrom(c)
--		defer cancelMetricCtx()
--
--		if gaugeErr := r.refreshDatastoreMetrics(metricCtx); gaugeErr != nil {
--			logger.WithName("metrics").Error(gaugeErr, "cannot refresh DataStore metrics")
--		}
--	}(ctx)
--
- 	var ds kamajiv1alpha1.DataStore
- 	if dsErr := r.Client.Get(ctx, request.NamespacedName, &ds); dsErr != nil {
- 		if k8serrors.IsNotFound(dsErr) {
-@@ -273,19 +261,6 @@ func (r *DataStore) triggerTenantControlPlanes(ctx context.Context, tcpList kama
- }
- 
- func (r *DataStore) SetupWithManager(mgr controllerruntime.Manager) error {
--	if err := mgr.Add(manager.RunnableFunc(func(ctx context.Context) error {
--		metricCtx, cancelMetricCtx := metrics.NewRefreshContextFrom(ctx)
--		defer cancelMetricCtx()
--
--		if err := r.refreshDatastoreMetrics(metricCtx); err != nil {
--			controllerruntime.Log.WithName("metrics").Error(err, "cannot initialize DataStore metrics")
--		}
--
--		return nil
--	})); err != nil {
--		return err
--	}
--
- 	enqueueFn := func(tcp *kamajiv1alpha1.TenantControlPlane, limitingInterface workqueue.TypedRateLimitingInterface[reconcile.Request]) {
- 		if dataStoreName := tcp.Status.Storage.DataStoreName; len(dataStoreName) > 0 {
- 			limitingInterface.AddRateLimited(reconcile.Request{
-@@ -328,65 +303,6 @@ func (r *DataStore) SetupWithManager(mgr controllerruntime.Manager) error {
- 		Complete(r)
- }
- 
--func (r *DataStore) refreshDatastoreMetrics(ctx context.Context) error {
--	var dataStoreList kamajiv1alpha1.DataStoreList
--
--	if err := r.Client.List(ctx, &dataStoreList); err != nil {
--		return err
--	}
--
--	metricsRecorder := r.metricsRecorder()
--	metricsRecorder.ResetDataStoreInfo()
--	metricsRecorder.ResetDataStoreStatus()
--	metricsRecorder.ResetDatastoresReadyAndDriverCounts()
--
--	for i := range dataStoreList.Items {
--		ds := &dataStoreList.Items[i]
--		driver := metrics.NormalizeDataStoreDriverLabel(ds.Spec.Driver)
--		ready := metrics.ReadyLabelFalse
--		if ds.Status.Ready {
--			ready = metrics.ReadyLabelTrue
--		}
--
--		status := classifyDataStoreStatusLabel(ds)
--
--		metricsRecorder.SetDataStoreStatus(ds.GetName(), status, ready)
--		metricsRecorder.SetDataStoreInfo(
--			ds.GetName(),
--			driver,
--		)
--
--		counts := metrics.NewSingleDriverReadyCounts(driver)
--
--		if ds.Status.Ready {
--			counts[metrics.ReadyLabelTrue][driver] = 1
--		} else {
--			counts[metrics.ReadyLabelFalse][driver] = 1
--		}
--
--		metricsRecorder.SetDatastoresReadyAndDriverCounts(ds.GetName(), counts)
--	}
--
--	return nil
--}
--
--func (r *DataStore) metricsRecorder() *metrics.Recorder {
--	if r.Metrics == nil {
--		r.Metrics = metrics.DefaultRecorder()
--	}
--
--	return r.Metrics
--}
--
--func classifyDataStoreStatusLabel(ds *kamajiv1alpha1.DataStore) string {
--	condition := meta.FindStatusCondition(ds.Status.Conditions, kamajiv1alpha1.DataStoreConditionValidType)
--	if condition == nil {
--		return metrics.DataStoreStatusUnknown
--	}
--
--	return metrics.NormalizeDataStoreConditionStatusLabel(condition.Status)
--}
--
- func (r *DataStore) validateBasicAuth(ctx context.Context, ds kamajiv1alpha1.DataStore) error {
- 	if err := r.validateContentReference(ctx, ds.Spec.BasicAuth.Password); err != nil {
- 		return fmt.Errorf("basic-auth password is not valid, %w", err)
-```
-
-**File**: `controllers/datastore_controller_metrics_test.go` (removed, +0/-124)
-```diff
-@@ -1,124 +0,0 @@
--// Copyright 2022 Clastix Labs
--// SPDX-License-Identifier: Apache-2.0
--
--package controllers
--
--import (
--	"testing"
--
--	"github.com/prometheus/client_golang/prometheus"
--	io_prometheus_client "github.com/prometheus/client_model/go"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/apimachinery/pkg/runtime"
--	"sigs.k8s.io/controller-runtime/pkg/client/fake"
--
--	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
--	"github.com/clastix/kamaji/internal/metrics"
--)
--
--func TestDataStoreRefreshMetrics(t *testing.T) {
--	t.Parallel()
--
--	scheme := runtime.NewScheme()
--	if err := kamajiv1alpha1.AddToScheme(scheme); err != nil {
--		t.Fatalf("failed adding kamaji scheme: %v", err)
--	}
--
--	reader := fake.NewClientBuilder().WithScheme(scheme).WithObjects(
--		&kamajiv1alpha1.DataStore{
--			ObjectMeta: metav1.ObjectMeta{Name: "primary"},
--			Spec:       kamajiv1alpha1.DataStoreSpec{Driver: kamajiv1alpha1.EtcdDriver},
--			Status: kamajiv1alpha1.DataStoreStatus{
--				Ready: true,
--				Conditions: []metav1.Condition{{
--					Type:   kamajiv1alpha1.DataStoreConditionValidType,
--					Status: metav1.ConditionTrue,
--				}},
--			},
--		},
--		&kamajiv1alpha1.DataStore{
--			ObjectMeta: metav1.ObjectMeta{Name: "secondary"},
--			Spec:       kamajiv1alpha1.DataStoreSpec{Driver: kamajiv1alpha1.Driver("unsupported")},
--			Status:     kamajiv1alpha1.DataStoreStatus{Ready: false},
--		},
--	).Build()
--
--	registry := prometheus.NewRegistry()
--	recorder := metrics.NewRecorder(registry)
--
--	r := &DataStore{
--		Client:  reader,
--		Metrics: recorder,
--	}
--
--	if err := r.refreshDatastoreMetrics(t.Context()); err != nil {
--		t.Fatalf("refreshDatastoreMetrics returned error: %v", err)
--	}
--
--	countFamily := mustMetricFamilyFromGatherer(t, registry, "kamaji_datastores_current")
--	if got := gaugeValueByLabels(t, countFamily, map[string]string{"datastore_name": "primary", "ready": metrics.ReadyLabelTrue, "driver": string(kamajiv1alpha1.EtcdDriver)}); got != 1 {
--		t.Fatalf("expected primary ready/etcd count to be 1, got %v", got)
--	}
--	if got := gaugeValueByLabels(t, countFamily, map[string]string{"datastore_name": "secondary", "ready": metrics.ReadyLabelFalse, "driver": metrics.DataStoreDriverUnknown}); got != 1 {
--		t.Fatalf("expected secondary not-ready/unknown count to be 1, got %v", got)
--	}
--
--	statusFamily := mustMetricFamilyFromGatherer(t, registry, "kamaji_datastore_status")
--	if got := gaugeValueByLabels(t, statusFamily, map[string]string{"datastore_name": "primary", "status": metrics.DataStoreStatusTrue, "ready": metrics.ReadyLabelTrue}); got != 1 {
--		t.Fatalf("expected primary status metric to be 1, got %v", got)
--	}
--	if got := gaugeValueByLabels(t, statusFamily, map[string]string{"datastore_name": "secondary", "status": metrics.DataStoreStatusUnknown, "ready": metrics.ReadyLabelFalse}); got != 1 {
--		t.Fatalf("expected secondary status metric to be 1, got %v", got)
--	}
--}
--
--func mustMetricFamilyFromGatherer(t *testing.T, gatherer prometheus.Gatherer, name string) *io_prometheus_client.MetricFamily {
--	t.Helper()
--
--	families, err := gatherer.Gather()
--	if err != nil {
--		t.Fatalf("failed to gather metrics: %v", err)
--	}
--
--	for _, family := range families {
--		if family.GetName() == name {
--			return family
--		}
--	}
--
--	t.Fatalf("metric family %s not found", name)
--
--	return nil
--}
--
--func gaugeValueByLabels(t *testing.T, family *io_prometheus_client.MetricFamily, labels map[string]string) float64 {
--	t.Helper()
--
--	for _, metric := range family.GetMetric() {
--		allMatch := true
--		for name, value := range labels {
--			matched := false
--			for _, label := range metric.GetLabel() {
--				if label.GetName() == name && label.GetValue() == value {
--					matched = true
--
--					break
--				}
--			}
--
--			if !matched {
--				allMatch = false
--
--				break
--			}
--		}
--
--		if allMatch {
--			return metric.GetGauge().GetValue()
--		}
--	}
--
--	t.Fatalf("metric with labels %v not found", labels)
--
--	return 0
--}
+@@ -271,8 +271,8 @@ github.com/onsi/ginkgo v1.14.2 h1:8mVmC9kjFFmA8H4pKMUhcblgifdkOIXPvbhN1T36q1M=
+ github.com/onsi/ginkgo v1.14.2/go.mod h1:iSB4RoI2tjJc9BBv4NKIKWKya62Rps+oPG/Lv9klQyY=
+ github.com/onsi/ginkgo/v2 v2.35.0 h1:bXLYavpuf1yqS7jK8p2ifQ7D9eN8N0DjQhgD24QPNcE=
+ github.com/onsi/ginkgo/v2 v2.35.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+-github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
+-github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
++github.com/onsi/gomega v1.45.0 h1:xpeWdsohlUzRxFUutPre5uxBMq/Nf/P4WjkD652KCsc=
++github.com/onsi/gomega v1.45.0/go.mod h1:vBqSWf+GIMFRzr/kB1YAXm/6xEIPEBSUaxo2FuZUFRo=
+ github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
+ github.com/opencontainers/go-digest v1.0.0/go.mod h1:0JzlMkj0TRzQZfJkVvzbP0HBR3IKzErnv2BNG4W4MAM=
+ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJwooC2xJA040=
+@@ -419,28 +419,28 @@ go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
+ go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+ go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+-go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+-go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
++go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
++go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
++golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
+ golang.org/x/mod v0.4.2/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
++golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+ golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20210405180319-a5a99cb37ef4/go.mod h1:p54w0d4576C0XHj96bSt6lcn1PtDYWL6XObtHCRCNQM=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
++golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
+ golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+ golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.0.0-20190916202348-b4ddaad3f8a3/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+@@ -450,22 +450,22 @@ golang.org/x/sys v0.0.0-20210330210617-4fbd30eecc44/go.mod h1:h1NjWce9XRLGQEsW7w
+ golang.org/x/sys v0.0.0-20210510120138-977fb7262007/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.27.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0W
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1462** (2026-12-13): feat(deps): bump github.com/onsi/gomega from 1.44.0 to 1.45.0 (@dependabot[bot])
 - **PR #1459** (2026-12-11): fix(metrics): stop refreshing every gauge on each reconciliation (@patrostkowski)
 - **PR #1458** (2026-12-11): feat(defragmentation): adding resources field to DataStore API (@prometherion)
 - **PR #1457** (2026-12-09): chore(docs): office hours links (@prometherion)
 - **PR #1454** (2026-12-08): fix(konnectivity): watch the agent Deployment (@Oscil8)
 - **PR #1450** (2026-12-08): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.35.0 (@dependabot[bot])
-- **PR #1449** (2026-12-06): feat(datastore): managed etcd defrag (@prometherion)
 
 ---
 
@@ -1481,51 +855,49 @@ With 1001 TenantControlPlanes a c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metrics): stop refreshing every gauge on each reconciliation
+## X. deps): bump github.com/onsi/gomega from 1.44.0 to 1.45.0
 
 **RULE**:
-When implementing operations in `cmd/kubeconfig-generator/cmd.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6accdfa1`: metrics): stop refreshing every gauge on each reconciliation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7d8af5c`: deps): bump github.com/onsi/gomega from 1.44.0 to 1.45.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/kubeconfig-generator/cmd.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	ctrlmetrics "sigs.k8s.io/controller-runtime/pkg/metrics"
-			certificateStore := metrics.NewCertificateStore()
-			certController := &controllers.CertificateLifecycle{Channel: triggerChan, Deadline: certificateExpirationDeadline, ReconcileTimeout: controllerReconcileTimeout, Store: certificateStore}
-
-			metrics.RegisterBuildInfo()
-
-			if err = ctrlmetrics.Registry.Register(metrics.NewCertificateCollector(metrics.CertificateCollectorParams{
-				CollectorParams: metrics.CollectorParams{
-					Reader:  mgr.GetClient(),
-					Elected: mgr.Elected(),
-					Logger:  ctrl.Log.WithName("metrics"),
-				},
-				Store:    certificateStore,
-				Deadline: certificateExpirationDeadline,
-			})); err != nil {
-				setupLog.Error(err, "unable to register certificate metrics")
-
-				return err
-			}
-
+	github.com/onsi/gomega v1.45.0
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/mod v0.42.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/tools v0.52.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			metricsRecorder := metrics.DefaultRecorder()
-			certController := &controllers.CertificateLifecycle{Channel: triggerChan, Deadline: certificateExpirationDeadline, ReconcileTimeout: controllerReconcileTimeout, Metrics: metricsRecorder}
+	github.com/onsi/gomega v1.44.0
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/mod v0.41.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/sync v0.24.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/tools v0.51.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6accdfa1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7d8af5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

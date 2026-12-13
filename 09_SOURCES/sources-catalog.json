@@ -885,8 +885,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4-pro",
     "license": "Open-Source",
-    "contentHash": "7a304c4cb5a8c2b32bcce09bea997968fae3cfbd7b086157542aac84a58be837",
-    "lastHarvestedAt": "2026-12-12T01:10:53.965Z",
+    "contentHash": "59c0142ce3eaf3c56321c3521a092704e3db0b2a1c43a02d479e444ea0d82375",
+    "lastHarvestedAt": "2026-12-13T21:07:51.202Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro"
   },
   "hf-tongyi-mai-z-image-turbo": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "e3935ec4",
+    "sourceVersion": "b7d8af5c",
     "license": "Apache-2.0",
-    "contentHash": "378b50f74a80f86b1ec38a41ab4b597846ee047b983f38e4baf8f042bd55cf79",
-    "lastHarvestedAt": "2026-12-12T01:11:04.193Z",
+    "contentHash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
+    "lastHarvestedAt": "2026-12-13T21:08:00.145Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -14818,5 +14818,15 @@
     "contentHash": "4da960f2255d2eff498f45eaa9102835e1625971ec7b634d6a3446be12e9fc75",
     "lastHarvestedAt": "2026-12-13T02:28:40.749Z",
     "learningId": "learn-github-wrong-nebula-sculta"
+  },
+  "hf-cloudflare-clef-2": {
+    "repository": "Cloudflare/clef-2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Cloudflare/clef-2",
+    "sourceVersion": "hf-cloudflare-clef-2",
+    "license": "Open-Source",
+    "contentHash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
+    "lastHarvestedAt": "2026-12-13T21:07:48.826Z",
+    "learningId": "learn-huggingface-cloudflare-clef-2"
   }
 }
