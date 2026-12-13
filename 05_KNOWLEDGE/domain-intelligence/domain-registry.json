@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T16:09:48.975Z",
+  "last_updated": "2026-12-13T16:24:51.057Z",
   "total_records": 4016,
   "domains": {
     "A": {
@@ -11757,8 +11757,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "content_hash": "24ccf0686f28b16f39819df6b87bf8a0ba876c44e18ce2ff730c69d62a3f012a",
-      "created_at": "2026-12-11T20:37:48.926Z"
+      "content_hash": "f3086459c2a3295e8e82349e1c6904900efad92ee490f84176cab806c56ae0bd",
+      "created_at": "2026-12-13T16:24:30.902Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-core-invariants",
@@ -11811,8 +11811,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf-learnings-research-knowledg.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
-      "content_hash": "c429ed16089353b50ef6f565002eef2cee43ab3e4a045c4472578d33d646630a",
-      "created_at": "2026-12-11T20:38:11.079Z"
+      "content_hash": "90dc747f2d02d641df60171328969b65c2daaaafeabfca79180b9ecd16f0dfc9",
+      "created_at": "2026-12-13T16:24:49.481Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -33460,8 +33460,8 @@
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "96241bcdcbe4d39377d2552c4a73f2d4593bf50fbb5127dbf94c11830c06445c",
-      "created_at": "2026-12-07T12:27:52.155Z"
+      "content_hash": "c71f93ce0db02c6ae26d474928bf4afdbce9ef48152faa9b02672170b7066093",
+      "created_at": "2026-12-13T16:24:45.405Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -33469,8 +33469,8 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-learnings-content-information-intelligence-lioensky-vcptoolb.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "aee94a3285350357246ad33834135d664cfa0b947bcc1c2da7f1d5707f73dfec",
-      "created_at": "2026-12-01T04:01:40.976Z"
+      "content_hash": "09ca8cb04172ebc3fcb55ddec7cc702e85b3b898659a944e8b233636f859ede1",
+      "created_at": "2026-12-13T16:24:51.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-briaai-rmbg-3-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-briaai-rmbg-3-0-core-invariants",

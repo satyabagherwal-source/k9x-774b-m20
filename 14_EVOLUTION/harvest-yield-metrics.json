@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T16:09:10.424Z",
-  "total_cycles_completed": 17602,
-  "total_learnings_persisted": 17602,
-  "total_rules_promoted": 15019,
+  "last_updated": "2026-12-13T16:24:44.583Z",
+  "total_cycles_completed": 17604,
+  "total_learnings_persisted": 17604,
+  "total_rules_promoted": 15020,
   "history": [
-    {
-      "timestamp": "2026-12-12T16:14:56.944Z",
-      "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T16:14:59.512Z",
-      "repository": "astral-sh/uv",
-      "learningId": "learn-github-astral-sh-uv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T16:15:05.239Z",
       "repository": "thaw-app/Thaw",
@@ -1403,6 +1389,20 @@
       "repository": "PSRben/VisionHOPE",
       "learningId": "learn-huggingface-psrben-visionhope",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T16:24:30.470Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T16:24:44.583Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

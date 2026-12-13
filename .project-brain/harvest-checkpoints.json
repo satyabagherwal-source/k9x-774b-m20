@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T16:09:10.427Z",
+  "last_updated": "2026-12-13T16:24:44.588Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -755,14 +755,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "0b37c62e0c8ca1d9bee7f4373b279fdad09b55f147a264fc8982e09b8210bda1",
-      "verified_at": "2026-12-11T20:37:48.542Z",
+      "content_hash": "b0892474787e4bf8ecf52ddf0b8b7299cfce681d83498bf94baa8d8517ba6390",
+      "verified_at": "2026-12-13T16:24:30.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T20:37:48.542Z"
+      "last_updated": "2026-12-13T16:24:30.474Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
-      "verified_at": "2026-12-12T21:43:36.158Z",
+      "content_hash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
+      "verified_at": "2026-12-13T16:24:44.587Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T21:43:36.158Z"
+      "last_updated": "2026-12-13T16:24:44.587Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",

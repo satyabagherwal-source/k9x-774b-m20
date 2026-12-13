@@ -18708,3 +18708,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-51d0a6c7` | `project://o2sh-onefetch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-13T15:50:25.701Z |
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-13T16:09:10.418Z |
 | `learn-dom-f-8f513874` | `project://hf-psrben-visionhope` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | 2026-12-13T16:09:43.406Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-13T16:24:30.462Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `76181568` | Multi-dimensional audit evidence | 2026-12-13T16:24:44.572Z |

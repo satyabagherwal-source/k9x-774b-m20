@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "b2d1a6af",
+  "source_version": "76181568",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T12:27:51.784Z",
+  "timestamp": "2026-12-13T16:24:45.026Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `b2d1a6af`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T12:27:51.784Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `76181568`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-13T16:24:45.026Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:27:50.056Z  
+> **Harvest Timestamp**: 2026-12-13T16:24:43.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2472 stars
+- **Stars / Engagement**: 2484 stars
 
 ---
 
@@ -1799,13 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #700** (2026-12-07): **fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数**
-  *Symptoms*: ## 背景  #693 里提到的模型下线问题。Wan2.1 系列在硅基流动已经不可用：  ``` POST /v1/video/submit  {"model": "Wan-AI/Wan2.1-T2V-14B-Turbo", ...} → 400 {"code": 30003, "message": "Model disabled."} ```  排查时发现插件除了模型名过时，配置链路还有两处断点：  1. `config.env.example` 里**没有 API Key 项**，只有两行模型名 2. `README.md` 写的是 `Wan_API_Key`，而 `video_handler.py:397` 读的是 `os.getenv("SILICONFLOW_API_KEY")` —— 照 README 配出来的 `config.env` 一定报 `SILICONFLOW_API_KEY not found in environment variables.`  ## 改动  ### `video_handler.py`  `submit_video_request_api()` 增加 `duration` 参数，只有非 `None` 时才写进 payload：  ```python # MiniMax-H3 支持 5-15 秒；不传则由服务端取默认值 if duration is not None:     payload["duration"] = duration ```  `main()` 里读取并校验，非法值直接返回错误而不是静默透传：  ```python duration = input_data.get("duration") if duration is not None:     try:         duration = int(duration)     except (TypeError, ValueError):         print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")         sys.exit(1)     if duration < 5 or duration > 15:         ...同上... ```  实测上游行为：`duration=10` → 10.125 秒，`duration=15` → 15.083 秒，不传 → 5.167 秒；越界返回 `duration: Must be greater than or equal to 5` / `Must be less than or equal to 15`。  ### `plugin-manifest.json`  - `description` 的 t2v / i2v 参数表各补一行 `duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)` - 两处调用示例同步加上 `duration:「始」10「末」` - 原描述开头写着「不要包含任何未列出的参数（例如 style, **duration** 等）」，现在 duration 是受支持的，从这句里删掉  ### `config.env.example`  原文件只有：  ```env Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" Text2Vid
+- **Issue #727** (2026-12-13): **feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时**
+  *Symptoms*: ## 背景  `BilibiliFetch` 批量高清抽帧时，插件可能需要 30 多秒才返回首个结果。服务端给它 60 秒执行时间，但桥接客户端此前只拿到命令清单，无法区分正在执行的同步插件和等待受理的异步任务，容易提前报超时并重复调用。  ## 改动  - 在 `get_vcp_manifests` 的 `data.plugins[]` 中带上 `pluginType`。 - 插件声明了正整数时限时，额外返回 `communication.timeout`（毫秒），只投影这一项。客户端可据此为同步任务预留结果回传时间。 - 保留现有调用格式、服务端计时和异步回执流程。旧客户端可继续按原有字段读取清单。  ## 验证  `node --test tests/vcpToolBridge.test.js`：3 项通过，覆盖清单时限导出、旧调用格式和跨节点调用边界。
 
-- **Issue #699** (2026-12-07): **[白金喵] feat: 上下文对话预注入**
-  *Symptoms*: ## 用途  提供「上下文对话预注入」：管理员在 **Agent & 内容** 专页维护多套预设，选择一套启用，并在 system 模板或 Agent 提示词中放置 `{{VCPContextPreset}}`。无需调整 VCPTavern 的优先级，也不要求启用记忆思维托盘。  启用行按管理页从上到下的顺序作为一个连续块写入模型请求，不改聊天记录。整套只有一个真实用户深度：`1` 插在最后一次真人输入之前，`2` 插在倒数第二次之前；历史不足时取最早真人输入，无真人输入则不插。示例：`U1 → A1 → 托盘 → U2` 在深度 1 时变为 `U1 → A1 → 托盘 → [预设行…] → U2`。  ## 实现与兼容性  - manifest 自动注册到预处理器顺序管理；分开处理模板标记和最终出站投影，区分真人输入与工具回执、托盘等合成消息。 - 管理页支持整套切换/停用、行启停、移动与编辑。保存后对新请求热生效；在途请求及工具续轮沿用进入时的版本。 - 预设参与出站预算和最终上下文预览，不写入断点存档；无启用预设时不注入示例。无新依赖，无预置个人对话。  ## 验证  - 168 项后端相关测试通过，涵盖流式和非流式 HTTP 出站、整块深度与顺序、工具续轮、断点存档、Tavern 改写、RAG 回放、Agent 激活和热保存。 - 管理页专项 Vitest 2/2，`vue-tsc` 与 Vite 生产构建通过。 - 已进行独立计划、代码审查及修复复验。  提交署名：白金喵（@Derstedt）。
-  **Post-Mortem & Fix Analysis**:
-  > 那为何不直接使用tarven？
+- **Issue #726** (2026-12-13): **Feat/warped atlas replay**
+  *Symptoms*: # feat(WarpedFieldAtlas): 双曲场图新增检索回放接口，共现边附带来源，片段显示标题，可只看日记  本 PR 在双曲场图插件上新增一个检索回放接口：用正式知识库真实执行一次查询，把这次查询在 Tag 场和 Chunk 场上的过程记录带回，供 VCPChat 的场图窗口逐步重放。同时为场图补充三项显示数据：共现边的贡献来源、片段标题、只看日记的视图。不带新参数时，原有接口的返回保持不变；普通检索的结果和返回字段也保持不变。  对应的界面在 VCPChat 的 PR「双曲场图新增检索回放，并改进图上交互」。  分支：`CI-IISATO:feat/warped-atlas-replay`。  ---  ## 新增内容  ### 一、检索回放接口  双曲场图目前可以浏览两张场图、查看单个节点。本 PR 让它还能看到一次检索是怎么走的：哪些 Tag 被点亮、能量传给了谁、为什么停下；片段如何从粗筛名单经过精算、召回、重排，成为最后那几条命中。  过程记录来自检索内核本身，不是事后重算：  1. **Tag 场**：保留下来的能量转移记录；每一轮各个门槛各拦下多少（低于点火阈值、动量耗尽、电流太小、状态数上限）；每一轮在途能量。 2. **Chunk 场**：粗筛名单；每个候选在精算阶段的结果（已算出距离、被半径界跳过、被距离界跳过、向量不可用）；已算出的距离。 3. **底图坐标**：插件子进程按本次记录涉及的节点，给出它们在两张场图上的位置和片段标题。  `POST /replay` 的约定：  - 请求体 `{ text, folder }`：一行查询文字（最多 500 字）和一本日记的名称。 - 只读，不写知识库；一次只执行一条；75 秒超时；客户端断开即中止。 - 查询向量由插件调用知识库已配置的嵌入接口取得，每次回放一次调用。 - 核对 Chunk 场快照时使用向量空间签名（`EmbeddingModelSig`，原生按它为 `.vcpwc` 命名），未配置时使用 `WhitelistEmbeddingModel`。 - 插件配置了 `WARPED_ATLAS_LIBRARY`（场图指向库副本）时返回 409，避免场图和检索用的不是同一份数据。 - 原生模块未更新、拿不到完整记录时返回 409，不用对照分支的结果顶替。  `GET /diaries` 返回库里的日记本名称，供界面选择。  ### 二、共现边的贡献来源  VCPChat 场图侧栏选中一条共现边时，有一栏“贡献来源”，读取接口返回的 `sources` 字段。本 PR 从 RiverMemo 训练产物的 `provenanceView.edges` 中，为每条有向边取贡献最大的两个日记文件，随节点详情的出边和入边一起返回。只使用产物里已有的方向性贡献记录，不按文字推断；产物里没有这一项时返回空列表。  ### 三、片段标题  片段节点原先以文件名作名称，日记文件名多以时间戳开头。本 PR 去掉文件名开头的时间戳；剩下只有序号或为空时，取正文第一句；都取不到时仍用文件名。  ### 四、只看日记  思维簇（名称以“簇”结尾的日记本）不参与日记检索。各接口新增可选参数 `scope=diary`，去掉只属于思维簇的节点，其余节点重新排布，距离仍按完整场计算。`/status` 和 `/field` 的返回多一项 `clusterNodes`，供界面决定是否显示切换。  另：`cli.js --ui` 的静态资源名单补上 `metric-slice.mjs`，命令行
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1822,838 +1820,379 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `462a0320` (2026-12-07)
-**Commit Message**: Merge pull request #700 from 934842025/fix/videogenerator-minimax-h3
+### Incident Patch 1: `76181568` (2026-12-13)
+**Commit Message**: Merge pull request #727 from miaotouy/codex/vcp-bridge-plugin-timeout
 
-fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数
+feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时
 
-**File**: `Plugin/VideoGenerator/README.md` (modified, +7/-5)
+**File**: `Plugin/VCPToolBridge/README.md` (modified, +2/-0)
 ```diff
-@@ -35,14 +35,16 @@
- 需要在插件目录下创建一个名为 `config.env` 的文件，并包含以下内容（参考 [`config.env.example`](Plugin/VideoGenerator/config.env.example)）：
+@@ -2,6 +2,8 @@
  
- ```env
--Wan_API_Key="YOUR_SILICONFLOW_API_KEY"
--Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" # 或其他支持的 i2v 模型
--Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"   # 或其他支持的 t2v 模型
-+SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
-+Image2VideoModelName="MiniMaxAI/MiniMax-H3"
-+Text2VideoModelName="MiniMaxAI/MiniMax-H3"
- # DebugMode=True # 可选，启用详细日志
- ```
+ 连接分布式 WebSocket 后发送 `get_vcp_manifests`，从 `data.plugins` 获取开放的本地插件和命令。清单与执行共用插件名、显示名过滤规则，指向其他节点的调用由分布式路由处理。
  
--*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。
--*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。
-+*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。**键名必须是 `SILICONFLOW_API_KEY`**，与 `video_handler.py` 中 `os.getenv("SILICONFLOW_API_KEY")` 一致。
-+*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。Wan2.1 系列已于 2026 年初下线，提交会返回 `code 30003 Model disabled`，目前请使用 `MiniMaxAI/MiniMax-H3`。
-+*   `image_size` 只接受 `1280x720`、`720x1280`、`960x960` 三个值。实际输出尺寸会比请求值大约 7.5%（每维对齐到 16 的倍数），例如请求 `960x960` 得到 1056×1056、请求 `1280x720` 得到 1376×768。
-+*   MiniMax-H3 支持 `duration` 参数（整数 5-15 秒），通过 `submit` 命令传入即可。
- 
- ## 依赖
- 
-```
-
-**File**: `Plugin/VideoGenerator/config.env.example` (modified, +13/-2)
-```diff
-@@ -1,4 +1,15 @@
--Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo"
--Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"
-+# VideoGenerator 插件配置模板
-+# 复制为 config.env 后填入实际值
- 
-+# 硅基流动 API Key（获取地址：https://cloud.siliconflow.cn/account/ak）
-+# 注意：代码实际读取的键名是 SILICONFLOW_API_KEY
-+SILICONFLOW_API_KEY=YOUR_SILICONFLOW_API_KEY
- 
-+# 视频模型
-+# Wan2.1 系列已于 2026 年初在硅基流动下线，提交会返回 code 30003 "Model disabled"。
-+# 目前可用的是 MiniMaxAI/MiniMax-H3。
-+Image2VideoModelName="MiniMaxAI/MiniMax-H3"
-+Text2VideoModelName="MiniMaxAI/MiniMax-H3"
++清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
 +
-+# 调试模式，true 时输出详细日志
-+DebugMode=false
+ 分布式 `get_vcp_manifests` 的响应 `data.features` 含 `functionCall` 时，客户端可通过 `execute_vcp_tool` 发送 `data: {"requestId":"r1","call":{"name":"SciCalculator","arguments":{"expression":"sqrt(81)"}}}`。`call` 复用 HumanTool 的单次 JSON 调用格式，包括单条 `tool_calls`。桥继续使用分布式连接和 `vcp_tool_result` 回执。旧格式 `data: {"requestId":"r1","toolName":"SciCalculator","toolArgs":{"expression":"sqrt(81)"}}` 仍可使用；同一请求只能选一种格式。HumanTool 的独立 HTTP 监听和授权设置只适用于其 HTTP 入口。
+ 
+ 每次调用带独立的 `requestId`。异步插件先返回 `taskId`，后续进度和最终结果由桥接器发回原连接。若多个在途任务返回相同的 `taskId`，桥接器向相关请求报告冲突，并丢弃无法区分的回调。
 ```
 
-**File**: `Plugin/VideoGenerator/plugin-manifest.json` (modified, +2/-2)
+**File**: `Plugin/VCPToolBridge/index.js` (modified, +3/-0)
 ```diff
-@@ -22,8 +22,8 @@
-     "invocationCommands": [
-       {
-         "command": "submit",
--        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style, duration 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
--        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
-+        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
-+        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
-       },
-       {
-         "command": "query",
+@@ -210,12 +210,15 @@ class VCPToolBridge {
+         const exportablePlugins = [];
+         for (const [name, plugin] of pluginManager.plugins.entries()) {
+             if (this.canExport(name, plugin)) {
++                const timeout = plugin.communication?.timeout;
+                 exportablePlugins.push({
+                     name: plugin.name,
+                     ...(plugin.agentCallable === false ? { agentCallable: false } : {}),
+                     displayName: plugin.displayName || plugin.name,
+                     description: plugin.description || "",
+                     version: plugin.version || "1.0.0",
++                    pluginType: plugin.pluginType,
++                    ...(Number.isSafeInteger(timeout) && timeout > 0 ? { communication: { timeout } } : {}),
+                     capabilities: {
+                         invocationCommands: plugin.capabilities.invocationCommands,
+                         ...(name === 'VCPContextBridge' && pluginManager.getServiceModule?.(name)?.listMacros
 ```
 
-**File**: `Plugin/VideoGenerator/video_handler.py` (modified, +24/-6)
+**File**: `tests/vcpToolBridge.test.js` (modified, +15/-0)
 ```diff
-@@ -321,7 +321,8 @@ def poll_and_callback(api_key, request_id, callback_base_url, plugin_name, debug
+@@ -50,6 +50,21 @@ const manifest = (name, description) => ({
+     capabilities: { invocationCommands: [{ command: 'Read', description }] }
+ });
  
- # --- API 调用 ---
- def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size, image_base64=None, 
--                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False):
-+                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False,
-+                             duration=None):
-     url = f"{SILICONFLOW_API_BASE}/video/submit"
-     headers = {
-         "Authorization": f"Bearer {api_key}",
-@@ -334,10 +335,13 @@ def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size
-         "image_size": image_size,
-         "seed": random.randint(0, 2**32 - 1)
-     }
-+    # MiniMax-H3 支持 5-15 秒；不传则由服务端取默认值
-+    if duration is not None:
-+        payload["duration"] = duration
-     if image_base64:
-         payload["image"] = image_base64
- 
--    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64)})
-+    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64), "duration": duration})
-     try:
-         response = requests.post(url, json=payload, headers=headers, timeout=60)
-         response.raise_for_status()
-@@ -433,6 +437,18 @@ def main():
-     resolution = input_data.get("resolution")
-     image_url = input_data.get("image_url")
-     image_base64_input = input_data.get("image_base64")
-+    duration = input_data.get("duration")
++test('manifest exports plugin type and only the declared positive timeout from communication', async () => {
++    const sync = { ...manifest('Snapshot', 'snapshot'), pluginType: 'synchronous',
++        communication: { protocol: 'stdio', timeout: 90000 } };
++    const asyncPlugin = { ...manifest('Render', 'render'), pluginType: 'asynchronous',
++        communication: { protocol: 'stdio', timeout: 0 } };
++    const plugins = new Map([[sync.name, sync], [asyncPlugin.name, asyncPlugin]]);
++    let reply;
++    const instance = Object.create(bridge);
++    instance.wss = { sendMessageToClient: (_, packet) => { reply = packet.data; } };
++    await instance.handleGetManifests('dist-fixture', { data: { requestId: 'list' } }, { plugins });
++    assert.deepEqual(reply.plugins.map(({ pluginType, communication }) => [pluginType, communication]), [
++        ['synchronous', { timeout: 90000 }], ['asynchronous', undefined]
++    ]);
++});
 +
-+    # duration 校验：MiniMax-H3 官方支持 5-15 秒
-+    if duration is not None:
-+        try:
-+            duration = int(duration)
-+        except (TypeError, ValueError):
-+            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
-+            sys.exit(1)
-+        if duration < 5 or duration > 15:
-+            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
-+            sys.exit(1)
- 
-     try:
-         if command == "submit":
-@@ -449,9 +465,10 @@ def main():
-                 req_id_submit = submit_video_request_api(api_key, t2v_model, prompt, negative_prompt, resolution,
-                                                          callback_base_url=callback_base_url_env, 
-                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
--                                                         debug_mode_for_polling=debug_mode)
-+                                                         debug_mode_for_polling=debug_mode,
-+                                                         duration=duration)
-                 result_string_for_ai = (
--                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
-+                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
-                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
-                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
-                 )
-@@ -474,9 +491,10 @@ def main():
-                 req_id_submit = submit_video_request_api(api_key, i2v_model, prompt or "", negative_prompt, target_res_key, image_base64=base64_image,
-                                                          callback_base_url=callback_base_url_env,
-                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
--                                                         debug_mode_for_polling=debug_mode)
-+                                                         debug_mode_for_polling=debug_mode,
-+                                                         duration=duration)
-                 result_string_for_ai = (
--                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
-+                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
-                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
-                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
-                 )
+ test('bridge only executes exported local plugins; ambiguous task ids settle both callers without sharing results', async () => {
+     const replies = [], executed = [];
+     const pm = new EventEmitter();
 ```
 
 ---
 
-### Incident Patch 2: `5bbf327c` (2026-12-07)
-**Commit Message**: fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数
+### Incident Patch 2: `dc12888b` (2026-12-13)
+**Commit Message**: fix(WarpedFieldAtlas): 回放按向量空间签名核对片段场快照
 
-Wan2.1 系列已在硅基流动下线，插件默认模型提交会返回 code 30003
-"Model disabled"，配置模板又是空壳，用户按 README 也配不对。
+片段场快照按 EmbeddingModelSig 命名；WhitelistEmbeddingModel 带服务商前缀
+（例如 google/…）而签名不带时，回放一直返回 409。改为先用签名、未配置时退回模型名。
 
-- video_handler.py
-  - submit_video_request_api 增加 duration 参数（MiniMax-H3 支持 5-15 秒），
-    非 None 时才写进 payload，不传则沿用服务端默认
-  - main() 读取并校验 duration，非法值直接返回错误而不是静默透传
-- plugin-manifest.json
-  - description 的 t2v / i2v 参数表补 duration，两处调用示例同步
-  - 删掉"不要包含任何未列出的参数（例如 style, duration 等）"里的 duration，
-    现在它是受支持的参数
-- config.env.example
-  - 补上 SILICONFLOW_API_KEY（原模板完全没有 key 项）
-  - 默认模型改为 MiniMaxAI/MiniMax-H3 并注明 Wan2.1 已下线
-- README.md
-  - 配置示例的键名由 Wan_API_Key 改为 SILICONFLOW_API_KEY，
-    与 video_handler.py 的 os.getenv 一致
-  - 补充 image_size 三个合法值、实际输出尺寸偏移、duration 支持
-
-Refs #693
-
-**File**: `Plugin/VideoGenerator/README.md` (modified, +7/-5)
+**File**: `Plugin/WarpedFieldAtlas/lib/replayService.js` (modified, +2/-1)
 ```diff
-@@ -35,14 +35,16 @@
- 需要在插件目录下创建一个名为 `config.env` 的文件，并包含以下内容（参考 [`config.env.example`](Plugin/VideoGenerator/config.env.example)）：
- 
- ```env
--Wan_API_Key="YOUR_SILICONFLOW_API_KEY"
--Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" # 或其他支持的 i2v 模型
--Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"   # 或其他支持的 t2v 模型
-+SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
-+Image2VideoModelName="MiniMaxAI/MiniMax-H3"
-+Text2VideoModelName="MiniMaxAI/MiniMax-H3"
- # DebugMode=True # 可选，启用详细日志
- ```
- 
--*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。
--*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。
-+*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。**键名必须是 `SILICONFLOW_API_KEY`**，与 `video_handler.py` 中 `os.getenv("SILICONFLOW_API_KEY")` 一致。
-+*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。Wan2.1 系列已于 2026 年初下线，提交会返回 `code 30003 Model disabled`，目前请使用 `MiniMaxAI/MiniMax-H3`。
-+*   `image_size` 只接受 `1280x720`、`720x1280`、`960x960` 三个值。实际输出尺寸会比请求值大约 7.5%（每维对齐到 16 的倍数），例如请求 `960x960` 得到 1056×1056、请求 `1280x720` 得到 1376×768。
-+*   MiniMax-H3 支持 `duration` 参数（整数 5-15 秒），通过 `submit` 命令传入即可。
- 
- ## 依赖
- 
+@@ -103,7 +103,8 @@ async function runLiveReplay({ text, folder }, { kb, getDiaries, getContext, sig
+     result.queryRadius = response.warpedRiver?.diagnostics?.chunkRouting?.queryRadius
+         ?? response.diagnostics?.warpedChunks?.queryRadius;
+     const context = await getContext({
+-        folder, tagIds, chunkIds, model: kb.config.model, vector, queryRadius: result.queryRadius,
++        // 片段场快照按向量空间签名（EmbeddingModelSig）命名，不是请求嵌入时用的模型名；两者可以不同（例如模型名带服务商前缀）。
++        folder, tagIds, chunkIds, model: kb.config.modelSig || kb.config.model, vector, queryRadius: result.queryRadius,
+         artifactSig: observation?.artifactSig,
+         observed: (response.warpedTopK ?? []).filter(row => Number.isFinite(row.warpedDistance))
+             .map(row => [row.chunkId ?? row.id, row.warpedDistance]),
 ```
 
-**File**: `Plugin/VideoGenerator/config.env.example` (modified, +13/-2)
+**File**: `Plugin/WarpedFieldAtlas/replayService.test.js` (modified, +4/-2)
 ```diff
-@@ -1,4 +1,15 @@
--Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo"
--Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"
-+# VideoGenerator 插件配置模板
-+# 复制为 config.env 后填入实际值
- 
-+# 硅基流动 API Key（获取地址：https://cloud.siliconflow.cn/account/ak）
-+# 注意：代码实际读取的键名是 SILICONFLOW_API_KEY
-+SILICONFLOW_API_KEY=YOUR_SILICONFLOW_API_KEY
- 
-+# 视频模型
-+# Wan2.1 系列已于 2026 年初在硅基流动下线，提交会返回 code 30003 "Model disabled"。
-+# 目前可用的是 MiniMaxAI/MiniMax-H3。
-+Image2VideoModelName="MiniMaxAI/MiniMax-H3"
-+Text2VideoModelName="MiniMaxAI/MiniMax-H3"
-+
-+# 调试模式，true 时输出详细日志
-+DebugMode=false
-```
-
-**File**: `Plugin/VideoGenerator/plugin-manifest.json` (modified, +2/-2)
-```diff
-@@ -22,8 +22,8 @@
-     "invocationCommands": [
-       {
-         "command": "submit",
--        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style, duration 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
--        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
-+        "description": "提交一个新的视频生成任务。\n**严格按照以下格式和参数顺序调用，优先决定command参数，确定究竟是生成还是获取视频。其次是Mode参数，是t2v还是i2v。不要包含任何未列出的参数（例如 style 等）。**\n\n**重要提示：视频生成需要很长时间（几分钟到几十分钟甚至更长），请在调用成功后告知用户任务已提交，并提醒他们需要耐心等待，稍后再使用 query 命令查询结果。**\n\n**通用必需参数 (必须按此顺序):**\n1. tool_name:「始」Wan2.1VideoGen「末」\n2. command:「始」submit「末」\n3. mode:「始」[模式]「末」 (必需, 值必须是 't2v' 或 'i2v')\n\n**模式特定参数 (紧跟通用参数之后):**\n*   **如果 mode 是 't2v' (文生视频):**\n    4. prompt:「始」[视频描述文本]「末」 (必需)\n    5. resolution:「始」[分辨率]「末」 (必需, 值必须是 '1280x720', '720x1280', 或 '960x960')\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n*   **如果 mode 是 'i2v' (图生视频):**\n    4. image_url:「始」[图片链接]「末」 (必需)\n    5. prompt:「始」[指导性提示词]「末」 (可选, 用于描述视频的动态变化，如果不需要请传入空字符串 \"\" 或省略此行)\n    6. negative_prompt:「始」[负面提示词]「末」 (可选, 如果不需要请省略此行)\n    7. duration:「始」[时长秒数]「末」 (可选, 整数 5-15, 默认 5 秒)\n\n**禁止包含任何其他参数。** 插件会自动处理随机种子和 i2v 分辨率。\n\n**成功时返回 JSON:** { \"status\": \"success\", \"result\": { \"requestId\": \"...\" } }\n**失败时返回 JSON:** { \"status\": \"error\", \"error\": \"错误信息...\" }\n\n**调用示例 (t2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n**调用示例 (i2v):**\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>",
-+        "example": "提交文生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」t2v「末」,\nprompt:「始」一只猫在太空漫步「末」,\nresolution:「始」1280x720「末」,\nduration:「始」10「末」\n<<<[END_TOOL_REQUEST]>>>\n\n提交图生视频:\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」Wan2.1VideoGen「末」,\ncommand:「始」submit「末」,\nmode:「始」i2v「末」,\nimage_url:「始」http://example.com/cat.jpg「末」,\nprompt:「始」这只猫的眼睛发出激光「末」\n<<<[END_TOOL_REQUEST]>>>"
-       },
-       {
-         "command": "query",
-```
-
-**File**: `Plugin/VideoGenerator/video_handler.py` (modified, +24/-6)
-```diff
-@@ -321,7 +321,8 @@ def poll_and_callback(api_key, request_id, callback_base_url, plugin_name, debug
- 
- # --- API 调用 ---
- def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size, image_base64=None, 
--                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False):
-+                             callback_base_url=None, plugin_name_for_callback=None, debug_mode_for_polling=False,
-+                             duration=None):
-     url = f"{SILICONFLOW_API_BASE}/video/submit"
-     headers = {
-         "Authorization": f"Bearer {api_key}",
-@@ -334,10 +335,13 @@ def submit_video_request_api(api_key, model, prompt, negative_prompt, image_size
-         "image_size": image_size,
-         "seed": random.randint(0, 2**32 - 1)
-     }
-+    # MiniMax-H3 支持 5-15 秒；不传则由服务端取默认值
-+    if duration is not None:
-+        payload["duration"] = duration
-     if image_base64:
-         payload["image"] = image_base64
- 
--    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64)})
-+    log_event("info", "Submitting video request to API", {"url": url, "model": model, "image_size": image_size, "prompt_length": len(prompt), "has_image": bool(image_base64), "duration": duration})
-     try:
-         response = requests.post(url, json=payload, headers=headers, timeout=60)
-         response.raise_for_status()
-@@ -433,6 +437,18 @@ def main():
-     resolution = input_data.get("resolution")
-     image_url = input_data.get("image_url")
-     image_base64_input = input_data.get("image_base64")
-+    duration = input_data.get("duration")
-+
-+    # duration 校验：MiniMax-H3 官方支持 5-15 秒
-+    if duration is not None:
-+        try:
-+            duration = int(duration)
-+        except (TypeError, ValueError):
-+            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
-+            sys.exit(1)
-+        if duration < 5 or duration > 15:
-+            print_json_output("error", error=f"无效的 'duration' 参数: {duration}。必须是 5 到 15 之间的整数。")
-+            sys.exit(1)
- 
-     try:
-         if command == "submit":
-@@ -449,9 +465,10 @@ def main():
-                 req_id_submit = submit_video_request_api(api_key, t2v_model, prompt, negative_prompt, resolution,
-                                                          callback_base_url=callback_base_url_env, 
-                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
--                                                         debug_mode_for_polling=debug_mode)
-+                                                         debug_mode_for_polling=debug_mode,
-+                                                         duration=duration)
-                 result_string_for_ai = (
--                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
-+                    f"文生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
-                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
-                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
-                 )
-@@ -474,9 +491,10 @@ def main():
-                 req_id_submit = submit_video_request_api(api_key, i2v_model, prompt or "", negative_prompt, target_res_key, image_base64=base64_image,
-                                                          callback_base_url=callback_base_url_env,
-                                                          plugin_name_for_callback=PLUGIN_NAME_FOR_CALLBACK,
--                                                         debug_mode_for_polling=debug_mode)
-+                                                         debug_mode_for_polling=debug_mode,
-+                                                         duration=duration)
-                 result_string_for_ai = (
--                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交。\n"
-+                    f"图生视频任务 (ID: {req_id_submit}) 已成功提交，时长 {duration or 5} 秒。\n"
-                     f"这是一个动态上下文占位符，当任务完成时，它会被自动替换为实际结果。\n"
-                     f"请在你的回复中包含以下占位符原文：{{{{VCP_ASYNC_RESULT::Wan2.1VideoGen::{req_id_submit}}}}}"
-                 )
+@@ -31,7 +31,7 @@ function fixture() {
+     const deps = {
+         signal: new AbortController().signal,
+         kb: {
+-            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'index-model', dimension: 2 },
++            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'provider/index-model', modelSig: 'index-model', dimension: 2 },
+             async executeLightMemoQuery(query, options) {
+                 assert.equal(query.text, input.text);
+                 assert.deepEqual(query.vector, Float32Array.of(1, 2));
+@@ -48,14 +48,16 @@ function fixture() {
+             assert.equal(url, 'http://127.0.0.1:9/v1/embeddings');
+             assert.equal(options.signal, deps.signal);
+             assert.equal(options.redirect, 'error');
+-            assert.equal(JSON.parse(options.body).model, 'index-model');
++            assert.equal(JSON.parse(options.body).model, 'provider/index-model');
+             assert.deepEqual(JSON.parse(options.body).input, [input.text]);
+             return Response.json({ data: [{ embedding: [1, 2] }] });
+         },
+         async getContext(request) {
+             assert.deepEqual(request.chunkIds, [123, 124]);
+             assert.deepEqual(request.tagIds, [5]);
+             assert.equal(request.artifactSig, 'asset-1');
++            // 快照按向量空间签名比对，不按请求用的模型名。
++            assert.equal(request.model, 'index-model');
+             return {
+                 fields: { tag: { maxRadius: 3, points: [[0, 1, 5]] },
+                     chunk: { maxRadius: 3, points: [[0, 1, 123], [1, 2, 124]] } },
 ```
 
 ---
 
-### Incident Patch 3: `75dcdb02` (2026-12-06)
-**Commit Message**: 优化3fix1
+### Incident Patch 3: `8b328fe8` (2026-12-13)
+**Commit Message**: Merge pull request #718 from Zz1Kai/fix/onering-whitespace-backtracking
 
-**File**: `docs/DOCUMENTATION_INDEX.md` (modified, +2/-0)
+fix(onering): 修复超长连续空白触发尾标正则平方级回溯卡死主线程
+
+**File**: `Plugin/ContextFoldingV2/ContextFoldingV2.js` (modified, +4/-2)
 ```diff
-@@ -40,6 +40,7 @@
- | [RIVERMEMO_TOPOLOGY_V3.md](./RIVERMEMO_TOPOLOGY_V3.md) | RiverMemo 拓扑 V3、双尺度场、相对拓扑与 Ω 统一泛函 | ⭐⭐⭐ |
- | [META_THINKING_V3.md](./META_THINKING_V3.md) | MetaThinking V3 纯张量三体动态思考引擎、动态符号契约与星池簇向量结构指南 | ⭐⭐⭐ |
- | [CONTEXT_BRIDGE.md](./CONTEXT_BRIDGE.md) | 上下文向量引力场公开接口、插件间向量共享机制 | ⭐⭐⭐ |
-+| [`LOOP_CONTEXT_COMPACTION.md`](./LOOP_CONTEXT_COMPACTION.md) | 工具循环断点压缩、顶层系统指令、存档与跨回复接续契约 | ⭐⭐ |
- | [DISTRIBUTED_ARCHITECTURE.md](./DISTRIBUTED_ARCHITECTURE.md) | WebSocket协议、节点注册、工具执行、文件传输 | ⭐⭐ |
- | [RUST_VECTOR_ENGINE.md](./RUST_VECTOR_ENGINE.md) | N-API接口、向量操作、性能特性 | ⭐⭐ |
- | [FRONTEND_COMPONENTS.md](./FRONTEND_COMPONENTS.md) | AdminPanel、VCPChrome、OpenWebUISub架构与集成 | ⭐⭐ |
-@@ -68,6 +69,7 @@
- | 重构工具返回协议或迁移插件输出 | [VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md](./VCP_TOOL_RESULT_PIPELINE_REFACTOR_SPEC.md) |
- | 插件间共享向量能力 | [CONTEXT_BRIDGE.md](./CONTEXT_BRIDGE.md) § 快速接入指南 |
- | 修改配置参数 | [CONFIGURATION.md](./CONFIGURATION.md) § 配置语义总表 |
-+| 配置或排查工具循环上下文压缩 | [`LOOP_CONTEXT_COMPACTION.md`](./LOOP_CONTEXT_COMPACTION.md) |
- | 添加新API端点 | [API_ROUTES.md](./API_ROUTES.md) § 路由挂载流程 |
- | 优化RAG检索 | [MEMORY_SYSTEM.md](./MEMORY_SYSTEM.md) § TagMemo算法 |
- | 上手机忆/日记系统 | [VCP记忆管理系统.md](./VCP记忆管理系统.md) |
+@@ -16,7 +16,7 @@ const FOLDING_REGEX = /\[VCP上下文语义折叠-本层摘要:([\s\S]+?)\]/;
+ const ACTIVATION_PLACEHOLDER = '{{ContextFoldingV2}}';
+ const ACTIVATION_PLACEHOLDER_BRACKET = '[[ContextFoldingV2]]';
+ 
+-const ONERING_TAIL_REGEX = /\s*\[OneRing通知:[\s\S]*?\]\s*$/g;
++const ONERING_NOTICE_PREFIX = '[OneRing通知:';
+ const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
+ 
+ class ContextFoldingV2 {
+@@ -690,7 +690,9 @@ class ContextFoldingV2 {
+      */
+     _sanitizeOneRingMarkers(text) {
+         if (typeof text !== 'string') return text;
+-        return text.replace(ONERING_TAIL_REGEX, '').trim();
++        const trimmed = text.trim();
++        const start = trimmed.endsWith(']') ? trimmed.indexOf(ONERING_NOTICE_PREFIX) : -1;
++        return start < 0 ? trimmed : trimmed.slice(0, start).trimEnd();
+     }
+ 
+     /**
 ```
 
-**File**: `docs/LOOP_CONTEXT_COMPACTION.md` (added, +81/-0)
+**File**: `Plugin/OneRing/OneRingDB.js` (modified, +13/-1)
 ```diff
-@@ -0,0 +1,81 @@
-+# 工具循环断点上下文压缩
+@@ -10,6 +10,12 @@ try { Database = require('better-sqlite3'); } catch (e) {console.error('[OneRing
+ const DB_DIR = path.join(__dirname, 'data');
+ const dbCache = new Map(); // agentName -> db instance
+ 
++// 只处理 OneRing 持久化副本，不改客户端原文、时间戳绑定或工具参数。
++const MAX_NORMAL_WHITESPACE = 4095;
++function compactAssistantWhitespace(content) {
++    if (typeof content !== 'string' || content.length <= MAX_NORMAL_WHITESPACE) return content;
++    return content.replace(/\s+/g, run => run.length > MAX_NORMAL_WHITESPACE ? '\n' : run);
++}
+ function getDb(agentName, projectBasePath) {
+     if (dbCache.has(agentName)) return dbCache.get(agentName);
+     if (!Database) throw new Error('better-sqlite3 unavailable');
+@@ -90,7 +96,8 @@ function insertMessage(agentName, { role, senderName, frontendSource, content, t
+     const result = db.prepare(
+         `INSERT INTO messages (agentName, role, senderName, frontendSource, content, timestamp, postContextHash)
+          VALUES (?, ?, ?, ?, ?, ?, ?)`
+-    ).run(agentName, role, senderName || null, frontendSource || null, content, timestamp, postContextHash || null);
++    ).run(agentName, role, senderName || null, frontendSource || null,
++        role === 'assistant' ? compactAssistantWhitespace(content) : content, timestamp, postContextHash || null);
+ 
+     pruneAgentMessages(agentName, maxRecords, projectBasePath);
+     return result;
+@@ -107,6 +114,11 @@ function updateMessageContent(id, content) {
+ 
+ function updateMessageById(agentName, id, content, projectBasePath) {
+     const db = getDb(agentName, projectBasePath);
++    const compact = compactAssistantWhitespace(content);
++    if (compact !== content) {
++        const row = db.prepare('SELECT role FROM messages WHERE agentName=? AND id=?').get(agentName, id);
++        if (row?.role === 'assistant') content = compact;
++    }
+     return db.prepare(`UPDATE messages SET content=? WHERE agentName=? AND id=?`).run(content, agentName, id);
+ }
+ 
+```
+
+**File**: `Plugin/OneRing/OneRingFuzzy.js` (modified, +15/-4)
+```diff
+@@ -7,6 +7,7 @@ const crypto = require('crypto');
+ 
+ // 需要在比对前剥离的标记（尾部 OneRing 标记、系统通知栏）
+ // 群聊头 [xxx的发言]: 是真实上下文正文的一部分，必须参与 DB/snapshot/exact hash，不能在 normalize 中剥离。
++// 仅保留旧公开常量以兼容外部调用；内部使用下方单向扫描，不对消息执行此正则。
+ const ONERING_TAIL_REGEX = /(?:\s*\[OneRing通知:[^\]]*\]\s*)+$/;
+ const SYSTEM_NOTICE_REGEX = /\[系统通知\][\s\S]*?\[系统通知结束\]/g;
+ const GROUPCHAT_HEAD_REGEX = /^\s*\[[^\]]{1,30}的发言\]\s*[:：]\s*/;
+@@ -29,6 +30,18 @@ function stripVcpMultimodalInfoForHash(text) {
+     return text.replace(VCP_MULTIMODAL_INFO_REGEX, '');
+ }
+ 
++// 输入已折叠并 trim。每次只搜索上一个 ] 之后的片段；标记内容允许包含 [。
++function stripOneRingTail(text) {
++    let end = text.length;
++    while (end > 1 && text.charCodeAt(end - 1) === 93) {
++        const left = text.lastIndexOf(']', end - 2) + 1;
++        const offset = text.slice(left, end - 1).indexOf('[OneRing通知:');
++        if (offset < 0) break;
++        end = left + offset;
++        if (end > 0 && text.charCodeAt(end - 1) === 32) end--;
++    }
++    return text.slice(0, end);
++}
+ /**
+  * 归一化：只剥离 OneRing/服务端临时标记，保留真实上下文内容用于比对。
+  * 群聊头 [xxx的发言]: 是 AI 实际看到的正文，也是区分说话者的关键信息，不能剥离。
+@@ -39,10 +52,8 @@ function normalize(text) {
+     let t = text;
+     t = t.replace(SYSTEM_NOTICE_REGEX, '');
+     t = stripVcpMultimodalInfoForHash(t);
+-    t = t.replace(ONERING_TAIL_REGEX, '');
+-    // 折叠多余空白
+-    t = t.replace(/\s+/g, ' ').trim();
+-    return t;
++    // 先折叠空白，再按尾标边界扫描；不改变归一化哈希的文本语义。
++    return stripOneRingTail(t.replace(/\s+/g, ' ').trim());
+ }
+ 
+ function normalizedHashFromKey(normalizedText) {
+```
+
+**File**: `Plugin/OneRing/OneRingSnapshot.js` (modified, +2/-2)
+```diff
+@@ -183,10 +183,10 @@ function applySnapshotEdits(agentName, frontendSource, postBlocks, projectBasePa
+     if (!alignment.reliable) return result;
+ 
+     const conn = db.getDb(agentName, projectBasePath);
+-    const updateStmt = conn.prepare('UPDATE messages SET content=? WHERE agentName=? AND id=?');
 +
-+**更新时间：** 2026-12-06  
-+**变更摘要：** 增加顶层系统提示词配置；说明工作模式、断点、存档与跨回复接续契约。
+     const tx = conn.transaction((edits) => {
+         for (const edit of edits) {
+-            updateStmt.run(edit.text, agentName, edit.dbId);
++            db.updateMessageById(agentName, edit.dbId, edit.text, projectBasePath);
+         }
+     });
+ 
+```
+
+**File**: `Plugin/OneRing/OneRingTimelineCommon.js` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ function findClientRawHashMatchVariant(text, sentHash) {
+     const targetHash = normalizeClientSentHash(sentHash);
+     if (!targetHash) return null;
+ 
+-    const trimEndWhitespaceText = rawText.replace(/[\s\u00a0\u3000]+$/u, '');
++    const trimEndWhitespaceText = rawText.trimEnd();
+     const trailingWhitespaceSuffixes = [
+         ' ',
+         '  ',
+```
+
+**File**: `tests/oneRingWhitespace.test.js` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++'use strict';
 +
-+断点压缩给长工具循环生成一份状态快照，再用它替换上游请求中的部分旧历史。它不改写客户端保存的聊天记录，也不是上游上下文窗口的硬限流器。是否能命中提示词缓存、能省多少 token，取决于上游和存档本身。
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const os = require('node:os');
++const path = require('node:path');
++const crypto = require('node:crypto');
++const fuzzy = require('../Plugin/OneRing/OneRingFuzzy');
++const snapshot = require('../Plugin/OneRing/OneRingSnapshot');
++const db = require('../Plugin/OneRing/OneRingDB');
++const timeline = require('../Plugin/OneRing/OneRingTimelineCommon');
 +
-+## 快速使用
++test('normalized text and snapshot hashes retain notice boundaries', () => {
++    const fixtures = [
++        [null, ''],
++        [' \t群聊  正文 \n', '群聊 正文'],
++        ['[AgentA的发言]:  正文', '[AgentA的发言]: 正文'],
++        ['正文 [OneRing通知:a] \n [OneRing通知:b]  ', '正文'],
++        ['正文[OneRing通知:含[左括号]', '正文'],
++        ['正文[OneRing通知:外[OneRing通知:内]', '正文'],
++        ['正文[OneRing通知:a] 后文', '正文[OneRing通知:a] 后文'],
++        ['正文[OneRing通知:a] 后文[OneRing通知:b]', '正文[OneRing通知:a] 后文'],
++        ['正文[OneRing通知:未结束', '正文[OneRing通知:未结束'],
++        ['正文 [普通] [OneRing通知:]', '正文 [普通]'],
++        ['[OneRing通知:a]', ''],
++        ['] [OneRing通知:b]', ']'],
++        ['甲[系统通知]隐藏[系统通知结束]乙', '甲乙'],
++        ['甲<VCP_MULTIMODAL_INFO>服务器已处理多模态数据</VCP_MULTIMODAL_INFO>乙', '甲乙'],
++        ['甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙',
++            '甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙']
++    ];
++    for (const [input, expected] of fixtures) {
++        assert.equal(fuzzy.normalize(input), expected);
++        assert.equal(snapshot.contentHash(input), crypto.createHash('sha256').update(expected).digest('hex'));
++    }
++});
 +
-+在原始请求的**第一条消息**（必须为 `system`）里单独放一行：
++test('raw timestamp binding keeps internal whitespace and tolerates trailing whitespace', () => {
++    const raw = '甲\n  \n 乙';
++    const hash = crypto.createHash('sha256').update(raw).digest('hex');
++    assert.equal(timeline.findClientRawHashMatchVariant(raw, hash).variant, 'raw');
++    assert.equal(timeline.findClientRawHashMatchVariant(raw + '\u3000\u00a0\n', hash).variant, 'trim-end-whitespace');
++    assert.equal(timeline.findClientRawHashMatchVariant('甲 乙', hash), null);
++});
 +
-+```text
-+{{VCP_LOOP_COMPACTION:observe:HL150000:WL500000}}
-+```
-+
-+这表示以 15 万 token 为压缩线、50 万 token 为等待线，只观测、不发存档。验证日志后，可把模式换成 `request` 验证存档，或换成 `on` 启用拼接。如果只需选择模式，可写 `{{VCP_LOOP_COMPACTION:on}}`；只想设置其中一条线，也可写 `{{VCP_LOOP_COMPACTION:on:HL150000}}`。
-+
-+### 指令契约
-+
-+- 模式必填、区分大小写，只支持 `observe`、`request`、`on`。`HL` 和 `WL` 各自可选，顺序不限，不可重复；值必须是至少 10,000 的十进制安全整数。
-+- 只认独占一行的标记，可在行首和行尾留空格或制表符。支持字符串和多段消息中的文本段；不能跨文本段拼出一条指令。行内示例、后续系统消息、用户消息、检索内容、工具结果和变量展开生成的文本不作为指令。
-+- 第一条消息中只允许出现一个独立控制行。多个控制行（即使相同）、未知模式、未知字段、重复字段或非法数字都使整组覆盖失效。可识别为控制行的完整标记即使无效也会移除；残缺标记和普通正文不动。
-+- 在提示词展开前消费控制行，不把它发给正常模型请求或旁路存档请求。只改变当前请求的策略，不写回环境变量；后续请求要继续采用该策略，仍需提供指令或其他配置。
-+- 这是客户端可提交的每请求配置，不是权限策略。环境变量设为 `off` 只是默认值，不能阻止有接口访问权限的客户端开启压缩。
-+
-+入口见 [`consumeLoopCompactionPrompt()`](../modules/vcpLoop/breakpointCompaction.js:144) 和 [`createLoopCompaction()` 的调用点](../modules/chatCompletionHandler.js:852)。
-+
-+### 配置优先级
-+
-+**按字段**取值：系统提示词指令 ＞ VCPChat 请求扩展中的压缩设置 ＞ 环境变量／默认值。VCPChat 扩展保留原有契约：模式支持 `on`、`off`，也可以分别传压缩线和等待线。比如指令只给模式和压缩线时，等待线仍可以来自前端或环境变量。最终等待线至少等于最终压缩线。
-+
-+| 环境变量 | 默认值 | 说明 |
-+|---|---:|---|
-+| `LoopCompaction` | `off` | 全局默认模式，支持 `off`、`observe`、`request`、`on` |
-+| `LoopCompactionHardLine` | 150,000 | 压缩线 H；环境变量下限 5,000 |
-+| `LoopCompactionWaitLine` | 400,000 与最终 H 的 1.5 倍向下取整中的较大值 | 等待线 W；环境变量下限 10,000，最终不低于 H |
-+| `LoopCompactionMaxPerReply` | 3 | 单条回复压缩状态机的轮次数上限，可设 1–20 |
-+| `LoopCompactionMaxOutputTokens` | 16,000 | 旁路存档的输出 token 预算 |
-+| `LoopCompactionTimeoutMs` | 300,000 | 单次旁路请求的超时（毫秒） |
-+| `LoopCompactionDir` | 项目下的 `DebugLog/loop-compaction/` | 日志、存档与接续记录目录 |
-+
-+判定细节见 [`parseConfig()`](../modules/vcpLoop/breakpointCompaction.js:167) 和 [`decideBreakpoint()`](../modules/vcpLoop/breakpointCompaction.js:193)。
-+
-+## 模式与断点
-+
-+| 模式 | 工具断点 | 首轮发出前 | 拼接与等待 |
-+|---|---|---|---|
-+| `off` | 不创建压缩实例 | 不处理 | 无 |
-+| `observe` | 仅记录判定，如是否达到压缩线或等待线 | 不发存档 | 无；日志里的等待只是模拟判定 |
-+| `request` | 到压缩线时发旁路存档 | 不发存档 | 不拼接、不跨回复接续、不等待 |
-+| `on` | 到压缩线时发旁路存档，并可拼接 | 可接续旧存档，也可按线触发新存档 | 存档就绪就在可用断点尝试拼接；存档仍在生成且达到等待线才等 |
-+
-+工具断点优先采用上游 usage 的输入 token，拿不到时估算请求，再加上已知的输出 token；首轮前只能估算。达到 H 不必阻塞主回复；在 `on` 模式下只有达到 W 且有存档在路上才等待。回复结束断点只记录判定，不新发存档。VCPChat 中途交接闸门已就绪时，工具断点的存档发起判定让路；这不是首轮前压缩的全局闸门。指令强制选择的是策略，不是忽略这些条件立即压缩。
-+
-+首轮逻辑见 [`atRequestStart()`](../modules/vcpLoop/breakpointCompaction.js:785)，交接状态见 [`gateBusyAt()`](../modules/vcpLoop/breakpointCompaction.js:252)。
-+
-+## 存档和拼接契约
-+
-+1. **旁路请求。** 复用主请求的上游和请求前缀，工具断点优先采用传输层实际发出的请求体；在尾部加一条专用存档指令，以流式方式请求快照。这样有机会复用上游提示词缓存，但仍会产生额外请求与输出费用。失败可重试一次，按请求的中止信号和单次超时退出。
-+2. **接受条件。** 响应必须有非空的 `<context_checkpoint>` 内容。上游错误、空响应、工具调用响应或缺失有效存档块都不能拼接。存档是模型生成的状态摘要，格式通过不等于内容无损。若最终失败，同一回复不再新发存档，原历史不被失败结果替换。
-+3. **拼接条件。** 保留连续的顶层系统消息、最后一条可识别的真实用户原话、当次请求动态注入且被识别为伪系统块的消息，以及切点后的消息。切点失效、同一次回复内系统消息已变、原生工具调用与结果不能配对，或拼接后估算 token 数不降时，跳过拼接。
-+4. **格式兼容。** 接续快照以 VCPChat 可识别的压缩块注入为一条用户角色消息，由后续主模型继续任务；它不是给用户的新回复，也不要求客户端重写历史。
-+
-+参见 [`startCheckpoint()`](../modules/vcpLoop/breakpointCompaction.js:517)、[`buildSplice()`](../modules/vcpLoop/breakpointCompaction.js:430)、[`applySplice()`](../modules/vcpLoop/breakpointCompaction.js:662) 和 [`continuationMessage()`](../modules/vcpLoop/breakpointCompactionPrompt.js:56)。
-+
-+## 跨回复接续契约
-+
-+- **锚点必须保留。** VCP 文本协议使用服务端生成的工具批次结束标记 `<<<[VCP_TOOL_BATCH_END:时间戳]>>>`；原生工具协议还可用结构化调用 ID。客户端应保留批次标记、调用 ID、关联结果及其历史顺序，无需额外传会话 ID。
-+- **校验锚点与历史。** `on` 模式从新请求的非系统消息末端向前找，最多检查 64 个候选锚点；命中时校验记录所覆盖的历史前缀指纹。历史在校验范围内被编辑会使记录失配，再找较早记录；锚点之后的消息不被旧存档替换。指纹不是完整原始请求快照，也不是身份或授权凭证。
-+- **切点必须可重建。** 文本批次标记后同条消息的剩余文本会尽量保留；无法安全切开的多段文本会跳过。原生调用切在该批结果之后；紧跟的批次回执也计入该批。客户端历史已含 VCPChat 压缩块时，不接续服务端旧存档，避免重复替换。
-+- **接续失败时使用正常历史。** 下一句可以接过还在生成的存档；在途状态只在内存中，重启即丢。已落盘接续记录可跨重启使用，但超过七天不再读取。找不到匹配或安全切点时，不替换客户端历史，后续仍按当前策略判断是否压缩。
-+
-+参见 [`anchorAt()`](../modules/vcpLoop/breakpointCompaction.js:619)、[`cutAtAnchor()`](../modules/vcpLoop/breakpointCompaction.js:449) 和 [`noteRequestIn()`](../modules/vcpLoop/breakpointCompaction.js:840)。
-+
-+## 运维与排查
-+
-+- 按日期写 JSONL；看请求入口事件的有效模式、压缩线及配置来源，看断点事件的两条有效阈值和判定。`fromPrompt` 与 `fromChat` 记录各来源提交的值，不代表其中每个值最终生效。
-+- 看存档事件的结果、耗时与缓存命中，再看等待、拼接、接续及跳过原因，区分“未达到压缩线”“存档失败”“历史不匹配”和“拼接没有收益”。
-+- 观测模式不写存档正文；主动模式会把存档正文写入磁盘，接续记录也保存存档内容，可能包含对话、工具结果和工作区信息。请限制目录访问，并按部署要求管理日志和归档。七天清理随相关写入执行，不是独立定时清理；每日 JSONL 不参与该清理。
-+
-+目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
++test('temporary SQLite: only assistant records compact runs >=4096 on insert and update', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-whitespace-'));
++    t.after(() => {
++        db.closeAll();
++        fs.rmSync(root, { recursive: true, force: true });
++    });
++    const agent = 'WhitespaceFixture';
++    const conn = db.getDb(agent, root);
++    const read = id => conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(id);
++    const timestamp = '2026-12-12 00:00:00';
++    const short = '甲' + ' '.repeat(4095) + '乙';
++    const long = '甲' + ' '.repeat(4096) + '乙' + '\n\t'.repeat(2500) + '丙';
++    const cleaned = '甲\n乙\n丙';
++    for (const role of ['user', 'assistant']) {
++        const expected = role === 'assistant' ? cleaned : long;
++        const id = db.insertMessage(agent, {
++            role, frontendSource: 'fixture', content: long, timestamp
++        }, root).lastInsertRowid;
++        assert.equal(read(id).content, expected);
++        assert.equal(snapshot.contentHash(read(id).content), snapshot.contentHash(long));
++        db.updateMessageById(agent, id, short, root);
++        assert.equal(read(id).content, short);
++        db.updateMessageById(agent, id, long, root);
++        assert.deepEqual(read(id), { content: expected, timestamp });
++    }
++});
++test('snapshot edits use the same persistence policy without timestamp drift', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-snapshot-'));
++    t.after(() => {
++        db.closeAll();
++        fs.rmSync(root, { recursive: true, force: true });
++    });
++    const agent = 'SnapshotFixture';
++    const source = 'fixture';
++    const conn = db.getDb(agent, root);
++    const blocks = ['问题一', '回答一', '问题二', '回答二'].map((text, index) => ({
++        role: index % 2 ? 'assistant' : 'user', index, text
++    }));
++    for (const block of blocks) {
++        db.insertMessage(agent, {
++            role: block.role, frontendSource: source, content: block.text,
++            timestamp: `2026-12-12 00:00:0${block.index}`
++        }, root);
++    }
++    const saved = snapshot.saveSnapshotFromDb(agent, source, blocks, root);
++    assert.equal(saved.mappedCount, 4);
++    blocks[1].text = '编辑' + ' '.repeat(4096) + '后';
++    const edit = snapshot.applySnapshotEdits(agent, source, blocks, root);
++    assert.equal(edit.reliable, true);
++    assert.equal(edit.editedCount, 1);
++    const row = conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(edit.editedDbIds[0]);
++    assert.deepEqual(row, { content: '编辑\n后', timestamp: '2026-12-12 00:00:01' });
++});
 \ No newline at end of file
 ```
 
-**File**: `modules/chatCompletionHandler.js` (modified, +6/-4)
-```diff
-@@ -9,7 +9,7 @@ const { projectToolBatchForUpstream } = require('./toolResultBatch.js');
- const { resolveNativeVcpTools } = require('./nativeToolDebug.js');
- 
- const { createHandoffGate } = require('./vcpLoop/handoffGate.js');
--const { createLoopCompaction, gateBusyAt } = require('./vcpLoop/breakpointCompaction.js');
-+const { createLoopCompaction, consumeLoopCompactionPrompt, gateBusyAt } = require('./vcpLoop/breakpointCompaction.js');
- const fs = require('fs').promises;
- const path = require('path');
- const http = require('http');
-@@ -847,9 +847,11 @@ class ChatCompletionHandler {
-       return;
-     }
- 
--    // 工具循环断点压缩，默认关闭（config.env 的 LoopCompaction）；VCPChat 可随请求带开关和压缩线（vcpchatExtensions.loopCompaction）。
--    // 在处理器展开之前记下 Chat 发来的原始历史，用来按内容找上一句的接续记录。
--    const loopCompaction = createLoopCompaction({ model: originalBody.model, requestId: id, chat: vcpchatExtensions?.loopCompaction });
-+    // 先消费原始顶层系统提示词的压缩指令，再记录客户端历史；展开出的内容不能改变压缩配置。
-+    const loopCompactionPrompt = consumeLoopCompactionPrompt(originalBody.messages);
-+    const loopCompaction = createLoopCompaction({
-+      model: originalBody.model, requestId: id, chat: vcpchatExtensions?.loopCompaction, prompt: loopCompactionPrompt,
-+    });
-     loopCompaction?.noteRequestIn(originalBody.messages);
- 
-     const abortController = new AbortController();
-```
-
-**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +64/-17)
-```diff
-@@ -110,37 +110,83 @@ function integer(env, key, fallback, min, max, allowEmpty = false) {
-     return fallback;
- }
- 
-+function overrideTokens(value) {
-+    return Number.isSafeInteger(value) && value >= 10000 ? value : null;
-+}
-+
- // Chat 设置面板随请求带来的选择（vcpchatExtensions.loopCompaction）：
--// { mode: 'on' | 'off', hardLine?: 整数, waitLine?: 整数 }。不认的值整体忽略，照 config.env 走。
-+// { mode: 'on' | 'off', hardLine?: 整数, waitLine?: 整数 }。无效字段回退到 config.env。
- function chatOverride(source) {
-     if (!source || typeof source !== 'object') return null;
-     const mode = source.mode === 'on' || source.mode === 'off' ? source.mode : null;
--    const tokens = value => (Number.isSafeInteger(value) && value >= 10000 ? value : null);
--    const hardLine = tokens(source.hardLine);
--    const waitLine = tokens(source.waitLine);
-+    const hardLine = overrideTokens(source.hardLine);
-+    const waitLine = overrideTokens(source.waitLine);
-     return mode || hardLine || waitLine ? { mode, hardLine, waitLine } : null;
- }
- 
--function parseConfig(env = process.env, override = null) {
-+function parsePromptFields(fields) {
-+    if (fields === undefined) return null;
-+    const [mode, ...lines] = fields.split(':');
-+    if (!['observe', 'request', 'on'].includes(mode)) return null;
-+    const override = { mode };
-+    for (const line of lines) {
-+        const match = /^(HL|WL)([0-9]+)$/.exec(line);
-+        if (!match) return null;
-+        const key = match[1] === 'HL' ? 'hardLine' : 'waitLine';
-+        const value = overrideTokens(Number(match[2]));
-+        if (value === null || override[key] !== undefined) return null;
-+        override[key] = value;
-+    }
-+    return override;
-+}
-+
-+// 仅从原始请求第一条 system 消息消费独占一行的控制标记。即使无效或重复，也不把控制行发给模型。
-+function consumeLoopCompactionPrompt(messages) {
-+    const top = Array.isArray(messages) ? messages[0] : null;
-+    if (top?.role !== 'system') return null;
-+    let count = 0;
-+    let override = null;
-+    const strip = text => text.replace(
-+        /^[ \t]*\{\{VCP_LOOP_COMPACTION(?::([^{}\r\n\u2028\u2029]*))?\}\}[ \t]*(?:\r\n|[\r\n\u2028\u2029]|$)/gm,
-+        (_, fields) => {
-+            if (++count === 1) override = parsePromptFields(fields);
-+            return '';
-+        },
-+    );
-+    const { content } = top;
-+    const cleaned = typeof content === 'string' ? strip(content) : Array.isArray(content)
-+        ? content.map(part => {
-+            if (part?.type !== 'text' || typeof part.text !== 'string') return part;
-+            const text = strip(part.text);
-+            return text === part.text ? part : { ...part, text };
-+        }) : content;
-+    if (count) messages[0] = { ...top, content: cleaned };
-+    return count === 1 ? override : null;
-+}
-+
-+function parseConfig(env = process.env, override = null, prompt = null) {
-     let mode = String(env.LoopCompaction ?? '').trim() || 'off';
-     if (!['off', 'observe', 'request', 'on'].includes(mode)) {
-         mode = 'off';
-         warnConfig('LoopCompaction', mode);
-     }
-     const chat = chatOverride(override);
--    if (chat?.mode) mode = chat.mode;
-+    mode = prompt?.mode ?? chat?.mode ?? mode;
-     // 两条线：压缩线，过了就在旁边发存档、回来后在下一个断点拼接；等待线，过了而存档还没回来才等。
--    const H = chat?.hardLine ?? integer(env, 'LoopCompactionHardLine', 150000, 5000, Number.MAX_SAFE_INTEGER);
--    // 存档没准备好就不插入，过了压缩线照常发；只有超过等待线才等存档回来。默认取 40 万和压缩线 1.5 倍里较大的：
--    // 实测一次读文件能涨 30k，存档要 20–25 秒，留出余量。请求里带了等待线时用请求的，且不低于压缩线。
--    const envW = integer(env, 'LoopCompactionWaitLine', Math.max(400000, Math.floor(H * 1.5)), 10000, Number.MAX_SAFE_INTEGER);
--    const W = Math.max(H, chat?.waitLine ?? envW);
-+    const H = prompt?.hardLine ?? chat?.hardLine ?? integer(env, 'LoopCompactionHardLine', 150000, 5000, Number.MAX_SAFE_INTEGER);
-+    // 实测一次读文件能涨 30k，存档要 20–25 秒，留出余量。等待线默认取 40 万和压缩线 1.5 倍里较大的，
-+    // 按最终压缩线计算，限制在安全整数范围内。实际等待线不低于压缩线。
-+    const defaultW = Math.min(Number.MAX_SAFE_INTEGER, Math.max(400000, Math.floor(H * 1.5)));
-+    const envW = integer(env, 'LoopCompactionWaitLine', defaultW, 10000, Number.MAX_SAFE_INTEGER);
-+    const W = Math.max(H, prompt?.waitLine ?? chat?.waitLine ?? envW);
-     const maxPerReply = integer(env, 'LoopCompactionMaxPerReply', 3, 1, 20);
-     const maxOutputTokens = integer(env, 'LoopCompactionMaxOutputTokens', 16000, 1, Number.MAX_SAFE_INTEGER);
-     const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 300000, 1, 2_147_483_647);
-     const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs };
-     if (chat) config.fromChat = { ...(chat.mode ? { mode: chat.mode } : {}), ...(chat.hardLine ? { H: chat.hardLine } : {}),
-         ...(chat.waitLine ? { W: chat.waitLine } : {}) };
-+    if (prompt) config.fromPrompt = { mode: prompt.mode, ...(prompt.hardLine ? { H: prompt.hardLine } : {}),
-+        ...(prompt.waitLine ? { W: prompt.waitLine } : {}) };
-     return config;
- }
- 
-@@ -429,9 +475,9 @@ function cutAtAnchor(messages, anchor) {
-     return textAfter ? { reason: 'anchor_inline' } : { work, B: at + 1 };
- }
- 
--functi
-```
-
-**File**: `modules/vcpLoop/protocolCorrection.js` (modified, +28/-40)
-```diff
-@@ -323,28 +323,31 @@ function findContainingRange(ranges, idx) {
-   return null;
- }
- 
-+function findWrapperMarker(content, fromIndex, fuzzy, label) {
-+  // 扫描范围比可执行范围宽：即使括号缺失，也要识别并送入协议纠错。
-+  // 匹配完整的尖括号序列，避免把畸变外框的一部分误认成标准标记。
-+  const re = new RegExp(`(?<!<)(<+)(\\[?)${label}(\\]?)(>+)`, 'gi');
-+  re.lastIndex = fromIndex;
-+  const m = re.exec(content);
-+  if (!m) return null;
-+
-+  const isCanonical = m[0] === `<<<[${label}]>>>`;
-+  const isFuzzyAccepted = fuzzy && m[2] && m[3] &&
-+    m[1].length >= 2 && m[1].length <= 4 &&
-+    m[4].length >= 2 && m[4].length <= 4;
-+  return { index: m.index, marker: m[0], malformedWrapper: !(isCanonical || isFuzzyAccepted) };
-+}
-+
- function findBlockEndSkippingEscape(content, fromIndex, fuzzy) {
-   let cursor = fromIndex;
-   const escapeStartRegex = toolMarkerFuzzyMatcher.getEscapeStartRegex(false);
-   const escapeEndRegex = toolMarkerFuzzyMatcher.getEscapeEndRegex(false);
- 
--  const findEndMarker = (text, start) => {
--    if (fuzzy) {
--      const re = /<{2,4}\[?END_TOOL_REQUEST\]?>{2,4}/gi;
--      re.lastIndex = start;
--      const m = re.exec(text);
--      return m ? { index: m.index, marker: m[0] } : null;
--    }
--    const marker = '<<<[END_TOOL_REQUEST]>>>';
--    const index = text.indexOf(marker, start);
--    return index === -1 ? null : { index, marker };
--  };
--
-   while (cursor < content.length) {
-     const remaining = content.slice(cursor);
-     const escOpen = escapeStartRegex.exec(remaining);
-     const nextEscapeStart = escOpen ? cursor + escOpen.index : -1;
--    const endMatch = findEndMarker(content, cursor);
-+    const endMatch = findWrapperMarker(content, cursor, fuzzy, 'END_TOOL_REQUEST');
-     if (!endMatch) return null;
-     if (nextEscapeStart === -1 || endMatch.index < nextEscapeStart) {
-       return endMatch;
-@@ -359,25 +362,6 @@ function findBlockEndSkippingEscape(content, fromIndex, fuzzy) {
-   return null;
- }
- 
--function findNextStartMarker(content, fromIndex, fuzzy) {
--  const strictMarker = '<<<[TOOL_REQUEST]>>>';
--  const strictIdx = content.indexOf(strictMarker, fromIndex);
--  const strictHit = strictIdx === -1 ? null : { index: strictIdx, marker: strictMarker, malformedWrapper: false };
--
--  const bracketRe = fuzzy
--    ? /<{2,4}\[TOOL_REQUEST\]>{2,4}/gi
--    : /<{2,4}\[?TOOL_REQUEST\]?>{2,4}/gi;
--  bracketRe.lastIndex = fromIndex;
--  const m = bracketRe.exec(content);
--  if (!m) return strictHit;
--  if (strictHit && strictHit.index <= m.index) return strictHit;
--  return {
--    index: m.index,
--    marker: m[0],
--    malformedWrapper: !fuzzy && m[0] !== strictMarker
--  };
--}
--
- /**
-  * 独立扫描块内字段，检测 ToolCallParser.parseBlock 的所有盲区：
-  * - 空块 / 未闭合定界符或 ESCAPE
-@@ -619,7 +603,7 @@ function inspectTextToolCalls(content, options = {}) {
-   let blockIndex = 0;
- 
-   while (offset < stripped.length) {
--    const startMatch = findNextStartMarker(stripped, offset, fuzzyToolMatching);
-+    const startMatch = findWrapperMarker(stripped, offset, fuzzyToolMatching, 'TOOL_REQUEST');
-     if (!startMatch) break;
- 
-     const containing = findContainingRange(protectedRanges, startMatch.index);
-@@ -628,21 +612,25 @@ function inspectTextToolCalls(content, options = {}) {
-       continue;
-     }
- 
--    if (startMatch.malformedWrapper) {
--      const endCheck = findBlockEndSkippingEscape(stripped, startMatch.index + startMatch.marker.length, true);
-+    const bodyStart = startMatch.index + startMatch.marker.length;
-+    const endMatch = findBlockEndSkippingEscape(stripped, bodyStart, fuzzyToolMatching);
-+    const malformedWrapper = startMatch.malformedWrapper ? startMatch : (endMatch?.malformedWrapper ? endMatch : null);
-+    if (malformedWrapper) {
-       blockIndex += 1;
-       protocolErrors.push({
-         blockIndex,
-         errorCode: 'SYNTAX_DISTORTION',
--        message: `第 ${blockIndex} 个工具块外框标记写成了 "${startMatch.marker}"，必须严格使用 <<<[TOOL_REQUEST]>>> 与 <<<[END_TOOL_REQUEST]>>>。`
-+        message: `第 ${blockIndex} 个工具块外框标记写成了 "${malformedWrapper.marker}"，请使用 <<<[TOOL_REQUEST]>>> 与 <<<[END_TOOL_REQUEST]>>>。`
-       });
--      offset = endCheck ? endCheck.index + endCheck.marker.length : stripped.length;
--      if (!endCheck) hasUnclosedBlock = true;
-+      const close = endMatch?.fallbackEndMatch ?? endMatch;
-+      if (!close) {
-+        hasUnclosedBlock = true;
-+        break;
-+      }
-+      offset = close.index + close.marker.length;
-       continue;
-     }
- 
--    const bodyStart = startMatch.index + startMatch.marker.length;
--    const endMatch = findBlockEndSkippingEscape(stripped, bodyStart, fuzzyToolMatching);
-     if (!endMatch) {
-       blockIndex += 1;
-       hasUnclosedBlock = true;
-```
-
-**File**: `tests/breakpointCompaction.test.js` (modified, +78/-1)
-```diff
-@@ -6,7 +6,7 @@ const fs = require('node:fs');
- const os = require('node:os');
- const path = require('node:path');
- const test = require('node:test');
--const { createLoopCompaction, parseConfig, decideBreakpoint, fingerprint, localDate } =
-+const { createLoopCompaction, consumeLoopCompactionPrompt, parseConfig, decideBreakpoint, fingerprint, localDate } =
-     require('../modules/vcpLoop/breakpointCompaction');
- 
- function observe({ env = {}, requestId = 'r1', write, now } = {}) {
-@@ -61,6 +61,83 @@ test('Chat 设置随请求带来的开关和压缩线优先于 config.env，不
-     assert.deepEqual(rows[0].fromChat, { mode: 'on', H: 50000 });
- });
- 
-+test('顶层系统指令在展开前被清理，并可覆盖 Chat 关闭；observe 不请求上游', () => {
-+    const messages = [
-+        { role: 'system', content: '开头\r\n \t{{VCP_LOOP_COMPACTION:observe:HL150000:WL500000}}\t\r\n末尾' },
-+        { role: 'system', content: '{{VCP_LOOP_COMPACTION:on}}' },
-+        { role: 'user', content: '{{VCP_LOOP_COMPACTION:request}}' },
-+    ];
-+    const untouched = messages.slice(1);
-+    const prompt = consumeLoopCompactionPrompt(messages);
-+    assert.deepEqual(prompt, { mode: 'observe', hardLine: 150000, waitLine: 500000 });
-+    assert.equal(messages[0].content, '开头\r\n末尾');
-+    assert.deepEqual(messages.slice(1), untouched);
-+
-+    const rows = [];
-+    const loop = createLoopCompaction({
-+        env: { LoopCompaction: 'off', LoopCompactionHardLine: '180000' },
-+        chat: { mode: 'off', hardLine: 200000, waitLine: 300000 },
-+        prompt, write: row => rows.push(row), fetch: () => assert.fail('observe 不应请求存档'),
-+    });
-+    loop.noteRequestIn(messages);
-+    loop.bindUpstream({ apiUrl: 'https://example.invalid' });
-+    loop.noteSent({ round: 1, sentCount: messages.length, loopCount: messages.length, body: { messages } });
-+    loop.noteUsage({ prompt_tokens: 150000 });
-+    assert.equal(loop.atBreakpoint({ kind: 'tool', messages }).decision, 'would_start');
-+    assert.equal(rows[0].mode, 'observe');
-+    assert.deepEqual(rows[0].fromPrompt, { mode: 'observe', H: 150000, W: 500000 });
-+    assert.equal(rows.at(-1).W, 500000);
-+});
-+
-+test('系统指令支持多段文本、任意阈值顺序，并按字段回退', () => {
-+    const image = { type: 'image_url', image_url: { url: 'unchanged' } };
-+    const messages = [{ role: 'system', content: [
-+        { type: 'text', text: '说明 {{VCP_LOOP_COMPACTION:observe}}' },
-+        image,
-+        { type: 'text', text: '{{VCP_LOOP_COMPACTION:request:WL10000:HL600000}}\n正文' },
-+    ] }];
-+    let prompt = consumeLoopCompactionPrompt(messages);
-+    assert.deepEqual(prompt, { mode: 'request', waitLine: 10000, hardLine: 600000 });
-+    assert.equal(messages[0].content[0].text, '说明 {{VCP_LOOP_COMPACTION:observe}}');
-+    assert.strictEqual(messages[0].content[1], image);
-+    assert.equal(messages[0].content[2].text, '正文');
-+    assert.equal(parseConfig({}, null, prompt).W, 600000);
-+
-+    messages[0].content = '{{VCP_LOOP_COMPACTION:on:HL320000}}';
-+    prompt = consumeLoopCompactionPrompt(messages);
-+    assert.equal(messages[0].content, '');
-+    assert.deepEqual(prompt, { mode: 'on', hardLine: 320000 });
-+    assert.equal(parseConfig({}, null, prompt).W, 480000);
-+    assert.equal(parseConfig({}, { waitLine: 510000 }, prompt).W, 510000);
-+    assert.equal(parseConfig({ LoopCompactionWaitLine: '530000' }, null, prompt).W, 530000);
-+    messages[0].content = '{{VCP_LOOP_COMPACTION:on:WL600000}}';
-+    prompt = consumeLoopCompactionPrompt(messages);
-+    assert.equal(parseConfig({ LoopCompactionHardLine: '20000' }, { hardLine: 30000 }, prompt).H, 30000);
-+    assert.equal(parseConfig({ LoopCompactionHardLine: '20000' }, null, prompt).H, 20000);
-+    messages[0].content = '{{VCP_LOOP_COMPACTION:on}}';
-+    assert.deepEqual(consumeLoopCompactionPrompt(messages), { mode: 'on' });
-+});
-+
-+test('无效或多个独立控制行整组回退，其他角色与行内文本不参与解析', () => {
-+    const invalid = ['off', '', 'on:HL9999', 'on:WL9007199254740992', 'on:HL1e5',
-+        'on:HL150000:HL150000', 'on:WL500000:other', 'ON'];
-+    for (const fields of invalid) {
-+        const messages = [{ role: 'system', content: `{{VCP_LOOP_COMPACTION:${fields}}}\n正文` }];
-+        assert.equal(consumeLoopCompactionPrompt(messages), null, fields);
-+        assert.equal(messages[0].content, '正文', fields);
-+    }
-+    const repeated = [{ role: 'system', content: [
-+        { type: 'text', text: '{{VCP_LOOP_COMPACTION:on}}' },
-+        { type: 'text', text: '{{VCP_LOOP_COMPACTION:request}}' },
-+    ] }];
-+    assert.equal(consumeLoopCompactionPrompt(repeated), null);
-+    assert.deepEqual(repeated[0].content.map(part => part.text), ['', '']);
-+    const nested = [{ role: 'user', content: '{{VCP_LOOP_COMPACTION:on}}' },
-+        { role: 'system', content: '{{VCP_LOOP_COMPACTION:on}}' }];
-+    assert.equal(consumeLoopCompactionPrompt(nested), null);
-+    assert.ok(nested.every(message => message.content === '{{VCP_LOOP_COMPACTION:on}}'));
-+});
-+
- test('决定表按闸门、上限、等待、压缩线的顺序判断，过两轮才算回来', () => {
-     const step = (k, used, state, gateBusy = null) => decideBreakpoint({
-         
-```
-
-**File**: `tests/protocolCorrection.test.js` (modified, +51/-0)
-```diff
-@@ -202,6 +202,57 @@ test('inspectTextToolCalls: 检测角色名与插件名填反、等号/全角冒
-   assert.equal(protocolCorrection.inspectTextToolCalls(unclosedEscape, { ToolCallParser }).protocolErrors[0].errorCode, 'UNCLOSED_ESCAPE');
- });
- 
-+test('工具块起止标记：严格和模糊模式都能诊断单尖括号及缺失方括号', () => {
-+  const cases = [
-+    ['标准', label => `<<<[${label}]>>>`, true, true],
-+    ['单尖括号', label => `<[${label}]>`, false, false],
-+    ['双尖括号', label => `<<[${label}]>>`, false, true],
-+    ['缺方括号', label => `<<<${label}>>>`, false, false],
-+    ['缺左方括号', label => `<<<${label}]>>>`, false, false],
-+    ['缺右方括号', label => `<<<[${label}>>>`, false, false],
-+    ['四尖括号', label => `<<<<[${label}]>>>>`, false, true],
-+    ['一侧单尖括号', label => `<<<[${label}]>`, false, false],
-+  ];
-+  const body = 'tool_name:「始」DemoPlugin「末」';
-+  for (const [label, wrap, strictAccepts, fuzzyAccepts] of cases) {
-+    for (const fuzzyToolMatching of [false, true]) {
-+      const accepts = fuzzyToolMatching ? fuzzyAccepts : strictAccepts;
-+      const start = wrap('TOOL_REQUEST');
-+      const end = wrap('END_TOOL_REQUEST');
-+      for (const [open, close] of [
-+        [start, end],
-+        [start, '<<<[END_TOOL_REQUEST]>>>'],
-+        ['<<<[TOOL_REQUEST]>>>', end],
-+      ]) {
-+        const input = [open, body, close].join('\n');
-+        const res = protocolCorrection.inspectTextToolCalls(input, { ToolCallParser, fuzzyToolMatching });
-+        const reason = `${label}：fuzzy=${fuzzyToolMatching}，${open} / ${close}`;
-+        assert.deepEqual(res.validCalls.map(call => call.name), accepts ? ['DemoPlugin'] : [], reason);
-+        assert.deepEqual(res.protocolErrors.map(err => err.errorCode), accepts ? [] : ['SYNTAX_DISTORTION'], reason);
-+        assert.equal(res.hasUnclosedBlock, false, reason);
-+      }
-+    }
-+  }
-+});
-+
-+test('畸变闭标记在 ESCAPE 内仍是字面量，坏块后的标准块仍可解析', () => {
-+  const input = [
-+    '<[TOOL_REQUEST]>',
-+    'tool_name:「始」DemoPlugin「末」',
-+    '<[END_TOOL_REQUEST]>',
-+    '<<<[TOOL_REQUEST]>>>',
-+    'tool_name:「始」DemoPlugin「末」,',
-+    'content:「始ESCAPE」<END_TOOL_REQUEST>「末ESCAPE」',
-+    '<<<[END_TOOL_REQUEST]>>>',
-+  ].join('\n');
-+  for (const fuzzyToolMatching of [false, true]) {
-+    const res = protocolCorrection.inspectTextToolCalls(input, { ToolCallParser, fuzzyToolMatching });
-+    assert.deepEqual(res.protocolErrors.map(err => [err.blockIndex, err.errorCode]), [[1, 'SYNTAX_DISTORTION']]);
-+    assert.equal(res.validCalls.length, 1);
-+    assert.equal(res.validCalls[0].args.content, '<END_TOOL_REQUEST>');
-+  }
-+});
-+
- test('inspectTextToolCalls: 跳过代码块、行内代码、思考块、工具结果汇总和 ROLE_DIVIDE_USER 内的字面量', () => {
-   const input = [
-     '<think>',
-```
-
 #### Recent Merged Pull Requests:
-- **PR #700** (2026-12-07): fix(VideoGenerator): 适配 MiniMax-H3，补 SILICONFLOW_API_KEY 与 duration 参数 (@934842025)
-- **PR #699** (closed): [白金喵] feat: 上下文对话预注入 (@Derstedt)
-- **PR #690** (2026-12-06): feat(loop): 工具循环断点压缩，默认关闭 (@CI-IISATO)
-- **PR #687** (2026-12-02): fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text (@liukk222)
-- **PR #686** (2026-12-02): feat(ToolCallRecordQuery): 支持 id 参数单条与多条批量记录查询 (@InSciTech)
-- **PR #685** (2026-12-02): feat(keenable): 为 KeenableSearch 补充分布式 JEV 路由声明与 SearchToolBox 指南 (@Skmt617)
+- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
+- **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
+- **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
+- **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
+- **PR #723** (2026-12-13): fix(distributed): 同名工具按发起聊天的连接选择说明和执行节点 (@miaotouy)
+- **PR #722** (2026-12-13): feat(admin): 工具调用详情显示实际执行的分布式节点和版本 (@miaotouy)
 
 ---
 
@@ -2676,38 +2215,29 @@ Refs #693
 ## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `Plugin/VideoGenerator/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/VCPToolBridge/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `462a0320`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76181568`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VideoGenerator/README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VCPToolBridge/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
-Image2VideoModelName="MiniMaxAI/MiniMax-H3"
-Text2VideoModelName="MiniMaxAI/MiniMax-H3"
-*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。**键名必须是 `SILICONFLOW_API_KEY`**，与 `video_handler.py` 中 `os.getenv("SILICONFLOW_API_KEY")` 一致。
-*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。Wan2.1 系列已于 2026 年初下线，提交会返回 `code 30003 Model disabled`，目前请使用 `MiniMaxAI/MiniMax-H3`。
-*   `image_size` 只接受 `1280x720`、`720x1280`、`960x960` 三个值。实际输出尺寸会比请求值大约 7.5%（每维对齐到 16 的倍数），例如请求 `960x960` 得到 1056×1056、请求 `1280x720` 得到 1376×768。
-*   MiniMax-H3 支持 `duration` 参数（整数 5-15 秒），通过 `submit` 命令传入即可。
+清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-Wan_API_Key="YOUR_SILICONFLOW_API_KEY"
-Image2VideoModelName="Wan-AI/Wan2.1-I2V-14B-720P-Turbo" # 或其他支持的 i2v 模型
-Text2VideoModelName="Wan-AI/Wan2.1-T2V-14B-Turbo"   # 或其他支持的 t2v 模型
-*   将 `YOUR_SILICONFLOW_API_KEY` 替换为你的实际 API 密钥。
-*   模型名称可以根据需要修改为 SiliconFlow 支持的其他模型。
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `462a0320` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76181568` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

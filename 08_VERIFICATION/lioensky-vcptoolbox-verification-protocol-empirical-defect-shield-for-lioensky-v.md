@@ -4,22 +4,22 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "6190ea2d",
+  "source_version": "76181568",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T21:43:36.588Z",
+  "timestamp": "2026-12-13T16:24:45.034Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `6190ea2d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T21:43:36.588Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `76181568`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-13T16:24:45.034Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lioensky/VCPToolBox` (Commit: `6190ea2d`)
+- **Target Repository**: `lioensky/VCPToolBox` (Commit: `76181568`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T21:43:34.243Z  
+> **Harvest Timestamp**: 2026-12-13T16:24:43.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1796,11 +1796,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #715** (2026-12-11): **feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离**
-  *Symptoms*: ## 动机与背景  1. **返回结果体积失控与双份 JSON 冗余**：原版 `DailyNoteSearcher` 在面向 AI 工具调用时，不仅直接返回所有匹配日记的全文，还在返回 JSON 中同时挂载 `result.content`（汇总全文）与 `result.notes`（每篇再次包含完整 `content` 与逐行 `matches`），导致单次调用产生 250% 以上的上下文冗余；当检索命中高频词或长篇 Markdown 文档时，单次回执可达数 MB 至数十 MB，极易撑爆模型上下文窗口或触发超时。 2. **底层遍历与忽略规则缺陷**：    - 原版 `search_in_directory` 在多线程 `WalkParallel` 收集结果后，**先对随机到达的数组执行了 `truncate(max_results)`，随后才回到外层按 `last_modified` 倒序排序**，导致命中数超过上限时最新日记被随机丢弃；    - 原版误用 `WalkBuilder::add_ignore(folder_name)`（该 API 用于加载外部 gitignore 规则文件而非忽略目录名），导致 `IGNORED_FOLDERS` 配置长期静默失效；    - 原版 `DailyNoteSearcher.js` 未将 `config.env` 中的业务配置项注入请求链路。 3. **指定目录检索时的全局盲区与高并发排队饥饿**：当指定单个或多个 `folder` 检索时，缺少对其他目录命中分布的感知；且内部高频调用（如 `RAGDiaryPlugin` 的关键词预筛）与 AI 重查询共享同一执行路径时，高并发重查询会阻塞 RAG 预筛热路径。 4. **运行期目录忽略补齐**：`.gitignore` 补充忽略 `image/tool-call-records/` 目录，防止多模态工具调用记录快照误入版本控制。  ## 架构与解决方案  1. **引擎层（Rust）与呈现层（Node.js 桥）正交解耦**：    - **纯函数引擎层（`src/src/main.rs`）**：仅消费请求参数与基础环境变量，默认保持 `include_notes = true`、`folder_stats = false`（单目录检索时 `WalkBuilder` 仅遍历目标子树），确保直连 HTTP 38765 的 `RAGDiaryPlugin` 预筛/`::BM25` 与直连 stdin 的 `routes/dailyNotesRoutes.js` 管理面板 100% 零感兼容且零额外开销。    - **AI 呈现层桥接（`DailyNoteSearcher.js`）**：按 `config.env` 的 `mtimeMs` 支持免重启热加载，显式注入 `caller: "ai_tool"` 并无条件强制 `include_notes = false`，彻底剥离面向 AI 的双份 `notes` JSON 冗余。 2. **扩展 `config.env(.example)` 与多维结果返回控制**：    - `MAX_RESULTS`（默认 `50`，设为 `0` 表示无篇数上限）：严格**先按修改时间倒序排列，再执行篇数截断**，并在顶层标明总匹配篇数与当前返回篇数；    - `RETURN_MODE`（默认 `full`）：支持 `full`（全文）、`window`（关键词前后 `±WINDOW_CHARS` 字切片，基
+- **Issue #727** (2026-12-13): **feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时**
+  *Symptoms*: ## 背景  `BilibiliFetch` 批量高清抽帧时，插件可能需要 30 多秒才返回首个结果。服务端给它 60 秒执行时间，但桥接客户端此前只拿到命令清单，无法区分正在执行的同步插件和等待受理的异步任务，容易提前报超时并重复调用。  ## 改动  - 在 `get_vcp_manifests` 的 `data.plugins[]` 中带上 `pluginType`。 - 插件声明了正整数时限时，额外返回 `communication.timeout`（毫秒），只投影这一项。客户端可据此为同步任务预留结果回传时间。 - 保留现有调用格式、服务端计时和异步回执流程。旧客户端可继续按原有字段读取清单。  ## 验证  `node --test tests/vcpToolBridge.test.js`：3 项通过，覆盖清单时限导出、旧调用格式和跨节点调用边界。
 
-- **Issue #714** (2026-12-11): **feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台**
-  *Symptoms*: ## 动机与背景  当同一台宿主或分布式环境同时运行多个 Chrome Profile 隔离实例（例如 `profile_10`、`profile_22` 等多账号分身）并接入 `ChromeBridge` 时，原有实现存在两项痛点： 1. **缺少按实例精准选路能力**：原 `selectChromeClient` 仅支持按 `browserTarget`（`managed` / `user` / `distributed`）采取 FIFO 顺序取第一个连接，无法在工具调用中指定特定的 `profile` 或 `clientId`； 2. **多实例并发 `pageInfoUpdate` 串台缺陷**：原 `executeSingleCommand` 在 `pendingCommands` 注册等待 `waitForPageInfo` 时未绑定目标 `clientId`，导致任意其他在线 Chrome 实例发送 `pageInfoUpdate` 时都会误触发当前等待命令提前 `resolve`，造成跨实例页面快照张冠李戴。  ## 核心改动（纯 LF 净增 +191 / -10 行）  1. **多 Profile (`profile` / `profileId`) 与 `clientId` 精准路由（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 新增 `normalizeProfileId`：自动将 `15`、`"15"`、`"profile_15"`、`"PROFILE-15"` 统一归一化为标准 `"profile_15"`；    - `buildCommandFromParams` 与 `processToolCall` 支持单指令及批处理指令链（`profile1`、`clientId2` 等）按 `clientId` 或 `profile` 精准选路；    - 未传 `profile` / `clientId` 时 100% 保持原有 FIFO 与 `browserTarget` 默认选路；显式指定但未在线时拒绝误触发 `allowAutoCreate`，并直接返回当前在线的 `profileId(clientId)` 诊断列表。 2. **修复并发 `pageInfoUpdate` 跨客户端串台（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 在 `pendingCommands.set(bridgeRequestId, ...)` 中记录目标 `clientId: entry.clientId`；    - 在 `handleClientMessage` 处理 `pageInfoUpdate` 时严格校验 `(!pendingCmd.clientId || pendingCmd.clientId === clientId)`，确保仅目标客户端的页面更新能完成该命令。 3. **扩展端 Storage 热监听与握手同步（`Plugin/ChromeBridge/VCPChrome/background.js`）**：    - `clientHello` 握手载荷新增上报 `profileId`；    - 新增 `chrome.storage.onChanged` 监听器，支持外部脚本或控制台向 `chrome.storage.local` 动态写入 `profileId`、`manualManagedSelection`、`ser
+- **Issue #726** (2026-12-13): **Feat/warped atlas replay**
+  *Symptoms*: # feat(WarpedFieldAtlas): 双曲场图新增检索回放接口，共现边附带来源，片段显示标题，可只看日记  本 PR 在双曲场图插件上新增一个检索回放接口：用正式知识库真实执行一次查询，把这次查询在 Tag 场和 Chunk 场上的过程记录带回，供 VCPChat 的场图窗口逐步重放。同时为场图补充三项显示数据：共现边的贡献来源、片段标题、只看日记的视图。不带新参数时，原有接口的返回保持不变；普通检索的结果和返回字段也保持不变。  对应的界面在 VCPChat 的 PR「双曲场图新增检索回放，并改进图上交互」。  分支：`CI-IISATO:feat/warped-atlas-replay`。  ---  ## 新增内容  ### 一、检索回放接口  双曲场图目前可以浏览两张场图、查看单个节点。本 PR 让它还能看到一次检索是怎么走的：哪些 Tag 被点亮、能量传给了谁、为什么停下；片段如何从粗筛名单经过精算、召回、重排，成为最后那几条命中。  过程记录来自检索内核本身，不是事后重算：  1. **Tag 场**：保留下来的能量转移记录；每一轮各个门槛各拦下多少（低于点火阈值、动量耗尽、电流太小、状态数上限）；每一轮在途能量。 2. **Chunk 场**：粗筛名单；每个候选在精算阶段的结果（已算出距离、被半径界跳过、被距离界跳过、向量不可用）；已算出的距离。 3. **底图坐标**：插件子进程按本次记录涉及的节点，给出它们在两张场图上的位置和片段标题。  `POST /replay` 的约定：  - 请求体 `{ text, folder }`：一行查询文字（最多 500 字）和一本日记的名称。 - 只读，不写知识库；一次只执行一条；75 秒超时；客户端断开即中止。 - 查询向量由插件调用知识库已配置的嵌入接口取得，每次回放一次调用。 - 核对 Chunk 场快照时使用向量空间签名（`EmbeddingModelSig`，原生按它为 `.vcpwc` 命名），未配置时使用 `WhitelistEmbeddingModel`。 - 插件配置了 `WARPED_ATLAS_LIBRARY`（场图指向库副本）时返回 409，避免场图和检索用的不是同一份数据。 - 原生模块未更新、拿不到完整记录时返回 409，不用对照分支的结果顶替。  `GET /diaries` 返回库里的日记本名称，供界面选择。  ### 二、共现边的贡献来源  VCPChat 场图侧栏选中一条共现边时，有一栏“贡献来源”，读取接口返回的 `sources` 字段。本 PR 从 RiverMemo 训练产物的 `provenanceView.edges` 中，为每条有向边取贡献最大的两个日记文件，随节点详情的出边和入边一起返回。只使用产物里已有的方向性贡献记录，不按文字推断；产物里没有这一项时返回空列表。  ### 三、片段标题  片段节点原先以文件名作名称，日记文件名多以时间戳开头。本 PR 去掉文件名开头的时间戳；剩下只有序号或为空时，取正文第一句；都取不到时仍用文件名。  ### 四、只看日记  思维簇（名称以“簇”结尾的日记本）不参与日记检索。各接口新增可选参数 `scope=diary`，去掉只属于思维簇的节点，其余节点重新排布，距离仍按完整场计算。`/status` 和 `/field` 的返回多一项 `clusterNodes`，供界面决定是否显示切换。  另：`cli.js --ui` 的静态资源名单补上 `metric-slice.mjs`，命令行
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,349 +1817,379 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6190ea2d` (2026-12-12)
-**Commit Message**: 统一请求体字段体积网关
+### Incident Patch 1: `76181568` (2026-12-13)
+**Commit Message**: Merge pull request #727 from miaotouy/codex/vcp-bridge-plugin-timeout
 
-**File**: `Plugin.js` (modified, +2/-0)
+feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时
+
+**File**: `Plugin/VCPToolBridge/README.md` (modified, +2/-0)
 ```diff
-@@ -15,6 +15,7 @@ const jevToolReview = require('./modules/jevToolReview');
- const { hasFoldMarkers, buildDynamicFoldObject } = require('./modules/foldProtocol');
- const { sanitizeToolResult } = require('./modules/toolResultPrivacyGuard');
- const toolCallRecordStore = require('./modules/toolCallRecordStore');
-+const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
- const { referencesVault } = require('./modules/protectedToolArgs');
- const trust = require('./modules/trustRuntime');
- const { issueCallbackToken } = require('./modules/pluginCallbackCredential');
-@@ -1420,6 +1421,7 @@ class PluginManager extends EventEmitter {
-     }
+@@ -2,6 +2,8 @@
  
-     async processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {
-+        assertToolArgsWithinLimit(toolArgs);
-         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
-             throw new Error('Tool arguments reference a protected resource.');
-         }
+ 连接分布式 WebSocket 后发送 `get_vcp_manifests`，从 `data.plugins` 获取开放的本地插件和命令。清单与执行共用插件名、显示名过滤规则，指向其他节点的调用由分布式路由处理。
+ 
++清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
++
+ 分布式 `get_vcp_manifests` 的响应 `data.features` 含 `functionCall` 时，客户端可通过 `execute_vcp_tool` 发送 `data: {"requestId":"r1","call":{"name":"SciCalculator","arguments":{"expression":"sqrt(81)"}}}`。`call` 复用 HumanTool 的单次 JSON 调用格式，包括单条 `tool_calls`。桥继续使用分布式连接和 `vcp_tool_result` 回执。旧格式 `data: {"requestId":"r1","toolName":"SciCalculator","toolArgs":{"expression":"sqrt(81)"}}` 仍可使用；同一请求只能选一种格式。HumanTool 的独立 HTTP 监听和授权设置只适用于其 HTTP 入口。
+ 
+ 每次调用带独立的 `requestId`。异步插件先返回 `taskId`，后续进度和最终结果由桥接器发回原连接。若多个在途任务返回相同的 `taskId`，桥接器向相关请求报告冲突，并丢弃无法区分的回调。
 ```
 
-**File**: `adminServer.js` (modified, +4/-3)
+**File**: `Plugin/VCPToolBridge/index.js` (modified, +3/-0)
 ```diff
-@@ -4,6 +4,7 @@
- const trust = require('./modules/trustRuntime');
- trust.bootstrapTrust(__dirname);
- const express = require('express');
-+const { PAYLOAD_LIMIT_BYTES } = require('./modules/payloadLimits');
- 
- const path = require("path");
- const { promises: fs, existsSync } = require("fs");
-@@ -139,9 +140,9 @@ const NO_CREDENTIAL_BLOCK_DURATION = 15 * 60 * 1000; // 无凭据DDoS触发封
- const app = express();
- app.set("trust proxy", true);
- app.use(cors({ origin: "*" }));
--app.use(express.json({ limit: "300mb" }));
--app.use(express.urlencoded({ limit: "300mb", extended: true }));
--app.use(express.text({ limit: "300mb", type: "text/plain" }));
-+app.use(express.json({ limit: PAYLOAD_LIMIT_BYTES }));
-+app.use(express.urlencoded({ limit: PAYLOAD_LIMIT_BYTES, extended: true }));
-+app.use(express.text({ limit: PAYLOAD_LIMIT_BYTES, type: "text/plain" }));
- 
- // ============================================================
- // Admin Authentication Middleware (从 server.js 复制并精简)
+@@ -210,12 +210,15 @@ class VCPToolBridge {
+         const exportablePlugins = [];
+         for (const [name, plugin] of pluginManager.plugins.entries()) {
+             if (this.canExport(name, plugin)) {
++                const timeout = plugin.communication?.timeout;
+                 exportablePlugins.push({
+                     name: plugin.name,
+                     ...(plugin.agentCallable === false ? { agentCallable: false } : {}),
+                     displayName: plugin.displayName || plugin.name,
+                     description: plugin.description || "",
+                     version: plugin.version || "1.0.0",
++                    pluginType: plugin.pluginType,
++                    ...(Number.isSafeInteger(timeout) && timeout > 0 ? { communication: { timeout } } : {}),
+                     capabilities: {
+                         invocationCommands: plugin.capabilities.invocationCommands,
+                         ...(name === 'VCPContextBridge' && pluginManager.getServiceModule?.(name)?.listMacros
 ```
 
-**File**: `config.env.example` (modified, +3/-0)
+**File**: `tests/vcpToolBridge.test.js` (modified, +15/-0)
 ```diff
-@@ -15,6 +15,9 @@
- # Image_Key: 访问VCP图片服务时需要提供的密码，同样用于安全保护。
- # File_Key: 访问VCP插件生成文档服务时需要提供的密码，同样用于安全保护。
+@@ -50,6 +50,21 @@ const manifest = (name, description) => ({
+     capabilities: { invocationCommands: [{ command: 'Read', description }] }
+ });
  
-+# 主服务和独立管理面板的 HTTP 请求体、单次工具调用的 JSON 参数共用此上限（MiB）。
-+# 仅接受正整数；未设置或无效时使用 300。修改后需重启相关服务。
-+# VCP_PAYLOAD_LIMIT_MB=300
- PORT=6005
- Image_Key=YOUR_IMAGE_KEY_SUCH_AS_Images_aBcDeFgHiJk
- File_Key=YOUR_FILE_KEY_SUCH_AS_123456
-```
-
-**File**: `modules/payloadLimits.js` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+'use strict';
-+
-+const MIB = 1024 * 1024;
-+const DEFAULT_PAYLOAD_LIMIT_MIB = 300;
-+const configuredMiB = Number(process.env.VCP_PAYLOAD_LIMIT_MB);
-+const PAYLOAD_LIMIT_BYTES = Number.isSafeInteger(configuredMiB * MIB)
-+  && Number.isSafeInteger(configuredMiB) && configuredMiB > 0
-+  ? configuredMiB * MIB
-+  : DEFAULT_PAYLOAD_LIMIT_MIB * MIB;
-+
-+function assertToolArgsWithinLimit(args, limitBytes = PAYLOAD_LIMIT_BYTES) {
-+  let bytes = 0;
-+  const ancestors = new Set();
-+
-+  function add(size) {
-+    bytes += size;
-+    if (bytes > limitBytes) {
-+      const error = new Error(`Tool arguments exceed the ${limitBytes}-byte payload limit.`);
-+      error.code = 'TOOL_ARGS_TOO_LARGE';
-+      throw error;
-+    }
-+  }
-+
-+  function addString(value) {
-+    add(2); // Quotes.
-+    // Encode in bounded chunks so validating a large string doesn't allocate a second full copy.
-+    for (let start = 0; start < value.length;) {
-+      let end = Math.min(start + 8192, value.length);
-+      const last = value.charCodeAt(end - 1);
-+      const next = value.charCodeAt(end);
-+      if (last >= 0xd800 && last <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) end++;
-+      add(Buffer.byteLength(JSON.stringify(value.slice(start, end))) - 2);
-+      start = end;
-+    }
-+  }
-+
-+  function visit(value, key, beforeValue) {
-+    if (value != null && typeof value.toJSON === 'function') value = value.toJSON(key);
-+    // Object properties of these types are omitted; array callers count them as null.
-+    if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return false;
-+    beforeValue?.();
-+
-+    if (typeof value === 'string') {
-+      addString(value);
-+    } else if (value === null || typeof value !== 'object' || value instanceof Number
-+      || value instanceof String || value instanceof Boolean) {
-+      add(Buffer.byteLength(JSON.stringify(value)));
-+    } else {
-+      if (ancestors.has(value)) throw new TypeError('Tool arguments must be JSON-serializable.');
-+      ancestors.add(value);
-+      add(2); // Brackets or braces.
-+      if (Array.isArray(value)) {
-+        const length = value.length;
-+        for (let i = 0; i < length; i++) {
-+          if (i > 0) add(1);
-+          if (!visit(value[i], String(i))) add(4);
-+        }
-+      } else {
-+        let first = true;
-+        for (const key of Object.keys(value)) {
-+          visit(value[key], key, () => {
-+            if (!first) add(1);
-+            first = false;
-+            addString(key);
-+            add(1); // Colon.
-+          });
-+        }
-+      }
-+      ancestors.delete(value);
-+    }
-+    return true;
-+  }
-+
-+  try {
-+    visit(args ?? {}, '');
-+  } catch (error) {
-+    if (error.code === 'TOOL_ARGS_TOO_LARGE') throw error;
-+    throw new TypeError('Tool arguments must be JSON-serializable.');
-+  }
-+}
-+
-+module.exports = { PAYLOAD_LIMIT_BYTES, assertToolArgsWithinLimit };
-\ No newline at end of file
-```
-
-**File**: `modules/vcpLoop/toolExecutor.js` (modified, +14/-0)
-```diff
-@@ -6,6 +6,7 @@ const { pathToFileURL } = require('url');
- const { cosineSimilarity } = require('../../EmbeddingUtils');
- const { findLastRealUserMessage } = require('../messageProcessor');
- const toolCallRecordStore = require('../toolCallRecordStore');
-+const { assertToolArgsWithinLimit } = require('../payloadLimits');
- const { referencesVault } = require('../protectedToolArgs');
- const jevRiverReranker = require('../jevRiverReranker'); // river semantic:N 的级联第二阶段
- const jevToolCallExp = require('../jevToolCallExp');
-@@ -217,6 +218,11 @@ class ToolExecutor {
-    */
-   async execute(toolCall, clientIp, contextMessages = [], executionMeta = {}) {
-     const { name, args, river, vref, archeryNoReply } = toolCall;
-+    try {
-+      assertToolArgsWithinLimit(args);
-+    } catch (error) {
-+      return this._createErrorResult(name, error.message);
-+    }
-     if (referencesVault(args)) return this._createErrorResult(name, 'Tool arguments reference a protected resource.');
-     if (toolCall[JEV_PLANNING_ERROR]) {
-       return this._createErrorResult(name, toolCall[JEV_PLANNING_ERROR]);
-@@ -373,6 +379,14 @@ class ToolExecutor {
-       }
-     }
- 
-+    // Context injection can enlarge otherwise valid arguments before recording or scheduling.
-+    if (river || vref) {
-+      try {
-+        assertToolArgsWithinLimit(args);
-+      } catch (error) {
-+        return this._createErrorResult(name, error.message);
-+      }
-+    }
-     const recordHandle = toolCallRecordStore.beginRecord({
-       toolName: name,
-       args,
-```
-
-**File**: `server.js` (modified, +4/-3)
-```diff
-@@ -5,6 +5,7 @@ const { createLocalHumanTool } = require('./modules/localHumanTool');
- const { once } = require('node:events');
- trust.bootstrapTrust(__dirname);
- const express = require('express');
-+const { PAYLOAD_LIMIT_BYTES } = require('./modules/payloadLimits');
- const schedule = require('node-schedule');
- const lunarCalendar = require('chinese-lunar-calendar');
- const dayjs = require('dayjs');
-@@ -620,9 +621,9 @@ app.set('trust proxy', true); // 新增：信任代理，以便正确解析 X-Fo
- app.use(cors({ origin: '*' })); // 启用 CORS，允许所有来源的跨域请求，方便本地文件调试
- 
- // 在路由决策之前解析请求体，以便 req.body 可用
--app.use(express.json({ limit: '300mb' }));
--app.use(express.urlencoded({ limit: '300mb', extended: true }));
--app.use(express.text({ limit: '300mb', type: 'text/plain' })); // 新增：用于处理纯文本请求体
-+app.use(express.json({ limit: PAYLOAD_LIMIT_BYTES }));
-+app.use(express.urlencoded({ limit: PAYLOAD_LIMIT_BYTES, extended: true }));
-+app.use(express.text({ limit: PAYLOAD_LIMIT_BYTES, type: 'text/plain' }));
- 
- // 新增：IP追踪中间件
- app.use((req, res, next) => {
-```
-
-**File**: `tests/approvalFeedbackPassthrough.test.js` (modified, +43/-1)
-```diff
-@@ -10,6 +10,7 @@ const fs = require('node:fs');
- const path = require('node:path');
- const vm = require('node:vm');
- const acorn = require('acorn');
-+const { assertToolArgsWithinLimit } = require('../modules/payloadLimits');
- 
- const PLUGIN_SOURCE = fs.readFileSync(
-     path.join(__dirname, '..', 'Plugin.js'),
-@@ -376,6 +377,39 @@ test('允许后执行失败：错误文本仍包含允许留言', () => {
- 
- const PROCESS_TOOL_BODY = extractMethodBody(PLUGIN_AST, PLUGIN_SOURCE, 'processToolCall');
- 
-+test('oversized tool args are rejected before recording, scheduling or dispatch', async () => {
-+    const args = { timely_contact: '2030-01-01', content: '中'.repeat(100) };
-+    const checkLimit = value => assertToolArgsWithinLimit(value, 64);
-+    const sandbox = {
-+        assertToolArgsWithinLimit: checkLimit,
-+        referencesVault: () => false,
-+        JEV_PLANNING_ERROR: Symbol('planning error'),
-+        jevToolCallExp: { isVirtualToolName: () => false },
-+        toolCallRecordStore: { beginRecord: () => assert.fail('must not record oversized args') }
-+    };
-+    const runPlugin = vm.runInNewContext(
-+        `(async function (toolName, toolArgs, requestIp, sourceNode, executionOptions = {}) {${PROCESS_TOOL_BODY}})`,
-+        sandbox
-+    );
-+    await assert.rejects(runPlugin('DemoTool', args), { code: 'TOOL_ARGS_TOO_LARGE' });
-+
-+    const executeBody = extractMethodBody(EXECUTOR_AST, EXECUTOR_SOURCE, 'execute');
-+    const execute = vm.runInNewContext(
-+        `(async function (toolCall, clientIp, contextMessages, executionMeta) {${executeBody}})`,
-+        sandbox
-+    );
-+    const executor = {
-+        _createErrorResult: (_name, message) => ({ success: false, error: message }),
-+        _scheduleTimedToolCall: () => assert.fail('must not schedule oversized args'),
-+        _resolveVRefFiles: async () => ['file:///' + 'x'.repeat(100)]
-+    };
-+    const expected = { success: false, error: 'Tool arguments exceed the 64-byte payload limit.' };
-+    assert.deepEqual(await execute.call(executor, { name: 'DemoTool', args }), expected);
-+    assert.deepEqual(await execute.call(executor, {
-+        name: 'DemoTool', args: { timely_contact: '2030-01-01' }, vref: 'lookup'
-+    }), expected);
++test('manifest exports plugin type and only the declared positive timeout from communication', async () => {
++    const sync = { ...manifest('Snapshot', 'snapshot'), pluginType: 'synchronous',
++        communication: { protocol: 'stdio', timeout: 90000 } };
++    const asyncPlugin = { ...manifest('Render', 'render'), pluginType: 'asynchronous',
++        communication: { protocol: 'stdio', timeout: 0 } };
++    const plugins = new Map([[sync.name, sync], [asyncPlugin.name, asyncPlugin]]);
++    let reply;
++    const instance = Object.create(bridge);
++    instance.wss = { sendMessageToClient: (_, packet) => { reply = packet.data; } };
++    await instance.handleGetManifests('dist-fixture', { data: { requestId: 'list' } }, { plugins });
++    assert.deepEqual(reply.plugins.map(({ pluginType, communication }) => [pluginType, communication]), [
++        ['synchronous', { timeout: 90000 }], ['asynchronous', undefined]
++    ]);
 +});
 +
- test('真实工具审核链：普通、富内容、裸数组、短路、异常均携带允许留言且不污染参数', async () => {
-     const image = { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } };
-     const cases = [
-@@ -392,6 +426,14 @@ test('真实工具审核链：普通、富内容、裸数组、短路、异常
-             `(async function processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {${PROCESS_TOOL_BODY}})`,
-             {
-                 console, setTimeout, clearTimeout,
-+                process: { platform: process.platform },
-+                assertToolArgsWithinLimit,
-+                referencesVault: () => false,
-+                trust: {
-+                    shellInputReferencesVaultDirectory: () => false,
-+                    containsVaultMarker: () => false
-+                },
-+                jevToolReview: { review: async () => null },
-                 resolveArgsFileUrls: async () => {},
-                 buildToolChangePreview: () => null,
-                 getFormattedLocalTimestamp: () => 'test-time',
-@@ -426,7 +468,7 @@ test('真实工具审核链：普通、富内容、裸数组、短路、异常
-             result = await run.call(ctx, 'DemoTool', { command: 'read' });
-             assert.equal(output.error, undefined);
-         } catch (error) {
--            assert.equal(output.error, true);
-+            if (!output.error) throw error;
-             result = JSON.parse(error.message);
-         }
-         assert.equal(result.__vcpApprovalFeedback, '审核留言');
+ test('bridge only executes exported local plugins; ambiguous task ids settle both callers without sharing results', async () => {
+     const replies = [], executed = [];
+     const pm = new EventEmitter();
 ```
 
-**File**: `tests/payloadLimits.test.js` (added, +40/-0)
+---
+
+### Incident Patch 2: `dc12888b` (2026-12-13)
+**Commit Message**: fix(WarpedFieldAtlas): 回放按向量空间签名核对片段场快照
+
+片段场快照按 EmbeddingModelSig 命名；WhitelistEmbeddingModel 带服务商前缀
+（例如 google/…）而签名不带时，回放一直返回 409。改为先用签名、未配置时退回模型名。
+
+**File**: `Plugin/WarpedFieldAtlas/lib/replayService.js` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,40 @@
+@@ -103,7 +103,8 @@ async function runLiveReplay({ text, folder }, { kb, getDiaries, getContext, sig
+     result.queryRadius = response.warpedRiver?.diagnostics?.chunkRouting?.queryRadius
+         ?? response.diagnostics?.warpedChunks?.queryRadius;
+     const context = await getContext({
+-        folder, tagIds, chunkIds, model: kb.config.model, vector, queryRadius: result.queryRadius,
++        // 片段场快照按向量空间签名（EmbeddingModelSig）命名，不是请求嵌入时用的模型名；两者可以不同（例如模型名带服务商前缀）。
++        folder, tagIds, chunkIds, model: kb.config.modelSig || kb.config.model, vector, queryRadius: result.queryRadius,
+         artifactSig: observation?.artifactSig,
+         observed: (response.warpedTopK ?? []).filter(row => Number.isFinite(row.warpedDistance))
+             .map(row => [row.chunkId ?? row.id, row.warpedDistance]),
+```
+
+**File**: `Plugin/WarpedFieldAtlas/replayService.test.js` (modified, +4/-2)
+```diff
+@@ -31,7 +31,7 @@ function fixture() {
+     const deps = {
+         signal: new AbortController().signal,
+         kb: {
+-            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'index-model', dimension: 2 },
++            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'provider/index-model', modelSig: 'index-model', dimension: 2 },
+             async executeLightMemoQuery(query, options) {
+                 assert.equal(query.text, input.text);
+                 assert.deepEqual(query.vector, Float32Array.of(1, 2));
+@@ -48,14 +48,16 @@ function fixture() {
+             assert.equal(url, 'http://127.0.0.1:9/v1/embeddings');
+             assert.equal(options.signal, deps.signal);
+             assert.equal(options.redirect, 'error');
+-            assert.equal(JSON.parse(options.body).model, 'index-model');
++            assert.equal(JSON.parse(options.body).model, 'provider/index-model');
+             assert.deepEqual(JSON.parse(options.body).input, [input.text]);
+             return Response.json({ data: [{ embedding: [1, 2] }] });
+         },
+         async getContext(request) {
+             assert.deepEqual(request.chunkIds, [123, 124]);
+             assert.deepEqual(request.tagIds, [5]);
+             assert.equal(request.artifactSig, 'asset-1');
++            // 快照按向量空间签名比对，不按请求用的模型名。
++            assert.equal(request.model, 'index-model');
+             return {
+                 fields: { tag: { maxRadius: 3, points: [[0, 1, 5]] },
+                     chunk: { maxRadius: 3, points: [[0, 1, 123], [1, 2, 124]] } },
+```
+
+---
+
+### Incident Patch 3: `8b328fe8` (2026-12-13)
+**Commit Message**: Merge pull request #718 from Zz1Kai/fix/onering-whitespace-backtracking
+
+fix(onering): 修复超长连续空白触发尾标正则平方级回溯卡死主线程
+
+**File**: `Plugin/ContextFoldingV2/ContextFoldingV2.js` (modified, +4/-2)
+```diff
+@@ -16,7 +16,7 @@ const FOLDING_REGEX = /\[VCP上下文语义折叠-本层摘要:([\s\S]+?)\]/;
+ const ACTIVATION_PLACEHOLDER = '{{ContextFoldingV2}}';
+ const ACTIVATION_PLACEHOLDER_BRACKET = '[[ContextFoldingV2]]';
+ 
+-const ONERING_TAIL_REGEX = /\s*\[OneRing通知:[\s\S]*?\]\s*$/g;
++const ONERING_NOTICE_PREFIX = '[OneRing通知:';
+ const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
+ 
+ class ContextFoldingV2 {
+@@ -690,7 +690,9 @@ class ContextFoldingV2 {
+      */
+     _sanitizeOneRingMarkers(text) {
+         if (typeof text !== 'string') return text;
+-        return text.replace(ONERING_TAIL_REGEX, '').trim();
++        const trimmed = text.trim();
++        const start = trimmed.endsWith(']') ? trimmed.indexOf(ONERING_NOTICE_PREFIX) : -1;
++        return start < 0 ? trimmed : trimmed.slice(0, start).trimEnd();
+     }
+ 
+     /**
+```
+
+**File**: `Plugin/OneRing/OneRingDB.js` (modified, +13/-1)
+```diff
+@@ -10,6 +10,12 @@ try { Database = require('better-sqlite3'); } catch (e) {console.error('[OneRing
+ const DB_DIR = path.join(__dirname, 'data');
+ const dbCache = new Map(); // agentName -> db instance
+ 
++// 只处理 OneRing 持久化副本，不改客户端原文、时间戳绑定或工具参数。
++const MAX_NORMAL_WHITESPACE = 4095;
++function compactAssistantWhitespace(content) {
++    if (typeof content !== 'string' || content.length <= MAX_NORMAL_WHITESPACE) return content;
++    return content.replace(/\s+/g, run => run.length > MAX_NORMAL_WHITESPACE ? '\n' : run);
++}
+ function getDb(agentName, projectBasePath) {
+     if (dbCache.has(agentName)) return dbCache.get(agentName);
+     if (!Database) throw new Error('better-sqlite3 unavailable');
+@@ -90,7 +96,8 @@ function insertMessage(agentName, { role, senderName, frontendSource, content, t
+     const result = db.prepare(
+         `INSERT INTO messages (agentName, role, senderName, frontendSource, content, timestamp, postContextHash)
+          VALUES (?, ?, ?, ?, ?, ?, ?)`
+-    ).run(agentName, role, senderName || null, frontendSource || null, content, timestamp, postContextHash || null);
++    ).run(agentName, role, senderName || null, frontendSource || null,
++        role === 'assistant' ? compactAssistantWhitespace(content) : content, timestamp, postContextHash || null);
+ 
+     pruneAgentMessages(agentName, maxRecords, projectBasePath);
+     return result;
+@@ -107,6 +114,11 @@ function updateMessageContent(id, content) {
+ 
+ function updateMessageById(agentName, id, content, projectBasePath) {
+     const db = getDb(agentName, projectBasePath);
++    const compact = compactAssistantWhitespace(content);
++    if (compact !== content) {
++        const row = db.prepare('SELECT role FROM messages WHERE agentName=? AND id=?').get(agentName, id);
++        if (row?.role === 'assistant') content = compact;
++    }
+     return db.prepare(`UPDATE messages SET content=? WHERE agentName=? AND id=?`).run(content, agentName, id);
+ }
+ 
+```
+
+**File**: `Plugin/OneRing/OneRingFuzzy.js` (modified, +15/-4)
+```diff
+@@ -7,6 +7,7 @@ const crypto = require('crypto');
+ 
+ // 需要在比对前剥离的标记（尾部 OneRing 标记、系统通知栏）
+ // 群聊头 [xxx的发言]: 是真实上下文正文的一部分，必须参与 DB/snapshot/exact hash，不能在 normalize 中剥离。
++// 仅保留旧公开常量以兼容外部调用；内部使用下方单向扫描，不对消息执行此正则。
+ const ONERING_TAIL_REGEX = /(?:\s*\[OneRing通知:[^\]]*\]\s*)+$/;
+ const SYSTEM_NOTICE_REGEX = /\[系统通知\][\s\S]*?\[系统通知结束\]/g;
+ const GROUPCHAT_HEAD_REGEX = /^\s*\[[^\]]{1,30}的发言\]\s*[:：]\s*/;
+@@ -29,6 +30,18 @@ function stripVcpMultimodalInfoForHash(text) {
+     return text.replace(VCP_MULTIMODAL_INFO_REGEX, '');
+ }
+ 
++// 输入已折叠并 trim。每次只搜索上一个 ] 之后的片段；标记内容允许包含 [。
++function stripOneRingTail(text) {
++    let end = text.length;
++    while (end > 1 && text.charCodeAt(end - 1) === 93) {
++        const left = text.lastIndexOf(']', end - 2) + 1;
++        const offset = text.slice(left, end - 1).indexOf('[OneRing通知:');
++        if (offset < 0) break;
++        end = left + offset;
++        if (end > 0 && text.charCodeAt(end - 1) === 32) end--;
++    }
++    return text.slice(0, end);
++}
+ /**
+  * 归一化：只剥离 OneRing/服务端临时标记，保留真实上下文内容用于比对。
+  * 群聊头 [xxx的发言]: 是 AI 实际看到的正文，也是区分说话者的关键信息，不能剥离。
+@@ -39,10 +52,8 @@ function normalize(text) {
+     let t = text;
+     t = t.replace(SYSTEM_NOTICE_REGEX, '');
+     t = stripVcpMultimodalInfoForHash(t);
+-    t = t.replace(ONERING_TAIL_REGEX, '');
+-    // 折叠多余空白
+-    t = t.replace(/\s+/g, ' ').trim();
+-    return t;
++    // 先折叠空白，再按尾标边界扫描；不改变归一化哈希的文本语义。
++    return stripOneRingTail(t.replace(/\s+/g, ' ').trim());
+ }
+ 
+ function normalizedHashFromKey(normalizedText) {
+```
+
+**File**: `Plugin/OneRing/OneRingSnapshot.js` (modified, +2/-2)
+```diff
+@@ -183,10 +183,10 @@ function applySnapshotEdits(agentName, frontendSource, postBlocks, projectBasePa
+     if (!alignment.reliable) return result;
+ 
+     const conn = db.getDb(agentName, projectBasePath);
+-    const updateStmt = conn.prepare('UPDATE messages SET content=? WHERE agentName=? AND id=?');
++
+     const tx = conn.transaction((edits) => {
+         for (const edit of edits) {
+-            updateStmt.run(edit.text, agentName, edit.dbId);
++            db.updateMessageById(agentName, edit.dbId, edit.text, projectBasePath);
+         }
+     });
+ 
+```
+
+**File**: `Plugin/OneRing/OneRingTimelineCommon.js` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ function findClientRawHashMatchVariant(text, sentHash) {
+     const targetHash = normalizeClientSentHash(sentHash);
+     if (!targetHash) return null;
+ 
+-    const trimEndWhitespaceText = rawText.replace(/[\s\u00a0\u3000]+$/u, '');
++    const trimEndWhitespaceText = rawText.trimEnd();
+     const trailingWhitespaceSuffixes = [
+         ' ',
+         '  ',
+```
+
+**File**: `tests/oneRingWhitespace.test.js` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
 +'use strict';
 +
 +const test = require('node:test');
 +const assert = require('node:assert/strict');
-+const { readFileSync } = require('node:fs');
-+const vm = require('node:vm');
-+const { assertToolArgsWithinLimit } = require('../modules/payloadLimits');
++const fs = require('node:fs');
++const os = require('node:os');
++const path = require('node:path');
++const crypto = require('node:crypto');
++const fuzzy = require('../Plugin/OneRing/OneRingFuzzy');
++const snapshot = require('../Plugin/OneRing/OneRingSnapshot');
++const db = require('../Plugin/OneRing/OneRingDB');
++const timeline = require('../Plugin/OneRing/OneRingTimelineCommon');
 +
-+test('shared payload limit defaults to 300 MiB and accepts a positive integer override', () => {
-+  const source = readFileSync(require.resolve('../modules/payloadLimits'), 'utf8');
-+  for (const [configured, expected] of [
-+    [undefined, 300], ['0', 300], ['-1', 300], ['0.5', 300], ['invalid', 300], ['12', 12]
-+  ]) {
-+    const module = { exports: {} };
-+    vm.runInNewContext(source, { module, process: { env: { VCP_PAYLOAD_LIMIT_MB: configured } } });
-+    assert.equal(module.exports.PAYLOAD_LIMIT_BYTES, expected * 1024 * 1024);
-+  }
++test('normalized text and snapshot hashes retain notice boundaries', () => {
++    const fixtures = [
++        [null, ''],
++        [' \t群聊  正文 \n', '群聊 正文'],
++        ['[AgentA的发言]:  正文', '[AgentA的发言]: 正文'],
++        ['正文 [OneRing通知:a] \n [OneRing通知:b]  ', '正文'],
++        ['正文[OneRing通知:含[左括号]', '正文'],
++        ['正文[OneRing通知:外[OneRing通知:内]', '正文'],
++        ['正文[OneRing通知:a] 后文', '正文[OneRing通知:a] 后文'],
++        ['正文[OneRing通知:a] 后文[OneRing通知:b]', '正文[OneRing通知:a] 后文'],
++        ['正文[OneRing通知:未结束', '正文[OneRing通知:未结束'],
++        ['正文 [普通] [OneRing通知:]', '正文 [普通]'],
++        ['[OneRing通知:a]', ''],
++        ['] [OneRing通知:b]', ']'],
++        ['甲[系统通知]隐藏[系统通知结束]乙', '甲乙'],
++        ['甲<VCP_MULTIMODAL_INFO>服务器已处理多模态数据</VCP_MULTIMODAL_INFO>乙', '甲乙'],
++        ['甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙',
++            '甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙']
++    ];
++    for (const [input, expected] of fixtures) {
++        assert.equal(fuzzy.normalize(input), expected);
++        assert.equal(snapshot.contentHash(input), crypto.createHash('sha256').update(expected).digest('hex'));
++    }
 +});
 +
-+test('tool argument limit counts compact JSON in UTF-8, including keys, escapes and emoji', () => {
-+  const shared = { '键': '中\n"\\' };
-+  for (const args of [
-+    {},
-+    { shared, list: [shared, undefined, null, true, NaN, 17], ignored: undefined },
-+    { url: 'file:///large.bin', timestamp: new Date(0) },
-+    { text: 'a'.repeat(8191) + '😀' + '\ud800' + '\ud800' + '\udc00' },
-+    { text: 'a'.repeat(8191) + '\ud800' + 'x' + '😀' }
-+  ]) {
-+    const bytes = Buffer.byteLength(JSON.stringify(args));
-+    assert.doesNotThrow(() => assertToolArgsWithinLimit(args, bytes));
-+    assert.throws(() => assertToolArgsWithinLimit(args, bytes - 1), { code: 'TOOL_ARGS_TOO_LARGE' });
-+  }
++test('raw timestamp binding keeps internal whitespace and tolerates trailing whitespace', () => {
++    const raw = '甲\n  \n 乙';
++    const hash = crypto.createHash('sha256').update(raw).digest('hex');
++    assert.equal(timeline.findClientRawHashMatchVariant(raw, hash).variant, 'raw');
++    assert.equal(timeline.findClientRawHashMatchVariant(raw + '\u3000\u00a0\n', hash).variant, 'trim-end-whitespace');
++    assert.equal(timeline.findClientRawHashMatchVariant('甲 乙', hash), null);
 +});
 +
-+test('overlimit errors do not echo tool argument content', () => {
-+  assert.throws(
-+    () => assertToolArgsWithinLimit({ secret: 'should-not-appear'.repeat(10000) }, 32),
-+    { code: 'TOOL_ARGS_TOO_LARGE', message: 'Tool arguments exceed the 32-byte payload limit.' }
-+  );
++test('temporary SQLite: only assistant records compact runs >=4096 on insert and update', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-whitespace-'));
++    t.after(() => {
++        db.closeAll();
++        fs.rmSync(root, { recursive: true, force: true });
++    });
++    const agent = 'WhitespaceFixture';
++    const conn = db.getDb(agent, root);
++    const read = id => conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(id);
++    const timestamp = '2026-12-12 00:00:00';
++    const short = '甲' + ' '.repeat(4095) + '乙';
++    const long = '甲' + ' '.repeat(4096) + '乙' + '\n\t'.repeat(2500) + '丙';
++    const cleaned = '甲\n乙\n丙';
++    for (const role of ['user', 'assistant']) {
++        const expected = role === 'assistant' ? cleaned : long;
++        const id = db.insertMessage(agent, {
++            role, frontendSource: 'fixture', content: long, timestamp
++        }, root).lastInsertRowid;
++        assert.equal(read(id).content, expected);
++        assert.equal(snapshot.contentHash(read(id).content), snapshot.contentHash(long));
++        db.updateMessageById(agent, id, short, root);
++        assert.equal(read(id).content, short);
++        db.updateMessageById(agent, id, long, root);
++        assert.deepEqual(read(id), { content: expected, timestamp });
++    }
++});
++test('snapshot edits use the same persistence policy without timestamp drift', t => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-snapshot-'));
++    t.after(() => {
++        db.closeAll();
++        fs.rmSync(root, { recursive: true, force: true });
++    });
++    const agent = 'SnapshotFixture';
++    const source = 'fixture';
++    const conn = db.getDb(agent, root);
++    const blocks = ['问题一', '回答一', '问题二', '回答二'].map((text, index) => ({
++        role: index % 2 ? 'assistant' : 'user', index, text
++    }));
++    for (const block of blocks) {
++        db.insertMessage(agent, {
++            role: block.role, frontendSource: source, content: block.text,
++            timestamp: `2026-12-12 00:00:0${block.index}`
++        }, root);
++    }
++    const saved = snapshot.saveSnapshotFromDb(agent, source, blocks, root);
++    assert.equal(saved.mappedCount, 4);
++    blocks[1].text = '编辑' + ' '.repeat(4096) + '后';
++    const edit = snapshot.applySnapshotEdits(agent, source, blocks, root);
++    assert.equal(edit.reliable, true);
++    assert.equal(edit.editedCount, 1);
++    const row = conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(edit.editedDbIds[0]);
++    assert.deepEqual(row, { content: '编辑\n后', timestamp: '2026-12-12 00:00:01' });
 +});
 \ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #715** (2026-12-11): feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离 (@infinite-vector)
-- **PR #714** (2026-12-11): feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台 (@Tallyclone)
-- **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
-- **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
-- **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
-- **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
+- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
+- **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
+- **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
+- **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
+- **PR #723** (2026-12-13): fix(distributed): 同名工具按发起聊天的连接选择说明和执行节点 (@miaotouy)
+- **PR #722** (2026-12-13): feat(admin): 工具调用详情显示实际执行的分布式节点和版本 (@miaotouy)
 
 ---
 
@@ -2179,22 +2209,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 统一请求体字段体积网关
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `Plugin.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/VCPToolBridge/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6190ea2d`: 统一请求体字段体积网关. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76181568`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VCPToolBridge/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
-        assertToolArgsWithinLimit(toolArgs);
+清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2204,7 +2234,7 @@ const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6190ea2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76181568` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

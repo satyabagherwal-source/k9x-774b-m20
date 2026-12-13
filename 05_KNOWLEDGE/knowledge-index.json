@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T16:09:49.554Z",
+  "last_updated": "2026-12-13T16:24:52.295Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -212647,7 +212647,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "0b37c62e0c8ca1d9bee7f4373b279fdad09b55f147a264fc8982e09b8210bda1",
+      "content_hash": "b0892474787e4bf8ecf52ddf0b8b7299cfce681d83498bf94baa8d8517ba6390",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212656,7 +212656,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T20:37:48.148Z",
+      "verified_at": "2026-12-13T16:24:30.039Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212673,9 +212673,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "24ccf0686f28b16f39819df6b87bf8a0ba876c44e18ce2ff730c69d62a3f012a",
+      "content_hash": "f3086459c2a3295e8e82349e1c6904900efad92ee490f84176cab806c56ae0bd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T20:37:48.926Z"
+      "persisted_at": "2026-12-13T16:24:30.902Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213418,9 +213418,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c429ed16089353b50ef6f565002eef2cee43ab3e4a045c4472578d33d646630a",
+      "content_hash": "90dc747f2d02d641df60171328969b65c2daaaafeabfca79180b9ecd16f0dfc9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T20:38:11.079Z"
+      "persisted_at": "2026-12-13T16:24:49.481Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -225976,8 +225976,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "6190ea2d",
-      "content_hash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
+      "source_version": "76181568",
+      "content_hash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -226107,7 +226107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T21:43:35.726Z",
+      "verified_at": "2026-12-13T16:24:44.143Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226161,10 +226161,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "6190ea2d",
-      "content_hash": "b8a068e5d76fc2cae0e2212dff46f10dfbc6225154413fcadaa655e151ef6416",
+      "source_version": "76181568",
+      "content_hash": "3e2a56716321e1d6a6d71d1442289978ed9caaeaaba8aefb3f33e10a1a4702f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:43:37.316Z"
+      "persisted_at": "2026-12-13T16:24:45.763Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -256706,26 +256706,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "56ae92a4",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "76181568",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T10:45:19.459Z"
+      "verified_at": "2026-12-13T16:24:44.143Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q6G5-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-11BY-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2a513832df0913323f6f7e7c67558b81764be5faf7ea4a9e53461103f08691e",
+      "content_hash": "89944ac82540a867729cc6e21ddc5c9774e4b2492743b7e5d0498e16dc12b475",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T11:48:47.543Z"
+      "persisted_at": "2026-12-13T16:24:50.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -261486,9 +261486,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f6bef6811f5d55dc22d16eea971f3d4586cccc39559fe826efcdb9d2fd24eaf",
+      "content_hash": "f1ca6185241741a281a1199fb632729fa434f15326260bdb5d2f4836ab0fcdaa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:43:43.791Z"
+      "persisted_at": "2026-12-13T16:24:51.433Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -308637,10 +308637,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "b2d1a6af",
-      "content_hash": "96241bcdcbe4d39377d2552c4a73f2d4593bf50fbb5127dbf94c11830c06445c",
+      "source_version": "76181568",
+      "content_hash": "c71f93ce0db02c6ae26d474928bf4afdbce9ef48152faa9b02672170b7066093",
       "domain_letter": "I",
-      "persisted_at": "2026-12-07T12:27:52.155Z"
+      "persisted_at": "2026-12-13T16:24:45.405Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -308650,9 +308650,9 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "aee94a3285350357246ad33834135d664cfa0b947bcc1c2da7f1d5707f73dfec",
+      "content_hash": "09ca8cb04172ebc3fcb55ddec7cc702e85b3b898659a944e8b233636f859ede1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T04:01:40.976Z"
+      "persisted_at": "2026-12-13T16:24:51.057Z"
     },
     "rule-9254": {
       "learning_id": "rule-9254",
@@ -483751,13 +483751,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ENGB-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-12KN-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f9ef181948632758afcc94ee534e85eff4efe0dd7684ac62679e6ea1d86f0a9",
+      "content_hash": "64ed165d1c47058f7ada6445554182c037882b550db848fb2ba20c0ef5dd9a90",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T12:23:29.339Z"
+      "persisted_at": "2026-12-13T16:24:52.295Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",

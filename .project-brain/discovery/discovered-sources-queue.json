@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T16:09:43.550Z",
+  "updated_at": "2026-12-13T16:24:50.159Z",
   "stats": {
-    "total_discovered": 17921,
+    "total_discovered": 17922,
     "approved_pending_harvest": 17052,
     "harvested_count": 0,
-    "rejected_count": 869,
+    "rejected_count": 870,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16990,
+      "COMMUNITY_AND_EXPERT": 16991,
       "OFFICIAL_DOCUMENTATION": 533,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -388209,6 +388209,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
         "fileName": "hf-psrben-visionhope-learnings.md"
+      }
+    },
+    "SRC-D214DF78F4DC": {
+      "id": "SRC-D214DF78F4DC",
+      "url": "http://127.0.0.1:9/v1/embeddings",
+      "title": "http://127.0.0.1:9/v1/embeddings",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-13T16:24:50.159Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
+        "fileName": "lioensky-vcptoolbox-learnings.md"
       }
     }
   }

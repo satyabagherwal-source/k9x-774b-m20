@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T15:21:23.627Z",
+    "lastChecked": "2026-12-13T16:24:41.712Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T15:21:23.627Z"
+    "lastVerified": "2026-12-13T16:24:41.712Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T16:09:14.285Z",
-    "lastVerified": "2026-12-13T16:09:14.285Z",
+    "lastChecked": "2026-12-13T16:24:48.651Z",
+    "lastVerified": "2026-12-13T16:24:48.651Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -800,9 +800,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-13T09:09:53.203Z",
+    "lastChecked": "2026-12-13T16:24:36.733Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-13T09:09:53.203Z"
+    "lastVerified": "2026-12-13T16:24:36.733Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2397,5 +2397,60 @@
     "lastChecked": "2026-12-13T16:07:42.725Z",
     "revisionIdentifier": "b2be8cc8",
     "lastVerified": "2026-12-13T16:07:42.725Z"
+  },
+  "imsnif-bandwhich": {
+    "name": "bandwhich",
+    "officialUrl": "https://github.com/imsnif/bandwhich",
+    "lastChecked": "2026-12-13T16:24:26.736Z",
+    "revisionIdentifier": "1899870c",
+    "lastVerified": "2026-12-13T16:24:26.736Z"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T16:24:29.299Z",
+    "lastVerified": "2026-12-13T16:24:29.299Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "b0892474787e4bf8ecf52ddf0b8b7299cfce681d83498bf94baa8d8517ba6390",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "runanywhereai-runanywhere-sdks": {
+    "name": "runanywhere-sdks",
+    "officialUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
+    "lastChecked": "2026-12-13T16:24:31.932Z",
+    "revisionIdentifier": "87865ea8",
+    "lastVerified": "2026-12-13T16:24:31.932Z"
+  },
+  "cdk-team-cdk": {
+    "name": "CDK",
+    "officialUrl": "https://github.com/cdk-team/CDK",
+    "lastChecked": "2026-12-13T16:24:34.212Z",
+    "revisionIdentifier": "69da22ad",
+    "lastVerified": "2026-12-13T16:24:34.212Z"
+  },
+  "lioensky-vcptoolbox": {
+    "name": "lioensky/VCPToolBox",
+    "officialUrl": "https://github.com/lioensky/VCPToolBox",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-13T16:24:43.203Z",
+    "lastVerified": "2026-12-13T16:24:43.203Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
