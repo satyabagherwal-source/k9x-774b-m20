@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T17:30:21.182Z",
-    "lastVerified": "2026-12-13T17:30:21.182Z",
+    "lastChecked": "2026-12-13T17:42:32.753Z",
+    "lastVerified": "2026-12-13T17:42:32.753Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-13T16:49:31.089Z",
+    "lastChecked": "2026-12-13T17:42:32.745Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-13T16:49:31.089Z"
+    "lastVerified": "2026-12-13T17:42:32.745Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1223,9 +1223,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-13T10:48:39.367Z",
+    "lastChecked": "2026-12-13T17:42:27.756Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-13T10:48:39.367Z"
+    "lastVerified": "2026-12-13T17:42:27.756Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2718,5 +2718,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "vi-websocat": {
+    "name": "websocat",
+    "officialUrl": "https://github.com/vi/websocat",
+    "lastChecked": "2026-12-13T17:42:17.758Z",
+    "revisionIdentifier": "c8d91850",
+    "lastVerified": "2026-12-13T17:42:17.758Z"
+  },
+  "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
+    "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-13T17:42:20.289Z",
+    "lastVerified": "2026-12-13T17:42:20.289Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "berty-berty": {
+    "name": "berty",
+    "officialUrl": "https://github.com/berty/berty",
+    "lastChecked": "2026-12-13T17:42:22.924Z",
+    "revisionIdentifier": "afe5ff18",
+    "lastVerified": "2026-12-13T17:42:22.924Z"
+  },
+  "peerdb-io-peerdb": {
+    "name": "peerdb",
+    "officialUrl": "https://github.com/PeerDB-io/peerdb",
+    "lastChecked": "2026-12-13T17:42:25.297Z",
+    "revisionIdentifier": "d2ec17af",
+    "lastVerified": "2026-12-13T17:42:25.297Z"
+  },
+  "featureform-featureform": {
+    "name": "featureform",
+    "officialUrl": "https://github.com/featureform/featureform",
+    "lastChecked": "2026-12-13T17:42:30.245Z",
+    "revisionIdentifier": "dc8b9fca",
+    "lastVerified": "2026-12-13T17:42:30.245Z"
   }
 }

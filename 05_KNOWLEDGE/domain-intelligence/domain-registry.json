@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T17:31:03.280Z",
+  "last_updated": "2026-12-13T17:42:36.670Z",
   "total_records": 4018,
   "domains": {
     "A": {
@@ -9833,8 +9833,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b0648a08bb3a194ae852576714e8a7d7e96e8902277819ae9ee9f51d07fa6f84",
-      "created_at": "2026-12-13T16:38:30.097Z"
+      "content_hash": "3842ee9673d64a2fdfa037c812ded69f797d3ff32854f156dff71487e62cfaa5",
+      "created_at": "2026-12-13T17:42:36.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10751,8 +10751,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b2cd957c9006fcfb1490a5ed0743e5394b82fec5ec076c9fb009570de34b3d77",
-      "created_at": "2026-12-13T16:09:47.348Z"
+      "content_hash": "58e0bd4cac657cc912a52c1fea31a2e697b0cab8e509e537b2f73ae3be52283c",
+      "created_at": "2026-12-13T17:42:34.951Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12398,8 +12398,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "content_hash": "5a926accc4a038637c69bfe16b697c05e32ab29d782265aa34bd38dafab14c4a",
-      "created_at": "2026-12-11T22:00:49.255Z"
+      "content_hash": "2f6899c0ee2ce34ef33e8494df1946cc487f5adeb0254ffe46b28ad52beaa399",
+      "created_at": "2026-12-13T17:42:21.728Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants",
@@ -12425,8 +12425,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
       "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
-      "content_hash": "14d3125d090766e3753697f74a1df39c5d1b7a73f43ecd4c5e9ba053d520fd90",
-      "created_at": "2026-12-11T22:01:05.363Z"
+      "content_hash": "a3c7a69ce4b0e24813960ba09d4e1349834ef3e35cc9a98b3c4405d07ada7ef1",
+      "created_at": "2026-12-13T17:42:33.401Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",

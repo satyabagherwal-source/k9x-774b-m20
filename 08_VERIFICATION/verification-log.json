@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-X2LN",
-    "timestamp": "2026-12-11T17:14:24.491Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "77713939af5c53d29b6b7b631c33db3150d0bb143e57fc9f72e483dda4241715",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-XAS6",
     "timestamp": "2026-12-11T17:14:35.094Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7475,21 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-SPTL",
+    "timestamp": "2026-12-13T17:42:21.369Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

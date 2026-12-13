@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T17:31:03.280Z",
+  "last_updated": "2026-12-13T17:42:37.249Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0648a08bb3a194ae852576714e8a7d7e96e8902277819ae9ee9f51d07fa6f84",
+      "content_hash": "3842ee9673d64a2fdfa037c812ded69f797d3ff32854f156dff71487e62cfaa5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:38:30.097Z"
+      "persisted_at": "2026-12-13T17:42:36.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "501f2327a4b9433c53e94012b3197f14f70e646fdfd22e88b666d9b0ef3d7428",
+      "content_hash": "398b90ce9d1fc6fc8edec5342dfa57c1699195d022b3683402688d0ba58aca10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:38:30.614Z"
+      "persisted_at": "2026-12-13T17:42:37.249Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2cd957c9006fcfb1490a5ed0743e5394b82fec5ec076c9fb009570de34b3d77",
+      "content_hash": "58e0bd4cac657cc912a52c1fea31a2e697b0cab8e509e537b2f73ae3be52283c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T16:09:47.348Z"
+      "persisted_at": "2026-12-13T17:42:34.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cb09d24f99209c00e4aa51d895ffa92014cd1b806dd306b3b6ed298c905b1d1",
+      "content_hash": "573fa09e4958ea18eaa703fa0b29cf5e67d761eeaee76514ddcbf3b75c5e6972",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:09:47.653Z"
+      "persisted_at": "2026-12-13T17:42:35.276Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216892,7 +216892,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "47b2a413c847078a61645688bafc0c011cbf1e9d7e54613ea7fa8c2fdf8df5e2",
+      "content_hash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md",
       "promoted_rules": [],
@@ -216901,7 +216901,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:00:48.384Z",
+      "verified_at": "2026-12-13T17:42:20.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216918,9 +216918,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "5a926accc4a038637c69bfe16b697c05e32ab29d782265aa34bd38dafab14c4a",
+      "content_hash": "2f6899c0ee2ce34ef33e8494df1946cc487f5adeb0254ffe46b28ad52beaa399",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:00:49.255Z"
+      "persisted_at": "2026-12-13T17:42:21.728Z"
     },
     "learn-github-temporalio-temporal": {
       "learning_id": "learn-github-temporalio-temporal",
@@ -217286,9 +217286,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "14d3125d090766e3753697f74a1df39c5d1b7a73f43ecd4c5e9ba053d520fd90",
+      "content_hash": "a3c7a69ce4b0e24813960ba09d4e1349834ef3e35cc9a98b3c4405d07ada7ef1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:01:05.363Z"
+      "persisted_at": "2026-12-13T17:42:33.401Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -463797,9 +463797,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cbbda75a97290451d1423299ca1c916ac573d97aefee8d1ac8ebaa9a082602c",
+      "content_hash": "cd80033c390f33be2b7447a29e75164d948d3b2b9ec49f70621bbc212836d9a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:38:30.379Z"
+      "persisted_at": "2026-12-13T17:42:36.985Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -479694,13 +479694,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HO2F-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SZZO-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b48ac747cf391d8d734159d294156aec9f5b39ffea5df48ebb470311c85e0229",
+      "content_hash": "4839b065e334f21ceb3df1149632a01410126e73aa901364346f8ee1e3f99475",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T16:09:47.043Z"
+      "persisted_at": "2026-12-13T17:42:34.553Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -490557,13 +490557,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ILDQ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T1BS-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1c982db07bef978388f55d57c7253c261efb6e4193251fc4ffb8743841eded5",
+      "content_hash": "0aad267415d79a133428e2c25fea88443aac9a2b3fa5549b9e6ed69904867890",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:38:29.823Z"
+      "persisted_at": "2026-12-13T17:42:36.281Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
