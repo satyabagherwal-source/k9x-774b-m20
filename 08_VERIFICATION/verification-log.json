@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-G7E5",
-    "timestamp": "2026-12-11T12:21:21.389Z",
-    "repository": "speridlabs/iris-3b",
-    "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "d5b3b5a0c9c6841ed0686d0974e056ad223f5dd54c4885d936ecf4ed1a9467f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-GCJI",
-    "timestamp": "2026-12-11T12:21:28.062Z",
-    "repository": "zoontek/react-native-permissions",
-    "learningId": "learn-github-zoontek-react-native-permissions",
-    "contentHash": "8b6c4909aa2bfd3aeaf4664fb951cfd895a5af9ee1251ac78b15c5b9f6e8f6e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-GF55",
     "timestamp": "2026-12-11T12:21:31.433Z",
     "repository": "dragonflyoss/dragonfly",
@@ -7492,6 +7462,36 @@
     "contentHash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-YXMQ",
+    "timestamp": "2026-12-13T08:55:18.722Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "1d95e7cd6491bc409f3319630f93eead6994675b76771052625a42a1670244d4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-Z2S6",
+    "timestamp": "2026-12-13T08:55:25.398Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "b5fc88ebfd795149d95f7ffe7ea95faf79baad322b8b5d34a362ca39ddfeef87",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

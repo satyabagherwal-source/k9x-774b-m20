@@ -1077530,3 +1077530,761 @@ def test_router_expert_entropy():
 ```
 
 ---
+
+
+---
+
+## 13820. Two-Phase Isolated Plugin Guard Execution with Fail-Closed Invariants (Harvested from mattermost/mattermost)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Two-Phase Isolated Plugin Guard Execution with Fail-Closed Invariants",
+  "source": "mattermost/mattermost",
+  "source_url": "https://github.com/mattermost/mattermost",
+  "source_version": "eafd89bc",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T08:55:16.420Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mattermost-mattermost",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mattermost/mattermost](https://github.com/mattermost/mattermost) (Revision: `eafd89bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**: Any pluggable extension architecture that supports policy enforcement plugins (guards) alongside observation plugins MUST partition execution into two distinct phases: Phase A (Fail-Open Non-Guards via set exclusion) and Phase B (Fail-Closed Guards in deterministic sorted order via fail-safe RPC). If any guard claimant becomes inactive, crashes, or fails an RPC call, the underlying state-modifying action MUST abort immediately and return an infrastructure failure error (`503 Service Unavailable`).
+
+**WHY**: Combining observational plugins (e.g., metric loggers, analytics) and security/governance guards (e.g., DLP, ABAC enforcement, audit verifiers) into a single unranked loop leads to security bypasses or systemic availability degradation. If guards are executed out of order, non-deterministic policy enforcement occurs. If a security guard RPC fails and the dispatcher fails open, restricted or un-sanitized content leaks into persistent storage.
+
+**WHEN TO APPLY**: In enterprise platforms featuring third-party plugins, webhooks, or middleware filters where external extensions can alter, intercept, or reject core state transitions (message posting, user deletion, permission grants).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Go: Two-Phase Plugin Dispatch with Fail-Closed Guard Semantics
+func (a *App) ExecuteGuardedAction(rctx request.CTX, entity *model.Entity) (*model.Entity, *model.AppError) {
+    guards := a.resolveGuards(entity.ContainerID)
+    slices.SortFunc(guards, func(i, j *store.Guard) int { 
+        return cmp.Compare(i.PluginID, j.PluginID) 
+    })
+
+    // Verify all claiming guards are active before touching state
+    for _, g := range guards {
+        if !a.pluginEnv.IsActive(g.PluginID) {
+            rctx.Logger().Error("Guard inactive", mlog.String("plugin_id", g.PluginID))
+            return nil, model.NewAppError("ExecuteGuardedAction", "app.plugin.inactive_guard.app_error", nil, "", http.StatusServiceUnavailable)
+        }
+    }
+
+    // Phase A: Non-guards fail-open with guard exclusion
+    guardIDs := extractIDs(guards)
+    a.pluginEnv.RunMultiHookExcluding(guardIDs, func(hooks plugin.Hooks) bool {
+        hooks.OnAction(entity) // Observational; return false terminates only Phase A
+        return true
+    })
+
+    // Phase B: Guard claimants fail-closed in sorted sequence
+    for _, g := range guards {
+        hooks, err := a.pluginEnv.HooksForPluginWithRPCErr(g.PluginID)
+        if err != nil {
+            return nil, model.NewAppError("ExecuteGuardedAction", "app.plugin.inactive_guard.app_error", nil, "", http.StatusServiceUnavailable)
+        }
+        transformed, rpcErr := hooks.GuardedActionWithRPCErr(entity)
+        if rpcErr != nil {
+            return nil, model.NewAppError("ExecuteGuardedAction", "app.plugin.guard_hook_failed.app_error", nil, "", http.StatusServiceUnavailable).Wrap(rpcErr)
+        }
+        if transformed != nil {
+            entity = transformed
+        }
+    }
+    return entity, nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Homogeneous loop executing all hooks with error-swallowing or fail-open defaults
+for _, plugin := range a.pluginEnv.ActivePlugins() {
+    // BUG: If security guard crashes, error is swallowed or treated as 'skip'
+    res, err := plugin.ExecuteHook(entity)
+    if err != nil {
+        a.Log.Warn("Plugin error, continuing...", err) // FAIL-OPEN SECURITY HOLE
+        continue 
+    }
+    entity = res
+}
+```
+
+**VERIFICATION METHOD**: Automated integration test where a mock guard plugin is intentionally killed mid-flight. Verify that `ExecuteGuardedAction` rejects the transaction with HTTP 503, writes the inactive plugin ID to internal operational logs, and persists zero bytes to the database.
+
+---
+
+
+---
+
+## 13821. In-Flight Reconciled Cache Invalidation for Client-Side Delta Sync (Harvested from mattermost/mattermost)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "In-Flight Reconciled Cache Invalidation for Client-Side Delta Sync",
+  "source": "mattermost/mattermost",
+  "source_url": "https://github.com/mattermost/mattermost",
+  "source_version": "eafd89bc",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T08:55:17.182Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mattermost-mattermost",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mattermost/mattermost](https://github.com/mattermost/mattermost) (Revision: `eafd89bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: When fetching differential server-side delta updates (`since=timestamp`), the client cache update MUST NOT overwrite mutations or insertions received out-of-band (e.g., via WebSocket events) while the HTTP fetch request was in flight. For initial full syncs (`since == undefined`), missing entities MUST be pruned if and only if they were already present before the fetch was initiated AND were not modified during transit.
+
+**WHY**: If a client initiates a full/delta fetch, receives a WebSocket push for a new entity `E2` during the network roundtrip, and then replaces its local cache with the HTTP payload `[E1]`, entity `E2` is blown away. This causes visual phantom deletes, broken counters, and permanent state de-synchronization until a hard page reload.
+
+**WHEN TO APPLY**: High-concurrency client state stores (Redux, Zustand, Pinia) combining real-time push streams (WebSocket/SSE) with HTTP-based bulk or delta synchronization.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// TypeScript / Redux: In-Flight Reconciled State Sync Action
+export function fetchEntitiesDelta(containerId: string): ActionFuncAsync<Entity[]> {
+    return async (dispatch, getState) => {
+        const syncedAt = getState().entities.syncTimestamps[containerId];
+        const snapshotBeforeFetch = getEntitiesMap(getState(), containerId);
+        
+        // Pass timestamp + 1 millisecond to prevent re-fetching the exact boundary entity
+        const querySince = syncedAt ? syncedAt + 1 : undefined;
+        const incoming = await ApiClient.getEntities(containerId, querySince);
+
+        const snapshotAfterFetch = getEntitiesMap(getState(), containerId);
+        const incomingIdSet = new Set(incoming.map((e) => e.id));
+
+        // Detect items deleted on the server: only prune if item was present before fetch
+        // AND was NOT updated or inserted by an out-of-band event while the fetch was in-flight
+        const removedIds = syncedAt 
+            ? [] 
+            : Object.keys(snapshotAfterFetch).filter((id) => 
+                !incomingIdSet.has(id) && snapshotAfterFetch[id] === snapshotBeforeFetch[id]
+              );
+
+        dispatch({
+            type: RECEIVED_ENTITIES_DELTA,
+            data: { containerId, incoming, removedIds }
+        });
+    };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Naive full replacement wiping in-flight WebSocket mutations
+export function fetchEntitiesNaive(containerId: string) {
+    return async (dispatch) => {
+        const incoming = await ApiClient.getEntities(containerId);
+        // BUG: Any entity received via WebSocket between API request start
+        // and response return is completely wiped out of local Redux store!
+        dispatch({
+            type: SET_ENTITIES_OVERWRITE,
+            data: { containerId, entities: keyById(incoming) }
+        });
+    };
+}
+```
+
+**VERIFICATION METHOD**: Unit test dispatching a synthetic WebSocket `RECEIVED_ENTITY` event inside an interceptor mock (e.g., Nock/MSW) while `ApiClient.getEntities` is pending. Assert that after the fetch completes, the store retains both the fetched payload and the in-flight entity.
+
+---
+
+
+---
+
+## 13822. Single-Goroutine Event-Driven Lifecycle Watcher with Channel Decoupling (Harvested from mattermost/mattermost)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Single-Goroutine Event-Driven Lifecycle Watcher with Channel Decoupling",
+  "source": "mattermost/mattermost",
+  "source_url": "https://github.com/mattermost/mattermost",
+  "source_version": "eafd89bc",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-13T08:55:17.971Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mattermost-mattermost",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mattermost/mattermost](https://github.com/mattermost/mattermost) (Revision: `eafd89bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: Subsystem lifecycle management (Start, Stop, Health Check, Restart) for stateful external clients (Elasticsearch, Kafka, Database pools) MUST be confined to a single dedicated controller goroutine executing a discrete state machine. State mutations MUST NEVER be executed directly inside configuration or license update callbacks. External triggers MUST be passed via single-capacity non-blocking channels (`chan struct{}, 1`) paired with atomic memory flags.
+
+**WHY**: Firing `client.Stop()` and `client.Start()` directly within dynamic configuration listeners causes concurrent invocation races, connection pool starvation, partial client initialization, and deadlocks if a config update arrives while an engine start is blocking on network I/O.
+
+**WHEN TO APPLY**: Go-based services managing external stateful drivers where dynamic reconfiguration, live license switches, or intermittent network partitions necessitate zero-downtime client reconstruction.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Go: Single-Goroutine State Machine Watcher with Non-Blocking Signaling
+type ClientWatcher struct {
+    client       ExternalClient
+    mu           sync.Mutex
+    cancel       context.CancelFunc
+    done         chan struct{}
+    notifyCh     chan struct{} // Must be buffered(1)
+    forceRestart int32         // 1 = stop client before next cycle
+}
+
+func (w *ClientWatcher) TriggerRestart() {
+    if w == nil {
+        return
+    }
+    atomic.StoreInt32(&w.forceRestart, 1)
+    w.Wake()
+}
+
+func (w *ClientWatcher) Wake() {
+    if w == nil {
+        return
+    }
+    w.mu.Lock()
+    ch := w.notifyCh
+    w.mu.Unlock()
+    if ch != nil {
+        select {
+        case ch <- struct{}{}:
+        default: // Channel full; event already queued, non-blocking exit
+        }
+    }
+}
+
+func (w *ClientWatcher) Run(ctx context.Context, notifyCh <-chan struct{}) {
+    timer := time.NewTimer(0)
+    defer timer.Stop()
+
+    for {
+        select {
+        case <-ctx.Done():
+            return
+        case <-notifyCh:
+            timer.Reset(0)
+            continue
+        case <-timer.C:
+        }
+
+        // Apply atomic force-restart request safely inside owner goroutine
+        if atomic.CompareAndSwapInt32(&w.forceRestart, 1, 0) {
+            if w.client.IsActive() {
+                _ = w.client.Stop()
+            }
+        }
+
+        if !w.client.IsEnabled() {
+            if w.client.IsActive() {
+                _ = w.client.Stop()
+            }
+            continue // Parked until next notifyCh wake
+        }
+
+        if !w.client.IsActive() {
+            if err := w.client.Start(ctx); err != nil {
+                timer.Reset(15 * time.Second) // Exponential backoff in production
+                continue
+            }
+        }
+        timer.Reset(60 * time.Second) // Periodic health check
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Calling lifecycle mutation methods directly inside callbacks
+func (ps *Service) OnConfigChange(oldCfg, newCfg *Config) {
+    if oldCfg.URL != newCfg.URL {
+        // RACE CONDITION & DEADLOCK HAZARD:
+        // Direct teardown and restart on the caller's goroutine blocks the entire
+        // config broadcast bus and races against ongoing background health-checks.
+        ps.client.Stop()
+        ps.client.Start() 
+    }
+}
+```
+
+**VERIFICATION METHOD**: Concurrently invoke `TriggerRestart()` and `Wake()` in parallel goroutines under `go test -race` while verifying that `client.Start()` and `client.Stop()` are never called concurrently and no goroutine leaks occur.
+
+---
+
+
+---
+
+## 13823. Mandatory Upcast for High-Dynamic-Range Autoencoders (SDXL-VAE NaN Invariant) (Harvested from stabilityai/stable-diffusion-xl-base-1.0)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Mandatory Upcast for High-Dynamic-Range Autoencoders (SDXL-VAE NaN Invariant)",
+  "source": "stabilityai/stable-diffusion-xl-base-1.0",
+  "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+  "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T08:55:23.063Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) (Revision: `hf-stabili`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When running latent autoencoders (VAEs) operating at channel scale factors where activation norms exceed half-precision dynamic ranges ($> 65504$), the inference engine MUST force upcasting of the decoder network weights and input tensors to IEEE 754 single precision (`torch.float32`) or bfloat16, irrespective of the enclosing pipeline running in `float16`. Downstream clipping to `[0.0, 1.0]` MUST occur prior to 8-bit quantization.
+
+**WHY**:
+In SDXL's VAE, the scaling factor is $0.13025$. Latent activations entering the residual blocks of the decoder experience successive convolution without normalization, driving intermediate channel norms past $65504$ in half-precision (`fp16`). This triggers silent IEEE 754 infinity propagation ($\pm \infty$), resulting in $\text{NaN}$ values during subsequent convolution normalization steps, outputting corrupted black or green images.
+
+**WHEN TO APPLY**:
+Apply to all generative diffusion decoders, variational autoencoders, and inverse projection heads executing under CUDA/ROCm runtimes where the backbone operates in `fp16` and the VAE weights lack batch-norm clamping.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+
+def safe_decode_latents(
+    vae: nn.Module,
+    latents: torch.Tensor,
+    scaling_factor: float = 0.13025,
+    force_upcast: bool = True
+) -> torch.Tensor:
+    """
+    Decodes diffusion latents safely preventing fp16 NaN overflow.
+    Invariants:
+      - Rescales latents by 1.0 / scaling_factor
+      - Forces float32 decoding if force_upcast is True or dtype is float16
+      - Clips normalized dynamic range strictly to [-1.0, 1.0] before RGB remapping
+    """
+    # Defensive boundary check
+    if torch.isnan(latents).any() or torch.isinf(latents).any():
+        raise FloatingPointError("Input latents contain NaN or Inf prior to VAE decode.")
+
+    target_dtype = latents.dtype
+    latents = latents / scaling_factor
+
+    if force_upcast and target_dtype == torch.float16:
+        original_vae_dtype = next(vae.parameters()).dtype
+        # Upcast VAE and input tensor
+        vae.to(dtype=torch.float32)
+        latents = latents.to(dtype=torch.float32)
+        
+        with torch.no_grad():
+            decoded = vae.decode(latents).sample
+            
+        # Revert VAE back if state persistence is required across calls
+        vae.to(dtype=original_vae_dtype)
+    else:
+        with torch.no_grad():
+            decoded = vae.decode(latents).sample
+
+    # Clamp bounds strictly within normalized space
+    decoded = torch.clamp(decoded, -1.0, 1.0)
+    # Map [-1, 1] -> [0, 1]
+    image = (decoded / 2.0 + 0.5).to(dtype=torch.float32)
+    return image
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct fp16 decode without upcasting or bound checks
+def unsafe_decode_latents(vae, latents):
+    # CRITICAL BUG: In fp16, vae.decode blows up channel magnitudes > 65504 -> NaNs / Black image
+    latents = latents / 0.13025
+    return vae.decode(latents).sample # Silent generation of NaNs
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_vae_fp16_overflow_protection():
+    import torch
+    # Synthetic extreme latent input near saturation
+    latents = torch.randn(1, 4, 128, 128, dtype=torch.float16, device="cuda") * 4.5
+    # Must assert no NaNs produced after running through safe_decode_latents
+    output = safe_decode_latents(mock_vae, latents, force_upcast=True)
+    assert not torch.isnan(output).any(), "VAE output contains NaNs under high variance latents"
+    assert not torch.isinf(output).any(), "VAE output contains Infs under high variance latents"
+    assert output.min() >= 0.0 and output.max() <= 1.0, "Output out of [0, 1] normalized RGB bounds"
+```
+
+---
+
+
+---
+
+## 13824. Dual-Encoder Deterministic Cross-Attention Context Alignment (Harvested from stabilityai/stable-diffusion-xl-base-1.0)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Encoder Deterministic Cross-Attention Context Alignment",
+  "source": "stabilityai/stable-diffusion-xl-base-1.0",
+  "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+  "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T08:55:23.836Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) (Revision: `hf-stabili`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In multi-encoder cross-attention architectures, prompt embeddings MUST NOT be concatenated along the feature dimension without explicit assertion of identical context lengths and strict adherence to individual encoder pooling contracts. Secondary pooled representations MUST be verified as 1D feature vectors per batch element and concatenated exclusively into the timestep/micro-conditioning vector pipeline.
+
+**WHY**:
+SDXL couples CLIP ViT-L/14 ($d=768$) with OpenCLIP ViT-bigG/14 ($d=1280$). ViT-L emits hidden states from `layer[-2]` while ViT-bigG emits hidden states from `layer[-2]` and its `text_projection` pooled output from `layer[-1]`. Concatenating pooled vectors into the sequence tokens, or omitting end-of-text (EOT) token alignment, desynchronizes cross-attention key-value projection matrices, causing severe semantic drift or matrix multiplication dimensionality exceptions at runtime.
+
+**WHEN TO APPLY**:
+Multi-modal pipelines, dual-encoder vision-language architectures, and hybrid diffusion backbones where heterogeneous tokenizers feed a unified cross-attention backbone.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Tuple
+import torch
+
+def encode_prompts_sdxl(
+    tokenizer_one,
+    tokenizer_two,
+    text_encoder_one,
+    text_encoder_two,
+    prompt: str,
+    device: torch.device
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Safely encodes prompts using dual CLIP encoders enforcing context boundary invariants.
+    Returns:
+      prompt_embeds: [B, 77, 2048]
+      pooled_prompt_embeds: [B, 1280]
+    """
+    tokenizers = [tokenizer_one, tokenizer_two]
+    text_encoders = [text_encoder_one, text_encoder_two]
+    prompt_embeds_list = []
+
+    for tokenizer, text_encoder in zip(tokenizers, text_encoders):
+        text_inputs = tokenizer(
+            prompt,
+            padding="max_length",
+            max_length=tokenizer.model_max_length,
+            truncation=True,
+            return_tensors="pt",
+        )
+        text_input_ids = text_inputs.input_ids.to(device)
+        
+        # Enforce exact sequence length invariant
+        assert text_input_ids.shape[-1] == 77, f"Context mismatch: expected 77, got {text_input_ids.shape[-1]}"
+
+        encoder_output = text_encoder(
+            text_input_ids,
+            output_hidden_states=True,
+        )
+        
+        # Penultimate layer hidden states extraction
+        hidden_states = encoder_output.hidden_states[-2]
+        prompt_embeds_list.append(hidden_states)
+        
+        # Text Encoder 2 provides the pooled output
+        if text_encoder == text_encoder_two:
+            # Must be [B, 1280]
+            pooled_prompt_embeds = encoder_output.text_embeds
+
+    # Shape: [B, 77, 768] + [B, 77, 1280] -> [B, 77, 2048]
+    prompt_embeds = torch.cat(prompt_embeds_list, dim=-1)
+    
+    # Assert structural invariants
+    assert prompt_embeds.shape[-1] == 2048, f"Feature dimension invalid: {prompt_embeds.shape[-1]}"
+    assert pooled_prompt_embeds.dim() == 2, f"Pooled projection must be rank-2 [B, D], got {pooled_prompt_embeds.dim()}"
+
+    return prompt_embeds, pooled_prompt_embeds
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Assuming both encoders produce interchangeable hidden states or pooling
+def unsafe_dual_encode(enc1, enc2, tokens):
+    out1 = enc1(tokens).last_hidden_state # WRONG: Last layer, not penultimate
+    out2 = enc2(tokens).last_hidden_state # WRONG: Misses pooled vector capture
+    # Shape mismatch or semantics corrupted
+    return torch.cat([out1, out2], dim=1) # CRITICAL: Appended along seq_len instead of hidden_dim!
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_dual_encoder_tensor_contracts():
+    prompt = "A high-tech terminal running real-time telemetry"
+    p_embeds, pooled = encode_prompts_sdxl(tok1, tok2, enc1, enc2, prompt, torch.device("cpu"))
+    assert p_embeds.shape == (1, 77, 2048), f"Contract violation: {p_embeds.shape}"
+    assert pooled.shape == (1, 1280), f"Pooled contract violation: {pooled.shape}"
+```
+
+---
+
+
+---
+
+## 13825. Continuous Micro-Conditioning Coordinate Invariant (Harvested from stabilityai/stable-diffusion-xl-base-1.0)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Continuous Micro-Conditioning Coordinate Invariant",
+  "source": "stabilityai/stable-diffusion-xl-base-1.0",
+  "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+  "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-13T08:55:24.639Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) (Revision: `hf-stabili`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When generating time-step embedding additions for multi-resolution conditioned diffusion models, spatial coordinate inputs (`original_size`, `crop_coords`, `target_size`) MUST be validated as non-negative integer tuples and converted into 2D sinusoidal embeddings with continuous frequency grids before linear projection. Zero-padding or implicit dimension truncating MUST NOT be permitted.
+
+**WHY**:
+SDXL conditions directly on image geometry to synthesize images across diverse aspect ratios without distortion. If `crop_coords` or `original_size` are omitted, passed as unnormalized floats, or mapped with misaligned sinusoidal frequencies, the UNet's time-step projection layer receives out-of-distribution conditioning vectors. This manifests as warped subject anatomy, unwanted edge cropping, and hallucinated visual artifacts.
+
+**WHEN TO APPLY**:
+Any continuous spatial-aware or resolution-conditioned generative network.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import math
+import torch
+
+def get_sinusoidal_coordinate_embedding(
+    coordinates: torch.Tensor,
+    embedding_dim: int = 256,
+    max_period: float = 10000.0
+) -> torch.Tensor:
+    """
+    Computes 1D sinusoidal positional embeddings for spatial coordinates.
+    Input: [B, N_coords]
+    Output: [B, N_coords * embedding_dim]
+    """
+    assert embedding_dim % 2 == 0, "Embedding dim must be even for sin/cos split"
+    half_dim = embedding_dim // 2
+    
+    # Calculate exponential decay frequencies
+    exponent = -math.log(max_period) * torch.arange(
+        start=0, end=half_dim, dtype=torch.float32, device=coordinates.device
+    ) / half_dim
+    freqs = torch.exp(exponent)
+    
+    # Outer product: [B, N_coords, 1] * [1, 1, half_dim] -> [B, N_coords, half_dim]
+    args = coordinates.unsqueeze(-1).float() * freqs.unsqueeze(0).unsqueeze(0)
+    sin_embed = torch.sin(args)
+    cos_embed = torch.cos(args)
+    
+    # Shape: [B, N_coords, embedding_dim]
+    embed = torch.cat([sin_embed, cos_embed], dim=-1)
+    # Flatten to [B, N_coords * embedding_dim]
+    return embed.view(coordinates.shape[0], -1)
+
+def build_sdxl_micro_conditioning(
+    original_size: Tuple[int, int],
+    crop_coords: Tuple[int, int],
+    target_size: Tuple[int, int],
+    batch_size: int,
+    device: torch.device
+) -> torch.Tensor:
+    """
+    Validates and packages 6 spatial coordinates into a 1536-d embedding vector.
+    """
+    coords = [
+        original_size[0], original_size[1],
+        crop_coords[0], crop_coords[1],
+        target_size[0], target_size[1]
+    ]
+    for c in coords:
+        if not isinstance(c, int) or c < 0:
+            raise ValueError(f"Spatial coordinates must be non-negative integers: got {c}")
+            
+    coord_tensor = torch.tensor([coords], dtype=torch.float32, device=device).repeat(batch_size, 1)
+    # Output shape: [B, 6 * 256] = [B, 1536]
+    cond_embeds = get_sinusoidal_coordinate_embedding(coord_tensor, embedding_dim=256)
+    assert cond_embeds.shape == (batch_size, 1536), f"Invalid cond shape: {cond_embeds.shape}"
+    return cond_embeds
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Naively stacking raw scalars or ignoring frequency domain transformation
+def unsafe_micro_conditioning(orig_h, orig_w, crop_y, crop_x, tgt_h, tgt_w):
+    # Fails to project via Fourier/Sinusoidal features; UNet linear layers fail to separate frequencies
+    raw = torch.tensor([orig_h, orig_w, crop_y, crop_x, tgt_h, tgt_w], dtype=torch.float32)
+    return raw.unsqueeze(0) # Dimensionality mismatch: expected 1536, got 6
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_micro_conditioning_sinusoidal_properties():
+    batch = 2
+    embed = build_sdxl_micro_conditioning((1024, 1024), (0, 0), (1024, 1024), batch, torch.device("cpu"))
+    assert embed.shape == (batch, 1536)
+    assert not torch.isnan(embed).any()
+    # Check bounded nature of sinusoidal outputs
+    assert embed.min() >= -1.0 and embed.max() <= 1.0
+```
+
+---

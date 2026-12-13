@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T08:42:44.723Z",
-  "total_records": 3989,
+  "last_updated": "2026-12-13T08:55:34.525Z",
+  "total_records": 3991,
   "domains": {
     "A": {
       "total": 40,
@@ -3665,7 +3665,7 @@
       ]
     },
     "K": {
-      "total": 314,
+      "total": 316,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3980,7 +3980,9 @@
         "DOM-K-2421B851",
         "DOM-K-AC3C0E39",
         "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant"
       ]
     },
     "L": {
@@ -16780,8 +16782,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "dfd5eea59edf9efcef4a9831462c5fa5e9e258c1ec46263fe8b8cc150190e4ea",
-      "created_at": "2026-12-13T08:42:44.723Z"
+      "content_hash": "1136209fdb04c21054d03ca688ec0b86be8b8b03cfbde1b57bf0b03cc066b94b",
+      "created_at": "2026-12-13T08:55:34.525Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -31056,8 +31058,8 @@
       "title": "Technical Construction Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-stabilityai-stable-diffusion-xl-base-1-0-technical-construction-intelligence-.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "50201557c7fabd00522f3ea8f660dfc87789ac471a916911b3e5c54e4885a138",
-      "created_at": "2026-11-17T23:19:23.769Z"
+      "content_hash": "abae5251b6e80ad666c445ea0c288dc64e19e67b3689be24a3a0706ca2aa427d",
+      "created_at": "2026-12-13T08:55:26.130Z"
     },
     "DOM-H-D0F5C3D5": {
       "record_id": "DOM-H-D0F5C3D5",
@@ -31133,8 +31135,8 @@
       "title": "Technical Construction Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-technical-construction-int.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "328ffa020c9fd4374f24775ae4eb49d33485651ab05ad66103b88af72a06de48",
-      "created_at": "2026-11-17T23:20:47.514Z"
+      "content_hash": "be485213d52202dc0bdec5985a6a73902448b907e9e590e63bbb0d14001c2488",
+      "created_at": "2026-12-13T08:55:31.030Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-3-1-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-3-1-8b-instruct-core-invariants",
@@ -70485,6 +70487,24 @@
       "repository": "hf-moonshotai-kimi-k3-learnings",
       "content_hash": "68664d58719fcede265da1a600deddd4afb313cecf26e797be1ce742dd347f67",
       "created_at": "2026-12-13T08:42:41.567Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: mattermost/mattermost Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-mattermost-mattermost-quality-verification-intelligence-mattermost-mattermost-co.md",
+      "repository": "mattermost/mattermost",
+      "content_hash": "f594b7b4f8ad79e964fea7e58b7292c986de6ccf4937d1fb9c53ec62524b9504",
+      "created_at": "2026-12-13T08:55:19.829Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: mattermost-mattermost-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-mattermost-mattermost-learnings-quality-verification-intelligence-mattermost-mat.md",
+      "repository": "mattermost-mattermost-learnings",
+      "content_hash": "da8c673ca8d3e713c6182c752d47583ab5b43211d328172212b431116639b26f",
+      "created_at": "2026-12-13T08:55:32.803Z"
     }
   }
 }

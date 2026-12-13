@@ -18636,3 +18636,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-7956f183` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-13T08:27:45.164Z |
 | `learn-dom-h-fbc57bf8` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-13T08:28:42.657Z |
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-13T08:42:36.623Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `eafd89bc` | Multi-dimensional audit evidence | 2026-12-13T08:55:18.727Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-13T08:55:25.403Z |

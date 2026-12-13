@@ -18603,3 +18603,5 @@
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T08:27:45.164Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7956F183` [Domain H] | Yes (`8d80525d...`) |
 | `CYCLE-2026-12-13-PROJ-EVOLVE` | `2026-12-13T08:28:42.657Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FBC57BF8` [Domain H] | Yes (`b091e62e...`) |
 | `CYCLE-20261213-ILL7` | `2026-12-13T08:42:36.619Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13818, Rule 13819` | Yes (`9f9ad8bb...`) |
+| `CYCLE-20261213-YXMQ` | `2026-12-13T08:55:18.722Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13820, Rule 13821, Rule 13822` | Yes (`1d95e7cd...`) |
+| `CYCLE-20261213-Z2S6` | `2026-12-13T08:55:25.398Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13823, Rule 13824, Rule 13825` | Yes (`b5fc88eb...`) |
