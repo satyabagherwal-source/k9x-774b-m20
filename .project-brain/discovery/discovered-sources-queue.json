@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T07:09:24.828Z",
+  "updated_at": "2026-12-13T07:33:38.059Z",
   "stats": {
-    "total_discovered": 17827,
-    "approved_pending_harvest": 16960,
+    "total_discovered": 17839,
+    "approved_pending_harvest": 16972,
     "harvested_count": 0,
     "rejected_count": 867,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16897,
+      "COMMUNITY_AND_EXPERT": 16909,
       "OFFICIAL_DOCUMENTATION": 532,
       "STANDARDS_AND_SPECIFICATIONS": 222,
       "ENGINEERING_BLOGS": 9,
@@ -386155,6 +386155,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
         "fileName": "storybookjs-storybook-learnings.md"
+      }
+    },
+    "SRC-3E6264530694": {
+      "id": "SRC-3E6264530694",
+      "url": "https://cursor.com/marketplace/appwrite",
+      "title": "https://cursor.com/marketplace/appwrite",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:36.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-5F397CC58F48": {
+      "id": "SRC-5F397CC58F48",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/chatgpt.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/chatgpt.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:36.518Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-E1DD75B1F0C0": {
+      "id": "SRC-E1DD75B1F0C0",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/codex.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/codex.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:36.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-93489F0A943F": {
+      "id": "SRC-93489F0A943F",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/claude-code.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/claude-code.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:36.829Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-C6519755B352": {
+      "id": "SRC-C6519755B352",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/cursor.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/cursor.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:36.973Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-754D6D1A1E18": {
+      "id": "SRC-754D6D1A1E18",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/grok-build.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/grok-build.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:37.119Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-ABF6971CCF27": {
+      "id": "SRC-ABF6971CCF27",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/vscode.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/vscode.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:37.288Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-10D95EF09F40": {
+      "id": "SRC-10D95EF09F40",
+      "url": "https://appwrite.io/docs/tooling/ai/agents/opencode.md",
+      "title": "https://appwrite.io/docs/tooling/ai/agents/opencode.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:37.430Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-23DB93CC5268": {
+      "id": "SRC-23DB93CC5268",
+      "url": "https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ%3D%3D",
+      "title": "https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ%3D%3D",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:37.596Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-9FCED65E0798": {
+      "id": "SRC-9FCED65E0798",
+      "url": "https://mcp.appwrite.io/",
+      "title": "https://mcp.appwrite.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:37.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-1E3A5E8D0A2A": {
+      "id": "SRC-1E3A5E8D0A2A",
+      "url": "https://mcp.appwrite.io`/",
+      "title": "https://mcp.appwrite.io`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:37.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-6D1B21FE4D84": {
+      "id": "SRC-6D1B21FE4D84",
+      "url": "https://appwrite.io/docs/tooling/ai/agents",
+      "title": "https://appwrite.io/docs/tooling/ai/agents",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-13T07:33:38.059Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
       }
     }
   }

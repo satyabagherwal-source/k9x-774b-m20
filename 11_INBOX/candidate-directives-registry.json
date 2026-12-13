@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T07:22:09.374Z",
+  "last_updated": "2026-12-13T07:33:40.308Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142291,6 +142291,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3DF220-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-13"
+    },
+    {
+      "id": "CD-1LD5",
+      "directive_title": "rename Cursor to Grok Build across Console and docs",
+      "source_repo": "appwrite/appwrite",
+      "source_commit": "3197dd4b",
+      "staged_file": "11_INBOX/candidate-directives/CD-1LD5-rename-cursor-to-grok-build-across-console-and-docs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1XZH",
+      "directive_title": "score QueryView preparation for Worker QN departures",
+      "source_repo": "milvus-io-milvus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1XZH-score-queryview-preparation-for-worker-qn-departures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1WLN",
+      "directive_title": "console): rename Cursor to Grok Build across Console and docs",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1WLN-console-rename-cursor-to-grok-build-across-console-and-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-13",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A5C69A",
+      "directive_title": "score QueryView preparation for Worker QN departures",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "milvus-io-milvus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A5C69A-score-queryview-preparation-for-worker-q.md",
       "staged_date": "2026-12-13"
     }
   ]

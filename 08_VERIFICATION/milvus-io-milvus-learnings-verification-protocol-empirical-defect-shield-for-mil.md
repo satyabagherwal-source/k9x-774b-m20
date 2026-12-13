@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T13:57:59.732Z",
+  "timestamp": "2026-12-13T07:33:40.141Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T13:57:59.732Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T07:33:40.141Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `91728d8e`  
+> **Source Version**: `3857d27e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T13:55:28.224Z  
+> **Timestamp**: 2026-12-13T07:33:29.195Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T13:55:28.219Z  
+> **Harvest Timestamp**: 2026-12-13T07:33:29.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46854 stars
+- **Stars / Engagement**: 46858 stars
 
 ---
 
@@ -1376,263 +1376,469 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91728d8e` (2026-12-11)
-**Commit Message**: fix: only return listed collections from in-memory ShowCollections (#55932)
+### Incident Patch 1: `3857d27e` (2026-12-12)
+**Commit Message**: fix: score QueryView preparation for Worker QN departures (#56821)
 
-issue: #55929
+issue: #55284
 
-`ShowCollections` with type `InMemory` and explicit collection names
-resolved each name through Proxy's shared metadata cache and returned
-its load state, even when RootCoord's listing for the same caller does
-not include the collection. RootCoord filters that listing by the
-caller's grants; the cache does not.
+### Behavior
 
-Now every requested collection must be in RootCoord's listing for the
-caller, and any other one fails with the error the cache returns for a
-collection that does not exist. Names are resolved with the cluster
-identity, so that this error does not depend on whether another caller
-has warmed the cache. RootCoord is asked for the resolved collection
-names, because its name filter does not match aliases; this keeps the
-listing request as small as before. A name that resolves to no
-collection is passed as given, so the selection is never empty (an empty
-one would return every collection the caller may list), and RootCoord is
-asked whether or not the names resolve. Every name is resolved before
-the listing is checked, and the first name, in request order, that
-cannot be returned is reporte
+QueryView preparation scores depend on whether the current Up view can
+still serve. Keep live Worker QNs visible to the score after resource
+group removal. Unassigned workers are excluded from new placement, and
+`GetReplicas` omits empty outbound resource group keys.
 
-**File**: `internal/proxy/ddl/show_collections_visibility_test.go` (added, +421/-0)
+Use `PublishNodeDown` when QueryCoord confirms a Worker QN loss. Publish
+the offline state before removing resource group membership. The
+existing resolver supplies discovery and ViewSync liveness, including
+its require-leader watch. A confirmed loss suppresses updates for that
+known session until the resolver removes it.
+
+### Scenarios
+
+| Scenario | Behavior |
+| --- | --- |
+| Graceful shutdown or live resource group departure | The worker can
+continue serving its existing Up view during the handoff. New placements
+use eligible workers. |
+| Worker process dies and its session is deleted | The first offline
+notification from the resolver or QueryCoord makes the old worker
+unavailable to preparation scoring. |
+| Worker process dies and a new ID registers at the same address |
+QueryCoord marks the old worker offline when the 
+
+**File**: `docs/design-docs/design_docs/qviews/balancer_cache.md` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,421 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package ddl
-+
-+import (
-+	"context"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+	"google.golang.org/grpc/metadata"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/internal/proxy/metacache"
-+	"github.com/milvus-io/milvus/internal/types"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/crypto"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+)
-+
-+// listingCaller is the user showInMemory runs as.
-+const listingCaller = "alice"
-+
-+// listingCoordinator lists, like RootCoord, only the collections the caller
-+// may see, while describing any collection to the shared metadata cache.
-+type listingCoordinator struct {
-+	types.MixCoordClient
-+	collections map[string]int64 // name -> ID, all in the default database
-+	aliases     map[string]string
-+	listable    map[int64]bool
-+	// dropping holds collections being dropped or restored. RootCoord
-+	// describes them by name as not found, naming their ID.
-+	dropping map[string]int64
-+
-+	listRequests  []*milvuspb.ShowCollectionsRequest
-+	loadRequests  [][]int64
-+	describeUsers []string // user of each DescribeCollection, "" for none
-+	listUsers     []string // user of each ShowCollections, "" for none
-+
-+	// listErr, when set, fails every ShowCollections.
-+	listErr error
-+}
-+
-+// outgoingUser returns the user an RPC carries, or "" if it carries none.
-+func outgoingUser(ctx context.Context) string {
-+	md, _ := metadata.FromOutgoingContext(ctx)
-+	values := md.Get(strings.ToLower(util.HeaderAuthorize))
-+	if len(values) == 0 {
-+		return ""
-+	}
-+	credential, err := crypto.Base64Decode(values[len(values)-1])
-+	if err != nil {
-+		return "undecodable"
-+	}
-+	return strings.SplitN(credential, util.CredentialSeparator, 2)[0]
-+}
-+
-+func (c *listingCoordinator) DescribeCollection(ctx context.Context, req *milvuspb.DescribeCollectionRequest, _ ...grpc.CallOption) (*milvuspb.DescribeCollectionResponse, error) {
-+	c.describeUsers = append(c.describeUsers, outgoingUser(ctx))
-+	name := req.GetCollectionName()
-+	if target, ok := c.aliases[name]; ok {
-+		name = target
-+	}
-+	if id, ok := c.dropping[name]; ok {
-+		return &milvuspb.DescribeCollectionResponse{Status: merr.Status(merr.WrapErrCollectionNotFound(id))}, nil
-+	}
-+	for collectionName, collectionID := range c.collections {
-+		if req.GetCollectionID() != 0 && collectionID == req.GetCollectionID() {
-+			name = collectionName
-+		}
-+	}
-+	id, ok := c.collections[name]
-+	if !ok {
-+		return &milvuspb.DescribeCollectionResponse{
-+			Status: merr.Status(merr.WrapErrCollectionNotFoundWithDB(req.GetDbName(), req.GetCollectionName())),
-+		}, nil
-+	}
-+	resp := &milvuspb.DescribeCollectionResponse{
-+		Status: merr.Success(), CollectionID: id, DbName: util.DefaultDBName, ShardsNum: 1,
-+		Schema: &schemapb.CollectionSchema{Name: name, Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+		}},
-+	}
-+	// RootCoord declares the aliases, which lets the cache resolve them.
-+	for alias, target := range c.aliases {
-+		if target == name {
-+			resp.Aliases = append(resp.Aliases, alias)
-+		}
-+	}
-+	return resp, nil
-+}
-+
-+func (c *listingCoordinator) ShowCollections(ctx context.Context, req *milvuspb.ShowCollectionsRequest, _ ...grpc.CallOption) (*milvuspb.ShowCollectionsResponse, error) {
-+	c.listRequests = append(c.listRequests, proto.Clone(req).(*milvuspb.ShowCollectionsRequest))
-+	user := outgoingUser(ctx)
-+	c.listUsers = append(c.listUsers, user)
-+	if c.listErr != nil {
-+		return &milvuspb.ShowCollectionsResponse{Status: merr.Status(c.listErr)}, nil
-+	}
-+	selected := map[string]bool{}
-+	for _, name := range req.GetCollectionNames() {
-+		selected[name] = true
-+	}
-+	resp := &milvuspb.ShowCollectionsResponse{Status: merr.Success()}
-+	for name, id := range c.collections
+@@ -302,7 +302,14 @@ subscribers.
+ An asynchronous refresh after an unkeyed notification would retain a stale
+ cache window. QueryNode discovery waits for its initial resolver state before
+ replaying listeners; registration can fail on context cancellation or shutdown.
++The resolver publishes session availability for Balancer and ViewSync.
++QueryCoord invalidates known Worker QN sessions in the Balancer cache before
++unassigning them on deletion, relist, or replacement at the same address.
++The invalidation lasts until resolver removal and survives intervening resolver
++updates and resource-group changes for that session.
+ ResourceManager publishes membership at its committed in-memory update point.
++An alive Worker QN without a group can still serve an existing UpView and is
++absent from the placement index.
+ 
+ ### 5.3 DataView ownership and row statistics
+ 
 ```
 
-**File**: `internal/proxy/ddl/task.go` (modified, +56/-6)
+**File**: `internal/querycoordv2/meta/resource_manager.go` (modified, +4/-1)
 ```diff
-@@ -37,6 +37,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
- 	"github.com/milvus-io/milvus/pkg/v3/util/commonpbutil"
- 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
- 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
-@@ -1917,7 +1918,43 @@ func (t *ShowCollectionsTask) PreExecute(ctx context.Context) error {
- 
- func (t *ShowCollectionsTask) Execute(ctx context.Context) error {
- 	ctx = AppendUserInfoForRPC(ctx)
--	respFromRootCoord, err := t.mixCoord.ShowCollections(ctx, t.ShowCollectionsRequest)
-+	request := t.ShowCollectionsRequest
-+	var requestedIDs []UniqueID
-+	if t.GetType() == milvuspb.ShowType_InMemory && len(t.CollectionNames) > 0 {
-+		// Resolve names, which may be aliases, through the shared cache with
-+		// the cluster identity, so that an absent collection fails the same
-+		// way however the cache is warmed. Whether the caller may see the
-+		// collection is decided below, by RootCoord, never by the cache.
-+		metadataCtx := describeCollectionMetadataContext(ctx)
-+		// 0 marks a name that resolves to no collection. It is reported below,
-+		// in request order, exactly like a collection RootCoord does not list,
-+		// so the first name that cannot be returned is the same whether a
-+		// name is absent or only hidden from the caller. RootCoord is asked
-+		// in both cases, so a failed listing fails both the same way.
-+		requestedIDs = make([]UniqueID, len(t.CollectionNames))
-+		collectionNames := make([]string, 0, len(t.CollectionNames))
-+		for offset, collectionName := range t.CollectionNames {
-+			collectionInfo, err := t.GetMetaCache().GetCollectionInfo(metadataCtx, t.GetDbName(), collectionName, 0)
-+			if errors.Is(err, merr.ErrCollectionNotFound) {
-+				// Select the name as given, so that the selection is never
-+				// empty: an empty one lists every collection. A collection
-+				// listed under it still matches no requested ID.
-+				collectionNames = append(collectionNames, collectionName)
-+				continue
-+			}
-+			if err != nil {
-+				mlog.Debug(ctx, "Failed to get collection id.", mlog.String("collectionName", collectionName),
-+					mlog.Int64("requestID", t.Base.MsgID), mlog.String("requestType", "showCollections"))
-+				return err
-+			}
-+			requestedIDs[offset] = collectionInfo.CollID
-+			collectionNames = append(collectionNames, collectionInfo.Schema.GetName())
-+		}
-+		// RootCoord selects by collection name, not by alias.
-+		request = proto.Clone(request).(*milvuspb.ShowCollectionsRequest)
-+		request.CollectionNames = collectionNames
-+	}
-+	respFromRootCoord, err := t.mixCoord.ShowCollections(ctx, request)
- 	if err = merr.CheckRPCCall(respFromRootCoord, err); err != nil {
- 		return err
- 	}
-@@ -1929,12 +1966,14 @@ func (t *ShowCollectionsTask) Execute(ctx context.Context) error {
- 			IDs2Names[collectionID] = collectionName
- 		}
- 		collectionIDs := make([]UniqueID, 0)
--		for _, collectionName := range t.CollectionNames {
--			collectionID, err := t.GetMetaCache().GetCollectionID(ctx, t.GetDbName(), collectionName)
--			if err != nil {
--				mlog.Debug(ctx, "Failed to get collection id.", mlog.String("collectionName", collectionName),
-+		for offset, collectionName := range t.CollectionNames {
-+			collectionID := requestedIDs[offset]
-+			// RootCoord lists only the collections the caller may see. Report
-+			// any other one exactly as a collection that does not exist.
-+			if _, ok := IDs2Names[collectionID]; collectionID == 0 || !ok {
-+				mlog.Debug(ctx, "Collection is not listed for the caller.", mlog.String("collectionName", collectionName),
- 					mlog.Int64("requestID", t.Base.MsgID), mlog.String("requestType", "showCollections"))
--				return err
-+				return collectionNotFoundByName(t.GetDbName(), collectionName)
- 			}
- 			collectionIDs = append(collectionIDs, collectionID)
- 			IDs2Names[collectionID] = collectionName
-@@ -2012,6 +2051,17 @@ func (t *ShowCollectionsTask) PostExecute(ctx context.Context) error {
- 	return nil
+@@ -1175,7 +1175,9 @@ func (rm *ResourceManager) GetResourceGroupsJSON(ctx context.Context) string {
+ 	return string(ret)
  }
  
-+// collectionNotFoundByName is the error the metadata cache returns for a name
-+// that resolves to no collection: RootCoord's not-found error, marked as an
-+// input error by the cache.
-+func collectionNotFoundByName(dbName, collectionName string) error {
-+	if dbName == "" {
-+		dbName = util.DefaultDBName
+-func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
++// CheckNodesInResourceGroup reports offline members before unassigning them.
++// The callback runs under the resource manager lock.
++func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context, publishNodeDown func(int64)) {
+ 	rm.rwmutex.Lock()
+ 	defer rm.rwmutex.Unlock()
+ 
+@@ -1188,6 +1190,7 @@ func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
+ 			assignedNodes.Insert(node)
+ 			info := rm.nodeMgr.Get(node)
+ 			if info == nil {
++				publishNodeDown(node)
+ 				rm.handleNodeDown(ctx, node)
+ 			} else if info.GetState() == session.NodeStateStopping {
+ 				mlog.Warn(context.TODO(), "node is stopping", mlog.Int64("node", node))
+```
+
+**File**: `internal/querycoordv2/meta/resource_manager_test.go` (modified, +7/-3)
+```diff
+@@ -1306,6 +1306,7 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
+ 	manager.nodeMgr.Add(nodeInfo1)
+ 	manager.nodeMgr.Add(nodeInfo2)
+ 	manager.nodeMgr.Add(nodeInfo3)
++	manager.nodeMgr.Add(session.NewNodeInfo(session.ImmutableNodeInfo{NodeID: 1004, Address: "localhost:1004"}))
+ 
+ 	// Set node 1002 as stopping
+ 	nodeInfo2.SetState(session.NodeStateStopping)
+@@ -1315,9 +1316,12 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
+ 	manager.handleNodeUp(ctx, 1001)
+ 	manager.handleNodeUp(ctx, 1002)
+ 	manager.handleNodeUp(ctx, 1004)
++	manager.nodeMgr.Remove(1004)
+ 
+ 	// Act
+-	manager.CheckNodesInResourceGroup(ctx)
++	var offlineNodes []int64
++	manager.CheckNodesInResourceGroup(ctx, func(id int64) { offlineNodes = append(offlineNodes, id) })
++	assert.Equal(t, []int64{1004}, offlineNodes)
+ 
+ 	// Verify final state: offline node (1004) should be removed
+ 	finalNodes, err := manager.GetNodes(context.Background(), DefaultResourceGroupName)
+@@ -1359,7 +1363,7 @@ func TestResourceManager_CheckNodesInResourceGroup_AllNodesHealthy(t *testing.T)
+ 	manager.handleNodeUp(ctx, 1002)
+ 
+ 	// Act
+-	manager.CheckNodesInResourceGroup(ctx)
++	manager.CheckNodesInResourceGroup(ctx, func(id int64) { t.Errorf("unexpected offline node %d", id) })
+ 
+ 	// Verify that healthy nodes remain unchanged
+ 	finalNodes, err := manager.GetNodes(ctx, DefaultResourceGroupName)
+@@ -1404,7 +1408,7 @@ func TestResourceManager_CheckNodesInResourceGroup_WithNodeFilter(t *testing.T)
+ 		Labels:   map[string]string{"role": "search"},
+ 	}))
+ 
+-	manager.CheckNodesInResourceGroup(ctx)
++	manager.CheckNodesInResourceGroup(ctx, func(int64) {})
+ 
+ 	rg := manager.GetResourceGroup(ctx, "rg_filtered")
+ 	assert.NotContains(t, rg.GetAllNodes(), int64(1001), "Offline node must be unassigned even when RG uses NodeFilter")
+```
+
+**File**: `internal/querycoordv2/server.go` (modified, +18/-1)
+```diff
+@@ -566,6 +566,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
+ 					log.Warn(s.ctx, "ignore stale node add event sharing same address with newer node",
+ 						mlog.Int64("existingNodeID", existing.ID()),
+ 					)
++					s.publishQueryNodeDown(nodeID)
+ 					return
+ 				}
+ 				if existing.ID() < nodeID {
+@@ -605,6 +606,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
+ 
+ 	case sessionutil.SessionDelEvent:
+ 		if s.nodeMgr.Get(nodeID) == nil {
++			s.publishQueryNodeDown(nodeID)
+ 			log.Info(s.ctx, "node already removed, skip duplicate SessionDelEvent")
+ 			return
+ 		}
+@@ -661,6 +663,14 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
+ 
+ 	sessionMap := s.dedupSessionsByAddress(sessions)
+ 
++	// Discovery can already know about a superseded session on startup even
++	// though it was never added to NodeManager.
++	for _, nodeSession := range sessions {
++		if _, keep := sessionMap[nodeSession.ServerID]; !keep {
++			s.publishQueryNodeDown(nodeSession.ServerID)
++		}
 +	}
-+	return merr.WrapErrAsInputErrorWhen(merr.WrapErrCollectionNotFoundWithDB(dbName, collectionName),
-+		merr.ErrCollectionNotFound)
++
+ 	// first remove all offline nodes
+ 	for _, node := range s.nodeMgr.GetAll() {
+ 		nodeSession, ok := sessionMap[node.ID()]
+@@ -706,7 +716,7 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
+ 	// Note: Node manager doesn't persist node list, so after query coord restart, we cannot
+ 	// update all node statuses in resource manager based on session and node manager's node list.
+ 	// Therefore, manual status checking of all nodes in resource manager is needed.
+-	s.meta.CheckNodesInResourceGroup(s.ctx)
++	s.meta.CheckNodesInResourceGroup(s.ctx, s.publishQueryNodeDown)
+ 
+ 	return nil
+ }
+@@ -723,11 +733,18 @@ func (s *Server) handleNodeUp(node int64) {
+ }
+ 
+ func (s *Server) handleNodeDown(node int64) {
++	s.publishQueryNodeDown(node)
+ 	s.meta.HandleNodeDown(context.Background(), node)
+ 	metrics.QueryCoordLastHeartbeatTimeStamp.DeleteLabelValues(fmt.Sprint(node))
+ 	s.metricsCacheManager.InvalidateSystemInfoMetrics()
+ }
+ 
++func (s *Server) publishQueryNodeDown(node int64) {
++	if runtime := s.qviewsRuntime; runtime != nil && runtime.nodePublisher != nil {
++		runtime.nodePublisher.PublishNodeDown(node)
++	}
 +}
 +
- type AlterCollectionTask struct {
- 	baseTask
- 	Condition
+ func (s *Server) handleNodeStopping(node int64) {
+ 	// mark node as stopping in node manager
+ 	s.nodeMgr.Stopping(node)
+```
+
+**File**: `internal/querycoordv2/server_test.go` (modified, +115/-0)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"fmt"
+ 	"math/rand"
+ 	"os"
++	"slices"
+ 	"strconv"
+ 	"sync"
+ 	"testing"
+@@ -46,11 +47,14 @@ import (
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/mocks"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/params"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/session"
++	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/channel"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
+ 	kvfactory "github.com/milvus-io/milvus/internal/util/dependency/kv"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
++	"github.com/milvus-io/milvus/internal/views/coord/balancer/api"
++	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+@@ -1224,6 +1228,117 @@ func TestSessionAddEventReplacesNodeInResourceGroup(t *testing.T) {
+ 	assert.Equal(t, "rg1", rm.GetResourceGroupByNodeID(20))
+ }
+ 
++func TestQueryViewPublishesWorkerDownBeforeResourceGroupRemoval(t *testing.T) {
++	const address = "10.0.0.1:21123"
++	oldSession := createTestSession(10, address, false)
++	newSession := createTestSession(20, address, false)
++	for _, tc := range []struct {
++		name      string
++		coldStart bool
++		depart    func(*Server) error
++	}{
++		{
++			name: "session deletion",
++			depart: func(s *Server) error {
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionDelEvent, Session: oldSession})
++				return nil
++			},
++		},
++		{
++			name: "relist misses the old session before a buffered add",
++			depart: func(s *Server) error {
++				if err := s.rewatchNodes(map[string]*sessionutil.Session{}); err != nil {
++					return err
++				}
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
++				return nil
++			},
++		},
++		{
++			name: "new session replaces the old address",
++			depart: func(s *Server) error {
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: newSession})
++				return nil
++			},
++		},
++		{
++			name:      "cold relist deduplicates the old address",
++			coldStart: true,
++			depart: func(s *Server) error {
++				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-10": oldSession, "querynode-20": newSession})
++			},
++		},
++		{
++			name:      "cold relist only finds the old node in resource group metadata",
++			coldStart: true,
++			depart: func(s *Server) error {
++				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-20": newSession})
++			},
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx := t.Context()
++			catalog := metastoreMocks.NewQueryCoordCatalog(t)
++			catalog.EXPECT().SaveResourceGroup(mock.Anything, mock.Anything).Return(nil).Maybe()
++			server := createSimpleTestServer()
++			server.metricsCacheManager = metricsinfo.NewMetricsCacheManager()
++			rm := meta.NewResourceManager(catalog, server.nodeMgr)
++			server.meta = &meta.Meta{ResourceManager: rm}
++			if tc.coldStart {
++				catalog.EXPECT().GetResourceGroups(mock.Anything).Return([]*querypb.ResourceGroup{{
++					Name:   meta.DefaultResourceGroupName,
++					Nodes:  []int64{10},
++					Config: rm.GetResourceGroup(ctx, meta.DefaultResourceGroupName).GetConfig(),
++				}}, nil)
++				require.NoError(t, rm.Recover(ctx))
++			}
++			var onNode func(int64, *qnmanager.NodeInfo)
++			replay := mockey.Mock((*fakeRuntimeQueryNodeClient).RegisterQueryNodeListener).To(
++				func(_ *fakeRuntimeQueryNodeClient, _ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
++					onNode = listener
++					listener(10, &qnmanager.NodeInfo{ServerID: 10})
++					return func() {}, nil
++				},
++			).Build()
++			t.Cleanup(func() { replay.UnPatch() })
++			publisher, err := nodeview.NewQueryNodePublisher(ctx, &fakeRuntimeQueryNodeClient{}, rm)
++			require.NoError(t, err)
++			t.Cleanup(publisher.Close)
++			server.qviewsRuntime = &qviewsRuntime{nodePublisher: publisher}
++			live := make(map[int64]*api.NodeInfo)
++			t.Cleanup(publisher.RegisterNodeListener(func(id int64, info *api.NodeInfo) { live[id] = info }))
++			if !tc.coldStart {
++				server.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
++			}
++			require.Equal(t, meta.DefaultResourceGroupName, rm.GetResourceGroupByNodeID(10))
++			require.True(t, live[10].Alive)
++			var hadOld bool
++			observedRemoval := false
++			t.Cleanup(rm.RegisterResourceGroupListener(func(group string, nodes []int64) {
++				if group != meta.DefaultResourceGroupName {
++					return
++				}
++				containsOld := slices.Contains(nodes, int64(10))
++				if hadOld && !containsOld {
++					require.Nil(t, live[10])
++					observedRemoval = true
++				}
++				hadOl
+```
+
+**File**: `internal/views/coord/balancer/cache/cache.go` (modified, +1/-1)
+```diff
+@@ -742,7 +742,7 @@ func (c *Cache) PublishNode(id int64, info *api.NodeInfo) {
+ 	oldGroup.nodes = oldGroup.nodes.remove(key[:])
+ 	c.storeGroupLocked(old.ResourceGroup, oldGroup)
+ 	group := c.groupLocked(next.info.ResourceGroup)
+-	if next.info.Alive && !next.info.Stopping {
++	if next.info.Alive && !next.info.Stopping && next.info.ResourceGroup != "" {
+ 		group.nodes = group.nodes.set(key[:], id)
+ 	}
+ 	c.storeGroupLocked(next.info.ResourceGroup, group)
+```
+
+**File**: `internal/views/coord/balancer/preparation_priority_test.go` (modified, +90/-0)
+```diff
+@@ -1,15 +1,19 @@
+ package balancer
+ 
+ import (
++	"context"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/bytedance/mockey"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
++	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
+ 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
++	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
+ 	"github.com/milvus-io/milvus/internal/views/coord/viewfeedback"
+ 	"github.com/milvus-io/milvus/internal/views/qviews"
+ )
+@@ -165,6 +169,92 @@ func TestPreparationPriorityUpViewHealthAndAutoLoad(t *testing.T) {
+ 	})
+ }
+ 
++type priorityTestNodeSources struct {
++	onNode  func(int64, *qnmanager.NodeInfo)
++	onGroup func(string, []int64)
++}
++
++func (s *priorityTestNodeSources) RegisterQueryNodeListener(_ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
++	s.onNode = listener
++	return func() {}, nil
++}
++
++func (s *priorityTestNodeSources) RegisterResourceGroupListener(listener func(string, []int64)) func() {
++	s.onGroup = listener
++	return func() {}
++}
++
++func TestPreparationPriorityForWorkerDeparture(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		depart   func(*priorityTestNodeSources, *nodeview.QueryNodePublisher)
++		priority int32
++	}{
++		{
++			name: "resource group removal with a live session",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onGroup("rg1", []int64{2})
++			},
++			priority: 4,
++		},
++		{
++			name: "graceful shutdown",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, Stopping: true})
++				s.onGroup("rg1", []int64{2})
++			},
++			priority: 4,
++		},
++		{
++			name: "resolver detects session loss before the group update",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onNode(1, nil)
++			},
++			priority: 20,
++		},
++		{
++			name: "QueryCoord detects session loss before the resolver",
++			depart: func(s *priorityTestNodeSources, p *nodeview.QueryNodePublisher) {
++				p.PublishNodeDown(1)
++				s.onGroup("rg1", []int64{2})
++				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, ServerLabels: map[string]string{sessionutil.LabelResourceGroup: "rg1"}})
++				s.onGroup("rg1", []int64{1, 2})
++			},
++			priority: 20,
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			cfg := cfgFor(10, 1, []int64{1}, nil)
++			cache := newTestCache(cfg)
++			id := qviews.ShardID{ReplicaID: 1, VChannel: "p_10v0"}
++			cache.PublishDataView(10, cacheData(10, id.VChannel, 100))
++			cache.PublishShard(id, cacheStats(10000, 1, 100, coordview.SegmentStateUp, true))
++			sources := &priorityTestNodeSources{}
++			publisher, err := nodeview.NewQueryNodePublisher(t.Context(), sources, sources)
++			require.NoError(t, err)
++			t.Cleanup(publisher.Close)
++			t.Cleanup(publisher.RegisterNodeListener(cache.PublishNode))
++			sources.onGroup("rg1", []int64{1, 2})
++			sources.onNode(1, &qnmanager.NodeInfo{ServerID: 1})
++			require.Equal(t, []int64{1}, newPlanningContext(cache).CandidateNodes("rg1"))
++			sources.onNode(2, &qnmanager.NodeInfo{ServerID: 2})
++			tc.depart(sources, publisher)
++			require.Nil(t, cache.GetResourceGroup(""))
++
++			sample := &viewfeedback.Snapshot{LastAccessUnixNanos: time.Now().UnixNano(), RequestRates: viewfeedback.RequestRates{Last6Windows: 100}}
++			reader := &benchmarkFeedbackReader{snapshot: priorityFeedbackSnapshot(t, []*loadmgr.LoadConfig{cfg}, map[int64]*viewfeedback.Snapshot{1: sample})}
++			controller := NewDefaultBalancer(cache, nil, NewDefaultBalancePolicy(WithViewFeedbackReader(reader)), nil)
++			require.Equal(t, tc.priority, controller.scoringContext().preparationPriority(id))
++			plan := controller.policy.Plan(cache, []qviews.ShardID{id})
++			require.Contains(t, plan.Prepares, id)
++			view := plan.Prepares[id].Build()
++			require.Equal(t, tc.priority, view.GetMeta().GetControl().GetPreparationPriority())
++			require.Len(t, view.GetQueryNode(), 1)
++			require.EqualValues(t, 2, view.GetQueryNode()[0].GetNodeId())
++		})
++	}
++}
++
+ func TestAutoLoadPriorityAfterShardManagerRemoval(t *testing.T) {
+ 	cfg := cfgFor(10, 1, nil, nil)
+ 	cfg.AutoLoad = true
+```
+
+**File**: `internal/views/coord/balancer/providers_test.go` (modified, +2/-2)
+```diff
+@@ -58,12 +58,12 @@ func TestBalancerConsumesRealDataViewManager(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.NoError(t, store.Put(ctx, &loadmgr.LoadConfig{
+ 		CollectionID: 1, PartitionIDs: []int64{100},
+-		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10}},
++		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10, ResourceGroup: "rg1"}},
+ 	}))
+ 	// Use real replaying source hooks; mock only the node source boundary.
+ 	nodes := &testNodePublisher{}
+ 	nodePatch := mockey.Mock((*testNodePublisher).RegisterNodeListener).To(func(_ *testNodePublisher, listener balancercache.NodeListener) func() {
+-		listener(1, &NodeInfo{NodeID: 1, Alive: true})
++		listener(1, &NodeInfo{NodeID: 1, Alive: true, ResourceGroup: "rg1"})
+ 		return func() {}
+ 	}).Build()
+ 	t.Cleanup(func() { nodePatch.UnPatch() })
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
 - **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
+- **PR #56821** (2026-12-12): fix: score QueryView preparation for Worker QN departures (@sijie-ni-0214)
 - **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
 - **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
 - **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
-- **PR #56806** (2026-12-11): fix: [3.0] evict dead remote workers and propagate unserviceable transitions (@bigsheeper)
 
 ---
 
@@ -1652,53 +1858,27 @@ cannot be returned is reporte
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. only return listed collections from in-memory ShowCollections
+## X. score QueryView preparation for Worker QN departures
 
 **RULE**:
-When implementing operations in `internal/proxy/ddl/show_collections_visibility_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/qviews/balancer_cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91728d8e`: only return listed collections from in-memory ShowCollections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3857d27e`: score QueryView preparation for Worker QN departures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/proxy/ddl/show_collections_visibility_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/qviews/balancer_cache.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package ddl
-
-import (
-	"context"
-	"strings"
-	"testing"
-
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/metadata"
-	"google.golang.org/protobuf/proto"
-
-	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-	"github.com/
+The resolver publishes session availability for Balancer and ViewSync.
+QueryCoord invalidates known Worker QN sessions in the Balancer cache before
+unassigning them on deletion, relist, or replacement at the same address.
+The invalidation lasts until resolver removal and survives intervening resolver
+updates and resource-group changes for that session.
+An alive Worker QN without a group can still serve an existing UpView and is
+absent from the placement index.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1708,7 +1888,7 @@ import (
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91728d8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3857d27e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

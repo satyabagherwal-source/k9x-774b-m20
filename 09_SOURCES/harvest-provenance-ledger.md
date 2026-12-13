@@ -18620,3 +18620,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-13T07:09:12.301Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `bc7d455d` | Multi-dimensional audit evidence | 2026-12-13T07:09:19.052Z |
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-13T07:21:55.412Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-13T07:33:16.168Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `3197dd4b` | Multi-dimensional audit evidence | 2026-12-13T07:33:23.554Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `3857d27e` | Multi-dimensional audit evidence | 2026-12-13T07:33:30.908Z |

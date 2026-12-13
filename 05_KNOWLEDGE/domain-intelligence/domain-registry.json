@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T07:22:09.750Z",
+  "last_updated": "2026-12-13T07:33:40.670Z",
   "total_records": 3978,
   "domains": {
     "A": {
@@ -30754,8 +30754,8 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-research-knowledge-intelligence-cross-enc.md",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-      "content_hash": "4ed0daee50f2ccc3b9b396a9c15431e2b53cedf36371e2290e4b114c03dc79fb",
-      "created_at": "2026-12-11T13:30:45.072Z"
+      "content_hash": "58c0e957bc5cf7ef2d289516cbcf7c586207971f331abc62a40459721a3ddca2",
+      "created_at": "2026-12-13T07:33:16.696Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
@@ -30763,8 +30763,8 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-research-knowledge-intelligence.md",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
-      "content_hash": "9fb22da56870b82b68302ea3a2912ba53a6988607ed3c0f18db23ed6e364646e",
-      "created_at": "2026-12-11T13:31:06.006Z"
+      "content_hash": "9e149cb31f8b8a8749e75a16f9c37117cc71bb5056cebf85a6cf2ebb55ff9af7",
+      "created_at": "2026-12-13T07:33:35.591Z"
     },
     "DOM-D-6018CADD": {
       "record_id": "DOM-D-6018CADD",
@@ -32703,8 +32703,8 @@
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "repository": "appwrite/appwrite",
-      "content_hash": "276fc87927137e8e428eb44fb939b6c2aa51cce640bd7ac2244a9045416e09e1",
-      "created_at": "2026-12-11T13:30:54.258Z"
+      "content_hash": "0e1734fb8f4b778e23ada5420041b55f9e43ea3bc869dd224118bbdaaca134e8",
+      "created_at": "2026-12-13T07:33:24.327Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva",
@@ -32807,8 +32807,8 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-learnings-technical-construction-intelligence-appwrite-appwrit.md",
       "repository": "appwrite-appwrite-learnings",
-      "content_hash": "d360bdfc02e5492a819ec072cfc40e6004fd0f3ca811156d0ade701a68d4da3c",
-      "created_at": "2026-12-11T13:31:07.236Z"
+      "content_hash": "ddaca1a697b1ae37dfa569867e7c32ee65458d72d6e94ad33facf692c954114e",
+      "created_at": "2026-12-13T07:33:38.880Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -35117,8 +35117,8 @@
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "4f505313830dd47e0e50ccd34da3a36c6d20586bafcc94913df084d60f0ef925",
-      "created_at": "2026-12-09T10:27:53.722Z"
+      "content_hash": "7f7615721109ffd58a843cd6f7ac0954b446c8f7afb50c60a360ca12e5bec78c",
+      "created_at": "2026-12-13T07:33:31.746Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -35126,8 +35126,8 @@
       "title": "Architecture Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-learnings-architecture-intelligence-milvus-io-milvus-learnings-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "39a4d2bc102371acddf8b27ecdb9e2e8933efa6199ac9a2db4588f0754c3c67a",
-      "created_at": "2026-12-06T00:57:40.858Z"
+      "content_hash": "126462c44626cb503895032caa68fe6bfe8fc9e84de1f4f04e8e06a6e9aed545",
+      "created_at": "2026-12-13T07:33:40.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",

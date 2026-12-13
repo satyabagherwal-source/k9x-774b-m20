@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T07:22:10.109Z",
+  "last_updated": "2026-12-13T07:33:40.985Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34970,
+  "total_items": 34975,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "91728d8e",
-      "content_hash": "86b49c4c5741304c8b85f3274f9ba3279486e590f2305be7d14524e93379f194",
+      "source_version": "3857d27e",
+      "content_hash": "6201a9b143f07a3127cc6f276cc1835fd480534acf4bf0191b0d54ed7cf67197",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:55:30.218Z"
+      "persisted_at": "2026-12-13T07:33:32.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "98498243791fc3cb9f2588b996a2df0013c29b363d65b16ed78d3bfb74649072",
+      "content_hash": "c3603ca5dda2a620672872e2074f96930d36bf0df0287ff53cb863131271faeb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:58:00.471Z"
+      "persisted_at": "2026-12-13T07:33:40.985Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -114518,10 +114518,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "6de6bfa9",
-      "content_hash": "854f53572a0e2792f57240dec2fc5e48ebc98879daa8590f7e91b8961b32c634",
+      "source_version": "3197dd4b",
+      "content_hash": "e6338fd5d1c9bedf532566b9ff8f2a099f30fa8b5c5b7a8eadac762c407409a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:30:54.738Z"
+      "persisted_at": "2026-12-13T07:33:24.983Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "eed84beeb2410ddb5053d1dcb0add56ea0a9a17fa0d38c57656c6cb04661313f",
+      "content_hash": "2f72584a842209bb4f8a40d1e3ddd9e594f27e846f563743cdd3b77e1175faff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:31:07.704Z"
+      "persisted_at": "2026-12-13T07:33:39.467Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -253393,8 +253393,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "91728d8e",
-      "content_hash": "6549072ad71da07b6f25de73df005b90ba5c503f7296970bedcb10a0fde8e894",
+      "source_version": "3857d27e",
+      "content_hash": "5b7a48abf3c9804956ee3641ba9ef229fc91864fd5d456add3cae65c397f34dd",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -253542,6 +253542,11 @@
           "number": 13701,
           "title": "only return listed collections from in-memory ShowCollections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13803,
+          "title": "score QueryView preparation for Worker QN departures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253549,7 +253554,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T13:55:29.197Z",
+      "verified_at": "2026-12-13T07:33:30.469Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286863,8 +286868,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "6de6bfa9",
-      "content_hash": "9ccbde119dcd0f84b490ca0bddb383b88977bbc9e496c402706be0b146cc25bf",
+      "source_version": "3197dd4b",
+      "content_hash": "1572d338d9d6d7806f0877cb92d2f1c88ba035bf3916c66eb069056da38c830e",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -286922,6 +286927,11 @@
           "number": 13493,
           "title": "keep hidden sandbox terminals laid out so switching tabs does not refl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13802,
+          "title": "rename Cursor to Grok Build across Console and docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286929,7 +286939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T13:30:53.283Z",
+      "verified_at": "2026-12-13T07:33:23.123Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297561,7 +297571,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
       "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "61ba31a94577c3ab3ef39939824fb231631bc7ac35f83ea78858c13208954ed8",
+      "content_hash": "a10c7693e3510c20e515c8dffc8ee54994abd051954eb4494aebdcca10993609",
       "dossier_path": "07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -297581,7 +297591,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T13:30:44.393Z",
+      "verified_at": "2026-12-13T07:33:15.751Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297598,9 +297608,9 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
       "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "4ed0daee50f2ccc3b9b396a9c15431e2b53cedf36371e2290e4b114c03dc79fb",
+      "content_hash": "58c0e957bc5cf7ef2d289516cbcf7c586207971f331abc62a40459721a3ddca2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:30:45.072Z"
+      "persisted_at": "2026-12-13T07:33:16.696Z"
     },
     "rule-9066": {
       "learning_id": "rule-9066",
@@ -297674,9 +297684,9 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fb22da56870b82b68302ea3a2912ba53a6988607ed3c0f18db23ed6e364646e",
+      "content_hash": "9e149cb31f8b8a8749e75a16f9c37117cc71bb5056cebf85a6cf2ebb55ff9af7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:31:06.006Z"
+      "persisted_at": "2026-12-13T07:33:35.591Z"
     },
     "learn-huggingface-baai-bge-small-en-v1-5": {
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
@@ -305260,10 +305270,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "6de6bfa9",
-      "content_hash": "276fc87927137e8e428eb44fb939b6c2aa51cce640bd7ac2244a9045416e09e1",
+      "source_version": "3197dd4b",
+      "content_hash": "0e1734fb8f4b778e23ada5420041b55f9e43ea3bc869dd224118bbdaaca134e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:30:54.258Z"
+      "persisted_at": "2026-12-13T07:33:24.327Z"
     },
     "learn-github-kubernetes-sigs-aws-load-balancer-controller": {
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -305543,9 +305553,9 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "d360bdfc02e5492a819ec072cfc40e6004fd0f3ca811156d0ade701a68d4da3c",
+      "content_hash": "ddaca1a697b1ae37dfa569867e7c32ee65458d72d6e94ad33facf692c954114e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:31:07.236Z"
+      "persisted_at": "2026-12-13T07:33:38.880Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "item_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -313825,10 +313835,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "59719add",
-      "content_hash": "4f505313830dd47e0e50ccd34da3a36c6d20586bafcc94913df084d60f0ef925",
+      "source_version": "3857d27e",
+      "content_hash": "7f7615721109ffd58a843cd6f7ac0954b446c8f7afb50c60a360ca12e5bec78c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T10:27:53.722Z"
+      "persisted_at": "2026-12-13T07:33:31.746Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus",
@@ -313874,9 +313884,9 @@
       "title": "Architecture Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "39a4d2bc102371acddf8b27ecdb9e2e8933efa6199ac9a2db4588f0754c3c67a",
+      "content_hash": "126462c44626cb503895032caa68fe6bfe8fc9e84de1f4f04e8e06a6e9aed545",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T00:57:40.858Z"
+      "persisted_at": "2026-12-13T07:33:40.670Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus-learnings",
@@ -331674,10 +331684,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "6de6bfa9",
-      "content_hash": "bfe0bd3b98a994dad602b05c6cc9ad84670eaef8303c7d44fcbfd30a56d14502",
+      "source_version": "3197dd4b",
+      "content_hash": "b4be8e794250c64269c7c4c3e8134addbd847b5b4d64ee0196992817f5cd9dcc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:30:54.515Z"
+      "persisted_at": "2026-12-13T07:33:24.629Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -331763,9 +331773,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "31e0a371ed5e0e060beaa78c4d20c63b50354afe6a90a19b76b7eb0c27bb9375",
+      "content_hash": "34a421719db1e3d610db459fbc1611a614e5a34a7bf62468ca299075f4ea906b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T13:31:07.484Z"
+      "persisted_at": "2026-12-13T07:33:39.202Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -488513,6 +488523,70 @@
       "content_hash": "844789a9b41b6c0b7ffe33e53a84cbf3a36d0b0dbc642eaee626db80e0dbcd83",
       "domain_letter": "D",
       "persisted_at": "2026-12-13T07:09:25.268Z"
+    },
+    "rule-13802": {
+      "learning_id": "rule-13802",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13802,
+      "title": "rename Cursor to Grok Build across Console and docs",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "3197dd4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T07:33:23.123Z"
+    },
+    "candidate_directive-rename-cursor-to-grok-build-across-console-and-docs": {
+      "item_id": "candidate_directive-rename-cursor-to-grok-build-across-console-and-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1LD5-rename-cursor-to-grok-build-across-console-and-docs.md",
+      "title": "rename Cursor to Grok Build across Console and docs",
+      "repository": "appwrite/appwrite",
+      "source_version": "3197dd4b",
+      "content_hash": "30726d91372681f31a6596b58abfed699217b6359e3f0838c288839b745aaac8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T07:33:23.952Z"
+    },
+    "rule-13803": {
+      "learning_id": "rule-13803",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13803,
+      "title": "score QueryView preparation for Worker QN departures",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "3857d27e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-13T07:33:30.469Z"
+    },
+    "candidate_directive-score-queryview-preparation-for-worker-qn-departures": {
+      "item_id": "candidate_directive-score-queryview-preparation-for-worker-qn-departures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XZH-score-queryview-preparation-for-worker-qn-departures.md",
+      "title": "score QueryView preparation for Worker QN departures",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a564cb09c1747b1b766469ba8c212e13b5ed3444ae8088a31f89558717ceec6b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-13T07:33:40.308Z"
+    },
+    "candidate_directive-console-rename-cursor-to-grok-build-across-console-and-docs": {
+      "item_id": "candidate_directive-console-rename-cursor-to-grok-build-across-console-and-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1WLN-console-rename-cursor-to-grok-build-across-console-and-docs.md",
+      "title": "console): rename Cursor to Grok Build across Console and docs",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "34fc39a3db08465032f6db65b7406df7a6e143a4dbe70fa9824e80670bfdee84",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-13T07:33:38.514Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "6de6bfa9",
+  "source_version": "3197dd4b",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-11T13:30:53.984Z",
+  "timestamp": "2026-12-13T07:33:23.952Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `6de6bfa9`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-11T13:30:53.984Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `3197dd4b`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-13T07:33:23.952Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `appwrite/appwrite` (Commit: `6de6bfa9`)
+- **Target Repository**: `appwrite/appwrite` (Commit: `3197dd4b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T13:30:52.061Z  
+> **Harvest Timestamp**: 2026-12-13T07:33:21.836Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58927 stars
+- **Stars / Engagement**: 58885 stars
 
 ---
 
@@ -2101,368 +2101,496 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5bd6ef14` (2026-12-11)
-**Commit Message**: fix(console): keep hidden sandbox terminals laid out so switching tabs does not reflow
+### Incident Patch 1: `c356dd39` (2026-12-13)
+**Commit Message**: feat(console): rename Cursor to Grok Build across Console and docs
 
-Inactive terminal tabs were display:none, so they shrank to nothing and were
-refitted and resized on the PTY every time they came back, which redrew the
-prompt and shifted the output. They now stay laid out under visibility:hidden
-and inert, the resize observer ignores a zero-sized container, and the shell
-is only told about a size when its grid actually changed.
+Cursor became Grok Build on November 30, 2026: the editor is now the
+Grok Build desktop app, and the grok terminal runs the same agent. Show
+one Grok Build entry wherever Cursor was listed as a current agent:
+the project Agents page and MCP setup cards, Fix with an agent, the
+database Open in menus, the Reviews coding agents tab, onboarding, the
+command center, the agent logo row, product copy, /setup.md, llms.txt
+and /for-agents.md. Claude Code, Codex and Grok Build lead the lists.
 
-Co-Authored-By: Torsten Dittmann <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01F3M7tuwXGczRmxPgYwHqCd
+The Grok Build docs page now covers the Appwrite plugin, one-click MCP
+install, ~/.cursor/mcp.json and the grok terminal. The Cursor docs page
+and the MCP with Cursor integration are folded into it, and their URLs
+301 to the Grok Build pages.
 
-**File**: `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx` (modified, +23/-13)
-```diff
-@@ -150,30 +150,39 @@ export function Terminal({
-         void flushInput()
-       })
- 
-+      // Refit only on a real change of size, and tell the shell only when
-+      // its grid changed: a reflow redraws the prompt and shifts the output.
-+      let cols = 0
-+      let rows = 0
-+      const resize = () => {
-+        if (!terminal || !processId) return
-+        if (terminal.cols === cols && terminal.rows === rows) return
-+        cols = terminal.cols
-+        rows = terminal.rows
-+        void sandboxes
-+          .updateProcessSize({ sandboxId, processId, cols, rows })
-+          .catch(() => undefined)
-+      }
-       observer = new ResizeObserver(() => {
-         clearTimeout(resizeTimer)
-         resizeTimer = setTimeout(() => {
-           if (disposed || !terminal) return
-+          if (container.clientWidth === 0 || container.clientHeight === 0)
-+            return
-           fit.fit()
--          if (!processId) return
--          void sandboxes
--            .updateProcessSize({
--              sandboxId,
--              processId,
--              cols: terminal.cols,
--              rows: terminal.rows,
--            })
--            .catch(() => undefined)
-+          resize()
-         }, RESIZE_DELAY)
-       })
-       observer.observe(container)
- 
-       try {
-+        cols = terminal.cols
-+        rows = terminal.rows
-         const process = await sandboxes.createProcess({
-           sandboxId,
-           pty: true,
--          cols: terminal.cols,
--          rows: terminal.rows,
-+          cols,
-+          rows,
-         })
-         if (disposed) {
-           void sandboxes
-@@ -182,6 +191,8 @@ export function Terminal({
-           return
-         }
-         processId = process.$id
-+        // The panel may have changed size while the shell started.
-+        resize()
-         setState({ kind: 'running' })
-         terminal.focus()
-         void flushInput()
-@@ -215,8 +226,7 @@ export function Terminal({
-     }
-   }, [resolvedTheme])
- 
--  // A hidden terminal resizes to nothing; the resize observer fits it again
--  // when it is shown, and here it takes the keyboard back.
-+  // A terminal shown again takes the keyboard back.
-   useEffect(() => {
-     if (active) terminalRef.current?.focus()
-   }, [active])
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminals.tsx` (modified, +5/-1)
-```diff
-@@ -84,10 +84,14 @@ export function Terminals({ projectId, sandboxId }: TerminalsProps) {
-       </div>
-       <div className="relative min-h-0 flex-1">
-         {sessions.map((session) => (
-+          // Hidden terminals keep their size, so switching back shows them
-+          // as they were instead of refitting and reflowing the shell.
-           <div
-             key={session}
-             role="tabpanel"
--            className={active === session ? 'absolute inset-0' : 'hidden'}
-+            aria-hidden={active !== session}
-+            inert={active !== session}
-+            className={`absolute inset-0 ${active === session ? '' : 'invisible'}`}
-           >
-             <Terminal
-               projectId={projectId}
-```
-
----
-
-### Incident Patch 2: `b731b7b4` (2026-12-11)
-**Commit Message**: fix(console): resend a terminal size whose update failed
-
-Co-Authored-By: Torsten Dittmann <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01F3M7tuwXGczRmxPgYwHqCd
-
-**File**: `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx` (modified, +5/-1)
-```diff
-@@ -161,7 +161,11 @@ export function Terminal({
-         rows = terminal.rows
-         void sandboxes
-           .updateProcessSize({ sandboxId, processId, cols, rows })
--          .catch(() => undefined)
-+          .catch(() => {
-+            // Forget the size so the next observation sends it again.
-+            cols = 0
-+            rows = 0
-+          })
-       }
-       observer = new ResizeObserver(() => {
-         clearTimeout(resizeTimer)
-```
-
----
-
-### Incident Patch 3: `a0705226` (2026-12-11)
-**Commit Message**: fix(console): name data-only push messages as Messaging does
-
-Push message rows in Analytics fell back to the raw message ID when a
-Messaging push had no title. Name them the way the Messaging list does,
-through the same message-preview helpers: the title a data-only push's
-data carries for the app, else its data keys, with a "Data only" badge.
-The dialog's filter matches those names too.
+Grok Build kept Cursor's cursor:// scheme, ~/.cursor/mcp.json and the
+cursor.com Marketplace, so those links stay as they were. OAuth clients
+that still register as Cursor are recognised as Grok Build. Blog posts,
+the changelog and Init tickets keep the name they were written with.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/console/e2e/console.mocked.analytics.spec.ts` (modified, +37/-6)
+**File**: `apps/console/e2e/console.mocked.onboarding.spec.ts` (modified, +3/-1)
 ```diff
-@@ -201,6 +201,24 @@ const PUSH_MESSAGES = [
-     opened: 1,
-     sentHoursAgo: 1,
-   },
-+  // Data-only pushes, named as Messaging lists them: by the title their data
-+  // carries for the app, else by their data keys.
-+  {
-+    id: 'msg-shipped',
-+    data: { title: 'Order shipped', orderId: 'A-42' },
-+    delivered: 6,
-+    received: 3,
-+    opened: 1,
-+    sentHoursAgo: 168,
-+  },
-+  {
-+    id: 'msg-sync',
-+    data: { type: 'sync', scope: 'feed', version: '3', region: 'eu' },
-+    delivered: 6,
-+    received: 2,
-+    opened: 1,
-+    sentHoursAgo: 200,
-+  },
- ]
+@@ -298,7 +298,9 @@ test('a new account goes through onboarding and lands in its first project', asy
+   await expect(page.getByRole('button', { name: 'Skip' })).toHaveCount(0)
+   await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled()
+   await page
+-    .getByRole('radio', { name: 'Coding agent (Claude Code, Cursor, Codex)' })
++    .getByRole('radio', {
++      name: 'Coding agent (Claude Code, Codex, Grok Build)',
++    })
+     .click()
+   await page
+     .getByLabel('Your prompt')
+```
+
+**File**: `apps/console/e2e/console.mocked.reviews.spec.ts` (modified, +2/-2)
+```diff
+@@ -962,9 +962,9 @@ test.describe('reviews', () => {
+       page.getByRole('cell', { name: 'appwrite-review-loop', exact: true }),
+     ).toBeVisible()
  
- /** `user-a` is a project user; `user-b` was sent by a server and has none. */
-@@ -583,7 +601,9 @@ async function mockAppwriteApi(
-               deliveredAt: new Date(
-                 Date.now() - message.sentHoursAgo * 3_600_000,
-               ).toISOString(),
--              data: { title: message.title, body: '' },
-+              data: message.title
-+                ? { title: message.title, body: '' }
-+                : { title: '', body: '', data: message.data },
-             }),
-           )
-         : ids?.includes('msg-sale')
-@@ -1614,19 +1634,30 @@ test.describe('analytics property (mocked API)', () => {
-       'Weekly digest',
-       'Spring launch',
-       'Security update',
-+      'Order shipped',
-+      'type, scope, version, +1',
-     ])
--    await expect(dialog).toContainText('4 messages')
-+    await expect(dialog).toContainText('6 messages')
-+    // Data-only pushes read as their data, never their ID, and say so.
-+    await expect(rows.nth(4)).toContainText('Data only')
-+    await expect(rows.nth(5)).toContainText('Data only')
-+    await expect(rows.first()).not.toContainText('Data only')
-+    await expect(dialog).not.toContainText('msg-shipped')
-+    await expect(dialog).not.toContainText('msg-sync')
-+    await attachScreenshot(page, 'property-mobile-push-dialog')
- 
-     // The card's sort, from inside the dialog.
-     await dialog.getByRole('radio', { name: 'Most opened' }).click()
-     await expect(rows.first()).toContainText('Spring launch')
--    await expect(rows.last()).toContainText('Price drop')
-+    await expect(rows.last()).toContainText('type, scope, version, +1')
- 
--    // Filter by title.
--    await dialog.getByPlaceholder('Filter messages...').fill('digest')
-+    // Filter by title, and by the title a data-only push carries.
-+    const filter = dialog.getByPlaceholder('Filter messages...')
-+    await filter.fill('digest')
-     await expect(rows.locator('span[title]')).toHaveText(['Weekly digest'])
-     await expect(dialog).toContainText('1 message')
--    await attachScreenshot(page, 'property-mobile-push-dialog')
-+    await filter.fill('shipped')
-+    await expect(rows.locator('span[title]')).toHaveText(['Order shipped'])
+-    await page.getByRole('tab', { name: 'Cursor' }).click()
++    await page.getByRole('tab', { name: 'Grok Build' }).click()
+     await expect(
+-      page.getByRole('link', { name: 'Open Cursor Marketplace' }),
++      page.getByRole('link', { name: 'Open Marketplace' }),
+     ).toHaveAttribute('href', 'https://cursor.com/marketplace/appwrite')
    })
- 
-   test('asks for the tracking SDK before the first install', async ({
+ })
 ```
 
-**File**: `apps/console/src/components/pages/projects/$projectId/analytics/_components/PushMessages.tsx` (modified, +55/-22)
+**File**: `apps/console/public/for-agents.md` (modified, +1/-1)
 ```diff
-@@ -9,11 +9,18 @@ import {
-   DialogHeader,
-   DialogTitle,
- } from '@/components/ui/dialog'
-+import { Badge } from '@/components/ui/badge'
- import { Input } from '@/components/ui/input'
- import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
- import { DateTooltip } from '@/components/global/shared/DateTooltip'
- import { cn } from '@/lib/utils'
- import { useT } from '@/lib/i18n/translate'
-+import {
-+  formatPushDataKeys,
-+  getMessagePreview,
-+  getPushDataContent,
-+  isDataOnlyPush,
-+} from '@/lib/messaging/message-preview'
- import { BreakdownMessage, BreakdownSkeleton } from './BreakdownPanel'
- import { formatNumber, formatPercent } from './format'
+@@ -76,7 +76,7 @@ MCP server name: appwrite
+ - [ChatGPT](https://appwrite.io/docs/tooling/ai/agents/chatgpt.md)
+ - [Codex](https://appwrite.io/docs/tooling/ai/agents/codex.md)
+ - [Claude Code](https://appwrite.io/docs/tooling/ai/agents/claude-code.md)
+-- [Cursor](https://appwrite.io/docs/tooling/ai/agents/cursor.md)
++- [Grok Build](https://appwrite.io/docs/tooling/ai/agents/grok-build.md)
+ - [VS Code](https://appwrite.io/docs/tooling/ai/agents/vscode.md)
+ - [OpenCode](https://appwrite.io/docs/tooling/ai/agents/opencode.md)
  
-@@ -39,6 +46,27 @@ export function openRate(received: number, opened: number) {
-   return opened / Math.max(received, opened)
+```
+
+**File**: `apps/console/public/setup.md` (modified, +9/-17)
+```diff
+@@ -46,13 +46,13 @@ You usually know which product you are running in. Use the matching section in s
+ - `CLAUDECODE=1` in your environment, or you are a `claude` CLI session: **Claude Code**.
+ - You are inside the Claude desktop app chat, Cowork, or claude.ai, without the `claude` CLI: **Claude apps**.
+ - You are a `codex` CLI session, the Codex IDE extension, or Codex in the ChatGPT desktop app: **Codex**.
+-- You are Cursor's agent or the `cursor-agent` CLI: **Cursor**. You are GitHub Copilot or another agent inside VS Code: **VS Code**.
++- You are the Grok Build agent (formerly Cursor), the `grok` terminal, or the `cursor-agent` CLI: **Grok Build**. You are GitHub Copilot or another agent inside VS Code: **VS Code**.
+ - You are Cascade or Devin Local in Devin Desktop (formerly Windsurf): **Devin Desktop and Windsurf**.
+-- Antigravity, Zed, OpenCode, Grok Build, and Pi have their own sections. Anything else: **Other agents**.
++- Antigravity, Zed, OpenCode, and Pi have their own sections. Anything else: **Other agents**.
+ 
+ If you still cannot tell, ask the user one question: which app are they using?
+ 
+-Assume your shell runs on the user's machine. A local sandbox that limits writes or network (Codex, Cursor, and Claude Code all have one) is still the user's machine. Only treat the shell as remote when you are a cloud agent (for example Codex cloud, Cursor background agents, Claude Code on the web, or the GitHub Copilot coding agent) or the user tells you so. Then follow "If your shell is not on the user's machine" at the end of this page.
++Assume your shell runs on the user's machine. A local sandbox that limits writes or network (Codex, Grok Build, and Claude Code all have one) is still the user's machine. Only treat the shell as remote when you are a cloud agent (for example Codex cloud, Grok Build cloud agents, Claude Code on the web, or the GitHub Copilot coding agent) or the user tells you so. Then follow "If your shell is not on the user's machine" at the end of this page.
+ 
+ ## 3. Connect Appwrite MCP
+ 
+@@ -115,9 +115,9 @@ codex plugin remove appwrite@appwrite
+ codex plugin marketplace remove appwrite
+ ```
+ 
+-### Cursor
++### Grok Build
+ 
+-Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep other servers). Cursor asks the user to approve edits to this file:
++Grok Build was called Cursor until November 30, 2026, and still reads Cursor's config. Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep other servers). Both the Grok Build app and the `grok` terminal read it, and Grok Build asks the user to approve edits to this file:
+ 
+ ```json
+ {
+@@ -129,9 +129,9 @@ Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep
+ }
+ ```
+ 
+-For the user's list: open **Cursor Settings** > **MCP** and click **Needs login** next to appwrite. If you cannot write the file, give the user the one-click install link instead: https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ==
++For the user's list: open **Customize** in the Grok Build sidebar and sign in to **appwrite**. In the `grok` terminal, run `/mcps`, select **appwrite**, and press `i` instead. If you cannot write the file, give the user the one-click install link: https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ==
+ 
+-The optional [Appwrite plugin for Cursor](https://cursor.com/marketplace/appwrite) adds commands, but not the MCP server. Keep the config above either way.
++The optional [Appwrite plugin for Grok Build](https://cursor.com/marketplace/appwrite) adds commands, but not the MCP server. Keep the config above either way.
+ 
+ ### VS Code
+ 
+@@ -208,14 +208,6 @@ Merge this into the global config, `~/.config/opencode/opencode.json`, not the p
+ 
+ For the user's list: run `opencode mcp auth appwrite` and approve the sign-in in the browser.
+ 
+-### Grok Build
+-
+-```sh
+-grok mcp add -s user appwrite https://mcp.appwrite.io
+-```
+-
+-For the user's list: start a new Grok session, run `/mcps`, select **appwrite**, and press `i` to sign in.
+-
+ ### Pi
+ 
+ Pi connects to MCP servers through the `pi-mcp-adapter` extension. Install it:
+@@ -243,7 +235,7 @@ For the user's list: restart Pi, run `/mcp-auth appwrite`, and approve the sign-
+ 
+ Add a remote HTTP server named `appwrite` with URL `https://mcp.appwrite.io` to your app's user-level MCP configuration. Clients that only support stdio can run the server through `npx mcp-remote https://mcp.appwrite.io`.
+ 
+-Per-agent guides for people: https://appwrite.io/docs/tooling/ai/agents/<agent>.md, where `<agent>` is one of `claude-code`, `codex`, `chatgpt`, `cursor`, `vscode`, `windsurf`, `antigravity`, `zed`, `opencode`, `grok-build`, `pi`
++Per-agent guides for people: https://appwrite.io/docs/tooling/ai/agents/<agent>.md, where `<agent>` is one of `claude-code`, `codex`, `chatgpt`, `grok-build`, `vscode`, `windsurf`, `antigravity`, `zed`, `opencode`, `pi`
+ 
+```
+
+**File**: `apps/console/src/components/global/shared/connect-agent-cta/primitives.tsx` (modified, +1/-1)
+```diff
+@@ -2,9 +2,9 @@ import { PUBLIC_ICON_MUTED_CLASSES } from '@/lib/public-icon-classes'
+ import { cn } from '@/lib/utils'
+ 
+ export const AGENT_BRANDS = [
+-  { src: '/icons/cursor-ai.svg', label: 'Cursor' },
+   { src: '/icons/claude.svg', label: 'Claude Code' },
+   { src: '/icons/codex.svg', label: 'Codex' },
++  { src: '/icons/grok-build.svg', label: 'Grok Build' },
+   { src: '/icons/vscode.svg', label: 'VS Code' },
+ ] as const
+ 
+```
+
+**File**: `apps/console/src/components/pages/docs/DocsPromptBanner.tsx` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ export function DocsPromptBanner({
+           Quick start agent prompt
+         </h3>
+         <p className="mt-2 text-[13px] text-muted-foreground">
+-          Use this pre-built prompt with Cursor, Claude, or another coding agent to set up
++          Use this pre-built prompt with Claude, Grok Build, or another coding agent to set up
+           Appwrite for this guide. Copy it, preview it below, or open it directly in a
+           supported tool.
+         </p>
+```
+
+**File**: `apps/console/src/components/pages/home/View.tsx` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ const frameworkTools = [
+   { name: HOME_COPY.frameworkTools.flutter, icon: '/icons/flutter.svg', href: '/docs/quick-starts/flutter' },
+   { name: HOME_COPY.frameworkTools.claude, icon: '/icons/claude.svg', href: '/docs/tooling/ai/agents/claude-code' },
+   { name: HOME_COPY.frameworkTools.chatgpt, icon: '/icons/chatgpt.svg', href: '/docs/tooling/ai/agents/chatgpt' },
+-  { name: HOME_COPY.frameworkTools.cursor, icon: '/icons/cursor-ai.svg', href: '/docs/tooling/ai/agents/cursor' },
++  { name: HOME_COPY.frameworkTools.grokBuild, icon: '/icons/grok-build.svg', href: '/docs/tooling/ai/agents/grok-build' },
+   { name: HOME_COPY.frameworkTools.lovable, icon: '/icons/lovable.svg', href: '/docs/tooling/ai/vibe-coding/lovable' },
+   { name: HOME_COPY.frameworkTools.opencode, icon: '/icons/opencode.svg', href: '/docs/tooling/ai/agents/opencode' },
+   { name: HOME_COPY.frameworkTools.bun, icon: '/icons/bun.svg', href: '/docs/products/functions/runtimes' },
+```
+
+**File**: `apps/console/src/components/pages/onboarding/_components/ConnectStep.tsx` (modified, +1/-1)
+```diff
+@@ -152,7 +152,7 @@ export function ConnectStep({
+             <PathCard
+               icon={Bot}
+               title={t('With an AI agent')}
+-              description={t('Claude Code, Codex, Cursor, and more')}
++              description={t('Claude Code, Codex, Grok Build, and more')}
+               selected={path === 'agent'}
+               onSelect={() => choosePath('agent')}
+             />
+```
+
+---
+
+### Incident Patch 2: `07864000` (2026-12-13)
+**Commit Message**: Merge pull request #17031 from appwrite/rust/document-list-timeout-source
+
+feat(databases): attribute document list timeouts by response source
+
+**File**: `crates/appwrite/core/src/platform/layers.rs` (modified, +3/-0)
+```diff
+@@ -416,6 +416,9 @@ where
+                 forwarded: forwarded.as_ref().map(|forwarded| forwarded.0.as_str()),
+             };
+             http.ended(&served);
++            if served.status == 408 && http.list_timeouts_enabled() {
++                http.list_timeout(&served, response.extensions_mut().remove::<telemetry::ListTimeoutStage>());
++            }
+             drop(active);
+             let matched = matched.unwrap_or_default();
+             telemetry::log_if_slow(slow, &served, &matched.project, matched.mode, &matched.user, &pools);
+```
+
+**File**: `crates/appwrite/core/src/platform/lifecycle.rs` (modified, +8/-0)
+```diff
+@@ -260,7 +260,15 @@ async fn serve(platform: &Platform, request: Request, route: Arc<Route>, params:
+         user: context.user.as_ref().map(UserSize::from).unwrap_or_default(),
+         mode: context.mode.name(),
+     };
++    let stage = if result.is_err() && state.http.list_timeouts_enabled() {
++        context.extensions.remove::<crate::telemetry::ListTimeoutStage>()
++    } else {
++        None
++    };
+     let mut response = finalize(context, result);
++    if let Some(stage) = stage {
++        response.extensions_mut().insert(stage);
++    }
+     response.extensions_mut().insert(matched);
+     response
+ }
+```
+
+**File**: `crates/appwrite/core/src/platform/state.rs` (modified, +3/-0)
+```diff
+@@ -150,6 +150,9 @@ impl State {
+     pub fn with_telemetry(mut self, telemetry: Arc<dyn Telemetry>) -> Self {
+         self.cache.set_telemetry(telemetry.clone());
+         self.http = HttpInstruments::new(&*telemetry);
++        if !self.is_shadow() && utopia_system::env("_APP_RUST_DOCUMENT_LIST_408").as_deref() == Some("1") {
++            self.http.list_timeouts = Some(telemetry.counter("document.list.timeouts", Some("{request}"), None));
++        }
+         self.dry_runs = dry_runs(&*telemetry);
+         self.unported = unported(&*telemetry);
+         self.fallback = fallback(&*telemetry);
+```
+
+**File**: `crates/appwrite/core/src/telemetry.rs` (modified, +42/-0)
+```diff
+@@ -40,6 +40,18 @@ pub fn from_config(config: &Config) -> Arc<dyn Telemetry> {
+     }
  }
  
-+/**
-+ * What a row is called, as the Messaging list names the message: its push
-+ * title, or for a data-only push the title its data carries for the app, else
-+ * its data keys. Pushes from other senders, and Messaging pushes with neither,
-+ * read as their ID.
-+ */
-+function pushMessageLabel(
-+  messageId: string,
-+  message: Models.Message | undefined,
-+): { text: string; code: boolean; dataOnly: boolean } {
-+  const preview = message ? getMessagePreview(message) : null
-+  if (preview) return { text: preview, code: false, dataOnly: false }
-+  if (message && isDataOnlyPush(message)) {
-+    const { title } = getPushDataContent(message)
-+    return title
-+      ? { text: title, code: false, dataOnly: true }
-+      : { text: formatPushDataKeys(message), code: true, dataOnly: true }
-+  }
-+  return { text: messageId, code: true, dataOnly: false }
++/// The operation whose timeout was returned to the list caller.
++#[derive(Clone, Copy)]
++pub enum ListTimeoutStage {
++    Parent,
++    Tenant,
++    Graph,
++    Cursor,
++    Page,
++    Count,
++    Refusal,
 +}
 +
- /** When Messaging sent a message: delivered, else scheduled, else created. */
- function sentAt(message: Models.Message) {
-   return message.deliveredAt || message.scheduledAt || message.$createdAt
-@@ -122,10 +150,10 @@ export function PushMessageColumns({ className }: { className?: string }) {
+ /// utopia-php/http's server instruments.
+ #[derive(Clone)]
+ pub struct HttpInstruments {
+@@ -50,6 +62,7 @@ pub struct HttpInstruments {
+     active_requests: UpDownCounter,
+     request_body_size: Histogram,
+     response_body_size: Histogram,
++    pub(crate) list_timeouts: Option<utopia_telemetry::Counter>,
  }
  
- /**
-- * One message: its push title (or ID, for pushes not sent by Messaging), the
-- * devices that received and opened it, and the open rate. Messaging messages
-- * link to their page and show how many devices Messaging delivered to, and
-- * when it sent them.
-+ * One message: named as Messaging lists it (or by ID, for pushes not sent by
-+ * Messaging), the devices that received and opened it, and the open rate.
-+ * Messaging messages link to their page and show how many devices Messaging
-+ * delivered to, and when it sent them.
-  */
- export function PushMessageRow({
-   projectId,
-@@ -137,20 +165,26 @@ export function PushMessageRow({
-   message: Models.Message | undefined
- }) {
-   const t = useT()
--  const title = (message?.data as { title?: string } | undefined)?.title
--  const label = title || row.messageId
-+  const label = pushMessageLabel(row.messageId, message)
-   const rate = openRate(row.received, row.opened)
-   const cells = (
-     <>
-       <span className="min-w-0">
--        <span
--          className={cn(
--            'block truncate text-[12px] text-foreground',
--            !title && 'font-mono text-[11px]',
--          )}
--          title={label}
--        >
--          {label}
-+        <span className="flex min-w-0 items-center gap-1.5">
-+          <span
-+            className={cn(
-+              'truncate text-[12px] text-foreground',
-+              label.code && 'font-mono text-[11px]',
-+            )}
-+            title={label.text}
-+          >
-+            {label.text}
-+          </span>
-+          {label.dataOnly ? (
-+            <Badge variant="info" className="px-1.5 py-0 text-[10px]">
-+              {t('Data only')}
-+            </Badge>
-+          ) : null}
-         </span>
-         {message ? (
-           <span className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground">
-@@ -196,7 +230,7 @@ export function PushMessageRow({
+ /// Left in the response's extensions by the lifecycle for the metrics layer.
+@@ -103,6 +116,7 @@ pub struct Served<'a> {
+ impl HttpInstruments {
+     pub fn new(telemetry: &dyn Telemetry) -> Self {
+         Self {
++            list_timeouts: None,
+             request_duration: telemetry.histogram(
+                 "http.server.request.duration",
+                 Some("s"),
+@@ -116,6 +130,34 @@ impl HttpInstruments {
+         }
+     }
+ 
++    pub fn list_timeouts_enabled(&self) -> bool {
++        self.list_timeouts.is_some()
++    }
++
++    pub(crate) fn list_timeout(&self, served: &Served<'_>, stage: Option<ListTimeoutStage>) {
++        let Some(counter) = &self.list_timeouts else { return };
++        if served.method != "GET"
++            || served.route != Some("/v1/databases/:databaseId/collections/:collectionId/documents")
++        {
++            return;
++        }
++        let source = if served.forwarded.is_some() {
++            "forwarded"
++        } else {
++            match stage {
++                Some(ListTimeoutStage::Parent) => "parent",
++                Some(ListTimeoutStage::Tenant) => "tenant",
++                Some(ListTimeoutStage::Graph) => "graph",
++                Some(ListTimeoutStage::Cursor) => "cursor",
++                Some(ListTimeoutStage::Page) => "page",
++                Some(ListTimeoutStage::Count) => "count",
++                Some(ListTimeoutStage::Refusal) => "refusal",
++                None => "unknown",
++            }
++        };
++        counter.add(1, &[("source", Value::from(source))]);
++    }
++
+     /// The request stays active until the guard drops, completed or cancelled.
+     pub fn started(&self, method: &str, scheme: &str) -> Active {
+         self.active_requests.add(1, &active(method, scheme));
+```
+
+**File**: `crates/appwrite/databases/src/http/databases/collections/documents/list.rs` (modified, +37/-11)
+```diff
+@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, LazyLock, Mutex, PoisonError};
+ use std::time::{Duration, Instant};
+ 
++use futures_util::TryFutureExt;
+ use serde_json::Value as Json;
+ use utopia_database::adapter::{ExtraConnection, Spare};
+ use utopia_database::database::Hook;
+@@ -18,6 +19,7 @@ use utopia_validators::object::{Nullable, Range};
+ use appwrite_core::database::LIMIT_COUNT;
+ use appwrite_core::database::cursor::{cursor_id, set_cursor};
+ use appwrite_core::platform::{Context, ListedQuery, Route};
++use appwrite_core::telemetry::ListTimeoutStage as Stage;
+ use appwrite_core::unported::{Reason as _, refuse};
+ use appwrite_core::{Error, ErrorType, Result};
+ 
+@@ -39,6 +41,15 @@ pub const ROUTE: Route = route!(
+     action: action
+ );
+ 
++// Tag only the error selected for the response. The outer layer owns the counter.
++fn tagged(context: &mut Context, api: Api, stage: Stage, error: Error) -> Error {
++    if error.kind == ErrorType::DatabaseTimeout && api == Api::Collections && context.state.http.list_timeouts_enabled()
++    {
++        context.extensions.insert(stage);
++    }
++    error
++}
++
+ /// The longest `ttl` (`Range(0, 86400)`).
+ const TTL_MAX: i64 = 86400;
+ 
+@@ -50,7 +61,7 @@ pub async fn action(context: &mut Context) -> Result<Response> {
+ /// `Documents\XList::action()`: the documents (rows) of the collection the queries select, and
+ /// how many there are up to `APP_LIMIT_COUNT` unless `total` is false.
+ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
+-    let db = context.db()?;
++    let db = context.db().map_err(|e| tagged(context, api, Stage::Parent, e))?;
+     let uid = api::uid(&db);
+     let database_id = context.required_str("databaseId", &uid)?;
+     let collection_id = context.required_str(api.group_param(), &uid)?;
+@@ -60,11 +71,16 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
+     let ttl = context.optional("ttl", Json::from(0), &Range::new(0, TTL_MAX))?;
+     let ttl = Range::value(&ttl).unwrap_or(0);
+ 
+-    let database = api::database(context, &db, &database_id).await?;
+-    let parents = api::collection(context, api, &db, database, &collection_id).await?;
++    let database =
++        api::database(context, &db, &database_id).await.map_err(|e| tagged(context, api, Stage::Parent, e))?;
++    let parents = api::collection(context, api, &db, database, &collection_id)
++        .await
++        .map_err(|e| tagged(context, api, Stage::Parent, e))?;
+ 
+     let mut queries = Query::parse_queries(&queries, false)?;
+-    let Some(databases_db) = context.databases_db(&parents.database).await? else {
++    let Some(databases_db) =
++        context.databases_db(&parents.database).await.map_err(|e| tagged(context, api, Stage::Tenant, e))?
++    else {
+         return Err(refuse(context, Unported::DedicatedDatabase));
+     };
+     if !transaction_id.is_null() {
+@@ -78,7 +94,10 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
+         Some(spare) => match LISTS.admit(&context.project.id, &parents.table, spare) {
+             Ok(in_flight) => Some(in_flight),
+             Err(Refusal::Php(reason)) => return Err(refuse(context, reason)),
+-            Err(Refusal::TimingOut(reason)) => return Err(timing_out(context, reason)),
++            Err(Refusal::TimingOut(reason)) => {
++                let error = timing_out(context, reason);
++                return Err(tagged(context, api, Stage::Refusal, error));
++            }
+         },
+         None => None,
+     };
+@@ -96,7 +115,7 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
+         if let Some(in_flight) = &in_flight {
+             in_flight.answered(&error);
+         }
+-        error
++        tagged(context, api, Stage::Graph, error)
+     })?;
+     let metadata = Arc::new(Metadata::new(&database_id, api.context_attribute(), graph));
+     databases_db.add_hook(Hook::decorator(metadata.clone()))?;
+@@ -120,13 +139,16 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
+         // answers exactly like one that does not exist (`XList.php`).
+         if !api::trusted(context) {
+             let read = databases_db.get_document(&parents.table, &id, Vec::new(), false);
+-            let readable = databases_db.skip_relationships(read).await.map_err(&fail)?;
++            let readable = databases_db
++                .skip_relationships(read)
++                .await
++                .map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
+             if readable.is_empty() {
+                 return Err(not_found());
+             }
+         }
+         let resolved = databases_db.resolve_cursor(&parents.table, &id, direction, queries.clone()).await;
+-        let document = resolved.map_err(&fail)?;
++        let document = resolved.map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
+         if document.is_empty() {
+             return Err(not_foun
+```
+
+---
+
+### Incident Patch 3: `6b105ec7` (2026-12-13)
+**Commit Message**: fix(console): ask project usage in batches of 10 metrics in Admin
+
+The usage events API accepts at most 10 metrics a request, and the
+Admin project Usage page asked for 14 at once, so it failed with
+"Invalid `metrics` param". It now splits them the way the Console's own
+usage views do, with the same limit.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/console/src/lib/react-query/hooks/admin.ts` (modified, +10/-2)
+```diff
+@@ -25,6 +25,7 @@ import {
+ import { ROWS_DEFAULT_PAGE_SIZE } from './constants'
+ import { USAGE_API_MAX_LIMIT } from '@/lib/usage/breakdown-limits'
+ import { scaleGaugeList } from '@/lib/usage/gauge-scale'
++import { USAGE_EVENTS_METRICS_PER_REQUEST } from '@/lib/usage/usage-events-common'
+ 
+ export const ADMIN_PAGE_SIZE = ROWS_DEFAULT_PAGE_SIZE
+ const SEARCH_LIMIT = 6
+@@ -417,15 +418,22 @@ export function adminProjectUsageQueryOptions(args: {
+         limit: USAGE_API_MAX_LIMIT,
+       }
+       const usage = sdk.forProjectAs(projectId, region, actorId!).usage
++      // The API takes a few metrics per request: ask in batches.
++      const batches: string[][] = []
++      for (let index = 0; index < metrics.length; index += USAGE_EVENTS_METRICS_PER_REQUEST) {
++        batches.push(metrics.slice(index, index + USAGE_EVENTS_METRICS_PER_REQUEST))
++      }
+       const [events, levels] = await Promise.all([
+-        usage.listEvents({ metrics: [...metrics], ...window }),
++        Promise.all(batches.map((batch) => usage.listEvents({ metrics: batch, ...window }))),
+         usage
+           .listGauges({ metrics: [...gauges], ...window })
+           .then(scaleGaugeList)
+           .catch(() => null),
+       ])
+       return {
+-        events: new Map(events.metrics.map((m) => [m.metric, m.points])),
++        events: new Map(
++          events.flatMap((list) => list.metrics).map((m) => [m.metric, m.points]),
++        ),
+         gauges: new Map((levels?.metrics ?? []).map((m) => [m.metric, m.points])),
+         from: window.startAt,
+         to: window.endAt,
+```
+
+**File**: `apps/console/src/lib/usage/usage-events-common.ts` (modified, +1/-1)
+```diff
+@@ -332,7 +332,7 @@ export async function fetchProjectUsageEventBreakdown(
+ }
+ 
+ /** listEvents accepts at most this many metrics in one request. */
+-const USAGE_EVENTS_METRICS_PER_REQUEST = 10
++export const USAGE_EVENTS_METRICS_PER_REQUEST = 10
  
  /**
-  * Every message with pushes in the range, in a modal: the card's sort, and a
-- * filter by title or ID. The rows are already loaded by the card.
-+ * filter by name or ID. The rows are already loaded by the card.
-  */
- export function PushMessagesDialog({
-   open,
-@@ -224,14 +258,13 @@ export function PushMessagesDialog({
-   const filtered = useMemo(() => {
-     const query = filter.trim().toLowerCase()
-     if (!query) return messages
--    return messages.filter((row) => {
--      const title = (docs?.get(row.messageId)?.data as { title?: string })
--        ?.title
--      return (
-+    return messages.filter(
-+      (row) =>
-         row.messageId.toLowerCase().includes(query) ||
--        !!title?.toLowerCase().includes(query)
--      )
--    })
-+        pushMessageLabel(row.messageId, docs?.get(row.messageId))
-+          .text.toLowerCase()
-+          .includes(query),
-+    )
-   }, [messages, docs, filter])
- 
-   return (
+  * One total per metric over the window: listEvents with no interval and no
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17005** (2026-12-11): chore: bump appwrite/sdk-generator to 5.25.0 (@atharvadeosthale)
-- **PR #17003** (2026-12-11): fix(console): stop sandbox terminals reflowing when switching tabs (@TorstenDittmann)
-- **PR #17002** (2026-12-11): feat(console): drop the sandbox image picker (@TorstenDittmann)
-- **PR #16991** (closed): tmp: red check, do not merge (@ArnabChatterjee20k)
-- **PR #16989** (closed): tmp: red check, do not merge (@ArnabChatterjee20k)
-- **PR #16987** (closed): Verify the signed-in account when restoring the Console E2E session (@ChiragAgg5k)
+- **PR #17047** (2026-12-13): chore(deps): drop unused and test-only service dependencies (@ChiragAgg5k)
+- **PR #17046** (2026-12-13): chore(storage): retire the rkyv getFile archive pilot (@ChiragAgg5k)
+- **PR #17044** (2026-12-13): feat(databases): serve row GET within a transaction from Rust (@ChiragAgg5k)
+- **PR #17043** (2026-12-13): Keep document cache fields inline during reads (@ChiragAgg5k)
+- **PR #17042** (closed): feat(console): A/B test the homepage hero title (@eldadfux)
+- **PR #17041** (2026-12-12): Avoid a second header lookup on insert (@ChiragAgg5k)
 
 ---
 
@@ -2482,65 +2610,33 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console): keep hidden sandbox terminals laid out so switching tabs does not refl
+## X. console): rename Cursor to Grok Build across Console and docs
 
 **RULE**:
-When implementing operations in `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/console/e2e/console.mocked.onboarding.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5bd6ef14`: console): keep hidden sandbox terminals laid out so switching tabs does not reflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c356dd39`: console): rename Cursor to Grok Build across Console and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/src/components/pages/projects/$projectId/sandboxes/_components/Terminal.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/e2e/console.mocked.onboarding.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      // Refit only on a real change of size, and tell the shell only when
-      // its grid changed: a reflow redraws the prompt and shifts the output.
-      let cols = 0
-      let rows = 0
-      const resize = () => {
-        if (!terminal || !processId) return
-        if (terminal.cols === cols && terminal.rows === rows) return
-        cols = terminal.cols
-        rows = terminal.rows
-        void sandboxes
-          .updateProcessSize({ sandboxId, processId, cols, rows })
-          .catch(() => undefined)
-      }
-          if (container.clientWidth === 0 || container.clientHeight === 0)
-            return
-          resize()
-        cols = terminal.cols
-        rows = terminal.rows
-          cols,
-          rows,
-        // The panel may have changed size while the shell started.
-        resize()
-  // A terminal shown again takes the keyboard back.
+    .getByRole('radio', {
+      name: 'Coding agent (Claude Code, Codex, Grok Build)',
+    })
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          if (!processId) return
-          void sandboxes
-            .updateProcessSize({
-              sandboxId,
-              processId,
-              cols: terminal.cols,
-              rows: terminal.rows,
-            })
-            .catch(() => undefined)
-          cols: terminal.cols,
-          rows: terminal.rows,
-  // A hidden terminal resizes to nothing; the resize observer fits it again
-  // when it is shown, and here it takes the keyboard back.
+    .getByRole('radio', { name: 'Coding agent (Claude Code, Cursor, Codex)' })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5bd6ef14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c356dd39` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

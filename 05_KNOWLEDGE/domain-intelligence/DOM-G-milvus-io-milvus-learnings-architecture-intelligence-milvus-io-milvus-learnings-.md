@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T00:57:40.441Z",
+  "timestamp": "2026-12-13T07:33:40.141Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T00:57:40.441Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-13T07:33:40.141Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `4c0f2dc7`  
+> **Source Version**: `3857d27e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T00:57:32.793Z  
+> **Timestamp**: 2026-12-13T07:33:29.195Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:57:32.787Z  
+> **Harvest Timestamp**: 2026-12-13T07:33:29.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46816 stars
+- **Stars / Engagement**: 46858 stars
 
 ---
 
@@ -763,6 +763,91 @@ func CleanSession(metaPath string, etcdEndpoints []string, sessionSuffix []strin
 
 ```
 
+### Core Architecture Module: `cmd/tools/index-advisor/engine.go`
+```
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// rule is one step of the recommendation chain. Each rule handles one concern
+// (the primary key, the AUTOINDEX baseline, BITMAP, ...): it reads the field
+// context, may add candidates or notes to the advice, and returns stop to end
+// the chain for the column.
+type rule interface {
+	apply(fc *fieldContext, adv *advice) verdict
+}
+
+// verdict tells the engine whether to pass the column to the next rule.
+type verdict int
+
+const (
+	proceed verdict = iota
+	stop
+)
+
+// ruleEngine runs its rules on each column in order, highest priority first,
+// until one returns stop, then decides the column's action.
+type ruleEngine struct {
+	rules []rule
+}
+
+// defaultRuleEngine returns the rules this tool applies, in priority order:
+// the rules that exclude a column or note a retired index, then the AUTOINDEX
+// baseline, then the evidence-gated alternatives, then the check against
+// existing indexes and the JSON shredding note.
+func defaultRuleEngine() *ruleEngine {
+	return &ruleEngine{rules: []rule{
+		primaryKeyRule{},
+		jsonFlatIndexRule{},
+		unfilteredColumnRule{},
+		jsonCastTypeRule{},
+		indexableOperatorRule{},
+		baselineAutoIndexRule{},
+		bitmapRule{},
+		ngramRule{},
+		jsonArrayRule{},
+		existingIndexRule{},
+		jsonShreddingRule{},
+	}}
+}
+
+// evaluate runs the chain on fc. A column with an existing index is always
+// reviewed, whatever the chain found, because its presence says nothing about
+// whether requests use it.
+func (e *ruleEngine) evaluate(fc *fieldContext) advice {
+	var adv advice
+	for _, r := range e.rules {
+		if r.apply(fc, &adv) == stop {
+			break
+		}
+	}
+	switch {
+	case len(fc.existing) > 0:
+		adv.action = actionReviewExisting
+	case len(adv.candidates) == 0:
+		adv.action = actionNoAction
+	default:
+		adv.action = actionValidate
+	}
+	return adv
+}
+
+```
+
 ### Core Architecture Module: `cmd/tools/migration/legacy/util.go`
 ```
 package legacy
@@ -852,6 +937,7 @@ import (
 	"hash"
 	"hash/fnv"
 	"math"
+	"strings"
 	"unsafe"
 
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
@@ -1199,7 +1285,7 @@ func (stringField *StringFieldAccessor) RowCount() int {
 	return len(stringField.vals)
 }
 
-func (stringField *StringFieldAccessor) ValAt
+func (stringField *StringFieldAcce
 ```
 
 ### Core Architecture Module: `internal/cdc/util/util.go`
@@ -1266,323 +1352,17 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ```
 
-### Core Architecture Module: `internal/core/benchmark/BitSlicedIndexBenchmark.cpp`
-```
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Standalone component benchmark for the Int32 bit-sliced index kernel
-// (issue #53831). Reports build time, index size and query latency, and
-// compares each query with the path Milvus uses for an unindexed int32 field,
-// ANDed with the validity bitmap:
-// - comparisons and ranges: a SIMD scan of the raw column
-//   (TargetBitmap::inplace_compare_val / inplace_within_range_val, as in
-//   UnaryExpr / BinaryRangeExpr);
-// - IN / NOT IN: the dispatch of TermExpr::ExecVisitorImplForData, which runs
-//   the SIMD batch filter (exec::simdFilterChunk, as SimdBatchElement) for
-//   lists of at most simdLaneCount<int32_t>() * 8 keys and a per-row
-//   ankerl::unordered_dense set probe (as SetElement) for longer lists. The
-//   limit depends on the CPU, so the CSV says which one ran.
-// Every query result is checked against that baseline before it is timed; a
-// mismatch aborts the run. Index and scan are timed in interleaved trials,
-// median of 7 each.
-//
-// Usage: bit_sliced_index_benchmark [--rows=N] [--quick]
-//   default rows: 1048576 and 8388608; --quick: 65536 only.
-// Output: CSV on stdout, one row per (dataset, query).
-
-#include <algorithm>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <functional>
-#include <iostream>
-#include <limits>
-#include <memory>
-#include <random>
-#include <span>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "ankerl/unordered_dense.h"
-#include "common/Types.h"
-#include "common/ValidityView.h"
-#include "exec/expression/SimdFilter.h"
-#include "index/contracts/build/ScalarBuildInput.h"
-#include "index/scalar/bsi/BitSlicedIndex.h"
-
-namespace {
-
-using milvus::TargetBitmap;
-using milvus::index::BitSlicedIndexInt32;
-using milvus::index::CompareOp;
-using milvus::index::ScalarBuildBatch;
-using milvus::index::ScalarBuildInput;
-using Clock = std::chrono::steady_clock;
-
-volatile size_t sink = 0;
-
-// Mean time per call over one trial of at least 30 ms.
-template <typename F>
-double
-TrialMicros(F& fn) {
-    const auto start = Clock::now();
-    size_t calls = 0;
-    double elapsed_us = 0;
-    do {
-        sink = sink + fn().size();
-        ++calls;
-        elapsed_us =
-            std::chrono::duration<double, std::micro>(Clock::now() - start)
-                .count();
-    } while (elapsed_us < 30000);
-    return elapsed_us / static_cast<double>(calls);
-}
-
-// Times the index and the scan for one query with interleaved trials
-// (index, scan, index, scan, ...), so a transient slowdown of the machine
-// lands on both sides rather than on one, and returns the median of 7 trials
-// per side. Each side is warmed up with one call first.
-template <typename A, typename B>
-std::pair<double, double>
-InterleavedMedianMicros(A index_fn, B scan_fn) {
-    sink = sink + index_fn().size() + scan_fn().size();
-    std::vector<double> index_us, scan_us;
-    for (int t = 0; t < 7; ++t) {
-        index_us.push_back(TrialMicros(index_fn));
-        scan_us.push_back(TrialMicros(scan_fn));
-    }
-    std::sort(index_us.begin(), index_us.end());
-    std::sort(scan_us.begin(), scan_us.end());
-    return {index_us[index_us.size() / 2], scan_us[scan_us.size() / 2]};
-}
-
-struct Dataset {
-    std::string name;
-    std::vector<int32_t> values;
-    std::unique_ptr<bool[]> valid;
-    size_t rows = 0;
-    double null_rate = 0;
-};
-
-Dataset
-MakeDataset(const std::string& shape,
-            size_t rows,
-            double null_rate,
-            uint64_t seed) {
-    Dataset d;
-    d.name = shape;
-    d.rows = rows;
-    d.null_rate = null_rate;
-    d.values.resize(rows);
-    d.valid = std::make_unique<bool[]>(rows);
-    std::mt19937_64 rng(seed);
-    std::bernoulli_distribution is_null(null_rate);
-    for (size_t i = 0; i < rows; ++i) {
-        if (shape == "narrow") {
-            // 1000 distinct values -> 10 slices.
-            d.values[i] = static_cast<int32_t>(rng() % 1000);
-        } else {
-            // Full int32 range -> 32 slices.
-            d.values[i] = static_cast<int32_t>(static_cast<uint32_t>(rng()));
-        }
-        d.valid[i] = !is_null(rng);
-    }
-    return d;
-}
-
-TargetBitmap
-ValidBitmap(const Dataset& d) {
-    TargetBitmap valid(d.rows, false);
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            valid.set(i);
-        }
-    }
-    return valid;
-}
-
-// Baselines: the unindexed raw-column paths.
-TargetBitmap
-ScanCompare(const Dataset& d,
-            const TargetBitmap& valid,
-            int32_t c,
-            milvus::bitset::CompareOpType op) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_compare_val(d.values.data(), d.rows, c, op);
-    res &= valid;
-    return res;
-}
-
-TargetBitmap
-ScanRange(const Dataset& d, const TargetBitmap& valid, int32_t lo, int32_t hi) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_within_range_val(
-        lo, hi, d.values.data(), d.rows, milvus::bitset::RangeType::IncInc);
-    res &= valid;
-    return res;
-}
-
-// IN baseline. TermExpr::ExecVisitorImplForData evaluates a numeric IN list
-// with the SIMD batch filter (SimdBatchElement) when it has at most
-// simdLaneCount<T>() * 8 keys, and with a per-row hash set probe (SetElement,
-// load factor 0.5) otherwise. Milvus sorts and deduplicates the keys and
-// builds the set once per plan, so that preparation happens in the
-// constructor, outside the timed call.
-class InBaseline {
- public:
-    explicit InBaseline(std::vector<int32_t> keys) : keys_(std::move(keys)) {
-        std::sort(keys_.begin(), keys_.end());
-        keys_.erase(std::unique(keys_.begin(), keys_.end()), keys_.end());
-        if (!UsesSimd()) {
-            set_.max_load_factor(0.5f);
-            set_.insert(keys_.begin(), keys_.end());
-        }
-    }
-
-    static size_t
-    SimdKeyLimit() {
-        return static_cast<size_t>(milvus::exec::simdLaneCount<int32_t>()) * 8;
-    }
-
-    bool
-    UsesSimd() const {
-        return keys_.size() <= SimdKeyLimit();
-    }
-
-    const char*
-    Name() const {
-        return UsesSimd() ? "simd" : "hash";
-    }
-
-    // Sorted and unique, as the Go rewriter hands them to TermExpr.
-    const std::vector<int32_t>&
-    Keys() const {
-        return keys_;
-    }
-
-    // Valid rows whose value is in the key list, or not in it when `negate`.
-    TargetBitmap
-    Run(const Dataset& d, const TargetBitmap& valid, bool negate) const {
-        TargetBitmap res(d.rows, false);
-        if (UsesSimd()) {
-            // ORs the matching rows into a byte-aligned bitmap; a fresh
-            // TargetBitmap starts on a word boundary.
-            milvus::exec::simdFilterChunk<int32_t>(
-                d.values.data(),
-                static_cast<int>(d.rows),
-                reinterpret_cast<uint8_t*>(res.data()),
-                keys_.data(),
-                static_cast<int>(keys_.size()));
-        } else {
-            for (size_t i = 0; i < d.rows; ++i) {
-                res[i] = set_.contains(d.values[i]);
-            }
-        }
-        if (negate) {
-            res.flip();
-        }
-        res &= valid;
-        return res;
-    }
-
- private:
-    std::vector<int32_t> keys_;
-    ankerl::unordered_dense::set<int32_t> set_;
-};
-
-void
-Verify(const std::string& what, TargetBitmap a, TargetBitmap b) {
-    if (a.size() != b.size() || !(a == b)) {
-        std::cerr << "MISMATCH between index and scan for " << what << '\n';
-        std::exit(1);
-    }
-}
-
-void
-RunDataset(const Dataset& d) {
-    const ScalarBuildBatch<int32_t> batch{
-        std::span<const int32_t>(d.values),
-        d.null_rate > 0 ? milvus::ValidityView::FromExpanded(d.valid.get())
-                        : milvus::ValidityView{}};
-    const ScalarBuildInput<int32_t> input{
-        std::span<const ScalarBuildBatch<int32_t>>(&batch, 1)};
-
-    // Build time: median of 5 builds.
-    std::vector<double> build_ms;
-    for (int t = 0; t < 5; ++t) {
-        const auto start = Clock::now();
-        BitSlicedIndexInt32 tmp(input);
-        build_ms.push_back(
-            std::chrono::duration<double, std::milli>(Clock::now() - start)
-                .count());
-        sink = sink + tmp.Count();
-    }
-    std::sort(build_ms.begin(), build_ms.end());
-    const BitSlicedIndexInt32 index(input);
-    const auto valid = ValidBitmap(d);
-
-    // Query constants from percentiles of the valid values.
-    std::vector<int32_t> sorted;
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            sorted.push_back(d.values[i]);
-        }
-    }
-    std::sort(sorted.begin(), sorted.end());
-    if (sorted.empty()) {
-        std::cerr << "skipping dataset " << d.name << " with " << d.rows
-                  << " rows: no valid values\n";
-        return;
-    }
-    const auto pct = [&](double p) {
-        return sorted[std::min(sorted.size() - 1,
-                               static_cast<size_t>(p * sorted.size()))];
-    };
-    // n keys spread evenly over the value distribution (scattered runs).
-    const auto spread_keys = [&](int n) {
-        std::vector<int32_t> keys;
-        for (int i = 0; i < n; ++i) {
-            keys.push_back(pct((i + 0.5) / n));
-        }
-        return keys;
-    };
-    const InBaseline in8(spread_keys(8)), in32(spread_keys(32)),
-        in128(spread_keys(128)), in512(spread_keys(512));
-
-    struc
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
-  *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
-  **Post-Mortem & Fix Analysis**:
-  > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
+- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
+  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
 
-- **Issue #56432** (2026-12-05): **fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation**
-  *Symptoms*: ### Summary  Fix `StringIndexSort` signed `int` narrowing for `>= 2 GiB` string sections, add full binary/entry bounds validation, decouple string reads from posting-list reads, and fail fast instead of truncating on `>= 4 GiB` v1 serialization limits.  ### Root Cause & Changes  - **64-bit string section size in `ParseBinaryData`**: `total_string_size` was declared as `auto total_string_size = 0;` (`int`), overflowing to a negative value when the string section reached `[2 GiB, 4 GiB)` and shifting `post_list_offsets` / `post_list_data_start` backward by `2^32` bytes. Changed `total_string_size` and section offset arithmetic to `size_t`. - **Full binary and entry bounds validation**: Added payload length checks, trailing `MAGIC_CODE` verification, `unique_count` and offset-table bounds/monotonicity checks (`ValidateMonotonicOffsets`), section end verification, unaligned-safe `ReadUint32` (`memcpy`), `row_id < total_num_rows` checks, `BinarySet` metadata size checks in `LoadWithoutAssemble` / `LoadFromBinary`, and `LoadEntries` / `LoadFromData` / `MmapAndParse` size-overflow and stream-bounds checks, throwing `DataFormatBroken` on malformed persisted data. - **Lazy posting-list access**: Removed `MmapEntry` / `GetEntry` which eagerly read posting-list length and data pointers before string matching. Replaced with separate `GetStringView` and `ForEachRowId` helpers so `PatternMatch` (including `RegexMatch`, `PostfixMatch`, `InnerMatch`, and `Match`), binary search (`FindValueIn
+- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
+  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1599,583 +1379,469 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c0f2dc7` (2026-12-05)
-**Commit Message**: fix: Preserve sealed segment ownership across worker failures (#56386)
+### Incident Patch 1: `3857d27e` (2026-12-12)
+**Commit Message**: fix: score QueryView preparation for Worker QN departures (#56821)
 
-issue: #55984
+issue: #55284
 
-## Summary
+### Behavior
 
-A read can be dispatched to QueryNode A, then report a server ID
-mismatch after a sealed segment has moved to B. The legacy delegator
-used only the segment ID to mark it offline, which could invalidate B's
-healthy route. Search, Query, QueryStream and Materialize now compare
-the original request's target node with the current owner under the
-distribution lock. Standard Proxy searches on master use the versioned
-QueryView path.
+QueryView preparation scores depend on whether the current Up view can
+still serve. Keep live Worker QNs visible to the score after resource
+group removal. Unassigned workers are excluded from new placement, and
+`GetReplicas` omits empty outbound resource group keys.
 
-For streaming deletes, FilterByBF and Direct retain the destination node
-for each failed sealed segment. Failures across workers are published in
-one distribution snapshot. A growing delete failure cannot invalidate a
-healthy sealed copy that shares its ID. The delegator waits for every
-submitted delete task before collecting its results. A terminal error on
-one segment or batch leaves other deletes on that worker free to finish.
-The existing worker-level failures can still cancel outstanding RPCs.
-The QueryNode's DeleteBatch handler also waits for every segment before
-pairing its failed ID with its typed status. Direct continues to retry
-the retryable subset.
+Use `PublishNodeDown` when QueryCoord confirms a Worker QN loss. Publish
+the offline state before removing resource group membership. The
+existing resolver supplies discovery and ViewSync liveness, including
+its require-leader watch. A confirmed loss suppresses updates for that
+known session until the resolver removes it.
 
+### Scenarios
 
-**File**: `internal/querynodev2/delegator/delegator.go` (modified, +8/-8)
+| Scenario | Behavior |
+| --- | --- |
+| Graceful shutdown or live resource group departure | The worker can
+continue serving its existing Up view during the handoff. New placements
+use eligible workers. |
+| Worker process dies and its session is deleted | The first offline
+notification from the resolver or QueryCoord makes the old worker
+unavailable to preparation scoring. |
+| Worker process dies and a new ID registers at the same address |
+QueryCoord marks the old worker offline when the 
+
+**File**: `docs/design-docs/design_docs/qviews/balancer_cache.md` (modified, +7/-0)
 ```diff
-@@ -482,8 +482,8 @@ func (sd *shardDelegator) executeSearchSubTasks(
- 		func(ctx context.Context, req *querypb.SearchRequest, worker cluster.Worker) (*internalpb.SearchResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.SearchSegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			return resp, err
- 		}, "Search", log)
-@@ -829,8 +829,8 @@ func (sd *shardDelegator) QueryStream(ctx context.Context, req *querypb.QueryReq
- 		// ClientBase only retries stream creation; it never replays received data.
- 		ctx = workerReadContext(ctx)
- 		err := worker.QueryStreamSegments(ctx, req, srv)
--		if grpcclient.IsServerIDMismatchErr(err) {
--			sd.markSegmentOffline(req.GetSegmentIDs()...)
-+		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 		}
- 		return nil, err
- 	}, "QueryStream", log)
-@@ -961,8 +961,8 @@ func (sd *shardDelegator) Query(ctx context.Context, req *querypb.QueryRequest)
- 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.RetrieveResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.QuerySegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			return resp, err
- 		}, "Query", log)
-@@ -997,8 +997,8 @@ func (sd *shardDelegator) Materialize(ctx context.Context, req *querypb.QueryReq
- 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.MaterializeResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.MaterializeSegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			if resp != nil {
- 				receivedMu.Lock()
+@@ -302,7 +302,14 @@ subscribers.
+ An asynchronous refresh after an unkeyed notification would retain a stale
+ cache window. QueryNode discovery waits for its initial resolver state before
+ replaying listeners; registration can fail on context cancellation or shutdown.
++The resolver publishes session availability for Balancer and ViewSync.
++QueryCoord invalidates known Worker QN sessions in the Balancer cache before
++unassigning them on deletion, relist, or replacement at the same address.
++The invalidation lasts until resolver removal and survives intervening resolver
++updates and resource-group changes for that session.
+ ResourceManager publishes membership at its committed in-memory update point.
++An alive Worker QN without a group can still serve an existing UpView and is
++absent from the placement index.
+ 
+ ### 5.3 DataView ownership and row statistics
+ 
 ```
 
-**File**: `internal/querynodev2/delegator/delegator_data.go` (modified, +2/-7)
+**File**: `internal/querycoordv2/meta/resource_manager.go` (modified, +4/-1)
 ```diff
-@@ -438,23 +438,18 @@ func (sd *shardDelegator) applyDelete(ctx context.Context,
- 					return false, nil
- 				}, retry.Attempts(10))
- 				if err != nil {
--					log.Warn(ctx, "apply delete for segment failed, marking it offline")
-+					log.Warn(ctx, "failed to apply delete to segment", mlog.Stringer("scope", scope), mlog.Err(err))
- 					offlineSegments.Insert(segmentEntry.SegmentID)
+@@ -1175,7 +1175,9 @@ func (rm *ResourceManager) GetResourceGroupsJSON(ctx context.Context) string {
+ 	return string(ret)
+ }
+ 
+-func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
++// CheckNodesInResourceGroup reports offline members before unassigning them.
++// The callback runs under the resource manager lock.
++func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context, publishNodeDown func(int64)) {
+ 	rm.rwmutex.Lock()
+ 	defer rm.rwmutex.Unlock()
+ 
+@@ -1188,6 +1190,7 @@ func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
+ 			assignedNodes.Insert(node)
+ 			info := rm.nodeMgr.Get(node)
+ 			if info == nil {
++				publishNodeDown(node)
+ 				rm.handleNodeDown(ctx, node)
+ 			} else if info.GetState() == session.NodeStateStopping {
+ 				mlog.Warn(context.TODO(), "node is stopping", mlog.Int64("node", node))
+```
+
+**File**: `internal/querycoordv2/meta/resource_manager_test.go` (modified, +7/-3)
+```diff
+@@ -1306,6 +1306,7 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
+ 	manager.nodeMgr.Add(nodeInfo1)
+ 	manager.nodeMgr.Add(nodeInfo2)
+ 	manager.nodeMgr.Add(nodeInfo3)
++	manager.nodeMgr.Add(session.NewNodeInfo(session.ImmutableNodeInfo{NodeID: 1004, Address: "localhost:1004"}))
+ 
+ 	// Set node 1002 as stopping
+ 	nodeInfo2.SetState(session.NodeStateStopping)
+@@ -1315,9 +1316,12 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
+ 	manager.handleNodeUp(ctx, 1001)
+ 	manager.handleNodeUp(ctx, 1002)
+ 	manager.handleNodeUp(ctx, 1004)
++	manager.nodeMgr.Remove(1004)
+ 
+ 	// Act
+-	manager.CheckNodesInResourceGroup(ctx)
++	var offlineNodes []int64
++	manager.CheckNodesInResourceGroup(ctx, func(id int64) { offlineNodes = append(offlineNodes, id) })
++	assert.Equal(t, []int64{1004}, offlineNodes)
+ 
+ 	// Verify final state: offline node (1004) should be removed
+ 	finalNodes, err := manager.GetNodes(context.Background(), DefaultResourceGroupName)
+@@ -1359,7 +1363,7 @@ func TestResourceManager_CheckNodesInResourceGroup_AllNodesHealthy(t *testing.T)
+ 	manager.handleNodeUp(ctx, 1002)
+ 
+ 	// Act
+-	manager.CheckNodesInResourceGroup(ctx)
++	manager.CheckNodesInResourceGroup(ctx, func(id int64) { t.Errorf("unexpected offline node %d", id) })
+ 
+ 	// Verify that healthy nodes remain unchanged
+ 	finalNodes, err := manager.GetNodes(ctx, DefaultResourceGroupName)
+@@ -1404,7 +1408,7 @@ func TestResourceManager_CheckNodesInResourceGroup_WithNodeFilter(t *testing.T)
+ 		Labels:   map[string]string{"role": "search"},
+ 	}))
+ 
+-	manager.CheckNodesInResourceGroup(ctx)
++	manager.CheckNodesInResourceGroup(ctx, func(int64) {})
+ 
+ 	rg := manager.GetResourceGroup(ctx, "rg_filtered")
+ 	assert.NotContains(t, rg.GetAllNodes(), int64(1001), "Offline node must be unassigned even when RG uses NodeFilter")
+```
+
+**File**: `internal/querycoordv2/server.go` (modified, +18/-1)
+```diff
+@@ -566,6 +566,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
+ 					log.Warn(s.ctx, "ignore stale node add event sharing same address with newer node",
+ 						mlog.Int64("existingNodeID", existing.ID()),
+ 					)
++					s.publishQueryNodeDown(nodeID)
+ 					return
  				}
- 				return struct{}{}, err
- 			})
- 			futures = append(futures, future)
+ 				if existing.ID() < nodeID {
+@@ -605,6 +606,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
+ 
+ 	case sessionutil.SessionDelEvent:
+ 		if s.nodeMgr.Get(nodeID) == nil {
++			s.publishQueryNodeDown(nodeID)
+ 			log.Info(s.ctx, "node already removed, skip duplicate SessionDelEvent")
+ 			return
  		}
- 	}
--	conc.AwaitAll(futures...)
-+	_ = conc.BlockOnAll(futures...)
- 	return offlineSegments.Collect()
+@@ -661,6 +663,14 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
+ 
+ 	sessionMap := s.dedupSessionsByAddress(sessions)
+ 
++	// Discovery can already know about a superseded session on startup even
++	// though it was never added to NodeManager.
++	for _, nodeSession := range sessions {
++		if _, keep := sessionMap[nodeSession.ServerID]; !keep {
++			s.publishQueryNodeDown(nodeSession.ServerID)
++		}
++	}
++
+ 	// first remove all offline nodes
+ 	for _, node := range s.nodeMgr.GetAll() {
+ 		nodeSession, ok := sessionMap[node.ID()]
+@@ -706,7 +716,7 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
+ 	// Note: Node manager doesn't persist node list, so after query coord restart, we cannot
+ 	// update all node statuses in resource manager based on session and node manager's node list.
+ 	// Therefore, manual status checking of all nodes in resource manager is needed.
+-	s.meta.CheckNodesInResourceGroup(s.ctx)
++	s.meta.CheckNodesInResourceGroup(s.ctx, s.publishQueryNodeDown)
+ 
+ 	return nil
+ }
+@@ -723,11 +733,18 @@ func (s *Server) handleNodeUp(node int64) {
  }
  
--// markSegmentOffline makes segment go offline and waits for QueryCoord to fix.
--func (sd *shardDelegator) markSegmentOffline(segmentIDs ...int64) {
--	sd.distribution.MarkOfflineSegments(segmentIDs...)
--}
--
- // addGrowing add growing segment record for delegator.
- func (sd *shardDelegator) addGrowing(entries ...SegmentEntry) {
- 	log := sd.getLogger(context.Background())
-```
-
-**File**: `internal/querynodev2/delegator/delegator_test.go` (modified, +69/-5)
-```diff
-@@ -788,7 +788,7 @@ func (s *DelegatorSuite) TestSearch() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.Search(ctx, &querypb.SearchRequest{
- 			Req: &internalpb.SearchRequest{
-@@ -815,6 +815,47 @@ func (s *DelegatorSuite) TestSearch() {
- 	})
+ func (s *Server) handleNodeDown(node int64) {
++	s.publishQueryNodeDown(node)
+ 	s.meta.HandleNodeDown(context.Background(), node)
+ 	metrics.QueryCoordLastHeartbeatTimeStamp.DeleteLabelValues(fmt.Sprint(node))
+ 	s.metricsCacheManager.InvalidateSystemInfoMetrics()
  }
  
-+func TestSearchLateWorkerMismatchAfterSegmentMove(t *testing.T) {
-+	paramtable.Init()
-+	const oldWorker, newWorker int64 = 10, 20
-+	const movedSegment, unmovedSegment int64 = 101, 102
-+
-+	dist := NewDistribution("channel", NewChannelQueryView(nil, nil, nil, initialTargetVersion))
-+	dist.AddDistributions(
-+		SegmentEntry{NodeID: oldWorker, SegmentID: movedSegment, Version: 1},
-+		SegmentEntry{NodeID: oldWorker, SegmentID: unmovedSegment, Version: 1},
-+	)
-+	dist.SyncTargetVersion(&querypb.SyncAction{
-+		TargetVersion:         1,
-+		SealedInTarget:        []int64{movedSegment, unmovedSegment},
-+		SealedSegmentRowCount: map[int64]int64{movedSegment: 1, unmovedSegment: 1},
-+	}, []int64{0})
-+	sealed, growing, rows, version, err := dist.PinReadableSegments(1)
-+	require.NoError(t, err)
-+	defer dist.Unpin(version)
-+
-+	worker := cluster.NewMockWorker(t)
-+	manager := cluster.NewMockManager(t)
-+	manager.EXPECT().GetWorker(mock.Anything, oldWorker).Return(worker, nil).Once()
-+	worker.EXPECT().SearchSegments(mock.Anything, mock.Anything).
-+		Run(func(_ context.Context, req *querypb.SearchRequest) {
-+			assert.Equal(t, oldWorker, req.GetReq().GetBase().GetTargetID())
-+			assert.ElementsMatch(t, []int64{movedSegment, unmovedSegment}, req.GetSegmentIDs())
-+			// The move finishes while the old worker is serving the pinned request.
-+			dist.AddDistributions(SegmentEntry{NodeID: newWorker, SegmentID: movedSegment, Version: 2})
-+		}).Return(nil, merr.WrapErrNodeNotMatch(oldWorker, newWorker)).Once()
-+
-+	sd := &shardDelegator{vchannelName: "channel", distribution: dist, workerManager: manager}
-+	req := &querypb.SearchRequest{Req: &internalpb.SearchRequest{}}
-+	_, err = sd.executeSearchSubTasks(context.Background(), req, sealed, growing, rows)
-+	require.Error(t, err)
-+	moved := dist.sealedSegments[movedSegment]
-+	assert.Equal(t, newWorker, moved.NodeID)
-+	assert.EqualValues(t, 2, moved.Version)
-+	assert.False(t, moved.Offline)
-+	assert.True(t, dist.sealedSegments[unmovedSegment].Offline)
++func (s *Server) publishQueryNodeDown(node int64) {
++	if runtime := s.qviewsRuntime; runtime != nil && runtime.nodePublisher != nil {
++		runtime.nodePublisher.PublishNodeDown(node)
++	}
 +}
 +
- func (s *DelegatorSuite) TestQuery() {
- 	s.delegator.Start()
- 	paramtable.SetNodeID(1)
-@@ -982,7 +1023,7 @@ func (s *DelegatorSuite) TestQuery() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.Query(ctx, &querypb.QueryRequest{
- 			Req:         &internalpb.RetrieveRequest{QueryLabel: "query", Base: commonpbutil.NewMsgBase()},
-@@ -1082,6 +1123,29 @@ func (s *DelegatorSuite) TestMaterialize() {
- 		s.NotZero(pool.gets.Load(), "worker 1 replied")
- 		s.Zero(pool.outstanding(), "its receive buffers are returned to the pool")
- 	})
-+
-+	s.Run("late mismatch preserves a moved segment", func() {
-+		dist := s.delegator.(*shardDelegator).distribution
-+		worker1.ExpectedCalls = nil
-+		worker1.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).Return(ok(1), nil)
-+		worker2.ExpectedCalls = nil
-+		worker2.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).
-+			Run(func(_ context.Context, req *querypb.QueryRequest) {
-+				s.EqualValues(2, req.GetReq().GetBase().GetTargetID())
-+				s.ElementsMatch([]int64{1002, 1003}, req.GetSegmentIDs())
-+				dist.AddDistributions(SegmentEntry{NodeID: 1, SegmentID: 1002, PartitionID: 500, Version: 2002})
-+			}).Return(nil, merr.WrapErrNodeNotMatch(2, 1)).Once()
-+
-+		req := newReq()
-+		req.Req.IgnoreGrowing = true
-+		_, err := s.delegator.Materialize(context.Background(), req)
-+		s.ErrorIs(err, merr.ErrNodeNotMatch)
-+		moved := dist.sealedSegments[1002]
-+		s.EqualValues(1, moved.NodeID)
-+		s.EqualValues(2002, moved.Version)
-+		s.False(moved.Offline)
-+		s.True(dist.sealedSegments[1003].Offline)
-+	})
- }
- 
- func (s *DelegatorSuite) TestQueryStream() {
-@@ -1348,7 +1412,7 @@ func (s *DelegatorSuite) TestQueryStream() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		client := streamrpc.NewLocalQueryClient(ctx)
- 		server := client.CreateServer()
-@@ -1608,7 +1672,7 @@ func (s *DelegatorSuite) TestGetStats() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.GetStatistics(ctx, &querypb.GetStatisticsRequest{
- 			Req:         &internalpb.GetStatisticsRequest{Base: commonpbutil.NewMsgBase()},
-@@ -1743,7 +1807,7 @@ func (s *DelegatorSuite) TestUpdateSchema() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 	
+ func (s *Server) handleNodeStopping(node int64) {
+ 	// mark node as stopping in node manager
+ 	s.nodeMgr.Stopping(node)
 ```
 
-**File**: `internal/querynodev2/delegator/delta_forward.go` (modified, +38/-29)
+**File**: `internal/querycoordv2/server_test.go` (modified, +115/-0)
 ```diff
-@@ -20,6 +20,7 @@ import (
- 	"context"
+@@ -21,6 +21,7 @@ import (
  	"fmt"
- 	"runtime"
-+	"sync"
+ 	"math/rand"
+ 	"os"
++	"slices"
+ 	"strconv"
+ 	"sync"
+ 	"testing"
+@@ -46,11 +47,14 @@ import (
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/mocks"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/params"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/session"
++	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/channel"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
+ 	kvfactory "github.com/milvus-io/milvus/internal/util/dependency/kv"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
++	"github.com/milvus-io/milvus/internal/views/coord/balancer/api"
++	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+@@ -1224,6 +1228,117 @@ func TestSessionAddEventReplacesNodeInResourceGroup(t *testing.T) {
+ 	assert.Equal(t, "rg1", rm.GetResourceGroupByNodeID(20))
+ }
+ 
++func TestQueryViewPublishesWorkerDownBeforeResourceGroupRemoval(t *testing.T) {
++	const address = "10.0.0.1:21123"
++	oldSession := createTestSession(10, address, false)
++	newSession := createTestSession(20, address, false)
++	for _, tc := range []struct {
++		name      string
++		coldStart bool
++		depart    func(*Server) error
++	}{
++		{
++			name: "session deletion",
++			depart: func(s *Server) error {
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionDelEvent, Session: oldSession})
++				return nil
++			},
++		},
++		{
++			name: "relist misses the old session before a buffered add",
++			depart: func(s *Server) error {
++				if err := s.rewatchNodes(map[string]*sessionutil.Session{}); err != nil {
++					return err
++				}
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
++				return nil
++			},
++		},
++		{
++			name: "new session replaces the old address",
++			depart: func(s *Server) error {
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: newSession})
++				return nil
++			},
++		},
++		{
++			name:      "cold relist deduplicates the old address",
++			coldStart: true,
++			depart: func(s *Server) error {
++				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-10": oldSession, "querynode-20": newSession})
++			},
++		},
++		{
++			name:      "cold relist only finds the old node in resource group metadata",
++			coldStart: true,
++			depart: func(s *Server) error {
++				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-20": newSession})
++			},
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx := t.Context()
++			catalog := metastoreMocks.NewQueryCoordCatalog(t)
++			catalog.EXPECT().SaveResourceGroup(mock.Anything, mock.Anything).Return(nil).Maybe()
++			server := createSimpleTestServer()
++			server.metricsCacheManager = metricsinfo.NewMetricsCacheManager()
++			rm := meta.NewResourceManager(catalog, server.nodeMgr)
++			server.meta = &meta.Meta{ResourceManager: rm}
++			if tc.coldStart {
++				catalog.EXPECT().GetResourceGroups(mock.Anything).Return([]*querypb.ResourceGroup{{
++					Name:   meta.DefaultResourceGroupName,
++					Nodes:  []int64{10},
++					Config: rm.GetResourceGroup(ctx, meta.DefaultResourceGroupName).GetConfig(),
++				}}, nil)
++				require.NoError(t, rm.Recover(ctx))
++			}
++			var onNode func(int64, *qnmanager.NodeInfo)
++			replay := mockey.Mock((*fakeRuntimeQueryNodeClient).RegisterQueryNodeListener).To(
++				func(_ *fakeRuntimeQueryNodeClient, _ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
++					onNode = listener
++					listener(10, &qnmanager.NodeInfo{ServerID: 10})
++					return func() {}, nil
++				},
++			).Build()
++			t.Cleanup(func() { replay.UnPatch() })
++			publisher, err := nodeview.NewQueryNodePublisher(ctx, &fakeRuntimeQueryNodeClient{}, rm)
++			require.NoError(t, err)
++			t.Cleanup(publisher.Close)
++			server.qviewsRuntime = &qviewsRuntime{nodePublisher: publisher}
++			live := make(map[int64]*api.NodeInfo)
++			t.Cleanup(publisher.RegisterNodeListener(func(id int64, info *api.NodeInfo) { live[id] = info }))
++			if !tc.coldStart {
++				server.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
++			}
++			require.Equal(t, meta.DefaultResourceGroupName, rm.GetResourceGroupByNodeID(10))
++			require.True(t, live[10].Alive)
++			var hadOld bool
++			observedRemoval := false
++			t.Cleanup(rm.RegisterResourceGroupListener(func(group string, nodes []int64) {
++				if group != meta.DefaultResourceGroupName {
++					return
++				}
++				containsOld := slices.Contains(nodes, int64(10))
++				if hadOld && !containsOld {
++					require.Nil(t, live[10])
++					observedRemoval = true
++				}
++				hadOl
+```
+
+**File**: `internal/views/coord/balancer/cache/cache.go` (modified, +1/-1)
+```diff
+@@ -742,7 +742,7 @@ func (c *Cache) PublishNode(id int64, info *api.NodeInfo) {
+ 	oldGroup.nodes = oldGroup.nodes.remove(key[:])
+ 	c.storeGroupLocked(old.ResourceGroup, oldGroup)
+ 	group := c.groupLocked(next.info.ResourceGroup)
+-	if next.info.Alive && !next.info.Stopping {
++	if next.info.Alive && !next.info.Stopping && next.info.ResourceGroup != "" {
+ 		group.nodes = group.nodes.set(key[:], id)
+ 	}
+ 	c.storeGroupLocked(next.info.ResourceGroup, group)
+```
+
+**File**: `internal/views/coord/balancer/preparation_priority_test.go` (modified, +90/-0)
+```diff
+@@ -1,15 +1,19 @@
+ package balancer
+ 
+ import (
++	"context"
+ 	"testing"
  	"time"
  
- 	"github.com/cockroachdb/errors"
-@@ -191,8 +192,26 @@ func (sd *shardDelegator) getLevel0Deltalogs(partitionID int64) []*datapb.FieldB
- 	return deltalogs
- }
- 
-+// failedSealedDeletes collects worker results until all delete RPCs have finished.
-+type failedSealedDeletes struct {
-+	mu     sync.Mutex
-+	byNode map[int64][]int64
-+}
-+
-+func (f *failedSealedDeletes) add(nodeID int64, segmentIDs []int64) {
-+	if len(segmentIDs) == 0 {
-+		return
-+	}
-+	f.mu.Lock()
-+	defer f.mu.Unlock()
-+	if f.byNode == nil {
-+		f.byNode = make(map[int64][]int64)
-+	}
-+	f.byNode[nodeID] = append(f.byNode[nodeID], segmentIDs...)
-+}
-+
- func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData []*DeleteData) {
--	offlineSegments := typeutil.NewConcurrentSet[int64]()
-+	var failures failedSealedDeletes
- 
- 	// Pin segments first to protect candidates from being released during BF check
- 	sealed, growing, version := sd.distribution.PinOnlineSegments()
-@@ -232,17 +251,18 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 			worker, err := sd.workerManager.GetWorker(ctx, entry.NodeID)
- 			if err != nil {
- 				mlog.Warn(ctx, "failed to get worker",
--					mlog.FieldNodeID(paramtable.GetNodeID()),
-+					mlog.FieldNodeID(entry.NodeID),
- 					mlog.Err(err),
- 				)
- 				// skip if node down
- 				// delete will be processed after loaded again
- 				return nil
- 			}
--			offlineSegments.Upsert(sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
-+			failed := sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
- 				data, ok := delRecords[segmentID]
- 				return data, ok
--			}, entry.Segments, querypb.DataScope_Historical)...)
-+			}, entry.Segments, querypb.DataScope_Historical)
-+			failures.add(entry.NodeID, failed)
- 			return nil
- 		})
- 	}
-@@ -257,10 +277,10 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 				// panic here, local worker shall not have error
- 				panic(err)
- 			}
--			offlineSegments.Upsert(sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
-+			sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
- 				data, ok := delRecords[segmentID]
- 				return data, ok
--			}, growing, querypb.DataScope_Streaming)...)
-+			}, growing, querypb.DataScope_Streaming)
- 			return nil
- 		})
- 	}
-@@ -269,11 +289,7 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 	forwardDeleteCost := time.Since(start)
- 
- 	sd.distribution.Unpin(version)
--	offlineSegIDs := offlineSegments.Collect()
--	if len(offlineSegIDs) > 0 {
--		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
--		sd.markSegmentOffline(offlineSegIDs...)
--	}
-+	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
- 
- 	metrics.QueryNodeApplyBFCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(bfCost.Microseconds()) / 1000.0)
- 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(forwardDeleteCost.Microseconds()) / 1000.0)
-@@ -287,7 +303,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 		return delData.PartitionID
- 	})
- 
--	offlineSegments := typeutil.NewConcurrentSet[int64]()
-+	var failures failedSealedDeletes
- 	eg, ctx := errgroup.WithContext(ctx)
- 
- 	for partitionID, group := range groups {
-@@ -320,7 +336,8 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 				})
- 
- 				eg.Go(func() error {
--					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)...)
-+					failed := sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)
-+					failures.add(entry.NodeID, failed)
- 					return nil
- 				})
- 			}
-@@ -336,7 +353,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 					panic(err)
- 				}
- 				eg.Go(func() error {
--					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)...)
-+					sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)
- 					return nil
- 				})
- 			}
-@@ -347,11 +364,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 	_ = eg.Wait()
- 	forwardDeleteCost := time.Since(start)
- 
--	offlineSegIDs := offlineSegments.Collect()
--	if len(offlineSegIDs) > 0 {
--		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
--		sd.markSegmentOffline(offlineSegIDs...)
--	}
-+	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
- 
- 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtabl
-```
-
-**File**: `internal/querynodev2/delegator/delta_forward_test.go` (modified, +249/-0)
-```diff
-@@ -20,10 +20,14 @@ import (
- 	"context"
- 	"math/rand"
- 	"testing"
-+	"testing/synctest"
-+	"time"
- 
- 	"github.com/cockroachdb/errors"
- 	"github.com/samber/lo"
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
+ 	"github.com/bytedance/mockey"
+ 	"github.com/stretchr/testify/require"
  
  	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-@@ -37,6 +41,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/segcorepb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/lifetime"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/metric"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -277,6 +282,250 @@ func (s *StreamingForwardSuite) TestDirectStreamingForward() {
- 	s.ElementsMatch([]int64{100, 101, 102}, deletedSegment.Collect())
++	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
++	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
+ 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
++	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
+ 	"github.com/milvus-io/milvus/internal/views/coord/viewfeedback"
+ 	"github.com/milvus-io/milvus/internal/views/qviews"
+ )
+@@ -165,6 +169,92 @@ func TestPreparationPriorityUpViewHealthAndAutoLoad(t *testing.T) {
+ 	})
  }
  
-+func (s *StreamingForwardSuite) TestBFDeleteFailureChecksSegmentOwner() {
-+	s.checkDeleteFailureOwner(StreamingForwardPolicyBF)
++type priorityTestNodeSources struct {
++	onNode  func(int64, *qnmanager.NodeInfo)
++	onGroup func(string, []int64)
 +}
 +
-+func (s *StreamingForwardSuite) TestDirectDeleteFailureChecksSegmentOwner() {
-+	s.checkDeleteFailureOwner(StreamingForwardPolicyDirect)
++func (s *priorityTestNodeSources) RegisterQueryNodeListener(_ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
++	s.onNode = listener
++	return func() {}, nil
 +}
 +
-+func (s *StreamingForwardSuite) checkDeleteFailureOwner(policy string) {
-+	key := paramtable.Get().QueryNodeCfg.StreamingDeltaForwardPolicy.Key
-+	paramtable.Get().Save(key, policy)
-+	defer paramtable.Get().Reset(key)
++func (s *priorityTestNodeSources) RegisterResourceGroupListener(listener func(string, []int64)) func() {
++	s.onGroup = listener
++	return func() {}
++}
 +
-+	localNode := paramtable.GetNodeID()
-+	const flushedSegment int64 = 101
-+	dist := s.delegator.distribution
-+	// Both copies are on the local worker during handoff. Only the growing delete fails.
-+	dist.AddGrowing(SegmentEntry{
-+		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1,
-+		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Growing),
-+	})
-+	dist.AddDistributions(SegmentEntry{
-+		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1, Version: 2,
-+		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Sealed),
-+	})
-+	local := cluster.NewMockWorker(s.T())
-+	s.workerManager.EXPECT().GetWorker(mock.Anything, localNode).Return(local, nil).Twice()
-+	failing := cluster.NewMockWorker(s.T())
-+	failedSegments := map[int64]int64{102: 2, 103: 3}
-+	rows := map[int64]int64{flushedSegment: 1}
-+	for segmentID, nodeID := range failedSegments {
-+		rows[segmentID] = 1
-+		dist.AddDistributions(SegmentEntry{
-+			NodeID: nodeID, SegmentID: segmentID, PartitionID: 1,
-+			Candidate: pkoracle.NewCandidateKey(segmentID, 1, commonpb.SegmentState_Sealed),
++func TestPreparationPriorityForWorkerDeparture(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		depart   func(*priorityTestNodeSources, *nodeview.QueryNodePublisher)
++		priority int32
++	}{
++		{
++			name: "resource group removal with a live session",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onGroup("rg1", []int64{2})
++			},
++			priority: 4,
++		},
++		{
++			name: "graceful shutdown",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, Stopping: true})
++				s.onGroup("rg1", []int64{2})
++			},
++			priority: 4,
++		},
++		{
++			name: "resolver detects session loss before the group update",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onNode(1, nil)
++			},
++			priority: 20,
++		},
++		{
++			name: "QueryCoord detects session loss before the resolver",
++			depart: func(s *priorityTestNodeSources, p *nodeview.QueryNodePublisher) {
++				p.PublishNodeDown(1)
++				s.onGroup("rg1", []int64{2})
++				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, ServerLabels: map[string]string{sessionutil.LabelResourceGroup: "rg1"}})
++				s.onGroup("rg1", []int64{1, 2})
++			},
++			priority: 20,
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			cfg := cfgFor(10, 1, []int64{1}, nil)
++			cache := newTestCache(cfg)
++			id := qviews.ShardID{ReplicaID: 1, VChannel: "p_10v0"}
++			cache.PublishDataView(10, cacheData(10, id.VChannel, 100))
++			cache.PublishShard(id, cacheStats(10000, 1, 100, coordview.SegmentStateUp, true))
++			sources := &priorityTestNodeSources{}
++			publisher, err := nodeview.NewQueryNodePublisher(t.Context(), sources, sources)
++			require.NoError(t, err)
++			t.Cleanup(publisher.Close)
++			t.Cleanup(publisher.RegisterNodeListener(cache.PublishNode))
++			sources.onGroup("rg1", []int64{1, 2})
++			sources.onNode(1, &qnmanager.NodeInfo{ServerID: 1})
++			require.Equal(t, []int64{1}, newPlanningContext(cache).CandidateNodes("rg1"))
++			sources.onNode(2, &qnmanager.NodeInfo{ServerID: 2})
++			tc.depart(sources, publisher)
++			require.Nil(t, cache.GetResourceGroup(""))
++
++			sample := &viewfeedback.Snapshot{LastAccessUnixNanos: time.Now().UnixNano(), RequestRates: viewfeedback.RequestRates{Last6Windows: 100}}
++			reader := &benchmarkFeedbackReader{snapshot: priorityFeedbackSnapshot(t, []*loadmgr.LoadConfig{cfg}, map[int64]*viewfeedback.Snapshot{1: sample})}
++			controller := NewDefaultBalancer(cache, nil, NewDefaultBalancePolicy(WithViewFeedbackReader(reader)), nil)
++			require.Equal(t, tc.priority, controller.scoringContext().preparationPriority(id))
++			plan := controller.policy.Plan(cache, []qviews.ShardID{id})
++			require.Contains(t, plan.Prepares, id)
++			view := plan.Prepares[id].Build()
++			require.Equal(t, tc.priority, view.GetMeta().GetControl().GetPreparationPriority())
++			require.Len(t, view.GetQueryNode(), 1)
++			require.EqualValues(t, 2, view.GetQueryNode()[0].GetNodeId())
 +		})
-+		s.workerManager.EXPECT().GetWorker(mock.Anything, nodeID).Return(failing, nil).Once()
 +	}
-+	withScope := func(scope querypb.DataScope) any {
-+		return mock.MatchedBy(func(req interface{ GetScope() querypb.DataScope }) bool { return req.GetScope() == scope })
-+	}
-+	if policy == StreamingForwardPolicyBF {
-+		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(nil).Once()
-+		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Streaming)).Return(merr.ErrNodeNotFound).Once()
-+		failing.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(merr.ErrNodeNotFound).Twice()
-+	} else {
-+		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).Return(&querypb.DeleteBatchResponse{}, nil).Once()
-+		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Streaming)).
-+			Return(&querypb.DeleteBatchResponse{
-+				FailedIds: []int64{flushedSegment}, FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
-+			}, nil).Once()
-+		failing.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).
-+			RunAndReturn(func(_ context.Context, req *querypb.DeleteBatchRequest) (*querypb.DeleteBatchResponse, error) {
-+				return &querypb.DeleteBatchResponse{
-+					FailedIds: req.GetSegmentIds(), FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
-+				}, nil
-+			}).Twice()
-+	}
-+
-+	dist.SyncTargetVersion(&querypb.SyncAction{
-+		TargetVersion: 1, SealedInTarget: lo.Keys(rows), SealedSegmentRowCount: rows,
-+	}, []int64{1})
-+	previousSnapshot := dist.current.Load()
-+	var notifiedVersions []int64
-+	dist.leaderViewUpdatedCallback = func(string) {
-+		notifiedVersions = append(notifiedVersions, dist.current.Load().version)
-+	}
-+	s.delegator.ProcessDelete([]*DeleteData{{
-+		PartitionID: 1, PrimaryKeys: []storage.PrimaryKey{storage.NewInt64PrimaryKey(10)},
-+		Timestamps: []uint64{10}, RowCount: 1,
-+	}}, 10)
-+	flushed := dist.sealedSegments[flushedSegment]
-+	s.Equal(localNode, flushed.NodeID)
-+	s.EqualValues(2, flushed.Version)
-+	s.False(flushed.Offline)
-+	for segmentID := range failedSegments {
-+		s.True(dist.sealedSegments[segmentID].Offline)
-+	}
-+	currentVersion := dist.current.Load().version
-+	s.Equal(previousSnapshot.version+1, currentVersion)
-+	s.Equal([]int64{currentVersion}, notifiedVersions)
 +}
 +
-+func TestDeleteWaitsForSiblingFailures(t *testing.T) {
-+	for _, polic
+ func TestAutoLoadPriorityAfterShardManagerRemoval(t *testing.T) {
+ 	cfg := cfgFor(10, 1, nil, nil)
+ 	cfg.AutoLoad = true
 ```
 
-**File**: `internal/querynodev2/delegator/distribution.go` (modified, +29/-14)
+**File**: `internal/views/coord/balancer/providers_test.go` (modified, +2/-2)
 ```diff
-@@ -428,28 +428,43 @@ func (d *distribution) AddGrowing(entries ...SegmentEntry) {
- 	d.mut.Unlock()
- }
- 
--// AddOffline set segmentIDs to offlines.
--func (d *distribution) MarkOfflineSegments(segmentIDs ...int64) {
-+// MarkOfflineSegments marks sealed segments still owned by the worker whose RPC failed.
-+func (d *distribution) MarkOfflineSegments(nodeID int64, segmentIDs []int64) {
-+	d.markOfflineSegmentsByNode(map[int64][]int64{nodeID: segmentIDs})
-+}
-+
-+// Publish all failures from a delete batch in the same snapshot.
-+func (d *distribution) markOfflineSegmentsByNode(segmentsByNode map[int64][]int64) {
-+	if len(segmentsByNode) == 0 {
-+		return
-+	}
- 	d.mut.Lock()
- 	defer d.mut.Unlock()
- 
- 	updated := false
--	for _, segmentID := range segmentIDs {
--		entry, ok := d.sealedSegments[segmentID]
--		if !ok {
--			continue
-+	for nodeID, segmentIDs := range segmentsByNode {
-+		var marked []int64
-+		for _, segmentID := range segmentIDs {
-+			entry, ok := d.sealedSegments[segmentID]
-+			if !ok || entry.NodeID != nodeID || entry.Offline {
-+				continue
-+			}
-+			entry.Offline = true
-+			entry.Version = unreadableTargetVersion
-+			entry.NodeID = -1
-+			d.sealedSegments[segmentID] = entry
-+			marked = append(marked, segmentID)
-+		}
-+		if len(marked) > 0 {
-+			updated = true
-+			mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
-+				mlog.String("channelName", d.channelName),
-+				mlog.FieldNodeID(nodeID),
-+				mlog.Int64s("segmentIDs", marked))
- 		}
--		updated = true
--		entry.Offline = true
--		entry.Version = unreadableTargetVersion
--		entry.NodeID = -1
--		d.sealedSegments[segmentID] = entry
- 	}
- 
- 	if updated {
--		mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
--			mlog.String("channelName", d.channelName),
--			mlog.Int64s("segmentIDs", segmentIDs))
- 		d.genSnapshot()
- 		d.updateServiceable("MarkOfflineSegments")
- 	}
-```
-
-**File**: `internal/querynodev2/delegator/distribution_test.go` (modified, +2/-2)
-```diff
-@@ -729,7 +729,7 @@ func (s *DistributionSuite) TestMarkOfflineSegments() {
- 			s.dist.leaderViewUpdatedCallback = func(channel string) {
- 				notifiedChannels = append(notifiedChannels, channel)
- 			}
--			s.dist.MarkOfflineSegments(tc.offlines...)
-+			s.dist.MarkOfflineSegments(1, tc.offlines)
- 			s.Equal(tc.serviceable, s.dist.Serviceable())
- 			if tc.notify {
- 				s.Equal([]string{s.dist.channelName}, notifiedChannels)
-@@ -1043,7 +1043,7 @@ func TestDistribution_MarkOfflineSegments(t *testing.T) {
- 	}
- 
- 	// Mark segments offline
--	dist.MarkOfflineSegments(1, 2)
-+	dist.MarkOfflineSegments(100, []int64{1, 2})
- 
- 	// Verify the changes
- 	assert.True(t, dist.sealedSegments[1].Offline)
-```
-
-**File**: `internal/querynodev2/services.go` (modified, +2/-2)
-```diff
-@@ -1967,8 +1967,8 @@ func (node *QueryNode) DeleteBatch(ctx context.Context, req *querypb.DeleteBatch
- 		}))
- 	}
- 
--	// ignore error returned, since error segment is recorded into error map
--	_ = conc.AwaitAll(futures...)
-+	// Wait for every segment to record its result before returning FailedIds.
-+	_ = conc.BlockOnAll(futures...)
- 
- 	// Carry the typed per-segment failure (index-aligned with failed_ids) so
- 	// the delegator can distinguish a retryable failure (OOM, transient IO --
+@@ -58,12 +58,12 @@ func TestBalancerConsumesRealDataViewManager(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.NoError(t, store.Put(ctx, &loadmgr.LoadConfig{
+ 		CollectionID: 1, PartitionIDs: []int64{100},
+-		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10}},
++		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10, ResourceGroup: "rg1"}},
+ 	}))
+ 	// Use real replaying source hooks; mock only the node source boundary.
+ 	nodes := &testNodePublisher{}
+ 	nodePatch := mockey.Mock((*testNodePublisher).RegisterNodeListener).To(func(_ *testNodePublisher, listener balancercache.NodeListener) func() {
+-		listener(1, &NodeInfo{NodeID: 1, Alive: true})
++		listener(1, &NodeInfo{NodeID: 1, Alive: true, ResourceGroup: "rg1"})
+ 		return func() {}
+ 	}).Build()
+ 	t.Cleanup(func() { nodePatch.UnPatch() })
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
-- **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
-- **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
-- **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
-- **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
-- **PR #56398** (2026-12-04): enhance: [3.0] raise default Take output result-count limit to 1000000 (@weiliu1031)
+- **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
+- **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
+- **PR #56821** (2026-12-12): fix: score QueryView preparation for Worker QN departures (@sijie-ni-0214)
+- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
+- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
+- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
 
 ---
 
@@ -2195,45 +1861,37 @@ the retryable subset.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve sealed segment ownership across worker failures
+## X. score QueryView preparation for Worker QN departures
 
 **RULE**:
-When implementing operations in `internal/querynodev2/delegator/delegator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/qviews/balancer_cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c0f2dc7`: Preserve sealed segment ownership across worker failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3857d27e`: score QueryView preparation for Worker QN departures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/querynodev2/delegator/delegator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/qviews/balancer_cache.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+The resolver publishes session availability for Balancer and ViewSync.
+QueryCoord invalidates known Worker QN sessions in the Balancer cache before
+unassigning them on deletion, relist, or replacement at the same address.
+The invalidation lasts until resolver removal and survives intervening resolver
+updates and resource-group changes for that session.
+An alive Worker QN without a group can still serve an existing UpView and is
+absent from the placement index.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
-		if grpcclient.IsServerIDMismatchErr(err) {
-			sd.markSegmentOffline(req.GetSegmentIDs()...)
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c0f2dc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3857d27e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

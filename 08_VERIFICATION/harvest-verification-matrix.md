@@ -18587,3 +18587,6 @@
 | `CYCLE-20261213-6H9K` | `2026-12-13T07:09:12.296Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`b6121f17...`) |
 | `CYCLE-20261213-6MH3` | `2026-12-13T07:09:19.047Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13801` | Yes (`073d1b80...`) |
 | `CYCLE-20261213-MU32` | `2026-12-13T07:21:55.406Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`bbd17587...`) |
+| `CYCLE-20261213-1FCY` | `2026-12-13T07:33:16.162Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`a10c7693...`) |
+| `CYCLE-20261213-1L1I` | `2026-12-13T07:33:23.526Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13802` | Yes (`1572d338...`) |
+| `CYCLE-20261213-1QQF` | `2026-12-13T07:33:30.903Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13803` | Yes (`5b7a48ab...`) |

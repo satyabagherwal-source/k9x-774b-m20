@@ -4,23 +4,23 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "59719add",
+  "source_version": "3857d27e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T10:27:53.448Z",
+  "timestamp": "2026-12-13T07:33:31.331Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `59719add`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T10:27:53.448Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `3857d27e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T07:33:31.331Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:27:51.553Z  
+> **Harvest Timestamp**: 2026-12-13T07:33:29.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46837 stars
+- **Stars / Engagement**: 46858 stars
 
 ---
 
@@ -749,6 +749,91 @@ func CleanSession(metaPath string, etcdEndpoints []string, sessionSuffix []strin
 
 ```
 
+### Core Architecture Module: `cmd/tools/index-advisor/engine.go`
+```
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// rule is one step of the recommendation chain. Each rule handles one concern
+// (the primary key, the AUTOINDEX baseline, BITMAP, ...): it reads the field
+// context, may add candidates or notes to the advice, and returns stop to end
+// the chain for the column.
+type rule interface {
+	apply(fc *fieldContext, adv *advice) verdict
+}
+
+// verdict tells the engine whether to pass the column to the next rule.
+type verdict int
+
+const (
+	proceed verdict = iota
+	stop
+)
+
+// ruleEngine runs its rules on each column in order, highest priority first,
+// until one returns stop, then decides the column's action.
+type ruleEngine struct {
+	rules []rule
+}
+
+// defaultRuleEngine returns the rules this tool applies, in priority order:
+// the rules that exclude a column or note a retired index, then the AUTOINDEX
+// baseline, then the evidence-gated alternatives, then the check against
+// existing indexes and the JSON shredding note.
+func defaultRuleEngine() *ruleEngine {
+	return &ruleEngine{rules: []rule{
+		primaryKeyRule{},
+		jsonFlatIndexRule{},
+		unfilteredColumnRule{},
+		jsonCastTypeRule{},
+		indexableOperatorRule{},
+		baselineAutoIndexRule{},
+		bitmapRule{},
+		ngramRule{},
+		jsonArrayRule{},
+		existingIndexRule{},
+		jsonShreddingRule{},
+	}}
+}
+
+// evaluate runs the chain on fc. A column with an existing index is always
+// reviewed, whatever the chain found, because its presence says nothing about
+// whether requests use it.
+func (e *ruleEngine) evaluate(fc *fieldContext) advice {
+	var adv advice
+	for _, r := range e.rules {
+		if r.apply(fc, &adv) == stop {
+			break
+		}
+	}
+	switch {
+	case len(fc.existing) > 0:
+		adv.action = actionReviewExisting
+	case len(adv.candidates) == 0:
+		adv.action = actionNoAction
+	default:
+		adv.action = actionValidate
+	}
+	return adv
+}
+
+```
+
 ### Core Architecture Module: `cmd/tools/migration/legacy/util.go`
 ```
 package legacy
@@ -838,6 +923,7 @@ import (
 	"hash"
 	"hash/fnv"
 	"math"
+	"strings"
 	"unsafe"
 
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
@@ -1185,7 +1271,7 @@ func (stringField *StringFieldAccessor) RowCount() int {
 	return len(stringField.vals)
 }
 
-func (stringField *StringFieldAccessor) ValAt
+func (stringField *StringFieldAcce
 ```
 
 ### Core Architecture Module: `internal/cdc/util/util.go`
@@ -1252,323 +1338,17 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ```
 
-### Core Architecture Module: `internal/core/benchmark/BitSlicedIndexBenchmark.cpp`
-```
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Standalone component benchmark for the Int32 bit-sliced index kernel
-// (issue #53831). Reports build time, index size and query latency, and
-// compares each query with the path Milvus uses for an unindexed int32 field,
-// ANDed with the validity bitmap:
-// - comparisons and ranges: a SIMD scan of the raw column
-//   (TargetBitmap::inplace_compare_val / inplace_within_range_val, as in
-//   UnaryExpr / BinaryRangeExpr);
-// - IN / NOT IN: the dispatch of TermExpr::ExecVisitorImplForData, which runs
-//   the SIMD batch filter (exec::simdFilterChunk, as SimdBatchElement) for
-//   lists of at most simdLaneCount<int32_t>() * 8 keys and a per-row
-//   ankerl::unordered_dense set probe (as SetElement) for longer lists. The
-//   limit depends on the CPU, so the CSV says which one ran.
-// Every query result is checked against that baseline before it is timed; a
-// mismatch aborts the run. Index and scan are timed in interleaved trials,
-// median of 7 each.
-//
-// Usage: bit_sliced_index_benchmark [--rows=N] [--quick]
-//   default rows: 1048576 and 8388608; --quick: 65536 only.
-// Output: CSV on stdout, one row per (dataset, query).
-
-#include <algorithm>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <functional>
-#include <iostream>
-#include <limits>
-#include <memory>
-#include <random>
-#include <span>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "ankerl/unordered_dense.h"
-#include "common/Types.h"
-#include "common/ValidityView.h"
-#include "exec/expression/SimdFilter.h"
-#include "index/contracts/build/ScalarBuildInput.h"
-#include "index/scalar/bsi/BitSlicedIndex.h"
-
-namespace {
-
-using milvus::TargetBitmap;
-using milvus::index::BitSlicedIndexInt32;
-using milvus::index::CompareOp;
-using milvus::index::ScalarBuildBatch;
-using milvus::index::ScalarBuildInput;
-using Clock = std::chrono::steady_clock;
-
-volatile size_t sink = 0;
-
-// Mean time per call over one trial of at least 30 ms.
-template <typename F>
-double
-TrialMicros(F& fn) {
-    const auto start = Clock::now();
-    size_t calls = 0;
-    double elapsed_us = 0;
-    do {
-        sink = sink + fn().size();
-        ++calls;
-        elapsed_us =
-            std::chrono::duration<double, std::micro>(Clock::now() - start)
-                .count();
-    } while (elapsed_us < 30000);
-    return elapsed_us / static_cast<double>(calls);
-}
-
-// Times the index and the scan for one query with interleaved trials
-// (index, scan, index, scan, ...), so a transient slowdown of the machine
-// lands on both sides rather than on one, and returns the median of 7 trials
-// per side. Each side is warmed up with one call first.
-template <typename A, typename B>
-std::pair<double, double>
-InterleavedMedianMicros(A index_fn, B scan_fn) {
-    sink = sink + index_fn().size() + scan_fn().size();
-    std::vector<double> index_us, scan_us;
-    for (int t = 0; t < 7; ++t) {
-        index_us.push_back(TrialMicros(index_fn));
-        scan_us.push_back(TrialMicros(scan_fn));
-    }
-    std::sort(index_us.begin(), index_us.end());
-    std::sort(scan_us.begin(), scan_us.end());
-    return {index_us[index_us.size() / 2], scan_us[scan_us.size() / 2]};
-}
-
-struct Dataset {
-    std::string name;
-    std::vector<int32_t> values;
-    std::unique_ptr<bool[]> valid;
-    size_t rows = 0;
-    double null_rate = 0;
-};
-
-Dataset
-MakeDataset(const std::string& shape,
-            size_t rows,
-            double null_rate,
-            uint64_t seed) {
-    Dataset d;
-    d.name = shape;
-    d.rows = rows;
-    d.null_rate = null_rate;
-    d.values.resize(rows);
-    d.valid = std::make_unique<bool[]>(rows);
-    std::mt19937_64 rng(seed);
-    std::bernoulli_distribution is_null(null_rate);
-    for (size_t i = 0; i < rows; ++i) {
-        if (shape == "narrow") {
-            // 1000 distinct values -> 10 slices.
-            d.values[i] = static_cast<int32_t>(rng() % 1000);
-        } else {
-            // Full int32 range -> 32 slices.
-            d.values[i] = static_cast<int32_t>(static_cast<uint32_t>(rng()));
-        }
-        d.valid[i] = !is_null(rng);
-    }
-    return d;
-}
-
-TargetBitmap
-ValidBitmap(const Dataset& d) {
-    TargetBitmap valid(d.rows, false);
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            valid.set(i);
-        }
-    }
-    return valid;
-}
-
-// Baselines: the unindexed raw-column paths.
-TargetBitmap
-ScanCompare(const Dataset& d,
-            const TargetBitmap& valid,
-            int32_t c,
-            milvus::bitset::CompareOpType op) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_compare_val(d.values.data(), d.rows, c, op);
-    res &= valid;
-    return res;
-}
-
-TargetBitmap
-ScanRange(const Dataset& d, const TargetBitmap& valid, int32_t lo, int32_t hi) {
-    TargetBitmap res(d.rows, false);
-    res.inplace_within_range_val(
-        lo, hi, d.values.data(), d.rows, milvus::bitset::RangeType::IncInc);
-    res &= valid;
-    return res;
-}
-
-// IN baseline. TermExpr::ExecVisitorImplForData evaluates a numeric IN list
-// with the SIMD batch filter (SimdBatchElement) when it has at most
-// simdLaneCount<T>() * 8 keys, and with a per-row hash set probe (SetElement,
-// load factor 0.5) otherwise. Milvus sorts and deduplicates the keys and
-// builds the set once per plan, so that preparation happens in the
-// constructor, outside the timed call.
-class InBaseline {
- public:
-    explicit InBaseline(std::vector<int32_t> keys) : keys_(std::move(keys)) {
-        std::sort(keys_.begin(), keys_.end());
-        keys_.erase(std::unique(keys_.begin(), keys_.end()), keys_.end());
-        if (!UsesSimd()) {
-            set_.max_load_factor(0.5f);
-            set_.insert(keys_.begin(), keys_.end());
-        }
-    }
-
-    static size_t
-    SimdKeyLimit() {
-        return static_cast<size_t>(milvus::exec::simdLaneCount<int32_t>()) * 8;
-    }
-
-    bool
-    UsesSimd() const {
-        return keys_.size() <= SimdKeyLimit();
-    }
-
-    const char*
-    Name() const {
-        return UsesSimd() ? "simd" : "hash";
-    }
-
-    // Sorted and unique, as the Go rewriter hands them to TermExpr.
-    const std::vector<int32_t>&
-    Keys() const {
-        return keys_;
-    }
-
-    // Valid rows whose value is in the key list, or not in it when `negate`.
-    TargetBitmap
-    Run(const Dataset& d, const TargetBitmap& valid, bool negate) const {
-        TargetBitmap res(d.rows, false);
-        if (UsesSimd()) {
-            // ORs the matching rows into a byte-aligned bitmap; a fresh
-            // TargetBitmap starts on a word boundary.
-            milvus::exec::simdFilterChunk<int32_t>(
-                d.values.data(),
-                static_cast<int>(d.rows),
-                reinterpret_cast<uint8_t*>(res.data()),
-                keys_.data(),
-                static_cast<int>(keys_.size()));
-        } else {
-            for (size_t i = 0; i < d.rows; ++i) {
-                res[i] = set_.contains(d.values[i]);
-            }
-        }
-        if (negate) {
-            res.flip();
-        }
-        res &= valid;
-        return res;
-    }
-
- private:
-    std::vector<int32_t> keys_;
-    ankerl::unordered_dense::set<int32_t> set_;
-};
-
-void
-Verify(const std::string& what, TargetBitmap a, TargetBitmap b) {
-    if (a.size() != b.size() || !(a == b)) {
-        std::cerr << "MISMATCH between index and scan for " << what << '\n';
-        std::exit(1);
-    }
-}
-
-void
-RunDataset(const Dataset& d) {
-    const ScalarBuildBatch<int32_t> batch{
-        std::span<const int32_t>(d.values),
-        d.null_rate > 0 ? milvus::ValidityView::FromExpanded(d.valid.get())
-                        : milvus::ValidityView{}};
-    const ScalarBuildInput<int32_t> input{
-        std::span<const ScalarBuildBatch<int32_t>>(&batch, 1)};
-
-    // Build time: median of 5 builds.
-    std::vector<double> build_ms;
-    for (int t = 0; t < 5; ++t) {
-        const auto start = Clock::now();
-        BitSlicedIndexInt32 tmp(input);
-        build_ms.push_back(
-            std::chrono::duration<double, std::milli>(Clock::now() - start)
-                .count());
-        sink = sink + tmp.Count();
-    }
-    std::sort(build_ms.begin(), build_ms.end());
-    const BitSlicedIndexInt32 index(input);
-    const auto valid = ValidBitmap(d);
-
-    // Query constants from percentiles of the valid values.
-    std::vector<int32_t> sorted;
-    for (size_t i = 0; i < d.rows; ++i) {
-        if (d.valid[i]) {
-            sorted.push_back(d.values[i]);
-        }
-    }
-    std::sort(sorted.begin(), sorted.end());
-    if (sorted.empty()) {
-        std::cerr << "skipping dataset " << d.name << " with " << d.rows
-                  << " rows: no valid values\n";
-        return;
-    }
-    const auto pct = [&](double p) {
-        return sorted[std::min(sorted.size() - 1,
-                               static_cast<size_t>(p * sorted.size()))];
-    };
-    // n keys spread evenly over the value distribution (scattered runs).
-    const auto spread_keys = [&](int n) {
-        std::vector<int32_t> keys;
-        for (int i = 0; i < n; ++i) {
-            keys.push_back(pct((i + 0.5) / n));
-        }
-        return keys;
-    };
-    const InBaseline in8(spread_keys(8)), in32(spread_keys(32)),
-        in128(spread_keys(128)), in512(spread_keys(512));
-
-    struc
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56675** (2026-12-09): **test: [3.0] fix MatchExprStructText GetParam tuple access**
-  *Symptoms*: pr: #55994  #55998 added two `!GetParam()` expectations to `MatchExprStructText::QuantifiesTextDocumentsOnGrowingAndSealed` while `MatchExprStructText` was `TestWithParam<bool>`, and #56390 subsequently changed `MatchExprStructText` to `TestWithParam<std::tuple<bool, bool>>` without a git conflict, leaving those two lines failing C++ UT compilation on `3.0`.  This PR replaces those two `!GetParam()` calls in `internal/core/src/exec/expression/MatchExprTest.cpp` with `!std::get<0>(GetParam())`.  Verification: formatting verified with `clang-format-12`; C++ UT build verified by Jenkins CI `ci-v2/build-ut-cov` (no local C++ build tree in this worktree).
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **zhengbuqian** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/core/OWNERS](https://github.com/milvus-io/milvus/blob/3.0/internal/core/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["zhengbuqian"]} -->
-  > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
+- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
+  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
 
-- **Issue #56662** (2026-12-09): **test: fix cipher fixture and snapshot import teardown**
-  *Symptoms*: The CI investigation for #55847 exposed two existing test failures on master. Keep these corrections separate from the PK Update implementation.  - Update the lazy cipher-provider fixture to use `messageImpl.bodyBytes`, matching the framed-payload implementation and the other cipher fixtures. - Snapshot export can report Completed before its background checker releases the source pin. In the import fixture teardown, retry DropSnapshot only for error 2601 for up to 60 seconds between attempts. Other errors propagate immediately; a persistent pin still fails teardown. Production pin protection and export completion semantics are unchanged.  Validation: - Full message package passed on macOS with `-tags dynamic,test -gcflags="all=-N -l" -race -count=1`, both on master plus this patch and in the rebased #55847 validation checkout. - Executed the actual snapshot fixture body with controlled SDK errors: immediate success, delayed pin release, unrelated error and persistent-pin timeout; verified collection cleanup and client closure. - Ruff 0.15.11 lint and format checks passed. - Real cluster snapshot E2E has not been rerun.  The embedded-etcd cleanup failure from the same CI run is already corrected on master and is not changed here.
+- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
+  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1585,984 +1365,469 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `503d81be` (2026-12-09)
-**Commit Message**: fix: hide restore terminal state until source snapshot pin is released (#55974)
+### Incident Patch 1: `3857d27e` (2026-12-12)
+**Commit Message**: fix: score QueryView preparation for Worker QN departures (#56821)
 
-issue: #55952
+issue: #55284
 
-### Why
-`updateJobStateAndReleaseRef` persists and exposes the terminal state
-(`Completed` / `Failed`) of a `CopySegmentJob` before calling
-`SnapshotMeta.UnpinSnapshot`. Clients polling `GetRestoreSnapshotState`
-/ `ListRestoreSnapshotJobs` can observe the terminal state while the
-job's pin is still active and immediately hit `2601 snapshot is pinned`
-on `DropSnapshot`. In addition, if the initial `UnpinSnapshot` fails or
-DataCoord restarts before unpin completes, the pin previously stayed
-active until its 24h TTL expired.
+### Behavior
 
-### Changes
-Keep the existing atomic write order (persist terminal job state under
-`m.mu` first, then unpin outside `m.mu`) and close visibility, retry,
-upgrade/rollback, and etcd `NOSPACE` edge cases cleanly:
-- **`internal/datacoord/snapshot/meta.go`**: Add
-`SnapshotMeta.IsPinActive(pinID)` for O(1) in-memory pin liveness checks
-using the same `PinExpireAtMs` TTL rule as `countActivePins` with no
-etcd IO.
-- **`internal/datacoord/snapshot/manager.go`**: In
-`Manager.buildRestoreInfo` (shared by `GetRestoreState` and
-`ListRestoreJobs`), when a job is internally `Complete
+QueryView preparation scores depend on whether the current Up view can
+still serve. Keep live Worker QNs visible to the score after resource
+group removal. Unassigned workers are excluded from new placement, and
+`GetReplicas` omits empty outbound resource group keys.
 
-**File**: `docs/design-docs/design_docs/20251114-snapshot_design.md` (modified, +1/-1)
+Use `PublishNodeDown` when QueryCoord confirms a Worker QN loss. Publish
+the offline state before removing resource group membership. The
+existing resolver supplies discovery and ViewSync liveness, including
+its require-leader watch. A confirmed loss suppresses updates for that
+known session until the resolver removes it.
+
+### Scenarios
+
+| Scenario | Behavior |
+| --- | --- |
+| Graceful shutdown or live resource group departure | The worker can
+continue serving its existing Up view during the handoff. New placements
+use eligible workers. |
+| Worker process dies and its session is deleted | The first offline
+notification from the resolver or QueryCoord makes the old worker
+unavailable to preparation scoring. |
+| Worker process dies and a new ID registers at the same address |
+QueryCoord marks the old worker offline when the 
+
+**File**: `docs/design-docs/design_docs/qviews/balancer_cache.md` (modified, +7/-0)
 ```diff
-@@ -708,7 +708,7 @@ message CopySegmentTask {
+@@ -302,7 +302,14 @@ subscribers.
+ An asynchronous refresh after an unkeyed notification would retain a stale
+ cache window. QueryNode discovery waits for its initial resolver state before
+ replaying listeners; registration can fail on context cancellation or shutdown.
++The resolver publishes session availability for Balancer and ViewSync.
++QueryCoord invalidates known Worker QN sessions in the Balancer cache before
++unassigning them on deletion, relist, or replacement at the same address.
++The invalidation lasts until resolver removal and survives intervening resolver
++updates and resource-group changes for that session.
+ ResourceManager publishes membership at its committed in-memory update point.
++An alive Worker QN without a group can still serve an existing UpView and is
++absent from the placement index.
  
- **GC Protection Strategy**:
- - Only cleans up jobs in `Completed` or `Failed` state
--- GC is executed only after reaching `CleanupTs` (based on `ImportTaskRetention` configuration)
-+- GC is executed only after reaching `CleanupTs` (based on `CopySegmentTaskRetention`, configured by `dataCoord.copySegmentTaskRetention`, default 3 hours)
- - **Protection Mechanisms**:
-   - If target segments of failed job still exist in meta → Delay cleanup (requires manual intervention)
-   - If task is still running on DataNode → Delay cleanup (wait for node release)
+ ### 5.3 DataView ownership and row statistics
+ 
 ```
 
-**File**: `internal/datacoord/copysegment/checker.go` (modified, +38/-0)
+**File**: `internal/querycoordv2/meta/resource_manager.go` (modified, +4/-1)
 ```diff
-@@ -893,6 +893,44 @@ func (c *Checker) checkGC(job CopySegmentJob) {
- 		job.GetState() != datapb.CopySegmentJobState_CopySegmentJobFailed {
- 		return
- 	}
-+	// Retry releasing any lingering snapshot pin if the initial unpin failed
-+	// or DataCoord restarted after persisting the terminal state. Already-released
-+	// pins fast-path out in memory without writing to catalog.
-+	if job.GetPinId() > 0 && c.SnapshotSource != nil {
-+		if unpinCollID, unpinName, remaining, err := c.SnapshotSource.UnpinSnapshot(c.Ctx, job.GetPinId()); err != nil {
-+			if c.SnapshotSource.IsPinActive(job.GetPinId()) {
-+				mlog.Warn(c.Ctx, "failed to unpin active source snapshot pin for terminal job, will retry on next tick",
-+					mlog.FieldJobID(job.GetJobId()),
-+					mlog.Int64("pinID", job.GetPinId()),
-+					mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
-+					mlog.String("snapshot", job.GetSnapshotName()),
-+					mlog.Err(err))
-+				return
-+			}
-+			mlog.Warn(c.Ctx, "failed to unpin expired or missing source snapshot pin for terminal job, continuing GC",
-+				mlog.FieldJobID(job.GetJobId()),
-+				mlog.Int64("pinID", job.GetPinId()),
-+				mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
-+				mlog.String("snapshot", job.GetSnapshotName()),
-+				mlog.Err(err))
-+		} else if unpinName != "" {
-+			SetSnapshotActivePinsGauge(unpinCollID, unpinName, remaining)
-+			mlog.Info(c.Ctx, "unpinned source snapshot for terminal job on checker retry",
-+				mlog.FieldJobID(job.GetJobId()),
-+				mlog.Int64("pinID", job.GetPinId()),
-+				mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
-+				mlog.String("snapshot", job.GetSnapshotName()),
-+				mlog.Int("remainingPins", remaining))
-+			// Older jobs may already be past their deadline when the pin is released.
-+			if c.CopyMeta != nil {
-+				if err := c.CopyMeta.UpdateJob(c.Ctx, job.GetJobId(), UpdateCopyJobCleanupTs()); err != nil {
-+					mlog.Warn(c.Ctx, "failed to update cleanup ts after unpinning source snapshot",
-+						mlog.FieldJobID(job.GetJobId()), mlog.Err(err))
-+				}
-+			}
-+			return
-+		}
-+	}
- 	if job.(*Job).GetCreatesCollection() {
- 		for _, mapping := range job.GetIdMappings() {
- 			segment := c.Meta.GetSegment(c.Ctx, mapping.GetTargetSegmentId())
-```
-
-**File**: `internal/datacoord/copysegment/checker_test.go` (modified, +184/-0)
-```diff
-@@ -36,6 +36,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/datacoord/meta"
- 	"github.com/milvus-io/milvus/internal/metacache"
- 	"github.com/milvus-io/milvus/internal/metastore"
-+	kvdatacoord "github.com/milvus-io/milvus/internal/metastore/kv/datacoord"
- 	"github.com/milvus-io/milvus/internal/metastore/mocks"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/taskcommon"
-@@ -679,6 +680,189 @@ func (s *CopySegmentCheckerSuite) TestCheckGC_RemoveCompletedJob() {
- 	s.Nil(removedTask)
+@@ -1175,7 +1175,9 @@ func (rm *ResourceManager) GetResourceGroupsJSON(ctx context.Context) string {
+ 	return string(ret)
  }
  
-+func (s *CopySegmentCheckerSuite) TestTryTimeoutJob_SkipsWhenAllRestoreSegmentsCopied() {
-+	s.catalog.EXPECT().SaveCopySegmentJob(mock.Anything, mock.Anything).Return(nil).Once()
-+	s.catalog.EXPECT().SaveCopySegmentTask(mock.Anything, mock.Anything).Return(nil).Once()
-+
-+	unpinCalls := 0
-+	src := &restoreSnapshotSource{}
-+	mockUnpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).To(
-+		func(_ *restoreSnapshotSource, _ context.Context, _ int64) (int64, string, int, error) {
-+			unpinCalls++
-+			return 0, "", 0, nil
-+		}).Build()
-+	defer mockUnpin.UnPatch()
-+
-+	s.copyMeta.(*Meta).SnapshotMeta = src
-+	job := &Job{
-+		CopySegmentJob: &datapb.CopySegmentJob{
-+			JobId:              s.jobID,
-+			CollectionId:       s.collectionID,
-+			SourceCollectionId: 10,
-+			SnapshotName:       "snap_race",
-+			State:              datapb.CopySegmentJobState_CopySegmentJobExecuting,
-+			TimeoutTs:          CopyJobTimeoutTs(-time.Minute),
-+			PinId:              42,
-+			CreatesCollection:  true,
-+			IdMappings: []*datapb.CopySegmentIDMapping{
-+				{SourceSegmentId: 1, TargetSegmentId: 2},
-+			},
-+		},
-+		Tr: timerecord.NewTimeRecorder("test job"),
-+	}
-+	s.NoError(s.copyMeta.AddJob(context.TODO(), job))
-+
-+	task := &Task{
-+		CopyMeta: s.copyMeta,
-+		Tr:       timerecord.NewTimeRecorder("task"),
-+		Times:    taskcommon.NewTimes(),
-+	}
-+	task.Task.Store(&datapb.CopySegmentTask{
-+		TaskId:       1001,
-+		JobId:        s.jobID,
-+		CollectionId: s.collectionID,
-+		State:        datapb.CopySegmentTaskState_CopySegmentTaskCompleted,
-+		IdMappings: []*datapb.CopySegmentIDMapping{
-+			{SourceSegmentId: 1, TargetSegmentId: 2},
-+		},
-+	})
-+	s.NoError(s.copyMeta.AddTask(context.TODO(), task))
-+
-+	s.checker.tryTimeoutJob(job)
-+
-+	updatedJob := s.copyMeta.GetJob(context.TODO(), s.jobID)
-+	s.Equal(datapb.CopySegmentJobState_CopySegmentJobExecuting, updatedJob.GetState())
-+	s.Equal(0, unpinCalls, "completed restore segments must not be timed out or unpinned")
-+}
-+
-+func (s *CopySegmentCheckerSuite) TestCheckGC_UnpinsTerminalJob() {
-+	ctx := context.Background()
-+	saveJob := mockey.Mock((*mocks.DataCoordCatalog).SaveCopySegmentJob).Return(nil).Build()
-+	defer saveJob.UnPatch()
-+	job := &Job{CopySegmentJob: &datapb.CopySegmentJob{JobId: s.jobID, PinId: 88}}
-+	UpdateCopyJobState(datapb.CopySegmentJobState_CopySegmentJobCompleted)(job)
-+	s.Require().NoError(s.copyMeta.AddJob(ctx, job))
-+	s.checker.SnapshotSource = &restoreSnapshotSource{}
-+	unpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).When(
-+		func(_ *restoreSnapshotSource, _ context.Context, pinID int64) bool { return pinID == job.GetPinId() },
-+	).Return(int64(10), "snap_gc", 0, nil).Build()
-+	defer unpin.UnPatch()
-+
-+	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
-+	before := time.Now().Truncate(time.Millisecond)
-+	s.checker.checkGC(job)
-+	updated := s.copyMeta.GetJob(ctx, s.jobID)
-+	s.Require().NotNil(updated)
-+	s.WithinRange(tsoutil.PhysicalTime(updated.GetCleanupTs()), before.Add(retention), time.Now().Add(retention))
-+	s.Less(updated.GetCleanupTs(), job.GetCleanupTs())
-+
-+	unpin.Return(int64(0), "", 0, nil)
-+	s.checker.checkGC(updated)
-+	s.Equal(updated.GetCleanupTs(), s.copyMeta.GetJob(ctx, s.jobID).GetCleanupTs())
-+	s.Equal(2, saveJob.Times(), "only AddJob and the successful unpin write the job")
-+}
-+
-+func (s *CopySegmentCheckerSuite) TestCheckGC_NospaceDeletesExpiredJobWithoutSavingIt() {
-+	ctx := context.Background()
-+	catalog := kvdatacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
-+	s.Require().NoError(catalog.SaveCopySegmentJob(ctx, &datapb.CopySegmentJob{
-+		JobId:     s.jobID,
-+		PinId:     89,
-+		State:     datapb.CopySegmentJobState_CopySegmentJobCompleted,
-+		CleanupTs: tsoutil.ComposeTSByTime(time.Now().Add(-time.Hour)),
-+	}))
-+	s.Require().NoError(catalog.SaveCopySegmentTask(ctx, &datapb.CopySegmentTask{
-+		TaskId: 2001,
-+		JobId:  s.jobID,
-+		NodeId: meta.NullNodeID,
-+		State:  datapb.CopySegmentTaskState_CopySegmentTaskCompleted,
-+	}))
-+
-+	nospace := errors.New("etcdserver: mvcc: database space exceeded")
-+	unpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).Return(int64(0), "", 0, nospace).Build()
-+	defer unpin.UnPatch()
-+	saveJob := mockey.Mock((*kvdatacoord.Catalog).SaveCopySegmentJob).Return(nospace).Build()
-+	defer saveJob.UnPatch()
-+	active := mockey.Mock((*restoreSnapshotSource).IsPinActive).Return(true).Build()
-+	defer active.UnPatch()
-+
-+	// Each tick uses a fresh che
+-func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
++// CheckNodesInResourceGroup reports offline members before unassigning them.
++// The callback runs under the resource manager lock.
++func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context, publishNodeDown func(int64)) {
+ 	rm.rwmutex.Lock()
+ 	defer rm.rwmutex.Unlock()
+ 
+@@ -1188,6 +1190,7 @@ func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
+ 			assignedNodes.Insert(node)
+ 			info := rm.nodeMgr.Get(node)
+ 			if info == nil {
++				publishNodeDown(node)
+ 				rm.handleNodeDown(ctx, node)
+ 			} else if info.GetState() == session.NodeStateStopping {
+ 				mlog.Warn(context.TODO(), "node is stopping", mlog.Int64("node", node))
 ```
 
-**File**: `internal/datacoord/copysegment/job.go` (modified, +23/-9)
+**File**: `internal/querycoordv2/meta/resource_manager_test.go` (modified, +7/-3)
 ```diff
-@@ -70,20 +70,34 @@ func CopyJobTimeoutTs(timeout time.Duration) uint64 {
+@@ -1306,6 +1306,7 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
+ 	manager.nodeMgr.Add(nodeInfo1)
+ 	manager.nodeMgr.Add(nodeInfo2)
+ 	manager.nodeMgr.Add(nodeInfo3)
++	manager.nodeMgr.Add(session.NewNodeInfo(session.ImmutableNodeInfo{NodeID: 1004, Address: "localhost:1004"}))
  
- type UpdateCopySegmentJobAction func(job CopySegmentJob)
+ 	// Set node 1002 as stopping
+ 	nodeInfo2.SetState(session.NodeStateStopping)
+@@ -1315,9 +1316,12 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
+ 	manager.handleNodeUp(ctx, 1001)
+ 	manager.handleNodeUp(ctx, 1002)
+ 	manager.handleNodeUp(ctx, 1004)
++	manager.nodeMgr.Remove(1004)
  
-+func setCopyJobCleanupTs(job CopySegmentJob, pinTTL time.Duration) {
-+	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
-+	cleanupTime := time.Now().Add(pinTTL).Add(retention)
-+	cleanupTs := tsoutil.ComposeTSByTime(cleanupTime)
-+	job.(*Job).CleanupTs = cleanupTs
-+	mlog.Info(context.TODO(), "set copy segment job cleanup ts",
-+		mlog.FieldJobID(job.GetJobId()),
-+		mlog.Time("cleanupTime", cleanupTime),
-+		mlog.Uint64("cleanupTs", cleanupTs))
-+}
-+
-+func UpdateCopyJobCleanupTs() UpdateCopySegmentJobAction {
-+	return func(job CopySegmentJob) {
-+		setCopyJobCleanupTs(job, 0)
-+	}
-+}
-+
- func UpdateCopyJobState(state datapb.CopySegmentJobState) UpdateCopySegmentJobAction {
- 	return func(job CopySegmentJob) {
- 		job.(*Job).State = state
- 		if state == datapb.CopySegmentJobState_CopySegmentJobCompleted ||
- 			state == datapb.CopySegmentJobState_CopySegmentJobFailed {
--			// Set cleanup ts based on copy segment task retention
--			dur := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
--			cleanupTime := time.Now().Add(dur)
--			cleanupTs := tsoutil.ComposeTSByTime(cleanupTime)
--			job.(*Job).CleanupTs = cleanupTs
--			mlog.Info(context.TODO(), "set copy segment job cleanup ts",
--				mlog.FieldJobID(job.GetJobId()),
--				mlog.Time("cleanupTime", cleanupTime),
--				mlog.Uint64("cleanupTs", cleanupTs))
-+			// Persist a deadline that survives restart even if the pin can only expire by TTL.
-+			var pinTTL time.Duration
-+			if job.GetPinId() > 0 {
-+				pinTTL = max(0, Params.DataCoordCfg.SnapshotRestorePinTTLSeconds.GetAsDuration(time.Second))
-+			}
-+			setCopyJobCleanupTs(job, pinTTL)
+ 	// Act
+-	manager.CheckNodesInResourceGroup(ctx)
++	var offlineNodes []int64
++	manager.CheckNodesInResourceGroup(ctx, func(id int64) { offlineNodes = append(offlineNodes, id) })
++	assert.Equal(t, []int64{1004}, offlineNodes)
+ 
+ 	// Verify final state: offline node (1004) should be removed
+ 	finalNodes, err := manager.GetNodes(context.Background(), DefaultResourceGroupName)
+@@ -1359,7 +1363,7 @@ func TestResourceManager_CheckNodesInResourceGroup_AllNodesHealthy(t *testing.T)
+ 	manager.handleNodeUp(ctx, 1002)
+ 
+ 	// Act
+-	manager.CheckNodesInResourceGroup(ctx)
++	manager.CheckNodesInResourceGroup(ctx, func(id int64) { t.Errorf("unexpected offline node %d", id) })
+ 
+ 	// Verify that healthy nodes remain unchanged
+ 	finalNodes, err := manager.GetNodes(ctx, DefaultResourceGroupName)
+@@ -1404,7 +1408,7 @@ func TestResourceManager_CheckNodesInResourceGroup_WithNodeFilter(t *testing.T)
+ 		Labels:   map[string]string{"role": "search"},
+ 	}))
+ 
+-	manager.CheckNodesInResourceGroup(ctx)
++	manager.CheckNodesInResourceGroup(ctx, func(int64) {})
+ 
+ 	rg := manager.GetResourceGroup(ctx, "rg_filtered")
+ 	assert.NotContains(t, rg.GetAllNodes(), int64(1001), "Offline node must be unassigned even when RG uses NodeFilter")
+```
+
+**File**: `internal/querycoordv2/server.go` (modified, +18/-1)
+```diff
+@@ -566,6 +566,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
+ 					log.Warn(s.ctx, "ignore stale node add event sharing same address with newer node",
+ 						mlog.Int64("existingNodeID", existing.ID()),
+ 					)
++					s.publishQueryNodeDown(nodeID)
+ 					return
+ 				}
+ 				if existing.ID() < nodeID {
+@@ -605,6 +606,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
+ 
+ 	case sessionutil.SessionDelEvent:
+ 		if s.nodeMgr.Get(nodeID) == nil {
++			s.publishQueryNodeDown(nodeID)
+ 			log.Info(s.ctx, "node already removed, skip duplicate SessionDelEvent")
+ 			return
  		}
- 	}
- }
-```
-
-**File**: `internal/datacoord/copysegment/job_test.go` (modified, +31/-0)
-```diff
-@@ -476,6 +476,37 @@ func (s *CopySegmentJobSuite) TestUpdateCopyJobState_CleanupTsCalculation() {
- 		"cleanup time %v should be before or equal to %v", cleanupTime, expectedMax)
- }
+@@ -661,6 +663,14 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
  
-+func (s *CopySegmentJobSuite) TestUpdateCopyJobState_PinnedUsesPinTTLPlusRetention() {
-+	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
-+	for _, tc := range []struct {
-+		state      datapb.CopySegmentJobState
-+		ttlSeconds string
-+		pinTTL     time.Duration
-+	}{
-+		{datapb.CopySegmentJobState_CopySegmentJobCompleted, "3600", time.Hour},
-+		{datapb.CopySegmentJobState_CopySegmentJobFailed, "7200", 2 * time.Hour},
-+		{datapb.CopySegmentJobState_CopySegmentJobFailed, "-60", 0},
-+	} {
-+		s.Run(tc.state.String()+"/ttl="+tc.ttlSeconds, func() {
-+			param := &Params.DataCoordCfg.SnapshotRestorePinTTLSeconds
-+			old := param.SwapTempValue(tc.ttlSeconds)
-+			defer param.SwapTempValue(old)
-+
-+			job := &Job{CopySegmentJob: &datapb.CopySegmentJob{PinId: 77}}
-+			before := time.Now().Truncate(time.Millisecond)
-+			UpdateCopyJobState(tc.state)(job)
-+			s.Equal(tc.state, job.GetState())
-+			s.WithinRange(tsoutil.PhysicalTime(job.GetCleanupTs()),
-+				before.Add(tc.pinTTL+retention), time.Now().Add(tc.pinTTL+retention))
-+
-+			before = time.Now().Truncate(time.Millisecond)
-+			UpdateCopyJobCleanupTs()(job)
-+			s.WithinRange(tsoutil.PhysicalTime(job.GetCleanupTs()),
-+				before.Add(retention), time.Now().Add(retention))
-+		})
-+	}
-+}
-+
- func (s *CopySegmentJobSuite) TestJobWithEmptyIdMappings() {
- 	job := &Job{
- 		CopySegmentJob: &datapb.CopySegmentJob{
-```
-
-**File**: `internal/datacoord/copysegment/meta.go` (modified, +12/-0)
-```diff
-@@ -619,6 +619,18 @@ func (m *Meta) updateJobStateAndReleaseRef(ctx context.Context, jobID int64, tar
- 		mlog.String("snapshot", snapshotName),
- 		mlog.String("previousState", previousState.String()),
- 		mlog.String("newState", newState.String()))
-+
-+	// Early release starts retention now. A failed write leaves the original pin TTL plus retention.
-+	m.mu.Lock()
-+	if m.Jobs[jobID] != nil {
-+		if _, _, err := m.updateJob(ctx, jobID, UpdateCopyJobCleanupTs()); err != nil {
-+			mlog.Warn(ctx, "failed to update cleanup ts after unpinning source snapshot",
-+				mlog.FieldJobID(jobID),
-+				mlog.Int64("pinID", pinID),
-+				mlog.Err(err))
+ 	sessionMap := s.dedupSessionsByAddress(sessions)
+ 
++	// Discovery can already know about a superseded session on startup even
++	// though it was never added to NodeManager.
++	for _, nodeSession := range sessions {
++		if _, keep := sessionMap[nodeSession.ServerID]; !keep {
++			s.publishQueryNodeDown(nodeSession.ServerID)
 +		}
 +	}
-+	m.mu.Unlock()
++
+ 	// first remove all offline nodes
+ 	for _, node := range s.nodeMgr.GetAll() {
+ 		nodeSession, ok := sessionMap[node.ID()]
+@@ -706,7 +716,7 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
+ 	// Note: Node manager doesn't persist node list, so after query coord restart, we cannot
+ 	// update all node statuses in resource manager based on session and node manager's node list.
+ 	// Therefore, manual status checking of all nodes in resource manager is needed.
+-	s.meta.CheckNodesInResourceGroup(s.ctx)
++	s.meta.CheckNodesInResourceGroup(s.ctx, s.publishQueryNodeDown)
+ 
  	return nil
  }
- 
-```
-
-**File**: `internal/datacoord/copysegment/restore_fixtures_test.go` (modified, +4/-0)
-```diff
-@@ -33,6 +33,10 @@ func (*restoreSnapshotSource) UnpinSnapshot(context.Context, int64) (int64, stri
- 	panic("UnpinSnapshot must be patched")
+@@ -723,11 +733,18 @@ func (s *Server) handleNodeUp(node int64) {
  }
  
-+func (*restoreSnapshotSource) IsPinActive(int64) bool {
-+	panic("IsPinActive must be patched")
+ func (s *Server) handleNodeDown(node int64) {
++	s.publishQueryNodeDown(node)
+ 	s.meta.HandleNodeDown(context.Background(), node)
+ 	metrics.QueryCoordLastHeartbeatTimeStamp.DeleteLabelValues(fmt.Sprint(node))
+ 	s.metricsCacheManager.InvalidateSystemInfoMetrics()
+ }
+ 
++func (s *Server) publishQueryNodeDown(node int64) {
++	if runtime := s.qviewsRuntime; runtime != nil && runtime.nodePublisher != nil {
++		runtime.nodePublisher.PublishNodeDown(node)
++	}
 +}
 +
- type restoreCollectionTarget struct{}
- 
- func (*restoreCollectionTarget) IsCollectionDropped(context.Context, int64) (bool, error) {
+ func (s *Server) handleNodeStopping(node int64) {
+ 	// mark node as stopping in node manager
+ 	s.nodeMgr.Stopping(node)
 ```
 
-**File**: `internal/datacoord/copysegment/source.go` (modified, +2/-0)
+**File**: `internal/querycoordv2/server_test.go` (modified, +115/-0)
 ```diff
-@@ -41,6 +41,8 @@ type SnapshotSource interface {
- 	) (*snapshotstorage.SnapshotData, error)
- 	// UnpinSnapshot removes a pin ID from its snapshot and returns the collection ID, snapshot name and active pin count.
- 	UnpinSnapshot(ctx context.Context, pinID int64) (int64, string, int, error)
-+	// IsPinActive reports whether pinID is currently present on a snapshot and not yet expired.
-+	IsPinActive(pinID int64) bool
- }
- 
- func IsPermanentSnapshotError(err error) bool {
-```
-
----
-
-### Incident Patch 2: `6c2b3497` (2026-12-09)
-**Commit Message**: fix: rebuild MinIO client on IAM 403 during bucket check retry (#56413)
-
-issue: #56412
-
-## Why
-
-On newly provisioned AWS instances during IAM eventual consistency
-propagation, `objectstorage.NewMinioClient` (and the same startup
-pattern in `internal/proxy/accesslog/minio_handler.go`) can hit HTTP
-`403 Access Denied.` on the initial `BucketExists` or `MakeBucket` call.
-Because `minio-go v7.0.73` does not expire cached IAM credentials on
-HTTP 403 and keeps the same TCP connection alive across `retry.Do`
-backoff (`IdleConnTimeout` 60s > 3s max sleep), all 20 startup retries
-keep failing even after IAM propagation completes.
-
-## What changed
-
-- Added `MinioBucketCheckOptions` and `InitMinioClientWithBucketCheck`
-in `pkg/objectstorage/util.go` to unify startup bucket check/create
-retries and IAM 403 client rebuilds. On `UseIAM` + HTTP 403 /
-`AccessDenied`, idle connections on the failed transport close
-immediately, `client` and `tr` reset to `nil`, and reconstruction runs
-at the start of the next retry attempt after backoff.
-- Extracted `buildMinioClient` in `pkg/objectstorage/util.go` so each
-construction allocates fresh credentials, `minio.Options`, and
-`minio.DefaultTransport(secure)
-
-**File**: `internal/proxy/accesslog/minio_handler.go` (modified, +27/-44)
-```diff
-@@ -18,6 +18,7 @@ package accesslog
- 
- import (
- 	"context"
-+	"net/http"
+@@ -21,6 +21,7 @@ import (
+ 	"fmt"
+ 	"math/rand"
  	"os"
- 	"path"
- 	"strings"
-@@ -28,9 +29,8 @@ import (
- 	"github.com/minio/minio-go/v7/pkg/credentials"
- 
++	"slices"
+ 	"strconv"
+ 	"sync"
+ 	"testing"
+@@ -46,11 +47,14 @@ import (
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/mocks"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/params"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2/session"
++	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/channel"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
+ 	kvfactory "github.com/milvus-io/milvus/internal/util/dependency/kv"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
++	"github.com/milvus-io/milvus/internal/views/coord/balancer/api"
++	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
  	"github.com/milvus-io/milvus/pkg/v3/mlog"
--	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
--	"github.com/milvus-io/milvus/pkg/v3/util/retry"
- )
- 
- type config struct {
-@@ -100,59 +100,42 @@ func NewMinioHandler(ctx context.Context, cfg *paramtable.MinioConfig, rootPath
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+@@ -1224,6 +1228,117 @@ func TestSessionAddEventReplacesNodeInResourceGroup(t *testing.T) {
+ 	assert.Equal(t, "rg1", rm.GetResourceGroupByNodeID(20))
  }
  
- func newMinioClient(ctx context.Context, cfg config) (*minio.Client, error) {
--	var creds *credentials.Credentials
--	if cfg.useIAM {
--		creds = credentials.NewIAM(cfg.iamEndpoint)
--	} else {
--		creds = credentials.NewStaticV4(cfg.accessKeyID, cfg.secretAccessKeyID, "")
--	}
--
- 	// We must set the cert path by os environment variable "SSL_CERT_FILE",
- 	// because the minio.DefaultTransport() need this path to read the file content,
- 	// we shouldn't read this file by ourself.
- 	if cfg.useSSL && len(cfg.sslCACert) > 0 {
--		err := os.Setenv("SSL_CERT_FILE", cfg.sslCACert)
--		if err != nil {
-+		if err := os.Setenv("SSL_CERT_FILE", cfg.sslCACert); err != nil {
- 			return nil, err
- 		}
- 	}
- 
--	minioClient, err := minio.New(cfg.address, &minio.Options{
--		Creds:  creds,
--		Secure: cfg.useSSL,
--	})
--	// options nil or invalid formatted endpoint, don't need to retry
--	if err != nil {
--		return nil, err
--	}
--
--	var bucketExists bool
--	// check valid in first query
--	checkBucketFn := func() error {
--		bucketExists, err = minioClient.BucketExists(ctx, cfg.bucketName)
-+	return objectstorage.InitMinioClientWithBucketCheck(ctx, objectstorage.MinioBucketCheckOptions{
-+		BucketName:    cfg.bucketName,
-+		CreateBucket:  cfg.createBucket,
-+		UseIAM:        cfg.useIAM,
-+		RetryAttempts: CheckBucketRetryAttempts,
-+	}, func() (*minio.Client, *http.Transport, error) {
-+		var creds *credentials.Credentials
-+		if cfg.useIAM {
-+			creds = credentials.NewIAM(cfg.iamEndpoint)
-+		} else {
-+			creds = credentials.NewStaticV4(cfg.accessKeyID, cfg.secretAccessKeyID, "")
-+		}
-+		tr, err := minio.DefaultTransport(cfg.useSSL)
- 		if err != nil {
--			mlog.Warn(context.TODO(), "failed to check blob bucket exist", mlog.String("bucket", cfg.bucketName), mlog.Err(err))
--			return err
-+			return nil, nil, err
- 		}
--		if !bucketExists {
--			if cfg.createBucket {
--				mlog.Info(context.TODO(), "blob bucket not exist, create bucket.", mlog.String("bucket name", cfg.bucketName))
--				err := minioClient.MakeBucket(ctx, cfg.bucketName, minio.MakeBucketOptions{})
--				if err != nil {
--					mlog.Warn(context.TODO(), "failed to create blob bucket", mlog.String("bucket", cfg.bucketName), mlog.Err(err))
--					return err
--				}
--			} else {
--				return merr.WrapErrParameterInvalidMsg("bucket %s not Existed", cfg.bucketName)
--			}
-+		client, err := minio.New(cfg.address, &minio.Options{
-+			Creds:     creds,
-+			Secure:    cfg.useSSL,
-+			Transport: tr,
-+		})
-+		if err != nil {
-+			tr.CloseIdleConnections()
-+			return nil, nil, err
- 		}
--		return nil
--	}
--	err = retry.Do(ctx, checkBucketFn, retry.Attempts(CheckBucketRetryAttempts))
--	if err != nil {
--		return nil, err
--	}
--	return minioClient, nil
-+		return client, tr, nil
-+	})
- }
- 
- func (c *minioHandler) scheduler() {
++func TestQueryViewPublishesWorkerDownBeforeResourceGroupRemoval(t *testing.T) {
++	const address = "10.0.0.1:21123"
++	oldSession := createTestSession(10, address, false)
++	newSession := createTestSession(20, address, false)
++	for _, tc := range []struct {
++		name      string
++		coldStart bool
++		depart    func(*Server) error
++	}{
++		{
++			name: "session deletion",
++			depart: func(s *Server) error {
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionDelEvent, Session: oldSession})
++				return nil
++			},
++		},
++		{
++			name: "relist misses the old session before a buffered add",
++			depart: func(s *Server) error {
++				if err := s.rewatchNodes(map[string]*sessionutil.Session{}); err != nil {
++					return err
++				}
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
++				return nil
++			},
++		},
++		{
++			name: "new session replaces the old address",
++			depart: func(s *Server) error {
++				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: newSession})
++				return nil
++			},
++		},
++		{
++			name:      "cold relist deduplicates the old address",
++			coldStart: true,
++			depart: func(s *Server) error {
++				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-10": oldSession, "querynode-20": newSession})
++			},
++		},
++		{
++			name:      "cold relist only finds the old node in resource group metadata",
++			coldStart: true,
++			depart: func(s *Server) error {
++				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-20": newSession})
++			},
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx := t.Context()
++			catalog := metastoreMocks.NewQueryCoordCatalog(t)
++			catalog.EXPECT().SaveResourceGroup(mock.Anything, mock.Anything).Return(nil).Maybe()
++			server := createSimpleTestServer()
++			server.metricsCacheManager = metricsinfo.NewMetricsCacheManager()
++			rm := meta.NewResourceManager(catalog, server.nodeMgr)
++			server.meta = &meta.Meta{ResourceManager: rm}
++			if tc.coldStart {
++				catalog.EXPECT().GetResourceGroups(mock.Anything).Return([]*querypb.ResourceGroup{{
++					Name:   meta.DefaultResourceGroupName,
++					Nodes:  []int64{10},
++					Config: rm.GetResourceGroup(ctx, meta.DefaultResourceGroupName).GetConfig(),
++				}}, nil)
++				require.NoError(t, rm.Recover(ctx))
++			}
++			var onNode func(int64, *qnmanager.NodeInfo)
++			replay := mockey.Mock((*fakeRuntimeQueryNodeClient).RegisterQueryNodeListener).To(
++				func(_ *fakeRuntimeQueryNodeClient, _ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
++					onNode = listener
++					listener(10, &qnmanager.NodeInfo{ServerID: 10})
++					return func() {}, nil
++				},
++			).Build()
++			t.Cleanup(func() { replay.UnPatch() })
++			publisher, err := nodeview.NewQueryNodePublisher(ctx, &fakeRuntimeQueryNodeClient{}, rm)
++			require.NoError(t, err)
++			t.Cleanup(publisher.Close)
++			server.qviewsRuntime = &qviewsRuntime{nodePublisher: publisher}
++			live := make(map[int64]*api.NodeInfo)
++			t.Cleanup(publisher.RegisterNodeListener(func(id int64, info *api.NodeInfo) { live[id] = info }))
++			if !tc.coldStart {
++				server.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
++			}
++			require.Equal(t, meta.DefaultResourceGroupName, rm.GetResourceGroupByNodeID(10))
++			require.True(t, live[10].Alive)
++			var hadOld bool
++			observedRemoval := false
++			t.Cleanup(rm.RegisterResourceGroupListener(func(group string, nodes []int64) {
++				if group != meta.DefaultResourceGroupName {
++					return
++				}
++				containsOld := slices.Contains(nodes, int64(10))
++				if hadOld && !containsOld {
++					require.Nil(t, live[10])
++					observedRemoval = true
++				}
++				hadOl
 ```
 
-**File**: `internal/proxy/accesslog/minio_handler_test.go` (modified, +71/-0)
+**File**: `internal/views/coord/balancer/cache/cache.go` (modified, +1/-1)
 ```diff
-@@ -18,12 +18,20 @@ package accesslog
+@@ -742,7 +742,7 @@ func (c *Cache) PublishNode(id int64, info *api.NodeInfo) {
+ 	oldGroup.nodes = oldGroup.nodes.remove(key[:])
+ 	c.storeGroupLocked(old.ResourceGroup, oldGroup)
+ 	group := c.groupLocked(next.info.ResourceGroup)
+-	if next.info.Alive && !next.info.Stopping {
++	if next.info.Alive && !next.info.Stopping && next.info.ResourceGroup != "" {
+ 		group.nodes = group.nodes.set(key[:], id)
+ 	}
+ 	c.storeGroupLocked(next.info.ResourceGroup, group)
+```
+
+**File**: `internal/views/coord/balancer/preparation_priority_test.go` (modified, +90/-0)
+```diff
+@@ -1,15 +1,19 @@
+ package balancer
  
  import (
- 	"context"
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
- 	"os"
- 	"path"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
++	"context"
  	"testing"
  	"time"
  
-+	"github.com/minio/minio-go/v7"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
-@@ -45,6 +53,69 @@ func TestMinioHandler_ConnectError(t *testing.T) {
- 	assert.Error(t, err)
- }
- 
-+func TestMinioHandler_NewMinioClientIAMForbiddenRetry(t *testing.T) {
-+	origAttempts, origMaxRetry := CheckBucketRetryAttempts, minio.MaxRetry
-+	CheckBucketRetryAttempts, minio.MaxRetry = 2, 1
-+	t.Cleanup(func() { CheckBucketRetryAttempts, minio.MaxRetry = origAttempts, origMaxRetry })
-+
-+	var credentialCalls atomic.Int32
-+	iam := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		fmt.Fprintf(w, `{"AccessKeyId":"iam-key-%d","SecretAccessKey":"secret","Token":"token","Expiration":%q}`,
-+			credentialCalls.Add(1), time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
-+	}))
-+	defer iam.Close()
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", iam.URL)
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "")
-+	t.Setenv("AWS_WEB_IDENTITY_TOKEN_FILE", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "")
-+
-+	type recordedRequest struct {
-+		addr          string
-+		authorization string
-+	}
-+	var mu sync.Mutex
-+	var requests []recordedRequest
-+	var s3Calls atomic.Int32
-+	s3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if r.URL.Query().Has("location") {
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write([]byte(`<LocationConstraint xmlns="http://s3.amazonaws.com/doc/2006-03-01/">us-east-1</LocationConstraint>`))
-+			return
-+		}
-+		mu.Lock()
-+		requests = append(requests, recordedRequest{
-+			addr:          r.RemoteAddr,
-+			authorization: r.Header.Get("Authorization"),
-+		})
-+		mu.Unlock()
-+		if s3Calls.Add(1) == 1 || !strings.Contains(r.Header.Get("Authorization"), "Credential=iam-key-2/") {
-+			w.WriteHeader(http.StatusForbidden)
-+			return
-+		}
-+		w.WriteHeader(http.StatusOK)
-+	}))
-+	defer s3.Close()
-+
-+	client, err := newMinioClient(context.Background(), config{
-+		address:     strings.TrimPrefix(s3.URL, "http://"),
-+		bucketName:  "bucket",
-+		useIAM:      true,
-+		iamEndpoint: iam.URL,
-+	})
-+	require.NoError(t, err)
-+	require.NotNil(t, client)
-+
-+	mu.Lock()
-+	gotRequests := append([]recordedRequest(nil), requests...)
-+	mu.Unlock()
-+	require.Len(t, gotRequests, 2)
-+	assert.EqualValues(t, 2, credentialCalls.Load())
-+	assert.Contains(t, gotRequests[0].authorization, "Credential=iam-key-1/")
-+	assert.Contains(t, gotRequests[1].authorization, "Credential=iam-key-2/")
-+	assert.NotEqual(t, gotRequests[0].addr, gotRequests[1].addr)
-+}
-+
- func TestMinHandler_Basic(t *testing.T) {
- 	var Params paramtable.ComponentParam
- 	Params.Init(paramtable.NewBaseTable(paramtable.SkipRemote(true)))
-```
-
-**File**: `pkg/objectstorage/util.go` (modified, +144/-63)
-```diff
-@@ -32,6 +32,14 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/retry"
- )
- 
-+// MinioBucketCheckOptions configures startup bucket verification and IAM 403 client rebuilds.
-+type MinioBucketCheckOptions struct {
-+	BucketName    string
-+	CreateBucket  bool
-+	UseIAM        bool
-+	RetryAttempts uint
-+}
-+
- const (
- 	CloudProviderGCP       = "gcp"
- 	CloudProviderGCPNative = "gcpnative"
-@@ -63,37 +71,154 @@ func ResolveCloudProvider(c *Config) string {
- }
- 
- func NewMinioClient(ctx context.Context, c *Config) (*minio.Client, error) {
-+	if c.BucketName == "" {
-+		return nil, merr.WrapErrParameterInvalidMsg("invalid empty bucket name")
-+	}
-+	var minVer uint16
-+	if c.UseSSL && c.SslTLSMinVersion != "" && c.SslTLSMinVersion != "default" {
-+		var err error
-+		minVer, err = parseTLSMinVersion(c.SslTLSMinVersion)
-+		if err != nil {
-+			return nil, err
-+		}
-+	}
-+
-+	// We must set the cert path by os environment variable "SSL_CERT_FILE",
-+	// because the minio.DefaultTransport() need this path to read the file content,
-+	// we shouldn't read this file by ourself.
-+	if c.UseSSL && len(c.SslCACert) > 0 {
-+		if err := os.Setenv("SSL_CERT_FILE", c.SslCACert); err != nil {
-+			return nil, err
-+		}
-+	}
-+
-+	provider := ResolveCloudProvider(c)
-+	build := func() (*minio.Client, *http.Transport, error) {
-+		return buildMinioClient(c, provider, minVer)
-+	}
-+	if c.SkipBucketCheck {
-+		client, _, err := build()
-+		return client, err
-+	}
-+	return InitMinioClientWithBucketCheck(ctx, MinioBucketCheckOptions{
-+		BucketName:    c.BucketName,
-+		CreateBucket:  c.CreateBucket,
-+		UseIAM:        c.UseIAM,
-+		RetryAttempts: CheckBucketRetryAttempts,
-+	}, build)
-+}
-+
-+// InitMinioClientWithBucketCheck builds a MinIO client, verifies or creates the target bucket
-+// with retries, and rebuilds the client after backoff when IAM requests fail with HTTP 403.
-+func InitMinioClientWithBucketCheck(
-+	ctx context.Context,
-+	opts MinioBucketCheckOptions,
-+	build func() (*minio.Client, *http.Transport, error),
-+) (*minio.Client, error) {
-+	if opts.BucketName == "" {
-+		return nil, merr.WrapErrParameterInvalidMsg("invalid empty bucket name")
-+	}
-+	client, tr, err := build()
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	handleBucketErr := func(message string, err error) error {
-+		var response minio.ErrorResponse
-+		hasResponse := errors.As(err, &response)
-+		rebuild := opts.UseIAM && hasResponse && isAccessDeniedResponse(response)
-+		if rebuild {
-+			tr.CloseIdleConnections()
-+			client, tr = nil, nil
-+		}
-+		fields := []mlog.Field{
-+			mlog.String("bucket", opts.BucketName),
-+			mlog.Err(err),
-+			mlog.Bool("rebuildClient", rebuild),
-+		}
-+		if hasResponse {
-+			fields = append(fields,
-+				mlog.Int("statusCode", response.StatusCode),
-+				mlog.String("errorCode", response.Code),
-+				mlog.String("requestID", response.RequestID),
-+				mlog.String("region", response.Region),
-+			)
-+		}
-+		mlog.Warn(ctx, message, fields...)
-+		return err
-+	}
-+
-+	checkBucketFn := func() error {
-+		if client == nil {
-+			// Rebuild after retry.Do backoff so IAM propagation can settle before re-fetching credentials.
-+			nextClient, nextTransport, err := build()
-+			if err != nil {
-+				mlog.Warn(ctx, "failed to rebuild minio client", mlog.String("bucket", opts.BucketName), mlog.Err(err))
-+				return err
-+			}
-+			client, tr = nextClient, nextTransport
-+		}
-+		exists, err := client.BucketExists(ctx, opts.BucketName)
-+		if err != nil {
-+			return handleBucketErr("failed to check blob bucket exist", err)
-+		}
-+		if exists {
-+			return nil
-+		}
-+		if !opts.CreateBucket {
-+			return merr.WrapErrParameterInvalidMsg("bucket %s not Existed", opts.BucketName)
-+		}
-+		mlog.Info(ctx, "blob bucket not exist, create bucket.", mlog.String("bucket name", opts.BucketName))
-+		if err := client.MakeBucket(ctx, opts.BucketName, minio.MakeBucketOptions{}); err != nil {
-+			return handleBucketErr("failed to create blob bucket", err)
-+		}
-+		return nil
-+	}
-+	if err := retry.Do(ctx, checkBucketFn, retry.Attempts(opts.RetryAttempts)); err != nil {
-+		if tr != nil {
-+			tr.CloseIdleConnections()
-+		}
-+		return nil, err
-+	}
-+	return client, nil
-+}
-+
-+func buildMinioClient(c *Config, provider string, minVer uint16) (*minio.Client, *http.Transport, error) {
- 	var creds *credentials.Credentials
- 	newMinioFn := minio.New
- 	bucketLookupType := minio.BucketLookupAuto
--
- 	if c.UseVirtualHost {
- 		bucketLookupType = minio.BucketLookupDNS
- 	}
- 
--	switch ResolveCloudProvider(c) {
-+	secure := c.UseSSL
-+	switch provider {
- 	case CloudProviderAliyun:
- 		// auto doesn't work for aliyun, so we set to dns deliberately
- 		bucketLookupType = minio.BucketLookupDNS
- 		if c.UseIAM {
- 			newMinioFn = aliyun.NewMinioClient
-+			secure = secure || c.Address == ""
- 		} else {
- 			creds = credentials.NewStaticV4(c.AccessKeyID, c.SecretAccessKeyID, "")
- 		}
- 	case CloudProviderGCP:
- 		newMinioFn = gcp.NewMinioClient
-+		secure = secure || c.Address == ""
- 		if !c.UseIAM {
- 			creds = credentials.NewStaticV2(c.AccessKeyID, c.S
-```
-
-**File**: `pkg/objectstorage/util_test.go` (modified, +241/-0)
-```diff
-@@ -3,17 +3,23 @@ package objectstorage
- import (
- 	"context"
- 	"crypto/tls"
-+	"crypto/x509"
- 	"encoding/base64"
-+	"encoding/pem"
- 	"fmt"
- 	"net/http"
- 	"net/http/httptest"
- 	"os"
-+	"path/filepath"
- 	"strings"
-+	"sync"
- 	"sync/atomic"
- 	"testing"
-+	"time"
- 
- 	"cloud.google.com/go/storage"
- 	"github.com/cockroachdb/errors"
-+	"github.com/minio/minio-go/v7"
- 	"github.com/stretchr/testify/assert"
+ 	"github.com/bytedance/mockey"
  	"github.com/stretchr/testify/require"
- 	"google.golang.org/api/googleapi"
-@@ -637,3 +643,238 @@ func TestNewAzureClientWITakesPriorityOverSPN(t *testing.T) {
- 	require.Error(t, err)
- 	assert.NotContains(t, err.Error(), "SPN authentication requires")
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
++	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
+ 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
++	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
+ 	"github.com/milvus-io/milvus/internal/views/coord/viewfeedback"
+ 	"github.com/milvus-io/milvus/internal/views/qviews"
+ )
+@@ -165,6 +169,92 @@ func TestPreparationPriorityUpViewHealthAndAutoLoad(t *testing.T) {
+ 	})
  }
-+
-+func startMockIAMServer(t *testing.T) *atomic.Int32 {
-+	t.Helper()
-+	var credentialCalls atomic.Int32
-+	iam := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		fmt.Fprintf(w, `{"AccessKeyId":"iam-key-%d","SecretAccessKey":"secret","Token":"token","Expiration":%q}`,
-+			credentialCalls.Add(1), time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
-+	}))
-+	t.Cleanup(iam.Close)
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", iam.URL)
-+	t.Setenv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "")
-+	t.Setenv("AWS_WEB_IDENTITY_TOKEN_FILE", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN", "")
-+	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "")
-+	return &credentialCalls
+ 
++type priorityTestNodeSources struct {
++	onNode  func(int64, *qnmanager.NodeInfo)
++	onGroup func(string, []int64)
 +}
 +
-+func TestIsAccessDeniedResponse(t *testing.T) {
-+	tests := []struct {
++func (s *priorityTestNodeSources) RegisterQueryNodeListener(_ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
++	s.onNode = listener
++	return func() {}, nil
++}
++
++func (s *priorityTestNodeSources) RegisterResourceGroupListener(listener func(string, []int64)) func() {
++	s.onGroup = listener
++	return func() {}
++}
++
++func TestPreparationPriorityForWorkerDeparture(t *testing.T) {
++	for _, tc := range []struct {
 +		name     string
-+		response minio.ErrorResponse
-+		want     bool
++		depart   func(*priorityTestNodeSources, *nodeview.QueryNodePublisher)
++		priority int32
 +	}{
-+		{name: "empty", response: minio.ErrorResponse{}, want: false},
-+		{name: "http_403", response: minio.ErrorResponse{StatusCode: http.StatusForbidden}, want: true},
-+		{name: "code_access_denied", response: minio.ErrorResponse{StatusCode: http.StatusBadRequest, Code: "AccessDenied"}, want: true},
-+		{name: "http_500", response: minio.ErrorResponse{StatusCode: http.StatusInternalServerError, Code: "InternalError"}, want: false},
-+	}
-+	for _, tc := range tests {
++		{
++			name: "resource group removal with a live session",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onGroup("rg1", []int64{2})
++			},
++			priority: 4,
++		},
++		{
++			name: "graceful shutdown",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, Stopping: true})
++				s.onGroup("rg1", []int64{2})
++			},
++			priority: 4,
++		},
++		{
++			name: "resolver detects session loss before the group update",
++			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
++				s.onNode(1, nil)
++			},
++			priority: 20,
++		},
++		{
++			name: "QueryCoord detects session loss before the resolver",
++			depart: func(s *priorityTestNodeSources, p *nodeview.QueryNodePublisher) {
++				p.PublishNodeDown(1)
++				s.onGroup("rg1", []int64{2})
++				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, ServerLabels: map[string]string{sessionutil.LabelResourceGroup: "rg1"}})
++				s.onGroup("rg1", []int64{1, 2})
++			},
++			priority: 20,
++		},
++	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			assert.Equal(t, tc.want, isAccessDeniedResponse(tc.response))
++			cfg := cfgFor(10, 1, []int64{1}, nil)
++			cache := newTestCache(cfg)
++			id := qviews.ShardID{ReplicaID: 1, VChannel: "p_10v0"}
++			cache.PublishDataView(10, cacheData(10, id.VChannel, 100))
++			cache.PublishShard(id, cacheStats(10000, 1, 100, coordview.SegmentStateUp, true))
++			sources := &priorityTestNodeSources{}
++			publisher, err := nodeview.NewQueryNodePublisher(t.Context(), sources, sources)
++			require.NoError(t, err)
++			t.Cleanup(publisher.Close)
++			t.Cleanup(publisher.RegisterNodeListener(cache.PublishNode))
++			sources.onGroup("rg1", []int64{1, 2})
++			sources.onNode(1, &qnmanager.NodeInfo{ServerID: 1})
++			require.Equal(t, []int64{1}, newPlanningContext(cache).CandidateNodes("rg1"))
++			sources.onNode(2, &qnmanager.NodeInfo{ServerID: 2})
++			tc.depart(sources, publisher)
++			require.Nil(t, cache.GetResourceGroup(""))
++
++			sample := &viewfeedback.Snapshot{LastAccessUnixNanos: time.Now().UnixNano(), RequestRates: viewfeedback.RequestRates{Last6Windows: 100}}
++			reader := &benchmarkFeedbackReader{snapshot: priorityFeedbackSnapshot(t, []*loadmgr.LoadConfig{cfg}, map[int64]*viewfeedback.Snapshot{1: sample})}
++			controller := NewDefaultBalancer(cache, nil, NewDefaultBalancePolicy(WithViewFeedbackReader(reader)), nil)
++			require.Equal(t, tc.priority, controller.scoringContext().preparationPriority(id))
++			plan := controller.policy.Plan(cache, []qviews.ShardID{id})
++			require.Contains(t, plan.Prepares, id)
++			view := plan.Prepares[id].Build()
++			require.Equal(t, tc.priority, view.GetMeta().GetControl().GetPreparationPriority())
++			require.Len(t, view.GetQueryNode(), 1)
++			require.EqualValues(t, 2, view.GetQueryNode()[0].GetNodeId())
 +		})
 +	}
 +}
 +
-+func TestNewMinioClientBucketRetry(t *testing.T) {
-+	tests := []struct {
-+		name         string
-+		useIAM       bool
-+		createBucket bool
-+		status       int
-+		rebuild      bool
-+		attempts     uint
-+	}{
-+		{name: "iam_head_forbidden", useIAM: true, status: http.StatusForbidden, rebuild: true, attempts: 2},
-+		{name: "static_head_forbidden", useIAM: false, status: http.StatusForbidden, rebuild: false, attempts: 2},
-+		{name: "iam_head_server_error", useIAM: true, status: http.StatusInternalServerError, rebuild: false, attempts: 2},
-+		{name: "iam_final_forbidden", useIAM: true, status: http.StatusForbidden, rebuild: false, attempts: 1},
-+		{name: "iam_put_forbidden", useIAM: true, createBucket: true, status: http.StatusForbidden, rebuild: true, attempts: 2},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			origAttempts, origMaxRetry := CheckBucketRetryAttempts, minio.MaxRetry
-+			CheckBucketRetryAttempts, minio.MaxRetry = tc.attempts, 1
-+			t.Cleanup(func() { CheckBucketRetryAttempts, minio.MaxRetry = origAttempts, origMaxRetry })
-+
-+			credentialCalls := startMockIAMServer(t)
-+
-+			type recordedRequest struct {
-+				method        string
-+				path          string
-+				addr          string
-+				authorization string
-+			}
-+			var mu sync.Mutex
-+			var requests []recordedRequest
-+			var calls atomic.Int32
-+			s3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				if tc.createBucket && r.Method == http.MethodHead {
-+					w.WriteHeader(http.StatusNotFound)
-+					return
-+				}
-+				mu.Lock()
-+				requests = append(requests, recordedRequest{
-+					method:        r.Method,
-+					path:          strings.TrimSuffix(r.URL.Path, "/"),
-+					addr:          r.RemoteAddr,
-+					authorization: r.Header.Get("Authorization"),
-+				})
-+				mu.Unlock()
-+				if calls.Add(1) == 1 {
-+					w.WriteHeader(tc.status)
-+					return
-+				}
-+				if tc.rebuild && !strings.Contains(r.Header.Get("Authorization"), "Credential=iam-key-2/") {
-+					w.WriteHeader(http.StatusForbidden)
-+					return
-+				}
-+				w.WriteHeader(http.StatusOK)
-+			}))
-+			defer s3.Close()
-+
-+			client, err := NewMinioClient(context.Background(), &Config{
-+				Address:           strings.TrimPrefix(s3.URL, "http://"),
-+				BucketName:        "bucket",
-+				Region:            "us-east-1",
-+				UseIAM:            tc.useIAM,
-+				CreateBucket:      tc.createBucket,
-+				AccessKeyID:       "static-key",
-+				SecretAccessKeyID: "secret",
-+			})
-+
-+			expectedMethod := http.MethodHead
-+			if tc.createBucket {
-+				expectedMethod = http.MethodPut
-+			}
-+			mu.Lock()
-+			gotRequests := append([]recordedRequest(nil), requests...)
-+			mu.Unlock()
-+			for _, req := range gotRequests {
-+				assert.Equal(t, "/bucket", req.path)
-+				assert.Equal(t, expectedMethod, req.method)
-+			}
-+
-+			if tc.attempts == 1 {
-+				var response minio.ErrorResponse
-+				requ
+ func TestAutoLoadPriorityAfterShardManagerRemoval(t *testing.T) {
+ 	cfg := cfgFor(10, 1, nil, nil)
+ 	cfg.AutoLoad = true
 ```
 
----
-
-### Incident Patch 3: `f2040e69` (2026-12-09)
-**Commit Message**: test: fix cipher fixture and snapshot import teardown (#56662)
-
-The CI investigation for #55847 exposed two existing test failures on
-master. Keep these corrections separate from the PK Update
-implementation.
-
-- Update the lazy cipher-provider fixture to use
-`messageImpl.bodyBytes`, matching the framed-payload implementation and
-the other cipher fixtures.
-- Snapshot export can report Completed before its background checker
-releases the source pin. In the import fixture teardown, retry
-DropSnapshot only for error 2601 for up to 60 seconds between attempts.
-Other errors propagate immediately; a persistent pin still fails
-teardown. Production pin protection and export completion semantics are
-unchanged.
-
-Validation:
-- Full message package passed on macOS with `-tags dynamic,test
--gcflags="all=-N -l" -race -count=1`, both on master plus this patch and
-in the rebased #55847 validation checkout.
-- Executed the actual snapshot fixture body with controlled SDK errors:
-immediate success, delayed pin release, unrelated error and
-persistent-pin timeout; verified collection cleanup and client closure.
-- Ruff 0.15.11 lint and format checks passed.
-- Real cluster snapshot E2E has not been rerun.
-
-**File**: `pkg/streaming/util/message/cipher_test.go` (modified, +3/-3)
+**File**: `internal/views/coord/balancer/providers_test.go` (modified, +2/-2)
 ```diff
-@@ -76,15 +76,15 @@ func TestCipherProviderDecryptsOnFirstUse(t *testing.T) {
- 	})
- 	require.Zero(t, calls)
- 
--	plain := &messageImpl{payload: []byte("plain payload")}
-+	plain := &messageImpl{bodyBytes: []byte("plain payload")}
- 	payload, err := plain.decodePayload(context.Background())
+@@ -58,12 +58,12 @@ func TestBalancerConsumesRealDataViewManager(t *testing.T) {
  	require.NoError(t, err)
--	require.Equal(t, plain.payload, payload)
-+	require.Equal(t, plain.bodyBytes, payload)
- 	require.Zero(t, calls)
- 
- 	header, err := EncodeProto(&messagespb.CipherHeader{EzId: 1, CollectionId: 10})
- 	require.NoError(t, err)
--	encrypted := &messageImpl{payload: []byte("ciphertext"), properties: propertiesImpl{messageCipherHeader: header}}
-+	encrypted := &messageImpl{bodyBytes: []byte("ciphertext"), properties: propertiesImpl{messageCipherHeader: header}}
- 	payload, err = encrypted.decodePayload(context.Background())
- 	require.NoError(t, err)
- 	require.Equal(t, []byte("plaintext"), payload)
-```
-
-**File**: `tests/python_client/milvus_client/test_milvus_client_snapshot_import.py` (modified, +10/-1)
-```diff
-@@ -3578,7 +3578,16 @@ def snapshot_resources(self, db_name):
-                 else:
-                     if self.has_collection(client, source)[0]:
-                         if snapshot in self.list_snapshots(client, source, db_name=db_name)[0]:
--                            self.drop_snapshot(client, snapshot, source, db_name=db_name)
-+                            # Export completion can precede asynchronous source-pin release.
-+                            deadline = time.monotonic() + 60
-+                            while True:
-+                                try:
-+                                    client.drop_snapshot(snapshot, source, db_name=db_name, timeout=30)
-+                                    break
-+                                except MilvusException as err:
-+                                    if err.code != 2601 or time.monotonic() >= deadline:
-+                                        raise
-+                                    time.sleep(1)
-                     for name in (target, source):
-                         if self.has_collection(client, name)[0]:
-                             self.drop_collection(client, name)
+ 	require.NoError(t, store.Put(ctx, &loadmgr.LoadConfig{
+ 		CollectionID: 1, PartitionIDs: []int64{100},
+-		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10}},
++		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10, ResourceGroup: "rg1"}},
+ 	}))
+ 	// Use real replaying source hooks; mock only the node source boundary.
+ 	nodes := &testNodePublisher{}
+ 	nodePatch := mockey.Mock((*testNodePublisher).RegisterNodeListener).To(func(_ *testNodePublisher, listener balancercache.NodeListener) func() {
+-		listener(1, &NodeInfo{NodeID: 1, Alive: true})
++		listener(1, &NodeInfo{NodeID: 1, Alive: true, ResourceGroup: "rg1"})
+ 		return func() {}
+ 	}).Build()
+ 	t.Cleanup(func() { nodePatch.UnPatch() })
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56675** (2026-12-09): test: [3.0] fix MatchExprStructText GetParam tuple access (@zhengbuqian)
-- **PR #56662** (2026-12-09): test: fix cipher fixture and snapshot import teardown (@MrPresent-Han)
-- **PR #56641** (2026-12-09): enhance: [3.0] Remove obsolete QueryNode load helpers (@congqixia)
-- **PR #56634** (2026-12-09): [automated] Bump milvus version to v2.6.28 (@sre-ci-robot)
-- **PR #56629** (2026-12-09): fix: [3.0] preserve zero-hit shards in grouped search reduction (@108474839)
-- **PR #56623** (2026-12-09): fix: [2.6] backport #52687 #53977 #51097 (@czs007)
+- **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
+- **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
+- **PR #56821** (2026-12-12): fix: score QueryView preparation for Worker QN departures (@sijie-ni-0214)
+- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
+- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
+- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
 
 ---
 
@@ -2582,31 +1847,37 @@ persistent-pin timeout; verified collection cleanup and client closure.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hide restore terminal state until source snapshot pin is released
+## X. score QueryView preparation for Worker QN departures
 
 **RULE**:
-When implementing operations in `docs/design-docs/design_docs/20251114-snapshot_design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/qviews/balancer_cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `503d81be`: hide restore terminal state until source snapshot pin is released. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3857d27e`: score QueryView preparation for Worker QN departures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20251114-snapshot_design.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/qviews/balancer_cache.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- GC is executed only after reaching `CleanupTs` (based on `CopySegmentTaskRetention`, configured by `dataCoord.copySegmentTaskRetention`, default 3 hours)
+The resolver publishes session availability for Balancer and ViewSync.
+QueryCoord invalidates known Worker QN sessions in the Balancer cache before
+unassigning them on deletion, relist, or replacement at the same address.
+The invalidation lasts until resolver removal and survives intervening resolver
+updates and resource-group changes for that session.
+An alive Worker QN without a group can still serve an existing UpView and is
+absent from the placement index.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- GC is executed only after reaching `CleanupTs` (based on `ImportTaskRetention` configuration)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `503d81be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3857d27e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
