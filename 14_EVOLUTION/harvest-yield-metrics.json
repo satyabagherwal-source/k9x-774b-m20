@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T20:32:27.543Z",
-  "total_cycles_completed": 17637,
-  "total_learnings_persisted": 17637,
+  "last_updated": "2026-12-13T20:43:21.010Z",
+  "total_cycles_completed": 17638,
+  "total_learnings_persisted": 17638,
   "total_rules_promoted": 15031,
   "history": [
-    {
-      "timestamp": "2026-12-12T18:40:14.664Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T18:52:18.053Z",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -1403,6 +1396,13 @@
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-13T20:43:21.010Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

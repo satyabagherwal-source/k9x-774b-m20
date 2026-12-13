@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T20:32:39.654Z",
+  "last_updated": "2026-12-13T20:43:36.306Z",
   "total_verified_learnings": 9309,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd792ce3a9d9d6932544ae59644b67864f64ef1e83e36596074955673d7586ec",
+      "content_hash": "6b932bb14c619dca2851e0b1f282d4bdf41af1042301ada06b4c5144186e591f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T19:30:48.706Z"
+      "persisted_at": "2026-12-13T20:43:35.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a3867c682a59aee15cc751c93783700a597a51aab1353c875ebe411392568ad",
+      "content_hash": "94f67f828fc8d4a0f9f4cb022639de79d6501b3a543d8ca2bd268d39149ef8f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T19:30:49.244Z"
+      "persisted_at": "2026-12-13T20:43:36.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a3edfe0b54ee5ebb2b45ba9adf684a2b554a83ddd5cf1142e73b74d09d4bebf",
+      "content_hash": "2e3cb0380b915035b35d4bb1918122f4a49243d9292e9b1175f995ab07809b55",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T20:17:33.899Z"
+      "persisted_at": "2026-12-13T20:43:34.351Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "860d92c0d8cad7f7827242d8f79e1b404a2c98505897a6d547226fd54fdec275",
+      "content_hash": "de181aa0ac4ff90b00ed79c486508db5c979d0bdd2d1c38a734c080834d6dbbd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:17:34.180Z"
+      "persisted_at": "2026-12-13T20:43:34.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -224973,7 +224973,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "bdea89d4f6ebdcf2aeb793472b82a56f540e7e7a4d40f34f467fffe2f03350a5",
+      "content_hash": "84d55d95470cc15b0f546f5d88752566e6a097b228c8832f305dad42d0fca218",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "promoted_rules": [],
@@ -224982,7 +224982,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T00:46:57.261Z",
+      "verified_at": "2026-12-13T20:43:20.707Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224999,9 +224999,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "353276a368e2a9b500d8073ca071f0a8017a963d334c73c1b18fa7c21ddeac71",
+      "content_hash": "e3cb7f76788972a864c1e9fdc5f3bf057a439e2da53d8e6515acfc3dc46e56e4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:46:57.925Z"
+      "persisted_at": "2026-12-13T20:43:21.316Z"
     },
     "learn-github-pingcap-tidb": {
       "learning_id": "learn-github-pingcap-tidb",
@@ -225262,9 +225262,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "7912d519fe2cccb03cd3e370fc36f71b9d4bc260a15b15ee61acb95652349aec",
+      "content_hash": "2babf98a2321c1f6055637e7bfd5d5768d32ffbaf4d439f7b21b17864caf44dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T00:47:15.684Z"
+      "persisted_at": "2026-12-13T20:43:33.083Z"
     },
     "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles": {
       "item_id": "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles",
@@ -463832,9 +463832,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e73e47b9826c4be4d4d38377cea85c79e667f5554b4c4ef684a5e7919fcee4a",
+      "content_hash": "a7384b62b24816253cbae63ec29072d6d877a3bfa3cc0ea6efdf4120220de911",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T19:30:48.997Z"
+      "persisted_at": "2026-12-13T20:43:36.082Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -479734,13 +479734,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CB6O-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9R8U-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "59b858c403d3fb0bb755f0c40165aa835ff1d2369af06993130b797994e3dd60",
+      "content_hash": "3d33828c75c960a6f56e502bcfac85411fe97e78d01c0e7e9e61ec97addff808",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T20:17:33.618Z"
+      "persisted_at": "2026-12-13T20:43:34.070Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -490597,13 +490597,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-O6OR-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SDD-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e35bd27c1ecbda8f69d16882f1cfbf3c3589bc2ab35ee4f185793df7c7391163",
+      "content_hash": "6505421d8707e908824f8fe4a599c2597cd24fc88cbe561f7bbddbb15b9d171e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T19:30:48.411Z"
+      "persisted_at": "2026-12-13T20:43:35.522Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",

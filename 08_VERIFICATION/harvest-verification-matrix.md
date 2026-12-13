@@ -18714,3 +18714,4 @@
 | `CYCLE-20261213-V4SY` | `2026-12-13T20:32:11.794Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`0f9003b9...`) |
 | `CYCLE-20261213-V8B7` | `2026-12-13T20:32:16.339Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13884` | Yes (`729e3597...`) |
 | `CYCLE-20261213-VGY0` | `2026-12-13T20:32:27.528Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13885` | Yes (`67c99cbb...`) |
+| `CYCLE-20261213-9H60` | `2026-12-13T20:43:21.000Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`84d55d95...`) |

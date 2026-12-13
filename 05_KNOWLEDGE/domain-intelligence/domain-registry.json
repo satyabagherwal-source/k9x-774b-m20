@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-13T20:32:39.298Z",
+  "last_updated": "2026-12-13T20:43:35.807Z",
   "total_records": 4021,
   "domains": {
     "A": {
@@ -9836,8 +9836,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "cd792ce3a9d9d6932544ae59644b67864f64ef1e83e36596074955673d7586ec",
-      "created_at": "2026-12-13T19:30:48.706Z"
+      "content_hash": "6b932bb14c619dca2851e0b1f282d4bdf41af1042301ada06b4c5144186e591f",
+      "created_at": "2026-12-13T20:43:35.807Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10754,8 +10754,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3a3edfe0b54ee5ebb2b45ba9adf684a2b554a83ddd5cf1142e73b74d09d4bebf",
-      "created_at": "2026-12-13T20:17:33.899Z"
+      "content_hash": "2e3cb0380b915035b35d4bb1918122f4a49243d9292e9b1175f995ab07809b55",
+      "created_at": "2026-12-13T20:43:34.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14060,8 +14060,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-research-knowledge-intelligence-minimaxai-minimax-h3-cor.md",
       "repository": "MiniMaxAI/MiniMax-H3",
-      "content_hash": "353276a368e2a9b500d8073ca071f0a8017a963d334c73c1b18fa7c21ddeac71",
-      "created_at": "2026-12-12T00:46:57.925Z"
+      "content_hash": "e3cb7f76788972a864c1e9fdc5f3bf057a439e2da53d8e6515acfc3dc46e56e4",
+      "created_at": "2026-12-13T20:43:21.316Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants",
@@ -14129,8 +14129,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-learnings-research-knowledge-intelligence-hf-minimaxai-m.md",
       "repository": "hf-minimaxai-minimax-h3-learnings",
-      "content_hash": "7912d519fe2cccb03cd3e370fc36f71b9d4bc260a15b15ee61acb95652349aec",
-      "created_at": "2026-12-12T00:47:15.684Z"
+      "content_hash": "2babf98a2321c1f6055637e7bfd5d5768d32ffbaf4d439f7b21b17864caf44dd",
+      "created_at": "2026-12-13T20:43:33.083Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants",

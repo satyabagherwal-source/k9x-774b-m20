@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-XKJY",
-    "timestamp": "2026-12-11T19:06:46.222Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-    "contentHash": "644b55b768c1e911b1835e7e69f1b3d49a4616bbaf91825bd8632ccdbabf3f4d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-XRDC",
     "timestamp": "2026-12-11T19:06:55.056Z",
     "repository": "invertase/react-native-firebase",
@@ -7492,6 +7477,21 @@
     "contentHash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261213-9H60",
+    "timestamp": "2026-12-13T20:43:21.000Z",
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "84d55d95470cc15b0f546f5d88752566e6a097b228c8832f305dad42d0fca218",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
