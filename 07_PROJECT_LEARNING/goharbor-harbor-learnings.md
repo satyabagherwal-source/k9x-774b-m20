@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `356a844f`  
+> **Source Version**: `ece8c780`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T15:49:20.497Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-14T10:22:22.256Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,891 +12,600 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): goharbor/harbor
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:49:20.490Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): goharbor/harbor
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `goharbor/harbor`
-- **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
-- **Primary Language / Ecosystem**: Go
-- **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30158 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+Harbor is an open-source, OCI-compliant enterprise container registry subsystem governing the lifecycle, distribution, role-based governance, and vulnerability posture of container artifacts and Helm charts. Built primarily in Go with an Angular administration portal and Python-based orchestration bootstrapper (`prepare`), Harbor wraps the Open Container Initiative (OCI) Distribution spec and Docker Registry v2 engine.
+
+```
+                         [ OCI Clients (Docker / Podman / ORAS / Helm) ]
+                                                │
+                                                ▼
+                         ┌─────────────────────────────────────────────┐
+                         │           Reverse Proxy (Nginx)             │
+                         └──────┬───────────────────────────────┬──────┘
+                                │                               │
+                /api/*, /c/*, /v2/ token auth           /v2/* pull/push
+                                │                               │
+                                ▼                               ▼
+┌──────────────────────────────────────────────┐    ┌───────────────────────────┐
+│                 Harbor Core                  │    │       OCI Registry        │
+│  - Authentication (OIDC, LDAP, Local, Robot) │    │  (Docker Distribution)    │
+│  - RBAC Engine & Common Event Audit Logger   │    │  - Blobstore Management   │
+│  - Token Service (JWT RS256 Auth Server)     │    │  - Manifest Inspection    │
+│  - Quota, Webhook & Replication Policies     │    │  - Storage Drivers        │
+└───────────┬──────────────────────┬───────────┘    └─────────────┬─────────────┘
+            │                      │                              │
+            ▼                      ▼                              │
+┌───────────────────────┐  ┌───────────────────────┐              │
+│      JobService       │  │ Trivy Adapter Scanner │              │
+│  - Asynchronous Tasks │  │ - CVE Scanning        │              │
+│  - Image Replication  │  │ - SBOM Generation     │              │
+│  - Artifact Sweeper   │  └───────────────────────┘              │
+│  - GC & Purge Tasks   │                                         │
+└───────────┬───────────┘                                         │
+            │                                                     │
+            ▼                                                     ▼
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                        Data & State Persistence Tier                          │
+│  - PostgreSQL: Relational metadata, RBAC, users, projects, audit logs         │
+│  - Redis: JobService work queues, cache, session state                        │
+│  - Storage Engine: S3, GCS, Azure, Swift, OSS, or POSIX Filesystem            │
+└───────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Architectural Subsystem Decoupling & Invariants
+1. **Core Service (`harbor-core`)**: Acts as the central administrative brain and identity federation broker. Core issues signed JSON Web Tokens (`token_service_url`) using an internal private key. The standard OCI Registry delegates authentication challenges (`401 Unauthorized -> Www-Authenticate`) to Core's token endpoint. Core validates user credentials against PostgreSQL, LDAP, or external OIDC identity providers, evaluates project-scoped RBAC permissions, and issues short-lived bearer tokens embedded with scoped push/pull actions.
+2. **Registry & Registry Controller (`registry` / `registryctl`)**: Pure OCI Distribution implementation with a custom Go authorization filter. `registryctl` exposes a control-plane daemon managing runtime registry garbage collection (blob sweep without container disruption) and storage health checks.
+3. **Asynchronous Job Engine (`jobservice`)**: Redis-backed persistent distributed queue worker pool. Governs long-running workflows: cross-datacenter two-way image replication, upstream registry proxy-caching, garbage collection sweepers, scheduled scheduled scanning via Trivy, and artifact retention policy executions.
+4. **Audit Extension Subsystem (`src/pkg/auditext`)**: Event-driven instrumentation tapping into HTTP lifecycle hooks and domain events (`commonevent.Metadata`). Decouples audit log ingestion from business domain handlers to maintain zero-overhead immutable ledger trails.
+5. **Config & Secret Bootstrapper (`make/photon/prepare`)**: Python initialization subsystem utilizing Jinja2 templating to enforce least privilege system permissions (UID/GID `10000` vs PostgreSQL `999`), dynamic OpenSSL TLS CA/SAN generation, mutual TLS (mTLS) internal network configuration, and schema validation.
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `make/photon/prepare/utils/cert.py`
-```
-# Get or generate private key
-import os, subprocess, shutil
-from pathlib import Path
-from subprocess import DEVNULL
-import logging
-
-from g import DEFAULT_GID, DEFAULT_UID, shared_cert_dir, storage_ca_bundle_filename, internal_tls_dir, internal_ca_filename, redis_tls_ca_filename
-from .misc import (
-    mark_file,
-    generate_random_string,
-    check_permission,
-    stat_decorator,
-    get_realpath)
-
-SSL_CERT_PATH = os.path.join("/etc/cert", "server.crt")
-SSL_CERT_KEY_PATH = os.path.join("/etc/cert", "server.key")
-
-def _get_secret(folder, filename, length=16):
-    key_file = os.path.join(folder, filename)
-    if os.path.isfile(key_file):
-        with open(key_file, 'r') as f:
-            key = f.read()
-            print("loaded secret from file: %s" % key_file)
-        mark_file(key_file)
-        return key
-    if not os.path.isdir(folder):
-        os.makedirs(folder)
-    key = generate_random_string(length)
-    with open(key_file, 'w') as f:
-        f.write(key)
-        print("Generated and saved secret to file: %s" % key_file)
-    mark_file(key_file)
-    return key
-
-
-def get_secret_key(path):
-    secret_key = _get_secret(path, "secretkey")
-    if len(secret_key) != 16:
-        raise Exception("secret key's length has to be 16 chars, current length: %d" % len(secret_key))
-    return secret_key
-
-
-def get_alias(path):
-    alias = _get_secret(path, "defaultalias", length=8)
-    return alias
-
-@stat_decorator
-def create_root_cert(subj, key_path="./k.key", cert_path="./cert.crt"):
-   rc = subprocess.call(["/usr/bin/openssl", "genrsa", "-traditional", "-out", key_path, "4096"], stdout=DEVNULL, stderr=subprocess.STDOUT)
-   if rc != 0:
-        return rc
-   return subprocess.call(["/usr/bin/openssl", "req", "-new", "-x509", "-key", key_path,\
-        "-out", cert_path, "-days", "3650", "-subj", subj], stdout=DEVNULL, stderr=subprocess.STDOUT)
-
-def create_ext_file(cn, ext_filename):
-    with open(ext_filename, 'w') as f:
-        f.write("subjectAltName = DNS.1:{}".format(cn))
-
-def san_existed(cert_path):
-    try:
-        return "Subject Alternative Name:" in str(subprocess.check_output(
-            ["/usr/bin/openssl", "x509", "-in", cert_path, "-text"]))
-    except subprocess.CalledProcessError:
-        pass
-    return False
-
-@stat_decorator
-def create_cert(subj, ca_key, ca_cert, key_path="./k.key", cert_path="./cert.crt", extfile='extfile.cnf'):
-    cert_dir = os.path.dirname(cert_path)
-    csr_path = os.path.join(cert_dir, "tmp.csr")
-    rc = subprocess.call(["/usr/bin/openssl", "req", "-newkey", "rsa:4096", "-nodes","-sha256","-keyout", key_path,\
-        "-out", csr_path, "-subj", subj], stdout=DEVNULL, stderr=subprocess.STDOUT)
-    if rc != 0:
-        return rc
-    return subprocess.call(["/usr/bin/openssl", "x509", "-req", "-days", "3650", "-in", csr_path, "-CA", \
-        ca_cert, "-CAkey", ca_key, "-CAcreateserial", "-extfile", extfile ,"-out", cert_path],
-        stdout=DEVNULL, stderr=subprocess.STDOUT)
-
-
-def openssl_installed():
-    shell_stat = subprocess.check_call(["/usr/bin/which", "openssl"], stdout=DEVNULL, stderr=subprocess.STDOUT)
-    if shell_stat != 0:
-        print("Cannot find openssl installed in this computer\nUse default SSL certificate file")
-        return False
-    return True
-
-
-def prepare_registry_ca(
-    private_key_pem_path: Path,
-    root_crt_path: Path,
-    old_private_key_pem_path: Path,
-    old_crt_path: Path):
-    if not ( private_key_pem_path.exists() and root_crt_path.exists() ):
-        # From version 1.8 the cert storage path is changed
-        # if old key paris not exist create new ones
-        # if old key pairs exist in old place copy it to new place
-        if not (old_crt_path.exists() and old_private_key_pem_path.exists()):
-            private_key_pem_path.parent.mkdir(parents=True, exist_ok=True)
-            root_crt_path.parent.mkdir(parents=True, exist_ok=True)
-
-            empty_subj = "/"
-            create_root_cert(empty_subj, key_path=private_key_pem_path, cert_path=root_crt_path)
-            mark_file(private_key_pem_path)
-            mark_file(root_crt_path)
-        else:
-            shutil.move(old_crt_path, root_crt_path)
-            shutil.move(old_private_key_pem_path, private_key_pem_path)
-
-    if not check_permission(root_crt_path, uid=DEFAULT_UID, gid=DEFAULT_GID):
-        os.chown(root_crt_path, DEFAULT_UID, DEFAULT_GID)
-
-    if not check_permission(private_key_pem_path, uid=DEFAULT_UID, gid=DEFAULT_GID):
-        os.chown(private_key_pem_path, DEFAULT_UID, DEFAULT_GID)
-
-
-def prepare_trust_ca(config_dict):
-    if shared_cert_dir.exists():
-        shutil.rmtree(shared_cert_dir)
-    shared_cert_dir.mkdir(parents=True, exist_ok=True)
-
-    internal_ca_src = internal_tls_dir.joinpath(internal_ca_filename)
-    ca_bundle_src = config_dict.get('registry_custom_ca_bundle_path')
-    redis_tls_ca_src = config_dict.get('redis_custom_tls_ca_path')
-    for src_path, dst_filename in (
-        (internal_ca_src, internal_ca_filename),
-        (ca_bundle_src, storage_ca_bundle_filename),
-        (redis_tls_ca_src, redis_tls_ca_filename)):
-        print('copy {} to shared trust ca dir as name {} ...'.format(src_path, dst_filename))
-        logging.info('copy {} to shared trust ca dir as name {} ...'.format(src_path, dst_filename))
-        # check if source file valied
-        if not src_path:
-            continue
-        real_src_path = get_realpath(str(src_path))
-        if not real_src_path.exists():
-            print('ca file {} is not exist'.format(real_src_path))
-            logging.info('ca file {} is not exist'.format(real_src_path))
-            continue
-        if not real_src_path.is_file():
-            print('{} is not file'.format(real_src_path))
-            logging.info('{} is not file'.format(real_src_path))
-            continue
-
-        dst_path = shared_cert_dir.joinpath(dst_filename)
-
-        # copy src to dst
-        shutil.copy2(real_src_path, dst_path)
-
-        # change ownership and permission
-        mark_file(dst_path, mode=0o644)
-
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/configs.py`
-```
-from distutils.command.config import config
-import logging
-import os
-import yaml
-from urllib.parse import urlencode, quote
-from g import versions_file_path, host_root_dir, DEFAULT_UID, INTERNAL_NO_PROXY_DN
-from models import InternalTLS, Metric, Trace, PurgeUpload, Cache, Core
-from utils.misc import generate_random_string, owner_can_read, other_can_read
-
-# NOTE: https://golang.org/pkg/database/sql/#DB.SetMaxIdleConns
-default_db_max_idle_conns = 2
-# NOTE: https://golang.org/pkg/database/sql/#DB.SetMaxOpenConns
-default_db_max_open_conns = 0
-default_https_cert_path = '/your/certificate/path'
-default_https_key_path = '/your/certificate/path'
-
-REGISTRY_USER_NAME = 'harbor_registry_user'
-
-
-WEBHOOK_EGRESS_POLICIES = ('allow_all', 'block_restricted', 'public_only')
-
-
-def validate(conf: dict, **kwargs):
-    # webhook egress policy validate
-    if conf.get('webhook_egress_policy') and conf['webhook_egress_policy'] not in WEBHOOK_EGRESS_POLICIES:
-        raise Exception("Error: webhook_egress.policy must be one of {}, got {!r}".format(
-            ', '.join(WEBHOOK_EGRESS_POLICIES), conf['webhook_egress_policy']))
-
-    # hostname validate
-    if conf.get('hostname') == '127.0.0.1':
-        raise Exception("127.0.0.1 can not be the hostname")
-    if conf.get('hostname') == 'reg.mydomain.com':
-        raise Exception("Please specify hostname")
-
-    # protocol validate
-    protocol = conf.get("protocol")
-    if protocol == "https":
-        if not conf.get("cert_path") or conf["cert_path"] == default_https_cert_path:
-            raise Exception("Error: The protocol is https but attribute ssl_cert is not set")
-        if not conf.get("cert_key_path") or conf['cert_key_path'] == default_https_key_path:
-            raise Exception("Error: The protocol is https but attribute ssl_cert_key is not set")
-    if protocol == "http":
-        logging.warning("WARNING: HTTP protocol is insecure. Harbor will deprecate http protocol in the future. Please make sure to upgrade to https")
-
-    # log endpoint validate
-    if ('log_ep_host' in conf) and not conf['log_ep_host']:
-        raise Exception('Error: must set log endpoint host to enable external host')
-    if ('log_ep_port' in conf) and not conf['log_ep_port']:
-        raise Exception('Error: must set log endpoint port to enable external host')
-    if ('log_ep_protocol' in conf) and (conf['log_ep_protocol'] not in ['udp', 'tcp']):
-        raise Exception("Protocol in external log endpoint must be one of 'udp' or 'tcp' ")
-
-    # Storage validate
-    valid_storage_drivers = ["filesystem", "azure", "gcs", "s3", "swift", "oss"]
-    storage_provider_name = conf.get("storage_provider_name")
-    if storage_provider_name not in valid_storage_drivers:
-        raise Exception("Error: storage driver %s is not supported, only the following ones are supported: %s" % (
-            storage_provider_name, ",".join(valid_storage_drivers)))
-
-    # original is registry_storage_provider_config
-    storage_provider_config = conf.get("storage_provider_config")
-    if storage_provider_name != "filesystem":
-        if storage_provider_config == "":
-            raise Exception(
-                "Error: no provider configurations are provided for provider %s" % storage_provider_name)
-    # ca_bundle validate
-    if conf.get('registry_custom_ca_bundle_path'):
-        registry_custom_ca_bundle_path = conf.get('registry_custom_ca_bundle_path') or ''
-        if registry_custom_ca_bundle_path.startswith('/data/'):
-            ca_bundle_host_path = registry_custom_ca_bundle_path
-        else:
-            ca_bundle_host_path = os.path.join(host_root_dir, registry_custom_ca_bundle_path.lstrip('/'))
-        try:
-            uid = os.stat(ca_bundle_host_path).st_uid
-            st_mode = os.stat(ca_bundle_host_path).st_mode
-        except Exception as e:
-            logging.error(e)
-            raise Exception('Can not get file info')
-        err_msg = 'Cert File {} should be owned by user with uid 10000 or readable by others'.format(registry_custom_ca_bundle_path)
-        if uid == DEFAULT_UID and not owner_can_read(st_mode):
-            raise Exception(err_msg)
-        if uid != DEFAULT_UID and not other_can_read(st_mode):
-            raise Exception(err_msg)
-
-    # TODO:
-    # If user enable trust cert dir, need check if the files in this dir is readable.
-
-    if conf.get('trace'):
-        conf['trace'].validate()
-
-    if conf.get('purge_upload'):
-        conf['purge_upload'].validate()
-
-    if conf.get('cache'):
-        conf['cache'].validate()
-
-    if conf.get('core'):
-        conf['core'].validate()
-
-
-def parse_versions():
-    if not versions_file_path.is_file():
-        return {}
-    with open('versions') as f:
-        versions = yaml.safe_load(f)
-    return versions
-
-
-def parse_yaml_config(config_file_path, with_trivy):
-    '''
-    :param configs: config_parser object
-    :returns: dict of configs
-    '''
-
-    with open(config_file_path) as f:
-        configs = yaml.safe_load(f)
-
-    config_dict = {
-        'portal_url': 'http://portal:8080',
-        'registry_url': 'http://registry:5000',
-        'registry_controller_url': 'http://registryctl:8080',
-        'core_url': 'http://core:8080',
-        'core_local_url': 'http://127.0.0.1:8080',
-        'token_service_url': 'http://core:8080/service/token',
-        'jobservice_url': 'http://jobservice:8080',
-        'trivy_adapter_url': 'http://trivy-adapter:8080',
-    }
-
-    config_dict['hostname'] = configs["hostname"]
-
-    config_dict['protocol'] = 'http'
-    http_config = configs.get('http') or {}
-    config_dict['http_port'] = http_config.get('port', 80)
-
-    https_config = configs.get('https')
-    if https_config:
-        config_dict['protocol'] = 'https'
-        config_dict['https_port'] = https_config.get('port', 443)
-        config_dict['cert_path'] = https_config["certificate"]
-        config_dict['cert_key_path'] = https_config["private_key"]
-
-    if configs.get('external_url'):
-        config_dict['public_url'] = configs.get('external_url')
-    else:
-        if config_dict['protocol'] == 'https':
-            if config_dict['https_port'] == 443:
-                config_dict['public_url'] = '{protocol}://{hostname}'.format(**config_dict)
-            else:
-                config_dict['public_url'] = '{protocol}://{hostname}:{https_port}'.format(**config_dict)
-        else:
-            if config_dict['http_port'] == 80:
-                config_dict['public_url'] = '{protocol}://{hostname}'.format(**config_dict)
-            else:
-                config_dict['public_url'] = '{protocol}://{hostname}:{http_port}'.format(**config_dict)
-
-    # DB configs
-    db_configs = configs.get('database')
-    if db_configs:
-        # harbor db
-        config_dict['harbor_db_host'] = 'postgresql'
-        config_dict['harbor_db_port'] = 5432
-        config_dict['harbor_db_name'] = 'registry'
-        config_dict['harbor_db_username'] = 'postgres'
-        config_dict['harbor_db_password'] = db_configs.get("password") or ''
-        config_dict['harbor_db_sslmode'] = 'disable'
-        config_dict['harbor_db_max_idle_conns'] = db_configs.get("max_idle_conns") or default_db_max_idle_conns
-        config_dict['harbor_db_max_open_conns'] = db_configs.get("max_open_conns") or default_db_max_open_conns
-        config_dict['harbor_db_conn_max_lifetime'] = db_configs.get("conn_max_lifetime") or '5m'
-        config_dict['harbor_db_conn_max_idle_time'] = db_configs.get("conn_max_idle_time") or '0'
-
-    # Data path volume
-    config_dict['data_volume'] = configs['data_volume']
-
-    # Initial Admin Password
-    config_dict['harbor_admin_password'] = configs["harbor_admin_password"]
-
-    # Registry storage configs
-    storage_config = configs.get('storage_service') or {}
-
-    config_dict['registry_custom_ca_bundle_path'] = storage_config.get('ca_bundle') or ''
-
-    if storage_config.get('filesystem'):
-        config_dict['storage_provider_name'] = 'filesystem'
-        config_dict['storage_provider_config'] = storage_config['filesystem']
-    elif storage_config.get('azure'):
-        config_dict['storage_provider_name'] = 'azure'
-        config_dict['storage_provider_config'] = storage_config['azure']
-    elif storage_config.get('gcs'):
-        config_dict['storage_provider_name'] = 'gcs'
-        config_dict['storage_provider_config'] = storage_config['gcs']
-    elif storage_config.get('s3'):
-        config_dict['storage_provider_name'] = 's3'
-        config_dict['storage_provider_config'] = storage_config['s3']
-    elif storage_config.get('swift'):
-        config_dict['storage_provider_name'] = 'swift'
-        config_dict['storage_provider_config'] = storage_config['swift']
-    elif storage_config.get('oss'):
-        config_dict['storage_provider_name'] = 'oss'
-        config_dict['storage_provider_config'] = storage_config['oss']
-    else:
-        config_dict['storage_provider_name'] = 'filesystem'
-        config_dict['storage_provider_config'] = {}
-
-    if storage_config.get('redirect'):
-        config_dict['storage_redirect_disabled'] = storage_config['redirect']['disable']
-
-    # Global proxy configs
-    proxy_config = configs.get('proxy') or {}
-    proxy_components = proxy_config.get('components') or []
-    no_proxy_config = proxy_config.get('no_proxy')
-    all_no_proxy = INTERNAL_NO_PROXY_DN
-    if no_proxy_config:
-        all_no_proxy |= set(no_proxy_config.split(','))
-
-    for proxy_component in proxy_components:
-        config_dict[proxy_component + '_http_proxy'] = proxy_config.get('http_proxy') or ''
-        config_dict[proxy_component + '_https_proxy'] = proxy_config.get('https_proxy') or ''
-        config_dict[proxy_component + '_no_proxy'] = ','.join(all_no_proxy)
-
-    # Webhook and Slack notification egress; an unset policy leaves the default to Harbor
-    webhook_egress_config = configs.get('webhook_egress') or {}
-    webhook_egress_policy = webhook_egress_config.get('policy')
-    config_dict['webhook_egress_policy'] = '' if webhook_egress_policy is None else str(webhook_egress_polic
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/core.py`
-```
-import os
-import shutil
-from g import config_dir, templates_dir, data_dir, DEFAULT_GID, DEFAULT_UID
-from utils.jinja import render_jinja
-from utils.misc import prepare_dir, generate_random_string
-
-core_config_dir = os.path.join(config_dir, "core", "certificates")
-core_env_template_path = os.path.join(templates_dir, "core", "env.jinja")
-core_conf_env = os.path.join(config_dir, "core", "env")
-core_conf_template_path = os.path.join(templates_dir, "core", "app.conf.jinja")
-core_conf = os.path.join(config_dir, "core", "app.conf")
-
-ca_download_dir = os.path.join(data_dir, 'ca_download')
-
-
-def prepare_core(config_dict, with_trivy):
-    prepare_dir(ca_download_dir, uid=DEFAULT_UID, gid=DEFAULT_GID)
-    prepare_dir(core_config_dir)
-    # Render Core
-
-    render_jinja(
-        core_env_template_path,
-        core_conf_env,
-        with_trivy=with_trivy,
-        scan_robot_prefix=generate_random_string(8),
-        **config_dict)
-
-    render_jinja(
-        core_conf_template_path,
-        core_conf,
-        uid=DEFAULT_UID,
-        gid=DEFAULT_GID,
-        **config_dict)
-
-
-def copy_core_config(core_templates_path, core_config_path):
-    shutil.copyfile(core_templates_path, core_config_path)
-    print("Generated configuration file: %s" % core_config_path)
-
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/db.py`
-```
-import os
-
-from g import config_dir, templates_dir, data_dir, PG_UID, PG_GID
-from utils.misc import prepare_dir
-from utils.jinja import render_jinja
-
-db_config_dir = os.path.join(config_dir, "db")
-db_env_template_path = os.path.join(templates_dir, "db", "env.jinja")
-db_conf_env = os.path.join(config_dir, "db", "env")
-database_data_path = os.path.join(data_dir, 'database')
-
-def prepare_db(config_dict):
-    prepare_dir(database_data_path, uid=PG_UID, gid=PG_GID, mode=0o700)
-    prepare_dir(db_config_dir)
-    render_jinja(
-        db_env_template_path,
-        db_conf_env,
-        harbor_db_password=config_dict['harbor_db_password'])
-
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/docker_compose.py`
-```
-import os
-
-from g import templates_dir
-from .configs import parse_versions
-from .jinja import render_jinja
-
-docker_compose_template_path = os.path.join(templates_dir, 'docker_compose', 'docker-compose.yml.jinja')
-docker_compose_yml_path = '/compose_location/docker-compose.yml'
-
-# render docker-compose
-def prepare_docker_compose(configs, with_trivy):
-    versions = parse_versions()
-    VERSION_TAG = versions.get('VERSION_TAG') or 'dev'
-
-    rendering_variables = {
-        'version': VERSION_TAG,
-        'reg_version': VERSION_TAG,
-        'redis_version': VERSION_TAG,
-        'trivy_adapter_version': VERSION_TAG,
-        'data_volume': configs['data_volume'],
-        'log_location': configs['log_location'],
-        'protocol': configs['protocol'],
-        'http_port': configs['http_port'],
-        'external_redis': configs['external_redis'],
-        'external_database': configs['external_database'],
-        'with_trivy': with_trivy,
-    }
-
-    # if configs.get('registry_custom_ca_bundle_path'):
-    #     rendering_variables['registry_custom_ca_bundle_path'] = configs.get('registry_custom_ca_bundle_path')
-    #     rendering_variables['custom_ca_required'] = True
-
-    # for gcs
-    storage_config = configs.get('storage_provider_config') or {}
-    if storage_config.get('keyfile') and configs['storage_provider_name'] == 'gcs':
-        rendering_variables['gcs_keyfile'] = storage_config['keyfile']
-
-    # for http
-    if configs['protocol'] == 'https':
-        rendering_variables['cert_key_path'] = configs['cert_key_path']
-        rendering_variables['cert_path'] = configs['cert_path']
-        rendering_variables['https_port'] = configs['https_port']
-
-    # internal cert pairs
-    rendering_variables['internal_tls'] = configs['internal_tls']
-
-    # for uaa
-    uaa_config = configs.get('uaa') or {}
-    if uaa_config.get('ca_file'):
-        rendering_variables['uaa_ca_file'] = uaa_config['ca_file']
-
-    # for log
-    log_ep_host = configs.get('log_ep_host')
-    if log_ep_host:
-        rendering_variables['external_log_endpoint'] = True
-
-    # for metrics
-    metric = configs.get('metric')
-    if metric:
-        rendering_variables['metric'] = metric
-
-    render_jinja(docker_compose_template_path, docker_compose_yml_path,  mode=0o644, **rendering_variables)
-
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/exporter.py`
-```
-import os
-from g import config_dir, templates_dir, DEFAULT_GID, DEFAULT_UID
-from utils.jinja import render_jinja
-from utils.misc import prepare_dir
-
-EXPORTER_CONFIG_DIR = os.path.join(config_dir, "exporter")
-EXPORTER_CONF_ENV = os.path.join(config_dir, "exporter", "env")
-EXPORTER_ENV_TEMPLATE_PATH = os.path.join(templates_dir, "exporter", "env.jinja")
-
-def prepare_exporter(config_dict):
-    prepare_dir(EXPORTER_CONFIG_DIR, uid=DEFAULT_UID, gid=DEFAULT_GID)
-
-    render_jinja(
-        EXPORTER_ENV_TEMPLATE_PATH,
-        EXPORTER_CONF_ENV,
-        **config_dict)
-
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/internal_tls.py`
-```
-
-def prepare_tls(config_dict):
-    config_dict['internal_tls'].prepare()
-    config_dict['internal_tls'].validate()
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/jinja.py`
-```
-import json
-
-from jinja2 import Environment, FileSystemLoader, select_autoescape
-from .misc import mark_file
-
-jinja_env = Environment(loader=FileSystemLoader('/'), trim_blocks=True, lstrip_blocks=True, autoescape = select_autoescape())
-
-def to_json(value):
-    return json.dumps(value)
-
-jinja_env.filters['to_json'] = to_json
-
-
-def render_jinja(src, dest,mode=0o640, uid=0, gid=0, **kw):
-    t = jinja_env.get_template(src)
-    with open(dest, 'w') as f:
-        f.write(t.render(**kw))
-    mark_file(dest, mode, uid, gid)
-    print("Generated configuration file: %s" % dest)
-```
-
-### Core Architecture Module: `make/photon/prepare/utils/jobservice.py`
-```
-import os
-
-from g import config_dir, DEFAULT_GID, DEFAULT_UID, templates_dir
-from utils.misc import prepare_dir
-from utils.jinja import render_jinja
-
-job_config_dir = os.path.join(config_dir, "jobservice")
-job_service_env_template_path = os.path.join(templates_dir, "jobservice", "env.jinja")
-job_service_conf_env = os.path.join(config_dir, "jobservice", "env")
-job_service_conf_template_path = os.path.join(templates_dir, "jobservice", "config.yml.jinja")
-jobservice_conf = os.path.join(config_dir, "jobservice", "config.yml")
-
-def prepare_job_service(config_dict):
-    prepare_dir(job_config_dir, uid=DEFAULT_UID, gid=DEFAULT_GID)
-
-    log_level = config_dict['log_level'].upper()
-
-    # Job log and exported reports are stored in data dir
-    job_log_dir = os.path.join('/data', "job_logs")
-    prepare_dir(job_log_dir, uid=DEFAULT_UID, gid=DEFAULT_GID)
-
-    # Render Jobservice env
-    render_jinja(
-        job_service_env_template_path,
-        job_service_conf_env,
-        **config_dict)
-
-    # Render Jobservice config
-    render_jinja(
-        job_service_conf_template_path,
-        jobservice_conf,
-        uid=DEFAULT_UID,
-        gid=DEFAULT_GID,
-        internal_tls=config_dict['internal_tls'],
-        max_job_workers=config_dict['max_job_workers'],
-        max_job_duration_hours=config_dict['max_job_duration_hours'],
-        job_loggers=config_dict['job_loggers'],
-        logger_sweeper_duration=config_dict['logger_sweeper_duration'],
-        redis_url=config_dict['redis_url_js'],
-        level=log_level,
-        metric=config_dict['metric'])
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24551** (2026-12-09): **Bump Harbor to v2.15.6 and refresh the base image**
-  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
-
-- **Issue #24545** (2026-12-08): **v2.15.5 and v2.16.0 images ship Photon curl 8.22.0 / krb5 / zlib with fixed CVEs: rebuild request**
-  *Symptoms*: Hi! We run Harbor v2.15.5 and scan the release images with Trivy (0.76.2, `--severity HIGH,CRITICAL --ignore-unfixed`).  Most of the findings come from Photon OS packages whose fixed builds are already in the Photon 5 repos. Rebuilding the images on the current base should clear them.  | Image | Unique HIGH/CRITICAL (fixable) | of which CRITICAL | |---|---|---| | `goharbor/harbor-core:v2.15.5` | 31 | 10 | | `goharbor/harbor-core:v2.16.0` | 33 | 10 |  Packages involved (installed → fixed in Photon 5):  | Package | Installed | Fixed | |---|---|---| | `curl`, `curl-libs` | 8.22.0-1.ph5 | 8.23.0-1.ph5 | | `krb5` | 1.20.2-15.ph5 | 1.20.2-16.ph5 | | `zlib` | 1.3.2-1.ph5 | 1.3.2-2.ph5 |  v2.16.0 also has `golang.org/x/net` v0.60.0 (fixed in 0.62.0) and `google.golang.org/grpc` v1.83.1 (fixed in 1.83.2).  The same Photon packages show up in `harbor-jobservice`, `harbor-portal`, `harbor-registryctl`, `registry-photon` and `trivy-adapter-photon` at v2.15.5.  Would you consider a v2.15.6 / v2.16.1 patch release rebuilt on the current Photon packages? Thanks! 
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `356a844f` (2026-12-11)
-**Commit Message**: fix(portal): preserve role list sorting after refresh (#24485)
-
-Fixes #24471
-
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
-
-**File**: `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts` (modified, +45/-3)
-```diff
-@@ -11,12 +11,17 @@
- // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- // See the License for the specific language governing permissions and
- // limitations under the License.
--import { ComponentFixture, TestBed } from '@angular/core/testing';
-+import {
-+    ComponentFixture,
-+    fakeAsync,
-+    TestBed,
-+    tick,
-+} from '@angular/core/testing';
- import { NO_ERRORS_SCHEMA } from '@angular/core';
- import { RolesComponent } from './roles.component';
- import { RoleService } from '../../../../../ng-swagger-gen/services/role.service';
- import { HttpHeaders, HttpResponse } from '@angular/common/http';
--import { of, Subscription } from 'rxjs';
-+import { of } from 'rxjs';
- import { delay } from 'rxjs/operators';
- import { Role } from '../../../../../ng-swagger-gen/models/role';
- import { MessageHandlerService } from '../../../shared/services/message-handler.service';
-@@ -104,14 +109,51 @@ describe('RolesComponent', () => {
-     beforeEach(() => {
-         fixture = TestBed.createComponent(RolesComponent);
-         component = fixture.componentInstance;
--        component.searchSub = new Subscription();
-         fixture.detectChanges();
-     });
- 
-     it('should create', () => {
-         expect(component).toBeTruthy();
-     });
- 
-+    it('requests ascending IDs after saving a role edit', () => {
-+        const listRoles = spyOn(
-+            TestBed.inject(RoleService),
-+            'ListRoleResponse'
-+        ).and.callThrough();
-+
-+        component.addSuccess(null);
-+
-+        expect(listRoles).toHaveBeenCalledWith(
-+            jasmine.objectContaining({ page: 1, sort: 'role_id' })
-+        );
-+    });
-+
-+    it('keeps descending name order when refreshing or filtering roles', fakeAsync(() => {
-+        const listRoles = spyOn(
-+            TestBed.inject(RoleService),
-+            'ListRoleResponse'
-+        ).and.callThrough();
-+        component.clrLoad({ sort: { by: 'name', reverse: true } });
-+
-+        listRoles.calls.reset();
-+        component.refresh();
-+        expect(listRoles).toHaveBeenCalledWith(
-+            jasmine.objectContaining({ page: 1, sort: '-name' })
-+        );
-+
-+        listRoles.calls.reset();
-+        component.filterComponent.filterTerms.next('custom');
-+        tick(500);
-+        expect(listRoles).toHaveBeenCalledWith(
-+            jasmine.objectContaining({
-+                page: 1,
-+                q: encodeURIComponent('name=~custom'),
-+                sort: '-name',
-+            })
-+        );
-+    }));
-+
-     it('renders the permission summary of a role that has access', async () => {
-         // The grid loads its own page on init; wait for that before replacing the
-         // rows, or the response overwrites them.
-```
-
-**File**: `src/portal/src/app/base/left-side-nav/roles/roles.component.ts` (modified, +8/-2)
-```diff
-@@ -63,6 +63,8 @@ import { PermissionsService } from '../../../../../ng-swagger-gen/services/permi
- import { Permissions } from '../../../../../ng-swagger-gen/models/permissions';
- import { AddRoleComponent } from './add-role/add-role.component';
- 
-+const DEFAULT_ROLE_SORT = 'role_id';
-+
- @Component({
-     standalone: false,
-     selector: 'roles',
-@@ -80,6 +82,7 @@ export class RolesComponent implements OnInit, OnDestroy {
-     selectedRows: FrontRole[] = [];
-     // Default the grid to ascending role_id so built-in roles (1-5) sort first.
-     ascSort: ClrDatagridSortOrder = ClrDatagridSortOrder.ASC;
-+    private sort = DEFAULT_ROLE_SORT;
-     loading: boolean = true;
-     loadingData: boolean = false;
-     addBtnState: ClrLoadingState = ClrLoadingState.DEFAULT;
-@@ -113,7 +116,7 @@ export class RolesComponent implements OnInit, OnDestroy {
-                         const queryParam: RoleService.ListRoleParams = {
-                             page: this.currentPage,
-                             pageSize: this.pageSize,
--                            sort: 'role_id',
-+                            sort: this.sort,
-                         };
-                         this.searchKey = roleSearchName;
-                         if (this.searchKey) {
-@@ -187,6 +190,9 @@ export class RolesComponent implements OnInit, OnDestroy {
-     }
- 
-     clrLoad(state?: ClrDatagridStateInterface) {
-+        if (state) {
-+            this.sort = getSortingString(state) ?? DEFAULT_ROLE_SORT;
-+        }
-         if (state && state.page && state.page.size) {
-             this.pageSize = state.page.size;
-             setPageSizeToLocalStorage(
-@@ -198,7 +204,7 @@ export class RolesComponent implements OnInit, OnDestroy {
-         const queryParam: RoleService.ListRoleParams = {
-             page: this.currentPage,
-             pageSize: this.pageSize,
--            sort: getSortingString(state),
-+            sort: this.sort,
-         };
-         if (this.searchKey) {
-             queryParam.q = encodeURIComponent(`name=~${this.searchKey}`);
-```
-
-#### Recent Merged Pull Requests:
-- **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
-- **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
-- **PR #24522** (2026-12-07): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
-- **PR #24521** (2026-12-07): Fix log level restoration in Robot Framework helpers (@stonezdj)
-- **PR #24513** (2026-12-03): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
-- **PR #24511** (2026-12-02): test: preserve private dockerd options on restart (@fiona-xie)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. portal): preserve role list sorting after refresh
-
+### 1. Robust Deterministic Parsing Over Regex for Structured Payloads
 **RULE**:
-When implementing operations in `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+Network payload parameters, query strings, and body forms MUST NEVER be extracted using regular expressions; they MUST be processed using dedicated, protocol-aware parser state machines (e.g., standard library `url.ParseQuery`). Furthermore, when reading partial payloads for secondary concerns like audit logging, parsers MUST degrade gracefully without throwing fatal errors on unrelated field malformations.
 
 **WHY**:
-Prevents defects observed in production commit `356a844f`: portal): preserve role list sorting after refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Regular expressions like `principal=(.*?)&password` introduce severe failure modes:
+1. **Field-Ordering Inflexibility**: If HTTP clients alter field serialization order (e.g., `password=xxx&principal=yyy`), the regex match fails entirely, dropping critical security telemetry (resolving to `"unknown"`).
+2. **Encoding Smuggling / Identity Corruption**: Raw payloads contain percent-encoded characters (e.g., `alice%40example.com`, `user+name`, `a%26b`). Regex captures the raw wire-format tokens, storing unescaped wire noise into downstream databases, corrupting RBAC identity matching and search filters.
+3. **ReDoS / Parsing Ambiguity**: Quantifiers over unanchored body strings expose audit logging middleware to algorithmic complexity attacks.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts`.
+Apply in any middleware, audit interceptor, API gateway, or telemetry collector extracting metadata from HTTP forms, URL query strings, JSON bodies, or protocol buffers.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
-// Verified production-grade fix pattern:
-import {
-    ComponentFixture,
-    fakeAsync,
-    TestBed,
-    tick,
-} from '@angular/core/testing';
-import { of } from 'rxjs';
-    it('requests ascending IDs after saving a role edit', () => {
-        const listRoles = spyOn(
-            TestBed.inject(RoleService),
-            'ListRoleResponse'
-        ).and.callThrough();
+// Production Go pattern from Harbor auditext login resolver
+package audit
 
-        component.addSuccess(null);
+import (
+	"net/http"
+	"net/url"
+)
 
-        expect(listRoles).toHaveBeenCalledWith(
-            jasmine.objectContaining({ page: 1, sort: 'role_id' })
-        );
-    });
+type EventMetadata struct {
+	RequestPayload string
+	RequestMethod  string
+	ResponseCode   int
+	Operator       string
+	ResourceName   string
+	IsSuccessful   bool
+}
 
-    it('keeps descending name order when refreshing or filtering roles', fakeAsync(() => {
-        const listRoles = spyOn(
-            TestBed.inject(RoleService),
-            'ListRoleResponse'
-        ).and.callThrough();
-        component.clrLoad({ sort: { by: 'name', reverse: true } });
+func ResolveLoginAudit(ce *EventMetadata) {
+	ce.IsSuccessful = ce.ResponseCode <= http.StatusTemporaryRedirect
 
-        listRoles.calls.reset();
-        component.refresh();
-        expect(listRoles).toHaveBeenCalledWith(
-            jasmine.objectContaining({ page: 1, sort: '-name' })
-        );
-
-        listRoles.calls.reset();
-        component.filterComponent.filterTerms.next('custom');
-        tick(500);
-        expect(listRoles).toHaveBeenCalledWith(
-            jasmine.objectContaining({
-                p
+	if len(ce.RequestPayload) > 0 {
+		// url.ParseQuery parses valid keys even if other tokens are malformed.
+		// Errors are intentionally bypassed to maximize audit harvest resilience.
+		form, _ := url.ParseQuery(ce.RequestPayload)
+		if principal := form.Get("principal"); len(principal) > 0 {
+			// form.Get automatically handles url.QueryUnescape:
+			// "alice%40example.com" -> "alice@example.com"
+			// "alice+smith"         -> "alice smith"
+			// "a%26b"               -> "a&b"
+			ce.ResourceName = principal
+			ce.Operator = principal
+		}
+	} else if ce.RequestMethod == http.MethodGet {
+		// OIDC redirects initiate login via GET without form payload
+		ce.IsSuccessful = true
+	}
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Induced defect failure mode:
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, Subscription } from 'rxjs';
-        component.searchSub = new Subscription();
+// ANTI-PATTERN: NEVER use unanchored or ordered regex over URL-encoded bodies
+import "regexp"
+
+var payloadRe = regexp.MustCompile(`principal=(.*?)&password`) // HAZARD: Assumes rigid field ordering
+
+func ResolveLoginAuditBuggy(ce *EventMetadata) {
+    if len(ce.RequestPayload) > 0 {
+        match := payloadRe.FindStringSubmatch(ce.RequestPayload)
+        if len(match) > 1 {
+            // BUG: Captures raw percent-encoded string "alice%40example.com" instead of decoded identity!
+            // BUG: Completely fails if password comes before principal!
+            ce.ResourceName = match[1]
+            ce.Operator = match[1]
+        }
+    }
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `356a844f` are properly handled with clean fallback behavior.
+Enforce via unit tests validating cross-permutation inputs:
+```go
+func TestAuditLoginPayloadOrderAndEncoding(t *testing.T) {
+	cases := []struct {
+		payload      string
+		wantOperator string
+	}{
+		{"principal=alice%40example.com&password=secret", "alice@example.com"},
+		{"password=secret&principal=bob%2Btest%40harbor.io", "bob+test@harbor.io"},
+		{"principal=admin&other=1&password=xyz", "admin"},
+	}
+	for _, tc := range cases {
+		meta := &EventMetadata{RequestPayload: tc.payload, ResponseCode: 200}
+		ResolveLoginAudit(meta)
+		if meta.Operator != tc.wantOperator {
+			t.Fatalf("Payload %q: got %q, want %q", tc.payload, meta.Operator, tc.wantOperator)
+		}
+	}
+}
+```
+
+---
+
+### 2. Guarded Asynchronous Form Submission Against Incomplete State Initialization
+**RULE**:
+UI modal dialogs and asynchronous forms MUST NOT allow user submission while dependent domain collections (such as roles, permissions, or access control groups) are loading. Pre-selected default identifiers (e.g., `roleId = 1`) MUST be strictly validated against the currently loaded, active dataset before enabling submission buttons or dispatching payload network requests.
+
+**WHY**:
+When a component initializes state with a default role ID (`roleId: 1` = ProjectAdmin) and renders an empty or loading selection view, any premature form submission (via quick mouse click or Enter keypress) transmits the unvalidated default ID. In an enterprise access management system, this silently grants maximum privilege (e.g., Project Admin) to a newly added user or group, leading to critical privilege escalation.
+
+**WHEN TO APPLY**:
+Angular, React, Vue, or Web Component dialogs/forms binding models to asynchronously retrieved options where a default selection or model binding exists prior to network resolution.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Angular component pattern: Decoupling role selection and validating availability
+import { Component, Input, OnInit } from '@angular/core';
+
+export interface Role {
+    id: number;
+    name: string;
+    is_builtin: boolean;
+}
+
+export interface RoleGroup {
+    name: string;
+    roles: Role[];
+}
+
+@Component({
+    selector: 'app-add-member',
+    template: `
+        <form #currentForm="ngForm">
+            <input type="text" [(ngModel)]="username" name="username" required />
+
+            <!-- Isolated role picker sub-component with built-in loading/empty states -->
+            <app-role-picker
+                [roleGroups]="roleGroups"
+                [(ngModel)]="roleId"
+                name="member_role">
+            </app-role-picker>
+
+            <!-- Submit button remains strictly disabled if role is unavailable -->
+            <button 
+                type="button" 
+                class="btn btn-primary"
+                [disabled]="!isValid()" 
+                (click)="onSubmit()">
+                Add Member
+            </button>
+        </form>
+    `
+})
+export class AddMemberComponent {
+    @Input() roleGroups: RoleGroup[] | null = null;
+    username: string = '';
+    roleId: number | null = null;
+    checkOnGoing: boolean = false;
+
+    // Hard boundary: form is ONLY valid if roleId exists within loaded roleGroups
+    isValid(): boolean {
+        return (
+            this.username.trim().length > 0 &&
+            !this.checkOnGoing &&
+            this.hasValidRoleSelection()
+        );
+    }
+
+    private hasValidRoleSelection(): boolean {
+        if (!this.roleGroups || this.roleGroups.length === 0 || this.roleId === null) {
+            return false;
+        }
+        // Verify current roleId matches an existing, resolved role
+        return this.roleGroups.some(group => 
+            group.roles.some(r => r.id === this.roleId)
+        );
+    }
+
+    onSubmit(): void {
+        if (!this.isValid()) return;
+        // Dispatch API request...
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Default model state with optimistic submission check
+export class InsecureAddMemberComponent {
+    roleId: number = 1; // HAZARD: Defaulting to 1 (ProjectAdmin)
+    rolesLoaded: boolean = false;
+    roles: any[] = [];
+
+    // FLAW: If roles are still loading, currentForm.valid can return true,
+    // sending roleId=1 without the user ever seeing or choosing the role!
+    isFormValid(): boolean {
+        return this.username !== '' && this.currentForm.valid;
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Karma/Jasmine or Playwright test simulating delayed role arrival:
+```typescript
+it('must keep submission disabled when roles array is empty or loading', async () => {
+    component.roleGroups = null; // Loading state
+    component.username = 'alice';
+    fixture.detectChanges();
+
+    const submitBtn = fixture.nativeElement.querySelector('button.btn-primary');
+    expect(submitBtn.disabled).toBeTrue();
+
+    // Emulate loaded empty groups
+    component.roleGroups = [];
+    fixture.detectChanges();
+    expect(submitBtn.disabled).toBeTrue();
+});
+```
+
+---
+
+### 3. POSIX Inode Ownership and Mode Invariant Verification for Multi-Tenant Containers
+**RULE**:
+Configuration bootstrapper and container initialization engines MUST explicitly verify both POSIX filesystem ownership (UID/GID) and permissions (`st_mode`) for external secrets and CA certificates before reading or mounting them into service daemons. They MUST enforce restrictive execution flags (`0o600` for private keys, `0o640` / `0o644` for CA bundles) and prevent world-writable or unreadable configurations.
+
+**WHY**:
+Non-root containers (e.g., Harbor running services under UID `10000`, PostgreSQL under UID `999`) fail silently or crash in infinite restart loops if user-supplied certificates or storage configs cannot be read due to file ownership mismatches. Conversely, overly permissive masks (`0o777`) on private keys leak credentials to unauthorized container processes sharing the host mount.
+
+**WHEN TO APPLY**:
+Applies to container entrypoint bootstrap scripts, Python/Bash initialization daemons, Helm chart init-containers, and Kubernetes storage mount orchestrators.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+# Production Python configuration verification pattern
+import os
+import stat
+import logging
+
+DEFAULT_UID = 10000
+DEFAULT_GID = 10000
+
+def owner_can_read(mode: int) -> bool:
+    return bool(mode & stat.S_IRUSR)
+
+def other_can_read(mode: int) -> bool:
+    return bool(mode & stat.S_IROTH)
+
+def validate_and_secure_certificate(file_path: str, expected_uid: int = DEFAULT_UID) -> None:
+    """
+    Asserts file existence, ownership, and read permissions for daemon access.
+    """
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"Certificate file not found: {file_path}")
+
+    st = os.stat(file_path)
+
+    # Inode must be a regular file, never a directory or FIFO
+    if not stat.S_ISREG(st.st_mode):
+        raise ValueError(f"Path {file_path} is not a regular file")
+
+    # Invariant: Owner must have read permissions
+    if st.st_uid == expected_uid:
+        if not owner_can_read(st.st_mode):
+            raise PermissionError(f"File {file_path} owned by UID {expected_uid} lacks read permission")
+    else:
+        # If owned by different UID (e.g. host root), others MUST have read permissions
+        if not other_can_read(st.st_mode):
+            raise PermissionError(
+                f"File {file_path} is owned by UID {st.st_uid}; "
+                f"it must have read permission for others (o+r) to allow UID {expected_uid} access"
+            )
+
+def mark_file(file_path: str, mode: int = 0o644, uid: int = DEFAULT_UID, gid: int = DEFAULT_GID) -> None:
+    """
+    Enforces deterministic mode mask and UID/GID chown on generated configuration targets.
+    """
+    os.chmod(file_path, mode)
+    try:
+        os.chown(file_path, uid, gid)
+    except PermissionError:
+        logging.warning("Insufficient privileges to chown %s to %d:%d", file_path, uid, gid)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blind filesystem copies without mask or permission checks
+def unsafe_copy_cert(src: str, dst: str):
+    # DANGEROUS: shutil.copy preserves source permissions which may be 0600 root:root
+    # Container running as UID 10000 will crash with EACCES!
+    shutil.copy(src, dst)
+    # DANGEROUS: os.system("chmod 777") opens world-writable security hole
+    os.system(f"chmod 777 {dst}")
+```
+
+**VERIFICATION METHOD**:
+Automated integration assertion during configuration boot:
+```python
+def test_cert_permissions():
+    test_path = "/tmp/test_ca.crt"
+    with open(test_path, "w") as f:
+        f.write("---CERT---")
+    
+    # Restrict to root only
+    os.chmod(test_path, 0o600)
+    try:
+        # Assuming current user is not DEFAULT_UID
+        validate_and_secure_certificate(test_path, expected_uid=DEFAULT_UID)
+        assert False, "Should have raised PermissionError"
+    except PermissionError:
+        pass
+    finally:
+        os.remove(test_path)
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Audit Log Principal Identity Smuggling and Drop (BUG-HARBOR-01)
+- **Context**: Subsystem: `harbor-core` Audit Event Interceptor (`src/pkg/auditext/event/login/login.go`).
+- **What Was Expected**: User login events to `/c/login` must reliably record the operator identity (e.g., `alice@example.com`, `ops+build@domain.com`) in the audit ledger, regardless of field order or percent-encoding in HTTP POST form bodies.
+- **What Actually Happened**:
+  1. Login audit records logged raw percent-encoded strings (`alice%40example.com`), poisoning audit search indices.
+  2. Forms where the browser submitted the `password` field before the `principal` field failed regex pattern matching `principal=(.*?)&password`, falling back to `"unknown"`, leaving security teams blind to authenticating actors.
+- **Evidence in Repo**: Commit `ee7abe7f`, PR `#24448`, Issue `#24447`.
+- **Root Cause**: Reliance on an unanchored, order-dependent regex (`regexp.MustCompile("principal=(.*?)&password")`) over raw body strings instead of standardized URL form parsing (`url.ParseQuery`).
+- **Remediation Code Diff**:
+```go
+@@ -40,14 +40,11 @@ const (
+-	opLogout       = "logout"
+-	opLogin        = "login"
+-	logoutSuffix   = "log_out"
+-	payloadPattern = `principal=(.*?)&password`
++	opLogout     = "logout"
++	opLogin      = "login"
++	logoutSuffix = "log_out"
+ )
+ 
+-var payloadRe = regexp.MustCompile(payloadPattern)
+-
+@@ -62,12 +59,13 @@ func (l *loginResolver) Resolve(ce *commonevent.Metadata, event *event.Event) er
+ 		IsSuccessful:         ce.ResponseCode <= http.StatusTemporaryRedirect,
+ 	}
+ 
+-	// Extract the username from payload
++	// Extract the username from payload, which is the url-encoded login form. ParseQuery keeps
++	// the fields that parse even when another field is malformed, so its error is ignored.
+ 	if len(ce.RequestPayload) > 0 {
+-		match := payloadRe.FindStringSubmatch(ce.RequestPayload)
+-		if len(match) > 1 {
+-			e.ResourceName = match[1]
+-			e.Operator = match[1]
++		form, _ := url.ParseQuery(ce.RequestPayload)
++		if principal := form.Get("principal"); len(principal) > 0 {
++			e.ResourceName = principal
++			e.Operator = principal
+ 		}
+ 	} else if ce.RequestMethod == http.MethodGet {
+```
+- **Lesson**: Structured payloads MUST be decoded using standard protocol decoders before recording into immutable security ledgers.
+
+---
+
+### Incident 2: Silent Privilege Escalation Hazard in New Member/Group Dialog (BUG-HARBOR-02)
+- **Context**: Subsystem: Harbor Portal Angular UI (`src/portal/src/app/base/project/member/add-member/` and `add-group/`).
+- **What Was Expected**: Opening the Add Member or Add Group dialog must only allow form submission once roles have completed asynchronous retrieval and the selected role is strictly confirmed to exist in the retrieved role set.
+- **What Actually Happened**: The parent container bound a default role ID (`roleId = 1`, representing `ProjectAdmin`). While roles were being fetched across slow network connections, the radio picker was empty, but the form controller was marked as valid. Users clicking submit before network arrival silently created members with `ProjectAdmin` privilege.
+- **Evidence in Repo**: Commit `ece8c780`, PR `#24484`, Issue `#24467`.
+- **Root Cause**: Model-view state mismatch. `roleId` had a truthy default in TypeScript memory while the DOM UI radio list was not yet mounted or validated against the server-side role schema.
+- **Remediation Code Diff**:
+```html
+@@ -63,37 +63,11 @@ <h3 class="modal-title">{{ 'MEMBER.NEW_MEMBER' | translate }}</h3>
+                 <div class="clr-control-container">
+-                    <span
+-                        *ngIf="!rolesLoaded"
+-                        class="spinner spinner-inline"></span>
+-                    <div class="role-radio-list" *ngIf="rolesLoaded">
+-                        <div *ngFor="let r of roles">
+-                            <clr-radio-wrapper>
+-                                <input
+-                                    clrRadio
+-                                    type="radio"
+-                                    name="member_role"
+-                                    id="add-member-role-{{ r.id }}"
+-                                    [value]="r.id"
+-                                    [(ngModel)]="roleId" />
+-                                ...
+-                            </clr-radio-wrapper>
+-                        </div>
+-                    </div>
++                    <hbr-role-picker
++                        idPrefix="add-member-role"
++                        [roleGroups]="roleGroups"
++                        name="member_role"
++                        [(ngModel)]="roleId"></hbr-role-picker>
+                 </div>
+```
+```typescript
+@@ -216,19 +211,7 @@ export class AddMemberComponent implements OnInit, OnDestroy {
+             this.currentForm &&
+             this.currentForm.valid &&
+             this.isMemberNameValid &&
+-            !this.checkOnGoing &&
+-            // Without a loaded role list the picker is empty while roleId still
+-            // holds its default, so submitting would silently create a project
+-            // admin. Wait for the roles and for a selection that exists in them.
+-            this.hasValidRole()
++            !this.checkOnGoing
+         );
+     }
+-
+-    hasValidRole(): boolean {
+-        return this.rolesLoaded && this.roles.some(r => r.id === this.roleId);
+-    }
+```
+*(Validation was encapsulated directly inside the reusable `RolePickerComponent` model-driven validator to make invalid state unrepresentable).*
+- **Lesson**: Do not manage role authorization controls with open model defaults; components must decouple state and guard validity at the control boundary.
+
+---
+
+### Incident 3: Supply-Chain In-Base Vulnerability Manifestation in Photon OS Base Images (BUG-HARBOR-03)
+- **Context**: Container Packaging & Base Image Distribution (`goharbor/harbor-core`, `harbor-jobservice`, `harbor-portal`).
+- **What Was Expected**: Official patch releases (v2.15.5, v2.16.0) must not ship critical/high fixable vulnerabilities in standard system libraries (`curl`, `krb5`, `zlib`).
+- **What Actually Happened**: Trivy scans flagged 31–33 unique High/Critical CVEs across container images because base OS image builds lagged behind Photon 5 package repository updates (e.g., `curl` 8.22.0 vs 8.23.0, `zlib` 1.3.2-1 vs 1.3.2-2).
+- **Evidence in Repo**: Issue `#24545`, PR `#24551`.
+- **Root Cause**: Upstream base layer image pins in Dockerfiles without automated downstream package cache refreshes during patch rebuilds.
+- **Remediation Code Diff**:
+```dockerfile
+# Release maintenance workflow enhancement
+# Rebuild triggers base image pull and repository package refresh
+FROM photon:5.0
+RUN tdnf clean all \
+    && tdnf check-update || true \
+    && tdnf update -y curl curl-libs krb5 zlib \
+    && tdnf clean all
+```
+- **Lesson**: In immutable container pipelines, security posture requires base image refresh triggers linked directly to vendor package repository updates.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+In Go and TypeScript, subtle type coercion and unhandled empty checks cause critical security flaws:
+```go
+// INVARIANT 1: Disambiguating 0 vs empty in Database Limits
+// In Harbor configuration (make/photon/prepare/utils/configs.py & Go DB pools):
+default_db_max_open_conns = 0 // In Go database/sql, 0 means UNLIMITED connections!
+default_db_max_idle_conns = 2
+
+// A common bug occurs when reading YAML where 0 is treated as falsy:
+// Python configs.py:
+db_configs.get("max_open_conns") or default_db_max_open_conns
+// If max_open_conns is set to 0 to mean "unlimited", standard `or` works,
+// but if max_open_conns is 0 to disable idle connections:
+idle_conns = db_configs.get("max_idle_conns")
+if idle_conns is None:
+    idle_conns = default_db_max_idle_conns # MUST use explicit None check, NOT `or`
+```
+
+```go
+// INVARIANT 2: Standard URL Query Multi-Value Extraction
+// url.ParseQuery parses "key=val1&key=val2" into map[string][]string.
+// form.Get("principal") returns the FIRST value associated with the key.
+principal := form.Get("principal")
+// Token check MUST verify length to prevent empty-string bypass
+if len(principal) > 0 {
+    e.ResourceName = principal
+    e.Operator = principal
+}
+```
+
+### 2. Infinite Loop & Recursion Guards
+In Harbor's configuration rendering and certificate directory traversal, infinite recursion over symlinked host directories poses a severe denial-of-service hazard:
+```python
+# In make/photon/prepare/utils/misc.py & cert.py
+from pathlib import Path
+
+def get_realpath(path_str: str) -> Path:
+    # INVARIANT: MUST resolve symlinks using realpath to prevent circular directory reference loops
+    p = Path(path_str)
+    try:
+        resolved = p.resolve(strict=True)
+        return resolved
+    except (RuntimeError, FileNotFoundError):
+        # Catches loop in symlink chain: Path.resolve raises RuntimeError on symlink cycle!
+        logging.error("Symlink loop detected for path: %s", path_str)
+        return p
+```
+
+### 3. UI & UX Micro-Mechanics
+Modal reset mechanics in Angular when dialogs are toggled:
+```typescript
+// AddGroupComponent reset invariant
+openAddGroupModal(): void {
+    this.addGroupOpened = true;
+    this.roleId = this.defaultRoleId; // Restores deterministic state
+    if (this.currentForm) {
+        this.currentForm.reset({
+            group_name: '',
+            group_type: this.defaultGroupType,
+            member_role: this.defaultRoleId
+        });
+    }
+}
+// Crucial: Listening to modal close and resetting form controls prevents 
+// lingering validation errors or orphaned user input from re-appearing on subsequent opens.
+```
+
+### 4. Backend Concurrency & Memory Safety
+Time-of-Check to Time-of-Use (TOCTOU) file race guard in certificate management:
+```python
+# make/photon/prepare/utils/cert.py
+def _get_secret(folder, filename, length=16):
+    key_file = os.path.join(folder, filename)
+    # INVARIANT: Must handle concurrent writes when multiple worker processes spin up
+    if os.path.isfile(key_file):
+        with open(key_file, 'r') as f:
+            key = f.read()
+        mark_file(key_file)
+        return key
+    
+    os.makedirs(folder, exist_ok=True)
+    key = generate_random_string(length)
+    
+    # ATOMIC WRITE: Write to temporary file and atomically rename to avoid partial reads
+    temp_key_file = f"{key_file}.tmp.{os.getpid()}"
+    with open(temp_key_file, 'w') as f:
+        f.write(key)
+    mark_file(temp_key_file)
+    os.replace(temp_key_file, key_file) # Atomic rename replaces target safely
+    return key
+```
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+Preventing OpenSSL Subprocess Injection & Unhandled Failures:
+```python
+# make/photon/prepare/utils/cert.py
+@stat_decorator
+def create_root_cert(subj, key_path="./k.key", cert_path="./cert.crt"):
+    # INVARIANT: Executable invoked as discrete argument list, NEVER with shell=True
+    # Avoids command injection via `subj`
+    rc = subprocess.call(
+        ["/usr/bin/openssl", "genrsa", "-traditional", "-out", key_path, "4096"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.STDOUT

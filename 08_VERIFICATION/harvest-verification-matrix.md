@@ -18862,3 +18862,8 @@
 | `CYCLE-20261214-VZJ8` | `2026-12-14T10:04:40.484Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13961` | Yes (`27bafe21...`) |
 | `CYCLE-20261214-W21P` | `2026-12-14T10:04:43.741Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13962` | Yes (`97c64d15...`) |
 | `CYCLE-20261214-W2Y2` | `2026-12-14T10:04:44.906Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`2ad59d89...`) |
+| `CYCLE-20261214-GIZ6` | `2026-12-14T10:20:38.802Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule 13963, Rule 13964` | Yes (`d50d6482...`) |
+| `CYCLE-20261214-H6RM` | `2026-12-14T10:21:09.634Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13965, Rule 13966` | Yes (`29bc39f6...`) |
+| `CYCLE-20261214-ISY5` | `2026-12-14T10:22:25.037Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13967, Rule 13968, Rule null` | Yes (`b584e511...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:23:01.907Z` | `astral-sh-ruff` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1C481CDD` [Domain H] | Yes (`dbe05981...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:23:45.283Z` | `goharbor-harbor` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5C0ADA50` [Domain K] | Yes (`85db818d...`) |

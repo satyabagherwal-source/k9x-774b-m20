@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T10:04:50.988Z",
-  "total_records": 4058,
+  "last_updated": "2026-12-14T10:23:46.892Z",
+  "total_records": 4064,
   "domains": {
     "A": {
       "total": 40,
@@ -2316,7 +2316,7 @@
       ]
     },
     "H": {
-      "total": 1064,
+      "total": 1067,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3381,7 +3381,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-phocinae-phocinae-largha-150m-v1-learning",
         "DOM-H-A92A6482",
         "domain_intelligence-technical-construction-intelligence-francisring-prism-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g",
+        "DOM-H-1C481CDD",
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore"
       ]
     },
     "I": {
@@ -3728,7 +3731,7 @@
       ]
     },
     "K": {
-      "total": 320,
+      "total": 323,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4049,7 +4052,10 @@
         "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core",
         "DOM-K-489D44C8",
-        "DOM-K-BCE2A11D"
+        "DOM-K-BCE2A11D",
+        "domain_intelligence-quality-verification-intelligence-goharbor-harbor-core-invariants",
+        "DOM-K-5C0ADA50",
+        "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants"
       ]
     },
     "L": {
@@ -25757,8 +25763,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "82bfff1ed502e7d3c70fb6b25dd6eec371c90ce3d6f349ebb1012f15e367683e",
-      "created_at": "2026-12-12T15:31:54.336Z"
+      "content_hash": "6fcd40f40e3539a2a9a15d3d0d1891dcf24ed33f30d80bd57073f3e88e5a128b",
+      "created_at": "2026-12-14T10:20:40.157Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -25766,8 +25772,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "b23489c1a6d9f52d93cf7d1ea5527f397bf2391d411a8bfb9756a0e995a4be0a",
-      "created_at": "2026-12-12T15:32:10.204Z"
+      "content_hash": "55f93f8208e44fd6f7573e7944b6811f08097343a59fa41b7405fef71d2b88e3",
+      "created_at": "2026-12-14T10:23:04.531Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -71975,6 +71981,110 @@
       "repository": "hf-francisring-prism-learnings",
       "content_hash": "182882178ad102b8c625e3992cd532962998d8db3d1fe685a63da04b97aecdbf",
       "created_at": "2026-12-14T09:26:56.307Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-technical-construction-intell.md",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "content_hash": "f20215e853e0db1413064862e5190bc770f4ba4c754e7351fdfb8e46ad34a3e0",
+      "created_at": "2026-12-14T10:21:10.253Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-goharbor-harbor-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-goharbor-harbor-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: goharbor/harbor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-quality-verification-intelligence-goharbor-harbor-core-invariant.md",
+      "repository": "goharbor/harbor",
+      "content_hash": "361424094de1511d5b900020c6bd63982772b666b0de5b233f101c94f08d767a",
+      "created_at": "2026-12-14T10:22:26.324Z"
+    },
+    "DOM-H-1C481CDD": {
+      "record_id": "DOM-H-1C481CDD",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unterminated String Token Recovery Eating Outer Parentheses",
+      "content": "Parser error recovery must be guarded by token depth boundaries; unmatched delimiters belong to outer grammatical frames if the lexical nesting level has subsided.",
+      "content_hash": "dbe05981fc8069efe60a76ef3e3d5281ffecfd6978ba3dfcc4b2a195b0d052c4",
+      "summary": "In Python syntax, newlines inside f-strings that are not parenthesized inside a replacement field are illegal. When the lexer encountered `\\ -> Parser error recovery must be guarded by token depth boundaries; unmatched delimiters belong to outer grammatical frames if the lexical nest",
+      "provenance": {
+        "source_uri": "project://astral-sh-ruff/astral-sh-ruff-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:22:29.809Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (astral-sh-ruff)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue `#31814`, follow-up to PR `#31671`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T10:23:01.839Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-technical-construct.md",
+      "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "content_hash": "b42f6e342cab695e1ff902786044e1a7657bbb2473430faa64dab9b20df09f5d",
+      "created_at": "2026-12-14T10:23:06.254Z"
+    },
+    "DOM-K-5C0ADA50": {
+      "record_id": "DOM-K-5C0ADA50",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Audit Log Principal Identity Smuggling and Drop (BUG-HARBOR-01)",
+      "content": "Structured payloads MUST be decoded using standard protocol decoders before recording into immutable security ledgers.",
+      "content_hash": "85db818d05e17c3ba298125101ef62f119a3937589d32237d63f85dcd6fc1f35",
+      "summary": "Reliance on an unanchored, order-dependent regex (`regexp.MustCompile(\"principal=(.*?)&password\")`) over raw body strings instead of standar -> Structured payloads MUST be decoded using standard protocol decoders before recording into immutable security ledgers.",
+      "provenance": {
+        "source_uri": "project://goharbor-harbor/goharbor-harbor-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:23:06.841Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (goharbor-harbor)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `ee7abe7f`, PR `#24448`, Issue `#24447`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T10:23:45.222Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: goharbor-harbor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-learnings-quality-verification-intelligence-goharbor-harbor-lear.md",
+      "repository": "goharbor-harbor-learnings",
+      "content_hash": "dbbf59b3421cadcf493757c345d0bcb02f7cd95882dbbd8f435c8c3374208503",
+      "created_at": "2026-12-14T10:23:46.892Z"
     }
   }
 }

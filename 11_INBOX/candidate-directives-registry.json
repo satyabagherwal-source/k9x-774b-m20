@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T10:04:50.753Z",
+  "last_updated": "2026-12-14T10:23:46.548Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146255,6 +146255,101 @@
       "source_repo": "msasikanth-twine",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BCC5A7-drive-reader-page-edge-fade-color-and-to.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-JLS5",
+      "directive_title": "Lifetime-Bound Reader Guards Against Concurrent Query Engine Deadlocks",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JLS5-lifetime-bound-reader-guards-against-concurrent-query-engine-deadlocks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<SystemPathBuf, File>\"",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JLS7",
+      "directive_title": "Dynamic Threshold-Based Hybrid Inline Representation for Set Elements",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JLS7-dynamic-threshold-based-hybrid-inline-representation-for-set-elements.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GJB3",
+      "directive_title": "Dynamic Threshold-Based Hybrid Inline Representation for Set Elements",
+      "source_repo": "astral-sh/ruff",
+      "source_commit": "56fa04b1",
+      "staged_file": "11_INBOX/candidate-directives/CD-GJB3-dynamic-threshold-based-hybrid-inline-representation-for-set-elements.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KJB1",
+      "directive_title": "POSIX Inode Ownership and Mode Invariant Verification for Multi-Tenant Containers",
+      "source_repo": "goharbor-harbor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KJB1-posix-inode-ownership-and-mode-invariant-verification-for-multi-tenant-container.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-KJB0",
+      "directive_title": "Guarded Asynchronous Form Submission Against Incomplete State Initialization",
+      "source_repo": "goharbor-harbor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KJB0-guarded-asynchronous-form-submission-against-incomplete-state-initialization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ITAA",
+      "directive_title": "Guarded Asynchronous Form Submission Against Incomplete State Initialization",
+      "source_repo": "goharbor/harbor",
+      "source_commit": "ece8c780",
+      "staged_file": "11_INBOX/candidate-directives/CD-ITAA-guarded-asynchronous-form-submission-against-incomplete-state-initialization.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9907BE",
+      "directive_title": "Language Server Deadlock on Directory Deletion",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9907BE-language-server-deadlock-on-directory-de.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-JO8R",
+      "directive_title": "Decoupled Pipeline Moderation Boundary Verification Invariant",
+      "source_repo": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JO8R-decoupled-pipeline-moderation-boundary-verification-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-B2F6A2",
+      "directive_title": "Silent Privilege Escalation Hazard in New Member/Group Dialog (BUG-HARBOR-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goharbor-harbor",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B2F6A2-silent-privilege-escalation-hazard-in-ne.md",
       "staged_date": "2026-12-14"
     }
   ]

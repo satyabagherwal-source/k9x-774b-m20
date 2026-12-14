@@ -18895,3 +18895,8 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `36298edd` | Multi-dimensional audit evidence | 2026-12-14T10:04:40.488Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `2ab22eee` | Multi-dimensional audit evidence | 2026-12-14T10:04:43.745Z |
 | `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-14T10:04:44.927Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `56fa04b1` | Multi-dimensional audit evidence | 2026-12-14T10:20:38.808Z |
+| `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-14T10:21:09.639Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `ece8c780` | Multi-dimensional audit evidence | 2026-12-14T10:22:25.042Z |
+| `learn-dom-h-1c481cdd` | `project://astral-sh-ruff` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md` | 2026-12-14T10:23:01.907Z |
+| `learn-dom-k-5c0ada50` | `project://goharbor-harbor` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md` | 2026-12-14T10:23:45.283Z |

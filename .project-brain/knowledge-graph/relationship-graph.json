@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T09:05:32.516Z",
+  "updated_at": "2026-12-14T10:23:45.279Z",
   "statistics": {
-    "total_nodes": 970,
+    "total_nodes": 972,
     "total_edges": 352,
     "domain_distribution": {
       "D": 496,
       "M": 1,
-      "H": 239,
+      "H": 240,
       "J": 30,
-      "K": 82,
+      "K": 83,
       "L": 22,
       "G": 1,
       "F": 62,
@@ -21620,6 +21620,50 @@
       ],
       "created_at": "2026-12-14T09:05:32.516Z",
       "updated_at": "2026-12-14T09:05:32.516Z"
+    },
+    "DOM-H-1C481CDD": {
+      "id": "DOM-H-1C481CDD",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unterminated String Token Recovery Eating Outer Parentheses",
+      "summary": "In Python syntax, newlines inside f-strings that are not parenthesized inside a replacement field are illegal. When the lexer encountered `\\ -> Parser error recovery must be guarded by token depth boundaries; unmatched delimiters belong to outer grammatical frames if the lexical nest",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://astral-sh-ruff/astral-sh-ruff-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:22:29.809Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (astral-sh-ruff)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T10:23:01.902Z",
+      "updated_at": "2026-12-14T10:23:01.902Z"
+    },
+    "DOM-K-5C0ADA50": {
+      "id": "DOM-K-5C0ADA50",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Audit Log Principal Identity Smuggling and Drop (BUG-HARBOR-01)",
+      "summary": "Reliance on an unanchored, order-dependent regex (`regexp.MustCompile(\"principal=(.*?)&password\")`) over raw body strings instead of standar -> Structured payloads MUST be decoded using standard protocol decoders before recording into immutable security ledgers.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://goharbor-harbor/goharbor-harbor-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:23:06.841Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (goharbor-harbor)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-14T10:23:45.278Z",
+      "updated_at": "2026-12-14T10:23:45.278Z"
     }
   },
   "edges": [

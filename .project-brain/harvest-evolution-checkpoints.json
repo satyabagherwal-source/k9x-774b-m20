@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T10:04:51.483Z",
+  "last_updated": "2026-12-14T10:23:47.821Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T05:27:09.855Z",
@@ -433,8 +433,8 @@
       "staged_for_review": 1
     },
     "goharbor-harbor-learnings.md": {
-      "processed_at": "2026-12-11T15:49:38.197Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-14T10:23:45.344Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "unhappychoice-gitlogue-learnings.md": {
@@ -1448,8 +1448,8 @@
       "staged_for_review": 1
     },
     "astral-sh-ruff-learnings.md": {
-      "processed_at": "2026-12-12T15:32:06.653Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-14T10:23:01.907Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "hf-moonshotai-kimi-k3.1-pro-learnings.md": {
@@ -2783,9 +2783,9 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-12T14:41:07.850Z",
+      "processed_at": "2026-12-14T10:23:05.148Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-speridlabs-iris-3b-learnings.md": {
       "processed_at": "2026-12-12T14:51:42.166Z",
@@ -4863,7 +4863,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10710,
-  "total_canonical_promoted": 957,
-  "total_staged_for_review": 7929
+  "total_dossiers_evaluated": 10713,
+  "total_canonical_promoted": 959,
+  "total_staged_for_review": 7931
 }

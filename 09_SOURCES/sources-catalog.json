@@ -775,8 +775,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "7e43c6624857a2601e9423967a4596f4f64227bed1ec9bacc0f9b15371f694f4",
-    "lastHarvestedAt": "2026-12-12T14:40:51.602Z",
+    "contentHash": "29bc39f6b855ecaa87a60442889876a6d786f43698f7cd4bab657dc9535bdedd",
+    "lastHarvestedAt": "2026-12-14T10:21:09.639Z",
     "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "356a844f",
+    "sourceVersion": "ece8c780",
     "license": "Apache-2.0",
-    "contentHash": "24af1220f2a48d7a2896f67e0d5b6dd41012a91d9ff78c714d16366e409ec74b",
-    "lastHarvestedAt": "2026-12-11T15:49:22.459Z",
+    "contentHash": "b584e511bca1d71f288f1a0d69e2450b51ae1bb17e62417bf00199d225f6acd1",
+    "lastHarvestedAt": "2026-12-14T10:22:25.042Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "91da9cef",
+    "sourceVersion": "56fa04b1",
     "license": "MIT",
-    "contentHash": "4e525fd422d0e92b464d5d65579b426c9b5a2611b97aef5442231c607ef859f2",
-    "lastHarvestedAt": "2026-12-12T15:31:53.452Z",
+    "contentHash": "d50d6482b501d54dfeef8776d6343cd44f1385dab56204ea132c44f521580ff3",
+    "lastHarvestedAt": "2026-12-14T10:20:38.808Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {

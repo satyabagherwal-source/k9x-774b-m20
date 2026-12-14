@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T10:04:44.934Z",
-  "total_cycles_completed": 17772,
-  "total_learnings_persisted": 17772,
-  "total_rules_promoted": 15113,
+  "last_updated": "2026-12-14T10:22:25.126Z",
+  "total_cycles_completed": 17775,
+  "total_learnings_persisted": 17775,
+  "total_rules_promoted": 15121,
   "history": [
-    {
-      "timestamp": "2026-12-13T12:09:02.426Z",
-      "repository": "fastino/GLiNER2.5-Decide",
-      "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T12:09:04.379Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T12:09:17.236Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T12:23:21.311Z",
       "repository": "HemmingwayAI/Hemmingway-1",
@@ -1403,6 +1382,27 @@
       "repository": "facebook/sam3",
       "learningId": "learn-huggingface-facebook-sam3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T10:20:38.898Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T10:21:09.645Z",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T10:22:25.126Z",
+      "repository": "goharbor/harbor",
+      "learningId": "learn-github-goharbor-harbor",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

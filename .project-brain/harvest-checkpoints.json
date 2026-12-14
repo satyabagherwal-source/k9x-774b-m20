@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T10:04:44.937Z",
+  "last_updated": "2026-12-14T10:22:25.130Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1924,14 +1924,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "content_hash": "7e43c6624857a2601e9423967a4596f4f64227bed1ec9bacc0f9b15371f694f4",
-      "verified_at": "2026-12-12T14:40:51.613Z",
+      "content_hash": "29bc39f6b855ecaa87a60442889876a6d786f43698f7cd4bab657dc9535bdedd",
+      "verified_at": "2026-12-14T10:21:09.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:40:51.613Z"
+      "last_updated": "2026-12-14T10:21:09.648Z"
     },
     "slopus/happy": {
       "repository": "slopus/happy",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "24af1220f2a48d7a2896f67e0d5b6dd41012a91d9ff78c714d16366e409ec74b",
-      "verified_at": "2026-12-11T15:49:22.477Z",
+      "content_hash": "b584e511bca1d71f288f1a0d69e2450b51ae1bb17e62417bf00199d225f6acd1",
+      "verified_at": "2026-12-14T10:22:25.129Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:49:22.478Z"
+      "last_updated": "2026-12-14T10:22:25.129Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "4e525fd422d0e92b464d5d65579b426c9b5a2611b97aef5442231c607ef859f2",
-      "verified_at": "2026-12-12T15:31:53.464Z",
+      "content_hash": "d50d6482b501d54dfeef8776d6343cd44f1385dab56204ea132c44f521580ff3",
+      "verified_at": "2026-12-14T10:20:38.901Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:31:53.464Z"
+      "last_updated": "2026-12-14T10:20:38.901Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",

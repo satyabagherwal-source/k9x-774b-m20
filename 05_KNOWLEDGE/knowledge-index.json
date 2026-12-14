@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T10:04:51.221Z",
+  "last_updated": "2026-12-14T10:23:47.523Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35427,
+  "total_items": 35449,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225898,11 +225898,16 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "356a844f",
-      "content_hash": "24af1220f2a48d7a2896f67e0d5b6dd41012a91d9ff78c714d16366e409ec74b",
+      "source_version": "ece8c780",
+      "content_hash": "b584e511bca1d71f288f1a0d69e2450b51ae1bb17e62417bf00199d225f6acd1",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "POSIX Inode Ownership and Mode Invariant Verification for Multi-Tenant Containers",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 1683,
           "title": "fix typos",
@@ -225957,6 +225962,16 @@
           "number": 13516,
           "title": "preserve role list sorting after refresh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13967,
+          "title": "Robust Deterministic Parsing Over Regex for Structured Payloads",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13968,
+          "title": "Guarded Asynchronous Form Submission Against Incomplete State Initialization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225964,7 +225979,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:49:21.917Z",
+      "verified_at": "2026-12-14T10:22:24.687Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226018,10 +226033,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "09e7a9e4",
-      "content_hash": "13a52f5407f148699eb26235041d1676c2c566790adf1c000c2fa4fccc48d813",
+      "source_version": "ece8c780",
+      "content_hash": "3a359a4bf31046c3374b75f971f38413e27a762eafb543990674f75df7c3a6f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:23:58.191Z"
+      "persisted_at": "2026-12-14T10:22:26.833Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -226301,9 +226316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goharbor-harbor-learnings",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "05c0a6cb198004a7104ab2a5533f50de7a67122f90b79840c213fc3cc78fa3ca",
+      "content_hash": "95d935d46ed5039a2b2dd99ed8f81e1c3822bfe1b9680d5bc5e11cc0637f52f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:49:40.017Z"
+      "persisted_at": "2026-12-14T10:23:47.523Z"
     },
     "learn-huggingface-tongyi-mai-z-image-turbo": {
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -241997,11 +242012,16 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "91da9cef",
-      "content_hash": "4e525fd422d0e92b464d5d65579b426c9b5a2611b97aef5442231c607ef859f2",
+      "source_version": "56fa04b1",
+      "content_hash": "d50d6482b501d54dfeef8776d6343cd44f1385dab56204ea132c44f521580ff3",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "Lifetime-Bound Reader Guards Against Concurrent Query Engine Deadlocks",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8505,
           "title": "Use the shared diagnostic rendering order in Ruff",
@@ -242081,6 +242101,16 @@
           "number": 13713,
           "title": "[ty] Avoid a stack overflow for a capture after many match cases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13963,
+          "title": "Stack-Depth Qualified Lexer-Boundary Token Recovery",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13964,
+          "title": "Dynamic Threshold-Based Hybrid Inline Representation for Set Elements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242088,7 +242118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:31:52.977Z",
+      "verified_at": "2026-12-14T10:20:38.446Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242142,10 +242172,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "91da9cef",
-      "content_hash": "e9ea107fc17dab5bb563584bc31169e6e6bae03701604f5edea0107b0624a12b",
+      "source_version": "56fa04b1",
+      "content_hash": "b2e9eedfec3a90c03bf43010089054ed4368c6903f8f86d360ec933d30687098",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:31:54.692Z"
+      "persisted_at": "2026-12-14T10:20:40.454Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -242260,9 +242290,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c4bb547e1021f8e8112373a6ed65bc2aa222d3e892566eb15c2299f575bff8d",
+      "content_hash": "0174aaf1e244506a74a5c10b71f55b801230df537b795884fde9503663817686",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:32:10.591Z"
+      "persisted_at": "2026-12-14T10:23:04.857Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -250594,16 +250624,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "7e43c6624857a2601e9423967a4596f4f64227bed1ec9bacc0f9b15371f694f4",
+      "content_hash": "29bc39f6b855ecaa87a60442889876a6d786f43698f7cd4bab657dc9535bdedd",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13965,
+          "title": "Residual Stream Directional Orthogonalization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13966,
+          "title": "Decoupled Pipeline Moderation Boundary Verification Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T14:40:51.187Z",
+      "verified_at": "2026-12-14T10:21:09.301Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271995,10 +272036,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "91da9cef",
-      "content_hash": "82bfff1ed502e7d3c70fb6b25dd6eec371c90ce3d6f349ebb1012f15e367683e",
+      "source_version": "56fa04b1",
+      "content_hash": "6fcd40f40e3539a2a9a15d3d0d1891dcf24ed33f30d80bd57073f3e88e5a128b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:31:54.336Z"
+      "persisted_at": "2026-12-14T10:20:40.157Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -272008,9 +272049,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "b23489c1a6d9f52d93cf7d1ea5527f397bf2391d411a8bfb9756a0e995a4be0a",
+      "content_hash": "55f93f8208e44fd6f7573e7944b6811f08097343a59fa41b7405fef71d2b88e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:32:10.204Z"
+      "persisted_at": "2026-12-14T10:23:04.531Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -495214,6 +495255,282 @@
       "content_hash": "367b391821573359a7604bf5b73964b641d0236719816fcc41f5c7fa8d006812",
       "domain_letter": "I",
       "persisted_at": "2026-12-14T10:04:48.986Z"
+    },
+    "rule-13963": {
+      "learning_id": "rule-13963",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13963,
+      "title": "Stack-Depth Qualified Lexer-Boundary Token Recovery",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "56fa04b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T10:20:38.446Z"
+    },
+    "rule-13964": {
+      "learning_id": "rule-13964",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13964,
+      "title": "Dynamic Threshold-Based Hybrid Inline Representation for Set Elements",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "56fa04b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T10:20:38.446Z"
+    },
+    "candidate_directive-lifetime-bound-reader-guards-against-concurrent-query-engine-deadlocks": {
+      "item_id": "candidate_directive-lifetime-bound-reader-guards-against-concurrent-query-engine-deadlocks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JLS5-lifetime-bound-reader-guards-against-concurrent-query-engine-deadlocks.md",
+      "title": "Lifetime-Bound Reader Guards Against Concurrent Query Engine Deadlocks",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2977b9d9056090650197acc3e8c4eb301e9281f82c1479618ed510e8044322f6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T10:23:02.408Z"
+    },
+    "candidate_directive-stack-depth-qualified-lexer-boundary-token-recovery": {
+      "item_id": "candidate_directive-stack-depth-qualified-lexer-boundary-token-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JLS7-stack-depth-qualified-lexer-boundary-token-recovery.md",
+      "title": "Stack-Depth Qualified Lexer-Boundary Token Recovery",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "32db11708fcbb21193c91ad330d481cd6e586786a979555a0922e9b157c59a74",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T10:23:02.779Z"
+    },
+    "candidate_directive-dynamic-threshold-based-hybrid-inline-representation-for-set-elements": {
+      "item_id": "candidate_directive-dynamic-threshold-based-hybrid-inline-representation-for-set-elements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JLS7-dynamic-threshold-based-hybrid-inline-representation-for-set-elements.md",
+      "title": "Dynamic Threshold-Based Hybrid Inline Representation for Set Elements",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05694bf5d70a6a4849cd36cdd1529cbad3441f2a8359a1b8eb4174b0271a70b7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T10:23:04.191Z"
+    },
+    "rule-13965": {
+      "learning_id": "rule-13965",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13965,
+      "title": "Residual Stream Directional Orthogonalization Invariant",
+      "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T10:21:09.301Z"
+    },
+    "rule-13966": {
+      "learning_id": "rule-13966",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13966,
+      "title": "Decoupled Pipeline Moderation Boundary Verification Invariant",
+      "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T10:21:09.301Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-technical-construction-intell.md",
+      "title": "Technical Construction Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
+      "content_hash": "f20215e853e0db1413064862e5190bc770f4ba4c754e7351fdfb8e46ad34a3e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T10:21:10.253Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-qwen-image-2-1-turb": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-qwen-image-2-1-turb",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
+      "content_hash": "66e4b30f6a1cf9f21465748564b1ba532e2425a8b867bfdc9ecbde844b4d58d6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:21:10.572Z"
+    },
+    "rule-13967": {
+      "learning_id": "rule-13967",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13967,
+      "title": "Robust Deterministic Parsing Over Regex for Structured Payloads",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "ece8c780",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T10:22:24.687Z"
+    },
+    "rule-13968": {
+      "learning_id": "rule-13968",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13968,
+      "title": "Guarded Asynchronous Form Submission Against Incomplete State Initialization",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "ece8c780",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T10:22:24.687Z"
+    },
+    "candidate_directive-robust-deterministic-parsing-over-regex-for-structured-payloads": {
+      "item_id": "candidate_directive-robust-deterministic-parsing-over-regex-for-structured-payloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJB0-robust-deterministic-parsing-over-regex-for-structured-payloads.md",
+      "title": "Robust Deterministic Parsing Over Regex for Structured Payloads",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eac1547643afe46bbbf8f3e24898f4dd48e86b69b8df9cf528be56a66cc6ac7d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:23:45.853Z"
+    },
+    "candidate_directive-guarded-asynchronous-form-submission-against-incomplete-state-initialization": {
+      "item_id": "candidate_directive-guarded-asynchronous-form-submission-against-incomplete-state-initialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJB0-guarded-asynchronous-form-submission-against-incomplete-state-initialization.md",
+      "title": "Guarded Asynchronous Form Submission Against Incomplete State Initialization",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7efbe6f8661e65e785d90a187157f6cee4a068193b293099d8e7f49dbe9921b0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T10:23:46.205Z"
+    },
+    "candidate_directive-posix-inode-ownership-and-mode-invariant-verification-for-multi-tenant-container": {
+      "item_id": "candidate_directive-posix-inode-ownership-and-mode-invariant-verification-for-multi-tenant-container",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJB1-posix-inode-ownership-and-mode-invariant-verification-for-multi-tenant-container.md",
+      "title": "POSIX Inode Ownership and Mode Invariant Verification for Multi-Tenant Containers",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11efa45c10f905f4f3ddadd63a7d348325f1f04766b0e98bc529f918c5bb5160",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:23:46.548Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-goharbor-harbor-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-goharbor-harbor-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-quality-verification-intelligence-goharbor-harbor-core-invariant.md",
+      "title": "Quality & Verification Intelligence: goharbor/harbor Core Invariants",
+      "repository": "goharbor/harbor",
+      "source_version": "ece8c780",
+      "content_hash": "361424094de1511d5b900020c6bd63982772b666b0de5b233f101c94f08d767a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:22:26.324Z"
+    },
+    "agent_contract-agent-contract-goharbor-harbor-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-goharbor-harbor-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/goharbor-harbor-agent-contract-goharbor-harbor-autonomous-specialist-persona.md",
+      "title": "Agent Contract: goharbor/harbor Autonomous Specialist Persona",
+      "repository": "goharbor/harbor",
+      "source_version": "ece8c780",
+      "content_hash": "7e55bfbd506d59cd6dad10f69fae2b0166f874212267f297d32df9a4e8b6e15c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:22:26.594Z"
+    },
+    "candidate_directive-residual-stream-directional-orthogonalization-invariant": {
+      "item_id": "candidate_directive-residual-stream-directional-orthogonalization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JO8R-residual-stream-directional-orthogonalization-invariant.md",
+      "title": "Residual Stream Directional Orthogonalization Invariant",
+      "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6dee219c0a5ec709a586b3e918ce79e3dae50a6b25ffebe71a12767c7ee16ef8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T10:23:05.596Z"
+    },
+    "candidate_directive-decoupled-pipeline-moderation-boundary-verification-invariant": {
+      "item_id": "candidate_directive-decoupled-pipeline-moderation-boundary-verification-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JO8R-decoupled-pipeline-moderation-boundary-verification-invariant.md",
+      "title": "Decoupled Pipeline Moderation Boundary Verification Invariant",
+      "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d03c3c1f53baa82f504fd4d3c596a12bdf9cb3d1183c7de9d21b6e94684ba57b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:23:05.929Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-technical-construct.md",
+      "title": "Technical Construction Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
+      "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b42f6e342cab695e1ff902786044e1a7657bbb2473430faa64dab9b20df09f5d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T10:23:06.254Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-qwen-image-2-1-t": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-qwen-image-2-1-t",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-verification-protoc.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf8c0e498f0d13add70984d1746a4f89b352d119191998e22b6dc96b102e0d7a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:23:06.563Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-learnings-quality-verification-intelligence-goharbor-harbor-lear.md",
+      "title": "Quality & Verification Intelligence: goharbor-harbor-learnings Core Invariants",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dbbf59b3421cadcf493757c345d0bcb02f7cd95882dbbd8f435c8c3374208503",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:23:46.892Z"
+    },
+    "agent_contract-agent-contract-goharbor-harbor-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-goharbor-harbor-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/goharbor-harbor-learnings-agent-contract-goharbor-harbor-learnings-autonomous-sp.md",
+      "title": "Agent Contract: goharbor-harbor-learnings Autonomous Specialist Persona",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4716467e6ee048fad752a3075accb9932fa13468d9ec226e97bf2fba0e938398",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T10:23:47.224Z"
     }
   },
   "ai-builder-brain": {
