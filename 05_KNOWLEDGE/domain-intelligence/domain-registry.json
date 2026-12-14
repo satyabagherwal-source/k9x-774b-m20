@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T15:34:31.562Z",
-  "total_records": 4083,
+  "last_updated": "2026-12-14T15:50:24.678Z",
+  "total_records": 4084,
   "domains": {
     "A": {
       "total": 40,
@@ -3749,7 +3749,7 @@
       ]
     },
     "K": {
-      "total": 323,
+      "total": 324,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4073,7 +4073,8 @@
         "DOM-K-BCE2A11D",
         "domain_intelligence-quality-verification-intelligence-goharbor-harbor-core-invariants",
         "DOM-K-5C0ADA50",
-        "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-goharbor-harbor-learnings-core-invariants",
+        "DOM-K-5F7F04B9"
       ]
     },
     "L": {
@@ -10189,8 +10190,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "06166019d8ec17d37cce0475676a106472f40ff0c6bb7fd9e6f892c866066952",
-      "created_at": "2026-12-13T19:42:35.888Z"
+      "content_hash": "60005bd6bcb7d49c4a3ab1c27d2a19e879441ab1d5006570a4f816f9bf1445cc",
+      "created_at": "2026-12-14T15:49:28.088Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -16139,8 +16140,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "eb94d1eafe7c7b1147f3d0307da24121962aff6385ab6a4a8ba45a36bb8794fb",
-      "created_at": "2026-12-12T18:26:04.083Z"
+      "content_hash": "adbd3feaa477db8fd917eef187b69a69936217261da568f0b90950d6645f9324",
+      "created_at": "2026-12-14T15:49:26.803Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants",
@@ -16301,8 +16302,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-learnings-quality-verification-intelligence-kgateway-dev-k.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "d1b8f5d34a51e010ea510813775dc4a8f100472eded9e1607ef4558aee15e9e1",
-      "created_at": "2026-12-12T18:26:14.797Z"
+      "content_hash": "f97bbe65560a382a0455d57c818850b4431f10ff54967300f57b321ab8b413f9",
+      "created_at": "2026-12-14T15:50:24.678Z"
     },
     "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv",
@@ -21747,8 +21748,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-base-research-knowledge-intelligence-openmoss-team-m.md",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
-      "content_hash": "25b6d08a1c4f6faaabafec24708dccd6a9bae64f4fbfd516ff312386340c1239",
-      "created_at": "2026-12-12T18:40:12.963Z"
+      "content_hash": "85971c60d1df149adfc9176fca78beaf8e246815596c646ef961f8491ebfb3c5",
+      "created_at": "2026-12-14T15:49:15.916Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -21807,8 +21808,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-base-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
-      "content_hash": "d7614ce03ac219c7dbbe32202e6d6baca79a596adaf8b7c3fc84a506fdb3be71",
-      "created_at": "2026-12-12T18:40:26.608Z"
+      "content_hash": "ceff0b71b8740ad540831bcce470374fca38dd7f13ce371cd800c498772bd816",
+      "created_at": "2026-12-14T15:49:38.446Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -22577,8 +22578,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "27ca32253236bf503aa6e9b8a80eead119958f40871d4ef78e1665a772dd66ac",
-      "created_at": "2026-12-12T18:11:28.611Z"
+      "content_hash": "d83dba31f29dc5191468ae251293b7e4d903a02728effc5570ad6ae9c469d96d",
+      "created_at": "2026-12-14T15:49:32.148Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -38830,8 +38831,8 @@
       "title": "Quality & Verification Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xevrion-hatchzip-quality-verification-intelligence-xevrion-hatchzip-core-invaria.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "694e6a31ecdc0b194a8e0006b9604d1caf7179c313a3e0924e9c45e50b02189d",
-      "created_at": "2026-12-04T23:24:47.698Z"
+      "content_hash": "63d6e60313c1456fd533ccd9af437171a4e450f67e93466d614dcb0f7449beae",
+      "created_at": "2026-12-14T15:49:19.488Z"
     },
     "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -38839,8 +38840,8 @@
       "title": "Quality & Verification Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xevrion-hatchzip-learnings-quality-verification-intelligence-xevrion-hatchzip-le.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "e490b308550b3b31a0602c2203375a479b773b9278e9417da8fc11eed379d5f8",
-      "created_at": "2026-12-04T23:24:59.186Z"
+      "content_hash": "5c4cbf53f2aaee5e98777d30e5e45a0f3450bdedeefdd50e49038b0694b4aebd",
+      "created_at": "2026-12-14T15:49:37.122Z"
     },
     "DOM-F-6DD8B1FE": {
       "record_id": "DOM-F-6DD8B1FE",
@@ -72474,6 +72475,54 @@
       "repository": "parthjadhav-app-store-screenshots-learnings",
       "content_hash": "830dceba39fd3b8edd982f5496bddf424c136c03c0f1332a6dfc901890cad788",
       "created_at": "2026-12-14T15:34:31.562Z"
+    },
+    "DOM-K-5F7F04B9": {
+      "record_id": "DOM-K-5F7F04B9",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "L",
+          "id": "deployment_operations",
+          "name": "Deployment & Operations Intelligence"
+        }
+      ],
+      "title": "test: pull e2e istio images from docker.io/istio",
+      "content": "When implementing operations in `test/e2e/testutils/cluster/istio.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3d5fe5574e3adbae29339319bc61f486e220f682dc58764d24bc769e0ccf98be",
+      "summary": "Prevents defects observed in production commit `15b0f8b5`: test: pull e2e istio images from docker.io/istio. Unvalidated execution paths cau -> When implementing operations in `test/e2e/testutils/cluster/istio.go`, engineers MUST enforce rigorous boundary validation, safe state trans",
+      "provenance": {
+        "source_uri": "project://kgateway-dev-kgateway/kgateway-dev-kgateway-learnings.md",
+        "source_version": "15b0f8b5",
+        "observed_at": "2026-12-14T15:49:23.419Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kgateway-dev-kgateway)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kgateway-dev-kgateway"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "L"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.63,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T15:50:23.285Z"
     }
   }
 }

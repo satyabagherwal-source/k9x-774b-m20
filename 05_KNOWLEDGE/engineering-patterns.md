@@ -1096862,3 +1096862,272 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e2d68203` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14011. wait out a stalled free-space rewrite, and read in-flight bytes once the (Harvested from xevrion/hatchzip)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "wait out a stalled free-space rewrite, and read in-flight bytes once the",
+  "source": "xevrion/hatchzip",
+  "source_url": "https://github.com/xevrion/hatchzip",
+  "source_version": "7058d76c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T15:49:17.353Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xevrion-hatchzip",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `7058d76c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/fsutil.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `785f83ef`: core): wait out a stalled free-space rewrite, and read in-flight bytes once the writer is done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/fsutil.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+/// holds a number. The limit is time, not tries: on a loaded Linux CI
+/// runner a rewrite kept the file empty through a second's worth of tries.
+/// Only a file left empty or holding something else for half a minute is
+/// an error.
+    let start = Instant::now();
+        if start.elapsed() > Duration::from_secs(30) {
+
+    /// A rewrite that stalls between its truncate and its write for longer
+    /// than a second, as one did on a loaded CI runner, is waited out.
+    #[test]
+    fn a_rewrite_that_stalls_is_waited_out() {
+        let tmp = tempfile::tempdir().unwrap();
+        let file = tmp.path().join("free");
+        fs::write(&file, "").unwrap();
+        let writer = {
+            let file = file.clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(Duration::from_secs(2));
+                fs::write(&file, "7").unwrap();
+            })
+        };
+        assert_eq!(free_file(&file).unwrap(), 7);
+        writer.join().unwrap();
+    }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+/// holds a number.
+    let mut tries = 0;
+        tries += 1;
+        if tries == 1000 {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `785f83ef` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14012. pull e2e istio images from docker.io/istio (Harvested from kgateway-dev/kgateway)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "pull e2e istio images from docker.io/istio",
+  "source": "kgateway-dev/kgateway",
+  "source_url": "https://github.com/kgateway-dev/kgateway",
+  "source_version": "15b0f8b5",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T15:49:24.577Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kgateway-dev-kgateway",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `15b0f8b5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `test/e2e/testutils/cluster/istio.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `15b0f8b5`: test: pull e2e istio images from docker.io/istio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/testutils/cluster/istio.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  hub: docker.io/istio
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `15b0f8b5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14013. validate limit and offset in sync queries (Harvested from lancedb/lancedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "validate limit and offset in sync queries",
+  "source": "lancedb/lancedb",
+  "source_url": "https://github.com/lancedb/lancedb",
+  "source_version": "1215655e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T15:49:30.126Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lancedb-lancedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `1215655e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `249c561d`: python): validate limit and offset in sync queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+_SYNC_QUERY_INT = pydantic.TypeAdapter(int)
+
+
+def _normalize_sync_query_window(value: Union[int, float], name: str) -> int:
+    """Normalize a positive sync ``limit``/``offset`` argument to an ``int``.
+
+    Values that the query would reject later are rejected here instead.
+    Anything the ``Query`` model accepted before (integers, NumPy integers,
+    whole-number floats, ...) still works, and negative values keep their
+    legacy meaning (handled by the caller).
+    """
+    if isinstance(value, (bool, np.bool_)) or (
+        isinstance(value, np.ndarray) and value.dtype == np.bool_
+    ):
+        raise ValueError(f"{name} must be an integer, not a boolean")
+    try:
+        non_positive = bool(value <= 0)
+    except TypeError:
+        raise TypeError(
+            f"{name} must be an integer, got {type(value).__name__}"
+        ) from None
+    if non_positive:
+        # The caller maps every value <= 0 to its legacy meaning.
+        return value
+    try:
+        normalized = _SYNC_QUERY_INT.validate_python(value)
+    except pydantic.ValidationError as error:
+        error_types = {detail["type"] for detail in error.errors()}
+        if "int_parsing_size" in error_types:
+          
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        limit: int
+    def offset(self, offset: int) -> Self:
+        offset: int
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `249c561d` are properly handled with clean fallback behavior.

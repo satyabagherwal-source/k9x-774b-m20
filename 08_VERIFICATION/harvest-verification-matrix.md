@@ -18928,3 +18928,9 @@
 | `CYCLE-20261214-NWT5` | `2026-12-14T15:34:19.097Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14009` | Yes (`c4b6ff08...`) |
 | `CYCLE-20261214-O03D` | `2026-12-14T15:34:23.353Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1692` | Yes (`58a93ac2...`) |
 | `CYCLE-20261214-O0E9` | `2026-12-14T15:34:23.745Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14010` | Yes (`295ec236...`) |
+| `CYCLE-20261214-74E5` | `2026-12-14T15:49:15.389Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`9dc6b6cc...`) |
+| `CYCLE-20261214-76RH` | `2026-12-14T15:49:18.461Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14011` | Yes (`a080335a...`) |
+| `CYCLE-20261214-7CBE` | `2026-12-14T15:49:25.658Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14012` | Yes (`1c569043...`) |
+| `CYCLE-20261214-7DFT` | `2026-12-14T15:49:27.113Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`c3ee8ba5...`) |
+| `CYCLE-20261214-7GKU` | `2026-12-14T15:49:31.182Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14013` | Yes (`f9bfa9b0...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T15:50:23.357Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5F7F04B9` [Domain K] | Yes (`3d5fe557...`) |

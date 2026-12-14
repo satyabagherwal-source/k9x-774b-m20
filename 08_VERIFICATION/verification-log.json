@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-881L",
-    "timestamp": "2026-12-12T09:42:51.321Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a1a59d4f30ed9a5f6f9a4da85eeba3f286dbe880854dc453cd17c69d4a50acf3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-P9YO",
-    "timestamp": "2026-12-12T09:56:06.960Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-    "contentHash": "affa99def88c00a1ea0e37ffde0689362e313312156d7bf589e9509fc9b52fc6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-7IQN",
-    "timestamp": "2026-12-12T10:10:18.143Z",
-    "repository": "react/react-native-web",
-    "learningId": "learn-github-react-react-native-web",
-    "contentHash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-7P4Y",
-    "timestamp": "2026-12-12T10:10:26.434Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-9BXD",
-    "timestamp": "2026-12-12T10:11:42.625Z",
-    "repository": "medialab/xan",
-    "learningId": "learn-github-medialab-xan",
-    "contentHash": "5c70c4b9b4539840b2c2bd96c15f54d4ed1d3979a9245b87bbea111351b4150e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-DS1S",
     "timestamp": "2026-12-12T10:15:10.144Z",
     "repository": "autotrust/GEV-26B-Decide",
@@ -7490,6 +7415,81 @@
     "repository": "mitmproxy/mitmproxy",
     "learningId": "learn-github-mitmproxy-mitmproxy",
     "contentHash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-74E5",
+    "timestamp": "2026-12-14T15:49:15.389Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-Base",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+    "contentHash": "9dc6b6cc9ee5d2409a2577f54ebdf18c271f9b6ee3581a0134c25e881026e259",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-76RH",
+    "timestamp": "2026-12-14T15:49:18.461Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "a080335a64ef33ae61c793091bb1c6a40ff2fad6c5bdfc6c7404a0b1625a6e53",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7CBE",
+    "timestamp": "2026-12-14T15:49:25.658Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "1c5690430806d91179c09010e0847504e2a2509791ccdaca0094ed64c7ec3f68",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7DFT",
+    "timestamp": "2026-12-14T15:49:27.113Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "c3ee8ba5545e4ec6d98b5b80e8bf94c8ce26b0cc70382f036b859ecfe60f2579",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-7GKU",
+    "timestamp": "2026-12-14T15:49:31.182Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "f9bfa9b0607130029605d073d378f5478b7d1726dd64714a2133de3fbe7b8929",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

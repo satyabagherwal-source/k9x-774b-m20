@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T14:48:46.926Z",
+  "updated_at": "2026-12-14T15:50:23.350Z",
   "statistics": {
-    "total_nodes": 979,
-    "total_edges": 352,
+    "total_nodes": 980,
+    "total_edges": 354,
     "domain_distribution": {
       "D": 499,
       "M": 1,
       "H": 243,
       "J": 30,
-      "K": 83,
+      "K": 84,
       "L": 23,
       "G": 1,
       "F": 62,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 341,
+      "CONSTRAINED_BY_ARCHITECTURE": 343,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -21818,6 +21818,30 @@
       ],
       "created_at": "2026-12-14T14:48:46.926Z",
       "updated_at": "2026-12-14T14:48:46.926Z"
+    },
+    "DOM-K-5F7F04B9": {
+      "id": "DOM-K-5F7F04B9",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test: pull e2e istio images from docker.io/istio",
+      "summary": "Prevents defects observed in production commit `15b0f8b5`: test: pull e2e istio images from docker.io/istio. Unvalidated execution paths cau -> When implementing operations in `test/e2e/testutils/cluster/istio.go`, engineers MUST enforce rigorous boundary validation, safe state trans",
+      "confidence": 0.63,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kgateway-dev-kgateway/kgateway-dev-kgateway-learnings.md",
+        "source_version": "15b0f8b5",
+        "observed_at": "2026-12-14T15:49:23.419Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kgateway-dev-kgateway)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G",
+        "L"
+      ],
+      "created_at": "2026-12-14T15:50:23.350Z",
+      "updated_at": "2026-12-14T15:50:23.350Z"
     }
   },
   "edges": [
@@ -25340,6 +25364,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-37E10F32 [D] with Domain M",
       "created_at": "2026-12-13T21:08:38.320Z"
+    },
+    {
+      "id": "EDGE-CA9EFD6CBC14",
+      "sourceId": "DOM-K-5F7F04B9",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-5F7F04B9 [K] with Domain G",
+      "created_at": "2026-12-14T15:50:23.350Z"
+    },
+    {
+      "id": "EDGE-7068B9BA3964",
+      "sourceId": "DOM-K-5F7F04B9",
+      "targetId": "NODE-L-domain-bridge-l",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-5F7F04B9 [K] with Domain L",
+      "created_at": "2026-12-14T15:50:23.350Z"
     }
   ]
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T15:34:30.948Z",
+  "updated_at": "2026-12-14T15:49:36.082Z",
   "stats": {
-    "total_discovered": 18233,
-    "approved_pending_harvest": 17351,
+    "total_discovered": 18234,
+    "approved_pending_harvest": 17352,
     "harvested_count": 0,
     "rejected_count": 882,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17276,
+      "COMMUNITY_AND_EXPERT": 17277,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -394982,6 +394982,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
         "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-1D6F9C2E7377": {
+      "id": "SRC-1D6F9C2E7377",
+      "url": "https://github.com/user-attachments/assets/a40319ac-1cee-4c68-9994-bd665e91774a",
+      "title": "https://github.com/user-attachments/assets/a40319ac-1cee-4c68-9994-bd665e91774a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:49:36.082Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
       }
     }
   }

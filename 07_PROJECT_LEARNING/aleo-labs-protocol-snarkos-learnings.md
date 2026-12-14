@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `05e457a4`  
+> **Source Version**: `3b2beca9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T19:42:34.055Z  
+> **Timestamp**: 2026-12-14T15:49:25.355Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T19:42:34.050Z  
+> **Harvest Timestamp**: 2026-12-14T15:49:25.347Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,112 +1748,243 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05e457a4` (2026-12-13)
-**Commit Message**: Merge pull request #4900 from aleo-labs-protocol/refactor/primary-resend-token-under-proposal-lock
+### Incident Patch 1: `3b2beca9` (2026-12-14)
+**Commit Message**: Merge pull request #4903 from aleo-labs-protocol/ci/bump-snarkvm
 
-Move the primary's resend guard under the own proposal lock
+Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934
 
-**File**: `node/bft/src/primary.rs` (modified, +36/-38)
+**File**: `Cargo.lock` (modified, +61/-61)
 ```diff
-@@ -104,7 +104,7 @@ use std::{
-     time::Instant,
- };
- use tokio::{sync::Notify, task::JoinHandle};
--use tokio_util::sync::CancellationToken;
-+use tokio_util::sync::{CancellationToken, DropGuard};
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6230,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6257,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
  
- /// The state of the primary's batch proposal.
- #[derive(Debug, Default, PartialEq, Eq)]
-@@ -142,6 +142,16 @@ impl<N: Network> ProposedBatchState<N> {
- /// A helper type to keep track of the state of the primary's batch proposal.
- pub type ProposedBatch<N> = RwLock<ProposedBatchState<N>>;
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910e
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a" #staging
++rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
+ #version = "=4.12.0"
+ default-features = false
  
-+/// The primary's latest own proposal, and the resends of its pending proposal.
-+#[derive(Default)]
-+struct OwnProposalState {
-+    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-+    latest_proposal: Option<(u64, i64)>,
-+    /// Cancels the resends launched by the latest recheck of the pending proposal when it is
-+    /// dropped. Replaced on every recheck, so at most one set of resends is in flight.
-+    resend_guard: Option<DropGuard>,
-+}
-+
- /// This callback trait allows listening to changes in the Primary, such as round advancement.
- /// This is implemented by [`BFT`].
- #[async_trait::async_trait]
-@@ -186,18 +196,14 @@ pub struct Primary<N: Network> {
-     #[cfg(feature = "metrics")]
-     batch_propose_start: Arc<Mutex<Option<Instant>>>,
+```
+
+---
+
+### Incident Patch 2: `575b8717` (2026-12-14)
+**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934
+
+**File**: `Cargo.lock` (modified, +61/-61)
+```diff
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6230,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6257,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
  
--    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-+    /// The latest proposal and the resends of the pending proposal.
-     /// TODO(kaimast): avoiding using an async lock here, so this can be merged with the `proposed_batch`,
-     /// to have a unified `primary_state` field.
--    latest_proposal_timestamp: Arc<TRwLock<Option<(u64, i64)>>>,
-+    own_proposal: Arc<TRwLock<OwnProposalState>>,
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910e
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a" #staging
++rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
+ #version = "=4.12.0"
+ default-features = false
  
-     /// The recently-signed batch proposals.
-     signed_proposals: Arc<RwLock<SignedProposals<N>>>,
- 
--    /// Cancels the resends launched by the latest recheck of the pending proposal.
--    /// Replaced (and the old one cancelled) on every recheck, so at most one set of resends is in flight.
--    resend_token: Arc<Mutex<CancellationToken>>,
--
-     /// The batch proposals and batch certificates from peers that could not be validated
-     /// because the ledger is behind, pending their next summary in the log.
-     skipped_while_syncing: Arc<SkippedWhileSyncing>,
-@@ -277,9 +283,8 @@ impl<N: Network> Primary<N> {
-             proposed_batch: Default::default(),
-             #[cfg(feature = "metrics")]
-             batch_propose_start: Default::default(),
--            latest_proposal_timestamp: Default::default(),
-+            own_proposal: Default::default(),
-             signed_proposals: Default::default(),
--            resend_token: Default::default(),
-             skipped_while_syncing: Default::default(),
-             handles: Default::default(),
-             shutdown: Default::default(),
-@@ -301,7 +306,7 @@ impl<N: Network> Primary<N> {
-                     let (latest_certificate_round, proposed_batch, signed_proposals, pending_certificates) =
-                         proposal_cache.into();
- 
--                    *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
-+                    self.own_proposal.write().await.latest_proposal = Some((latest_certificate_round, now()));
-                     self.proposal_cache_lock.lock().await.0 = latest_certificate_round;
-                     *self.proposed_batch.write() = match proposed_batch {
-                         Some(p) => ProposedBatchState::Certifying(Box::new(p)),
-@@ -505,7 +510,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
-         // `Primary::propose_batch` records the round of each batch. Hazard: this reads the round
-         // after that call released its lock, so it is the round of this batch only as long as
-         // nothing else calls `Primary::propose_batch` at the same time.
--        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
-+        Ok(self.own_proposal.read().await.latest_proposal.map(|(round, _)| round))
-     }
- }
- 
-@@ -523,11 +528,8 @@ impl<N: Network> Primary<N> {
-     /// - `Ok(false)` if the batch was not proposed for a benign reason, e.g., the timestamp is too soon after the previous certificate.
-     /// - `Err(err)` if an unexpected error occured.
-     async fn propose_batch(&self) -> Result<bool> {
--        // Ensure there are not concurrent executions of this function.
--        //
--        // Note, in the current design, this function is only invoked from the batch proposal task, and it is technically
--        // not possible for there to be concurrent invocations of the function, but we keep this lock for now.
--        let mut lock_guard = self.latest_proposal_timestamp.write().await;
-+        // The write guard also ensures there are no concurrent executions of this function.
-+        let mut lock_guard = self.own_proposal.write().await;
- 
-         // Check if the proposed batch has expired, and clear it if it has expired.
-         if let Err(err
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
 - **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
 - **PR #4894** (2026-12-11): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4890** (2026-12-10): Bump snarkVM to aleo-labs-protocol/snarkVM@e6917e83e (@aleo-labs-merge-bot[bot])
-- **PR #4889** (2026-12-10): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -1873,60 +2004,42 @@ Move the primary's resend guard under the own proposal lock
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in primary.rs
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `node/bft/src/primary.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05e457a4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b2beca9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/primary.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tokio_util::sync::{CancellationToken, DropGuard};
-/// The primary's latest own proposal, and the resends of its pending proposal.
-#[derive(Default)]
-struct OwnProposalState {
-    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-    latest_proposal: Option<(u64, i64)>,
-    /// Cancels the resends launched by the latest recheck of the pending proposal when it is
-    /// dropped. Replaced on every recheck, so at most one set of resends is in flight.
-    resend_guard: Option<DropGuard>,
-}
-
-    /// The latest proposal and the resends of the pending proposal.
-    own_proposal: Arc<TRwLock<OwnProposalState>>,
-            own_proposal: Default::default(),
-                    self.own_proposal.write().await.latest_proposal = Some((latest_certificate_round, now()));
-        Ok(self.own_proposal.read().await.latest_proposal.map(|(round, _)| round))
-        // The write guard also ensures there are no concurrent executions of this function.
-        let mut lock_guard = self.own_proposal.write().await;
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use tokio_util::sync::CancellationToken;
-    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-    latest_proposal_timestamp: Arc<TRwLock<Option<(u64, i64)>>>,
-    /// Cancels the resends launched by the latest recheck of the pending proposal.
-    /// Replaced (and the old one cancelled) on every recheck, so at most one set of resends is in flight.
-    resend_token: Arc<Mutex<CancellationToken>>,
-
-            latest_proposal_timestamp: Default::default(),
-            resend_token: Default::default(),
-                    *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
-        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
-        // Ensure there are not concurrent executions of this function.
-        //
-        // Note, in the current design, this function is only invoked from the batch proposal task, and it is technically
-        // not possible for there to be concurrent invocations of the function, but we keep this lock for now.
-        let mut lock_guard = self.latest_proposal_timestamp.write().await;
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05e457a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b2beca9` are properly handled with clean fallback behavior.

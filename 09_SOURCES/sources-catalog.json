@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "05e457a4",
+    "sourceVersion": "3b2beca9",
     "license": "Apache-2.0",
-    "contentHash": "2679b0d66cbe5ba553e869b435aa2c1a266ee03b8a36c80b269497c87de466ef",
-    "lastHarvestedAt": "2026-12-13T19:42:35.250Z",
+    "contentHash": "c3ee8ba5545e4ec6d98b5b80e8bf94c8ce26b0cc70382f036b859ecfe60f2579",
+    "lastHarvestedAt": "2026-12-14T15:49:27.120Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "12df3f2d4c8c23ac5734ea262cb8040e81ae144322d71b7c7e414e4bd7fe1fbc",
-    "lastHarvestedAt": "2026-12-12T18:40:12.531Z",
+    "contentHash": "9dc6b6cc9ee5d2409a2577f54ebdf18c271f9b6ee3581a0134c25e881026e259",
+    "lastHarvestedAt": "2026-12-14T15:49:15.395Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {
@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "150b9ef4",
+    "sourceVersion": "15b0f8b5",
     "license": "Apache-2.0",
-    "contentHash": "d76989ae946c1865eacffcbdb1554f44340e237e56e8dc05c183d7460f23dab4",
-    "lastHarvestedAt": "2026-12-12T18:26:03.229Z",
+    "contentHash": "1c5690430806d91179c09010e0847504e2a2509791ccdaca0094ed64c7ec3f68",
+    "lastHarvestedAt": "2026-12-14T15:49:25.665Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "d7575307",
+    "sourceVersion": "1215655e",
     "license": "Apache-2.0",
-    "contentHash": "a65ebeddd64236da16d0670324e33f9a0953b09ec14b9c805f5bf030b3ff3076",
-    "lastHarvestedAt": "2026-12-13T12:09:17.229Z",
+    "contentHash": "f9bfa9b0607130029605d073d378f5478b7d1726dd64714a2133de3fbe7b8929",
+    "lastHarvestedAt": "2026-12-14T15:49:31.188Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "9cb01d59",
+    "sourceVersion": "7058d76c",
     "license": "Apache-2.0",
-    "contentHash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
-    "lastHarvestedAt": "2026-12-12T19:41:24.216Z",
+    "contentHash": "a080335a64ef33ae61c793091bb1c6a40ff2fad6c5bdfc6c7404a0b1625a6e53",
+    "lastHarvestedAt": "2026-12-14T15:49:18.467Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "be93e566",
+  "source_version": "1215655e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T18:11:28.190Z",
+  "timestamp": "2026-12-14T15:49:31.717Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `be93e566`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T18:11:28.190Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `1215655e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T15:49:31.717Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T18:11:25.785Z  
+> **Harvest Timestamp**: 2026-12-14T15:49:29.043Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12076 stars
+- **Stars / Engagement**: 12084 stars
 
 ---
 
@@ -253,6 +253,36 @@ pub fn schema_to_buffer(schema: &Schema) -> napi::Result<Buffer> {
     Ok(Buffer::from(writer.into_inner().map_err(|e| {
         napi::Error::from_reason(format!("Failed to get IPC file: {}", e))
     })?))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    use arrow_schema::{DataType, Field, Schema};
+
+    use super::{schema_to_buffer, validate_arrow_extension_schemas};
+
+    #[test]
+    fn validate_arrow_extension_schemas_checks_ipc_declarations() {
+        let schema = |extension: &str| {
+            let field = Field::new("payload", DataType::Binary, true).with_metadata(HashMap::from(
+                [("ARROW:extension:name".to_owned(), extension.to_owned())],
+            ));
+            schema_to_buffer(&Schema::new(vec![field])).unwrap()
+        };
+
+        validate_arrow_extension_schemas(schema("test.source"), schema("test.source")).unwrap();
+
+        let error = validate_arrow_extension_schemas(schema("test.source"), schema("test.target"))
+            .expect_err("conflicting extension declarations must be rejected");
+        assert!(
+            error
+                .reason
+                .contains("conflicting Arrow extension for field 'payload'"),
+            "{error}"
+        );
+    }
 }
 
 ```
@@ -738,6 +768,8 @@ def _normalize_create_namespace_mode(mode: Optional[str]) -> Optional[str]:
     """Normalize create namespace mode to lowercase (API expects lowercase)."""
     if mode is None:
         return None
+    if not isinstance(mode, str):
+        raise TypeError(f"mode must be a str or None, got {type(mode).__name__}")
     normalized = mode.lower()
     if normalized not in _CREATE_NAMESPACE_MODES:
         raise ValueError(
@@ -751,6 +783,8 @@ def _normalize_drop_namespace_mode(mode: Optional[str]) -> Optional[str]:
     """Normalize drop namespace mode to uppercase (API expects uppercase)."""
     if mode is None:
         return None
+    if not isinstance(mode, str):
+        raise TypeError(f"mode must be a str or None, got {type(mode).__name__}")
     normalized = mode.upper()
     if normalized not in _DROP_NAMESPACE_MODES:
         raise ValueError(
@@ -763,6 +797,10 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
     """Normalize drop namespace behavior to uppercase (API expects uppercase)."""
     if behavior is None:
         return None
+    if not isinstance(behavior, str):
+        raise TypeError(
+            f"behavior must be a str or None, got {type(behavior).__name__}"
+        )
     normalized = behavior.upper()
     if normalized not in _DROP_NAMESPACE_BEHAVIORS:
         raise ValueError(
@@ -1085,6 +1123,7 @@ def is_vector_column(data_type: pa.DataType) -> bool:
     -------
     bool: True if the column is a vector column.
     """
+    data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type) and (
         pa.types.is_floating(data_type.value_type)
         or pa.types.is_uint8(data_type.value_type)
@@ -1096,6 +1135,7 @@ def is_vector_column(data_type: pa.DataType) -> bool:
 
 
 def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
+    data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type):
         return data_type.list_size
     if pa.types.is_list(data_type):
@@ -1121,10 +1161,7 @@ def _validate_query_vector(query: Any) -> None:
     if isinstance(query, np.ndarray):
         if query.size == 0:
             raise ValueError("Query vector must not be empty")
-        if (
-            query.dtype == object
-            and query.ndim == 1
-            and len(query) 
+
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1372,11 +1409,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5675** (2026-12-12): **fix(python): preserve embeddings on staged overwrite**
-  *Symptoms*: ## Summary  Python staged overwrites on Embedded discarded the table's embedding configuration. A text-only write could commit successfully and remove the vector column. This is the staged counterpart to the ordinary overwrite fix in #5568.  Reuse ordinary overwrite preprocessing for Embedded staged writes, including reopened worker handles. Enterprise staged overwrites still skip embedding inheritance because their upload requires empty top-level schema metadata.  ## Validation  - Both regression cases failed on main with a freshly built native extension. - Embedding and staged-write suites plus two local Enterprise mock checks passed with the fix (212 passed, 12 skipped). - Ruff format and lint passed for the changed files. Repository-wide Ruff and Python type check reported the same diagnostics as main. 
+- **Issue #5761** (2026-12-14): **fix(python): infer rank-1 FixedShapeTensorType vector columns in search**
+  *Symptoms*: ## Summary  Unwrap rank-1 `pa.FixedShapeTensorType` extension types in `is_vector_column()` and `infer_vector_column_dim()` (`python/python/lancedb/util.py`).  ### Problem Other vector-validation helpers in `python/python/lancedb/util.py` already call `_unwrap_rank1_tensor_type(data_type)`, but `is_vector_column()` and `infer_vector_column_dim()` checked `pa.types.is_fixed_size_list(data_type)` directly. As a result, calling `table.search(query)` / `async_table.search(query)` without an explicit `vector_column_name` on a table storing a rank-1 `pa.FixedShapeTensorType` vector column failed to detect the column (raising `ValueError: There is no vector column in the data` or picking a wrong-dimension sibling vector column).  ### Changes - Call `_unwrap_rank1_tensor_type(data_type)` at the top of `is_vector_column()` and `infer_vector_column_dim()` in `python/python/lancedb/util.py`. - Add `test_search_infers_rank_one_tensor_column` (parametrized over `with_other_vector=[False, True]`) in `python/python/tests/test_table.py`.  ### Verification - `pytest python/python/tests/test_table.py -k "test_search_infers_rank_one_tensor_column or test_search_with_schema_inf or test_search_infers_single_nested_vector"`: 5 passed (both new cases fail before fix, pass after). - `ruff check` and `ruff format --check` pass on both modified files.
 
-- **Issue #5674** (2026-12-12): **fix(python): skip null texts in OpenAI reranking**
-  *Symptoms*: Filter null text before numbering documents so scores stay with the right rows. If every text is null, skip the request.  Built from source. Reranker and query tests passed locally, with 783 passed and 27 skipped. One slow test was excluded.  Fixes #5672 
+- **Issue #5759** (2026-12-14): **fix(python): accept a single name and any iterable in wait_for_index**
+  *Symptoms*: This PR fixes [issue #5758](https://github.com/lancedb/lancedb/issues/5758).  ## Summary  Normalize `wait_for_index` index names before calling the native binding so the Python API accepts the inputs described by its signature and documentation.  ## Changes  - Treat a single string as one index name. - Materialize other `Iterable[str]` inputs, including generators, into a list for the native `Vec<String>` parameter. The synchronous wrappers (Embedded and Enterprise) do this in the caller's thread before entering the shared background loop, so a generator can safely call synchronous table methods such as `list_indices()`; `AsyncTable.wait_for_index` uses the same helper. - Annotate `index_names` as `Union[str, Iterable[str]]` on the sync and async table classes (Embedded and Enterprise), and clarify the sync and async docstrings. - Add Embedded sync (single name, and a generator that calls `table.list_indices()`, guarded by a thread timeout so a deadlock fails instead of hanging) and async (generator) regression tests, and run the existing Enterprise `wait_for_index` timeout test with a list, a single name and a generator (the timeout message lists `["id_idx"]`, not single characters).  Not changed (pre-existing): an empty iterable still returns at once, as it does on main.  ## Node parity  The Node.js SDK's analogous path does not have the same issue. Its public `waitForIndex` signature requires `string[]`, and that array is forwarded to the native `Vec<String>` binding.  ## 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1393,474 +1430,687 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f0cb355` (2026-12-12)
-**Commit Message**: fix(python): validate limit and offset in async queries (#5661)
+### Incident Patch 1: `249c561d` (2026-12-13)
+**Commit Message**: fix(python): validate limit and offset in sync queries (#5716)
+
+This PR fixes [issue
+#5715](https://github.com/lancedb/lancedb/issues/5715).
 
 ## Summary
 
-`AsyncStandardQuery.limit()` and `offset()` now validate their argument
-in Python before it reaches the native `u32` methods, following the
-contract `max_results()` already uses on the same builder. `True` is no
-longer accepted as `1`, and floats, negative values and values above
-`4294967295` get an error that names the option.
-
-Fixes #5660
+The sync query builder's `limit()` and `offset()` now check their
+argument when called, as the async builder does since #5661. Before
+this, `limit(True)` returned one row, `offset(True)` skipped one row,
+`limit(2.5)` failed only at execution with a pydantic `ValidationError`
+for `Query`, `limit("3")` raised a bare comparison `TypeError`, and
+`limit(2**40)` failed only at execution with a native `OverflowError`.
 
 ## What changed
 
-- New `_validate_u32_query_option(value, name)` next to
-`_validate_max_results` in `python/python/lancedb/query.py`:
-`ValueError("<name> must be a non-negative integer")` for bools,
-non-integers and negatives; `OverflowError("<name> exceeds maximum
-supported value (4294967295)")` above `u32`. Integer-like values
-(`operator.index`, e.g. `numpy.int64`) are still accepted.
-- `AsyncStandardQuery.limit` and `offset` call it before changing
-builder state, so a rejected call leaves the query usable.
-- Tests in `python/python/tests/test_query.py`: each rejected value for
-both methods with the exact message (and a later valid `limit(1)` still
-runs), plus accepted values `0`, `2**32 - 1` and `numpy.int64(3)`.
+- New helper `_normalize_sync_query_window` in `query.py`, used by
+`LanceQueryBuilder.limit` / `offset` (so also the vector and hybrid
+builders) and by the FTS and plain-scan `limit` overrides (before their
+`limit == 0` checks). For a positive value it applies the same lax `int`
+conversion the `Query` model already applied at execution, so the error
+now comes at call time:
+- booleans (including `np.bool_` and boolean 0-d arrays): `ValueError`
+(`limit must be an integer, not a boolean`)
+- values that are not whole numbers (`2.5`, `nan`, `Decimal("2.5")`):
+`ValueError` (`limit must be a whole number, got 2.5
 
-## Testing
-
-- New tests on main without the fix: 8 f
-
-**File**: `python/python/lancedb/query.py` (modified, +17/-0)
+**File**: `python/python/lancedb/query.py` (modified, +84/-3)
 ```diff
-@@ -1166,6 +1166,7 @@ def _inner_query_projection(inner: Any) -> QueryProjection:
+@@ -1236,6 +1236,52 @@ def _validate_u32_query_option(value: int, name: str) -> int:
+     return value
  
  
- _U64_MAX = (1 << 64) - 1
-+_U32_MAX = (1 << 32) - 1
- _USIZE_MAX = min(_U64_MAX, sys.maxsize * 2 + 1)
- _REMOTE_SCAN_MEMORY_ERROR = (
-     "local scan memory bounds (io_buffer_size, batch_readahead, "
-@@ -1221,6 +1222,20 @@ def _validate_max_results(max_results: int) -> int:
-     return max_results
- 
- 
-+def _validate_u32_query_option(value: int, name: str) -> int:
-+    if isinstance(value, bool):
-+        raise ValueError(f"{name} must be a non-negative integer")
++_SYNC_QUERY_INT = pydantic.TypeAdapter(int)
++
++
++def _normalize_sync_query_window(value: Union[int, float], name: str) -> int:
++    """Normalize a positive sync ``limit``/``offset`` argument to an ``int``.
++
++    Values that the query would reject later are rejected here instead.
++    Anything the ``Query`` model accepted before (integers, NumPy integers,
++    whole-number floats, ...) still works, and negative values keep their
++    legacy meaning (handled by the caller).
++    """
++    if isinstance(value, (bool, np.bool_)) or (
++        isinstance(value, np.ndarray) and value.dtype == np.bool_
++    ):
++        raise ValueError(f"{name} must be an integer, not a boolean")
 +    try:
-+        value = _as_index(value)
++        non_positive = bool(value <= 0)
 +    except TypeError:
-+        raise ValueError(f"{name} must be a non-negative integer") from None
-+    if value < 0:
-+        raise ValueError(f"{name} must be a non-negative integer")
-+    if value > _U32_MAX:
++        raise TypeError(
++            f"{name} must be an integer, got {type(value).__name__}"
++        ) from None
++    if non_positive:
++        # The caller maps every value <= 0 to its legacy meaning.
++        return value
++    try:
++        normalized = _SYNC_QUERY_INT.validate_python(value)
++    except pydantic.ValidationError as error:
++        error_types = {detail["type"] for detail in error.errors()}
++        if "int_parsing_size" in error_types:
++            # Pydantic rejects some whole-number floats before returning an int.
++            normalized = int(value)
++        else:
++            try:
++                positive_infinity = math.isinf(value) and value > 0
++            except (TypeError, ValueError):
++                positive_infinity = False
++            if positive_infinity:
++                raise OverflowError(
++                    f"{name} exceeds maximum supported value ({_U32_MAX})"
++                ) from None
++            raise ValueError(f"{name} must be a whole number, got {value!r}") from None
++    if normalized > _U32_MAX:
 +        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
-+    return value
++    return normalized
 +
 +
  def _has_scan_memory_bounds(
      io_buffer_size: Optional[int],
      batch_readahead: Optional[int],
-@@ -7177,6 +7192,7 @@ def limit(self, limit: int) -> Self:
-         By default, a plain search has no limit.  If this method is not
-         called then every valid row from the table will be returned.
+@@ -2952,8 +2998,11 @@ def limit(self, limit: Union[int, None]) -> Self:
+ 
+         Parameters
+         ----------
+-        limit: int
++        limit: int or None
+             The maximum number of results to return.
++            Pass an integer (or an integer-like object such as a NumPy integer,
++            or a whole-number float) up to 4294967295 (2**32 - 1). ``None`` and
++            values <= 0 keep their existing meaning.
+             The default query limit is 10 results.
+             For ANN/KNN queries, you must specify a limit.
+             For plain searches, all records are returned if limit not set.
+@@ -2967,7 +3016,20 @@ def limit(self, limit: Union[int, None]) -> Self:
+         -------
+         LanceQueryBuilder
+             The LanceQueryBuilder object.
++
++        Raises
++        ------
++        ValueError
++            If the value is a boolean or a number that is not a whole number,
++            or if the query is a vector query and the value is ``None`` or <= 0.
++        TypeError
++            If the value cannot be compared with a number, such as a string.
++            Pass an ``int`` instead.
++        OverflowError
++            If the value exceeds 4294967295 (2**32 - 1).
          """
-+        limit = _validate_u32_query_option(limit, "limit")
-         self._explicit_limit = True
-         self._inner.limit(limit)
++        if limit is not None:
++            limit = _normalize_sync_query_window(limit, "limit")
+         if limit is None or limit <= 0:
+             if isinstance(self, LanceVectorQueryBuilder):
+                 raise ValueError("Limit is required for ANN/KNN queries")
+@@ -2980,19 +3042,34 @@ def limit(self, limit: Union[int, None]) -> Self:
+             self._explicit_limit = True
          return self
-@@ -7190,6 +7206,7 @@ def offset(self, offset: int) -> Self:
-         offset: int
+ 
+-    def offset(self, offset: int) -> Self:
++    def offset(self, offset: Union[int, None]) -> Self:
+         """Set the offset for the results.
+ 
+         Parameters
+         ----------
+-        offset: int
++        offset: int or None
              The offset to start fetching results from.
++            Pass an integer (or an integer-like object such as a NumPy integer,
++            or a whole-number float) up to 4294967295 (2**32 - 1). ``None`` and
++            values <= 0 mean no offset.
+ 
+         Returns
+         -------
+         LanceQueryBuilder
+             The LanceQueryBuilder object.
++
++        Raises
++        ------
++        ValueError
++            If the value is a boolean or a number that is not a whole number.
++        TypeError
++            If the value cannot be compared with a number, such as a string.
++            Pass an ``int`` instead.
++        OverflowError
++            If the value exceeds 4294967295 (2**32 - 1).
          """
-+        offset = _validate_u32_query_option(offset, "offset")
-         self._explicit_offset = True
-         self._inner.offset(offset)
-         return self
++        if offset is not None:
++            offset = _normalize_sync_query_window(offset, "offset")
+         if offset is None or offset <= 0:
+             self._offset = 0
+             if offset is not None:
+@@ -4516,6 +4593,8 @@ def __init__(
+     de
 ```
 
-**File**: `python/python/tests/test_query.py` (modified, +58/-0)
+**File**: `python/python/tests/test_query.py` (modified, +133/-0)
 ```diff
-@@ -2132,6 +2132,64 @@ async def check_query(
+@@ -4,8 +4,11 @@
+ from typing import List, Union
+ import unittest.mock as mock
+ from datetime import timedelta
++from decimal import Decimal
++from fractions import Fraction
+ from pathlib import Path
+ import random
++import warnings
+ 
+ import lancedb
+ from lancedb.arrow import AsyncRecordBatchReader
+@@ -32,6 +35,7 @@
+     ColumnOrdering,
+     LanceEmptyQueryBuilder,
+     LanceFtsQueryBuilder,
++    LanceHybridQueryBuilder,
+     LanceVectorQueryBuilder,
+     MatchQuery,
+     PhraseQuery,
+@@ -2162,6 +2166,135 @@ async def check_query(
          assert num_rows == expected_num_rows
  
  
-+@pytest.mark.asyncio
++@pytest.mark.parametrize("method", ["limit", "offset"])
 +@pytest.mark.parametrize(
-+    ("method", "value", "error", "message"),
++    ("value", "error", "message"),
 +    [
-+        ("limit", True, ValueError, "limit must be a non-negative integer"),
-+        ("limit", 1.5, ValueError, "limit must be a non-negative integer"),
-+        ("limit", -1, ValueError, "limit must be a non-negative integer"),
++        (True, ValueError, "{} must be an integer, not a boolean"),
++        (False, ValueError, "{} must be an integer, not a boolean"),
++        (np.bool_(True), ValueError, "{} must be an integer, not a boolean"),
++        (np.array(True), ValueError, "{} must be an integer, not a boolean"),
++        (2.5, ValueError, "{} must be a whole number, got 2.5"),
++        (float("nan"), ValueError, "{} must be a whole number, got nan"),
 +        (
-+            "limit",
-+            2**32,
++            float("inf"),
 +            OverflowError,
-+            "limit exceeds maximum supported value (4294967295)",
++            "{} exceeds maximum supported value (4294967295)",
 +        ),
-+        ("offset", True, ValueError, "offset must be a non-negative integer"),
-+        ("offset", 1.5, ValueError, "offset must be a non-negative integer"),
-+        ("offset", -1, ValueError, "offset must be a non-negative integer"),
++        (1e20, OverflowError, "{} exceeds maximum supported value (4294967295)"),
++        (1e30, OverflowError, "{} exceeds maximum supported value (4294967295)"),
++        ("3", TypeError, "{} must be an integer, got str"),
++        (Decimal("2.5"), ValueError, "{} must be a whole number, got Decimal('2.5')"),
++        (2**32, OverflowError, "{} exceeds maximum supported value (4294967295)"),
 +        (
-+            "offset",
-+            2**32,
++            float(2**32),
 +            OverflowError,
-+            "offset exceeds maximum supported value (4294967295)",
++            "{} exceeds maximum supported value (4294967295)",
 +        ),
 +    ],
 +)
-+async def test_async_query_limit_offset_validation(
-+    table_async: AsyncTable, method, value, error, message
-+):
-+    query = table_async.query()
++def test_sync_query_limit_offset_validation(method, value, error, message):
++    query = LanceEmptyQueryBuilder(mock.Mock())
 +    with pytest.raises(error) as exc_info:
 +        getattr(query, method)(value)
-+    assert str(exc_info.value) == message
++    assert str(exc_info.value) == message.format(method)
 +
-+    result = await query.limit(1).to_arrow()
-+    assert result.num_rows == 1
++    assert query.limit(1)._limit == 1
++
++
++@pytest.mark.parametrize("method", ["limit", "offset"])
++def test_sync_query_limit_offset_rejects_float32_above_u32(method):
++    query = LanceEmptyQueryBuilder(mock.Mock())
++
++    with pytest.raises(
++        OverflowError, match=f"{method} exceeds maximum supported value"
++    ):
++        getattr(query, method)(np.float32(2**32))
++
++
++@pytest.mark.parametrize("method", ["limit", "offset"])
++def test_sync_query_limit_offset_accepts_float16_without_warning(method):
++    query = LanceEmptyQueryBuilder(mock.Mock())
++
++    with warnings.catch_warnings():
++        warnings.simplefilter("error")
++        assert getattr(query, method)(np.float16(3)) is query
++
++    stored = getattr(query, f"_{method}")
++    assert type(stored) is int
++    assert stored == 3
++
++
++@pytest.mark.parametrize("method", ["limit", "offset"])
++@pytest.mark.parametrize(
++    "value",
++    [
++        np.int64(3),
++        2**32 - 1,
++        3.0,
++        np.float32(3.0),
++        np.float64(3.0),
++        np.array(3.0),
++        Decimal("3"),
++        Fraction(3, 1),
++    ],
++)
++def test_sync_query_limit_offset_accepts_integer_like_u32_values(method, value):
++    query = LanceEmptyQueryBuilder(mock.Mock())
++    assert getattr(query, method)(value) is query
++
++    stored = getattr(query, f"_{method}")
++    assert type(stored) is int
++    assert stored == int(value)
++
++
++@pytest.mark.parametrize(
++    ("method", "value", "expected_stored", "expected_num_rows"),
++    [
++        ("limit", 0, 0, 0),
++        ("limit", -1, None, 2),
++        ("limit", None, None, 2),
++        ("offset", 0, 0, 2),
++        ("offset", -1, 0, 2),
++        ("offset", None, 0, 2),
++        ("limit", 1.0, 1, 1),
++        ("offset", 1.0, 1, 1),
++        ("limit", -2.5, None, 2),
++        ("offset", -2.5, 0, 2),
++    ],
++)
++def test_sync_query_limit_offset_preserves_legacy_values(
++    table, method, value, expected_stored, expected_num_rows
++):
++    query = getattr(table.search(), method)(value)
++
++    assert getattr(query, f"_{method}") == expected_stored
++    assert query.to_arrow().num_rows == expected_num_rows
++
++
++def test_sync_query_limit_validates_subclass_overrides():
++    table = mock.Mock()
++    fts_query = LanceFtsQueryBuilder(table, "a")
++    with pytest.raises(ValueError, match="limit must be an integer"):
++        fts_query.limit(True)
++    assert not fts_query._explicit_zero_limit
++
++    assert fts_query.limit(np.int64(0)) is fts_query
++    assert fts_query._explicit_zero_limit
++
++    hybrid_query = LanceHybridQueryBuilder(table, "a")
++    with pytest.raises(ValueError, match="offset must be an integer"):
++        hybrid_query.offset(True)
++    with pytest.raises(OverflowError, match="limit exceeds maximum"):
++        hybrid_query.limit(2**32)
++
++    vector_query = LanceVectorQueryBuilder(table, [0, 0], "vector")
++    with pytest.raises(Va
+```
+
+**File**: `python/python/tests/test_remote_db.py` (modified, +17/-0)
+```diff
+@@ -4619,6 +4619,23 @@ def query_handler(body):
+     assert query_calls == 0
+ 
+ 
++def test_remote_sync_query_limit_offset_fail_before_query():
++    query_calls = 0
++
++    def query_handler(body):
++        nonlocal query_calls
++        query_calls += 1
++        return pa.table({"id": [1]})
++
++    with query_test_table(query_handler) as table:
++        with pytest.raises(ValueError, match="limit must be an integer"):
++            table.search([1, 2, 3]).limit(True)
++        with pytest.raises(OverflowError, match="offset exceeds maximum"):
++            table.search([1, 2, 3]).offset(2**32)
++
++    assert query_calls == 0
++
++
+ def test_remote_fts_count_rows_rejects_fragment_constraints():
+     query_calls = 0
+ 
+```
+
+---
+
+### Incident Patch 2: `f85dbc3f` (2026-12-13)
+**Commit Message**: fix(nodejs): validate offsets in takeOffsets (#5747)
+
+This PR fixes [issue
+#5746](https://github.com/lancedb/lancedb/issues/5746).
+
+## Summary
+
+Validate `Table.takeOffsets()` inputs before they cross the Node N-API
+boundary. This prevents fractional, negative, non-finite, and unsafe
+numeric offsets from being silently truncated or otherwise converted.
+
+The shared concrete Node implementation backs both Embedded and
+Enterprise tables, so the validation applies to both editions.
+
+## Changes
+
+- Require every offset to satisfy `Number.isSafeInteger(offset) &&
+offset >= 0`.
+- Include the invalid offset's index and value in the error.
+- Document the validation error on the exported `Table.takeOffsets()`
+API.
+- Add regression tests for fractional, negative, non-finite and unsafe
+offsets (the existing take test still covers valid offsets).
+- Regenerate the JavaScript `Table` API page.
+
+## How callers adapt
+
+This tightens the existing offset contract: values that were previously
+truncated or converted now throw. Pass non-negative safe integers. If
+truncation is intentional, make it explicit before calling the API, for
+example with `Math.trunc`, and validate that the result remains
+non-negat
+
+**File**: `docs/src/js/classes/Table.md` (modified, +4/-0)
+```diff
+@@ -1979,6 +1979,10 @@ Create a query that returns a subset of the rows in the table.
+ 
+ A builder that can be used to parameterize the query.
+ 
++#### Throws
++
++If an offset is not a non-negative safe integer.
++
+ ***
+ 
+ ### takeRowIds()
+```
+
+**File**: `nodejs/__test__/table.test.ts` (modified, +15/-0)
+```diff
+@@ -1190,6 +1190,21 @@ describe.each(arrowVersions)(
+       expect(res.getChild("id")?.toJSON()).toEqual([2, 3]);
+     });
+ 
++    it.each([1.7, -1, Number.NaN, Number.POSITIVE_INFINITY, 2 ** 53 + 2])(
++      "should reject invalid takeOffsets value %p",
++      (offset) => {
++        expect(() => table.takeOffsets([0, offset])).toThrow(
++          `Offset at index 1 must be a non-negative safe integer, got ${String(offset)}`,
++        );
++      },
++    );
++
++    it("should identify the invalid takeOffsets index", () => {
++      expect(() => table.takeOffsets([0, 1, -2])).toThrow(
++        "Offset at index 2 must be a non-negative safe integer, got -2",
++      );
++    });
++
+     it.each([
+       ["Int64", new arrow.Int64(), 64],
+       ["Uint64", new arrow.Uint64(), 64],
+```
+
+**File**: `nodejs/lancedb/table.ts` (modified, +8/-0)
+```diff
+@@ -933,6 +933,7 @@ export abstract class Table {
+    * Create a query that returns a subset of the rows in the table.
+    * @param offsets The offsets of the rows to return.
+    * @returns A builder that can be used to parameterize the query.
++   * @throws If an offset is not a non-negative safe integer.
+    */
+   abstract takeOffsets(offsets: number[]): TakeQuery;
+ 
+@@ -2138,6 +2139,13 @@ export class LocalTable extends Table {
+   }
+ 
+   takeOffsets(offsets: number[]): TakeQuery {
++    offsets.forEach((offset, index) => {
++      if (!(Number.isSafeInteger(offset) && offset >= 0)) {
++        throw new Error(
++          `Offset at index ${index} must be a non-negative safe integer, got ${String(offset)}`,
++        );
++      }
++    });
+     return new TakeQuery(this.inner.takeOffsets(offsets), {
+       table: this.inner,
+       withRowId: false,
+```
+
+---
+
+### Incident Patch 3: `cd76ad9c` (2026-12-14)
+**Commit Message**: fix(python): accept a single name and any iterable in wait_for_index (#5759)
+
+This PR fixes [issue
+#5758](https://github.com/lancedb/lancedb/issues/5758).
+
+## Summary
+
+Normalize `wait_for_index` index names before calling the native binding
+so the Python API accepts the inputs described by its signature and
+documentation.
+
+## Changes
+
+- Treat a single string as one index name.
+- Materialize other `Iterable[str]` inputs, including generators, into a
+list for the native `Vec<String>` parameter. The synchronous wrappers
+(Embedded and Enterprise) do this in the caller's thread before entering
+the shared background loop, so a generator can safely call synchronous
+table methods such as `list_indices()`; `AsyncTable.wait_for_index` uses
+the same helper.
+- Annotate `index_names` as `Union[str, Iterable[str]]` on the sync and
+async table classes (Embedded and Enterprise), and clarify the sync and
+async docstrings.
+- Add Embedded sync (single name, and a generator that calls
+`table.list_indices()`, guarded by a thread timeout so a deadlock fails
+instead of hanging) and async (generator) regression tests, and run the
+existing Enterprise `wait_for_index` timeout test with a list, a single
+name
+
+**File**: `python/python/lancedb/remote/table.py` (modified, +5/-1)
+```diff
+@@ -64,6 +64,7 @@
+     IndexConfigType,
+     _legacy_create_index_params,
+     _maybe_add_fts_error_note,
++    _normalize_index_names,
+ )
+ import pyarrow as pa
+ 
+@@ -1548,8 +1549,11 @@ def prewarm_data_async(
+         )
+ 
+     def wait_for_index(
+-        self, index_names: Iterable[str], timeout: timedelta = timedelta(seconds=300)
++        self,
++        index_names: Union[str, Iterable[str]],
++        timeout: timedelta = timedelta(seconds=300),
+     ):
++        index_names = _normalize_index_names(index_names)
+         return LOOP.run(self._table.wait_for_index(index_names, timeout))
+ 
+     def stats(self):
+```
+
+**File**: `python/python/lancedb/table.py` (modified, +23/-8)
+```diff
+@@ -169,6 +169,14 @@
+ from .resources import _resource_options
+ 
+ 
++def _normalize_index_names(
++    index_names: Union[str, Iterable[str]],
++) -> List[str]:
++    if isinstance(index_names, str):
++        return [index_names]
++    return list(index_names)
++
++
+ def _should_push_down_query_table(
+     namespace_client: Optional[Any], pushdown_operations: set
+ ) -> bool:
+@@ -3684,7 +3692,9 @@ def drop_index(self, name: str) -> None:
+         raise NotImplementedError("drop_index is not supported for this table type")
+ 
+     def wait_for_index(
+-        self, index_names: Iterable[str], timeout: timedelta = timedelta(seconds=300)
++        self,
++        index_names: Union[str, Iterable[str]],
++        timeout: timedelta = timedelta(seconds=300),
+     ) -> None:
+         """
+         Wait for indexing to complete for the given index names.
+@@ -3693,8 +3703,8 @@ def wait_for_index(
+ 
+         Parameters
+         ----------
+-        index_names: str
+-            The name of the indices to poll
++        index_names: str or iterable of str
++            The name or names of the indices to poll.
+         timeout: timedelta
+             Timeout to wait for asynchronous indexing. The default is 5 minutes.
+         """
+@@ -7785,8 +7795,11 @@ def prewarm_data_async(
+         )
+ 
+     def wait_for_index(
+-        self, index_names: Iterable[str], timeout: timedelta = timedelta(seconds=300)
++        self,
++        index_names: Union[str, Iterable[str]],
++        timeout: timedelta = timedelta(seconds=300),
+     ) -> None:
++        index_names = _normalize_index_names(index_names)
+         return LOOP.run(self._table.wait_for_index(index_names, timeout))
+ 
+     def stats(self) -> TableStatistics:
+@@ -10618,7 +10631,9 @@ async def prewarm_data_async(
+         )
+ 
+     async def wait_for_index(
+-        self, index_names: Iterable[str], timeout: timedelta = timedelta(seconds=300)
++        self,
++        index_names: Union[str, Iterable[str]],
++        timeout: timedelta = timedelta(seconds=300),
+     ) -> None:
+         """
+         Wait for indexing to complete for the given index names.
+@@ -10627,12 +10642,12 @@ async def wait_for_index(
+ 
+         Parameters
+         ----------
+-        index_names: str
+-            The name of the indices to poll
++        index_names: str or iterable of str
++            The name or names of the indices to poll.
+         timeout: timedelta
+             Timeout to wait for asynchronous indexing. The default is 5 minutes.
+         """
+-        await self._inner.wait_for_index(index_names, timeout)
++        await self._inner.wait_for_index(_normalize_index_names(index_names), timeout)
+ 
+     async def stats(self) -> TableStatistics:
+         """
+```
+
+**File**: `python/python/tests/test_remote_db.py` (modified, +13/-2)
+```diff
+@@ -4094,7 +4094,16 @@ def handler(request):
+     )
+ 
+ 
+-def test_table_wait_for_index_timeout():
++@pytest.mark.parametrize(
++    "index_names",
++    [["id_idx"], "id_idx", None],
++    ids=["list", "single_name", "generator"],
++)
++def test_table_wait_for_index_timeout(index_names):
++    def list_index_names():
++        for index in table.list_indices():
++            yield index.name
++
+     def handler(request):
+         index_stats = dict(
+             index_type="BTREE", num_indexed_rows=1000, num_unindexed_rows=1
+@@ -4148,13 +4157,15 @@ def handler(request):
+ 
+     with mock_lancedb_connection(handler) as db:
+         table = db.create_table("test", [{"id": 1}])
++        if index_names is None:
++            index_names = list_index_names()
+         with pytest.raises(
+             RuntimeError,
+             match=re.escape(
+                 'Timeout error: timed out waiting for indices: ["id_idx"] after 1s'
+             ),
+         ):
+-            table.wait_for_index(["id_idx"], timedelta(seconds=1))
++            table.wait_for_index(index_names, timedelta(seconds=1))
+ 
+ 
+ def _jieba_fts_handler(request):
+```
+
+**File**: `python/python/tests/test_table.py` (modified, +45/-0)
+```diff
+@@ -6631,6 +6631,51 @@ def test_create_scalar_index(mem_db: DBConnection):
+     assert scalar_index.name == "custom_y_index"
+ 
+ 
++def test_wait_for_index_accepts_string(tmp_path):
++    db = lancedb.connect(tmp_path)
++    table = db.create_table("wait_for_index_string", data=[{"id": 1}])
++    table.create_index("id", config=BTree(), name="id_idx")
++
++    table.wait_for_index("id_idx", timeout=timedelta(seconds=1))
++
++
++def test_wait_for_index_consumes_generator_on_caller_thread(tmp_path):
++    db = lancedb.connect(tmp_path)
++    table = db.create_table("wait_for_index_generator", data=[{"id": 1}])
++    table.create_index("id", config=BTree(), name="id_idx")
++
++    def index_names():
++        for index in table.list_indices():
++            yield index.name
++
++    errors = []
++
++    def wait_for_index():
++        try:
++            table.wait_for_index(index_names(), timeout=timedelta(seconds=1))
++        except BaseException as error:
++            errors.append(error)
++
++    thread = threading.Thread(target=wait_for_index, daemon=True)
++    thread.start()
++    thread.join(timeout=5)
++
++    assert not thread.is_alive(), "wait_for_index deadlocked"
++    if errors:
++        raise errors[0]
 +
 +
 +@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    ("method", "value"),
-+    [
-+        ("limit", 0),
-+        ("limit", 2**32 - 1),
-+        ("limit", np.int64(3)),
-+        ("offset", 0),
-+        ("offset", 2**32 - 1),
-+        ("offset", np.int64(3)),
-+    ],
-+)
-+async def test_async_query_limit_offset_accepts_u32_values(table_async, method, value):
-+    query = table_async.query()
-+    assert getattr(query, method)(value) is query
++async def test_async_wait_for_index_accepts_iterable(tmp_path):
++    db = await lancedb.connect_async(tmp_path)
++    table = await db.create_table("wait_for_index_iterable", data=[{"id": 1}])
++    await table.create_index("id", config=BTree(), name="id_idx")
 +
-+    if value == np.int64(3):
-+        result = await query.to_arrow()
-+        expected_num_rows = 2 if method == "limit" else 0
-+        assert result.num_rows == expected_num_rows
++    await table.wait_for_index(
++        (name for name in ["id_idx"]), timeout=timedelta(seconds=1)
++    )
 +
 +
- @pytest.mark.asyncio
- async def test_query_async(table_async: AsyncTable):
-     await check_query(
-```
-
----
-
-### Incident Patch 2: `733cbc26` (2026-12-12)
-**Commit Message**: fix(rust): reject SQL computed columns reading Function assignment columns during planning (#5645)
-
-## Summary
-Internal Function assignment columns (`__function_assignment_*`,
-identified by `binding.assignment()` or
-`FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`) are server/framework bookkeeping
-columns that user-declared computed columns must not read. While
-`ensure_declarations_are_planned` and `plan_function_application` both
-reject reading assignment columns, `plan_declarations` (and therefore
-`validate_declarations` and `Table::add_columns().computed(...)`) did
-not.
-
-As a result, declaring a SQL computed column that reads an assignment
-column succeeded during planning and commit, producing a schema that
-`ensure_declarations_are_planned` later rejects and blocking
-`drop_columns` when retiring the Function binding.
-
-## Changes
-- Extract shared helper `assignment_column_names(schema)` in
-`rust/lancedb/src/table/computed_columns.rs` covering both
-`function_bindings(schema)` (`binding.assignment().output_name`) and
-field-level `FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`.
-- Use `assignment_column_names` in both
-`ensure_declarations_are_planned` and `plan_declarations` so
-`validate_declarations`, `pl
-
-**File**: `rust/lancedb/src/table/computed_columns.rs` (modified, +106/-20)
-```diff
-@@ -2176,6 +2176,28 @@ pub(crate) fn ensure_batch_writes_no_computed_values(
-     Ok(())
- }
- 
-+fn assignment_column_names(schema: &ArrowSchema) -> HashSet<String> {
-+    let mut names: HashSet<String> = function_bindings(schema)
-+        .unwrap_or_default()
-+        .into_iter()
-+        .filter_map(|binding| {
-+            binding
-+                .assignment()
-+                .map(|assignment| assignment.output_name.clone())
-+        })
-+        .collect();
-+    for column in computed_columns(schema) {
-+        if matches!(
-+            column.kind,
-+            ComputedColumnKind::Function { output_ordinal, .. }
-+                if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
-+        ) {
-+            names.insert(column.name);
-+        }
-+    }
-+    names
-+}
-+
- /// Validate every computed-column declaration `schema` carries against the
- /// schema itself: every field with declaration metadata is a complete
- /// declaration, a SQL declaration re-plans to the field it declares, a
-@@ -2205,15 +2227,7 @@ pub(crate) fn ensure_declarations_are_planned(
-         .iter()
-         .map(|column| (column.name.as_str(), column))
-         .collect();
--    let assignment_columns: HashSet<String> = function_bindings(schema)
--        .unwrap_or_default()
--        .into_iter()
--        .filter_map(|binding| {
--            binding
--                .assignment()
--                .map(|assignment| assignment.output_name.clone())
--        })
--        .collect();
-+    let assignment_columns = assignment_column_names(schema);
-     for column in &columns {
-         let field = schema.field_with_name(&column.name)?;
-         if !field.is_nullable() {
-@@ -2237,17 +2251,7 @@ pub(crate) fn ensure_declarations_are_planned(
-                     session,
-                 )?;
-                 for input in &bound.roots {
--                    let is_assignment = assignment_columns.contains(input)
--                        || declared_by_name
--                            .get(input.as_str())
--                            .is_some_and(|upstream| {
--                                matches!(
--                                    upstream.kind,
--                                    ComputedColumnKind::Function { output_ordinal, .. }
--                                        if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
--                                )
--                            });
--                    if is_assignment {
-+                    if assignment_columns.contains(input) {
-                         return Err(invalid(format!(
-                             "computed column '{}' reads internal Function assignment column \
-                              '{input}'",
-@@ -2714,6 +2718,7 @@ fn plan_declarations(
-         });
-     }
- 
-+    let assignment_columns = assignment_column_names(schema.as_ref());
-     let mut schema = schema;
-     let mut fields = Vec::with_capacity(columns.len());
- 
-@@ -2723,6 +2728,16 @@ fn plan_declarations(
-         }
- 
-         let bound = bind(schema.clone(), name, expression, session)?;
-+        for input in &bound.roots {
-+            if assignment_columns.contains(input) {
-+                return Err(Error::InvalidInput {
-+                    message: format!(
-+                        "computed column '{name}' reads internal Function assignment column \
-+                         '{input}'"
-+                    ),
-+                });
-+            }
-+        }
- 
-         // Declared columns start entirely null, so nullability is a property
-         // of the declaration rather than of what the expression yields.
-@@ -6574,4 +6589,75 @@ mod tests {
-             "{err:?}"
-         );
-     }
-+
-+    #[tokio::test]
-+    #[cfg_attr(
-+        not(feature = "experimental-functions"),
-+        ignore = "requires experimental-functions"
-+    )]
-+    async fn test_validate_and_declare_reject_reading_assignment_column() {
-+        let mut raw = serde_json::from_str::<Value>(include_str!(
-+            "../../tests/fixtures/first_class_functions/v1/remote_function_binding.json"
-+        ))
-+        .unwrap();
-+        let assignment_name = "__function_assignment_fb_01K3TEXT";
-+        raw["assignment"] = serde_json::json!({
-+            "output_name": assignment_name,
-+            "output_field_id": -1,
-+        });
-+        raw["outputs"][0]["nullable"] = Value::Bool(true);
-+        raw["outputs"][1]["nullable"] = Value::Bool(true);
-+        raw["output_schema"]["fields"]
-+            .as_array_mut()
-+            .unwrap()
-+            .push(serde_json::json!({
-+                "name": assignment_name,
-+                "nullable": true,
-+                "type": {"type": "bool"},
-+            }));
-+        let binding: FunctionBinding = serde_json::from_value(raw).unwrap();
-+        let schema = Arc::new(ArrowSchema::new_with_metadata(
-+            valid_function_binding_schema(true, true, &binding)
-+                .fields()
-+                .to_vec(),
-+            HashMap::from([(
-+                FUNCTIO
-```
-
----
-
-### Incident Patch 3: `7aee5103` (2026-12-12)
-**Commit Message**: fix(query): honor projection options with namespace pushdown (#5642)
-
-## Summary
-
-With namespace pushdown enabled, dynamic projections fail, and full-text
-queries can return `_score` even when automatic scoring columns are
-disabled.
-
-## Changes
-
-Fall back to Embedded execution for these queries. Add a regression test
-for each case.
-
-## Verification
-
-- `cargo +stable fmt --all -- --check`
-- `cargo +stable test --locked --offline -p lancedb --lib namespace` (86
-passed)
-- `cargo +stable clippy --locked --offline -p lancedb --features remote
---lib --tests` (existing warnings only)
-
-**File**: `rust/lancedb/src/connection.rs` (modified, +4/-3)
-```diff
-@@ -2606,9 +2606,10 @@ impl ConnectNamespaceBuilder {
-     /// the result. For example, `when_not_matched_by_source_delete` can delete
-     /// a row whose match appears in another call.
-     ///
--    /// Some query options cannot be represented in the namespace request. A query
--    /// with a nonempty `order_by` executes locally and requires client access to
--    /// the table storage.
-+    /// Queries with a nonempty `order_by` or a dynamic projection
-+    /// (`Select::dynamic`) run in Embedded. This also applies to vector and
-+    /// full-text searches with `disable_scoring_autoprojection` set.
-+    /// These queries require the client to have read access to the table storage.
-     ///
-     /// By default, no operations are pushed down (all executed locally).
-     pub fn pushdown_operation(mut self, operation: NamespaceClientPushdownOperation) -> Self {
-```
-
-**File**: `rust/lancedb/src/table/query.rs` (modified, +92/-0)
-```diff
-@@ -191,6 +191,15 @@ async fn can_execute_namespace_query(table: &NativeTable, query: &AnyQuery) -> R
- }
- 
- fn requires_local_namespace_execution(query: &AnyQuery) -> bool {
-+    let base = query.base();
-+    // QueryTable rejects dynamic projections and always auto-projects search scores.
-+    if matches!(&base.select, Select::Dynamic(_))
-+        || (base.disable_scoring_autoprojection
-+            && (base.full_text_search.is_some() || matches!(query, AnyQuery::VectorQuery(_))))
-+    {
-+        return true;
-+    }
-+
-     // The namespace QueryTable request cannot represent approx_mode, search_effort,
-     // query_parallelism, use_rte, order_by, scan_in_order or row addresses.
-     // RTE read routing lives only in `create_plan`, so a pushed-down query would
-@@ -2649,6 +2658,89 @@ mod tests {
-         }
-     }
- 
-+    #[tokio::test]
-+    async fn test_dynamic_projection_with_namespace_pushdown_runs_locally() {
-+        let db = crate::connect("memory://").execute().await.unwrap();
-+        let batch = RecordBatch::try_from_iter([(
-+            "id",
-+            Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef,
-+        )])
-+        .unwrap();
-+        let table = db
-+            .create_table("dynamic_projection", batch)
-+            .execute()
-+            .await
-+            .unwrap();
-+        let namespace = Arc::new(CountingNamespaceClient::default());
-+        let mut native = table.as_native().unwrap().clone();
-+        native.namespace_client = Some(namespace.clone());
-+        native
-+            .pushdown_operations
-+            .insert(NamespaceClientPushdownOperation::QueryTable);
-+        let table = crate::Table::new(Arc::new(native), table.database().clone());
-+
-+        let batches = table
-+            .query()
-+            .select(Select::dynamic(&[("doubled", "CAST(id * 2 AS INT)")]))
-+            .execute()
-+            .await
-+            .unwrap()
-+            .try_collect::<Vec<_>>()
-+            .await
-+            .unwrap();
-+        assert_eq!(batches[0].schema().field(0).name(), "doubled");
-+        assert_eq!(collect_i32(&batches), [2, 4]);
-+        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
-+    }
-+
-+    #[tokio::test]
-+    async fn test_fts_without_score_with_namespace_pushdown_runs_locally() {
-+        use crate::query::HasQuery;
-+
-+        let db = crate::connect("memory://").execute().await.unwrap();
-+        let batch = RecordBatch::try_from_iter([
-+            ("id", Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef),
-+            (
-+                "text",
-+                Arc::new(StringArray::from(vec!["dog", "cat"])) as ArrayRef,
-+            ),
-+        ])
-+        .unwrap();
-+        let table = db
-+            .create_table("fts_without_score", batch)
-+            .execute()
-+            .await
-+            .unwrap();
-+        table
-+            .create_index(&["text"], crate::index::Index::FTS(Default::default()))
-+            .execute()
-+            .await
-+            .unwrap();
-+        let namespace = Arc::new(CountingNamespaceClient::default());
-+        let mut native = table.as_native().unwrap().clone();
-+        native.namespace_client = Some(namespace.clone());
-+        native
-+            .pushdown_operations
-+            .insert(NamespaceClientPushdownOperation::QueryTable);
-+        let table = crate::Table::new(Arc::new(native), table.database().clone());
-+
-+        let mut query = table
-+            .query()
-+            .full_text_search(FullTextSearchQuery::new("dog".into()))
-+            .select(Select::columns(&["id"]));
-+        query.mut_query().disable_scoring_autoprojection = true;
-+        let batches = query
-+            .execute()
-+            .await
-+            .unwrap()
-+            .try_collect::<Vec<_>>()
-+            .await
-+            .unwrap();
-+        assert_eq!(collect_i32(&batches), [1]);
-+        assert_eq!(batches[0].num_columns(), 1);
-+        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
-+    }
-+
-     #[tokio::test]
-     async fn test_fts_reranks_namespace_query_table_candidates_once() {
-         use crate::rerankers::{Reranker, rrf::RRFReranker};
+ def test_create_index_nested_field_paths(mem_db: DBConnection):
+     schema = pa.schema(
+         [
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5675** (2026-12-12): fix(python): preserve embeddings on staged overwrite (@yashwanth1208)
-- **PR #5674** (2026-12-12): fix(python): skip null texts in OpenAI reranking (@biru-codeastromer)
-- **PR #5673** (2026-12-12): fix(python): reject null row IDs in hybrid rank fusion (@biru-codeastromer)
-- **PR #5670** (2026-12-12): fix(python): reject NaN weight and K in linear-combination and RRF rerankers (@leninworld)
-- **PR #5667** (2026-12-12): fix(python): accept pydantic models as update() values (@Nafay-0)
-- **PR #5666** (2026-12-12): fix(python): validate select column lists in sync queries (@leninworld)
+- **PR #5777** (2026-12-14): perf(python): fetch hybrid RRF payloads after fusion (@BubbleCal)
+- **PR #5761** (2026-12-14): fix(python): infer rank-1 FixedShapeTensorType vector columns in search (@ApacheWang)
+- **PR #5760** (2026-12-13): feat(python): add AWS Bedrock reranker through LiteLLM (@DevaanshKathuria)
+- **PR #5759** (2026-12-14): fix(python): accept a single name and any iterable in wait_for_index (@leninworld)
+- **PR #5757** (2026-12-13): fix(python): correct reranker error message spacing and OpenAI class name (@leninworld)
+- **PR #5754** (2026-12-13): fix(nodejs): whitelist packaged npm files in package.json (@DevaanshKathuria)
 
 ---
 
@@ -1880,13 +2130,13 @@ passed)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): validate limit and offset in async queries
+## X. python): validate limit and offset in sync queries
 
 **RULE**:
 When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f0cb355`: python): validate limit and offset in async queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `249c561d`: python): validate limit and offset in sync queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
@@ -1894,33 +2144,48 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-_U32_MAX = (1 << 32) - 1
-def _validate_u32_query_option(value: int, name: str) -> int:
-    if isinstance(value, bool):
-        raise ValueError(f"{name} must be a non-negative integer")
+_SYNC_QUERY_INT = pydantic.TypeAdapter(int)
+
+
+def _normalize_sync_query_window(value: Union[int, float], name: str) -> int:
+    """Normalize a positive sync ``limit``/``offset`` argument to an ``int``.
+
+    Values that the query would reject later are rejected here instead.
+    Anything the ``Query`` model accepted before (integers, NumPy integers,
+    whole-number floats, ...) still works, and negative values keep their
+    legacy meaning (handled by the caller).
+    """
+    if isinstance(value, (bool, np.bool_)) or (
+        isinstance(value, np.ndarray) and value.dtype == np.bool_
+    ):
+        raise ValueError(f"{name} must be an integer, not a boolean")
     try:
-        value = _as_index(value)
+        non_positive = bool(value <= 0)
     except TypeError:
-        raise ValueError(f"{name} must be a non-negative integer") from None
-    if value < 0:
-        raise ValueError(f"{name} must be a non-negative integer")
-    if value > _U32_MAX:
-        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
-    return value
-
-
-        limit = _validate_u32_query_option(limit, "limit")
-        offset = _validate_u32_query_option(offset, "offset")
+        raise TypeError(
+            f"{name} must be an integer, got {type(value).__name__}"
+        ) from None
+    if non_positive:
+        # The caller maps every value <= 0 to its legacy meaning.
+        return value
+    try:
+        normalized = _SYNC_QUERY_INT.validate_python(value)
+    except pydantic.ValidationError as error:
+        error_types = {detail["type"] for detail in error.errors()}
+        if "int_parsing_size" in error_types:
+          
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        limit: int
+    def offset(self, offset: int) -> Self:
+        offset: int
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f0cb355` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `249c561d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

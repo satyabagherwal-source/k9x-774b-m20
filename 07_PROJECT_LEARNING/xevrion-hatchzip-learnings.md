@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `9cb01d59`  
+> **Source Version**: `7058d76c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T19:41:22.250Z  
+> **Timestamp**: 2026-12-14T15:49:16.194Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:41:17.837Z  
+> **Harvest Timestamp**: 2026-12-14T15:49:16.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3664 stars
+- **Stars / Engagement**: 3716 stars
 
 ---
 
@@ -195,6 +195,8 @@ class FakeEngine(
                 // In place, the run needs room for about one batch plus the reserve.
                 neededBytes = RESERVE + remaining / 8,
                 freeBytes = freeBytes(outputDir),
+                // Another extractor needs room for every file.
+                normalNeedsBytes = RESERVE + remaining,
             ),
         )
     }
@@ -432,6 +434,18 @@ interface Engine {
     fun restore(run: RunId): EngineResult<Restored>
 
     /**
+     * [restore] with the archive's [password], and the files it left as they
+     * are. The engine asks for the password of an encrypted archive
+     * ([ErrorKind.PasswordNeeded], [ErrorKind.WrongPassword]) only when it
+     * needs it to check a file before removing it, with nothing changed.
+     */
+    fun restoreWith(run: RunId, password: String?): EngineResult<RestoreResult> =
+        when (val r = restore(run)) {
+            is EngineResult.Ok -> EngineResult.Ok(RestoreResult(r.value))
+            is EngineResult.Err -> r
+        }
+
+    /**
      * Drops a run's progress without its archive. Only for an archive the
      * person confirmed is gone: what was left of an archive extracted in
      * place can't be given back after this.
@@ -494,6 +508,8 @@ sealed interface ErrorDetail {
     data object Damaged : ErrorDetail
     data object RefusedName : ErrorDetail
     data object Unsupported : ErrorDetail
+    /** Restore refused: every entry is already out, and Continue finishes the run. */
+    data object AllExtracted : ErrorDetail
     /** The bridge sent a kind this app doesn't know: its English is shown alone. */
     data object UnknownKind : ErrorDetail
 }
@@ -538,10 +554,27 @@ data class SpacePlan(
      * needed is for every file.
      */
     val keptForOtherVolume: Boolean = false,
+    /**
+     * The archive can't be extracted in place, as a .tar.xz in one xz block
+     * can't: it is kept, and the space needed is for every file.
+     */
+    val keptNotInPlace: Boolean = false,
     /** How many names shared storage refuses and the run changes to ones it takes. */
     val renamedCount: Int = 0,
     /** The first of those, as the archive names them and as they come out. */
     val renamedNames: List<RenamedName> = emptyList(),
+    /**
+     * What another extractor would need free: room for every file, with the
+     * archive kept. 0 when the engine doesn't say (a run only finishing).
+     */
+    val normalNeedsBytes: Long = 0,
+    /**
+     * One file that frees none of its archive space until all of it is out,
+     * such as a RAR file running across every part, and is why the run does
+     * not fit: its size, 0 when none, and the parts it runs across.
+     */
+    val fileBoundBytes: Long = 0,
+    val fileBoundParts: Int = 0,
 ) {
     val fits: Boolean get() = refusedNames.isEmpty() && neededBytes <= freeBytes
 
@@ -566,39 +599,7 @@ data class Progress(
      * the document, then calls [Engine.finish].
      */
     val archiveEmptied: Boolean = false,
-    /** The emptied archive's file number, which the document must still have to be deleted. */
-    val archiveInode: Long = 0,
-    /**
-     * The run finished in place past its last commit, and the document still
-     * holds bytes it did not cut. It is not an archive any more, but nothing
-     * tells it from another file closely enough to delete it.
-     */
-    val archiveLeft: Boolean = false,
-    /** For a split set extracted in place, the volumes after the first the run has emptied so far. */
-    val partsEmptied: List<EmptiedPart> = emptyList(),
-) {
-    val fraction: Float
-        get() = if (bytesTotal <= 0) 0f else (bytesDone.toDouble() / bytesTotal).toFloat().coerceIn(0f, 1f)
-}
-
-data class UnfinishedRun(
-    val run: RunId,
-    val displayName: String,
-    /** The persisted SAF grant the run continues through. */
-    val documentUri: String,
-    val outputDir: String,
-    val bytesDone: Long,
-    val bytesTotal: Long,
-    /**
-     * The run finished, or never began, and the app stopped before it forgot
-     * it: all that is left is [Engine.finish]. Not offered to continue or
-     * restore.
-     */
-    val finished: Boolean = false,
-    /** False for a [finished] run that never began: the app was stopped before anything was changed. */
-    val started: Boolean = true,
-    /** The run was to cut its archive, so it can't be given up without asking, and a finished one may have left an empty document. */
-    val inPlace: Bo
+    /** The emptied archive's file number, which the docume
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/dev/hatchzip/app/engine/Native.kt`
@@ -636,6 +637,9 @@ internal object Native {
     @JvmStatic external fun listRuns(): String
 
     @JvmStatic external fun restore(run: String): String
+
+    /** [restore] with the archive's password ("" for none), answering the files it left too. */
+    @JvmStatic external fun restoreWith(run: String, password: String): String
 
     @JvmStatic external fun forget(run: String): String
 
@@ -684,6 +688,7 @@ class NativeEngine internal constructor(private val calls: Calls) : Engine {
         fun finish(run: String): String
         fun listRuns(): String
         fun restore(run: String): String
+        fun restoreWith(run: String, password: String): String = error("unused")
         fun forget(run: String): String
         fun release(handle: Long): String
         fun openSet(parts: String, treeUri: String, onPrimaryStorage: Boolean): String = error("unused")
@@ -705,6 +710,7 @@ class NativeEngine internal constructor(private val calls: Calls) : Engine {
         override fun finish(run: String) = Native.finish(run)
         override fun listRuns() = Native.listRuns()
         override fun restore(run: String) = Native.restore(run)
+        override fun restoreWith(run: String, password: String) = Native.restoreWith(run, password)
         override fun forget(run: String) = Native.forget(run)
         override fun release(handle: Long) = Native.release(handle)
         override fun openSet(parts: String, treeUri: String, onPrimaryStorage: Boolean) =
@@ -758,11 +764,15 @@ class NativeEngine internal constructor(private val calls: Calls) : Engine {
             SpacePlan(
                 outputDir = o.getString("outputDir"),
                 neededBytes = o.getLong("needed"),
+                normalNeedsBytes = o.optLong("normalNeeds", 0),
                 freeBytes = o.getLong("free"),
                 solidBlockBound = o.getBoolean("solidBlockBound"),
                 archiveKeptWhole = o.getBoolean("archiveKeptWhole"),
+                fileBoundBytes = o.optLong("fileBoundSize", 0),
+                fileBoundParts = o.optInt("fileBoundParts", 0),
                 refusedNames = o.getJSONArray("refusedNames").strings(),
                 keptForOtherVolume = o.optBoolean("keptForOtherVolume", false),
+                keptNotInPlace = o.optBoolean("keptNotInPlace", false),
                 renamedCount = o.getInt("renamedCount"),
                 renamedNames = o.getJSONArray("renamedNames").objects().map {
                     RenamedName(it.getString("from"), it.getString("to"))
@@ -793,6 +803,20 @@ class NativeEngine internal constructor(private val calls: Calls) : Engine {
 
     override fun restore(run: RunId): EngineResult<Restored> =
         call({ calls.restore(run.id) }) { ok -> Restored.valueOf(ok as String) }
+
+    override fun restoreWith(run: RunId, password: String?): EngineResult<RestoreResult> =
+        call({ calls.restoreWith(run.id, password.orEmpty()) }) { ok -> restoreOf(ok as JSONObject) }
+
+    private fun restoreOf(o: JSONObject): RestoreResult {
+        fun names(key: String): List<String> = o.getJSONArray(key).let { a -> (0 until a.length()).map(a::getString) }
+        return RestoreResult(
+            how = Restored.valueOf(o.getString("how")),
+            changed = o.getInt("changed"),
+            unchecked = o.getInt("unchecked"),
+            changedNames = names("changedNames"),
+            uncheckedNames = names("uncheckedNames"),
+        )
+    }
 
     override fun forget(run: RunId): EngineResult<Unit> = call({ calls.forget(run.id) }) { }
 
@@ -838,28 +862,7 @@ class NativeEngine internal constructor(private val calls: Calls) : Engine {
             EngineError(kindOf(kind), o.getString("message"), detail)
         }
 
-    /** A code this app doesn't know gives no detail: the English message is shown alone. */
-    private fun detailOf(o: JSONObject): ErrorDetail? = when (o.optString("code")) {
-        "noSpace" -> ErrorDetail.NoSpace(if (o.isNull("more")) null else o.getLong("more"))
-        "passwordNeeded" -> ErrorDetail.PasswordNeeded
-        "wrongPassword" -> ErrorDetail.WrongPassword
-        "missingPart" -> ErrorDetail.MissingPart(o.optString("name"))
-        "damaged" -> ErrorDetail.Damaged
-        "refusedName" -> ErrorDetail.RefusedName
-        "unsupported" -> ErrorDetail.Unsupported
-        else -> null
-    }
-
-    private fun progressOf(o: JSONObject) = Progress(
-        // A state this app doesn't know is treated as an end it can't use.
-        state = o.getString("state").let { s -> RunState.entries.firstOrNull { it.name == s } } ?: RunState.Failed,
-        bytesDone = o.getLong("bytesDone"),
-        bytesTotal = o.getLong("bytesTotal"),
-        filesDone = o.getLong("filesDone"),
-        filesTotal = o.getLong("filesTotal"),
-        bytesFreed = o.getLong("bytesFreed"),
-        error = if (o.isNull("error")) null else errorOf(o.getJSONObject("error")),
-        archi
+    /** A code this app doesn't know gives no detail: the English messa
 ```
 
 ### Core Architecture Module: `android/app/src/release/java/dev/hatchzip/app/ReleaseEngine.kt`
@@ -1287,6 +1290,294 @@ mod tests {
         for cut in
 ```
 
+### Core Architecture Module: `crates/core/src/archive/dmg.rs`
+```
+//! A spike of a reader for UDIF disk images (`.dmg`), step 1 of the plan in
+//! docs/dmg.md: the koly trailer, the `blkx` tables in the property list,
+//! and a `Read + Seek` view of the disk that decodes one chunk at a time.
+//!
+//! Not wired into format detection yet. It is compiled only by
+//! `crates/core/tests/dmg.rs`, which includes this file by path.
+//!
+//! Every number in the image is checked before anything is allocated from
+//! it: the chunks must tile the disk exactly, each compressed chunk decodes
+//! to at most `MAX_CHUNK_SECTORS` sectors, and every byte range lies inside
+//! the data fork.
+
+use std::io::{self, Read, Seek, SeekFrom};
+
+use anyhow::{Context, Result, bail, ensure};
+use flate2::read::ZlibDecoder;
+
+const SECTOR: u64 = 512;
+const KOLY_LEN: u64 = 512;
+/// The property lists measured in docs/dmg.md are about 10 KiB. Each chunk
+/// takes about 54 bytes of base64, so 16 MiB still lists some 300,000
+/// chunks, 300 GiB of disk at the 1 MiB `hdiutil` writes.
+const MAX_PLIST: u64 = 16 << 20;
+/// `hdiutil` writes chunks of at most 2048 sectors (1 MiB); this leaves room
+/// for other writers while keeping one decoded chunk at 16 MiB.
+const MAX_CHUNK_SECTORS: u64 = 1 << 15;
+const MAX_CHUNK_BYTES: u64 = MAX_CHUNK_SECTORS * SECTOR;
+/// A compressed chunk may come out slightly larger than its sectors.
+const MAX_STORED_BYTES: u64 = MAX_CHUNK_BYTES + (64 << 10);
+
+const MISH_HEADER: usize = 204;
+const MISH_ENTRY: usize = 40;
+
+const CHUNK_ZERO: u32 = 0;
+const CHUNK_RAW: u32 = 1;
+const CHUNK_IGNORED: u32 = 2;
+const CHUNK_ADC: u32 = 0x8000_0004;
+const CHUNK_ZLIB: u32 = 0x8000_0005;
+const CHUNK_BZIP2: u32 = 0x8000_0006;
+const CHUNK_LZFSE: u32 = 0x8000_0007;
+const CHUNK_LZMA: u32 = 0x8000_0008;
+const CHUNK_COMMENT: u32 = 0x7fff_fffe;
+const CHUNK_END: u32 = 0xffff_ffff;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Kind {
+    /// Zero-filled, or a range the image marks as ignored: no stored bytes.
+    Zero,
+    Raw,
+    Zlib,
+}
+
+/// One chunk, in disk sectors and file bytes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Chunk {
+    pub(crate) kind: Kind,
+    pub(crate) first_sector: u64,
+    pub(crate) sector_count: u64,
+    /// Offset of the stored bytes in the image file.
+    pub(crate) offset: u64,
+    pub(crate) length: u64,
+}
+
+impl Chunk {
+    fn end_sector(&self) -> u64 {
+        self.first_sector + self.sector_count
+    }
+}
+
+struct Koly {
+    data_fork_offset: u64,
+    data_fork_length: u64,
+    xml_offset: u64,
+    xml_length: u64,
+    sector_count: u64,
+}
+
+/// The decoded disk of a UDIF image, read on demand.
+pub(crate) struct Disk<R> {
+    inner: R,
+    chunks: Vec<Chunk>,
+    size: u64,
+    pos: u64,
+    /// The last chunk decoded, so reads in small pieces decode it once.
+    cached: Option<(usize, Vec<u8>)>,
+}
+
+impl<R: Read + Seek> Disk<R> {
+    /// Reads the trailer and the chunk tables and checks them. Refuses
+    /// chunks compressed with a codec this reader doesn't decode, so nothing
+    /// fails halfway through a read.
+    pub(crate) fn open(mut inner: R) -> Result<Self> {
+        let file_len = inner
+            .seek(SeekFrom::End(0))
+            .context("can't seek the disk image")?;
+        let koly = read_koly(&mut inner, file_len)?;
+        let mut xml = vec![0; koly.xml_length as usize];
+        inner
+            .seek(SeekFrom::Start(koly.xml_offset))
+            .and_then(|_| inner.read_exact(&mut xml))
+            .context("can't read the disk image's property list")?;
+        let mut chunks = Vec::new();
+        for table in blkx_tables(&xml)? {
+            chunks.extend(parse_mish(&table, &koly)?);
+        }
+        chunks.sort_by_key(|c| c.first_sector);
+        let mut next = 0;
+        for c in &chunks {
+            ensure!(
+                c.first_sector >= next,
+                "the disk image's chunks overlap at sector {}; the image is damaged",
+                c.first_sector
+            );
+            ensure!(
+                c.first_sector == next,
+                "the disk image's chunks leave sectors {next} to {} undefined; the image is damaged",
+                c.first_sector
+            );
+            next = c.end_sector();
+        }
+        ensure!(
+            next == koly.sector_count,
+            "the disk image's chunks cover {next} sectors, but its trailer says {}; the image is damaged",
+            koly.sector_count
+        );
+        let size = koly
+            .sector_count
+            .checked_mul(SECTOR)
+            .context("the disk image's sector count is too large; the image is damaged")?;
+        Ok(Self {
+            inner,
+            chunks,
+            size,
+            pos: 0,
+            cached: None,
+        })
+    }
+
+    pub(crate) fn chunks(&self) -> &[Chunk] {
+        &self.chunks
+    }
+
+    pub(crate) fn len(&self) -> u64 {
+        self.size
+    }
+
+    fn decoded(&mut self, index: usize) -> io::Result<&[u8]> {
+        if self.cached.as_ref().is_none_or(|(i, _)| *i != index) {
+            self.cached = None;
+            let c = &self.chunks[index];
+            let mut stored = vec![0; c.length as usize];
+            self.inner.seek(SeekFrom::Start(c.offset))?;
+            self.inner.read_exact(&mut stored)?;
+            let expected = c.sector_count * SECTOR;
+            let data = match c.kind {
+                Kind::Raw => stored,
+                Kind::Zlib => {
+                    let mut out = Vec::with_capacity(expected as usize);
+                    ZlibDecoder::new(&stored[..])
+                        .take(expected + 1)
+                        .read_to_end(&mut out)?;
+                    out
+                }
+                Kind::Zero => unreachable!("zero chunks are never decoded"),
+            };
+            if data.len() as u64 != expected {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    format!(
+                        "chunk at sector {} decodes to {} bytes instead of {expected}; the image is damaged",
+                        c.first_sector,
+                        data.len()
+                    ),
+                ));
+            }
+            self.cached = Some((index, data));
+        }
+        Ok(&self.cached.as_ref().expect("filled above").1)
+    }
+}
+
+impl<R: Read + Seek> Read for Disk<R> {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if buf.is_empty() || self.pos >= self.size {
+            return Ok(0);
+        }
+        let sector = self.pos / SECTOR;
+        let index = self.chunks.partition_point(|c| c.end_sector() <= sector);
+        let c = &self.chunks[index];
+        let start = c.first_sector * SECTOR;
+        let end = c.end_sector() * SECTOR;
+        let n = (buf.len() as u64).min(end - self.pos) as usize;
+        let within = (self.pos - start) as usize;
+        if c.kind == Kind::Zero {
+            buf[..n].fill(0);
+        } else {
+            let data = self.decoded(index)?;
+            buf[..n].copy_from_slice(&data[within..within + n]);
+        }
+        self.pos += n as u64;
+        Ok(n)
+    }
+}
+
+impl<R> Seek for Disk<R> {
+    fn seek(&mut self, pos: SeekFrom) -> io::Result<u64> {
+        let target = match pos {
+            SeekFrom::Start(p) => Some(p),
+            SeekFrom::End(d) => self.size.checked_add_signed(d),
+            SeekFrom::Current(d) => self.pos.checked_add_signed(d),
+        };
+        let target = target.ok_or_else(|| {
+            io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "seek before the start of the disk",
+            )
+        })?;
+        self.pos = target;
+        Ok(target)
+    }
+}
+
+fn be32(b: &[u8], at: usize) -> u32 {
+    u32::from_be_bytes(b[at..at + 4].try_into().expect("4 bytes"))
+}
+
+fn be64(b: &[u8], at: usize) -> u64 {
+    u64::from_be_bytes(b[at..at + 8].try_into().expect("8 bytes"))
+}
+
+fn read_koly<R: Read + Seek>(r: &mut R, file_len: u64) -> Result<Koly> {
+    ensure!(
+        file_len >= KOLY_LEN,
+        "the file is too short to be a disk image"
+    );
+    let mut k = [0; KOLY_LEN as usize];
+    r.seek(SeekFrom::Start(file_len - KOLY_LEN))
+        .and_then(|_| r.read_exact(&mut k))
+        .context("can't read the disk image's trailer")?;
+    ensure!(
+        &k[0..4] == b"koly",
+        "no UDIF trailer at the end of the file; it is not a .dmg disk image"
+    );
+    ensure!(
+        be32(&k, 4) == 4 && be32(&k, 8) == KOLY_LEN as u32,
+        "the disk image's trailer has version {} and size {}, which this reader doesn't know",
+        be32(&k, 4),
+        be32(&k, 8)
+    );
+    let koly = Koly {
+        data_fork_offset: be64(&k, 24),
+        data_fork_length: be64(&k, 32),
+        xml_offset: be64(&k, 216),
+        xml_length: be64(&k, 224),
+        sector_count: be64(&k, 492),
+    };
+    let body = file_len - KOLY_LEN;
+    let within =
+        |offset: u64, length: u64| offset.checked_add(length).is_some_and(|end| end <= body);
+    ensure!(
+        within(koly.data_fork_offset, koly.data_fork_length),
+        "the disk image's data fork runs past the end of the file; the image is damaged or cut short"
+    );
+    ensure!(
+        koly.xml_length > 0 && within(koly.xml_offset, koly.xml_length),
+        "the disk image's property list runs past the end of the file; the image is damaged or cut short"
+    );
+    ensure!(
+        koly.xml_length <= MAX_PLIST,
+        "the disk image's property list is {} bytes, more than this reader accepts",
+        koly.xml_length
+    );
+    Ok(koly)
+}
+
+/// The decoded `Data` of every entry in `resource-fork/blkx`. A minimal
+/// scan, not a plist parser: in the images `hdiutil` writes, `blkx` is an
+/// array of dicts whose only `<data>` element is the `mish` table.
+fn blkx_tables(xml: &[u8]) -> Result<Vec<Vec<u8>>> {
+    let xml = std::str::from_utf8(xml).context("the disk image's property list is not UTF-8")?;
+    let missing = || {
+        anyhow::anyhow!("the disk image's property list has no blkx table; the image is damaged")
+    };
+    let after_key = xml.find("<key>blkx</key
+```
+
 ### Core Architecture Module: `crates/core/src/archive/fixtures/7z/generate.py`
 ```
 """Regenerate the 7z fixtures with Python 3 and 7-Zip (`7zz`, or set SEVENZIP)."""
@@ -1412,180 +1703,11 @@ make("solid-lzma2.7z", SOLID, "-m0=lzma2:d=4k:c=4k", "-mmt=2", "-ms=on")
 make("solid-copy.7z", SOLID, "-m0=copy", "-ms=100f1g")
 make("solid-deflate.7z", SOLID, "-m0=deflate", "-ms=on")
 make("one-file.7z", ALONE, "-m0=lzma2:d=64k", "-mmt=1")
-
-```
-
-### Core Architecture Module: `crates/core/src/archive/fixtures/zst/generate.py`
-```
-#!/usr/bin/env python3
-"""Rebuilds the zstd fixtures with the real zstd 1.5.7 and pzstd 1.5.7.
-
-Run from this folder with both CLIs on PATH. The payloads are deterministic,
-so the properties in README.md stay true; byte-identical output is not
-promised across zstd builds.
-"""
-
-import io
-import random
-import struct
-import subprocess
-import tarfile
-
-SMALL = 128 * 1024
-BIG = 4 * 1024 * 1024
-
-
-def noise(length: int, seed: int) -> bytes:
-    rnd = random.Random(seed)
-    return bytes(rnd.getrandbits(8) for _ in range(length))
-
-
-def text(length: int) -> bytes:
-    words = (
-        "hatch every byte of the archive back into files while the disk stays nearly "
-        "full and a crash at any moment loses nothing 42 1337 zran"
-    ).split()
-    out = []
-    n = 0
-    x = 0x2545F4914F6CDD1D
-    while n < length:
-        x ^= (x << 13) & 0xFFFFFFFFFFFFFFFF
-        x ^= x >> 7
-        x ^= (x << 17) & 0xFFFFFFFFFFFFFFFF
-        w = words[x % len(words)]
-        out.append(w.encode())
-        out.append(b"\n" if x & 0x700 == 0 else b" ")
-        n += len(w) + 1
-    return b"".join(out)[:length]
-
-
-def tar(name: str, files: dict[str, bytes], empty_dir: bool) -> None:
-    with tarfile.open(name, "w", format=tarfile.GNU_FORMAT) as t:
-        for path, data in files.items():
-            ti = tarfile.TarInfo(path)
-            ti.size = len(data)
-            ti.mode = 0o644
-            ti.mtime = 1700000000
-            ti.uid = ti.gid = 0
-            ti.uname = ti.gname = ""
-            t.addfile(ti, io.BytesIO(data))
-        if empty_dir:
-            ti = tarfile.TarInfo("game/empty")
-            ti.type = tarfile.DIRTYPE
-            ti.mode = 0o755
-            ti.mtime = 1700000000
-            ti.uid = ti.gid = 0
-            ti.uname = ti.gname = ""
-            t.addfile(ti)
-
-
-def zstd(args: list[str]) -> None:
-    subprocess.run(["zstd", "-q", *args], check=True)
-
-
-def read(name: str) -> bytes:
-    with open(name, "rb") as f:
-        return f.read()
-
-
-def write(name: str, data: bytes) -> None:
-    with open(name, "wb") as f:
-        f.write(data)
-
-
-def main() -> None:
-    small = {
-        "game/README.txt": b"HatchZip zstd fixture\n" * 20,
-        "game/data/random.bin": noise(SMALL, 1234),
-        "game/data/text.txt": text(SMALL),
-    }
-    big = {
-        "game/README.txt": b"zstd fixture\n" * 100,
-        # Compressible, so the fixture stays small; the file sizes still make
-        # pzstd write more than one frame.
-        "game/random.bin": (b"compressible pzstd frame\n" * (BIG // 24 + 1))[:BIG],
-        "game/text.txt": text(BIG),
-    }
-    tar("payload.tar", small, True)
-    tar("big.tar", big, False)
-
-    zstd(["-3", "-f", "-o", "zst-one.tar.zst", "payload.tar"])
-    zstd(["-3", "--no-check", "-f", "-o", "zst-nocheck-one.tar.zst", "payload.tar"])
-
-    # Streaming input keeps zstd from shrinking the window to the content
-    # size, so these two declare a window the format must refuse.
-    for log, out in [(27, "zst-long27.tar.zst"), (31, "zst-long31.tar.zst")]:
-        with open("payload.tar", "rb") as src:
-            with open(out, "wb") as dst:
-                subprocess.run(
-                    ["zstd", "-q", "-3", f"--zstd=wlog={log}", "-c"],
-                    stdin=src,
-                    stdout=dst,
-                    check=True,
-                )
-
-    # Two frames, the split inside a file's data.
-    tar_bytes = read("payload.tar")
-    half = len(tar_bytes) // 2 - (len(tar_bytes) // 2) % 512
-    write("half1", tar_bytes[:half])
-    write("half2", tar_bytes[half:])
-    zstd(["-3", "-f", "-o", "half1.zst", "half1"])
-    zstd(["-3", "-f", "-o", "half2.zst", "half2"])
-    write("zst-two.tar.zst", read("half1.zst") + read("half2.zst"))
-
-    zstd(["-3", "--no-check", "-f", "-o", "half1n.zst", "half1"])
-    zstd(["-3", "--no-check", "-f", "-o", "half2n.zst", "half2"])
-    write(
-        "zst-nocheck-two.tar.zst", read("half1n.zst") + read("half2n.zst")
-    )
-
-    # pzstd's 12-byte skippable frame: magic, size 4, "pzst".
-    skip = struct.pack("<II", 0x184D2A50, 4) + b"pzst"
-    write("zst-skip.tar.zst", read("half1.zst") + skip + read("half2.zst"))
-
-    # A trailing skippable frame shaped like the seekable format's table.
-    table = struct.pack("<I", 2) + struct.pack("<II", 0, 0) * 2
-    write(
-        "zst-seekable.tar.zst",
-        read("zst-two.tar.zst") + struct.pack("<II", 0x184D2A5E, len(table)) + table,
-    )
-
-    # A trained dictionary, which the format refuses.
-    subprocess.run(["mkdir", "-p", "train"], check=True)
-    subprocess.run(
-        f"split -b 4096 -d -a 3 payload.tar train/s", shell=True, check=True
-    )
-    zstd(["--train", *sorted(__import__("glob").glob("train/s*")), "-o", "dict"])
-    zstd(["-3", "-D", "dict", "-f", "-o", "zst-dict.tar.zst", "payload.tar"])
-
-    good = read("zst-one.tar.zst")
-    bad = bytearray(good)
-    bad[len(bad) // 2] ^= 0xFF
-    write("zst-bad-check.tar.zst", bad)
-    write("zst-truncated.tar.zst", good[:-8])
-    bad_magic = bytearray(good)
-    bad_magic[0] ^= 0xFF
-    write("zst-bad-magic.tar.zst", bad_magic)
-
-    write("notar.txt", b"this is not a tar archive, just one file\n")
-    zstd(["-3", "-f", "-o", "zst-notar.tar.zst", "notar.txt"])
-
-    # Several real frames with a skippable frame before every one, as pzstd
-    # writes them; the second frame holds only the tar's end blocks.
-    subprocess.run(
-        ["pzstd", "-q", "-p", "4", "-f", "-o", "zst-pzstd.tar.zst", "big.tar"],
-        check=True,
-    )
-
-    for name in ["payload.tar", "big.tar", "half1", "half2", "notar.txt"]:
-        __import__("os").remove(name)
-    for name in ["half1.zst", "half2.zst", "half1n.zst", "half2n.zst"]:
-        __import__("os").remove(name)
-    subprocess.run(["rm", "-rf", "train", "dict"], check=True)
-
-
-if __name__ == "__main__":
-    main()
+# 256 MiB of zeros, more than a block may hold in memory while it is decoded
+# on several threads (crates/core/tests/sevenz_memory.rs).
+ZEROS = {"game/zeros.bin": bytes(256 << 20)}
+make("zeros-one-piece.7z", ZEROS, "-m0=lzma2:d=1m", "-mmt=1")
+make("zeros-blocks.7z", ZEROS, "-m0=lzma2:d=1m:c=4m", "-mmt=4")
 
 ```
 
@@ -1595,13 +1717,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #649** (2026-12-14): **can't extract**
+  *Symptoms*: ### Description  If we have enough empty size, so why we download hatchzip? <img width="972" height="468" alt="image" src="https://github.com/user-attachments/assets/a40319ac-1cee-4c68-9994-bd665e91774a" />  ### Which app  Desktop app  ### HatchZip version  0.1.14  ### Operating system and version  win11  ### Filesystem of the disk the archive is on  NTFS  ### Archive format  rar  ### Approximate archive size and file count  102Gb - 21parts  ### The exact command or steps  extract  ### Full output  ```text . ```  ### Was the run interrupted or resumed?  It was interrupted (crash, Ctrl+C, power loss, disk full) and not resumed yet  ### Additional context  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > This happens because the entire 104.9 GB archive is **one single file** (`****.iso`) split across all 21 RAR parts.  HatchZip normally saves disk space by extracting and verifying files one batch at a time and deleting finished archive parts as it goes. That works well on archives with many files (or a single huge stored/deflated file in a ZIP/tar, or a single-volume stored RAR).  For RAR archives right now, HatchZip cannot free space mid-file when one file is split across multiple volumes (and for compressed RAR entries, UnRAR cannot save/resume decoder state partway through a file). Because all 21 parts belong to that single 104.9 GB file, none of the parts can be deleted until the entire `.iso` finishes extracting and passes verification, which is why the space check says it needs ~104.8 GB free up front.  If this archive has many separate files instead of one giant `.iso`, HatchZip would delete parts as it goes and need far less free space. For this specific archive (one 104.9 GB f
+  > Shipped in #660: when a single file runs across every part of a split archive, HatchZip now says that's why it needs room for the whole file, and suggests extracting somewhere else. This will be in 0.2.0.
+
 - **Issue #237** (2026-12-06): **GUI: the space panel stays stale after a run stops with no space**
   *Symptoms*: The main window's runner callback does not set the plan from the task, and the panel marks itself stale only for done or failed phases. After `Update::NoSpace` the panel still shows the old plan, typically "Sufficient disk space", next to the footer's "Insufficient disk space". Direction: set the plan in the callback like the task window does, and mark the panel stale for `no_space` too. Pointers: `crates/gui/src/main_window.rs` (the Runner install callback), `crates/gui/ui/main-window.slint` (`SpacePanel stale`). 
-  **Post-Mortem & Fix Analysis**:
-  > Working on this. The fix will come in its own pull request with a regression test, and that pull request will close this.
-
-- **Issue #236** (2026-12-06): **GUI: two instances share settings.json.tmp and can lose every setting**
-  *Symptoms*: Saves write a fixed `settings.json.tmp` beside `settings.json` and rename it over. Two app instances can interleave: one can rename the other's half-written temp file into place, and the next load falls back to defaults. The whole struct is saved, so the last writer also reverts the other instance's changes. Direction: a per-process temp name and a merge or a lock. Pointer: `crates/gui/src/settings.rs` (`save_to`, `save`). 
   **Post-Mortem & Fix Analysis**:
   > Working on this. The fix will come in its own pull request with a regression test, and that pull request will close this.
 
@@ -1620,872 +1743,852 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0cda016c` (2026-12-12)
-**Commit Message**: fix(core): restore puts files kept aside back where they were (#596)
+### Incident Patch 1: `785f83ef` (2026-12-14)
+**Commit Message**: fix(core): wait out a stalled free-space rewrite, and read in-flight bytes once the writer is done (#656)
 
-A restore after an in-place --keep-both or --skip-existing run left a
-kept file in .hatchzip-replaced whenever a committed entry held its
-path, so the person's file stayed hidden and the archive's copy kept
-the person's path. Restore now moves that copy beside it under a free
-name, avoiding names of entries still in the archive, and puts the
-kept file back under the name it had.
+The test free-space file is read again while a rewrite leaves it empty,
+for at most 1000 tries of 1 ms. On a loaded ubuntu-24.04 runner a
+rewrite kept it empty longer than that and the read failed with "no
+free space". The limit is now 30 seconds of wall time. A new test
+stalls a rewrite for 2 seconds; it failed with the old limit.
 
-After a --keep-archive run, a kept file whose name differs from the
-entry's only in case took the archive's spelling on APFS. The
-extracted copy, which the archive still holds, is now removed before
-the rename, as settle does.
+a_failed_writer_leaves_nothing_in_flight read the in-flight count right
+after a send or done failed. That failure only means the writer's
+channel closed: the chunks queued in it can still be dropping on the
+writer's thread (2 MiB were still counted on CI). The test now waits
+for the writer to be done with the file on every path. The engine's
+room check never runs after a send failed, so callers can't see it.
 
-Both steps are renames (or that removal) a rerun finds done or not;
-the new put-back crash point covers each.
-
-**File**: `crates/cli/src/main.rs` (modified, +1/-0)
+**File**: `crates/core/src/fsutil.rs` (modified, +25/-5)
 ```diff
-@@ -2044,6 +2044,7 @@ fn restore(archive: &Path, output: Option<&Path>, mut secret: Secret) -> Result<
-         );
-     }
-     say!("Extracted files remain in {}.", shown_path(&r.output));
-+    report_beside(&r.beside, &r.output);
-     if r.set_aside > 0 {
-         let (files, them) = if r.set_aside == 1 {
-             (
-```
-
-**File**: `crates/cli/tests/replace.rs` (modified, +213/-0)
-```diff
-@@ -959,3 +959,216 @@ fn a_kept_file_keeps_its_name_as_it_is_on_disk() {
+@@ -1,7 +1,7 @@
+ use std::fs;
+ use std::io::Write;
+ use std::path::{Path, PathBuf};
+-use std::time::{Duration, SystemTime, UNIX_EPOCH};
++use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+ 
+ use anyhow::{Context, Result};
+ 
+@@ -33,18 +33,20 @@ pub fn available_space(path: &Path) -> Result<u64> {
+ /// waits, and a look that lands between the truncate and the write finds it
+ /// empty. Taking the real disk's free space then let a waiting run go on,
+ /// or a plan fit, at a random moment, so it reads again until the file
+-/// holds a number.
++/// holds a number. The limit is time, not tries: on a loaded Linux CI
++/// runner a rewrite kept the file empty through a second's worth of tries.
++/// Only a file left empty or holding something else for half a minute is
++/// an error.
+ fn free_file(file: &Path) -> Result<u64> {
+-    let mut tries = 0;
++    let start = Instant::now();
+     loop {
+         if let Some(free) = fs::read_to_string(file)
+             .ok()
+             .and_then(|v| v.trim().parse().ok())
+         {
+             return Ok(free);
          }
+-        tries += 1;
+-        if tries == 1000 {
++        if start.elapsed() > Duration::from_secs(30) {
+             anyhow::bail!("no free space in {}", file.display());
+         }
+         std::thread::sleep(Duration::from_millis(1));
+@@ -810,4 +812,22 @@ mod tests {
+         done.store(true, std::sync::atomic::Ordering::Relaxed);
+         writer.join().unwrap();
      }
- }
 +
-+/// The files of the person's that "Skip" or "Keep both" set aside go back
-+/// to their paths when the extraction is restored. A file extracted in
-+/// place is the only copy of its entry once committed, so it stays, beside
-+/// the person's under `name (2).ext`. Killed while it puts them back, the
-+/// restore runs again, or the extraction resumes, to the same files.
-+#[test]
-+fn restore_puts_back_the_files_kept_aside() {
-+    for flag in ["--keep-both", "--skip-existing"] {
-+        for (point, after) in [("", 0), ("put-back", 0), ("put-back", 1)] {
-+            for then_extract in [false, true] {
-+                if point.is_empty() && then_extract {
-+                    continue;
-+                }
-+                let at = format!("{flag} {point}#{after} then_extract={then_extract}");
-+                let (_tmp, archive, out) = setup();
-+                let crashed = run(
-+                    &["extract", flag, "--keep-free", "0", "--yes"],
-+                    &archive,
-+                    &out,
-+                    &[
-+                        ("HATCHZIP_BATCH_ENTRIES", "1"),
-+                        ("HATCHZIP_CRASH_AT", "after-journal"),
-+                    ],
-+                );
-+                assert!(!crashed.status.success(), "{at}");
-+
-+                let restored = if point.is_empty() {
-+                    restore(&archive, &out)
-+                } else {
-+                    let after = after.to_string();
-+                    let crashed = run(
-+                        &["restore"],
-+                        &archive,
-+                        &out,
-+                        &[
-+                            ("HATCHZIP_CRASH_AT", point),
-+                            ("HATCHZIP_CRASH_AFTER", &after),
-+                        ],
-+                    );
-+                    assert!(!crashed.status.success(), "{at}");
-+                    if then_extract {
-+                        // The journal still has the choice, so the run
-+                        // finishes as one that was never restored.
-+                        assert_ok(&extract(&archive, &out, &[]));
-+                        let mut want = match flag {
-+                            "--keep-both" => expected_both(),
-+                            _ => expected_skipping(),
-+                        };
-+                        if flag == "--skip-existing" {
-+                            // Committed before the restore, which kept it.
-+                            want.insert("game/readme (2).txt".into(), b"new readme\n".to_vec());
-+                        }
-+                        assert_tree(&out, &want);
-+                        assert!(!out.join(ASIDE).exists(), "{at}");
-+                        assert_consumed(&archive);
-+                        continue;
-+                    }
-+                    restore(&archive, &out)
-+                };
-+                assert_ok(&restored);
-+                for (name, data) in old() {
-+                    assert_eq!(fs::read(out.join(&name)).unwrap(), data, "{at}: {name}");
-+                }
-+                assert_eq!(
-+                    fs::read(out.join("game/readme (2).txt")).unwrap(),
-+                    b"new readme\n",
-+                    "{at}"
-+                );
-+                assert!(!out.join(ASIDE).exists(), "{at}");
-+                let said = String::from_utf8_lossy(&restored.stdout).replace('\\', "/");
-+                if point.is_empty() {
-+                    assert!(said.contains("readme (2).txt"), "{at}: {said}");
-+                }
-+                assert!(!said.contains("replaced file"), "{at}: {said}");
-+                assert_no_side_files(&archive);
-+
-+                // What the restored archive holds extracts beside them.
-+                assert_ok(&keep_both(&archive, &out, &[]));
-+                let mut want = expected_both();
-+                want.insert("mine.txt".into(), old()["mine.txt"].clone());
-+                assert_tree(&out, &want);
-+                assert_consumed(&archive);
-+            }
-+        }
++    /// A rewrite that stalls between its truncate and its write for longer
++    /// than a second, as one did on a loaded CI runner, is waited out.
++    #[test]
++    fn a_rewrite_that_stalls_is_waited_out() {
++        let tmp = tempfile::tempdir().unwrap();
++        let file = tmp.path().join("free");
++        fs::write(&file, "").unwrap();
++        let writer = {
++            let file = file.clone();
++            std::thread::spawn(move || {
++                std::thread::sleep(Duration::from_secs(2));
++                fs::write(&file, "7").unwrap();
++            })
++        };
++        assert_eq!(free_file(&file).unwrap(), 7);
++        writer.join().unwrap();
 +    }
-+}
-+
-+/// An archive's copy moved aside by a restore takes no name of an entry
-+/// still in the archive, which a later run extracts there.
-+#[test]
-+fn restore_moves_no_copy_to_the_name_of_an_entry_left() {
-+    let tmp = TempDir::new().unwrap();
-+    let files = Files::from([
-+        (
-+            "docs/b (2).txt".to_string(),
-+            b"the archive's b (2)\n".to_vec(),
-+        ),
-+        // Last, so the first one committed.
-+        ("docs/b.txt".to_string(), b"the archive's b\n".to_vec()),
-+    ]);
-+    let archive = zip_of(tmp.path(), "names.zip", &files);
-+    let out = tmp.path().join("out");
-+    put(
-+        &out,
-+        &Files::from([("docs/b.txt".to_string(), b"mine\n".to_vec())]),
-+    );
-+    let crashed = keep_both(
-+        &archive,
-+        &out,
-+        &[
-+            ("HATCHZIP_BATCH_ENTRIES", "1"),
-+            ("HATCHZI
+ }
 ```
 
-**File**: `crates/core/src/replace.rs` (modified, +81/-3)
+**File**: `crates/core/src/writers.rs` (modified, +8/-3)
 ```diff
-@@ -297,8 +297,13 @@ fn same_bytes(a: &Path, b: &Path) -> io::Result<bool> {
- /// Moves `from` to a name next to `to` that nothing has, replacing nothing,
- /// and returns that name.
- fn move_beside(from: &Path, to: &Path) -> Result<PathBuf> {
-+    move_beside_avoiding(from, to, |_| false)
-+}
-+
-+/// [`move_beside`] to no name `avoid` holds.
-+fn move_beside_avoiding(from: &Path, to: &Path, avoid: impl Fn(&Path) -> bool) -> Result<PathBuf> {
-     for _ in 0..16 {
--        let beside = free_name(to);
-+        let beside = free_name_avoiding(to, &avoid);
-         match platform::rename_no_replace(from, &beside) {
-             Ok(()) => return Ok(beside),
-             // Taken since it was looked for.
-@@ -452,6 +457,7 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
-     }
-     let mut files = Vec::new();
-     walk(&aside, &aside, &mut files)?;
-+    let mut names = Names::default();
-     let mut stay = 0;
-     for rel in &files {
-         let from = aside.join(rel);
-@@ -467,7 +473,20 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
-                         .with_context(|| format!("creating {}", platform::shown_path(parent)))?;
+@@ -700,6 +700,11 @@ mod tests {
+         let seen = AtomicU64::new(u64::MAX);
+         let ran = run(2, Unflushed::default(), Arc::default(), &|_| {}, |pool| {
+             let mut file = pool.start(&item, &dest, &part, dir.path(), false, false, false)?;
++            // A send or `done` that fails says only that the writer let go
++            // of the file's channel; the chunks queued in it may still be
++            // dropping on the writer's thread. So the count is read once the
++            // writer is done with the file, whichever way the file ended.
++            let finished = std::mem::replace(&mut file.finished, mpsc::sync_channel(1).1);
+             // A send after the writer failed returns its failure.
+             let mut met = false;
+             for _ in 0..3 {
+@@ -708,10 +713,10 @@ mod tests {
+                     break;
                  }
              }
--            Ok(m) if over && !m.is_dir() => {}
-+            Ok(m) if over && !m.is_dir() => {
-+                // The file waits under its own name, and what was extracted
-+                // at its path may be spelt otherwise: `B.TXT` over the
-+                // archive's `b.txt`. A rename over it would keep `b.txt` on
-+                // APFS, so the extracted copy, which the archive still
-+                // holds, goes first. The person's file is still in the
-+                // folder until the rename below, so a crash between loses
-+                // nothing.
-+                if Some(names.on_disk(&to).as_os_str()) != to.file_name() {
-+                    fs::remove_file(&to)
-+                        .with_context(|| format!("removing {}", platform::shown_path(&to)))?;
-+                    engine::crash_point("put-back");
-+                }
-+            }
-             _ => {
-                 stay += 1;
-                 continue;
-@@ -480,6 +499,7 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
-                 platform::shown_path(&to)
-             )
-         })?;
-+        engine::crash_point("put-back");
-     }
-     let rels: Vec<&Path> = files.iter().map(PathBuf::as_path).collect();
-     flush(out, &rels)?;
-@@ -489,6 +509,59 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
-     Ok(stay)
+-            match file.done() {
+-                Ok(finished) => finished.wait(),
+-                Err(_) => met = true,
++            if file.done().is_err() {
++                met = true;
+             }
++            Finished(finished).wait();
+             seen.store(pool.in_flight(), Ordering::Relaxed);
+             Ok(met)
+         });
+```
+
+---
+
+### Incident Patch 2: `1b4e56e9` (2026-12-13)
+**Commit Message**: fix(core): count blocks, file records and folders in the space plan (#610)
+
+* fix(core): count blocks, file records and folders in the space plan
+
+The plan rounded every file up to 4 KiB and stopped there. On APFS each
+small file also takes about 400 bytes of metadata, and on ext4 every
+folder takes a block of its own, so archives of many small files ran out
+of space near the end of a run the check said would fit.
+
+Files are now rounded up to the destination's allocation unit (statvfs
+f_frsize, or the NTFS cluster size), never below 4 KiB, with 1 KiB more
+per file and link for its record, and one unit for every folder the run
+creates, the output folder included. The replay, the plan for selected
+volumes, both streaming costs and the run's own room checks use the
+same count.
+
+On a 64 MB APFS image with free space set to exactly the plan, a ZIP of
+5,000 one-byte files stopped after 4,490 of them and one of 3,000 such
+files each in its own folder after 2,549; both now finish with every
+file identical.
+
+* fix(core): keep the allocation unit to what a small file takes
+
+ZFS reports its record size as f_frsize, 128 KiB by default and often
+1 MiB, and NFS its transfer size, so every small 
+
+**File**: `crates/cli/tests/only.rs` (modified, +8/-1)
+```diff
+@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
+ use std::process::Output;
+ 
+ use common::*;
++use hatchzip_core::engine::ENTRY_RECORD;
+ use hatchzip_core::session::{self, State};
+ use tempfile::TempDir;
+ 
+@@ -183,7 +184,13 @@ fn the_space_plan_counts_only_the_selection() {
+     let plan = session::plan(&job, &out, false, 0, true).unwrap();
+     let tail = job.storage.original_len() - job.tail_start;
+     let config = files["game/config/settings.ini"].len() as u64;
+-    assert_eq!(plan.needed, config.next_multiple_of(4096) + tail);
++    // The file in whole blocks with its record, and a block each for the
++    // output folder, `game` and `game/config`.
++    let block = hatchzip_core::allocation_unit(&out);
++    assert_eq!(
++        plan.needed,
++        config.next_multiple_of(block) + ENTRY_RECORD + 3 * block + tail
++    );
+     assert_eq!(job.item_count(), 1);
+     assert_eq!(job.remaining_size(), config);
+ }
+```
+
+**File**: `crates/core/src/engine.rs` (modified, +139/-36)
+```diff
+@@ -109,11 +109,52 @@ pub(crate) fn max_tail() -> u64 {
+     test_knob("HATCHZIP_MAX_TAIL").map_or(1_000_000_000, u64::from)
  }
  
-+/// For a restore that leaves what was extracted where it is: puts back each
-+/// file the person chose to keep ("Skip" or "Keep both") whose path a file
-+/// extracted holds, after moving that file beside it under a free name, as
-+/// a completed "Keep both" does. What was extracted may be the only copy of
-+/// its entry, so nothing is removed. `left` says whether a path, relative to
-+/// `out`, is an entry still in the archive: a later run extracts it there,
-+/// so no copy is moved to it. Each step is a rename a rerun finds done or
-+/// not. A file that can't go back this way is left for [`put_back`].
-+///
-+/// Returns where each copy went.
-+pub(crate) fn put_back_chosen(
-+    out: &Path,
-+    r: &Replace,
-+    left: &dyn Fn(&Path) -> bool,
-+) -> Result<Vec<Beside>> {
-+    let aside = folder(out);
-+    let mut names = Names::default();
-+    let mut done: Vec<&Path> = Vec::new();
-+    let mut moved = Vec::new();
-+    for rel in r.keep.iter().chain(&r.both) {
-+        let from = aside.join(rel);
-+        let entry = out.join(rel);
-+        if fs::symlink_metadata(&from).is_err()
-+            || engine::link_on_the_way(out, rel).is_some()
-+            || !fs::symlink_metadata(&entry).is_ok_and(|m| !m.is_dir())
-+        {
-+            continue;
+-fn on_disk(u: &Unit) -> u64 {
+-    u.items.iter().fold(0u64, |sum, i| {
+-        let size = i.size.checked_next_multiple_of(4096).unwrap_or(u64::MAX);
+-        sum.saturating_add(size)
+-    })
++/// What every file and link a run creates takes besides its data: its own
++/// record in the file system's metadata. On a 64 MB APFS disk image, 3,000
++/// files of one byte each took 418 bytes more than their 4 KiB blocks, and
++/// an NTFS file record is 1 KiB. Counting only the blocks, a ZIP of 5,000
++/// such files stopped after 4,490 on a disk with exactly the planned space.
++pub const ENTRY_RECORD: u64 = 1024;
++
++/// What a unit's files and links take on a disk that allocates `block`
++/// bytes at a time: each one's data rounded up to whole blocks, so a file of
++/// one byte takes a block and one of exactly two blocks takes two, plus its
++/// record. Folders are counted once for the whole run, by [`new_folders`].
++fn on_disk(u: &Unit, block: u64) -> u64 {
++    u.items
++        .iter()
++        .filter(|i| i.kind != Kind::Dir)
++        .fold(0u64, |sum, i| {
++            let size = i.size.checked_next_multiple_of(block).unwrap_or(u64::MAX);
++            sum.saturating_add(size).saturating_add(ENTRY_RECORD)
++        })
++}
++
++/// How many folders each of `units` is the first to need, taken in the
++/// order they are extracted: its own folder entries and every folder above
++/// its items. Each takes at least a block, which on ext4 is a whole block
++/// per folder and on APFS covers its records. A folder that is there
++/// already is counted too, which errs on the safe side.
++fn new_folders(units: &[Unit]) -> Vec<u64> {
++    let mut seen: HashSet<&Path> = HashSet::new();
++    units
++        .iter()
++        .map(|u| {
++            let mut n = 0;
++            for item in &u.items {
++                let own = (item.kind == Kind::Dir).then_some(item.path.as_path());
++                // Every folder in `seen` has its parents there too, so the
++                // walk up stops at the first one already counted.
++                for folder in own.into_iter().chain(item.path.ancestors().skip(1)) {
++                    if folder.as_os_str().is_empty() || !seen.insert(folder) {
++                        break;
++                    }
++                    n += 1;
++                }
++            }
++            n
++        })
++        .collect()
+ }
+ 
+ pub struct Job {
+@@ -711,29 +752,36 @@ pub(crate) fn check_layout(units: &[Unit]) -> Result<CaseClashes> {
+ /// offset first, in an archive that ends at `top` with a saved tail of `tail`
+ /// bytes. `streamed` gives `(rise, net)` for a unit that frees its own bytes
+ /// while it is extracted, from its index and span; every other unit holds
+-/// all of its files until it commits.
++/// all of its files until it commits. Files are counted as the output's
++/// disk allocates them, in `block`s ([`on_disk`]), and every folder a unit
++/// is the first to need takes a block from the moment the unit starts.
+ pub(crate) fn replay(
+     units: &[Unit],
+     top: u64,
+     tail: u64,
+     fresh: bool,
+     reclaims: bool,
++    block: u64,
+     streamed: impl Fn(usize, i128) -> Option<(i128, i128)>,
+ ) -> (u64, i128) {
+     let tail = tail as i128;
+-    let mut extra: i128 = if fresh { tail } else { 0 };
++    let block_i = i128::from(block);
++    // A fresh run also creates the output folder.
++    let mut extra: i128 = if fresh { tail + block_i } else { 0 };
+     let mut peak = extra;
++    let folders = new_folders(units);
+     for (i, u) in units.iter().enumerate() {
+         let end = if i == 0 { top } else { units[i - 1].start };
+         // Freed once the unit commits: everything from its start up to
+         // whatever came after it.
+         let span = (end - u.start) as i128;
++        extra += i128::from(folders[i]) * block_i;
+         if let Some((rise, net)) = streamed(i, span) {
+             peak = peak.max(extra + rise);
+             extra += net;
+             continue;
+         }
+-        let on_disk = on_disk(u) as i128;
++        let on_disk = on_disk(u, block) as i128;
+         peak = peak.max(extra + on_disk);
+         extra += on_disk;
+         if reclaims {
+@@ -1799,15 +1847,25 @@ impl Job {
+     /// much it consumes once finished. `fresh` means the tail hasn't been
+     /// saved yet; `reclaims` that freed archive space lands on the output's
+     /// disk.
+-    pub fn space_needed(&self, fresh: bool, reclaims: bool) -> (u64, i128) {
++    /// `block` is the unit the output's disk allocates files in
++    /// ([`fsutil::allocation_unit`]).
++    pub fn space_needed(&self, fresh: bool, reclaims: bool, block: u64) -> (u64, i128) {
+         let streamed = |i: usize, span: i128| match self.streams_solid(i, reclaims) {
+-            Some(solid) => Some(self.solid_cost(i, solid.profile(), span, reclaims)),
++            Some(solid) => Some(self.solid_cost(i, sol
+```
+
+**File**: `crates/core/src/fsutil.rs` (modified, +32/-0)
+```diff
+@@ -63,6 +63,23 @@ pub fn total_space(path: &Path) -> u64 {
+     fs4::total_space(existing_ancestor(path)).unwrap_or(0)
+ }
+ 
++/// The unit the disk holding `path` allocates files in, which the space
++/// plan rounds every file up to. See [`plausible_unit`] for the range kept.
++pub fn allocation_unit(path: &Path) -> u64 {
++    plausible_unit(platform::allocation_unit(&existing_ancestor(path)).ok())
++}
++
++/// What the space plan takes for an allocation unit the system reported.
++/// Never below 4 KiB, what the plan assumed before it asked: a smaller unit
++/// is rare, and a file system that can't say, or says zero, is better
++/// counted too high than too low. Never above 1 MiB: exFAT's 128 KiB
++/// clusters on drives from 32 GB up are real, but a larger figure is more
++/// likely a transfer or record size than what a small file takes, and
++/// would plan every small file at that size and refuse runs that fit.
++fn plausible_unit(reported: Option<u64>) -> u64 {
++    reported.map_or(4096, |unit| unit.clamp(4096, 1 << 20))
++}
++
+ pub fn same_filesystem(a: &Path, b: &Path) -> bool {
+     platform::same_filesystem(&existing_ancestor(a), &existing_ancestor(b))
+ }
+@@ -431,6 +448,21 @@ pub fn from_filetime(ticks: u64) -> Option<SystemTime> {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn allocation_units_are_kept_between_4_kib_and_1_mib() {
++        use super::plausible_unit;
++        assert_eq!(plausible_unit(None), 4096);
++        assert_eq!(plausible_unit(Some(0)), 4096);
++        assert_eq!(plausible_unit(Some(512)), 4096);
++        assert_eq!(plausible_unit(Some(4096)), 4096);
++        // exFAT's default cluster on large drives.
++        assert_eq!(plausible_unit(Some(128 << 10)), 128 << 10);
++        assert_eq!(plausible_unit(Some(1 << 20)), 1 << 20);
++        // A record or transfer size, such as 16 MiB from a ZFS dataset.
++        assert_eq!(plausible_unit(Some(16 << 20)), 1 << 20);
++        assert_eq!(plausible_unit(Some(u64::MAX)), 1 << 20);
++    }
++
+     use super::*;
+ 
+     #[test]
+```
+
+**File**: `crates/core/src/lib.rs` (modified, +3/-0)
+```diff
+@@ -36,6 +36,9 @@ pub mod support;
+ pub mod writers;
+ 
+ pub use engine::human;
++/// The unit the disk holding a path allocates files in, which the space
++/// plan rounds every file up to.
++pub use fsutil::allocation_unit;
+ /// A path as people should read it: without the `\\?\` prefix Windows paths
+ /// carry inside the engine.
+ pub use platform::shown_path;
+```
+
+**File**: `crates/core/src/listing.rs` (modified, +125/-15)
+```diff
+@@ -164,10 +164,19 @@ impl Listing {
+     /// while it streams needs its data offsets, which a listing doesn't
+     /// have. So `peak` is never below what `hatchzip check` asks for the
+     /// same archive, and can be above it for one large stored or deflated
+-    /// entry on a filesystem that punches holes.
+-    pub fn space_needed(&self, reclaims: bool) -> (u64, i128) {
++    /// entry on a filesystem that punches holes. `block` is the unit the
++    /// output's disk allocates files in ([`fsutil::allocation_unit`]).
++    pub fn space_needed(&self, reclaims: bool, block: u64) -> (u64, i128) {
+         let tail = self.len - self.tail_start;
+-        engine::replay(&self.units, self.len, tail, true, reclaims, |_, _| None)
++        engine::replay(
++            &self.units,
++            self.len,
++            tail,
++            true,
++            reclaims,
++            block,
++            |_, _| None,
++        )
+     }
+ 
+     /// The space plan for extracting into `out` an archive that sits, or
+@@ -185,8 +194,9 @@ impl Listing {
+         self.check_destination(&out)?;
+         let reclaims = fsutil::same_filesystem(archive_dir, &out);
+         let free = fsutil::available_space(&out)?;
+-        let (normal_needs, normal_end) = self.space_needed(false);
+-        let (in_place_needs, in_place_end) = self.space_needed(reclaims);
++        let block = fsutil::allocation_unit(&out);
++        let (normal_needs, normal_end) = self.space_needed(false, block);
++        let (in_place_needs, in_place_end) = self.space_needed(reclaims, block);
+         // The saved index is deleted at the end, when the archive is kept too.
+         let tail = (self.len - self.tail_start) as i128;
+         let normal_end = normal_end - if reclaims { tail } else { 0 };
+@@ -307,6 +317,7 @@ pub fn check_names<'a>(names: impl IntoIterator<Item = &'a str>) -> Result<()> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::engine::ENTRY_RECORD;
+     use std::path::PathBuf;
+ 
+     fn file(name: &str, size: u64) -> Entry {
+@@ -483,7 +494,12 @@ mod tests {
+     fn hard_links_count_at_their_targets_size() {
+         let link = entry("link", EntryKind::HardLink("./data.bin".into()));
+         let listing = zip_like(vec![link, file("data.bin", 10_240)]).unwrap();
+-        assert_eq!(listing.space_needed(false).0, 50 + 2 * 12_288);
++        // The index, the output folder, and two files of 12 KiB each with
++        // their records.
++        assert_eq!(
++            listing.space_needed(false, 4096).0,
++            50 + 4096 + 2 * (12_288 + ENTRY_RECORD)
++        );
+         let total: u64 = listing
+             .units()
+             .iter()
+@@ -588,20 +604,114 @@ mod tests {
+         assert!(err.to_string().contains("not a folder"), "{err}");
+     }
+ 
+-    /// Three 10 KiB files, each rounded up to 12 KiB of 4 KiB blocks, in
+-    /// units of 150, 100 and 100 bytes with a 50 byte index: kept, every
+-    /// file and the saved index; in place, the last unit done peaks with
+-    /// every file out and only its own 100 bytes of archive left.
++    /// Three 10 KiB files, each rounded up to 12 KiB of 4 KiB blocks plus
++    /// its record, in units of 150, 100 and 100 bytes with a 50 byte index,
++    /// and a block for the output folder: kept, every file and the saved
++    /// index; in place, the last unit done peaks with every file out and
++    /// only its own 100 bytes of archive left.
+     #[test]
+     fn the_replay_counts_files_and_frees_units() {
+         let listing = zip_like((0..3).map(|i| file(&format!("f{i}"), 10_240)).collect()).unwrap();
++        let files = 4096 + 3 * (12_288 + ENTRY_RECORD);
+         assert_eq!(
+-            listing.space_needed(false),
+-            (50 + 3 * 12_288, 50 + 3 * 12_288)
++            listing.space_needed(false, 4096),
++            (50 + files, 50 + files as i128)
++        );
++        let (peak, end) = listing.space_needed(true, 4096);
++        assert_eq!(peak, 50 + files - 250);
++        assert_eq!(end, files as i128 - 350);
++    }
++
++    /// Issue 603: a file of one byte takes a whole block of the output's
++    /// disk, whatever the block, and one of exactly two blocks takes two.
++    #[test]
++    fn every_file_takes_whole_blocks_of_the_disk() {
++        let tiny = zip_like((0..2_000).map(|i| file(&format!("f{i}"), 1)).collect()).unwrap();
++        for block in [4096, 65_536] {
++            let (peak, _) = tiny.space_needed(false, block);
++            assert!(peak >= 2_000 * block, "{block}: {peak}");
++            let exact = zip_like(vec![file("f", 2 * block)]).unwrap();
++            // The index, the output folder, and the file with its record.
++            assert_eq!(
++                exact.space_needed(false, block).0,
++                50 + block + 2 * block + ENTRY_RECORD
++            );
 +        }
-+        // Under the name it had, which may differ in case from the entry's.
-+        let to = entry.with_file_name(names.on_disk(&from));
-+        let beside = move_beside_avoiding(&entry, &entry, |p| p.strip_prefix(out).is_ok_and(left))?;
-+        moved.push(beside_of(out, rel, &beside));
-+        engine::crash_point("put-back");
-+        match platform::rename_no_replace(&from, &to) {
-+            Ok(()) => done.push(rel),
-+            // Taken since: it stays in the folder, and [`put_back`] counts it.
-+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
-+            Err(e) => {
-+                return Err(e).with_context(|| {
-+                    format!(
-+                        "moving {} back to {}",
-+                        platform::shown_path(&from),
-+                        platform::shown_path(&to)
-+                    )
-+                });
++    }
++
++    /// Issue 603: each folder the run creates takes a block of its own, as
++    /// a folder does on ext4, once however many files are in it.
++    #[test]
++    fn every_folder_takes_a_bl
+```
+
+**File**: `crates/core/src/platform/linux.rs` (modified, +15/-0)
+```diff
+@@ -491,6 +491,21 @@ pub fn punch_hole(file: &File, offset: u64, len: u64) -> io::Result<bool> {
+ 
+ const BTRFS_MAGIC: i64 = 0x9123_683E;
+ const ZFS_MAGIC: i64 = 0x2FC1_2FC1;
++const NFS_MAGIC: i64 = 0x6969;
++
++/// The unit files take space in where `dir` lives, from `statvfs`, except
++/// where that figure is not one. ZFS reports its record size, 128 KiB by
++/// default and often 1 MiB, which is only the largest block a file gets: a
++/// small file takes one block of its own size, rounded to the pool's
++/// sector, 4 KiB at most in practice. NFS reports the size it transfers in,
++/// and the server's own file system decides what a file takes. Both are
++/// counted in 4 KiB, what the plan assumed before it asked.
++pub fn allocation_unit(dir: &Path) -> io::Result<u64> {
++    match filesystem(dir) {
++        Some((ZFS_MAGIC | NFS_MAGIC, _)) => Ok(4096),
++        _ => super::unix::allocation_unit(dir),
++    }
++}
+ 
+ /// The most of a punched range the filesystem may keep allocated at each end.
+ /// btrfs only frees an extent once nothing references any of it, and its
+```
+
+**File**: `crates/core/src/platform/macos.rs` (modified, +2/-2)
+```diff
+@@ -9,8 +9,8 @@ pub(crate) use super::unix::file_id;
+ pub(crate) use super::unix::file_link_count;
+ 
+ pub use super::unix::{
+-    LINKS_COME_BACK, SYMLINKS, Uncached, allocated_bytes, apply_mode, create_new_no_follow,
+-    create_symlink, create_symlink_new, device, download_mark, file_identity,
++    LINKS_COME_BACK, SYMLINKS, Uncached, allocated_bytes, allocation_unit, apply_mode,
++    create_new_no_follow, create_symlink, create_symlink_new, device, download_mark, file_identity,
+     file_on_filesystem_of, flush_open, flush_renamed, foreign_owner, hard_link_beneath,
+     hold_exclusive, is_locked, journal_save_orders_renames, link_count, local_parts, local_time,
+     mark_download, meta_identity, mode_hides, name_len, name_problem, names, no_hard_links,
+```
+
+**File**: `crates/core/src/platform/unix.rs` (modified, +17/-0)
+```diff
+@@ -387,6 +387,23 @@ pub fn allocated_bytes(path: &Path) -> io::Result<u64> {
+     Ok(fs::metadata(path)?.blocks() * 512)
+ }
+ 
++/// The unit the file system holding `dir` allocates file data in: a file of
++/// one byte takes this much. `statvfs` reports it as `f_frsize`; some file
++/// systems leave that zero and give `f_bsize` alone.
++pub fn allocation_unit(dir: &Path) -> io::Result<u64> {
++    let path = c_path(dir)?;
++    // SAFETY: all zeros is a valid `statvfs`, which the call fills, and the
++    // path outlives the call.
++    let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
++    if unsafe { libc::statvfs(path.as_ptr(), &mut st) } != 0 {
++        return Err(io::Error::last_os_error());
++    }
++    // Both are `c_ulong`, which is 32 bits on 32-bit Android.
++    #[allow(clippy::unnecessary_cast)]
++    let (frsize, bsize) = (st.f_frsize as u64, st.f_bsize as u64);
++    Ok(if frsize == 0 { bsize } else { frsize })
++}
++
+ /// `ftruncate` gives the space back before it returns on the filesystems
+ /// HatchZip runs on.
+ pub fn set_len_now(file: &File, len: u64) -> io::Result<()> {
+```
+
+---
+
+### Incident Patch 3: `49ee070f` (2026-12-14)
+**Commit Message**: fix(core): decode a 7z LZMA2 block on one thread when it would not fit in memory (#653)
+
+* fix(core): decode a 7z LZMA2 block on one thread when it would not fit in memory
+
+lzma-rust2's multithreaded LZMA2 decoder reads on and decodes ahead of
+what it hands out, keeping every decoded piece until it is handed out,
+and decodes a run between two dictionary resets whole into one buffer.
+Extracting a 256 MiB block of zeros took 336 MB (written on one thread)
+and 420 MB (a reset every 4 MiB); memory grows with the block's output.
+
+A block now gets several threads only when its packed and decoded bytes,
+times the blocks decoded at once, fit in platform::DECODE_AHEAD_BYTES;
+otherwise it is decoded on one thread, which holds its dictionary.
+
+* fix(core): charge a 7z block once when the only other unit holds no data
+
+A 7z with a folder or empty file has a unit of its own for them, which
+the engine counts when sharing out cores. A one-block archive then got
+half the cores, and the block was charged as if two blocks decoded at
+once, so a block that fits lost its threads. The blocks decoded at once
+are now also capped by the blocks that hold data.
+
+**File**: `crates/core/src/archive/fixtures/7z/README.md` (modified, +12/-0)
+```diff
+@@ -37,6 +37,18 @@ the bytes from that point on, and compare. If a fixture is regenerated with
+ another 7-Zip version, the offsets the tests assert may move; the table is
+ what 26.05 wrote.
+ 
++## Blocks too large to decode ahead
++
++`crates/core/tests/sevenz_memory.rs` decodes these two with a worker given
++four threads and counts the memory taken. Each holds `game/zeros.bin`,
++268,435,456 zero bytes, in one LZMA2 block with a 1 MiB dictionary. They
++were made with `7zz` 26.06 (arm64).
++
++| File | 7-Zip switches | Size | Restart points |
++|---|---|---|---|
++| `zeros-one-piece.7z` | `-m0=lzma2:d=1m -mmt=1` | 39,329 B | None |
++| `zeros-blocks.7z` | `-m0=lzma2:d=1m:c=4m -mmt=4` | 44,143 B | One every 4 MiB of output |
++
+ ## Blocks to damage
+ 
+ `solid-lzma2.7z`, `solid-copy.7z` and `solid-deflate.7z` hold the same six
+```
+
+**File**: `crates/core/src/archive/fixtures/7z/generate.py` (modified, +5/-0)
+```diff
+@@ -121,3 +121,8 @@ def make(name, files, *switches):
+ make("solid-copy.7z", SOLID, "-m0=copy", "-ms=100f1g")
+ make("solid-deflate.7z", SOLID, "-m0=deflate", "-ms=on")
+ make("one-file.7z", ALONE, "-m0=lzma2:d=64k", "-mmt=1")
++# 256 MiB of zeros, more than a block may hold in memory while it is decoded
++# on several threads (crates/core/tests/sevenz_memory.rs).
++ZEROS = {"game/zeros.bin": bytes(256 << 20)}
++make("zeros-one-piece.7z", ZEROS, "-m0=lzma2:d=1m", "-mmt=1")
++make("zeros-blocks.7z", ZEROS, "-m0=lzma2:d=1m:c=4m", "-mmt=4")
+```
+
+**File**: `crates/core/src/archive/sevenz.rs` (modified, +80/-14)
+```diff
+@@ -961,18 +961,7 @@ impl Format for SevenZ {
+ 
+     fn restarts(&self, unit: &Unit, budget: &mut lzma2::Budget) -> Option<BlockRestarts> {
+         let block = self.archive.blocks.get(unit.key)?;
+-        let index = *self
+-            .archive
+-            .stream_map
+-            .block_first_pack_stream_index()
+-            .get(unit.key)?;
+-        let packed = self
+-            .archive
+-            .pack_sizes()
+-            .iter()
+-            .skip(index)
+-            .take(packed_streams(block))
+-            .fold(0u64, |sum, &size| sum.saturating_add(size));
++        let packed = self.packed_len(unit.key)?;
+         // A block a run is half way through may have lost its start, so it
+         // is followed from where the run stopped, and that point counts as
+         // one of its restart points.
+@@ -1019,6 +1008,24 @@ impl Format for SevenZ {
+ }
+ 
+ impl SevenZ {
++    /// The packed bytes of block `key`, all its packed streams together.
++    fn packed_len(&self, key: usize) -> Option<u64> {
++        let block = self.archive.blocks.get(key)?;
++        let index = *self
++            .archive
++            .stream_map
++            .block_first_pack_stream_index()
++            .get(key)?;
++        Some(
++            self.archive
++                .pack_sizes()
++                .iter()
++                .skip(index)
++                .take(packed_streams(block))
++                .fold(0u64, |sum, &size| sum.saturating_add(size)),
++        )
++    }
++
+     /// Where in `s`, the LZMA2 data of `unit`'s block, a resumed run stopped
+     /// (`Some(None)` if it did not stop in this block), or `None` if the
+     /// journal's point does not lie in it.
+@@ -1122,12 +1129,55 @@ struct SevenZWorker<'a> {
+     threads: u32,
+ }
+ 
++impl SevenZWorker<'_> {
++    /// The threads `unit`'s block is decoded on: see [`decode_threads`].
++    fn threads_for(&self, unit: &Unit) -> u32 {
++        let held = unit
++            .size()
++            .saturating_add(self.fmt.packed_len(unit.key).unwrap_or(u64::MAX));
++        decode_threads(
++            self.threads,
++            crate::engine::cores(),
++            self.fmt.archive.blocks.len(),
++            held,
++            crate::platform::DECODE_AHEAD_BYTES,
++        )
++    }
++}
++
++/// How many of `threads` a block whose packed and decoded bytes add up to
++/// `held` is decoded on. lzma-rust2's LZMA2 decoder on several threads reads
++/// on and decodes ahead of what it hands out for as long as its threads keep
++/// up, and holds all of it: a block of 256 MiB of zeros, written by 7-Zip on
++/// 4 threads with a dictionary reset every 4 MiB, took 420 MB, and a run of
++/// output between two resets, all of a block written on one thread, is
++/// decoded whole into memory before any of it is handed out. So only a block
++/// that fits in `budget` together with the others decoded at the same time
++/// gets several; a larger one is decoded on one thread, which holds its
++/// dictionary and a buffer.
++///
++/// A run that gives each unit `threads` of `cores` decodes at most
++/// `cores / threads` units at once, and at most `blocks` of them hold data:
++/// the unit of folders and empty files the engine also counts decodes
++/// nothing.
++fn decode_threads(threads: u32, cores: usize, blocks: usize, held: u64, budget: u64) -> u32 {
++    if threads < 2 {
++        return threads;
++    }
++    let at_once = (cores / threads as usize).clamp(1, blocks.max(1)) as u64;
++    if held.saturating_mul(at_once) <= budget {
++        threads
++    } else {
++        1
++    }
++}
++
+ impl Worker for SevenZWorker<'_> {
+     /// sevenz-rust2 decodes LZMA2 on several threads when it is given more
+     /// than one, and lzma-rust2 then reads the chunk headers ahead of the
+     /// output, failing as soon as it meets one that is not valid.
+     fn decodes_ahead(&self, unit: &Unit) -> bool {
+-        self.threads >= 2
++        self.threads_for(unit) >= 2
+             && self.fmt.archive.blocks.get(unit.key).is_some_and(|b| {
+                 b.coders
+                     .iter()
+@@ -1146,7 +1196,7 @@ impl Worker for SevenZWorker<'_> {
+             return Err(PasswordNeeded.into());
+         }
+         let decoder = BlockDecoder::new(
+-            self.threads,
++            self.threads_for(unit),
+             unit.key,
+             &self.fmt.archive,
+             &self.fmt.password,
+@@ -1348,6 +1398,22 @@ mod tests {
+     use super::super::sevenz_walk;
+     use super::*;
+ 
++    /// A one-block archive with a folder entry is two units to the engine,
++    /// so its block gets half the cores; it is still the only block decoded
++    /// at a time and is charged once, as it is without the folder entry.
++    #[test]
++    fn the_unit_without_data_does_not_count_against_the_budget() {
++        const MIB: u64 = 1 << 20;
++        let held = 132 * MIB + 40 * MIB;
++        assert_eq!(decode_threads(12, 12, 1, held, 192 * MIB), 12);
++        assert_eq!(decode_threads(6, 12, 1, held, 192 * MIB), 6);
++        // Two blocks with dat
+```
+
+**File**: `crates/core/src/engine.rs` (modified, +8/-3)
+```diff
+@@ -2361,13 +2361,18 @@ impl Job {
+ }
+ 
+ fn threads_per_unit(units: usize) -> u32 {
++    (cores() / units.max(1)).max(1) as u32
++}
++
++/// The cores units are shared out over: a run given `threads` per unit
++/// decodes at most `cores() / threads` units at once.
++pub(crate) fn cores() -> usize {
+     // The test suite sets the core count of the machines CI runs on, where
+     // a block's decoder threads report a failure differently.
+-    let cores = test_knob("HATCHZIP_CORES").map_or_else(
++    test_knob("HATCHZIP_CORES").map_or_else(
+         || std::thread::available_parallelism().map_or(1, |n| n.get()),
+         |n| n as usize,
+-    );
+-    (cores / units.max(1)).max(1) as u32
++    )
+ }
+ 
+ /// Added to a file's name while it is written.
+```
+
+**File**: `crates/core/tests/sevenz_memory.rs` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++//! How much memory decoding a large LZMA2 7z block takes. Its own test
++//! binary, since it counts every allocation the process makes.
++
++use std::alloc::{GlobalAlloc, Layout, System};
++use std::fs;
++use std::io::Read;
++use std::sync::Arc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++
++use hatchzip_core::archive::storage::Storage;
++use hatchzip_core::archive::{self, Item, Sink};
++
++struct Counting;
++
++static NOW: AtomicUsize = AtomicUsize::new(0);
++static PEAK: AtomicUsize = AtomicUsize::new(0);
++
++unsafe impl GlobalAlloc for Counting {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        let p = unsafe { System.alloc(layout) };
++        if !p.is_null() {
++            let now = NOW.fetch_add(layout.size(), Ordering::Relaxed) + layout.size();
++            PEAK.fetch_max(now, Ordering::Relaxed);
++        }
++        p
++    }
++
++    unsafe fn dealloc(&self, p: *mut u8, layout: Layout) {
++        unsafe { System.dealloc(p, layout) };
++        NOW.fetch_sub(layout.size(), Ordering::Relaxed);
++    }
++}
++
++#[global_allocator]
++static ALLOC: Counting = Counting;
++
++/// Reads every file to its end, a megabyte at a time, and keeps nothing.
++struct Discard(u64);
++
++impl Sink for Discard {
++    fn item(&mut self, _item: &Item, data: &mut dyn Read) -> anyhow::Result<()> {
++        let mut buf = vec![0; 1 << 20];
++        loop {
++            match data.read(&mut buf)? {
++                0 => return Ok(()),
++                n => self.0 += n as u64,
 +            }
 +        }
-+        engine::crash_point("put-back");
 +    }
-+    flush(out, &done)?;
-+    Ok(moved)
 +}
 +
- /// Once every entry is extracted, puts back the existing files the person
- /// chose to keep: over what was extracted at their paths, or be
-```
-
-**File**: `crates/core/src/restore.rs` (modified, +52/-9)
-```diff
-@@ -37,7 +37,7 @@
- //!    can't be loaded, so the journal goes first; a tail left behind by a
- //!    crash in between is never read again.
- 
--use std::collections::HashMap;
-+use std::collections::{HashMap, HashSet};
- use std::fs;
- use std::io::{self, Read, Seek, SeekFrom};
- use std::path::{Path, PathBuf};
-@@ -68,6 +68,10 @@ pub struct Restored {
-     /// (see [`crate::replace`]): the file extracted at their path is no
-     /// longer in the archive, so it was not removed to make room.
-     pub set_aside: usize,
-+    /// Copies extracted at the paths of files the person chose to keep,
-+    /// renamed so that those files could go back (see
-+    /// [`replace::put_back_chosen`]).
-+    pub beside: Vec<replace::Beside>,
-     /// Entries the extraction saved as damaged before it was stopped (see
-     /// [`session::skip_damaged`]). Their bytes were cut from the archive
-     /// with the entries extracted whole, so they are not among the ones
-@@ -385,10 +389,12 @@ fn restore_loaded(
-         }
-     }
-     let format = job.format_name;
-+    let left = left_in(&job);
-     drop(job);
-     // Files extracted in place are the only copy of their entries now, so
--    // a replaced file whose path one of them holds stays aside.
--    let set_aside = put_back(&mut journal, paths, false)?;
-+    // a replaced file whose path one of them holds stays aside, unless the
-+    // person chose to keep it: then that file is moved beside it.
-+    let (set_aside, beside) = put_back(&mut journal, paths, false, &left)?;
-     let damaged_list = engine::leave_damaged_list(&journal, &out);
- 
-     remove(&paths.journal)?;
-@@ -412,6 +418,7 @@ fn restore_loaded(
-         output: out,
-         kept: false,
-         set_aside,
-+        beside,
-         damaged: journal.damaged,
-         damaged_list,
-     })
-@@ -436,6 +443,7 @@ fn discard(
-         output: journal.output.clone(),
-         kept: true,
-         set_aside: 0,
-+        beside: Vec::new(),
-         damaged: journal.damaged.clone(),
-         damaged_list: None,
-     };
-@@ -448,8 +456,9 @@ fn discard(
-         restored.format = job.format_name;
-         restored.entries = job.item_count();
-     }
--    // Without the archive, an extracted file may be the last copy.
--    restored.set_aside = put_back(journal, paths, present)?;
-+    // Without the archive, an extracted file may be the last copy, and
-+    // nothing is left to extract.
-+    (restored.set_aside, restored.beside) = put_back(journal, paths, present, &HashSet::new())?;
-     restored.damaged_list = engine::leave_damaged_list(journal, &journal.output);
-     paths.remove()?;
-     Ok(restored)
-@@ -465,7 +474,8 @@ pub(crate) fn discard_held(paths: &Paths) -> Result<session::Discarded> {
-     let mut discarded = session::Discarded::default();
-     if paths.exists() {
-         let (mut journal, _) = Journal::load(paths)?;
--        discarded.set_aside = put_back(&mut journal, paths, false)?;
-+        (discarded.set_aside, discarded.beside) =
-+            put_back(&mut journal, paths, false, &HashSet::new())?;
-         discarded.damaged_list = engine::leave_damaged_list(&journal, &journal.output);
-     }
-     paths.remove()?;
-@@ -477,13 +487,46 @@ pub(crate) fn discard_held(paths: &Paths) -> Result<session::Discarded> {
- /// first says the move aside is undone, so if this is interrupted, no run
- /// deletes a file at the path of an entry left to do as its own: a restore
- /// carries on putting files back, and an extraction moves them aside again.
--fn put_back(journal: &mut Journal, paths: &Paths, over: bool) -> Result<usize> {
-+///
-+/// Unless `over`, what was extracted stays, and a file the person chose to
-+/// keep goes back under its own name with that copy moved beside it (see
-+/// [`replace::put_back_chosen`]), to no name of an entry in `left`, which
-+/// holds them by [`fold`]. Returns how many stay, and where each copy went.
-+fn put_back(
-+    journal: &mut Journal,
-+    paths: &Paths,
-+    over: bool,
-+    left: &HashSet<String>,
-+) -> Result<(usize, Vec<replace::Beside>)> {
-     let Some(r) = journal.replace.as_mut() else {
--        return Ok(0);
-+        return Ok((0, Vec::new()));
-     };
-     r.moved = false;
-+    let r = r.clone();
-     journal.save(paths)?;
--    replace::put_back(&journal.output, over)
-+    let beside = match over {
-+        true => Vec::new(),
-+        false => replace::put_back_chosen(&journal.output, &r, &|p| left.contains(&fold(p)))?,
-+    };
-+    Ok((replace::put_back(&journal.output, over)?, beside))
++/// 256 MiB of zeros in one LZMA2 block, written by 7-Zip on one thread (no
++/// restart point) and on four (a dictionary reset every 4 MiB), each
++/// decoded by a worker given four threads: more memory than
++/// `platform::DECODE_AHEAD_BYTES` allows, so the block is decoded on one
++/// thread and takes little more than its 1 MiB dictionary. Decoded on
++/// four, lzma-rust2 held most of the block's output at once.
++#[test]
++fn a_large_lzma2_block_is_decoded_in_bounded_memory() {
++    for (name, bytes) in [
++        (
++            "zeros-one-piece",
++            &include_bytes!("../src/archive/fixtures/7z/zeros-one-piece.7z")[..],
++        ),
++        (
++            "zeros-blocks",
++            &include_bytes!("../src/archive/fixtures/7z/zeros-blocks.7z")[..],
++        ),
++    ] {
++        let dir = tempfile::TempDir::new().unwrap();
++        let path = dir.path().join("a.7z");
++        fs::write(&path, bytes).unwrap();
++        let storage = Arc::new(Storage::open(&path, false).unwrap());
++        let opened = archive::open(&storage, None, None, None).unwrap();
++        let mut worker = opened.format.worker(4).unwrap();
++        let mut sink = Discard(0);
++        let before = NOW.load(Ordering::Relaxed);
++        PEAK.store(before, Ordering::Relaxed);
++        for unit in opened.units.iter().rev() {
++            worker.extract(unit, &mut sink).unwrap();
++        }
++        let peak = PEAK.load(Ordering::Relaxed) - before;
++        assert_eq!(sink.0, 256 << 20, "{name}");
++        assert!(peak < 32 << 20, "{name}: {peak} bytes at once");
++    }
 +}
-+
-+/// `rel` as [`put_back`] compares it with the entries left, which a volume
-+/// that ignores case would find by a name spelt otherwise.
-+fn fold(rel: &Path) -> String {
-+    let s = rel.to_string_lossy();
-+    #[cfg(windows)]
-+    let s = s.replace('\\', "/");
-+    fsutil::fold_name(&s)
-+}
-+
-+/// The paths of the entries `job` still holds, for [`put_back`].
-+fn left_in(job: &Job) -> HashSet<String> {
-+    job.units
-+        .iter()
-+        .flat_map(|u| &u.items)
-+        .map(|i| fold(&i.path
-```
-
-**File**: `crates/core/src/session.rs` (modified, +3/-0)
-```diff
-@@ -747,6 +747,9 @@ pub struct Discarded {
-     /// Files the extraction replaced that stay in the replaced files
-     /// folder, since a file extracted holds their path.
-     pub set_aside: usize,
-+    /// Copies extracted at the paths of files the person chose to keep,
-+    /// renamed so that those files could go back.
-+    pub beside: Vec<crate::replace::Beside>,
-     /// Where the list of damaged entries was left in the output folder, if
-     /// there were any and it could be written.
-     pub damaged_list: Option<PathBuf>,
 ```
 
 **File**: `docs/how-it-works.md` (modified, +1/-1)
 ```diff
-@@ -453,7 +453,7 @@ The choices are in the journal's `replace.keep` and `replace.both`, as paths rel
+@@ -181,7 +181,7 @@ The rule: **the archive is never punched past the last durable resume point**, a
  
- The replaced files keep their space until step 5, so the space check is the same as for an empty folder. Refused before anything is touched, besides the usual: an archive with an entry named `.hatchzip-replaced` at its root (ignoring case), a `.hatchzip-replaced` already in the output folder (an earlier restore can leave one), a replaced path that would become longer than the system allows inside the folder, and replaced paths that differ only in case, or sit in folders that do, unless the output folder is known to keep such names apart: the folder of replaced files takes after the output, however the folders they are in now behave.
+ ### 7z solid blocks
  
--`restore` first saves the journal with `moved` cleared, so an interrupted restore never deletes a file it put back, then moves every replaced file back to its path if nothing holds it. After an extraction in place, a committed entry's file is the only copy of that entry, so the file it replaced stays in the folder and restore reports how many did; the folder is deleted when none do. After an extraction that keeps the archive, the archive still holds every entry, so each replaced file goes back over the extracted one. `crates/cli/tests/replace.rs` kills runs while moving files aside and at both commit points, resumes them, restores them, and checks every replaced file byte for byte.
-+`restore` first saves the journal with `moved` cleared, so an interrupted restore never deletes a file it put back, then moves every replaced file back to its path if nothing holds it. After an extraction in place, a committed entry's file is the only copy of that entry, so it is never removed. A file the person chose to keep ("Skip" or "Keep both") goes back anyway: the extracted file is first renamed beside it, to `name (2).ext` or the first such name not taken that is not the path of an entry still in the archive, then the kept file is renamed back under the name it has in the folder, and restore says where each copy went. A file that was only replaced stays in the folder, and restore reports how many did; the folder is deleted when none do. After an extraction that keeps the archive, the archive still holds every entry, so each replaced file goes back over the extracted one; where their names differ only in case, the extracted one is removed first, so `B.TXT` keeps its name. Each step is a rename, or that removal, which a rerun finds done or not, so a restore killed in the middle is run again, or the extraction resumed, with the same result. `crates/cli/tests/replace.rs` kills runs while moving files aside and at both commit points, resumes them, restores them, and checks every replaced file byte for byte.
+-A 7z block that is LZMA2 and nothing else can restart at every chunk that resets the dictionary, with nothing saved ([format notes](formats.md#7z-solid-blocks)). 7-Zip writes one every 4 x dictionary of output (128 MiB at its default level) when it compresses on 4 or more threads, and none with fewer. A block of 512 MiB of output or more that has such chunks is streamed, alone, when its output does not fit whole in the space free at that moment, the run frees space on the output's disk, extracts every entry and the filesystem can punch. Blocks are still taken from the last to the first, and every other block, a smaller one or one that fits, is decoded whole by sevenz-rust2 on several threads as before.
++A 7z block that is LZMA2 and nothing else can restart at every chunk that resets the dictionary, with nothing saved ([format notes](formats.md#7z-solid-blocks)). 7-Zip writes one every 4 x dictionary of output (128 MiB at its default level) when it compresses on 4 or more threads, and none with fewer. A block of 512 MiB of output or more that has such chunks is streamed, alone, when its output does not fit whole in the space free at that moment, the run frees space on the output's disk, extracts every entry and the filesystem can punch. Blocks are still taken from the last to the first, and every other block, a smaller one or one that fits, is decoded whole by sevenz-rust2. lzma-rust2's LZMA2 decoder on several threads reads on and decodes ahead of what it hands out, keeps everything it has decoded until it is handed out, and decodes a run of output between two dictionary resets whole into memory, so a block gets several threads only when its packed and decoded bytes, times the blocks with data decoded at once, fit in about the same 192 MiB (96 MiB on Android and in 32-bit builds) that a compressed tar's blocks decoded ahead get ([Compressed tar](#compressed-tar)); a larger block is decoded on one thread, which holds its dictionary and a buffer. The limit counts those bytes and not the decoder's own buffers, so the process can peak above it: a block of 120 MiB of output and 63 MiB packed, 183 MiB counted, peaked at 194 to 199 MB. A 256 MiB block of zeros written by 7-Zip on one thread took 336 MB of memory to extract with a release build on 12 cores before this limit and 12 MB after it, and one written on 4 threads with a reset every 4 MiB 420 MB and 13 MB.
  
- ## Restore
- 
-```
-
----
-
-### Incident Patch 2: `44382b23` (2026-12-12)
-**Commit Message**: fix(core): a kept file keeps its name as it is on disk (#572)
-
-* fix(core): a kept file keeps its name as it is on disk
-
-On a volume that ignores case, the file found at the path of the archive's
-b.txt can be the person's B.TXT. Skip and Keep both set it aside and put it
-back under the entry's spelling, so its name changed. It now waits in the
-folder of replaced files under its own name and goes back under it; with
-Keep both the archive's copy gets the (2) name. The refusal without a
-choice names the file that is there.
-
-* fix(core): take a folded name only when it is the same file
-
-A name in the folder that folds like the entry's is used for the file set aside only when it is the very file the entry's path opens; otherwise the entry's name is kept. Comments and docs now say that Skip removes the archive's extracted copy before a kept file whose name differs only in case goes back.
-
-**File**: `crates/cli/src/main.rs` (modified, +1/-1)
-```diff
-@@ -1941,7 +1941,7 @@ fn already_exist(n: usize) -> String {
- /// Refuses files in the way of a run without `--replace`. Nothing was
- /// touched yet.
- fn refuse_existing(out: &Path, found: &[PathBuf]) -> anyhow::Error {
--    let first = out.join(&found[0]);
-+    let first = hatchzip_core::replace::on_disk(out, &found[0]);
-     let what = match found.len() {
-         1 => format!("{} already exists", shown_path(&first)),
-         n => format!(
-```
-
-**File**: `crates/cli/tests/replace.rs` (modified, +97/-0)
-```diff
-@@ -862,3 +862,100 @@ fn keep_both_cannot_be_combined_with_the_other_choices() {
-         assert_no_side_files(&archive);
-     }
- }
-+
-+/// Whether `dir` finds a file by a name spelt in another case, as APFS and
-+/// NTFS do by default.
-+fn ignores_case(dir: &Path) -> bool {
-+    let probe = dir.join("case-probe");
-+    fs::write(&probe, b"").unwrap();
-+    let found = dir.join("CASE-PROBE").exists();
-+    fs::remove_file(probe).unwrap();
-+    found
-+}
-+
-+/// The names in `dir`, as they are on disk.
-+fn names_in(dir: &Path) -> Vec<String> {
-+    let mut names: Vec<String> = fs::read_dir(dir)
-+        .unwrap()
-+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
-+        .collect();
-+    names.sort();
-+    names
-+}
-+
-+/// On a volume that ignores case, the archive's `docs/b.txt` finds the
-+/// person's `docs/B.TXT`. The refusal names the file that is there, and a
-+/// file kept by "Skip" or "Keep both" keeps the name it had, also when the
-+/// run is killed while moving it aside or putting it back and resumed.
-+#[test]
-+fn a_kept_file_keeps_its_name_as_it_is_on_disk() {
-+    let tmp = TempDir::new().unwrap();
-+    if !ignores_case(tmp.path()) {
-+        eprintln!("SKIPPED: the temporary folder keeps case apart");
-+        return;
-+    }
-+    let files = Files::from([
-+        ("docs/b.txt".to_string(), b"the archive's b\n".to_vec()),
-+        ("docs/c.txt".to_string(), b"the archive's c\n".to_vec()),
-+    ]);
-+    let setup = |tmp: &TempDir| {
-+        let archive = zip_of(tmp.path(), "case.zip", &files);
-+        let out = tmp.path().join("out");
-+        put(
-+            &out,
-+            &Files::from([("docs/B.TXT".to_string(), b"mine\n".to_vec())]),
-+        );
-+        (archive, out)
-+    };
-+
-+    let (archive, out) = setup(&tmp);
-+    let before = fs::read(&archive).unwrap();
-+    let refused = extract(&archive, &out, &[]);
-+    assert_refused_untouched(
-+        &refused,
-+        &archive,
-+        &before,
-+        &out,
-+        "docs/B.TXT already exists",
-+    );
-+
-+    for flag in ["--skip-existing", "--keep-both"] {
-+        let mut want = vec!["B.TXT", "c.txt"];
-+        if flag == "--keep-both" {
-+            want.insert(1, "b (2).txt");
-+        }
-+        for (point, after) in [("", 0), ("set-aside", 0), ("settle", 0)] {
-+            let tmp = TempDir::new().unwrap();
-+            let (archive, out) = setup(&tmp);
-+            let args = ["extract", flag, "--keep-free", "0", "--yes"];
-+            if point.is_empty() {
-+                assert_ok(&run(&args, &archive, &out, &[]));
-+            } else {
-+                let after = after.to_string();
-+                let crashed = run(
-+                    &args,
-+                    &archive,
-+                    &out,
-+                    &[
-+                        ("HATCHZIP_CRASH_AT", point),
-+                        ("HATCHZIP_CRASH_AFTER", &after),
-+                    ],
-+                );
-+                assert!(!crashed.status.success(), "{flag} {point} should crash");
-+                assert_ok(&extract(&archive, &out, &[]));
-+            }
-+            let docs = out.join("docs");
-+            assert_eq!(names_in(&docs), want, "{flag} {point}");
-+            assert_eq!(fs::read(docs.join("B.TXT")).unwrap(), b"mine\n");
-+            assert_eq!(fs::read(docs.join("c.txt")).unwrap(), b"the archive's c\n");
-+            if flag == "--keep-both" {
-+                assert_eq!(
-+                    fs::read(docs.join("b (2).txt")).unwrap(),
-+                    b"the archive's b\n"
-+                );
-+            }
-+            assert!(!out.join(ASIDE).exists(), "{flag} {point}");
-+            assert_consumed(&archive);
-+        }
-+    }
-+}
-```
-
-**File**: `crates/core/src/replace.rs` (modified, +151/-10)
-```diff
-@@ -11,7 +11,7 @@
- //! once every rename is flushed. Until then nothing is extracted, so a
- //! resume deletes nothing at those paths and finishes the moves first.
- 
--use std::collections::HashSet;
-+use std::collections::{HashMap, HashSet};
- use std::ffi::{OsStr, OsString};
- use std::fs;
- use std::io;
-@@ -159,9 +159,19 @@ pub(crate) fn set_aside(job: &Job, out: &Path, flush_names: bool) -> Result<()>
-             platform::shown_path(&aside)
-         );
-     }
-+    // On a volume that ignores case, the file at an entry's path may be
-+    // spelt otherwise: the archive's `b.txt` finds the person's `B.TXT`. It
-+    // waits under its own name, which the folder still finds by the entry's,
-+    // so that [`settle`] can give that name back. A folder that keeps case
-+    // apart would not find it, so there it waits under the entry's name.
-+    let own_names = platform::ignores_case(&aside);
-+    let mut names = Names::default();
-     for rel in found(job, out) {
-         let from = out.join(&rel);
--        let to = aside.join(&rel);
-+        let to = match own_names {
-+            true => aside.join(&rel).with_file_name(names.on_disk(&from)),
-+            false => aside.join(&rel),
-+        };
-         // The open checked the way to every entry; this is the way into
-         // the folder, which a crashed run left for anyone to change.
-         if let Some(via) = engine::link_on_the_way(&aside, &rel) {
-@@ -461,14 +471,17 @@ pub(crate) fn put_back(out: &Path, over: bool) -> Result<usize> {
- /// Once every entry is extracted, puts back the existing files the person
- /// chose to keep: over what was extracted at their paths, or beside it with
- /// the extracted copy renamed. Each step is a rename a rerun finds done or
--/// not, so after a crash this runs again until it completes. Nothing is
--/// deleted here; whatever can't go back stays in the folder with an error,
--/// before [`remove`] could take it.
-+/// not, so after a crash this runs again until it completes. The only file
-+/// deleted here is an extracted copy that "Skip" drops, when the kept file's
-+/// name differs from the entry's only in case; no file of the person's is,
-+/// and whatever can't go back stays in the folder with an error, before
-+/// [`remove`] could take it.
- pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
-     if shared {
-         return settle_shared(out, r);
-     }
-     let aside = folder(out);
-+    let mut names = Names::default();
-     let chosen = r.keep.iter().map(|p| (p, false));
-     let mut done: Vec<&Path> = Vec::new();
-     for (rel, both) in chosen.chain(r.both.iter().map(|p| (p, true))) {
-@@ -477,7 +490,11 @@ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
-             // Put back by an earlier run that stopped before finishing.
-             continue;
-         }
--        let to = out.join(rel);
-+        // The file goes back under the name it had, which [`set_aside`]
-+        // kept and which may differ in case from the entry's. A journal
-+        // from before that has it under the entry's name.
-+        let entry = out.join(rel);
-+        let to = entry.with_file_name(names.on_disk(&from));
-         if let Some(via) = engine::link_on_the_way(out, rel) {
-             bail!(
-                 "{} could not be put back: {} is a link. It is kept in {}. Remove the link, then \
-@@ -491,15 +508,22 @@ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
-             fs::create_dir_all(parent)
-                 .with_context(|| format!("creating {}", platform::shown_path(parent)))?;
-         }
--        if both && fs::symlink_metadata(&to).is_ok() {
--            let beside = free_name(&to);
--            platform::rename_flushed(&to, &beside, true).with_context(|| {
-+        if both && fs::symlink_metadata(&entry).is_ok() {
-+            let beside = free_name(&entry);
-+            platform::rename_flushed(&entry, &beside, true).with_context(|| {
-                 format!(
-                     "moving {} to {}",
--                    platform::shown_path(&to),
-+                    platform::shown_path(&entry),
-                     platform::shown_path(&beside)
-                 )
-             })?;
-+        } else if to != entry && fs::symlink_metadata(&entry).is_ok_and(|m| !m.is_dir()) {
-+            // A rename over a name that differs only in case keeps the name
-+            // that was there on APFS, so the extracted copy, which is being
-+            // dropped, goes first. The person's file is still in the folder
-+            // until the rename below, so a crash between loses nothing.
-+            fs::remove_file(&entry)
-+                .with_context(|| format!("removing {}", platform::shown_path(&entry)))?;
-         }
-         // A rename over the extracted file replaces it in one step.
-         platform::rename_flushed(&from, &to, true).with_context(|| {
-@@ -515,6 +539,68 @@ pub(crate) fn settle(out: &Path, r: &Replace, shared: bool) -> Result<()> {
-
-```
-
-**File**: `docs/how-it-works.md` (modified, +2/-2)
-```diff
-@@ -442,9 +442,9 @@ The selection is recorded in the journal's `only`, and `Job::resume` applies it
- A resume deletes whatever it finds at the paths of uncommitted entries, which is safe only because the run put it there. So by default a file or link at the path of any entry refuses the extraction before anything is touched. With `--replace` (in the app, "Replace" when it asks), `crates/core/src/replace.rs` clears those paths before the first entry is extracted:
- 
- 1. When the journal is written, it records `replace` without `moved`. Until `moved` is set, the run has extracted nothing, so a resume deletes nothing at the paths of entries (`Job::uncommitted` returns nothing) and the space check counts nothing there as freed.
--2. At the start of the run, every file or link at the path of an entry left to do is renamed into `<output>/.hatchzip-replaced/`, under the same relative path. A rename on the same filesystem copies no data and needs no space, and it moves a link itself, never its target. A resume repeats this step: a file already moved is no longer at its path, so it moves once.
-+2. At the start of the run, every file or link at the path of an entry left to do is renamed into `<output>/.hatchzip-replaced/`, under the same relative path. On a volume that ignores case, the file found at the path of the archive's `b.txt` may be the person's `B.TXT`; where the folder of replaced files ignores case too, the file keeps its own name there, which the entry's path still finds. The name is read from the folder's listing and taken only if it is the same file the entry's path opens; otherwise the entry's name is used, as before. A rename on the same filesystem copies no data and needs no space, and it moves a link itself, never its target. A resume repeats this step: a file already moved is no longer at its path, so it moves once.
- 3. The renames are made durable (one `syncfs` on Linux, every folder involved on macOS, and on Windows each renamed entry is flushed itself unless the output is on an NTFS or ReFS volume with the journal, where the journal save orders it; a folder there can't be flushed dependably), then the journal is saved with `moved`. From here on the run is an ordinary one: every path of an entry was empty, so whatever a crash leaves there is HatchZip's.
--4. Once every unit is committed and the links are made, the files the person chose to keep go back. For "Skip" (`--skip-existing`), each is renamed from the folder over what was extracted at its path. For "Keep both" (`--keep-both`), the extracted file is first renamed beside it, to `name (2).ext` or the first such name not taken, then the kept one is renamed back. Each step is a rename a rerun finds done or not, so a crash in the middle finishes on resume; nothing is deleted until every kept file is back.
-+4. Once every unit is committed and the links are made, the files the person chose to keep go back. For "Skip" (`--skip-existing`), each is renamed from the folder over what was extracted at its path. For "Keep both" (`--keep-both`), the extracted file is first renamed beside it, to `name (2).ext` or the first such name not taken, then the kept one is renamed back. A kept file goes back under the name it has in the folder, so `B.TXT` stays `B.TXT` and the archive's copy is `b (2).txt`. Where that name differs from the entry's only in case, the extracted copy is removed first for "Skip", since a rename over it would keep its name on APFS; the kept file is still in the folder until it is renamed. A journal from before this has the file in the folder under the entry's name, and it goes back under that name. Each step is a rename, or that removal, which a rerun finds done or not, so a crash in the middle finishes on resume. Apart from the extracted copies "Skip" drops that way, nothing is deleted until every kept file is back.
- 5. Then the folder is deleted, before the journal, so a crash in between finishes the deletion on resume.
- 
- The choices are in the journal's `replace.keep` and `replace.both`, as paths relative to the output, each checked to stay inside it when the journal is loaded. A journal with choices is version 6, or 7 with `case_folders`, or 8 with `folders`: an older build would finish it by deleting the files the person chose to keep, so it refuses it.
-```
-
----
-
-### Incident Patch 3: `a2490ac3` (2026-12-12)
-**Commit Message**: fix(gui): drag-out never replaces a file at the drop target (#538)
-
-The move into the folder the Finder chose checked the path and then
-renamed, and a rename on macOS replaces what is there. It now uses
-renamex_np with RENAME_EXCL, so the move itself fails if anything is at
-the target, and keeps the check-then-rename on volumes without an
-exclusive rename and on the other systems, which have no file promises.
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -2080,6 +2080,7 @@ dependencies = [
-  "hatchzip-shell",
-  "i-slint-backend-testing",
-  "i-slint-core",
-+ "libc",
-  "objc2 0.6.5",
-  "objc2-app-kit 0.3.2",
-  "objc2-foundation 0.3.2",
-```
-
-**File**: `crates/gui/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -45,6 +45,9 @@ slint = { version = "~1.18.1", default-features = false, features = [
- # same versions.
- [target."cfg(target_os = \"macos\")".dependencies]
- block2 = "0.6.2"
-+# renamex_np, to move a promised entry into place without replacing
-+# anything; already in the tree through core.
-+libc = "0.2.191"
- objc2 = "0.6.4"
- objc2-app-kit = { version = "0.3.2", default-features = false, features = [
-     "std",
-```
-
-**File**: `crates/gui/src/drag.rs` (modified, +35/-8)
-```diff
-@@ -476,16 +476,16 @@ fn only_our_layout(work: &Path) -> bool {
- 
- /// Moves an extracted entry into `dest`, refusing if something took the path
- /// while the extraction ran. The Finder chooses the path before the request
--/// reaches this process, and on macOS a rename replaces whatever is there
--/// without a word, so the path is checked again right before the move.
-+/// reaches this process, and on macOS a plain rename replaces whatever is
-+/// there without a word, so the move itself refuses a name already taken,
-+/// a dangling link included.
- fn move_into_place(from: &Path, dest: &Path) -> Result<()> {
--    // A dangling symlink counts: moving over it would put a file where the
--    // Finder is showing a link.
--    if dest.symlink_metadata().is_ok() {
--        bail!("{} already exists", dest.display());
-+    match crate::platform::rename_no_replace(from, dest) {
-+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
-+            bail!("{} already exists", dest.display())
-+        }
-+        moved => moved.with_context(|| format!("moving {} to {}", from.display(), dest.display())),
-     }
--    fs::rename(from, dest)
--        .with_context(|| format!("moving {} to {}", from.display(), dest.display()))
- }
- 
- /// Removes this process's folder of dragged entries. Called when the app
-@@ -828,6 +828,33 @@ mod tests {
-         assert!(left.is_empty(), "{left:?}");
-     }
- 
-+    #[test]
-+    fn the_move_itself_never_replaces_what_is_at_the_drop_target() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let from = dir.path().join("extracted");
-+        fs::create_dir(&from).unwrap();
-+        fs::write(from.join("a.txt"), b"dragged\n").unwrap();
-+        let file = dir.path().join("file");
-+        fs::write(&file, b"in the way\n").unwrap();
-+        let folder = dir.path().join("folder");
-+        fs::create_dir(&folder).unwrap();
-+        for dest in [&file, &folder] {
-+            let err = crate::platform::rename_no_replace(&from, dest).unwrap_err();
-+            assert_eq!(err.kind(), std::io::ErrorKind::AlreadyExists, "{err}");
-+        }
-+        assert_eq!(fs::read(&file).unwrap(), b"in the way\n");
-+        assert_eq!(
-+            fs::read_dir(&folder).unwrap().count(),
-+            0,
-+            "the folder is untouched"
-+        );
-+        assert_eq!(fs::read(from.join("a.txt")).unwrap(), b"dragged\n");
-+        let dest = dir.path().join("free");
-+        crate::platform::rename_no_replace(&from, &dest).unwrap();
-+        assert_eq!(fs::read(dest.join("a.txt")).unwrap(), b"dragged\n");
-+        assert!(!from.exists());
-+    }
-+
-     #[test]
-     fn an_entry_not_in_the_archive_is_refused() {
-         let dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `crates/gui/src/platform/linux.rs` (modified, +7/-0)
-```diff
-@@ -131,6 +131,13 @@ fn config_dir_from(var: Option<OsString>, home: Option<PathBuf>) -> Option<PathB
- /// listen for.
- pub fn forward_opened_files(_on_open: impl Fn(PathBuf) + 'static) {}
- 
-+/// Renames `from` to `to` unless something is at `to`. Only the Finder's
-+/// file promises need it, so the check before the move is enough here.
-+#[allow(dead_code)]
-+pub(crate) fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
-+    super::rename_checked(from, to)
-+}
-+
- /// winit has no way to start a drag from the window here, on X11 or
- /// Wayland, so rows can't be dragged out; "Extract selected…" does it.
- pub const DRAG_OUT: bool = false;
-```
-
-**File**: `crates/gui/src/platform/macos.rs` (modified, +24/-0)
-```diff
-@@ -50,6 +50,30 @@ pub(crate) fn copy_download_mark(_archive: &Path, _entry: &Path) -> anyhow::Resu
-     Ok(())
- }
- 
-+/// Renames `from` to `to`, failing with `AlreadyExists` if anything is at
-+/// `to` when the rename happens, where a plain rename would replace it.
-+pub(crate) fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
-+    use std::os::unix::ffi::OsStrExt;
-+
-+    let c = |p: &Path| {
-+        std::ffi::CString::new(p.as_os_str().as_bytes())
-+            .map_err(|_| std::io::Error::from(std::io::ErrorKind::InvalidInput))
-+    };
-+    let (f, t) = (c(from)?, c(to)?);
-+    // SAFETY: both strings are NUL-terminated and outlive the call, which
-+    // keeps neither.
-+    if unsafe { libc::renamex_np(f.as_ptr(), t.as_ptr(), libc::RENAME_EXCL) } == 0 {
-+        return Ok(());
-+    }
-+    let e = std::io::Error::last_os_error();
-+    match e.raw_os_error() {
-+        // A volume with no exclusive rename, such as some network and FAT
-+        // volumes.
-+        Some(libc::ENOTSUP | libc::EINVAL) => super::rename_checked(from, to),
-+        _ => Err(e),
-+    }
-+}
-+
- /// Characters an entry name can't hold here. Only `/` and NUL are special,
- /// and the path is already split on `/`, so `notes: 2024.txt` is a plain name.
- pub(crate) const NAME_REFUSED_CHARS: &[char] = &[];
-```
-
-**File**: `crates/gui/src/platform/mod.rs` (modified, +11/-0)
-```diff
-@@ -12,6 +12,17 @@ pub fn download_url(asset: &str) -> String {
-     format!("{RELEASES}/download/{asset}")
- }
- 
-+/// Moves `from` to `to` unless something is already at `to`, checked just
-+/// before the move: what a system or volume without a rename that refuses
-+/// an existing name can do.
-+fn rename_checked(from: &std::path::Path, to: &std::path::Path) -> std::io::Result<()> {
-+    // A dangling link counts as something there.
-+    if to.symlink_metadata().is_ok() {
-+        return Err(std::io::ErrorKind::AlreadyExists.into());
-+    }
-+    std::fs::rename(from, to)
-+}
-+
- // Each variant is used by a different platform module.
- #[allow(dead_code)]
- pub enum ShellMenuName {
-```
-
-**File**: `crates/gui/src/platform/windows.rs` (modified, +7/-0)
-```diff
-@@ -286,6 +286,13 @@ pub fn config_dir() -> Option<PathBuf> {
- /// listen for.
- pub fn forward_opened_files(_on_open: impl Fn(PathBuf) + 'static) {}
- 
-+/// Renames `from` to `to` unless something is at `to`. Only the Finder's
-+/// file promises need it, so the check before the move is enough here.
-+#[allow(dead_code)]
-+pub(crate) fn rename_no_replace(from: &Path, to: &Path) -> std::io::Result<()> {
-+    super::rename_checked(from, to)
-+}
-+
- /// Rows dragged out go to Explorer through OLE, as files.
- pub const DRAG_OUT: bool = true;
- 
+ - **The profile comes from the header.** The block's output is fixed by its files' sizes, and its chunk headers give where each restart point lies in the packed data and in the output, so the space check's figures for the block (`lead`, `gap`) are worked out without decoding. Finding the chunk headers reads the block's packed data once. A unit test checks the figures against what a walk of the block measures, from the start and from every restart point, on real 7-Zip archives.
+ - **Verify, then free.** LZMA2 has no checksum; a 7z block's only check is each file's CRC-32 at its end (for a block of one file, the block's own CRC-32). A block is streamed only when every file with data in it has one; any other block is decoded whole, as before. Before the first byte of a streamed block is freed, the block is decoded once to its end, writing nothing, with every CRC-32 checked and every link target checked as the extraction would. A damaged block stops the run there, with nothing of it freed (the blocks after it in the archive are already extracted and cut, as in any 7z run). A resumed run does the same from its point before it continues. Going past damage with `--skip-damaged` does not cover a streamed block: damage there stops the run, and the error says so.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #596** (2026-12-12): fix(core): restore puts files kept aside back where they were (@xevrion)
-- **PR #592** (2026-12-12): fix(shell): notice an outdated set of Finder quick actions (@xevrion)
-- **PR #591** (2026-12-12): fix(core): read .sfv lines that name a Windows folder on every system (@xevrion)
-- **PR #589** (2026-12-12): fix(core): name the missing middle part of a numbered split set (@xevrion)
-- **PR #588** (2026-12-12): fix(core): salvage re-runs report what's already there (@xevrion)
-- **PR #587** (2026-12-12): fix(cli): --keep-both applies to nested archives too (@xevrion)
+- **PR #666** (2026-12-14): fix(pack): show paths in pack --remove-sources messages as other messages do (@xevrion)
+- **PR #665** (2026-12-14): fix(core): keep all case variants per folded path in stream Seen (@samyyy2311)
+- **PR #664** (2026-12-14): fix(core): point to restore when an interrupted restore removed the output folder (@xevrion)
+- **PR #663** (2026-12-14): fix(core): flush new Windows text links before naming them (@garvrao80)
+- **PR #661** (2026-12-14): docs(play): privacy policy page, store graphics and Yash's steps for Google Play (@xevrion)
+- **PR #660** (2026-12-14): fix(gui,cli): say why one file split across parts needs room for all of it (@xevrion)
 
 ---
 
@@ -2505,28 +2608,56 @@ exclusive rename and on the other systems, which have no file promises.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): restore puts files kept aside back where they were
+## X. core): wait out a stalled free-space rewrite, and read in-flight bytes once the 
 
 **RULE**:
-When implementing operations in `crates/cli/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/fsutil.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0cda016c`: core): restore puts files kept aside back where they were. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `785f83ef`: core): wait out a stalled free-space rewrite, and read in-flight bytes once the writer is done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/fsutil.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    report_beside(&r.beside, &r.output);
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+/// holds a number. The limit is time, not tries: on a loaded Linux CI
+/// runner a rewrite kept the file empty through a second's worth of tries.
+/// Only a file left empty or holding something else for half a minute is
+/// an error.
+    let start = Instant::now();
+        if start.elapsed() > Duration::from_secs(30) {
+
+    /// A rewrite that stalls between its truncate and its write for longer
+    /// than a second, as one did on a loaded CI runner, is waited out.
+    #[test]
+    fn a_rewrite_that_stalls_is_waited_out() {
+        let tmp = tempfile::tempdir().unwrap();
+        let file = tmp.path().join("free");
+        fs::write(&file, "").unwrap();
+        let writer = {
+            let file = file.clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(Duration::from_secs(2));
+                fs::write(&file, "7").unwrap();
+            })
+        };
+        assert_eq!(free_file(&file).unwrap(), 7);
+        writer.join().unwrap();
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+/// holds a number.
+    let mut tries = 0;
+        tries += 1;
+        if tries == 1000 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0cda016c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `785f83ef` are properly handled with clean fallback behavior.

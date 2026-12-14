@@ -18961,3 +18961,9 @@ Every entry in this ledger must capture:
 | `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `3d80fb04` | Multi-dimensional audit evidence | 2026-12-14T15:34:19.101Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `dfb714d0` | Multi-dimensional audit evidence | 2026-12-14T15:34:23.358Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `e2d68203` | Multi-dimensional audit evidence | 2026-12-14T15:34:23.749Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-14T15:49:15.395Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `7058d76c` | Multi-dimensional audit evidence | 2026-12-14T15:49:18.467Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `15b0f8b5` | Multi-dimensional audit evidence | 2026-12-14T15:49:25.665Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `3b2beca9` | Multi-dimensional audit evidence | 2026-12-14T15:49:27.120Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `1215655e` | Multi-dimensional audit evidence | 2026-12-14T15:49:31.188Z |
+| `learn-dom-k-5f7f04b9` | `project://kgateway-dev-kgateway` | `15b0f8b5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-14T15:50:23.357Z |
