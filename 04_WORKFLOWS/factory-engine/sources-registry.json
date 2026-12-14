@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T00:12:21.409Z",
+    "lastChecked": "2026-12-14T00:59:13.930Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T00:12:21.409Z"
+    "lastVerified": "2026-12-14T00:59:13.930Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T00:47:36.765Z",
-    "lastVerified": "2026-12-14T00:47:36.765Z",
+    "lastChecked": "2026-12-14T00:59:21.733Z",
+    "lastVerified": "2026-12-14T00:59:21.733Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1670,8 +1670,8 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T19:18:21.648Z",
-    "lastVerified": "2026-12-13T19:18:21.648Z",
+    "lastChecked": "2026-12-14T00:59:09.047Z",
+    "lastVerified": "2026-12-14T00:59:09.047Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -4595,5 +4595,60 @@
     "lastChecked": "2026-12-14T00:47:34.376Z",
     "revisionIdentifier": "ce358568",
     "lastVerified": "2026-12-14T00:47:34.376Z"
+  },
+  "kubearmor-kubearmor": {
+    "name": "KubeArmor",
+    "officialUrl": "https://github.com/kubearmor/KubeArmor",
+    "lastChecked": "2026-12-14T00:58:59.018Z",
+    "revisionIdentifier": "3e4f7afe",
+    "lastVerified": "2026-12-14T00:58:59.018Z"
+  },
+  "hf-openai-clip-vit-base-patch32": {
+    "name": "openai/clip-vit-base-patch32",
+    "officialUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T00:59:01.783Z",
+    "lastVerified": "2026-12-14T00:59:01.783Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shoutem-ui": {
+    "name": "ui",
+    "officialUrl": "https://github.com/shoutem/ui",
+    "lastChecked": "2026-12-14T00:59:04.142Z",
+    "revisionIdentifier": "101f9805",
+    "lastVerified": "2026-12-14T00:59:04.142Z"
+  },
+  "decodingai-magazine-llm-twin-course": {
+    "name": "llm-twin-course",
+    "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
+    "lastChecked": "2026-12-14T00:59:06.442Z",
+    "revisionIdentifier": "04e12f37",
+    "lastVerified": "2026-12-14T00:59:06.442Z"
+  },
+  "trinodb-trino": {
+    "name": "trinodb/trino",
+    "officialUrl": "https://github.com/trinodb/trino",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-14T00:59:16.632Z",
+    "lastVerified": "2026-12-14T00:59:16.632Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

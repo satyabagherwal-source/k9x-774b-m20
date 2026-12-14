@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-JWOB",
-    "timestamp": "2026-12-11T22:12:06.059Z",
-    "repository": "keybase/client",
-    "learningId": "learn-github-keybase-client",
-    "contentHash": "14268869282d1fc1a8054fdc2b6bb3cc38b0bf8890d0a7eedee35d76ae3f1409",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-K1J1",
-    "timestamp": "2026-12-11T22:12:12.349Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "0bac442a9917284a3b47346f74720544afd96494e864c6f303dbc45ce3ba85b2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-YU7D",
     "timestamp": "2026-12-11T22:23:42.697Z",
     "repository": "google-bert/bert-base-uncased",
@@ -7492,6 +7462,36 @@
     "contentHash": "68c8ff8751610a7eef6f0ef15269263d44b56c7de67a8a71d35c48c9a71375dd",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-EAU8",
+    "timestamp": "2026-12-14T00:59:02.624Z",
+    "repository": "openai/clip-vit-base-patch32",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-EMSN",
+    "timestamp": "2026-12-14T00:59:18.119Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

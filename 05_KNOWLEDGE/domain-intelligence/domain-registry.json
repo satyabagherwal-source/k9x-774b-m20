@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T00:47:40.096Z",
+  "last_updated": "2026-12-14T00:59:24.941Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -16403,8 +16403,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-base-patch32 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-research-knowledge-intelligence-openai-clip-vit-.md",
       "repository": "openai/clip-vit-base-patch32",
-      "content_hash": "f544ff4ff3bacfd803ac70f6bb7f4b4e0ae45d72385bfd63dfcef5407537dcd9",
-      "created_at": "2026-12-11T03:25:36.346Z"
+      "content_hash": "8b421e3b0fcdb700db47377bd6da6678f5a2f440ac0bfa6dd4ffb707839dcdf3",
+      "created_at": "2026-12-14T00:59:02.941Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-core-invariants",
@@ -16463,8 +16463,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-base-patch32-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-base-patch32-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openai-clip-vit-base-patch32-learnings",
-      "content_hash": "306b4e18ac88e8796fbb6185fa15da0a115e45c0a53de2c6dac24d6d00d590e8",
-      "created_at": "2026-12-11T03:25:54.775Z"
+      "content_hash": "621e814a65867e1919799f7a94c70c6bf3f6b5ca5c498f978962bab12bac2b99",
+      "created_at": "2026-12-14T00:59:22.277Z"
     },
     "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-beclab-olares-learnings-core-invariants",
@@ -16819,8 +16819,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "0b6ad1dac47dcf4397fd76e19bd6fddd6b5b05635e158df68beedf7c47f5db8a",
-      "created_at": "2026-12-14T00:24:58.477Z"
+      "content_hash": "c384ff8699f5abd2e710f81cd8e4d8bebf8a5d2c0f114af10dc1904165bb2829",
+      "created_at": "2026-12-14T00:59:24.941Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18286,8 +18286,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "36647f232ce841bea11ca11ff083fb274313a5f8531e582967f8164caa34ed36",
-      "created_at": "2026-12-13T05:57:43.397Z"
+      "content_hash": "c59787107b08790f3298d8c4341387eaa9af1a359e1f08d224d375f4a0d2508c",
+      "created_at": "2026-12-14T00:59:18.750Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24968,8 +24968,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "c79c0fa32ca60ce65c339be9af3f0e8447df9d7d1b2034a6a04016be210883a3",
-      "created_at": "2026-12-13T05:59:19.933Z"
+      "content_hash": "67acd962301f21ea3e575eaba61cdb1b97efc66acb1c9ae36a6d3e7f1d4ed7dc",
+      "created_at": "2026-12-14T00:59:23.538Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",

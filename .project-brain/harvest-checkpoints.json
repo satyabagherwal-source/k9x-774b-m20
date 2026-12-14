@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T00:47:25.517Z",
+  "last_updated": "2026-12-14T00:59:18.133Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1445,14 +1445,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-base-patch32",
-      "content_hash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
-      "verified_at": "2026-12-12T05:14:28.176Z",
+      "content_hash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
+      "verified_at": "2026-12-14T00:59:02.638Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:14:28.176Z"
+      "last_updated": "2026-12-14T00:59:02.638Z"
     },
     "sentence-transformers/all-mpnet-base-v2": {
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "6361fd65db6216d0fbb52aaadac40b03cea4c4c8a6f792fb288334a4086af945",
-      "verified_at": "2026-12-13T05:57:43.001Z",
+      "content_hash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+      "verified_at": "2026-12-14T00:59:18.132Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:57:43.001Z"
+      "last_updated": "2026-12-14T00:59:18.132Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",

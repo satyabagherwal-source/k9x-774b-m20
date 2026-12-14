@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
-    "lastHarvestedAt": "2026-12-12T05:14:28.166Z",
+    "contentHash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
+    "lastHarvestedAt": "2026-12-14T00:59:02.629Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "0d7327c9",
+    "sourceVersion": "dc2e9e07",
     "license": "Apache-2.0",
-    "contentHash": "6361fd65db6216d0fbb52aaadac40b03cea4c4c8a6f792fb288334a4086af945",
-    "lastHarvestedAt": "2026-12-13T05:57:42.990Z",
+    "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+    "lastHarvestedAt": "2026-12-14T00:59:18.124Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `0d7327c9`  
+> **Source Version**: `dc2e9e07`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:57:41.993Z  
+> **Timestamp**: 2026-12-14T00:59:16.637Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:57:41.987Z  
+> **Harvest Timestamp**: 2026-12-14T00:59:16.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13589 stars
+- **Stars / Engagement**: 13595 stars
 
 ---
 
@@ -1854,586 +1854,139 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d7327c9` (2026-11-25)
-**Commit Message**: Fix extended CASE matching on unknown predicate
+### Incident Patch 1: `e7a4c723` (2026-11-16)
+**Commit Message**: Fix map block hash tables after appending null
 
-The bytecode for Match looked only at the boolean a WHEN predicate left
-on the stack. For a null result that boolean can be true, for example
-when it comes from an AND, and the clause was selected. The null flag of
-the operand was restored once, before the predicate, so a predicate that
-read the operand after something else had cleared the flag saw the Java
-default value, or failed with a NullPointerException for object types.
+A copy of a map block with an appended null shared the lazily built
+hash tables of the block, while having its own offsets. The tables
+were then built from the offsets of whichever block needed them
+first, so a lookup failed or missed keys in the other block.
 
-Compile Match as a searched Case over a Let-bound operand. Let restores
-the null flag on every read, and Case selects a clause only when its
-predicate is true.
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/ExpressionBytecodeCompiler.java` (modified, +0/-10)
+**File**: `core/trino-main/src/test/java/io/trino/block/TestMapBlock.java` (modified, +33/-0)
 ```diff
-@@ -161,13 +161,6 @@ private BytecodeGeneratorContext generatorContext(Scope scope, Map<String, LetBi
-                 lets);
+@@ -182,6 +182,39 @@ private void testLazyEndGetRegionHashTable(Map<String, Long>[] testValues)
+         assertBlock(midSection, Arrays.copyOfRange(testValues, 2, 6));
      }
  
--    private static final String TEMP_PREFIX = "$$TEMP$$";
--
--    public static Reference createTempReference(Variable variable, Type type)
--    {
--        return new Reference(type, TEMP_PREFIX + variable.getName());
--    }
--
-     @VisibleForTesting
-     class Visitor
-             extends IrVisitor<BytecodeNode, Context>
-@@ -235,9 +228,6 @@ protected BytecodeNode visitReference(Reference node, Context context)
-                         .append(generatorContext(context.scope(), context.lets()).wasNull().set(binding.wasNull()))
-                         .append(binding.value());
-             }
--            if (node.name().startsWith(TEMP_PREFIX)) {
--                return context.scope().getTempVariable(node.name().substring(TEMP_PREFIX.length()));
--            }
-             return referenceCompiler.apply(node, context.scope());
-         }
- 
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/MatchCodeGenerator.java` (modified, +24/-69)
-```diff
-@@ -13,40 +13,36 @@
-  */
- package io.trino.sql.gen;
- 
--import io.airlift.bytecode.BytecodeBlock;
- import io.airlift.bytecode.BytecodeNode;
--import io.airlift.bytecode.Scope;
--import io.airlift.bytecode.Variable;
--import io.airlift.bytecode.control.IfStatement;
- import io.trino.sql.ir.Bind;
-+import io.trino.sql.ir.Case;
- import io.trino.sql.ir.Expression;
- import io.trino.sql.ir.ExpressionRewriter;
- import io.trino.sql.ir.ExpressionTreeRewriter;
- import io.trino.sql.ir.Lambda;
-+import io.trino.sql.ir.Let;
- import io.trino.sql.ir.Match;
- import io.trino.sql.ir.MatchClause;
- import io.trino.sql.ir.Reference;
-+import io.trino.sql.ir.WhenClause;
- import io.trino.sql.planner.Symbol;
- 
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
- 
--import static io.airlift.bytecode.expression.BytecodeExpressions.constantFalse;
--import static io.trino.sql.gen.ExpressionBytecodeCompiler.createTempReference;
-+import static com.google.common.collect.ImmutableList.toImmutableList;
- import static java.util.Objects.requireNonNull;
- 
--/// Generates bytecode for [Match]: evaluate the operand once into a temp variable, then test
--/// each clause's lambda body with the parameter resolved to that temp. Single-evaluation of the
--/// operand is the whole reason this node exists separately from a searched [io.trino.sql.ir.Case];
--/// naively substituting the operand into each clause's predicate would re-evaluate it N times and
--/// change semantics for non-deterministic operands such as `random()`.
-+/// Generates bytecode for [Match] as a searched [Case] over the operand bound by a [Let]: each
-+/// clause's lambda body becomes a condition with the parameter resolved to the binding.
-+/// Single-evaluation of the operand is the whole reason [Match] exists separately from a searched
-+/// [Case]; naively substituting the operand into each clause's predicate would re-evaluate it N
-+/// times and change semantics for non-deterministic operands such as `random()`.
- ///
--/// For SQL three-valued logic, the operand's null state is captured into a separate flag at
--/// evaluation time and restored to `wasNull` before each clause's predicate body runs, so
--/// `WHEN IS NULL` and other null-aware predicates see the operand as null. The temp variable
--/// holds the Java default when the operand was null; predicates that read it should already gate on
--/// `wasNull` (the IR codegen convention) and will produce the right result.
-+/// For SQL three-valued logic, [Let] restores the operand's null state to `wasNull` on every read,
-+/// so `WHEN IS NULL` and other null-aware predicates see the operand as null, and [Case] selects a
-+/// clause only when its predicate is true, not null.
- public class MatchCodeGenerator
-         implements BytecodeGenerator
- {
-@@ -65,62 +61,22 @@ public MatchCodeGenerator(Match matchExpression)
-     @Override
-     public BytecodeNode generateExpression(BytecodeGeneratorContext generatorContext)
++    @Test
++    public void testLazyHashTableBuildOverCopyWithAppendedNull()
++    {
++        assertLazyHashTableBuildOverCopyWithAppendedNull(createTestMap(9, 3, 4, 0, 8, 0, 6, 5));
++        assertLazyHashTableBuildOverCopyWithAppendedNull(alternatingNullValues(createTestMap(9, 3, 4, 0, 8, 0, 6, 5)));
++    }
++
++    private void assertLazyHashTableBuildOverCopyWithAppendedNull(Map<String, Long>[] testValues)
++    {
++        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, 0, 2);
++        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, 0, testValues.length - 1);
++        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, 2, 4);
++        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, testValues.length - 2, 2);
++    }
++
++    private void assertLazyHashTableBuildOverCopyWithAppendedNull(Map<String, Long>[] testValues, int position, int length)
++    {
++        Map<String, Long>[] expectedCopy = Arrays.copyOf(Arrays.copyOfRange(testValues, position, position + length), length + 1);
++
++        // the copy builds its hash tables before the block
++        MapBlock block = createBlockWithValuesFromKeyValueBlock(testValues);
++        MapBlock copy = block.getRegion(position, length).copyWithAppendedNull();
++        assertThat(copy.isHashTablesPresent()).isFalse();
++        assertBlock(copy, expectedCopy);
++        assertBlock(block, testValues);
++
++        // the block builds its hash tables before the copy
++        block = createBlockWithValuesFromKeyValueBlock(testValues);
++        copy = block.getRegion(position, length).copyWithAppendedNull();
++        assertBlock(block, testValues);
++        assertBlock(copy, expectedCopy);
++    }
++
+     private static Map<String, Long>[] createTestMap(int... entryCounts)
      {
--        Scope scope = generatorContext.getScope();
--        CallSiteBinder callSiteBinder = generatorContext.getCallSiteBinder();
--
--        BytecodeNode valueBytecode = generatorContext.generate(value);
--        BytecodeNode elseValue = generatorContext.generate(defaultValue);
--
--        Class<?> valueType = callSiteBinder.getAccessibleType(value.type().getJavaType());
--
--        Variable tempVariable = scope.getOrCreateTempVariable(valueType);
--        Variable operandWasNull = scope.getOrCreateTempVariable(boolean.class);
--        Variable wasNull = generatorContext.wasNull();
--
--        BytecodeBlock block = new BytecodeBlock()
--                .append(valueBytecode)
--                // After valueBytecode the operand value (or its java-default placeholder) sits on
--                // the stack and wasNull reflects its nullness. Capture wasNull so each clause can
--                // restore it; storing the value to the temp variable would otherwise leave us with
--                // no record of whether it was null.
--                .append(operandWasNull.set(wasNull))
--                .putVariable(tempVariable)
--                .append(wasNull.set(constantFalse()));
--
--        Reference tempReference = createTempReference(tempVariable, value.type());
--
--        // Build the if/else chain bottom-up because the if-statement builder doesn't support
--        // if/else chains directly; each clause wraps the previously-built bytecode.
--        BytecodeNode chain = elseValue;
--        for (int i = clauses.size() - 1; i >= 0; i--) {
--            MatchClause clause = clauses.get(i);
--            Expression body = inlineBody(clause, tempReference);
--
--            BytecodeBlock condition = new BytecodeBlock()
--                    // Restore the operand's null-ness so the clause's predicate body sees it.
--                    .append(wasNull.set(operandWasNull))
--                    .append(generatorContext.generate(body))
--                    // A null predicate result (SQL three-valued logic) is treated as not-m
+         @SuppressWarnings({"rawtypes", "unchecked"})
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestExtendedCase.java` (modified, +135/-0)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/MapBlock.java` (modified, +10/-2)
 ```diff
-@@ -287,6 +287,141 @@ WHERE CASE CAST(NULL AS integer) WHEN x THEN false ELSE true END
-                 .matches("VALUES CAST(NULL AS integer), 1");
+@@ -302,9 +302,17 @@ void ensureHashTableLoaded()
+     @Override
+     public MapBlock copyWithAppendedNull()
+     {
+-        long[] newValueIsValid = copyBitmapAndAppendUnset(valueIsValid, startOffset, getPositionCount());
++        // The positions before the start offset are copied as well, as hash tables are built from the first position
++        long[] newValueIsValid = copyBitmapAndAppendUnset(valueIsValid, 0, startOffset + getPositionCount());
+         int[] newOffsets = copyOffsetsAndAppendNull(offsets, startOffset, getPositionCount());
+ 
++        // Hash tables that are not built yet are built from the offsets of the block that needs them first,
++        // so they cannot be shared with a copy that has fewer offsets
++        MapHashTables newHashTables = hashTables;
++        if (hashTables.tryGet().isEmpty()) {
++            newHashTables = new MapHashTables(mapType, DUPLICATE_NOT_CHECKED, newOffsets.length - 1, Optional.empty());
++        }
++
+         return createMapBlockInternal(
+                 getMapType(),
+                 startOffset,
+@@ -313,7 +321,7 @@ public MapBlock copyWithAppendedNull()
+                 newOffsets,
+                 keyBlock,
+                 valueBlock,
+-                hashTables);
++                newHashTables);
      }
  
-+    @Test
-+    public void testNullOperandDoesNotMatchUnknownPredicate()
-+    {
-+        assertThat(assertions.query(
-+                """
-+                SELECT a,
-+                       CASE a
-+                            WHEN 0 THEN 'zero'
-+                            WHEN > 100 THEN 'big'
-+                            WHEN BETWEEN 1 AND 10 THEN 'small'
-+                            WHEN IS NULL THEN 'unknown'
-+                            ELSE 'other'
-+                       END
-+                FROM UNNEST(ARRAY[0, 5, 50, 500, NULL]) t(a)
-+                """))
-+                .matches("VALUES (0, 'zero'), (5, 'small'), (50, 'other'), (500, 'big'), (NULL, 'unknown')");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT a
-+                FROM UNNEST(ARRAY[5, NULL, 50]) t(a)
-+                WHERE CASE a WHEN BETWEEN 1 AND 10 THEN true ELSE false END
-+                """))
-+                .matches("VALUES 5");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT a,
-+                       CASE a WHEN BETWEEN 1 AND 10 THEN 1 ELSE 0 END,
-+                       CASE a WHEN NOT BETWEEN 1 AND 10 THEN 1 ELSE 0 END,
-+                       CASE a WHEN BETWEEN SYMMETRIC 10 AND 1 THEN 1 ELSE 0 END,
-+                       -- IN (1, 2) becomes a range check like BETWEEN, while IN (5, 50) stays an IN predicate.
-+                       CASE a WHEN IN (1, 2) THEN 1 ELSE 0 END,
-+                       CASE a WHEN NOT IN (1, 2) THEN 1 ELSE 0 END,
-+                       CASE a WHEN IN (5, 50) THEN 1 ELSE 0 END,
-+                       CASE a WHEN IS DISTINCT FROM 5 THEN 1 ELSE 0 END
-+                FROM UNNEST(ARRAY[1, 5, 50, NULL]) t(a)
-+                """))
-+                .matches(
-+                        """
-+                        VALUES
-+                            (1, 1, 0, 1, 1, 0, 0, 1),
-+                            (5, 1, 0, 1, 0, 1, 1, 0),
-+                            (50, 0, 1, 0, 0, 1, 1, 1),
-+                            (NULL, 0, 0, 0, 0, 0, 0, 1)
-+                        """);
-+    }
-+
-+    @Test
-+    public void testNullOperandOfObjectType()
-+    {
-+        assertThat(assertions.query(
-+                """
-+                SELECT s,
-+                       CASE s WHEN BETWEEN 'a' AND 'b' THEN 1 ELSE 0 END,
-+                       CASE s WHEN NOT BETWEEN 'a' AND 'b' THEN 1 ELSE 0 END,
-+                       CASE s WHEN LIKE 'a%' THEN 1 WHEN IS NULL THEN 2 ELSE 0 END
-+                FROM UNNEST(ARRAY[VARCHAR 'abc', NULL, 'xyz']) t(s)
-+                """))
-+                .matches("VALUES (VARCHAR 'abc', 1, 0, 1), (NULL, 0, 0, 2), ('xyz', 0, 1, 0)");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT d, CASE d WHEN BETWEEN 1 AND 10 THEN 1 ELSE 0 END
-+                FROM UNNEST(ARRAY[DECIMAL '5.0000000000000000000000000000', NULL]) t(d)
-+                """))
-+                .matches("VALUES (DECIMAL '5.0000000000000000000000000000', 1), (NULL, 0)");
-+    }
-+
-+    @Test
-+    public void testNullInPredicate()
-+    {
-+        // The predicate can be unknown for a non-null operand, too
-+        assertThat(assertions.query(
-+                """
-+                SELECT a, b,
-+                       CASE a WHEN >= b THEN 1 ELSE 0 END,
-+                       CASE a WHEN BETWEEN 1 AND b THEN 1 ELSE 0 END,
-+                       CASE a WHEN NOT BETWEEN 10 AND b THEN 1 ELSE 0 END,
-+                       CASE a WHEN BETWEEN SYMMETRIC 1 AND b THEN 1 ELSE 0 END,
-+                       CASE a WHEN IN (1, b) THEN 1 ELSE 0 END
-+                FROM (VALUES (1, 10), (10, 10), (1, NULL), (5, NULL), (NULL, 10), (NULL, -1), (NULL, NULL)) t(a, b)
-+                -- Keep the projection from merging into VALUES so it runs as compiled code, not in the interpreter.
-+                WHERE rand() >= 0
-+                """))
-+                .matches(
-+                        """
-+                        VALUES
-+                            (1, 10, 0, 1, 1, 1, 1),
-+                            (10, 10, 1, 1, 0, 1, 1),
-+                            (1, NULL, 0, 0, 1, 0, 1),
-+                            (5, NULL, 0, 0, 1, 0, 0),
-+                            (NULL, 10, 0, 0, 0, 0, 0),
-+                            (NULL, -1, 0, 0, 0, 0, 0),
-+                            (NULL, NULL, 0, 0, 0, 0, 0)
-+                        """);
-+    }
-+
-+    @Test
-+    public void testNullOperandInNestedCase()
-+    {
-+        assertThat(assertions.query(
-+                """
-+                SELECT a, b,
-+                       CASE a
-+                            WHEN BETWEEN 1 AND CASE b WHEN BETWEEN 1 AND 10 THEN 1 WHEN IS NULL THEN 10 END THEN 1
-+                            WHEN IS NULL THEN CASE b WHEN BETWEEN 1 AND 10 THEN 2 ELSE 3 END
-+                            ELSE 4
-+         
+     MapType getMapType()
 ```
 
 ---
 
-### Incident Patch 2: `ef4b5f50` (2026-12-10)
-**Commit Message**: Use smaller side as spatial join build
+### Incident Patch 2: `a71ea8a2` (2026-11-03)
+**Commit Message**: Fix appending null to row block region
 
-A spatial join indexes its whole right side in memory, so a large
-right side can exhaust the node.
+A region of a row block does not have to end at the end of its field
+blocks, but copyWithAppendedNull appended the null to the end of each
+field block. The appended null row then pointed at the fields of the
+row that follows the region, so it had non-null fields.
 
-**File**: `core/trino-main/src/main/java/io/trino/sql/planner/iterative/rule/ExtractSpatialJoins.java` (modified, +57/-20)
+**File**: `core/trino-main/src/test/java/io/trino/block/TestRowBlock.java` (modified, +3/-0)
 ```diff
-@@ -80,6 +80,7 @@
- import static com.google.common.collect.ImmutableList.toImmutableList;
- import static io.airlift.concurrent.MoreFutures.getFutureValue;
- import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
-+import static io.trino.SystemSessionProperties.getJoinDistributionType;
- import static io.trino.SystemSessionProperties.getSpatialPartitioningTableName;
- import static io.trino.SystemSessionProperties.isSpatialJoinEnabled;
- import static io.trino.matching.Capture.newCapture;
-@@ -92,6 +93,7 @@
- import static io.trino.sql.ir.IrExpressions.comparison;
- import static io.trino.sql.ir.IrExpressions.matchComparison;
- import static io.trino.sql.planner.ExpressionNodeInliner.replaceExpression;
-+import static io.trino.sql.planner.OptimizerConfig.JoinDistributionType.AUTOMATIC;
- import static io.trino.sql.planner.SymbolsExtractor.extractUnique;
- import static io.trino.sql.planner.plan.JoinType.INNER;
- import static io.trino.sql.planner.plan.JoinType.LEFT;
-@@ -126,7 +128,11 @@
-  * <p>
-  * - arguments of the spatial function are non-scalar expressions;
-  * - one of the arguments uses symbols from left side of the join, the other from right;
-- * - radius is either scalar expression or uses symbols only from the right (build) side of the join.
-+ * - radius is either scalar expression or uses symbols only from the build side of the join.
-+ * <p>
-+ * For inner joins with AUTOMATIC {@code join_distribution_type}, the smaller estimated input
-+ * is preferred as the build side when that orientation is eligible. The criteria above apply
-+ * to the chosen orientation.
-  * <p>
-  * For inner join, replaces cross join node and a qualifying filter on top with a single
-  * spatial join node.
-@@ -156,6 +162,8 @@ public class ExtractSpatialJoins
-     private static final TypeDescriptor GEOMETRY_TYPE_SIGNATURE = new TypeDescriptor("Geometry");
-     private static final TypeDescriptor SPHERICAL_GEOGRAPHY_TYPE_SIGNATURE = new TypeDescriptor("SphericalGeography");
-     private static final String KDB_TREE_TYPENAME = "KdbTree";
-+    // Minimum ratio of right to left estimated size that flips an inner join
-+    private static final double BUILD_SIDE_SIZE_RATIO = 2;
+@@ -209,6 +209,9 @@ public void testCopyWithAppendedNull()
+         assertPositionValue(offsetAppendedBlock, 0, largerTestRows[1]);
+         assertPositionValue(offsetAppendedBlock, 1, largerTestRows[2]);
+         assertThat(offsetAppendedBlock.isNull(2)).isTrue();
++        for (Block fieldBlock : offsetAppendedBlock.getFieldBlocks()) {
++            assertThat(fieldBlock.isNull(2)).isTrue();
++        }
+     }
  
-     private final PlannerContext plannerContext;
-     private final SplitManager splitManager;
-@@ -212,23 +220,54 @@ public Result apply(FilterNode node, Captures captures, Context context)
-             JoinNode joinNode = captures.get(JOIN);
-             Expression filter = node.getPredicate();
-             List<Call> spatialFunctions = extractSupportedSpatialFunctions(filter);
--            for (Call spatialFunction : spatialFunctions) {
--                Result result = tryCreateSpatialJoin(context, joinNode, filter, node.getId(), node.getOutputSymbols(), spatialFunction, Optional.empty(), plannerContext, splitManager, pageSourceManager);
--                if (!result.isEmpty()) {
--                    return result;
-+            List<Call> spatialComparisons = extractSupportedSpatialComparisons(filter);
-+            if (spatialFunctions.isEmpty() && spatialComparisons.isEmpty()) {
-+                return Result.empty();
+     @Test
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/RowBlock.java` (modified, +6/-1)
+```diff
+@@ -274,7 +274,12 @@ public RowBlock copyWithAppendedNull()
+         long[] newValueIsValid = copyBitmapAndAppendUnset(valueIsValid, startOffset, positionCount);
+         Block[] newBlocks = new Block[fieldBlocks.length];
+         for (int i = 0; i < fieldBlocks.length; i++) {
+-            newBlocks[i] = fieldBlocks[i].copyWithAppendedNull();
++            Block fieldBlock = fieldBlocks[i];
++            // The appended null must follow the last visible position, so drop raw field positions after it
++            if (fieldBlock.getPositionCount() != startOffset + positionCount) {
++                fieldBlock = fieldBlock.getRegion(0, startOffset + positionCount);
 +            }
-+
-+            // The right side becomes the build side. When it is much larger, try the flipped join first.
-+            List<JoinNode> orientations = ImmutableList.of(joinNode);
-+            if (getJoinDistributionType(context.getSession()) == AUTOMATIC) {
-+                JoinNode flippedJoin = joinNode.flipChildren();
-+                if (shouldPreferFlippedJoin(joinNode, context)) {
-+                    orientations = ImmutableList.of(flippedJoin, joinNode);
-+                }
-+                else {
-+                    orientations = ImmutableList.of(joinNode, flippedJoin);
-                 }
-             }
- 
--            List<Call> spatialComparisons = extractSupportedSpatialComparisons(filter);
--            for (Call spatialComparison : spatialComparisons) {
--                Result result = tryCreateSpatialJoin(context, joinNode, filter, node.getId(), node.getOutputSymbols(), spatialComparison, plannerContext, splitManager, pageSourceManager);
--                if (!result.isEmpty()) {
--                    return result;
-+            for (JoinNode orientedJoin : orientations) {
-+                for (Call spatialFunction : spatialFunctions) {
-+                    Result result = tryCreateSpatialJoin(context, orientedJoin, filter, node.getId(), spatialFunction, Optional.empty(), plannerContext, splitManager, pageSourceManager);
-+                    if (!result.isEmpty()) {
-+                        return result;
-+                    }
-+                }
-+
-+                for (Call spatialComparison : spatialComparisons) {
-+                    Result result = tryCreateSpatialJoin(context, orientedJoin, filter, node.getId(), spatialComparison, plannerContext, splitManager, pageSourceManager);
-+                    if (!result.isEmpty()) {
-+                        return result;
-+                    }
-                 }
-
-```
-
-**File**: `plugin/trino-geospatial/src/test/java/io/trino/plugin/geospatial/TestExtractSpatialInnerJoin.java` (modified, +217/-0)
-```diff
-@@ -15,19 +15,23 @@
- 
- import com.google.common.collect.ImmutableList;
- import com.google.common.collect.ImmutableMap;
-+import io.trino.cost.PlanNodeStatsEstimate;
- import io.trino.metadata.ResolvedFunction;
- import io.trino.metadata.TestingFunctionResolution;
- import io.trino.sql.ir.Call;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.ir.Logical;
- import io.trino.sql.ir.Reference;
- import io.trino.sql.planner.Symbol;
-+import io.trino.sql.planner.assertions.PlanMatchPattern;
- import io.trino.sql.planner.iterative.rule.ExtractSpatialJoins.ExtractSpatialInnerJoin;
- import io.trino.sql.planner.iterative.rule.test.RuleBuilder;
- import io.trino.sql.planner.iterative.rule.test.RuleTester;
-+import io.trino.sql.planner.plan.PlanNodeId;
- import org.junit.jupiter.api.Test;
- 
- import static io.trino.SessionTestUtils.TEST_SESSION;
-+import static io.trino.SystemSessionProperties.JOIN_DISTRIBUTION_TYPE;
- import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
- import static io.trino.plugin.geospatial.GeometryType.GEOMETRY;
- import static io.trino.plugin.geospatial.SphericalGeographyType.SPHERICAL_GEOGRAPHY;
-@@ -37,10 +41,12 @@
- import static io.trino.sql.analyzer.TypeDescriptorProvider.fromTypes;
- import static io.trino.sql.ir.ComparisonOperator.GREATER_THAN;
- import static io.trino.sql.ir.ComparisonOperator.LESS_THAN;
-+import static io.trino.sql.ir.ComparisonOperator.LESS_THAN_OR_EQUAL;
- import static io.trino.sql.ir.ComparisonOperator.NOT_EQUAL;
- import static io.trino.sql.ir.IrExpressions.not;
- import static io.trino.sql.ir.Logical.Operator.AND;
- import static io.trino.sql.ir.TestingIr.comparison;
-+import static io.trino.sql.planner.OptimizerConfig.JoinDistributionType.BROADCAST;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.expression;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.project;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.spatialJoin;
-@@ -52,6 +58,7 @@ public class TestExtractSpatialInnerJoin
- {
-     private static final TestingFunctionResolution FUNCTIONS = new TestingFunctionResolution(new GeoPlugin());
-     private static final ResolvedFunction ST_CONTAINS = FUNCTIONS.resolveFunction("st_contains", fromTypes(GEOMETRY, GEOMETRY));
-+    private static final ResolvedFunction ST_DISTANCE = FUNCTIONS.resolveFunction("st_distance", fromTypes(GEOMETRY, GEOMETRY));
-     private static final ResolvedFunction ST_POINT = FUNCTIONS.resolveFunction("st_point", fromTypes(DOUBLE, DOUBLE));
-     private static final ResolvedFunction ST_GEOMETRY_FROM_TEXT = FUNCTIONS.resolveFunction("st_geometryfromtext", fromTypes(VARCHAR));
- 
-@@ -361,6 +368,216 @@ public void testPushDownAnd()
-                                 values(ImmutableMap.of("geometry1", 0, "geometry2", 1))));
++            newBlocks[i] = fieldBlock.copyWithAppendedNull();
+         }
+         return new RowBlock(startOffset, positionCount + 1, newValueIsValid, newBlocks);
      }
- 
-+    @Test
-+    public void testLargerRightSideBecomesProbe()
-+    {
-+        assertContainsJoin(
-+                assertRuleApplication()
-+                        .overrideStats("left", rowCount(10))
-+                        .overrideStats("right", rowCount(1000)),
-+                true);
-+    }
-+
-+    @Test
-+    public void testKeepsOrderWithoutSizeEstimate()
-+    {
-+        assertContainsJoin(
-+                assertRuleApplication()
-+                        .overrideStats("left", PlanNodeStatsEstimate.unknown())
-+                        .overrideStats("right", rowCount(1000)),
-+                false);
-+    }
-+
-+    @Test
-+    public void testKeepsOrderWithoutAutomaticJoinDistribution()
-+    {
-+        assertContainsJoin(
-+                assertRuleApplication()
-+                        .setSystemProperty(JOIN_DISTRIBUTION_TYPE, BROADCAST.name())
-+                        .overrideStats("left", rowCount(10))
-+                        .overrideStats("right", rowCount(1000)),
-+                false);
-+    }
-+
-+    @Test
-+    public void testKeepsOrderWhenRightSideIsLessThanTwiceAsLarge()
-+    {
-+        assertContainsJoin(
-+                assertRuleApplication()
-+                        .overrideStats("left", rowCount(1000))
-+                        .overrideStats("right", rowCount(1500)),
-+                false);
-+    }
-+
-+    @Test
-+    public void testFlipsWhenOnlyFlippedJoinIsEligible()
-+    {
-+        assertRuleApplication()
-+                .on(p -> {
-+                    Symbol a = p.symbol("a", GEOMETRY);
-+                    Symbol b = p.symbol("b", GEOMETRY);
-+                    Symbol radius = p.symbol("radius", DOUBLE);
-+                    return p.filter(
-+                            comparison(LESS_THAN_OR_EQUAL, distanceCall(a.toSymbolReference(), b.toSymbolReference()), radius.toSymbolReference()),
-+                            p.join(INNER,
-+                                    p.values(new PlanNodeId("left"), a, radius),
-+                                    p.values(new PlanNodeId("right"), b)));
-+                })
-+                .matches(
-+                        spatialJoin(
-+                                comparison(LESS_THAN_OR_EQUAL, new Call
-```
-
-**File**: `plugin/trino-geospatial/src/test/java/io/trino/plugin/geospatial/TestSpatialJoinPlanning.java` (modified, +6/-1)
-```diff
-@@ -49,6 +49,7 @@
- import static com.google.common.base.Preconditions.checkArgument;
- import static com.google.common.base.Strings.nullToEmpty;
- import static io.trino.SessionTestUtils.TEST_SESSION;
-+import static io.trino.SystemSessionProperties.JOIN_DISTRIBUTION_TYPE;
- import static io.trino.SystemSessionProperties.SPATIAL_PARTITIONING_TABLE_NAME;
- import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
- import static io.trino.geospatial.KdbTree.Node.newLeaf;
-@@ -67,6 +68,7 @@
- import static io.trino.sql.ir.IrExpressions.not;
- import static io.trino.sql.ir.Logical.Operator.AND;
- import static io.trino.sql.ir.TestingIr.comparison;
-+import static io.trino.sql.planner.OptimizerConfig.JoinDistributionType.PARTITIONED;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.any;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.anyTree;
- import static io.trino.sql.planner.assertions.PlanMatchPattern.exchange;
-@@ -494,7 +496,10 @@ public void testDistributedSpatialJoinOverUnion()
-                 "SELECT a.name, b.name " +
-                         "FROM (SELECT name FROM tpch.tiny.region UNION ALL SELECT name FROM tpch.tiny.nation) a, tpch.tiny.customer b " +
-                         "WHERE ST_Contains(ST_GeometryFromText(a.name), ST_GeometryFromText(b.name))",
--                withSpatialPartitioning("kdb_tree"),
-+                // Non-automatic join distribution keeps the written order, so the union stays on the probe side
-+                Session.builder(withSpatialPartitioning("kdb_tree"))
-+                        .setSystemProperty(JOIN_DISTRIBUTION_TYPE, PARTITIONED.name())
-+                        .build(),
-                 anyTree(
-                         spatialJoin(new Call(ST_CONTAINS, ImmutableList.of(new Reference(GEOMETRY, "g1"), new Reference(GEOMETRY, "g3"))),
-                                 Optional.of(KDB_TREE_JSON),
-```
-
-**File**: `plugin/trino-geospatial/src/test/java/io/trino/plugin/geospatial/TestSpatialJoins.java` (modified, +53/-0)
-```diff
-@@ -14,14 +14,24 @@
- package io.trino.plugin.geospatial;
- 
- import io.trino.Session;
-+import io.trino.plugin.hive.HiveTableHandle;
- import io.trino.plugin.hive.TestingHivePlugin;
-+import io.trino.sql.planner.Plan;
-+import io.trino.sql.planner.plan.SpatialJoinNode;
-+import io.trino.sql.planner.plan.TableScanNode;
- import io.trino.sql.query.QueryAssertions;
- import io.trino.testing.AbstractTestQueryFramework;
- import io.trino.testing.DistributedQueryRunner;
- import io.trino.testing.QueryRunner;
- import org.junit.jupiter.api.Test;
- 
-+import java.util.List;
-+
-+import static com.google.common.collect.ImmutableList.toImmutableList;
-+import static io.trino.SystemSessionProperties.JOIN_DISTRIBUTION_TYPE;
- import static io.trino.SystemSessionProperties.SPATIAL_PARTITIONING_TABLE_NAME;
-+import static io.trino.sql.planner.OptimizerConfig.JoinDistributionType.AUTOMATIC;
-+import static io.trino.sql.planner.optimizations.PlanNodeSearcher.searchFrom;
- import static io.trino.testing.TestingSession.testSessionBuilder;
- import static java.lang.String.format;
- import static org.assertj.core.api.Assertions.assertThat;
-@@ -96,6 +106,49 @@ public void testDistributedSpatialJoinContains()
-         testSpatialJoinContains(session);
-     }
- 
-+    @Test
-+    public void testSpatialJoinWithLargerRightSide()
-+    {
-+        assertUpdate("CREATE TABLE larger_right_points AS SELECT * FROM (" + POINTS_SQL + ") AS t (latitude, longitude, name, id)", 4);
-+        assertUpdate("CREATE TABLE larger_right_polygons AS SELECT * FROM (" + POLYGONS_SQL + ") AS t (wkt, name, id)", 6);
-+
-+        Session session = Session.builder(getSession())
-+                .setSystemProperty(JOIN_DISTRIBUTION_TYPE, AUTOMATIC.name())
-+                .build();
-+
-+        assertQuery(
-+                session,
-+                "SELECT b.name, a.name " +
-+                        "FROM larger_right_points a, larger_right_polygons b " +
-+                        "WHERE ST_Contains(ST_GeometryFromText(wkt), ST_Point(longitude, latitude))",
-+                "VALUES ('a', 'x'), ('b', 'y'), ('c', 'y'), ('d', 'z')",
-+                plan -> assertBuildSideTable(plan, "larger_right_points"));
-+
-+        assertQuery(
-+                session,
-+                "SELECT a.name, b.id, a.id, b.name " +
-+                        "FROM larger_right_points a JOIN larger_right_polygons b " +
-+                        "ON ST_Within(ST_Point(longitude, latitude), ST_GeometryFromText(wkt))",
-+                "VALUES ('x', 1, 1, 'a'), ('y', 2, 2, 'b'), ('y', 3, 2, 'c'), ('z', 4, 3, 'd')",
-+                plan -> assertBuildSideTable(plan, "larger_right_points"));
-+
-+        assertUpdate("DROP TABLE larger_right_points");
-+        assertUpdate("DROP TABLE larger_right_polygons");
-+    }
-+
-+    private static void assertBuildSideTable(Plan plan, String tableName)
-+    {
-+        SpatialJoinNode join = (SpatialJoinNode) searchFrom(plan.getRoot())
-+                .where(SpatialJoinNode.class::isInstance)
-+                .findOnlyElement();
-+        List<String> buildTables = searchFrom(join.getRight())
-+                .where(TableScanNode.class::isInstance)
-+                .findAll().stream()
-+                .map(node -> ((HiveTableHandle) ((TableScanNode) node).getTable().connectorHandle()).getTableName())
-+                .collect(toImmutableList());
-+        assertThat(buildTables).containsExactly(tableName);
-+    }
-+
-     private void testSpatialJoinContains(Session session)
-     {
-         // Test ST_Contains(build, probe)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32702** (closed): Optimize CI build and test runtimes (@electrum)
+- **PR #32701** (closed): Convert product tests to unit tests and trim redundant suites (@electrum)
+- **PR #32699** (2026-12-13): Honor Parquet dictionary setting for VARIANT (@wendigo)
 - **PR #32698** (2026-12-12): Bump com.azure:azure-core-tracing-opentelemetry from 1.0.0-beta.68 to 1.0.0-beta.69 (@dependabot[bot])
-- **PR #32693** (2026-12-12): Update bytecode to 1.9 (@wendigo)
-- **PR #32688** (2026-12-11): Remove racy dynamic filter asserts in short-circuit test (@findepi)
-- **PR #32679** (2026-12-11): Use offset-based Variant decoding in VariantUtil (@wendigo)
-- **PR #32677** (closed): Wait for dynamic filter in join short-circuit test (@wendigo)
-- **PR #32676** (2026-12-11): Add Parquet writer dictionary page size config (@wendigo)
+- **PR #32696** (2026-12-13): Fix correctness issues in spatial joins (@raunaqmorarka)
+- **PR #32694** (2026-12-13): Use FastMethodHandleProxies in ScalarImplementationDependency (@wendigo)
 
 ---
 
@@ -2447,3 +2000,55 @@ right side can exhaust the node.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. map block hash tables after appending null
+
+**RULE**:
+When implementing operations in `core/trino-main/src/test/java/io/trino/block/TestMapBlock.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e7a4c723`: map block hash tables after appending null. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/test/java/io/trino/block/TestMapBlock.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+    @Test
+    public void testLazyHashTableBuildOverCopyWithAppendedNull()
+    {
+        assertLazyHashTableBuildOverCopyWithAppendedNull(createTestMap(9, 3, 4, 0, 8, 0, 6, 5));
+        assertLazyHashTableBuildOverCopyWithAppendedNull(alternatingNullValues(createTestMap(9, 3, 4, 0, 8, 0, 6, 5)));
+    }
+
+    private void assertLazyHashTableBuildOverCopyWithAppendedNull(Map<String, Long>[] testValues)
+    {
+        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, 0, 2);
+        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, 0, testValues.length - 1);
+        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, 2, 4);
+        assertLazyHashTableBuildOverCopyWithAppendedNull(testValues, testValues.length - 2, 2);
+    }
+
+    private void assertLazyHashTableBuildOverCopyWithAppendedNull(Map<String, Long>[] testValues, int position, int length)
+    {
+        Map<String, Long>[] expectedCopy = Arrays.copyOf(Arrays.copyOfRange(testValues, position, position + length), length + 1);
+
+        // the copy builds its hash tables before the block
+        MapBlock block = createBlockWithValuesFromKeyValueBlock(testValues);
+        MapBlock copy = block.getRegion(p
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e7a4c723` are properly handled with clean fallback behavior.
