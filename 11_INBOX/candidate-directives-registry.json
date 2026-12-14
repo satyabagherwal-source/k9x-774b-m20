@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T17:47:49.191Z",
+  "last_updated": "2026-12-14T18:03:34.621Z",
   "directives": [
     {
       "id": "CD-001",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-FK9Q",
+      "id": "CD-ZUXO",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FK9Q-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZUXO-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -147405,6 +147405,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2B5FDA-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-ZKV1",
+      "directive_title": "keep the user's report file, coverage table and readable stacks",
+      "source_repo": "rtk-ai/rtk",
+      "source_commit": "15861050",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZKV1-keep-the-user-s-report-file-coverage-table-and-readable-stacks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-ZT92",
+      "directive_title": "test(linux): fix the terminal's two app tests that failed in CI",
+      "source_repo": "tableproapp-tablepro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZT92-test-linux-fix-the-terminal-s-two-app-tests-that-failed-in-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ZRUZ",
+      "directive_title": "vitest): keep the user's report file, coverage table and readable stacks",
+      "source_repo": "rtk-ai-rtk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZRUZ-vitest-keep-the-user-s-report-file-coverage-table-and-readable-stacks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-357BAF",
+      "directive_title": "test(linux): fix the terminal's two app tests that failed in CI",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tableproapp-tablepro",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-357BAF-test-linux-fix-the-terminal-s-two-app-te.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-45C969",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-45C969-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-14"
     }
   ]

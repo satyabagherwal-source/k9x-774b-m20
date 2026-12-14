@@ -18982,3 +18982,5 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `44ec7422` | Multi-dimensional audit evidence | 2026-12-14T17:13:45.064Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `f72a0cef` | Multi-dimensional audit evidence | 2026-12-14T17:13:57.891Z |
 | `learn-github-mesamirh-moviebox-tui` | `https://github.com/mesamirh/MovieBox-Tui` | `bef41994` | Multi-dimensional audit evidence | 2026-12-14T17:47:36.598Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `15861050` | Multi-dimensional audit evidence | 2026-12-14T18:03:21.079Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `eab9885b` | Multi-dimensional audit evidence | 2026-12-14T18:03:25.528Z |

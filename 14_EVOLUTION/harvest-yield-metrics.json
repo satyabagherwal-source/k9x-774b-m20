@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T17:47:36.605Z",
-  "total_cycles_completed": 17848,
-  "total_learnings_persisted": 17848,
-  "total_rules_promoted": 15178,
+  "last_updated": "2026-12-14T18:03:25.536Z",
+  "total_cycles_completed": 17850,
+  "total_learnings_persisted": 17850,
+  "total_rules_promoted": 15180,
   "history": [
-    {
-      "timestamp": "2026-12-13T22:03:09.490Z",
-      "repository": "webrtc-rs/webrtc",
-      "learningId": "learn-github-webrtc-rs-webrtc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T22:03:16.177Z",
-      "repository": "czy0729/Bangumi",
-      "learningId": "learn-github-czy0729-bangumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T22:13:12.883Z",
       "repository": "openai/gpt-oss-20b",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T17:47:36.605Z",
       "repository": "mesamirh/MovieBox-Tui",
       "learningId": "learn-github-mesamirh-moviebox-tui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T18:03:21.088Z",
+      "repository": "rtk-ai/rtk",
+      "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T18:03:25.536Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-IZQP",
-    "timestamp": "2026-12-12T11:15:12.625Z",
-    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-470F",
-    "timestamp": "2026-12-12T11:31:41.823Z",
-    "repository": "LiquidAI/d1-3B",
-    "learningId": "learn-huggingface-liquidai-d1-3b",
-    "contentHash": "f977340299af27aef695020042e90c46795c7ce8a057c4f5aa8f683236cc701a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-4896",
     "timestamp": "2026-12-12T11:31:43.434Z",
     "repository": "zvec-ai/zvec-grep",
@@ -7490,6 +7460,36 @@
     "repository": "mesamirh/MovieBox-Tui",
     "learningId": "learn-github-mesamirh-moviebox-tui",
     "contentHash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-ZKHD",
+    "timestamp": "2026-12-14T18:03:21.073Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "e54aa31fae8a120d610483bcc860bb6181c9962a9b9cd0c2a0ba69327d77d89b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-ZNWY",
+    "timestamp": "2026-12-14T18:03:25.522Z",
+    "repository": "TableProApp/TablePro",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "1d4262bfbdbf46f69b36593d22b8a65e2a4a30037cdd702b298cc24607e038f8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

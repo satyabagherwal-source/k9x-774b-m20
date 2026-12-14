@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T17:47:50.032Z",
+  "last_updated": "2026-12-14T18:03:35.409Z",
   "total_verified_learnings": 9317,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35599,
+  "total_items": 35604,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f94b3a977eb87f98afad77a42891710458ca3e072bfb8d5545f259bd0ae6ff7b",
+      "content_hash": "176c22ddba4ebaa1fdf2c6dd778de847194873f21faef75290ed265312f9ff44",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T17:47:47.987Z"
+      "persisted_at": "2026-12-14T18:03:35.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd39a57e33ceb0fc2d4f9d8a33f54ae2106c3994efb4e7effe13c0a023a99981",
+      "content_hash": "f176b52250fc445a6d8d22f4e859f4229148c26feae2784988a9b6b6412e7ea1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T17:47:48.270Z"
+      "persisted_at": "2026-12-14T18:03:35.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262103,8 +262103,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "c6585bfc",
-      "content_hash": "55f9e49bc33e678962cf927d03d2cceff01359dc35ef588e4aea60eae5ef4c88",
+      "source_version": "eab9885b",
+      "content_hash": "1d4262bfbdbf46f69b36593d22b8a65e2a4a30037cdd702b298cc24607e038f8",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -262157,6 +262157,11 @@
           "number": 13749,
           "title": "test(windows): the connect timeout test expands Options through its pattern and",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14024,
+          "title": "test(linux): fix the terminal's two app tests that failed in CI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262164,7 +262169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T19:54:18.610Z",
+      "verified_at": "2026-12-14T18:03:24.995Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262206,10 +262211,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "c6585bfc",
-      "content_hash": "bf5a3d4b20bbf60e844a98aac20f4a6a61e17ea48cc9daab583e58142a29b8fc",
+      "source_version": "eab9885b",
+      "content_hash": "fd7303381a7ca07bc573e8f990d81aca1a36dcb8efa79aa2ad5e889938b7b81d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T19:54:19.880Z"
+      "persisted_at": "2026-12-14T18:03:26.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro",
@@ -262218,10 +262223,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "c6585bfc",
-      "content_hash": "a794480178a6e40762e66147645763438740d267adfe79da9a79a305587e7656",
+      "source_version": "eab9885b",
+      "content_hash": "da5b00440941002ee952bdf44846a2a14930525279821a730698a4e5d595d2c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:54:20.229Z"
+      "persisted_at": "2026-12-14T18:03:26.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -262255,9 +262260,9 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "00a193371590a6aead32cb52541027211b1c8a883b924d3e7cea73c57bf95a1c",
+      "content_hash": "1dfcd5d11ef551c6c72e21ab0a1e8677a132d44376d209ccacd65711bb2f304b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T19:55:54.695Z"
+      "persisted_at": "2026-12-14T18:03:32.885Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro-learnings",
@@ -262267,9 +262272,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "834c1c469f25543c178d69c0a40d77d11e0f5672da1b5aef10eba04f4fa03911",
+      "content_hash": "4011ea7f698cc402dcd0419aa1815383c3a2328e141e2098b82cb9b3925939ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:55:55.093Z"
+      "persisted_at": "2026-12-14T18:03:33.251Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -274896,8 +274901,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "771733e7",
-      "content_hash": "ecd84c9c36a88a3112fda30dce75f495afb6c0d3ad383d935e3683513ed9e62e",
+      "source_version": "15861050",
+      "content_hash": "e54aa31fae8a120d610483bcc860bb6181c9962a9b9cd0c2a0ba69327d77d89b",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -275000,6 +275005,11 @@
           "number": 13487,
           "title": "Asymmetric Consent Mutation Invariant for Interactive CLI Prompts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14023,
+          "title": "keep the user's report file, coverage table and readable stacks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275007,7 +275017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T12:33:34.391Z",
+      "verified_at": "2026-12-14T18:03:20.573Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275049,10 +275059,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "771733e7",
-      "content_hash": "4202d2fc80e6ef4065bfd888ca486ef60f30781dfbec17a0a9f18bd6f8241cca",
+      "source_version": "15861050",
+      "content_hash": "b1a15e005fd77dfecc90e7428d0d42cce634d34255ffb1117c8e981d93e626a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:33:35.832Z"
+      "persisted_at": "2026-12-14T18:03:21.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk",
@@ -275061,10 +275071,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "771733e7",
-      "content_hash": "f84fdc255ed6cfe33f0e398f39933c07d822f552c39a3b1da4fca27152ce6624",
+      "source_version": "15861050",
+      "content_hash": "5b5fc1a4065bc22ea46d67bfb745ca62a50700dacf87ab5b71f89f7bcf051a14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:33:36.071Z"
+      "persisted_at": "2026-12-14T18:03:22.358Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -275100,9 +275110,9 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "8de32d76044fea9f3e57641f3dbf20a20ec96769651687432d65a21a4b3d3323",
+      "content_hash": "a11aa33785b7360a72e1d4b182c53f8bedb5e7b0a3ba127e03bf2caeffcd7aa5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:33:40.303Z"
+      "persisted_at": "2026-12-14T18:03:31.018Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings",
@@ -275112,9 +275122,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6e2d3695b5d32b37ea0d2ed48e5ccc9f8f2f229cb260b7cbe40554d69b082c4",
+      "content_hash": "c5f479b887450518e711b0466e48f811b958b9fc61dee1d7fa96f1e8099d688a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:33:40.575Z"
+      "persisted_at": "2026-12-14T18:03:31.385Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -492810,13 +492820,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FK9Q-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZUXO-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b62b41ccadbd5516ea49335c16d33add4696d8adfd8d4212bff86fbf098062ad",
+      "content_hash": "b30e118629a78b33690349a3e08c3494a32817ee982bc681732badbe3150bd2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T17:47:47.678Z"
+      "persisted_at": "2026-12-14T18:03:34.621Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -497752,6 +497762,70 @@
       "content_hash": "b230bbe30bf979bfcb82981dff2d8b77e25887bd552cecb57d9cea7ebd630f8f",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T17:47:46.362Z"
+    },
+    "rule-14023": {
+      "learning_id": "rule-14023",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14023,
+      "title": "keep the user's report file, coverage table and readable stacks",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "15861050",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T18:03:20.573Z"
+    },
+    "candidate_directive-keep-the-user-s-report-file-coverage-table-and-readable-stacks": {
+      "item_id": "candidate_directive-keep-the-user-s-report-file-coverage-table-and-readable-stacks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKV1-keep-the-user-s-report-file-coverage-table-and-readable-stacks.md",
+      "title": "keep the user's report file, coverage table and readable stacks",
+      "repository": "rtk-ai/rtk",
+      "source_version": "15861050",
+      "content_hash": "18fde5cd1a1ec28caaa0020b041c72624b7e2aa275217ba186f57008c35f0ef4",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-14T18:03:21.567Z"
+    },
+    "rule-14024": {
+      "learning_id": "rule-14024",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14024,
+      "title": "test(linux): fix the terminal's two app tests that failed in CI",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "eab9885b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T18:03:24.995Z"
+    },
+    "candidate_directive-test-linux-fix-the-terminal-s-two-app-tests-that-failed-in-ci": {
+      "item_id": "candidate_directive-test-linux-fix-the-terminal-s-two-app-tests-that-failed-in-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZT92-test-linux-fix-the-terminal-s-two-app-tests-that-failed-in-ci.md",
+      "title": "test(linux): fix the terminal's two app tests that failed in CI",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "996bf7ab19264f5ea846eec5cc728de7304ad6459cbabfd9ec4ca716d13f4f40",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T18:03:32.440Z"
+    },
+    "candidate_directive-vitest-keep-the-user-s-report-file-coverage-table-and-readable-stacks": {
+      "item_id": "candidate_directive-vitest-keep-the-user-s-report-file-coverage-table-and-readable-stacks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZRUZ-vitest-keep-the-user-s-report-file-coverage-table-and-readable-stacks.md",
+      "title": "vitest): keep the user's report file, coverage table and readable stacks",
+      "repository": "rtk-ai-rtk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42af83906cb2e9b863115e70e64e1b1e1950bbccda8bb213b04ef12fcb2ed039",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-14T18:03:30.637Z"
     }
   },
   "ai-builder-brain": {

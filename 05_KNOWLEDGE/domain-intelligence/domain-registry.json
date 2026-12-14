@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T17:47:49.513Z",
+  "last_updated": "2026-12-14T18:03:35.052Z",
   "total_records": 4087,
   "domains": {
     "A": {
@@ -10820,8 +10820,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f94b3a977eb87f98afad77a42891710458ca3e072bfb8d5545f259bd0ae6ff7b",
-      "created_at": "2026-12-14T17:47:47.987Z"
+      "content_hash": "176c22ddba4ebaa1fdf2c6dd778de847194873f21faef75290ed265312f9ff44",
+      "created_at": "2026-12-14T18:03:35.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -23483,8 +23483,8 @@
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "bf5a3d4b20bbf60e844a98aac20f4a6a61e17ea48cc9daab583e58142a29b8fc",
-      "created_at": "2026-12-12T19:54:19.880Z"
+      "content_hash": "fd7303381a7ca07bc573e8f990d81aca1a36dcb8efa79aa2ad5e889938b7b81d",
+      "created_at": "2026-12-14T18:03:26.461Z"
     },
     "DOM-D-3B7C0B67": {
       "record_id": "DOM-D-3B7C0B67",
@@ -23543,8 +23543,8 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-learnings-architecture-intelligence-tableproapp-tablepro-le.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "00a193371590a6aead32cb52541027211b1c8a883b924d3e7cea73c57bf95a1c",
-      "created_at": "2026-12-12T19:55:54.695Z"
+      "content_hash": "1dfcd5d11ef551c6c72e21ab0a1e8677a132d44376d209ccacd65711bb2f304b",
+      "created_at": "2026-12-14T18:03:32.885Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants",
@@ -26204,8 +26204,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "4202d2fc80e6ef4065bfd888ca486ef60f30781dfbec17a0a9f18bd6f8241cca",
-      "created_at": "2026-12-11T12:33:35.832Z"
+      "content_hash": "b1a15e005fd77dfecc90e7428d0d42cce634d34255ffb1117c8e981d93e626a6",
+      "created_at": "2026-12-14T18:03:21.966Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -26213,8 +26213,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "8de32d76044fea9f3e57641f3dbf20a20ec96769651687432d65a21a4b3d3323",
-      "created_at": "2026-12-11T12:33:40.303Z"
+      "content_hash": "a11aa33785b7360a72e1d4b182c53f8bedb5e7b0a3ba127e03bf2caeffcd7aa5",
+      "created_at": "2026-12-14T18:03:31.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",

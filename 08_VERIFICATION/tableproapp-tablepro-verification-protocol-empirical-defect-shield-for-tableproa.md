@@ -4,22 +4,22 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "c6585bfc",
+  "source_version": "eab9885b",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-12T19:54:19.511Z",
+  "timestamp": "2026-12-14T18:03:26.056Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `c6585bfc`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T19:54:19.511Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `eab9885b`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T18:03:26.056Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TableProApp/TablePro` (Commit: `c6585bfc`)
+- **Target Repository**: `TableProApp/TablePro` (Commit: `eab9885b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:54:17.029Z  
+> **Harvest Timestamp**: 2026-12-14T18:03:23.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6634 stars
+- **Stars / Engagement**: 6637 stars
 
 ---
 
@@ -1807,11 +1807,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5004** (2026-12-13): **Oracle 11.2.0.1 always fails with ORA-01017 (11.2.0.4 and other clients work)**
+  *Symptoms*: ### What happened?  Connecting to an Oracle 11g 11.2.0.1.0 server always fails with ORA-01017: invalid username/password; logon denied — on Test Connection and on connect.  The credentials are correct. Same host / port / service / password:  | Client | Result | |---|---| | Navicat Premium 16 | connects | | python-oracledb 26.2 thick (OCI 23.1) | connects → 11.2.0.1.0 | | python-oracledb thin | DPY-3010 (expected, 12.1+ baseline) | | TablePro | ORA-01017 |  Account: <account>, ACCOUNT_STATUS=OPEN, PASSWORD_VERSIONS="10G 11G".  On the wire (local TCP proxy, plaintext TNS, no network encryption) TablePro sends the complete 11g O5LOGON exchange: server AUTH_SESSKEY 48B + AUTH_VFR_DATA 10B, client AUTH_SESSKEY 48B + AUTH_PASSWORD 32B, SESSION_CLIENT_DRIVER_NAME="oracle-nio thn : 1.0.0". Same field set and sizes as the working OCI client. The server parses the whole request (it replies with SESSKEY/VFR_DATA and a final 22-byte packet), then rejects AUTH_PASSWORD.  So the 11g path is implemented; the verifier response is what 11.2.0.1 refuses.  Version matrix: 11.2.0.4 logs in fine (#4629) · 11.2.0.1 always ORA-01017.  Suggestion: if 11.2.0.1 is meant to be supported, revisit the AUTH_PASSWORD derivation for the pre-11.2.0.2 O5LOGON variant. If it is out of scope, fail explicitly ("Oracle 11.2.0.1 is not supported") instead of ORA-01017, which sends users hunting for a password that is correct.  Docs: README says 12.1+, plugin UI says "11.1 and later". They should agree.  ### Steps 
+
 - **Issue #4933** (2026-12-09): **Pg Up and Pg Down don't work on the resultset table**
   *Symptoms*: ### What happened?  Pressing Page Up or Page Down while focused on the table does nothing.  ### Steps to reproduce  Run a query Move to the result table Press page down  ### Expected behavior  _No response_  ### Database type  _No response_  ### Database server version  _No response_  ### TablePro version  every version  ### Platform  macOS  ### OS version & hardware  _No response_  ### Installed from (Linux)  _No response_  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
-
-- **Issue #4712** (2026-11-29): **fix(cassandra): Amazon Keyspaces IAM sign-in signs with the ISO 8601 timestamp Keyspaces reads**
-  *Symptoms*: ## Summary  - The Amazon Keyspaces SigV4 login sends `amzdate`, `X-Amz-Date` and the string-to-sign time as `yyyy-MM-ddTHH:mm:ss.SSSZ`, the form AWS's Java, Python, Go and Node.js Keyspaces plugins send. The compact SigV4 form we sent made Keyspaces answer "Internal Server Error". - Milliseconds are truncated, never rounded into the next second, and the scope date comes from the same instant. - `KeyspacesSigV4Tests/authResponseShape` pinned the old compact `amzdate` and is updated with it. - Body-only change in PluginKit, no ABI change. The host's PluginKit carries it, so installed Cassandra plugins get it with the app.  ## Test plan  - `KeyspacesSigV4Tests/awsReferenceVector` and `awsReferenceVectorWithSessionToken` check the full response against the test vector AWS's plugins share (signature `7f3691c1…`). Both fail on `main` and pass here. - `KeyspacesSigV4Tests/amzDateMilliseconds` covers truncation at a second and a year boundary. - Not run against a live Keyspaces endpoint.  Fixes #4705 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,449 +1828,757 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b007cfb4` (2026-12-11)
-**Commit Message**: test(windows): the connect timeout test expands Options through its pattern and scrolls to the box (#4993)
+### Incident Patch 1: `45878cbe` (2026-12-14)
+**Commit Message**: test(linux): fix the terminal's two app tests that failed in CI (#5015)
 
-**File**: `windows/tests/TablePro.App.UITests/CatalogTests.cs` (modified, +17/-10)
+**File**: `linux/crates/app/src/services/terminal/launch.rs` (modified, +4/-2)
 ```diff
-@@ -252,19 +252,26 @@ public void ASchemaIsCreatedAndDroppedFromTheDatabaseMenuAndItsRow(string theme)
-             throwOnTimeout: false).Success);
-     }
+@@ -527,11 +527,13 @@ mod tests {
  
--    // On a server's form the Options cards sit below the SSH and TLS sections, past the fold, and a second click on the
--    // expander folds it again; focus scrolls the box into view.
-+    // A second click folds the expander, and on a server's form its cards open past the fold, realized only in view.
-     private static TextBox OpenConnectTimeout(AppSession app, Window form)
-     {
--        app.Click(
--            app.Find("OptionsExpander", form),
--            () => app.TryFind("ConnectTimeoutBox", form) is { BoundingRectangle.IsEmpty: false },
--            form);
--        var box = app.Find("ConnectTimeoutBox", form).AsTextBox();
--        box.Focus();
-+        var header = app.Find("OptionsExpander", form)
-+            .FindAllDescendants(condition => condition.ByControlType(ControlType.Button))
-+            .FirstOrDefault(button => button.Patterns.ExpandCollapse.IsSupported);
-+        Assert.NotNull(header);
-+        header.Patterns.ExpandCollapse.Pattern.Expand();
-+        var page = app.Find("DetailsPage", form).Patterns.Scroll.Pattern;
-+        // The page grows while the cards open, so its end moves until they have.
-         Assert.True(
--            Retry.WhileFalse(() => !box.IsOffscreen, AppSession.Wait, throwOnTimeout: false).Success,
-+            Retry.WhileFalse(
-+                () =>
-+                {
-+                    page.SetScrollPercent(-1, 100);
-+                    return app.TryFind("ConnectTimeoutBox", form) is { IsOffscreen: false };
-+                },
-+                AppSession.Wait,
-+                throwOnTimeout: false).Success,
-             "The connect timeout box stayed out of view.");
--        return box;
-+        return app.Find("ConnectTimeoutBox", form).AsTextBox();
-     }
- }
+     #[test]
+     fn the_roots_folder_goes_when_its_holder_does() {
+-        let root = tempfile::tempdir().expect("a folder");
++        // A folder the root makes itself, as the app's is, since a temporary folder's mode follows the umask.
++        let parent = tempfile::tempdir().expect("a folder");
++        let root = parent.path().join("terminal");
+         let mut tls = TlsConfig::disabled();
+         tls.mode = TlsMode::VerifyFull;
+ 
+-        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, root.path()).expect("the roots");
++        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, &root).expect("the roots");
+ 
+         let Some(roots) = roots else {
+             // A machine with no system store gives no bundle, and plan_cli refuses the mode then.
+```
+
+**File**: `linux/crates/app/src/ui/workspace/tests/terminal.rs` (modified, +4/-2)
+```diff
+@@ -16,8 +16,10 @@ fn a_new_terminal_tab_takes_the_keyboard_from_the_sidebar_search() {
+         .set_terminal_enabled(true)
+         .expect("the terminal on");
+     let workspace = test.workspace();
+-    let search = shell_of(&workspace).imp().table_search.get();
+-    wait_until(WAIT, || search.is_mapped()).expect("the sidebar on screen");
++    let shell = shell_of(&workspace);
++    shell.imp().table_search_bar.set_search_mode(true);
++    let search = shell.imp().table_search.get();
++    wait_until(WAIT, || search.is_mapped()).expect("the sidebar's search on screen");
+     search.grab_focus();
+     let focused = || test.window.root().and_then(|root| root.focus());
+     assert!(focused().is_some_and(|focus| focus.is_ancestor(&search) || focus == *search.upcast_ref::<gtk4::Widget>()));
 ```
 
 ---
 
-### Incident Patch 2: `ad185193` (2026-12-11)
-**Commit Message**: test(windows): the connect timeout test opens Options once and scrolls to the box (#4991)
+### Incident Patch 2: `6256ceb6` (2026-12-14)
+**Commit Message**: fix(linux): close the terminal follow-ups' review findings (#5020)
 
-**File**: `windows/tests/TablePro.App.UITests/CatalogTests.cs` (modified, +18/-4)
+**File**: `apple/changelog.d/5020.added.md` (added, +1/-0)
 ```diff
-@@ -147,8 +147,7 @@ public void AConnectTimeoutIsCheckedSavedAndShownAgain(string theme)
-         app.Click(app.Find("Engine_postgres", form), () => app.TryFind("HostBox", form) is not null, form);
-         app.Find("NameBox", form).AsTextBox().Text = "Slow link";
-         app.Find("HostBox", form).AsTextBox().Text = "db.example.com";
--        app.Click(app.Find("OptionsExpander", form), () => app.TryFind("ConnectTimeoutBox", form) is { IsOffscreen: false }, form);
--        var timeout = app.Find("ConnectTimeoutBox", form).AsTextBox();
-+        var timeout = OpenConnectTimeout(app, form);
- 
-         timeout.Text = "0";
-         app.Find("SaveButton", form).AsButton().Invoke();
-@@ -165,8 +164,7 @@ public void AConnectTimeoutIsCheckedSavedAndShownAgain(string theme)
-         app.RightClick(app.FindByNamePrefix("Slow link,", app.Find("ConnectionTree")));
-         app.FindMenuItem("Edit...").Patterns.Invoke.Pattern.Invoke();
-         var edit = app.WaitForWindow("Edit connection");
--        app.Click(app.Find("OptionsExpander", edit), () => app.TryFind("ConnectTimeoutBox", edit) is { IsOffscreen: false }, edit);
--        Assert.Equal("45", app.Find("ConnectTimeoutBox", edit).AsTextBox().Text);
-+        Assert.Equal("45", OpenConnectTimeout(app, edit).Text);
-         app.Screenshot("267-connect-timeout", edit);
-         app.Find("CancelButton", edit).AsButton().Invoke();
-         app.WaitForClose("Edit connection");
-@@ -253,4 +251,20 @@ public void ASchemaIsCreatedAndDroppedFromTheDatabaseMenuAndItsRow(string theme)
-             AppSession.Wait,
-             throwOnTimeout: false).Success);
-     }
-+
-+    // On a server's form the Options cards sit below the SSH and TLS sections, past the fold, and a second click on the
-+    // expander folds it again; focus scrolls the box into view.
-+    private static TextBox OpenConnectTimeout(AppSession app, Window form)
-+    {
-+        app.Click(
-+            app.Find("OptionsExpander", form),
-+            () => app.TryFind("ConnectTimeoutBox", form) is { BoundingRectangle.IsEmpty: false },
-+            form);
-+        var box = app.Find("ConnectTimeoutBox", form).AsTextBox();
-+        box.Focus();
-+        Assert.True(
-+            Retry.WhileFalse(() => !box.IsOffscreen, AppSession.Wait, throwOnTimeout: false).Success,
-+            "The connect timeout box stayed out of view.");
-+        return box;
-+    }
- }
+@@ -0,0 +1 @@
++Shortcut presets now set the New Terminal Tab key when the app they come from has one.
 ```
 
----
-
-### Incident Patch 3: `6ab27c25` (2026-12-11)
-**Commit Message**: feat(windows): Truncate and Drop wait for Save, Drop views and sequences, table structure in the tree, connect timeout (#4986)
-
-**File**: `core/crates/cli/tests/cli_over_mcp.rs` (modified, +1/-0)
+**File**: `linux/changelog.d/5020.added.md` (added, +1/-0)
 ```diff
-@@ -137,6 +137,7 @@ async fn open_session(dir: &Path, file: &Path, id: Uuid, create: bool) -> Arc<Se
-     }
-     .expect("a file endpoint");
-     let request = ConnectRequest {
-+        connect_timeout: None,
-         metadata: ConnectionMetadata {
-             id,
-             name: "shop".to_owned(),
+@@ -0,0 +1 @@
++Shortcut presets now set the New Terminal Tab key when the app they come from has one.
 ```
 
-**File**: `core/crates/core/src/ddl/catalog_capabilities.rs` (modified, +20/-0)
+**File**: `linux/crates/app/src/ui/terminal/tests.rs` (modified, +2/-1)
 ```diff
-@@ -1,3 +1,5 @@
-+use super::DroppableObject;
-+
- /// What an engine does to a whole table, schema or database, beside
- /// changing a table's structure, so the sidebar offers only those.
- #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-@@ -15,6 +17,13 @@ pub struct CatalogCapabilities {
-     /// Server), or by the plan on SQLite, whose DELETE would run the
-     /// other table's ON DELETE action.
-     pub truncate_refused_when_referenced: bool,
-+    pub drop_view: bool,
-+    pub drop_materialized_view: bool,
-+    pub drop_foreign_table: bool,
-+    pub drop_sequence: bool,
-+    /// Whether a view, foreign table or sequence can be dropped with the
-+    /// objects that depend on it.
-+    pub drop_object_cascade: bool,
-     pub create_schema: bool,
-     pub drop_schema: bool,
-     /// Whether a schema can be dropped with everything in it. Where it
-@@ -38,6 +47,17 @@ pub struct CatalogCapabilities {
-     pub name_limit: Option<NameLimit>,
- }
- 
-+impl CatalogCapabilities {
-+    pub fn drops(&self, object: DroppableObject) -> bool {
-+        match object {
-+            DroppableObject::View => self.drop_view,
-+            DroppableObject::MaterializedView => self.drop_materialized_view,
-+            DroppableObject::ForeignTable => self.drop_foreign_table,
-+            DroppableObject::Sequence => self.drop_sequence,
-+        }
-+    }
-+}
-+
- /// How long a name can be, in the unit the server counts.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum NameLimit {
-```
-
-**File**: `core/crates/core/src/ddl/catalog_plans.rs` (modified, +11/-1)
-```diff
-@@ -3,7 +3,8 @@
- 
- use super::{
-     BuildDdlError, CatalogCapabilities, CatalogOption, DatabaseDraft, DatabaseFields, DatabaseNoun, DdlOperation,
--    DdlPlan, DropDatabaseOptions, DropSchemaOptions, SchemaDraft, TruncateTableOptions,
-+    DdlPlan, DropDatabaseOptions, DropSchemaOptions, DropTableOptions, DroppableObject, SchemaDraft,
-+    TruncateTableOptions,
- };
- use crate::dialect::SqlDialect;
- use crate::document;
-@@ -57,6 +58,15 @@ pub fn plan_truncate_table(
-     ddl(dialect, DdlOperation::TruncateTable)?.plan_truncate_table(table, options)
- }
- 
-+pub fn plan_drop_object(
-+    dialect: &dyn SqlDialect,
-+    object: DroppableObject,
-+    name: &TableRef,
-+    options: DropTableOptions,
-+) -> Result<DdlPlan, BuildDdlError> {
-+    ddl(dialect, object.operation())?.plan_drop_object(object, name, options)
-+}
-+
- pub fn plan_create_schema(dialect: &dyn SqlDialect, draft: &SchemaDraft) -> Result<DdlPlan, BuildDdlError> {
-     ddl(dialect, DdlOperation::CreateSchema)?.plan_create_schema(draft)
- }
-```
-
-**File**: `core/crates/core/src/ddl/catalog_tests.rs` (modified, +47/-0)
-```diff
-@@ -104,6 +104,53 @@ fn a_default_truncate_writes_the_options_the_engine_takes() {
+@@ -268,7 +268,8 @@ fn every_accessible_text_method_answers_through_gtk() {
+         &shown.tab,
+         sh("printf 'echo hello_world\\n\\346\\227\\245 b\\n'; sleep 30"),
      );
+-    wait_until(WAIT, || screen_text(&shown.tab).contains("hello_world")).expect("the output");
++    // Each line can arrive in a read of its own, and the test reads both.
++    wait_until(WAIT, || screen_text(&shown.tab).contains("\u{65e5} b")).expect("the output");
+     let view = shown.tab.view();
+     let session = view.session().expect("a session");
+     assert_eq!(session.select_all(), Ok(true));
+```
+
+**File**: `linux/crates/app/src/ui/terminal/view/bidi.rs` (modified, +38/-3)
+```diff
+@@ -38,11 +38,29 @@ pub(crate) fn logical(order: Option<&VisualOrder>, visual: u16) -> u16 {
+     order.map_or(visual, |order| order.logical_of(visual))
  }
  
-+#[test]
-+fn a_default_object_drop_names_the_object_by_its_keyword_and_refuses_what_the_engine_lacks() {
-+    let name = TableRef::new(Some("app".to_owned()), "re\"cent");
-+    let every = CatalogCapabilities {
-+        drop_view: true,
-+        drop_materialized_view: true,
-+        drop_foreign_table: true,
-+        drop_sequence: true,
-+        drop_object_cascade: true,
-+        ..CatalogCapabilities::default()
-+    };
-+    let cascade = DropTableOptions {
-+        if_exists: false,
-+        cascade: true,
-+    };
-+
-+    let planned = DroppableObject::ALL.map(|object| {
-+        ddl(every)
-+            .plan_drop_object(object, &name, cascade)
-+            .expect("a plan")
-+            .sql()
-+            .concat()
-+    });
-+
-+    assert_eq!(
-+        planned,
-+        [
-+            "DROP VIEW \"app\".\"re\"\"cent\" CASCADE",
-+            "DROP MATERIALIZED VIEW \"app\".\"re\"\"cent\" CASCADE",
-+            "DROP FOREIGN TABLE \"app\".\"re\"\"cent\" CASCADE",
-+            "DROP SEQUENCE \"app\".\"re\"\"cent\" CASCADE",
-+        ]
-+    );
-+    let views_only = CatalogCapabilities {
-+        drop_view: true,
-+        ..CatalogCapabilities::default()
-+    };
-+    assert_eq!(
-+        ddl(views_only).plan_drop_object(DroppableObject::Sequence, &name, DropTableOptions::default()),
-+        Err(BuildDdlError::Unsupported(DdlOperation::DropSequence))
-+    );
-+    assert_eq!(
-+        ddl(views_only).plan_drop_object(DroppableObject::View, &name, cascade),
-+        Err(BuildDdlError::Unsupported(DdlOperation::DropObjectCascade))
-+    );
+-// The text that can open a right-to-left run: strong right-to-left letters and marks, and the explicit right-to-left
+-// embedding, override and isolates.
++// The text that can open a right-to-left run: strong right-to-left letters and marks, Arabic numbers, which read
++// right to left in groups even with no letter beside them, and the explicit right-to-left embedding, override and
++// isolates.
+ fn starts_rtl(character: char) -> bool {
+     pango::unichar_direction(character) == pango::Direction::Rtl
+         || matches!(character, '\u{202b}' | '\u{202e}' | '\u{2067}' | '\u{2068}')
++        || arabic_number(character)
 +}
 +
- #[test]
- fn a_default_schema_plan_quotes_its_name_and_owner() {
-     let draft = SchemaDraft {
-```
-
-**File**: `core/crates/core/src/ddl/ddl_dialect.rs` (modified, +27/-2)
-```diff
-@@ -1,8 +1,8 @@
- use super::catalog_plans::{catalog_name, check_database_draft, named, refuse_drop_options, refuse_options};
- use super::{
-     BuildDdlError, CatalogCapabilities, CatalogOption, ColumnCapabilities, ColumnDefinition, DatabaseDraft,
--    DdlCapabilities, DdlOperation, DdlPlan, DropDatabaseOptions, DropSchemaOptions, DropTableOptions, Permission,
--    ReferentialAction, SchemaDraft, TableChanges, TableDefinition, TableDraft, TruncateTableOptions,
-+    DdlCapabilities, DdlOperation, DdlPlan, DropDatabaseOptions, DropSchemaOptions, DropTableOptions, DroppableObject,
-+    Permission, ReferentialAction, SchemaDraft, TableChanges, TableDefinition, TableDraft, TruncateTableOptions,
- };
- use crate::dialect::SqlDialect;
- use crate::meta::{IndexInfo, TableRef};
-@@ -77,6 +77,31 @@ pub trait DdlDialect: Send + Sync + std::fmt::Debug {
-         )]))
++// Unicode's bidirectional class AN.
++fn arabic_number(character: char) -> bool {
++    matches!(
++        u32::from(character),
++        0x0600..=0x0605
++            | 0x0660..=0x0669
++            | 0x066B..=0x066C
++            | 0x06DD
++            | 0x0890..=0x0891
++            | 0x08E2
++            | 0x10D30..=0x10D39
++            | 0x10D40..=0x10D49
++            | 0x10E60..=0x10E7E
++    )
+ }
+ 
+ // A cell's run in the text handed to Pango: its first byte, its logical column and the columns it covers.
+@@ -195,7 +213,7 @@ mod tests {
+             terminal.write(b"\x1b[?1049h");
+         }
+         terminal.write(bytes);
+-        let mut view = RenderView::new(&mut terminal).expect("a render view");
++        let mut view = RenderView::new(&terminal).expect("a render view");
+         let frame = view.fetch(&mut terminal).expect("a frame");
+         let context = gtk4::prelude::WidgetExt::pango_context(&gtk4::Label::new(None));
+         visual_order(&context, frame, 0)
+@@ -233,6 +251,23 @@ mod tests {
+         }
      }
  
-+    /// Drop a view, materialized view, foreign table or sequence, named by
-+    /// its own keyword, which every engine with the object refuses for
-+    /// another kind of the same name.
-+    fn plan_drop_object(
-+        &self,
-+        object: DroppableObject,
-+        name: &TableRef,
-+        options: DropTableOptions,
-+    ) -> Result<DdlPlan, BuildDdlError> {
-+        let capabilities = self.catalog_capabilities();
-+        if !capabilities.drops(object) {
-+            return Err(BuildDdlError::Unsupported(object.operation()));
-+        }
-+        if options.cascade && !capabilities.drop_object_cascade {
-+            return Err(BuildDdlError::Unsupported(DdlOperation::DropObjectCascade));
-+        }
-+        let if_exists = if options.if_exists { "IF EXISTS " } else { "" };
-+        let cascade = if options.cascade { " CASCADE" } else { "" };
-+        Ok(DdlPlan::from_sql([format!(
-+            "DROP {} {if_exists}{}{cascade}",
-+            object.keyword(),
-+            self.sql_dialect().qualify(name)
-+        )]))
++    #[gtk4::test]
++    fn two_arabic_numbers_swap_and_keep_their_digits_in_order() {
++        let order = order_of("\u{661}\u{662} \u{663}\u{664}".as_bytes(), false).expect("a reordered row");
++
++        assert_eq!(drawn(&order), [3, 4, 2, 0, 1, 5, 6, 7, 8, 9, 10, 11]);
 +    }
-+
-     /// What the engine does to whole tables, schemas and databases. The
-     /// plans below refuse what this leaves out.
-     fn catalog_capabilities(&self) -> CatalogCapabilities {
-```
-
-**File**: `core/crates/core/src/ddl/ddl_operation.rs` (modified, +16/-0)
-```diff
-@@ -7,6 +7,12 @@ pub enum DdlOperation {
-     AlterTable,
-     DropTable,
-     DropTableCascade,
-+    DropView,
-+    DropMaterializedView,
-+    DropForeignTable,
-+    DropSequence,
-+    /// Dropping a view, foreign table or sequence with what depends on it.
-+    DropObjectCascade,
-     RenameTable,
-     AddColumn,
-     /// SQLite refuses `ADD COLUMN ... NOT NULL` without a default,
-@@ -64,6 +70,11 @@ impl DdlOperation {
-             Self::AlterTable => "alter_table",
-             Self::DropTable => "drop_table",
-             Self::DropTableCascade => "drop_table_cascade",
-+            Self::DropView => "drop_view",
-+            Self::DropMaterializedView => "drop_materialized_view",
-+            Self::DropForeignTable => "drop_foreign_table",
-+            Self::DropSequence => "drop_sequence",
-+            Self::DropObjectCascade => "drop_object_cascade",
-             Self::RenameTable => "rename_table",
-             Self::AddColumn => "add_column",
-             Self::AddRequiredColumnWithoutDefault => "add_required_column_without_default",
-@@ -108,6 +119,11 @@ impl fmt::Display for DdlOperation {
-             Self::AlterTable => "changing a table",
-             Self::DropTable => "dropping a table",
-             Self::DropTableCascade => "dropping a table with its dependents",
-+            Self::DropView => "dropping a view",
-+            Self::DropMaterializedView => "dropping a materialized view",
-+            Self::DropForeignTable => "dropping a foreign table",
-+            Self::DropSequence => "dropping a sequence",
-+            Self::DropObjectCascade => "dropping an object with its dependents",
-             Self::RenameTable => "renaming a table",
-             Self::AddColumn => "adding a column",
-             Self::AddRequiredColumnWithoutDefault => "adding a NOT NULL column without a default",
-```
-
-**File**: `core/crates/core/src/ddl/droppable_object.rs` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+use super::DdlOperation;
-+use crate::meta::ObjectKind;
-+
-+/// An object other than a table that a drop names by a keyword of its own.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-+pub enum DroppableObject {
-+    View,
-+    MaterializedView,
-+    ForeignTable,
-+    Sequence,
-+}
-+
-+impl DroppableObject {
-+    pub const ALL: [Self; 4] = [Self::View, Self::MaterializedView, Self::ForeignTable, Self::Sequence];
-+
-+    /// The object a sidebar row of `kind` is, when it is one of these.
-+    pub fn of(kind: ObjectKind) -> Option<Self> {
-+        match kind {
-+            ObjectKind::View => Some(Self::View),
-+            ObjectKind::MaterializedView => Some(Self::MaterializedView),
-+            ObjectKind::ForeignTable => Some(Self::ForeignTable),
-+            ObjectKind::Sequence => Some(Self::Sequence),
-+            _ => None,
-+        }
-+    }
-+
-+    /// The word after DROP in standard SQL.
-+    pub fn keyword(self) -> &'static str {
-+        match self {
-+            Self::View => "VIEW",
-+            Self::MaterializedView => "MATERIALIZED VIEW",
-+            Self::ForeignTable => "FOREIGN TABLE",
-+            Self::Sequence => "SEQUENCE",
-+        }
-+    }
-+
-+    pub fn operation(self) -> DdlOperation {
-+        match self {
-+            Self::View => DdlOperation::DropView,
-+            Self::MaterializedView => DdlOperation::DropMaterializedView,
-+            Self::ForeignTable => DdlOperation::DropForeignTable,
-+            Self::Sequence => DdlOperation::DropSequence,
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
 +
 +    #[test]
-+    fn only_the_kinds_a_drop_names_by_their_own_keyword_are_droppable_objects() {
-+        let kinds = [
-+            ObjectKind::View,
-+            ObjectKind::MaterializedView,
-+            ObjectKind::ForeignTable,
-+            ObjectKind::Sequence,
-+        ];
-+
-+        assert_eq!(kinds.map(DroppableObject::of), DroppableObject::ALL.map(Some));
-+        for kind in [
-+            ObjectKind::Table,
-+            ObjectKind::PartitionedTable,
-+            ObjectKind::Function,
-+            ObjectKind::Trigger,
-+            ObjectKind::Dictionary,
-+        ] {
-+            assert_eq!(DroppableObject::of(kind), None, "{kind:?}");
++    fn arabic_numbers_are_the_unicode_an_class() {
++        for character in ['\u{660}', '\u{669}', '\u{6dd}', '\u{10d40}', '\u{10d49}', '\u{10e60}'] {
++            assert!(arabic_number(character), "{character:?}");
++        }
++        for character in ['0', '\u{6f0}', 'a', '\u{5d0}'] {
++            assert!(!arabic_number(character), "{character:?}");
 +        }
 +    }
-+}
++
+     #[gtk4::test]
+     fn the_alternate_screen_stays_logical() {
+         assert_eq!(order_of("\u{5d0}\u{5d1}\u{5d2}".as_bytes(), true), None);
 ```
 
-**File**: `core/crates/core/src/ddl/mod.rs` (modified, +4/-2)
+**File**: `linux/crates/app/src/ui/terminal/view/box_table.rs` (modified, +134/-132)
 ```diff
-@@ -33,6 +33,7 @@ mod draft_problem;
- mod draft_table_options;
- mod draft_type;
- mod drop_table_options;
-+mod droppable_object;
- mod generated_column;
- mod identity_seed;
- mod identity_style;
-@@ -67,8 +68,8 @@ pub use build_ddl_error::BuildDdlError;
- pub use catalog_capabilities::{CatalogCapabilities, DatabaseFields, DatabaseNoun, NameLimit};
- pub use catalog_plans::{
-     bare_word, catalog_capabilities, catalog_name, check_database_draft, named, plan_create_database,
--    plan_create_schema, plan_drop_database, plan_drop_schema, plan_truncate_table, protects_database, protects_schema,
--    refuse_drop_options, refuse_options,
-+    plan_create_schema, plan_drop_database, plan_drop_object, plan_drop_schema, plan_truncate_table, protects_database,
-+    protects_schema, refuse_drop_options, refuse_options,
- };
- pub use change_review::ChangeReview;
- pub use changed_attributes::ChangedAttributes;
-@@ -97,6 +98,7 @@ pub use draft_problem::DraftProblem;
- pub use draft_table_options::DraftTableOptions;
- pub use draft_type::{DraftType, ResolvedType};
- pub use drop_table_options::DropTableOptions;
-+pub use droppable_object::DroppableObject;
- pub use generated_column::{GeneratedColumn, GeneratedStorage};
- pub use identity_seed::IdentitySeed;
- pub use identity_style::IdentityStyle;
+@@ -3,137 +3,139 @@
+ 
+ use super::builtin::{BoxGlyph, Corner, Diagonal, dash, lines};
+ 
++// U+2500 to U+257F, in order.
++const BOX_GLYPHS: [BoxGlyph; 128] = [
++    lines(0, 1, 0, 1),                     // U+2500
++    lines(0, 2, 0, 2),                     // U+2501
++    lines(1, 0, 1, 0),                     // U+2502
++    lines(2, 0, 2, 0),                     // U+2503
++    dash(false, 3, 1),                     // U+2504
++    dash(false, 3, 2),                     // U+2505
++    dash(true, 3, 1),                      // U+2506
++    dash(true, 3, 2),                      // U+2507
++    dash(false, 4, 1),                     // U+2508
++    dash(false, 4, 2),                     // U+2509
++    dash(true, 4, 1),                      // U+250A
++    dash(true, 4, 2),                      // U+250B
++    lines(0, 1, 1, 0),                     // U+250C
++    lines(0, 2, 1, 0),                     // U+250D
++    lines(0, 1, 2, 0),                     // U+250E
++    lines(0, 2, 2, 0),                     // U+250F
++    lines(0, 0, 1, 1),                     // U+2510
++    lines(0, 0, 1, 2),                     // U+2511
++    lines(0, 0, 2, 1),                     // U+2512
++    lines(0, 0, 2, 2),                     // U+2513
++    lines(1, 1, 0, 0),                     // U+2514
++    lines(1, 2, 0, 0),                     // U+2515
++    lines(2, 1, 0, 0),                     // U+2516
++    lines(2, 2, 0, 0),                     // U+2517
++    lines(1, 0, 0, 1),                     // U+2518
++    lines(1, 0, 0, 2),                     // U+2519
++    lines(2, 0, 0, 1),                     // U+251A
++    lines(2, 0, 0, 2),                     // U+251B
++    lines(1, 1, 1, 0),                     // U+251C
++    lines(1, 2, 1, 0),                     // U+251D
++    lines(2, 1, 1, 0),                     // U+251E
++    lines(1, 1, 2, 0),                     // U+251F
++    lines(2, 1, 2, 0),                     // U+2520
++    lines(2, 2, 1, 0),                     // U+2521
++    lines(1, 2, 2, 0),                     // U+2522
++    lines(2, 2, 2, 0),                     // U+2523
++    lines(1, 0, 1, 1),                     // U+2524
++    lines(1, 0, 1, 2),                     // U+2525
++    lines(2, 0, 1, 1),                     // U+2526
++    lines(1, 0, 2, 1),                     // U+2527
++    lines(2, 0, 2, 1),                     // U+2528
++    lines(2, 0, 1, 2),                     // U+2529
++    lines(1, 0, 2, 2),                     // U+252A
++    lines(2, 0, 2, 2),                     // U+252B
++    lines(0, 1, 1, 1),                     // U+252C
++    lines(0, 1, 1, 2),                     // U+252D
++    lines(0, 2, 1, 1),                     // U+252E
++    lines(0, 2, 1, 2),                     // U+252F
++    lines(0, 1, 2, 1),                     // U+2530
++    lines(0, 1, 2, 2),                     // U+2531
++    lines(0, 2, 2, 1),                     // U+2532
++    lines(0, 2, 2, 2),                     // U+2533
++    lines(1, 1, 0, 1),                     // U+2534
++    lines(1, 1, 0, 2),                     // U+2535
++    lines(1, 2, 0, 1),                     // U+2536
++    lines(1, 2, 0, 2),                     // U+2537
++    lines(2, 1, 0, 1),                     // U+2538
++    lines(2, 1, 0, 2),                     // U+2539
++    lines(2, 2, 0, 1),                     // U+253A
++    lines(2, 2, 0, 2),                     // U+253B
++    lines(1, 1, 1, 1),                     // U+253C
++    lines(1, 1, 1, 2),                     // U+253D
++    lines(1, 2, 1, 1),                     // U+253E
++    lines(1, 2, 1, 2),                     // U+253F
++    lines(2, 1, 1, 1),                     // U+2540
++    lines(1, 1, 2, 1),                     // U+2541
++    lines(2, 1, 2, 1),                     // U+2542
++    lines(2, 1, 1, 2),                     // U+2543
++    lines(2, 2, 1, 1),                     // U+2544
++    lines(1, 1, 2, 2),                     // U+2545
++    lines(1, 2, 2, 1),                     // U+2546
++    lines(2, 2, 1, 2),                     // U+2547
++    lines(1, 2, 2, 2),                     // U+2548
++    lines(2, 1, 2, 2),                     // U+2549
++    lines(2, 2, 2, 1),                     // U+254A
++    lines(2, 2, 2, 2),                     // U+254B
++    dash(false, 2, 1),                     // U+254C
++    dash(false, 2, 2),                     // U+254D
++    dash(true, 2, 1),                      // U+254E
++    dash(true, 2, 2),                      // U+254F
++    lines(0, 3, 0, 3),                     // U+2550
++    lines(3, 0, 3, 0),                     // U+2551
++    lines(0, 3, 1, 0),                     // U+2552
++    lines(0, 1, 3, 0),                     // U+2553
++    lines(0, 3, 3, 0),                     // U+2554
++    lines(0, 0, 1, 3),                     // U+2555
++    lines(0, 0, 3, 1),                     // U+2556
++    lines(0, 0, 3, 3),                     // U+2557
++    lines(1, 3, 0, 0),                     // U+2558
++    lines(3, 1, 0, 0),            
+```
+
+**File**: `linux/crates/app/src/ui/terminal/view/builtin.rs` (modified, +89/-21)
+```diff
+@@ -64,24 +64,11 @@ struct Pen<'a> {
+     snapshot: &'a gtk::Snapshot,
+     color: gdk::RGBA,
+     scale: f64,
++    // A stroke reaches half its width past its path, so it is clipped to its cell, which the next cell's text owns.
++    cell: graphene::Rect,
+ }
+ 
+ impl Pen<'_> {
+-    // To whole device pixels, so two cells' shapes meet on the same pixel.
+-    fn snap(&self, value: f64) -> f64 {
+-        (value * self.scale).round() / self.scale
+-    }
+-
+-    fn fill(&self, left: f64, top: f64, right: f64, bottom: f64) {
+-        let (left, top, right, bottom) = (self.snap(left), self.snap(top), self.snap(right), self.snap(bottom));
+-        if right > left && bottom > top {
+-            self.snapshot.append_color(
+-                &self.color,
+-                &graphene::Rect::new(left as f32, top as f32, (right - left) as f32, (bottom - top) as f32),
+-            );
+-        }
+-    }
+-
+     // A rectangle already in device pixels.
+     fn fill_px(&self, left: f64, top: f64, right: f64, bottom: f64) {
+         if right > left && bottom > top {
+@@ -99,8 +86,10 @@ impl Pen<'_> {
+     }
+ 
+     fn stroke(&self, path: &gsk::PathBuilder, width: f64) {
++        self.snapshot.push_clip(&self.cell);
+         self.snapshot
+             .append_stroke(&path.to_path(), &gsk::Stroke::new(width as f32), &self.color);
++        self.snapshot.pop();
+     }
+ 
+     fn fill_path(&self, path: &gsk::PathBuilder) {
+@@ -114,6 +103,7 @@ pub(super) fn draw(snapshot: &gtk::Snapshot, scalar: u32, cell: Cell, color: gdk
+         snapshot,
+         color,
+         scale: metrics.scale,
++        cell: graphene::Rect::new(cell.left as f32, 0.0, cell.width as f32, cell.height as f32),
+     };
+     match box_glyph(scalar) {
+         Some(glyph) => draw_box(&pen, glyph, cell, metrics),
+@@ -165,7 +155,11 @@ fn draw_box(pen: &Pen<'_>, glyph: BoxGlyph, cell: Cell, metrics: CellMetrics) {
+         }
+         BoxGlyph::Arc(corner) => {
+             let right_edge = cell.left + cell.width;
+-            let radius = cell.width.min(cell.height) / 2.0;
++            // The stroke's middle sits on a pixel, a little off the cell's, and the curve keeps inside the cell.
++            let radius = (center_x - cell.left)
++                .min(right_edge - center_x)
++                .min(center_y)
++                .min(cell.height - center_y);
+             let (from_y, to_x) = match corner {
+                 Corner::DownRight => (cell.height, right_edge),
+                 Corner::DownLeft => (cell.height, cell.left),
+@@ -325,9 +319,23 @@ fn quadrants(scalar: u32) -> [bool; 4] {
+ 
+ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
+     let (left, width, height) = (cell.left, cell.width, cell.height);
+-    // Fractions of the cell, left to right and top to bottom.
+-    let fill =
+-        |x0: f64, y0: f64, x1: f64, y1: f64| pen.fill(left + x0 * width, y0 * height, left + x1 * width, y1 * height);
++    let px = |logical: f64| (logical * pen.scale).round();
++    let (x0, cell_width, cell_height) = (px(left), px(width), px(height));
++    // Fractions of the cell, left to right and top to bottom, in device pixels. A block too thin for one keeps a pixel
++    // on the side of the cell it belongs to, so it never draws nothing.
++    let fill = |from_x: f64, from_y: f64, to_x: f64, to_y: f64| {
++        let keep = |from: f64, to: f64, length: f64| {
++            let (start, end) = ((from * length).round(), (to * length).round());
++            match (end > start, to >= 1.0) {
++                (true, _) => (start, end),
++                (false, true) => (end - 1.0, end),
++                (false, false) => (start, start + 1.0),
++            }
++        };
++        let (x_start, x_end) = keep(from_x, to_x, cell_width);
++        let (y_start, y_end) = keep(from_y, to_y, cell_height);
++        pen.fill_px(x0 + x_start, y_start, x0 + x_end, y_end);
++    };
+     let eighths = |count: u32| f64::from(count) / 8.0;
+     match scalar {
+         0x2580 => fill(0.0, 0.0, 1.0, 0.5),
+@@ -341,8 +349,9 @@ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
+                 snapshot: pen.snapshot,
+                 color: shade,
+                 scale: pen.scale,
++                cell: pen.cell,
+             };
+-            shaded.fill(left, 0.0, left + width, height);
++            shaded.fill_px(x0, 0.0, x0 + cell_width, cell_height);
+         }
+         0x2594 => fill(0.0, 0.0, 1.0, eighths(1)),
+         0x2595 => fill(1.0 - eighths(1), 0.0, 1.0, 1.0),
+@@ -376,7 +385,7 @@ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
+                 path.close();
+                 pen.fill_path(&path);
+             } else {
+-                pen.stroke(&path, pen.snap(metrics.line).max(1.0 / pen.scale));
++                pen.stroke(&path, px(metrics.line).max(1.0) / pen.scale);
+             }
+         }
+         _ => {}
+@@ -509,6 +518,65 @@ mod tests {
+         );
+     }
+ 
++    #[gtk4::test]
++    fn an_eighth_block_keeps_a
+```
+
+**File**: `linux/crates/app/src/ui/terminal/view/imp.rs` (modified, +28/-25)
+```diff
+@@ -711,28 +711,25 @@ impl TerminalView {
+         self.schedule_refresh();
+     }
+ 
+-    // Built from the grid itself, so the mouse encoder counts the view's columns and rows: the view's own size
+-    // rounded to device pixels at a fractional scale can hold one cell fewer.
+     pub(super) fn surface(&self) -> SurfaceSize {
++        let view = self.obj();
+         let scale = self.scale();
+         let (cell_width_px, cell_height_px) = self.metrics.get().device_px(scale);
+-        let (cols, rows) = self.grid.get();
+-        let padding = (PADDING * scale).round().max(0.0) as u32;
++        let px = |logical: i32| (f64::from(logical) * scale).round().max(0.0) as u32;
+         SurfaceSize {
+-            width_px: padding * 2 + cell_width_px.saturating_mul(u32::from(cols)),
+-            height_px: padding * 2 + cell_height_px.saturating_mul(u32::from(rows)),
++            width_px: px(view.width()),
++            height_px: px(view.height()),
+             cell_width_px,
+             cell_height_px,
+-            padding_top_px: padding,
+-            padding_bottom_px: padding,
+-            padding_left_px: padding,
+-            padding_right_px: padding,
++            padding_top_px: px(PADDING as i32),
++            padding_bottom_px: px(PADDING as i32),
++            padding_left_px: px(PADDING as i32),
++            padding_right_px: px(PADDING as i32),
+         }
+     }
+ 
+-    // In the encoder's device pixels: from the padding `surface` gives it, at the distance the point is from the
+-    // grid as drawn, so it finds the cell the view shows. The program reads logical columns, so a point over a
+-    // reordered row moves to its logical cell.
++    // The program reads logical columns, so a point over a cell of a reordered row moves to that cell's logical
++    // place; any other point, one past the grid's edge included, is reported as it is.
+     pub(super) fn mouse_event(
+         &self,
+         action: MouseAction,
+@@ -742,25 +739,37 @@ impl TerminalView {
+         state: gdk::ModifierType,
+     ) -> MouseEvent {
+         let scale = self.scale();
+-        let padding = (PADDING * scale).round();
+-        let px = |logical: f64| (padding + (logical - PADDING) * scale).max(0.0) as f32;
+         MouseEvent {
+             action,
+             button,
+             mods: super::keys::mods_of(state, self.right.get()),
+-            x_px: px(self.logical_x(x, y)),
+-            y_px: px(y),
++            x_px: (self.logical_x(x, y) * scale) as f32,
++            y_px: (y * scale) as f32,
+         }
+     }
+ 
++    fn on_grid(&self, x: f64, y: f64) -> bool {
++        let metrics = self.metrics.get();
++        let (cols, rows) = self.grid.get();
++        x >= PADDING
++            && y >= PADDING
++            && x < PADDING + metrics.width * f64::from(cols)
++            && y < PADDING + metrics.height * f64::from(rows)
++    }
++
+     fn logical_x(&self, x: f64, y: f64) -> f64 {
++        if !self.on_grid(x, y) {
++            return x;
++        }
+         let drawn = self.drawn_cell_at(x, y);
+         let scene = self.scene.borrow();
+         let Some(order) = scene.order(drawn.y) else {
+             return x;
+         };
+         let width = self.metrics.get().width;
+-        let within = (x - PADDING - f64::from(drawn.x) * width).clamp(0.0, width);
++        // Short of the cell's far edge, which is the next logical cell's near one.
++        let inside = (width - 1.0 / self.scale()).max(0.0);
++        let within = (x - PADDING - f64::from(drawn.x) * width).clamp(0.0, inside);
+         PADDING + f64::from(order.logical_of(drawn.x)) * width + within
+     }
+ 
+@@ -826,13 +835,7 @@ impl TerminalView {
+     }
+ 
+     fn link_id_at(&self, x: f64, y: f64) -> u32 {
+-        let metrics = self.metrics.get();
+-        let (cols, rows) = self.grid.get();
+-        let inside = x >= PADDING
+-            && y >= PADDING
+-            && x < PADDING + metrics.width * f64::from(cols)
+-            && y < PADDING + metrics.height * f64::from(rows);
+-        if !inside {
++        if !self.on_grid(x, y) {
+             return 0;
+         }
+         let cell = self.cell_at(x, y);
+```
+
+**File**: `linux/crates/app/src/ui/terminal/view/input.rs` (modified, +17/-4)
+```diff
+@@ -65,7 +65,7 @@ pub(super) fn install(view: &TerminalView) {
+     let weak = view.downgrade();
+     keys.connect_modifiers(move |_, state| {
+         if let Some(view) = weak.upgrade() {
+-            view.imp().control.set(state.contains(gdk::ModifierType::CONTROL_MASK));
++            view.imp().control.set(link_modifiers(state));
+             view.imp().track_pointer();
+         }
+         glib::Propagation::Proceed
+@@ -356,10 +356,14 @@ pub(super) fn shown_address(uri: &str) -> String {
+     shown
+ }
+ 
++// Ctrl alone, which the hand pointer shows and a click acts on.
++fn link_modifiers(state: gdk::ModifierType) -> bool {
++    state & SHORTCUT_MODS == gdk::ModifierType::CONTROL_MASK
++}
++
+ // Ctrl and a primary click open the link under it, whatever the program does with the mouse.
+ fn opens_link(view: &TerminalView, number: u32, state: gdk::ModifierType, x: f64, y: f64) -> Option<String> {
+-    let held = state & SHORTCUT_MODS;
+-    (number == 1 && held == gdk::ModifierType::CONTROL_MASK)
++    (number == 1 && link_modifiers(state))
+         .then(|| view.imp().link_at(x, y))
+         .flatten()
+ }
+@@ -472,12 +476,21 @@ fn install_motion(view: &TerminalView) {
+         };
+         view.imp().pointer.set(Some((x, y)));
+         let state = controller.current_event_state();
+-        view.imp().control.set(state.contains(gdk::ModifierType::CONTROL_MASK));
++        view.imp().control.set(link_modifiers(state));
+         view.imp().track_pointer();
+         if program_takes_mouse(&view, state) {
+             send_mouse(&view, MouseAction::Motion, view.imp().held.get(), x, y, state);
+         }
+     });
++    // A view shown under a still pointer, as after a tab switch from the keyboard, gets an enter and no motion.
++    let weak = view.downgrade();
++    motion.connect_enter(move |controller, x, y| {
++        if let Some(view) = weak.upgrade() {
++            view.imp().pointer.set(Some((x, y)));
++            view.imp().control.set(link_modifiers(controller.current_event_state()));
++            view.imp().track_pointer();
++        }
++    });
+     let weak = view.downgrade();
+     motion.connect_leave(move |_| {
+         if let Some(view) = weak.upgrade() {
+```
+
+---
+
+### Incident Patch 3: `b8ac0b25` (2026-12-14)
+**Commit Message**: feat(linux): open terminal links, draw right-to-left rows and box glyphs, and open a row's client from the tree (#5019)
+
+**File**: `apple/TablePro/Views/Terminal/TerminalBoxTable.swift` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+-// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do
+-// not edit.
++// Generated by scripts/ghostty-vt/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do not
++// edit.
+ 
+ let terminalBoxGlyphs: [UInt32: TerminalBoxGlyph] = [
+     0x2500: .lines(up: 0, right: 1, down: 0, left: 1),
+```
+
+**File**: `apple/TablePro/Views/Terminal/TerminalKeyMap.swift` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+-// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac
+-// column) and key/event.h. Do not edit.
++// Generated by scripts/ghostty-vt/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac column)
++// and key/event.h. Do not edit.
+ 
+ // A Mac virtual key code to its GhosttyKey value, the W3C UI Events `code` TerminalKeyEvent.key takes.
+ let terminalKeyCodes: [UInt16: UInt32] = [
+```
+
+**File**: `apple/scripts/terminal/generate-tables.py` (removed, +0/-107)
+```diff
+@@ -1,107 +0,0 @@
+-#!/usr/bin/env python3
+-"""Writes the terminal view's key map and box-drawing table from libghostty-vt's source.
+-
+-Usage: generate-tables.py <libghostty-vt source folder> <key/event.h>
+-
+-The source folder is the libghostty-vt tarball core/crates/ghostty-vt-sys/ghostty-vt.lock pins, unpacked; event.h is in
+-the prefix scripts/ghostty-vt/build-prefix.sh builds, under include/ghostty/vt/key. Run it after the lock moves to
+-another release and commit what it writes.
+-"""
+-
+-from __future__ import annotations
+-
+-import re
+-import sys
+-from pathlib import Path
+-
+-VIEWS = Path(__file__).resolve().parents[2] / "TablePro" / "Views" / "Terminal"
+-WEIGHTS = {"light": 1, "heavy": 2, "double": 3}
+-
+-
+-def key_map(source: Path, header: Path) -> str:
+-    zig = (source / "src/input/keycodes.zig").read_text(encoding="utf-8")
+-    values = dict(re.findall(r"^\s+(GHOSTTY_KEY_[A-Z0-9_]+) = (\d+),", header.read_text(encoding="utf-8"), re.M))
+-    names = dict(re.findall(r'\.\{\s*"([A-Za-z0-9]+)",\s*\.([a-z0-9_]+)\s*\}', zig))
+-    rows = re.findall(
+-        r'\.\{\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x([0-9a-fA-F]+),\s*"([A-Za-z0-9]*)"\s*\}',
+-        zig,
+-    )
+-    entries, missing = [], []
+-    for mac, code in rows:
+-        keycode = int(mac, 16)
+-        if keycode == 0xFFFF or not code:
+-            continue
+-        name = names.get(code)
+-        if not name:
+-            missing.append(code)
+-            continue
+-        name = name[4:] if name.startswith("key_") and len(name) == 5 else name
+-        constant = "GHOSTTY_KEY_" + name.upper()
+-        if constant not in values:
+-            missing.append(f"{code} ({constant})")
+-            continue
+-        entries.append((keycode, int(values[constant]), code))
+-    sys.stderr.write(f"key map: {len(entries)} entries; no C value for {', '.join(missing) or 'none'}\n")
+-    lines = [
+-        "// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac",
+-        "// column) and key/event.h. Do not edit.",
+-        "",
+-        "// A Mac virtual key code to its GhosttyKey value, the W3C UI Events `code` TerminalKeyEvent.key takes.",
+-        "let terminalKeyCodes: [UInt16: UInt32] = [",
+-    ]
+-    lines += [f"    0x{keycode:02X}: {value}, // {code}" for keycode, value, code in sorted(entries)]
+-    lines.append("]")
+-    return "\n".join(lines) + "\n"
+-
+-
+-def box_table(source: Path) -> str:
+-    zig = (source / "src/font/sprite/draw/box.zig").read_text(encoding="utf-8")
+-    pattern = (
+-        r"0x(25[0-7][0-9a-fA-F])\s*=>\s*(linesChar\([^)]*\{([^}]*)\}\)|dash(Horizontal|Vertical)\(\s*metrics,\s*canvas,"
+-        r"\s*(\d),\s*Thickness\.(\w+)|try arc\(metrics, canvas, \.(\w+), \.(\w+)\)|(\w+Diagonal\w*)\()"
+-    )
+-    glyphs = {}
+-    for match in re.finditer(pattern, zig):
+-        point = int(match.group(1), 16)
+-        if match.group(3) is not None:
+-            arms = dict(re.findall(r"\.(\w+)\s*=\s*\.(\w+)", match.group(3)))
+-            up, right, down, left = (WEIGHTS.get(arms.get(side), 0) for side in ("up", "right", "down", "left"))
+-            glyphs[point] = f".lines(up: {up}, right: {right}, down: {down}, left: {left})"
+-        elif match.group(4):
+-            vertical = "true" if match.group(4) == "Vertical" else "false"
+-            glyphs[point] = f".dash(vertical: {vertical}, count: {match.group(5)}, weight: {WEIGHTS[match.group(6)]})"
+-        elif match.group(7):
+-            glyphs[point] = f".arc(.{match.group(7)})"
+-        elif match.group(9):
+-            kind = match.group(9)
+-            if "Cross" in kind:
+-                glyphs[point] = ".diagonal(.cross)"
+-            elif "UpperRight" in kind:
+-                glyphs[point] = ".diagonal(.upperRightToLowerLeft)"
+-            else:
+-                glyphs[point] = ".diagonal(.upperLeftToLowerRight)"
+-    missing = [f"U+{point:04X}" for point in range(0x2500, 0x2580) if point not in glyphs]
+-    sys.stderr.write(f"box table: {len(glyphs)} entries; missing {', '.join(missing) or 'none'}\n")
+-    lines = [
+-        "// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do",
+-        "// not edit.",
+-        "",
+-        "let terminalBoxGlyphs: [UInt32: TerminalBoxGlyph] = [",
+-    ]
+-    lines += [f"    0x{point:04X}: {glyph}," for point, glyph in sorted(glyphs.items())]
+-    lines.append("]")
+-    return "\n".join(lines) + "\n"
+-
+-
+-def main() -> int:
+-    if len(sys.argv) != 3:
+-        sys.stderr.write(__doc__)
+-        return 2
+-    source, header = Path(sys.argv[1]), Path(sys.argv[2])
+-    (VIEWS / "TerminalKeyMap.swift").write_text(key_map(source, header), encoding="utf-8")
+-    (VIEWS / "TerminalBoxTable.swift").write_text(box_table(source), encoding="utf-8")
+-    return 0
+-
+-
+-if __name__ == "__main__":
+-    sys.exit(main())
+```
+
+**File**: `core/crates/core/keymaps.json` (modified, +2/-1)
+```diff
+@@ -95,7 +95,8 @@
+         { "action": "toggleHistory", "key": "ctrl+alt+e", "mac": "alt+cmd+e" },
+         { "action": "showSettings", "key": "ctrl+alt+s", "mac": "cmd+," },
+         { "action": "cancelQuery", "key": "ctrl+f2", "mac": "cmd+f2" },
+-        { "action": "commitTransaction", "key": "ctrl+shift+alt+enter", "mac": "shift+alt+cmd+enter" }
++        { "action": "commitTransaction", "key": "ctrl+shift+alt+enter", "mac": "shift+alt+cmd+enter" },
++        { "action": "newTerminalTab", "key": "alt+f12" }
+       ]
+     },
+     {
+```
+
+**File**: `core/crates/core/src/keymap/context.rs` (modified, +2/-1)
+```diff
+@@ -39,7 +39,8 @@ impl KeymapAction {
+             | Self::ToggleHistory
+             | Self::CommitTransaction
+             | Self::DiscardChanges
+-            | Self::ShowSettings => CommandContext::Global,
++            | Self::ShowSettings
++            | Self::NewTerminalTab => CommandContext::Global,
+         }
+     }
+ }
+```
+
+**File**: `core/crates/core/src/keymap/mod.rs` (modified, +4/-1)
+```diff
+@@ -50,10 +50,11 @@ pub enum KeymapAction {
+     CommitTransaction,
+     DiscardChanges,
+     ShowSettings,
++    NewTerminalTab,
+ }
+ 
+ impl KeymapAction {
+-    pub const ALL: [Self; 24] = [
++    pub const ALL: [Self; 25] = [
+         Self::ExecuteQuery,
+         Self::ExecuteAllStatements,
+         Self::ExplainQuery,
+@@ -78,6 +79,7 @@ impl KeymapAction {
+         Self::CommitTransaction,
+         Self::DiscardChanges,
+         Self::ShowSettings,
++        Self::NewTerminalTab,
+     ];
+ 
+     pub fn as_str(self) -> &'static str {
+@@ -106,6 +108,7 @@ impl KeymapAction {
+             Self::CommitTransaction => "commitTransaction",
+             Self::DiscardChanges => "discardChanges",
+             Self::ShowSettings => "showSettings",
++            Self::NewTerminalTab => "newTerminalTab",
+         }
+     }
+ 
+```
+
+**File**: `core/crates/core/tests/keymaps.rs` (modified, +15/-0)
+```diff
+@@ -237,6 +237,21 @@ fn the_decided_rows_are_in_the_file() {
+             "{id}"
+         );
+     }
++    // A source with a key of its own for a terminal gives the same chord everywhere.
++    let mut terminal_keys = Vec::new();
++    for summary in keymap::presets().expect("the bundled presets") {
++        for platform in summary.platforms.iter().copied() {
++            if let Some(found) = chord(&summary.id, platform, KeymapAction::NewTerminalTab) {
++                terminal_keys.push((summary.id.clone(), found));
++            }
++        }
++    }
++    assert_eq!(terminal_keys.len(), 3, "{terminal_keys:?}");
++    assert!(
++        terminal_keys
++            .iter()
++            .all(|(id, found)| *id == terminal_keys[0].0 && found == "alt+f12")
++    );
+     // DBeaver's macOS Control chords stay Control.
+     assert_eq!(
+         chord("dbeaver", Platform::MacOs, KeymapAction::FormatQuery).as_deref(),
+```
+
+**File**: `linux/changelog.d/5019.added.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Terminal tabs open links with Ctrl+click, and a connection's sidebar menu opens its command-line client.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4999** (2026-12-12): feat(core): the ER diagram's model, layout, scene and read live in the core (@datlechin)
-- **PR #4998** (2026-12-12): ci(windows): check the bindings before the tests and keep stale ones as an artifact (@datlechin)
-- **PR #4997** (2026-12-12): docs(roadmap): tick C-13, W-25 and W-51 (@datlechin)
-- **PR #4996** (2026-12-12): ci: drop the runner's Microsoft apt source before apt-get update (@datlechin)
-- **PR #4995** (2026-12-12): test(linux-editor): the keyword completion test waits for both saved keywords (@datlechin)
-- **PR #4994** (2026-12-12): test(windows): a submenu item's click goes again until its menu closes (@datlechin)
+- **PR #5023** (2026-12-14): docs(core): ADR 0126's sealed-password note names 0.90, since the presets shipped in 0.91.0 (@datlechin)
+- **PR #5022** (2026-12-14): chore(release): v0.91.0 (@datlechin)
+- **PR #5021** (2026-12-14): chore(release): v0.91.0 (@datlechin)
+- **PR #5020** (2026-12-14): fix(linux): close the terminal follow-ups' review findings (@datlechin)
+- **PR #5019** (2026-12-14): feat(linux): open terminal links, draw right-to-left rows and box glyphs, and open a row's client from the tree (@datlechin)
+- **PR #5017** (2026-12-14): chore(release): v0.91.0 (@datlechin)
 
 ---
 
@@ -2290,56 +2598,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(windows): the connect timeout test expands Options through its pattern and 
+## X. test(linux): fix the terminal's two app tests that failed in CI
 
 **RULE**:
-When implementing operations in `windows/tests/TablePro.App.UITests/CatalogTests.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `linux/crates/app/src/services/terminal/launch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b007cfb4`: test(windows): the connect timeout test expands Options through its pattern and scrolls to the box. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45878cbe`: test(linux): fix the terminal's two app tests that failed in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/tests/TablePro.App.UITests/CatalogTests.cs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `linux/crates/app/src/services/terminal/launch.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    // A second click folds the expander, and on a server's form its cards open past the fold, realized only in view.
-        var header = app.Find("OptionsExpander", form)
-            .FindAllDescendants(condition => condition.ByControlType(ControlType.Button))
-            .FirstOrDefault(button => button.Patterns.ExpandCollapse.IsSupported);
-        Assert.NotNull(header);
-        header.Patterns.ExpandCollapse.Pattern.Expand();
-        var page = app.Find("DetailsPage", form).Patterns.Scroll.Pattern;
-        // The page grows while the cards open, so its end moves until they have.
-            Retry.WhileFalse(
-                () =>
-                {
-                    page.SetScrollPercent(-1, 100);
-                    return app.TryFind("ConnectTimeoutBox", form) is { IsOffscreen: false };
-                },
-                AppSession.Wait,
-                throwOnTimeout: false).Success,
-        return app.Find("ConnectTimeoutBox", form).AsTextBox();
+        // A folder the root makes itself, as the app's is, since a temporary folder's mode follows the umask.
+        let parent = tempfile::tempdir().expect("a folder");
+        let root = parent.path().join("terminal");
+        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, &root).expect("the roots");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    // On a server's form the Options cards sit below the SSH and TLS sections, past the fold, and a second click on the
-    // expander folds it again; focus scrolls the box into view.
-        app.Click(
-            app.Find("OptionsExpander", form),
-            () => app.TryFind("ConnectTimeoutBox", form) is { BoundingRectangle.IsEmpty: false },
-            form);
-        var box = app.Find("ConnectTimeoutBox", form).AsTextBox();
-        box.Focus();
-            Retry.WhileFalse(() => !box.IsOffscreen, AppSession.Wait, throwOnTimeout: false).Success,
-        return box;
+        let root = tempfile::tempdir().expect("a folder");
+        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, root.path()).expect("the roots");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b007cfb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45878cbe` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

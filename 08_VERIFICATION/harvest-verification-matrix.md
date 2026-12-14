@@ -18949,3 +18949,5 @@
 | `CYCLE-20261214-7S69` | `2026-12-14T17:13:45.057Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14020` | Yes (`46812d49...`) |
 | `CYCLE-20261214-822L` | `2026-12-14T17:13:57.885Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14021` | Yes (`a713c870...`) |
 | `CYCLE-20261214-FBPS` | `2026-12-14T17:47:36.592Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14022` | Yes (`7cd565b4...`) |
+| `CYCLE-20261214-ZKHD` | `2026-12-14T18:03:21.073Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14023` | Yes (`e54aa31f...`) |
+| `CYCLE-20261214-ZNWY` | `2026-12-14T18:03:25.522Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14024` | Yes (`1d4262bf...`) |
