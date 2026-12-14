@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-VGJW",
-    "timestamp": "2026-12-12T14:40:51.596Z",
-    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-    "contentHash": "7e43c6624857a2601e9423967a4596f4f64227bed1ec9bacc0f9b15371f694f4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-VIN7",
     "timestamp": "2026-12-12T14:40:54.307Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7475,21 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-3NSI",
+    "timestamp": "2026-12-14T21:50:28.914Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "5f9bc98d989b9d732b38dfbb98a2e929d602ab7216288a863c8235a80a860cd5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

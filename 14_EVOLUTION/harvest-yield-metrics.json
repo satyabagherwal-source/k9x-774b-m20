@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T21:38:05.850Z",
-  "total_cycles_completed": 17881,
-  "total_learnings_persisted": 17881,
-  "total_rules_promoted": 15209,
+  "last_updated": "2026-12-14T21:50:28.926Z",
+  "total_cycles_completed": 17882,
+  "total_learnings_persisted": 17882,
+  "total_rules_promoted": 15210,
   "history": [
-    {
-      "timestamp": "2026-12-14T01:10:45.966Z",
-      "repository": "sentence-transformers/all-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T01:10:54.025Z",
       "repository": "callstack/agent-device",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T21:38:05.850Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T21:50:28.926Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

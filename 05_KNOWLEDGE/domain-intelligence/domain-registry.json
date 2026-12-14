@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T21:38:13.799Z",
+  "last_updated": "2026-12-14T21:50:37.044Z",
   "total_records": 4092,
   "domains": {
     "A": {
@@ -9835,8 +9835,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "5f999886dbe54769f8c857d4f462e0802b384d84ade48ccafac3d9fd4c09f72b",
-      "created_at": "2026-12-14T14:27:34.062Z"
+      "content_hash": "e25ab9c1b349505951c240bff709106c3950b7f88c81c0dc612b9617e5f93fbe",
+      "created_at": "2026-12-14T21:50:29.547Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9853,8 +9853,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "e903006df40b5a638d30b9c06413ab62b649dc28958c59024e994bf237789d9d",
-      "created_at": "2026-12-14T14:27:57.499Z"
+      "content_hash": "2ff94b3a69934ab0feb00d41f9504ec68dbafd04eb7b58c4523f9bcf80e3a02f",
+      "created_at": "2026-12-14T21:50:34.094Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -13483,8 +13483,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "a3ce63243ff0d588f4ff047acf8b2984916bc7c8a5e52dc12ab9c8b8a52366e8",
-      "created_at": "2026-12-14T20:06:07.962Z"
+      "content_hash": "20feed0e2ae7adfe4f72951e6923be1af99e9d0e03bcc4d7e5913407937751b4",
+      "created_at": "2026-12-14T21:50:37.044Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16883,8 +16883,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "a8a7669a1f334a729975e73f0a2ad8f9d7a3c0a937f136a8d9cc77a4f41c9563",
-      "created_at": "2026-12-14T20:06:06.214Z"
+      "content_hash": "d7bf30226723e3954b426a44222aa073eb5e1b23837bb2c120f9b31e99ea49b9",
+      "created_at": "2026-12-14T21:50:35.625Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
