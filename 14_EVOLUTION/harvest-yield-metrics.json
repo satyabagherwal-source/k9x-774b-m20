@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T01:37:36.017Z",
-  "total_cycles_completed": 17688,
-  "total_learnings_persisted": 17688,
+  "last_updated": "2026-12-14T01:49:18.131Z",
+  "total_cycles_completed": 17689,
+  "total_learnings_persisted": 17689,
   "total_rules_promoted": 15055,
   "history": [
-    {
-      "timestamp": "2026-12-13T01:26:23.387Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T01:39:00.537Z",
       "repository": "fallow-rs/fallow",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T01:37:36.017Z",
       "repository": "yvgude/lean-ctx",
       "learningId": "learn-github-yvgude-lean-ctx",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T01:49:18.131Z",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

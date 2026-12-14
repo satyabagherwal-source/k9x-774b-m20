@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T01:37:50.473Z",
+  "last_updated": "2026-12-14T01:49:33.309Z",
   "total_records": 4028,
   "domains": {
     "A": {
@@ -9843,8 +9843,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8b0d2ebc25586f206970d5397935de466fdedbc0214da1169f6ec3e564554e0b",
-      "created_at": "2026-12-14T00:47:40.096Z"
+      "content_hash": "6137c1c5952a2c8c1a0e3bc7a124c6cfd45e79d551e5602c0e41655600aa3cd2",
+      "created_at": "2026-12-14T01:49:33.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10761,8 +10761,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "918af58e4e564f7cca0313401d8e1e91e9eca20052361250bdb290119a01c146",
-      "created_at": "2026-12-14T01:37:50.473Z"
+      "content_hash": "a9faf4eee5197e0a279e4e6be4c9f10a950c54bde00bac0e4bec6f1520af229c",
+      "created_at": "2026-12-14T01:49:31.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16759,8 +16759,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-research-knowledge-intelligence-facebookai-xlm-ro.md",
       "repository": "FacebookAI/xlm-roberta-base",
-      "content_hash": "fb50f23e1a561975fea5522793824d677ebbc28979a51a5f8c83f514417f96f9",
-      "created_at": "2026-12-12T05:57:25.812Z"
+      "content_hash": "ef79a4bddb115bb66f18495652a97e8ffde3a97150514ff6b503891796334b48",
+      "created_at": "2026-12-14T01:49:18.498Z"
     },
     "DOM-D-F08B07B4": {
       "record_id": "DOM-D-F08B07B4",
@@ -16810,8 +16810,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
-      "content_hash": "ef8b3032485b27d7a5e825a1f22840f48cd70536bd11ba1dbbdfc24a3df3de5c",
-      "created_at": "2026-12-12T05:57:44.983Z"
+      "content_hash": "7d9a2128201dddbece97a919d3195573fab06b782975e2fd541fb89f6e398640",
+      "created_at": "2026-12-14T01:49:29.939Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co",
