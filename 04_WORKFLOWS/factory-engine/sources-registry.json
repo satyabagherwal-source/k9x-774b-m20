@@ -4,14 +4,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-13T06:35:47.284Z",
-    "lastVerified": "2026-12-13T06:35:47.284Z",
+    "lastChecked": "2026-12-14T08:18:37.456Z",
+    "lastVerified": "2026-12-14T08:18:37.456Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "0fd0feb15787de97588ef9ab1a2ac40af487e33395ff410ad2a1ae5c421f06c3",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "contentHash": "4bdbd5f8530dcadce65ab963f922dfee9acc8d18f7cd02e9d22c5fe285b00108",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T07:57:42.921Z",
-    "lastVerified": "2026-12-14T07:57:42.921Z",
+    "lastChecked": "2026-12-14T08:20:46.218Z",
+    "lastVerified": "2026-12-14T08:20:46.218Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,8 +241,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T07:20:42.725Z",
-    "lastVerified": "2026-12-14T07:20:42.725Z",
+    "lastChecked": "2026-12-14T08:18:34.019Z",
+    "lastVerified": "2026-12-14T08:18:34.019Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -295,9 +295,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-14T02:26:02.090Z",
+    "lastChecked": "2026-12-14T08:18:29.062Z",
     "revisionIdentifier": "e41bf4e1",
-    "lastVerified": "2026-12-14T02:26:02.090Z"
+    "lastVerified": "2026-12-14T08:18:29.062Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -680,9 +680,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-13T08:41:32.947Z",
+    "lastChecked": "2026-12-14T08:18:26.593Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-13T08:41:32.947Z"
+    "lastVerified": "2026-12-14T08:18:26.593Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -6488,5 +6488,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "imsnif-diskonaut": {
+    "name": "diskonaut",
+    "officialUrl": "https://github.com/imsnif/diskonaut",
+    "lastChecked": "2026-12-14T08:18:19.004Z",
+    "revisionIdentifier": "65cd8290",
+    "lastVerified": "2026-12-14T08:18:19.004Z"
+  },
+  "hf-qwen-qwen-image-2.1-turbo": {
+    "name": "Qwen/Qwen-Image-2.1-Turbo",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T08:18:21.750Z",
+    "lastVerified": "2026-12-14T08:18:21.750Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oblador-react-native-vector-icons": {
+    "name": "react-native-vector-icons",
+    "officialUrl": "https://github.com/oblador/react-native-vector-icons",
+    "lastChecked": "2026-12-14T08:18:24.070Z",
+    "revisionIdentifier": "666a7437",
+    "lastVerified": "2026-12-14T08:18:24.070Z"
   }
 }

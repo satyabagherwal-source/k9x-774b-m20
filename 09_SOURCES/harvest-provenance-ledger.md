@@ -18869,3 +18869,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-14T07:57:24.753Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3021c418` | Multi-dimensional audit evidence | 2026-12-14T07:57:35.426Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `735c982c` | Multi-dimensional audit evidence | 2026-12-14T07:57:38.748Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-14T08:20:06.824Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `bd1cae93` | Multi-dimensional audit evidence | 2026-12-14T08:20:41.033Z |
+| `learn-dom-h-77e79456` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-14T08:21:28.184Z |
+| `learn-dom-h-746f0834` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-14T08:22:19.305Z |
+| `learn-dom-i-9b1322c6` | `project://starrocks-starrocks` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | 2026-12-14T08:23:21.889Z |

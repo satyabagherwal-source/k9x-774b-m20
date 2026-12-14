@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T07:57:48.445Z",
+  "last_updated": "2026-12-14T08:23:32.075Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T05:27:09.855Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-14T06:58:45.308Z",
+      "processed_at": "2026-12-14T08:23:29.683Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -793,9 +793,9 @@
       "staged_for_review": 0
     },
     "starrocks-starrocks-learnings.md": {
-      "processed_at": "2026-12-13T06:35:55.975Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-14T08:23:22.049Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "pimalaya-himalaya-learnings.md": {
       "processed_at": "2026-11-29T01:24:40.614Z",
@@ -2743,8 +2743,8 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen-image-2.1-turbo-learnings.md": {
-      "processed_at": "2026-12-12T13:18:44.720Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-14T08:22:19.305Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md": {
@@ -4863,7 +4863,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10692,
-  "total_canonical_promoted": 949,
-  "total_staged_for_review": 7915
+  "total_dossiers_evaluated": 10695,
+  "total_canonical_promoted": 952,
+  "total_staged_for_review": 7916
 }

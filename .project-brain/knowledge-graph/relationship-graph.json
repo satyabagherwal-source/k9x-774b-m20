@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T07:31:13.910Z",
+  "updated_at": "2026-12-14T08:23:21.882Z",
   "statistics": {
-    "total_nodes": 962,
+    "total_nodes": 965,
     "total_edges": 352,
     "domain_distribution": {
       "D": 496,
       "M": 1,
-      "H": 235,
+      "H": 237,
       "J": 30,
       "K": 81,
       "L": 22,
@@ -17,7 +17,7 @@
       "F": 60,
       "B": 11,
       "E": 3,
-      "I": 20,
+      "I": 21,
       "C": 1,
       "A": 1
     },
@@ -21444,6 +21444,72 @@
       ],
       "created_at": "2026-12-14T07:31:13.910Z",
       "updated_at": "2026-12-14T07:31:13.910Z"
+    },
+    "DOM-H-77E79456": {
+      "id": "DOM-H-77E79456",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Pipeline-Configured Sigmas Scheduler Desynchronization",
+      "summary": "The scheduler state machine assumed that `num_inference_steps` was the sole ground-truth parameter for generating discretization schedules v -> Model checkpoints that undergo trajectory distillation are intrinsically coupled with their discrete integration nodes; decoupled scheduler ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:20:46.453Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T08:21:28.177Z",
+      "updated_at": "2026-12-14T08:21:28.177Z"
+    },
+    "DOM-H-746F0834": {
+      "id": "DOM-H-746F0834",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "CFG Elimination Memory and Compute Hazard",
+      "summary": "Failure to short-circuit prompt encoding and tensor concatenation when `guidance_scale <= 1.0`. -> Turbo/distilled pipelines operating at CFG=1.0 must enforce strict single-stream execution paths to maintain sub-second throughput and avoid",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:20:46.453Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T08:22:19.298Z",
+      "updated_at": "2026-12-14T08:22:19.298Z"
+    },
+    "DOM-I-9B1322C6": {
+      "id": "DOM-I-9B1322C6",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Empty Storage Schema Crash on ANN Distance-Only Scans (BUG-SR-86697)",
+      "summary": "`PlanFragmentBuilder.java` and `OlapChunkSource::_init_scanner_columns` evaluated `requiredColumns` without excluding synthetic slot IDs (`g -> Subsystems that produce late-materialized or synthetic attributes must explicitly enforce physical storage carrier obligations during column",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://starrocks-starrocks/starrocks-starrocks-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:22:22.085Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (starrocks-starrocks)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-14T08:23:21.882Z",
+      "updated_at": "2026-12-14T08:23:21.882Z"
     }
   },
   "edges": [

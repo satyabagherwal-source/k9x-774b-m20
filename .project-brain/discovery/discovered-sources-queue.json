@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T07:44:31.399Z",
+  "updated_at": "2026-12-14T08:22:19.515Z",
   "stats": {
-    "total_discovered": 18152,
-    "approved_pending_harvest": 17273,
+    "total_discovered": 18153,
+    "approved_pending_harvest": 17274,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17199,
+      "COMMUNITY_AND_EXPERT": 17200,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -393221,6 +393221,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
         "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-F6D46EB1805E": {
+      "id": "SRC-F6D46EB1805E",
+      "url": "https://github.com/huggingface/diffusers.git",
+      "title": "https://github.com/huggingface/diffusers.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T08:22:19.515Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "fileName": "hf-qwen-qwen-image-2.1-turbo-learnings.md"
       }
     }
   }

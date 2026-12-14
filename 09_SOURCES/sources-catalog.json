@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "60a09ed4595efbd443ae7d695419c76b394669ab065009009fdd09a8522ca453",
-    "lastHarvestedAt": "2026-12-12T13:18:23.695Z",
+    "contentHash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
+    "lastHarvestedAt": "2026-12-14T08:20:06.824Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "68ec08ce",
+    "sourceVersion": "bd1cae93",
     "license": "Apache-2.0",
-    "contentHash": "0fd0feb15787de97588ef9ab1a2ac40af487e33395ff410ad2a1ae5c421f06c3",
-    "lastHarvestedAt": "2026-12-13T06:35:49.239Z",
+    "contentHash": "4bdbd5f8530dcadce65ab963f922dfee9acc8d18f7cd02e9d22c5fe285b00108",
+    "lastHarvestedAt": "2026-12-14T08:20:41.033Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {

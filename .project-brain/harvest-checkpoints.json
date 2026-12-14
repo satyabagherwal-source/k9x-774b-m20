@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T07:57:38.761Z",
+  "last_updated": "2026-12-14T08:20:41.047Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1820,14 +1820,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "content_hash": "60a09ed4595efbd443ae7d695419c76b394669ab065009009fdd09a8522ca453",
-      "verified_at": "2026-12-12T13:18:23.704Z",
+      "content_hash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
+      "verified_at": "2026-12-14T08:20:06.836Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:18:23.704Z"
+      "last_updated": "2026-12-14T08:20:06.836Z"
     },
     "Phocinae/Phocinae-Largha-150M-v1": {
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "0fd0feb15787de97588ef9ab1a2ac40af487e33395ff410ad2a1ae5c421f06c3",
-      "verified_at": "2026-12-13T06:35:49.249Z",
+      "content_hash": "4bdbd5f8530dcadce65ab963f922dfee9acc8d18f7cd02e9d22c5fe285b00108",
+      "verified_at": "2026-12-14T08:20:41.046Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T06:35:49.249Z"
+      "last_updated": "2026-12-14T08:20:41.046Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T07:57:48.124Z",
+  "last_updated": "2026-12-14T08:23:31.643Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35358,
+  "total_items": 35368,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221974,9 +221974,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cecc5e0a17a2f29228afd9aee37a05ebe029bac70d64db21c80ddea9996f0bd8",
+      "content_hash": "d811141dcfc0c6ef0dcfd054dbe27a89c7642e4f2f5c223d4a539825557f4f4c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T06:58:46.510Z"
+      "persisted_at": "2026-12-14T08:23:31.171Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221986,9 +221986,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "df16490be3d75a11ff0e307b1438a8150649378170bc821304415a15a761cb1d",
+      "content_hash": "16238c070dfe2e8fd46f3e9cc933bf78384dd68b69dd69b894aebbfa72ca8d34",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T06:58:46.858Z"
+      "persisted_at": "2026-12-14T08:23:31.643Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -242421,8 +242421,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "68ec08ce",
-      "content_hash": "0fd0feb15787de97588ef9ab1a2ac40af487e33395ff410ad2a1ae5c421f06c3",
+      "source_version": "bd1cae93",
+      "content_hash": "4bdbd5f8530dcadce65ab963f922dfee9acc8d18f7cd02e9d22c5fe285b00108",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -242565,6 +242565,21 @@
           "number": 13799,
           "title": "[BugFix] Stage the IVM change window under the MV write lock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13937,
+          "title": "The Synthetic Projected Column Row-Carrier Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13938,
+          "title": "The Bi-Directional Wildcard Matching Disambiguation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13939,
+          "title": "The BitStream Little-Endian Boundary Flush Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242572,7 +242587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T06:35:48.563Z",
+      "verified_at": "2026-12-14T08:20:40.513Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242614,10 +242629,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "68ec08ce",
-      "content_hash": "5c83cf507ba8fed09fecc069ec27f532465620c0cf085458de10a362b0b0558c",
+      "source_version": "bd1cae93",
+      "content_hash": "a3534dbfa2fdc239398e9e7da92fdae95c3fe195a63d1162389ed6b8d60a0265",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:35:50.112Z"
+      "persisted_at": "2026-12-14T08:20:42.853Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -242626,10 +242641,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "68ec08ce",
-      "content_hash": "e940a5317c8d1d6da8d2fb39703334e851f30cef7e637764b62d0b98d5b42fff",
+      "source_version": "bd1cae93",
+      "content_hash": "9717f77ddd4a576adb2004bdc90a6c88a4fd80ce7f33ae07a2a3b5a35d4932b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T06:35:50.484Z"
+      "persisted_at": "2026-12-14T08:20:43.289Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -242757,9 +242772,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "1669ba721a1960cb9606b1522e46f55d149dfcabded45921c4fdc13c37ee8890",
+      "content_hash": "5e241b41d71a6a54f0a62a1bcb1b0aab043f0530a9c4260f450c40c1e626e17d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T06:35:57.481Z"
+      "persisted_at": "2026-12-14T08:23:28.625Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -242769,9 +242784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2022a6197d5b1ab23c3f624fbe95bf7f253fda9b21a4acd857da391fbf4150a",
+      "content_hash": "9c4beaa057393c23aa2acabf0385864a7fd6c10bd309c096dbf1b44431abe150",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T06:35:57.800Z"
+      "persisted_at": "2026-12-14T08:23:29.144Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -247673,7 +247688,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "60a09ed4595efbd443ae7d695419c76b394669ab065009009fdd09a8522ca453",
+      "content_hash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md",
       "promoted_rules": [
@@ -247701,6 +247716,16 @@
           "number": 12540,
           "title": "Precision Cast Safety for Flow-Matching Differences",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13935,
+          "title": "Invariant Embedding of Discretized ODE Schedules",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13936,
+          "title": "Cross-Step Static Context Prefix Caching Guard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247708,7 +247733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T13:18:23.361Z",
+      "verified_at": "2026-12-14T08:20:06.292Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247753,9 +247778,9 @@
       "title": "Technical Construction Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "1589c109cbf235ad42da3f41163531f4cbd3b88b5f9eaa6d1f176fdb34c1d0fb",
+      "content_hash": "d4620c41d19612f2b6451d42b9455445a1c14510b6974aca6ebb39c5c66cc943",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:02:38.978Z"
+      "persisted_at": "2026-12-14T08:20:07.639Z"
     },
     "agent_contract-agent-contract-qwen-qwen-image-2-1-turbo-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-qwen-qwen-image-2-1-turbo-autonomous-specialist-persona",
@@ -247777,9 +247802,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for Qwen/Qwen-Image-2.1-Turbo",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
       "source_version": "hf-qwen-qwen-image-2.1-turbo",
-      "content_hash": "e49f5552147174906e120d161250da4c93a550e3cce0b79beee7b9cd8b86a886",
+      "content_hash": "5cb8954b3ecf31c342c40aa42d6a9d7b78a7cda64080700083f3da036ca167a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:02:39.253Z"
+      "persisted_at": "2026-12-14T08:20:08.116Z"
     },
     "candidate_directive-invariant-embedding-of-distilled-sampling-sigmas-in-model-metadata": {
       "item_id": "candidate_directive-invariant-embedding-of-distilled-sampling-sigmas-in-model-metadata",
@@ -247813,9 +247838,9 @@
       "title": "Technical Construction Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac1c50ad8e30cdecd2c61124314a05e6829360fc9945667c1ea53bb57c8e7537",
+      "content_hash": "4f9a89a9a954e9e57926bb1549f5ffb5e494a6af6347878cb0208329301e639c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:03:53.002Z"
+      "persisted_at": "2026-12-14T08:22:21.216Z"
     },
     "agent_contract-agent-contract-hf-qwen-qwen-image-2-1-turbo-learnings-autonomous-specialist-pers": {
       "item_id": "agent_contract-agent-contract-hf-qwen-qwen-image-2-1-turbo-learnings-autonomous-specialist-pers",
@@ -247837,9 +247862,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-qwen-qwen-image-2.1-turbo-learnings",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "0644ee48c2fd4c432811280dc6a2ea45ca54b4df8a985cf38d26b44cd81f0151",
+      "content_hash": "ccd82558ca3bb48e1a5748eba5930bc7dbc1985b8ba0de703a3fd1d9e365d873",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:03:53.296Z"
+      "persisted_at": "2026-12-14T08:22:21.680Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-learnings-core-invariants",
@@ -476470,13 +476495,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8WQ0-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9W0B-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "762cf48bfed0a099e7f0538906323211b00728569938738683dffb370c53587a",
+      "content_hash": "d29727e4eb3aa2d1833bc04debc3de61b36403dcc0ca7adb2387c63f43a70740",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T06:58:46.057Z"
+      "persisted_at": "2026-12-14T08:23:30.635Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -494195,6 +494220,136 @@
       "content_hash": "f66a74386b5fbabdbcc84fc8fff201937bd66ea2669ac2aee2cf09afe0288c0c",
       "domain_letter": "I",
       "persisted_at": "2026-12-14T07:57:47.755Z"
+    },
+    "rule-13935": {
+      "learning_id": "rule-13935",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13935,
+      "title": "Invariant Embedding of Discretized ODE Schedules",
+      "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+      "source_version": "hf-qwen-qwen-image-2.1-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T08:20:06.292Z"
+    },
+    "rule-13936": {
+      "learning_id": "rule-13936",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13936,
+      "title": "Cross-Step Static Context Prefix Caching Guard",
+      "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+      "source_version": "hf-qwen-qwen-image-2.1-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T08:20:06.292Z"
+    },
+    "rule-13937": {
+      "learning_id": "rule-13937",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13937,
+      "title": "The Synthetic Projected Column Row-Carrier Invariant",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "bd1cae93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T08:20:40.513Z"
+    },
+    "rule-13938": {
+      "learning_id": "rule-13938",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13938,
+      "title": "The Bi-Directional Wildcard Matching Disambiguation Invariant",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "bd1cae93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T08:20:40.513Z"
+    },
+    "rule-13939": {
+      "learning_id": "rule-13939",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13939,
+      "title": "The BitStream Little-Endian Boundary Flush Invariant",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "bd1cae93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T08:20:40.513Z"
+    },
+    "candidate_directive-the-synthetic-projected-column-row-carrier-invariant": {
+      "item_id": "candidate_directive-the-synthetic-projected-column-row-carrier-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SU4-the-synthetic-projected-column-row-carrier-invariant.md",
+      "title": "The Synthetic Projected Column Row-Carrier Invariant",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f814cea202c3fb4f4d1a1fa42a98760464e95df9e95c384c95fe25d3339d4e64",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T08:23:26.551Z"
+    },
+    "candidate_directive-the-bi-directional-wildcard-matching-disambiguation-invariant": {
+      "item_id": "candidate_directive-the-bi-directional-wildcard-matching-disambiguation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SU5-the-bi-directional-wildcard-matching-disambiguation-invariant.md",
+      "title": "The Bi-Directional Wildcard Matching Disambiguation Invariant",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76bad0610f2c2334054db1dcecc53255cf693cbf57d7dff86f87b551a39684d9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T08:23:27.519Z"
+    },
+    "candidate_directive-the-bitstream-little-endian-boundary-flush-invariant": {
+      "item_id": "candidate_directive-the-bitstream-little-endian-boundary-flush-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SU7-the-bitstream-little-endian-boundary-flush-invariant.md",
+      "title": "The BitStream Little-Endian Boundary Flush Invariant",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff43ef27907ef8f7b7f1678cdac8d6df375e9a27d2620ff74b624e69b3f4aedd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T08:23:28.064Z"
+    },
+    "candidate_directive-invariant-embedding-of-discretized-ode-schedules": {
+      "item_id": "candidate_directive-invariant-embedding-of-discretized-ode-schedules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8DNW-invariant-embedding-of-discretized-ode-schedules.md",
+      "title": "Invariant Embedding of Discretized ODE Schedules",
+      "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4dbea7dc3ed823bae2b470d805db4a114cfbe1b077eed32de21167db2599bf43",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T08:22:20.206Z"
+    },
+    "candidate_directive-cross-step-static-context-prefix-caching-guard": {
+      "item_id": "candidate_directive-cross-step-static-context-prefix-caching-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8DNX-cross-step-static-context-prefix-caching-guard.md",
+      "title": "Cross-Step Static Context Prefix Caching Guard",
+      "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3985eab4597641126293d65e80f535fa3a2a059a10023ea53e8cb9912cd05543",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T08:22:20.727Z"
     }
   },
   "ai-builder-brain": {

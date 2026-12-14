@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T07:57:47.755Z",
-  "total_records": 4044,
+  "last_updated": "2026-12-14T08:23:31.171Z",
+  "total_records": 4047,
   "domains": {
     "A": {
       "total": 40,
@@ -2312,7 +2312,7 @@
       ]
     },
     "H": {
-      "total": 1056,
+      "total": 1058,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3369,11 +3369,13 @@
         "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-core-invariants",
         "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-learnings-core-invaria",
+        "DOM-H-77E79456",
+        "DOM-H-746F0834"
       ]
     },
     "I": {
-      "total": 243,
+      "total": 244,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3617,7 +3619,8 @@
         "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in",
         "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
         "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",
-        "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
+        "DOM-I-9B1322C6"
       ]
     },
     "J": {
@@ -13435,8 +13438,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "cecc5e0a17a2f29228afd9aee37a05ebe029bac70d64db21c80ddea9996f0bd8",
-      "created_at": "2026-12-14T06:58:46.510Z"
+      "content_hash": "d811141dcfc0c6ef0dcfd054dbe27a89c7642e4f2f5c223d4a539825557f4f4c",
+      "created_at": "2026-12-14T08:23:31.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18605,8 +18608,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "5c83cf507ba8fed09fecc069ec27f532465620c0cf085458de10a362b0b0558c",
-      "created_at": "2026-12-13T06:35:50.112Z"
+      "content_hash": "a3534dbfa2fdc239398e9e7da92fdae95c3fe195a63d1162389ed6b8d60a0265",
+      "created_at": "2026-12-14T08:20:42.853Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -18683,8 +18686,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "1669ba721a1960cb9606b1522e46f55d149dfcabded45921c4fdc13c37ee8890",
-      "created_at": "2026-12-13T06:35:57.481Z"
+      "content_hash": "5e241b41d71a6a54f0a62a1bcb1b0aab043f0530a9c4260f450c40c1e626e17d",
+      "created_at": "2026-12-14T08:23:28.625Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -19739,8 +19742,8 @@
       "title": "Technical Construction Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-turbo-technical-construction-intelligence-qwen-qwen-image.md",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "content_hash": "1589c109cbf235ad42da3f41163531f4cbd3b88b5f9eaa6d1f176fdb34c1d0fb",
-      "created_at": "2026-12-06T05:02:38.978Z"
+      "content_hash": "d4620c41d19612f2b6451d42b9455445a1c14510b6974aca6ebb39c5c66cc943",
+      "created_at": "2026-12-14T08:20:07.639Z"
     },
     "DOM-H-ADE4819D": {
       "record_id": "DOM-H-ADE4819D",
@@ -19782,8 +19785,8 @@
       "title": "Technical Construction Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen-image-2-1-turbo-learnings-technical-construction-intelligence-hf-qw.md",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
-      "content_hash": "ac1c50ad8e30cdecd2c61124314a05e6829360fc9945667c1ea53bb57c8e7537",
-      "created_at": "2026-12-06T05:03:53.002Z"
+      "content_hash": "4f9a89a9a954e9e57926bb1549f5ffb5e494a6af6347878cb0208329301e639c",
+      "created_at": "2026-12-14T08:22:21.216Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-learnings-core-invariants",
@@ -71635,6 +71638,108 @@
       "repository": "shayanabbas1-dbdelve-learnings",
       "content_hash": "f66a74386b5fbabdbcc84fc8fff201937bd66ea2669ac2aee2cf09afe0288c0c",
       "created_at": "2026-12-14T07:57:47.755Z"
+    },
+    "DOM-H-77E79456": {
+      "record_id": "DOM-H-77E79456",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Pipeline-Configured Sigmas Scheduler Desynchronization",
+      "content": "Model checkpoints that undergo trajectory distillation are intrinsically coupled with their discrete integration nodes; decoupled scheduler dynamics must allow the model artifact to dictate the sigma sequence.",
+      "content_hash": "a01920a51176a9aaec2f2d227ee4435989e3acb020473fa380ae7906da5cca6c",
+      "summary": "The scheduler state machine assumed that `num_inference_steps` was the sole ground-truth parameter for generating discretization schedules v -> Model checkpoints that undergo trajectory distillation are intrinsically coupled with their discrete integration nodes; decoupled scheduler ",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:20:46.453Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` explicit constraint:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T08:21:28.088Z"
+    },
+    "DOM-H-746F0834": {
+      "record_id": "DOM-H-746F0834",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "CFG Elimination Memory and Compute Hazard",
+      "content": "Turbo/distilled pipelines operating at CFG=1.0 must enforce strict single-stream execution paths to maintain sub-second throughput and avoid 2x VRAM expansion.",
+      "content_hash": "6cea9643984d7ddb48d5f85a705dc302a86ad3a560a6d3f1ef5f4b6e55b6fedd",
+      "summary": "Failure to short-circuit prompt encoding and tensor concatenation when `guidance_scale <= 1.0`. -> Turbo/distilled pipelines operating at CFG=1.0 must enforce strict single-stream execution paths to maintain sub-second throughput and avoid",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen-image-2.1-turbo/hf-qwen-qwen-image-2.1-turbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:20:46.453Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen-image-2.1-turbo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T08:22:19.214Z"
+    },
+    "DOM-I-9B1322C6": {
+      "record_id": "DOM-I-9B1322C6",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Empty Storage Schema Crash on ANN Distance-Only Scans (BUG-SR-86697)",
+      "content": "Subsystems that produce late-materialized or synthetic attributes must explicitly enforce physical storage carrier obligations during column-pruning phases.",
+      "content_hash": "def561a9a47ef81e0a94f8596f08ff00136a506bf961782a19410c8e67be5699",
+      "summary": "`PlanFragmentBuilder.java` and `OlapChunkSource::_init_scanner_columns` evaluated `requiredColumns` without excluding synthetic slot IDs (`g -> Subsystems that produce late-materialized or synthetic attributes must explicitly enforce physical storage carrier obligations during column",
+      "provenance": {
+        "source_uri": "project://starrocks-starrocks/starrocks-starrocks-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:22:22.085Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (starrocks-starrocks)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `88053ded`, PR #86697. Unit test: `be/test/exec/pipeline/olap_scan_operator_test.cpp:distance_only_output_keeps_a_row_carrier`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T08:23:21.816Z"
     }
   }
 }

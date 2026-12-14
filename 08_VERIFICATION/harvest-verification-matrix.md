@@ -18836,3 +18836,8 @@
 | `CYCLE-20261214-CBRF` | `2026-12-14T07:57:24.747Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`b6a87765...`) |
 | `CYCLE-20261214-CJZW` | `2026-12-14T07:57:35.420Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13933` | Yes (`d976fc34...`) |
 | `CYCLE-20261214-CMK6` | `2026-12-14T07:57:38.742Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13934` | Yes (`62ca7565...`) |
+| `CYCLE-20261214-5IQO` | `2026-12-14T08:20:06.816Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13935, Rule 13936` | Yes (`cae9075d...`) |
+| `CYCLE-20261214-694Y` | `2026-12-14T08:20:41.026Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13937, Rule 13938, Rule 13939` | Yes (`4bdbd5f8...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:21:28.184Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-77E79456` [Domain H] | Yes (`a01920a5...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:22:19.305Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-746F0834` [Domain H] | Yes (`6cea9643...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:23:21.889Z` | `starrocks-starrocks` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-9B1322C6` [Domain I] | Yes (`def561a9...`) |
