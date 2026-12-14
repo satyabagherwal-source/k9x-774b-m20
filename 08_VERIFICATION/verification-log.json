@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-AJXP",
-    "timestamp": "2026-12-12T00:24:47.725Z",
-    "repository": "openai/whisper-large-v3",
-    "learningId": "learn-huggingface-openai-whisper-large-v3",
-    "contentHash": "27c08718935e33a825cf1e58b7965472e1275015b91306595a0e8f273a09f3fb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-AW1G",
     "timestamp": "2026-12-12T00:25:03.412Z",
     "repository": "MaterializeInc/materialize",
@@ -7492,6 +7477,21 @@
     "contentHash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-LZ6A",
+    "timestamp": "2026-12-14T03:24:58.834Z",
+    "repository": "google/vit-base-patch16-224",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "506724726d91149e2d88b6a481088af521a9f959c81c31377ae9d63de8f5ea85",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

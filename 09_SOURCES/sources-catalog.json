@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "94f47006c21135aeb9dfcf14d82a068e4f778999ea0ecc51cbed3dc9ff633289",
-    "lastHarvestedAt": "2026-12-12T07:31:10.493Z",
+    "contentHash": "506724726d91149e2d88b6a481088af521a9f959c81c31377ae9d63de8f5ea85",
+    "lastHarvestedAt": "2026-12-14T03:24:58.841Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
