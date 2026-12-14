@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "1904dfe9475c4146137dbe3a11245b46379a423446d3b4b049926a9576a73a82",
-    "lastHarvestedAt": "2026-12-12T08:09:59.415Z",
+    "contentHash": "3ce1525046941a43131fa805a802217455029a3ece9509f93a213726f1f70bb4",
+    "lastHarvestedAt": "2026-12-14T04:00:31.935Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "cfd26b13",
+    "sourceVersion": "46ca6b69",
     "license": "Apache-2.0",
-    "contentHash": "d60df93894f1e6b282659f8660d9e3bcc1f8dbe6679201d2d376954c1b7435be",
-    "lastHarvestedAt": "2026-12-12T08:10:07.343Z",
+    "contentHash": "88ded3f792ac3f3cab1b7db359b991fe45c7f34405d403628ed8884e8c9029d7",
+    "lastHarvestedAt": "2026-12-14T04:00:48.360Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "a7304032",
+    "sourceVersion": "a4489da5",
     "license": "Apache-2.0",
-    "contentHash": "a616702cfbbfc035755a1954f0b638350236ecd9ae34b9ed9826cee8aef7b77c",
-    "lastHarvestedAt": "2026-12-12T07:53:53.933Z",
+    "contentHash": "b4dc589d8d1e127f832a3360fe8e5458090b8ded73eebfd9dc01c6481ace6164",
+    "lastHarvestedAt": "2026-12-14T04:00:40.841Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "2bb04ec2",
+    "sourceVersion": "2d2d2d0e",
     "license": "Apache-2.0",
-    "contentHash": "3b1a5539fa9ebd8ab3589b156cc4662a086e5f5303105103fe95418193ee4f84",
-    "lastHarvestedAt": "2026-12-12T09:42:36.287Z",
+    "contentHash": "60c8a3bcfcff94bd592b596f0b324e4b3cc361f3f197b2681295bf5fadfd7e64",
+    "lastHarvestedAt": "2026-12-14T04:00:34.854Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

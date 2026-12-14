@@ -18817,3 +18817,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-14T03:24:58.841Z |
 | `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-14T03:36:18.007Z |
 | `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-14T03:47:32.927Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-14T04:00:31.935Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `2d2d2d0e` | Multi-dimensional audit evidence | 2026-12-14T04:00:34.854Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `a4489da5` | Multi-dimensional audit evidence | 2026-12-14T04:00:40.841Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `46ca6b69` | Multi-dimensional audit evidence | 2026-12-14T04:00:48.360Z |

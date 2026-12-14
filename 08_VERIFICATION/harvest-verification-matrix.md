@@ -18784,3 +18784,7 @@
 | `CYCLE-20261214-LZ6A` | `2026-12-14T03:24:58.834Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`50672472...`) |
 | `CYCLE-20261214-0J82` | `2026-12-14T03:36:18.002Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`ee1b0add...`) |
 | `CYCLE-20261214-EZZU` | `2026-12-14T03:47:32.922Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`5131cb4c...`) |
+| `CYCLE-20261214-VP2X` | `2026-12-14T04:00:31.929Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`3ce15250...`) |
+| `CYCLE-20261214-VRC1` | `2026-12-14T04:00:34.849Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13913` | Yes (`60c8a3bc...`) |
+| `CYCLE-20261214-VVYA` | `2026-12-14T04:00:40.834Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13914` | Yes (`b4dc589d...`) |
+| `CYCLE-20261214-W1R6` | `2026-12-14T04:00:48.354Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | Yes (`88ded3f7...`) |

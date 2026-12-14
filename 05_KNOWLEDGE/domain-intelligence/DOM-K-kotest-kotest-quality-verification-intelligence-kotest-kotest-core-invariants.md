@@ -4,24 +4,24 @@
 {
   "source_repository": "kotest/kotest",
   "source_url": "https://github.com/kotest/kotest",
-  "source_version": "a7304032",
+  "source_version": "a4489da5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T07:53:54.276Z",
+  "timestamp": "2026-12-14T04:00:41.332Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kotest-kotest",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `a7304032`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T07:53:54.276Z`  
+> **Provenance**: Harvested from [kotest/kotest](https://github.com/kotest/kotest) (Revision: `a4489da5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T04:00:41.332Z`  
 > **Learning ID**: `learn-github-kotest-kotest`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kotest/kotest:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T07:53:52.260Z  
+> **Harvest Timestamp**: 2026-12-14T04:00:38.870Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4796 stars
+- **Stars / Engagement**: 4797 stars
 
 ---
 
@@ -691,11 +691,14 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6350** (2026-12-11): **Fail sequence shouldHaveElementAt when the index is outside the sequence**
-  *Symptoms*: `Sequence.shouldHaveElementAt` compares `elementAtOrNull(index)` with the expected element, so a missing element looks the same as a null one:  ```kotlin sequenceOf("apple", "orange").shouldHaveElementAt(2, null)     // passes, but there is no index 2 sequenceOf("apple", "orange").shouldNotHaveElementAt(2, null)  // fails sequenceOf("apple").shouldHaveElementAt(-1, null)              // passes sequenceOf("apple").shouldHaveElementAt(-2, "apple")           // IllegalArgumentException from take(-1)  sequenceOf("apple", null, "lemon").shouldHaveElementAt(1, "banana") // Sequence should contain "banana" at index 1, but the sequence only had 2 elements ```  `List.shouldHaveElementAt` checks `index in value.indices` first and gets each of these right.  ## Changes  `haveElementAt` for sequences now:  - passes only when the index is in the sequence and the element there equals the expected one; - skips `take()` for a negative index and reports "but the index was negative"; - reports a null element as "but the value was different: <null>." instead of saying the sequence was too short.  The messages for the other cases are unchanged.  ## Tests  In `SequenceMatchersTest`, new cases under `have element at` and `not have element at` cover a null past the end, a null element with a different expected value, negative indexes (-1 and -2), and a null element that matches. All but the last fail on master.  Ran `./gradlew :kotest-assertions:kotest-assertions-core:check :kotest-assertions:kotest
+- **Issue #6355** (2026-12-13): **Print the elements in Sequence.shouldContainInOrder failure messages**
+  *Symptoms*: The failure message of `Sequence.shouldContainInOrder` puts the sequence itself into the string, and a `Sequence` has no readable `toString()`. It also wraps the expected list, already printed with brackets, in a second pair:  ```kotlin sequenceOf(1, 2, 3).shouldContainInOrder(sequenceOf(2, 3, 4, 5)) // [kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1@6dfa915a] did not contain the elements [[2, 3, 4, 5]] in order, could not match element 4 at index 2  sequenceOf("a", "b").shouldContainInOrder("c") // [kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1@12e0f1cb] did not contain the elements [[c]] in order, could not match element c at index 0 ```  `shouldNotContainInOrder` has the same problem. The matcher for collections prints both sides with `print()`, so the user sees `[1, 2, 3] did not contain the elements [2, 3, 4, 5] in order, ...`.  ## Changes  `containsInOrder` for sequences now keeps the elements it reads and prints them, together with the expected elements and the unmatched element, with `print()` as the matcher for collections does. It does not iterate the sequence again for the message, so a sequence that can be iterated only once is described too. When the subsequence matched before the end of the sequence, the elements that were not read are shown as `...`:  ```kotlin sequenceOf(1, 2, 3).shouldContainInOrder(sequenceOf(2, 3, 4, 5)) // [1, 2, 3] did not contain the elements [2, 3, 4, 5] in order, could not match element 4 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks, good point, it now has a limit (10f802b7d).  I used `kotest.assertions.collection.print.size` rather than `kotest.assertions.output.max`. In the code, `output.max` (`AssertionsConfig.maxErrorsOutput`) is only read by the inspectors, to cap how many element errors they list. `collection.print.size` (`AssertionsConfig.maxCollectionPrintSize`, default 20) is what `print()` uses to cut a long list, and `containExactly` uses it for its missing and extra elements too.  The message now shows at most that many of the elements read, then `...and N more (set 'kotest.assertions.collection.print.size' to see more / less items)` as a printed list does, and `...` when elements were left unread. Two new tests cover a sequence of 25 elements and a print size of 3. If you'd rather have `output.max` here, I can switch it. 
+  > I concur `kotest.assertions.collection.print.size` is the right setting to use here
 
-- **Issue #6344** (2026-12-10): **Fail range within assertions on an empty range on either side**
-  *Symptoms*: The KDoc of the range within assertions says "An empty range will always fail", but only an empty *argument* failed, and only when it could be built:  ```kotlin val oneThree: ClosedRange<Int> = 1..3 val empty: OpenEndRange<Int> = 2..<2  empty shouldBeWithin oneThree      // passes empty shouldNotBeWithin oneThree   // fails: Range [2, 2) should not be within [1, 3], but it is  val emptyClosed: ClosedRange<Int> = 3..1 emptyClosed shouldBeWithin oneThree  // IllegalArgumentException: 3 cannot be after 1 oneThree shouldBeWithin emptyClosed  // IllegalArgumentException: 3 cannot be after 1 ```  Two causes: - `beWithin` and `resultForWithinInDomain` only check `range.isEmpty()`, so an empty receiver counts as within. - An empty `ClosedRange` like `3..1` has its start after its end. The internal `Range` refuses to build such a range (`require(start.value <= end.value)`), so the ClosedRange overloads and the generic `OpenEndRange<T>.shouldBeWithin(ClosedRange<T>)` path throw before the matcher runs. The Int and Long paths already reported an empty argument.  This is the same problem as #6343, in `shouldBeWithin` instead of `shouldIntersect`.  ## Changes  - The non-inline overloads and `shouldBeWithinGeneric` / `shouldNotBeWithinGeneric` convert both ranges through a private `toNonEmptyRange()`. It fails with the existing `Asserting content on empty range. Use Iterable.shouldBeEmpty() instead.` message when the Kotlin range is empty. - `resultForWithinInDomain` (the Int and Long path
+- **Issue #6354** (2026-12-13): **docs(engine): document the Dispatchers.setMain pattern for coroutineTestScope**
+  *Symptoms*: ## What this does  Documents and pins the working `Dispatchers.setMain` pattern for `coroutineTestScope`, addressing the failure mode reported in #3628 (and the `setMain` portion of #3577).  ### The problem  With `coroutineTestScope = true`, `beforeSpec`/`beforeTest` run outside the per-test `runTest` block, so the ambient `coroutineContext` there contains Kotest's spec-level event loop dispatcher — not a `TestDispatcher`. Installing that ambient dispatcher on `Dispatchers.Main` (the pattern from the issues) leaves eager `stateIn` collectors started in `beforeSpec` on the spec-level event loop, which `testCoroutineScheduler.advanceUntilIdle()` never advances — so assertions read stale state while the first test passes by accident of initial values.  ### What changed  - `documentation/docs/framework/coroutines/test_coroutine_dispatcher.md` — two new sections:   - "Scope of the test dispatcher": the dispatcher is installed per test case (each test gets its own scheduler unless shared explicitly), and lifecycle callbacks run outside the per-test `runTest` scope.   - "Dispatchers.setMain and lifecycle callbacks": the wrong pattern (setting `Main` to the ambient dispatcher of a lifecycle callback) and the correct one — install your own `StandardTestDispatcher()` in `beforeSpec`, `resetMain()` in `afterSpec`, and create `Main`-bound components after the `setMain` call. Since `runTest` reuses a `TestDispatcher` found on `Dispatchers.Main`, all tests in the spec then advance the same
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -712,271 +715,101 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7304032` (2026-12-11)
-**Commit Message**: Fail sequence shouldHaveElementAt when the index is outside the sequence (#6350)
+### Incident Patch 1: `9b6b8499` (2026-12-12)
+**Commit Message**: Stop Arb.localDateTime edge cases from looping forever within one day (#6346)
 
-`Sequence.shouldHaveElementAt` compares `elementAtOrNull(index)` with
-the expected element, so a missing element looks the same as a null one:
+`Arb.localDateTime(minLocalDateTime, maxLocalDateTime)` never returns an
+edge case when the range lies within one day and holds neither midnight
+nor 23:59:59, so a property test with such a range hangs:
 
 ```kotlin
-sequenceOf("apple", "orange").shouldHaveElementAt(2, null)     // passes, but there is no index 2
-sequenceOf("apple", "orange").shouldNotHaveElementAt(2, null)  // fails
-sequenceOf("apple").shouldHaveElementAt(-1, null)              // passes
-sequenceOf("apple").shouldHaveElementAt(-2, "apple")           // IllegalArgumentException from take(-1)
+val arb = Arb.localDateTime(LocalDateTime.of(2020, 1, 1, 10, 0), LocalDateTime.of(2020, 1, 1, 11, 0))
 
-sequenceOf("apple", null, "lemon").shouldHaveElementAt(1, "banana")
-// Sequence should contain "banana" at index 1, but the sequence only had 2 elements
+arb.edgecase(RandomSource.default())  // never returns
+checkAll(1000, arb) { }               // never returns once it asks for an edge case
 ```
 
-`List.shouldHaveElementAt` checks `index in value.indices` first and
-gets each of these right.
+The edge case function combines an edge case of `localDate(minDate,
+maxDate)` with an edge case of `localTime()` (00:00:00 or 23:59:59), and
+draws again until the result is in the range. Within one day the date is
+always that day, and neither time falls between 10:00 and 11:00, so
+`generateSequence { ... }.firstOrNull { ... }` loops forever.
 
 ## Changes
 
-`haveElementAt` for sequences now:
+An edge case outside the range now becomes the nearest bound,
+`minLocalDateTime` or `maxLocalDateTime`, instead of being drawn again.
+Edge cases that fall in the range are unchanged. Samples are not
+touched.
 
-- passes only when the index is in the sequence and the element there
-equals the expected one;
-- skips `take()` for a negative index and reports "but the index was
-negative";
-- reports a null element as "but the value was different: <null>."
-instead of saying the sequence was too short.
+## Tests
 
-The messages for the oth
+`DateTest`: `generate edge cases within a range of one day that holds
+neither midni
 
-**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/sequences/matchers.kt` (modified, +19/-5)
+**File**: `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt` (modified, +10/-5)
 ```diff
-@@ -62,13 +62,27 @@ fun <T> Sequence<T>.shouldNotHaveElementAt(index: Int, element: T) = this should
+@@ -227,11 +227,10 @@ fun Arb.Companion.localDateTime(
  
- fun <T, S : Sequence<T>> haveElementAt(index: Int, element: T) = object : Matcher<S> {
-    override fun test(value: S): MatcherResult {
--      val sequenceHead = value.take(index + 1).toList()
--      val elementAtIndex = sequenceHead.elementAtOrNull(index)
--      val passed = elementAtIndex == element
-+      // Walks the sequence up to the index and keeps only the element there, so memory stays constant.
-+      // A flag rather than a null says whether the index exists, since the element itself can be null.
-+      var count = 0
-+      var hasIndex = false
-+      var elementAtIndex: T? = null
-+      if (index >= 0) {
-+         for (item in value) {
-+            if (count == index) {
-+               hasIndex = true
-+               elementAtIndex = item
-+               break
-+            }
-+            count++
-+         }
-+      }
-+      val passed = hasIndex && elementAtIndex == element
-       val description = when {
-          passed -> ""
--         elementAtIndex != null && elementAtIndex != element -> ", but the value was different: ${elementAtIndex.print().value}."
--         else -> ", but the sequence only had ${sequenceHead.size} elements"
-+         index < 0 -> ", but the index was negative"
-+         hasIndex -> ", but the value was different: ${elementAtIndex.print().value}."
-+         else -> ", but the sequence only had $count elements"
-       }
-       return MatcherResult(
-          passed,
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/collections/SequenceMatchersTest.kt` (modified, +34/-0)
-```diff
-@@ -475,6 +475,31 @@ class SequenceMatchersTest : WordSpec() {
-                sequenceOf("apple", "orange", "lemon").shouldHaveElementAt(2, "banana")
-             }.message shouldBe """Sequence should contain "banana" at index 2, but the value was different: "lemon"."""
-          }
-+
-+         "fail for a null after the end" {
-+            shouldThrow<AssertionError> {
-+               sequenceOf<String?>("apple", "orange").shouldHaveElementAt(2, null)
-+            }.message shouldBe """Sequence should contain <null> at index 2, but the sequence only had 2 elements"""
-+         }
-+
-+         "print that the actual element was null" {
-+            shouldThrow<AssertionError> {
-+               sequenceOf("apple", null, "lemon").shouldHaveElementAt(1, "banana")
-+            }.message shouldBe """Sequence should contain "banana" at index 1, but the value was different: <null>."""
-+         }
-+
-+         "fail for a negative index" {
-+            shouldThrow<AssertionError> {
-+               sequenceOf<String?>("apple").shouldHaveElementAt(-1, null)
-+            }.message shouldBe """Sequence should contain <null> at index -1, but the index was negative"""
-+            shouldThrow<AssertionError> {
-+               sequenceOf("apple").shouldHaveElementAt(-2, "apple")
-+            }.message shouldBe """Sequence should contain "apple" at index -2, but the index was negative"""
-+         }
-+
-+         succeed("when the element at the index is null") {
-+            sequenceOf("apple", null).shouldHaveElementAt(1, null)
-+         }
-       }
- 
-       "not have element at" should {
-@@ -497,6 +522,15 @@ class SequenceMatchersTest : WordSpec() {
-          succeed("when the sequence doesn't have the element") {
-             sampleData.countdown.shouldNotHaveElementAt(10, 10)
-          }
-+
-+         succeed("for a null after the end") {
-+            sequenceOf<String?>("apple", "orange").shouldNotHaveElementAt(2, null)
-+         }
-+
-+         succeed("for a negative index") {
-+            sequenceOf<String?>("apple").shouldNotHaveElementAt(-1, null)
-+            sequenceOf("apple").shouldNotHaveElementAt(-2, "apple")
-+         }
-       }
- 
-       "contain" should {
-```
-
----
-
-### Incident Patch 2: `2fdf0dde` (2026-12-10)
-**Commit Message**: close the project config's CoroutineDispatcherFactory after the run, as documented (#6337)
-
-<!-- 
-If this PR updates documentation, please update all relevant versions of
-the docs, see:
-https://github.com/kotest/kotest/tree/master/documentation/versioned_docs
-The documentation at
-https://github.com/kotest/kotest/tree/master/documentation/docs is the
-documentation for the next minor or major version _TO BE RELEASED_
--->
-
-**File**: `documentation/docs/framework/concurrency6.0.md` (modified, +3/-0)
-```diff
-@@ -248,6 +248,9 @@ interface CoroutineDispatcherFactory {
- When a `CoroutineDispatcherFactory` is configured, Kotest will use it to determine which dispatcher to use when
- executing specs and tests.
- 
-+Kotest calls `close()` once, after all specs have completed, on the factory set in the project config. A factory set on
-+a spec is not closed by Kotest, since the same instance may be shared by many specs.
-+
- ### Configuration Options
- 
- You can configure a `CoroutineDispatcherFactory` at different levels:
-```
-
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/TestEngine.kt` (modified, +9/-0)
-```diff
-@@ -146,6 +146,15 @@ class TestEngine(private val config: TestEngineConfig) {
-       context: TestEngineContext,
-       projectConfigResolver: ProjectConfigResolver,
-    ): EngineResult {
-+      val result = executeProjectListenersAndSuite(context, projectConfigResolver)
-+      val closeError = runCatching { context.projectConfig?.coroutineDispatcherFactory?.close() }.exceptionOrNull()
-+      return result.addErrors(listOfNotNull(closeError))
-+   }
-+
-+   private suspend fun executeProjectListenersAndSuite(
-+      context: TestEngineContext,
-+      projectConfigResolver: ProjectConfigResolver,
-+   ): EngineResult {
- 
-       // invalid configuration fails the run up front, rather than in the middle of a test
-       val configErrors = listOfNotNull(runCatching { projectConfigResolver.outputCaptureMaxBytes() }.exceptionOrNull())
-```
-
-**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/coroutines/CoroutineDispatcherFactory.kt` (modified, +2/-1)
-```diff
-@@ -28,7 +28,8 @@ interface CoroutineDispatcherFactory {
-    /**
-     * Closes this factory, releasing resources if required.
-     *
--    * This method is invoked after the test engine has completed executing all specs.
-+    * This method is invoked once after the test engine has completed executing all specs, for the factory
-+    * set on the project config. A factory set on a spec is not closed by the engine, as it may be shared by many specs.
-     */
-    fun close() {}
+    return arbitrary(
+       edgecaseFn = {
+-         generateSequence {
+-            val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
+-            val time = localTime().edgecase(it)
+-            time?.let { date?.value?.atTime(time.value)?.asSample() }
+-         }.firstOrNull { !it.value.isBefore(minLocalDateTime) && !it.value.isAfter(maxLocalDateTime) }
++         val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
++         val time = localTime().edgecase(it)
++         // Within one day that holds neither edge time, drawing again would never end, so take the nearest bound
++         time?.let { date?.value?.atTime(time.value)?.coerceIn(minLocalDateTime, maxLocalDateTime)?.asSample() }
+       },
+       sampleFn = {
+          generateSequence {
+@@ -243,6 +242,12 @@ fun Arb.Companion.localDateTime(
+    )
  }
-```
-
-**File**: `kotest-framework/kotest-framework-engine/src/jvmTest/kotlin/com/sksamuel/kotest/engine/coroutines/CoroutineDispatcherFactoryCloseTest.kt` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+package com.sksamuel.kotest.engine.coroutines
-+
-+import io.kotest.core.config.AbstractProjectConfig
-+import io.kotest.core.spec.Spec
-+import io.kotest.core.spec.SpecRef
-+import io.kotest.core.spec.style.FunSpec
-+import io.kotest.core.test.TestCase
-+import io.kotest.engine.TestEngineLauncher
-+import io.kotest.engine.coroutines.CoroutineDispatcherFactory
-+import io.kotest.matchers.collections.shouldBeEmpty
-+import io.kotest.matchers.collections.shouldContainExactly
-+import io.kotest.matchers.shouldBe
-+import java.util.concurrent.atomic.AtomicInteger
-+
-+private class CountingCloseFactory(private val failOnClose: Boolean = false) : CoroutineDispatcherFactory {
-+   val closeCount = AtomicInteger()
-+   override suspend fun <T> withDispatcher(spec: Spec, f: suspend () -> T): T = f()
-+   override suspend fun <T> withDispatcher(testCase: TestCase, f: suspend () -> T): T = f()
-+   override fun close() {
-+      closeCount.incrementAndGet()
-+      if (failOnClose) error("boom on close")
-+   }
+ 
++private fun LocalDateTime.coerceIn(min: LocalDateTime, max: LocalDateTime): LocalDateTime = when {
++   isBefore(min) -> min
++   isAfter(max) -> max
++   else -> this
 +}
 +
-+private val specLevelFactory = CountingCloseFactory()
+ /**
+  * Arberates a stream of random Year
+  *
+```
+
+**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/DateTest.kt` (modified, +12/-0)
+```diff
+@@ -258,6 +258,18 @@ class DateTest : WordSpec({
+          }
+       }
+ 
++      "generate edge cases within a range of one day that holds neither midnight nor 23:59:59" {
++         val minLocalDateTime = LocalDateTime.of(2020, 1, 1, 10, 0)
++         val maxLocalDateTime = LocalDateTime.of(2020, 1, 1, 11, 0)
++         val arb = Arb.localDateTime(minLocalDateTime, maxLocalDateTime)
 +
-+private class SpecWithOneTest : FunSpec({
-+   test("a") {}
-+})
++         arb.edgecases() shouldContainExactlyInAnyOrder listOf(minLocalDateTime, maxLocalDateTime)
++         checkAll(1000, arb) {
++            it shouldNotBeBefore minLocalDateTime
++            it shouldNotBeAfter maxLocalDateTime
++         }
++      }
 +
-+private class SpecWithOwnFactory : FunSpec({
-+   coroutineDispatcherFactory = specLevelFactory
-+   test("a") {}
-+})
-+
-+class CoroutineDispatcherFactoryCloseTest : FunSpec({
-+
-+   test("the project config's factory is closed once after all specs complete") {
-+      val factory = CountingCloseFactory()
-+      val result = TestEngineLauncher()
-+         .withProjectConfig(object : AbstractProjectConfig() {
-+            override val coroutineDispatcherFactory = factory
-+         })
-+         .withSpecRefs(SpecRef.Reference(SpecWithOneTest::class), SpecRef.Reference(SpecWithOneTest::class))
-+         .execute()
-+
-+      result.errors.shouldBeEmpty()
-+      factory.closeCount.get() shouldBe 1
-+   }
-+
-+   test("an error thrown by close is reported as an engine error") {
-+      val factory = CountingCloseFactory(failOnClose = true)
-+      val result = TestEngineLauncher()
-+         .withProjectConfig(object : AbstractProjectConfig() {
-+            override val coroutineDispatcherFactory = factory
-+         })
-+         .withSpecRefs(SpecRef.Reference(SpecWithOneTest::class))
-+         .execute()
-+
-+      result.errors.map { it.message } shouldContainExactly listOf("boom on close")
-+   }
-+
-+   test("a spec level factory is not closed by the engine") {
-+      TestEngineLauncher()
-+         .withSpecRefs(SpecRef.Reference(SpecWithOwnFactory::class))
-+         .execute()
-+
-+      specLevelFactory.closeCount.get() shouldBe 0
-+   }
-+})
+       "Be the default generator for LocalDateTime" {
+          checkAll(10) { _: LocalDateTime -> /* No use. Won't reach here if unsupported */ }
+       }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6355** (2026-12-13): Print the elements in Sequence.shouldContainInOrder failure messages (@eduardo-afonsojr)
+- **PR #6354** (2026-12-13): docs(engine): document the Dispatchers.setMain pattern for coroutineTestScope (@Inf1mum)
+- **PR #6353** (2026-12-13): Allow JSON Schema patterns to match part of a string (@RemiKG)
+- **PR #6351** (2026-12-13): Close directory streams in path containment matchers (@RemiKG)
 - **PR #6350** (2026-12-11): Fail sequence shouldHaveElementAt when the index is outside the sequence (@eduardo-afonsojr)
-- **PR #6344** (closed): Fail range within assertions on an empty range on either side (@eduardo-afonsojr)
-- **PR #6343** (2026-12-10): Fail range intersection assertions on an empty range on either side (@eduardo-afonsojr)
-- **PR #6342** (2026-12-10): Report spec-level errors in Kotest's JUnit XML reports (@mdedetrich)
-- **PR #6340** (2026-12-10): Shuffle specs with the run's random order seed, and report it (@mdedetrich)
-- **PR #6338** (2026-12-10): Compare lenient numbers by value when both use exponent notation (@eduardo-afonsojr)
+- **PR #6349** (2026-12-13): Divide BigDecimal percentage tolerances by 100 exactly (@eduardo-afonsojr)
 
 ---
 
@@ -996,53 +829,44 @@ documentation for the next minor or major version _TO BE RELEASED_
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fail sequence shouldHaveElementAt when the index is outside the sequence
+## X. Stop Arb.localDateTime edge cases from looping forever within one day
 
 **RULE**:
-When implementing operations in `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/sequences/matchers.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7304032`: Fail sequence shouldHaveElementAt when the index is outside the sequence. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b6b8499`: Stop Arb.localDateTime edge cases from looping forever within one day. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/sequences/matchers.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      // Walks the sequence up to the index and keeps only the element there, so memory stays constant.
-      // A flag rather than a null says whether the index exists, since the element itself can be null.
-      var count = 0
-      var hasIndex = false
-      var elementAtIndex: T? = null
-      if (index >= 0) {
-         for (item in value) {
-            if (count == index) {
-               hasIndex = true
-               elementAtIndex = item
-               break
-            }
-            count++
-         }
-      }
-      val passed = hasIndex && elementAtIndex == element
-         index < 0 -> ", but the index was negative"
-         hasIndex -> ", but the value was different: ${elementAtIndex.print().value}."
-         else -> ", but the sequence only had $count elements"
+         val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
+         val time = localTime().edgecase(it)
+         // Within one day that holds neither edge time, drawing again would never end, so take the nearest bound
+         time?.let { date?.value?.atTime(time.value)?.coerceIn(minLocalDateTime, maxLocalDateTime)?.asSample() }
+private fun LocalDateTime.coerceIn(min: LocalDateTime, max: LocalDateTime): LocalDateTime = when {
+   isBefore(min) -> min
+   isAfter(max) -> max
+   else -> this
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      val sequenceHead = value.take(index + 1).toList()
-      val elementAtIndex = sequenceHead.elementAtOrNull(index)
-      val passed = elementAtIndex == element
-         elementAtIndex != null && elementAtIndex != element -> ", but the value was different: ${elementAtIndex.print().value}."
-         else -> ", but the sequence only had ${sequenceHead.size} elements"
+         generateSequence {
+            val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
+            val time = localTime().edgecase(it)
+            time?.let { date?.value?.atTime(time.value)?.asSample() }
+         }.firstOrNull { !it.value.isBefore(minLocalDateTime) && !it.value.isAfter(maxLocalDateTime) }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7304032` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b6b8499` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

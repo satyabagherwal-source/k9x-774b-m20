@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T03:47:32.937Z",
+  "last_updated": "2026-12-14T04:00:48.373Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "1904dfe9475c4146137dbe3a11245b46379a423446d3b4b049926a9576a73a82",
-      "verified_at": "2026-12-12T08:09:59.427Z",
+      "content_hash": "3ce1525046941a43131fa805a802217455029a3ece9509f93a213726f1f70bb4",
+      "verified_at": "2026-12-14T04:00:31.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:09:59.427Z"
+      "last_updated": "2026-12-14T04:00:31.946Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "d60df93894f1e6b282659f8660d9e3bcc1f8dbe6679201d2d376954c1b7435be",
-      "verified_at": "2026-12-12T08:10:07.355Z",
+      "content_hash": "88ded3f792ac3f3cab1b7db359b991fe45c7f34405d403628ed8884e8c9029d7",
+      "verified_at": "2026-12-14T04:00:48.372Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:10:07.355Z"
+      "last_updated": "2026-12-14T04:00:48.372Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "a616702cfbbfc035755a1954f0b638350236ecd9ae34b9ed9826cee8aef7b77c",
-      "verified_at": "2026-12-12T07:53:53.943Z",
+      "content_hash": "b4dc589d8d1e127f832a3360fe8e5458090b8ded73eebfd9dc01c6481ace6164",
+      "verified_at": "2026-12-14T04:00:40.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:53:53.943Z"
+      "last_updated": "2026-12-14T04:00:40.857Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "3b1a5539fa9ebd8ab3589b156cc4662a086e5f5303105103fe95418193ee4f84",
-      "verified_at": "2026-12-12T09:42:36.295Z",
+      "content_hash": "60c8a3bcfcff94bd592b596f0b324e4b3cc361f3f197b2681295bf5fadfd7e64",
+      "verified_at": "2026-12-14T04:00:34.865Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:42:36.295Z"
+      "last_updated": "2026-12-14T04:00:34.865Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
