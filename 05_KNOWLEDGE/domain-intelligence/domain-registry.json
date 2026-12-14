@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T09:05:36.841Z",
-  "total_records": 4056,
+  "last_updated": "2026-12-14T09:26:57.942Z",
+  "total_records": 4058,
   "domains": {
     "A": {
       "total": 40,
@@ -2316,7 +2316,7 @@
       ]
     },
     "H": {
-      "total": 1062,
+      "total": 1064,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3379,7 +3379,9 @@
         "domain_intelligence-technical-construction-intelligence-phocinae-phocinae-largha-150m-v1-core-invari",
         "DOM-H-5FF28DF7",
         "domain_intelligence-technical-construction-intelligence-hf-phocinae-phocinae-largha-150m-v1-learning",
-        "DOM-H-A92A6482"
+        "DOM-H-A92A6482",
+        "domain_intelligence-technical-construction-intelligence-francisring-prism-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian"
       ]
     },
     "I": {
@@ -10789,8 +10791,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c87bb07b6059e89b4e194f0effb06291a3f224fbd037db5aec8b8e923c5f3503",
-      "created_at": "2026-12-14T05:55:18.363Z"
+      "content_hash": "eb2fda2b9ad61b6459850c424b819a7d8907857f0a4d789f8dabb842ca8c0b66",
+      "created_at": "2026-12-14T09:26:57.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -50290,8 +50292,8 @@
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "4299ea4b7e5216cc0b5dd17307760b1b89f1bfd7787c64daacd02ac0da7583f3",
-      "created_at": "2026-12-10T06:51:07.568Z"
+      "content_hash": "b8ef8f954cef7aee90e8729988b7879826b85a90c9b8f6cb9af2057270419bc3",
+      "created_at": "2026-12-14T09:24:04.409Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants",
@@ -50342,8 +50344,8 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-learnings-technical-construction-intelligence-biomejs-biome-learni.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "c848aa2338529a1cb18cff818693f2aa4b1e7a4a4bc2d01d2b1b68d2a52426ea",
-      "created_at": "2026-12-10T06:51:22.482Z"
+      "content_hash": "4a64c7262dce9b412082c4d6474ec769437aa226d6dcfeffdd224a204aaeadf7",
+      "created_at": "2026-12-14T09:26:54.800Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -71955,6 +71957,24 @@
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
       "content_hash": "2ce83097b0bc8e8409c2e06b8ca18cf1d49a24d958bf923d0f87c593c4323498",
       "created_at": "2026-12-14T09:05:34.264Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-francisring-prism-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-francisring-prism-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: FrancisRing/Prism Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-francisring-prism-technical-construction-intelligence-francisring-prism-core-.md",
+      "repository": "FrancisRing/Prism",
+      "content_hash": "bb1faa0cb86b1e85e8da513095d33ab2f5b80fbb20d2e352a4aac32605f6597a",
+      "created_at": "2026-12-14T09:26:46.335Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-francisring-prism-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-francisring-prism-learnings-technical-construction-intelligence-hf-francisrin.md",
+      "repository": "hf-francisring-prism-learnings",
+      "content_hash": "182882178ad102b8c625e3992cd532962998d8db3d1fe685a63da04b97aecdbf",
+      "created_at": "2026-12-14T09:26:56.307Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T09:05:36.469Z",
+  "last_updated": "2026-12-14T09:26:57.630Z",
   "directives": [
     {
       "id": "CD-001",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-ZAD4",
+      "id": "CD-JHI5",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZAD4-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JHI5-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -146076,6 +146076,59 @@
       "source_repo": "crosspaste-crosspaste-desktop",
       "domain_letter": "A",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-31E706-double-tap-gesture-dropped-due-to-awt-mu.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-FRM5",
+      "directive_title": "update @biomejs packages",
+      "source_repo": "biomejs/biome",
+      "source_commit": "2dd7b02f",
+      "staged_file": "11_INBOX/candidate-directives/CD-FRM5-update-biomejs-packages.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JF30",
+      "directive_title": "deps): update @biomejs packages",
+      "source_repo": "biomejs-biome-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JF30-deps-update-biomejs-packages.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JG0M",
+      "directive_title": "Sequence-Parallel Dynamic Sparse Mask Sharding Invariant",
+      "source_repo": "hf-francisring-prism-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JG0M-sequence-parallel-dynamic-sparse-mask-sharding-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-JG0N",
+      "directive_title": "Heterogeneous Audio-Visual Time-Base Alignment & Prefix Injection Invariant",
+      "source_repo": "hf-francisring-prism-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JG0N-heterogeneous-audio-visual-time-base-alignment-prefix-injection-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-E06AFE",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E06AFE-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-14"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T09:04:10.388Z",
+  "last_updated": "2026-12-14T09:26:45.736Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1865,14 +1865,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-francisring-prism",
-      "content_hash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
-      "verified_at": "2026-12-12T13:56:54.369Z",
+      "content_hash": "55949130fc204e63653551eeb4579228a9c7c433bd5d0841dab8dd6214bd1e23",
+      "verified_at": "2026-12-14T09:26:45.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:56:54.369Z"
+      "last_updated": "2026-12-14T09:26:45.735Z"
     },
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "b99f93212a2a3da3c4f33eaa6849f05baf930a5fa9ad4b619500a9f60cb8507b",
-      "verified_at": "2026-12-12T14:51:32.147Z",
+      "content_hash": "b0b4d84353feb57619334d0583967c194743efc726380a04885b383f3abaf973",
+      "verified_at": "2026-12-14T09:24:03.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:51:32.147Z"
+      "last_updated": "2026-12-14T09:24:03.781Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",

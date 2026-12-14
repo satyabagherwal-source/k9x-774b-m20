@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T09:05:37.204Z",
+  "last_updated": "2026-12-14T09:26:58.220Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35404,
+  "total_items": 35413,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c87bb07b6059e89b4e194f0effb06291a3f224fbd037db5aec8b8e923c5f3503",
+      "content_hash": "eb2fda2b9ad61b6459850c424b819a7d8907857f0a4d789f8dabb842ca8c0b66",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:55:18.363Z"
+      "persisted_at": "2026-12-14T09:26:57.942Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "16a77619805808930f79a764dfd4af8111a6cdfc38f168c6ce3ab2882c2aeac2",
+      "content_hash": "4c7f97e37199bb6735f993869121b0c699a48987c14fdbee9a3f693d2f2d14f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:55:18.793Z"
+      "persisted_at": "2026-12-14T09:26:58.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -240096,8 +240096,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "522d2c6b",
-      "content_hash": "b99f93212a2a3da3c4f33eaa6849f05baf930a5fa9ad4b619500a9f60cb8507b",
+      "source_version": "2dd7b02f",
+      "content_hash": "b0b4d84353feb57619334d0583967c194743efc726380a04885b383f3abaf973",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -240225,6 +240225,11 @@
           "number": 13707,
           "title": "fix rare panic when config enables a domain with no rules yet",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13954,
+          "title": "update @biomejs packages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240232,7 +240237,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T14:51:31.826Z",
+      "verified_at": "2026-12-14T09:24:03.411Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240286,10 +240291,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "522d2c6b",
-      "content_hash": "bff23bd2b37dde8e8b18ea61c431ef88ecebc273038f856ca0ccfd39024eabdc",
+      "source_version": "2dd7b02f",
+      "content_hash": "334593bf1262aae8a00cf5f0b6718ce28703c23a0e1357d13375aac39c08cae3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T14:51:33.065Z"
+      "persisted_at": "2026-12-14T09:24:04.741Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -240522,9 +240527,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e1442e621ba600ce9d6cd727e25f56c3e39192bee96519b0f4059fad40c99f1",
+      "content_hash": "e266ceb9a32a9518adc021fe278066fd382b12a551f8c7f24f7470c50d4921dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T14:51:41.918Z"
+      "persisted_at": "2026-12-14T09:26:55.078Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -249422,7 +249427,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
+      "content_hash": "55949130fc204e63653551eeb4579228a9c7c433bd5d0841dab8dd6214bd1e23",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "promoted_rules": [
@@ -249440,6 +249445,16 @@
           "number": 13704,
           "title": "Prefix-Conditioned Latent Noise Schedule Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13955,
+          "title": "Sequence-Parallel Dynamic Sparse Mask Sharding Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13956,
+          "title": "Heterogeneous Audio-Visual Time-Base Alignment & Prefix Injection Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249447,7 +249462,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T13:56:54.030Z",
+      "verified_at": "2026-12-14T09:26:45.378Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -385856,9 +385871,9 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "c848aa2338529a1cb18cff818693f2aa4b1e7a4a4bc2d01d2b1b68d2a52426ea",
+      "content_hash": "4a64c7262dce9b412082c4d6474ec769437aa226d6dcfeffdd224a204aaeadf7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T06:51:22.482Z"
+      "persisted_at": "2026-12-14T09:26:54.800Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -410337,10 +410352,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "335213c8",
-      "content_hash": "4299ea4b7e5216cc0b5dd17307760b1b89f1bfd7787c64daacd02ac0da7583f3",
+      "source_version": "2dd7b02f",
+      "content_hash": "b8ef8f954cef7aee90e8729988b7879826b85a90c9b8f6cb9af2057270419bc3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T06:51:07.568Z"
+      "persisted_at": "2026-12-14T09:24:04.409Z"
     },
     "rule-11735": {
       "learning_id": "rule-11735",
@@ -485042,9 +485057,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for FrancisRing/Prism",
       "repository": "FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "a0091ee204241f021941c825239f4734cfbb21311c5f5408ed3b82a56f257901",
+      "content_hash": "b11915d6b55c1e5ca1a841e97107729eff835c6e7fa1707163f0e9309761e43d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:56:55.316Z"
+      "persisted_at": "2026-12-14T09:26:46.670Z"
     },
     "candidate_directive-dynamic-sparsity-routing-mask-normalization-invariant": {
       "item_id": "candidate_directive-dynamic-sparsity-routing-mask-normalization-invariant",
@@ -485102,9 +485117,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-francisring-prism-learnings",
       "repository": "hf-francisring-prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "939f615fd68c60c8c082f1a86d1928d36957a4ba0acc5ec2a59233e292dcb12e",
+      "content_hash": "aa8b6850d97447cc9c90a7bfc2b0b92798912c869529155b3160af86bd0cb0e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:57:57.256Z"
+      "persisted_at": "2026-12-14T09:26:56.584Z"
     },
     "candidate_directive-ddl-push-down-beneficial-virtual-column-projections-during-add-index": {
       "item_id": "candidate_directive-ddl-push-down-beneficial-virtual-column-projections-during-add-index",
@@ -492471,13 +492486,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZAD4-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JHI5-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "370e9d4535f6b7db5390420c9d288052836886107ffd5d8de3e6213730eff8a8",
+      "content_hash": "14e66a2394515c6aae51ed7604c805de6417f76bfffd61d0470dbf14b0c3d6c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:55:17.948Z"
+      "persisted_at": "2026-12-14T09:26:57.630Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -494882,6 +494897,120 @@
       "content_hash": "6f73f24eb958956c7da3abf2e786165fa25fa6078d48fe04b9c09740b21d5975",
       "domain_letter": "K",
       "persisted_at": "2026-12-14T09:05:34.622Z"
+    },
+    "rule-13954": {
+      "learning_id": "rule-13954",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13954,
+      "title": "update @biomejs packages",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "2dd7b02f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T09:24:03.411Z"
+    },
+    "candidate_directive-update-biomejs-packages": {
+      "item_id": "candidate_directive-update-biomejs-packages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FRM5-update-biomejs-packages.md",
+      "title": "update @biomejs packages",
+      "repository": "biomejs/biome",
+      "source_version": "2dd7b02f",
+      "content_hash": "a1ac55b6312aab8dbec9cd5a2df63f66f3dba7256674c9a8b460a6c52af7c47c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T09:24:04.110Z"
+    },
+    "rule-13955": {
+      "learning_id": "rule-13955",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13955,
+      "title": "Sequence-Parallel Dynamic Sparse Mask Sharding Invariant",
+      "source_url": "https://huggingface.co/FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T09:26:45.378Z"
+    },
+    "rule-13956": {
+      "learning_id": "rule-13956",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13956,
+      "title": "Heterogeneous Audio-Visual Time-Base Alignment & Prefix Injection Invariant",
+      "source_url": "https://huggingface.co/FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T09:26:45.378Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-francisring-prism-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-francisring-prism-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-francisring-prism-technical-construction-intelligence-francisring-prism-core-.md",
+      "title": "Technical Construction Intelligence: FrancisRing/Prism Core Invariants",
+      "repository": "FrancisRing/Prism",
+      "source_version": "hf-francisring-prism",
+      "content_hash": "bb1faa0cb86b1e85e8da513095d33ab2f5b80fbb20d2e352a4aac32605f6597a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T09:26:46.335Z"
+    },
+    "candidate_directive-deps-update-biomejs-packages": {
+      "item_id": "candidate_directive-deps-update-biomejs-packages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JF30-deps-update-biomejs-packages.md",
+      "title": "deps): update @biomejs packages",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a53413fdc901f6c5a1b69a906a62b30cc1447f1b1ce99f6152b5da1219ffc43",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T09:26:54.493Z"
+    },
+    "candidate_directive-sequence-parallel-dynamic-sparse-mask-sharding-invariant": {
+      "item_id": "candidate_directive-sequence-parallel-dynamic-sparse-mask-sharding-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JG0M-sequence-parallel-dynamic-sparse-mask-sharding-invariant.md",
+      "title": "Sequence-Parallel Dynamic Sparse Mask Sharding Invariant",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69a43f7fe30bb59bbe6ae1913d60adc9f7a6b255e5032a2cf49aa4a664d9ae91",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T09:26:55.703Z"
+    },
+    "candidate_directive-heterogeneous-audio-visual-time-base-alignment-prefix-injection-invariant": {
+      "item_id": "candidate_directive-heterogeneous-audio-visual-time-base-alignment-prefix-injection-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JG0N-heterogeneous-audio-visual-time-base-alignment-prefix-injection-invariant.md",
+      "title": "Heterogeneous Audio-Visual Time-Base Alignment & Prefix Injection Invariant",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9d712bf7c80e7d16daca3a70aaa55bb8542c6ea2b5941d9643453f99585c26d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T09:26:56.015Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-francisring-prism-learnings-technical-construction-intelligence-hf-francisrin.md",
+      "title": "Technical Construction Intelligence: hf-francisring-prism-learnings Core Invariants",
+      "repository": "hf-francisring-prism-learnings",
+      "source_version": "HEAD",
+      "content_hash": "182882178ad102b8c625e3992cd532962998d8db3d1fe685a63da04b97aecdbf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T09:26:56.307Z"
     }
   },
   "ai-builder-brain": {

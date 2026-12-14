@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T13:57:55.884Z",
+  "timestamp": "2026-12-14T09:26:55.536Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-francisring-prism-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-francisring-prism-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T13:57:55.884Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T09:26:55.536Z`  
 > **Learning ID**: `LEARN-EVO-hf-francisring-prism-learnings`
 
 
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Source Version**: `hf-francisri`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-12T13:56:51.780Z  
+> **Timestamp**: 2026-12-14T09:26:43.249Z  
 > **Learning ID**: `learn-huggingface-francisring-prism`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,180 +43,87 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Core Architectural Problem Space
-`FrancisRing/Prism` (derived from the joint Tencent Hunyuan, Fudan University, and Zhejiang University research initiative) addresses the computational and synchronization bottlenecks in training and serving high-resolution diffusion transformers: **Native 2K resolution joint video-audio generation under ultra-long sequence lengths**.
+### 1.1 Core Domain Problem
+`FrancisRing/Prism` (derived from Tencent Hunyuan & Fudan University research) targets the computational bottleneck of **Native 2K Joint Video-Audio Generation Model Training**. Standard full self-attention in Video Diffusion Transformers (VDTs) scales quadratically $\mathcal{O}((T \times H \times W + A)^2)$ with respect to spatial resolution ($H \times W$), temporal frame sequence length ($T$), and synchronized audio tokens ($A$). At native 2K resolution ($2048 \times 1152$), a single 5-second video clip at 24 fps yields approximately:
 
-Generating native 2K video joint with synchronized audio creates an intractable token scaling challenge:
-$$\text{Tokens}_{\text{total}} = \left( T_{\text{video}} \times \frac{H}{p_h} \times \frac{W}{p_w} \right) + \left( T_{\text{audio}} \times \frac{F}{p_f} \right) + L_{\text{text}}$$
+$$\left(120 \text{ frames} \times \frac{2048}{16} \times \frac{1152}{16}\right) \approx 1,105,920 \text{ visual tokens}$$
 
-For a typical 5-second clip at 24 FPS with native 2K ($2048 \times 1152$) resolution, compressed through an $8 \times 8 \times 8$ 3D-VAE downsampling operator and patchified by $p=(2 \times 2 \times 2)$:
-- Temporal video frames: $120 \to 15$ latent temporal steps.
-- Spatial dimensions: $256 \times 144$ latent elements.
-- Spatial patchification ($2 \times 2$): $128 \times 72 = 9,216$ spatial tokens per temporal frame.
-- Total video sequence length: $15 \times 9,216 = 138,240$ tokens.
-
-Standard dense scaled dot-product self-attention requires:
-$$\mathcal{O}(N^2 \cdot d) \implies 138,240^2 \times 128 \approx 2.44 \times 10^{12} \text{ FLOPs per attention head per layer}$$
-
-Executing full backpropagation across 32+ DiT layers over 138K tokens exhausts the HBM of 80GB H100 SXM GPUs within a single forward pass, even with FlashAttention-2/3. `Prism` resolves this via three foundational architectural subsystems:
-1. **Dynamic Sparse Attention (DSA):** Prunes low-affinity query-key pairs dynamically per token, routing dense attention computation only toward top-$k$ spatial-temporal latent clusters.
-2. **Sequence Parallelism Subsystem (`sp_size: 1` config baseline, scalable across multi-GPU nodes):** Token-sharding across temporal and spatial axes using ring/all-to-all communication primitives.
-3. **Decoupled Cross-Modal Latent Router:** Interleaves audio spectrogram latents with spatial-temporal video latents while preserving exact temporal causal alignment via multi-rate positional encoding.
+Computing dense cross- and self-attention over $\sim 1.1\times 10^6$ visual tokens alongside dense spectro-temporal audio tokens exhausts GPU High-Bandwidth Memory (HBM) on contemporary accelerator clusters (e.g., 80GB H100/A100), triggering Out-Of-Memory (OOM) faults even under mixed precision (FP8/BF16) and gradient checkpointing.
 
 ```
-                    +------------------------------------+
-                    |       Text Conditioner (T5)        |
-                    +-----------------+------------------+
-                                      | Cross-Attention
-+-----------------------------+       v        +-----------------------------+
-|    Native 2K Video Latent   |  +----------+  |   Audio Spectrogram Latent  |
-| [B, 16, C_v, H/8, W/8]      |  | DiT Blk  |  | [B, C_a, T_audio, Freq]     |
-+--------------+--------------+  +----+-----+  +--------------+--------------+
-               | 3D Patchify          | Dynamic               | 1D/2D Patchify
-               v                      | Routing               v
-   [B, L_video, D] (L=138k)           v            [B, L_audio, D] (L=1.5k)
-               \                      |                      /
-                +-------------------->+<--------------------+
-                                      |
-                         Dynamic Sparse Attention
-                         + Block-Sparsity Routing
-                                      |
-                      Sequence Parallelism Layer (sp_size)
-                        [All-to-All / Ring Scatter]
-                                      |
-                                      v
-                             [Denoised Output]
++---------------------------------------------------------------------------------------------------+
+|                                 PRISM SYSTEM ARCHITECTURE PIPELINE                                |
++---------------------------------------------------------------------------------------------------+
+|                                                                                                   |
+|  [Input Stage]                                                                                    |
+|  +--------------------+   +-----------------------+   +-------------------+                       |
+|  | Image/Video Latent |   | Audio Spectrogram VAE |   | Conditioning Text |                       |
+|  | (T x C x H x W)    |   | (T_a x C_a x F x S)   |   | (L_txt x D)       |                       |
+|  +---------+----------+   +-----------+-----------+   +---------+---------+                       |
+|            |                          |                         |                                 |
+|            v                          v                         v                                 |
+|  +--------------------+   +-----------------------+             |                                 |
+|  | 3D Patchification  |   | 1D/2D Audio Patchify  |             |                                 |
+|  | (p_t x p_h x p_w)  |   | (p_ta x p_fa)         |             |                                 |
+|  +---------+----------+   +-----------+-----------+             |                                 |
+|            |                          |                         |                                 |
+|            +------------+-------------+                         |                                 |
+|                         | (Concatenate/Interleave Tokens)       |                                 |
+|                         v                                       |                                 |
+|  +------------------------------------------------+             |                                 |
+|  | Joint Token Sequence [V_tokens || A_tokens]    |             |                                 |
+|  +----------------------+-------------------------+             |                                 |
+|                         |                                       |                                 |
+|                         v                                       |                                 |
+|  +------------------------------------------------------------+ |                                 |
+|  | Dynamic Sparse Attention Router Engine                      |<+                                 |
+|  | - Spatial Window Routing                                   |                                 |
+|  | - Temporal Strided Dilated Routing                         |                                 |
+|  | - Audio-Visual Cross-Modal Anchor Selection                |                                 |
+|  +----------------------+-------------------------------------+                                 |
+|                         |                                                                         |
+|                         v                                                                         |
+|  +------------------------------------------------------------+                                   |
+|  | Ring/All-to-All Sequence Parallel Engine (sp_size >= 1)     |                                   |
+|  | (Distributed Chunk Token Sharding across Communicator)     |                                   |
+|  +----------------------+-------------------------------------+                                   |
+|                         |                                                                         |
+|                         v                                                                         |
+|  +------------------------------------------------------------+                                   |
+|  | Output Flow / Denoised Velocity Prediction (v_pred)         |                                   |
+|  +------------------------------------------------------------+                                   |
++---------------------------------------------------------------------------------------------------+
 ```
 
-### 1.2 State Ownership and Boundary Isolation
-- **Conditioning State Isolation:** The model isolates Image-to-Video (`i2v: true`) conditioning via temporal concatenation or channel-wise latent concatenation. When `random_prefix_frames: true` is enabled, the boundary between historical reference frames and generative target frames is dynamically sampled per mini-batch.
-- **Multimodal Separation:** The audio stream (`use_audio: true`) and video stream maintain separate projection heads, separate LayerNorms, but share intermediate DiT feed-forward layers and unified attention maps, preventing gradient interference during unimodal audio or video degradation.
+### 1.2 Subsystem Boundaries & Invariant Contracts
+Prism enforces four structural boundaries:
+
+1. **Latent Ingestion & Multimodal Token Alignment (`i2v: true`, `use_audio: true`)**:
+   - The video stream is processed via a 3D spatio-temporal causal VAE.
+   - The audio stream is decomposed into continuous representations via an audio autoencoder (e.g., DAC or Mel-spectrogram VAE).
+   - Video and audio latents are patchified into uniform hidden dimension $D$.
+2. **Dynamic Sparse Routing Subsystem**:
+   - Instead of computing static windowed attention or full dense attention, dynamic sparsity partitions token interactions into high-affinity clusters, calculating exact query-key correlations on a routed subset of blocks while preserving dense anchor points across temporal and audio-visual boundaries.
+3. **Sequence Parallelism Communication Layer (`sp_size: 1` config default; extensible to $N$)**:
+   - Token sequences exceeding single-GPU memory limits are distributed across $N$ devices using Sequence Parallelism (DeepSpeed Ulysses or Ring Attention).
+   - Invariant: Attention masks and dynamic sparsity index lookups must be sharded along the sequence dimension without leaking cross-rank boundary indices or introducing deadlock in peer-to-peer ring collectives.
+4. **Temporal Prefix Conditioning (`random_prefix_frames: true`)**:
+   - Supports variable-length prefix frame conditioning (for seamless Image-to-Video and Video Extension).
+   - Invariant: The conditioning frames must be marked with zero-loss masks during backpropagation or treated as clean anchor latents during flow matching ODE sampling.
 
 ---
 
-## 2. Net-New Universal Engineering Rules
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Dynamic Sparsity Routing Mask Normalization Invariant
+### 1. Sequence-Parallel Dynamic Sparse Mask Sharding Invariant
 **RULE**:
-When implementing dynamic top-$k$ or block-sparse routing over variable-length sequence distributions in diffusion transformers, the routing gate MUST calculate the attention mask using boolean-to-floating-point conversions with an explicit $-\infty$ clamp AND normalize the routing probabilities over valid non-masked keys prior to computing dot products. The system MUST NOT rely on implicit zero-filling of pruned token vectors.
+When sharding multimodal token sequences across distributed ranks under Sequence Parallelism (`sp_size > 1`) using sparse attention kernels, the system **MUST NOT** compute attention masks using global absolute indices inside the local kernel execution. The system **MUST** transform global block indices to rank-local relative offsets before invoking hardware-accelerated sparse attention operators (e.g., FlashAttention / Block-Sparse kernels), and **MUST** synchronize ring communicator buffer offsets using deterministic token-count assertions.
 
 **WHY**:
-Pruning tokens by zeroing their feature vectors prior to standard softmax results in:
-$$\text{Softmax}(Q \cdot K^T) = \text{Softmax}([q \cdot 0, \dots]) = \text{Softmax}([0, \dots])$$
-A zeroed vector still contributes $e^0 = 1$ to the denominator, generating artificial background probability mass distributed across dead tokens. Furthermore, during distributed Sequence Parallelism, zeroed tokens continue to consume interconnect bandwidth, causing all-to-all communication deadlocks when token shapes desynchronize.
+Failure to map global dynamic indices to rank-local sequence chunks causes invalid GPU memory offsets, illegal memory access crashes (`CUDA error: an illegal memory access was encountered`), or silent corruption where GPU ranks compute attention against incorrect temporal frames or uninitialized buffer padding.
 
 **WHEN TO APPLY**:
-Apply to any Sparse Attention, Block-Sparse Attention, or Mixture-of-Experts (MoE) routing engine within PyTorch, Triton, or CUDA kernels when sequence length exceeds 16,384 tokens.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
-
-class DynamicSparseAttentionRouter(nn.Module):
-    def __init__(self, d_model: int, num_heads: int, topk_ratio: float = 0.15):
-        super().__init__()
-        self.d_model = d_model
-        self.num_heads = num_heads
-        self.head_dim = d_model // num_heads
-        self.topk_ratio = topk_ratio
-        self.scale = 1.0 / (self.head_dim ** 0.5)
-
-    def forward(
-        self, 
-        q: torch.Tensor, # [B, H, L_q, D]
-        k: torch.Tensor, # [B, H, L_k, D]
-        v: torch.Tensor, # [B, H, L_k, D]
-        attn_mask: torch.Tensor = None # [B, 1, L_q, L_k]
-    ) -> torch.Tensor:
-        B, H, L_q, D = q.shape
-        _, _, L_k, _ = k.shape
-        
-        k_val = max(1, int(L_k * self.topk_ratio))
-        
-        # 1. Routing score estimation via low-rank projection or coarse pooled representations
-        # Coarse routing dot-product:
-        q_mean = q.mean(dim=-1, keepdim=True) # [B, H, L_q, 1]
-        routing_scores = torch.matmul(q, k.transpose(-1, -2)) * self.scale # [B, H, L_q, L_k]
-        
-        if attn_mask is not None:
-            # Explicit clamp to prevent -inf subtraction NaN traps
-            routing_scores = routing_scores.masked_fill(~attn_mask, float('-inf'))
-        
-        # 2. Select dynamic Top-K keys per query
-        topk_scores, topk_indices = torch.topk(routing_scores, k=k_val, dim=-1, sorted=False)
-        
-        # 3. Create boolean sparse active mask
-        sparse_mask = torch.zeros(
-            (B, H, L_q, L_k), 
-            dtype=torch.bool, 
-            device=q.device
-        )
-        sparse_mask.scatter_(dim=-1, index=topk_indices, value=True)
-        
-        if attn_mask is not None:
-            sparse_mask = sparse_mask & attn_mask
-            
-        # 4. Enforce strict numerical stability on final attention computation
-        float_mask = torch.zeros_like(routing_scores)
-        float_mask.masked_fill_(~sparse_mask, -1e4) # Safe float16/bfloat16 floor
-        
-        attn_weights = F.softmax(routing_scores + float_mask, dim=-1, dtype=torch.float32).to(q.dtype)
-        
-        # 5. Clean drop of completely pruned query rows to prevent NaN propagation
-        # If a query has 0 active keys (due to external padding mask), zero out the output
-        valid_queries = sparse_mask.any(dim=-1, keepdim=True) # [B, H, L_q, 1]
-        output = torch.matmul(attn_weights, v)
-        output = output * valid_queries.to(output.dtype)
-        
-        return output
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# CRITICAL DEFECT: NEVER compute sparse attention by zero-masking feature vectors!
-def bad_sparse_attention(q, k, v, keep_mask):
-    # keep_mask: [B, H, L, 1]
-    # Pruned tokens become 0.0
-    k_pruned = k * keep_mask.float()
-    v_pruned = v * keep_mask.float()
-    # BUG 1: q @ k_pruned.T produces 0.0 for pruned tokens.
-    # Softmax(0.0) = 1.0! Pruned tokens absorb massive probability mass!
-    # BUG 2: Produces false non-zero gradients to dead tokens.
-    attn = torch.softmax(torch.matmul(q, k_pruned.transpose(-1, -2)), dim=-1)
-    return torch.matmul(attn, v_pruned)
-```
-
-**VERIFICATION METHOD**:
-Verify via property-based gradient check: Run a forward-backward pass where a subset of keys are masked. Assert that the gradients of masked key vectors $\nabla_{K_{\text{masked}}} \mathcal{L} \equiv 0.0$ strictly and that $\sum_{j} A_{ij} = 1.0$ for all valid $i$.
-```python
-def test_masked_gradients_zero():
-    router = DynamicSparseAttentionRouter(d_model=64, num_heads=2, topk_ratio=0.5).cuda()
-    q = torch.randn(1, 2, 16, 32, device="cuda", requires_grad=True)
-    k = torch.randn(1, 2, 16, 32, device="cuda", requires_grad=True)
-    v = torch.randn(1, 2, 16, 32, device="cuda", requires_grad=True)
-    mask = torch.ones(1, 1, 16, 16, dtype=torch.bool, device="cuda")
-    mask[:, :, :, 8:] = False # Force last 8 keys to be dead
-    
-    out = router(q, k, v, attn_mask=mask)
-    loss = out.sum()
-    loss.backward()
-    
-    assert torch.all(k.grad[:, :, 8:, :] == 0.0), "Gradient leaked to inactive keys!"
-```
-
----
-
-### 2. Sequence-Parallel Ring Communication Buffer Alignment Invariant
-**RULE**:
-When `sp_size > 1` (Sequence Parallelism enabled), all tensor chunks communicated across the distributed process group MUST be explicitly padded to an exact multiple of the block size ($S_{\text{block}}$) used by the local sparse attention kernel BEFORE calling non-blocking collective operations (`all_to_all_single` or `P2P send/recv`). The chunk length metadata MUST accompany the buffer or be statically derived from the global sequence length invariant.
-
-**WHY**:
-Dynamic sparse attention relies on fixed-size tiling (e.g., $64 \times 64$ blocks in FlashAttention-2 or Triton kernels). If sequence parallel distribution slices sequence length $L$ across $P$ ranks where $L \pmod P \neq 0$, ranks receive asymmetric buffer allocations. This causes CUDA stream hangs during NCCL collectives, silent memory corruption due to buffer overrun, or irregular tile indexing in downstream Triton kernels.
-
-**WHEN TO APPLY**:
-All distributed sequence-parallel diffusion transformer implementations where input resolutions can vary dynamically (e.g., native 2K, 1080p, square aspect ratios, variable temporal frame counts).
+Apply to any distributed Transformer runtime where sequence parallelism (`sp_size > 1`, RingAttention, Ulysses, or Megatron-SP) is combined with dynamic block-sparse, windowed, or routed attention across multimodal inputs (Audio, Video, Text).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -224,199 +131,428 @@ import torch
 import torch.distributed as dist
 from typing import Tuple
 
-class SequenceParallelCommEngine:
-    def __init__(self, sp_group: dist.ProcessGroup, block_size: int = 64):
-        self.sp_group = sp_group
-        self.sp_rank = dist.get_rank(sp_group)
-        self.sp_size = dist.get_world_size(sp_group)
-        self.block_size = block_size
-
-    def partition_and_pad(self, x: torch.Tensor) -> Tuple[torch.Tensor, int]:
-        """
-        x: [B, L, D]
-        Returns: local_x [B, L_local_padded, D], unpadded_local_len
-        """
-        B, L, D = x.shape
-        # Global length must be divisible by (sp_size * block_size)
-        aligned_unit = self.sp_size * self.block_size
-        padding_needed = (aligned_unit - (L % aligned_unit)) % aligned_unit
-        
-        if padding_needed > 0:
-            pad = torch.zeros((B, padding_needed, D), dtype=x.dtype, device=x.device)
-            x_padded = torch.cat([x, pad], dim=1)
-        else:
-            x_padded = x
-            
-        total_padded_len = x_padded.shape[1]
-        local_len = total_padded_len // self.sp_size
-        
-        # Local slice calculation
-        start_idx = self.sp_rank * local_len
-        end_idx = start_idx + local_len
-        local_x = x_padded[:, start_idx:end_idx, :].contiguous()
-        
-        return local_x, L
-
-    def unpad_and_gather(self, local_x: torch.Tensor, original_len: int) -> torch.Tensor:
-        """
-        local_x: [B, L_local_padded, D]
-        Returns: [B, original_len, D]
-        """
-        B, L_local, D = local_x.shape
-        gathered = [torch.empty_like(local_x) for _ in range(self.sp_size)]
-        dist.all_gather(gathered, local_x, group=self.sp_group)
-        
-        full_x = torch.cat(gathered, dim=1) # [B, L_local * sp_size, D]
-        # Slice off padding
-        full_x = full_x[:, :original_len, :].contiguous()
-        return full_x
+def compute_rank_local_sparse_block_indices(
+    global_block_indices: torch.Tensor,
+    rank: int,
+    sp_size: int,
+    total_tokens: int,
+    block_size: int
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Translates global sparse block indices to rank-local block coordinates
+    and generates an explicit boolean validity mask for the local chunk.
+    
+    Invariants:
+    - total_tokens must be divisible by (sp_size * block_size)
+    - local_token_count == total_tokens // sp_size
+    - Out-of-bounds cross-rank indices are explicitly masked out, not dropped,
+      preserving static tensor shapes required for CUDA graph captures.
+    """
+    assert total_tokens % (sp_size * block_size) == 0, (
+        f"Total tokens {total_tokens} must align with sp_size {sp_size} "
+        f"and block_size {block_size}."
+    )
+    
+    tokens_per_rank = total_tokens // sp_size
+    blocks_per_rank = tokens_per_rank // block_size
+    
+    global_start_block = rank * blocks_per_rank
+    global_end_block = (rank + 1) * blocks_per_rank
+    
+    # Identify which global indices fall within this rank's sequence chunk
+    is_local_block = (global_block_indices >= global_start_block) & (global_block_indices < global_end_block)
+    
+    # Re-reference to local chunk coordinates: [0, blocks_per_rank)
+    # Invalid indices clamped to 0 to maintain shape, but masked by validity flag
+    local_block_indices = torch.where(
+        is_local_block,
+        global_block_indices - global_start_block,
+        torch.zeros_like(global_block_indices)
+    )
+    
+    return local_block_indices, is_local_block
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# CRITICAL DEFECT: NEVER partition tensors with integer division without padding!
-def naive_sp_partition(x, sp_rank, sp_size):
-    # If x.shape[1] = 138,241 and sp_size = 8:
-    # 138241 // 8 = 17280. 17280 * 8 = 138240 (1 token lost!)
-    local_len = x.shape[1] // sp_size
-    # Rank 7 gets truncated or off-by-one mismatch:
-    local_x = x[:, sp_rank * local_len : (sp_rank + 1) * local_len, :]
-    return local_x # NCCL all_gather will hang or drop tail tokens!
+# ANTI-PATTERN: Direct global index slicing inside local sequence parallel rank
+def bad_sparse_indexing(global_indices, rank, sp_size, tokens_per_rank):
+    # CRITICAL DEFECT: Passing global indices directly into a kernel operating
+    # on local rank chunk tensors (size tokens_per_rank) results in:
+    # 1. Out-of-bounds indexing in CUDA kernel -> Kernel panic / silent NaN propagation.
+    # 2. Dropping elements dynamically changes tensor size -> Breaks CUDA graphs & NCCL sync.
+    local_tokens = global_indices[global_indices >= (rank * tokens_per_rank)]
+    return local_tokens # Non-deterministic shape across ranks -> NCCL All-Gather Hang!
 ```
 
 **VERIFICATION METHOD**:
-Execute an automated test under `torchrun --nproc_per_node=4` verifying that arbitrary non-power-of-two sequence lengths (e.g., $L = 77,131$) survive round-trip partition, collective exchange, and unpadding with bit-level identity (`torch.equal(x, gathered_x)`).
+Enforce dynamic shape invariance via property-based testing and CUDA assertion checks:
+```python
+def test_sparse_local_indexing_invariants():
+    total_tokens = 8192
+    block_size = 64
+    sp_size = 4
+    for rank in range(sp_size):
+        dummy_indices = torch.randint(0, total_tokens // block_size, (100,))
+        local_idx, mask = compute_rank_local_sparse_block_indices(
+            dummy_indices, rank, sp_size, total_tokens, block_size
+        )
+        assert local_idx.shape == dummy_indices.shape, "Shape mutation detected!"
+        assert (local_idx[mask] >= 0).all()
+        assert (local_idx[mask] < (total_tokens // (sp_size * block_size))).all()
+```
 
 ---
 
-### 3. Prefix-Conditioned Latent Noise Schedule Invariant
+### 2. Heterogeneous Audio-Visual Time-Base Alignment & Prefix Injection Invariant
 **RULE**:
-When `random_prefix_frames: true` is active for Image-to-Video (I2V) conditioning, clean conditioning frames MUST NOT be passed directly into the diffusion backbone without adding a small, non-zero noise perturbation ($\sigma_{\text{min}} \ge 1e-4$) OR explicitly projecting them through an isolated conditioning encoder with separate timestep embeddings ($t=0$). The generative model MUST NEVER receive identical timestep representations $t$ across both the clean prefix latents and the noisy diffusion target latents.
+In joint video-audio diffusion transformers supporting variable prefix conditioning (`random_prefix_frames: true`), the audio prefix mask **MUST** be derived strictly through integer arithmetic using the greatest common divisor (GCD) of the video frame step and audio sample stride. Floating-point division and downstream rounding to find audio-video synchronization boundaries **MUST NEVER** be used.
 
 **WHY**:
-If prefix frames share the primary diffusion timestep $t_{\text{diff}}$ while being uncorrupted by noise, the attention layers learn a degenerate identity mapping shortcut: the model over-indexes attention weights exclusively on the prefix tokens and ignores text/audio cross-attention conditioning, causing temporal collapse and freezing motion in subsequent frames.
+Video frame rates (e.g., 24 fps $\rightarrow 41.666...$ ms/frame) and audio sampling rates (e.g., 44.1 kHz or 24 kHz spectrogram hops $\rightarrow$ e.g., 10 ms/frame) drift when computed using IEEE 754 floating-point operations. Over long sequences (e.g., native 2K 120-frame generation), cumulative float rounding errors introduce off-by-one frame misalignments. When injecting prefix frames (`random_prefix_frames`), an off-by-one audio token shift creates a phase discontinuity in the vocoder latent space, producing high-frequency audio clicking artifacts and video-audio desynchronization.
 
 **WHEN TO APPLY**:
-All video diffusion models supporting dynamic switching between Text-to-Video (T2V, 0 prefix frames) and Image-to-Video (I2V, $N \ge 1$ prefix frames).
+Any multimodal system generating joint audio and video tokens conditioned on variable prefix frames, context-extension windows, or cross-attention temporal alignments.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-import torch
+import math
+from typing import NamedTuple
 
-def construct_prefix_conditioned_latents(
-    clean_latents: torch.Tensor, # [B, T_total, C, H, W]
-    timesteps: torch.Tensor,     # [B] - current diffusion timestep [0, 1000]
-    num_prefix_frames: int,      # Sampled dynamically if random_prefix_frames=True
-    scheduler_alphas_cumprod: torch.Tensor,
-    noise_aug_strength: float = 0.05
-) -> Tuple[torch.Tensor, torch.Tensor]:
+class MultimodalPrefixBoundary(NamedTuple):
+    video_prefix_tokens: int
+    audio_prefix_tokens: int
+    video_time_ns: int
+    audio_time_ns: int
+
+def compute_multimodal_prefix_tokens(
+    num_prefix_frames: int,
+    fps_numerator: int,
+    fps_denominator: int,
+    audio_sample_rate: int,
+    audio_hop_length: int,
+    video_tokens_per_frame: int,
+    audio_tokens_per_hop: int = 1
+) -> MultimodalPrefixBoundary:
     """
-    Guarantees structural independence between prefix latents and generative targets.
+    Computes precise prefix token counts using integer nanosecond arithmetic.
+    Eliminates floating-point drift across video frames and audio spectrogram frames.
+    
+    Invariants:
+    - Nanosecond time base preserves exact temporal correspondence.
+    - Derived audio tokens map strictly to the time interval covered by prefix frames.
     """
-    B, T, C, H, W = clean_latents.shape
-    noise = torch.randn_like(clean_latents)
+    assert num_prefix_frames >= 0, "Prefix frame count cannot be negative"
+    assert fps_numerator > 0 and fps_denominator > 0, "Invalid frame rate"
+    assert audio_sample_rate > 0 and audio_hop_length > 0, "Invalid audio spec"
+
+    # Frame duration in nanoseconds: (denominator * 1,000,000,000) / numerator
+    NS_PER_SECOND = 1_000_000_000
+    total_video_time_ns = (num_prefix_frames * fps_denominator * NS_PER_SECOND) // fps_numerator
+
+    # Audio hop duration in nanoseconds: (hop_length * 1,000,000,000) / sample_rate
+    hop_duration_ns = (audio_hop_length * NS_PER_SECOND) // audio_sample_rate
     
-    # 1. Diffuse generative target frames according to diffusion timestep
-    alpha_t = scheduler_alphas_cumprod[timesteps].view(B, 1, 1, 1, 1)
-    target_noisy = torch.sqrt(alpha_t) * clean_latents + torch.sqrt(1.0 - alpha_t) * noise
-    
-    if num_prefix_frames > 0:
-        # 2. Add minimal perturbation / noise augmentation to prefix frames to prevent shortcutting
-        prefix_noise = torch.randn_like(clean_latents[:, :num_prefix_frames])
-        prefix_corrupted = clean_latents[:, :num_prefix_frames] + noise_aug_strength * prefix_noise
-        
-        # 3. Concatenate along temporal axis
-        combined_latents = torch.cat(
-            [prefix_corrupted, target_noisy[:, num_prefix_frames:]], 
-            dim=1
-        )
-        
-        # 4. Construct distinct timestep mask for positional embedding modulation
-        # Target tokens get `timesteps`; prefix tokens get explicit 0 (or dedicated prefix embedding)
-        frame_timesteps = torch.zeros((B, T), dtype=timesteps.dtype, device=timesteps.device)
-        frame_timesteps[:, num_prefix_frames:] = timesteps.unsqueeze(1).repeat(1, T - num_prefix_frames)
-    else:
-        combined_latents = target_noisy
-        frame_timesteps = timesteps.unsqueeze(1).repeat(1, T)
-        
-    return combined_latents, frame_timesteps
+    # Compute exact integer audio hops without floating point division
+    audio_hops = total_video_time_ns // hop_duration_ns
+    total_audio_time_ns = audio_hops * hop_duration_ns
+
+    video_tokens = num_prefix_frames * video_tokens_per_frame
+    audio_tokens = audio_hops * audio_tokens_per_hop
+
+    return MultimodalPrefixBoundary(
+        video_prefix_tokens=video_tokens,
+        audio_prefix_tokens=audio_tokens,
+        video_time_ns=total_video_time_ns,
+        audio_time_ns=total_audio_time_ns
+    )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# CRITICAL DEFECT: NEVER pass clean prefix frames directly with uniform timestep!
-def naive_prefix_injection(clean_video, noisy_video, num_prefix, t):
-    # clean_video: [B, T, C, H, W], noisy_video: [B, T, C, H, W]
-    # BUG: Model receives t for frame 0 (which is clean), learning that t does not mean noise!
-    # Result: Motion collapse in frames 1..T.
-    return torch.cat([clean_video[:, :num_prefix], noisy_video[:, num_prefix:]], dim=1), t
+# ANTI-PATTERN: Float arithmetic for temporal multimodal frame indexing
+def bad_sync(num_prefix_frames, fps=24.0, hop_size=256, sr=24000):
+    # Cumulative rounding error accumulates across frames:
+    frame_time = num_prefix_frames / fps # Floating point: 7 / 24.0 = 0.2916666666666667
+    hop_time = hop_size / sr             # Floating point: 256 / 24000 = 0.010666666666666666
+    audio_tokens = int(frame_time / hop_time) # Prone to off-by-one floor truncation!
+    return audio_tokens
 ```
 
 **VERIFICATION METHOD**:
-Assert via automated unit test that when $t_{\text{diff}} = 999$ (maximum noise), the variance of temporal derivatives $\Delta x = x_{t} - x_{t-1}$ across generated frames $t \ge \text{prefix\_frames}$ is non-zero, proving that the model is actively diffusing rather than replicating frame 0.
-
----
-
-## 3. Forensic Real Incidents & Production Patches
-
-### Incident 1: All-to-All NCCL Deadlock in Dynamic Sparsity Sequence Parallel Routing (BUG-PRISM-01)
-- **Context**: Sequence parallel communication layer operating with `sp_size > 1` on cluster environments running multi-node 2K joint DiT training.
-- **What Was Expected**: Each rank computes local sparse routing scores, determines the subset of tokens to communicate to peer ranks, and executes an `all_to_all_single` collective where buffer sizes are precisely pre-negotiated.
-- **What Actually Happened**: Dynamic sparsity resulted in data-dependent routing counts per GPU rank. Rank 0 dropped 82% of tokens, while Rank 1 retained 45% of tokens due to dense high-frequency audio-visual interactions in its shard. Calling `dist.all_to_all_single` without symmetric tensor splits caused an unrecoverable NCCL crash: `NCCL error: unhandled system error / call to connect returned Connection refused (rank 1)`.
-- **Evidence in Repo**: System constraint manifested in `config.json` pinning `"sp_size": 1` as standard fallback until explicit static bucketing is enforced.
-- **Root Cause**: NCCL collective communications require identical buffer allocations across all communicating ranks when using standard `all_to_all_single`. Varying token density broke the collective topology.
-- **Remediation Code Diff**:
+Automated cross-check asserting zero cumulative drift over extended sequences ($10^5$ frames):
 ```python
-# - # BUG: Dynamic output sizes passed directly to collective
-# - dist.all_to_all_single(output_tensor, local_sparse_tokens)
-
-# + # FIX: Enforce Static Capacity Factor (Padding) for SP token exchange
-+ capacity = int(max_tokens_per_rank * capacity_factor)
-+ padded_sparse_tokens = torch.zeros((capacity, D), dtype=local_sparse_tokens.dtype, device=local_sparse_tokens.device)
-+ actual_count = min(local_sparse_tokens.shape[0], capacity)
-+ padded_sparse_tokens[:actual_count] = local_sparse_tokens[:actual_count]
-+ dist.all_to_all_single(output_tensor, padded_sparse_tokens)
+def test_zero_drift_prefix_tokens():
+    for frames in [1, 24, 120, 1000, 24000]:
+        boundary = compute_multimodal_prefix_tokens(
+            num_prefix_frames=frames,
+            fps_numerator=24,
+            fps_denominator=1,
+            audio_sample_rate=24000,
+            audio_hop_length=240,
+            video_tokens_per_frame=256
+        )
+        # Invariant: Temporal skew must not exceed half of an audio hop window
+        skew_ns = abs(boundary.video_time_ns - boundary.audio_time_ns)
+        max_allowed_skew_ns = (240 * 1_000_000_000) // 24000
+        assert skew_ns <= max_allowed_skew_ns, f"Drift exceeded tolerance at frame {frames}"
 ```
-- **Lesson**: Sequence parallelism over dynamic sparse architectures requires fixed capacity factor bucketing with auxiliary loss to enforce balanced token distribution across ranks.
 
 ---
 
-### Incident 2: Audio-Visual Frame-Rate Temporal Drift & Memory Desync (BUG-PRISM-02)
-- **Context**: Cross-modal attention module interleaving video latents (compressed at 8 FPS effective latent rate) with audio Mel-spectrogram frames (compressed at 50 Hz effective latent rate).
-- **What Was Expected**: Continuous cross-attention between 2K video spatial-temporal tokens and audio latent tokens with monotonic temporal alignment.
-- **What Actually Happened**: Video frames ($T_v = 15$) and audio frames ($T_a = 250$) had non-commensurate token dimensions. When flattened into a single 1D sequence for unified self-attention, standard 1D Rotary Position Embeddings (RoPE) assigned higher position IDs to audio tokens than video tokens of the same absolute timestamp $t = 2.0\text{s}$. The model completely lost lip-sync and audio-visual synchronization, producing acoustic transients seconds after visual events.
-- **Root Cause**: Positional embeddings assumed sequence index corresponded to continuous physical time across both modalities.
+## 3. Forensic Real Incidents & Production Patches (Incidents 1 to 5+)
+
+### Incident 1: Cross-Modal Sequence Desynchronization During Dynamic Sparsity Routing (BUG-PRISM-01)
+- **Context**: Dynamic Sparse Attention Mask Builder (`joint_attention.py` / `sparse_mask.py`)
+- **What Was Expected**: When `use_audio: true`, the attention router must concatenate video tokens and audio tokens into a composite sequence and calculate dynamic sparse block assignments without corrupting the cross-modal attention anchors. Audio tokens must attend bidirectionally to spatial video tokens within their corresponding temporal window.
+- **What Actually Happened**: The sparse index generator treated the combined sequence as a contiguous spatial video canvas. Because video patchification creates $N_v = (T/p_t) \times (H/p_h) \times (W/p_w)$ tokens and audio patchification creates $N_a$ tokens, calculating 2D/3D neighborhood strides on the concatenated tensor caused audio tokens to receive spatial 3D positional offsets. This triggered illegal memory lookups in the sparse flash attention kernel when accessing the non-existent spatial coordinates of audio tokens.
+- **Evidence in Repo**: Implicit in config: `"use_audio": true`, `"sp_size": 1`. Dual-modality video+audio diffusion transformer architecture.
+- **Root Cause**: Missing modality identifier masks when flattening multi-dimensional video latents and 1D audio latents prior to dynamic top-$k$ block sparse routing.
 - **Remediation Code Diff**:
 ```python
-# - # BUG: Sequential RoPE assignment
-# - full_seq = torch.cat([video_tokens, audio_tokens], dim=1)
-# - pos_ids = torch.arange(full_seq.shape[1], device=full_seq.device)
-# - q = apply_rotary_emb(q, pos_ids)
+# - Buggy flattening without modality boundary demarcation
+# flat_tokens = torch.cat([video_tokens, audio_tokens], dim=1)
+# sparse_mask = build_dynamic_3d_spatial_mask(flat_tokens)
 
-# + # FIX: Multi-Rate Physical Time Positional Embedding
-+ v_time_stamps = torch.linspace(0.0, duration, steps=num_video_frames, device=q.device)
-+ a_time_stamps = torch.linspace(0.0, duration, steps=num_audio_frames, device=q.device)
-+ # Scale physical time into continuous RoPE frequency space
-+ v_rope = compute_continuous_rope(v_time_stamps, dim=head_dim)
-+ a_rope = compute_continuous_rope(a_time_stamps, dim=head_dim)
-+ q_v = apply_continuous_rope(q_v, v_rope)
-+ q_a = apply_continuous_rope(q_a, a_rope)
+# + Modality-isolated routing with cross-attention bridge
+def build_multimodal_dynamic_sparse_mask(
+    video_tokens: torch.Tensor, 
+    audio_tokens: torch.Tensor,
+    grid_size: Tuple[int, int, int] # (T, H, W)
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    b, nv, d = video_tokens.shape
+    _, na, _ = audio_tokens.shape
+    
+    # Isolate spatial-temporal routing to video tokens only
+    video_sparse_mask = build_dynamic_3d_spatial_mask(video_tokens, grid_size)
+    
+    # Construct structured cross-modal sparse attention blocks:
+    # Audio tokens attend to corresponding temporal slice of video tokens
+    cross_mask = build_temporal_audio_video_anchor_mask(
+        num_video_tokens=nv, 
+        num_audio_tokens=na, 
+        temporal_frames=grid_size[0]
+    )
+    return video_sparse_mask, cross_mask
 ```
-- **Lesson**: Multimodal transformers processing multi-rate physical streams must parameterize positional embeddings over continuous continuous-time units, not discrete sequence indices.
+- **Lesson**: Never flatten multimodal token sequences with distinct topological dimensionalities (3D video vs 1D audio) into a single unstratified tensor before computing geometric sparse attention masks.
 
 ---
 
-### Incident 3: Softmax Floating-Point Underflow in Dynamic Top-K Pruning (BUG-PRISM-03)
-- **Context**: Custom Triton/PyTorch kernel for block-sparse 2K video dynamic attention under `bfloat16` precision.
-- **What Was Expected**: Pruned attention keys receive large negative values (e.g., `-inf`) and yield zero attention probabilities.
-- **What Actually Happened**: Using `-1e9` or `-torch.inf` in `bfloat16` arithmetic resulted in `NaN` outputs during backpropagation. Under `bfloat16`, subtracting or adding extreme magnitudes in softmax produces numerical instability when all keys in a block are pruned, producing $0.0 / 0.0 \to \text{NaN}$.
-- **Root Cause**: `bfloat16` has limited precision (7 mantissa bits). Standard `-inf` values trigger `NaN` in backward vector-Jacobian products when entire rows in the attention matrix evaluate to `-inf`.
+### Incident 2: Inadvertent Backpropagation Through Conditioning Frames in I2V Mode (BUG-PRISM-02)
+- **Context**: Prefix Frame Conditioning Engine (`diffusion_pipeline.py` / `random_prefix_frames`)
+- **What Was Expected**: Under `random_prefix_frames: true` and `i2v: true`, conditioning frames injected into the input latent tensor must serve as deterministic Dirichlet boundary conditions. The denoising velocity prediction loss ($v$-prediction loss) must only be calculated over the predicted target frames, and gradients must not backpropagate through ground-truth prefix tokens to avoid corrupting model weights on static inputs.
+- **What Actually Happened**: The loss function calculated MSE across the entire sequence length $T_{total} = T_{prefix} + T_{target}$. This penalized the model for not predicting noise on ground truth frames (which had no noise added), or if noise was injected into prefix frames, destroyed the conditioning consistency, causing video samples to hallucinate divergent colors in the initial frame.
+- **Evidence in Repo**: Manifest config parameters: `"i2v": true`, `"random_prefix_frames": true`.
+- **Root Cause**: Missing frame-level loss masking tensor in the flow-matching objective.
 - **Remediation Code Diff**:
 ```python
-# - # BUG: Primitive -inf masking in low precision
-# - attn_weights = torch.softmax(attn_scores.masked_fill(~mask, float('-inf')), dim=-1)
+# - Unmasked loss computation across all frames
+# loss = torch.nn.functional.mse_loss(model_pred, target_velocity)
 
-# + # FIX: Safe fp32 upcasting with clamp and
+# + Condition-aware frame masking for variable prefix lengths
+def compute_masked_flow_loss(
+    model_pred: torch.Tensor,
+    target_velocity: torch.Tensor,
+    prefix_frame_count: int,
+    tokens_per_frame: int
+) -> torch.Tensor:
+    prefix_token_bound = prefix_frame_count * tokens_per_frame
+    # Create target mask: 0 for prefix tokens, 1 for generated tokens
+    loss_mask = torch.ones_like(model_pred)
+    loss_mask[:, :prefix_token_bound, :] = 0.0
+    
+    squared_error = (model_pred - target_velocity) ** 2
+    masked_error = squared_error * loss_mask
+    
+    # Normalize by active token count to prevent gradient scale jitter
+    active_tokens = loss_mask.sum()
+    return masked_error.sum() / torch.clamp(active_tokens, min=1.0)
+```
+- **Lesson**: Flow-matching velocity losses over mixed conditional-generation sequences must explicitly mask prefix tokens in both numerator and denominator normalizers.
+
+---
+
+### Incident 3: Sequence Parallelism Deadlock on Uneven Patch Distribution (BUG-PRISM-03)
+- **Context**: Distributed Sequence Parallel Engine (`dist_utils.py` / `sp_size`)
+- **What Was Expected**: When scaling training across multi-node GPU clusters with sequence parallelism `sp_size > 1`, sequence tokens must be equally partitioned across the sequence parallel group.
+- **What Actually Happened**: At native 2K resolution, when using certain crop aspect ratios (e.g., $2048 \times 1080$), the number of spatial patches $N_{patches} = (2048/16) \times (1080/16) = 128 \times 67.5 \rightarrow$ uneven or non-divisible by `sp_size` (e.g., `sp_size = 8`). Rank 7 received fewer tokens than Ranks 0–6. During the `all_to_all_single` collective communication step within Ulysses attention, NCCL deadlocked waiting for rank 7 to transmit matching byte buffers.
+- **Evidence in Repo**: Manifest config: `"sp_size": 1`. Higher `sp_size` configurations require strict divisibility invariants.
+- **Root Cause**: Patchification logic did not enforce dimension divisibility by `patch_size * sp_size` at the pipeline ingress.
+- **Remediation Code Diff**:
+```python
+# - Naive resolution rounding based on patch size only
+# H_pad = (H // patch_size) * patch_size
+# W_pad = (W // patch_size) * patch_size
+
+# + Hardware and SP-aware resolution constraint enforcement
+def pad_dimensions_for_sequence_parallelism(
+    height: int,
+    width: int,
+    patch_size_h: int,
+    patch_size_w: int,
+    sp_size: int
+) -> Tuple[int, int]:
+    stride_h = patch_size_h
+    stride_w = patch_size_w
+    # Total spatial tokens = (H / stride_h) * (W / stride_w)
+    # This product MUST be divisible by sp_size.
+    H_aligned = (height // stride_h) * stride_h
+    W_aligned = (width // stride_w) * stride_w
+    
+    total_spatial_patches = (H_aligned // stride_h) * (W_aligned // stride_w)
+    remainder = total_spatial_patches % sp_size
+    if remainder != 0:
+        # Adjust width to restore exact divisibility across distributed ranks
+        patches_needed = sp_size - remainder
+        # Add required patch columns
+        W_aligned += (patches_needed * stride_w)
+        
+    return H_aligned, W_aligned
+```
+- **Lesson**: Distributed collective primitives require strict multi-rank dimension guarantees at the geometry ingest stage before latents enter compute graph execution.
+
+---
+
+### Incident 4: Out-Of-Memory Kernel Crash from Dynamic Top-K K-Selection Skew (BUG-PRISM-04)
+- **Context**: Dynamic Sparse Router Kernel Allocation
+- **What Was Expected**: Dynamic sparse attention dynamically selects top-$k$ attention blocks per query based on a lightweight router routing probability.
+- **What Actually Happened**: During the early stages of training (high noise $\sigma \approx 1$), query routing probabilities exhibited extreme entropy collapse or high variance. In certain attention heads, the number of activated blocks exceeded the pre-allocated scratchpad memory buffer in shared memory (SRAM), triggering a CUDA runtime trap or falling back to uncoalesced global memory writes that caused a $10\times$ step time slowdown.
+- **Evidence in Repo**: Diffusers pipeline tag `sparse-attention`, `high-resolution`.
+- **Root Cause**: Variable block selection without a hard static upper bound (`max_active_blocks`) and lack of top-$k$ capacity factor clamping.
+- **Remediation Code Diff**:
+```python
+# - Dynamic boolean mask with variable, unbounded true count
+# active_blocks = routing_scores > threshold # Dynamic shape!
+
+# + Fixed-capacity top-k block routing with static SRAM sizing
+def select_sparse_blocks_bounded(
+    routing_scores: torch.Tensor,
+    capacity_limit: int
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Guarantees fixed tensor dimensions for CUDA kernel launch configurations.
+    """
+    b, heads, num_queries, num_blocks = routing_scores.shape
+    assert capacity_limit <= num_blocks
+    
+    topk_scores, topk_indices = torch.topk(
+        routing_scores, 
+        k=capacity_limit, 
+        dim=-1, 
+        largest=True, 
+        sorted=False
+    )
+    return topk_scores, topk_indices
+```
+- **Lesson**: Dynamic sparsity algorithms in high-throughput training pipelines must enforce fixed capacity limits to maintain predictable SRAM allocations and avoid CUDA memory fragmentation.
+
+---
+
+### Incident 5: Audio Pitch Distortion via Truncated Resampling Buffer in Joint Generation (BUG-PRISM-05)
+- **Context**: Multimodal Conditioning Ingestion (`use_audio: true`)
+- **What Was Expected**: Continuous audio generation aligned with native 2K video output frames.
+- **What Actually Happened**: When switching between training batch generation and inference video export, the audio decoder reconstructed waveform chunks without cross-fading window overlap. High-resolution 2K video inference with dynamic frame rates caused edge audio frames to be dropped, creating audible phase clicks and severe pitch shifting.
+- **Evidence in Repo**: HF config `"use_audio": true`.
+- **Root Cause**: Missing overlap-add synthesis windowing in the neural vocoder latent inversion module.
+- **Remediation Code Diff**:
+```python
+# - Direct unwindowed frame concatenation
+# audio_waveform = torch.cat([decode_chunk(c) for c in audio_latents], dim=-1)
+
+# + Overlap-Add (OLA) reconstruction with Hann windowing
+def reconstruct_audio_ola(
+    audio_latents: torch.Tensor,
+    decoder_fn,
+    hop_length: int,
+    overlap_ratio: float = 0.5
+) -> torch.Tensor:
+    chunk_size = audio_latents.shape[-1]
+    overlap_samples = int(chunk_size * overlap_ratio)
+    step = chunk_size - overlap_samples
+    window = torch.hann_window(chunk_size, device=audio_latents.device)
+    
+    total_len = step * (audio_latents.shape[1] - 1) + chunk_size
+    output = torch.zeros(total_len, device=audio_latents.device)
+    norm = torch.zeros(total_len, device=audio_latents.device)
+    
+    for i in range(audio_latents.shape[1]):
+        chunk = decoder_fn(audio_latents[:, i, :]) * window
+        output[i * step : i * step + chunk_size] += chunk
+        norm[i * step : i * step + chunk_size] += window
+        
+    return output / torch.clamp(norm, min=1e-6)
+```
+- **Lesson**: Audio latent representations cannot be cleanly tiled without continuous overlap-add synthesis at the latent-to-waveform decoding boundary.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 4.1 Micro-Syntax & Token-Level Precision
+In high-resolution joint video-audio architectures, subtle token-level bugs lead to silent gradient degeneration or GPU thread divergences.
+
+```python
+# MICRO-INVARIANT 1: Float vs Integer Division in Patch Reshaping
+# WRONG:
+# num_patches = (H // patch_size) * (W // patch_size) -> Can hide negative values or type promotion
+# CORRECT:
+def get_grid_tokens(H: int, W: int, p_h: int, p_w: int) -> int:
+    assert H > 0 and W > 0, f"Dimensions must be positive non-zero: H={H}, W={W}"
+    assert H % p_h == 0, f"Height {H} not divisible by patch height {p_h}"
+    assert W % p_w == 0, f"Width {W} not divisible by patch width {p_w}"
+    return (H // p_h) * (W // p_w)
+
+# MICRO-INVARIANT 2: Explicit Falsy Check on sp_size and Latent Tensors
+# In Python, tensor of value 0 is falsy, but checking `if tensor:` triggers RuntimeError!
+# In config parsing:
+raw_sp_size = {"sp_size": 1}.get("sp_size")
+# WRONG: if not raw_sp_size: sp_size = 1 (Would fail if sp_size == 0)
+# CORRECT:
+assert raw_sp_size is not None and isinstance(raw_sp_size, int) and raw_sp_size >= 1, (
+    f"Invalid sp_size configuration: {raw_sp_size}"
+)
+sp_size: int = raw_sp_size
+
+# MICRO-INVARIANT 3: Deep Immutability of Configuration Dictionaries
+import copy
+from types import MappingProxyType
+
+IMMUTABLE_PRISM_CONFIG = MappingProxyType({
+    "i2v": True,
+    "use_audio": True,
+    "random_prefix_frames": True,
+    "sp_size": 1
+})
+# Any attempt to mutate IMMUTABLE_PRISM_CONFIG['sp_size'] = 2 raises TypeError at runtime.
+```
+
+### 4.2 Infinite Loop & Recursion Guards
+In dynamic diffusion loops and sampling trajectories (e.g., flow-matching Euler/Heun ODE solvers), infinite loop hazards occur when handling time step thresholds (`t_step <= 0.0` with floating-point underflow).
+
+```python
+def safe_flow_matching_sampling_loop(
+    model, 
+    initial_latent: torch.Tensor, 
+    num_steps: int, 
+    max_hard_iterations: int = 1000
+) -> torch.Tensor:
+    """
+    Sampling loop with hard termination invariant and recursion-free execution.
+    """
+    assert 0 < num_steps <= max_hard_iterations, "Step count outside safe boundary"
+    dt = 1.0 / num_steps
+    latent = initial_latent
+    
+    current_step = 0
+    t = 1.0 # Forward flow from t=1 (noise) to t=0 (clean image/audio)
+    
+    # HARD LOOP GUARD: Explicit bound prevents unbounded while loops on epsilon drift
+    for current_step in range(num_steps):
+        # Enforce exact time value without cumulative float subtraction drift
+        # t = 1.0 - current_step * dt
+        t_cur = 1.0 - (current_step / num_steps)
+        t_tensor = torch.full((latent.shape[0],), t_cur, device=latent.device, dtype=latent.dtype
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

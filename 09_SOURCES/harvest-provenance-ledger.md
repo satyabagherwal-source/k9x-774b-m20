@@ -18884,3 +18884,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-14T09:04:10.378Z |
 | `learn-dom-f-11f41c79` | `project://codewhale-hq-codewhale` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md` | 2026-12-14T09:04:48.162Z |
 | `learn-dom-f-66dd749b` | `project://hf-microsoft-frognano-4b-2609` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | 2026-12-14T09:05:32.520Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2dd7b02f` | Multi-dimensional audit evidence | 2026-12-14T09:24:03.772Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-14T09:26:45.727Z |

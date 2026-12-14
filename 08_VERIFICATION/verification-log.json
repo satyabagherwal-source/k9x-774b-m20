@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-S4V2",
-    "timestamp": "2026-12-12T04:50:24.542Z",
-    "repository": "diggerhq/digger",
-    "learningId": "learn-github-diggerhq-digger",
-    "contentHash": "7181dc14d65a0becc058e5b38aca7727826292b8574e13f8a794d0ab6d3087a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-S9OY",
-    "timestamp": "2026-12-12T04:50:30.802Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-6Z6K",
     "timestamp": "2026-12-12T05:01:57.020Z",
     "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -7492,6 +7462,36 @@
     "contentHash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-FRCL",
+    "timestamp": "2026-12-14T09:24:03.765Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "b0b4d84353feb57619334d0583967c194743efc726380a04885b383f3abaf973",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-J8BD",
+    "timestamp": "2026-12-14T09:26:45.721Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "55949130fc204e63653551eeb4579228a9c7c433bd5d0841dab8dd6214bd1e23",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "8785c616a4e944731cc6ddd2cedb5ffce04accc3b79a3ecf1c88c7571927821d",
-    "lastHarvestedAt": "2026-12-12T13:56:54.362Z",
+    "contentHash": "55949130fc204e63653551eeb4579228a9c7c433bd5d0841dab8dd6214bd1e23",
+    "lastHarvestedAt": "2026-12-14T09:26:45.727Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "522d2c6b",
+    "sourceVersion": "2dd7b02f",
     "license": "Apache-2.0",
-    "contentHash": "b99f93212a2a3da3c4f33eaa6849f05baf930a5fa9ad4b619500a9f60cb8507b",
-    "lastHarvestedAt": "2026-12-12T14:51:32.138Z",
+    "contentHash": "b0b4d84353feb57619334d0583967c194743efc726380a04885b383f3abaf973",
+    "lastHarvestedAt": "2026-12-14T09:24:03.772Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

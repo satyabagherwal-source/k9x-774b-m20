@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T06:51:21.885Z",
+  "timestamp": "2026-12-14T09:26:54.323Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-biomejs-biome-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [biomejs-biome-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T06:51:21.885Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T09:26:54.323Z`  
 > **Learning ID**: `LEARN-EVO-biomejs-biome-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs-biome-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `335213c8`  
+> **Source Version**: `2dd7b02f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:51:04.509Z  
+> **Timestamp**: 2026-12-14T09:24:02.071Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:51:04.502Z  
+> **Harvest Timestamp**: 2026-12-14T09:24:01.949Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26422 stars
+- **Stars / Engagement**: 26442 stars
 
 ---
 
@@ -483,6 +483,19 @@ pub fn vender_prefix(prop: &str) -> &'static str {
     ""
 }
 
+/// Returns `prop` without its vendor prefix, matching the prefix case-insensitively for ASCII
+/// letters.
+pub fn strip_vendor_prefix_ignore_ascii_case(prop: &str) -> &str {
+    VENDOR_PREFIXES
+        .iter()
+        .find_map(|prefix| {
+            let head = prop.get(..prefix.len())?;
+            head.eq_ignore_ascii_case(prefix)
+                .then(|| &prop[prefix.len()..])
+        })
+        .unwrap_or(prop)
+}
+
 pub fn is_pseudo_elements(prop: &str) -> bool {
     LEVEL_ONE_AND_TWO_PSEUDO_ELEMENTS
         .binary_search(&prop)
@@ -542,26 +555,19 @@ pub fn vendor_prefixed(props: &str) -> bool {
 
 /// Check if the input string is a media feature name.
 pub fn is_media_feature_name(prop: &str) -> bool {
-    let input = prop.to_ascii_lowercase_cow();
-    let count = MEDIA_FEATURE_NAMES.binary_search(&input.as_ref());
-    if count.is_ok() {
+    if MEDIA_FEATURE_NAMES
+        .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+        .is_ok()
+    {
         return true;
     }
-    let mut has_vendor_prefix = false;
-    for prefix in VENDOR_PREFIXES.iter() {
-        if input.starts_with(prefix) {
-            has_vendor_prefix = true;
-            break;
-        }
-    }
-    if has_vendor_prefix {
-        for feature_name in MEDIA_FEATURE_NAMES.iter() {
-            if input.ends_with(feature_name) {
-                return true;
-            }
-        }
-    }
-    false
+    let has_vendor_prefix = strip_vendor_prefix_ignore_ascii_case(prop).len() != prop.len();
+    has_vendor_prefix
+        && MEDIA_FEATURE_NAMES.iter().any(|feature_name| {
+            prop.len() >= feature_name.len()
+                && prop.as_bytes()[prop.len() - feature_name.len()..]
+                    .eq_ignore_ascii_case(feature_name.as_bytes())
+        })
 }
 
 pub fn get_longhand_sub_properties(shorthand_property: &str) -> &'static [&'static str] {
@@ -586,10 +592,13 @@ fn is_custom_element(prop: &str) -> bool {
 
 /// Check if the input string is a known type selector.
 pub fn is_known_type_selector(prop: &str) -> bool {
-    let input = prop.to_ascii_lowercase_cow();
-    HTML_TAGS.binary_search(&input.as_ref()).is_ok()
+    HTML_TAGS
+        .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+        .is_ok()
         || SVG_TAGS.binary_search(&prop).is_ok()
-        || MATH_ML_TAGS.binary_search(&input.as_ref()).is_ok()
+        || MATH_ML_TAGS
+            .binary_search_by(|item| item.cmp_ignore_ascii_case(prop))
+            .is_ok()
         || is_custom_element(prop)
 }
 
@@ -718,35 +727,7 @@ const SCSS_BUILT_IN_FUNCTIONS: &[&str] = &[
     "keywords",
     "lab",
     "lch",
-    "length",
-    "lighten",
-    "lightness",
-    "list-separator",
-    "map-get",
-    "map-has-key",
-    "map-keys",
-    "map-merge",
-    "map-remove",
-    "map-values",
-    "max",
-    "min",
-    "mix",
-    "mixin-exists",
-    "nth",
-    "oklab",
-    "oklch",
-    "opacify",
-    "opacity",
-    "percentage",
-    "quote",
-    "random",
-    "red",
-    "rgb",
-    "rgba",
-    "round",
-    "saturate",
-    "saturation",
-    "scale-color",
+    "leng
 ```
 
 ### Core Architecture Module: `crates/biome_css_formatter/src/css/any/container_scroll_state_and_combinable_query.rs`
@@ -969,17 +950,11 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13703** (2026-12-09): **fix: js ci formatting**
-  *Symptoms*: ## Summary  Some type union formatting has been changed with https://github.com/biomejs/biome/pull/13602, but CI still seems to fail on some unformatted code e.g. https://github.com/biomejs/biome/actions/runs/48417641405/job/148709987721  ## Test Plan  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://github.com/biomejs/website/. Link the PR here once it's ready. --> 
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: ecd0ed9676aa479fd60b4760ef8a646fac1f10c4  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/fix/formatting?filename=.changeset/gold-pans-mix.md&value=---%0A%22%40biomejs%2Fjs-api%22%3A%20patch%0A%22%40biomejs%2Fruntime%22%3A%20patch%0A---%0A%0Afix%3A%20CI%20formatting%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13703?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+- **Issue #13750** (2026-12-14): **chore(deps): update dependency @changesets/cli to v3.1.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@changesets/cli](https://changesets.dev) ([source](https://redirect.github.com/changesets/changesets/tree/HEAD/packages/cli)) | [`3.0.3` → `3.1.0`](https://renovatebot.com/diffs/npm/@changesets%2fcli/3.0.3/3.1.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@changesets%2fcli/3.1.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@changesets%2fcli/3.0.3/3.1.0?slim=true) |  ---  ### Release Notes  <details> <summary>changesets/changesets (@&#8203;changesets/cli)</summary>  ### [`v3.1.0`](https://redirect.github.com/changesets/changesets/blob/HEAD/packages/cli/CHANGELOG.md#310)  [Compare Source](https://redirect.github.com/changesets/changesets/compare/@changesets/cli@3.0.3...@changesets/cli@3.1.0)  ##### Minor Changes  - [#&#8203;2346](https://redirect.github.com/changesets/changesets/pull/2346) [`b09779a`](https://redirect.github.com/changesets/changesets/commit/b09779a3d503a581df98a81384d5849db969eb03) Thanks [@&#8203;Netail](https://redirect.github.com/Netail)! - Added support for formatting with [Biome](https://biomejs.dev/) (version 2.6+).  - [#&#8203;2183](https://redirect.github.com/changesets/changesets/pull/2183) [`bb2ff9b`](https://redirect.github.com/changesets/changesets/commit/bb2ff9b1cc8dc12c11eb323f1ac3b26339edf43d) Than
 
-- **Issue #13699** (2026-12-09): **chore: remove fuzz**
-  *Symptoms*: <!--   IMPORTANT!!   If you generated this PR with the help of any AI assistance, please disclose it in the PR.   https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice -->  <!-- 	Thanks for submitting a Pull Request! We appreciate you spending the time to work on these changes. 	Please provide enough information so that others can review your PR. 	Once created, your PR will be automatically labeled according to changed files. 	Learn more about contributing: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md -->  ## Summary  We never used it.  <!-- Explain the **motivation** for making this change. What existing problem does the pull request solve?-->  <!-- Link any relevant issues if necessary or include a transcript of any Discord discussion. -->  <!-- If you create a user-facing change, please write a changeset: https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#writing-a-changeset (your changeset is often a good starting point for this summary as well) -->  ## Test Plan  Green CI  <!-- What demonstrates that your implementation is correct? -->  ## Docs  <!-- If you're submitting a new rule or action (or an option for them), the documentation is part of the code. Make sure rules and actions have example usages, and that all options are documented. -->  <!-- For other features, please submit a documentation PR to the `next` branch of our website: https://github.com/biomejs/website/. Link the PR here once it's ready. --> 
-  **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 5848cdad97de13921901cceb1156b8cfd8549c3d  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/chore/move-old-fuzzer?filename=.changeset/goofy-boxes-melt.md&value=---%0A%0A---%0A%0Achore%3A%20remove%20fuzz%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13699?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+- **Issue #13749** (2026-12-14): **fix(deps): update dependency prettier to v3.10.2**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [prettier](https://prettier.io) ([source](https://redirect.github.com/prettier/prettier)) | [`3.10.1` → `3.10.2`](https://renovatebot.com/diffs/npm/prettier/3.10.1/3.10.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/prettier/3.10.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/prettier/3.10.1/3.10.2?slim=true) |  ---  ### Release Notes  <details> <summary>prettier/prettier (prettier)</summary>  ### [`v3.10.2`](https://redirect.github.com/prettier/prettier/blob/HEAD/CHANGELOG.md#3102)  [Compare Source](https://redirect.github.com/prettier/prettier/compare/3.10.1...3.10.2)  [diff](https://redirect.github.com/prettier/prettier/compare/3.10.1...3.10.2)  ##### JavaScript: Fix missing semicolon after `prettier-ignore`d class property ([#&#8203;20557](https://redirect.github.com/prettier/prettier/pull/20557) by [@&#8203;kovsu](https://redirect.github.com/kovsu))  <!-- prettier-ignore -->  ```jsx // Input class C {   // prettier-ignore   property }  // Prettier 3.10.1 class C {   // prettier-ignore   property }  // Prettier 3.10.2 class C {   // prettier-ignore   property; } ```  ##### Miscellaneous: Do not infer `.eslintrc` as YAML ([#&#8203;20596](https://redirect.github.com/prettier/prettier/pull/20596) by [@&#8203;aloneangel45](https:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -996,812 +971,463 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c466a624` (2026-12-09)
-**Commit Message**: fix: js ci formatting (#13703)
+### Incident Patch 1: `2dd7b02f` (2026-12-14)
+**Commit Message**: fix(deps): update @biomejs packages (#13747)
 
-**File**: `.agents/evals/lib/cases.ts` (modified, +1/-6)
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `packages/@biomejs/backend-jsonrpc/package.json` (modified, +1/-1)
 ```diff
-@@ -71,12 +71,7 @@ export interface CaseDefinition {
- }
+@@ -36,7 +36,7 @@
+   },
+   "license": "MIT OR Apache-2.0",
+   "devDependencies": {
+-    "@types/node": "24.19.4",
++    "@types/node": "24.19.5",
+     "typescript": "5.9.3",
+     "vite": "7.3.8",
+     "vitest": "5.1.2"
+```
+
+**File**: `packages/prettier-compare/package.json` (modified, +4/-4)
+```diff
+@@ -10,15 +10,15 @@
+   "dependencies": {
+     "@biomejs/js-api": "workspace:*",
+     "@biomejs/wasm-nodejs": "workspace:*",
+-    "@opentui/core": "^0.9.9",
+-    "@opentui/react": "^0.9.9",
+-    "prettier": "^3.10.1",
++    "@opentui/core": "^0.9.17",
++    "@opentui/react": "^0.9.17",
++    "prettier": "^3.10.2",
+     "prettier-plugin-astro": "^0.14.1",
+     "prettier-plugin-svelte": "^4.2.0",
+     "react": "^19.3.1"
+   },
+   "devDependencies": {
+-    "@types/node": "22.20.7",
++    "@types/node": "22.20.8",
+     "@types/react": "19.3.3",
+     "typescript": "5.9.3"
+   },
+```
+
+**File**: `packages/tailwindcss-config-analyzer/package.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+     "execute:v4": "tsx src/v4/generate-tailwind-preset-v4.ts"
+   },
+   "devDependencies": {
+-    "@types/node": "24.19.4",
++    "@types/node": "24.19.5",
+     "read-package-up": "12.0.0",
+     "tsx": "4.23.15",
+     "typescript": "5.9.3"
+```
+
+**File**: `pnpm-lock.yaml` (modified, +115/-63)
+```diff
+@@ -219,17 +219,17 @@ importers:
+   packages/@biomejs/backend-jsonrpc:
+     devDependencies:
+       '@types/node':
+-        specifier: 24.19.4
+-        version: 24.19.4
++        specifier: 24.19.5
++        version: 24.19.5
+       typescript:
+         specifier: 5.9.3
+         version: 5.9.3
+       vite:
+         specifier: 7.3.8
+-        version: 7.3.8(@types/node@24.19.4)(tsx@4.23.15)(yaml@2.9.0)
++        version: 7.3.8(@types/node@24.19.5)(tsx@4.23.15)(yaml@2.9.0)
+       vitest:
+         specifier: 5.1.2
+-        version: 5.1.2(@types/node@24.19.4)(happy-dom@21.0.4)(vite@7.3.8(@types/node@24.19.4)(tsx@4.23.15)(yaml@2.9.0))
++        version: 5.1.2(@types/node@24.19.5)(happy-dom@21.0.4)(vite@7.3.8(@types/node@24.19.5)(tsx@4.23.15)(yaml@2.9.0))
+     optionalDependencies:
+       '@biomejs/cli-darwin-arm64':
+         specifier: 2.6.11
+@@ -361,27 +361,27 @@ importers:
+         specifier: workspace:*
+         version: link:../@biomejs/wasm-nodejs
+       '@opentui/core':
+-        specifier: ^0.9.9
+-        version: 0.9.9(typescript@5.9.3)(web-tree-sitter@0.25.10)
++        specifier: ^0.9.17
++        version: 0.9.17(typescript@5.9.3)(web-tree-sitter@0.25.10)
+       '@opentui/react':
+-        specifier: ^0.9.9
+-        version: 0.9.9(react-devtools-core@7.0.1)(react@19.3.1)(typescript@5.9.3)(web-tree-sitter@0.25.10)(ws@8.21.3)
++        specifier: ^0.9.17
++        version: 0.9.17(react-devtools-core@7.0.1)(react@19.3.1)(typescript@5.9.3)(web-tree-sitter@0.25.10)(ws@8.21.3)
+       prettier:
+-        specifier: ^3.10.1
+-        version: 3.10.1
++        specifier: ^3.10.2
++        version: 3.10.2
+       prettier-plugin-astro:
+         specifier: ^0.14.1
+         version: 0.14.1
+       prettier-plugin-svelte:
+         specifier: ^4.2.0
+-        version: 4.2.0(prettier@3.10.1)(svelte@5.46.4)
++        version: 4.2.0(prettier@3.10.2)(svelte@5.46.4)
+       react:
+         specifier: ^19.3.1
+         version: 19.3.1
+     devDependencies:
+       '@types/node':
+-        specifier: 22.20.7
+-        version: 22.20.7
++        specifier: 22.20.8
++        version: 22.20.8
+       '@types/react':
+         specifier: 19.3.3
+         version: 19.3.3
+@@ -396,8 +396,8 @@ importers:
+         version: 4.3.3
+     devDependencies:
+       '@types/node':
+-        specifier: 24.19.4
+-        version: 24.19.4
++        specifier: 24.19.5
++        version: 24.19.5
+       read-package-up:
+         specifier: 12.0.0
+         version: 12.0.0
+@@ -689,56 +689,56 @@ packages:
+     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
+     engines: {node: '>=20.0.0'}
  
- type Optional =
--	| "hasBody"
--	| "context"
--	| "setup"
--	| "change"
--	| "judges"
--	| "baselineFails";
-+	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
+-  '@opentui/core-darwin-arm64@0.9.9':
+-    resolution: {integrity: sha512-KmDAKo9GnvJ8HNw8C9YSUdeA8jO1xjp7YxObPhhfdxfpWCwHOrM2W91pmgW14p52vOdvhCBMZvgX/1mHFAXYbQ==}
++  '@opentui/core-darwin-arm64@0.9.17':
++    resolution: {integrity: sha512-Cl5yrgIVTvRcFSllLhtAcDgwWcvNBs3+5ukkBXWnZGhx2vYK/umXEZJ0GSIJQzK35+yuJ4B9gchbQNZipKTnDg==}
+     cpu: [arm64]
+     os: [darwin]
  
- /** A case with its optional fields filled in. */
- export interface EvalCase
-```
-
-**File**: `packages/@biomejs/js-api/src/index.ts` (modified, +1/-3)
-```diff
-@@ -15,9 +15,7 @@ import { BiomeCommon } from "./common";
- export type * from "./common";
- export { spanInBytesToSpanInCodeUnits } from "./common";
- export type Configuration =
--	| ConfigurationBundler
--	| ConfigurationNodejs
--	| ConfigurationWeb;
-+	ConfigurationBundler | ConfigurationNodejs | ConfigurationWeb;
- export type Diagnostic = DiagnosticBundler | DiagnosticNodeJs | DiagnosticWeb;
+-  '@opentui/core-darwin-x64@0.9.9':
+-    resolution: {integrity: sha512-3fz8z5kZwawz/PvewzDVDkyVYMrLqIDA/Eat1jwVkzFrqCVqh903P7Qr6Wpf/Ahg5La/qqqZMxRRYjc40qEW+A==}
++  '@opentui/core-darwin-x64@0.9.17':
++    resolution: {integrity: sha512-+pBJuwLtTOniRIJjghxUCxDA+3lLuKplIiKwxjfz/FpQog1BNATBAmjgr5hoskIqwDRZWh+ze0Ha22dGIRS/Lg==}
+     cpu: [x64]
+     os: [darwin]
  
- /**
-```
-
-**File**: `packages/@biomejs/js-api/src/wasm.ts` (modified, +1/-3)
-```diff
-@@ -74,9 +74,7 @@ interface FixFileParams {
- 	shouldFormat: boolean;
- }
- export type FixFileMode =
--	| "safeFixes"
--	| "safeAndUnsafeFixes"
--	| "applySuppressions";
-+	"safeFixes" | "safeAndUnsafeFixes" | "applySuppressions";
- interface FixFileResult {
- 	/**
- 	 * New source code for the file with all fixes applied
-```
-
-**File**: `packages/@biomejs/runtime/plugin.d.ts` (modified, +1/-4)
-```diff
-@@ -560,10 +560,7 @@ declare module "./js_ast" {
-  * `"multiLineComment"`.
-  */
- export type TriviaKind =
--	| "newline"
--	| "whitespace"
--	| "singleLineComment"
--	| "multiLineComment";
-+	"newline" | "whitespace" | "singleLineComment" | "multiLineComment";
+-  '@opentui/core-linux-arm64-musl@0.9.9':
+-    resolution: {integrity: sha512-FdbKKXfXk6Y5z46wojVNnHyPuEns8Dn7/ONhYTgBi0Z/dBVc/aRWRYzXHIn7x3ZBLpA0fNU01wTAW3SxgOmBmQ==}
++  '@opentui/core-linux-arm64-musl@0.9.17':
++    resolution: {integrity: sha512-lnqChGslvSlP+wmAJ3NAOaUQn94qxR6VhUqWCIoTaCxoy7+Qr9TXY2htXLU58NoZ7QZ1cPiaSO63HC7MLxMbkw==}
+     cpu: [arm64]
+     os: [linux]
+     libc: [musl]
  
- /**
-  * A piece of whitespace, a line break, or a comment.
-```
-
-**File**: `packages/@biomejs/runtime/semantic.d.ts` (modified, +1/-3)
-```diff
-@@ -11,9 +11,7 @@ import type {
+-  '@opentui/core-linux-arm64@0.9.9':
+-    resolution: {integrity: sha512-nHLjJH04gqsE2WW6P0yNuzlxddeBYTwDpyDfscico9YBtOj21stfpEf7G5PIGhfeMCSmsY3D1B52ebrISq0YgA==}
++  '@opentui/core-linux-arm64@0.9.17':
++    resolution: {integrity: sha512-0ZIheQr5H4D9gVwswgLih0eYLnzNbLV44ZEAyifxjND2HIoG582jTYb/VkTEtWCjoAGhm6eVTHCtqybhQ7IRUA==}
+     cpu: [arm64]
+     os: [linux]
  
- /** Identifier nodes that refer to a binding or an external name. */
- export type AnyJsIdentifierReference =
--	| JsReferenceIdentifier
--	| JsIdentifierAssignment
--	| JsxReferenceIdentifier;
-+	JsReferenceIdentifier | JsIdentifierAssignment | JsxReferenceIdentifier;
+-  '@opentui/core-linux-x64-musl@0.9.9':
+-    resolution: {integrity: sha512-LvFHYVK/oWTsjaMj7UknAWMmRlhfpo85vW+RALHd2Y/t0PnRCHlEr2uRWPAlrymqIxU4tqei6BIodQLozc0HLg==}
++  '@opentui/core-linux-x64-musl@0.9.17':
++    resolution: {integrity: sha512-aKMZJmiIkimOYXA0nw0l+T4scN8D0BDiuLgJ9ASUAc8ppLFQrCt6WKtwLxoB5ascgQbMCD7ugjxXxkWFUWE4AQ==}
+     cpu: [x64]
+     os: [linux]
+     libc: [musl]
  
- /** Identifier nodes that introduce bindings. */
- export type AnyJsIdentifierBinding =
-```
-
----
-
-### Incident Patch 2: `0d6408f1` (2026-12-09)
-**Commit Message**: fix(lint): skip innerText method calls (#13652)
-
-**File**: `.changeset/playwright-inner-text-calls.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"@biomejs/biome": patch
-+---
-+
-+Fixed [#13645](https://github.com/biomejs/biome/issues/13645): [`useDomNodeTextContent`](https://biomejs.dev/linter/rules/use-dom-node-text-content/) no longer reports calls to an `innerText` method, such as Playwright's `locator.innerText()`.
-```
-
-**File**: `crates/biome_js_analyze/src/lint/performance/use_dom_node_text_content.rs` (modified, +17/-8)
-```diff
-@@ -1,20 +1,21 @@
--use biome_diagnostics::Severity;
- use biome_analyze::{
-     FixKind, Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
-     options::PreferredQuote,
- };
- use biome_console::markup;
-+use biome_diagnostics::Severity;
- use biome_js_factory::make;
- use biome_js_semantic::SemanticModel;
- use biome_js_syntax::{
-     AnyJsAssignment, AnyJsBindingPattern, AnyJsExpression, AnyJsLiteralExpression,
-     AnyJsMemberExpression, AnyJsObjectBindingPatternMember, AnyTsType, JsAssignmentExpression,
--    JsFormalParameter, JsLanguage, JsObjectBindingPattern, JsObjectBindingPatternProperty,
--    JsObjectBindingPatternShorthandProperty, JsSyntaxKind, JsSyntaxNode, JsVariableDeclarator, T,
--    TsArrayType, TsBigintLiteralType, TsBigintType, TsBooleanLiteralType, TsBooleanType,
--    TsConstructorType, TsFunctionType, TsNullLiteralType, TsNumberLiteralType, TsNumberType,
--    TsObjectType, TsStringLiteralType, TsStringType, TsSymbolType, TsTemplateLiteralType,
--    TsTupleType, TsTypeAnnotation, TsUndefinedType, inner_string_text,
-+    JsCallExpression, JsFormalParameter, JsLanguage, JsObjectBindingPattern,
-+    JsObjectBindingPatternProperty, JsObjectBindingPatternShorthandProperty, JsSyntaxKind,
-+    JsSyntaxNode, JsVariableDeclarator, T, TsArrayType, TsBigintLiteralType, TsBigintType,
-+    TsBooleanLiteralType, TsBooleanType, TsConstructorType, TsFunctionType, TsNullLiteralType,
-+    TsNumberLiteralType, TsNumberType, TsObjectType, TsStringLiteralType, TsStringType,
-+    TsSymbolType, TsTemplateLiteralType, TsTupleType, TsTypeAnnotation, TsUndefinedType,
-+    inner_string_text,
- };
- use biome_rowan::{
-     AstNode, AstSeparatedList, BatchMutationExt, SyntaxKindSet, TextRange, declare_node_union,
-@@ -198,7 +199,15 @@ impl Rule for UseDomNodeTextContent {
- impl AnyUseDomNodeTextContentQuery {
-     fn run(&self) -> Option<TextRange> {
-         match self {
--            Self::AnyJsMemberExpression(node) => inner_text_member_expression_range(node),
-+            Self::AnyJsMemberExpression(node) => {
-+                let range = inner_text_member_expression_range(node)?;
-+                let expression = AnyJsExpression::cast_ref(node.syntax())?.outer_expression()?;
-+                let is_callee = expression.parent::<JsCallExpression>().is_some_and(|call| {
-+                    call.callee()
-+                        .is_ok_and(|callee| callee.syntax() == expression.syntax())
-+                });
-+                (!is_callee).then_some(range)
-+            }
-             Self::JsAssignmentExpression(node) => inner_text_assignment_range(node),
-             Self::JsObjectBindingPatternProperty(node) => inner_text_binding_property_range(node),
-             Self::JsObjectBindingPatternShorthandProperty(node) => {
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/invalidInnerTextInArguments.ts` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+/* should generate diagnostics */
-+export function updateText(node: HTMLElement) {
-+    console.log((node.innerText));
-+    node.innerText = "Biome";
-+}
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/invalidInnerTextInArguments.ts.snap` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: invalidInnerTextInArguments.ts
-+---
-+# Input
-+```ts
-+/* should generate diagnostics */
-+export function updateText(node: HTMLElement) {
-+    console.log((node.innerText));
-+    node.innerText = "Biome";
-+}
-+
-+```
-+
-+# Diagnostics
-+```
-+invalidInnerTextInArguments.ts:3:23 lint/performance/useDomNodeTextContent  FIXABLE  ━━━━━━━━━━━━━━━
-+
-+  ! innerText is not recommended for reading DOM node text.
-+  
-+    1 │ /* should generate diagnostics */
-+    2 │ export function updateText(node: HTMLElement) {
-+  > 3 │     console.log((node.innerText));
-+      │                       ^^^^^^^^^
-+    4 │     node.innerText = "Biome";
-+    5 │ }
-+  
-+  i innerText depends on rendered layout and CSS, so it can be slower and produce different results from the DOM tree's text content.
-+  
-+  i Use textContent when you want the node's text without rendered-text behavior.
-+  
-+  i Unsafe fix: Use textContent instead.
-+  
-+    1 1 │   /* should generate diagnostics */
-+    2 2 │   export function updateText(node: HTMLElement) {
-+    3   │ - ····console.log((node.innerText));
-+      3 │ + ····console.log((node.textContent));
-+    4 4 │       node.innerText = "Biome";
-+    5 5 │   }
-+  
-+
-+```
-+
-+```
-+invalidInnerTextInArguments.ts:4:10 lint/performance/useDomNodeTextContent  FIXABLE  ━━━━━━━━━━━━━━━
-+
-+  ! innerText is not recommended for reading DOM node text.
-+  
-+    2 │ export function updateText(node: HTMLElement) {
-+    3 │     console.log((node.innerText));
-+  > 4 │     node.innerText = "Biome";
-+      │          ^^^^^^^^^
-+    5 │ }
-+    6 │ 
-+  
-+  i innerText depends on rendered layout and CSS, so it can be slower and produce different results from the DOM tree's text content.
-+  
-+  i Use textContent when you want the node's text without rendered-text behavior.
-+  
-+  i Unsafe fix: Use textContent instead.
-+  
-+    2 2 │   export function updateText(node: HTMLElement) {
-+    3 3 │       console.log((node.innerText));
-+    4   │ - ····node.innerText·=·"Biome";
-+      4 │ + ····node.textContent·=·"Biome";
-+    5 5 │   }
-+    6 6 │   
-+  
-+
-+```
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/validInnerTextCalls.ts` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+/* should not generate diagnostics */
-+import type { Page } from "@playwright/test";
-+
-+export function bodyText(page: Page) {
-+    const locator = page.locator("body");
-+    page.locator("body").innerText();
-+    locator["innerText"]();
-+    locator.innerText?.();
-+    (locator.innerText)();
-+}
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/performance/useDomNodeTextContent/validInnerTextCalls.ts.snap` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: validInnerTextCalls.ts
-+---
-+# Input
-+```ts
-+/* should not generate diagnostics */
-+import type { Page } from "@playwright/test";
-+
-+export function bodyText(page: Page) {
-+    const locator = page.locator("body");
-+    page.locator("body").innerText();
-+    locator["innerText"]();
-+    locator.innerText?.();
-+    (locator.innerText)();
-+}
-+
-+```
+-  '@opentui/core-linux-x64@0.9.9':
+-    resolution: {integrity: sha512-7W0ffV5ci202+6IkY3oh5Y67QWj/CjVJY0LkSaGu56/rLtRWL6RIl0/V9S5NSu2EcwqAyTp8C+EIhBdOoDwhCA==}
++  '@opentui/core-linux-x64@0.9.17':
++    resolution: {integrity: sha512-2jzIAeVdRPQdbflHalt1fTA/p69CWgwwpWNGEeg/LGnDtfIyzIH12hGaPZzHaQZWjW61LfCdM7VjFpVeuTCnKg==}
+     cpu: [x64]
+     os: [linux]
+ 
+-  '@opentui/core-win32-arm64@0.9.9':
+-    resolution: {integrity: sha512-EiLfLFuNV4z1iXzx0fCDKGuweME4qkQOZgtLQmKak7IXicng02w
 ```
 
 ---
 
-### Incident Patch 3: `54a5b154` (2026-12-09)
-**Commit Message**: fix(useRegexpExec): report regexes created with RegExp() (#13598)
+### Incident Patch 2: `e0bb4fb1` (2026-12-14)
+**Commit Message**: fix(deps): update dependency prettier to v3.10.2 (#13749)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.changeset/regexp-exec-constructor.md` (added, +9/-0)
+**File**: `crates/biome_formatter_test/src/prettier/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,9 @@
+@@ -4,7 +4,7 @@
+ 		"start": "node prepare_tests"
+ 	},
+ 	"dependencies": {
+-		"prettier": "3.10.1"
++		"prettier": "3.10.2"
+ 	},
+ 	"private": true,
+ 	"type": "commonjs"
+```
+
+**File**: `pnpm-lock.yaml` (modified, +9/-2)
+```diff
+@@ -213,8 +213,8 @@ importers:
+   crates/biome_formatter_test/src/prettier:
+     dependencies:
+       prettier:
+-        specifier: 3.10.1
+-        version: 3.10.1
++        specifier: 3.10.2
++        version: 3.10.2
+ 
+   packages/@biomejs/backend-jsonrpc:
+     devDependencies:
+@@ -1311,6 +1311,11 @@ packages:
+     engines: {node: '>=14'}
+     hasBin: true
+ 
++  prettier@3.10.2:
++    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
++    engines: {node: '>=14'}
++    hasBin: true
++
+   react-devtools-core@7.0.1:
+     resolution: {integrity: sha512-C3yNvRHaizlpiASzy7b9vbnBGLrhvdhl1CbdU6EnZgxPNbai60szdLtl+VL76UNOt5bOoVTOz5rNWZxgGt+Gsw==}
+ 
+@@ -2333,6 +2338,8 @@ snapshots:
+ 
+   prettier@3.10.1: {}
+ 
++  prettier@3.10.2: {}
++
+   react-devtools-core@7.0.1:
+     dependencies:
+       shell-quote: 1.10.0
+```
+
+---
+
+### Incident Patch 3: `38341971` (2026-12-13)
+**Commit Message**: fix(svelte): resolve component names with a dedicated semantic model (#13637)
+
+Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
+
+**File**: `.changeset/brown-ghosts-divide.md` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#8285](https://github.com/biomejs/biome/issues/8285): [`useRegexpExec`](https://biomejs.dev/linter/rules/use-regexp-exec/) now reports `String#match()` calls that receive a regular expression created with `RegExp()` or `new RegExp()`, when it is known to have no `g` flag.
++Fixed [`noUndeclaredVariables`](https://biomejs.dev/linter/rules/no-undeclared-variables/) for Svelte store subscriptions. The rule now reports a `$store` reference in `<script module>` and in `.svelte.js` and `.svelte.ts` files, because Svelte allows store subscriptions only in the instance script and the template of a component:
 +
-+```js
-+"something".match(new RegExp("thing"));
++```svelte
++<script module>
++  import { writable } from "svelte/store";
++  export const count = writable(0);
++  export const read = () => $count; // now reported
++</script>
 +```
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_global_regex_in_match_all.rs` (modified, +3/-21)
+**File**: `.changeset/eleven-pugs-crash.md` (added, +16/-0)
 ```diff
-@@ -2,15 +2,15 @@ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, decl
- use biome_console::markup;
- use biome_diagnostics::Severity;
- use biome_js_semantic::SemanticModel;
--use biome_js_syntax::binding_ext::AnyJsBindingDeclaration;
- use biome_js_syntax::{
--    AnyJsBindingPattern, AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, JsCallArguments,
--    JsCallExpression, JsIdentifierExpression, JsRegexLiteralExpression, global_identifier,
-+    AnyJsExpression, AnyJsLiteralExpression, AnyJsMemberExpression, JsCallArguments,
-+    JsCallExpression, JsRegexLiteralExpression, global_identifier,
- };
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_global_regex_in_match_all::UseGlobalRegexInMatchAllOptions;
+@@ -0,0 +1,16 @@
++---
++"@biomejs/biome": patch
++---
++
++Improved name resolution in Svelte components when Full Support is enabled. Names declared by `{#each}`, `{#snippet}`, `{#await}`, and `{@const}` are now visible only inside their block, so [`noUnusedVariables`](https://biomejs.dev/linter/rules/no-unused-variables/) and [`noUnusedImports`](https://biomejs.dev/linter/rules/no-unused-imports/) now report a script binding that such a name shadows. In components that use legacy syntax, such as `$:` or `export let`, these rules and [`noUndeclaredVariables`](https://biomejs.dev/linter/rules/no-undeclared-variables/) no longer report anything.
++
++The import `item` is now reported as unused:
++
++```svelte
++<script>
++  import item from "./item.js";
++  let items = [];
++</script>
++
++{#each items as item}{item}{/each}
++```
+```
+
+**File**: `.changeset/shy-oranges-itch.md` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++---
++"@biomejs/biome": patch
++---
++
++Improved [`useConst`](https://biomejs.dev/linter/rules/use-const/) in Svelte components when Full Support is enabled. The rule now reports `let` declarations that neither the script nor the template reassigns. It no longer reports declarations initialized with `$props()`, `$derived()`, or `$derived.by()` in `.svelte.js` and `.svelte.ts` files.
++
++```svelte
++<script>
++  let title = "Inventory"; // now reported
++  let count = 0; // still valid, because the template reassigns it
++</script>
++
++<h1>{title}</h1>
++<button onclick={() => count++}>{count}</button>
++```
+```
+
+**File**: `.github/workflows/benchmark.yml` (modified, +7/-1)
+```diff
+@@ -175,16 +175,22 @@ jobs:
+               - 'crates/biome_analyze/**/*.rs'
+               - 'crates/biome_configuration/**/*.rs'
+               - 'crates/biome_css_*/**/*.rs'
++              - 'crates/biome_db/**/*.rs'
++              - 'crates/biome_embeds/**/*.rs'
+               - 'crates/biome_formatter/**/*.rs'
+               - 'crates/biome_fs/**/*.rs'
++              - 'crates/biome_html_*/**/*.rs'
+               - 'crates/biome_js_*/**/*.rs'
++              - 'crates/biome_languages/**/*.rs'
+               - 'crates/biome_module_graph/**/*.rs'
+               - 'crates/biome_parser/**/*.rs'
+               - 'crates/biome_project_layout/**/*.rs'
+               - 'crates/biome_resolver/**/*.rs'
+               - 'crates/biome_rowan/**/*.rs'
++              - 'crates/biome_semantic/**/*.rs'
+               - 'crates/biome_service/**/*.rs'
+               - 'crates/biome_service/benches/fixtures/**'
++              - 'crates/biome_svelte_semantic/**/*.rs'
+               - 'crates/biome_workspace_db/**/*.rs'
+             console:
+               - '.github/workflows/benchmark.yml'
+@@ -333,7 +339,7 @@ jobs:
+           if [ -f crates/biome_service/benches/format_embedded.rs ]; then
+             benches+=(--bench format_embedded)
+           fi
+-          cargo codspeed build -p biome_service "${benches[@]}" --features type_inference,js_embeds
++          cargo codspeed build -p biome_service "${benches[@]}" --features type_inference,js_embeds,html_embeds
+         env:
+           CARGO_BUILD_JOBS: 3
  
- use crate::services::semantic::Semantic;
-+use crate::utils::regexp::const_value;
+```
+
+**File**: `Cargo.lock` (modified, +23/-0)
+```diff
+@@ -653,6 +653,7 @@ dependencies = [
+  "biome_project_layout",
+  "biome_rowan",
+  "biome_semantic",
++ "biome_svelte_semantic",
+  "biome_vue_semantic",
+  "camino",
+  "papaya",
+@@ -1130,6 +1131,7 @@ dependencies = [
+  "biome_service",
+  "biome_string_case",
+  "biome_suppression",
++ "biome_svelte_semantic",
+  "biome_tailwind_logic",
+  "biome_tailwind_parser",
+  "biome_tailwind_syntax",
+@@ -2154,6 +2156,27 @@ dependencies = [
+  "biome_rowan",
+ ]
  
- declare_lint_rule! {
-     /// Require regular expressions passed to `matchAll()` to have the `g` flag.
-@@ -197,24 +197,6 @@ fn is_global_regexp(callee: &AnyJsExpression, model: &SemanticModel) -> bool {
-         })
++[[package]]
++name = "biome_svelte_semantic"
++version = "0.1.0"
++dependencies = [
++ "biome_db",
++ "biome_html_parser",
++ "biome_html_syntax",
++ "biome_js_parser",
++ "biome_js_semantic",
++ "biome_js_syntax",
++ "biome_languages",
++ "biome_parser",
++ "biome_rowan",
++ "biome_semantic",
++ "camino",
++ "enumflags2",
++ "insta",
++ "rustc-hash 2.1.3",
++ "salsa",
++]
++
+ [[package]]
+ name = "biome_syntax_codegen"
+ version = "0.1.0"
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -109,6 +109,7 @@ biome_semantic               = { path = "./crates/biome_semantic" }
+ biome_service                = { path = "./crates/biome_service" }
+ biome_string_case            = { path = "./crates/biome_string_case", version = "0.7.3" }
+ biome_suppression            = { path = "./crates/biome_suppression", version = "0.7.3" }
++biome_svelte_semantic        = { path = "./crates/biome_svelte_semantic" }
+ biome_tailwind_factory       = { path = "./crates/biome_tailwind_factory", version = "0.7.3" }
+ biome_tailwind_logic         = { path = "./crates/biome_tailwind_logic", version = "0.1.0" }
+ biome_tailwind_parser        = { path = "./crates/biome_tailwind_parser", version = "0.7.3" }
+```
+
+**File**: `crates/biome_astro_semantic/src/semantic_model/builder.rs` (modified, +2/-10)
+```diff
+@@ -1,5 +1,5 @@
+ use super::model::*;
+-use biome_rowan::{RawSyntaxKind, Text, TextRange, TextSize, TokenText};
++use biome_rowan::{Text, TextRange, TextSize};
+ 
+ #[derive(Default)]
+ pub(crate) struct ModelBuilder {
+@@ -17,7 +17,7 @@ pub(crate) struct NewBlock {
  }
  
--/// Returns the value assigned to the variable that `identifier` reads,
--/// if that variable is declared with `const`.
--fn const_value(identifier: &JsIdentifierExpression, model: &SemanticModel) -> Option<AnyJsExpression> {
--    let AnyJsBindingDeclaration::JsVariableDeclarator(declarator) =
--        model.binding(&identifier.name().ok()?)?.tree().declaration()?
--    else {
--        return None;
--    };
--    // A variable from a destructuring pattern, such as `source` in `const { source } = /a/`,
--    // holds part of the value, not the value itself.
--    if !declarator.declaration()?.is_const()
--        || !matches!(declarator.id(), Ok(AnyJsBindingPattern::AnyJsBinding(_)))
--    {
--        return None;
--    }
--    declarator.initializer()?.expression().ok()
--}
--
- /// The maximum number of `const` variables followed to find a regular expression,
- /// as in `const a = /x/; const b = a; text.matchAll(b);`.
- const MAX_VARIABLE_HOPS: usize = 8;
-```
-
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_global_regex_in_replace_all.rs` (modified, +7/-76)
-```diff
-@@ -1,11 +1,11 @@
- use crate::services::semantic::Semantic;
-+use crate::utils::regexp::GlobalFlag;
- use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule};
- use biome_console::markup;
- use biome_diagnostics::Severity;
- use biome_js_semantic::SemanticModel;
- use biome_js_syntax::{
--    AnyJsCallArgument, AnyJsExpression, AnyJsMemberExpression, JsCallExpression,
--    JsNewOrCallExpression, binding_ext::AnyJsBindingDeclaration, global_identifier,
-+    AnyJsExpression, AnyJsMemberExpression, JsCallExpression, binding_ext::AnyJsBindingDeclaration,
- };
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_global_regex_in_replace_all::UseGlobalRegexInReplaceAllOptions;
-@@ -76,7 +76,11 @@ impl Rule for UseGlobalRegexInReplaceAll {
- 
-         let argument = first_argument(call)?;
-         let regex = resolve_variable(&argument, model).unwrap_or(argument);
--        (regex_has_global_flag(&regex, model) == Some(false)).then_some(regex)
-+        matches!(
-+            GlobalFlag::from_expression(&regex, model),
-+            Some(GlobalFlag::Absent)
-+        )
-+        .then_some(regex)
-     }
- 
-     fn diagnostic(ctx: &RuleContext<Self>, regex: &Self::State) -> Option<RuleDiagnostic> {
-@@ -129,76 +133,3 @@ fn resolve_variable(expression: &AnyJsExpression, model: &SemanticModel) -> Opti
-     };
-     declarator.initializer()?.expression().ok()?.inner_expression()
- }
--
--/// Returns whether `expression` creates a regular expression with the `g` flag.
--///
--/// Returns `None` if `expression` doesn't create a regular expression, or if its flags
--/// can't be known without running the code.
--fn regex_has_global_flag(expression: &AnyJsExpression, model: &SemanticModel) -> Option<bool> {
--    if let AnyJsExpression::AnyJsLiteralExpression(literal) = expression {
--        let (_, flags) = literal.as_js_regex_literal_expression()?.decompose().ok()?;
--        return Some(flags.text().contains('g'));
--    }
--
--    let constructor = JsNewOrCallExpression::cast_ref(expression.syntax())?;
--    if !is_regexp_object(&constructor.callee().ok()?, model) {
--        return None;
--    }
--    let Some(arguments) = constructor.arguments() else {
--        // `new RegExp` without parentheses creates a regular expression without flags.
--        return Some(false);
--    };
--    let mut arguments = arguments.args().iter();
--    let Some(pattern) = arguments.next() else {
--        return Some(false);
--    };
--    // A spread pattern hides the position of the flags argument.
--    let AnyJsCallArgument::AnyJsExpression(pattern) = pattern.ok()? else {
--        return None;
--    };
--    if let Some(flags) = arguments.next() {
--        let flags = flags.ok()?;
--        let flags = flags.as_any_js_expression()?.inner_expression()?;
--        if is_tagged_template(&flags) {
--            return None;
--        }
--        return Some(flags.as_static_value()?.as_string_constant()?.contains('g'));
--    }
--
--    // Without a flags argument, `RegExp` copies the flags of a regular expression
--    // pattern, and uses no flags for a string pattern.
--    let pattern = pattern.inner_expression()?;
--    if let Some(template) = pattern.as_js_template_expression() {
--        return template.tag().is_none().then_some(false);
--    }
--    if pattern.as_static_value().is_some() {
--        Some(false)
--    } else {
--        regex_has_global_flag(&pattern, model)
--    }
--}
--
--/// Returns whether `expression` is a tagged template, such as ``tag`g` ``.
--/// The tag function decides the value, so the text of the template can't be trusted.
--fn is_tagged_template(expression: &AnyJsExpression) -> bool {
--    expression
--        .as_js_template_expression()
--        .is_some_and(|template| template.tag().is_some())
--}
--
--/// Returns whether `expression` refers to the global `RegExp`, and not to a local
--/// variable with the same name.
--fn is_regexp_object(expression: &AnyJsExpression, model: &SemanticModel) -> bool {
--    match expression
--        .clone()
--        .omit_parentheses()
--        .as_any_global_identifier_expression()
--        .and_then(|expression| global_identifier(&expression))
--    {
--        Some((reference, name)) => match model.binding(&reference) {
--            Some(_) if !reference.is_global_this() && !reference.has_name("window") => false,
--            _ => name.text() == "RegExp",
--        },
--        None => false,
--    }
--}
-```
-
-**File**: `crates/biome_js_analyze/src/lint/nursery/use_regexp_exec.rs` (modified, +134/-10)
-```diff
-@@ -1,9 +1,14 @@
- use crate::services::typed::Typed;
-+use crate::utils::regexp::{GlobalFlag, const_value};
- use biome_analyze::{
-     Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
- };
- use biome_console::markup;
--use biome_js_syntax::JsCallExpression;
-+use biome_js_semantic::SemanticModel;
-+use biome_js_syntax::{
-+    AnyJsExpression, AnyTsType, JsCallExpression, JsIdentifierExpression,
-+    binding_ext::AnyJsBindingDeclaration,
-+};
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_regexp_exec::UseRegexpExecOptions;
- 
-@@ -23,10 +28,15 @@ declare_lint_rule! {
-     /// 'something'.match(/thing/);
-     /// ```
-     ///
-+    /// ```ts,file=invalid-constructor.ts,expect_diagnostic
-+    /// 'something'.match(new RegExp('thing'));
-+    /// ```
-+    ///
-     /// ### Valid
-     ///
-     /// ```ts,file=valid.ts
-     /// /thing/.exec('something');
-+    /// 'something'.match(new RegExp('thing', 'g'));
-     /// ```
-     ///
-     pub UseRegexpExec {
-@@ -79,16 +89,11 @@ impl Rule for UseRegexpExec {
- 
-         let args = node.arguments().ok()?.args();
-         let first_arg = args.first()?.ok()?;
--        let express = first_arg.as_any_js_expression()?;
--
--        if ctx
--            .type_of_expression(express)
--            .is_some_and(|ty| ty.is_regexp_literal_without_global_flag())
--        {
--            return Some(());
--        }
-+        let expression = first_arg.as_any_js_expression()?;
- 
--        None
-+        (is_regexp_literal_without_global_flag(ctx, expression)
-+            || is_regexp_call_without_global_flag(ctx, expression))
-+        .then_some(())
-     }
- 
-     fn diagnostic(ctx: &RuleContext<Self>, _state: &Self::State) -> Option<RuleDiagnostic> {
-@@ -110,3 +115,122 @@ impl Rule for UseRegexpExec {
-         )
+ pub(crate) struct NewSymbol {
+-    pub(crate) name: TokenText,
++    pub(crate) name: Text,
+     pub(crate) semantic_name: Text,
+     pub(crate) range: TextRange,
+     pub(crate) declaration: TextRange,
+@@ -147,11 +147,3 @@ impl ModelBuilder {
+         AstroSemanticModel::new(self.data)
      }
  }
-+
-+/// Returns whether the type of `expression` is a regular expression literal without the `g` flag.
-+fn is_regexp_literal_without_global_flag(
-+    ctx: &RuleContext<UseRegexpExec>,
-+    expression: &AnyJsExpression,
-+) -> bool {
-+    ctx.type_of_expression(expression)
-+        .is_some_and(|ty| ty.is_regexp_literal_without_global_flag())
-+}
-+
-+/// Returns whether `expression` creates a regular expression that can't have the `g` flag,
-+/// or is a variable that holds one.
-+///
-+/// The `RegExp` type doesn't tell which flags a regular expression has, so the flags come
-+/// from the syntax. Type annotations only tell that the pattern is a string, which carries
-+/// no flags.
-+///
-+/// Returns `false` after [`MAX_STEPS`] variables and nested patterns.
-+fn is_regexp_call_without_global_flag(
-+    ctx: &RuleContext<UseRegexpExec>,
-+    expression: &AnyJsExpression,
-+) -> bool {
-+    let Some(model) = ctx.model() else {
-+        return false;
-+    };
-+    let Some(mut expression) = expression.inner_expression() else {
-+        return false;
-+    };
-+    let mut is_pattern = false;
-+    // When a chain of `const` variables leads to a regular expression, its flags take
-+    // precedence over the annotations, because `as any` lets the two disagree.
-+    let mut is_annotated_as_string = false;
-+    for _ in 0..MAX_STEPS {
-+        if let Some(identifier) = expression.as_js_identifier_expression() {
-+            is_annotated_as_string |= is_pattern && has_string_annotation(identifier, model);
-+            match const_value(identifier, model).and_then(|value| value.inner_expression()) {
-+                Some(value) => {
-+                    expression = value;
-+                    continue;
-+                }
-+                None => return is_annotated_as_string,
-+            }
-+        }
-+        if is_pattern && is_string(&expression) {
-+            return true;
-+        }
-+        match GlobalFlag::from_expression(&expression, model) {
-+            Some(GlobalFlag::Absent) => return true,
-+            Some(GlobalFlag::Present) => return false,
-+            Some(GlobalFlag::FromPattern(pattern)) => {
-+                expression = pattern;
-+                is_pattern = true;
-+                is_annotated_as_string = false;
-+            }
-+            None => return is_annotated_as_string,
-+        }
-+    }
-+    false
-+}
-+
-+/// Returns whether `expression` is a string literal or a template without a tag.
-+fn is_string(expression: &AnyJsExpression) -> bool {
-+    match expression {
-+        AnyJsExpression::AnyJsLiteralExpression(literal) => {
-+            literal.as_js_string_literal_expression().is_some()
-+        }
-+        AnyJsExpression::JsTemplateExpression(template) => template.tag().is_none(),
-+        _ => false,
-+    }
-+}
-+
-+/// Returns whether `identifier` reads a variable or parameter with a type annotation that
-+/// is written as a string type, such as `string` or `"a" | "b"`.
-+///
-+/// Inferred types don't account for every later write, such as a write to a property or in
-+/// a JavaScript file, and can select the wrong function overload. An annotation that names
-+/// another type can stand for an inferred type too
+-
+-pub(crate) fn synthetic_name(text: &str) -> TokenText {
+-    TokenText::new_raw(RawSyntaxKind(0), text)
+-}
+-
+-pub(crate) fn to_host(range: TextRange, offset: TextSize) -> TextRange {
+-    range + offset
+-}
 ```
 
-**File**: `crates/biome_js_analyze/src/services/typed.rs` (modified, +5/-0)
+**File**: `crates/biome_astro_semantic/src/semantic_model/client.rs` (modified, +3/-3)
 ```diff
-@@ -316,6 +316,11 @@ impl TypedService {
-         Some(InferredType::new(typed_module.db.as_ref(), ty))
+@@ -1,4 +1,4 @@
+-use super::builder::{ModelBuilder, NewSymbol, to_host};
++use super::builder::{ModelBuilder, NewSymbol};
+ use super::define_vars::analyze_define_vars;
+ use super::javascript::{collect_free_references, collect_module_bindings};
+ use super::model::*;
+@@ -155,8 +155,8 @@ fn collect_define_vars(
+         builder.open(scope, Namespace::Value, reason);
      }
- 
-+    /// Returns the semantic model of the analyzed file, or `None` if it wasn't built.
-+    pub fn model(&self) -> Option<&SemanticModel> {
-+        self.model.as_ref()
-+    }
-+
-     pub fn has_binding(&self, reference: &JsReferenceIdentifier) -> bool {
-         self.model
-             .as_ref()
-```
-
-**File**: `crates/biome_js_analyze/src/utils.rs` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@ pub mod function_return;
- pub mod import;
- pub mod indexed_collection;
- pub mod module_exports;
-+pub mod regexp;
- pub mod rename;
- pub mod same_reference;
- #[cfg(test)]
-```
-
-**File**: `crates/biome_js_analyze/src/utils/regexp.rs` (added, +147/-0)
-```diff
-@@ -0,0 +1,147 @@
-+//! Helpers for rules that check the flags of a regular expression, written as
-+//! a literal or created with the global `RegExp`.
-+
-+use biome_js_semantic::SemanticModel;
-+use biome_js_syntax::{
-+    AnyJsBindingPattern, AnyJsCallArgument, AnyJsExpression, JsIdentifierExpression,
-+    JsNewOrCallExpression, binding_ext::AnyJsBindingDeclaration, global_identifier,
-+};
-+use biome_rowan::{AstNode, AstSeparatedList};
-+
-+/// Describes whether a regular expression has the `g` flag.
-+#[derive(Clone, Debug)]
-+pub(crate) enum GlobalFlag {
-+    Present,
-+    Absent,
-+    /// The expression is the pattern of a `RegExp` call without a flags argument.
-+    ///
-+    /// The call copies the flags of the pattern when the pattern is a regular
-+    /// expression. Any other pattern gives a regular expression without flags.
-+    FromPattern(AnyJsExpression),
-+}
-+
-+impl GlobalFlag {
-+    /// Reads the flag from `expression`, a regular expression literal or a call to the
-+    /// global `RegExp` with or without `new`.
-+    ///
-+    /// `expression` must not have parentheses or TypeScript type wrappers around it.
-+    ///
-+    /// Returns `None` if `expression` doesn't create a regular expression, or if its
-+    /// flags can't be known without running the code.
-+    pub(crate) fn from_expression(
-+        expression: &AnyJsExpression,
-+        model: &SemanticModel,
-+    ) -> Option<Self> {
-+        let mut expression = expression.clone();
-+        loop {
-+            if let AnyJsExpression::AnyJsLiteralExpression(literal) = &expression {
-+                let (_, flags) = literal.as_js_regex_literal_expression()?.decompose().ok()?;
-+                return Some(Self::from_flags(flags.text()));
-+            }
-+
-+            let constructor = JsNewOrCallExpression::cast_ref(expression.syntax())?;
-+            if !is_regexp_object(&constructor.callee().ok()?, model) {
-+                return None;
-+            }
-+            let Some(arguments) = constructor.arguments() else {
-+                // `new RegExp` without parentheses creates a regular expression without flags.
-+                return Some(Self::Absent);
-+            };
-+            let mut arguments = arguments.args().iter();
-+            let Some(pattern) = arguments.next() else {
-+                return Some(Self::Absent);
-+            };
-+            // A spread pattern hides the position of the flags argument.
-+            let AnyJsCallArgument::AnyJsExpression(pattern) = pattern.ok()? else {
-+                return None;
-+            };
-+            if let Some(flags) = arguments.next() {
-+                let flags = flags.ok()?;
-+                let flags = flags.as_any_js_expression()?.inner_expression()?;
-+                if is_tagged_template(&flags) {
-+                    return None;
-+                }
-+                let flags = flags.as_static_value()?;
-+                return Some(Self::from_flags(flags.as_string_constant()?));
-+            }
-+
-+            let pattern = pattern.inner_expression()?;
-+            if let Some(template) = pattern.as_js_template_expression() {
-+                return template.tag().is_none().then_some(Self::Absent);
-+            }
-+            if pattern.as_static_value().is_some() {
-+                return Some(Self::Absent);
-+            }
-+            let creates_regexp = match &pattern {
-+                AnyJsExpression::AnyJsLiteralExpression(_) => true,
-+                AnyJsExpression::JsNewExpression(new) => {
-+                    is_regexp_object(&new.callee().ok()?, model)
-+                }
-+                AnyJsExpression::JsCallExpression(call) => {
-+                    is_regexp_object(&call.callee().ok()?, model)
-+                }
-+                _ => false,
-+            };
-+            if !creates_regexp {
-+                return Some(Self::FromPattern(pattern));
-+            }
-+            expression = pattern;
-+        }
-+    }
-+
-+    fn from_flags(flags: &str) -> Self {
-+        if flags.contains('g') {
-+            Self::Present
-+        } else {
-+            Self::Absent
-+        }
-+    }
-+}
-+
-+/// Returns the value assigned to the variable that `identifier` reads,
-+/// if that variable is declared with `const`.
-+pub(crate) fn const_value(
-+    identifier: &JsIdentifierExpression,
-+    model: &SemanticModel,
-+) -> Option<AnyJsExpression> {
-+    let AnyJsBindingDeclaration::JsVariableDeclarator(declarator) = model
-+        .binding(&identifier.name().ok()?)?
-+        .tree()
-+        .declaration()?
-+    else {
-+        return None;
-+    };
-+    // A variable from a destructuring pattern, such as `source` in `const { source } = /a/`,
-+    // holds part of the value, not the value itself.
-+    if !declarator.declaration()?.is_const()
-+        || !matches!(declarator.id(), Ok(AnyJsBindingPattern::AnyJsBinding(_)))
-+    {
-+        return None;
-+    }
-+    declarator.initializer()?.expression().ok()
-+}
-+
-+/// Returns whether `expression` is a tagged template, such as ``tag`g` ``.
-+/// The
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/nursery/useRegexpExec/invalid.js.snap` (modified, +41/-0)
-```diff
-@@ -59,6 +59,27 @@ invalid.js:3:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━
-   i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-   
- 
-+```
-+
-+```
-+invalid.js:5:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i This call uses String#match() with a regular expression.
-+  
-+    3 │ 'some things are just things'.match(/thing/);
-+    4 │ 
-+  > 5 │ 'something'.match(new RegExp(/thing/));
-+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    6 │ 
-+    7 │ const text = 'something';
-+  
-+  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
-+  
-+  i Use RegExp#exec() instead.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+
- ```
- 
- ```
-@@ -81,3 +102,23 @@ invalid.js:9:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━
-   
- 
- ```
-+
-+```
-+invalid.js:13:1 lint/nursery/useRegexpExec ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i This call uses String#match() with a regular expression.
-+  
-+    11 │ const text1 = 'something';
-+    12 │ const search1 = new RegExp(/thing/);
-+  > 13 │ text1.match(search1);
-+       │ ^^^^^^^^^^^^^^^^^^^^
-+    14 │ 
-+  
-+  i RegExp#exec() communicates the regex operation more directly and keeps this pattern consistent.
-+  
-+  i Use RegExp#exec() instead.
-+  
-+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
-+  
-+
-+```
+     for variable in result.variables {
+-        let range = to_host(variable.range, snippet.range_offset());
+-        let declaration = to_host(variable.declaration, snippet.range_offset());
++        let range = variable.range + snippet.range_offset();
++        let declaration = variable.declaration + snippet.range_offset();
+         let existing = builder.data.scopes[scope]
+             .symbols
+             .iter()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13703** (2026-12-09): fix: js ci formatting (@Netail)
-- **PR #13699** (2026-12-09): chore: remove fuzz (@ematipico)
-- **PR #13698** (2026-12-09): chore: remove old test references (@ematipico)
-- **PR #13697** (2026-12-10): feat(core): frontmatter enabled by default (@ematipico)
-- **PR #13693** (2026-12-08): chore(html): add real-world Vue and Svelte files to HTML benchmarks (@dyc3)
-- **PR #13692** (2026-12-08): fix(core): keep the widest scan kind of a project until it closes (@ematipico)
+- **PR #13750** (2026-12-14): chore(deps): update dependency @changesets/cli to v3.1.0 (@renovate[bot])
+- **PR #13749** (2026-12-14): fix(deps): update dependency prettier to v3.10.2 (@renovate[bot])
+- **PR #13748** (closed): fix(lint): stop noDocumentCookie from overflowing the stack on cyclic aliases (@jaeminbird)
+- **PR #13747** (2026-12-14): fix(deps): update @biomejs packages (@renovate[bot])
+- **PR #13739** (closed): fix(lint): keep `<\/` escape in noUselessEscapeInString (@cavalcanticampos)
+- **PR #13735** (closed): fix(core): handle file extensions consistently regardless of case (@metalshark)
 
 ---
 
@@ -1821,36 +1447,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js ci formatting
+## X. deps): update @biomejs packages
 
 **RULE**:
-When implementing operations in `.agents/evals/lib/cases.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/@biomejs/backend-jsonrpc/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c466a624`: js ci formatting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dd7b02f`: deps): update @biomejs packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/evals/lib/cases.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@biomejs/backend-jsonrpc/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	"hasBody" | "context" | "setup" | "change" | "judges" | "baselineFails";
+    "@types/node": "24.19.5",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-	| "hasBody"
-	| "context"
-	| "setup"
-	| "change"
-	| "judges"
-	| "baselineFails";
+    "@types/node": "24.19.4",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c466a624` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dd7b02f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

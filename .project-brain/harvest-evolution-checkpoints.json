@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T09:05:37.528Z",
+  "last_updated": "2026-12-14T09:26:58.465Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T05:27:09.855Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-14T05:55:16.927Z",
+      "processed_at": "2026-12-14T09:26:56.911Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1423,7 +1423,7 @@
       "staged_for_review": 0
     },
     "biomejs-biome-learnings.md": {
-      "processed_at": "2026-12-12T14:51:39.788Z",
+      "processed_at": "2026-12-14T09:26:49.972Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2763,8 +2763,8 @@
       "staged_for_review": 1
     },
     "hf-francisring-prism-learnings.md": {
-      "processed_at": "2026-12-12T13:57:55.596Z",
-      "promoted_canonical": 2,
+      "processed_at": "2026-12-14T09:26:55.325Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md": {
@@ -4863,7 +4863,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10701,
+  "total_dossiers_evaluated": 10704,
   "total_canonical_promoted": 957,
-  "total_staged_for_review": 7922
+  "total_staged_for_review": 7924
 }

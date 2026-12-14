@@ -18851,3 +18851,5 @@
 | `CYCLE-20261214-Q6IS` | `2026-12-14T09:04:10.372Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13951, Rule 13952, Rule 13953` | Yes (`358570eb...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T09:04:48.162Z` | `codewhale-hq-codewhale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-11F41C79` [Domain F] | Yes (`e607feb9...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T09:05:32.520Z` | `hf-microsoft-frognano-4b-2609` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-66DD749B` [Domain F] | Yes (`986675ee...`) |
+| `CYCLE-20261214-FRCL` | `2026-12-14T09:24:03.765Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13954` | Yes (`b0b4d843...`) |
+| `CYCLE-20261214-J8BD` | `2026-12-14T09:26:45.721Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13955, Rule 13956` | Yes (`55949130...`) |
