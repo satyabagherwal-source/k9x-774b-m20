@@ -18788,3 +18788,4 @@
 | `CYCLE-20261214-VRC1` | `2026-12-14T04:00:34.849Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13913` | Yes (`60c8a3bc...`) |
 | `CYCLE-20261214-VVYA` | `2026-12-14T04:00:40.834Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13914` | Yes (`b4dc589d...`) |
 | `CYCLE-20261214-W1R6` | `2026-12-14T04:00:48.354Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | Yes (`88ded3f7...`) |
+| `CYCLE-20261214-AXV5` | `2026-12-14T04:12:23.153Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`0b4d4e83...`) |

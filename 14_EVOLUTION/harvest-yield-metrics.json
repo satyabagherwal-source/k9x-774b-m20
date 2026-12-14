@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T04:00:48.368Z",
-  "total_cycles_completed": 17709,
-  "total_learnings_persisted": 17709,
+  "last_updated": "2026-12-14T04:12:23.165Z",
+  "total_cycles_completed": 17710,
+  "total_learnings_persisted": 17710,
   "total_rules_promoted": 15062,
   "history": [
-    {
-      "timestamp": "2026-12-13T05:04:38.596Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T05:04:42.451Z",
       "repository": "apache/shardingsphere",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T04:00:48.368Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T04:12:23.165Z",
+      "repository": "Bingsu/adetailer",
+      "learningId": "learn-huggingface-bingsu-adetailer",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

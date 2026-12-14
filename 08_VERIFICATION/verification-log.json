@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-3AMG",
-    "timestamp": "2026-12-12T00:47:08.680Z",
-    "repository": "zarf-dev/zarf",
-    "learningId": "learn-github-zarf-dev-zarf",
-    "contentHash": "6c546341d36ac05cd206983f2892ab1bd217f5fadd835b711b8d3645bb5a23dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-HOZY",
     "timestamp": "2026-12-12T00:58:20.494Z",
     "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -7490,6 +7475,21 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "88ded3f792ac3f3cab1b7db359b991fe45c7f34405d403628ed8884e8c9029d7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-AXV5",
+    "timestamp": "2026-12-14T04:12:23.153Z",
+    "repository": "Bingsu/adetailer",
+    "learningId": "learn-huggingface-bingsu-adetailer",
+    "contentHash": "0b4d4e8329a4018ab321357adf3d9017d043f5e299f910ed68063d6315cbb9d9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

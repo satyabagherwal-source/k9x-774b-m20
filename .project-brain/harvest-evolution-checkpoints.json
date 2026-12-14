@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T04:01:00.545Z",
+  "last_updated": "2026-12-14T04:12:39.349Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T03:47:46.626Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-14T03:36:31.696Z",
+      "processed_at": "2026-12-14T04:12:35.666Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-14T03:47:45.098Z",
+      "processed_at": "2026-12-14T04:12:37.445Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2623,8 +2623,8 @@
       "staged_for_review": 0
     },
     "hf-bingsu-adetailer-learnings.md": {
-      "processed_at": "2026-12-12T08:28:26.569Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-14T04:12:34.790Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "jithin-sabu-purge-app-learnings.md": {
@@ -4848,7 +4848,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10635,
+  "total_dossiers_evaluated": 10638,
   "total_canonical_promoted": 946,
-  "total_staged_for_review": 7878
+  "total_staged_for_review": 7880
 }

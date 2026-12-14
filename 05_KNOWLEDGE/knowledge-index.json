@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T04:01:00.234Z",
+  "last_updated": "2026-12-14T04:12:39.078Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ceb37af76b7b1b8ef0e4723055535dc1943f749fe75042027bbc55bcb4c9c0f1",
+      "content_hash": "8755368fb025fc919a285fd3e09f233e9e7074880e3ea059f2d1906c35dcea65",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T03:47:46.093Z"
+      "persisted_at": "2026-12-14T04:12:38.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa09598308e4c1afa2aa7ce39c14ab25f1de3b6648f7dc8f6c3c9e5d22e6559e",
+      "content_hash": "2f093a008291eb06a414b214bc4690e15f739ca14258f01bccd5478935a14de7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T03:47:46.355Z"
+      "persisted_at": "2026-12-14T04:12:39.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221964,9 +221964,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9686eb2b4d9b19f0c431eae3cc82591b9e59fd94f6dd037372067c382980789d",
+      "content_hash": "731242709a734d43427735727612cda4f4406ded0e708a04886306faaa44f33d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T03:36:32.502Z"
+      "persisted_at": "2026-12-14T04:12:36.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221976,9 +221976,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a064d8de38665d8daa72ecc34662988e5bff5bc912a419f13f903a566b157f1b",
+      "content_hash": "672a73b528cc927552665a5e3813630965cce8b57e5b4ab8f604430cc9f2cf61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T03:36:32.781Z"
+      "persisted_at": "2026-12-14T04:12:37.128Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -239551,7 +239551,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "fce1071965b45e6d5426aed30adbffba01a730b7162ce130f5a489c7aa252187",
+      "content_hash": "0b4d4e8329a4018ab321357adf3d9017d043f5e299f910ed68063d6315cbb9d9",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [
@@ -239576,7 +239576,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T08:27:26.401Z",
+      "verified_at": "2026-12-14T04:12:22.767Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239593,9 +239593,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "ebc4ca340397e9240f6547f3b8d5a66f908cec66eab65ac7ab5f5be2ba0a5718",
+      "content_hash": "d36e3924a6a9685ef1ecde89791270914e03500aa137ad473fc2fbd72add2735",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:52:39.079Z"
+      "persisted_at": "2026-12-14T04:12:23.553Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -239953,9 +239953,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "79373770873370276d1ad7c4eb6c79c407c7f4c2f378b53021f57039c46dc777",
+      "content_hash": "dfe2cc71fbc3ea6f0dfe9dad80711a4b6382f7e052aec351f48f2b98b80bef23",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:52:54.244Z"
+      "persisted_at": "2026-12-14T04:12:35.241Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -476385,13 +476385,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0U74-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B80B-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce0d4be47e700fad6e7087ac5aa0e5d791fa8c5aa26fb3416ae05929b8415a11",
+      "content_hash": "aafa7b708c875a980e2daf802cded5eea8d0acfd3f7e331c9a2a6ab46392aeda",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T03:36:32.224Z"
+      "persisted_at": "2026-12-14T04:12:36.299Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -492279,13 +492279,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F9XG-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B9KT-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c478fdd79ea1661301d8f1b2ec176dc54683ba0b475e6791a93bd9660b2ec536",
+      "content_hash": "3993ecf1a88d6293980552bef12523a387c61222f6d739da451e851b315712ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T03:47:45.799Z"
+      "persisted_at": "2026-12-14T04:12:38.339Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",

@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "fce1071965b45e6d5426aed30adbffba01a730b7162ce130f5a489c7aa252187",
-    "lastHarvestedAt": "2026-12-12T08:27:26.912Z",
+    "contentHash": "0b4d4e8329a4018ab321357adf3d9017d043f5e299f910ed68063d6315cbb9d9",
+    "lastHarvestedAt": "2026-12-14T04:12:23.158Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
