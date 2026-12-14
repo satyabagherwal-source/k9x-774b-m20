@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T22:56:13.003Z",
+  "last_updated": "2026-12-14T23:09:30.965Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3411,14 +3411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlseo-crawlseo",
-      "content_hash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
-      "verified_at": "2026-12-13T00:24:27.797Z",
+      "content_hash": "33151fb31e130aa2a56bc9a62502a67a645ae44a9df065d2a3e67fd9ad2c7fa3",
+      "verified_at": "2026-12-14T23:09:17.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T00:24:27.797Z"
+      "last_updated": "2026-12-14T23:09:17.265Z"
     },
     "react-hook-form/react-hook-form": {
       "repository": "react-hook-form/react-hook-form",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "cce258dbce2a1c6e602193282a3806e3ff7ab910dc77f70c935bfc7b6bf4f0b7",
-      "verified_at": "2026-12-14T22:17:29.647Z",
+      "content_hash": "444ea1707a70f1b0bc004154f70e6b88ed9bc872ae3419614cbb8e48be36111f",
+      "verified_at": "2026-12-14T23:09:30.965Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:17:29.647Z"
+      "last_updated": "2026-12-14T23:09:30.965Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "cdb6071754a44b40ff9ba3858076713421a66fe9591298c184e94040a04a290e",
-      "verified_at": "2026-12-13T12:09:04.391Z",
+      "content_hash": "b33a8be24657a5c068228a5c6f95201b2fc0d415caabe379e46b11db87f2cfd0",
+      "verified_at": "2026-12-14T23:09:15.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T12:09:04.391Z"
+      "last_updated": "2026-12-14T23:09:15.184Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -6366,14 +6366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nitrictech-nitric",
-      "content_hash": "ec223709845312709f182ed16cfb43acd9aa67e1c0eacbc0232f9a2208e94329",
-      "verified_at": "2026-10-19T00:41:15.726Z",
+      "content_hash": "38c85688a8549f3f4ce70e0912230452c286c84d734ee587c0d93224f4ef3da8",
+      "verified_at": "2026-12-14T23:09:23.548Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T00:41:15.726Z"
+      "last_updated": "2026-12-14T23:09:23.548Z"
     },
     "skytable/skytable": {
       "repository": "skytable/skytable",

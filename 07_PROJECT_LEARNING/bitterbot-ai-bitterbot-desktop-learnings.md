@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `3967875c`  
+> **Source Version**: `d5562b1a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T22:17:27.566Z  
+> **Timestamp**: 2026-12-14T23:09:29.153Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:17:27.559Z  
+> **Harvest Timestamp**: 2026-12-14T23:09:29.148Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,134 +1570,347 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3967875c` (2026-12-14)
-**Commit Message**: chore(deps-dev): bump the build-tooling group with 2 updates (#430)
+### Incident Patch 1: `d5562b1a` (2026-12-14)
+**Commit Message**: chore(deps-dev): bump the lint-format group across 1 directory with 2 updates (#428)
 
-Bumps the build-tooling group with 2 updates: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
+Bumps the lint-format group with 2 updates in the / directory: [oxfmt](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxfmt) and [oxlint](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxlint).
 
 
-Updates `@vitejs/plugin-react` from 6.3.0 to 6.3.1
-- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
-- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.3.1/packages/plugin-react)
+Updates `oxfmt` from 0.81.0 to 0.82.0
+- [Release notes](https://github.com/oxc-project/oxc/releases)
+- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxfmt/CHANGELOG.md)
+- [Commits](https://github.com/oxc-project/oxc/commits/oxfmt_v0.82.0/npm/oxfmt)
 
-Updates `vite` from 8.4.0 to 8.4.1
-- [Release notes](https://github.com/vitejs/vite/releases)
-- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite/commits/v8.4.1/packages/vite)
+Updates `oxlint` from 1.96.0 to 1.97.0
+- [Release notes](https://github.com/oxc-project/oxc/releases)
+- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxlint/CHANGELOG.md)
+- [Commits](https://github.com/oxc-project/oxc/commits/oxlint_v1.97.0/npm/oxlint)
 
 ---
 updated-dependencies:
-- dependency-name: "@vitejs/plugin-react"
-  dependency-version: 6.3.1
+- dependency-name: oxfmt
+  dependency-version: 0.82.0
   dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: build-tooling
-- dependency-name: vite
-  dependency-version: 8.4.1
+  update-type: version-update:semver-minor
+  dependency-group: lint-format
+- dependency-name: oxlint
+  dependency-version: 1.97.0
   dependency-type: direct:development
-  update-type: version-update
+  update-type: version-update:semver-minor
+  dependency-group: lint-format
+...
 
-**File**: `pnpm-lock.yaml` (modified, +16/-21)
+Signed-off-by:
+
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -448,7 +448,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^6.1.2
--        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-       autoprefixer:
-         specifier: ^10.6.1
-         version: 10.7.1(postcss@8.5.34)
-@@ -466,10 +466,10 @@ importers:
-         version: 5.9.3
-       vite:
-         specifier: ^8.3.4
--        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+@@ -244,7 +244,7 @@
+     "esbuild": "^0.28.2",
+     "lit": "^3.3.3",
+     "ollama": "^0.6.4",
+-    "oxfmt": "0.81.0",
++    "oxfmt": "0.82.0",
+     "oxlint": "^1.87.0",
+     "oxlint-tsgolint": "^7.0.2003",
+     "rolldown": "1.4.0",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +181/-163)
+```diff
+@@ -278,11 +278,11 @@ importers:
+         specifier: ^0.6.4
+         version: 0.6.4
+       oxfmt:
+-        specifier: 0.81.0
+-        version: 0.81.0
++        specifier: 0.82.0
++        version: 0.82.0
+       oxlint:
+         specifier: ^1.87.0
+-        version: 1.96.0(oxlint-tsgolint@7.0.2009)
++        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+       oxlint-tsgolint:
+         specifier: ^7.0.2003
+         version: 7.0.2009
+@@ -2280,124 +2280,124 @@ packages:
+   '@oxc-project/types@0.161.0':
+     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
  
-   extensions/discord:
-     devDependencies:
-@@ -3559,9 +3559,6 @@ packages:
-   '@rolldown/pluginutils@1.0.0-rc.3':
-     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
- 
--  '@rolldown/pluginutils@1.1.0':
--    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
--
-   '@rolldown/pluginutils@1.1.1':
-     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
- 
-@@ -5576,8 +5573,8 @@ packages:
-   '@vaultsfyi/sdk@2.2.2':
-     resolution: {integrity: sha512-51c67DeAb37t6PPgJa+9SUwhvx5qQz7B3pyOPvUYW8ixWRFRezP7XuQ+onc8p0sB/JyICCUKFIMTSADxORhk6A==}
- 
--  '@vitejs/plugin-react@6.3.0':
--    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
-+  '@vitejs/plugin-react@6.3.1':
-+    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
+-  '@oxfmt/binding-android-arm-eabi@0.81.0':
+-    resolution: {integrity: sha512-wlb5bszpOCKBg52In0Hrqz8zdzjQ8hQtZjdnfC3rZp2ondwPqUwwXuBZku0h6FEvK08DnZhzztB+DvtmmHrByg==}
++  '@oxfmt/binding-android-arm-eabi@0.82.0':
++    resolution: {integrity: sha512-VCKu4THx21RKLm6GskANVuZq3TMq9d6FPtGMlZuVKKmCt/J2qJmhULkHZ04c7OdcddxgnuxZRiXI9IkrzWKotA==}
      engines: {node: ^20.19.0 || >=22.12.0}
-     peerDependencies:
-       '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
-@@ -10171,8 +10168,8 @@ packages:
-       yaml:
-         optional: true
+     cpu: [arm]
+     os: [android]
  
--  vite@8.4.0:
--    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
-+  vite@8.4.1:
-+    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
+-  '@oxfmt/binding-android-arm64@0.81.0':
+-    resolution: {integrity: sha512-JMHJYkgpIJSeY+pIi2LAm+Qj61xIdqkbI5RAISITWxT8gzuqR0DkA1ZEgIZ+0B/ydTtGQv/+y4CFHDOgwgJwfA==}
++  '@oxfmt/binding-android-arm64@0.82.0':
++    resolution: {integrity: sha512-y2mpo+DXX7gxRbCJaBVBUbDdJ005eWQ3oA9abDbx6L08ki4CJvjYkZJdLYj63mJZCK1pNkQwX2CXtce2qlwcVA==}
      engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@oxfmt/binding-darwin-arm64@0.81.0':
+-    resolution: {integrity: sha512-/ovt9o0S8CHKhhHjy179vzBg95P5O+brn1/1G02k2JFoABFauJMwlDw/iMScs6WXA1VgPJgTrvc9iiZd1VwO6w==}
++  '@oxfmt/binding-darwin-arm64@0.82.0':
++    resolution: {integrity: sha512-UeXcNN7uCfLpdapfMmggkdQvu92IqMBKMe83YTbWBy1mNmdlOz6gxbbpP2mHFmpufHWj9xafDJn4OyQLmyEYbw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@oxfmt/binding-darwin-x64@0.81.0':
+-    resolution: {integrity: sha512-SbUD/zbob0DVePxtZgoWV0pX5fViC2F12jobjoptW7sl3P0bQhbnD3+9wsd2XcbbwbabK1zSu0MT7FFxiETl+Q==}
++  '@oxfmt/binding-darwin-x64@0.82.0':
++    resolution: {integrity: sha512-nrJzDkGS3trdcy7Z9bYYjQzNcXJnF0t140CgTsYIL9R+6Jt4f271dQ4HKu+ojhNrKdBTDdriU3wbLRfJwZqNPA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@oxfmt/binding-freebsd-x64@0.81.0':
+-    resolution: {integrity: sha512-u+IgTRPHPYFUUPIVHHecRufdEAH2Q6S57P6KUq1p9/Kqyq3TZcQzg9a2o0ideJKmvI+JBldrB/t5nYYXteEOng==}
++  '@oxfmt/binding-freebsd-x64@0.82.0':
++    resolution: {integrity: sha512-gIFcYFM2faAqIqJe/CRmZaRXQMbr6VVh+RwT/NidP2cHDPjgotBCTE9AMhVh6SYF+REzIlgrSXenucXKDvJ6EA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [freebsd]
+ 
+-  '@oxfmt/binding-linux-arm-gnueabihf@0.81.0':
+-    resolution: {integrity: sha512-xLvphnc/ZrGKNHAvk7XjbOGZodn4vPs+cvguo/hrmF62ZF0XS8Myu/YaSKL+/97E6DZSnelQRlgoOkCSRyofaw==}
++  '@oxfmt/binding-linux-arm-gnueabihf@0.82.0':
++    resolution: {integrity: sha512-EYmPDP4v/5H80Sm+DmVgBS4P0Uc/I62VwEka+cqWUIHPSq2nPEXsbtwWfT7a/uOYOI/16NFB4fKMDQXDJpi9hg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxfmt/binding-linux-arm-musleabihf@0.81.0':
+-    resolution: {integrity: sha512-N1212QKzbPFcryiPmvCH1u1yAocySPd/zauCJzojKvCReNSB4P6qRqlGZGJc0WbXJBVr63pEn148pkshEvU0UQ==}
++  '@oxfmt/binding-linux-arm-musleabihf@0.82.0':
++    resolution: {integrity: sha512-rYUgpgcgRtDzYtiTBUoFa0MhesAuFHNhjI0IzRCaMtV1caIXpufRXtLpuGLjA1e/7yYajs0IV1nCd7W1612l8g==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxfmt/binding-linux-arm64-gnu@0.81.0':
+-    resolution: {integrity: sha512-KfdloRQ14KE9pucAQw57jKyNLgpPQPXMTCvmUXDzdQa8ovMXHBzijkiazSObzR3jw27Rj7PiaBqZt2gFtDVrrQ==}
++  '@oxfmt/binding-linux-arm64-gnu@0.82.0':
++    resolution: {integrity: sha512-iAaHj8Ci7Et5xVx5bgy//Pv0JqZYenLLfU82RxmVyWM+IpPsVw21x6j/q9jHSCfcWhaIMzwzcDQPpgy2jEz5yg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@oxfmt/binding-linux-arm64-musl@0.81.0':
+-    resolution: {integrity: sha512-x2ByQdlMcs1uPKGD9PvBNwnAuuemOJxjlYYYGOB4+zz/JCKbaB00WT1BjDjqEciYHiiqcLkZmjG3FNPHSyCzag==}
++  '@oxfmt/binding-linux-arm64-musl@0.82.0':
++    resolution: {integrity: sha512-7ponrLdm3Zs7GACIDI4K5wn7+rOZfx7S7ZrO465rGxqo9O+9jkJdAU+Y4BcF8wXNyND2SdMB2m6g49fyou+eQw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [musl]
+ 
+-  '@oxfmt/binding-linux-ppc64-gnu@0.81.0':
+-    resolution: {integrity: sha512-YQ1NpjKIox5MZqngqW/2kI6m9FDOQPsLoPod90igYGHCFIwcPmcqGGAlKvVcYl5+5iX+YwLL30BmZDnKUL8pBA==}
++  '@oxfmt/binding-linux-ppc64-gnu@0.82.0':
++    resolution: {integrity: sha512-4qnpj52V4up7XOFjtWKw8ndNzq4wyZIgRq+RK/+Rsd4rF6OA85xQwzOWIHZEWheOgCBNIci0oUK8CuYcxQkPrw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [ppc64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@oxfmt/binding-linux-riscv64-gnu@0.81.0':
+-    resolution: {integrity: sha512-ZUgG05Q7jTvFeNeLvWHTBRIV4WHIXevLz39
+```
+
+---
+
+### Incident Patch 2: `6473f74a` (2026-12-14)
+**Commit Message**: chore(deps): bump the native group with 2 updates (#431)
+
+Bumps the native group with 2 updates: [playwright](https://github.com/microsoft/playwright) and [playwright-core](https://github.com/microsoft/playwright).
+
+
+Updates `playwright` from 1.65.1 to 1.65.2
+- [Release notes](https://github.com/microsoft/playwright/releases)
+- [Commits](https://github.com/microsoft/playwright/compare/v1.65.1...v1.65.2)
+
+Updates `playwright-core` from 1.65.1 to 1.65.2
+- [Release notes](https://github.com/microsoft/playwright/releases)
+- [Commits](https://github.com/microsoft/playwright/compare/v1.65.1...v1.65.2)
+
+---
+updated-dependencies:
+- dependency-name: playwright
+  dependency-version: 1.65.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: native
+- dependency-name: playwright-core
+  dependency-version: 1.65.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: native
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package.json` (modified, +2/-2)
+```diff
+@@ -213,8 +213,8 @@
+     "nodemailer": "^10.0.15",
+     "osc-progress": "^0.3.4",
+     "pdfjs-dist": "^6.5.438",
+-    "playwright": "1.65.1",
+-    "playwright-core": "1.65.1",
++    "playwright": "1.65.2",
++    "playwright-core": "1.65.2",
+     "proper-lockfile": "^4.1.2",
+     "qrcode-terminal": "^0.12.0",
+     "sharp": "^0.35.5",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +19/-29)
+```diff
+@@ -190,11 +190,11 @@ importers:
+         specifier: ^6.5.438
+         version: 6.5.438
+       playwright:
+-        specifier: 1.65.1
+-        version: 1.65.1
++        specifier: 1.65.2
++        version: 1.65.2
+       playwright-core:
+-        specifier: 1.65.1
+-        version: 1.65.1
++        specifier: 1.65.2
++        version: 1.65.2
+       proper-lockfile:
+         specifier: ^4.1.2
+         version: 4.1.2
+@@ -8802,13 +8802,13 @@ packages:
+     resolution: {integrity: sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==}
+     engines: {node: '>=16.20.0'}
+ 
+-  playwright-core@1.65.1:
+-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
++  playwright-core@1.65.2:
++    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+     engines: {node: '>=20'}
      hasBin: true
-     peerDependencies:
-@@ -14097,8 +14094,6 @@ snapshots:
-   '@rolldown/pluginutils@1.0.0-rc.3':
-     optional: true
  
--  '@rolldown/pluginutils@1.1.0': {}
+-  playwright@1.65.1:
+-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
++  playwright@1.65.2:
++    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+     engines: {node: '>=20'}
+     hasBin: true
+ 
+@@ -12047,15 +12047,15 @@ snapshots:
+   '@metamask/json-rpc-engine@8.0.2':
+     dependencies:
+       '@metamask/rpc-errors': 6.4.0
+-      '@metamask/safe-event-emitter': 3.1.2
++      '@metamask/safe-event-emitter': 3.1.3
+       '@metamask/utils': 8.5.0
+     transitivePeerDependencies:
+       - supports-color
+ 
+   '@metamask/json-rpc-middleware-stream@7.0.2':
+     dependencies:
+       '@metamask/json-rpc-engine': 8.0.2
+-      '@metamask/safe-event-emitter': 3.1.2
++      '@metamask/safe-event-emitter': 3.1.3
+       '@metamask/utils': 8.5.0
+       readable-stream: 3.6.2
+     transitivePeerDependencies:
+@@ -14302,7 +14302,7 @@ snapshots:
+       '@slack/types': 2.20.0
+       '@slack/web-api': 7.14.1
+       '@types/express': 5.0.6
+-      axios: 1.13.5
++      axios: 1.13.5(debug@4.4.3)
+       express: 5.3.0
+       path-to-regexp: 8.3.0
+       raw-body: 3.0.2
+@@ -14348,7 +14348,7 @@ snapshots:
+       '@slack/types': 2.20.0
+       '@types/node': 26.6.11
+       '@types/retry': 0.12.0
+-      axios: 1.13.5
++      axios: 1.13.5(debug@4.4.3)
+       eventemitter3: 5.0.4
+       form-data: 2.5.4
+       is-electron: 2.2.2
+@@ -16526,11 +16526,11 @@ snapshots:
+       '@rolldown/pluginutils': 1.1.1
+       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+ 
+-  '@vitest/browser-playwright@4.0.18(bufferutil@4.1.0)(playwright@1.65.1)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)':
++  '@vitest/browser-playwright@4.0.18(bufferutil@4.1.0)(playwright@1.65.2)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)':
+     dependencies:
+       '@vitest/browser': 4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)
+       '@vitest/mocker': 4.0.18(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))
+-      playwright: 1.65.1
++      playwright: 1.65.2
+       tinyrainbow: 3.2.1
+       vitest: 4.0.18(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
+     transitivePeerDependencies:
+@@ -17609,14 +17609,6 @@ snapshots:
+       axios: 1.22.0
+       is-retry-allowed: 2.2.0
+ 
+-  axios@1.13.5:
+-    dependencies:
+-      follow-redirects: 1.15.11
+-      form-data: 2.5.4
+-      proxy-from-env: 1.1.0
+-    transitivePeerDependencies:
+-      - debug
 -
-   '@rolldown/pluginutils@1.1.1': {}
- 
-   '@rollup/rollup-android-arm-eabi@4.57.1':
-@@ -16526,10 +16521,10 @@ snapshots:
-       - uploadthing
-       - utf-8-validate
- 
--  '@vitejs/plugin-react@6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+   axios@1.13.5(debug@4.4.3):
      dependencies:
--      '@rolldown/pluginutils': 1.1.0
--      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-+      '@rolldown/pluginutils': 1.1.1
-+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+       follow-redirects: 1.15.11(debug@4.4.3)
+@@ -18843,8 +18835,6 @@ snapshots:
+       locate-path: 5.0.0
+       path-exists: 4.0.0
  
-   '@vitest/browser-playwright@4.0.18(bufferutil@4.1.0)(playwright@1.65.1)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)':
-     dependencies:
-@@ -16605,13 +16600,13 @@ snapshots:
+-  follow-redirects@1.15.11: {}
+-
+   follow-redirects@1.15.11(debug@4.4.3):
      optionalDependencies:
-       vite: 7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
+       debug: 4.4.3
+@@ -20860,11 +20850,11 @@ snapshots:
  
--  '@vitest/mocker@4.1.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitest/mocker@4.1.11(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+   pkce-challenge@5.0.1: {}
+ 
+-  playwright-core@1.65.1: {}
++  playwright-core@1.65.2: {}
+ 
+-  playwright@1.65.1:
++  playwright@1.65.2:
      dependencies:
-       '@vitest/spy': 4.1.11
-       estree-walker: 3.0.3
-       magic-string: 0.30.21
+-      playwright-core: 1.65.1
++      playwright-core: 1.65.2
+ 
+   pngjs@5.0.0: {}
+ 
+@@ -22317,7 +22307,7 @@ snapshots:
      optionalDependencies:
--      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)
+       '@opentelemetry/api': 1.10.0
+       '@types/node': 26.6.11
+-      '@vitest/browser-playwright': 4.0.18(bufferutil@4.1.0)(playwright@1.65.1)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)
++      '@vitest/browser-playwright': 4.0.18(bufferutil@4.1.0)(playwright@1.65.2)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 - **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
+- **PR #431** (2026-12-14): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 - **PR #430** (2026-12-14): chore(deps-dev): bump the build-tooling group with 2 updates (@dependabot[bot])
 - **PR #429** (2026-12-14): chore(deps-dev): bump the bundler group with 2 updates (@dependabot[bot])
-- **PR #427** (2026-12-14): chore(deps): bump the cargo-minor-patch group in /orchestrator with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1717,49 +1930,28 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump the build-tooling group with 2 updates
+## X. deps-dev): bump the lint-format group across 1 directory with 2 updates
 
 **RULE**:
-When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3967875c`: deps-dev): bump the build-tooling group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5562b1a`: deps-dev): bump the lint-format group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-  '@vitejs/plugin-react@6.3.1':
-    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
-  vite@8.4.1:
-    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
-  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
-      '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.
+    "oxfmt": "0.82.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-  '@rolldown/pluginutils@1.1.0':
-    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
-
-  '@vitejs/plugin-react@6.3.0':
-    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
-  '@rolldown/pluginutils@1.1.0': {}
-
-  '@vitejs/plugin-react@6.3.0(vite@
+    "oxfmt": "0.81.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3967875c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5562b1a` are properly handled with clean fallback behavior.

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T22:56:24.080Z",
-  "total_records": 4096,
+  "last_updated": "2026-12-14T23:10:17.939Z",
+  "total_records": 4099,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1368,
+      "total": 1369,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1483,7 +1483,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning",
         "DOM-D-E8DCE946",
         "domain_intelligence-research-knowledge-intelligence-lapce-lapce-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants",
+        "DOM-D-1C659D54"
       ]
     },
     "E": {
@@ -2333,7 +2334,7 @@
       ]
     },
     "H": {
-      "total": 1076,
+      "total": 1078,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3410,7 +3411,9 @@
         "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-core-invar",
         "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
         "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-core-invaria",
-        "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co"
+        "domain_intelligence-technical-construction-intelligence-infinitary-labs-infinitary-apps-learnings-co",
+        "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants"
       ]
     },
     "I": {
@@ -20374,8 +20377,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "0b3d3017ef600d29ed84d2d97901d4beb07c15f7b91564553bf253ce1fb3d08d",
-      "created_at": "2026-12-14T22:17:30.489Z"
+      "content_hash": "0f81c58cdc0685a5be246ec06532972308b303ed3d5b2a2aa862cac7eec2204a",
+      "created_at": "2026-12-14T23:09:31.788Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -43412,8 +43415,8 @@
       "title": "Technical Construction Intelligence: crawlseo/crawlseo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crawlseo-crawlseo-technical-construction-intelligence-crawlseo-crawlseo-core-inv.md",
       "repository": "crawlseo/crawlseo",
-      "content_hash": "291644a2aa6902363749ee3cad976cf6a20577109daf4e363eb85ec3f98650f7",
-      "created_at": "2026-11-24T05:14:12.277Z"
+      "content_hash": "d03993245e9c32ca5243137728b28ccc2a0e46ad294b85a56476096f0b708771",
+      "created_at": "2026-12-14T23:09:18.027Z"
     },
     "domain_intelligence-architecture-intelligence-liyupi-yu-ai-agent-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-liyupi-yu-ai-agent-core-invariants",
@@ -43430,8 +43433,8 @@
       "title": "Technical Construction Intelligence: crawlseo-crawlseo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crawlseo-crawlseo-learnings-technical-construction-intelligence-crawlseo-crawlse.md",
       "repository": "crawlseo-crawlseo-learnings",
-      "content_hash": "debab6c5d34d6e76352c1ad3f4efc1e0d856a41d2506aaf3c8127351623de393",
-      "created_at": "2026-11-24T05:14:19.892Z"
+      "content_hash": "a26e1f6e612cc416f02ed369dbe7e8b30e5bd20c12fc7639f0c9631350c1bf64",
+      "created_at": "2026-12-14T23:10:15.027Z"
     },
     "domain_intelligence-architecture-intelligence-liyupi-yu-ai-agent-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-liyupi-yu-ai-agent-learnings-core-invariants",
@@ -52248,8 +52251,8 @@
       "title": "Architecture Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-architecture-intelligence-fallow-rs-fallow-core-invariants.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "a46645d7fa54a3f9fe18227b68ee5ea6dc6887da38f5fdc9448216c317ccc778",
-      "created_at": "2026-12-13T12:09:05.221Z"
+      "content_hash": "ca7becc8f484fadaa72ac6b9dbe06b2302c0484e37efd5bb225ce85a09e5d7e1",
+      "created_at": "2026-12-14T23:09:15.611Z"
     },
     "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
@@ -52257,8 +52260,8 @@
       "title": "Architecture Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-learnings-architecture-intelligence-fallow-rs-fallow-learnings-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "130c82e273544ef59fff96cb14392b0c0a018465f5e50bb4bdf6ca528d617e45",
-      "created_at": "2026-12-13T12:09:23.198Z"
+      "content_hash": "6eb562eb42bee799b24a237181d49f49788bc325ddc80082c4c0824db8b098f4",
+      "created_at": "2026-12-14T23:10:11.478Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
@@ -72676,6 +72679,66 @@
       "repository": "infinitary-labs-infinitary-apps-learnings",
       "content_hash": "1d2de36319844657bde64d10b6fb57a19efecce3e20ac25db8af1ff856e5e96f",
       "created_at": "2026-12-14T22:29:52.193Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: nitrictech/nitric Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nitrictech-nitric-technical-construction-intelligence-nitrictech-nitric-core-inv.md",
+      "repository": "nitrictech/nitric",
+      "content_hash": "2200e8319add51e9c912846a30743eb4d43d58edc19d2e92da0ac46635f845ec",
+      "created_at": "2026-12-14T23:09:24.348Z"
+    },
+    "DOM-D-1C659D54": {
+      "record_id": "DOM-D-1C659D54",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): fallow-rs/fallow",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  \n> **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  \n> **Source Version**: `87e7788b`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "5a41514af8d34ecfde91c23831786d0e5e1ec93401b6517fa896e394bc2d3558",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  \n> **Source**: github ([https://github.com/fallow-rs -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  \n> **Source**: github ([https://github.com/fallow-rs",
+      "provenance": {
+        "source_uri": "project://fallow-rs-fallow/fallow-rs-fallow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T23:09:35.206Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fallow-rs-fallow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of fallow-rs-fallow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T23:10:10.258Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-nitrictech-nitric-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: nitrictech-nitric-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nitrictech-nitric-learnings-technical-construction-intelligence-nitrictech-nitri.md",
+      "repository": "nitrictech-nitric-learnings",
+      "content_hash": "d1ef1bd266594f008d74c9467536741728a17a822dfc88ef52abf71c3e2ae3ec",
+      "created_at": "2026-12-14T23:10:17.939Z"
     }
   }
 }

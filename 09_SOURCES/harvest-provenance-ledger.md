@@ -19031,3 +19031,8 @@ Every entry in this ledger must capture:
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `43caf862` | Multi-dimensional audit evidence | 2026-12-14T22:56:04.403Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `03305a6e` | Multi-dimensional audit evidence | 2026-12-14T22:56:06.878Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fb94a9e0` | Multi-dimensional audit evidence | 2026-12-14T22:56:12.989Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `87e7788b` | Multi-dimensional audit evidence | 2026-12-14T23:09:15.173Z |
+| `learn-github-crawlseo-crawlseo` | `https://github.com/crawlseo/crawlseo` | `23cd92a3` | Multi-dimensional audit evidence | 2026-12-14T23:09:17.161Z |
+| `learn-github-nitrictech-nitric` | `https://github.com/nitrictech/nitric` | `e77ab882` | Multi-dimensional audit evidence | 2026-12-14T23:09:23.538Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `d5562b1a` | Multi-dimensional audit evidence | 2026-12-14T23:09:30.954Z |
+| `learn-dom-d-1c659d54` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-14T23:10:10.436Z |

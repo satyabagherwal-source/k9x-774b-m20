@@ -18998,3 +18998,8 @@
 | `CYCLE-20261214-G0FG` | `2026-12-14T22:56:04.396Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14061` | Yes (`a5f876e1...`) |
 | `CYCLE-20261214-G2C7` | `2026-12-14T22:56:06.871Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14062` | Yes (`9a11ef2e...`) |
 | `CYCLE-20261214-G71X` | `2026-12-14T22:56:12.981Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14063` | Yes (`02142140...`) |
+| `CYCLE-20261214-WYKD` | `2026-12-14T23:09:15.133Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`b33a8be2...`) |
+| `CYCLE-20261214-X04K` | `2026-12-14T23:09:17.156Z` | `crawlseo/crawlseo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md` | Yes (`33151fb3...`) |
+| `CYCLE-20261214-X51P` | `2026-12-14T23:09:23.533Z` | `nitrictech/nitric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14064` | Yes (`38c85688...`) |
+| `CYCLE-20261214-XARP` | `2026-12-14T23:09:30.949Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14065` | Yes (`444ea170...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T23:10:10.436Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1C659D54` [Domain D] | Yes (`5a41514a...`) |

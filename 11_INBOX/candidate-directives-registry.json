@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T22:56:23.629Z",
+  "last_updated": "2026-12-14T23:10:17.524Z",
   "directives": [
     {
       "id": "CD-001",
@@ -148514,6 +148514,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F8F2E8-draft-nuc-207-quantifier-binder-groups.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-Y8GF",
+      "directive_title": "GSC data you can trust: property totals, coverage, one calendar (OSS-R2)",
+      "source_repo": "crawlseo-crawlseo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y8GF-gsc-data-you-can-trust-property-totals-coverage-one-calendar-oss-r2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-X5DB",
+      "directive_title": "prevent out-of-bounds writes, panics and span limit bypasses",
+      "source_repo": "nitrictech/nitric",
+      "source_commit": "e77ab882",
+      "staged_file": "11_INBOX/candidate-directives/CD-X5DB-prevent-out-of-bounds-writes-panics-and-span-limit-bypasses.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XB3U",
+      "directive_title": "bump the lint-format group across 1 directory with 2 updates",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "d5562b1a",
+      "staged_file": "11_INBOX/candidate-directives/CD-XB3U-bump-the-lint-format-group-across-1-directory-with-2-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-71200D",
+      "directive_title": "GSC data you can trust: property totals, coverage, one calendar (OSS-R2)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crawlseo-crawlseo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-71200D-gsc-data-you-can-trust-property-totals-c.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-YAPF",
+      "directive_title": "deps): prevent out-of-bounds writes, panics and span limit bypasses",
+      "source_repo": "nitrictech-nitric-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YAPF-deps-prevent-out-of-bounds-writes-panics-and-span-limit-bypasses.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
     }
   ]
 }

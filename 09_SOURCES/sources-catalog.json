@@ -2183,10 +2183,10 @@
     "repository": "crawlseo/crawlseo",
     "platform": "github",
     "sourceUrl": "https://github.com/crawlseo/crawlseo",
-    "sourceVersion": "e60997df",
+    "sourceVersion": "23cd92a3",
     "license": "MIT",
-    "contentHash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
-    "lastHarvestedAt": "2026-12-13T00:24:27.787Z",
+    "contentHash": "33151fb31e130aa2a56bc9a62502a67a645ae44a9df065d2a3e67fd9ad2c7fa3",
+    "lastHarvestedAt": "2026-12-14T23:09:17.161Z",
     "learningId": "learn-github-crawlseo-crawlseo"
   },
   "react-hook-form-react-hook-form": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "3967875c",
+    "sourceVersion": "d5562b1a",
     "license": "MIT",
-    "contentHash": "cce258dbce2a1c6e602193282a3806e3ff7ab910dc77f70c935bfc7b6bf4f0b7",
-    "lastHarvestedAt": "2026-12-14T22:17:29.635Z",
+    "contentHash": "444ea1707a70f1b0bc004154f70e6b88ed9bc872ae3419614cbb8e48be36111f",
+    "lastHarvestedAt": "2026-12-14T23:09:30.954Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "a0576825",
+    "sourceVersion": "87e7788b",
     "license": "MIT",
-    "contentHash": "cdb6071754a44b40ff9ba3858076713421a66fe9591298c184e94040a04a290e",
-    "lastHarvestedAt": "2026-12-13T12:09:04.273Z",
+    "contentHash": "b33a8be24657a5c068228a5c6f95201b2fc0d415caabe379e46b11db87f2cfd0",
+    "lastHarvestedAt": "2026-12-14T23:09:15.173Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -4163,10 +4163,10 @@
     "repository": "nitrictech/nitric",
     "platform": "github",
     "sourceUrl": "https://github.com/nitrictech/nitric",
-    "sourceVersion": "8b1be250",
+    "sourceVersion": "e77ab882",
     "license": "Apache-2.0",
-    "contentHash": "ec223709845312709f182ed16cfb43acd9aa67e1c0eacbc0232f9a2208e94329",
-    "lastHarvestedAt": "2026-10-19T00:41:15.722Z",
+    "contentHash": "38c85688a8549f3f4ce70e0912230452c286c84d734ee587c0d93224f4ef3da8",
+    "lastHarvestedAt": "2026-12-14T23:09:23.538Z",
     "learningId": "learn-github-nitrictech-nitric"
   },
   "skytable-skytable": {

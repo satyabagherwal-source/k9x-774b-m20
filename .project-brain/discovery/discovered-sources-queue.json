@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T22:56:18.274Z",
+  "updated_at": "2026-12-14T23:10:16.995Z",
   "stats": {
-    "total_discovered": 18339,
-    "approved_pending_harvest": 17453,
+    "total_discovered": 18349,
+    "approved_pending_harvest": 17462,
     "harvested_count": 0,
-    "rejected_count": 886,
+    "rejected_count": 887,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17381,
+      "COMMUNITY_AND_EXPERT": 17391,
       "OFFICIAL_DOCUMENTATION": 545,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -397286,6 +397286,219 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
         "fileName": "clastix-kamaji-learnings.md"
+      }
+    },
+    "SRC-E3CE5881B327": {
+      "id": "SRC-E3CE5881B327",
+      "url": "https://github.com/fallow-rs/fallow/issues/6397",
+      "title": "https://github.com/fallow-rs/fallow/issues/6397",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:10.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-BDFA854B87F9": {
+      "id": "SRC-BDFA854B87F9",
+      "url": "https://quilltab.app/pricing",
+      "title": "https://quilltab.app/pricing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:13.845Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md",
+        "fileName": "crawlseo-crawlseo-learnings.md"
+      }
+    },
+    "SRC-65CAB6632626": {
+      "id": "SRC-65CAB6632626",
+      "url": "http://localhost/api/alerts",
+      "title": "http://localhost/api/alerts",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-14T23:10:14.029Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md",
+        "fileName": "crawlseo-crawlseo-learnings.md"
+      }
+    },
+    "SRC-07C446DD31CC": {
+      "id": "SRC-07C446DD31CC",
+      "url": "https://github.com/nitrictech/nitric",
+      "title": "https://github.com/nitrictech/nitric",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:15.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
+      }
+    },
+    "SRC-90A319E165FC": {
+      "id": "SRC-90A319E165FC",
+      "url": "https://github.com/aws/jsii/issues/new/choose",
+      "title": "https://github.com/aws/jsii/issues/new/choose",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:16.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
+      }
+    },
+    "SRC-E5D64803EB02": {
+      "id": "SRC-E5D64803EB02",
+      "url": "https://github.com/nitrictech/nitric/releases/download/v1.27.5/aws_darwin_arm64.tar.gz",
+      "title": "https://github.com/nitrictech/nitric/releases/download/v1.27.5/aws_darwin_arm64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:16.259Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
+      }
+    },
+    "SRC-1F7D12043C18": {
+      "id": "SRC-1F7D12043C18",
+      "url": "https://github.com/nitrictech/nitric/releases/download/v1.27.5/awstf_darwin_arm64.tar.gz",
+      "title": "https://github.com/nitrictech/nitric/releases/download/v1.27.5/awstf_darwin_arm64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:16.430Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
+      }
+    },
+    "SRC-8DE02D376036": {
+      "id": "SRC-8DE02D376036",
+      "url": "https://cloud.google.com/docs/authentication/external/set-up-adc",
+      "title": "https://cloud.google.com/docs/authentication/external/set-up-adc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:16.601Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
+      }
+    },
+    "SRC-6FBE3584CC94": {
+      "id": "SRC-6FBE3584CC94",
+      "url": "https://nitric.io/docs/get-started/quickstart?lang=python",
+      "title": "https://nitric.io/docs/get-started/quickstart?lang=python",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:16.772Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
+      }
+    },
+    "SRC-3D1AD0FF62F7": {
+      "id": "SRC-3D1AD0FF62F7",
+      "url": "https://github.com/user-attachments/assets/c76040fc-509d-41be-b2e2-a6b0ae04dbbf",
+      "title": "https://github.com/user-attachments/assets/c76040fc-509d-41be-b2e2-a6b0ae04dbbf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T23:10:16.995Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nitrictech-nitric-learnings.md",
+        "fileName": "nitrictech-nitric-learnings.md"
       }
     }
   }

@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:42:23.413Z",
+  "timestamp": "2026-12-14T23:10:17.355Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-nitrictech-nitric-learnings",
+  "learning_id": "LEARN-EVO-nitrictech-nitric-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nitrictech-nitric-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:42:23.413Z`  
-> **Learning ID**: `LEARN-REEXTRACT-nitrictech-nitric-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-14T23:10:17.355Z`  
+> **Learning ID**: `LEARN-EVO-nitrictech-nitric-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nitrictech-nitric-learnings.md`  
 > **Source**: github ([https://github.com/nitrictech/nitric](https://github.com/nitrictech/nitric))  
-> **Source Version**: `8b1be250`  
+> **Source Version**: `e77ab882`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T00:41:15.541Z  
+> **Timestamp**: 2026-12-14T23:09:21.706Z  
 > **Learning ID**: `learn-github-nitrictech-nitric`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nitrictech-nitric-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nitrictech/nitric](https://github.com/nitrictech/nitric))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T00:41:15.534Z  
+> **Harvest Timestamp**: 2026-12-14T23:09:21.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nitric is a multi-language framework for cloud applications with infrastructure from code.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2016 stars
+- **Stars / Engagement**: 2018 stars
 
 ---
 
@@ -1277,745 +1277,588 @@ func NewWithClient(provider resource.AwsResourceResolver, client sqsiface.SQSAPI
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9ab9414` (2026-10-17)
-**Commit Message**: fix(deps): update go dependencies with security fixes (#932)
+### Incident Patch 1: `4d2423ab` (2026-12-14)
+**Commit Message**: fix(deps): prevent out-of-bounds writes, panics and span limit bypasses (#946)
 
-**File**: `cloud/aws/go.mod` (modified, +56/-50)
+**File**: `cloud/aws/go.mod` (modified, +9/-8)
 ```diff
-@@ -1,6 +1,6 @@
- module github.com/nitrictech/nitric/cloud/aws
- 
--go 1.23.1
-+go 1.26.0
- 
- toolchain go1.27.2
- 
-@@ -10,7 +10,7 @@ require (
- 	github.com/avast/retry-go v3.0.0+incompatible
- 	github.com/aws/aws-lambda-go v1.34.1
- 	github.com/aws/aws-sdk-go v1.50.36
--	github.com/aws/aws-sdk-go-v2 v1.36.3
-+	github.com/aws/aws-sdk-go-v2 v1.41.5
- 	github.com/aws/aws-sdk-go-v2/config v1.27.11
- 	github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue v1.13.6
- 	github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression v1.7.6
-@@ -19,15 +19,15 @@ require (
- 	github.com/aws/aws-sdk-go-v2/service/batch v1.44.1
- 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.30.1
- 	github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi v1.21.1
--	github.com/aws/aws-sdk-go-v2/service/s3 v1.53.1
-+	github.com/aws/aws-sdk-go-v2/service/s3 v1.97.3
- 	github.com/aws/aws-sdk-go-v2/service/secretsmanager v1.28.2
- 	github.com/aws/aws-sdk-go-v2/service/sfn v1.26.1
- 	github.com/aws/aws-sdk-go-v2/service/sns v1.29.2
- 	github.com/aws/aws-sdk-go-v2/service/sqs v1.31.2
- 	github.com/aws/aws-sdk-go-v2/service/ssm v1.55.6
- 	github.com/aws/constructs-go/constructs/v10 v10.4.2
- 	github.com/aws/jsii-runtime-go v1.106.0
--	github.com/aws/smithy-go v1.22.2
-+	github.com/aws/smithy-go v1.24.2
- 	github.com/cdktf/cdktf-provider-aws-go/aws/v19 v19.54.0
- 	github.com/cdktf/cdktf-provider-docker-go/docker/v11 v11.0.0
- 	github.com/getkin/kin-openapi v0.113.0
-@@ -52,18 +52,24 @@ require (
- 	github.com/pulumi/pulumi/sdk/v3 v3.175.0
- 	github.com/robfig/cron/v3 v3.0.1
- 	github.com/samber/lo v1.38.1
--	github.com/uw-labs/lichen v0.1.7
+@@ -55,7 +55,7 @@ require (
  	github.com/valyala/fasthttp v1.55.0
  	go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-sdk-go-v2/otelaws v0.36.4
  	go.opentelemetry.io/contrib/propagators/aws v1.11.0
--	go.opentelemetry.io/otel v1.31.0
--	google.golang.org/grpc v1.69.4
--	google.golang.org/protobuf v1.36.6
-+	go.opentelemetry.io/otel v1.45.0
-+	google.golang.org/grpc v1.83.2
-+	google.golang.org/protobuf v1.36.11
+-	go.opentelemetry.io/otel v1.45.0
++	go.opentelemetry.io/otel v1.48.0
+ 	google.golang.org/grpc v1.83.2
+ 	google.golang.org/protobuf v1.36.11
  )
- 
- require (
-+	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
-+	github.com/moby/sys/userns v0.1.0 // indirect
- 	github.com/pulumi/pulumi-aws/sdk/v7 v7.0.0 // indirect
+@@ -68,8 +68,9 @@ require (
  	github.com/pulumi/pulumi-docker-build/sdk/go/dockerbuild v0.0.3 // indirect
-+	github.com/uw-labs/lichen v0.1.7 // indirect
-+	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
-+	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
-+	golang.org/x/tools/cmd/godoc v0.1.0-deprecated // indirect
-+	golang.org/x/tools/godoc v0.1.0-deprecated // indirect
- )
- 
- require (
-@@ -87,7 +93,7 @@ require (
- 	github.com/Masterminds/semver/v3 v3.3.1 // indirect
- 	github.com/Microsoft/go-winio v0.6.2 // indirect
- 	github.com/OpenPeeDeeP/depguard/v2 v2.2.0 // indirect
--	github.com/ProtonMail/go-crypto v1.1.3 // indirect
-+	github.com/ProtonMail/go-crypto v1.1.6 // indirect
- 	github.com/agext/levenshtein v1.2.3 // indirect
- 	github.com/alecthomas/go-check-sumtype v0.1.4 // indirect
- 	github.com/alexkohler/nakedret/v2 v2.0.4 // indirect
-@@ -98,19 +104,19 @@ require (
- 	github.com/ashanbrown/forbidigo v1.6.0 // indirect
- 	github.com/ashanbrown/makezero v1.1.1 // indirect
- 	github.com/atotto/clipboard v0.1.4 // indirect
--	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.6.2 // indirect
-+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.8 // indirect
- 	github.com/aws/aws-sdk-go-v2/credentials v1.17.11 // indirect
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.16.1 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/configsources v1.3.34 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.6.34 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.21 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.21 // indirect
- 	github.com/aws/aws-sdk-go-v2/internal/ini v1.8.0 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/v4a v1.3.5 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.4.22 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.20.1 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.11.2 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.3.7 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.7 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.9.13 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.9.2 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.11.7 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.17.5 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.21 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.21 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/sso v1.20.5 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.23.4 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/sts v1.28.6 // indirect
-@@ -137,18 +143,18 @@ require (
- 	github.co
-```
-
-**File**: `cloud/azure/go.mod` (modified, +48/-42)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/nitrictech/nitric/cloud/azure
- 
--go 1.23.1
-+go 1.26.0
- 
- toolchain go1.27.2
- 
-@@ -57,10 +57,9 @@ require (
- 	github.com/pulumi/pulumi-random/sdk/v4 v4.8.2
- 	github.com/pulumi/pulumi/sdk/v3 v3.150.0
- 	github.com/samber/lo v1.38.1
--	github.com/uw-labs/lichen v0.1.7
- 	github.com/valyala/fasthttp v1.55.0
--	google.golang.org/grpc v1.69.4
--	google.golang.org/protobuf v1.36.3
-+	google.golang.org/grpc v1.83.2
-+	google.golang.org/protobuf v1.36.11
- )
- 
- replace (
-@@ -93,7 +92,7 @@ require (
- 	github.com/Masterminds/semver/v3 v3.3.1 // indirect
- 	github.com/Microsoft/go-winio v0.6.2 // indirect
- 	github.com/OpenPeeDeeP/depguard/v2 v2.2.0 // indirect
--	github.com/ProtonMail/go-crypto v1.1.3 // indirect
-+	github.com/ProtonMail/go-crypto v1.1.6 // indirect
- 	github.com/agext/levenshtein v1.2.3 // indirect
- 	github.com/alecthomas/go-check-sumtype v0.1.4 // indirect
- 	github.com/alexkohler/nakedret/v2 v2.0.4 // indirect
-@@ -127,19 +126,19 @@ require (
- 	github.com/chavacava/garif v0.1.0 // indirect
- 	github.com/cheggaaa/pb v1.0.29 // indirect
- 	github.com/ckaznocha/intrange v0.2.0 // indirect
--	github.com/cloudflare/circl v1.5.0 // indirect
--	github.com/containerd/containerd v1.7.17 // indirect
-+	github.com/cloudflare/circl v1.6.3 // indirect
-+	github.com/containerd/containerd v1.7.36 // indirect
- 	github.com/containerd/log v0.1.0 // indirect
- 	github.com/cpuguy83/go-md2man/v2 v2.0.4 // indirect
- 	github.com/curioswitch/go-reassign v0.2.0 // indirect
--	github.com/cyphar/filepath-securejoin v0.3.6 // indirect
-+	github.com/cyphar/filepath-securejoin v0.6.1 // indirect
- 	github.com/daixiang0/gci v0.13.5 // indirect
- 	github.com/davecgh/go-spew v1.1.1 // indirect
- 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
- 	github.com/dimchansky/utfbom v1.1.1 // indirect
- 	github.com/distribution/reference v0.6.0 // indirect
- 	github.com/djherbis/times v1.6.0 // indirect
--	github.com/docker/docker v25.0.6+incompatible // indirect
-+	github.com/docker/docker v25.0.13+incompatible // indirect
- 	github.com/docker/go-connections v0.4.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
- 	github.com/emirpasic/gods v1.18.1 // indirect
-@@ -154,9 +153,9 @@ require (
- 	github.com/ghostiam/protogetter v0.3.6 // indirect
- 	github.com/go-critic/go-critic v0.11.4 // indirect
- 	github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 // indirect
--	github.com/go-git/go-billy/v5 v5.6.1 // indirect
--	github.com/go-git/go-git/v5 v5.13.1 // indirect
--	github.com/go-logr/logr v1.4.2 // indirect
-+	github.com/go-git/go-billy/v5 v5.9.0 // indirect
-+	github.com/go-git/go-git/v5 v5.19.2 // indirect
-+	github.com/go-logr/logr v1.4.4 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
- 	github.com/go-openapi/jsonpointer v0.19.5 // indirect
- 	github.com/go-openapi/swag v0.22.3 // indirect
-@@ -168,15 +167,15 @@ require (
- 	github.com/go-toolsmith/astp v1.1.0 // indirect
- 	github.com/go-toolsmith/strparse v1.1.0 // indirect
- 	github.com/go-toolsmith/typep v1.1.0 // indirect
--	github.com/go-viper/mapstructure/v2 v2.1.0 // indirect
-+	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect
- 	github.com/go-xmlfmt/xmlfmt v1.1.2 // indirect
- 	github.com/gobwas/glob v0.2.3 // indirect
- 	github.com/gofrs/flock v0.12.1 // indirect
- 	github.com/gofrs/uuid v4.4.0+incompatible // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
--	github.com/golang-jwt/jwt/v4 v4.5.0 // indirect
--	github.com/golang-jwt/jwt/v5 v5.2.1 // indirect
--	github.com/golang/glog v1.2.4 // indirect
-+	github.com/golang-jwt/jwt/v4 v4.5.2 // indirect
-+	github.com/golang-jwt/jwt/v5 v5.2.2 // indirect
-+	github.com/golang/glog v1.2.5 // indirect
- 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
- 	github.com/golang/protobuf v1.5.4 // indirect
- 	github.com/golangci/dupl v0.0.0-20180902072040-3e9179ac440a // indirect
-@@ -186,7 +185,7 @@ require (
- 	github.com/golangci/plugin-module-register v0.1.1 // indirect
- 	github.com/golangci/revgrep v0.5.3 // indirect
- 	github.com/golangci/unconvert v0.0.0-20240309020433-c5143eacb3ed // indirect
--	github.com/google/go-cmp v0.6.0 // indirect
-+	github.com/google/go-cmp v0.7.0 // indirect
- 	github.com/google/licenseclassifier v0.0.0-20201113175434-78a70215ca36 // indirect
- 	github.com/gordonklaus/ineffassign v0.1.0 // indirect
- 	github.com/gostaticanalysis/analysisutil v0.7.1 // indirect
-@@ -216,6 +215,7 @@ require (
+ 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
+ 	github.com/uw-labs/lichen v0.1.7 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
+ 	golang.org/x/tools/cmd/godoc v0.1.0-deprecated // indirect
+@@ -227,7 +228,7 @@ require (
+ 	github.com/kevinburke/ssh_config v1.2.0 // indirect
  	github.com/kisielk/errcheck v1.7.0 // indirect
  	github.com/kkHAIKE/contextcheck v1.1.5 // indirect
- 	github.com/klauspost/compress v1.17.9 // indirect
-+	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
- 	github.com/kulti/thelper v0.6.3 // indirect
- 	github.com/kunwardeep/paralleltest v1.0.10 // indirect
- 	github.com/kylelemons/godebug v1.1.0 // indirect
-@@ -244,7 +244,8 @@ require (
- 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
- 	github.com/moby/patternmatcher v0.6.0 // indirect
- 	github.com/moby/sys/sequential v0.5.0 // indirect
--	github.com/moby/sys/user v0.1.0 //
-```
-
-**File**: `cloud/azure/go.sum` (modified, +106/-467)
-```diff
-@@ -2,41 +2,8 @@
- 4d63.com/gocheckcompilerdirectives v1.2.1/go.mod h1:yjDJSxmDTtIHHCqX0ufRYZDL6vQtMG7tJdKVeWwsqvs=
- 4d63.com/gochecknoglobals v0.2.1 h1:1eiorGsgHOFOuoOiJDy2psSrQbRdIHrlge0IJIkUgDc=
- 4d63.com/gochecknoglobals v0.2.1/go.mod h1:KRE8wtJB3CXCsb1xy421JfTHIIbmT3U5ruxw2Qu8fSU=
--cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
--cloud.google.com/go v0.34.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
--cloud.google.com/go v0.38.0/go.mod h1:990N+gfupTy94rShfmMCWGDn0LpTmnzTp2qbd1dvSRU=
--cloud.google.com/go v0.44.1/go.mod h1:iSa0KzasP4Uvy3f1mN/7PiObzGgflwredwwASm/v6AU=
--cloud.google.com/go v0.44.2/go.mod h1:60680Gw3Yr4ikxnPRS/oxxkBccT6SA1yMk63TGekxKY=
--cloud.google.com/go v0.45.1/go.mod h1:RpBamKRgapWJb87xiFSdk4g1CME7QZg3uwTez+TSTjc=
--cloud.google.com/go v0.46.3/go.mod h1:a6bKKbmY7er1mI7TEI4lsAkts/mkhTSZK8w33B4RAg0=
--cloud.google.com/go v0.50.0/go.mod h1:r9sluTvynVuxRIOHXQEHMFffphuXHOMZMycpNR5e6To=
--cloud.google.com/go v0.52.0/go.mod h1:pXajvRH/6o3+F9jDHZWQ5PbGhn+o8w9qiu/CffaVdO4=
--cloud.google.com/go v0.53.0/go.mod h1:fp/UouUEsRkN6ryDKNW/Upv/JBKnv6WDthjR6+vze6M=
--cloud.google.com/go v0.54.0/go.mod h1:1rq2OEkV3YMf6n/9ZvGWI3GWw0VoqH/1x2nd8Is/bPc=
--cloud.google.com/go v0.56.0/go.mod h1:jr7tqZxxKOVYizybht9+26Z/gUq7tiRzu+ACVAMbKVk=
--cloud.google.com/go v0.57.0/go.mod h1:oXiQ6Rzq3RAkkY7N6t3TcE6jE+CIBBbA36lwQ1JyzZs=
--cloud.google.com/go v0.62.0/go.mod h1:jmCYTdRCQuc1PHIIJ/maLInMho30T/Y0M4hTdTShOYc=
--cloud.google.com/go v0.65.0/go.mod h1:O5N8zS7uWy9vkA9vayVHs65eM1ubvY4h553ofrNHObY=
--cloud.google.com/go/bigquery v1.0.1/go.mod h1:i/xbL2UlR5RvWAURpBYZTtm/cXjCha9lbfbpx4poX+o=
--cloud.google.com/go/bigquery v1.3.0/go.mod h1:PjpwJnslEMmckchkHFfq+HTD2DmtT67aNFKH1/VBDHE=
--cloud.google.com/go/bigquery v1.4.0/go.mod h1:S8dzgnTigyfTmLBfrtrhyYhwRxG72rYxvftPBK2Dvzc=
--cloud.google.com/go/bigquery v1.5.0/go.mod h1:snEHRnqQbz117VIFhE8bmtwIDY80NLUZUMb4Nv6dBIg=
--cloud.google.com/go/bigquery v1.7.0/go.mod h1://okPTzCYNXSlb24MZs83e2Do+h+VXtc4gLoIoXIAPc=
--cloud.google.com/go/bigquery v1.8.0/go.mod h1:J5hqkt3O0uAFnINi6JXValWIb1v0goeZM77hZzJN/fQ=
--cloud.google.com/go/datastore v1.0.0/go.mod h1:LXYbyblFSglQ5pkeyhO+Qmw7ukd3C+pD7TKLgZqpHYE=
--cloud.google.com/go/datastore v1.1.0/go.mod h1:umbIZjpQpHh4hmRpGhH4tLFup+FVzqBi1b3c64qFpCk=
--cloud.google.com/go/pubsub v1.0.1/go.mod h1:R0Gpsv3s54REJCy4fxDixWD93lHJMoZTyQ2kNxGRt3I=
--cloud.google.com/go/pubsub v1.1.0/go.mod h1:EwwdRX2sKPjnvnqCa270oGRyludottCI76h+R3AArQw=
--cloud.google.com/go/pubsub v1.2.0/go.mod h1:jhfEVHT8odbXTkndysNHCcx0awwzvfOlguIAii9o8iA=
--cloud.google.com/go/pubsub v1.3.1/go.mod h1:i+ucay31+CNRpDW4Lu78I4xXG+O1r/MAHgjpRVR+TSU=
--cloud.google.com/go/storage v1.0.0/go.mod h1:IhtSnM/ZTZV8YYJWCY8RULGVqBDmpoyjwiyrjsg+URw=
--cloud.google.com/go/storage v1.5.0/go.mod h1:tpKbwo567HUNpVclU5sGELwQWBDZ8gh0ZeosJ0Rtdos=
--cloud.google.com/go/storage v1.6.0/go.mod h1:N7U0C8pVQ/+NIKOBQyamJIeKQKkZ+mxpohlUTyfDhBk=
--cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RXyy7KQOVs=
--cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
- dario.cat/mergo v1.0.1 h1:Ra4+bf83h2ztPIQYNP99R6m+Y7KfnARDfID+a+vLl4s=
- dario.cat/mergo v1.0.1/go.mod h1:uNxQE+84aUszobStD9th8a29P2fMDhsBdgRYvZOxGmk=
--dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
- github.com/4meepo/tagalign v1.3.4 h1:P51VcvBnf04YkHzjfclN6BbsopfJR5rxs1n+5zHt+w8=
- github.com/4meepo/tagalign v1.3.4/go.mod h1:M+pnkHH2vG8+qhE5bVc/zeP7HS/j910Fwa9TUSyZVI0=
- github.com/Abirdcfly/dupword v0.1.1 h1:Bsxe0fIw6OwBtXMIncaTxCLHYO5BB+3mcsR5E8VXloY=
-@@ -104,7 +71,6 @@ github.com/AzureAD/microsoft-authentication-library-for-go v1.3.2/go.mod h1:wP83
- github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
- github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c h1:pxW6RcqyfI9/kWtOwnv/G+AzdKuy2ZrqINhenH4HyNs=
- github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
--github.com/BurntSushi/xgb v0.0.0-20160522181843-27f122750802/go.mod h1:IVnqGOEym/WlBOVXweHU+Q+/VP0lqqI8lqeDx9IjBqo=
- github.com/Crocmagnon/fatcontext v0.5.2 h1:vhSEg8Gqng8awhPju2w7MKHqMlg4/NI+gSDHtR3xgwA=
- github.com/Crocmagnon/fatcontext v0.5.2/go.mod h1:87XhRMaInHP44Q7Tlc7jkgKKB7kZAOPiDkFMdKCC+74=
- github.com/Djarvur/go-err113 v0.1.0 h1:uCRZZOdMQ0TZPHYTdYpoC0bLYJKPEHPUJ8MeAa51lNU=
-@@ -122,8 +88,8 @@ github.com/Microsoft/hcsshim v0.12.3 h1:LS9NXqXhMoqNCplK1ApmVSfB4UnVLRDWRapB6EIl
- github.com/Microsoft/hcsshim v0.12.3/go.mod h1:Iyl1WVpZzr+UkzjekHZbV8o5Z9ZkxNGx6CtY2Qg/JVQ=
- github.com/OpenPeeDeeP/depguard/v2 v2.2.0 h1:vDfG60vDtIuf0MEOhmLlLLSzqaRM8EMcgJPdp74zmpA=
- github.com/OpenPeeDeeP/depguard/v2 v2.2.0/go.mod h1:CIzddKRvLBC4Au5aYP/i3nyaWQ+ClszLIuVocRiCYFQ=
--github.com/ProtonMail/go-crypto v1.1.3 h1:nRBOetoydLeUb4nHajyO2bKqMLfWQ/ZPwkXqXxPxCFk=
--github.com/ProtonMail/go-crypto v1.1.3/go.mod h1:rA3QumHc/FZ8pAHreoekgiAbzpNsfQAosU5td4SnO
-```
-
-**File**: `cloud/common/deploy/image/image.go` (modified, +1/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"context"
- 	_ "embed"
- 	"fmt"
-+	"maps"
- 	"os"
- 	"path"
- 	"path/filepath"
-@@ -29,7 +30,6 @@ import (
- 	"github.com/pkg/errors"
- 	"github.com/pulumi/pulumi-docker/sdk/v4/go/docker"
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
--	"golang.org/x/exp/maps"
- )
- 
- type ImageArgs struct {
-```
-
-**File**: `cloud/common/go.mod` (modified, +44/-38)
-```diff
-@@ -1,13 +1,13 @@
- module github.com/nitrictech/nitric/cloud/common
- 
--go 1.23.1
-+go 1.26.0
- 
- toolchain go1.27.2
- 
- require (
- 	github.com/aws/constructs-go/constructs/v10 v10.4.2
- 	github.com/aws/jsii-runtime-go v1.106.0
--	github.com/docker/docker v25.0.6+incompatible
-+	github.com/docker/docker v25.0.13+incompatible
- 	github.com/golangci/golangci-lint v1.61.0
- 	github.com/google/addlicense v1.1.1
- 	github.com/hashicorp/terraform-cdk-go/cdktf v0.20.11
-@@ -22,9 +22,8 @@ require (
- 	github.com/samber/lo v1.38.1
- 	github.com/uw-labs/lichen v0.1.7
- 	github.com/valyala/fasthttp v1.55.0
--	go.opentelemetry.io/otel v1.31.0
--	go.opentelemetry.io/otel/sdk v1.31.0
--	golang.org/x/exp v0.0.0-20250106191152-7588d65b2ba8
-+	go.opentelemetry.io/otel v1.45.0
-+	go.opentelemetry.io/otel/sdk v1.45.0
- )
- 
- require (
-@@ -75,11 +74,11 @@ require (
- 	github.com/charmbracelet/x/term v0.2.1 // indirect
- 	github.com/chavacava/garif v0.1.0 // indirect
- 	github.com/ckaznocha/intrange v0.2.0 // indirect
--	github.com/containerd/containerd v1.7.17 // indirect
-+	github.com/containerd/containerd v1.7.36 // indirect
- 	github.com/containerd/log v0.1.0 // indirect
- 	github.com/cpuguy83/go-md2man/v2 v2.0.4 // indirect
- 	github.com/curioswitch/go-reassign v0.2.0 // indirect
--	github.com/cyphar/filepath-securejoin v0.3.6 // indirect
-+	github.com/cyphar/filepath-securejoin v0.6.1 // indirect
- 	github.com/daixiang0/gci v0.13.5 // indirect
- 	github.com/davecgh/go-spew v1.1.1 // indirect
- 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
-@@ -102,7 +101,7 @@ require (
- 	github.com/go-toolsmith/astp v1.1.0 // indirect
- 	github.com/go-toolsmith/strparse v1.1.0 // indirect
- 	github.com/go-toolsmith/typep v1.1.0 // indirect
--	github.com/go-viper/mapstructure/v2 v2.1.0 // indirect
-+	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect
- 	github.com/go-xmlfmt/xmlfmt v1.1.2 // indirect
- 	github.com/gobwas/glob v0.2.3 // indirect
- 	github.com/gofrs/flock v0.12.1 // indirect
-@@ -114,7 +113,7 @@ require (
- 	github.com/golangci/plugin-module-register v0.1.1 // indirect
- 	github.com/golangci/revgrep v0.5.3 // indirect
- 	github.com/golangci/unconvert v0.0.0-20240309020433-c5143eacb3ed // indirect
--	github.com/google/go-cmp v0.6.0 // indirect
-+	github.com/google/go-cmp v0.7.0 // indirect
- 	github.com/google/licenseclassifier v0.0.0-20201113175434-78a70215ca36 // indirect
- 	github.com/google/uuid v1.6.0 // indirect
- 	github.com/gordonklaus/ineffassign v0.1.0 // indirect
-@@ -135,6 +134,7 @@ require (
- 	github.com/karamaru-alpha/copyloopvar v1.1.0 // indirect
- 	github.com/kisielk/errcheck v1.7.0 // indirect
- 	github.com/kkHAIKE/contextcheck v1.1.5 // indirect
-+	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
+-	github.com/klauspost/compress v1.17.9 // indirect
++	github.com/klauspost/compress v1.20.5 // indirect
  	github.com/kulti/thelper v0.6.3 // indirect
  	github.com/kunwardeep/paralleltest v1.0.10 // indirect
  	github.com/kyoh86/exportloopref v0.1.11 // indirect
-@@ -158,7 +158,8 @@ require (
- 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
- 	github.com/moby/patternmatcher v0.6.0 // indirect
- 	github.com/moby/sys/sequential v0.5.0 // indirect
--	github.com/moby/sys/user v0.1.0 // indirect
-+	github.com/moby/sys/user v0.4.1 // indirect
-+	github.com/moby/sys/userns v0.1.0 // indirect
- 	github.com/moricho/tparallel v0.3.2 // indirect
- 	github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6 // indirect
- 	github.com/muesli/cancelreader v0.2.2 // indirect
-@@ -172,13 +173,13 @@ require (
- 	github.com/pelletier/go-toml v1.9.5 // indirect
- 	github.com/pelletier/go-toml/v2 v2.2.3 // indirect
- 	github.com/pgavlin/fx v0.1.6 // indirect
--	github.com/pjbgf/sha1cd v0.3.2 // indirect
-+	github.com/pjbgf/sha1cd v0.6.0 // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
- 	github.com/polyfloyd/go-errorlint v1.6.0 // indirect
--	github.com/prometheus/client_golang v1.14.0 // indirect
-+	github.com/prometheus/client_golang v1.16.0 // indirect
- 	github.com/prometheus/client_model v0.6.0 // indirect
--	github.com/prometheus/common v0.37.0 // indirect
--	github.com/prometheus/procfs v0.8.0 // indirect
-+	github.com/prometheus/common v0.42.0 // indirect
-+	github.com/prometheus/procfs v0.10.1 // indirect
- 	github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 // indirect
- 	github.com/pulumi/esc v0.11.1 // indirect
- 	github.com/quasilyte/go-ruleguard v0.4.3-0.20240823090925-0fe6f58b47b1 // indirect
-@@ -197,7 +198,7 @@ require (
- 	github.com/shazow/go-diff v0.0.0-20160112020656-b6b7b6733b8c // indirect
- 	github.com/sivchari/containedctx v1.0.3 // indirect
- 	github.com/sivchari/tenv v1.10.0 // indirect
--	github.com/skeema/knownhosts v1.3.0 // indirect
-+	github.com/skeema/knownhosts v1.3.1 // indirect
- 	github.com/sonatard/noctx v0.0.2 // indirect
- 	github.com/sourcegraph/go-diff v0.7.0 // indirect
- 	github.com/spf13/afero v1.11.0 // indirect
-@@ -207,7 +208,7 @@ require (
- 	github.com/ssgreg/nlreturn/v2 v2.2.1 // indirect
- 	github.com/stbenjam/no-sprintf-host-port v0.1.1 // indirect
- 	github.com/stretchr/objx v0.5.2 // indirect
--	github.com/s
+@@ -341,9 +342,9 @@ require (
+ 	go-simpler.org/musttag v0.12.2 // indirect
+ 	go-simpler.org/sloglint v0.7.2 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.45.0 // indirect
+-	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.45.0 // indirect
++	go.opentelemetry.io/otel/metric v1.48.0 // indirect
++	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
++	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+ 	go.uber.org/atomic v1.11.0 // indirect
+ 	go.uber.org/automaxprocs v1.5.3 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+@@ -355,7 +356,7 @@ require (
+ 	golang.org/x/mod v0.41.0 // indirect
+ 	golang.org/x/net v0.60.0 // indirect
+ 	golang.org/x/sync v0.23.0 // indirect
+-	golang.org/x/sys v0.48.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.46.0 // indirect
+ 	golang.org/x/text v0.42.0 // indirect
+ 	golang.org/x/tools v0.49.0 // indirect
 ```
 
-**File**: `cloud/common/go.sum` (modified, +101/-459)
+**File**: `cloud/aws/go.sum` (modified, +20/-18)
 ```diff
-@@ -2,41 +2,8 @@
- 4d63.com/gocheckcompilerdirectives v1.2.1/go.mod h1:yjDJSxmDTtIHHCqX0ufRYZDL6vQtMG7tJdKVeWwsqvs=
- 4d63.com/gochecknoglobals v0.2.1 h1:1eiorGsgHOFOuoOiJDy2psSrQbRdIHrlge0IJIkUgDc=
- 4d63.com/gochecknoglobals v0.2.1/go.mod h1:KRE8wtJB3CXCsb1xy421JfTHIIbmT3U5ruxw2Qu8fSU=
--cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
--cloud.google.com/go v0.34.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
--cloud.google.com/go v0.38.0/go.mod h1:990N+gfupTy94rShfmMCWGDn0LpTmnzTp2qbd1dvSRU=
--cloud.google.com/go v0.44.1/go.mod h1:iSa0KzasP4Uvy3f1mN/7PiObzGgflwredwwASm/v6AU=
--cloud.google.com/go v0.44.2/go.mod h1:60680Gw3Yr4ikxnPRS/oxxkBccT6SA1yMk63TGekxKY=
--cloud.google.com/go v0.45.1/go.mod h1:RpBamKRgapWJb87xiFSdk4g1CME7QZg3uwTez+TSTjc=
--cloud.google.com/go v0.46.3/go.mod h1:a6bKKbmY7er1mI7TEI4lsAkts/mkhTSZK8w33B4RAg0=
--cloud.google.com/go v0.50.0/go.mod h1:r9sluTvynVuxRIOHXQEHMFffphuXHOMZMycpNR5e6To=
--cloud.google.com/go v0.52.0/go.mod h1:pXajvRH/6o3+F9jDHZWQ5PbGhn+o8w9qiu/CffaVdO4=
--cloud.google.com/go v0.53.0/go.mod h1:fp/UouUEsRkN6ryDKNW/Upv/JBKnv6WDthjR6+vze6M=
--cloud.google.com/go v0.54.0/go.mod h1:1rq2OEkV3YMf6n/9ZvGWI3GWw0VoqH/1x2nd8Is/bPc=
--cloud.google.com/go v0.56.0/go.mod h1:jr7tqZxxKOVYizybht9+26Z/gUq7tiRzu+ACVAMbKVk=
--cloud.google.com/go v0.57.0/go.mod h1:oXiQ6Rzq3RAkkY7N6t3TcE6jE+CIBBbA36lwQ1JyzZs=
--cloud.google.com/go v0.62.0/go.mod h1:jmCYTdRCQuc1PHIIJ/maLInMho30T/Y0M4hTdTShOYc=
--cloud.google.com/go v0.65.0/go.mod h1:O5N8zS7uWy9vkA9vayVHs65eM1ubvY4h553ofrNHObY=
--cloud.google.com/go/bigquery v1.0.1/go.mod h1:i/xbL2UlR5RvWAURpBYZTtm/cXjCha9lbfbpx4poX+o=
--cloud.google.com/go/bigquery v1.3.0/go.mod h1:PjpwJnslEMmckchkHFfq+HTD2DmtT67aNFKH1/VBDHE=
--cloud.google.com/go/bigquery v1.4.0/go.mod h1:S8dzgnTigyfTmLBfrtrhyYhwRxG72rYxvftPBK2Dvzc=
--cloud.google.com/go/bigquery v1.5.0/go.mod h1:snEHRnqQbz117VIFhE8bmtwIDY80NLUZUMb4Nv6dBIg=
--cloud.google.com/go/bigquery v1.7.0/go.mod h1://okPTzCYNXSlb24MZs83e2Do+h+VXtc4gLoIoXIAPc=
--cloud.google.com/go/bigquery v1.8.0/go.mod h1:J5hqkt3O0uAFnINi6JXValWIb1v0goeZM77hZzJN/fQ=
--cloud.google.com/go/datastore v1.0.0/go.mod h1:LXYbyblFSglQ5pkeyhO+Qmw7ukd3C+pD7TKLgZqpHYE=
--cloud.google.com/go/datastore v1.1.0/go.mod h1:umbIZjpQpHh4hmRpGhH4tLFup+FVzqBi1b3c64qFpCk=
--cloud.google.com/go/pubsub v1.0.1/go.mod h1:R0Gpsv3s54REJCy4fxDixWD93lHJMoZTyQ2kNxGRt3I=
--cloud.google.com/go/pubsub v1.1.0/go.mod h1:EwwdRX2sKPjnvnqCa270oGRyludottCI76h+R3AArQw=
--cloud.google.com/go/pubsub v1.2.0/go.mod h1:jhfEVHT8odbXTkndysNHCcx0awwzvfOlguIAii9o8iA=
--cloud.google.com/go/pubsub v1.3.1/go.mod h1:i+ucay31+CNRpDW4Lu78I4xXG+O1r/MAHgjpRVR+TSU=
--cloud.google.com/go/storage v1.0.0/go.mod h1:IhtSnM/ZTZV8YYJWCY8RULGVqBDmpoyjwiyrjsg+URw=
--cloud.google.com/go/storage v1.5.0/go.mod h1:tpKbwo567HUNpVclU5sGELwQWBDZ8gh0ZeosJ0Rtdos=
--cloud.google.com/go/storage v1.6.0/go.mod h1:N7U0C8pVQ/+NIKOBQyamJIeKQKkZ+mxpohlUTyfDhBk=
--cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RXyy7KQOVs=
--cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
- dario.cat/mergo v1.0.1 h1:Ra4+bf83h2ztPIQYNP99R6m+Y7KfnARDfID+a+vLl4s=
- dario.cat/mergo v1.0.1/go.mod h1:uNxQE+84aUszobStD9th8a29P2fMDhsBdgRYvZOxGmk=
--dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
- github.com/4meepo/tagalign v1.3.4 h1:P51VcvBnf04YkHzjfclN6BbsopfJR5rxs1n+5zHt+w8=
- github.com/4meepo/tagalign v1.3.4/go.mod h1:M+pnkHH2vG8+qhE5bVc/zeP7HS/j910Fwa9TUSyZVI0=
- github.com/Abirdcfly/dupword v0.1.1 h1:Bsxe0fIw6OwBtXMIncaTxCLHYO5BB+3mcsR5E8VXloY=
-@@ -54,7 +21,6 @@ github.com/Azure/go-ansiterm v0.0.0-20230124172434-306776ec8161/go.mod h1:xomTg6
- github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
- github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c h1:pxW6RcqyfI9/kWtOwnv/G+AzdKuy2ZrqINhenH4HyNs=
- github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
--github.com/BurntSushi/xgb v0.0.0-20160522181843-27f122750802/go.mod h1:IVnqGOEym/WlBOVXweHU+Q+/VP0lqqI8lqeDx9IjBqo=
- github.com/Crocmagnon/fatcontext v0.5.2 h1:vhSEg8Gqng8awhPju2w7MKHqMlg4/NI+gSDHtR3xgwA=
- github.com/Crocmagnon/fatcontext v0.5.2/go.mod h1:87XhRMaInHP44Q7Tlc7jkgKKB7kZAOPiDkFMdKCC+74=
- github.com/Djarvur/go-err113 v0.1.0 h1:uCRZZOdMQ0TZPHYTdYpoC0bLYJKPEHPUJ8MeAa51lNU=
-@@ -72,8 +38,8 @@ github.com/Microsoft/hcsshim v0.12.3 h1:LS9NXqXhMoqNCplK1ApmVSfB4UnVLRDWRapB6EIl
- github.com/Microsoft/hcsshim v0.12.3/go.mod h1:Iyl1WVpZzr+UkzjekHZbV8o5Z9ZkxNGx6CtY2Qg/JVQ=
- github.com/OpenPeeDeeP/depguard/v2 v2.2.0 h1:vDfG60vDtIuf0MEOhmLlLLSzqaRM8EMcgJPdp74zmpA=
- github.com/OpenPeeDeeP/depguard/v2 v2.2.0/go.mod h1:CIzddKRvLBC4Au5aYP/i3nyaWQ+ClszLIuVocRiCYFQ=
--github.com/ProtonMail/go-crypto v1.1.3 h1:nRBOetoydLeUb4nHajyO2bKqMLfWQ/ZPwkXqXxPxCFk=
--github.com/ProtonMail/go-crypto v1.1.3/go.mod h1:rA3QumHc/FZ8pAHreoekgiAbzpNsfQAosU5td4SnOrE
+@@ -438,8 +438,8 @@ github.com/kisielk/errcheck v1.7.0/go.mod h1:1kLL+jV4e+CFfueBmI1dSK2ADDyQnlrnrY/
+ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
+ github.com/kkHAIKE/contextcheck v1.1.5 h1:CdnJh63tcDe53vG+RebdpdXJTc9atMgGqdx8LXxiilg=
+ github.com/kkHAIKE/contextcheck v1.1.5/go.mod h1:O930cpht4xb1YQpK+1+AgoM3mFsvxr7uyFptcnWTYUA=
+-github.com/klauspost/compress v1.17.9 h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=
+-github.com/klauspost/compress v1.17.9/go.mod h1:Di0epgTjJY877eYKx5yC51cX2A2Vl2ibi7bDH9ttBbw=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.3.0 h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=
+ github.com/klauspost/cpuid/v2 v2.3.0/go.mod h1:hqwkgyIinND0mEev00jJYCxPNVRVXFQeu1XKlok6oO0=
+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
+@@ -776,28 +776,30 @@ go-simpler.org/musttag v0.12.2 h1:J7lRc2ysXOq7eM8rwaTYnNrHd5JwjppzB6mScysB2Cs=
+ go-simpler.org/musttag v0.12.2/go.mod h1:uN1DVIasMTQKk6XSik7yrJoEysGtR2GRqvWnI9S7TYM=
+ go-simpler.org/sloglint v0.7.2 h1:Wc9Em/Zeuu7JYpl+oKoYOsQSy2X560aVueCW/m6IijY=
+ go-simpler.org/sloglint v0.7.2/go.mod h1:US+9C80ppl7VsThQclkM7BkCHQAzuz8kHLsW3ppuluo=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-sdk-go-v2/otelaws v0.36.4 h1:E85NvhZcKfJtiCI+E2sNjrBHE/anyA3MjbTTiRngGoQ=
+ go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-sdk-go-v2/otelaws v0.36.4/go.mod h1:sNHaxla2G+y6M3/Jfb3N06CVn/kAZf+8yFwxkIVa/pI=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 h1:F7Jx+6hwnZ41NSFTO5q4LYDtJRXBf2PD0rNBkeB/lus=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0/go.mod h1:UHB22Z8QsdRDrnAtX4PntOl36ajSxcdUMt1sF7Y6E7Q=
+ go.opentelemetry.io/contrib/propagators/aws v1.11.0 h1:PQH+ds9TdfJv/kVge4ohedKCxmUzkaFLgxd3Fp7vEx4=
+ go.opentelemetry.io/contrib/propagators/aws v1.11.0/go.mod h1:evz2eVSJ9amYUKHQ7KBf1htk/iKt+xAkYiTYEF72Jik=
+-go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
+-go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0 h1:Mne5On7VWdx7omSrSSZvM4Kw7cS7NQkOOmLcgscI51U=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0/go.mod h1:IPtUMKL4O3tH5y+iXVyAXqpAwMuzC1IrxVS81rummfE=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0 h1:IeMeyr1aBvBiPVYihXIaeIZba6b8E1bYp7lbdxK8CQg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0/go.mod h1:oVdCUtjq9MK9BlS7TtucsQwUcXcymNiEDjgDD2jMtZU=
+-go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
+-go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
+-go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
+-go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
+-go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
+-go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
+-go.opentelemetry.io/otel/trace v1.45.0 h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=
+-go.opentelemetry.io/otel/trace v1.45.0/go.mod h1:qoJJA2xNMnxRrdISU/kLtfUH2wNeQbiv+jhs/CxI8bc=
++go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
++go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
++go.opentelemetry.io/otel/metric v1.48.0 h1:cnE2xH39/AzZLwuCs5Z8f0y92kdskuAz25cSU+tCXiA=
++go.opentelemetry.io/otel/metric v1.48.0/go.mod h1:sgzQ/mqhJzbrA2xUtO3Bh7bqoDwZxtuE1tXBJfS9Lhw=
++go.opentelemetry.io/otel/sdk v1.48.0 h1:qlsDCB0xHG2Fp0MRlPAIoK/I7aMKKJJJCbLfY7U7uQI=
++go.opentelemetry.io/otel/sdk v1.48.0/go.mod h1:FrKDqW0po4chr9XJ48sR8borRbMZ/ym10xrMWQETzFM=
++go.opentelemetry.io/otel/sdk/metric v1.48.0 h1:zu7cDV8E+M/ZMSHuG4xXp+mJerzJZ9Gvd9PVqzPPa4s=
++go.opentelemetry.io/otel/sdk/metric v1.48.0/go.mod h1:QuH0bjjuGpdityXBrF3+JmVRvyvKRJeCk3NxBgiQzCo=
++go.opentelemetry.io/otel/trace v1.48.0 h1:iHfNaHEbGEuR+KbEI9A53POz65oqZN4Et+QcRma2iGk=
++go.opentelemetry.io/otel/trace v1.48.0/go.mod h1:bwi5DwkYvU0t4AhGnAkfZ4YJDQosiB0zKnba7+bxvTU=
+ go.opentelemetry.io/proto/otlp v1.0.0 h1:T0TX0tmXU8a3CbNXzEKGeU5mIVOdf0oykP+u2lIVU/I
 ```
 
-**File**: `cloud/gcp/go.mod` (modified, +87/-67)
+**File**: `cloud/azure/go.mod` (modified, +9/-8)
 ```diff
-@@ -1,19 +1,19 @@
- module github.com/nitrictech/nitric/cloud/gcp
- 
--go 1.23.1
-+go 1.26.0
- 
- toolchain go1.27.2
- 
- tool github.com/uw-labs/lichen
- 
- require (
--	cloud.google.com/go/apigateway v1.7.0
--	cloud.google.com/go/batch v1.10.0
--	cloud.google.com/go/cloudtasks v1.13.0
--	cloud.google.com/go/firestore v1.16.0
--	cloud.google.com/go/pubsub v1.42.0
--	cloud.google.com/go/secretmanager v1.14.0
--	cloud.google.com/go/storage v1.43.0
-+	cloud.google.com/go/apigateway v1.7.7
-+	cloud.google.com/go/batch v1.14.0
-+	cloud.google.com/go/cloudtasks v1.13.7
-+	cloud.google.com/go/firestore v1.21.0
-+	cloud.google.com/go/pubsub v1.50.1
-+	cloud.google.com/go/secretmanager v1.16.0
-+	cloud.google.com/go/storage v1.56.0
- 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/propagator v0.34.2
- 	github.com/aws/constructs-go/constructs/v10 v10.4.2
- 	github.com/aws/jsii-runtime-go v1.106.0
-@@ -24,11 +24,11 @@ require (
- 	github.com/golang/mock v1.6.0
- 	github.com/golangci/golangci-lint v1.61.0
- 	github.com/google/addlicense v1.1.1
--	github.com/googleapis/gax-go/v2 v2.13.0
-+	github.com/googleapis/gax-go/v2 v2.17.0
- 	github.com/hashicorp/terraform-cdk-go/cdktf v0.20.11
- 	github.com/mitchellh/mapstructure v1.5.0
--	github.com/nitrictech/nitric/cloud/common v0.0.0-20241003062412-76ea6275fb0b
--	github.com/nitrictech/nitric/core v0.0.0-20240903041359-ff0d375e8b73
-+	github.com/nitrictech/nitric/cloud/common v0.0.0-20261017062803-8ad7a4c3ca08
-+	github.com/nitrictech/nitric/core v0.0.0-20250107045554-1b4369fca6ce
- 	github.com/nitrictech/nitric/test v0.0.0-20240614052744-71e6e05bc47e
- 	github.com/onsi/ginkgo v1.16.5
- 	github.com/onsi/gomega v1.34.2
-@@ -37,30 +37,29 @@ require (
- 	github.com/pulumi/pulumi-docker/sdk/v4 v4.1.0
- 	github.com/pulumi/pulumi/sdk/v3 v3.150.0
- 	github.com/samber/lo v1.38.1
--	github.com/uw-labs/lichen v0.1.7
- 	github.com/valyala/fasthttp v1.55.0
--	go.opentelemetry.io/otel v1.31.0
--	golang.org/x/oauth2 v0.23.0
--	google.golang.org/api v0.196.0
--	google.golang.org/grpc v1.69.4
--	google.golang.org/protobuf v1.36.3
-+	go.opentelemetry.io/otel v1.45.0
-+	golang.org/x/oauth2 v0.36.0
-+	google.golang.org/api v0.264.0
-+	google.golang.org/grpc v1.83.2
-+	google.golang.org/protobuf v1.36.11
- )
- 
- require (
- 	github.com/Microsoft/go-winio v0.6.2 // indirect
--	github.com/ProtonMail/go-crypto v1.1.3 // indirect
-+	github.com/ProtonMail/go-crypto v1.1.6 // indirect
- 	github.com/blang/semver v3.5.1+incompatible // indirect
- 	github.com/cheggaaa/pb v1.0.29 // indirect
- 	github.com/djherbis/times v1.6.0 // indirect
- 	github.com/emirpasic/gods v1.18.1 // indirect
- 	github.com/getkin/kin-openapi v0.113.0
- 	github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 // indirect
--	github.com/go-git/go-billy/v5 v5.6.1 // indirect
--	github.com/go-git/go-git/v5 v5.13.1 // indirect
-+	github.com/go-git/go-billy/v5 v5.9.0 // indirect
-+	github.com/go-git/go-git/v5 v5.19.2 // indirect
- 	github.com/go-openapi/jsonpointer v0.19.5 // indirect
- 	github.com/go-openapi/swag v0.22.3 // indirect
- 	github.com/gogo/protobuf v1.3.2 // indirect
--	github.com/golang/glog v1.2.4 // indirect
-+	github.com/golang/glog v1.2.5 // indirect
- 	github.com/grpc-ecosystem/grpc-opentracing v0.0.0-20180507213350-8e809c8a8645 // indirect
- 	github.com/imdario/mergo v0.3.15
- 	github.com/invopop/yaml v0.1.0 // indirect
-@@ -76,28 +75,31 @@ require (
- 	github.com/pkg/term v1.1.0 // indirect
- 	github.com/pulumi/pulumi-gcp/sdk/v8 v8.4.1
- 	github.com/pulumi/pulumi-random/sdk/v4 v4.8.2
--	github.com/rogpeppe/go-internal v1.13.1 // indirect
-+	github.com/rogpeppe/go-internal v1.14.1 // indirect
- 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 // indirect
- 	github.com/santhosh-tekuri/jsonschema/v5 v5.3.1 // indirect
- 	github.com/texttheater/golang-levenshtein v1.0.1 // indirect
- 	github.com/uber/jaeger-client-go v2.30.0+incompatible // indirect
- 	github.com/uber/jaeger-lib v2.4.1+incompatible // indirect
- 	github.com/xanzy/ssh-agent v0.3.3 // indirect
--	golang.org/x/crypto v0.32.0 // indirect
--	golang.org/x/term v0.28.0 // indirect
-+	golang.org/x/crypto v0.57.0 // indirect
-+	golang.org/x/term v0.46.0 // indirect
- 	gopkg.in/warnings.v0 v0.1.2 // indirect
- 	lukechampine.com/frand v1.5.1 // indirect
- )
- 
- require (
- 	4d63.com/gocheckcompilerdirectives v1.2.1 // indirect
- 	4d63.com/gochecknoglobals v0.2.1 // indirect
--	cloud.google.com/go v0.115.1 // indirect
--	cloud.google.com/go/auth v0.9.3 // indirect
--	cloud.google.com/go/auth/oauth2adapt v0.2.4 // indirect
--	cloud.google.com/go/compute/metadata v0.5.2 // indirect
--	cloud.google.com/go/iam v1.2.0 // indirect
--	cloud.google.com/go/longrunning v0.6.0 // indirect
-+	cel.dev/expr v0.25.2 // indirect
-+	cloud.google.com/go v0.123.0 // indirect
-+	cloud.google.com/go/auth v0.18.2 // indirect
-+	cloud.google.com/go/auth/oauth2adapt v0.2.8 // indirect
-+	cloud.google.com/go/compute/metadata v0.9.0 // indirect
-+	cloud.google.com/go/iam v1.5.3 // indirect
-+	cloud.google.com/go/longrunning v0.8.0 // indirect
-+	cloud.google.com/go/m
-```
-
-**File**: `core/go.mod` (modified, +20/-16)
-```diff
-@@ -1,11 +1,11 @@
- module github.com/nitrictech/nitric/core
- 
--go 1.22.1
-+go 1.26.0
- 
- toolchain go1.27.2
- 
- require (
--	github.com/envoyproxy/protoc-gen-validate v1.1.0
-+	github.com/envoyproxy/protoc-gen-validate v1.3.3
- 	github.com/golang/mock v1.6.0
- 	github.com/golangci/golangci-lint v1.61.0
- 	github.com/google/addlicense v1.1.1
-@@ -15,16 +15,16 @@ require (
- 	github.com/onsi/gomega v1.34.2
- 	github.com/pkg/errors v0.9.1
- 	github.com/uw-labs/lichen v0.1.7
--	golang.org/x/net v0.34.0 // indirect
--	google.golang.org/grpc v1.69.4
-+	golang.org/x/net v0.60.0 // indirect
-+	google.golang.org/grpc v1.83.2
- 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.3.0
--	google.golang.org/protobuf v1.36.3
-+	google.golang.org/protobuf v1.36.11
- )
- 
- require (
- 	github.com/valyala/fasthttp v1.55.0
- 	github.com/yoheimuta/protolint v0.47.6
--	golang.org/x/sync v0.10.0
-+	golang.org/x/sync v0.23.0
- )
- 
- require (
-@@ -88,7 +88,7 @@ require (
- 	github.com/go-toolsmith/astp v1.1.0 // indirect
- 	github.com/go-toolsmith/strparse v1.1.0 // indirect
- 	github.com/go-toolsmith/typep v1.1.0 // indirect
--	github.com/go-viper/mapstructure/v2 v2.1.0 // indirect
-+	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect
- 	github.com/go-xmlfmt/xmlfmt v1.1.2 // indirect
- 	github.com/gobwas/glob v0.2.3 // indirect
- 	github.com/gofrs/flock v0.12.1 // indirect
-@@ -100,7 +100,7 @@ require (
- 	github.com/golangci/plugin-module-register v0.1.1 // indirect
- 	github.com/golangci/revgrep v0.5.3 // indirect
- 	github.com/golangci/unconvert v0.0.0-20240309020433-c5143eacb3ed // indirect
--	github.com/google/go-cmp v0.6.0 // indirect
-+	github.com/google/go-cmp v0.7.0 // indirect
- 	github.com/google/licenseclassifier v0.0.0-20201113175434-78a70215ca36 // indirect
- 	github.com/gordonklaus/ineffassign v0.1.0 // indirect
- 	github.com/gostaticanalysis/analysisutil v0.7.1 // indirect
-@@ -136,7 +136,7 @@ require (
- 	github.com/leonklingele/grouper v1.1.2 // indirect
- 	github.com/lucasb-eyer/go-colorful v1.2.0 // indirect
- 	github.com/lufeee/execinquery v1.2.1 // indirect
--	github.com/lyft/protoc-gen-star/v2 v2.0.4-0.20230330145011-496ad1ac90a4 // indirect
-+	github.com/lyft/protoc-gen-star/v2 v2.0.4 // indirect
- 	github.com/macabu/inamedparam v0.1.3 // indirect
- 	github.com/magiconair/properties v1.8.6 // indirect
- 	github.com/maratori/testableexamples v1.0.0 // indirect
-@@ -188,7 +188,7 @@ require (
- 	github.com/sivchari/tenv v1.10.0 // indirect
- 	github.com/sonatard/noctx v0.0.2 // indirect
- 	github.com/sourcegraph/go-diff v0.7.0 // indirect
--	github.com/spf13/afero v1.11.0 // indirect
-+	github.com/spf13/afero v1.15.0 // indirect
- 	github.com/spf13/cast v1.5.0 // indirect
- 	github.com/spf13/cobra v1.8.1 // indirect
- 	github.com/spf13/jwalterweatherman v1.1.0 // indirect
-@@ -197,7 +197,7 @@ require (
- 	github.com/ssgreg/nlreturn/v2 v2.2.1 // indirect
- 	github.com/stbenjam/no-sprintf-host-port v0.1.1 // indirect
- 	github.com/stretchr/objx v0.5.2 // indirect
--	github.com/stretchr/testify v1.10.0 // indirect
-+	github.com/stretchr/testify v1.11.1 // indirect
- 	github.com/subosito/gotenv v1.4.1 // indirect
- 	github.com/tdakkota/asciicheck v0.2.0 // indirect
- 	github.com/tetafro/godot v1.4.17 // indirect
-@@ -218,16 +218,20 @@ require (
+@@ -211,7 +211,7 @@ require (
+ 	github.com/kevinburke/ssh_config v1.2.0 // indirect
+ 	github.com/kisielk/errcheck v1.7.0 // indirect
+ 	github.com/kkHAIKE/contextcheck v1.1.5 // indirect
+-	github.com/klauspost/compress v1.17.9 // indirect
++	github.com/klauspost/compress v1.20.5 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
+ 	github.com/kulti/thelper v0.6.3 // indirect
+ 	github.com/kunwardeep/paralleltest v1.0.10 // indirect
+@@ -334,17 +334,18 @@ require (
  	gitlab.com/bosi/decorder v0.4.2 // indirect
  	go-simpler.org/musttag v0.12.2 // indirect
  	go-simpler.org/sloglint v0.7.2 // indirect
-+	go.opentelemetry.io/otel v1.45.0 // indirect
-+	go.opentelemetry.io/otel/sdk/metric v1.45.0 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 // indirect
+-	go.opentelemetry.io/otel v1.45.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.45.0 // indirect
+-	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.45.0 // indirect
++	go.opentelemetry.io/otel v1.48.0 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
++	go.opentelemetry.io/otel/metric v1.48.0 // indirect
++	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
++	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+ 	go.uber.org/atomic v1.11.0 // indirect
  	go.uber.org/automaxprocs v1.5.3 // indirect
  	go.uber.org/multierr v1.11.0 // indirect
  	go.uber.org/zap v1.27.0 // indirect
- 	golang.org/x/exp v0.0.0-20250106191152-7588d65b2ba8 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0 // indirect
+ 	golang.org/x/crypto v0.57.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
+@@ -353,7 +354,7 @@ require (
+ 	golang.org/x/mod v0.41.0 // indirect
+ 	golang.org/x/net v0.60.0 // indirect
+ 	golang.org/x/sync v0.23.0 // indirect
+-	golang.org/x/sys v0.48.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
+ 	golang.org/x/term v0.46.0 // indirect
+ 	golang.org/x/text v0.42.0 // indirect
+```
+
+**File**: `cloud/azure/go.sum` (modified, +20/-18)
+```diff
+@@ -432,8 +432,8 @@ github.com/kisielk/errcheck v1.7.0/go.mod h1:1kLL+jV4e+CFfueBmI1dSK2ADDyQnlrnrY/
+ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
+ github.com/kkHAIKE/contextcheck v1.1.5 h1:CdnJh63tcDe53vG+RebdpdXJTc9atMgGqdx8LXxiilg=
+ github.com/kkHAIKE/contextcheck v1.1.5/go.mod h1:O930cpht4xb1YQpK+1+AgoM3mFsvxr7uyFptcnWTYUA=
+-github.com/klauspost/compress v1.17.9 h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=
+-github.com/klauspost/compress v1.17.9/go.mod h1:Di0epgTjJY877eYKx5yC51cX2A2Vl2ibi7bDH9ttBbw=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.3.0 h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=
+ github.com/klauspost/cpuid/v2 v2.3.0/go.mod h1:hqwkgyIinND0mEev00jJYCxPNVRVXFQeu1XKlok6oO0=
+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
+@@ -802,24 +802,26 @@ go-simpler.org/musttag v0.12.2 h1:J7lRc2ysXOq7eM8rwaTYnNrHd5JwjppzB6mScysB2Cs=
+ go-simpler.org/musttag v0.12.2/go.mod h1:uN1DVIasMTQKk6XSik7yrJoEysGtR2GRqvWnI9S7TYM=
+ go-simpler.org/sloglint v0.7.2 h1:Wc9Em/Zeuu7JYpl+oKoYOsQSy2X560aVueCW/m6IijY=
+ go-simpler.org/sloglint v0.7.2/go.mod h1:US+9C80ppl7VsThQclkM7BkCHQAzuz8kHLsW3ppuluo=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 h1:F7Jx+6hwnZ41NSFTO5q4LYDtJRXBf2PD0rNBkeB/lus=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0/go.mod h1:UHB22Z8QsdRDrnAtX4PntOl36ajSxcdUMt1sF7Y6E7Q=
+-go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
+-go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0 h1:Mne5On7VWdx7omSrSSZvM4Kw7cS7NQkOOmLcgscI51U=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0/go.mod h1:IPtUMKL4O3tH5y+iXVyAXqpAwMuzC1IrxVS81rummfE=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0 h1:IeMeyr1aBvBiPVYihXIaeIZba6b8E1bYp7lbdxK8CQg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0/go.mod h1:oVdCUtjq9MK9BlS7TtucsQwUcXcymNiEDjgDD2jMtZU=
+-go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
+-go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
+-go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
+-go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
+-go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
+-go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
+-go.opentelemetry.io/otel/trace v1.45.0 h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=
+-go.opentelemetry.io/otel/trace v1.45.0/go.mod h1:qoJJA2xNMnxRrdISU/kLtfUH2wNeQbiv+jhs/CxI8bc=
++go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
++go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
++go.opentelemetry.io/otel/metric v1.48.0 h1:cnE2xH39/AzZLwuCs5Z8f0y92kdskuAz25cSU+tCXiA=
++go.opentelemetry.io/otel/metric v1.48.0/go.mod h1:sgzQ/mqhJzbrA2xUtO3Bh7bqoDwZxtuE1tXBJfS9Lhw=
++go.opentelemetry.io/otel/sdk v1.48.0 h1:qlsDCB0xHG2Fp0MRlPAIoK/I7aMKKJJJCbLfY7U7uQI=
++go.opentelemetry.io/otel/sdk v1.48.0/go.mod h1:FrKDqW0po4chr9XJ48sR8borRbMZ/ym10xrMWQETzFM=
++go.opentelemetry.io/otel/sdk/metric v1.48.0 h1:zu7cDV8E+M/ZMSHuG4xXp+mJerzJZ9Gvd9PVqzPPa4s=
++go.opentelemetry.io/otel/sdk/metric v1.48.0/go.mod h1:QuH0bjjuGpdityXBrF3+JmVRvyvKRJeCk3NxBgiQzCo=
++go.opentelemetry.io/otel/trace v1.48.0 h1:iHfNaHEbGEuR+KbEI9A53POz65oqZN4Et+QcRma2iGk=
++go.opentelemetry.io/otel/trace v1.48.0/go.mod h1:bwi5DwkYvU0t4AhGnAkfZ4YJDQosiB0zKnba7+bxvTU=
+ go.opentelemetry.io/proto/otlp v1.0.0 h1:T0TX0tmXU8a3CbNXzEKGeU5mIVOdf0oykP+u2lIVU/I=
+ go.opentelemetry.io/proto/otlp v1.0.0/go.mod h1:Sy6pihPLfYHkr3NkUbEhGHFhINUSI/v80hjKIs5JXpM=
+ go.uber.org/atomic v1.11.0 h1:ZvwS0R+56ePWxUNi+Atn9dWONBPp/AUETXlHW0DxSjE=
+@@ -832,8 +834,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
+ go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
+ go.uber.org/zap v1.27.0 h1:aJMhYGrd5QSmlpLMr2MftRKl7t8J8PTZPA732ud/XR8=
+ go.uber.org/zap v1.27.0/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+
+```
+
+**File**: `cloud/common/go.mod` (modified, +11/-10)
+```diff
+@@ -22,8 +22,8 @@ require (
+ 	github.com/samber/lo v1.38.1
+ 	github.com/uw-labs/lichen v0.1.7
+ 	github.com/valyala/fasthttp v1.55.0
+-	go.opentelemetry.io/otel v1.45.0
+-	go.opentelemetry.io/otel/sdk v1.45.0
++	go.opentelemetry.io/otel v1.48.0
++	go.opentelemetry.io/otel/sdk v1.48.0
+ )
+ 
+ require (
+@@ -80,7 +80,6 @@ require (
+ 	github.com/curioswitch/go-reassign v0.2.0 // indirect
+ 	github.com/cyphar/filepath-securejoin v0.6.1 // indirect
+ 	github.com/daixiang0/gci v0.13.5 // indirect
+-	github.com/davecgh/go-spew v1.1.1 // indirect
+ 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
+ 	github.com/distribution/reference v0.6.0 // indirect
+ 	github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f // indirect
+@@ -207,8 +206,8 @@ require (
+ 	github.com/spf13/viper v1.14.0 // indirect
+ 	github.com/ssgreg/nlreturn/v2 v2.2.1 // indirect
+ 	github.com/stbenjam/no-sprintf-host-port v0.1.1 // indirect
+-	github.com/stretchr/objx v0.5.2 // indirect
+-	github.com/stretchr/testify v1.11.1 // indirect
++	github.com/stretchr/objx v0.5.3 // indirect
++	github.com/stretchr/testify v1.12.1 // indirect
+ 	github.com/subosito/gotenv v1.4.1 // indirect
+ 	github.com/tdakkota/asciicheck v0.2.0 // indirect
+ 	github.com/tetafro/godot v1.4.17 // indirect
+@@ -229,12 +228,14 @@ require (
+ 	gitlab.com/bosi/decorder v0.4.2 // indirect
+ 	go-simpler.org/musttag v0.12.2 // indirect
+ 	go-simpler.org/sloglint v0.7.2 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.45.0 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
++	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+ 	go.uber.org/automaxprocs v1.5.3 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.0 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
  	golang.org/x/exp/typeparams v0.0.0-20240314144324-c7f7c6466f7f // indirect
--	golang.org/x/mod v0.22.0 // indirect
--	golang.org/x/sys v0.29.0 // indirect
--	golang.org/x/text v0.21.0 // indirect
--	golang.org/x/tools v0.29.0 // indirect
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20250115164207-1a7da9e5054f // indirect
-+	golang.org/x/mod v0.41.0 // indirect
-+	golang.org/x/sys v0.48.0 // indirect
-+	golang.org/x/text v0.42.0 // indirect
-+	golang.org/x/tools v0.49.0 // indirect
-+	golang.org/x/tools/go/expect v0.1.1-deprecated // indirect
-+	golang.org/x/tools/go/packages/packagestest v0.1.1-deprecated // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa // indirect
- 	gopkg.in/ini.v1 v1.67.0 // indirect
- 	gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7 // indirect
- 	gopkg.in/yaml.v2 v2.4.0 // indirect
+ 	golang.org/x/lint v0.0.0-20210508222113-6edffad5e616 // indirect
+@@ -279,7 +280,7 @@ require (
+ 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+ 	github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 // indirect
+ 	github.com/kevinburke/ssh_config v1.2.0 // indirect
+-	github.com/klauspost/compress v1.17.9 // indirect
++	github.com/klauspost/compress v1.20.5 // indirect
+ 	github.com/mattn/go-runewidth v0.0.16 // indirect
+ 	github.com/mitchellh/go-ps v1.0.0 // indirect
+ 	github.com/moby/term v0.0.0-20221205130635-1aeaba878587 // indirect
+@@ -302,12 +303,12 @@ require (
+ 	github.com/uber/jaeger-lib v2.4.1+incompatible // indirect
+ 	github.com/valyala/bytebufferpool v1.0.0 // indirect
+ 	github.com/xanzy/ssh-agent v0.3.3 // indirect
+-	go.opentelemetry.io/otel/trace v1.45.0 // indirect
++	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+ 	go.uber.org/atomic v1.11.0 // indirect
+ 	golang.org/x/crypto v0.57.0 // indirect
+ 	golang.org/x/mod v0.41.0 // indirect
+ 	golang.org/x/net v0.60.0 // indirect
+-	golang.org/x/sys v0.48.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/term v0.46.0 // indirect
+ 	golang.org/x/text v0.42.0 // indirect
+ 	golang.org/x/tools v0.49.0 // indirect
+```
+
+**File**: `cloud/common/go.sum` (modified, +24/-20)
+```diff
+@@ -348,8 +348,8 @@ github.com/kisielk/errcheck v1.7.0/go.mod h1:1kLL+jV4e+CFfueBmI1dSK2ADDyQnlrnrY/
+ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
+ github.com/kkHAIKE/contextcheck v1.1.5 h1:CdnJh63tcDe53vG+RebdpdXJTc9atMgGqdx8LXxiilg=
+ github.com/kkHAIKE/contextcheck v1.1.5/go.mod h1:O930cpht4xb1YQpK+1+AgoM3mFsvxr7uyFptcnWTYUA=
+-github.com/klauspost/compress v1.17.9 h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=
+-github.com/klauspost/compress v1.17.9/go.mod h1:Di0epgTjJY877eYKx5yC51cX2A2Vl2ibi7bDH9ttBbw=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.3.0 h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=
+ github.com/klauspost/cpuid/v2 v2.3.0/go.mod h1:hqwkgyIinND0mEev00jJYCxPNVRVXFQeu1XKlok6oO0=
+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
+@@ -588,8 +588,8 @@ github.com/stbenjam/no-sprintf-host-port v0.1.1/go.mod h1:TLhvtIvONRzdmkFiio4O8L
+ github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
+ github.com/stretchr/objx v0.4.0/go.mod h1:YvHI0jy2hoMjB+UWwv71VJQ9isScKT/TqJzVSSt89Yw=
+ github.com/stretchr/objx v0.5.0/go.mod h1:Yh+to48EsGEfYuaHDzXPcE3xhTkx73EhmCGUpEOglKo=
+-github.com/stretchr/objx v0.5.2 h1:xuMeJ0Sdp5ZMRXx/aWO6RZxdr3beISkG5/G/aIRr3pY=
+-github.com/stretchr/objx v0.5.2/go.mod h1:FRsXN1f5AsAjCGJKqEizvkpNtU+EGNCLh3NxZ/8L+MA=
++github.com/stretchr/objx v0.5.3 h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=
++github.com/stretchr/objx v0.5.3/go.mod h1:rDQraq+vQZU7Fde9LOZLr8Tax6zZvy4kuNKF+QYS+U0=
+ github.com/stretchr/testify v1.2.2/go.mod h1:a8OnRcib4nhh0OaRAV+Yts87kKdq0PP7pXfy6kDkUVs=
+ github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UVUgZn+9EI=
+ github.com/stretchr/testify v1.4.0/go.mod h1:j7eGeouHqKxXV5pUuKE4zz7dFj8WfuZ+81PSLYec5m4=
+@@ -599,8 +599,8 @@ github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/
+ github.com/stretchr/testify v1.7.1/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
+ github.com/stretchr/testify v1.8.0/go.mod h1:yNjHg4UonilssWZ8iaSj1OCr/vHnekPRkoO+kdMU+MU=
+ github.com/stretchr/testify v1.8.4/go.mod h1:sz/lmYIOXD/1dqDmKjjqLyZ2RngseejIcXlSw2iwfAo=
+-github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+-github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
++github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
++github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/subosito/gotenv v1.4.1 h1:jyEFiXpy21Wm81FBN71l9VoMMV8H8jG+qIK3GCpY6Qs=
+ github.com/subosito/gotenv v1.4.1/go.mod h1:ayKnFf/c6rvx/2iiLrJUk1e6plDbT3edrFNGqEflhK0=
+ github.com/tdakkota/asciicheck v0.2.0 h1:o8jvnUANo0qXtnslk2d3nMKTFNlOnJjRrNcj0j9qkHM=
+@@ -668,24 +668,26 @@ go-simpler.org/musttag v0.12.2 h1:J7lRc2ysXOq7eM8rwaTYnNrHd5JwjppzB6mScysB2Cs=
+ go-simpler.org/musttag v0.12.2/go.mod h1:uN1DVIasMTQKk6XSik7yrJoEysGtR2GRqvWnI9S7TYM=
+ go-simpler.org/sloglint v0.7.2 h1:Wc9Em/Zeuu7JYpl+oKoYOsQSy2X560aVueCW/m6IijY=
+ go-simpler.org/sloglint v0.7.2/go.mod h1:US+9C80ppl7VsThQclkM7BkCHQAzuz8kHLsW3ppuluo=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 h1:F7Jx+6hwnZ41NSFTO5q4LYDtJRXBf2PD0rNBkeB/lus=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0/go.mod h1:UHB22Z8QsdRDrnAtX4PntOl36ajSxcdUMt1sF7Y6E7Q=
+-go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
+-go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0 h1:Mne5On7VWdx7omSrSSZvM4Kw7cS7NQkOOmLcgscI51U=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0/go.mod h1:IPtUMKL4O3tH5y+iXVyAXqpAwMuzC1IrxVS81rummfE=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0 h1:IeMeyr1aBvBiPVYihXIaeIZba6b8E1bYp7lbdxK8CQg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0/go.mod h1:oVdCUtjq9MK9BlS7TtucsQwUcXcymNiEDjgDD2jMtZU=
+-go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
+-go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
+-go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
+-
+```
+
+**File**: `cloud/gcp/go.mod` (modified, +11/-10)
+```diff
+@@ -38,7 +38,7 @@ require (
+ 	github.com/pulumi/pulumi/sdk/v3 v3.150.0
+ 	github.com/samber/lo v1.38.1
+ 	github.com/valyala/fasthttp v1.55.0
+-	go.opentelemetry.io/otel v1.45.0
++	go.opentelemetry.io/otel v1.48.0
+ 	golang.org/x/oauth2 v0.36.0
+ 	golang.org/x/sync v0.23.0
+ 	golang.org/x/time v0.14.0
+@@ -167,7 +167,7 @@ require (
+ 	github.com/fzipp/gocyclo v0.6.0 // indirect
+ 	github.com/ghostiam/protogetter v0.3.6 // indirect
+ 	github.com/go-critic/go-critic v0.11.4 // indirect
+-	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
++	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+ 	github.com/go-logr/stdr v1.2.2 // indirect
+ 	github.com/go-openapi/swag/jsonname v0.25.5 // indirect
+@@ -219,7 +219,7 @@ require (
+ 	github.com/karamaru-alpha/copyloopvar v1.1.0 // indirect
+ 	github.com/kisielk/errcheck v1.7.0 // indirect
+ 	github.com/kkHAIKE/contextcheck v1.1.5 // indirect
+-	github.com/klauspost/compress v1.17.9 // indirect
++	github.com/klauspost/compress v1.20.5 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
+ 	github.com/kulti/thelper v0.6.3 // indirect
+ 	github.com/kunwardeep/paralleltest v1.0.10 // indirect
+@@ -329,26 +329,27 @@ require (
+ 	go-simpler.org/musttag v0.12.2 // indirect
+ 	go-simpler.org/sloglint v0.7.2 // indirect
+ 	go.opencensus.io v0.24.0 // indirect
+-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
++	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+ 	go.opentelemetry.io/contrib/detectors/gcp v1.44.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.61.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.45.0 // indirect
+-	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
+-	go.opentelemetry.io/otel/sdk/metric v1.45.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.45.0 // indirect
++	go.opentelemetry.io/otel/log v1.48.0 // indirect
++	go.opentelemetry.io/otel/metric v1.48.0 // indirect
++	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
++	go.opentelemetry.io/otel/sdk/metric v1.48.0 // indirect
++	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+ 	go.uber.org/atomic v1.11.0 // indirect
+ 	go.uber.org/automaxprocs v1.5.3 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.0 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
+ 	golang.org/x/exp/typeparams v0.0.0-20240314144324-c7f7c6466f7f // indirect
+ 	golang.org/x/lint v0.0.0-20210508222113-6edffad5e616 // indirect
+ 	golang.org/x/mod v0.41.0 // indirect
+ 	golang.org/x/net v0.60.0 // indirect
+-	golang.org/x/sys v0.48.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
+ 	golang.org/x/text v0.42.0 // indirect
+ 	golang.org/x/tools v0.49.0 // indirect
+```
+
+**File**: `cloud/gcp/go.sum` (modified, +24/-22)
+```diff
+@@ -269,8 +269,8 @@ github.com/go-git/go-git-fixtures/v4 v4.3.2-0.20231010084843-55a94097c399 h1:eMj
+ github.com/go-git/go-git-fixtures/v4 v4.3.2-0.20231010084843-55a94097c399/go.mod h1:1OCfN199q1Jm3HZlxleg+Dw/mwps2Wbk9frAWm+4FII=
+ github.com/go-git/go-git/v5 v5.19.2 h1:wkfn7vOlUBu8ivAWKBWisTiwJK4jYHzTF8Ndv1LyGqY=
+ github.com/go-git/go-git/v5 v5.19.2/go.mod h1:QqCBE1EFN5ddFmrliLQ3/ntRCUjZU3EJuwuB/jWEHjk=
+-github.com/go-jose/go-jose/v4 v4.1.4 h1:moDMcTHmvE6Groj34emNPLs/qtYXRVcd6S7NHbHz3kA=
+-github.com/go-jose/go-jose/v4 v4.1.4/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
++github.com/go-jose/go-jose/v4 v4.1.9 h1:pKfeQkig1NmgK4hJrZYXLEYURXfoJB61Larw0uIW4gY=
++github.com/go-jose/go-jose/v4 v4.1.9/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
+ github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
+ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+ github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+@@ -452,8 +452,8 @@ github.com/kisielk/errcheck v1.7.0/go.mod h1:1kLL+jV4e+CFfueBmI1dSK2ADDyQnlrnrY/
+ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
+ github.com/kkHAIKE/contextcheck v1.1.5 h1:CdnJh63tcDe53vG+RebdpdXJTc9atMgGqdx8LXxiilg=
+ github.com/kkHAIKE/contextcheck v1.1.5/go.mod h1:O930cpht4xb1YQpK+1+AgoM3mFsvxr7uyFptcnWTYUA=
+-github.com/klauspost/compress v1.17.9 h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=
+-github.com/klauspost/compress v1.17.9/go.mod h1:Di0epgTjJY877eYKx5yC51cX2A2Vl2ibi7bDH9ttBbw=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.3.0 h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=
+ github.com/klauspost/cpuid/v2 v2.3.0/go.mod h1:hqwkgyIinND0mEev00jJYCxPNVRVXFQeu1XKlok6oO0=
+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
+@@ -794,32 +794,34 @@ go.einride.tech/aip v0.73.0 h1:bPo4oqBo2ZQeBKo4ZzLb1kxYXTY1ysJhpvQyfuGzvps=
+ go.einride.tech/aip v0.73.0/go.mod h1:Mj7rFbmXEgw0dq1dqJ7JGMvYCZZVxmGOR3S4ZcV5LvQ=
+ go.opencensus.io v0.24.0 h1:y73uSU6J157QMP2kn2r30vwW1A2W2WFwSCGnAVxeaD0=
+ go.opencensus.io v0.24.0/go.mod h1:vNK8G9p7aAivkbmorf4v+7Hgx+Zs0yY+0fOtgBfjQKo=
+-go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+-go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
++go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
++go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
+ go.opentelemetry.io/contrib/detectors/gcp v1.44.0 h1:NmLfL734pJhM0JKaYd2Y28+nY9dPRWYAAbxhRCrKXPw=
+ go.opentelemetry.io/contrib/detectors/gcp v1.44.0/go.mod h1:tNAsgd8avTGke1+MndXlU5Cru4PQ9Ai/cCNWQv/ZJ/s=
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.61.0 h1:q4XOmH/0opmeuJtPsbFNivyl7bCt7yRBbeEm2sC/XtQ=
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.61.0/go.mod h1:snMWehoOh2wsEwnvvwtDyFCxVeDAODenXHtn5vzrKjo=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0 h1:F7Jx+6hwnZ41NSFTO5q4LYDtJRXBf2PD0rNBkeB/lus=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.61.0/go.mod h1:UHB22Z8QsdRDrnAtX4PntOl36ajSxcdUMt1sF7Y6E7Q=
+-go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
+-go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
++go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
++go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0 h1:Mne5On7VWdx7omSrSSZvM4Kw7cS7NQkOOmLcgscI51U=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.19.0/go.mod h1:IPtUMKL4O3tH5y+iXVyAXqpAwMuzC1IrxVS81rummfE=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0 h1:IeMeyr1aBvBiPVYihXIaeIZba6b8E1bYp7lbdxK8CQg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.19.0/go.mod h1:oVdCUtjq9MK9BlS7TtucsQwUcXcymNiEDjgDD2jMtZU=
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.36.0 h1:rixTyDGXFxRy1xzhKrotaHy3/KXdPhlWARrCgK+eqUY=
+ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.36.0/go.mod h1:dowW6UsM9MKbJq5JTz2AMVp3/5iW5I/TStsk8S+CfHw=
+-go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
+-go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
+-go.opentelemetry.io/otel/metric/x v0.67.0 h1:PcicCNZFkZ4bXfSooXdo3WN7RBOVOtjVdo1wD358Uns=
+-go.opentelemetry.io/otel/metric/x v0.67.0/go.mod h1:FBjCWZe6wgcqxcMtjdGiClDKXb2YxxXii0CXftE4QtI=
+-go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
+-go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMK
 ```
 
 ---
 
-### Incident Patch 2: `e0ee106e` (2026-10-16)
-**Commit Message**: fix(aws): preserve multi-value response headers in Lambda gateway (#915)
+### Incident Patch 2: `283de625` (2026-12-14)
+**Commit Message**: fix(aws): prevent panic on OIDC schemes without extensions
 
-handleHttpProxyRequest and handleApiGatewayRequest were flattening
-response headers into map[string]string, silently dropping all but
-one value for multi-value headers (most visibly Set-Cookie).
+kin-openapi v0.154.0 leaves Extensions nil when a scheme has no x-
+fields. Initialize the map before adding the API Gateway authorizer.
 
-Switch to APIGatewayV2HTTPResponse with a shared lambdaHeaders helper
-that routes Set-Cookie to the dedicated Cookies []string field and
-comma-folds all other multi-value headers per RFC 9110 §5.3.
-
-MultiValueHeaders is not viable — API Gateway v2 format 2.0 silently
-ignores it (CVE-2024-24753).
-
-Relates to #140
-
-**File**: `cloud/aws/runtime/gateway/lambda_headers_test.go` (added, +111/-0)
+**File**: `cloud/aws/deploy/api.go` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,111 @@
-+// Copyright 2021 Nitric Technologies Pty Ltd.
+@@ -96,6 +96,10 @@ func (a *NitricAwsPulumiProvider) Api(ctx *pulumi.Context, parent pulumi.Resourc
+ 				// lets use an extension to store these with the document
+ 				audiences := scheme.Value.Extensions["x-nitric-audiences"]
+ 
++				if scheme.Value.Extensions == nil {
++					scheme.Value.Extensions = map[string]interface{}{}
++				}
++
+ 				// Augment extensions with aws specific extensions
+ 				scheme.Value.Extensions["x-amazon-apigateway-authorizer"] = map[string]interface{}{
+ 					"type": "jwt",
+```
+
+**File**: `cloud/aws/deploytf/api.go` (modified, +4/-0)
+```diff
+@@ -84,6 +84,10 @@ func (n *NitricAwsTerraformProvider) Api(stack cdktf.TerraformStack, name string
+ 				// lets use an extension to store these with the document
+ 				audiences := scheme.Value.Extensions["x-nitric-audiences"]
+ 
++				if scheme.Value.Extensions == nil {
++					scheme.Value.Extensions = map[string]interface{}{}
++				}
++
+ 				// Augment extensions with aws specific extensions
+ 				scheme.Value.Extensions["x-amazon-apigateway-authorizer"] = map[string]interface{}{
+ 					"type": "jwt",
+```
+
+---
+
+### Incident Patch 3: `223d9d4b` (2026-12-13)
+**Commit Message**: fix(gcp): harden runtime bucket, topic and queue caches
+
+Bound and share bucket listings, retry on miss with backoff, check the bucket resource type, return accurate status codes for listing failures, and only cache complete topic and queue listings.
+
+**File**: `cloud/gcp/go.mod` (modified, +2/-2)
+```diff
+@@ -40,6 +40,8 @@ require (
+ 	github.com/valyala/fasthttp v1.55.0
+ 	go.opentelemetry.io/otel v1.45.0
+ 	golang.org/x/oauth2 v0.36.0
++	golang.org/x/sync v0.23.0
++	golang.org/x/time v0.14.0
+ 	google.golang.org/api v0.264.0
+ 	google.golang.org/grpc v1.83.2
+ 	google.golang.org/protobuf v1.36.11
+@@ -349,11 +351,9 @@ require (
+ 	golang.org/x/lint v0.0.0-20210508222113-6edffad5e616 // indirect
+ 	golang.org/x/mod v0.41.0 // indirect
+ 	golang.org/x/net v0.60.0 // indirect
+-	golang.org/x/sync v0.23.0 // indirect
+ 	golang.org/x/sys v0.48.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
+ 	golang.org/x/text v0.42.0 // indirect
+-	golang.org/x/time v0.14.0 // indirect
+ 	golang.org/x/tools v0.49.0 // indirect
+ 	golang.org/x/tools/cmd/godoc v0.1.0-deprecated // indirect
+ 	golang.org/x/tools/godoc v0.1.0-deprecated // indirect
+```
+
+**File**: `cloud/gcp/runtime/queue/pubsub.go` (modified, +4/-2)
+```diff
+@@ -63,7 +63,7 @@ func (s *PubsubQueueService) getPubsubTopicFromName(queue string) (ifaces_pubsub
+ 
+ 	if s.cache == nil {
+ 		topics := s.client.Topics(context.Background())
+-		s.cache = make(map[string]ifaces_pubsub.Topic)
++		cache := make(map[string]ifaces_pubsub.Topic)
+ 		stackID := env.GetNitricStackID()
+ 		for {
+ 			t, err := topics.Next()
+@@ -82,9 +82,11 @@ func (s *PubsubQueueService) getPubsubTopicFromName(queue string) (ifaces_pubsub
+ 			resType, hasType := labels[tags.GetResourceTypeKey(stackID)]
+ 
+ 			if name, ok := labels[tags.GetResourceNameKey(stackID)]; ok && hasType && resType == "queue" {
+-				s.cache[name] = t
++				cache[name] = t
+ 			}
+ 		}
++		// Only keep a complete listing, so an error part way through is retried on the next call.
++		s.cache = cache
+ 	}
+ 
+ 	if t, ok := s.cache[queue]; ok {
+```
+
+**File**: `cloud/gcp/runtime/storage/bucket_cache_test.go` (added, +227/-0)
+```diff
+@@ -0,0 +1,227 @@
++// Copyright 2021 Nitric Pty Ltd.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
 +// you may not use this file except in compliance with the License.
 +// You may obtain a copy of the License at
 +//
-+//     http://www.apache.org/licenses/LICENSE-2.0
++//      http://www.apache.org/licenses/LICENSE-2.0
 +//
 +// Unless required by applicable law or agreed to in writing, software
 +// distributed under the License is distributed on an "AS IS" BASIS,
@@ -2023,336 +1866,337 @@ Relates to #140
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package gateway
++package storage
 +
 +import (
-+	"testing"
++	"context"
++	"errors"
++	"net/http"
++	"os"
++	"sync"
++
++	"cloud.google.com/go/storage"
++	"github.com/golang/mock/gomock"
++	. "github.com/onsi/ginkgo"
++	. "github.com/onsi/gomega"
++	"golang.org/x/time/rate"
++	"google.golang.org/api/googleapi"
++	"google.golang.org/api/iterator"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++
++	storage_mock "github.com/nitrictech/nitric/cloud/gcp/mocks/gcp_storage"
++	storagePb "github.com/nitrictech/nitric/core/pkg/proto/storage/v1"
 +)
 +
-+func TestLambdaHeaders_MultipleSetCookies(t *testing.T) {
-+	lh := newLambdaHeaders()
-+	lh.Add("Set-Cookie", "session=abc; Path=/; HttpOnly")
-+	lh.Add("Set-Cookie", "csrf=xyz; Path=/; Secure")
-+
-+	if len(lh.Cookies) != 2 {
-+		t.Fatalf("expected 2 cookies, got %d", len(lh.Cookies))
-+	}
-+	if lh.Cookies[0] != "session=abc; Path=/; HttpOnly" {
-+		t.Errorf("unexpected cookie[0]: %s", lh.Cookies[0])
-+	}
-+	if lh.Cookies[1] != "csrf=xyz; Path=/; Secure" {
-+		t.Errorf("unexpected cookie[1]: %s", lh.Cookies[1])
-+	}
-+	if _, ok := lh.Headers["set-cookie"]; ok {
-+		t.Error("Set-Cookie should not appear in Headers map")
++func bucketAttrs(gcsName, nitricName, resourceType string) *storage.BucketAttrs {
++	return &storage.BucketAttrs{
++		Name: gcsName,
++		Labels: map[string]string{
++			"x-nitric-test-stack-name": nitricName,
++			"x-nitric-test-stack-type": resourceType,
++		},
 +	}
 +}
 +
-+func TestLambdaHeaders_MultiValueNonCookieCommaFolded(t *testing.T) {
-+	lh := newLambdaHeaders()
-+	lh.Add("Link", "</style.css>; rel=preload")
-+	lh.Add("Link", "</script.js>; rel=preload")
-+
-+	val, ok := lh.Headers["link"]
-+	if !ok {
-+		t.Fatal("expected 'link' in Headers")
++// expectListing makes the next call to client.Buckets return the given results in order.
++func expectListing(ctrl *gomock.Controller, client *storage_mock.MockStorageClient, results ...func(*storage_mock.MockBucketIterator) *gomock.Call) *gomock.Call {
++	it := storage_mock.NewMockBucketIterator(ctrl)
++	calls := make([]*gomock.Call, 0, len(results))
++	for _, result := range results {
++		calls = append(calls, result(it))
 +	}
-+	expected := "</style.css>; rel=preload, </script.js>; rel=preload"
-+	if val != expected {
-+		t.Errorf("expected %q, got %q", expected, val)
-+	}
++	gomock.InOrder(calls...)
++	return client.EXPECT().Buckets(gomock.Any(), gomock.Any()).Return(it)
 +}
 +
-+func TestLambdaHeaders_SingleValueUnchanged(t *testing.T) {
-+	lh := newLambdaHeaders()
-+	lh.Add("Content-Type", "application/json")
-+
-+	val, ok := lh.Headers["content-type"]
-+	if !ok {
-+		t.Fatal("expected 'content-type' in Headers")
-+	}
-+	if val != "application/json" {
-+		t.Errorf("expected 'application/json', got %q", val)
-+	}
++func yields(attrs *storage.BucketAttrs) func(*storage_mock.MockBucketIterator) *gomock.Call {
++	return func(it *storage_mock.MockBucketIterator) *gomock.Call { return it.EXPECT().Next().Return(attrs, nil) }
 +}
 +
-+func TestLambdaHeaders_MixedCaseNormalisedToLowercase(t *testing.T) {
-+	lh := newLambdaHeaders()
-+	lh.Add("X-Custom-Header", "value1")
-+	lh.Add("x-custom-header", "value2")
-+	lh.Add("X-CUSTOM-HEADER", "value3")
-+
-+	val, ok := lh.Headers["x-custom-header"]
-+	if !ok {
-+		t.Fatal("expected 'x-custom-header' in Headers")
-+	}
-+	expected := "value1, value2, value3"
-+	if val != expected {
-+		t.Errorf("expected %q, got %q", expected, val)
-+	}
-+	// Should only have one key
-+	if len(lh.Headers) != 1 {
-+		t.Errorf("expected 1 header key, got %d", len(lh.Headers))
-+	}
++func fails(err error) func(*storage_mock.MockBucketIterator) *gomock.Call {
++	return func(it *storage_mock.MockBucketIterator) *gomock.Call { return it.EXPECT().Next().Return(nil, err) }
 +}
 +
-+func TestLambdaHeaders_SetCookieCaseInsensitive(t *testing.T) {
-+	lh := newLambdaHeaders()
-+	lh.Add("SET-COOKIE", "a=1")
-+	lh.Add("set-cookie", "b=2")
-+	lh.Add("Set-Cookie", "c=3")
++var done = fails(iterator.Done)
 +
-+	if len(lh.Cookies) != 3 {
-+		t.Fatalf("expected 3 cookies, got %d", len(lh.Cookies))
-+	}
-+	if len(lh.Headers) != 0 {
-+		t.Errorf("expected no headers, got %d", len(lh.Headers))
-+	}
-+}
++var _ = Describe("bucket cache", func() {
++	os.Setenv("NITRIC_STACK_ID", "test-stack")
 +
-+func TestLambdaHeaders_EmptyInitialState(t *testing.T) {
-+	lh := newLambdaHeaders()
++	var (
++		ctrl   *gomock.Controller
++		client *storage_mock.MockStorageClient
++		svc    *StorageStorageService
++	)
 +
-+	if len(lh.Headers) != 0 {
-+		t.Errorf("expected empty headers, got %d", len(lh.Headers))
++	BeforeEach(func() {
++		ctrl = gomock.NewController(GinkgoT())
++		client = storage_mock.NewMockStorageClient(ctrl)
++		svc = newStorageService(client, "")
++	})
++
++	AfterEach(func() {
++		ctrl.Finish()
++	})
++
++	allowEveryRefresh := func() {
++		svc.refreshLimiter = rate.NewLimiter(rate.Inf, 1)
 +	}
-+	if len(lh.Cookies) != 0 {
-+		t.Errorf("expected empty cookies, got %d", len(lh.Cookies))
-+	}
-+}
++
++	It("ignores buckets the stack labeled as another resource type", func() {
++		expectListing(ctrl, client, yields(bucketAttrs("website-1234", "files", "website")), done)
++
++		_, err := svc.getBucketByName(context.Background(), "files")
++		Expect(errors.Is(err, errBucketNotFound)).To(BeTrue())
++	})
++
++	It("keeps no partial cache when a listing fails, and retries on the next call", func() {
++		allowEveryRefresh()
++		expectListing(ctrl, client, yields(bucketAttrs("first-1234", "first", "bucket")), fails(errors.New("transient")))
++		expectListing(ctrl, client, yields(bucketAttrs("first-1234", "first", "bucket")), yields(bucketAttrs("second-1234", "second", "bucket")), done)
++		client.EXPECT().Bucket("first-1234").Return(storage_mock.NewMockBucketHandle(ctrl)).Times(2)
++		second := storage_mock.NewMockBucketHandle(ctrl)
++		client.EXPECT().Bucket("second-1234").Return(second)
++
++		_, err := svc.getBucketByName(context.Background(), "first")
++		Expect(err).To(MatchError(ContainSubstring("transient")))
++		Expect(svc.buckets).To(BeNil())
++
++		bucket, err := svc.getBucketByName(context.Background(), "second")
++		Expect(err).NotTo(HaveOccurred())
++		Expect(bucket).To(BeIdenticalTo(second))
++	})
++
++	It("does not list again within the refresh interval after a failure", func() {
++		expectListing(ctrl, client, fails(errors.New("quota exceeded")))
++
++		_, firstErr := svc.getBucketByName(context.Background(), "files")
++		_, secondErr := svc.getBucketByName(context.Background(), "files")
++
++		Expect(firstErr).To(MatchError(ContainSubstring("quota exceeded")))
++		Expect(secondErr).To(MatchError(ContainSubstring("quota exceeded")))
++	})
++
++	It("lists again on a cache miss, finding buckets labeled after the first listing", func() {
++		allowEveryRefresh()
++		expectListing(ctrl, client, done)
++		expectListing(ctrl, client, yields(bucketAttrs("late-1234", "late", "bucket")), done)
++		late := storage_mock.NewMockBucketHandle(ctrl)
++		client.EXPECT().Bucket("late-1234").Return(late)
++
++		_, err := svc.getBucketByName(context.Background(), "late")
++		Expect(errors.Is(err, errBucketNotFound)).To(
 ```
 
-**File**: `cloud/aws/runtime/gateway/router.go` (modified, +39/-10)
+**File**: `cloud/gcp/runtime/storage/storage.go` (modified, +141/-68)
 ```diff
-@@ -179,6 +179,31 @@ func handleApiEvent(ctx context.Context, resolver resource.AwsResourceResolver,
- 	}
+@@ -23,11 +23,14 @@ import (
+ 	"sync"
+ 	"time"
+ 
++	"github.com/nitrictech/nitric/cloud/common/deploy/resources"
+ 	"github.com/nitrictech/nitric/cloud/common/deploy/tags"
+ 	"github.com/nitrictech/nitric/cloud/gcp/runtime/env"
+ 
+ 	"cloud.google.com/go/storage"
+ 	"golang.org/x/oauth2/google"
++	"golang.org/x/sync/singleflight"
++	"golang.org/x/time/rate"
+ 	"google.golang.org/api/googleapi"
+ 	"google.golang.org/api/iamcredentials/v1"
+ 	"google.golang.org/api/iterator"
+@@ -40,44 +43,143 @@ import (
+ 	storagePb "github.com/nitrictech/nitric/core/pkg/proto/storage/v1"
+ )
+ 
++// bucketRefreshInterval is the minimum time between bucket listings. It stops a
++// bucket name that doesn't exist, or a listing that keeps failing, from
++// re-listing every bucket in the project on every request.
++const bucketRefreshInterval = 10 * time.Second
++
++// bucketListTimeout bounds a single listing of the project's buckets.
++const bucketListTimeout = 30 * time.Second
++
++var errBucketNotFound = errors.New("bucket not found")
++
+ type StorageStorageService struct {
+ 	// plugin.UnimplementedStoragePlugin
+ 	client    ifaces_gcloud_storage.StorageClient
+ 	projectID string
+-	cacheMu   sync.Mutex
+-	cache     map[string]ifaces_gcloud_storage.BucketHandle
++
++	// refreshes shares one in-flight bucket listing between concurrent callers.
++	refreshes singleflight.Group
++	// refreshLimiter permits at most one bucket listing per bucketRefreshInterval.
++	refreshLimiter *rate.Limiter
++
++	bucketsMu sync.RWMutex
++	// buckets maps nitric bucket names to their GCS handles. It is nil until a listing succeeds.
++	buckets map[string]ifaces_gcloud_storage.BucketHandle
++	// lastRefreshErr is the result of the most recent listing, returned while further listings are rate limited.
++	lastRefreshErr error
  }
  
-+// lambdaHeaders accumulates headers for an APIGatewayV2HTTPResponse,
-+// routing Set-Cookie to the dedicated Cookies field and comma-folding
-+// all other multi-value headers per RFC 9110 §5.3.
-+type lambdaHeaders struct {
-+	Headers map[string]string
-+	Cookies []string
-+}
-+
-+func newLambdaHeaders() *lambdaHeaders {
-+	return &lambdaHeaders{Headers: make(map[string]string)}
-+}
-+
-+func (h *lambdaHeaders) Add(key, value string) {
-+	lk := strings.ToLower(key)
-+	if lk == "set-cookie" {
-+		h.Cookies = append(h.Cookies, value)
-+		return
+ var _ storagePb.StorageServer = &StorageStorageService{}
+ 
+-func (s *StorageStorageService) getBucketByName(bucket string) (ifaces_gcloud_storage.BucketHandle, error) {
+-	s.cacheMu.Lock()
+-	defer s.cacheMu.Unlock()
+-
+-	if s.cache == nil {
+-		buckets := s.client.Buckets(context.Background(), s.projectID)
+-		cache := make(map[string]ifaces_gcloud_storage.BucketHandle)
+-		for {
+-			b, err := buckets.Next()
+-			if errors.Is(err, iterator.Done) {
+-				break
+-			}
+-			if err != nil {
+-				return nil, fmt.Errorf("an error occurred finding bucket: %s; %w", bucket, err)
+-			}
+-
+-			if name, ok := b.Labels[tags.GetResourceNameKey(env.GetNitricStackID())]; ok {
+-				cache[name] = s.client.Bucket(b.Name)
+-			}
++func newStorageService(client ifaces_gcloud_storage.StorageClient, projectID string) *StorageStorageService {
++	return &StorageStorageService{
++		client:         client,
++		projectID:      projectID,
++		refreshLimiter: rate.NewLimiter(rate.Every(bucketRefreshInterval), 1),
 +	}
-+	if existing, ok := h.Headers[lk]; ok {
-+		h.Headers[lk] = existing + ", " + value
-+	} else {
-+		h.Headers[lk] = value
-+	}
 +}
 +
- func handleHttpProxyRequest(ctx context.Context, httpmanager http.HttpRequestHandler, evt events.APIGatewayV2HTTPRequest) (interface{}, error) {
- 	request := fasthttp.AcquireRequest()
- 	defer fasthttp.ReleaseRequest(request)
-@@ -202,18 +227,19 @@ func handleHttpProxyRequest(ctx context.Context, httpmanager http.HttpRequestHan
- 		return nil, err
- 	}
- 
--	lambdaHTTPHeaders := make(map[string]string)
-+	lh := newLambdaHeaders()
- 	resp.Header.VisitAll(func(key, value []byte) {
--		lambdaHTTPHeaders[string(key)] = string(value)
-+		lh.Add(string(key), string(value))
- 	})
- 
- 	responseString := base64.StdEncoding.EncodeToString(resp.Body())
- 
--	return events.APIGatewayProxyResponse{
-+	return events.APIGatewayV2HTTPResponse{
- 		StatusCode:      resp.StatusCode(),
--		Headers:         lambdaHTTPHeaders,
-+		Headers:         lh.Headers,
- 		Body:            responseString,
- 		IsBase64Encoded: true,
-+		Cookies:         lh.Cookies,
- 	}, nil
- }
- 
-@@ -255,7 +281,7 @@ func handleApiGatewayRequest(ctx context.Context, nitricName string, apismanager
- 	if evt.IsBase64Encoded {
- 		data, err = base64.StdEncoding.DecodeString(evt.Body)
- 		if err != nil {
--			return events.APIGatewayProxyResponse{
-+			return events.APIGatewayV2HTTPResponse{
- 				StatusCode:      400,
- 				Body:            "Error processing lambda request",
- 				IsBase64Encoded: false,
-@@ -278,27 +304,30 @@ func handleApiGatewayRequest(ctx context.Context, nitricName string, apismanager
- 
- 	resp, err := apismanager.HandleRequest(nitricName, req)
- 	if err != nil {
--		return events.APIGatewayProxyResponse{
-+		return events.APIGatewayV2HTTPResponse{
- 			StatusCode:      500,
- 			Body:            "Internal Server Error",
- 			IsBase64Encoded: false,
- 		}, nil
- 	}
- 
--	lambdaHTTPHeaders := make(map[string]string)
-+	lh := newLambdaHeaders()
- 	if resp.GetHttpResponse().Headers != nil {
- 		for k, v := range resp.GetHttpResponse().Headers {
--			lambdaHTTPHeaders[k] = v.Value[0]
-+			for _, val := range v.Value {
-+				lh.Add(k, val)
-+			}
++func (s *StorageStorageService) cachedBucket(name string) (ifaces_gcloud_storage.BucketHandle, bool) {
++	s.bucketsMu.RLock()
++	defer s.bucketsMu.RUnlock()
++
++	bucket, ok := s.buckets[name]
++	return bucket, ok
++}
++
++// getBucketByName returns the handle for a nitric bucket. A name missing from
++// the cache triggers a new listing, so buckets labeled after the first listing
++// are still found.
++func (s *StorageStorageService) getBucketByName(ctx context.Context, name string) (ifaces_gcloud_storage.BucketHandle, error) {
++	if bucket, ok := s.cachedBucket(name); ok {
++		return bucket, nil
++	}
++
++	refresh := s.refreshes.DoChan("buckets", func() (any, error) {
++		return nil, s.refreshBuckets(ctx)
++	})
++
++	select {
++	case <-ctx.Done():
++		return nil, ctx.Err()
++	case result := <-refresh:
++		if result.Err != nil {
++			return nil, result.Err
  		}
+-		s.cache = cache
  	}
  
- 	responseString := base64.StdEncoding.EncodeToString(resp.GetHttpResponse().Body)
+-	if b, ok := s.cache[bucket]; ok {
+-		return b, nil
++	if bucket, ok := s.cachedBucket(name); ok {
++		return bucket, nil
+ 	}
  
--	return events.APIGatewayProxyResponse{
-+	return events.APIGatewayV2HTTPResponse{
- 		StatusCode:      int(resp.GetHttpResponse().Status),
--		Headers:         lambdaHTTPHeaders,
-+		Headers:         lh.Headers,
- 		Body:            responseString,
- 		IsBase64Encoded: true,
-+		Cookies:         lh.Cookies,
- 	}, nil
- }
- 
+-	return nil, fmt.Errorf("bucket not found")
++	return nil, fmt.Errorf("%w: %s", errBucketNotFound, name)
++}
++
++// refreshBuckets replaces the bucket cache with a fresh listing, unless one ran
++// within the last bucketRefreshInterval, in which case it returns that listing's error.
++func (s *StorageStorageService) refreshBuckets(ctx context.Context) error {
++	if !s.refreshLimiter.Allow() {
++		s.bucketsMu.RLock()
++		defer s.bucketsMu.RUnlock()
++		return s.lastRefreshErr
++	}
++
++	// The listing is shared with other callers, so the first caller cancelling must not abort it.
++	listCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), bucketListTimeout)
++	defer cancel()
++
++	buckets, err := s.listStackBuckets(listCtx)
++
++	s.bucketsMu.Lock()
++	defer s.bucketsMu.Unlock()
++
++	s.lastRefreshErr = err
++	if err == nil {
++		s.buckets = buckets
++	}
++
++	return err
++}
++
++// listStackBuckets returns every bucket in the project that this stack deployed as a nitric bucket, keyed by nitric name.
++func (s *StorageStorageService) listStackBuckets(ctx context.Context) (map[string]ifaces_gcloud_storage.BucketHandle, error) {
++	stackID := env.GetNitricStackID()
++	nameKey := tags.GetResourceNameKey(stackID)
++	typeKey := t
 ```
 
----
-
-### Incident Patch 3: `fe381bca` (2025-12-04)
-**Commit Message**: fix(docs): bump next and form-data to fix security issues (#900)
-
-**File**: `docs/package.json` (modified, +5/-2)
+**File**: `cloud/gcp/runtime/storage/storage_test.go` (modified, +2/-2)
 ```diff
-@@ -63,7 +63,7 @@
-     "mdx-annotations": "^0.1.1",
-     "mdx-mermaid": "^2.0.3",
-     "mermaid": "^11.4.1",
--    "next": "^14.2.21",
-+    "next": "^14.2.25",
-     "next-contentlayer2": "^0.5.1",
-     "next-themes": "^0.3.0",
-     "radash": "^12.1.0",
-@@ -100,5 +100,8 @@
-     "sharp": "0.33.1",
-     "spellchecker-cli": "^6.2.0"
-   },
--  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
-+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
-+  "resolutions": {
-+    "form-data": "^4.0.4"
-+  }
- }
+@@ -704,11 +704,11 @@ var _ = Describe("Storage", func() {
+ 			gomock.InOrder(
+ 				bucketIterator.EXPECT().Next().Return(&storage.BucketAttrs{
+ 					Name:   "first-bucket-1234",
+-					Labels: map[string]string{"x-nitric-test-stack-name": "first-bucket"},
++					Labels: map[string]string{"x-nitric-test-stack-name": "first-bucket", "x-nitric-test-stack-type": "bucket"},
+ 				}, nil),
+ 				bucketIterator.EXPECT().Next().Return(&storage.BucketAttrs{
+ 					Name:   "second-bucket-1234",
+-					Labels: map[string]string{"x-nitric-test-stack-name": "second-bucket"},
++					Labels: map[string]string{"x-nitric-test-stack-name": "second-bucket", "x-nitric-test-stack-type": "bucket"},
+ 				}, nil),
+ 				bucketIterator.EXPECT().Next().Return(nil, iterator.Done),
+ 			)
 ```
 
-**File**: `docs/yarn.lock` (modified, +67/-66)
+**File**: `cloud/gcp/runtime/topic/pubsub.go` (modified, +7/-4)
 ```diff
-@@ -966,10 +966,10 @@
-   dependencies:
-     langium "3.0.0"
+@@ -63,7 +63,8 @@ func (s *PubsubEventService) getPubsubTopicFromName(topic string) (ifaces_pubsub
  
--"@next/env@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/env/-/env-14.2.24.tgz#49274c9ccbbb9d314d4a414a4ff2717756105ebc"
--  integrity sha512-LAm0Is2KHTNT6IT16lxT+suD0u+VVfYNQqM+EJTKuFRRuY2z+zj01kueWXPCxbMBDt0B5vONYzabHGUNbZYAhA==
-+"@next/env@14.2.33":
-+  version "14.2.33"
-+  resolved "https://registry.yarnpkg.com/@next/env/-/env-14.2.33.tgz#ac87a781fd485b740f3f9bd94efc02cb9826f694"
-+  integrity sha512-CgVHNZ1fRIlxkLhIX22flAZI/HmpDaZ8vwyJ/B0SDPTBuLZ1PJ+DWMjCHhqnExfmSQzA/PbZi8OAc7PAq2w9IA==
+ 	if s.cache == nil {
+ 		topics := s.client.Topics(context.Background())
+-		s.cache = make(map[string]ifaces_pubsub.Topic)
++		cache := make(map[string]ifaces_pubsub.Topic)
++		stackID := env.GetNitricStackID()
+ 		for {
+ 			t, err := topics.Next()
+ 			if errors.Is(err, iterator.Done) {
+@@ -78,12 +79,14 @@ func (s *PubsubEventService) getPubsubTopicFromName(topic string) (ifaces_pubsub
+ 				return nil, fmt.Errorf("an error occurred finding topic labels: %s; %w", topic, err)
+ 			}
  
- "@next/eslint-plugin-next@14.2.24":
-   version "14.2.24"
-@@ -985,50 +985,50 @@
-   dependencies:
-     source-map "^0.7.0"
+-			resType, hasType := labels[tags.GetResourceTypeKey(env.GetNitricStackID())]
++			resType, hasType := labels[tags.GetResourceTypeKey(stackID)]
  
--"@next/swc-darwin-arm64@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-darwin-arm64/-/swc-darwin-arm64-14.2.24.tgz#95a4be350a03c136ae1b61969748ff810ffc63eb"
--  integrity sha512-7Tdi13aojnAZGpapVU6meVSpNzgrFwZ8joDcNS8cJVNuP3zqqrLqeory9Xec5TJZR/stsGJdfwo8KeyloT3+rQ==
--
--"@next/swc-darwin-x64@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-darwin-x64/-/swc-darwin-x64-14.2.24.tgz#5fdfa185040924c0533c4005a21a8e5985ffbd9c"
--  integrity sha512-lXR2WQqUtu69l5JMdTwSvQUkdqAhEWOqJEYUQ21QczQsAlNOW2kWZCucA6b3EXmPbcvmHB1kSZDua/713d52xg==
--
--"@next/swc-linux-arm64-gnu@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-14.2.24.tgz#7242d382d2e301d385591b4250ebf608b3a555d3"
--  integrity sha512-nxvJgWOpSNmzidYvvGDfXwxkijb6hL9+cjZx1PVG6urr2h2jUqBALkKjT7kpfurRWicK6hFOvarmaWsINT1hnA==
--
--"@next/swc-linux-arm64-musl@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-14.2.24.tgz#9a67b28e6fd6f0078929f0ef5256549b51b0320d"
--  integrity sha512-PaBgOPhqa4Abxa3y/P92F3kklNPsiFjcjldQGT7kFmiY5nuFn8ClBEoX8GIpqU1ODP2y8P6hio6vTomx2Vy0UQ==
--
--"@next/swc-linux-x64-gnu@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-14.2.24.tgz#012d801b44e179912d7136c74d25de8a7da42084"
--  integrity sha512-vEbyadiRI7GOr94hd2AB15LFVgcJZQWu7Cdi9cWjCMeCiUsHWA0U5BkGPuoYRnTxTn0HacuMb9NeAmStfBCLoQ==
--
--"@next/swc-linux-x64-musl@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-14.2.24.tgz#97408c53510c6960094bc6c743670c6e72bfa41c"
--  integrity sha512-df0FC9ptaYsd8nQCINCzFtDWtko8PNRTAU0/+d7hy47E0oC17tI54U/0NdGk7l/76jz1J377dvRjmt6IUdkpzQ==
--
--"@next/swc-win32-arm64-msvc@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-14.2.24.tgz#4252ea2bcc5ae62ebff16dd9320741b4f88ec368"
--  integrity sha512-ZEntbLjeYAJ286eAqbxpZHhDFYpYjArotQ+/TW9j7UROh0DUmX7wYDGtsTPpfCV8V+UoqHBPU7q9D4nDNH014Q==
--
--"@next/swc-win32-ia32-msvc@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-win32-ia32-msvc/-/swc-win32-ia32-msvc-14.2.24.tgz#fa15ae451617ce820517714cf2e98b56c18960d7"
--  integrity sha512-9KuS+XUXM3T6v7leeWU0erpJ6NsFIwiTFD5nzNg8J5uo/DMIPvCp3L1Ao5HjbHX0gkWPB1VrKoo/Il4F0cGK2Q==
--
--"@next/swc-win32-x64-msvc@14.2.24":
--  version "14.2.24"
--  resolved "https://registry.yarnpkg.com/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-14.2.24.tgz#0f7002e8c8b1f310a48fdc829cfda77ffcabf489"
--  integrity sha512-cXcJ2+x0fXQ2CntaE00d7uUH+u1Bfp/E0HsNQH79YiLaZE5Rbm7dZzyAYccn3uICM7mw+DxoMqEfGXZtF4Fgaw==
-+"@next/swc-darwin-arm64@14.2.33":
-+  version "14.2.33"
-+  resolved "https://registry.yarnpkg.com/@next/swc-darwin-arm64/-/swc-darwin-arm64-14.2.33.tgz#9e74a4223f1e5e39ca4f9f85709e0d95b869b298"
-+  integrity sha512-HqYnb6pxlsshoSTubdXKu15g3iivcbsMXg4bYpjL2iS/V6aQot+iyF4BUc2qA/J/n55YtvE4PHMKWBKGCF/+wA==
-+
-+"@next/swc-darwin-x64@14.2.33":
-+  version "14.2.33"
-+  resolved "https://registry.yarnpkg.com/@next/swc-darwin-x64/-/swc-darwin-x64-14.2.33.tgz#fcf0c45938da9b0cc2ec86357d6aefca90bd17f3"
-+  integrity sha512-8HGBeAE5rX3jzKvF593XTTFg3gxeU4f+UWnswa6JPhzaR6+zblO5+fjltJWIZc4aUalqTclvN2QtTC37LxvZAA==
-+
-+"@next/swc-linux-arm64-gnu@14.2.33":
-+  version "14.2.33"
-+  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-14.2.33.tgz#837f91a740eb4420c06f34c4677645315479d9be"
-+  integrity sha512-JXMBka6lNNmqbkvcTtaX8Gu5by9547bukHQvPoLe9VRBx1gHwzf5tdt4AaezW85HAB3pikcvyqBToRTDA4DeLw==
-+
-+"@next/swc-linux-arm64-musl@14.2.33":
-+  version "14.2.33"
-+  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-14.2.33.tgz#dc8903469e5c887b25e3c2217a048bd30c58d3d4"
-+  integrity sha512-Bm+QulsAItD/x6Ih8wGIMfRJy4G73tu1HJsrccPW6AfqdZd0Sfm5Imhgkgq2+kly065rYMnCOxTBvmvFY1BKfg==
-+
-+"@next/swc-linux-x64-gnu@14.2.33":
-+  version "14.2.33"
-+  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-14.2.33.tgz#344438be592b6b28cc540194274561e41f9933e5"
-+  integrity sha512-FnFn+ZBgsVMbGDsTqo8zsnRzydvsGV8vfiWwUo
+-			if name, ok := labels[tags.GetResourceNameKey(env.GetNitricStackID())]; ok && hasType && resType == "topic" {
+-				s.cache[name] = t
++			if name, ok := labels[tags.GetResourceNameKey(stackID)]; ok && hasType && resType == "topic" {
++				cache[name] = t
+ 			}
+ 		}
++		// Only keep a complete listing, so an error part way through is retried on the next call.
++		s.cache = cache
+ 	}
+ 
+ 	if topic, ok := s.cache[topic]; ok {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #936** (2026-10-17): fix(release): limit parallel builds for terraform providers (@jyecusch)
-- **PR #935** (2026-10-17): fix(release): limit parallel builds for aws and azure providers (@jyecusch)
-- **PR #934** (2026-10-17): docs: fix stale install link and ignore bot-blocking hosts in link checks (@jyecusch)
-- **PR #932** (2026-10-17): fix(deps): update go dependencies with security fixes (@jyecusch)
-- **PR #931** (2026-10-17): build: build and release with go 1.27.2 (@jyecusch)
-- **PR #930** (2026-10-17): ci: fast per-PR docs tests, external links and a11y nightly (@jyecusch)
+- **PR #953** (2026-12-14): ci(docs): spellcheck page descriptions and SEO titles (@jyecusch)
+- **PR #952** (2026-12-14): fix(deps): update golang.org/x/net to v0.64.0 (@jyecusch)
+- **PR #951** (2026-12-14): fix(docs): address vulnerabilities in docs tooling (@jyecusch)
+- **PR #950** (2026-12-14): fix: update Go and fasthttp to address security vulnerabilities (@jyecusch)
+- **PR #949** (2026-12-14): fix(docs): upgrade Puppeteer to remove vulnerable build dependencies (@jyecusch)
+- **PR #948** (2026-12-14): fix(docs): upgrade Next.js to 15.5.29 to fix security vulnerabilities (@jyecusch)
 
 ---
 
@@ -2372,13 +2216,13 @@ Relates to #140
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update go dependencies with security fixes (#932)
+## X. deps): prevent out-of-bounds writes, panics and span limit bypasses
 
 **RULE**:
 When implementing operations in `cloud/aws/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrictech/nitric. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9ab9414`: deps): update go dependencies with security fixes (#932). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d2423ab`: deps): prevent out-of-bounds writes, panics and span limit bypasses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cloud/aws/go.mod`.
@@ -2386,55 +2230,32 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-go 1.26.0
-	github.com/aws/aws-sdk-go-v2 v1.41.5
-	github.com/aws/aws-sdk-go-v2/service/s3 v1.97.3
-	github.com/aws/smithy-go v1.24.2
-	go.opentelemetry.io/otel v1.45.0
-	google.golang.org/grpc v1.83.2
-	google.golang.org/protobuf v1.36.11
-	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
-	github.com/moby/sys/userns v0.1.0 // indirect
-	github.com/uw-labs/lichen v0.1.7 // indirect
-	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
-	golang.org/x/telemetry v0.0.0-20260811182544-a038080d80e5 // indirect
-	golang.org/x/tools/cmd/godoc v0.1.0-deprecated // indirect
-	golang.org/x/tools/godoc v0.1.0-deprecated // indirect
-	github.com/ProtonMail/go-crypto v1.1.6 // indirect
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.8 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.21 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.21 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.4.22 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.7 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.9.13 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.21 // indirect
-	github.com/
+	go.opentelemetry.io/otel v1.48.0
+	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+	go.opentelemetry.io/otel/log v1.48.0 // indirect
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	github.com/klauspost/compress v1.20.5 // indirect
+	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
+	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-go 1.23.1
-	github.com/aws/aws-sdk-go-v2 v1.36.3
-	github.com/aws/aws-sdk-go-v2/service/s3 v1.53.1
-	github.com/aws/smithy-go v1.22.2
-	github.com/uw-labs/lichen v0.1.7
-	go.opentelemetry.io/otel v1.31.0
-	google.golang.org/grpc v1.69.4
-	google.golang.org/protobuf v1.36.6
-	github.com/ProtonMail/go-crypto v1.1.3 // indirect
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.6.2 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.3.34 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.6.34 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.3.5 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.11.2 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.3.7 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.11.7 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.17.5 // indirect
+// Induced defect failure mode:
+	go.opentelemetry.io/otel v1.45.0
+	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	github.com/klauspost/compress v1.17.9 // indirect
+	go.opentelemetry.io/otel/metric v1.45.0 // indirect
+	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
+	go.opentelemetry.io/otel/trace v1.45.0 // indirect
+	golang.org/x/sys v0.48.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9ab9414` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d2423ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
