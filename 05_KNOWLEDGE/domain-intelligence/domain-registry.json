@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T13:00:08.295Z",
+  "last_updated": "2026-12-14T13:17:05.362Z",
   "total_records": 4076,
   "domains": {
     "A": {
@@ -9891,8 +9891,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b1594373ac6358822f7164cb903a3662708f0297a06bc4a9cea2d1c6c5bd1ac6",
-      "created_at": "2026-12-14T05:27:10.745Z"
+      "content_hash": "c94482414a5cf0bd206400abb418d01da226334ecff7935817d3c18219c22d3b",
+      "created_at": "2026-12-14T13:17:05.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10809,8 +10809,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d6ba8e4afb0828a097ab7f2d17ee3e045c72be120e23d46f0899538470f959f4",
-      "created_at": "2026-12-14T11:06:06.280Z"
+      "content_hash": "c35432b338d9a6baae61e7ea165cf1f4561e73441629e2dd2dbc76e6842bb3b9",
+      "created_at": "2026-12-14T13:17:03.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -21152,8 +21152,8 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-research-knowledge-intelligence-vllm-sr-d3-core-invariants.md",
       "repository": "vllm-sr/d3",
-      "content_hash": "15974e01ab9f646a8045da20624079658885f234c61d784e5da7e48ebc17566b",
-      "created_at": "2026-12-12T16:54:00.707Z"
+      "content_hash": "01a7728434a39da56d967ffa4a726a2d1aa66b9eeb54dcf3b89f2b53b1ee45b1",
+      "created_at": "2026-12-14T13:16:50.206Z"
     },
     "DOM-D-608927A6": {
       "record_id": "DOM-D-608927A6",
@@ -21203,8 +21203,8 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-learnings-research-knowledge-intelligence-hf-vllm-sr-d3-learnings-.md",
       "repository": "hf-vllm-sr-d3-learnings",
-      "content_hash": "856148707a7f564fd93f6814ed3e7159d47670396ed8c5f7514769b012bdcede",
-      "created_at": "2026-12-12T16:54:18.246Z"
+      "content_hash": "25e9f4599481a1b7f737e16977d7b1e987fb46a44db538cc443657299d4e7189",
+      "created_at": "2026-12-14T13:17:01.836Z"
     },
     "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T13:00:07.882Z",
+  "last_updated": "2026-12-14T13:17:04.977Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142955,11 +142955,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-Z4AO",
+      "id": "CD-RFBK",
       "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z4AO-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RFBK-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-2ZAD",
+      "id": "CD-RDVY",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2ZAD-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RDVY-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -146781,6 +146781,24 @@
       "source_repo": "chaos-mesh-chaos-mesh",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-358DB8-support-dnschaos-injection-on-distroless.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-AE767E",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AE767E-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-0A3E5A",
+      "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A3E5A-stream-popover-fix-missing-archive-icon-.md",
       "staged_date": "2026-12-14"
     }
   ]

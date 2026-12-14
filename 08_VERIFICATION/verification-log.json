@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-CBF3",
-    "timestamp": "2026-12-12T07:54:03.855Z",
-    "repository": "MariaDB/server",
-    "learningId": "learn-github-mariadb-server",
-    "contentHash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-WSQA",
     "timestamp": "2026-12-12T08:09:59.410Z",
     "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -7492,6 +7477,21 @@
     "contentHash": "fd7e97d422479feb1258da92621e7b746f02bef76d4b79650834937822a78f16",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-R3KW",
+    "timestamp": "2026-12-14T13:16:49.760Z",
+    "repository": "vllm-sr/d3",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "4e6b24bd1cb896fd5117de3c7245b66a092fa944e98d8a9109f18764ac61cd08",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

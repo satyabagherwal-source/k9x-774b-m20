@@ -1485,8 +1485,8 @@
     "sourceUrl": "https://huggingface.co/vllm-sr/d3",
     "sourceVersion": "hf-vllm-sr-d3",
     "license": "Open-Source",
-    "contentHash": "f93c87751ac0532e44edf4c461ecb1b5af7c0ce7780b88feaba99be90456a751",
-    "lastHarvestedAt": "2026-12-12T16:54:00.323Z",
+    "contentHash": "4e6b24bd1cb896fd5117de3c7245b66a092fa944e98d8a9109f18764ac61cd08",
+    "lastHarvestedAt": "2026-12-14T13:16:49.766Z",
     "learningId": "learn-huggingface-vllm-sr-d3"
   },
   "nguyenphutrong-quotio": {

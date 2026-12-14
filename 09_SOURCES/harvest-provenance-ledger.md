@@ -18936,3 +18936,4 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `5c6a5c87` | Multi-dimensional audit evidence | 2026-12-14T12:59:15.481Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `9b33dd79` | Multi-dimensional audit evidence | 2026-12-14T12:59:20.550Z |
 | `learn-dom-d-14af18d0` | `project://hf-deepseek-ai-deepseek-v4.1-flash-1214` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md` | 2026-12-14T13:00:02.545Z |
+| `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-14T13:16:49.766Z |

@@ -18903,3 +18903,4 @@
 | `CYCLE-20261214-4I37` | `2026-12-14T12:59:15.475Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13993` | Yes (`c9a83421...`) |
 | `CYCLE-20261214-4M01` | `2026-12-14T12:59:20.545Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13994` | Yes (`fd7e97d4...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T13:00:02.545Z` | `hf-deepseek-ai-deepseek-v4.1-flash-1214` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-14AF18D0` [Domain D] | Yes (`3e6f58cb...`) |
+| `CYCLE-20261214-R3KW` | `2026-12-14T13:16:49.760Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`4e6b24bd...`) |
