@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T10:23:46.892Z",
-  "total_records": 4064,
+  "last_updated": "2026-12-14T10:48:51.075Z",
+  "total_records": 4068,
   "domains": {
     "A": {
       "total": 40,
@@ -1681,7 +1681,7 @@
       ]
     },
     "G": {
-      "total": 630,
+      "total": 632,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2312,11 +2312,13 @@
         "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants",
         "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-microsoft-frognano-4b-2609-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-invariant"
+        "domain_intelligence-architecture-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-invariant",
+        "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1067,
+      "total": 1068,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3384,7 +3386,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-francisring-prism-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-g",
         "DOM-H-1C481CDD",
-        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore"
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensore",
+        "DOM-H-BDC71955"
       ]
     },
     "I": {
@@ -4059,7 +4062,7 @@
       ]
     },
     "L": {
-      "total": 64,
+      "total": 65,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4124,7 +4127,8 @@
         "DOM-L-5EA58618",
         "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants",
         "DOM-L-B0E7892B",
-        "DOM-L-F896567E"
+        "DOM-L-F896567E",
+        "DOM-L-9622BE35"
       ]
     },
     "M": {
@@ -18616,8 +18620,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "248b371565fc25d8576baa8e6f3d4074a62d3aae4d6e03e3151392100fb4a147",
-      "created_at": "2026-12-12T15:45:25.225Z"
+      "content_hash": "17644df9937ead79b255f45ac92a8d0ebfcde1bda288827c8dddac6d2d4a4dac",
+      "created_at": "2026-12-14T10:45:52.239Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -18643,8 +18647,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "78052e979a2a75a8f81480654e9a0463519c9fcd1ddbb6e17b0013fedab79c53",
-      "created_at": "2026-12-12T15:45:34.383Z"
+      "content_hash": "b611a9b61a4695043f94c3bed9d8c0a66f89160b409d731ae1a998f1fd2a3fbf",
+      "created_at": "2026-12-14T10:47:45.479Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -21254,8 +21258,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "9aeabfc4e7dab94df6c87633b92831f9b56c2a826737e881b83eb1195e5e24a9",
-      "created_at": "2026-12-11T13:45:40.848Z"
+      "content_hash": "58adca3e7f4cb6bc868adfa979534b62bf71d6f1c570b2f891aa60184fa712da",
+      "created_at": "2026-12-14T10:47:36.821Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -35281,8 +35285,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "a36a6ec7dce3b677ec45f07c4058cc9368f0aeb56d60ebc2ece4cf3624eb8ca1",
-      "created_at": "2026-12-08T07:48:39.098Z"
+      "content_hash": "4bb82a95e30f0c39f4c889980cb128b8bda555d5a8c821ade4dc14277ee2f64e",
+      "created_at": "2026-12-14T10:48:51.075Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
@@ -72085,6 +72089,92 @@
       "repository": "goharbor-harbor-learnings",
       "content_hash": "dbbf59b3421cadcf493757c345d0bcb02f7cd95882dbbd8f435c8c3374208503",
       "created_at": "2026-12-14T10:23:46.892Z"
+    },
+    "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: speridlabs/iris-3b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-speridlabs-iris-3b-architecture-intelligence-speridlabs-iris-3b-core-invarian.md",
+      "repository": "speridlabs/iris-3b",
+      "content_hash": "0cd0b51481f52d6f56c8cfeb3ae45da0b8f2a082c941f7d09ab82b257f13eb25",
+      "created_at": "2026-12-14T10:47:40.732Z"
+    },
+    "DOM-H-BDC71955": {
+      "record_id": "DOM-H-BDC71955",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Transformer Attention Memory Exhaustion on Native 1-Megapixel Sequences (BUG-IRIS-02)",
+      "content": "Operating directly in pixel space requires variable-resolution 2D windowing or sequence parallelism (RingAttention) to prevent spatial token sequences from exceeding GPU memory limits.",
+      "content_hash": "e9c82bab749195abc5e4bdf505af8508adb2f8eae10f55f06295f2b89ee48f45",
+      "summary": "Direct pixel processing without latent downsampling cannot use naive spatial patchification ($p=2$). -> Operating directly in pixel space requires variable-resolution 2D windowing or sequence parallelism (RingAttention) to prevent spatial token",
+      "provenance": {
+        "source_uri": "project://hf-speridlabs-iris-3b/hf-speridlabs-iris-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:47:45.991Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-speridlabs-iris-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "System architecture design notes on patchification hierarchy and Turbo 4-step distilled deployment."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T10:48:14.213Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-speridlabs-iris-3b-learnings-architecture-intelligence-hf-speridlabs-iris-3b-.md",
+      "repository": "hf-speridlabs-iris-3b-learnings",
+      "content_hash": "86a704d8e00784cd86e1849766e03b0ad7d730e6f895be5b7110c26b461af172",
+      "created_at": "2026-12-14T10:48:16.392Z"
+    },
+    "DOM-L-9622BE35": {
+      "record_id": "DOM-L-9622BE35",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Breaking Tier Field Collision in Page Extract v2 Deployment (BUG-EXTRACT-01)",
+      "content": "When introducing versioned computation engines into an SDK, API payload builders must emit parameters conditionally rather than binding legacy defaults to polymorphic calls.",
+      "content_hash": "836b4543d046c90f7f2a035b3c9b09203c89a888e166c746244da96e68a542cb",
+      "summary": "The client-side method signature defaulted `tier=\"standard\"` across all model variations, failing to decouple model-specific parameter capab -> When introducing versioned computation engines into an SDK, API payload builders must emit parameters conditionally rather than binding lega",
+      "provenance": {
+        "source_uri": "project://vectifyai-pageindex/vectifyai-pageindex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:48:16.969Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vectifyai-pageindex)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `7fd90cb3`, PR #773 and PR #766: *\"extract() now sends model and tier only when they are given. Before, it always sent tier: 'standard', which is no tier of 'page-extract-2' (the API drops/refuses it).\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T10:48:49.445Z"
     }
   }
 }

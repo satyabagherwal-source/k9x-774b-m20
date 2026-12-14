@@ -18867,3 +18867,8 @@
 | `CYCLE-20261214-ISY5` | `2026-12-14T10:22:25.037Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13967, Rule 13968, Rule null` | Yes (`b584e511...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:23:01.907Z` | `astral-sh-ruff` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1C481CDD` [Domain H] | Yes (`dbe05981...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:23:45.283Z` | `goharbor-harbor` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5C0ADA50` [Domain K] | Yes (`85db818d...`) |
+| `CYCLE-20261214-CXVX` | `2026-12-14T10:45:51.117Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13969, Rule 13970, Rule 13971` | Yes (`642a13ef...`) |
+| `CYCLE-20261214-F6L8` | `2026-12-14T10:47:35.708Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13972, Rule 13973, Rule 13974` | Yes (`71c5df5e...`) |
+| `CYCLE-20261214-FA01` | `2026-12-14T10:47:40.129Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13975, Rule 13976` | Yes (`d1696f71...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:48:14.269Z` | `hf-speridlabs-iris-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BDC71955` [Domain H] | Yes (`e9c82bab...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:48:49.490Z` | `vectifyai-pageindex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-9622BE35` [Domain L] | Yes (`836b4543...`) |

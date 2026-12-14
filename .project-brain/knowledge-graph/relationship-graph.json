@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T10:23:45.279Z",
+  "updated_at": "2026-12-14T10:48:49.485Z",
   "statistics": {
-    "total_nodes": 972,
+    "total_nodes": 974,
     "total_edges": 352,
     "domain_distribution": {
       "D": 496,
       "M": 1,
-      "H": 240,
+      "H": 241,
       "J": 30,
       "K": 83,
-      "L": 22,
+      "L": 23,
       "G": 1,
       "F": 62,
       "B": 11,
@@ -21664,6 +21664,50 @@
       ],
       "created_at": "2026-12-14T10:23:45.278Z",
       "updated_at": "2026-12-14T10:23:45.278Z"
+    },
+    "DOM-H-BDC71955": {
+      "id": "DOM-H-BDC71955",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Transformer Attention Memory Exhaustion on Native 1-Megapixel Sequences (BUG-IRIS-02)",
+      "summary": "Direct pixel processing without latent downsampling cannot use naive spatial patchification ($p=2$). -> Operating directly in pixel space requires variable-resolution 2D windowing or sequence parallelism (RingAttention) to prevent spatial token",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-speridlabs-iris-3b/hf-speridlabs-iris-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:47:45.991Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-speridlabs-iris-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T10:48:14.264Z",
+      "updated_at": "2026-12-14T10:48:14.264Z"
+    },
+    "DOM-L-9622BE35": {
+      "id": "DOM-L-9622BE35",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Breaking Tier Field Collision in Page Extract v2 Deployment (BUG-EXTRACT-01)",
+      "summary": "The client-side method signature defaulted `tier=\"standard\"` across all model variations, failing to decouple model-specific parameter capab -> When introducing versioned computation engines into an SDK, API payload builders must emit parameters conditionally rather than binding lega",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://vectifyai-pageindex/vectifyai-pageindex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T10:48:16.969Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vectifyai-pageindex)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-14T10:48:49.485Z",
+      "updated_at": "2026-12-14T10:48:49.485Z"
     }
   },
   "edges": [

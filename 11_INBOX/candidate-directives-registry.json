@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T10:23:46.548Z",
+  "last_updated": "2026-12-14T10:48:50.756Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146350,6 +146350,112 @@
       "source_repo": "goharbor-harbor",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B2F6A2-silent-privilege-escalation-hazard-in-ne.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-FDHE",
+      "directive_title": "Microtask Cooperative Budget Yielding",
+      "source_repo": "tokio-rs-tokio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FDHE-microtask-cooperative-budget-yielding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CY4W",
+      "directive_title": "Microtask Cooperative Budget Yielding",
+      "source_repo": "tokio-rs/tokio",
+      "source_commit": "c0187b1b",
+      "staged_file": "11_INBOX/candidate-directives/CD-CY4W-microtask-cooperative-budget-yielding.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FDHF",
+      "directive_title": "Asynchronous Caller-Tracking Hygiene Across Combinator Closures",
+      "source_repo": "tokio-rs-tokio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FDHF-asynchronous-caller-tracking-hygiene-across-combinator-closures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GS08",
+      "directive_title": "Fork-Boundary Connection and Cache Lifecycle Neutralization",
+      "source_repo": "vectifyai-pageindex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GS08-fork-boundary-connection-and-cache-lifecycle-neutralization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GS09",
+      "directive_title": "Asymmetric API Payload Sanitization for Polymorphic Model Tiers",
+      "source_repo": "vectifyai-pageindex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GS09-asymmetric-api-payload-sanitization-for-polymorphic-model-tiers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-F6UC",
+      "directive_title": "Asymmetric API Payload Sanitization for Polymorphic Model Tiers",
+      "source_repo": "VectifyAI/PageIndex",
+      "source_commit": "7fd90cb3",
+      "staged_file": "11_INBOX/candidate-directives/CD-F6UC-asymmetric-api-payload-sanitization-for-polymorphic-model-tiers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CF12B8",
+      "directive_title": "Pixel-Space Flow Divergence at Boundary $t \\to 0$ (BUG-IRIS-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-speridlabs-iris-3b",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CF12B8-pixel-space-flow-divergence-at-boundary-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-G0OI",
+      "directive_title": "Direct-Manifold Numerical Dynamic Range Clamp",
+      "source_repo": "hf-speridlabs-iris-3b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G0OI-direct-manifold-numerical-dynamic-range-clamp.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-G0OJ",
+      "directive_title": "Zero-VAE Coordinate-Preserving Multi-Task Conditioning Boundary",
+      "source_repo": "hf-speridlabs-iris-3b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G0OJ-zero-vae-coordinate-preserving-multi-task-conditioning-boundary.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9B4948",
+      "directive_title": "Premature Socket Timeout Stalling Large PDF Uploads (BUG-NET-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vectifyai-pageindex",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B4948-premature-socket-timeout-stalling-large-.md",
       "staged_date": "2026-12-14"
     }
   ]

@@ -18900,3 +18900,8 @@ Every entry in this ledger must capture:
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `ece8c780` | Multi-dimensional audit evidence | 2026-12-14T10:22:25.042Z |
 | `learn-dom-h-1c481cdd` | `project://astral-sh-ruff` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md` | 2026-12-14T10:23:01.907Z |
 | `learn-dom-k-5c0ada50` | `project://goharbor-harbor` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md` | 2026-12-14T10:23:45.283Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `c0187b1b` | Multi-dimensional audit evidence | 2026-12-14T10:45:51.121Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `7fd90cb3` | Multi-dimensional audit evidence | 2026-12-14T10:47:35.713Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-14T10:47:40.135Z |
+| `learn-dom-h-bdc71955` | `project://hf-speridlabs-iris-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | 2026-12-14T10:48:14.269Z |
+| `learn-dom-l-9622be35` | `project://vectifyai-pageindex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md` | 2026-12-14T10:48:49.490Z |

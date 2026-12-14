@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "64120586d04c41abf2e2d904937b99ff04bd07caed0e49f4acb8b5094768ab39",
-    "lastHarvestedAt": "2026-12-12T14:51:28.193Z",
+    "contentHash": "d1696f713b88f9a88f27ddebb3c8359fa83e331388e44cc232d618fe44c812b5",
+    "lastHarvestedAt": "2026-12-14T10:47:40.135Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -6613,10 +6613,10 @@
     "repository": "VectifyAI/PageIndex",
     "platform": "github",
     "sourceUrl": "https://github.com/VectifyAI/PageIndex",
-    "sourceVersion": "34d3be8b",
+    "sourceVersion": "7fd90cb3",
     "license": "MIT",
-    "contentHash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
-    "lastHarvestedAt": "2026-12-11T13:45:39.987Z",
+    "contentHash": "71c5df5e63c45addbf2c764f23391df3654655a7d84424cb446968954f883641",
+    "lastHarvestedAt": "2026-12-14T10:47:35.713Z",
     "learningId": "learn-github-vectifyai-pageindex"
   },
   "epicweb-dev-advanced-react-patterns": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "33148bdf",
+    "sourceVersion": "c0187b1b",
     "license": "MIT",
-    "contentHash": "e61fd377d289377455fa07f3424edb2a8aa84a86e60c3d35174ba9744d3c3936",
-    "lastHarvestedAt": "2026-12-12T15:45:24.522Z",
+    "contentHash": "642a13efcf2a22ecf0103551b9a7525bea4564903a0e79a21b373cb4b554cbbe",
+    "lastHarvestedAt": "2026-12-14T10:45:51.121Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T10:23:47.821Z",
+  "last_updated": "2026-12-14T10:48:51.665Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T05:27:09.855Z",
@@ -2658,9 +2658,9 @@
       "staged_for_review": 0
     },
     "tokio-rs-tokio-learnings.md": {
-      "processed_at": "2026-12-12T15:45:33.364Z",
+      "processed_at": "2026-12-14T10:47:44.244Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-autotrust-jev-27b-vl-learnings.md": {
       "processed_at": "2026-12-14T05:27:07.552Z",
@@ -2788,9 +2788,9 @@
       "staged_for_review": 0
     },
     "hf-speridlabs-iris-3b-learnings.md": {
-      "processed_at": "2026-12-12T14:51:42.166Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-14T10:48:14.269Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "apollographql-apollo-kotlin-learnings.md": {
       "processed_at": "2026-11-24T23:33:31.928Z",
@@ -3168,8 +3168,8 @@
       "staged_for_review": 0
     },
     "vectifyai-pageindex-learnings.md": {
-      "processed_at": "2026-12-08T07:48:38.371Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-14T10:48:49.542Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "qdrant-qdrant-learnings.md": {
@@ -4863,7 +4863,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10713,
-  "total_canonical_promoted": 959,
-  "total_staged_for_review": 7931
+  "total_dossiers_evaluated": 10716,
+  "total_canonical_promoted": 961,
+  "total_staged_for_review": 7933
 }

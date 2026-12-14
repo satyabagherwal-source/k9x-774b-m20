@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T10:22:25.130Z",
+  "last_updated": "2026-12-14T10:47:40.144Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1967,14 +1967,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
-      "content_hash": "64120586d04c41abf2e2d904937b99ff04bd07caed0e49f4acb8b5094768ab39",
-      "verified_at": "2026-12-12T14:51:28.202Z",
+      "content_hash": "d1696f713b88f9a88f27ddebb3c8359fa83e331388e44cc232d618fe44c812b5",
+      "verified_at": "2026-12-14T10:47:40.143Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:51:28.202Z"
+      "last_updated": "2026-12-14T10:47:40.143Z"
     },
     "Infisical/infisical": {
       "repository": "Infisical/infisical",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
-      "verified_at": "2026-12-11T13:45:39.998Z",
+      "content_hash": "71c5df5e63c45addbf2c764f23391df3654655a7d84424cb446968954f883641",
+      "verified_at": "2026-12-14T10:47:35.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T13:45:39.998Z"
+      "last_updated": "2026-12-14T10:47:35.721Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "e61fd377d289377455fa07f3424edb2a8aa84a86e60c3d35174ba9744d3c3936",
-      "verified_at": "2026-12-12T15:45:24.531Z",
+      "content_hash": "642a13efcf2a22ecf0103551b9a7525bea4564903a0e79a21b373cb4b554cbbe",
+      "verified_at": "2026-12-14T10:45:51.129Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:45:24.531Z"
+      "last_updated": "2026-12-14T10:45:51.129Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
