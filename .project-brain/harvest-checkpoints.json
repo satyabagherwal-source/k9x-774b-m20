@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T16:05:37.247Z",
+  "last_updated": "2026-12-14T16:20:20.674Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2676,14 +2676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "content_hash": "6449cff29d245f50566a34f819340a9e8122a9ebb9f1a34b2698043561cbf733",
-      "verified_at": "2026-12-12T19:02:32.986Z",
+      "content_hash": "765aaeef0b2b59545f3a93498993d5d0672d99f42eddcd6f356f3ee552d75fc4",
+      "verified_at": "2026-12-14T16:19:58.342Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T19:02:32.986Z"
+      "last_updated": "2026-12-14T16:19:58.342Z"
     },
     "tw93/Pake": {
       "repository": "tw93/Pake",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "ecc446f45ae4cd4235c4b0d1a29b0f7c752b5fef95e6cb6c2ab00822058a242a",
-      "verified_at": "2026-12-14T12:42:00.373Z",
+      "content_hash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
+      "verified_at": "2026-12-14T16:20:20.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:42:00.373Z"
+      "last_updated": "2026-12-14T16:20:20.673Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "10569551ad3dd1e44da794bbdcedfbac39e993e93e9478a48076afcbdbd9e16d",
-      "verified_at": "2026-12-12T20:08:57.650Z",
+      "content_hash": "0a0680e90e4866f61a14c571bf83a61529b59b6449e48a748876f6174af53079",
+      "verified_at": "2026-12-14T16:20:00.785Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T20:08:57.650Z"
+      "last_updated": "2026-12-14T16:20:00.785Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

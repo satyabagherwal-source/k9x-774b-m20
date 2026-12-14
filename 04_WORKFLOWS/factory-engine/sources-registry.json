@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T16:05:41.580Z",
-    "lastVerified": "2026-12-14T16:05:41.580Z",
+    "lastChecked": "2026-12-14T16:20:24.394Z",
+    "lastVerified": "2026-12-14T16:20:24.394Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,22 +108,21 @@
     "lastVerified": "2026-12-14T08:40:21.038Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T15:23:49.308Z",
-    "lastVerified": "2026-12-14T15:23:49.308Z",
+    "lastChecked": "2026-12-14T16:20:18.926Z",
+    "lastVerified": "2026-12-14T16:20:18.926Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "ecc446f45ae4cd4235c4b0d1a29b0f7c752b5fef95e6cb6c2ab00822058a242a",
+    "contentHash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6a4b92dd"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -166,9 +165,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-14T07:44:12.004Z",
+    "lastChecked": "2026-12-14T16:20:04.830Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-14T07:44:12.004Z"
+    "lastVerified": "2026-12-14T16:20:04.830Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -1847,9 +1846,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-13T12:38:41.214Z",
+    "lastChecked": "2026-12-14T16:20:07.344Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-13T12:38:41.214Z"
+    "lastVerified": "2026-12-14T16:20:07.344Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -2476,9 +2475,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-13T15:21:15.900Z",
+    "lastChecked": "2026-12-14T16:20:02.570Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-13T15:21:15.900Z"
+    "lastVerified": "2026-12-14T16:20:02.570Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -7724,5 +7723,46 @@
     "lastChecked": "2026-12-14T16:05:31.660Z",
     "revisionIdentifier": "98098b9c",
     "lastVerified": "2026-12-14T16:05:31.660Z"
+  },
+  "el4cteo-fast-anything": {
+    "name": "EL4CTEO/fast-anything",
+    "officialUrl": "https://github.com/EL4CTEO/fast-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T16:19:59.061Z",
+    "lastVerified": "2026-12-14T16:19:59.061Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "0a0680e90e4866f61a14c571bf83a61529b59b6449e48a748876f6174af53079",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T16:19:57.386Z",
+    "lastVerified": "2026-12-14T16:19:57.386Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "765aaeef0b2b59545f3a93498993d5d0672d99f42eddcd6f356f3ee552d75fc4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "milanvarady-applite": {
+    "name": "Applite",
+    "officialUrl": "https://github.com/milanvarady/Applite",
+    "lastChecked": "2026-12-14T16:20:00.054Z",
+    "revisionIdentifier": "cf9712ae",
+    "lastVerified": "2026-12-14T16:20:00.054Z"
   }
 }

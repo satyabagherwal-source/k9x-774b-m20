@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T16:05:44.622Z",
+  "last_updated": "2026-12-14T16:20:28.780Z",
   "total_records": 4084,
   "domains": {
     "A": {
@@ -14141,8 +14141,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "6be7e522e2231985649c0db2b0fe0d32b5777835ba7b2bb5f22087e3cc1187b5",
-      "created_at": "2026-12-14T12:42:01.013Z"
+      "content_hash": "30208c4b23effb3d8d1b7da62c8aed31ef17f1a85396f80a969dc96698520cb0",
+      "created_at": "2026-12-14T16:20:21.321Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14210,8 +14210,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "2a224f18d74df28288f1ccc663ba7c5b49dde3017415aa9c5f8931675eea7813",
-      "created_at": "2026-12-14T12:42:08.145Z"
+      "content_hash": "81be3e7672118b6a2eb5bef36df93952c3088cbdd07920fa953eab07e9c38686",
+      "created_at": "2026-12-14T16:20:28.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -21904,8 +21904,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-research-knowledge-intelligence-deepseek.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "content_hash": "828fdd0435d6240228045a51d33e78c91cf359070e98b602404b63288b0ffb86",
-      "created_at": "2026-12-12T19:02:33.306Z"
+      "content_hash": "11782c6c57d4de180968d5849189ec0c5197e7157deef14a7cacfb899df0cd60",
+      "created_at": "2026-12-14T16:19:58.670Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants",
@@ -21964,8 +21964,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
-      "content_hash": "01f78a0cf58f6aef31a078146c49b1b4de050afbb425e56b84277c54b07f5b68",
-      "created_at": "2026-12-12T19:03:01.108Z"
+      "content_hash": "b44258b4921c7bb39235356c1559a083763c56bbedfcb571c0bd3ef259ecd51f",
+      "created_at": "2026-12-14T16:20:26.314Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -55270,8 +55270,8 @@
       "title": "Technical Construction Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-technical-construction-intelligence-el4cteo-fast-anything-.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "41f57ece76f99a4758cdabd2003859af3ee698892760e0d272a4592c71995c5f",
-      "created_at": "2026-12-02T13:14:49.338Z"
+      "content_hash": "439681e817c8238ccd11597b347ee330e4f310f23ce11f399558af8aeacf5a6e",
+      "created_at": "2026-12-14T16:20:01.411Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
@@ -55279,8 +55279,8 @@
       "title": "Technical Construction Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-learnings-technical-construction-intelligence-el4cteo-fast.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "767e1bc63fb4f57bdccd80a9e3a4e1e8095bfdbd9f14d1ec450af39490241fa8",
-      "created_at": "2026-12-02T13:14:54.406Z"
+      "content_hash": "7ed30677dc02b643ae647419d264b5813df3655bbb1524f7afe24752bb2f7c4a",
+      "created_at": "2026-12-14T16:20:25.368Z"
     },
     "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-XFNW",
-    "timestamp": "2026-12-12T10:30:27.212Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "05c8f1c86dd35091751ba4e8277d5d7188a75856de5f5ced5f614999be36c0af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-XLGX",
-    "timestamp": "2026-12-12T10:30:34.737Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "d093b7f2ffa7d6f5bc91bd4431f32cc306a09b2ea6110f42d5a5990b93d7cc30",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-XPF1",
-    "timestamp": "2026-12-12T10:30:39.853Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "e94b61303459688bf997afe229e518b9070cb8eb22ac85d263f5e0fa9835d528",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-XPI0",
     "timestamp": "2026-12-12T10:30:39.960Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7445,51 @@
     "repository": "apache/maka",
     "learningId": "learn-github-apache-maka",
     "contentHash": "7f9cb894f62a96d01b1f6c5d445b0873484a7b227437cfbd9ca4fa2ae98316a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-AMEU",
+    "timestamp": "2026-12-14T16:19:58.326Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "765aaeef0b2b59545f3a93498993d5d0672d99f42eddcd6f356f3ee552d75fc4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-AOAP",
+    "timestamp": "2026-12-14T16:20:00.769Z",
+    "repository": "EL4CTEO/fast-anything",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "0a0680e90e4866f61a14c571bf83a61529b59b6449e48a748876f6174af53079",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-B3N5",
+    "timestamp": "2026-12-14T16:20:20.657Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

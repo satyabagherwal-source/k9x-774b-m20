@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T16:05:44.328Z",
+  "last_updated": "2026-12-14T16:20:28.491Z",
   "directives": [
     {
       "id": "CD-001",
@@ -147211,6 +147211,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1BF0DD-stream-popover-fix-missing-archive-icon-.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-B719",
+      "directive_title": "what the first CI run found on macOS and on Python 3.14",
+      "source_repo": "el4cteo-fast-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B719-what-the-first-ci-run-found-on-macos-and-on-python-3-14.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-B3X1",
+      "directive_title": "keep validate's outputs no more readable than the input",
+      "source_repo": "dathere/qsv",
+      "source_commit": "d8315e0f",
+      "staged_file": "11_INBOX/candidate-directives/CD-B3X1-keep-validate-s-outputs-no-more-readable-than-the-input.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FD7797",
+      "directive_title": "what the first CI run found on macOS and on Python 3.14",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "el4cteo-fast-anything",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FD7797-what-the-first-ci-run-found-on-macos-and.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-B9OQ",
+      "directive_title": "validate): keep validate's outputs no more readable than the input",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B9OQ-validate-keep-validate-s-outputs-no-more-readable-than-the-input.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
     }
   ]
 }

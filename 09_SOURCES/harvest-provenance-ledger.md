@@ -18969,3 +18969,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-5f7f04b9` | `project://kgateway-dev-kgateway` | `15b0f8b5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-14T15:50:23.357Z |
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-14T16:05:30.273Z |
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `4285e665` | Multi-dimensional audit evidence | 2026-12-14T16:05:37.237Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-14T16:19:58.333Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `77167b98` | Multi-dimensional audit evidence | 2026-12-14T16:20:00.776Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d8315e0f` | Multi-dimensional audit evidence | 2026-12-14T16:20:20.663Z |

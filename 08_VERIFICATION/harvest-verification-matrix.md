@@ -18936,3 +18936,6 @@
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T15:50:23.357Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5F7F04B9` [Domain K] | Yes (`3d5fe557...`) |
 | `CYCLE-20261214-S0M3` | `2026-12-14T16:05:30.267Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`6a113fcf...`) |
 | `CYCLE-20261214-S5ZJ` | `2026-12-14T16:05:37.231Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14014` | Yes (`7f9cb894...`) |
+| `CYCLE-20261214-AMEU` | `2026-12-14T16:19:58.326Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`765aaeef...`) |
+| `CYCLE-20261214-AOAP` | `2026-12-14T16:20:00.769Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14015` | Yes (`0a0680e9...`) |
+| `CYCLE-20261214-B3N5` | `2026-12-14T16:20:20.657Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14016` | Yes (`e3ba2834...`) |

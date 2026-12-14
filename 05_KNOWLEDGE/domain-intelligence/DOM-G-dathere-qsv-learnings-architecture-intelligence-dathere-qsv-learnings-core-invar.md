@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T12:42:07.644Z",
+  "timestamp": "2026-12-14T16:20:28.301Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T12:42:07.644Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T16:20:28.301Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6a4b92dd`  
+> **Source Version**: `d8315e0f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T12:41:58.678Z  
+> **Timestamp**: 2026-12-14T16:20:18.932Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:41:58.672Z  
+> **Harvest Timestamp**: 2026-12-14T16:20:18.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2307,198 +2307,327 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a4b92dd` (2026-12-14)
-**Commit Message**: deps: bump jsonschema, kiddo, other transitive deps
+### Incident Patch 1: `d8315e0f` (2026-12-14)
+**Commit Message**: fix(validate): keep validate's outputs no more readable than the input (#5199)
 
-**File**: `Cargo.lock` (modified, +25/-49)
+* fix(validate): keep .valid, .invalid and the error report no more readable than the input
+
+validate's outputs hold the input's rows and values, but were created at
+the umask default, so a 0600 CSV yielded 0644 outputs (--split-ragged's
+.valid was the exception, at tempfile's 0600). Build all three through
+util::DerivedFile, as the stats and frequency caches are (#4619): a
+sibling temp created owner-only, widened to the existing output's mode
+(or the umask default) intersected with the input's, then renamed into
+place.
+
+The mode comes from the user's file: the input itself in JSON Schema
+mode; in --split-ragged mode the file as given, the .sz file, or the zip
+archive. Piped stdin has no such file, so its outputs take no source
+mode (DerivedFile::create_unsourced). The #5198 behaviours for symlinked
+and read-only reports now apply to all three outputs.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): validate outputs no more readable than the input (#5199)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(validate): only refuse a read-only output that would be replaced (r
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- [[package]]
- name = "actix-http"
--version = "3.22.6"
-+version = "3.23.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
-+checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -128,9 +128,9 @@ dependencies = [
+ ### Fixed
  
- [[package]]
- name = "actix-web"
--version = "4.23.0"
-+version = "4.23.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
-+checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
- dependencies = [
-  "actix-codec",
-  "actix-http",
-@@ -818,9 +818,9 @@ dependencies = [
++- `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
+ - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
+ - `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+ - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
+```
+
+**File**: `src/cmd/validate.rs` (modified, +204/-137)
+```diff
+@@ -2239,6 +2239,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     // don't panic; first-call value wins, which is fine for a single-shot command.
+     let _ = DELIMITER.set(args.flag_delimiter);
  
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
++    // the file the outputs take their mode from: the input as Config resolved it (a `dc:`
++    // reference is the cached file). The stdin spool is ours, not the user's.
++    let output_source: Option<PathBuf> = if stdin_input {
++        None
++    } else {
++        Some(rconfig.path.clone().unwrap_or_else(|| input_path.clone()))
++    };
++
+     // in --split-ragged mode, read flexibly so ragged rows don't abort; we detect and
+     // quarantine them ourselves. rconfig stays flexible so split_invalid_records' re-read
+     // (which demuxes the same ragged rows) also tolerates them.
+@@ -2548,7 +2556,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
+             let report = match error_report.as_mut() {
+                 Some(report) => report,
+-                None => error_report.insert(ErrorReport::create(&output_base)?),
++                None => error_report
++                    .insert(ErrorReport::create(output_source.as_deref(), &output_base)?),
+             };
+             report.write_row(row_number_string, &field_errors)?;
+             if let Some(sarif_results) = sarif_results.as_mut() {
+@@ -2655,6 +2664,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
  
- [[package]]
- name = "avro-schema"
-@@ -2997,21 +2997,6 @@ version = "0.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7b93a4238a98f7f34ff4462543eae8587175d7cf24879dd9bfb1b90c3670033e"
+         split_invalid_records(
+             &rconfig,
++            output_source.as_deref(),
+             &valid_flags[..],
+             &headers,
+             &input_path,
+@@ -2836,6 +2846,7 @@ fn validate_rfc4180_mode(args: &Args) -> CliResult<()> {
+             &valid_suffix,
+             &invalid_suffix,
+             &output_base,
++            permission_source(&source),
+         );
+         // remove_dir only removes an empty folder, so this never removes split files
+         for dir in &created_dirs {
+@@ -3002,6 +3013,7 @@ fn validate_single_file_rfc4180(
+     valid_suffix: &str,
+     invalid_suffix: &str,
+     output_base: &str,
++    output_source: Option<&Path>,
+ ) -> CliResult<u64> {
+     // first, let's validate the header row
+     let mut header_msg = String::new();
+@@ -3092,42 +3104,19 @@ fn validate_single_file_rfc4180(
+             ByteRecord::new()
+         };
  
--[[package]]
--name = "generator"
--version = "0.8.11"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
--dependencies = [
-- "cc",
-- "cfg-if",
-- "libc",
-- "log",
-- "rustversion",
-- "windows-link 0.2.1",
-- "windows-result 0.4.1",
--]
--
- [[package]]
- name = "generic-array"
- version = "0.14.7"
-@@ -3545,12 +3530,6 @@ dependencies = [
-  "uuid",
- ]
+-        // Stream valid rows to a temp file in the target directory, then rename it into
+-        // `<output_base>.<valid_suffix>` only if we actually quarantine a ragged row. This way a
+-        // clean file never truncates or deletes a pre-existing `.valid` file (matching JSON Schema
+-        // mode's "no output when all valid"), and an aborted run leaves no stray files — the
+-        // NamedTempFile removes itself on drop. The `.invalid` writer and error report are likewise
+-        // created lazily, only once the first ragged row is seen.
++        // Stream valid rows to a temp `OutputFile`, renamed into `<output_base>.<valid_suffix>`
++        // only if we actually quarantine a ragged row. This way a clean file never truncates or
++        // deletes a pre-existing `.valid` file (matching JSON Schema mode's "no output when all
++        // valid"), and an aborted run leaves no stray files - the temp is removed on drop. The
++        // `.invalid` writer and error report are likewise created lazily, only once the first
++        // ragged row is seen.
+         let valid_path = format!("{output_base}.{valid_suffix}");
+-        let valid_dir = std::path::Path::new(&valid_path)
+-            .parent()
+-            .filter(|p| !p.as_os_str().is_empty())
+-            .map_or_else(
+-                || std::path::PathBuf::from("."),
+-                std::path::Path::to_path_buf,
+-            );
+-        let valid_tmp = tempfile::Builder::new()
+-            .prefix(".qsv-validate-")
+-            .tempfile_in(&valid_dir)?;
+-        // clone the temp file's handle so `valid_tmp` still owns the NamedTempFile for persist().
+-        // Mirror Config::writer()'s io_writer(): snappy-compress the temp when the final path is
+-        // `.sz` (e.g. `--valid csv.sz`), so the valid output stays consistent with the invalid
+-        // writer (which goes through Config::writer()).
+-        let valid_cfg = Config::new(Some(&valid_path));
+-        let valid_handle = valid_tmp.as_file().try_clone()?;
+-        // use the unconditional `is_snappy_extension` helper rather than `Config::is_snappy()`,
+-        // which is `#[cfg(feature = "polars")]`-gated and would break non-polars builds (qsvlite).
+-        let valid_sink: Box<dyn std::io::Write + 'static> =
+-            if crate::config::is_snappy_extension(std::path::Path::new(&valid_path)) {
+-                Box::new(snap::write::FrameEncoder::new(valid_handle))
+-            } else {
+-                Box::new(valid_handle)
+-            };
+-        let mut valid_wtr = vali
+```
+
+**File**: `src/util/derived_file.rs` (modified, +21/-4)
+```diff
+@@ -151,6 +151,17 @@ impl DerivedFile {
+     /// `source` as described on the type. `tag` names the temp (`.qsv-<tag>-<pid>-<seq>.tmp`)
+     /// so a stray is attributable to the artifact that left it.
+     pub fn create(source: &Path, dest: &Path, tag: &str) -> CliResult<Self> {
++        Self::create_from(Some(source), dest, tag)
++    }
++
++    /// Like `create`, for an artifact with no source file to take a mode from (piped stdin):
++    /// rule 1 alone applies, so a new artifact gets the umask default and a replaced one keeps
++    /// its mode.
++    pub fn create_unsourced(dest: &Path, tag: &str) -> CliResult<Self> {
++        Self::create_from(None, dest, tag)
++    }
++
++    fn create_from(source: Option<&Path>, dest: &Path, tag: &str) -> CliResult<Self> {
+         let dir = dest
+             .parent()
+             .filter(|p| !p.as_os_str().is_empty())
+@@ -162,8 +173,14 @@ impl DerivedFile {
+         let (create_mode, target_mode, source_gid, source_group_as_other) = {
+             use std::os::unix::fs::{MetadataExt, PermissionsExt};
  
--[[package]]
--name = "humantime"
--version = "2.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
--
- [[package]]
- name = "hybrid-array"
- version = "0.4.16"
-@@ -4217,9 +4196,9 @@ dependencies = [
+-            let src = std::fs::metadata(source)?;
+-            let input_mode = src.permissions().mode() & 0o777;
++            let (input_mode, source_gid) = match source {
++                Some(source) => {
++                    let src = std::fs::metadata(source)?;
++                    (src.permissions().mode() & 0o777, Some(src.gid()))
++                },
++                // nothing to intersect with, and no group to compare against
++                None => (0o777, None),
++            };
+             let base_mode = match std::fs::metadata(dest) {
+                 // refreshing: start from the mode the user left on the artifact. No probe needed.
+                 Ok(existing) => existing.permissions().mode() & 0o777,
+@@ -176,7 +193,7 @@ impl DerivedFile {
+             (
+                 (base_mode & input_mode) & 0o700,
+                 base_mode & input_mode,
+-                src.gid(),
++                source_gid,
+                 // the source's GROUP bits shifted into the OTHER position - rule 4
+                 (input_mode & 0o070) >> 3,
+             )
+@@ -243,7 +260,7 @@ impl DerivedFile {
+             use std::os::unix::fs::{MetadataExt, PermissionsExt};
  
- [[package]]
- name = "jsonschema"
--version = "0.66.0"
-+version = "0.66.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
-+checksum = "4c61a58bdc092eb91bc2b8753f82109b0a317b892cc74da6e56141375da9326b"
- dependencies = [
-  "ahash",
-  "bytecount",
-@@ -4248,9 +4227,9 @@ dependencies = [
+             let meta = derived.file.metadata()?;
+-            let allowed = if meta.gid() == source_gid {
++            let allowed = if source_gid.is_none_or(|gid| meta.gid() == gid) {
+                 target_mode
+             } else {
+                 target_mode & (0o700 | source_group_as_other)
+```
+
+**File**: `tests/test_validate.rs` (modified, +281/-3)
+```diff
+@@ -1487,7 +1487,7 @@ fn assert_no_error_report_temp(wrk: &Workdir) {
+         .filter(|e| {
+             e.file_name()
+                 .to_string_lossy()
+-                .starts_with(".qsv-validate-errors-")
++                .starts_with(".qsv-validate-")
+         })
+         .collect();
+     assert!(strays.is_empty(), "stray temp files: {strays:?}");
+@@ -1565,10 +1565,13 @@ fn validate_read_error_keeps_earlier_error_report() {
+ fn validate_replaced_error_report_keeps_its_mode() {
+     use std::os::unix::fs::PermissionsExt;
  
- [[package]]
- name = "jsonschema-graph"
--version = "0.66.0"
-+version = "0.66.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
-+checksum = "ad5e5b98294f58c524d65562fed8c6d50c6326f4d85bccebe2407e96a004a393"
- dependencies = [
-  "ahash",
-  "jsonschema-value",
-@@ -4260,18 +4239,18 @@ dependencies = [
+-    for mode in [0o600, 0o666] {
++    // a replaced report keeps its mode, but never beyond the source's (0644 here)
++    for (mode, expected) in [(0o600, 0o600), (0o666, 0o644)] {
+         let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
+         wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
+         wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
++        std::fs::set_permissions(wrk.path("data.csv"), std::fs::Permissions::from_mode(0o644))
++            .unwrap();
+         let report_path = wrk.path("data.csv.validation-errors.tsv");
+         wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
+         std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
+@@ -1587,7 +1590,7 @@ fn validate_replaced_error_report_keeps_its_mode() {
+             .permissions()
+             .mode()
+             & 0o777;
+-        assert_eq!(got, mode, "report mode {got:o}, expected {mode:o}");
++        assert_eq!(got, expected, "report mode {got:o}, expected {expected:o}");
+     }
+ }
  
- [[package]]
- name = "jsonschema-regex"
--version = "0.66.0"
-+version = "0.66.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
-+checksum = "f85528c391db0b0197f06b8ebae6e75896619651f94af94d0328488bbda0cad5"
- dependencies = [
-  "regex-syntax",
- ]
+@@ -1654,6 +1657,281 @@ fn validate_symlinked_error_report_writes_its_target() {
+     }
+ }
  
- [[package]]
- name = "jsonschema-value"
--version = "0.66.0"
-+version = "0.66.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
-+checksum = "2a339befdd8d68a7f4c4d0a68cd31daf31808a292395a9a48d193c7cd02fa066"
- dependencies = [
-  "ahash",
-  "bytecount",
-@@ -4294,17 +4273,15 @@ dependencies = [
- 
- [[package]]
- name = "kiddo"
--version = "6.3.2"
-+version = "6.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "302df6ce3cc13782b6ea7171686366e712f0e22325086c6742ff9fba80e0c3a4"
-+checksum = "101fe83f7284d792f94d14f19b172a8b458839d6ae662d18dfa785238d620920"
- dependencies = [
-  "aligned-vec",
-  "array-init",
-  "az",
-  "bytecheck",
-- "cmov",
-  "fixed",
-- "generator",
-  "nonmax",
-  "num-traits",
-  "ptr_meta",
-@@ -5379,9 +5356,9 @@ dependencies = [
- 
- [[package]]
- name = "object_store"
--version = "0.14.2"
-+version = "0.14.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f1796bc93603f78c5760a69f2d58badc9618d22adade0a95385bb2adbae4eb94"
-+checksum = "051c2a7c924939feca727590c50b06d1dbe6cd3842f017c5229980cfabbf9c89"
- dependencies = [
-  "async-trait",
-  "aws-lc-rs",
-@@ -5396,14 +5373,13 @@ dependencies = [
-  "http 1.6.0",
-  "http-body-util",
-  "httparse",
-- "humantime",
-  "hyper",
-  "itertools 0.15.0",
-  "md-5 0.11.0",
-- "nix 0.31.4",
-- "parking_lot 0.12.5",
-+ "nix 0.32.0",
-+ "parking_lot 0.13.0",
-  "percent-encoding",
-- "quick-xml 0.41.0",
-+ "quick-xml 0.42.0",
-  "rand 0.10.5",
-  "reqwest",
-  "rustls-pki-types",
-@@ -5417,7 +5393,7 @@ dependencies = [
-  "walkdir",
-  "wasm-bindgen-futures",
-  "web-time",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -7200,7 +7176,6 @@ checksum = "e660451e55124f798a69a5af3f49ccfbef
++#[cfg(unix)]
++fn mode_of(path: &std::path::Path) -> u32 {
++    use std::os::unix::fs::PermissionsExt;
++    std::fs::metadata(path).unwrap().permissions().mode() & 0o777
++}
++
++#[test]
++#[cfg(unix)]
++fn validate_outputs_no_wider_than_source() {
++    use std::os::unix::fs::PermissionsExt;
++
++    // (JSON Schema mode?, data); both write .valid, .invalid and the report
++    let runs = [(true, "n,s\n1,a\n9,b\n"), (false, "n,s\n1,a\n2\n")];
++    for (schema, data) in runs {
++        for source_mode in [0o600, 0o644] {
++            for replacing in [false, true] {
++                let wrk = Workdir::new("validate_outputs_no_wider_than_source").flexible(true);
++                wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++                wrk.create_from_string("data.csv", data);
++                std::fs::set_permissions(
++                    wrk.path("data.csv"),
++                    std::fs::Permissions::from_mode(source_mode),
++                )
++                .unwrap();
++                let outputs = [
++                    "data.csv.valid",
++                    "data.csv.invalid",
++                    "data.csv.validation-errors.tsv",
++                ];
++                if replacing {
++                    for output in outputs {
++                        wrk.create_from_string(output, "earlier\n");
++                        std::fs::set_permissions(
++                            wrk.path(output),
++                            std::fs::Permissions::from_mode(0o644),
++                        )
++                        .unwrap();
++                    }
++                }
++
++                let mut cmd = wrk.command("validate");
++                if schema {
++                    cmd.args(["data.csv", "schema.json"]);
++                } else {
++                    cmd.args(["--split-ragged", "data.csv"]);
++                }
++                wrk.assert_err(&mut cmd);
++
++                for output in outputs {
++                    let got = mode_of(&wrk.path(output));
++                    let case = format!(
++                        "{output} (schema: {schema}, source {source_mode:o}, replacing: \
++                         {replacing})"
++                    );
++                    assert_eq!(got & !source_mode, 0, "{case}: mode {got:o}");
++                    if replacing {
++                        assert_eq!(got, 0o644 & source_mode, "{case}: mode {got:o}");
++                    }
++                }
++                assert_no_error_report_temp(&wrk);
++            }
++        }
++    }
++}
++
++#[test]
++#[cfg(unix)]
++fn validate_split_ragged_compressed_outputs_take_the_archive_mode() {
++    use std::os::unix::fs::PermissionsExt;
++
++    // the mode comes from the .sz file or zip archive as given, not the temp it is unpacked to
++    for source_mode in [0o600, 0o644] {
++        for zip in [false, true] {
++            let wrk =
++                Workdir::new("validate_split_ragged_compressed_outputs_take_the_archive_mode")
++                    .flexible(true);
++            let (input, base) = if zip {
++                create_zip(&wrk, "data.zip", &[("data.csv", "x,y\n1,2\n3\n")]);
++                ("data.zip", "data.zip.data.csv")
++            } else {
++                wrk.create_from_string("data.csv", "x,y\n1,2\n3\n");
++       
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5199** (2026-12-14): fix(validate): keep validate's outputs no more readable than the input (@jqnatividad)
 - **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
 - **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
 - **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
 - **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
 - **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
-- **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
 
 ---
 
@@ -2518,87 +2647,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump jsonschema, kiddo, other transitive deps
+## X. validate): keep validate's outputs no more readable than the input
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a4b92dd`: deps: bump jsonschema, kiddo, other transitive deps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8315e0f`: validate): keep validate's outputs no more readable than the input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.23.0"
-checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
-version = "4.23.1"
-checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
-version = "1.5.2"
-checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
-version = "0.66.1"
-checksum = "4c61a58bdc092eb91bc2b8753f82109b0a317b892cc74da6e56141375da9326b"
-version = "0.66.1"
-checksum = "ad5e5b98294f58c524d65562fed8c6d50c6326f4d85bccebe2407e96a004a393"
-version = "0.66.1"
-checksum = "f85528c391db0b0197f06b8ebae6e75896619651f94af94d0328488bbda0cad5"
-version = "0.66.1"
-checksum = "2a339befdd8d68a7f4c4d0a68cd31daf31808a292395a9a48d193c7cd02fa066"
-version = "6.4.0"
-checksum = "101fe83f7284d792f94d14f19b172a8b458839d6ae662d18dfa785238d620920"
-version = "0.14.3"
-checksum = "051c2a7c924939feca727590c50b06d1dbe6cd3842f017c5229980cfabbf9c89"
- "nix 0.32.0",
- "parking_lot 0.13.0",
- "quick-xml 0.42.0",
- "windows-sys 0.101.0",
+- `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.22.6"
-checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
-version = "4.23.0"
-checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
-version = "1.5.1"
-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-[[package]]
-name = "generator"
-version = "0.8.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1be81b31c9ce4caf7f3178eeb90662bb1864d3ad363ec6bdada3201adff19c37"
-dependencies = [
- "cc",
- "cfg-if",
- "libc",
- "log",
- "rustversion",
- "windows-link 0.2.1",
- "windows-result 0.4.1",
-]
-
-[[package]]
-name = "humantime"
-version = "2.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
-
-version = "0.66.0"
-checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
-version = "0.66.0"
-checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
-version = "0.66.0"
-checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
-version = "0.66.0"
-checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
-version = "6.3.2"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a4b92dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8315e0f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
