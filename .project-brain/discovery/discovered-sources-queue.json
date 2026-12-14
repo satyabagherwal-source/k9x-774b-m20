@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T18:16:16.924Z",
+  "updated_at": "2026-12-14T18:50:27.650Z",
   "stats": {
-    "total_discovered": 18247,
-    "approved_pending_harvest": 17365,
+    "total_discovered": 18255,
+    "approved_pending_harvest": 17373,
     "harvested_count": 0,
     "rejected_count": 882,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17290,
+      "COMMUNITY_AND_EXPERT": 17298,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -395290,6 +395290,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
         "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-B922854A9B8C": {
+      "id": "SRC-B922854A9B8C",
+      "url": "https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c",
+      "title": "https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:26.264Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-47D5E7200055": {
+      "id": "SRC-47D5E7200055",
+      "url": "https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3",
+      "title": "https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:26.464Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-BE57B007D0FC": {
+      "id": "SRC-BE57B007D0FC",
+      "url": "https://github.com/lapce/floem",
+      "title": "https://github.com/lapce/floem",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:26.667Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-0D8284D23761": {
+      "id": "SRC-0D8284D23761",
+      "url": "https://github.com/lapce/psp-types",
+      "title": "https://github.com/lapce/psp-types",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:26.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-B641A9013A2F": {
+      "id": "SRC-B641A9013A2F",
+      "url": "https://github.com/lapce/lsp-types",
+      "title": "https://github.com/lapce/lsp-types",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:27.061Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-97A328BE295F": {
+      "id": "SRC-97A328BE295F",
+      "url": "https://github.com/bytecodealliance/regalloc2",
+      "title": "https://github.com/bytecodealliance/regalloc2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:27.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-BE3F90A3D079": {
+      "id": "SRC-BE3F90A3D079",
+      "url": "https://github.com/rust-lang/cargo/issues/10310",
+      "title": "https://github.com/rust-lang/cargo/issues/10310",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:27.453Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-CE715409023A": {
+      "id": "SRC-CE715409023A",
+      "url": "https://github.com/rust-windowing/winit",
+      "title": "https://github.com/rust-windowing/winit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T18:50:27.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
       }
     }
   }

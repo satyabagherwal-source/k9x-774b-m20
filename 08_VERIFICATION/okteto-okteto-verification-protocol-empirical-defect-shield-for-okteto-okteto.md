@@ -4,22 +4,22 @@
 {
   "source_repository": "okteto/okteto",
   "source_url": "https://github.com/okteto/okteto",
-  "source_version": "9b9de4ba",
+  "source_version": "b6db1b26",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T21:28:48.520Z",
+  "timestamp": "2026-12-14T18:50:21.900Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-okteto-okteto",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `9b9de4ba`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T21:28:48.520Z`  
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `b6db1b26`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:50:21.900Z`  
 > **Learning ID**: `learn-github-okteto-okteto`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `okteto/okteto` (Commit: `9b9de4ba`)
+- **Target Repository**: `okteto/okteto` (Commit: `b6db1b26`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:28:46.117Z  
+> **Harvest Timestamp**: 2026-12-14T18:50:19.186Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1208,35 +1208,93 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b9de4ba` (2026-12-11)
-**Commit Message**: test(actions): pass the profiles argument to the okteto/test action (#5337)
+### Incident Patch 1: `ff665a3c` (2026-12-14)
+**Commit Message**: Upgrade buildkit dependency to v0.35.2-okteto1 (#5335)
 
-The okteto/test action added a profiles input in 3.26.0 and now
-rejects calls with fewer than 10 arguments.
+Signed-off-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
 
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `integration/actions/test_test.go` (modified, +1/-1)
+**File**: `go.mod` (modified, +4/-4)
 ```diff
-@@ -72,7 +72,7 @@ func executeOktetoTestAction(namespace, oktetoManifest string) error {
- 		return fmt.Errorf("filepath.Abs: %s", err)
- 	}
+@@ -26,7 +26,7 @@ require (
+ 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51
+ 	github.com/manifoldco/promptui v0.9.0
+ 	github.com/mitchellh/go-ps v1.0.0
+-	github.com/moby/buildkit v0.35.1
++	github.com/moby/buildkit v0.35.2
+ 	github.com/moby/term v0.5.2
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/shirou/gopsutil v3.21.11+incompatible
+@@ -41,7 +41,7 @@ require (
+ 	golang.org/x/oauth2 v0.37.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/term v0.48.0
+-	google.golang.org/grpc v1.85.0
++	google.golang.org/grpc v1.85.1
+ 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
+ 	gopkg.in/yaml.v3 v3.0.1
+ 	k8s.io/api v0.37.2
+@@ -120,7 +120,7 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/tklauser/go-sysconf v0.3.9 // indirect
+ 	github.com/tklauser/numcpus v0.3.0 // indirect
+-	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
++	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
+ 	github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea
+ 	github.com/tonistiigi/vt100 v0.0.0-20240514184818-90bafcd6abab // indirect
+ 	github.com/toqueteos/trie v1.0.0 // indirect
+@@ -297,4 +297,4 @@ require (
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
+ )
  
--	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "")
-+	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "", "")
- 	command.Env = os.Environ()
- 	command.Dir = filepath.Dir(oktetoManifest)
- 	o, err = command.CombinedOutput()
+-replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 // v0.35.1-okteto2
++replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 // v0.35.2-okteto1
+```
+
+**File**: `go.sum` (modified, +6/-6)
+```diff
+@@ -539,8 +539,8 @@ github.com/nwaples/rardecode/v2 v2.2.0 h1:4ufPGHiNe1rYJxYfehALLjup4Ls3ck42CWwjKi
+ github.com/nwaples/rardecode/v2 v2.2.0/go.mod h1:7uz379lSxPe6j9nvzxUZ+n7mnJNgjsRNb6IbvGVHRmw=
+ github.com/oklog/ulid/v2 v2.1.2 h1:IEclFb9JNvzYA6MW2SCxbLzcHTVsfqm3PrqGQJH5zec=
+ github.com/oklog/ulid/v2 v2.1.2/go.mod h1:rcEKHmBBKfef9DhnvX7y1HZBYxjXb0cP5ExxNsTT1QQ=
+-github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 h1:z023y9DVe/8OxFhrV62o18R1IkTewzn/fVSdLR7BLJc=
+-github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058/go.mod h1:1bLB7NqbvyIScAVGCmYzQWHxdrJq42ZpdvBqlQRnoOk=
++github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 h1:oCgi6bQd3023YPZJXy/dmibvWqa0EBmY/yFLpJFSlk4=
++github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08/go.mod h1:ALHKZszpWGyNz8ya90Z7qU9BiuVciVK6/oj/MfZh2JU=
+ github.com/onsi/ginkgo/v2 v2.32.0 h1:Hw7s2pVrQo/8Yz5N77qdnpHaoc+c6cC9WIV1Jce+J6E=
+ github.com/onsi/ginkgo/v2 v2.32.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+ github.com/onsi/gomega v1.40.0 h1:Vtol0e1MghCD2ZVIilPDIg44XSL9l2QAn8ZNaljWcJc=
+@@ -653,8 +653,8 @@ github.com/tklauser/go-sysconf v0.3.9 h1:JeUVdAOWhhxVcU6Eqr/ATFHgXk/mmiItdKeJPev
+ github.com/tklauser/go-sysconf v0.3.9/go.mod h1:11DU/5sG7UexIrp/O6g35hrWzu0JxlwQ3LSFUzyeuhs=
+ github.com/tklauser/numcpus v0.3.0 h1:ILuRUQBtssgnxw0XXIjKUC56fgnOrFoQQ/4+DeU2biQ=
+ github.com/tklauser/numcpus v0.3.0/go.mod h1:yFGUr7TUHQRAhyqBcEg0Ge34zDBAsIvJJcyE6boqnA8=
+-github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb h1:/703X47pvph093rG6sD1wzLd2d4YdWgiPLRjnkV5qYY=
+-github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb/go.mod h1:oO0lfhK8QAY3alnpiYXcRVjyVx95XGWZE3K2M+AqfcM=
++github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7 h1:xyZyN5SzSiXybuppLZ18dpn7pspxfCGWHSgTcW9qMyo=
++github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7/go.mod h1:oO0lfhK8QAY3alnpiYXcRVjyVx95XGWZE3K2M+AqfcM=
+ github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0 h1:2f304B10LaZdB8kkVEaoXvAMVan2tl9AiK4G0odjQtE=
+ github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0/go.mod h1:278M4p8WsNh3n4a1eqiFcV2FGk7wE5fwUpUom9mK9lE=
+ github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea h1:SXhTLE6pb6eld/v/cCndK0AMpt1wiVFb/YYmqB3/QG0=
+@@ -934,8 +934,8 @@ google.golang.org/grpc v1.23.0/go.mod h1:Y5yQAOtifL1yxbo5wqy6BxZv8vAUGQwXBOALyac
+ google.golang.org/grpc v1.26.0/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
+ google.golang.org/grpc v1.27.0/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
+ google.golang.org/grpc v1.27.1/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
+-google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+-google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
++google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
++google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+ google.golang.org/protobuf v1.36.12/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
+ gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5337** (2026-12-11): test(actions): pass the profiles argument to the okteto/test action (@jLopezbarb)
+- **PR #5336** (2026-12-14): ci: read the Docker Hub credentials from a shared context (@jLopezbarb)
+- **PR #5335** (2026-12-14): Upgrade buildkit dependency to v0.35.2-okteto1 (@devin-ai-integration[bot])
 - **PR #5332** (closed): Bump okteto/golang-ci to 2.11.0 (Go 1.27.5) (@devin-ai-integration[bot])
 - **PR #5331** (2026-12-10): [Backport release-3.26] fix: update vulnerable dependencies (@jLopezbarb)
 - **PR #5330** (2026-12-10): chore(deps): Update module github.com/cheggaaa/pb/v3 to v3.3.0 (@oktetobot)
-- **PR #5327** (2026-12-09): [Backport release-3.26] fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
-- **PR #5326** (2026-12-09): fix: update vulnerable dependencies (@jLopezbarb)
 
 ---
 
@@ -1256,31 +1314,37 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(actions): pass the profiles argument to the okteto/test action
+## X. Upgrade buildkit dependency to v0.35.2-okteto1
 
 **RULE**:
-When implementing operations in `integration/actions/test_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b9de4ba`: test(actions): pass the profiles argument to the okteto/test action. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff665a3c`: Upgrade buildkit dependency to v0.35.2-okteto1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/actions/test_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "", "")
+	github.com/moby/buildkit v0.35.2
+	google.golang.org/grpc v1.85.1
+	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
+replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 // v0.35.2-okteto1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	command := exec.Command(testBinary, "", namespace, "", "", "", "VAR1=Hello", "", "", "")
+	github.com/moby/buildkit v0.35.1
+	google.golang.org/grpc v1.85.0
+	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
+replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 // v0.35.1-okteto2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b9de4ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff665a3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

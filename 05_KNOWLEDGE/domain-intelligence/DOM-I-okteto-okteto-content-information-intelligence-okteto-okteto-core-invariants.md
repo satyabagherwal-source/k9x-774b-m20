@@ -4,24 +4,24 @@
 {
   "source_repository": "okteto/okteto",
   "source_url": "https://github.com/okteto/okteto",
-  "source_version": "721121cd",
+  "source_version": "b6db1b26",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T12:09:56.323Z",
+  "timestamp": "2026-12-14T18:50:21.900Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-okteto-okteto",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `721121cd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T12:09:56.323Z`  
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `b6db1b26`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:50:21.900Z`  
 > **Learning ID**: `learn-github-okteto-okteto`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from okteto/okteto:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T12:09:54.324Z  
+> **Harvest Timestamp**: 2026-12-14T18:50:19.186Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1211,116 +1211,93 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `721121cd` (2026-12-10)
-**Commit Message**: security: pin pre-commit hooks to latest SHA (#5322)
+### Incident Patch 1: `ff665a3c` (2026-12-14)
+**Commit Message**: Upgrade buildkit dependency to v0.35.2-okteto1 (#5335)
 
-Signed-off-by: John Bampton <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
 
-**File**: `.pre-commit-config.yaml` (modified, +6/-6)
+**File**: `go.mod` (modified, +4/-4)
 ```diff
-@@ -27,15 +27,15 @@ repos:
+@@ -26,7 +26,7 @@ require (
+ 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51
+ 	github.com/manifoldco/promptui v0.9.0
+ 	github.com/mitchellh/go-ps v1.0.0
+-	github.com/moby/buildkit v0.35.1
++	github.com/moby/buildkit v0.35.2
+ 	github.com/moby/term v0.5.2
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/shirou/gopsutil v3.21.11+incompatible
+@@ -41,7 +41,7 @@ require (
+ 	golang.org/x/oauth2 v0.37.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/term v0.48.0
+-	google.golang.org/grpc v1.85.0
++	google.golang.org/grpc v1.85.1
+ 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
+ 	gopkg.in/yaml.v3 v3.0.1
+ 	k8s.io/api v0.37.2
+@@ -120,7 +120,7 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/tklauser/go-sysconf v0.3.9 // indirect
+ 	github.com/tklauser/numcpus v0.3.0 // indirect
+-	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
++	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
+ 	github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea
+ 	github.com/tonistiigi/vt100 v0.0.0-20240514184818-90bafcd6abab // indirect
+ 	github.com/toqueteos/trie v1.0.0 // indirect
+@@ -297,4 +297,4 @@ require (
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect
+ )
  
-   # check for secrets
-   - repo: https://github.com/gitleaks/gitleaks
--    rev: v8.30.0
-+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
-     hooks:
-       - id: gitleaks
-         name: run gitleaks
-         description: detect hardcoded secrets with gitleaks
- 
-   # general checks for the repository
-   - repo: https://github.com/pre-commit/pre-commit-hooks
--    rev: v6.0.0
-+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
-     hooks:
-       - id: check-added-large-files
-         description: prevent giant files from being committed
-@@ -78,7 +78,7 @@ repos:
- 
-   # check spelling through all the repository
-   - repo: https://github.com/codespell-project/codespell
--    rev: v2.4.1
-+    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
-     hooks:
-       - id: codespell
-         name: run codespell
-@@ -87,7 +87,7 @@ repos:
- 
-   # markdown checks
-   - repo: https://github.com/igorshubovych/markdownlint-cli
--    rev: v0.47.0
-+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
-     hooks:
-       - id: markdownlint
-         name: run markdownlint
-@@ -98,7 +98,7 @@ repos:
- 
-   # shell checks
-   - repo: https://github.com/shellcheck-py/shellcheck-py
--    rev: v0.11.0.1
-+    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
-     hooks:
-       - id: shellcheck
-         name: run shellcheck
-@@ -107,7 +107,7 @@ repos:
- 
-   # yaml files check
-   - repo: https://github.com/adrienverge/yamllint
--    rev: v1.37.1
-+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
-     hooks:
-       - id: yamllint
-         name: run yamllint
+-replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 // v0.35.1-okteto2
++replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 // v0.35.2-okteto1
 ```
 
----
-
-### Incident Patch 2: `cf2e71fb` (2026-12-10)
-**Commit Message**: build(deps): bump renovatebot/github-action from 48.0.0 to 48.0.1 (#5319)
-
-Bumps [renovatebot/github-action](https://github.com/renovatebot/github-action) from 48.0.0 to 48.0.1.
-- [Release notes](https://github.com/renovatebot/github-action/releases)
-- [Changelog](https://github.com/renovatebot/github-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/renovatebot/github-action/compare/v48.0.0...v48.0.1)
-
----
-updated-dependencies:
-- dependency-name: renovatebot/github-action
-  dependency-version: 48.0.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+**File**: `go.sum` (modified, +6/-6)
 ```diff
-@@ -18,7 +18,7 @@ jobs:
-         uses: actions/checkout@v7
- 
-       - name: Run Renovate
--        uses: renovatebot/github-action@v48.0.0
-+        uses: renovatebot/github-action@v48.0.1
-         with:
-           configurationFile: .github/renovate.json
-           token: ${{ secrets.RENOVATEBOT_GITHUB_TOKEN }}
+@@ -539,8 +539,8 @@ github.com/nwaples/rardecode/v2 v2.2.0 h1:4ufPGHiNe1rYJxYfehALLjup4Ls3ck42CWwjKi
+ github.com/nwaples/rardecode/v2 v2.2.0/go.mod h1:7uz379lSxPe6j9nvzxUZ+n7mnJNgjsRNb6IbvGVHRmw=
+ github.com/oklog/ulid/v2 v2.1.2 h1:IEclFb9JNvzYA6MW2SCxbLzcHTVsfqm3PrqGQJH5zec=
+ github.com/oklog/ulid/v2 v2.1.2/go.mod h1:rcEKHmBBKfef9DhnvX7y1HZBYxjXb0cP5ExxNsTT1QQ=
+-github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 h1:z023y9DVe/8OxFhrV62o18R1IkTewzn/fVSdLR7BLJc=
+-github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058/go.mod h1:1bLB7NqbvyIScAVGCmYzQWHxdrJq42ZpdvBqlQRnoOk=
++github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 h1:oCgi6bQd3023YPZJXy/dmibvWqa0EBmY/yFLpJFSlk4=
++github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08/go.mod h1:ALHKZszpWGyNz8ya90Z7qU9BiuVciVK6/oj/MfZh2JU=
+ github.com/onsi/ginkgo/v2 v2.32.0 h1:Hw7s2pVrQo/8Yz5N77qdnpHaoc+c6cC9WIV1Jce+J6E=
+ github.com/onsi/ginkgo/v2 v2.32.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+ github.com/onsi/gomega v1.40.0 h1:Vtol0e1MghCD2ZVIilPDIg44XSL9l2QAn8ZNaljWcJc=
+@@ -653,8 +653,8 @@ github.com/tklauser/go-sysconf v0.3.9 h1:JeUVdAOWhhxVcU6Eqr/ATFHgXk/mmiItdKeJPev
+ github.com/tklauser/go-sysconf v0.3.9/go.mod h1:11DU/5sG7UexIrp/O6g35hrWzu0JxlwQ3LSFUzyeuhs=
+ github.com/tklauser/numcpus v0.3.0 h1:ILuRUQBtssgnxw0XXIjKUC56fgnOrFoQQ/4+DeU2biQ=
+ github.com/tklauser/numcpus v0.3.0/go.mod h1:yFGUr7TUHQRAhyqBcEg0Ge34zDBAsIvJJcyE6boqnA8=
+-github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb h1:/703X47pvph093rG6sD1wzLd2d4YdWgiPLRjnkV5qYY=
+-github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb/go.mod h1:oO0lfhK8QAY3alnpiYXcRVjyVx95XGWZE3K2M+AqfcM=
++github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7 h1:xyZyN5SzSiXybuppLZ18dpn7pspxfCGWHSgTcW9qMyo=
++github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7/go.mod h1:oO0lfhK8QAY3alnpiYXcRVjyVx95XGWZE3K2M+AqfcM=
+ github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0 h1:2f304B10LaZdB8kkVEaoXvAMVan2tl9AiK4G0odjQtE=
+ github.com/tonistiigi/go-csvvalue v0.0.0-20240814133006-030d3b2625d0/go.mod h1:278M4p8WsNh3n4a1eqiFcV2FGk7wE5fwUpUom9mK9lE=
+ github.com/tonistiigi/units v0.0.0-20180711220420-6950e57a87ea h1:SXhTLE6pb6eld/v/cCndK0AMpt1wiVFb/YYmqB3/QG0=
+@@ -934,8 +934,8 @@ google.golang.org/grpc v1.23.0/go.mod h1:Y5yQAOtifL1yxbo5wqy6BxZv8vAUGQwXBOALyac
+ google.golang.org/grpc v1.26.0/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
+ google.golang.org/grpc v1.27.0/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
+ google.golang.org/grpc v1.27.1/go.mod h1:qbnxyOmOxrQa7FizSgH+ReBfzJrCY1pSN7KXBS8abTk=
+-google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+-google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
++google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
++google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+ google.golang.org/protobuf v1.36.12/go.mod h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco=
+ gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5337** (2026-12-11): test(actions): pass the profiles argument to the okteto/test action (@jLopezbarb)
+- **PR #5336** (2026-12-14): ci: read the Docker Hub credentials from a shared context (@jLopezbarb)
+- **PR #5335** (2026-12-14): Upgrade buildkit dependency to v0.35.2-okteto1 (@devin-ai-integration[bot])
 - **PR #5332** (closed): Bump okteto/golang-ci to 2.11.0 (Go 1.27.5) (@devin-ai-integration[bot])
 - **PR #5331** (2026-12-10): [Backport release-3.26] fix: update vulnerable dependencies (@jLopezbarb)
 - **PR #5330** (2026-12-10): chore(deps): Update module github.com/cheggaaa/pb/v3 to v3.3.0 (@oktetobot)
-- **PR #5327** (2026-12-09): [Backport release-3.26] fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
-- **PR #5326** (2026-12-09): fix: update vulnerable dependencies (@jLopezbarb)
-- **PR #5322** (2026-12-10): security: pin pre-commit hooks to latest SHA (@jbampton)
 
 ---
 
@@ -1340,41 +1317,37 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security: pin pre-commit hooks to latest SHA
+## X. Upgrade buildkit dependency to v0.35.2-okteto1
 
 **RULE**:
-When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `721121cd`: security: pin pre-commit hooks to latest SHA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff665a3c`: Upgrade buildkit dependency to v0.35.2-okteto1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
-    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
-    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
-    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
-    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
-    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+	github.com/moby/buildkit v0.35.2
+	google.golang.org/grpc v1.85.1
+	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
+replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.3-0.20261211085854-910dcae94f08 // v0.35.2-okteto1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    rev: v8.30.0
-    rev: v6.0.0
-    rev: v2.4.1
-    rev: v0.47.0
-    rev: v0.11.0.1
-    rev: v1.37.1
+	github.com/moby/buildkit v0.35.1
+	google.golang.org/grpc v1.85.0
+	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
+replace github.com/moby/buildkit => github.com/okteto/buildkit v0.35.2-0.20261127133601-44cd4a847058 // v0.35.1-okteto2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `721121cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff665a3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

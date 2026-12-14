@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T18:34:21.409Z",
-  "total_records": 4088,
+  "last_updated": "2026-12-14T18:50:33.534Z",
+  "total_records": 4090,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1366,
+      "total": 1368,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1481,7 +1481,9 @@
         "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari",
         "DOM-D-14AF18D0",
         "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning",
-        "DOM-D-E8DCE946"
+        "DOM-D-E8DCE946",
+        "domain_intelligence-research-knowledge-intelligence-lapce-lapce-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants"
       ]
     },
     "E": {
@@ -10821,8 +10823,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "176c22ddba4ebaa1fdf2c6dd778de847194873f21faef75290ed265312f9ff44",
-      "created_at": "2026-12-14T18:03:35.052Z"
+      "content_hash": "df635a5f94d69e0c7db70c99c575f09166a87d3239cdeacd645bfbf334dc888d",
+      "created_at": "2026-12-14T18:50:33.534Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17149,8 +17151,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "8cb6b492582f7339a3cfdff2df3b9cd5b2bd996074fa57ee22b684e8f1929113",
-      "created_at": "2026-12-11T12:09:56.653Z"
+      "content_hash": "f7dbc3bb778e240ec687b0885ad751defa881c5dfbd25ab13b8e8468aeaab6e4",
+      "created_at": "2026-12-14T18:50:22.290Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -17236,8 +17238,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "7352e6e14eb4de9d76080576b561a92c3aa7a678cf8a78faca8f8b8c3bfb0d88",
-      "created_at": "2026-12-11T12:10:05.162Z"
+      "content_hash": "f8acbd7bccc8517017124c7f2e3c73e2c6cdeda35fd25cc5e3c5db95ce61959e",
+      "created_at": "2026-12-14T18:50:31.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -72596,6 +72598,24 @@
       "repository": "defguard-defguard-learnings",
       "content_hash": "d40d2f763cb8a635a84b0034a34ed7abba5f590dbef3c10e1495929f32e78ea5",
       "created_at": "2026-12-14T18:16:17.564Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-lapce-lapce-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-lapce-lapce-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: lapce/lapce Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-research-knowledge-intelligence-lapce-lapce-core-invariants.md",
+      "repository": "lapce/lapce",
+      "content_hash": "ced298a71d104de1759e5eef1d93af5ab1f24a83a4bb09e5e04bc3fc840bcd0d",
+      "created_at": "2026-12-14T18:50:10.485Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: lapce-lapce-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-learnings-research-knowledge-intelligence-lapce-lapce-learnings-core.md",
+      "repository": "lapce-lapce-learnings",
+      "content_hash": "c2abceffdc436b577c3abaf67166399ae76310d0baeac5724a6ec06e0895b79e",
+      "created_at": "2026-12-14T18:50:28.714Z"
     }
   }
 }

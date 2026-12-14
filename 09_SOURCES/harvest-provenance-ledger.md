@@ -18990,3 +18990,5 @@ Every entry in this ledger must capture:
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `8e043cc7` | Multi-dimensional audit evidence | 2026-12-14T18:16:08.487Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `35ca0f0f` | Multi-dimensional audit evidence | 2026-12-14T18:34:06.149Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `84a2d464` | Multi-dimensional audit evidence | 2026-12-14T18:34:12.207Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `a2c553f9` | Multi-dimensional audit evidence | 2026-12-14T18:50:09.609Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `b6db1b26` | Multi-dimensional audit evidence | 2026-12-14T18:50:21.447Z |

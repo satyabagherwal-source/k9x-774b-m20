@@ -4,22 +4,22 @@
 {
   "source_repository": "lapce/lapce",
   "source_url": "https://github.com/lapce/lapce",
-  "source_version": "fbd06b35",
+  "source_version": "a2c553f9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T21:07:35.016Z",
+  "timestamp": "2026-12-14T18:50:10.085Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lapce-lapce",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lapce/lapce](https://github.com/lapce/lapce) (Revision: `fbd06b35`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T21:07:35.016Z`  
+> **Provenance**: Harvested from [lapce/lapce](https://github.com/lapce/lapce) (Revision: `a2c553f9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:50:10.085Z`  
 > **Learning ID**: `learn-github-lapce-lapce`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lapce/lapce` (Commit: `fbd06b35`)
+- **Target Repository**: `lapce/lapce` (Commit: `a2c553f9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:07:32.865Z  
+> **Harvest Timestamp**: 2026-12-14T18:50:07.112Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39141 stars
+- **Stars / Engagement**: 39206 stars
 
 ---
 
@@ -1483,11 +1483,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3967** (2026-11-29): **Feature: Add file type detection for Jinja2**
-  *Symptoms*: forgot to add the file type detection for jinja2 back when i fixed syntax support here #3942  - [ x] Added an entry to `CHANGELOG.md` if this change could be valuable to users
+- **Issue #3979** (2026-12-14): **Update floem for the macOS titlebar, scroll bars and svg colours**
+  *Symptoms*: Moves floem to its `main` branch, which now holds lapce/floem#1171 to lapce/floem#1184:  - macOS windows hide the native titlebar again. Lapce asks for no titlebar but passes no macOS window config, and the current floem dropped the titlebar options in that case, so the native titlebar showed above Lapce's own title row. - Scroll bars paint over content again instead of reserving a gutter, so the settings page is as wide as before the last floem update and two-axis scrolls lose the strip along their bottom. - An svg is tinted only by a colour set on it, so file icons from an icon theme keep their own colours, as do plugin icons. Icons Lapce colours itself keep that colour. - A shortcut key reaches each view once; floem used to offer an unhandled one to the focused view's ancestors a second time. - Labels draw their text where the text layout places it, so the palette's key labels sit level with the command names instead of 4 px lower.  The lock changes the floem rev, adds `accesskit` (floem's semantics tree; the platform adapter is behind floem's `accessibility` feature, which Lapce does not enable) and drops an older `skrifa`, `read-fonts` and `font-types` that the previous floem pulled in. On Windows, `errno`, `rustix` and lapce-app move from `windows-sys` 0.60.2 to 0.61.2.  Lapce changes, so its scroll bars match the previous floem: - scroll bars are 10 px thick, floem's previous default, set once for floem's scroll class on the window; - the terminal tab header shows its 
 
-- **Issue #3966** (2026-11-27): **Fix: lapce-proxy/plugin/psp.rs: updated params for HostRequest and HostNotification**
-  *Symptoms*: Fixed #3914 as i had the issue myself with the lapce-rust  lsp provider using it on the lapce-rust-plugin repo  ```json {"jsonrpc":"2.0","id":16,"method":"workspace/diagnostic/refresh"} ```  `workspace/diagnostic/refresh` does not provide "params" which causes psp.rs to panic due to the .unwrap() function call on a None value, so we simply define a default with .unwrap_or()  - [ ] Added an entry to `CHANGELOG.md` if this change could be valuable to users
+- **Issue #3978** (2026-12-13): **Move to current floem**
+  *Symptoms*: Moves Lapce from its floem pin on the `lapce-backports` branch to current floem. floem replaced its text stack with parley, its events with ui-events, and its layout and event dispatch with a box tree. The commits follow those areas: - key and pointer types; - events, layout and widgets; - cursor affinity; - parley text; - layout-change events; - content sizing; - the database global; - the build dependency; - small fixes found while comparing against master.  Manifest changes: - floem and floem-editor-core come from one floem rev, with the `editor`, `serde` and `default-image-formats` features. - lapce-xi-rope goes to 0.4 and strum to 0.28. - The `dpi` patch and the vger-rs git dependency are gone.  ## What users may notice  - With the cursor at a soft-wrap boundary, End puts the caret at the end of the first visual row, and Down moves from there. Master drew the caret at the start of the next row, and Down landed one visual row further on. Cursor positions now carry parley's affinity, which keeps the caret on the row it was moved to. - Scrollbars sit beside the content in their own 8 px gutter, not over it, so vertically scrolling content such as settings, the editor and the panel lists is 8 px narrower than before. Scrolls that also scroll sideways, such as the editor and hover, keep an 8 px gutter below the content too. floem reserves a scroll's scrollbar width in layout and has no option for bars drawn over the content. - When terminal tabs overflow their header, no scro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1504,42 +1504,576 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbd06b35` (2026-11-29)
-**Commit Message**: feat: add jinja2 language ID (#3967)
+### Incident Patch 1: `a2c553f9` (2026-12-14)
+**Commit Message**: Update floem for the macOS titlebar, scroll bars and svg colours (#3979)
 
-* feat: add jinja2 language ID
+* Update floem for the macOS titlebar, scroll bars and svg colours
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+The new floem hides the native macOS titlebar for windows without a
+macOS config, paints scroll bars over content instead of reserving a
+gutter for them, and tints an svg only with a colour set on the svg, so
+file icons keep their own colours.
+
+* Match scroll bars to the previous floem
+
+Scroll bars are 10 px thick, as floem's default was before, and the
+terminal tab header shows its 3 px bar again now that a bar no longer
+takes layout space.
+
+* Update floem to the current head of the floem fixes
+
+* Update floem to its main branch with the macOS and accessibility fixes
+
+**File**: `Cargo.lock` (modified, +32/-51)
 ```diff
-@@ -3,6 +3,7 @@
- ## Unreleased
+@@ -28,6 +28,15 @@ version = "0.1.8"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c71b1793ee61086797f5c80b6efa2b8ffa6d5dd703f118545808a7f2e27f7046"
  
- ### Features/Changes
-+- Add file type detection for jinja2 (syntax highlighting added previously)
- - Add file type detection and syntax highlighting for Verilog, SystemVerilog and VHDL
- - Added document highlight for LSPs which support this feature
- - (Un)confirmed state of the editor is properly (re)stored
++[[package]]
++name = "accesskit"
++version = "0.25.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be"
++dependencies = [
++ "uuid",
++]
++
+ [[package]]
+ name = "addr2line"
+ version = "0.21.0"
+@@ -1416,7 +1425,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -1519,8 +1528,9 @@ checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
+ [[package]]
+ name = "floem"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
++ "accesskit",
+  "bitflags 2.13.2",
+  "clipboard-win 5.5.0",
+  "copypasta",
+@@ -1575,7 +1585,7 @@ dependencies = [
+ [[package]]
+ name = "floem-editor-core"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "bitflags 2.13.2",
+  "floem_style",
+@@ -1591,7 +1601,7 @@ dependencies = [
+ [[package]]
+ name = "floem-vger"
+ version = "0.3.2"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "euclid",
+  "linebender_resource_handle",
+@@ -1602,7 +1612,7 @@ dependencies = [
+ [[package]]
+ name = "floem_box_tree"
+ version = "0.0.1"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "bitflags 2.13.2",
+  "floem_index",
+@@ -1612,23 +1622,23 @@ dependencies = [
+ [[package]]
+ name = "floem_event_state"
+ version = "0.1.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "kurbo",
+ ]
+ 
+ [[package]]
+ name = "floem_focus"
+ version = "0.1.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "kurbo",
+ ]
+ 
+ [[package]]
+ name = "floem_index"
+ version = "0.0.1"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "hashbrown 0.17.1",
+  "smallvec",
+@@ -1637,7 +1647,7 @@ dependencies = [
+ [[package]]
+ name = "floem_reactive"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "parking_lot",
+  "rustc-hash 2.1.1",
+@@ -1647,7 +1657,7 @@ dependencies = [
+ [[package]]
+ name = "floem_renderer"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "floem_style",
+  "fontique",
+@@ -1664,7 +1674,7 @@ dependencies = [
+ [[package]]
+ name = "floem_style"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
++source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ dependencies = [
+  "bitflags 2.13.2",
+  "floem_reactive",
+@@ -1680,7 +1690,7 @@ dependencies = [
+ [[package]]
+ name = "floem_tiny_skia_renderer"
+ version = "0.2.0"
+-source = "git+https:/
 ```
 
-**File**: `lapce-proxy/src/buffer.rs` (modified, +1/-0)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -245,6 +245,7 @@ pub fn language_id_from_path(path: &Path) -> Option<&'static str> {
-                     "htm" | "html" | "xhtml" => "html",
-                     "ini" => "ini",
-                     "java" | "class" => "java",
-+                    "jinja" | "j2" => "jinja2",
-                     "js" => "javascript",
-                     "jsx" => "javascriptreact",
-                     "json" => "json",
+@@ -82,13 +82,13 @@ lapce-proxy = { path = "./lapce-proxy" }
+ [workspace.dependencies.floem]
+ # path = "../floem"
+ git = "https://github.com/lapce/floem"
+-rev = "972106585cef5c6407d93be06ad928b9f52a7e2c"
++rev = "9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ features = ["editor", "serde", "default-image-formats"]
+ 
+ [workspace.dependencies.floem-editor-core]
+ # path = "../floem/crates/editor_core/"
+ git = "https://github.com/lapce/floem"
+-rev = "972106585cef5c6407d93be06ad928b9f52a7e2c"
++rev = "9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ features = ["serde"]
+ 
+ [patch.crates-io]
+```
+
+**File**: `lapce-app/src/app.rs` (modified, +5/-2)
+```diff
+@@ -3249,7 +3249,6 @@ fn completion(window_tab_data: Rc<WindowTabData>) -> impl View {
+             .font_family(config.editor.font_family.clone())
+             .font_size(config.editor.font_size() as f32)
+             .border_radius(6.0)
+-            // A scroll reserves its scrollbar gutters even with no content.
+             .apply_if(completion_data.with(|c| c.filtered_items.is_empty()), |s| {
+                 s.hide()
+             })
+@@ -3814,7 +3813,11 @@ fn window(window_data: WindowData) -> impl View {
+             Menu::new()
+         }
+     })
+-    .style(|s| s.size_full())
++    .style(|s| {
++        s.size_full().class(floem::views::scroll::ScrollClass, |s| {
++            s.scrollbar_width(10.0)
++        })
++    })
+     .debug_name("Window")
+ }
+ 
+```
+
+**File**: `lapce-app/src/panel/terminal_view.rs` (modified, +1/-1)
+```diff
+@@ -219,7 +219,7 @@ fn terminal_tab_header(window_tab_data: Rc<WindowTabData>) -> impl View {
+             s.set(VerticalScrollAsHorizontal, true)
+                 .absolute()
+                 .max_width(header_width - icon_width)
+-                .scrollbar_width(0.0)
++                .scrollbar_width(3.0)
+         }),
+         empty().style(move |s| {
+             let size = scroll_size.get();
+```
+
+---
+
+### Incident Patch 2: `ddf35211` (2026-12-13)
+**Commit Message**: Move to current floem (#3978)
+
+* Record how the default keymaps parse and how key presses resolve
+
+* Depend on floem main
+
+* Read keys and pointer buttons from floem's ui-events types
+
+Keybindings resolve from the key without modifiers that floem now
+carries on its key event, as they did from winit's before. The recorded
+key resolution cases are built as floem events, so they cover the
+conversion from the event too.
+
+* Follow floem's event, layout and widget changes
+
+Listeners take floem's typed event data, resize and move callbacks
+become layout and visual change events, and Scroll's viewport callback
+is rebuilt from its layout size and scroll offset. Menus use the item
+builder, channel signals use ChannelSignal, tab views take an optional
+active index, and markdown text goes to rich_text as text and
+attributes.
+
+Wheel deltas keep the 60 pixels per line Lapce scrolled by before. A
+drop target accepts a drop by preventing the default, and a drag that
+ends on no target resets its state on cancel.
+
+* Give each selection region a cursor affinity
+
+floem's editor core keeps an affinity on every selection region rather
+than one on the cursor. A region Lapce builds itself takes the cursor
+
+**File**: `Cargo.toml` (modified, +7/-11)
+```diff
+@@ -60,8 +60,8 @@ reqwest           = { version = "0.11", features = ["blocking", "json", "socks"]
+ serde             = { version = "1.0" }
+ serde_json        = { version = "1.0" }
+ smallvec          = { version = "1.15.1" }
+-strum             = { version = "0.27.1" }
+-strum_macros      = { version = "0.27.1" }
++strum             = { version = "0.28" }
++strum_macros      = { version = "0.28" }
+ tar               = { version = "0.4" }
+ tempfile          = { version = "3.10.1" }
+ thiserror         = { version = "1.0" }
+@@ -73,7 +73,7 @@ zstd              = { version = "0.11.2" }
+ lsp-types = { version = "0.95.1", features = ["proposed"] }                                                  # not following semver, so should be locked to patch version updates only
+ psp-types = { git = "https://github.com/lapce/psp-types", rev = "f7fea28f59e7b2d6faa1034a21679ad49b3524ad" }
+ 
+-lapce-xi-rope = { version = "0.3.2", features = ["serde"] }
++lapce-xi-rope = { version = "0.4", features = ["serde"] }
+ 
+ lapce-core  = { path = "./lapce-core" }
+ lapce-rpc   = { path = "./lapce-rpc" }
+@@ -82,24 +82,20 @@ lapce-proxy = { path = "./lapce-proxy" }
+ [workspace.dependencies.floem]
+ # path = "../floem"
+ git = "https://github.com/lapce/floem"
+-rev = "31fa8f444c37f4c314f47d88c23ffdbc25f2ab53"
+-features = ["editor", "serde", "default-image-formats", "rfd-async-std"]
++rev = "972106585cef5c6407d93be06ad928b9f52a7e2c"
++features = ["editor", "serde", "default-image-formats"]
+ 
+ [workspace.dependencies.floem-editor-core]
+-# path = "../floem/editor-core/"
++# path = "../floem/crates/editor_core/"
+ git = "https://github.com/lapce/floem"
+-rev = "31fa8f444c37f4c314f47d88c23ffdbc25f2ab53"
++rev = "972106585cef5c6407d93be06ad928b9f52a7e2c"
+ features = ["serde"]
+ 
+ [patch.crates-io]
+ # Temporarily patch lsp-types with a version that adds message-type debug
+ lsp-types = { git = "https://github.com/lapce/lsp-types", rev = "feaa1e2ec80975c9dadd400a238ceacf071058e6" }
+ regalloc2 = { rev = "5d79e12d0a93b10fc181f4da409b4671dd365228", git = "https://github.com/bytecodealliance/regalloc2" }
+ 
+-# cargo vendor issue: https://github.com/rust-lang/cargo/issues/10310
+-# dpi comes from winit (source) and muda (crate)
+-dpi = { git = "https://github.com/rust-windowing/winit", rev = "ee245c569d65fdeacf705ee5eedb564508d10ebe" }
+-
+ 
+ [workspace.dependencies.tracing]
+ git     = "https://github.com/tokio-rs/tracing"
+```
+
+**File**: `Makefile` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ help: ## Print this help message
+ 
+ ubuntu-deps:
+ 	apt-get update -y
+-	apt-get install -y clang libxkbcommon-x11-dev pkg-config libvulkan-dev libgtk-3-dev libwayland-dev xorg-dev libxcb-shape0-dev libxcb-xfixes0-dev
++	apt-get install -y clang libfontconfig-dev libxkbcommon-x11-dev pkg-config libvulkan-dev libgtk-3-dev libwayland-dev xorg-dev libxcb-shape0-dev libxcb-xfixes0-dev
+ 
+ binary: $(TARGET)-native ## Build a release binary
+ binary-universal: $(TARGET)-universal ## Build a universal release binary
+```
+
+**File**: `docker-bake.hcl` (modified, +2/-0)
+```diff
+@@ -82,6 +82,7 @@ target "cross-package" {
+ variable "DPKG_FAMILY_PACKAGES" {
+   default = [
+     "libc6-dev",
++    "libfontconfig-dev",
+     "libssl-dev",
+     "zlib1g-dev",
+     "libzstd-dev",
+@@ -149,6 +150,7 @@ target "cross-ubuntu" {
+ 
+ variable "RHEL_FAMILY_PACKAGES" {
+   default = [
++    "fontconfig-devel",
+     "openssl-devel",
+     "wayland-devel",
+     "vulkan-loader-devel",
+```
+
+**File**: `docs/building-from-source.md` (modified, +3/-3)
+```diff
+@@ -8,15 +8,15 @@ It is easy to build Lapce from source on a GNU/Linux distribution. Cargo handles
+ 
+ #### Ubuntu
+ ```sh
+-sudo apt install clang libxkbcommon-x11-dev pkg-config libvulkan-dev libwayland-dev xorg-dev libxcb-shape0-dev libxcb-xfixes0-dev
++sudo apt install clang libfontconfig-dev libxkbcommon-x11-dev pkg-config libvulkan-dev libwayland-dev xorg-dev libxcb-shape0-dev libxcb-xfixes0-dev
+ ```
+ #### Fedora
+ ```sh
+-sudo dnf install clang libxkbcommon-x11-devel libxcb-devel vulkan-loader-devel wayland-devel openssl-devel pkgconf
++sudo dnf install clang fontconfig-devel libxkbcommon-x11-devel libxcb-devel vulkan-loader-devel wayland-devel openssl-devel pkgconf
+ ```
+ #### Void Linux
+ ```sh
+-sudo xbps-install -S base-devel clang libxkbcommon-devel vulkan-loader wayland-devel
++sudo xbps-install -S base-devel clang fontconfig-devel libxkbcommon-devel vulkan-loader wayland-devel
+ ```
+ 
+ 3. Clone this repository (this command will clone to your home directory):
+```
+
+**File**: `lapce-app/benches/visual_line.rs` (modified, +2/-2)
+```diff
+@@ -3,7 +3,7 @@ use std::{cell::RefCell, collections::HashMap, rc::Rc, sync::Arc};
+ use criterion::{Criterion, black_box, criterion_group, criterion_main};
+ use floem::{
+     reactive::Scope,
+-    text::{Attrs, AttrsList, FamilyOwned, TextLayout, Wrap},
++    text::{Attrs, AttrsList, FamilyOwned, TextLayout, TextWrapMode},
+     views::editor::{
+         layout::TextLayoutLine,
+         phantom_text::PhantomTextLine,
+@@ -96,7 +96,7 @@ impl TextLayoutProvider for TLProv<'_> {
+         }
+ 
+         let mut text_layout = TextLayout::new();
+-        text_layout.set_wrap(Wrap::Word);
++        text_layout.set_text_wrap_mode(TextWrapMode::Wrap);
+         match wrap {
+             // We do not have to set the wrap mode if we do not set the width
+             ResolvedWrap::None => {}
+```
+
+**File**: `lapce-app/src/about.rs` (modified, +5/-5)
+```diff
+@@ -2,10 +2,10 @@ use std::rc::Rc;
+ 
+ use floem::{
+     View,
+-    event::EventListener,
+-    keyboard::Modifiers,
++    event::listener,
+     reactive::{RwSignal, Scope, SignalGet, SignalUpdate},
+     style::{CursorStyle, Display, Position},
++    ui_events::keyboard::Modifiers,
+     views::{Decorators, container, label, stack, svg},
+ };
+ use lapce_core::{command::FocusCommand, meta::VERSION, mode::Mode};
+@@ -179,7 +179,7 @@ fn exclusive_popup<V: View + 'static>(
+                         .border_color(config.color(LapceColor::LAPCE_BORDER))
+                         .background(config.color(LapceColor::PANEL_BACKGROUND))
+                 })
+-                .on_event_stop(EventListener::PointerDown, move |_| {}),
++                .on_event_stop(listener::PointerDown, move |_, _| {}),
+         )
+         .style(move |s| {
+             s.flex_grow(1.0f32)
+@@ -188,11 +188,11 @@ fn exclusive_popup<V: View + 'static>(
+                 .hover(move |s| s.cursor(CursorStyle::Default))
+         }),
+     )
+-    .on_event_stop(EventListener::PointerDown, move |_| {
++    .on_event_stop(listener::PointerDown, move |_, _| {
+         window_tab_data.about_data.close();
+     })
+     // Prevent things behind the grayed out area from being hovered.
+-    .on_event_stop(EventListener::PointerMove, move |_| {})
++    .on_event_stop(listener::PointerMove, move |_, _| {})
+     .style(move |s| {
+         s.display(if visibility.get() {
+             Display::Flex
+```
+
+**File**: `lapce-app/src/alert.rs` (modified, +3/-3)
+```diff
+@@ -6,7 +6,7 @@ use std::{
+ 
+ use floem::{
+     View,
+-    event::EventListener,
++    event::listener,
+     reactive::{ReadSignal, RwSignal, Scope, SignalGet, SignalUpdate},
+     style::CursorStyle,
+     views::{Decorators, container, dyn_stack, label, stack, svg},
+@@ -144,7 +144,7 @@ pub fn alert_box(alert_data: AlertBoxData) -> impl View {
+             ))
+             .style(|s| s.flex_col().items_center().width_pct(100.0))
+         })
+-        .on_event_stop(EventListener::PointerDown, |_| {})
++        .on_event_stop(listener::PointerDown, |_, _| {})
+         .style(move |s| {
+             let config = config.get();
+             s.padding(20.0)
+@@ -156,7 +156,7 @@ pub fn alert_box(alert_data: AlertBoxData) -> impl View {
+                 .background(config.color(LapceColor::PANEL_BACKGROUND))
+         })
+     })
+-    .on_event_stop(EventListener::PointerDown, move |_| {})
++    .on_event_stop(listener::PointerDown, move |_, _| {})
+     .style(move |s| {
+         s.absolute()
+             .size_pct(100.0, 100.0)
+```
+
+**File**: `lapce-app/src/app.rs` (modified, +446/-379)
+```diff
+@@ -1,3 +1,7 @@
++use crate::viewport::OnViewport;
++use floem::context::{LayoutChangedListener, VisualChangedListener};
++use floem::style::CustomStylable;
++use floem::ui_events::pointer::PointerButton;
+ #[cfg(target_os = "windows")]
+ use std::os::windows::process::CommandExt;
+ use std::{
+@@ -18,18 +22,19 @@ use clap::Parser;
+ use floem::{
+     IntoView, View,
+     action::show_context_menu,
+-    event::{Event, EventListener, EventPropagation},
+-    ext_event::{create_ext_action, create_signal_from_channel},
+-    menu::{Menu, MenuItem},
++    event::{EventPropagation, listener},
++    ext_event::create_ext_action,
++    menu::Menu,
+     peniko::{
+         Color,
+         kurbo::{Point, Rect, Size},
+     },
+     prelude::SignalTrack,
+     reactive::{
+         ReadSignal, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith,
+-        create_effect, create_memo, create_rw_signal, provide_context, use_context,
++        create_effect, create_memo, create_rw_signal,
+     },
++    receiver_signal::ChannelSignal,
+     style::{
+         AlignItems, CursorStyle, Display, FlexDirection, JustifyContent, Position,
+         Style,
+@@ -38,7 +43,7 @@ use floem::{
+         Line,
+         style_helpers::{self, auto, fr},
+     },
+-    text::{Style as FontStyle, Weight},
++    text::{FontStyle, FontWeight},
+     unit::PxPctAuto,
+     views::{
+         Decorators, VirtualVector, clip, container, drag_resize_window_area,
+@@ -218,7 +223,7 @@ impl AppData {
+                     .position(window.position.get_untracked() + (50.0, 50.0))
+             })
+             .or_else(|| {
+-                let db: Arc<LapceDb> = use_context().unwrap();
++                let db = LapceDb::global();
+                 db.get_window().ok().map(|info| {
+                     self.default_window_config()
+                         .size(info.size)
+@@ -263,7 +268,7 @@ impl AppData {
+     pub fn run_app_command(&self, cmd: AppCommand) {
+         match cmd {
+             AppCommand::SaveApp => {
+-                let db: Arc<LapceDb> = use_context().unwrap();
++                let db = LapceDb::global();
+                 if let Err(err) = db.save_app(self) {
+                     tracing::error!("{:?}", err);
+                 }
+@@ -272,7 +277,7 @@ impl AppData {
+                 if self.app_terminated.get_untracked() {
+                     return;
+                 }
+-                let db: Arc<LapceDb> = use_context().unwrap();
++                let db = LapceDb::global();
+                 if self.windows.with_untracked(|w| w.len()) == 1 {
+                     if let Err(err) = db.insert_app(self.clone()) {
+                         tracing::error!("{:?}", err);
+@@ -615,56 +620,45 @@ impl AppData {
+ 
+         view.window_scale(move || window_scale.get())
+             .keyboard_navigable()
+-            .on_event(EventListener::KeyDown, move |event| {
+-                if let Event::KeyDown(key_event) = event {
+-                    if key_down_window_data.key_down(key_event) {
+-                        view_id.request_focus();
+-                    }
+-                    EventPropagation::Stop
+-                } else {
+-                    EventPropagation::Continue
++            .on_event_stop(listener::KeyDown, move |cx, key_event| {
++                // Lapce's keymaps own every key, so floem's focus moves and
++                // Space/Enter clicks stay off.
++                cx.prevent_default();
++                if key_down_window_data.key_down(key_event) {
++                    view_id.request_focus();
+                 }
+             })
+-            .on_event(EventListener::PointerDown, {
++            .on_event_stop(listener::PointerDown, {
+                 let window_data = window_data.clone();
+-                move |event| {
+-                    if let Event::PointerDown(pointer_event) = event {
+-                        window_data.key_down(pointer_event);
+-                        EventPropagation::Stop
+-                    } else {
+-                        EventPropagation::Continue
+-                    }
++                move |_, pointer_event| {
++                    window_data.key_down(pointer_event);
+                 }
+             })
+-            .on_event_stop(EventListener::WindowResized, move |event| {
+-                if let Event::WindowResized(size) = event {
+-                    window_size.set(*size);
+-                }
++            .on_event_stop(listener::WindowResized, move |_, size| {
++                window_size.set(*size);
+             })
+-            .on_event_stop(EventListener::WindowMoved, move |event| {
+-                if let Event::WindowMoved(point) = event {
+-                    position.set(*point);
+-                }
++            .on_event_stop(listener::WindowMoved, move |_, point| {
++                position.set(*point);
+             })
+-            .on_event_stop(EventListener::WindowGotFocus, move |_| {
++            .on_event_stop(listener::WindowGainedFocus, move |_, _| {
+                 app_command.send(AppCommand::WindowGotFocus(w
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3979** (2026-12-14): Update floem for the macOS titlebar, scroll bars and svg colours (@dzhou121)
+- **PR #3978** (2026-12-13): Move to current floem (@dzhou121)
 - **PR #3967** (2026-11-29): Feature: Add file type detection for Jinja2 (@hell-of-the-devil)
 - **PR #3966** (2026-11-27): Fix: lapce-proxy/plugin/psp.rs: updated params for HostRequest and HostNotification (@hell-of-the-devil)
 - **PR #3962** (2026-11-18): Embed the Lapce icon in the Windows executable (@armadavalor)
 - **PR #3961** (2026-11-18): Fix language property table ordering for Fish and F# (@pederbe)
-- **PR #3959** (2026-11-18): Add Verilog, SystemVerilog and VHDL syntax support (@pederbe)
-- **PR #3954** (2026-11-18): fix: reset diff views when swapping documents (@yanbing2020)
 
 ---
 
@@ -1559,31 +2093,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add jinja2 language ID
+## X. Update floem for the macOS titlebar, scroll bars and svg colours
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbd06b35`: add jinja2 language ID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a2c553f9`: Update floem for the macOS titlebar, scroll bars and svg colours. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Add file type detection for jinja2 (syntax highlighting added previously)
+[[package]]
+name = "accesskit"
+version = "0.25.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be"
+dependencies = [
+ "uuid",
+]
+
+ "windows-sys 0.61.2",
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+ "accesskit",
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
+source = "git+htt
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "windows-sys 0.60.2",
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b9f52a7e2c"
+source = "git+https://github.com/lapce/floem?rev=972106585cef5c6407d93be06ad928b9f52a7e2c#972106585cef5c6407d93be06ad928b
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbd06b35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a2c553f9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

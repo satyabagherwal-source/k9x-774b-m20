@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T18:34:12.215Z",
-  "total_cycles_completed": 17856,
-  "total_learnings_persisted": 17856,
-  "total_rules_promoted": 15186,
+  "last_updated": "2026-12-14T18:50:21.455Z",
+  "total_cycles_completed": 17858,
+  "total_learnings_persisted": 17858,
+  "total_rules_promoted": 15188,
   "history": [
-    {
-      "timestamp": "2026-12-13T22:46:15.032Z",
-      "repository": "react/metro",
-      "learningId": "learn-github-react-metro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T22:46:18.680Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T22:57:18.247Z",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T18:34:12.215Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:09.617Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T18:50:21.455Z",
+      "repository": "okteto/okteto",
+      "learningId": "learn-github-okteto-okteto",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

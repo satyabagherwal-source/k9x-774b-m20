@@ -18957,3 +18957,5 @@
 | `CYCLE-20261214-G0MB` | `2026-12-14T18:16:08.483Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14027` | Yes (`f68c0348...`) |
 | `CYCLE-20261214-345A` | `2026-12-14T18:34:06.142Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14028` | Yes (`ddbfe17c...`) |
 | `CYCLE-20261214-38TL` | `2026-12-14T18:34:12.201Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14029` | Yes (`8118ae9f...`) |
+| `CYCLE-20261214-NRK3` | `2026-12-14T18:50:09.603Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14030` | Yes (`f27eacc3...`) |
+| `CYCLE-20261214-O0OX` | `2026-12-14T18:50:21.441Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14031` | Yes (`b79834d3...`) |
