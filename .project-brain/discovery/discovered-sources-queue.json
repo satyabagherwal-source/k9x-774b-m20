@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T21:25:59.764Z",
+  "updated_at": "2026-12-14T21:38:10.879Z",
   "stats": {
-    "total_discovered": 18309,
-    "approved_pending_harvest": 17426,
+    "total_discovered": 18311,
+    "approved_pending_harvest": 17428,
     "harvested_count": 0,
     "rejected_count": 883,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17352,
+      "COMMUNITY_AND_EXPERT": 17354,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -396647,6 +396647,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-5E1D32F8CA4B": {
+      "id": "SRC-5E1D32F8CA4B",
+      "url": "https://github.com/matrixorigin/matrixone/blob/88f1d9642ccce83b5c283151d69e37f20c767621/docs/design/reuse-cache-admission.md",
+      "title": "https://github.com/matrixorigin/matrixone/blob/88f1d9642ccce83b5c283151d69e37f20c767621/docs/design/reuse-cache-admission.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T21:38:10.690Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-886C5768FEAB": {
+      "id": "SRC-886C5768FEAB",
+      "url": "https://catalog.example/v1",
+      "title": "https://catalog.example/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T21:38:10.879Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
       }
     }
   }

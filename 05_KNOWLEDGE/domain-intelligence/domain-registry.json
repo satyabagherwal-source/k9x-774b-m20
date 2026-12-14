@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T21:26:01.065Z",
+  "last_updated": "2026-12-14T21:38:13.799Z",
   "total_records": 4092,
   "domains": {
     "A": {
@@ -9907,8 +9907,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "695138ede7e4335e26799eaf2649d344d07e9c92bacc81729c0af3a3409a2e74",
-      "created_at": "2026-12-14T19:02:23.810Z"
+      "content_hash": "f2a94ceb820fe2b3ed48b46f514f100e3930eb9c3d1ed33e9c00a87fb9322b5d",
+      "created_at": "2026-12-14T21:38:13.799Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -14815,8 +14815,8 @@
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "2473c409984315eb684f886111685fe8721678c7ba661af438db9cb400db88c8",
-      "created_at": "2026-12-02T14:47:47.369Z"
+      "content_hash": "8824589f93c4e087e8c9bb8877329866b3ab84d5b0755a66f33bfeb014f81fd1",
+      "created_at": "2026-12-14T21:38:06.731Z"
     },
     "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants",
@@ -42027,8 +42027,8 @@
       "title": "Technical Construction Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-learnings-technical-construction-intelligence-matrixorigi.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "78f0ad6ac0fbbd7389aa0296434013fae348121de2729aa6f7617a6fcb46e35b",
-      "created_at": "2026-12-02T14:47:55.750Z"
+      "content_hash": "b564c424367fee2349d232cb0787e9fee9f4ac58a307c2f7f009475fe1f4eeb1",
+      "created_at": "2026-12-14T21:38:11.831Z"
     },
     "domain_intelligence-architecture-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prof18-feed-flow-core-invariants",

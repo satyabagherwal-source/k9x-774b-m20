@@ -18981,3 +18981,4 @@
 | `CYCLE-20261214-7SIE` | `2026-12-14T21:25:42.038Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13026` | Yes (`34e0cbc8...`) |
 | `CYCLE-20261214-7UMR` | `2026-12-14T21:25:44.787Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14047` | Yes (`77b460bf...`) |
 | `CYCLE-20261214-7WKM` | `2026-12-14T21:25:47.302Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14048` | Yes (`ec89d6e3...`) |
+| `CYCLE-20261214-NQFG` | `2026-12-14T21:38:05.836Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14049` | Yes (`86401687...`) |

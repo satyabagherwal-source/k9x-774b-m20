@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "a4c19d9e",
+    "sourceVersion": "a32ce322",
     "license": "Apache-2.0",
-    "contentHash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
-    "lastHarvestedAt": "2026-12-13T17:30:17.908Z",
+    "contentHash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
+    "lastHarvestedAt": "2026-12-14T21:38:05.842Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {

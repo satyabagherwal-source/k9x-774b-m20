@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T21:25:51.563Z",
-    "lastVerified": "2026-12-14T21:25:51.563Z",
+    "lastChecked": "2026-12-14T21:38:10.114Z",
+    "lastVerified": "2026-12-14T21:38:10.114Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -129,12 +129,12 @@
     "lastVerified": "2026-12-14T08:40:21.038Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T20:38:31.907Z",
-    "lastVerified": "2026-12-14T20:38:31.907Z",
+    "lastChecked": "2026-12-14T21:38:00.373Z",
+    "lastVerified": "2026-12-14T21:38:00.373Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -143,7 +143,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fdb337a3"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1274,9 +1275,9 @@
   "cachix-devenv": {
     "name": "devenv",
     "officialUrl": "https://github.com/cachix/devenv",
-    "lastChecked": "2026-12-13T10:37:16.267Z",
+    "lastChecked": "2026-12-14T21:37:45.380Z",
     "revisionIdentifier": "228d4224",
-    "lastVerified": "2026-12-13T10:37:16.267Z"
+    "lastVerified": "2026-12-14T21:37:45.380Z"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -1621,9 +1622,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-14T14:06:23.769Z",
+    "lastChecked": "2026-12-14T21:37:55.369Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-14T14:06:23.769Z"
+    "lastVerified": "2026-12-14T21:37:55.369Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -3072,13 +3073,13 @@
     "officialUrl": "https://github.com/matrixorigin/matrixone",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T17:30:16.951Z",
-    "lastVerified": "2026-12-13T17:30:16.951Z",
+    "lastChecked": "2026-12-14T21:38:03.787Z",
+    "lastVerified": "2026-12-14T21:38:03.787Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
-    "promotedRulesCount": 0,
+    "contentHash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
+    "promotedRulesCount": 1,
     "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -3648,9 +3649,9 @@
   "agent-field-agentfield": {
     "name": "agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
-    "lastChecked": "2026-12-13T19:53:52.779Z",
+    "lastChecked": "2026-12-14T21:37:52.886Z",
     "revisionIdentifier": "8039fda6",
-    "lastVerified": "2026-12-13T19:53:52.779Z"
+    "lastVerified": "2026-12-14T21:37:52.886Z"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -8341,5 +8342,19 @@
     "lastChecked": "2026-12-14T21:25:30.026Z",
     "revisionIdentifier": "701e8f81",
     "lastVerified": "2026-12-14T21:25:30.026Z"
+  },
+  "booltools-booltools-seo-crawler": {
+    "name": "booltools-seo-crawler",
+    "officialUrl": "https://github.com/booltools/booltools-seo-crawler",
+    "lastChecked": "2026-12-14T21:37:47.861Z",
+    "revisionIdentifier": "e5394ed024",
+    "lastVerified": "2026-12-14T21:37:47.861Z"
+  },
+  "nsh07-tomato": {
+    "name": "Tomato",
+    "officialUrl": "https://github.com/nsh07/Tomato",
+    "lastChecked": "2026-12-14T21:37:50.367Z",
+    "revisionIdentifier": "30d4172b",
+    "lastVerified": "2026-12-14T21:37:50.367Z"
   }
 }

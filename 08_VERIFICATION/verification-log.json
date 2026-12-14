@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-CGYQ",
-    "timestamp": "2026-12-12T14:26:05.666Z",
-    "repository": "facebook/sam3",
-    "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-VGJW",
     "timestamp": "2026-12-12T14:40:51.596Z",
     "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -7490,6 +7475,21 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NQFG",
+    "timestamp": "2026-12-14T21:38:05.836Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

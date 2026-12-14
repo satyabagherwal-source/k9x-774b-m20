@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T21:25:47.321Z",
+  "last_updated": "2026-12-14T21:38:05.855Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
-      "verified_at": "2026-12-13T17:30:17.918Z",
+      "content_hash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
+      "verified_at": "2026-12-14T21:38:05.854Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T17:30:17.918Z"
+      "last_updated": "2026-12-14T21:38:05.854Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",

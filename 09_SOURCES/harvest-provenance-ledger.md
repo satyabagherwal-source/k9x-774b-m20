@@ -19014,3 +19014,4 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1c32b6a5` | Multi-dimensional audit evidence | 2026-12-14T21:25:42.044Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `a9fcf596` | Multi-dimensional audit evidence | 2026-12-14T21:25:44.793Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e8c0ddeb` | Multi-dimensional audit evidence | 2026-12-14T21:25:47.308Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `a32ce322` | Multi-dimensional audit evidence | 2026-12-14T21:38:05.842Z |
