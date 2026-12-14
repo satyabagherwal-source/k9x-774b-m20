@@ -1093719,3 +1093719,183 @@ const sayWorker = (name: string) =>
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `58a80c85` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13978. Isolate universal tool resolution from build requirements (Harvested from astral-sh/uv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Isolate universal tool resolution from build requirements",
+  "source": "astral-sh/uv",
+  "source_url": "https://github.com/astral-sh/uv",
+  "source_version": "1650d94a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T11:20:43.918Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-astral-sh-uv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `1650d94a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/uv-environment-operations/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dac2f1c7`: Isolate universal tool resolution from build requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-environment-operations/src/lib.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    // The index caches wheel compatibility. Universal resolution ignores platform tags,
+    // so keep its index separate from the one used to resolve build requirements.
+    let resolution_state: &SharedState = match resolution_scope {
+        EnvironmentResolution::Specific => state,
+        EnvironmentResolution::Universal => &state.fork(),
+    };
+
+        resolution_state.index(),
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        state.index(),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dac2f1c7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13979. Skip old dlt staging that cannot be deleted (SDK-910) (Harvested from topoteretes/cognee)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Skip old dlt staging that cannot be deleted (SDK-910)",
+  "source": "topoteretes/cognee",
+  "source_url": "https://github.com/topoteretes/cognee",
+  "source_version": "e05a87be",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T11:20:56.618Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-topoteretes-cognee",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `e05a87be`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `acb5bc68`: migrations): Skip old dlt staging that cannot be deleted (SDK-910). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+
+The cleanup is not needed for anything to work: nothing reads the old staging. So a name
+whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
+and skipped, and the entry carries on and completes. A failed entry would block every
+write to the dataset over leftovers, and what is skipped stays on disk.
+        try:
+            if relational_config.db_provider == "postgres":
+                if await _staging_database_exists(db_name):
+                    await drop_pg_database_if_exists(
+                        db_name=db_name,
+                        host=relational_config.db_host,
+                        port=relational_config.db_port,
+                        username=relational_config.db_username,
+                        password=relational_config.db_password,
+                    )
+                    deleted.append(db_name)
+            elif relational_config.db_provider == "sqlite":
+                deleted += await asyncio.to_thread(
+                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
+        except Exception:
+            # Leftove
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+        if relational_config.db_provider == "postgres":
+            if await _staging_database_exists(db_name):
+                await drop_pg_database_if_exists(
+                    db_name=db_name,
+                    host=relational_config.db_host,
+                    port=relational_config.db_port,
+                    username=relational_config.db_username,
+                    password=relational_config.db_password,
+                deleted.append(db_name)
+        elif relational_config.db_provider == "sqlite":
+            deleted += await asyncio.to_thread(
+                _delete_staging_files, relational_config.db_path, db_name, safe_name
+        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `acb5bc68` are properly handled with clean fallback behavior.

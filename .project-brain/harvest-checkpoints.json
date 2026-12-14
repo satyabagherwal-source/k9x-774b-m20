@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T11:05:55.132Z",
+  "last_updated": "2026-12-14T11:20:57.476Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10266,14 +10266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topoteretes-cognee",
-      "content_hash": "fdfe372c8d44695dc4ab4aa868b03e4ebfb853b91c1a402e581df6f0e01e17bb",
-      "verified_at": "2026-12-11T14:10:11.156Z",
+      "content_hash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
+      "verified_at": "2026-12-14T11:20:57.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:10:11.156Z"
+      "last_updated": "2026-12-14T11:20:57.475Z"
     },
     "radix-ui/primitives": {
       "repository": "radix-ui/primitives",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
-      "verified_at": "2026-12-12T16:14:59.516Z",
+      "content_hash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
+      "verified_at": "2026-12-14T11:20:44.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:14:59.516Z"
+      "last_updated": "2026-12-14T11:20:44.749Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -18966,14 +18966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b",
-      "content_hash": "8f264e8aee1bce8be6917905aa9ecf788a1a979250c587c6ff90fc9623695e0f",
-      "verified_at": "2026-12-12T15:17:18.175Z",
+      "content_hash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
+      "verified_at": "2026-12-14T11:20:43.133Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:17:18.175Z"
+      "last_updated": "2026-12-14T11:20:43.133Z"
     },
     "ConceptCountry/qwen-concept-27b": {
       "repository": "ConceptCountry/qwen-concept-27b",

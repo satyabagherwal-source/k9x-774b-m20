@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T11:06:05.990Z",
+  "last_updated": "2026-12-14T11:21:04.424Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146497,6 +146497,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-48E85F-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-M6TD",
+      "directive_title": "Isolate universal tool resolution from build requirements",
+      "source_repo": "astral-sh-uv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M6TD-isolate-universal-tool-resolution-from-build-requirements.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-M3EU",
+      "directive_title": "Skip old dlt staging that cannot be deleted (SDK-910)",
+      "source_repo": "topoteretes/cognee",
+      "source_commit": "e05a87be",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3EU-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7302E0",
+      "directive_title": "Isolate universal tool resolution from build requirements",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-uv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7302E0-isolate-universal-tool-resolution-from-b.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-M8IV",
+      "directive_title": "migrations): Skip old dlt staging that cannot be deleted (SDK-910)",
+      "source_repo": "topoteretes-cognee-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M8IV-migrations-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
     }
   ]
 }

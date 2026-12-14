@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T11:05:55.128Z",
-  "total_cycles_completed": 17780,
-  "total_learnings_persisted": 17780,
-  "total_rules_promoted": 15130,
+  "last_updated": "2026-12-14T11:20:57.472Z",
+  "total_cycles_completed": 17783,
+  "total_learnings_persisted": 17783,
+  "total_rules_promoted": 15132,
   "history": [
-    {
-      "timestamp": "2026-12-13T12:52:33.701Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T13:06:40.651Z",
-      "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T13:21:13.005Z",
-      "repository": "Comfy-Org/Qwen-Image-2.1",
-      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T13:32:55.832Z",
       "repository": "akhilaaa3/Jev-Omni",
@@ -1403,6 +1382,27 @@
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T11:20:43.130Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+      "learningId": "learn-huggingface-autotrust-jev-35b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T11:20:44.746Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T11:20:57.472Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

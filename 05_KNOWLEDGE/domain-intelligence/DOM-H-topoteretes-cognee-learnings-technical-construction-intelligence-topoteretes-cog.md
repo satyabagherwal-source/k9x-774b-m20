@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T02:55:37.106Z",
+  "timestamp": "2026-12-14T11:21:04.246Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topoteretes-cognee-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topoteretes-cognee-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T02:55:37.106Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T11:21:04.246Z`  
 > **Learning ID**: `LEARN-EVO-topoteretes-cognee-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topoteretes-cognee-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source**: github ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
-> **Source Version**: `351fc327`  
+> **Source Version**: `e05a87be`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T02:55:29.816Z  
+> **Timestamp**: 2026-12-14T11:20:55.848Z  
 > **Learning ID**: `learn-github-topoteretes-cognee`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:55:29.810Z  
+> **Harvest Timestamp**: 2026-12-14T11:20:55.842Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `topoteretes/cognee`
-- **Description**: Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
+- **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 33841 stars
+- **Stars / Engagement**: 33995 stars
 
 ---
 
@@ -901,13 +901,13 @@ DOCUMENT_SOURCE_ATTR = "cognee_document_source"
 PIPELINE_SCOPE_ATTR = "cognee_pipeline_scope"
 
 
-def pipeline_name_for_source(source, dataset_name: str) -> str:
+def pipeline_name_for_source(source, dataset_id) -> str:
     from hashlib import sha256
 
     scope = getattr(source, PIPELINE_SCOPE_ATTR, None)
     if not isinstance(scope, str) or not scope:
         return "ingest_dlt_source"
-    digest = sha256(json.dumps([dataset_name, scope]).encode()).hexdigest()[:32]
+    digest = sha256(json.dumps([str(dataset_id), scope]).encode()).hexdigest()[:32]
     return f"ingest_dlt_{digest}"
 
 
@@ -1103,7 +1103,7 @@ __all__ = [
     "is_dlt_sourced",
     "metadata_source",
     "pipeline_name_for_source",
-    "require_document_sync_v
+    "require_document_sync_versi
 ```
 
 ### Core Architecture Module: `cognee-connectors/core/cognee_connectors_core/errors.py`
@@ -1553,8 +1553,174 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `930dbf1f` (2026-12-03)
-**Commit Message**: fix(migrations): Skip the default graph conversion when no database exists (#7025)
+### Incident Patch 1: `acb5bc68` (2026-12-13)
+**Commit Message**: fix(migrations): Skip old dlt staging that cannot be deleted (SDK-910) (#7171)
+
+<!-- .github/pull_request_template.md -->
+
+## Description
+
+Follow-up to the SDK-910 stack (#7090, #7091, #7165), now on `dev`.
+
+The data migration `drop_name_keyed_dlt_staging` deletes the dlt staging
+written under a dataset's name before staging was keyed by dataset id.
+Nothing reads that staging any more, so the cleanup is not needed for
+anything to work.
+
+A failure to delete it (a missing permission, a Postgres session that
+cannot be ended, a read-only staging or pipelines directory) still
+failed the migration entry. A failed entry blocks every write to the
+dataset, or to every dataset in global mode, until someone fixes it, and
+the error says "Writing now would mix id schemes", which does not apply
+here. A review of the stack reproduced this with a pipeline directory
+that could not be deleted.
+
+A name whose staging cannot be deleted is now logged with the error
+(warning, with the traceback) and skipped. The other names are still
+cleaned, and the entry completes. What is skipped stays on disk.
+
+Only this migration changes; every other migration still fails its entry
+on an error.
+
+## Acceptance Criter
+
+**File**: `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py` (modified, +29/-13)
+```diff
+@@ -21,6 +21,11 @@
+ The deleted staging cannot be made again and the release before this one does not need
+ it: it stages a source under the dataset name again on its next sync. So ``downgrade``
+ changes nothing, and is there so that the entries before this one can still be reverted.
++
++The cleanup is not needed for anything to work: nothing reads the old staging. So a name
++whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
++and skipped, and the entry carries on and completes. A failed entry would block every
++write to the dataset over leftovers, and what is skipped stays on disk.
+ """
+ 
+ import asyncio
+@@ -154,21 +159,32 @@ async def migrate(context: MigrationContext) -> None:
+             continue
+         db_name = f"{_FROZEN_STAGING_DB_PREFIX}{safe_name}"
+         deleted = []
+-        if relational_config.db_provider == "postgres":
+-            if await _staging_database_exists(db_name):
+-                await drop_pg_database_if_exists(
+-                    db_name=db_name,
+-                    host=relational_config.db_host,
+-                    port=relational_config.db_port,
+-                    username=relational_config.db_username,
+-                    password=relational_config.db_password,
++        try:
++            if relational_config.db_provider == "postgres":
++                if await _staging_database_exists(db_name):
++                    await drop_pg_database_if_exists(
++                        db_name=db_name,
++                        host=relational_config.db_host,
++                        port=relational_config.db_port,
++                        username=relational_config.db_username,
++                        password=relational_config.db_password,
++                    )
++                    deleted.append(db_name)
++            elif relational_config.db_provider == "sqlite":
++                deleted += await asyncio.to_thread(
++                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+                 )
+-                deleted.append(db_name)
+-        elif relational_config.db_provider == "sqlite":
+-            deleted += await asyncio.to_thread(
+-                _delete_staging_files, relational_config.db_path, db_name, safe_name
++            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++        except Exception:
++            # Leftovers nothing reads: not a reason to fail the entry (module docstring).
++            logger.warning(
++                "Could not delete all of the dlt staging written under the dataset name '%s'; "
++                "it is left in place and nothing reads it. Deleted before the failure: %s",
++                safe_name,
++                ", ".join(deleted) or "nothing",
++                exc_info=True,
+             )
+-        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++            continue
+         if deleted:
+             logger.info(
+                 "Deleted the dlt staging written under the dataset name '%s': %s",
+```
+
+**File**: `cognee/tests/unit/modules/migrations/test_drop_name_keyed_dlt_staging.py` (modified, +40/-7)
+```diff
+@@ -8,6 +8,7 @@
+ import importlib
+ import json
+ import os
++from pathlib import Path
+ from types import SimpleNamespace
+ from unittest.mock import AsyncMock
+ from uuid import UUID, uuid4
+@@ -186,19 +187,51 @@ async def test_on_postgres_a_dataset_without_staging_opens_no_maintenance_connec
+ 
+ 
+ @pytest.mark.asyncio
+-async def test_a_database_that_cannot_be_dropped_fails_the_entry(staging, monkeypatch):
+-    """The runner stamps an entry only when it returns, so the next start tries again."""
++async def test_a_database_that_cannot_be_dropped_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """Nothing reads the old staging, so a failure to delete it is logged and skipped: a
++    failed entry would block every write to the dataset over leftovers. The other names'
++    staging is still deleted."""
+     config = SimpleNamespace(
+         db_provider="postgres", db_host="db", db_port=5432, db_username="u", db_password="p"
+     )
+     monkeypatch.setattr(relational, "get_relational_config", lambda: config)
+-    monkeypatch.setattr(
+-        admin, "drop_pg_database_if_exists", AsyncMock(side_effect=OSError("database in use"))
+-    )
++
++    async def drop(db_name, **kwargs):
++        if db_name == "dlt_database_main_dataset":
++            raise OSError("database in use")
++
++    drop_mock = AsyncMock(side_effect=drop)
++    monkeypatch.setattr(admin, "drop_pg_database_if_exists", drop_mock)
+     monkeypatch.setattr(migration, "_staging_database_exists", AsyncMock(return_value=True))
+ 
+-    with pytest.raises(OSError):
+-        await _migrate(monkeypatch, ["main_dataset"])
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert drop_mock.await_count == 2
++    # The failed name's pipeline directories stay; the other name's go.
++    assert "ingest_dlt_0123" in _names(staging / "pipelines")
++    assert "ingest_dlt_89ab" not in _names(staging / "pipelines")
++
++
++@pytest.mark.asyncio
++async def test_a_staging_file_that_cannot_be_deleted_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """The same on SQLite: a file that cannot be removed stays, the entry completes."""
++    real_unlink = Path.unlink
++
++    def refuse_main(self, *args, **kwargs):
++        if self.name.startswith("dlt_database_main_dataset"):
++            raise PermissionError("read-only")
++        return real_unlink(self, *args, **kwargs)
++
++    monkeypatch.setattr(Path, "unlink", refuse_main)
++
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert "dlt_database_main_dataset" in _names(staging / "databases")
++    assert "dlt_database_other" not in _names(staging / "databases")
+ 
+ 
+ @pytest.mark.asyncio
+```
+
+---
+
+### Incident Patch 2: `7378ac16` (2026-12-13)
+**Commit Message**: fix: Refuse non-public database hosts for network callers (#6898)
 
 <!-- .github/pull_request_template.md -->
 
@@ -1565,917 +1731,630 @@ this PR.
 DO NOT use AI-generated descriptions. We want to understand your thought
 process and reasoning.
 -->
-Linear: SDK-1895. Unblocks the v1.6.12 release PR (#7020), where "Large
-migration compat (postgres-pgvector, v1.2.0 → current)" fails with:
 
-    InvalidCatalogNameError: database "cognee" does not exist
-AssertionError: migrations FAILED for databases: ['default graph store']
+Follow-up to #6588 (SDK-1443), which gated database connection-string
+ingestion and protected cognee's own databases.
 
-**Cause.** `_migrate_default_graph_store` (added in 087c3dd37) opens the
-default Postgres graph on every migration run under access control, to
-convert it to the `kg_*` tables. The connection is built from host,
-port, username, password and `GRAPH_DATABASE_NAME`. With no name set,
-Postgres opens the database named after the user. A deployment whose
-datasets each have their own graph database never needed that database,
-so it may not exist. The step caught the error and reported a failed
-migration.
+That left a gap. With `ALLOW_DATABASE_INGESTION=true`, an API caller
+could still reach any other database on the server's internal network,
+because the connection is made from the server. Our cloud needs the
+switch on so users can ingest their own databases, and those are on the
+public internet.
 
-**Effect outside CI.** Writes are not blocked, because only failed
-dataset ids block a write.
+SDK-1444 first proposed an `ALLOWED_DATABASE_HOSTS` allowlist. A fixed
+list of hosts cannot serve users who bring arbitrary databases, so this
+PR makes "public servers only" the default rule for network callers,
+with one opt-in setting for deployments that need their own network.
 
-**File**: `cognee/modules/migrations/runner.py` (modified, +16/-2)
+### What changes
+
+- **Public servers only for network callers, by default.** For an API
+request or an MCP call over sse / streamable http, every address the
+host resolves to must be globally 
+
+**File**: `.env.template` (modified, +15/-0)
 ```diff
-@@ -514,6 +514,11 @@ async def _migrate_default_graph_store() -> dict | None:
-     for good. ``convert_schema`` returns at once for a schema that is converted, so this
-     runs on every migration run. Returns a failure summary, or None.
- 
-+    Without ``GRAPH_DATABASE_NAME`` Postgres opens the database named after the user. A
-+    deployment whose datasets each have their own graph may have no such database: no
-+    release created tables there, so there is nothing to convert. A database that is
-+    named and missing is still a failure, since the name may be mistyped.
-+
-     An engine this run opens is taken out of the engine cache again: under access control
-     nothing else may ask for the default graph, and the cache would keep its connection
-     pool. An engine that was cached before stays.
-@@ -523,7 +528,8 @@ async def _migrate_default_graph_store() -> dict | None:
-         get_graph_context_config,
-     )
- 
--    if get_graph_config().graph_database_provider not in ("postgres", "postgres_demo"):
-+    graph_config = get_graph_config()
-+    if graph_config.graph_database_provider not in ("postgres", "postgres_demo"):
-         return None
-     from cognee.infrastructure.databases.graph.get_graph_engine import graph_engine_cache
-     from cognee.modules.migrations.versions import postgres_graph_kg_tables
-@@ -536,7 +542,15 @@ async def _migrate_default_graph_store() -> dict | None:
-         # An adapter another package registered for the provider keeps its tables.
-         if _is_postgres_demo(graph_engine):
-             await postgres_graph_kg_tables.convert_schema(graph_engine.engine)
--    except Exception:
-+    except Exception as error:
-+        # SQLSTATE 3D000 is invalid_catalog_name: the database does not exist.
-+        if getattr(error, "sqlstate", None) == "3D000" and not graph_config.graph_database_name:
-+            logger.info(
-+                "No default graph database to convert: GRAPH_DATABASE_NAME is not set and "
-+                "the database Postgres opens instead does not exist (%s).",
-+                error,
-+            )
-+            return None
-         logger.exception("Migrating the default graph store failed; retried on the next run.")
-         return {"database": "default graph store", "result": "failed"}
-     finally:
+@@ -588,12 +588,27 @@ HASH_API_KEY="False"
+ # DatabaseIngestionDisabled): their callers are whoever can reach them. Set true
+ # to allow it for network callers you trust, false to refuse it everywhere (any
+ # value other than true, 1, yes or on refuses it).
++# Network callers reach only databases on public servers: a host that is, or
++# resolves to, a loopback, private, link-local, carrier-grade NAT or reserved
++# address is refused (422 DatabaseSourceRefused), so nothing on this server's own
++# network is reachable through the switch. The SDK, CLI and MCP server over stdio
++# keep localhost and private addresses; use them to ingest an internal database,
++# or set ALLOW_PRIVATE_DATABASE_HOSTS below.
+ # Connection strings that point at cognee's own storage are always
+ # refused: SQLite files in its roots, strings carrying cognee's own database
+ # credentials, and hosts resolving to one of its servers (best-effort: not every
+ # address of a host can be known, so keep cognee's databases behind a password
+ # and egress rules). A sqlite:/// path must be an existing file.
+ # ALLOW_DATABASE_INGESTION=true
++# Lets network callers also ingest databases on this server's own network: loopback,
++# private (10/8, 172.16/12, 192.168/16, IPv6 unique-local) and carrier-grade NAT
++# (100.64/10, Tailscale) addresses. For a self-hosted deployment whose source
++# databases sit on localhost, the compose network or a private link. Off by default,
++# and only read when ALLOW_DATABASE_INGESTION=true. Anyone who can call the server
++# can then connect to any database it reaches, so the API server warns at startup.
++# Link-local (the cloud metadata address), reserved and unspecified addresses and
++# cognee's own storage stay refused.
++# ALLOW_PRIVATE_DATABASE_HOSTS=true
+ # Raw Cypher search (CYPHER, NATURAL_LANGUAGE) is off by default: it lets any user with read
+ # access to a dataset run arbitrary graph queries, up to remote code execution on the server.
+ # Enable it only when every user of this deployment is trusted.
 ```
 
-**File**: `cognee/tests/unit/modules/migrations/test_database_migrations.py` (modified, +51/-2)
+**File**: `cognee/api/client.py` (modified, +4/-0)
 ```diff
-@@ -703,7 +703,7 @@ def _patch_graph_engine_cache(monkeypatch, cached_before: bool) -> list[dict]:
-     return evicted
+@@ -172,6 +172,10 @@ async def lifespan(app: FastAPI):
+             "(set ACCEPT_LOCAL_FILE_PATH=true to allow them)"
+         )
+ 
++    from cognee.tasks.ingestion.create_dlt_source import warn_if_private_database_hosts_allowed
++
++    warn_if_private_database_hosts_allowed()
++
+     # Emit a clear startup message for docker logs
+     logger.info("Backend server has started")
+ 
+```
+
+**File**: `cognee/api/v1/add/add.py` (modified, +6/-2)
+```diff
+@@ -155,8 +155,12 @@ async def add(
+           made from the machine running cognee: the SDK, CLI and MCP server ingest a
+           database by default, the API server refuses it (422
+           ``DatabaseIngestionDisabled``) unless ``ALLOW_DATABASE_INGESTION=true``, and
+-          ``false`` refuses it everywhere. Cognee's own databases are refused whatever
+-          the setting, and a sqlite:/// path must be an existing file.
++          ``false`` refuses it everywhere. A network caller (the API, MCP over sse /
++          http) may reach only a database on a public server, or also one on a
++          private address with ``ALLOW_PRIVATE_DATABASE_HOSTS=true``; the SDK, CLI and
++          MCP over stdio always reach ``localhost`` and private addresses. Cognee's own databases
++          are refused whatever the setting, and a sqlite:/// path must be an existing
++          file.
+         - **Lists**: Multiple files or text strings in a single call
+ 
+     Supported File Formats:
+```
+
+**File**: `cognee/api/v1/add/routers/get_add_router.py` (modified, +11/-3)
+```diff
+@@ -66,7 +66,10 @@ async def add(
+                 "require ALLOW_HTTP_REQUESTS=true on the server), or a database "
+                 "connection string (postgresql://, mysql://, sqlite:///, ...), refused "
+                 "over the API with 422 DatabaseIngestionDisabled unless the server sets "
+-                "ALLOW_DATABASE_INGESTION=true. Combined with "
++                "ALLOW_DATABASE_INGESTION=true, and then only for a database on a "
++                "public server, or on a private address when the server also sets "
++                "ALLOW_PRIVATE_DATABASE_HOSTS=true (422 DatabaseSourceRefused "
++                "otherwise). Combined with "
+                 "'data': uploads come first, then these entries; labels and "
+                 "external_metadata pair with that combined order. Empty entries are "
+                 "ignored."
+@@ -160,8 +163,13 @@ async def add(
+             read with the server's own network position. Disabled over the API by
+             default: the request fails with 422 DatabaseIngestionDisabled unless the
+             server sets ALLOW_DATABASE_INGESTION=true (the SDK, CLI and MCP server
+-            ingest databases without the setting). Cognee's own databases are refused
+-            either way, and a sqlite:/// path must be an existing file.
++            ingest databases without the setting). With the setting on, the API admits
++            only a database on a public server: a host that is, or resolves to, a
++            loopback, private or otherwise non-public address fails with 422
++            DatabaseSourceRefused, unless the server also sets
++            ALLOW_PRIVATE_DATABASE_HOSTS=true, which admits loopback and private
++            addresses. Cognee's own databases are refused either way, and a
++            sqlite:/// path must be an existing file.
+           At least one of data or raw_data is required. Uploads come first, then
+           raw_data entries; labels and external_metadata pair with that combined order.
+         - **labels** (Optional[str]): JSON array of per-item labels, e.g.
+```
+
+**File**: `cognee/api/v1/remember/routers/get_remember_router.py` (modified, +13/-4)
+```diff
+@@ -135,7 +135,10 @@ async def remember(
+                 "ALLOW_HTTP_REQUESTS=true on the server), or a database connection "
+                 "string (postgresql://, mysql://, sqlite:///, ...), refused over the "
+                 "API with 422 DatabaseIngestionDisabled unless the server sets "
+-                "ALLOW_DATABASE_INGESTION=true. Combined with 'data': "
++                "ALLOW_DATABASE_INGESTION=true, and then only for a database on a "
++                "public server, or on a private address when the server also sets "
++                "ALLOW_PRIVATE_DATABASE_HOSTS=true (422 DatabaseSourceRefused "
++                "otherwise). Combined with 'data': "
+                 "uploads come first, then these entries; labels and external_metadata "
+                 "pair with that combined order. Empty entries are ignored. With "
+                 "content_type='code' every entry is a repository spec (git URL or "
+@@ -340,8 +343,13 @@ async def remember(
+           ingestion is disabled over the API by default: the request fails with
+           422 DatabaseIngestionDisabled unless the server sets
+           ALLOW_DATABASE_INGESTION=true (the SDK, CLI and MCP server ingest databases
+-          without the setting); cognee's own databases are refused either way, and a
+-          sqlite:/// path must be an existing file. Uploads come first,
++          without the setting). With the setting on, the API admits only a database
++          on a public server: a host that is, or resolves to, a loopback, private or
++          otherwise non-public address fails with 422 DatabaseSourceRefused, unless
++          the server also sets ALLOW_PRIVATE_DATABASE_HOSTS=true, which admits
++          loopback and private addresses. Cognee's
++          own databases are refused either way, and a sqlite:/// path must be an
++          existing file. Uploads come first,
+           then raw_data entries; labels and external_metadata pair with that combined
+           order. Normal ingestion only — rejected with content_type. At least one of data
+           or raw_data is required for normal ingestion.
+@@ -404,7 +412,8 @@ async def remember(
+           the server sets ACCEPT_LOCAL_FILE_PATH=true)
+         - **422 Unprocessable Content**: A database connection string in raw_data while
+           ALLOW_DATABASE_INGESTION is unset or false (DatabaseIngestionDisabled), or one
+-          that names cognee's own storage (DatabaseSourceRefused, SqliteSourceRefused)
++          that names cognee's own storage or a server that is not public
++          (DatabaseSourceRefused, SqliteSourceRefused)
+         - **403 Forbidden**: A server-side path in raw_data while ACCEPT_LOCAL_FILE_PATH is
+           unset or false (IngestionError naming the setting)
+         - **409 Conflict**: Error during processing
+```
+
+**File**: `cognee/tasks/ingestion/create_dlt_source.py` (modified, +147/-23)
+```diff
+@@ -1,4 +1,5 @@
+ import csv
++import ipaddress
+ import os
+ import re
+ 
+@@ -57,7 +58,9 @@ def create_dlt_source_from_connection_string(
+     the staging tables dlt creates carry no key constraints to reflect them from.
+ 
+     The connection is opened here: ``sql_database`` connects and reflects the schema
+-    when it is built. Driver errors are reported by class only — the driver message
++    when it is built. For a network caller it connects to the address
++    :func:`_require_foreign_database_server` checked (see :func:`_pin_to_addresses`);
++    a local caller's connection string reaches the driver as written. Driver errors are reported by class only — the driver message
+     names the target and says whether it refused, timed out or rejected the
+     credentials, which would make this call a scanner for every server it can reach.
+     The full error is logged.
+@@ -66,16 +69,20 @@ def create_dlt_source_from_connection_string(
+     from dlt.sources.sql_database import sql_database
+ 
+     from cognee.exceptions import CogneeValidationError
++    from cognee.modules.operations import is_remote_caller
+ 
+     _require_database_ingestion_allowed()
+     apply_dlt_runtime_defaults()
++    engine_kwargs: dict = {}
+     if connection_string.startswith("sqlite:///"):
+         connection_string = _allowed_sqlite_connection_string(connection_string)
+     else:
+-        _require_foreign_database_server(connection_string)
++        addresses = _require_foreign_database_server(connection_string)
++        if is_remote_caller():
++            connection_string, engine_kwargs = _pin_to_addresses(connection_string, addresses)
+ 
+     try:
+-        return _build_sql_source(sql_database, sqlalchemy, connection_string, query)
++        return _build_sql_source(sql_database, sqlalchemy, connection_string, query, engine_kwargs)
+     except CogneeValidationError:
+         raise
+     except Exception as error:
+@@ -92,7 +99,17 @@ def create_dlt_source_from_connection_string(
+         ) from error
  
  
--def _patch_default_graph(monkeypatch, provider: str, engine):
-+def _patch_default_graph(monkeypatch, provider: str, engine, database_name: str = "graphs"):
-     from types import SimpleNamespace
+-def _build_sql_source(sql_database, sqlalchemy, connection_string: str, query: str | None):
++def _build_sql_source(
++    sql_database, sqlalchemy, connection_string: str, query: str | None, engine_kwargs: dict
++):
++    # The pin travels in an engine built here: dlt takes an engine as credentials
++    # across its whole supported range, and its ``engine_kwargs`` only in later
++    # releases. NullPool, so no idle connection to the source outlives its use.
++    credentials = (
++        sqlalchemy.create_engine(connection_string, poolclass=sqlalchemy.NullPool, **engine_kwargs)
++        if engine_kwargs
++        else connection_string
++    )
+     if query:
+         table_name, where_clause = _parse_sql_query(query)
+         schema_name, bare_table_name = _split_schema_and_table(table_name)
+@@ -104,7 +121,7 @@ def query_adapter_callback(q, table):
+             return q
  
-     from cognee.infrastructure.databases.graph import config as graph_config
-@@ -713,7 +713,9 @@ def _patch_default_graph(monkeypatch, provider: str, engine):
-     monkeypatch.setattr(
-         graph_config,
-         "get_graph_config",
--        lambda: SimpleNamespace(graph_database_provider=provider),
-+        lambda: SimpleNamespace(
-+            graph_database_provider=provider, graph_database_name=database_name
-+        ),
+         source_kwargs = {
+-            "credentials": connection_string,
++            "credentials": credentials,
+             "table_names": [bare_table_name],
+             "query_adapter_callback": query_adapter_callback,
+             "resolve_foreign_keys": True,
+@@ -114,7 +131,7 @@ def query_adapter_callback(q, table):
+ 
+         source = sql_database(**source_kwargs)
+     else:
+-        source = sql_database(credentials=connection_string, resolve_foreign_keys=True)
++        source = sql_database(credentials=credentials, resolve_foreign_keys=True)
+ 
+     setattr(source, SOURCE_LABEL_ATTR, _database_label(connection_string))
+     return source
+@@ -187,6 +204,24 @@ def _allowed_sqlite_connection_string(connection_string: str) -> str:
+ 
+ 
+ ALLOW_DATABASE_INGESTION_ENV = "ALLOW_DATABASE_INGESTION"
++ALLOW_PRIVATE_DATABASE_HOSTS_ENV = "ALLOW_PRIVATE_DATABASE_HOSTS"
++
++# What ``ALLOW_PRIVATE_DATABASE_HOSTS`` admits for network callers: loopback, the
++# private IPv4 ranges, carrier-grade NAT (Tailscale) and IPv6 unique-local.
++# Link-local (the cloud metadata address), reserved, multicast and unspecified
++# addresses stay refused whatever the setting: no database lives there.
++_PRIVATE_NETWORKS = tuple(
++    ipaddress.ip_network(network)
++    for network in (
++        "127.0.0.0/8",
++        "10.0.0.0/8",
++        "172.16.0.0/12",
++        "192.168.0.0/16",
++        "100.64.0.0/10",
++        "::1/128",
++        "fc00::/7",
++    )
++)
+ 
+ # Default ports of the network schemes ``DB_CONNECTION_PATTERNS`` accepts, for
+ # comparing a connection string that omits its port with cognee's own servers.
+@@ -242,6 +277,30 @@ def _require_database_ingestion_allowed() -> None:
+         )
+ 
+ 
++def _private_database_hosts_allowed() -> bool:
++    """Whether network callers may ingest databases on this server's own network.
++
++    Off unless ``ALLOW_PRIVATE_DATABASE_HOSTS`` is a recognised true value. It
++    only matters where ``ALLOW_DATABASE_INGESTION`` already admits network callers.
++    """
++    from cognee.tasks.web_scraper.ssrf_protection import opt_in_setting
++
++    return opt_in_setting(ALLOW
+```
+
+**File**: `cognee/tasks/web_scraper/ssrf_protection.py` (modified, +14/-6)
+```diff
+@@ -127,16 +127,24 @@ def require_http_requests_allowed_for(data) -> None:
+         require_http_requests_allowed()
+ 
+ 
+-def _is_blocked_ip(ip: ipaddress._BaseAddress) -> bool:
+-    """Return True if ``ip`` is not a routable, public address."""
++def is_blocked_ip(ip: ipaddress._BaseAddress) -> bool:
++    """Return True if ``ip`` is not a routable, public address.
++
++    An IPv4-mapped IPv6 address is judged as its IPv4 address. ``is_global`` adds
++    what the named ranges miss: the carrier-grade NAT range ``100.64.0.0/10``,
++    which is neither private nor public.
++    """
++    if ip.version == 6 and ip.ipv4_mapped is not None:
++        ip = ip.ipv4_mapped
+     return (
+-        ip.is_private
++        not ip.is_global
++        or ip.is_private
+         or ip.is_loopback
+         or ip.is_link_local
+         or ip.is_reserved
+         or ip.is_multicast
+         or ip.is_unspecified
+-        # IPv6 site-local (deprecated) and IPv4-mapped IPv6 that decodes to a blocked v4.
++        # IPv6 site-local (deprecated).
+         or getattr(ip, "is_site_local", False)
      )
  
-     monkeypatch.setattr(graph_config, "get_graph_context_config", lambda: {"graph": "default"})
-@@ -782,3 +784,50 @@ async def opened():
-     _patch_default_graph(monkeypatch, "ladybug", None)
-     monkeypatch.setattr(runner, "get_graph_engine", opened)
-     assert asyncio.run(runner._migrate_default_graph_store()) is None
+@@ -187,7 +195,7 @@ async def validate_outbound_url(url: str) -> None:
+         literal_ip = None
+ 
+     if literal_ip is not None:
+-        if _is_blocked_ip(literal_ip):
++        if is_blocked_ip(literal_ip):
+             raise SSRFProtectionError(
+                 f"URL host '{host}' points to a non-public address and is blocked."
+             )
+@@ -202,7 +210,7 @@ async def validate_outbound_url(url: str) -> None:
+         raise SSRFProtectionError(f"Could not resolve URL host '{host}'.")
+ 
+     for ip in resolved_ips:
+-        if _is_blocked_ip(ip):
++        if is_blocked_ip(ip):
+             raise SSRFProtectionError(
+                 f"URL host '{host}' resolves to a non-public address ({ip}) and is blocked."
+             )
+```
+
+**File**: `cognee/tests/unit/tasks/ingestion/test_database_source_refusal.py` (modified, +281/-2)
+```diff
+@@ -1,5 +1,6 @@
+-"""Connection-string sources: the ALLOW_DATABASE_INGESTION switch, and network
+-databases that resolve to a server cognee itself uses."""
++"""Connection-string sources: the ALLOW_DATABASE_INGESTION switch, network
++databases that resolve to a server cognee itself uses, and the public-servers-only
++rule for network callers."""
+ 
+ from contextlib import nullcontext
+ from ipaddress import ip_address
+@@ -20,8 +21,11 @@
+     operation_origin_scope,
+     remote_caller_scope,
+ )
++from cognee.tasks.ingestion import create_dlt_source
+ from cognee.tasks.ingestion.create_dlt_source import (
+     ALLOW_DATABASE_INGESTION_ENV,
++    ALLOW_PRIVATE_DATABASE_HOSTS_ENV,
++    _pin_to_addresses,
+     _require_database_ingestion_allowed,
+     _require_foreign_database_server,
+     _same_machine,
+@@ -30,6 +34,8 @@
+ 
+ # TEST-NET-3 (RFC 5737): numeric, so resolving it needs no DNS.
+ FOREIGN = "203.0.113.5"
++# A globally routable address, also numeric. Nothing here connects to it.
++PUBLIC = "8.8.8.8"
+ 
+ 
+ @pytest.fixture
+@@ -38,6 +44,9 @@ def servers(monkeypatch):
+     pgvector on 127.0.0.2:5433 (by URL, as vec/vecpass), session cache on
+     127.0.0.3 (default port, as c/c); graph with a user but no password."""
+     monkeypatch.delenv(ALLOW_DATABASE_INGESTION_ENV, raising=False)
++    monkeypatch.delenv(ALLOW_PRIVATE_DATABASE_HOSTS_ENV, raising=False)
++    # Resolving the runner's own hostname takes 35 seconds on macOS CI.
++    monkeypatch.setattr(create_dlt_source, "_this_machine_addresses", frozenset)
+     monkeypatch.setattr(
+         relational_config,
+         "get_relational_config",
+@@ -255,3 +264,273 @@ def test_switch_off_refuses_every_connection_string(servers, monkeypatch, value,
+ 
+     assert f"ALLOW_DATABASE_INGESTION={value.strip()};" in error.value.message
+     assert "Set ALLOW_DATABASE_INGESTION=true" in error.value.message
++
++
++def _resolve_example_host_to(monkeypatch, addresses):
++    """Make ``db.example.com`` resolve to ``addresses``; other hosts resolve as usual."""
++    resolve = create_dlt_source._resolved_addresses
++    monkeypatch.setattr(
++        create_dlt_source,
++        "_resolved_addresses",
++        lambda host: addresses if host == "db.example.com" else resolve(host),
++    )
++
++
++@pytest.fixture
++def network_caller(servers, monkeypatch):
++    """A network caller on a server that lets its callers ingest databases."""
++    monkeypatch.setenv(ALLOW_DATABASE_INGESTION_ENV, "true")
++    with remote_caller_scope():
++        yield
 +
 +
 +@pytest.mark.parametrize(
-+    "database_name, expected",
++    "host",
 +    [
-+        ("", None),
-+        ("graphs", {"database": "default graph store", "result": "failed"}),
++        "127.0.0.9",
++        "10.0.4.17",
++        "172.16.0.5",
++        "192.168.1.20",
++        "169.254.169.254",
++        "100.64.0.1",
++        FOREIGN,
++        "[::1]",
++        "[fd00::5]",
++        "[fe80::1]",
++        "[::ffff:10.0.4.17]",
++        "2130706433",
++        "0x7f.0.0.9",
++    ],
++    ids=[
++        "loopback",
++        "private-10",
++        "private-172",
++        "private-192",
++        "cloud-metadata",
++        "carrier-grade-nat",
++        "reserved",
++        "ipv6-loopback",
++        "ipv6-unique-local",
++        "ipv6-link-local",
++        "ipv4-mapped-private",
++        "decimal-loopback",
++        "hex-loopback",
 +    ],
 +)
-+def test_missing_default_graph_database_is_skipped_only_when_no_name_is_set(
-+    monkeypatch, database_name, expected
++def test_network_callers_are_refused_non_public_hosts(network_caller, host):
++    """Port 6543 is not one of cognee's, so only the public-servers rule refuses these.
++    The numeric spellings are not IP literals but resolve to loopback."""
++    with pytest.raises(CogneeValidationError, match="only databases on public servers"):
++        create_dlt_source_from_connection_string(f"postgresql://u:p@{host}:6543/shop")
++
++
++def test_network_callers_are_refused_a_host_with_any_non_public_address(
++    network_caller, monkeypatch
 +):
-+    """Without GRAPH_DATABASE_NAME Postgres opens the database named after the user. When
-+    that database does not exist no release created tables in it, so there is nothing to
-+    convert. A database that is named and missing may be a mistyped name: that fails."""
-+    InvalidCatalogNameError = pytest.importorskip("asyncpg.exceptions").InvalidCatalogNameError
++    _resolve_example_host_to(monkeypatch, [PUBLIC, "10.0.4.17"])
 +
-+    from cognee.modules.migrations import runner
-+
-+    _patch_default_graph(monkeypatch, "postgres", None, database_name=database_name)
-+    evicted = _patch_graph_engine_cache(monkeypatch, cached_before=False)
-+
-+    async def missing_database():
-+        raise InvalidCatalogNameError('database "cognee" does not exist')
-+
-+    monkeypatch.setattr(runner, "get_graph_engine", missing_database)
-+    assert asyncio.run(runner._migrate_default_graph_store()) == expected
-+    assert evicted == [{"graph": "default"}]
++    with pytest.raises(CogneeValidationError, match="only databases on public servers"):
++        _require_foreign_database_server("postgresql://u:p@db.example.com/shop")
 +
 +
-+def test_another_error_fails_the_default_graph_when_no_name_is_set(monkeypatch):
-+    """Only a missing database is skipped: a refused login is a failure with or without
-+    GRAPH_DATABASE_NAME."""
-+    InvalidPasswordError = pytest.importorskip("asyncpg.exceptions").InvalidPasswordError
++def test_network_callers_learn_nothing_from_an_unresolvable_host(network_caller):
++    """The same refusal as a private address: no probe of internal DNS names."""
++    with pytest.raises(CogneeValidationError, match="only databases on public servers") as error:
++        create_dlt_source_from_connection_string("postgresql://u:p@no-such-host.invalid/db")
 +
-+    from cognee.modules.migrations import runner
++    assert "no-such-host" not in error.value.message
 +
-+    _patch_default_graph(monkeypatch, "postgres", None, database_name="")
 +
-+    async def refused():
-+        raise InvalidPasswordError("password authentication failed")
++def test_network_callers_are_admitted_public_hosts(network_caller, monkeypatch):
++    assert _require_foreign_database_server(f"postgresql://u:p@{PUBLIC}/shop") == [PUBLIC]
 +
-+    monkeypatch.setattr(runner, "get_graph_engine", refused)
-+    assert asyncio.run(runner._migrate_default_graph_store()) == {
-+        "database": "default graph store",
-+        "result": "failed",
-+    }
++    _resolve_example_host_to(monkeypatch, ["8.8.4.4", PUBLIC])
++    assert _require_foreign_database_server("postgresql://u:p@db.example.com/shop") == [
++        "8.8.4.4",
++        PUBLIC,
++    ]
++
++
++@pytest.mark.parametrize(
++    "host, address",
++    [
++        ("127.0.0.9", "127.0.0.9"),
++        ("10.0.4.17", "10.0.4.17"),
++        ("172.16.0.5", "172.16.0.5"),
++        ("192.168.1.20", "192.168.1.20
 ```
 
 ---
 
-### Incident Patch 2: `915a4859` (2026-12-03)
-**Commit Message**: fix(storage): Preserve rows during vector rewrites (SDK-1613) (#6979)
+### Incident Patch 3: `faf82f4c` (2026-12-13)
+**Commit Message**: fix(migrations): Skip old dlt staging that cannot be deleted (SDK-910)
 
-<!-- .github/pull_request_template.md -->
+drop_name_keyed_dlt_staging deletes the dlt staging written under a dataset's name before staging was keyed by id. Nothing reads that staging any more, so the cleanup is not needed for anything to work. A failure to delete it (a permission, a Postgres session that cannot be ended, a read-only directory) still failed the entry, and a failed entry blocks every write to the dataset, or to every dataset in global mode, with a message about mixed id schemes that does not apply.
 
-## Description
+A name whose staging cannot be deleted is now logged with the error and skipped; the other names are still cleaned and the entry completes. What is skipped stays on disk.
 
-Linear: SDK-1613 (follow-up to a review of #6928 and the PRs stacked on
-it)
+Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
 
-### Where this sits in the stack
-Based on #6949, so its diff shows this change only.
-
-### Fixes
-1. **The LanceDB precision rewrite could lose a concurrent write.** It
-committed its overwrite first and checked for other writers afterwards,
-when a concurrent write was already replaced and its restore could fail.
-**Fix:** the rewrite commits once, against the version it read. Lance
-refuses the commit if anything was committed since, so the newer version
-stays live and the rewrite raises to be run again.
-2. **Re-embedding with a shorter routing width lost the dataset's
-routing rows.** With `DatasetRoute_text` in
-`VECTOR_COLLECTION_DIMENSIONS`, the routing width check always passed.
-Re-embedding removed the dataset's routes, then failed to write shorter
-ones into the full-width shared collection.
-**Fix:** routing compares the routing collection with its setting, so a
-width mismatch turns routing off. Re-embedding shortens the shared
-collection in place, before staging, keeping the ot
-
-**File**: `cognee/infrastructure/databases/vector/lancedb/LanceDBAdapter.py` (modified, +22/-16)
+**File**: `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py` (modified, +29/-13)
 ```diff
-@@ -62,9 +62,9 @@
-     evolve_payload_schema,
-     relax_nullability,
- )
--from cognee_db_workers.lancedb_vector_precision import (
--    needs_rewrite,
--    rewrite_vector_precision,
-+from cognee_db_workers.lancedb_vector_shortening import (
-+    needs_shortening,
-+    shorten_vectors,
- )
+@@ -21,6 +21,11 @@
+ The deleted staging cannot be made again and the release before this one does not need
+ it: it stages a source under the dataset name again on its next sync. So ``downgrade``
+ changes nothing, and is there so that the entries before this one can still be reverted.
++
++The cleanup is not needed for anything to work: nothing reads the old staging. So a name
++whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
++and skipped, and the entry carries on and completes. A failed entry would block every
++write to the dataset over leftovers, and what is skipped stays on disk.
+ """
  
- from ..collection_vector_length import (
-@@ -604,6 +604,14 @@ async def create_collection(
-                         exist_ok=True,
-                     )
- 
-+    async def get_collection_vector_size(self, collection_name: str) -> int | None:
-+        """Return the named collection's stored width, if it exists."""
+ import asyncio
+@@ -154,21 +159,32 @@ async def migrate(context: MigrationContext) -> None:
+             continue
+         db_name = f"{_FROZEN_STAGING_DB_PREFIX}{safe_name}"
+         deleted = []
+-        if relational_config.db_provider == "postgres":
+-            if await _staging_database_exists(db_name):
+-                await drop_pg_database_if_exists(
+-                    db_name=db_name,
+-                    host=relational_config.db_host,
+-                    port=relational_config.db_port,
+-                    username=relational_config.db_username,
+-                    password=relational_config.db_password,
 +        try:
-+            collection = await self.get_collection(collection_name)
-+        except CollectionNotFoundError:
-+            return None
-+        return await self._stored_length(collection)
-+
-     @staticmethod
-     async def _stored_length(collection) -> int | None:
-         """The length of a table's ``vector`` column."""
-@@ -1092,25 +1100,23 @@ async def _compact_collection(
-         )
-         return {**(stats or {}), **(pruned or {})}
- 
--    async def rewrite_vector_precision(self, collection_name: str, value_type: str) -> dict:
--        """Store one collection's vectors as ``value_type`` (``"float16"`` / ``"float32"``).
--
--        Rewrites the table as a new version and checks it holds the old one's ids, under
--        ``VECTOR_DB_LOCK`` (see ``cognee_db_workers.lancedb_vector_precision``). A table
--        already at that precision costs one schema read. Returns the stats dict.
--        """
--        collection = await self.get_collection(collection_name)
--        if not needs_rewrite(await collection.schema(), getattr(pa, value_type)()):
--            return {"rows": None, "rewritten": False}
-+    async def shorten_collection_vectors(self, collection_name: str, dimensions: int) -> None:
-+        """Shorten an existing collection while keeping its stored precision."""
-+        try:
-+            collection = await self.get_collection(collection_name)
-+        except CollectionNotFoundError:
-+            return
-+        if not needs_shortening(await collection.schema(), dimensions):
-+            return
-         self._require_lance_core()
-         async with self.VECTOR_DB_LOCK:
-             if self._subprocess_mode:
--                return await collection.rewrite_vector_precision(value_type)
-+                await collection.shorten_vectors(dimensions)
-+                return
-             await collection.checkout_latest()
-             dataset = await open_as_lance(collection)
--            stats = await _in_thread_to_its_end(rewrite_vector_precision, dataset, value_type)
-+            await _in_thread_to_its_end(shorten_vectors, dataset, dimensions)
-             await collection.checkout_latest()
--            return stats
- 
-     async def _prune_collection(self, collection, retention_seconds: int, max_versions: int):
-         if self._subprocess_mode:
++            if relational_config.db_provider == "postgres":
++                if await _staging_database_exists(db_name):
++                    await drop_pg_database_if_exists(
++                        db_name=db_name,
++                        host=relational_config.db_host,
++                        port=relational_config.db_port,
++                        username=relational_config.db_username,
++                        password=relational_config.db_password,
++                    )
++                    deleted.append(db_name)
++            elif relational_config.db_provider == "sqlite":
++                deleted += await asyncio.to_thread(
++                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+                 )
+-                deleted.append(db_name)
+-        elif relational_config.db_provider == "sqlite":
+-            deleted += await asyncio.to_thread(
+-                _delete_staging_files, relational_config.db_path, db_name, safe_name
++            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++        except Exception:
++            # Leftovers nothing reads: not a reason to fail the entry (module docstring).
++            logger.warning(
++                "Could not delete all of the dlt staging written under the dataset name '%s'; "
++                "it is left in place and nothing reads it. Deleted before the failure: %s",
++                safe_name,
++                ", ".join(deleted) or "nothing",
++                exc_info=True,
+             )
+-        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++            continue
+         if deleted:
+             logger.info(
+                 "Deleted the dlt staging written under the dataset name '%s': %s",
 ```
 
-**File**: `cognee/infrastructure/databases/vector/lancedb/subprocess/proxy.py` (modified, +6/-9)
+**File**: `cognee/tests/unit/modules/migrations/test_drop_name_keyed_dlt_staging.py` (modified, +40/-7)
 ```diff
-@@ -36,8 +36,8 @@
-     OP_TABLE_PRUNE_VERSIONS,
-     OP_TABLE_QUERY_EXECUTE,
-     OP_TABLE_RELEASE,
--    OP_TABLE_REWRITE_VECTOR_PRECISION,
-     OP_TABLE_SCHEMA,
-+    OP_TABLE_SHORTEN_VECTORS,
-     OP_TABLE_TO_ARROW,
-     OP_TABLE_VECTOR_SEARCH_EXECUTE,
- )
-@@ -384,19 +384,16 @@ async def evolve_payload_schema(
-         )
-         return resp.result
- 
--    async def rewrite_vector_precision(self, value_type: str) -> dict:
--        """Mirrors ``lancedb_vector_precision.rewrite_vector_precision`` on the worker's
--        handle. Sent without a deadline: it rewrites the whole table and is not safe to
--        re-issue while the first attempt still runs."""
--        resp = await self._session.call_async(
-+    async def shorten_vectors(self, dimensions: int) -> None:
-+        """Shorten vectors on the worker, waiting for the table rewrite to finish."""
-+        await self._session.call_async(
-             Request(
--                op=OP_TABLE_REWRITE_VECTOR_PRECISION,
-+                op=OP_TABLE_SHORTEN_VECTORS,
-                 handle_id=self.handle_id,
--                args=(value_type,),
-+                args=(dimensions,),
-             ),
-             timeout=None,
-         )
--        return resp.result
- 
-     async def prune_versions(self, *, retention_seconds: int, max_versions: int) -> dict:
-         resp = await self._session.call_async(
-```
-
-**File**: `cognee/infrastructure/databases/vector/pgvector/PGVectorAdapter.py` (modified, +73/-0)
-```diff
-@@ -11,6 +11,7 @@
- from asyncpg import DeadlockDetectedError, DuplicateTableError, UniqueViolationError
- from pydantic import BaseModel
- from sqlalchemy import (
-+    DDL,
-     JSON,
-     Column,
-     MetaData,
-@@ -1282,6 +1283,78 @@ async def get_table(self, collection_name: str) -> Table:
-             f"Collection '{collection_name}' not found!",
-         )
- 
-+    async def shorten_collection_vectors(self, collection_name: str, dimensions: int) -> None:
-+        """Shorten a collection in one transaction with its indexes."""
-+        if await self.get_collection_vector_size(collection_name) in (None, dimensions):
-+            return
-+        table = self._qualified_table(collection_name)
-+        async with self.engine.begin() as connection:
-+            await connection.execute(text(f"LOCK TABLE {table} IN ACCESS EXCLUSIVE MODE"))
-+            width = await self._catalog_vector_size(connection, collection_name)
-+            if width != dimensions:
-+                await self._shorten_locked_collection(
-+                    connection, collection_name, width, dimensions
-+                )
-+        self.reset_metadata_cache()
-+
-+    async def _shorten_locked_collection(self, connection, name: str, width, dimensions: int):
-+        if width is None or not 0 < dimensions < width:
-+            raise ValueError(f"Cannot shorten vectors from {width} to {dimensions}.")
-+        table = self._qualified_table(name)
-+        prefix = f"subvector(vector::vector, 1, {dimensions})"
-+        zero_prefix = text(f"SELECT EXISTS (SELECT 1 FROM {table} WHERE vector_norm({prefix}) = 0)")
-+        if (await connection.execute(zero_prefix)).scalar_one():
-+            raise ValueError(
-+                f"The first {dimensions} vector dimensions cannot be made unit length."
-+            )
-+        await self._alter_vector_width(connection, name, table, prefix, dimensions)
-+        statement = hnsw_index_statement(name, dimensions, schema=self.schema or None)
-+        await connection.execute(text(_SERIAL_BUILD_SQL))
-+        await connection.execute(text(statement))
-+
-+    async def _alter_vector_width(self, connection, name, table, prefix, dimensions):
-+        query = text(
-+            "SELECT atttypid = 'halfvec'::regtype FROM pg_attribute "
-+            "WHERE attrelid = to_regclass(:table) AND attname = 'vector'"
-+        )
-+        is_halfvec = (await connection.execute(query, {"table": table})).scalar_one()
-+        vector_type = "halfvec" if is_halfvec else "vector"
-+        await self._drop_width_dependent_indexes(connection, name)
-+        await connection.execute(
-+            DDL(
-+                f"ALTER TABLE {table} ALTER COLUMN vector TYPE {vector_type}({dimensions}) "
-+                f"USING l2_normalize({prefix})::{vector_type}({dimensions})"
-+            )
-+        )
-+
-+    async def _drop_width_dependent_indexes(self, connection, name: str) -> None:
-+        for index_name in (hnsw_index_name(name), full_precision_index_name(name)):
-+            index = self._qualified_table(index_name)
-+            await connection.execute(text(f"DROP INDEX IF EXISTS {index}"))
-+
-+    async def get_collection_vector_size(self, collection_name: str) -> int | None:
-+        """Read the named collection's width from PostgreSQL.
-+
-+        If another process resized or dropped the table, discard the stale
-+        SQLAlchemy definition so the next operation reflects the current schema.
-+        """
-+        async with self.engine.connect() as connection:
-+            width = await self._catalog_vector_size(connection, collection_name)
-+        cached = self._metadata.tables.get(self._table_key(collection_name))
-+        if cached is not None and cached.c.vector.type.dim != width:
-+            self._metadata.remove(cached)
-+        return width
-+
-+    async def _catalog_vector_size(self, connection, collection_name: str) -> int | None:
-+        result = await connection.execute(
-+            text(
-+                "SELECT atttypmod FROM pg_attribute WHERE attrelid = to_regclass(:table) "
-+                "AND attname = 'vector' AND NOT attisdropped"
-+            ),
-+            {"table": self._qualified_table(collection_name)},
-+        )
-+        return result.scalar_one_or_none()
-+
-     async def _stored_length(self, collection_name: str) -> int:
-         """The declared length of a collection's vector column."""
-         return (await self.get_table(collection_name)).c.vector.type.dim
-```
-
-**File**: `cognee/modules/data/methods/reembed_dataset.py` (modified, +6/-2)
-```diff
-@@ -56,8 +56,10 @@ async def reembed_dataset(
- 
-     The dataset's routing rows are copies of its vectors: the old ones are removed,
-     and they are written again when the new model is the deployment's and the
--    routing collection has its width (after an ``EMBEDDING_MODEL`` change it has
--    the old width until it is dropped, ``prune_dataset_routes``). A failure to
-+    routing collection has its configured width. For an explicit shorter routing
-+    width, the shared collection is shortened before deleting any routing rows.
-+    After an ``EMBEDDING_MODEL`` change the collection can still have the old width
-+    until it is dropped (``prune_dataset_routes``). A failure to
-     write them is raised with the dataset already converted and without routing
-     rows; ``copy_dataset_routes`` writes them later.
- 
-@@ -197,6 +199,7 @@ async def _reembed(dataset_id: UUID) -> ReembeddedDataset:
-     from cognee.infrastructure.databases.vector.embeddings import get_embedding_engine
-     from cognee.infrastructure.databases.vector.embeddings.vector_size import engine_vector_size
-     from cognee.modules.search.dataset_routing import copy_dataset_routes, remove_dataset_routes
-+    from cognee.modules.search.dataset_routing.index import prepare_dataset_route_width
-     from cognee.modules.truth_subspace.constants import TRUTH_CENTROID_COLLECTION
-     from cognee.tasks.storage.reembed_collections import (
-         drop_staging_collections,
-@@ -237,6 +240,7 @@ async def _reembed(dataset_id: UUID) -> ReembeddedDataset:
-     if collections is None:
-         try:
-             await _require_embeds_with(vector_engine, embedding_engine)
-+            await prepare_dataset_route_width(vector_engine)
-             collections = [
-                 name
-                 for name in await get_reembeddable_collection_names(vector_engine)
-```
-
-**File**: `cognee/modules/migrations/registry.py` (modified, +1/-17)
-```diff
-@@ -21,12 +21,6 @@
- from cognee.modules.migrations.versions.ladybug_graph_provenance_columns import (
-     migrate as ladybug_graph_provenance_columns,
- )
--from cognee.modules.migrations.versions.lancedb_half_precision_vectors import (
--    downgrade as lancedb_half_precision_vectors_down,
--)
--from cognee.modules.migrations.versions.lancedb_half_precision_vectors import (
--    migrate as lancedb_half_precision_vectors,
--)
- from cognee.modules.migrations.versions.namespace_edge_type_point_ids import (
-     downgrade as namespace_edge_type_point_ids_down,
- )
-@@ -176,16 +170,6 @@
-         down_revision="postgres_graph_source_ref_tables",
-         down=reembed_local_default_embedding_model_down,
-     ),
--    # LanceDB collections store their vectors at half precision. Rewrites the tables
--    # earlier releases wrote at single precision, each as a new version checked against
--    # the old one. No-op on every other vector backend.
--    Migration(
--        slug="lancedb_half_precision_vectors",
--        cognee_version="1.6.12",
--        up=lancedb_half_precision_vectors,
--        down_revision="reembed_local_default_embedding_model",
--        down=lancedb_half_precision_vectors_down,
--    ),
-     # A Postgres graph moves from graph_node, graph_edge and their source-ref tables
-     # into the kg_* tables of PostgresDemoAdapter, in batches inside Postgres; the old
-     # tables are dropped last, after their row counts are compared. pgvector tables stay
-@@ -195,7 +179,7 @@
-         slug="postgres_graph_kg_tables",
-         cognee_version="1.6.12",
-         up=postgres_graph_kg_tables,
--        down_revision="lancedb_half_precision_vectors",
-+        down_revision="reembed_local_default_embedding_model",
-     ),
-     # Search no longer reads edge-text vectors: drops the
-     # EdgeType_relationship_name collection on every vector store. No way back
-```
-
-**File**: `cognee/modules/migrations/versions/lancedb_half_precision_vectors.py` (removed, +0/-52)
-```diff
-@@ -1,52 +0,0 @@
--"""Store the vectors of every LanceDB collection at half precision.
--
--New collections store ``float16`` vectors (``LanceDBAdapter``). Collections written by
--earlier releases hold ``float32``, twice the size, and a write of half-precision rows into
--them would not match their schema. This rewrites each such table at half precision
--(``LanceDBAdapter.rewrite_vector_precision``): the rows are written as a new version of
--the table, checked against the old version (same row count, same ids), and the old
--version is restored if they differ. Nothing is committed until the new version is
--complete, so a failed run leaves the table as it was and the next run starts again; the
--old version stays readable until the adapter's compaction prunes it.
--
--A table already at half precision is left alone, so a run against a migrated or an empty
--store reads one schema per table. Only the LanceDB backend is affected; for every other
--vector backend this is a no-op. The downgrade stores the vectors at single precision
--again (the values keep the half-precision rounding).
--"""
--
--from __future__ import annotations
--
--from cognee.modules.migrations.migration import MigrationContext
--from cognee.shared.logging_utils import get_logger
--
--logger = get_logger("migration.lancedb_half_precision_vectors")
--
--_FROZEN_UP_VALUE_TYPE = "float16"
--_FROZEN_DOWN_VALUE_TYPE = "float32"
--
--
--def _is_lancedb(vector_engine) -> bool:
--    from cognee.infrastructure.databases.vector.lancedb.LanceDBAdapter import LanceDBAdapter
--
--    return isinstance(vector_engine, LanceDBAdapter)
--
--
--async def _rewrite_all(vector_engine, value_type: str) -> None:
--    connection = await vector_engine.get_connection()
--    for collection_name in await connection.table_names():
--        stats = await vector_engine.rewrite_vector_precision(collection_name, value_type)
--        if stats["rewritten"]:
--            logger.info(
--                "Stored the %d vectors of %s as %s", stats["rows"], collection_name, value_type
--            )
--
--
--async def migrate(context: MigrationContext) -> None:
--    if _is_lancedb(context.vector_engine):
--        await _rewrite_all(context.vector_engine, _FROZEN_UP_VALUE_TYPE)
--
--
--async def downgrade(context: MigrationContext) -> None:
--    if _is_lancedb(context.vector_engine):
--        await _rewrite_all(context.vector_engine, _FROZEN_DOWN_VALUE_TYPE)
-```
-
-**File**: `cognee/modules/search/dataset_routing/index.py` (modified, +28/-0)
-```diff
-@@ -23,6 +23,7 @@
- from typing import TYPE_CHECKING
- from uuid import UUID
- 
-+from cognee.infrastructure.databases.vector.config import get_vectordb_config
- from cognee.infrastructure.databases.vector.embeddings.vector_size import engine_vector_size
- from cognee.modules.data.methods.get_data_ids_by_dataset import get_data_ids_by_dataset
- from cognee.shared.logging_utils import get_logger
-@@ -228,6 +229,33 @@ async def copy_dataset_routes(dataset_id: UUID | str, index_engine) -> int:
-     return len(rows)
+@@ -8,6 +8,7 @@
+ import importlib
+ import json
+ import os
++from pathlib import Path
+ from types import SimpleNamespace
+ from unittest.mock import AsyncMock
+ from uuid import UUID, uuid4
+@@ -186,19 +187,51 @@ async def test_on_postgres_a_dataset_without_staging_opens_no_maintenance_connec
  
  
-+async def prepare_dataset_route_width(index_engine) -> None:
-+    """Apply an explicit routing width before a refresh can remove existing routes."""
-+    width = get_vectordb_config().vector_collection_dimensions.get(DATASET_ROUTE_COLLECTION)
-+    if width is None or not backend_access_control_enabled():
-+        return
-+    route_engine = await get_dataset_route_engine()
-+    if not await _embed_with_one_model(index_engine, route_engine):
-+        return
-+    stored = await route_engine.get_collection_vector_size(DATASET_ROUTE_COLLECTION)
-+    if stored is None or stored == width:
-+        return
-+    # Only the model's full width is known to hold this model's vectors; any other
-+    # was written by another model or cannot be shortened to ``width``.
-+    model_width = await engine_vector_size(route_engine.embedding_engine)
-+    if stored != model_width:
-+        logger.warning(
-+            "Dataset routing stays off: the routing collection holds %d-dimensional vectors, "
-+            "neither the configured %d nor the embedding model's %d. Drop it "
-+            "(prune_dataset_routes) to rebuild it.",
-+            stored,
-+            width,
-+            model_width,
-+        )
-+        return
-+    await route_engine.shorten_collection_vectors(DATASET_ROUTE_COLLECTION, width)
-+
-+
- async def _embed_with_one_model(index_engine, route_engine) -> bool:
-     """Whether a dataset's store and the routing store embed with the same model."""
-     index_embedder, route_embedder = index_engine.embedding_engine, route_engine.embedding_engine
-```
-
-**File**: `cognee/modules/search/dataset_routing/store.py` (modified, +15/-16)
-```diff
-@@ -32,6 +32,7 @@
- from contextvars import copy_context
- 
- from cognee.infrastructure.databases.vector import get_vectordb_config
-+from cognee.infrastructure.databases.vector.collection_vector_length import collection_vector_length
- from cognee.infrastructure.databases.vector.embeddings.vector_size import engine_vector_size
- from cognee.infrastructure.databases.vector.get_vector_engine import _VectorEngineHandle
- from cognee.shared.logging_utils import get_logger
-@@ -133,28 +134,26 @@ async def ensure_default_store() -> None:
- 
- 
- async def routing_width_matches(engine) -> bool:
--    """Whether the routing collection takes the configured model's vectors.
--
--    The collection's vector width is fixed when it is created. After an
--    ``EMBEDDING_MODEL`` change without a prune every write and query on it
--    would fail inside the store, so the width is compared first and a mismatch
--    turns routing off with a warning. An adapter that cannot report its stored
--    width (Turso, community adapters) is not checked; an empty store matches,
--    the first write creates the collection at the configured width.
-+    """Whether the routing collection takes vectors at its configured width.
-+
-+    A mismatch turns routing off with a warning. If the collection is absent,
-+    the first write creates it at the configured width. Adapters that cannot
-+    report the named collection's width skip the check.
-     """
--    read_stored_size = getattr(engine, "get_stored_vector_size", None)
-+    read_stored_size = getattr(engine, "get_collection_vector_size", None)
-     if read_stored_size is None:
-         return True
--    stored = await read_stored_size()
--    # Awaited: a sync get_vector_size() may block this loop to ask a remote
--    # embedding worker for its size (embedding_worker without EMBEDDING_DIMENSIONS).
--    configured = await engine_vector_size(engine.embedding_engine)
--    if stored is None or stored == configured:
-+    stored = await read_stored_size(DATASET_ROUTE_COLLECTION)
-+    if stored is None:
-+        return True
-+    model_width = await engine_vector_size(engine.embedding_engine)
-+    configured = collection_vector_length(DATASET_ROUTE_COLLECTION, model_width)
-+    if stored == configured:
-         return True
-     logger.warning(
-         "Dataset routing is off: the routing collection holds %d-dimensional vectors and "
--        "the configured embedding model produces %d. Searches cover every readable "
--        "dataset until the vector stores are pruned and rebuilt with one model.",
-+        "the configured width is %d. Searches cover every readable "
-+        "dataset until the routing collection is rebuilt at the configured width.",
-         stored,
-         configured,
+ @pytest.mark.asyncio
+-async def test_a_database_that_cannot_be_dropped_fails_the_entry(staging, monkeypatch):
+-    """The runner stamps an entry only when it returns, so the next start tries again."""
++async def test_a_database_that_cannot_be_dropped_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """Nothing reads the old staging, so a failure to delete it is logged and skipped: a
++    failed entry would block every write to the dataset over leftovers. The other names'
++    staging is still deleted."""
+     config = SimpleNamespace(
+         db_provider="postgres", db_host="db", db_port=5432, db_username="u", db_password="p"
      )
-```
-
----
-
-### Incident Patch 3: `786bbe73` (2026-12-03)
-**Commit Message**: fix: Treat a blank session_id as no session in recall, search, remember and agent_memory (CLO-1780) (#7009)
-
-## Description
-
-Coding-agent plugins (Claude Code, Cursor, Codex, Antigravity) send
-`session_id: ""` on every graph-only recall. `recall()` passed the empty
-string on to the session layer, where `SessionManager` rejected it with
-`SessionParameterValidationError`; `select_session_history` swallowed
-that as "hybrid selection failed open" and logged a warning. On Cognee
-Cloud that was 8,948 warnings on 40 tenants in 72 hours, and the request
-was answered without the session as if none had been given (CLO-1780).
-
-The SDK already treats an empty session id as "no session" almost
-everywhere: the `/remember` form says "Leave empty", and `remember()`,
-`improve()`, the CLI, cognee-mcp and the cloud client drop it. So
-instead of refusing it, this PR applies that same rule at every public
-entry point that takes a `session_id`.
-
-One helper, `cognee/shared/session_id.py::normalize_session_id`, called
-at the top of `recall()`, `search()`, `remember()` and the
-`agent_memory` decorator config, before any lane or the remote branch:
-- `None`, `""` or whitespace-only → `None` (no session)
-- a 
-
-**File**: `cognee/api/v1/improve/improve.py` (modified, +3/-1)
-```diff
-@@ -72,6 +72,7 @@
- from cognee.modules.session_lifecycle.usage_tracking import track_session_usage
- from cognee.modules.users.methods import get_default_user
- from cognee.shared.logging_utils import get_logger
-+from cognee.shared.session_id import normalize_session_id
- from cognee.shared.utils import send_telemetry
- 
- logger = get_logger("improve")
-@@ -324,7 +325,8 @@ async def execute_stages(
-             await release_improve_lock_many(lock_keys)
- 
-     kwargs, legacy_memify = _split_legacy_options(node_name, kwargs)
--    session_ids = [session_id for session_id in (session_ids or []) if session_id]
-+    session_ids = [s for s in map(normalize_session_id, session_ids or []) if s]
+     monkeypatch.setattr(relational, "get_relational_config", lambda: config)
+-    monkeypatch.setattr(
+-        admin, "drop_pg_database_if_exists", AsyncMock(side_effect=OSError("database in use"))
+-    )
 +
-     # The remote path forwards the raw values: a server applies its own env.
-     resolved_global_context_index = _resolve_global_context_index(build_global_context_index)
-     resolved_review_conflicts = _resolve_review_conflicts(review_conflicts)
-```
-
-**File**: `cognee/api/v1/recall/recall.py` (modified, +7/-3)
-```diff
-@@ -56,6 +56,7 @@
- from cognee.modules.users.exceptions.exceptions import UserNotFoundError
- from cognee.modules.users.methods import get_default_user
- from cognee.shared.logging_utils import get_logger
-+from cognee.shared.session_id import normalize_session_id
- from cognee.shared.utils import telemetry_on_error
++    async def drop(db_name, **kwargs):
++        if db_name == "dlt_database_main_dataset":
++            raise OSError("database in use")
++
++    drop_mock = AsyncMock(side_effect=drop)
++    monkeypatch.setattr(admin, "drop_pg_database_if_exists", drop_mock)
+     monkeypatch.setattr(migration, "_staging_database_exists", AsyncMock(return_value=True))
  
- logger = get_logger("recall")
-@@ -574,7 +575,8 @@ async def recall(
-         session_id: Session whose short-term memory the session lanes read. You can
-             read another user's session when you have read access to its dataset.
-             When set, model and embedding usage for the whole recall is attributed
--            to this session.
-+            to this session. An empty or blank value means no session, the same as
-+            ``None``; surrounding spaces are removed.
-         node_type: What the names in ``node_name`` are, as in ``search()``:
-             ``NodeSet`` (the default) means node-set tags; any other graph node
-             type (``SchemaColumn``, ``TextDocument``, ``Entity``, ...) means the
-@@ -638,13 +640,15 @@ async def recall(
-         CogneeValidationError: Cognee has no database or default user yet when the
-             graph or code lane runs; the two
-             ``response_model`` values conflict; ``tools_trigger`` is invalid;
--            ``code_query`` was given without the ``"code"`` scope; or the ``"tools"`` lane
--            runs while tool calls are disabled.
-+            ``code_query`` was given without the ``"code"`` scope; the ``"tools"`` lane
-+            runs while tool calls are disabled; or ``session_id`` is not a string.
-         DatasetNotFoundError: When the graph or code lane runs, a name in
-             ``datasets`` did not resolve to a dataset the user owns.
-         PermissionDeniedError: When the graph or code lane runs, the user cannot
-             read one of the ``dataset_ids``.
-     """
-+    # Before any lane or the remote branch: a blank session id is no session.
-+    session_id = normalize_session_id(session_id)
-     # 3: the warning skips this frame and @telemetry_on_error's wrapper.
-     query_type = resolve_deprecated_search_type(query_type, stacklevel=3)
-     from cognee import __version__ as cognee_version
-```
-
-**File**: `cognee/api/v1/recall/routers/get_recall_router.py` (modified, +2/-1)
-```diff
-@@ -104,7 +104,8 @@ class RecallPayloadDTO(InDTO):
-             "Session whose cached QA and trace entries should be searched. With "
-             "search_type omitted the session becomes a search source: alone it "
-             "short-circuits the graph on a hit, alongside datasets both contribute. "
--            "Pinning search_type leaves the graph as the only source."
-+            "Pinning search_type leaves the graph as the only source. An empty or "
-+            "blank value means no session, the same as null; surrounding spaces are removed."
-         ),
-     )
-     scope: str | list[str] | None = Field(
-```
-
-**File**: `cognee/api/v1/remember/remember.py` (modified, +7/-2)
-```diff
-@@ -48,6 +48,7 @@
- )
- from cognee.modules.pipelines.utils import iter_ingestion_entries
- from cognee.shared.logging_utils import get_logger
-+from cognee.shared.session_id import normalize_session_id
- from cognee.tasks.ingestion.data_item import DataItem
- from cognee.tasks.ingestion.save_data_item_to_storage import (
-     local_file_paths_accepted,
-@@ -1176,8 +1177,10 @@ async def remember(
-             checked before anything is cached, and the session is bound to
-             that dataset. Not supported for ``MemorySource`` imports, which are
-             dataset-name based.
--        session_id: Optional session ID. When set, stores data in the
--            session cache instead of the permanent graph.
-+        session_id: Optional session ID. When set to a non-blank id, stores data in
-+            the session cache instead of the permanent graph. An empty or blank value
-+            means no session, the same as ``None``; surrounding spaces are removed. A
-+            value that is not a string raises ``CogneeValidationError``.
-         chunk_size: Max tokens per chunk. Auto-calculated when *None*.
-         chunker: Text chunking strategy. None uses the chunker DEFAULT_CHUNKER
-                  names (TextChunker when unset).
-@@ -1283,6 +1286,8 @@ async def remember(
-     from cognee.shared.graph_model_utils import resolve_graph_model
-     from cognee.shared.utils import send_telemetry
+-    with pytest.raises(OSError):
+-        await _migrate(monkeypatch, ["main_dataset"])
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert drop_mock.await_count == 2
++    # The failed name's pipeline directories stay; the other name's go.
++    assert "ingest_dlt_0123" in _names(staging / "pipelines")
++    assert "ingest_dlt_89ab" not in _names(staging / "pipelines")
++
++
++@pytest.mark.asyncio
++async def test_a_staging_file_that_cannot_be_deleted_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """The same on SQLite: a file that cannot be removed stays, the entry completes."""
++    real_unlink = Path.unlink
++
++    def refuse_main(self, *args, **kwargs):
++        if self.name.startswith("dlt_database_main_dataset"):
++            raise PermissionError("read-only")
++        return real_unlink(self, *args, **kwargs)
++
++    monkeypatch.setattr(Path, "unlink", refuse_main)
++
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert "dlt_database_main_dataset" in _names(staging / "databases")
++    assert "dlt_database_other" not in _names(staging / "databases")
  
-+    # Before any branch reads it: a blank session id is no session.
-+    session_id = normalize_session_id(session_id)
-     drop_deprecated_temporal_cognify(kwargs)
-     # A graph_model schema is checked here, before add() stores anything: in background
-     # mode add() and cognify() run after this call returns. cognify() still receives the
-```
-
-**File**: `cognee/api/v1/search/search.py` (modified, +7/-3)
-```diff
-@@ -36,6 +36,7 @@
- from cognee.modules.users.methods import get_default_user
- from cognee.modules.users.models import User
- from cognee.shared.logging_utils import get_logger
-+from cognee.shared.session_id import normalize_session_id
  
- logger = get_logger()
- 
-@@ -229,7 +230,8 @@ async def search(
- 
-         session_id: Session whose conversation history is added to LLM answers and that
-             receives the Q&A entry. ``None`` uses the default session. Searching the
--            session cache itself is ``recall()``-only.
-+            session cache itself is ``recall()``-only. An empty or blank value means
-+            the same as ``None``; surrounding spaces are removed.
- 
-         wide_search_top_k: Graph-completion tuning: how many initial vector hits per
-             collection bound the projected graph (retriever default 100; not applied with a
-@@ -314,8 +316,8 @@ async def search(
-             ``skills``/``tools`` without AGENTIC_COMPLETION, AGENTIC_COMPLETION or SKILLS
-             without exactly one explicit dataset, non-positive ``neighborhood_depth``,
-             ``neighborhood_seed_top_k`` or ``max_iter``, an unknown filter operator,
--            ``wide_search_top_k``/``triplet_distance_penalty`` on HYBRID_COMPLETION, or
--            missing prerequisites.
-+            ``wide_search_top_k``/``triplet_distance_penalty`` on HYBRID_COMPLETION,
-+            missing prerequisites, or a ``session_id`` that is not a string.
-         DatasetNotFoundError: A dataset name that does not resolve for this user.
-         PermissionDeniedError: A requested dataset the user cannot read.
-         NoDataError: No searched dataset has searchable memory.
-@@ -331,6 +333,8 @@ async def search(
-           `retriever_specific_config` (not capped).
-         - **datasets**: Naming the datasets to search skips routing and searches only them.
-     """
-+    # Before anything reads it: a blank session id is no session.
-+    session_id = normalize_session_id(session_id)
-     query_type = resolve_deprecated_search_type(query_type)
-     if neighborhood_depth is not None and (
-         not isinstance(neighborhood_depth, int) or neighborhood_depth < 1
-```
-
-**File**: `cognee/api/v1/session/session.py` (modified, +13/-4)
-```diff
-@@ -10,6 +10,7 @@
- from cognee.modules.users.methods import get_default_user
- from cognee.modules.users.models import User
- from cognee.shared.logging_utils import get_logger
-+from cognee.shared.session_id import normalize_session_id, require_session_id
- 
- logger = get_logger("session_api_sdk")
- 
-@@ -84,14 +85,16 @@ async def get_session(
-     session.
- 
-     Args:
--        session_id: Session to read; see above for ``None``.
-+        session_id: Session to read; see above for ``None``. An empty or blank value
-+            means the same as ``None``; surrounding spaces are removed.
-         last_n: If set, return only the latest N entries; otherwise all of them.
-         user: User that owns the session. If None, uses session/context user or default user.
- 
-     Returns:
-         The session's entries. Empty when the session has no entries or
-         caching is disabled. Entries that fail validation are skipped with a warning.
-     """
-+    session_id = normalize_session_id(session_id)
-     resolved_user = await _resolve_user(user)
-     user_id = str(resolved_user.id)
- 
-@@ -145,7 +148,8 @@ async def add_feedback(
-     next message.
- 
-     Args:
--        session_id: Session identifier.
-+        session_id: Session identifier; surrounding spaces are removed, and a blank
-+            one is refused.
-         qa_id: QA entry identifier, as returned in ``get_session`` entries.
-         feedback_text: Optional free-text feedback.
-         feedback_score: Optional rating from 1 (worst) to 5 (best).
-@@ -157,6 +161,7 @@ async def add_feedback(
-         caching is disabled. Any other failure (unreachable cache, misconfigured
-         backend, invalid parameters) raises instead of being reported as False.
-     """
-+    session_id = require_session_id(session_id)
-     resolved_user = await _resolve_user(user)
-     user_id = str(resolved_user.id)
- 
-@@ -182,7 +187,8 @@ async def delete_feedback(
-     are not reverted.
- 
-     Args:
--        session_id: Session identifier.
-+        session_id: Session identifier; surrounding spaces are removed, and a blank
-+            one is refused.
-         qa_id: QA entry identifier to clear feedback for.
-         user: User that owns the session. If None, uses session/context user or default user.
- 
-@@ -191,6 +197,7 @@ async def delete_feedback(
-         caching is disabled. Any other failure (unreachable cache, misconfigured
-         backend, invalid parameters) raises instead of being reported as False.
-     """
-+    session_id = require_session_id(session_id)
-     resolved_user = await _resolve_user(user)
-     user_id = str(resolved_user.id)
- 
-@@ -215,7 +222,8 @@ async def delete_session(session_id: str, user: User | None = None) -> bool:
-     documents and stay; remove them with ``forget(data_id=...)``.
- 
-     Args:
--        session_id: The session to delete. Required: there is no default.
-+        session_id: The session to delete. Required: there is no default, so a blank
-+            one is refused; surrounding spaces are removed.
-         user: User that owns the session. If None, uses session/context user or default user.
- 
-     Returns:
-@@ -227,5 +235,6 @@ async def delete_session(session_id: str, user: User | None = None) -> bool:
-         delete_session as delete_session_everywhere,
-     )
- 
-+    session_id = require_session_id(session_id)
-     resolved_user = await _resolve_user(user)
-     return await delete_session_everywhere(cast(UUID, resolved_user.id), session_id)
-```
-
-**File**: `cognee/api/v1/sessions/routers/get_sessions_router.py` (modified, +3/-0)
-```diff
-@@ -30,6 +30,7 @@
- from cognee.modules.users.models import User
- from cognee.modules.users.permissions.methods import get_permitted_dataset_ids
- from cognee.shared.logging_utils import get_logger
-+from cognee.shared.session_id import require_session_id
- 
- logger = get_logger("sessions_api")
- 
-@@ -444,6 +445,7 @@ async def delete_session_endpoint(
-         """
-         from cognee.modules.session_lifecycle.delete_session import delete_session
- 
-+        session_id = require_session_id(session_id)
-         if not await delete_session(user.id, session_id):
-             raise HTTPException(status_code=404, detail="session not found")
-         return {"session_id": session_id, "deleted": True}
-@@ -474,6 +476,7 @@ async def get_session_detail(
-         - **session_id** (str): Client-supplied session identifier; the same value passed as
-           session_id to POST /api/v1/remember.
-         """
-+        session_id = require_session_id(session_id)
-         permitted = await get_permitted_dataset_ids(user.id)
-         visible_ids = await get_visible_user_ids(user.id)
-         row = await get_session_row(
-```
-
-**File**: `cognee/modules/agent_memory/decorator.py` (modified, +2/-1)
-```diff
-@@ -95,7 +95,8 @@ def agent_memory(
-             search's LLM summary of the retrieved edges.
-         session_memory_last_n: Number of recent trace steps read as session memory.
-         session_id: Session for trace storage and session memory. ``None`` uses the
--            session manager's default session.
-+            session manager's default session; an empty or blank value means the same,
-+            and surrounding spaces are removed.
-         user: User whose permissions and sessions are used. Defaults to the default user.
-         dataset_name: Dataset to search and persist traces into. Defaults to
-             ``"main_dataset"``. With ``with_memory``, the user needs both read and write
+ @pytest.mark.asyncio
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7039** (2026-12-04): chore: update cognee mcp to cognee 1612 (@siillee)
-- **PR #7038** (2026-12-04): chore(mcp): Pin and lock cognee 1.6.12 in cognee-mcp (@siillee)
-- **PR #7027** (2026-12-04): fix: Raise the embedding attempt deadline to 600 s (SDK-1539) (@dexters1)
-- **PR #7025** (2026-12-03): fix(migrations): Skip the default graph conversion when no database exists (@siillee)
-- **PR #7021** (2026-12-04): chore: release v1.6.12; mcp v0.5.12 (@siillee)
-- **PR #7020** (2026-12-04): chore: release v1.6.12; mcp v0.5.12 (@siillee)
+- **PR #7175** (2026-12-14): fix: Keep entity content_hash stable when a COGX archive is re-exported (SDK-2109) (@uvizhe)
+- **PR #7172** (2026-12-14): build(docker): Read Office documents in the image with slim docling (SDK-1155) (@dexters1)
+- **PR #7171** (2026-12-13): fix(migrations): Skip old dlt staging that cannot be deleted (SDK-910) (@dexters1)
+- **PR #7169** (2026-12-13): Release v1.6.13 (@dexters1)
+- **PR #7168** (2026-12-13): Release v1.6.13 (@dexters1)
+- **PR #7167** (2026-12-13): fix(graph-models): Accept only standard JSON Schema keywords in graph_model (SDK-1858) (@dexters1)
 
 ---
 
@@ -2495,47 +2374,64 @@ at the top of `recall()`, `search()`, `remember()` and the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. migrations): Skip the default graph conversion when no database exists
+## X. migrations): Skip old dlt staging that cannot be deleted (SDK-910)
 
 **RULE**:
-When implementing operations in `cognee/modules/migrations/runner.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `930dbf1f`: migrations): Skip the default graph conversion when no database exists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acb5bc68`: migrations): Skip old dlt staging that cannot be deleted (SDK-910). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/migrations/runner.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    Without ``GRAPH_DATABASE_NAME`` Postgres opens the database named after the user. A
-    deployment whose datasets each have their own graph may have no such database: no
-    release created tables there, so there is nothing to convert. A database that is
-    named and missing is still a failure, since the name may be mistyped.
 
-    graph_config = get_graph_config()
-    if graph_config.graph_database_provider not in ("postgres", "postgres_demo"):
-    except Exception as error:
-        # SQLSTATE 3D000 is invalid_catalog_name: the database does not exist.
-        if getattr(error, "sqlstate", None) == "3D000" and not graph_config.graph_database_name:
-            logger.info(
-                "No default graph database to convert: GRAPH_DATABASE_NAME is not set and "
-                "the database Postgres opens instead does not exist (%s).",
-                error,
-            )
-            return None
+The cleanup is not needed for anything to work: nothing reads the old staging. So a name
+whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
+and skipped, and the entry carries on and completes. A failed entry would block every
+write to the dataset over leftovers, and what is skipped stays on disk.
+        try:
+            if relational_config.db_provider == "postgres":
+                if await _staging_database_exists(db_name):
+                    await drop_pg_database_if_exists(
+                        db_name=db_name,
+                        host=relational_config.db_host,
+                        port=relational_config.db_port,
+                        username=relational_config.db_username,
+                        password=relational_config.db_password,
+                    )
+                    deleted.append(db_name)
+            elif relational_config.db_provider == "sqlite":
+                deleted += await asyncio.to_thread(
+                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
+        except Exception:
+            # Leftove
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    if get_graph_config().graph_database_provider not in ("postgres", "postgres_demo"):
-    except Exception:
+        if relational_config.db_provider == "postgres":
+            if await _staging_database_exists(db_name):
+                await drop_pg_database_if_exists(
+                    db_name=db_name,
+                    host=relational_config.db_host,
+                    port=relational_config.db_port,
+                    username=relational_config.db_username,
+                    password=relational_config.db_password,
+                deleted.append(db_name)
+        elif relational_config.db_provider == "sqlite":
+            deleted += await asyncio.to_thread(
+                _delete_staging_files, relational_config.db_path, db_name, safe_name
+        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `930dbf1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acb5bc68` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

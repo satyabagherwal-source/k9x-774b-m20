@@ -18874,3 +18874,6 @@
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:48:49.490Z` | `vectifyai-pageindex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-9622BE35` [Domain L] | Yes (`836b4543...`) |
 | `CYCLE-20261214-2PNK` | `2026-12-14T11:05:53.504Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13977` | Yes (`a81b4dfb...`) |
 | `CYCLE-20261214-2QWA` | `2026-12-14T11:05:55.114Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`34d03fe4...`) |
+| `CYCLE-20261214-LS31` | `2026-12-14T11:20:43.117Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`cf7215b0...`) |
+| `CYCLE-20261214-LTBY` | `2026-12-14T11:20:44.734Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13978` | Yes (`d0c12c29...`) |
+| `CYCLE-20261214-M35G` | `2026-12-14T11:20:57.460Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13979` | Yes (`f7e243cf...`) |

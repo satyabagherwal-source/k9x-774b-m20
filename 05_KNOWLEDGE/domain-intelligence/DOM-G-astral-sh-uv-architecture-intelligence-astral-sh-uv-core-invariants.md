@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/uv",
   "source_url": "https://github.com/astral-sh/uv",
-  "source_version": "4beab086",
+  "source_version": "1650d94a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T16:14:59.952Z",
+  "timestamp": "2026-12-14T11:20:45.087Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-uv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `4beab086`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T16:14:59.952Z`  
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `1650d94a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T11:20:45.087Z`  
 > **Learning ID**: `learn-github-astral-sh-uv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/uv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:14:57.371Z  
+> **Harvest Timestamp**: 2026-12-14T11:20:43.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93216 stars
+- **Stars / Engagement**: 93291 stars
 
 ---
 
@@ -1509,11 +1509,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23699** (2026-12-11): **Include advertised `.metadata` hashes in the cache key**
-  *Symptoms*: An index can [start publishing a hash for a wheel’s `.metadata` file](https://packaging.python.org/en/latest/specifications/simple-repository-api/#project-detail) where it previously advertised `data-core-metadata="true"`. If the file server returns `304 Not Modified`, uv can reuse metadata it cached without a hash and skip verification against the newly advertised hash.  The index is adding a hash for the same bytes. It **cannot change** the SHA-256 digest for a given wheel because [PEP 658](https://peps.python.org/pep-0658/#rationale) requires the `.metadata` file to match the wheel’s `METADATA` byte for byte.  Include the URL and advertised metadata hashes in the cache key so uv fetches and verifies the file when the index adds a hash. The regression test caches a `.metadata` file with an extra dependency, then checks that uv rejects it once the index publishes the hash of the wheel’s `METADATA`.
+- **Issue #23745** (2026-12-13): **Use resolver markers when collecting build dependency hashes**
+  *Symptoms*: ## Summary  On Python 3.15.0rc2, we resolve a build dependency guarded by `python_full_version >= '3.15'` because the resolver compares against 3.15.0. But when we collect hashes from `build-system.requires`, we evaluate the same marker against 3.15.0rc2 and skip the requirement. That lets us install a wheel even when it doesn't match the hash in its URL.  We now use the resolver's marker environment for both steps. The regression test checks that we reject a local wheel with the wrong SHA-256 before running the build backend.
 
-- **Issue #23698** (2026-12-11): **Avoid reusing cached links when an index redirect changes**
-  *Symptoms*: uv resolves relative links against the final URL of an index page. When a redirect changes from `/old/` to `/new/`, uv can send the ETag from `/old/` to `/new/`. If both pages use the same ETag, a `304 Not Modified` makes uv reuse wheel links resolved against `/old/`.  The cache policy records only the original request URL, so we can't tell whether the target changed. For stale entries that followed a redirect, fetch the full response without `If-None-Match` or `If-Modified-Since`, even when the target stays the same.
+- **Issue #23742** (2026-12-13): **Isolate universal tool resolution from build requirements**
+  *Symptoms*: ## Summary  With `tool-install-locks` enabled, `uv tool install` and `uv tool upgrade` resolve a universal lock before installing the tool. We share the in-memory index from that resolution with the resolver for build requirements. The index caches wheel compatibility, so a package that appears in both resolutions can end up in the build environment with a wheel for a different platform.  For example, on Linux x86_64 with Python 3.15, we build `numexpr` from source. It depends on NumPy both at runtime and at build time.  ```sh uv tool install --no-cache --python 3.15 --with numexpr==2.14.2 pycowsay \     --preview-features tool-install-locks -v ```  The universal resolver can pick a macOS wheel to read NumPy's metadata. The problem is that we then reuse that choice when installing NumPy into the isolated Linux build environment. Importing NumPy fails because the wheel contains `_multiarray_umath.cpython-315-darwin.so`.  (We've hit this in both directions before. In #11051, the build resolver ruled out wheels that were valid for the universal project lock, so we split `UniversalState` and `PlatformState`. In #21651, we gave `uv pip compile --universal` a separate index for the same reason. Each command chooses which index to pass to the resolver. When #18937 added universal resolution to `resolve_environment` for tool locks, it kept using the same `PlatformState` for the lock and the build.)  Closes https://github.com/astral-sh/uv/issues/23593.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1530,74 +1530,622 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc20c3ce` (2026-12-11)
-**Commit Message**: Use the newest PBS build in `download-metadata.json` for sysconfig (#23697)
+### Incident Patch 1: `dac2f1c7` (2026-12-13)
+**Commit Message**: Isolate universal tool resolution from build requirements (#23742)
 
-The
-[sync](https://github.com/astral-sh/uv/actions/runs/48621356296/job/149420214667)
-for #23535 ran after python-build-standalone `20261210` appeared on
-GitHub and before astral-sh/versions#287 added it to the download index.
-We generated the sysconfig mappings from `20261210` while the newest
-build in `download-metadata.json` was still `20261208`.
+## Summary
 
-We now use the newest python-build-standalone build in
-`download-metadata.json` to fetch `targets.yml`. In this case both steps
-would have used `20261208` until a later sync picked up `20261210`.
+With `tool-install-locks` enabled, `uv tool install` and `uv tool
+upgrade` resolve a universal lock before installing the tool. We share
+the in-memory index from that resolution with the resolver for build
+requirements. The index caches wheel compatibility, so a package that
+appears in both resolutions can end up in the build environment with a
+wheel for a different platform.
 
-**File**: `crates/uv-dev/sync_sysconfig_targets.sh` (modified, +11/-5)
+For example, on Linux x86_64 with Python 3.15, we build `numexpr` from
+source. It depends on NumPy both at runtime and at build time.
+
+```sh
+uv tool install --no-cache --python 3.15 --with numexpr==2.14.2 pycowsay \
+    --preview-features tool-install-locks -v
+```
+
+The universal resolver can pick a macOS wheel to read NumPy's metadata.
+The problem is that we then reuse that choice when installing NumPy into
+the isolated Linux build environment. Importing NumPy fails because the
+wheel contains `_multiarray_umath.cpython-315-darwin.so`.
+
+(We've hit this in both directions before. In #11051, the build resolver
+ruled out wheels that were valid for the universal project lock, so we
+split `UniversalState` and `PlatformState`. In #21651,
+
+**File**: `crates/uv-environment-operations/src/lib.rs` (modified, +8/-1)
 ```diff
-@@ -1,12 +1,18 @@
- #!/usr/bin/env bash
- set -euo pipefail
+@@ -1709,6 +1709,13 @@ pub async fn resolve_environment(
+         preview,
+     );
  
--# Fetch latest python-build-standalone tag
--latest_tag=$(curl -fsSL -H "Accept: application/json" https://github.com/astral-sh/python-build-standalone/releases/latest | jaq -r .tag_name)
-+# GitHub can publish a release before it appears in the download index. Use the
-+# newest python-build-standalone build selected by fetch-download-metadata.py.
-+latest_tag=$(jaq -r '
-+  [
-+    .[]
-+    | select(.url | startswith("https://github.com/astral-sh/python-build-standalone/releases/download/"))
-+    | .build
-+  ] | max
-+' ../uv-python-managed/download-metadata.json)
++    // The index caches wheel compatibility. Universal resolution ignores platform tags,
++    // so keep its index separate from the one used to resolve build requirements.
++    let resolution_state: &SharedState = match resolution_scope {
++        EnvironmentResolution::Specific => state,
++        EnvironmentResolution::Universal => &state.fork(),
++    };
++
+     // Resolve the requirements.
+     Ok(uv_resolve_operations::resolve(
+         requirements,
+@@ -1733,7 +1740,7 @@ pub async fn resolve_environment(
+         Conflicts::empty(),
+         &client,
+         &flat_index,
+-        state.index(),
++        resolution_state.index(),
+         &resolve_dispatch,
+         concurrency,
+         options,
+```
+
+**File**: `crates/uv/tests/tool/tool_install.rs` (modified, +37/-0)
+```diff
+@@ -5949,6 +5949,43 @@ fn tool_install_lock_repeated_requirements() {
+     ");
+ }
  
--# Validate we got a tag name back
--if [[ -z "${latest_tag}" ]]; then
--  echo "Error: Failed to fetch the latest tag from astral-sh/python-build-standalone." >&2
-+if [[ ! ${latest_tag} =~ ^[0-9]{8}$ ]]; then
-+  echo "Error: Expected a python-build-standalone build date in download-metadata.json." >&2
-   exit 1
- fi
- 
++/// Packse sdists use Hatchling to build. The universal lock includes the stub Hatchling
++/// wheel for Python 3.13, but the build on Python 3.12 needs the vendored backend.
++#[test]
++fn tool_install_lock_build_requirements_use_host_tags() -> Result<()> {
++    let index = PackseServer::from_inline_toml(indoc! {r#"
++        [packages.demo.versions."1.0.0"]
++        wheel = false
++        entry_points = ["demo"]
++        requires = ["hatchling; python_version == '3.13'"]
++
++        [packages.hatchling.versions."2.0.0"]
++        sdist = false
++        wheel_tags = ["cp313-cp313-any"]
++    "#})?;
++    let context = uv_test::test_context!("3.12")
++        .with_filtered_exe_suffix()
++        .with_tool_dirs();
++    let bin_dir = context.temp_dir.child("bin");
++
++    uv_snapshot!(context.filters(), context.tool_install()
++        .arg("demo")
++        .arg("--index-url")
++        .arg(index.index_url())
++        .env(EnvVars::UV_PREVIEW_FEATURES, "tool-install-locks")
++        .env(EnvVars::PATH, bin_dir.as_os_str()), @"
++    exit_code: 0 (success)
++    ----- stderr -----
++    Resolved 2 packages in [TIME]
++    Prepared 1 package in [TIME]
++    Installed 1 package in [TIME]
++     + demo==1.0.0
++    Installed 1 executable: demo
++    ");
++
++    Ok(())
++}
++
+ /// Script overrides must be checked both when creating a tool lock and when reusing it.
+ #[test]
+ fn tool_install_lock_dynamic_version_scope() -> Result<()> {
 ```
 
 ---
 
-### Incident Patch 2: `7ee8c460` (2026-12-11)
-**Commit Message**: Update CPython downloads to python-build-standalone 20261210 (#23696)
+### Incident Patch 2: `ef693858` (2026-12-13)
+**Commit Message**: Use resolver markers when collecting build dependency hashes (#23745)
 
-#23535 picked up the `sysconfig` targets from python-build-standalone
-20261210, but `uv python install` still downloads the 20261208 builds.
-We get the targets directly from GitHub, and the [sync
-ran](https://github.com/astral-sh/uv/actions/runs/48621356296/job/149420214667)
-a few minutes before
-[astral-sh/versions#287](https://github.com/astral-sh/versions/pull/287)
-added the new builds to the download index.
+## Summary
 
-This updates the download URLs, hashes, and build IDs to
-[20261210](https://github.com/astral-sh/python-build-standalone/releases/tag/20261210).
-The generated file is identical to the one in #23691.
+On Python 3.15.0rc2, we resolve a build dependency guarded by
+`python_full_version >= '3.15'` because the resolver compares against
+3.15.0. But when we collect hashes from `build-system.requires`, we
+evaluate the same marker against 3.15.0rc2 and skip the requirement.
+That lets us install a wheel even when it doesn't match the hash in its
+URL.
 
+We now use the resolver's marker environment for both steps. The
+regression test checks that we reject a local wheel with the wrong
+SHA-256 before running the build backend.
 
+Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
+
+**File**: `crates/uv-dispatch/src/lib.rs` (modified, +3/-1)
+```diff
+@@ -375,8 +375,10 @@ impl BuildContext for BuildDispatch<'_> {
+         let resolver_env = ResolverEnvironment::specific(marker_env);
+         let tags = self.interpreter.tags()?;
+ 
++        // The resolver strips prerelease suffixes from Python version markers. Use the same
++        // environment here so we collect hashes for the requirements the resolver selects.
+         let active_requirements = requirements.iter().filter(|requirement| {
+-            requirement.evaluate_markers(Some(self.interpreter.markers()), &[])
++            requirement.evaluate_markers(resolver_env.marker_environment(), &[])
+         });
+         let previous_hasher = hash_override;
+         let hasher = match previous_hasher {
+```
+
+**File**: `crates/uv/tests/build/build.rs` (modified, +50/-0)
+```diff
+@@ -2169,6 +2169,56 @@ fn build_sha() -> Result<()> {
+     Ok(())
+ }
+ 
++/// The resolver treats a Python prerelease as its final release when evaluating markers.
++/// A build requirement selected this way must still have its URL hash checked.
++#[test]
++fn build_requirement_hash_on_prerelease_python() -> Result<()> {
++    let context = uv_test::test_context!("3.12");
++    fs_err::write(
++        context.site_packages().join("sitecustomize.py"),
++        indoc! {r#"
++            import platform
++            platform.python_version = lambda: "3.12.99rc1"
++        "#},
++    )?;
++
++    let wheel = context
++        .workspace_root
++        .join("test/links/ok-2.0.0-py3-none-any.whl");
++    let wheel_url = SafeUrl::from_file_path(&wheel).map_err(|()| anyhow!("invalid wheel path"))?;
++    context.temp_dir.child("pyproject.toml").write_str(&formatdoc! {r#"
++        [project]
++        name = "project"
++        version = "0.1.0"
++
++        [build-system]
++        requires = ["ok @ {wheel_url}#sha256=0000000000000000000000000000000000000000000000000000000000000000 ; python_full_version == '3.12.99'"]
++        build-backend = "backend"
++    "#})?;
++
++    uv_snapshot!(context.filters(), context.build()
++        .arg("--wheel")
++        .arg("--offline")
++        .arg("--no-cache")
++        .arg("--python")
++        .arg(context.interpreter()), @"
++    exit_code: 1 (failure)
++    ----- stderr -----
++    Building wheel...
++    error: Failed to build `[TEMP_DIR]/`
++      cause: Failed to install requirements from `build-system.requires`
++      cause: Failed to read `ok @ file://[WORKSPACE]/test/links/ok-2.0.0-py3-none-any.whl#sha256=0000000000000000000000000000000000000000000000000000000000000000`
++      cause: Hash mismatch for `ok @ file://[WORKSPACE]/test/links/ok-2.0.0-py3-none-any.whl#sha256=0000000000000000000000000000000000000000000000000000000000000000`
++
++             Expected:
++               sha256:0000000000000000000000000000000000000000000000000000000000000000
++
++             Computed:
++               sha256:8163cd4f0477f8e93b856ac6a517fe5fa0f29339291fe2807d5376df685f6697
++    ");
++    Ok(())
++}
++
+ #[tokio::test]
+ async fn build_transitive_url_build_requirement_hashes() -> Result<()> {
+     let context = uv_test::test_context!("3.12").with_filter((r"\\\.", ""));
+```
+
+---
+
+### Incident Patch 3: `1650d94a` (2026-12-14)
+**Commit Message**: Fix reversed `~=` comparisons in version markers (#23741)
+
+## Summary
+
+We currently rewrite `'3.12.99' ~= python_full_version` as
+`python_full_version ~= '3.12.99'`. On Python 3.12.15, that causes us to
+skip `six` here, even though `3.12.99` satisfies `~=3.12.15`.
+
+```sh
+uv pip install --dry-run "six ; '3.12.99' ~= python_full_version"
+```
+
+We now expand the reversed comparison into `python_full_version >=
+'3.12' and python_full_version <= '3.12.99'` during parsing. The
+interpreter supplies the specifier, so all but its last release segment
+must match. For `python_version`, only the major version has to match.
+
+We use the same release-only bounds as other version markers. For
+example, `'3.14.0rc2' ~= python_full_version` has the same bounds as
+`'3.14.0' ~= python_full_version`. This can differ from pip when
+prerelease or post-release ordering matters.
+
+Closes https://github.com/astral-sh/uv/issues/23603.
+
+---------
+
+Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
+
+**File**: `crates/uv-pep508/src/marker/algebra.rs` (modified, +21/-18)
+```diff
+@@ -1938,12 +1938,15 @@ mod tests {
+     use uv_pep440::{Version, VersionSpecifier};
+ 
+     use super::{INTERNER, Interner, NodeId};
+-    use crate::{MarkerExpression, MarkerValueVersion};
++    use crate::{
++        ExtraOperator, MarkerExpression, MarkerTree, MarkerValueExtra, MarkerValueVersion,
++    };
+ 
+     fn expr(s: &str) -> NodeId {
+-        INTERNER
+-            .lock()
+-            .expression(MarkerExpression::from_str(s).unwrap().unwrap())
++        MarkerTree::parse_single(s)
++            .expect("valid marker")
++            .expect("marker was ignored")
++            .0
+     }
+ 
+     #[test]
+@@ -1979,16 +1982,14 @@ mod tests {
+     fn conjunction_cache_is_commutative() {
+         let interner = Interner::default();
+         let mut guard = interner.lock();
+-        let left = guard.expression(
+-            MarkerExpression::from_str("python_version >= '3.10'")
+-                .expect("valid marker expression")
+-                .expect("valid marker expression"),
+-        );
+-        let right = guard.expression(
+-            MarkerExpression::from_str("extra == 'test'")
+-                .expect("valid marker expression")
+-                .expect("valid marker expression"),
+-        );
++        let left = guard.expression(MarkerExpression::Version {
++            key: MarkerValueVersion::PythonVersion,
++            specifier: VersionSpecifier::greater_than_equal_version(Version::new([3, 10])),
++        });
++        let right = guard.expression(MarkerExpression::Extra {
++            name: MarkerValueExtra::Extra("test".parse().expect("valid extra name")),
++            operator: ExtraOperator::Equal,
++        });
+         let result = guard.and(left, right);
+         let entries = guard.state.cache.len();
+         assert_eq!(guard.and(right, left).0, result.0);
+@@ -2078,18 +2079,20 @@ mod tests {
+     fn python_version_marker_u64_max() {
+         // The parse error is converted to a warning and the condition is ignored.
+         assert_eq!(
+-            MarkerExpression::from_str("python_version > '3.18446744073709551615'").unwrap(),
++            MarkerTree::parse_single("python_version > '3.18446744073709551615'")
++                .expect("valid marker"),
+             None,
+         );
+         assert_eq!(
+-            MarkerExpression::from_str("python_version <= '3.18446744073709551615'").unwrap(),
++            MarkerTree::parse_single("python_version <= '3.18446744073709551615'")
++                .expect("valid marker"),
+             None,
+         );
+ 
+         // `u64::MAX - 1` accepted
+         assert!(
+-            MarkerExpression::from_str("python_version > '3.18446744073709551614'")
+-                .unwrap()
++            MarkerTree::parse_single("python_version > '3.18446744073709551614'")
++                .expect("valid marker")
+                 .is_some()
+         );
+     }
+```
+
+**File**: `crates/uv-pep508/src/marker/parse.rs` (modified, +46/-19)
+```diff
+@@ -196,11 +196,11 @@ fn parse_marker_value<T: Pep508Url>(
+ /// ```text
+ /// marker_var:l marker_op:o marker_var:r
+ /// ```
+-pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
++pub(super) fn parse_marker_key_op_value<T: Pep508Url>(
+     cursor: &mut Cursor,
+     context: MarkerContext,
+     reporter: &mut impl Reporter,
+-) -> Result<Option<MarkerExpression>, Pep508Error<T>> {
++) -> Result<Option<MarkerTree>, Pep508Error<T>> {
+     cursor.eat_whitespace();
+     let start = cursor.pos();
+     let l_value = parse_marker_value(cursor, context, reporter)?;
+@@ -262,13 +262,8 @@ pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
+                 return Ok(None);
+             };
+ 
+-            // Check for `in` and `not in` expressions
+-            if let Some(expr) = parse_version_in_expr(key, operator, &value, reporter) {
+-                return Ok(Some(expr));
+-            }
+-
+-            // Otherwise, it's a normal version expression
+-            parse_version_expr(key, operator, &value, reporter)
++            parse_version_in_expr(key, operator, &value, reporter)
++                .or_else(|| parse_version_expr(key, operator, &value, reporter))
+         }
+         // The only sound choice for this is `<env key> <op> <string>`
+         MarkerValue::MarkerEnvString(key) => {
+@@ -341,7 +336,9 @@ pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
+             match r_value {
+                 // The only sound choice for this is `<quoted PEP 440 version> <version op>` <version key>
+                 MarkerValue::MarkerEnvVersion(key) => {
+-                    parse_inverted_version_expr(&l_string, operator, key, reporter)
++                    return Ok(parse_inverted_version_expr(
++                        &l_string, operator, key, reporter,
++                    ));
+                 }
+                 // '...' == <env key>
+                 MarkerValue::MarkerEnvString(key) => {
+@@ -477,7 +474,7 @@ pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
+         }
+     };
+ 
+-    Ok(expr)
++    Ok(expr.map(MarkerTree::expression))
+ }
+ 
+ /// Creates an instance of [`MarkerExpression::VersionIn`] with the given values.
+@@ -596,19 +593,16 @@ fn parse_version_expr(
+     Some(MarkerExpression::Version { key, specifier })
+ }
+ 
+-/// Creates an instance of [`MarkerExpression::Version`] from an inverted expression.
++/// Parses a version comparison with the version key on the right.
+ ///
+ /// Reports a warning on failure, and returns `None`.
+ fn parse_inverted_version_expr(
+     value: &str,
+     marker_operator: MarkerOperator,
+     key: MarkerValueVersion,
+     reporter: &mut impl Reporter,
+-) -> Option<MarkerExpression> {
+-    // Invert the operator to normalize the expression order.
+-    let marker_operator = marker_operator.invert();
+-
+-    // Not star allowed here, `'3.*' == python_version` is not a valid PEP 440 comparison.
++) -> Option<MarkerTree> {
++    // The left operand is a version, so it cannot contain a wildcard.
+     let version = match value.parse::<Version>() {
+         Ok(version) => version,
+         Err(err) => {
+@@ -624,6 +618,36 @@ fn parse_inverted_version_expr(
+         }
+     };
+ 
++    // In `'3.12.99' ~= python_full_version`, the interpreter supplies the specifier.
++    // All but its last release segment must match the candidate. The number of
++    // segments in `implementation_version` depends on the interpreter.
++    let prefix_len = match key {
++        MarkerValueVersion::PythonVersion => Some(1),
++        MarkerValueVersion::PythonFullVersion => Some(2),
++        MarkerValueVersion::ImplementationVersion => None,
++    };
++    if marker_operator == MarkerOperator::TildeEqual
++        && let Some(prefix_len) = prefix_len
++    {
++        // Python versions have no epoch, and compatible releases must share an epoch.
++        if version.epoch() != 0 {
++            return Some(MarkerTree::FALSE);
++        }
++
++        // For example, 3.12 <= python_full_version <= 3.12.99.
++        let prefix = Version::new(version.release().iter().take(prefix_len));
++        let lower = MarkerTree::expression(MarkerExpression::Version {
++            key,
++            specifier: VersionSpecifier::greater_than_equal_version(prefix),
++        });
++        let upper = MarkerTree::expression(MarkerExpression::Version {
++            key,
++            specifier: VersionSpecifier::less_than_equal_version(version.only_release()),
++        });
++        return Some(lower.and(upper));
++    }
++
++    let marker_operator = marker_operator.invert();
+     let Some(operator) = marker_operator.to_pep440_operator() else {
+         reporter.report(
+             MarkerWarningKind::Pep440Error,
+@@ -647,7 +671,10 @@ fn parse_inverted_version_expr(
+         }
+     };
+ 
+-    Some(MarkerExpression::Version { key, specifier })
++    Some(MarkerTree::expression(MarkerExpression::Version {
++        key,
++        specifier,
++    }))
+ }
+ 
+ /// Creates an instance of [`MarkerExpression::Extra`] with the given values, falling back to
+@@ -696
+```
+
+**File**: `crates/uv-pep508/src/marker/tree.rs` (modified, +47/-43)
+```diff
+@@ -619,40 +619,6 @@ impl Display for ContainerOperator {
+ }
+ 
+ impl MarkerExpression {
+-    /// Parse a [`MarkerExpression`] from a string with the given reporter.
+-    #[cfg(test)]
+-    fn parse_reporter(s: &str, reporter: &mut impl Reporter) -> Result<Option<Self>, Pep508Error> {
+-        let mut chars = Cursor::new(s);
+-        let expression = parse::parse_marker_key_op_value(
+-            &mut chars,
+-            parse::MarkerContext::Dependency,
+-            reporter,
+-        )?;
+-        chars.eat_whitespace();
+-        if let Some((pos, unexpected)) = chars.next() {
+-            let input = chars.to_string();
+-            return Err(Pep508Error {
+-                message: Pep508ErrorSource::String(format!(
+-                    "Unexpected character '{unexpected}', expected end of input"
+-                )),
+-                start: pos,
+-                len: input.len() - pos,
+-                input,
+-            });
+-        }
+-
+-        Ok(expression)
+-    }
+-
+-    /// Parse a [`MarkerExpression`] from a string.
+-    ///
+-    /// Returns `None` if the expression consists entirely of meaningless expressions
+-    /// that are ignored, such as `os_name ~= 'foo'`.
+-    #[cfg(test)]
+-    pub(crate) fn from_str(s: &str) -> Result<Option<Self>, Pep508Error> {
+-        Self::parse_reporter(s, &mut TracingReporter)
+-    }
+-
+     /// Return the kind of this marker expression.
+     pub(crate) fn kind(&self) -> MarkerExpressionKind {
+         match self {
+@@ -787,6 +753,31 @@ impl FromStr for MarkerTree {
+ }
+ 
+ impl MarkerTree {
++    /// Parse a single comparison, returning `None` if it was ignored.
++    #[cfg(test)]
++    pub(super) fn parse_single(s: &str) -> Result<Option<Self>, Pep508Error> {
++        let mut chars = Cursor::new(s);
++        let marker = parse::parse_marker_key_op_value(
++            &mut chars,
++            parse::MarkerContext::Dependency,
++            &mut TracingReporter,
++        )?;
++        chars.eat_whitespace();
++        if let Some((pos, unexpected)) = chars.next() {
++            let input = chars.to_string();
++            return Err(Pep508Error {
++                message: Pep508ErrorSource::String(format!(
++                    "Unexpected character '{unexpected}', expected end of input"
++                )),
++                start: pos,
++                len: input.len() - pos,
++                input,
++            });
++        }
++
++        Ok(marker)
++    }
++
+     /// Finish a diagram operation by choosing a single representation on valid platforms.
+     fn from_operation(operation: impl FnOnce(&mut InternerGuard<'_>) -> NodeId) -> Self {
+         let mut interner = INTERNER.lock();
+@@ -3171,14 +3162,12 @@ mod test {
+     #[test]
+     fn test_marker_expression() {
+         assert_eq!(
+-            MarkerExpression::from_str(r#"os_name == "nt""#)
+-                .unwrap()
+-                .unwrap(),
+-            MarkerExpression::String {
++            MarkerTree::parse_single(r#"os_name == "nt""#).expect("valid marker"),
++            Some(MarkerTree::expression(MarkerExpression::String {
+                 key: MarkerValueString::OsName,
+                 operator: MarkerOperator::Equal,
+-                value: arcstr::literal!("nt")
+-            }
++                value: arcstr::literal!("nt"),
++            }))
+         );
+     }
+ 
+@@ -3198,7 +3187,7 @@ mod test {
+ 
+     #[test]
+     fn test_marker_expression_to_long() {
+-        let err = MarkerExpression::from_str(r#"os_name == "nt" and python_version >= "3.8""#)
++        let err = MarkerTree::parse_single(r#"os_name == "nt" and python_version >= "3.8""#)
+             .unwrap_err()
+             .to_string();
+         assert_snapshot!(
+@@ -3213,7 +3202,7 @@ mod test {
+ 
+     #[test]
+     fn test_marker_expression_non_ascii_trailing() {
+-        let err = MarkerExpression::from_str(r#"os_name == "nt" αx"#)
++        let err = MarkerTree::parse_single(r#"os_name == "nt" αx"#)
+             .unwrap_err()
+             .to_string();
+         assert_snapshot!(
+@@ -3702,6 +3691,21 @@ mod test {
+         );
+     }
+ 
++    #[test]
++    fn test_inverted_tilde_equal_normalization() {
++        // A single release segment is valid on the candidate side of `~=`.
++        assert_eq!(m("'3' ~= python_version"), m("python_version == '3.0'"));
++        assert_eq!(
++            m("'3.12.99' ~= python_full_version"),
++            m("python_full_version >= '3.12' and python_full_version <= '3.12.99'")
++        );
++        assert_eq!(
++            m("'3.9' ~= python_version"),
++            m("python_full_version >= '3' and python_full_version < '3.10'")
++        );
++        assert!(m("'1!3.12.99' ~= python_full_version").is_false());
++    }
++
+     /// This tests marker implication.
+     ///
+     /// Specifically, these test cases come from a [bug] where `foo` and `bar`
+@@ -3785,7 +3789,7 @@ mod test {
+         );
+         assert_eq!(
+             m("'3.6' ~= python_version").negate(),
+-            m("python_version < '3.6' or python_version != '3.*'")
++  
+```
+
+**File**: `crates/uv/tests/pip_install/pip_install.rs` (modified, +23/-0)
+```diff
+@@ -7141,6 +7141,29 @@ fn path_changes_with_same_name() -> Result<()> {
+     Ok(())
+ }
+ 
++/// In a reversed compatible release comparison, Python 3.12.15 supplies
++/// `~=3.12.15` for the full version and `~=3.12` for the short version.
++#[test]
++fn reversed_compatible_release_markers() {
++    let context = uv_test::test_context!("3.12");
++
++    uv_snapshot!(context.filters(), context.pip_install()
++        .arg("--python-version=3.12.15")
++        .arg("--no-index")
++        .arg("--find-links")
++        .arg(context.workspace_root.join("test/links"))
++        .arg("ok==1.0.0 ; '3.9' ~= python_full_version")
++        .arg("ok==1.0.0 ; '3.9' ~= python_version")
++        .arg("ok==2.0.0 ; '3.12.99' ~= python_full_version"), @"
++    exit_code: 0 (success)
++    ----- stderr -----
++    Resolved 1 package in [TIME]
++    Prepared 1 package in [TIME]
++    Installed 1 package in [TIME]
++     + ok==2.0.0
++    ");
++}
++
+ /// Ignore a URL dependency with a non-matching marker.
+ #[test]
+ fn editable_url_with_marker() -> Result<()> {
+```
 
 #### Recent Merged Pull Requests:
-- **PR #23725** (2026-12-11): Update the `demudhra` action to 2026.12.11.1 (@woodruffw)
-- **PR #23717** (2026-12-11): Pass the PR number to the reusable labeler workflow as a number (@ewdurbin)
-- **PR #23707** (2026-12-11): Sync latest Python releases (@astral-automations-bot[bot])
-- **PR #23704** (2026-12-11): Authenticate the PR labeler with OpenAI OIDC (@ewdurbin)
-- **PR #23700** (closed): Check code quality review findings against `main` (@konsti-openai)
-- **PR #23699** (closed): Include advertised `.metadata` hashes in the cache key (@konsti-openai)
+- **PR #23745** (2026-12-13): Use resolver markers when collecting build dependency hashes (@charliermarsh)
+- **PR #23744** (closed): Fork when a conditional dependency forces a pre-release (@charliermarsh)
+- **PR #23743** (closed): Restrict yanked files to the resolver forks that pin them (@charliermarsh)
+- **PR #23742** (2026-12-13): Isolate universal tool resolution from build requirements (@charliermarsh)
+- **PR #23741** (2026-12-14): Fix reversed `~=` comparisons in version markers (@charliermarsh)
+- **PR #23740** (closed): Defer building the HTTP client for pinned Ruff versions in `uv format` (@charliermarsh)
 
 ---
 
@@ -1617,45 +2165,38 @@ The generated file is identical to the one in #23691.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use the newest PBS build in `download-metadata.json` for sysconfig
+## X. Isolate universal tool resolution from build requirements
 
 **RULE**:
-When implementing operations in `crates/uv-dev/sync_sysconfig_targets.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-environment-operations/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc20c3ce`: Use the newest PBS build in `download-metadata.json` for sysconfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dac2f1c7`: Isolate universal tool resolution from build requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-dev/sync_sysconfig_targets.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-environment-operations/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# GitHub can publish a release before it appears in the download index. Use the
-# newest python-build-standalone build selected by fetch-download-metadata.py.
-latest_tag=$(jaq -r '
-  [
-    .[]
-    | select(.url | startswith("https://github.com/astral-sh/python-build-standalone/releases/download/"))
-    | .build
-  ] | max
-' ../uv-python-managed/download-metadata.json)
-if [[ ! ${latest_tag} =~ ^[0-9]{8}$ ]]; then
-  echo "Error: Expected a python-build-standalone build date in download-metadata.json." >&2
+    // The index caches wheel compatibility. Universal resolution ignores platform tags,
+    // so keep its index separate from the one used to resolve build requirements.
+    let resolution_state: &SharedState = match resolution_scope {
+        EnvironmentResolution::Specific => state,
+        EnvironmentResolution::Universal => &state.fork(),
+    };
+
+        resolution_state.index(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# Fetch latest python-build-standalone tag
-latest_tag=$(curl -fsSL -H "Accept: application/json" https://github.com/astral-sh/python-build-standalone/releases/latest | jaq -r .tag_name)
-# Validate we got a tag name back
-if [[ -z "${latest_tag}" ]]; then
-  echo "Error: Failed to fetch the latest tag from astral-sh/python-build-standalone." >&2
+        state.index(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc20c3ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dac2f1c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

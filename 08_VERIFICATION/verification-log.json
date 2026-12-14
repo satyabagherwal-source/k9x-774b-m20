@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-6NN4",
-    "timestamp": "2026-12-12T05:57:41.296Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "0a0bfcd1b1c0de10e201afd2a08c8035274b95ba6956c559d5923b25785a0067",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-JPFG",
-    "timestamp": "2026-12-12T06:07:50.140Z",
-    "repository": "openai-community/gpt2",
-    "learningId": "learn-huggingface-openai-community-gpt2",
-    "contentHash": "72104504981c1f351ef9ce5982dcfccdeaa09ab6dc0c5b9c7f65d0db5c84440d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-JXQ7",
-    "timestamp": "2026-12-12T06:08:00.895Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "0786e75846557d53211ced75915edfeed21e74ca0f11ba921085848e13f38bbb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-K1EO",
     "timestamp": "2026-12-12T06:08:05.664Z",
     "repository": "GreptimeTeam/greptimedb",
@@ -7492,6 +7447,51 @@
     "contentHash": "34d03fe4c0e8a928d479a750c03025dee5c79716a61d569a5d5003e72cb4b09c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-LS31",
+    "timestamp": "2026-12-14T11:20:43.117Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-LTBY",
+    "timestamp": "2026-12-14T11:20:44.734Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-M35G",
+    "timestamp": "2026-12-14T11:20:57.460Z",
+    "repository": "topoteretes/cognee",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

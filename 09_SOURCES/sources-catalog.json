@@ -1355,8 +1355,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B",
     "sourceVersion": "hf-autotrust-jev-35b",
     "license": "Open-Source",
-    "contentHash": "8f264e8aee1bce8be6917905aa9ecf788a1a979250c587c6ff90fc9623695e0f",
-    "lastHarvestedAt": "2026-12-12T15:17:18.166Z",
+    "contentHash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
+    "lastHarvestedAt": "2026-12-14T11:20:43.124Z",
     "learningId": "learn-huggingface-autotrust-jev-35b"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b": {
@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "21d8e0fc",
+    "sourceVersion": "e05a87be",
     "license": "Apache-2.0",
-    "contentHash": "fdfe372c8d44695dc4ab4aa868b03e4ebfb853b91c1a402e581df6f0e01e17bb",
-    "lastHarvestedAt": "2026-12-11T14:10:11.147Z",
+    "contentHash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
+    "lastHarvestedAt": "2026-12-14T11:20:57.466Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "4beab086",
+    "sourceVersion": "1650d94a",
     "license": "Apache-2.0",
-    "contentHash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
-    "lastHarvestedAt": "2026-12-12T16:14:59.505Z",
+    "contentHash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
+    "lastHarvestedAt": "2026-12-14T11:20:44.740Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {

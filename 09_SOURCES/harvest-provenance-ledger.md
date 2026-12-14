@@ -18907,3 +18907,6 @@ Every entry in this ledger must capture:
 | `learn-dom-l-9622be35` | `project://vectifyai-pageindex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md` | 2026-12-14T10:48:49.490Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `56aa7999` | Multi-dimensional audit evidence | 2026-12-14T11:05:53.510Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-14T11:05:55.121Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T11:20:43.124Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `1650d94a` | Multi-dimensional audit evidence | 2026-12-14T11:20:44.740Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `e05a87be` | Multi-dimensional audit evidence | 2026-12-14T11:20:57.466Z |

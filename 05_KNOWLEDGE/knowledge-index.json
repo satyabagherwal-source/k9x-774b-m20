@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T11:06:06.595Z",
+  "last_updated": "2026-12-14T11:21:04.988Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35472,
+  "total_items": 35477,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "21d8e0fc",
-      "content_hash": "959969080920a250ce1a6581d43a5b2b11eada6b4cb38e644b55c27dcd9af10b",
+      "source_version": "e05a87be",
+      "content_hash": "00a3d985d93aaa6d3b9162b0a20aa30f951337376e0297928318232894c420ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:10:12.010Z"
+      "persisted_at": "2026-12-14T11:20:58.346Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -243179,8 +243179,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "4beab086",
-      "content_hash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
+      "source_version": "1650d94a",
+      "content_hash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -243263,6 +243263,11 @@
           "number": 13720,
           "title": "Use the newest PBS build in `download-metadata.json` for sysconfig",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13978,
+          "title": "Isolate universal tool resolution from build requirements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243270,7 +243275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:14:59.008Z",
+      "verified_at": "2026-12-14T11:20:44.380Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243312,10 +243317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "4beab086",
-      "content_hash": "d06538423c0c363a193e91926083e00b31389053c160d20d2d87138e220bdb2a",
+      "source_version": "1650d94a",
+      "content_hash": "33b4f199beea33c4878431b8acb112578bcd96175cbd7685eecc09e3e824ac49",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:15:00.338Z"
+      "persisted_at": "2026-12-14T11:20:45.394Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -243324,10 +243329,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "4beab086",
-      "content_hash": "f4133a1ae26f5e13925604436457359f6ae6b6c57105559e5503c03254307dfe",
+      "source_version": "1650d94a",
+      "content_hash": "97612a5c791d4984337b0df0c50ef825cd19f316ec146e46551e0e99d2fe1fb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:15:00.713Z"
+      "persisted_at": "2026-12-14T11:20:45.729Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -243685,9 +243690,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "676bfef6f059e9cac677c0a2380a95ebe294032d8528b9e0ad0aaabb2a77dc6e",
+      "content_hash": "d41669b1f22cf3a0ae515d36197636ad47b4f8e77a6a39e109e46baaf0b4a527",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:15:19.170Z"
+      "persisted_at": "2026-12-14T11:21:02.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -243697,9 +243702,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e5c0f7e9652e0eef2b732ceeb6f187afc75297fd0e1ca793232c10e5589a667",
+      "content_hash": "9e8bfa3fcc566f51655b6ede34300ba313f0d17fe40edf1da052a35a99960dee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:15:19.520Z"
+      "persisted_at": "2026-12-14T11:21:02.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -251559,7 +251564,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "8f264e8aee1bce8be6917905aa9ecf788a1a979250c587c6ff90fc9623695e0f",
+      "content_hash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "promoted_rules": [],
@@ -251568,7 +251573,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:17:17.838Z",
+      "verified_at": "2026-12-14T11:20:42.769Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251585,9 +251590,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "31d2ceb1736fc0fb6787eb8f76e9e0b9ef14bb7b350f1f4fa335ba1e1ecf1155",
+      "content_hash": "c0f790ffa05818717dbfa5ab55d121394f191d685691c5fba472e9d72f15bef1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:17:18.486Z"
+      "persisted_at": "2026-12-14T11:20:43.495Z"
     },
     "learn-huggingface-conceptcountry-qwen-concept-27b": {
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
@@ -251648,9 +251653,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e894afea8b6a1f554f833cd90057770b2c80950707898bae50590b9225645468",
+      "content_hash": "7f48bae8ffdc370d39f1d414e7d36c442445926069563e660f3c2c50cd6273ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:17:39.816Z"
+      "persisted_at": "2026-12-14T11:21:03.378Z"
     },
     "learn-github-shifthackz-sdai-kmp": {
       "learning_id": "learn-github-shifthackz-sdai-kmp",
@@ -273472,8 +273477,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "21d8e0fc",
-      "content_hash": "fdfe372c8d44695dc4ab4aa868b03e4ebfb853b91c1a402e581df6f0e01e17bb",
+      "source_version": "e05a87be",
+      "content_hash": "f7e243cfec97dcd557d3bccf43eeb457cc7ab129108de2f0f884ae7f2bee976e",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -273521,6 +273526,11 @@
           "number": 13501,
           "title": "One combined demo GIF, coding session into the ontology editor (COG-7635)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13979,
+          "title": "Skip old dlt staging that cannot be deleted (SDK-910)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273528,7 +273538,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T14:10:10.814Z",
+      "verified_at": "2026-12-14T11:20:57.110Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273607,9 +273617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes-cognee-learnings",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "91c0bbfa8af8836745d340eadad8f1f4b0b52fd5d700c9b43eef85b9155383db",
+      "content_hash": "fa724e3fd67f81c4af3c7dc55685e91f556626736f91dfd24685db9a15921dbd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:10:19.096Z"
+      "persisted_at": "2026-12-14T11:21:04.988Z"
     },
     "learn-github-nguyenphutrong-quotio": {
       "learning_id": "learn-github-nguyenphutrong-quotio",
@@ -314858,10 +314868,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "0ecd6d9b",
-      "content_hash": "f105f7442126e24fbb5c2bf3230e0a20801406ef30b11f79b490b6fcc50b405b",
+      "source_version": "e05a87be",
+      "content_hash": "56f31317f49d2f8b53a0177d52f4f16710c0cdacff2037b200d0b0d0496de144",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T11:13:07.470Z"
+      "persisted_at": "2026-12-14T11:20:58.073Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -325613,9 +325623,9 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1ed81336f4a72c69839eaa2510e5fe6694bd89d9fdebccd6ff94d4ec4ac19db",
+      "content_hash": "8aa38913666a7629b2580a4c62d4fe1ef06e647cd20a6f55fa0f6ed01f4bc84d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T02:55:37.521Z"
+      "persisted_at": "2026-12-14T11:21:04.720Z"
     },
     "rule-9611": {
       "learning_id": "rule-9611",
@@ -495871,6 +495881,70 @@
       "content_hash": "7ffcb5340499500ba3fb63bfd0305abf3c130c4e1f204236016a924c087954df",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T11:06:03.486Z"
+    },
+    "rule-13978": {
+      "learning_id": "rule-13978",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13978,
+      "title": "Isolate universal tool resolution from build requirements",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "1650d94a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:20:44.380Z"
+    },
+    "candidate_directive-isolate-universal-tool-resolution-from-build-requirements": {
+      "item_id": "candidate_directive-isolate-universal-tool-resolution-from-build-requirements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M6TD-isolate-universal-tool-resolution-from-build-requirements.md",
+      "title": "Isolate universal tool resolution from build requirements",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3b6725e38042c63e1469ef9032ea6258753baf9ab88c0b004d196c50e0bebb01",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T11:21:02.210Z"
+    },
+    "rule-13979": {
+      "learning_id": "rule-13979",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13979,
+      "title": "Skip old dlt staging that cannot be deleted (SDK-910)",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "e05a87be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:20:57.110Z"
+    },
+    "candidate_directive-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910": {
+      "item_id": "candidate_directive-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3EU-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910.md",
+      "title": "Skip old dlt staging that cannot be deleted (SDK-910)",
+      "repository": "topoteretes/cognee",
+      "source_version": "e05a87be",
+      "content_hash": "1496a5c5278b156b2a3b50cd504342f895a6b212621f06d769376675888fed63",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T11:20:57.799Z"
+    },
+    "candidate_directive-migrations-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910": {
+      "item_id": "candidate_directive-migrations-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M8IV-migrations-skip-old-dlt-staging-that-cannot-be-deleted-sdk-910.md",
+      "title": "migrations): Skip old dlt staging that cannot be deleted (SDK-910)",
+      "repository": "topoteretes-cognee-learnings",
+      "source_version": "HEAD",
+      "content_hash": "af6808bdfaed114f316eba54a1b474d4130c1571c4527786edacd221398366ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T11:21:04.424Z"
     }
   },
   "ai-builder-brain": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "0ecd6d9b",
+  "source_version": "e05a87be",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T11:13:07.104Z",
+  "timestamp": "2026-12-14T11:20:57.798Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `0ecd6d9b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T11:13:07.104Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `e05a87be`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T11:20:57.798Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topoteretes/cognee:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:13:04.967Z  
+> **Harvest Timestamp**: 2026-12-14T11:20:55.842Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `topoteretes/cognee`
-- **Description**: Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
+- **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 33920 stars
+- **Stars / Engagement**: 33995 stars
 
 ---
 
@@ -887,13 +887,13 @@ DOCUMENT_SOURCE_ATTR = "cognee_document_source"
 PIPELINE_SCOPE_ATTR = "cognee_pipeline_scope"
 
 
-def pipeline_name_for_source(source, dataset_name: str) -> str:
+def pipeline_name_for_source(source, dataset_id) -> str:
     from hashlib import sha256
 
     scope = getattr(source, PIPELINE_SCOPE_ATTR, None)
     if not isinstance(scope, str) or not scope:
         return "ingest_dlt_source"
-    digest = sha256(json.dumps([dataset_name, scope]).encode()).hexdigest()[:32]
+    digest = sha256(json.dumps([str(dataset_id), scope]).encode()).hexdigest()[:32]
     return f"ingest_dlt_{digest}"
 
 
@@ -1089,7 +1089,7 @@ __all__ = [
     "is_dlt_sourced",
     "metadata_source",
     "pipeline_name_for_source",
-    "require_document_sync_v
+    "require_document_sync_versi
 ```
 
 ### Core Architecture Module: `cognee-connectors/core/cognee_connectors_core/errors.py`
@@ -1539,540 +1539,808 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ecd6d9b` (2026-12-10)
-**Commit Message**: docs: Lead the README with the LLM quickstart (COG-7635) (#7083)
+### Incident Patch 1: `acb5bc68` (2026-12-13)
+**Commit Message**: fix(migrations): Skip old dlt staging that cannot be deleted (SDK-910) (#7171)
 
-## Summary
+<!-- .github/pull_request_template.md -->
 
-Reworks the README quickstart so a new user is asked to try Cognee with
-an LLM API key first, with the free small-model path offered as the
-alternative beneath it.
+## Description
 
-- **Quickstart** returns to the install, add your key, run structure the
-README had before the September keyless lead (compare [the July
-version](https://github.com/topoteretes/cognee/blob/8e3be0ec0/README.md#quickstart)).
-The full four-operation example (permanent + session `remember`,
-auto-routed + session `recall`, `forget`) and the CLI equivalents are
-back.
-- **Free alternative: run without an API key** follows as its own
-section: `cognee[gliner]`, the same calls with local GLiNER extraction
-and local embeddings, a plain list of what works without a key and what
-needs one, and the licensed-GLiNER note.
-- **Bundled demo** (`cognee-cli demo`) stays as the zero-install-model
-option.
-- The header line changes from "Runs locally for free, no API key
-required" to "Bring an LLM API key for the full experience" with the
-free path as the second line; the starting-point table is reordered to
-match.
-- **Latest News** refreshed to v1.6.12, v1.6.11, v1
+Follow-up to the SDK-910 stack (#7090, #7091, #7165), now on `dev`.
 
-**File**: `.agents/skills/cognee-performance/SKILL.md` (modified, +8/-6)
+The data migration `drop_name_keyed_dlt_staging` deletes the dlt staging
+written under a dataset's name before staging was keyed by dataset id.
+Nothing reads that staging any more, so the cleanup is not needed for
+anything to work.
+
+A failure to delete it (a missing permission, a Postgres session that
+cannot be ended, a read-only staging or pipelines directory) still
+failed the migration entry. A failed entry blocks every write to the
+dataset, or to every dataset in global mode, until someone fixes it, and
+the error says "Writing now would mix id schemes", which does not apply
+here. A review of the stack reproduced this with a pipeline directory
+that could not be deleted.
+
+A name whose staging cannot be deleted is now logged with the error
+(warning, with the traceback) and skipped. The other names are still
+cleaned, and the entry completes. What is skipped stays on disk.
+
+Only this migration changes; every other migration still fails its entry
+on an error.
+
+## Acceptance Criter
+
+**File**: `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py` (modified, +29/-13)
 ```diff
-@@ -50,7 +50,7 @@ another, not in parallel.
- |---|---|---|
- | `LLM_RATE_LIMIT_ENABLED` | `false` | Turn on a requests-per-interval limit |
- | `LLM_RATE_LIMIT_REQUESTS` / `LLM_RATE_LIMIT_INTERVAL` | 60 / 60 s | 10 requests for local providers (Ollama, llama.cpp, LM Studio) |
--| `AUTO_RATE_LIMIT` | `true` | On a 429/503/529 or timeout, switches the limiter on for 15 minutes (extended while errors continue) |
-+| `AUTO_RATE_LIMIT` | `true` | On a 429/503/529 or timeout, throttles through the limiter until no such error has been seen for 900 s (LLM calls) or 60 s (embedding calls); each side throttles on its own |
- | `LLM_MAX_CONCURRENT_REQUESTS` | `0` (unlimited) | Max LLM requests in flight at once, per model and per process. Off for every provider until set. For a serial local server (Ollama, llama.cpp) match what it runs in parallel (Ollama's `OLLAMA_NUM_PARALLEL`), usually 1 to 4 |
- | `LLM_EXTRACTION_MODEL` / `_PROVIDER` / `_ENDPOINT` / `_API_KEY` / `_API_VERSION` | the main model | Use a cheaper or faster model just for graph extraction |
- | `LLM_SUMMARIZATION_*`, `LLM_QUERY_*` | the main model | Same, for summaries and for answering queries |
-@@ -70,14 +70,16 @@ a local model does not get the local default of 10 requests; set
- | Env var | Default |
- |---|---|
- | `EMBEDDING_BATCH_SIZE` | 32 texts per request |
--| `EMBEDDING_MAX_CONCURRENT_DATA_POINTS` | 150 (so 150 / 32 = 4 concurrent requests) |
-+| `EMBEDDING_MAX_CONCURRENT_REQUESTS` | Requests in flight at once for the whole process; 0 = no cap. Unless set: 128 for hosted APIs, 16 for `openai_compatible` (use it for self-hosted servers such as TEI), 4 for Ollama, LM Studio and fastembed. Indexing write batches admitted at once follow it; with 0, half of the free memory bounds them |
- | `VECTOR_WRITE_BATCH_SIZE` | 128 rows per vector write, embedded in 32-text requests under the shared request concurrency limit |
- | `EMBEDDING_RATE_LIMIT_ENABLED` / `_REQUESTS` / `_INTERVAL` | off / 60 / 60 s |
- 
- Embedding calls retry transient errors, rate-limit 429s included, with
--exponential jitter for up to 128 s (budget-exhaustion errors are terminal,
--not retried), but `AUTO_RATE_LIMIT` does not apply to them; enable
--`EMBEDDING_RATE_LIMIT_ENABLED` yourself for sustained load. Without any
-+exponential jitter until at least 3 attempts and 128 s have passed
-+(budget-exhaustion errors are terminal, not retried).
-+With `AUTO_RATE_LIMIT` on, an overload also throttles embedding calls by
-+itself until 300 s pass without one; set `EMBEDDING_RATE_LIMIT_ENABLED` to throttle them all
-+the time. Without any
- credentials cognee embeds locally with fastembed (`perplexity-ai/pplx-embed-v1-0.6b`,
- a 0.6B-parameter model), which runs on the CPU and blocks while it works: a few
- chunks per second on a laptop. `EMBEDDING_PROVIDER=fastembed` with
-@@ -177,7 +179,7 @@ answer holds its slot until the stream ends).
- - LLM calls per chunk: `cognee/tasks/graph/extract_graph_and_summarize.py`
- - Chunk-size default: `cognee/infrastructure/llm/utils.py:get_max_chunk_tokens`
- - LLM config, rate limits, stage routing: `cognee/infrastructure/llm/config.py`,
--  `cognee/shared/rate_limiting.py`, `cognee/infrastructure/llm/overload_policy.py`,
-+  `cognee/shared/rate_limiting.py`, `cognee/shared/overload_policy.py`,
-   `cognee/infrastructure/llm/retry_config.py`
- - Embedding config: `cognee/infrastructure/databases/vector/embeddings/config.py`
- - Dataset queue: `cognee/infrastructure/databases/dataset_queue/queue.py`
-```
-
-**File**: `.agents/skills/cognee-recall/SKILL.md` (modified, +3/-1)
-```diff
-@@ -41,7 +41,7 @@ pin the scope yourself; an explicit scope is never routed.
-    `only_context=True` (the assembled prompt instead of an answer), and a routed
-    `TEMPORAL` or `BROAD` becomes `HYBRID_COMPLETION` with `only_context=True`;
-    a routed `CODE` needs no LLM and runs as it is.
--3. Without an explicit type, the router (`auto_route=True`, the default). It is five regex
-+3. Without an explicit type, the router (`auto_route=True`, the default). It is six regex
-    rules, first match wins, no LLM call:
-    - the whole query is one `"quoted phrase"` → `CHUNKS_LEXICAL`
-    - mentions coding rules/standards/conventions or code-review guidelines
-@@ -50,6 +50,8 @@ pin the scope yourself; an explicit scope is never routed.
-      `where is CodeRetriever defined`, `callers of foo()`) → `CODE`, running
-      its `ask` operation over the identifiers
-    - opens with `how many` / `total number of` → `BROAD`
-+   - opens by asking for everything (`list all`, `enumerate every`, `name each`,
-+     `give me a complete list of`, `show the full list of`) → `BROAD`
-    - an absolute date behind a time preposition (`in 2019`, `before 1900`,
-      `on 7 November 1867`) → `TEMPORAL`
- 4. Everything else → `HYBRID_COMPLETION`.
-```
-
-**File**: `.env.template` (modified, +26/-3)
-```diff
-@@ -90,9 +90,11 @@ STRUCTURED_OUTPUT_FRAMEWORK="litellm_native"
- #LLM_RATE_LIMIT_ENABLED=true
- #LLM_RATE_LIMIT_REQUESTS=60
- #LLM_RATE_LIMIT_INTERVAL=60
--# Run at full speed, but when LLM requests hit rate limits (or time out), log
--# a warning and turn on the RPM limiter (with the budget above) until issues
--# stop. On by default; set to false to opt out.
-+# Run at full speed, but when requests hit rate limits (or time out), log a
-+# warning and throttle through the RPM limiter until no overload has been seen
-+# for 900s (LLM calls, budget above) or 300s (embedding calls,
-+# EMBEDDING_RATE_LIMIT_*); each side throttles on its own. On by default; set to
-+# false to opt out of both.
- #AUTO_RATE_LIMIT=true
- 
- # LLM concurrency cap. Unlike the rate limiter above (which bounds how many
-@@ -852,6 +854,21 @@ WEB_SCRAPER_MAX_DELAY=10.0
- #TRANSCRIPTION_MODEL="whisper-1"
- 
- # -- Embedding rate limiting (mirrors the LLM_RATE_LIMIT_* knobs) -------------
-+# Embedding requests in flight at once for the whole process (indexing, vector
-+# migrations, query embeddings), and indexing write batches admitted at once. 0
-+# means no cap; indexing batches are then bounded by half of the free memory, so
-+# set it only on a machine with ample resources. Unless set, the default comes
-+# from the provider (cognee/tests/performance/embedding_concurrency_benchmark.py):
-+# - 128 for hosted APIs: against OpenAI it was as fast as no cap, with calls three
-+#   times shorter and the process's event loop far less blocked;
-+# - 16 for openai_compatible: TEI's default queue holds 512 texts, 16 requests of
-+#   32, and from 32 it answered 429. Set EMBEDDING_PROVIDER=openai_compatible for a
-+#   self-hosted server such as TEI so it gets this cap;
-+# - 4 for Ollama, LM Studio and fastembed: Ollama served the same ~950 texts a
-+#   minute at any cap from 1 to 64.
-+#EMBEDDING_MAX_CONCURRENT_REQUESTS=128
-+# Throttle all the time (otherwise only while AUTO_RATE_LIMIT throttles, until
-+# 300 s pass without an overload). Default 60 per 60s.
- #EMBEDDING_RATE_LIMIT_ENABLED=false
- #EMBEDDING_RATE_LIMIT_REQUESTS=60
- #EMBEDDING_RATE_LIMIT_INTERVAL=60
-@@ -879,6 +896,12 @@ WEB_SCRAPER_MAX_DELAY=10.0
- # change, the first update() of a document the previous chunker cut rebuilds it.
- #DEFAULT_CHUNKER=TextChunker
- 
-+# Per-document chunkers by the uploaded file's mime type, where a call uses the
-+# default chunker above: a JSON object of mime type to a registered chunker name.
-+# Documents of other types keep the default. Wins over register_chunker(for_types=...)
-+# for a type both set.
-+#CHUNKER_BY_TYPE={"text/markdown": "MarkdownChunker"}
+@@ -21,6 +21,11 @@
+ The deleted staging cannot be made again and the release before this one does not need
+ it: it stages a source under the dataset name again on its next sync. So ``downgrade``
+ changes nothing, and is there so that the entries before this one can still be reverted.
 +
- # -- Indexing pipeline ---------------------------------------------------------
- # cognify() runs a separate indexing_pipeline per dataset before the
- # cognify_pipeline: it chunks the documents and stores + embeds the chunks (no
-```
-
-**File**: `README.md` (modified, +96/-66)
-```diff
-@@ -41,8 +41,8 @@
++The cleanup is not needed for anything to work: nothing reads the old staging. So a name
++whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
++and skipped, and the entry carries on and completes. A failed entry would block every
++write to the dataset over leftovers, and what is skipped stays on disk.
+ """
  
-   <p>Cognee is a free open-source AI memory platform that gives AI agents persistent long-term memory across sessions. Turn documents, code, and conversations into a self-hosted knowledge graph your agents can search and reuse.</p>
- 
--  <p><strong>Runs locally for free — no API key required.</strong><br />
--  We rely on free small models that use your CPU.</p>
-+  <p><strong>Bring an LLM API key for the full experience.</strong><br />
-+  No key? Cognee also runs for free on your CPU with small local models.</p>
- 
-   <p align="center">
-   🌐 This README is also available in:<br />
-@@ -57,9 +57,19 @@
-   <a href="https://www.readme-i18n.com/topoteretes/cognee?lang=zh">中文</a>
-   </p>
- 
--<p align="center">
--  <img src="assets/cognee-demo.gif" alt="Cognee Demo" width="80%" />
--</p>
-+<table align="center" width="100%">
-+  <tr>
-+    <!-- Column widths match the GIF shapes (3:1 and 16:9) so both render at the same height. -->
-+    <td width="63%" valign="top" align="center">
-+      <img src="assets/cognee-demo.gif" alt="Claude Code alone next to Claude Code with the Cognee plugin, answering the same prompt" width="100%" />
-+      <br /><sub><b>1. With the Cognee plugin, Claude Code answers from memory instead of starting over</b></sub>
-+    </td>
-+    <td width="37%" valign="top" align="center">
-+      <img src="assets/auto-ontology-demo.gif" alt="The Cognee graph before and after an auto-ontology change proposed in the ontology editor" width="100%" />
-+      <br /><sub><b>2. Auto-ontology maps that memory; the plugin uses the map to fix the agent's behaviour</b></sub>
-+    </td>
-+  </tr>
-+</table>
- </div>
- 
- 📄 Read the research paper: [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) — Markovic et al., 2025
-@@ -70,32 +80,33 @@
- - **Give agents memory across runs.** Retain project context, past decisions, fixes, and learned rules. Distill useful session lessons into durable knowledge that another session can retrieve. [Connect your agent](#connect-your-agent).
- - **Ground agents in your domain.** Structure memory around the entities and relationships your application needs, with custom data models and ontologies. [Explore ontologies](https://docs.cognee.ai/guides/ontology-support).
- 
--## Choose your starting point
-+## Quickstart
- 
--| I want to… | Start here |
--| --- | --- |
--| Build memory without an LLM | [Local Python quickstart](#run-locally-without-an-llm) |
--| Explore a prebuilt graph without downloading models | [Bundled demo](#explore-the-bundled-demo) |
--| Generate answers with a local or hosted LLM | [Optional LLM setup](#optional-configure-the-llm) |
--| Give an existing agent memory | [Plugins and MCP](#connect-your-agent) |
--| Run Cognee on my infrastructure | [Deployment options](#deploy-cognee) |
--| Use a managed service | [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) |
-+Let's try Cognee in a few lines of code. Requires **Python 3.10–3.14**.
- 
--## Quickstart
-+### Step 1: Install Cognee
-+
-+Use **pip**, **uv**, or your preferred Python package manager:
-+
-+```bash
-+uv pip install cognee
-+```
- 
--Requires **Python 3.10–3.14**.
-+### Step 2: Add your LLM API key
- 
--**1. Install Cognee** with **pip**, **uv**, or your preferred Python package manager. The `gliner` extra brings the local extraction model used when no LLM key is configured:
-+Create a `.env` file in the directory you run from and add your key. OpenAI is the default:
- 
- ```bash
--uv pip install "cognee[gliner]"
-+LLM_API_KEY="your_openai_api_key"
- ```
- 
--### Run locally without an LLM
-+Cognee reads `.env` on import, from the working directory or any parent. Or export `LLM_API_KEY` in your shell instead.
-+
-+Any provider works: Anthropic, Gemini, Azure OpenAI, AWS Bedrock, Ollama, OpenRouter and other OpenAI-compatible endpoints. See [LLM providers](https://docs.cognee.ai/setup-configuration/llm-providers) and the full [`.env.template`](https://github.com/topoteretes/cognee/blob/main/.env.template).
- 
--**2. Build and query memory.** With no LLM key configured, Cognee extracts the graph with the local GLiNER model and embeds with a local embedding model; both download on first use.
-+### Step 3: Run the pipeline
- 
--Save this as `quickstart.py` and run `python quickstart.py` if you are feeling old school, or tell your LLM to do it:
-+Cognee's API gives you four operations — `remember`, `recall`, `forget`, and `improve`:
- 
- ```python
  import asyncio
-@@ -104,20 +115,25 @@ import cognee
- 
- 
- async def main():
--    # Extract a knowledge graph and embed the text with local models.
--    await cognee.remember(
--        "Marie Curie was born in Warsaw and worked at the University of Paris.",
--        dataset_name="local_quickstart",
--    )
-+    # Store permanently in the knowledge graph (runs add + cognify + improve)
-+    await cognee.remember("Cognee turns documents into AI memory.")
- 
--    # Retrieve the matching source text; no LLM generates an answer.
--    res
-```
-
-**File**: `cognee-mcp/README.md` (modified, +2/-1)
-```diff
-@@ -562,13 +562,14 @@ The MCP content remains a single `TextContent` block. Text consumers can separat
- line one from the unchanged body with `text.partition("\n")`. Machine consumers
- can read `content[0]._meta["cognee/memory"]`, containing `count` and `state`.
- 
--`state` is one of four values, one per action a caller can take:
-+`state` is one of five values, one per action a caller can take:
- 
- | state | meaning |
- | --- | --- |
- | `found` | memory contributed; `count` is how many entries |
- | `indexing` | ingestion is still running — retry shortly |
- | `build_failed` | ingestion failed — check `cognify_status` |
-+| `ambiguous` | a `code_query` name matches several code nodes — call `explore` again with a listed candidate's `id` |
- | `none` | nothing to return |
- 
- `indexing` additionally carries `completed`/`total` when the pipeline reports
-```
-
-**File**: `cognee-mcp/src/cognee_client.py` (modified, +38/-36)
-```diff
-@@ -52,6 +52,17 @@
- READ_TIMEOUT_SECONDS = 30.0
- 
- 
-+def _status_values(tree: Any) -> Any:
-+    """Replace the SDK's ``PipelineRunStatus`` members with their string values.
-+
-+    API mode receives these values as strings over HTTP. Direct mode returns the
-+    same form, so callers such as ``classify_recall_state`` see one shape.
-+    """
-+    if isinstance(tree, dict):
-+        return {key: _status_values(value) for key, value in tree.items()}
-+    return getattr(tree, "value", tree)
-+
-+
- def _default_recall_system_prompt() -> str | None:
-     """Return the server-side default synthesis prompt for recall, if configured.
- 
-@@ -624,12 +635,15 @@ async def get_pipeline_status(
-             response.raise_for_status()
-             return response.json()
-         else:
--            # Direct mode: Call cognee directly
--            from cognee.modules.pipelines.operations.get_pipeline_status import get_pipeline_status
--
-+            # Direct mode: the SDK reads the local store, or the remote
-+            # instance when the server was started with a serve URL. No name
-+            # means the SDK default, as API mode leaves it to the server.
-+            # Ids from list_datasets() arrive as strings; the SDK takes UUIDs.
-             with redirect_stdout(sys.stderr):
--                status = await get_pipeline_status(dataset_ids, pipeline_name)
--                return status
-+                status = await self.cognee.datasets.get_status(
-+                    [UUID(str(d)) for d in dataset_ids], [pipeline_name] if pipeline_name else None
-+                )
-+            return _status_values(status)
- 
-     async def list_datasets(self, *, timeout: float | None = None) -> list[dict[str, Any]]:
-         """
-@@ -661,13 +675,10 @@ async def list_datasets(self, *, timeout: float | None = None) -> list[dict[str,
-             response.raise_for_status()
-             return response.json()
-         else:
--            # Direct mode: Call cognee directly
--            from cognee.modules.data.methods import get_datasets
--            from cognee.modules.users.methods import get_default_user
--
-+            # Direct mode: every dataset the default user can read, as in API
-+            # mode. The SDK routes to the remote instance under a serve URL.
-             with redirect_stdout(sys.stderr):
--                user = await get_default_user()
--                datasets = await get_datasets(user.id)
-+                datasets = await self.cognee.datasets.list_datasets()
-                 return [
-                     {"id": str(d.id), "name": d.name, "created_at": str(d.created_at)}
-                     for d in datasets
-@@ -928,18 +939,17 @@ def remaining(minimum: float = 0.2) -> float | None:
-             return max(minimum, deadline - asyncio.get_running_loop().time())
- 
-         pipelines = ["add_pipeline", "cognify_pipeline", "code_graph_pipeline"]
-+        hop = remaining()
-+        visible = await self.list_datasets(timeout=hop if hop is not None else 2.0)
-+        selected = (
-+            visible
-+            if not datasets
-+            else [d for d in visible if d.get("name") in datasets or str(d.get("id")) in datasets]
-+        )
-+        if not selected:
-+            return RecallState("none")
-+
-         if self.use_api:
--            hop = remaining()
--            visible = await self.list_datasets(timeout=hop if hop is not None else 2.0)
--            selected = (
--                visible
--                if not datasets
--                else [
--                    d for d in visible if d.get("name") in datasets or str(d.get("id")) in datasets
--                ]
--            )
--            if not selected:
--                return RecallState("none")
-             params = [("dataset", str(d["id"])) for d in selected]
-             params.extend(("pipeline", pipeline) for pipeline in pipelines)
-             response = await self.client.get(
-@@ -951,20 +961,12 @@ def remaining(minimum: float = 0.2) -> float | None:
-             response.raise_for_status()
-             return classify_recall_state(response.json())
- 
--        from cognee.modules.data.methods import get_authorized_existing_datasets
--        from cognee.modules.pipelines.operations.get_pipeline_status import get_pipeline_progress
--        from cognee.modules.users.methods import get_default_user
--
--        user = await get_default_user()
--        selected = await get_authorized_existing_datasets(datasets, "read", user)
--        if not selected:
--            return RecallState("none")
--        ids = [dataset.id for dataset in selected]
--        progress = {str(dataset.id): {} for dataset in selected}
--        for pipeline in pipelines:
--            for dataset_id, run in (await get_pipeline_progress(ids, pipeline)).items():
--                progress[str(dataset_id)][pipeline] = run
--        return classify_recall_state(progress)
-+        # Direct mode: the SDK reads the local store, or the remote instance
-+        # when the server was started with a serve UR
-```
-
-**File**: `cognee-mcp/src/server.py` (modified, +42/-42)
-```diff
-@@ -135,6 +135,17 @@ def _record_task_error(dataset: str, error: str) -> None:
-     bucket.append((datetime.now(timezone.utc).isoformat(), error))
- 
- 
-+def _with_task_errors(text: str, dataset: str) -> str:
-+    """Append the dataset's recorded background task errors, newest first."""
-+    dataset_errors = _task_errors.get(dataset, [])
-+    if not dataset_errors:
-+        return text
-+    error_lines = ["\n\nBackground task errors:"]
-+    for ts, err in sorted(dataset_errors, reverse=True):
-+        error_lines.append(f"  [{ts}] {err}")
-+    return text + "\n".join(error_lines)
-+
-+
- def _transport_security_kwargs(host: str) -> dict:
-     """Build the Host/Origin guard kwargs for mcp.http_app() from env and bind host.
- 
-@@ -628,7 +639,10 @@ async def recall(
-         query_facts, explore, traverse, find_path, impact_analysis, insights,
-         architecture, delta, capabilities, search, neighbors, subgraph, flows,
-         hubs, ask. When omitted, 'code' scope runs an 'explore' seeded with the
--        query text. Most operations take exact node names/IDs or structured
-+        query text. If an 'explore' name matches several nodes, the result
-+        lists them as candidates (id, name, kind, file, repo; the 10 most
-+        referenced, or every one with "all_candidates": true); call again with
-+        {"operation": "explore", "id": <the id you meant>}. Most operations take exact node names/IDs or structured
-         filters; search and ask take natural-language text.
-     include_references : bool
-         Show the ids `forget` needs to delete one stored item. Use it when
-@@ -697,7 +711,9 @@ async def recall(
-                 not task.done() and (not dataset_list or dataset in dataset_list)
-                 for task, dataset in _background_task_datasets.items()
+@@ -154,21 +159,32 @@ async def migrate(context: MigrationContext) -> None:
+             continue
+         db_name = f"{_FROZEN_STAGING_DB_PREFIX}{safe_name}"
+         deleted = []
+-        if relational_config.db_provider == "postgres":
+-            if await _staging_database_exists(db_name):
+-                await drop_pg_database_if_exists(
+-                    db_name=db_name,
+-                    host=relational_config.db_host,
+-                    port=relational_config.db_port,
+-                    username=relational_config.db_username,
+-                    password=relational_config.db_password,
++        try:
++            if relational_config.db_provider == "postgres":
++                if await _staging_database_exists(db_name):
++                    await drop_pg_database_if_exists(
++                        db_name=db_name,
++                        host=relational_config.db_host,
++                        port=relational_config.db_port,
++                        username=relational_config.db_username,
++                        password=relational_config.db_password,
++                    )
++                    deleted.append(db_name)
++            elif relational_config.db_provider == "sqlite":
++                deleted += await asyncio.to_thread(
++                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+                 )
+-                deleted.append(db_name)
+-        elif relational_config.db_provider == "sqlite":
+-            deleted += await asyncio.to_thread(
+-                _delete_staging_files, relational_config.db_path, db_name, safe_name
++            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++        except Exception:
++            # Leftovers nothing reads: not a reason to fail the entry (module docstring).
++            logger.warning(
++                "Could not delete all of the dlt staging written under the dataset name '%s'; "
++                "it is left in place and nothing reads it. Deleted before the failure: %s",
++                safe_name,
++                ", ".join(deleted) or "nothing",
++                exc_info=True,
              )
--            if not items and queued:
-+            # An ambiguous name is answered: no indexing hint, no diagnostics.
-+            ambiguous = empty_state is not None and empty_state.state == "ambiguous"
-+            if not items and queued and not ambiguous:
-                 empty_state = RecallState("indexing")
-             elif not items and empty_state is None:
-                 try:
-@@ -766,7 +782,11 @@ async def code_search(
-     memory. Choose an operation and pass its operation-specific fields in
-     ``arguments``. For example, use operation="query_facts" with
-     arguments={"kinds": ["module", "symbol"], "limit": 100}, or
--    operation="impact_analysis" with arguments={"seeds": ["UserService"]}.
-+    operation="impact_analysis" with arguments={"targets": ["UserService"]}.
-+    If an "explore" name matches several nodes, the result lists them as
-+    candidates (id, name, kind, file, repo; the 10 most referenced, or every
-+    one with "all_candidates": true); call again with
-+    operation="explore" and arguments={"id": <the id you meant>}.
-     For a question in plain words ("how does checkout work?"), use
-     operation="ask" with the question as ``query``: it returns matching
-     symbols, entry-point flows, their neighbourhood and file:line citations.
-@@ -1064,32 +1084,25 @@ async def cognify_status(
-     - Use `pipelines` to restrict to specific pipeline names
-     - Status information includes job progress, execution time, and completion status
-     - The status is returned in string format for easy reading
--    - In API mode the dataset id is resolved over HTTP and status is read
--      from the server's `GET /api/v1/datasets/status` endpoint
-+    - The dataset name is resolved among the datasets the caller can read.
-+      In API mode, and in Cloud mode (serve URL), status is read from the
-+      server's `GET /api/v1/datasets/status` endpoint
-     """
-     dataset_name = dataset_name or _agent_scoped_default_dataset()
-     with redirect_stdout(sys.stderr):
-         try:
--            if cognee_client.use_api:
--                # API mode: resolve the dataset id over HTTP (no local cognee
--                # instance exists in this process) before querying status.
--                datasets = await cognee_client.list_datasets()
--                dataset_id = next(
--                    (d["id"] for d in datasets if d.get("name") == dataset_name), None
--                )
--                if dataset_id is None:
--                    return [
--                        types.TextContent(
--                            type="text",
--                            text=f"❌ Dataset '{dataset_name}' not found via API",
--                        )
--                    ]
--            else:
--                from cognee.modules.data.methods.get_unique_dataset_id import get_unique_dataset_id
--                from cognee.modules.users.methods import get_default_user
--
--                user = await get_default_user()
--                dataset_id = await get_unique_dataset_id(dataset_name, user)
-+            # Resolve the name among the datasets the caller can read. Every
-+            # mode does it this way: in API and Cloud (serve URL) mode th
+-        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++            continue
+         if deleted:
+             logger.info(
+                 "Deleted the dlt staging written under the dataset name '%s': %s",
 ```
 
-**File**: `cognee-mcp/src/server_utils.py` (modified, +20/-2)
+**File**: `cognee/tests/unit/modules/migrations/test_drop_name_keyed_dlt_staging.py` (modified, +40/-7)
 ```diff
-@@ -284,7 +284,8 @@ class RecallState:
+@@ -8,6 +8,7 @@
+ import importlib
+ import json
+ import os
++from pathlib import Path
+ from types import SimpleNamespace
+ from unittest.mock import AsyncMock
+ from uuid import UUID, uuid4
+@@ -186,19 +187,51 @@ async def test_on_postgres_a_dataset_without_staging_opens_no_maintenance_connec
  
  
- def recall_items(results: Any) -> list[Any]:
--    """Count returned entries, not requested top_k, graph nodes, or system markers."""
-+    """Count returned entries, not requested top_k, graph nodes, system markers, or
-+    an ambiguous code name's candidates (a request to pick a node, not data)."""
-     results = _unwrap_results(results)
-     items = results if isinstance(results, list) else [results]
-     return [
-@@ -295,17 +296,33 @@ def recall_items(results: Any) -> list[Any]:
-         and item != {}
-         and item != []
-         and _get_field(item, "_source", "source") != "system"
-+        and not _is_ambiguous_code_entry(item)
-     ]
+ @pytest.mark.asyncio
+-async def test_a_database_that_cannot_be_dropped_fails_the_entry(staging, monkeypatch):
+-    """The runner stamps an entry only when it returns, so the next start tries again."""
++async def test_a_database_that_cannot_be_dropped_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """Nothing reads the old staging, so a failure to delete it is logged and skipped: a
++    failed entry would block every write to the dataset over leftovers. The other names'
++    staging is still deleted."""
+     config = SimpleNamespace(
+         db_provider="postgres", db_host="db", db_port=5432, db_username="u", db_password="p"
+     )
+     monkeypatch.setattr(relational, "get_relational_config", lambda: config)
+-    monkeypatch.setattr(
+-        admin, "drop_pg_database_if_exists", AsyncMock(side_effect=OSError("database in use"))
+-    )
++
++    async def drop(db_name, **kwargs):
++        if db_name == "dlt_database_main_dataset":
++            raise OSError("database in use")
++
++    drop_mock = AsyncMock(side_effect=drop)
++    monkeypatch.setattr(admin, "drop_pg_database_if_exists", drop_mock)
+     monkeypatch.setattr(migration, "_staging_database_exists", AsyncMock(return_value=True))
+ 
+-    with pytest.raises(OSError):
+-        await _migrate(monkeypatch, ["main_dataset"])
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert drop_mock.await_count == 2
++    # The failed name's pipeline directories stay; the other name's go.
++    assert "ingest_dlt_0123" in _names(staging / "pipelines")
++    assert "ingest_dlt_89ab" not in _names(staging / "pipelines")
++
++
++@pytest.mark.asyncio
++async def test_a_staging_file_that_cannot_be_deleted_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """The same on SQLite: a file that cannot be removed stays, the entry completes."""
++    real_unlink = Path.unlink
++
++    def refuse_main(self, *args, **kwargs):
++        if self.name.startswith("dlt_database_main_dataset"):
++            raise PermissionError("read-only")
++        return real_unlink(self, *args, **kwargs)
++
++    monkeypatch.setattr(Path, "unlink", refuse_main)
++
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert "dlt_database_main_dataset" in _names(staging / "databases")
++    assert "dlt_database_other" not in _names(staging / "databases")
  
  
-+def _is_ambiguous_code_entry(item: Any) -> bool:
-+    raw = _get_field(item, "raw")
-+    return (
-+        _get_field(item, "_source", "source") == "code"
-+        and isinstance(raw, dict)
-+        and bool(raw.get("seed_not_found"))
-+        and raw.get("code") == "ambiguous"
+ @pytest.mark.asyncio
+```
+
+---
+
+### Incident Patch 2: `7378ac16` (2026-12-13)
+**Commit Message**: fix: Refuse non-public database hosts for network callers (#6898)
+
+<!-- .github/pull_request_template.md -->
+
+## Description
+<!--
+Please provide a clear, human-generated description of the changes in
+this PR.
+DO NOT use AI-generated descriptions. We want to understand your thought
+process and reasoning.
+-->
+
+Follow-up to #6588 (SDK-1443), which gated database connection-string
+ingestion and protected cognee's own databases.
+
+That left a gap. With `ALLOW_DATABASE_INGESTION=true`, an API caller
+could still reach any other database on the server's internal network,
+because the connection is made from the server. Our cloud needs the
+switch on so users can ingest their own databases, and those are on the
+public internet.
+
+SDK-1444 first proposed an `ALLOWED_DATABASE_HOSTS` allowlist. A fixed
+list of hosts cannot serve users who bring arbitrary databases, so this
+PR makes "public servers only" the default rule for network callers,
+with one opt-in setting for deployments that need their own network.
+
+### What changes
+
+- **Public servers only for network callers, by default.** For an API
+request or an MCP call over sse / streamable http, every address the
+host resolves to must be globally 
+
+**File**: `.env.template` (modified, +15/-0)
+```diff
+@@ -588,12 +588,27 @@ HASH_API_KEY="False"
+ # DatabaseIngestionDisabled): their callers are whoever can reach them. Set true
+ # to allow it for network callers you trust, false to refuse it everywhere (any
+ # value other than true, 1, yes or on refuses it).
++# Network callers reach only databases on public servers: a host that is, or
++# resolves to, a loopback, private, link-local, carrier-grade NAT or reserved
++# address is refused (422 DatabaseSourceRefused), so nothing on this server's own
++# network is reachable through the switch. The SDK, CLI and MCP server over stdio
++# keep localhost and private addresses; use them to ingest an internal database,
++# or set ALLOW_PRIVATE_DATABASE_HOSTS below.
+ # Connection strings that point at cognee's own storage are always
+ # refused: SQLite files in its roots, strings carrying cognee's own database
+ # credentials, and hosts resolving to one of its servers (best-effort: not every
+ # address of a host can be known, so keep cognee's databases behind a password
+ # and egress rules). A sqlite:/// path must be an existing file.
+ # ALLOW_DATABASE_INGESTION=true
++# Lets network callers also ingest databases on this server's own network: loopback,
++# private (10/8, 172.16/12, 192.168/16, IPv6 unique-local) and carrier-grade NAT
++# (100.64/10, Tailscale) addresses. For a self-hosted deployment whose source
++# databases sit on localhost, the compose network or a private link. Off by default,
++# and only read when ALLOW_DATABASE_INGESTION=true. Anyone who can call the server
++# can then connect to any database it reaches, so the API server warns at startup.
++# Link-local (the cloud metadata address), reserved and unspecified addresses and
++# cognee's own storage stay refused.
++# ALLOW_PRIVATE_DATABASE_HOSTS=true
+ # Raw Cypher search (CYPHER, NATURAL_LANGUAGE) is off by default: it lets any user with read
+ # access to a dataset run arbitrary graph queries, up to remote code execution on the server.
+ # Enable it only when every user of this deployment is trusted.
+```
+
+**File**: `cognee/api/client.py` (modified, +4/-0)
+```diff
+@@ -172,6 +172,10 @@ async def lifespan(app: FastAPI):
+             "(set ACCEPT_LOCAL_FILE_PATH=true to allow them)"
+         )
+ 
++    from cognee.tasks.ingestion.create_dlt_source import warn_if_private_database_hosts_allowed
++
++    warn_if_private_database_hosts_allowed()
++
+     # Emit a clear startup message for docker logs
+     logger.info("Backend server has started")
+ 
+```
+
+**File**: `cognee/api/v1/add/add.py` (modified, +6/-2)
+```diff
+@@ -155,8 +155,12 @@ async def add(
+           made from the machine running cognee: the SDK, CLI and MCP server ingest a
+           database by default, the API server refuses it (422
+           ``DatabaseIngestionDisabled``) unless ``ALLOW_DATABASE_INGESTION=true``, and
+-          ``false`` refuses it everywhere. Cognee's own databases are refused whatever
+-          the setting, and a sqlite:/// path must be an existing file.
++          ``false`` refuses it everywhere. A network caller (the API, MCP over sse /
++          http) may reach only a database on a public server, or also one on a
++          private address with ``ALLOW_PRIVATE_DATABASE_HOSTS=true``; the SDK, CLI and
++          MCP over stdio always reach ``localhost`` and private addresses. Cognee's own databases
++          are refused whatever the setting, and a sqlite:/// path must be an existing
++          file.
+         - **Lists**: Multiple files or text strings in a single call
+ 
+     Supported File Formats:
+```
+
+**File**: `cognee/api/v1/add/routers/get_add_router.py` (modified, +11/-3)
+```diff
+@@ -66,7 +66,10 @@ async def add(
+                 "require ALLOW_HTTP_REQUESTS=true on the server), or a database "
+                 "connection string (postgresql://, mysql://, sqlite:///, ...), refused "
+                 "over the API with 422 DatabaseIngestionDisabled unless the server sets "
+-                "ALLOW_DATABASE_INGESTION=true. Combined with "
++                "ALLOW_DATABASE_INGESTION=true, and then only for a database on a "
++                "public server, or on a private address when the server also sets "
++                "ALLOW_PRIVATE_DATABASE_HOSTS=true (422 DatabaseSourceRefused "
++                "otherwise). Combined with "
+                 "'data': uploads come first, then these entries; labels and "
+                 "external_metadata pair with that combined order. Empty entries are "
+                 "ignored."
+@@ -160,8 +163,13 @@ async def add(
+             read with the server's own network position. Disabled over the API by
+             default: the request fails with 422 DatabaseIngestionDisabled unless the
+             server sets ALLOW_DATABASE_INGESTION=true (the SDK, CLI and MCP server
+-            ingest databases without the setting). Cognee's own databases are refused
+-            either way, and a sqlite:/// path must be an existing file.
++            ingest databases without the setting). With the setting on, the API admits
++            only a database on a public server: a host that is, or resolves to, a
++            loopback, private or otherwise non-public address fails with 422
++            DatabaseSourceRefused, unless the server also sets
++            ALLOW_PRIVATE_DATABASE_HOSTS=true, which admits loopback and private
++            addresses. Cognee's own databases are refused either way, and a
++            sqlite:/// path must be an existing file.
+           At least one of data or raw_data is required. Uploads come first, then
+           raw_data entries; labels and external_metadata pair with that combined order.
+         - **labels** (Optional[str]): JSON array of per-item labels, e.g.
+```
+
+**File**: `cognee/api/v1/remember/routers/get_remember_router.py` (modified, +13/-4)
+```diff
+@@ -135,7 +135,10 @@ async def remember(
+                 "ALLOW_HTTP_REQUESTS=true on the server), or a database connection "
+                 "string (postgresql://, mysql://, sqlite:///, ...), refused over the "
+                 "API with 422 DatabaseIngestionDisabled unless the server sets "
+-                "ALLOW_DATABASE_INGESTION=true. Combined with 'data': "
++                "ALLOW_DATABASE_INGESTION=true, and then only for a database on a "
++                "public server, or on a private address when the server also sets "
++                "ALLOW_PRIVATE_DATABASE_HOSTS=true (422 DatabaseSourceRefused "
++                "otherwise). Combined with 'data': "
+                 "uploads come first, then these entries; labels and external_metadata "
+                 "pair with that combined order. Empty entries are ignored. With "
+                 "content_type='code' every entry is a repository spec (git URL or "
+@@ -340,8 +343,13 @@ async def remember(
+           ingestion is disabled over the API by default: the request fails with
+           422 DatabaseIngestionDisabled unless the server sets
+           ALLOW_DATABASE_INGESTION=true (the SDK, CLI and MCP server ingest databases
+-          without the setting); cognee's own databases are refused either way, and a
+-          sqlite:/// path must be an existing file. Uploads come first,
++          without the setting). With the setting on, the API admits only a database
++          on a public server: a host that is, or resolves to, a loopback, private or
++          otherwise non-public address fails with 422 DatabaseSourceRefused, unless
++          the server also sets ALLOW_PRIVATE_DATABASE_HOSTS=true, which admits
++          loopback and private addresses. Cognee's
++          own databases are refused either way, and a sqlite:/// path must be an
++          existing file. Uploads come first,
+           then raw_data entries; labels and external_metadata pair with that combined
+           order. Normal ingestion only — rejected with content_type. At least one of data
+           or raw_data is required for normal ingestion.
+@@ -404,7 +412,8 @@ async def remember(
+           the server sets ACCEPT_LOCAL_FILE_PATH=true)
+         - **422 Unprocessable Content**: A database connection string in raw_data while
+           ALLOW_DATABASE_INGESTION is unset or false (DatabaseIngestionDisabled), or one
+-          that names cognee's own storage (DatabaseSourceRefused, SqliteSourceRefused)
++          that names cognee's own storage or a server that is not public
++          (DatabaseSourceRefused, SqliteSourceRefused)
+         - **403 Forbidden**: A server-side path in raw_data while ACCEPT_LOCAL_FILE_PATH is
+           unset or false (IngestionError naming the setting)
+         - **409 Conflict**: Error during processing
+```
+
+**File**: `cognee/tasks/ingestion/create_dlt_source.py` (modified, +147/-23)
+```diff
+@@ -1,4 +1,5 @@
+ import csv
++import ipaddress
+ import os
+ import re
+ 
+@@ -57,7 +58,9 @@ def create_dlt_source_from_connection_string(
+     the staging tables dlt creates carry no key constraints to reflect them from.
+ 
+     The connection is opened here: ``sql_database`` connects and reflects the schema
+-    when it is built. Driver errors are reported by class only — the driver message
++    when it is built. For a network caller it connects to the address
++    :func:`_require_foreign_database_server` checked (see :func:`_pin_to_addresses`);
++    a local caller's connection string reaches the driver as written. Driver errors are reported by class only — the driver message
+     names the target and says whether it refused, timed out or rejected the
+     credentials, which would make this call a scanner for every server it can reach.
+     The full error is logged.
+@@ -66,16 +69,20 @@ def create_dlt_source_from_connection_string(
+     from dlt.sources.sql_database import sql_database
+ 
+     from cognee.exceptions import CogneeValidationError
++    from cognee.modules.operations import is_remote_caller
+ 
+     _require_database_ingestion_allowed()
+     apply_dlt_runtime_defaults()
++    engine_kwargs: dict = {}
+     if connection_string.startswith("sqlite:///"):
+         connection_string = _allowed_sqlite_connection_string(connection_string)
+     else:
+-        _require_foreign_database_server(connection_string)
++        addresses = _require_foreign_database_server(connection_string)
++        if is_remote_caller():
++            connection_string, engine_kwargs = _pin_to_addresses(connection_string, addresses)
+ 
+     try:
+-        return _build_sql_source(sql_database, sqlalchemy, connection_string, query)
++        return _build_sql_source(sql_database, sqlalchemy, connection_string, query, engine_kwargs)
+     except CogneeValidationError:
+         raise
+     except Exception as error:
+@@ -92,7 +99,17 @@ def create_dlt_source_from_connection_string(
+         ) from error
+ 
+ 
+-def _build_sql_source(sql_database, sqlalchemy, connection_string: str, query: str | None):
++def _build_sql_source(
++    sql_database, sqlalchemy, connection_string: str, query: str | None, engine_kwargs: dict
++):
++    # The pin travels in an engine built here: dlt takes an engine as credentials
++    # across its whole supported range, and its ``engine_kwargs`` only in later
++    # releases. NullPool, so no idle connection to the source outlives its use.
++    credentials = (
++        sqlalchemy.create_engine(connection_string, poolclass=sqlalchemy.NullPool, **engine_kwargs)
++        if engine_kwargs
++        else connection_string
++    )
+     if query:
+         table_name, where_clause = _parse_sql_query(query)
+         schema_name, bare_table_name = _split_schema_and_table(table_name)
+@@ -104,7 +121,7 @@ def query_adapter_callback(q, table):
+             return q
+ 
+         source_kwargs = {
+-            "credentials": connection_string,
++            "credentials": credentials,
+             "table_names": [bare_table_name],
+             "query_adapter_callback": query_adapter_callback,
+             "resolve_foreign_keys": True,
+@@ -114,7 +131,7 @@ def query_adapter_callback(q, table):
+ 
+         source = sql_database(**source_kwargs)
+     else:
+-        source = sql_database(credentials=connection_string, resolve_foreign_keys=True)
++        source = sql_database(credentials=credentials, resolve_foreign_keys=True)
+ 
+     setattr(source, SOURCE_LABEL_ATTR, _database_label(connection_string))
+     return source
+@@ -187,6 +204,24 @@ def _allowed_sqlite_connection_string(connection_string: str) -> str:
+ 
+ 
+ ALLOW_DATABASE_INGESTION_ENV = "ALLOW_DATABASE_INGESTION"
++ALLOW_PRIVATE_DATABASE_HOSTS_ENV = "ALLOW_PRIVATE_DATABASE_HOSTS"
++
++# What ``ALLOW_PRIVATE_DATABASE_HOSTS`` admits for network callers: loopback, the
++# private IPv4 ranges, carrier-grade NAT (Tailscale) and IPv6 unique-local.
++# Link-local (the cloud metadata address), reserved, multicast and unspecified
++# addresses stay refused whatever the setting: no database lives there.
++_PRIVATE_NETWORKS = tuple(
++    ipaddress.ip_network(network)
++    for network in (
++        "127.0.0.0/8",
++        "10.0.0.0/8",
++        "172.16.0.0/12",
++        "192.168.0.0/16",
++        "100.64.0.0/10",
++        "::1/128",
++        "fc00::/7",
++    )
++)
+ 
+ # Default ports of the network schemes ``DB_CONNECTION_PATTERNS`` accepts, for
+ # comparing a connection string that omits its port with cognee's own servers.
+@@ -242,6 +277,30 @@ def _require_database_ingestion_allowed() -> None:
+         )
+ 
+ 
++def _private_database_hosts_allowed() -> bool:
++    """Whether network callers may ingest databases on this server's own network.
++
++    Off unless ``ALLOW_PRIVATE_DATABASE_HOSTS`` is a recognised true value. It
++    only matters where ``ALLOW_DATABASE_INGESTION`` already admits network callers.
++    """
++    from cognee.tasks.web_scraper.ssrf_protection import opt_in_setting
++
++    return opt_in_setting(ALLOW
+```
+
+**File**: `cognee/tasks/web_scraper/ssrf_protection.py` (modified, +14/-6)
+```diff
+@@ -127,16 +127,24 @@ def require_http_requests_allowed_for(data) -> None:
+         require_http_requests_allowed()
+ 
+ 
+-def _is_blocked_ip(ip: ipaddress._BaseAddress) -> bool:
+-    """Return True if ``ip`` is not a routable, public address."""
++def is_blocked_ip(ip: ipaddress._BaseAddress) -> bool:
++    """Return True if ``ip`` is not a routable, public address.
++
++    An IPv4-mapped IPv6 address is judged as its IPv4 address. ``is_global`` adds
++    what the named ranges miss: the carrier-grade NAT range ``100.64.0.0/10``,
++    which is neither private nor public.
++    """
++    if ip.version == 6 and ip.ipv4_mapped is not None:
++        ip = ip.ipv4_mapped
+     return (
+-        ip.is_private
++        not ip.is_global
++        or ip.is_private
+         or ip.is_loopback
+         or ip.is_link_local
+         or ip.is_reserved
+         or ip.is_multicast
+         or ip.is_unspecified
+-        # IPv6 site-local (deprecated) and IPv4-mapped IPv6 that decodes to a blocked v4.
++        # IPv6 site-local (deprecated).
+         or getattr(ip, "is_site_local", False)
+     )
+ 
+@@ -187,7 +195,7 @@ async def validate_outbound_url(url: str) -> None:
+         literal_ip = None
+ 
+     if literal_ip is not None:
+-        if _is_blocked_ip(literal_ip):
++        if is_blocked_ip(literal_ip):
+             raise SSRFProtectionError(
+                 f"URL host '{host}' points to a non-public address and is blocked."
+             )
+@@ -202,7 +210,7 @@ async def validate_outbound_url(url: str) -> None:
+         raise SSRFProtectionError(f"Could not resolve URL host '{host}'.")
+ 
+     for ip in resolved_ips:
+-        if _is_blocked_ip(ip):
++        if is_blocked_ip(ip):
+             raise SSRFProtectionError(
+                 f"URL host '{host}' resolves to a non-public address ({ip}) and is blocked."
+             )
+```
+
+**File**: `cognee/tests/unit/tasks/ingestion/test_database_source_refusal.py` (modified, +281/-2)
+```diff
+@@ -1,5 +1,6 @@
+-"""Connection-string sources: the ALLOW_DATABASE_INGESTION switch, and network
+-databases that resolve to a server cognee itself uses."""
++"""Connection-string sources: the ALLOW_DATABASE_INGESTION switch, network
++databases that resolve to a server cognee itself uses, and the public-servers-only
++rule for network callers."""
+ 
+ from contextlib import nullcontext
+ from ipaddress import ip_address
+@@ -20,8 +21,11 @@
+     operation_origin_scope,
+     remote_caller_scope,
+ )
++from cognee.tasks.ingestion import create_dlt_source
+ from cognee.tasks.ingestion.create_dlt_source import (
+     ALLOW_DATABASE_INGESTION_ENV,
++    ALLOW_PRIVATE_DATABASE_HOSTS_ENV,
++    _pin_to_addresses,
+     _require_database_ingestion_allowed,
+     _require_foreign_database_server,
+     _same_machine,
+@@ -30,6 +34,8 @@
+ 
+ # TEST-NET-3 (RFC 5737): numeric, so resolving it needs no DNS.
+ FOREIGN = "203.0.113.5"
++# A globally routable address, also numeric. Nothing here connects to it.
++PUBLIC = "8.8.8.8"
+ 
+ 
+ @pytest.fixture
+@@ -38,6 +44,9 @@ def servers(monkeypatch):
+     pgvector on 127.0.0.2:5433 (by URL, as vec/vecpass), session cache on
+     127.0.0.3 (default port, as c/c); graph with a user but no password."""
+     monkeypatch.delenv(ALLOW_DATABASE_INGESTION_ENV, raising=False)
++    monkeypatch.delenv(ALLOW_PRIVATE_DATABASE_HOSTS_ENV, raising=False)
++    # Resolving the runner's own hostname takes 35 seconds on macOS CI.
++    monkeypatch.setattr(create_dlt_source, "_this_machine_addresses", frozenset)
+     monkeypatch.setattr(
+         relational_config,
+         "get_relational_config",
+@@ -255,3 +264,273 @@ def test_switch_off_refuses_every_connection_string(servers, monkeypatch, value,
+ 
+     assert f"ALLOW_DATABASE_INGESTION={value.strip()};" in error.value.message
+     assert "Set ALLOW_DATABASE_INGESTION=true" in error.value.message
++
++
++def _resolve_example_host_to(monkeypatch, addresses):
++    """Make ``db.example.com`` resolve to ``addresses``; other hosts resolve as usual."""
++    resolve = create_dlt_source._resolved_addresses
++    monkeypatch.setattr(
++        create_dlt_source,
++        "_resolved_addresses",
++        lambda host: addresses if host == "db.example.com" else resolve(host),
 +    )
 +
 +
- def recall_marker_state(results: Any) -> RecallState | None:
-+    """The empty-state the results themselves carry: a failed build, else an
-+    ambiguous code name, which asks the caller to pick a candidate."""
-     results = _unwrap_results(results)
--    for item in results if isinstance(results, list) else [results]:
-+    items = results if isinstance(results, list) else [results]
-+    for item in items:
-         if (
-             _get_field(item, "_source", "source") == "system"
-             and _get_field(item, "status") == "build_failed"
-         ):
-             return RecallState("build_failed")
-+    if any(_is_ambiguous_code_entry(item) for item in items):
-+        return RecallState("ambiguous")
-     return None
++@pytest.fixture
++def network_caller(servers, monkeypatch):
++    """A network caller on a server that lets its callers ingest databases."""
++    monkeypatch.setenv(ALLOW_DATABASE_INGESTION_ENV, "true")
++    with remote_caller_scope():
++        yield
++
++
++@pytest.mark.parametrize(
++    "host",
++    [
++        "127.0.0.9",
++        "10.0.4.17",
++        "172.16.0.5",
++        "192.168.1.20",
++        "169.254.169.254",
++        "100.64.0.1",
++        FOREIGN,
++        "[::1]",
++        "[fd00::5]",
++        "[fe80::1]",
++        "[::ffff:10.0.4.17]",
++        "2130706433",
++        "0x7f.0.0.9",
++    ],
++    ids=[
++        "loopback",
++        "private-10",
++        "private-172",
++        "private-192",
++        "cloud-metadata",
++        "carrier-grade-nat",
++        "reserved",
++        "ipv6-loopback",
++        "ipv6-unique-local",
++        "ipv6-link-local",
++        "ipv4-mapped-private",
++        "decimal-loopback",
++        "hex-loopback",
++    ],
++)
++def test_network_callers_are_refused_non_public_hosts(network_caller, host):
++    """Port 6543 is not one of cognee's, so only the public-servers rule refuses these.
++    The numeric spellings are not IP literals but resolve to loopback."""
++    with pytest.raises(CogneeValidationError, match="only databases on public servers"):
++        create_dlt_source_from_connection_string(f"postgresql://u:p@{host}:6543/shop")
++
++
++def test_network_callers_are_refused_a_host_with_any_non_public_address(
++    network_caller, monkeypatch
++):
++    _resolve_example_host_to(monkeypatch, [PUBLIC, "10.0.4.17"])
++
++    with pytest.raises(CogneeValidationError, match="only databases on public servers"):
++        _require_foreign_database_server("postgresql://u:p@db.example.com/shop")
++
++
++def test_network_callers_learn_nothing_from_an_unresolvable_host(network_caller):
++    """The same refusal as a private address: no probe of internal DNS names."""
++    with pytest.raises(CogneeValidationError, match="only databases on public servers") as error:
++        create_dlt_source_from_connection_string("postgresql://u:p@no-such-host.invalid/db")
++
++    assert "no-such-host" not in error.value.message
++
++
++def test_network_callers_are_admitted_public_hosts(network_caller, monkeypatch):
++    assert _require_foreign_database_server(f"postgresql://u:p@{PUBLIC}/shop") == [PUBLIC]
++
++    _resolve_example_host_to(monkeypatch, ["8.8.4.4", PUBLIC])
++    assert _require_foreign_database_server("postgresql://u:p@db.example.com/shop") == [
++        "8.8.4.4",
++        PUBLIC,
++    ]
++
++
++@pytest.mark.parametrize(
++    "host, address",
++    [
++        ("127.0.0.9", "127.0.0.9"),
++        ("10.0.4.17", "10.0.4.17"),
++        ("172.16.0.5", "172.16.0.5"),
++        ("192.168.1.20", "192.168.1.20
+```
+
+---
+
+### Incident Patch 3: `faf82f4c` (2026-12-13)
+**Commit Message**: fix(migrations): Skip old dlt staging that cannot be deleted (SDK-910)
+
+drop_name_keyed_dlt_staging deletes the dlt staging written under a dataset's name before staging was keyed by id. Nothing reads that staging any more, so the cleanup is not needed for anything to work. A failure to delete it (a permission, a Postgres session that cannot be ended, a read-only directory) still failed the entry, and a failed entry blocks every write to the dataset, or to every dataset in global mode, with a message about mixed id schemes that does not apply.
+
+A name whose staging cannot be deleted is now logged with the error and skipped; the other names are still cleaned and the entry completes. What is skipped stays on disk.
+
+Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
+
+**File**: `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py` (modified, +29/-13)
+```diff
+@@ -21,6 +21,11 @@
+ The deleted staging cannot be made again and the release before this one does not need
+ it: it stages a source under the dataset name again on its next sync. So ``downgrade``
+ changes nothing, and is there so that the entries before this one can still be reverted.
++
++The cleanup is not needed for anything to work: nothing reads the old staging. So a name
++whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
++and skipped, and the entry carries on and completes. A failed entry would block every
++write to the dataset over leftovers, and what is skipped stays on disk.
+ """
+ 
+ import asyncio
+@@ -154,21 +159,32 @@ async def migrate(context: MigrationContext) -> None:
+             continue
+         db_name = f"{_FROZEN_STAGING_DB_PREFIX}{safe_name}"
+         deleted = []
+-        if relational_config.db_provider == "postgres":
+-            if await _staging_database_exists(db_name):
+-                await drop_pg_database_if_exists(
+-                    db_name=db_name,
+-                    host=relational_config.db_host,
+-                    port=relational_config.db_port,
+-                    username=relational_config.db_username,
+-                    password=relational_config.db_password,
++        try:
++            if relational_config.db_provider == "postgres":
++                if await _staging_database_exists(db_name):
++                    await drop_pg_database_if_exists(
++                        db_name=db_name,
++                        host=relational_config.db_host,
++                        port=relational_config.db_port,
++                        username=relational_config.db_username,
++                        password=relational_config.db_password,
++                    )
++                    deleted.append(db_name)
++            elif relational_config.db_provider == "sqlite":
++                deleted += await asyncio.to_thread(
++                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+                 )
+-                deleted.append(db_name)
+-        elif relational_config.db_provider == "sqlite":
+-            deleted += await asyncio.to_thread(
+-                _delete_staging_files, relational_config.db_path, db_name, safe_name
++            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++        except Exception:
++            # Leftovers nothing reads: not a reason to fail the entry (module docstring).
++            logger.warning(
++                "Could not delete all of the dlt staging written under the dataset name '%s'; "
++                "it is left in place and nothing reads it. Deleted before the failure: %s",
++                safe_name,
++                ", ".join(deleted) or "nothing",
++                exc_info=True,
+             )
+-        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
++            continue
+         if deleted:
+             logger.info(
+                 "Deleted the dlt staging written under the dataset name '%s': %s",
+```
+
+**File**: `cognee/tests/unit/modules/migrations/test_drop_name_keyed_dlt_staging.py` (modified, +40/-7)
+```diff
+@@ -8,6 +8,7 @@
+ import importlib
+ import json
+ import os
++from pathlib import Path
+ from types import SimpleNamespace
+ from unittest.mock import AsyncMock
+ from uuid import UUID, uuid4
+@@ -186,19 +187,51 @@ async def test_on_postgres_a_dataset_without_staging_opens_no_maintenance_connec
  
  
-@@ -385,6 +402,7 @@ def format_recall_results(
-         summary = {
-             "indexing": "still indexing — retry shortly",
-             "build_failed": "memory indexing failed — check cognify_status",
-+            "ambiguous": "name is ambiguous — pick a candidate",
-             "none": "no matching memories",
-         }.get(state.state, "no matching memories")
-         if state.state == "indexing" and state.total is not None:
+ @pytest.mark.asyncio
+-async def test_a_database_that_cannot_be_dropped_fails_the_entry(staging, monkeypatch):
+-    """The runner stamps an entry only when it returns, so the next start tries again."""
++async def test_a_database_that_cannot_be_dropped_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """Nothing reads the old staging, so a failure to delete it is logged and skipped: a
++    failed entry would block every write to the dataset over leftovers. The other names'
++    staging is still deleted."""
+     config = SimpleNamespace(
+         db_provider="postgres", db_host="db", db_port=5432, db_username="u", db_password="p"
+     )
+     monkeypatch.setattr(relational, "get_relational_config", lambda: config)
+-    monkeypatch.setattr(
+-        admin, "drop_pg_database_if_exists", AsyncMock(side_effect=OSError("database in use"))
+-    )
++
++    async def drop(db_name, **kwargs):
++        if db_name == "dlt_database_main_dataset":
++            raise OSError("database in use")
++
++    drop_mock = AsyncMock(side_effect=drop)
++    monkeypatch.setattr(admin, "drop_pg_database_if_exists", drop_mock)
+     monkeypatch.setattr(migration, "_staging_database_exists", AsyncMock(return_value=True))
+ 
+-    with pytest.raises(OSError):
+-        await _migrate(monkeypatch, ["main_dataset"])
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert drop_mock.await_count == 2
++    # The failed name's pipeline directories stay; the other name's go.
++    assert "ingest_dlt_0123" in _names(staging / "pipelines")
++    assert "ingest_dlt_89ab" not in _names(staging / "pipelines")
++
++
++@pytest.mark.asyncio
++async def test_a_staging_file_that_cannot_be_deleted_is_left_and_the_entry_completes(
++    staging, monkeypatch
++):
++    """The same on SQLite: a file that cannot be removed stays, the entry completes."""
++    real_unlink = Path.unlink
++
++    def refuse_main(self, *args, **kwargs):
++        if self.name.startswith("dlt_database_main_dataset"):
++            raise PermissionError("read-only")
++        return real_unlink(self, *args, **kwargs)
++
++    monkeypatch.setattr(Path, "unlink", refuse_main)
++
++    await _migrate(monkeypatch, ["main_dataset", "other"], dataset_id=None)
++
++    assert "dlt_database_main_dataset" in _names(staging / "databases")
++    assert "dlt_database_other" not in _names(staging / "databases")
+ 
+ 
+ @pytest.mark.asyncio
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7083** (2026-12-10): docs: Lead the README with the LLM quickstart (COG-7635) (@Vasilije1990)
-- **PR #7082** (2026-12-09): fix: empty llm reply not empty graph (SDK-2043) (@siillee)
-- **PR #7081** (2026-12-10): feat(code-graph): Keep enola running and answer hook questions (SDK-2021) (@lxobr)
-- **PR #7080** (2026-12-09): feat: graph extraction reasoning effort (SDK-2043) (@siillee)
-- **PR #7076** (closed): fix: Apply handle remaps only to requests in flight across a respawn (@chuiwenwei)
-- **PR #7069** (2026-12-09): fix: compact shared vector store ci run (SDK-2032) (@siillee)
+- **PR #7175** (2026-12-14): fix: Keep entity content_hash stable when a COGX archive is re-exported (SDK-2109) (@uvizhe)
+- **PR #7172** (2026-12-14): build(docker): Read Office documents in the image with slim docling (SDK-1155) (@dexters1)
+- **PR #7171** (2026-12-13): fix(migrations): Skip old dlt staging that cannot be deleted (SDK-910) (@dexters1)
+- **PR #7169** (2026-12-13): Release v1.6.13 (@dexters1)
+- **PR #7168** (2026-12-13): Release v1.6.13 (@dexters1)
+- **PR #7167** (2026-12-13): fix(graph-models): Accept only standard JSON Schema keywords in graph_model (SDK-1858) (@dexters1)
 
 ---
 
@@ -2092,43 +2360,64 @@ match.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Lead the README with the LLM quickstart (COG-7635)
+## X. migrations): Skip old dlt staging that cannot be deleted (SDK-910)
 
 **RULE**:
-When implementing operations in `.agents/skills/cognee-performance/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ecd6d9b`: docs: Lead the README with the LLM quickstart (COG-7635). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acb5bc68`: migrations): Skip old dlt staging that cannot be deleted (SDK-910). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/cognee-performance/SKILL.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/migrations/versions/drop_name_keyed_dlt_staging.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-| `AUTO_RATE_LIMIT` | `true` | On a 429/503/529 or timeout, throttles through the limiter until no such error has been seen for 900 s (LLM calls) or 60 s (embedding calls); each side throttles on its own |
-| `EMBEDDING_MAX_CONCURRENT_REQUESTS` | Requests in flight at once for the whole process; 0 = no cap. Unless set: 128 for hosted APIs, 16 for `openai_compatible` (use it for self-hosted servers such as TEI), 4 for Ollama, LM Studio and fastembed. Indexing write batches admitted at once follow it; with 0, half of the free memory bounds them |
-exponential jitter until at least 3 attempts and 128 s have passed
-(budget-exhaustion errors are terminal, not retried).
-With `AUTO_RATE_LIMIT` on, an overload also throttles embedding calls by
-itself until 300 s pass without one; set `EMBEDDING_RATE_LIMIT_ENABLED` to throttle them all
-the time. Without any
-  `cognee/shared/rate_limiting.py`, `cognee/shared/overload_policy.py`,
+
+The cleanup is not needed for anything to work: nothing reads the old staging. So a name
+whose staging cannot be deleted (a permission, a session that cannot be ended) is logged
+and skipped, and the entry carries on and completes. A failed entry would block every
+write to the dataset over leftovers, and what is skipped stays on disk.
+        try:
+            if relational_config.db_provider == "postgres":
+                if await _staging_database_exists(db_name):
+                    await drop_pg_database_if_exists(
+                        db_name=db_name,
+                        host=relational_config.db_host,
+                        port=relational_config.db_port,
+                        username=relational_config.db_username,
+                        password=relational_config.db_password,
+                    )
+                    deleted.append(db_name)
+            elif relational_config.db_provider == "sqlite":
+                deleted += await asyncio.to_thread(
+                    _delete_staging_files, relational_config.db_path, db_name, safe_name
+            deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
+        except Exception:
+            # Leftove
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-| `AUTO_RATE_LIMIT` | `true` | On a 429/503/529 or timeout, switches the limiter on for 15 minutes (extended while errors continue) |
-| `EMBEDDING_MAX_CONCURRENT_DATA_POINTS` | 150 (so 150 / 32 = 4 concurrent requests) |
-exponential jitter for up to 128 s (budget-exhaustion errors are terminal,
-not retried), but `AUTO_RATE_LIMIT` does not apply to them; enable
-`EMBEDDING_RATE_LIMIT_ENABLED` yourself for sustained load. Without any
-  `cognee/shared/rate_limiting.py`, `cognee/infrastructure/llm/overload_policy.py`,
+        if relational_config.db_provider == "postgres":
+            if await _staging_database_exists(db_name):
+                await drop_pg_database_if_exists(
+                    db_name=db_name,
+                    host=relational_config.db_host,
+                    port=relational_config.db_port,
+                    username=relational_config.db_username,
+                    password=relational_config.db_password,
+                deleted.append(db_name)
+        elif relational_config.db_provider == "sqlite":
+            deleted += await asyncio.to_thread(
+                _delete_staging_files, relational_config.db_path, db_name, safe_name
+        deleted += await asyncio.to_thread(_delete_pipeline_dirs, safe_name)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ecd6d9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acb5bc68` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

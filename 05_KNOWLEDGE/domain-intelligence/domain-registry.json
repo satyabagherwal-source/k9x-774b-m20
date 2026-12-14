@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T11:06:06.280Z",
+  "last_updated": "2026-12-14T11:21:04.720Z",
   "total_records": 4068,
   "domains": {
     "A": {
@@ -18845,8 +18845,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "d06538423c0c363a193e91926083e00b31389053c160d20d2d87138e220bdb2a",
-      "created_at": "2026-12-12T16:15:00.338Z"
+      "content_hash": "33b4f199beea33c4878431b8acb112578bcd96175cbd7685eecc09e3e824ac49",
+      "created_at": "2026-12-14T11:20:45.394Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -18872,8 +18872,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "676bfef6f059e9cac677c0a2380a95ebe294032d8528b9e0ad0aaabb2a77dc6e",
-      "created_at": "2026-12-12T16:15:19.170Z"
+      "content_hash": "d41669b1f22cf3a0ae515d36197636ad47b4f8e77a6a39e109e46baaf0b4a527",
+      "created_at": "2026-12-14T11:21:02.488Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -20505,8 +20505,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-research-knowledge-intelligence-autotrust-autotrust-decider.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "content_hash": "31d2ceb1736fc0fb6787eb8f76e9e0b9ef14bb7b350f1f4fa335ba1e1ecf1155",
-      "created_at": "2026-12-12T15:17:18.486Z"
+      "content_hash": "c0f790ffa05818717dbfa5ab55d121394f191d685691c5fba472e9d72f15bef1",
+      "created_at": "2026-12-14T11:20:43.495Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants",
@@ -20622,8 +20622,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-learnings-research-knowledge-intelligence-hf-autotrust-jev-.md",
       "repository": "hf-autotrust-jev-35b-learnings",
-      "content_hash": "e894afea8b6a1f554f833cd90057770b2c80950707898bae50590b9225645468",
-      "created_at": "2026-12-12T15:17:39.816Z"
+      "content_hash": "7f48bae8ffdc370d39f1d414e7d36c442445926069563e660f3c2c50cd6273ef",
+      "created_at": "2026-12-14T11:21:03.378Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -35294,8 +35294,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "f105f7442126e24fbb5c2bf3230e0a20801406ef30b11f79b490b6fcc50b405b",
-      "created_at": "2026-12-10T11:13:07.470Z"
+      "content_hash": "56f31317f49d2f8b53a0177d52f4f16710c0cdacff2037b200d0b0d0496de144",
+      "created_at": "2026-12-14T11:20:58.073Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",
@@ -38290,8 +38290,8 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-learnings-technical-construction-intelligence-topoteretes-cog.md",
       "repository": "topoteretes-cognee-learnings",
-      "content_hash": "c1ed81336f4a72c69839eaa2510e5fe6694bd89d9fdebccd6ff94d4ec4ac19db",
-      "created_at": "2026-12-05T02:55:37.521Z"
+      "content_hash": "8aa38913666a7629b2580a4c62d4fe1ef06e647cd20a6f55fa0f6ed01f4bc84d",
+      "created_at": "2026-12-14T11:21:04.720Z"
     },
     "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants",
