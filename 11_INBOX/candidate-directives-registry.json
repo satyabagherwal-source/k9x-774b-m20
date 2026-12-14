@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T15:24:04.826Z",
+  "last_updated": "2026-12-14T15:34:31.299Z",
   "directives": [
     {
       "id": "CD-001",
@@ -51172,14 +51172,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-NFDL",
+      "id": "CD-O0DE",
       "directive_title": "build(deps): bump github/codeql-action/upload-sarif",
-      "source_repo": "karmada-io-karmada-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NFDL-build-deps-bump-github-codeql-action-upload-sarif.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-30",
+      "source_repo": "karmada-io/karmada",
+      "source_commit": "dfb714d0",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0DE-build-deps-bump-github-codeql-action-upload-sarif.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
       "domain_letter": "I"
     },
     {
@@ -147072,6 +147072,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8AA7A4-update-jackson-to-2-23-1-and-3-3-1.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-O459",
+      "directive_title": "Limit the exception identity fixture to its intended public parser",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O459-limit-the-exception-identity-fixture-to-its-intended-public-parser.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NX1Z",
+      "directive_title": "shrink previews with CSS zoom to stop tilt flicker",
+      "source_repo": "ParthJadhav/app-store-screenshots",
+      "source_commit": "3d80fb04",
+      "staged_file": "11_INBOX/candidate-directives/CD-NX1Z-shrink-previews-with-css-zoom-to-stop-tilt-flicker.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-O0NX",
+      "directive_title": "omit unavailable request payloads",
+      "source_repo": "mitmproxy/mitmproxy",
+      "source_commit": "e2d68203",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0NX-omit-unavailable-request-payloads.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FA6309",
+      "directive_title": "Limit the exception identity fixture to its intended public parser",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "erkamyaman-rust-anything",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FA6309-limit-the-exception-identity-fixture-to-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-O682",
+      "directive_title": "template): shrink previews with CSS zoom to stop tilt flicker",
+      "source_repo": "parthjadhav-app-store-screenshots-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O682-template-shrink-previews-with-css-zoom-to-stop-tilt-flicker.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "F"
     }
   ]
 }

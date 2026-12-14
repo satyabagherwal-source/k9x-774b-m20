@@ -18956,3 +18956,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-14T15:23:38.129Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `bbf727de` | Multi-dimensional audit evidence | 2026-12-14T15:23:53.497Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `b736da08` | Multi-dimensional audit evidence | 2026-12-14T15:23:54.686Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-14T15:34:09.108Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `8b2b69ba` | Multi-dimensional audit evidence | 2026-12-14T15:34:12.172Z |
+| `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `3d80fb04` | Multi-dimensional audit evidence | 2026-12-14T15:34:19.101Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `dfb714d0` | Multi-dimensional audit evidence | 2026-12-14T15:34:23.358Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `e2d68203` | Multi-dimensional audit evidence | 2026-12-14T15:34:23.749Z |

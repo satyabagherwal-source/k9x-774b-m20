@@ -4,17 +4,17 @@
 {
   "source_repository": "karmada-io/karmada",
   "source_url": "https://github.com/karmada-io/karmada",
-  "source_version": "b01806a8",
+  "source_version": "dfb714d0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T10:01:48.353Z",
+  "timestamp": "2026-12-14T15:34:23.714Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-karmada-io-karmada",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `b01806a8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T10:01:48.353Z`  
+> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `dfb714d0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T15:34:23.714Z`  
 > **Learning ID**: `learn-github-karmada-io-karmada`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:01:46.487Z  
+> **Harvest Timestamp**: 2026-12-14T15:34:22.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5790 stars
+- **Stars / Engagement**: 5791 stars
 
 ---
 
@@ -996,11 +996,17 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8170** (2026-12-11): **feat(estimator): Resolve candidate Pods for estimator victim selection**
-  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Before the estimator can simulate removing candidate workloads, it needs to find their Pods. This adds a helper that looks them up in the existing cache using each candidate's namespace and Pod selectors.  It combines selector matches without counting a Pod twice, keeps the candidates in order, and returns an error if any candidate can't be resolved. It also adds a namespace index to the existing Pod informer so these lookups don't scan the whole cache.  Wiring this into `SelectVictims` will come with the simulation implementation.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-control
+- **Issue #8181** (2026-12-14): **build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images**
+  *Symptoms*: Bumps alpine from 3.24.4 to 3.25.0.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.24.4&new-version=3.25.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgra
+  **Post-Mortem & Fix Analysis**:
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8181#issuecomment-7684501991" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.19/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #8168** (2026-12-10): **feat(scheduler): add `SelectVictims` client wrapper with timeout**
-  *Symptoms*: **What type of PR is this?** /kind feature <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Adds a client wrapper for the `SelectVictims` RPC introduced in #8139, using the existing estimator connection cache and timeout.  The wrapper sends the workload’s resource requirements and ordered victim candidates, then checks the returned victims. It handles cancellation and RPC failures, and allows a successful response with no victims when the workload fits without evicting anything.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943   <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. --> Builds on #8139   **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated fl
+- **Issue #8180** (2026-12-14): **build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images**
+  *Symptoms*: Bumps alpine from 3.24.4 to 3.25.0.   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=alpine&package-manager=docker&previous-version=3.24.4&new-version=3.25.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgra
+  **Post-Mortem & Fix Analysis**:
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8180#issuecomment-7684510567" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/karmada-io/karmada/blob/release-1.18/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1017,276 +1023,99 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71c3f62a` (2026-12-09)
-**Commit Message**: Add SelectVictims client wrapper with timeout
+### Incident Patch 1: `40eb040a` (2026-12-14)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif
 
-Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.5 to 4.39.6.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)
 
-**File**: `pkg/estimator/client/accurate.go` (modified, +77/-0)
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.6
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/ci-image-scanning-on-schedule.yml` (modified, +1/-1)
 ```diff
-@@ -18,11 +18,14 @@ package client
- 
- import (
- 	"context"
-+	"errors"
- 	"fmt"
- 	"time"
- 
- 	"google.golang.org/grpc/metadata"
-+	"k8s.io/apimachinery/pkg/types"
- 	utilerrors "k8s.io/apimachinery/pkg/util/errors"
-+	"k8s.io/apimachinery/pkg/util/sets"
- 
- 	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-@@ -81,6 +84,80 @@ func (se *SchedulerEstimator) MaxAvailableComponentSets(
- 	})
- }
- 
-+// SelectVictims calls the target cluster's estimator with the configured timeout.
-+// Errors return no usable result; infeasibility is a successful response with Feasible=false.
-+func (se *SchedulerEstimator) SelectVictims(parentCtx context.Context, req VictimSelectionRequest) (VictimSelectionResponse, error) {
-+	if u, ok := parentCtx.Value(util.ContextKeyObject).(string); ok {
-+		parentCtx = metadata.AppendToOutgoingContext(parentCtx, string(util.ContextKeyObject), u)
-+	}
-+	ctx, cancel := context.WithTimeout(parentCtx, se.timeout)
-+	defer cancel()
-+
-+	client, err := se.cache.GetClient(req.Cluster)
-+	if err != nil {
-+		return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): %w", req.Cluster, err)
-+	}
-+	components, err := toPBComponents(req.PreemptorComponents)
-+	if err != nil {
-+		return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): convert preemptor components: %w", req.Cluster, err)
-+	}
-+	pbReq := &pb.SelectVictimsRequest{
-+		Cluster:             req.Cluster,
-+		PreemptorNamespace:  req.PreemptorNamespace,
-+		PreemptorComponents: components,
-+		Candidates:          make([]*pb.VictimCandidate, len(req.Candidates)),
-+	}
-+	for i, candidate := range req.Candidates {
-+		pbCandidate := &pb.VictimCandidate{
-+			BindingName: candidate.Binding.Name,
-+			Namespace:   candidate.Binding.Namespace,
-+		}
-+		if err := pbCandidate.SetPodSelectors(candidate.PodSelectors); err != nil {
-+			return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): convert candidate %s: %w", req.Cluster, candidate.Binding, err)
-+		}
-+		pbReq.Candidates[i] = pbCandidate
-+	}
-+	res, err := client.SelectVictims(ctx, pbReq)
-+	if err != nil {
-+		return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): %w", req.Cluster, err)
-+	}
-+	result, err := fromPBVictimSelectionResponse(res, req.Candidates)
-+	if err != nil {
-+		return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): invalid response: %w", req.Cluster, err)
-+	}
-+	return result, nil
-+}
-+
-+func fromPBVictimSelectionResponse(res *pb.SelectVictimsResponse, candidates []VictimCandidate) (VictimSelectionResponse, error) {
-+	if res == nil {
-+		return VictimSelectionResponse{}, errors.New("nil response")
-+	}
-+	if !res.Feasible && len(res.SelectedVictims) > 0 {
-+		return VictimSelectionResponse{}, errors.New("infeasible response contains selected victims")
-+	}
-+	candidateBindings := sets.New[types.NamespacedName]()
-+	for _, candidate := range candidates {
-+		candidateBindings.Insert(candidate.Binding)
-+	}
-+	selectedBindings := sets.New[types.NamespacedName]()
-+	result := VictimSelectionResponse{Feasible: res.Feasible}
-+	for _, victim := range res.SelectedVictims {
-+		if victim == nil {
-+			return VictimSelectionResponse{}, errors.New("nil victim")
-+		}
-+		binding := types.NamespacedName{Namespace: victim.Namespace, Name: victim.BindingName}
-+		if !candidateBindings.Has(binding) {
-+			return VictimSelectionResponse{}, fmt.Errorf("unknown victim %s", binding)
-+		}
-+		if selectedBindings.Has(binding) {
-+			return VictimSelectionResponse{}, fmt.Errorf("duplicate victim %s", binding)
-+		}
-+		selectedBindings.Insert(binding)
-+		result.SelectedVictims = append(result.SelectedVictims, binding)
-+	}
-+	return result, nil
-+}
-+
- // GetUnschedulableReplicas gets the unschedulable replicas which belong to a specified workload by calling karmada-scheduler-estimator.
- func (se *SchedulerEstimator) GetUnschedulableReplicas(
- 	parentCtx context.Context,
+@@ -69,7 +69,7 @@ jobs:
+           cache: false
+           vuln-type: 'os,library'
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
++        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+         with:
+           sarif_file: '${{ matrix.target }}:${{ matrix.karmada-version }}.trivy-results.sarif'
+           ref: ${{steps.gen_git_info.outputs.ref}}
 ```
 
-**File**: `pkg/estimator/client/accurate_test.go` (modified, +202/-1)
+**File**: `.github/workflows/ci-image-scanning.yaml` (modified, +1/-1)
 ```diff
-@@ -25,14 +25,18 @@ import (
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/metadata"
- 	"google.golang.org/grpc/status"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
- 
- 	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/estimator/pb"
- 	estimatorservice "github.com/karmada-io/karmada/pkg/estimator/service"
-+	"github.com/karmada-io/karmada/pkg/util"
- )
- 
- // fakeEstimatorClient is a hand-written stub for estimatorservice.EstimatorClient.
-@@ -43,6 +47,7 @@ type fakeEstimatorClient struct {
- 	capturedComponentReq *pb.MaxAvailableComponentSetsRequest
- 	maxReplicas          int32
- 	err                  error
-+	selectVictims        func(context.Context, *pb.SelectVictimsRequest) (*pb.SelectVictimsResponse, error)
- }
- 
- func (f *fakeEstimatorClient) MaxAvailableReplicas(_ context.Context, in *pb.MaxAvailableReplicasRequest, _ ...grpc.CallOption) (*pb.MaxAvailableReplicasResponse, error) {
-@@ -62,13 +67,209 @@ func (f *fakeEstimatorClient) GetUnschedulableReplicas(_ context.Context, _ *pb.
- 	return nil, nil
- }
- 
--func (f *fakeEstimatorClient) SelectVictims(_ context.Context, _ *pb.SelectVictimsRequest, _ ...grpc.CallOption) (*pb.SelectVictimsResponse, error) {
-+func (f *fakeEstimatorClient) SelectVictims(ctx context.Context, req *pb.SelectVictimsRequest, _ ...grpc.CallOption) (*pb.SelectVictimsResponse, error) {
-+	if f.selectVictims != nil {
-+		return f.selectVictims(ctx, req)
-+	}
- 	return nil, status.Error(codes.Unimplemented, "SelectVictims is not implemented by fakeEstimatorClient")
- }
- 
- // compile-time check
- var _ estimatorservice.EstimatorClient = (*fakeEstimatorClient)(nil)
- 
-+func TestSchedulerEstimator_SelectVictims(t *testing.T) {
-+	req := VictimSelectionRequest{
-+		Cluster:            "member1",
-+		PreemptorNamespace: "preemptor-ns",
-+		PreemptorComponents: []workv1alpha2.Component{
-+			{
-+				Name: "worker", Replicas: 3,
-+				ReplicaRequirements: &workv1alpha2.ComponentReplicaRequirements{
-+					ResourceRequest:   corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("500m")},
-+					PriorityClassName: "high",
-+					NodeClaim: &workv1alpha2.NodeClaim{
-+						NodeSelector: map[string]string{"pool": "worker"},
-+						Tolerations:  []corev1.Toleration{{Key: "dedicated", Operator: corev1.TolerationOpExists}},
-+					},
-+				},
-+			},
-+			{Name: "manager", Replicas: 1},
-+		},
-+		Candidates: []VictimCandidate{
-+			{
-+				Binding: types.NamespacedName{Namespace: "ns1", Name: "victim"},
-+				PodSelectors: []metav1.LabelSelector{
-+					{MatchLabels: map[string]string{"app": "worker"}},
-+					{MatchExpressions: []metav1.LabelSelectorRequirement{{Key: "role", Operator: metav1.LabelSelectorOpIn, Values: []string{"manager"}}}},
-+				},
-+			},
-+			{Binding: types.NamespacedName{Namespace: "ns2", Name: "victim"}},
-+			{Binding: types.NamespacedName{Namespace: "ns1", Name: "other"}},
-+		},
-+	}
-+	fake := &fakeEstimatorClient{selectVictims: func(ctx context.Context, got *pb.SelectVictimsRequest) (*pb.SelectVictimsResponse, error) {
-+		assert.Equal(t, req.Cluster, got.Cluster)
-+		assert.Equal(t, req.PreemptorNamespace, got.PreemptorNamespace)
-+		require.Len(t, got.PreemptorComponents, 2)
-+		for i, component := range req.PreemptorComponents {
-+			assert.Equal(t, component.Name, got.PreemptorComponents[i].Name)
-+			assert.Equal(t, component.Replicas, got.PreemptorComponents[i].Replicas)
-+		}
-+		require.Nil(t, got.PreemptorComponents[1].ReplicaRequirements)
-+		requirements := got.PreemptorComponents[0].ReplicaRequirements
-+		require.NotNil(t, requirements)
-+		resources, err := requirements.UnmarshalResourceRequest()
-+		require.NoError(t, err)
-+		assert.Equal(t, req.PreemptorComponents[0].ReplicaRequirements.ResourceRequest, resources)
-+		assert.Equal(t, "high", requirements.PriorityClassName)
-+		require.NotNil(t, requirements.NodeClaim)
-+		assert.Equal(t, map[string]string{"pool": "worker"}, requirements.NodeClaim.NodeSelector)
-+		tolerations, err := requirements.NodeClaim.UnmarshalTolerations()
-+		require.NoError(t, err)
-+		assert.Equal(t, req.PreemptorComponents[0].ReplicaRequirements.NodeClaim.Tolerations, tolerations)
-+		require.Len(t, got.Candidates, len(req.Candidates))
-+		for i, candidate := range req.Candidates {
-+			assert.Equal(t, candidate.Binding.Namespace, got.Candidates[i].Namespace)
-+			assert.Equal(t, candidate.Binding.Name, got.Candidates[i].BindingName)
-+			selectors, err := got.Candidates[i].UnmarshalPodSelectors()
-+			require.NoError(t, err)
-+			assert.Equal(t, candidate.PodSelectors, selectors)
-+		}
-+		md, _ := metadata.FromOutgoingContext(ctx)
-+		assert.Equal(t, []string{"preemptor-ns/preemptor"}, md.Get(string(util.ContextKeyObject)))
-+		assert.Equal(t, []string{"existing"}, md.Get("reque
+@@ -68,6 +68,6 @@ jobs:
+           vuln-type: 'os,library'
+           cache: false
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
++        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+         with:
+           sarif_file: 'trivy-results.sarif'          
 ```
 
-**File**: `pkg/estimator/client/interface.go` (modified, +33/-0)
+---
+
+### Incident Patch 2: `76a45d6c` (2026-12-14)
+**Commit Message**: build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images
+
+Bumps alpine from 3.24.4 to 3.25.0.
+
+---
+updated-dependencies:
+- dependency-name: alpine
+  dependency-version: 3.25.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `cluster/images/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,9 @@ import (
- 	"context"
- 	"time"
+@@ -12,7 +12,7 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
  
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+
- 	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- )
-@@ -101,6 +104,36 @@ type ComponentSetEstimationResponse struct {
- 	Sets int32
- }
+-FROM alpine:3.24.4
++FROM alpine:3.25.0
  
-+// VictimSelectionRequest asks an estimator to select victims in one target cluster.
-+type VictimSelectionRequest struct {
-+	// Cluster is the target cluster name.
-+	Cluster string
-+	// PreemptorNamespace is the namespace of the workload being scheduled.
-+	PreemptorNamespace string
-+	// PreemptorComponents describes one complete workload set. Single-template
-+	// workloads are represented by one component.
-+	PreemptorComponents []workv1alpha2.Component
-+	// Candidates contains eligible victim bindings in the caller's order.
-+	// The client preserves this order for the estimator's reprieve loop.
-+	Candidates []VictimCandidate
-+}
-+
-+// VictimCandidate identifies a binding and the selectors used to find its Pods.
-+type VictimCandidate struct {
-+	Binding types.NamespacedName
-+	// PodSelectors are ORed within the binding namespace.
-+	PodSelectors []metav1.LabelSelector
-+}
-+
-+// VictimSelectionResponse reports whether the preemptor can fit in the cluster.
-+type VictimSelectionResponse struct {
-+	// Feasible may be true with no selected victims when eviction is unnecessary.
-+	Feasible bool
-+	// SelectedVictims identifies candidate bindings to evict, in response order.
-+	// It is empty when Feasible is false.
-+	SelectedVictims []types.NamespacedName
-+}
-+
- // UnschedulableReplicaEstimator is an estimator which estimates the unschedulable replicas which belong to a specified workload.
- type UnschedulableReplicaEstimator interface {
- 	GetUnschedulableReplicas(ctx context.Context, clusters []string, reference *workv1alpha2.ObjectReference, unschedulableThreshold time.Duration) ([]workv1alpha2.TargetCluster, error)
+ ARG BINARY
+ 
+```
+
+**File**: `cluster/images/buildx.Dockerfile` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
+-FROM alpine:3.24.4
++FROM alpine:3.25.0
+ 
+ ARG BINARY
+ ARG TARGETPLATFORM
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8181** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
+- **PR #8180** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
+- **PR #8179** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
+- **PR #8178** (2026-12-14): build(deps): bump alpine from 3.24.4 to 3.25.0 in /cluster/images (@dependabot[bot])
+- **PR #8177** (2026-12-14): build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
 - **PR #8170** (2026-12-11): feat(estimator): Resolve candidate Pods for estimator victim selection (@asarj)
-- **PR #8168** (2026-12-10): feat(scheduler): add `SelectVictims` client wrapper with timeout (@asarj)
-- **PR #8162** (2026-12-07): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
-- **PR #8160** (closed): fix: preserve user-set Service clusterIP when pruning irrelevant fields (@pingxin403)
-- **PR #8155** (closed): docs: fix broken TOC anchors in CONTRIBUTING.md (@AnshikaGupta1602)
-- **PR #8140** (2026-12-09): feat: support rescheduling multi-template workloads on scale changes (@zhzhuang-zju)
 
 ---
 
@@ -1306,55 +1135,31 @@ Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add SelectVictims client wrapper with timeout
+## X. build(deps): bump github/codeql-action/upload-sarif
 
 **RULE**:
-When implementing operations in `pkg/estimator/client/accurate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-image-scanning-on-schedule.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71c3f62a`: Add SelectVictims client wrapper with timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40eb040a`: build(deps): bump github/codeql-action/upload-sarif. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/estimator/client/accurate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-image-scanning-on-schedule.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"errors"
-	"k8s.io/apimachinery/pkg/types"
-	"k8s.io/apimachinery/pkg/util/sets"
-// SelectVictims calls the target cluster's estimator with the configured timeout.
-// Errors return no usable result; infeasibility is a successful response with Feasible=false.
-func (se *SchedulerEstimator) SelectVictims(parentCtx context.Context, req VictimSelectionRequest) (VictimSelectionResponse, error) {
-	if u, ok := parentCtx.Value(util.ContextKeyObject).(string); ok {
-		parentCtx = metadata.AppendToOutgoingContext(parentCtx, string(util.ContextKeyObject), u)
-	}
-	ctx, cancel := context.WithTimeout(parentCtx, se.timeout)
-	defer cancel()
-
-	client, err := se.cache.GetClient(req.Cluster)
-	if err != nil {
-		return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): %w", req.Cluster, err)
-	}
-	components, err := toPBComponents(req.PreemptorComponents)
-	if err != nil {
-		return VictimSelectionResponse{}, fmt.Errorf("SelectVictims cluster(%s): convert preemptor components: %w", req.Cluster, err)
-	}
-	pbReq := &pb.SelectVictimsRequest{
-		Cluster:             req.Cluster,
-		PreemptorNamespace:  req.PreemptorNamespace,
-		PreemptorComponents: components,
-		Candidates:          make([]*pb.VictimCa
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71c3f62a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40eb040a` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

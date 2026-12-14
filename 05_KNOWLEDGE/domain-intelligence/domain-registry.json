@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T15:24:05.249Z",
-  "total_records": 4081,
+  "last_updated": "2026-12-14T15:34:31.562Z",
+  "total_records": 4083,
   "domains": {
     "A": {
       "total": 40,
@@ -2327,7 +2327,7 @@
       ]
     },
     "H": {
-      "total": 1072,
+      "total": 1074,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3400,7 +3400,9 @@
         "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants",
         "DOM-H-6FA3578E",
         "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in",
-        "DOM-H-C3566E17"
+        "DOM-H-C3566E17",
+        "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-core-invar",
+        "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-"
       ]
     },
     "I": {
@@ -10073,8 +10075,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "ae2c935699f374df4ebdcb9040c67e53dd25b0db0c5a58c47c65898273432e82",
-      "created_at": "2026-12-08T05:33:30.552Z"
+      "content_hash": "89e05bc33db0fa4d86c1decce53d0753fcbeefbfd8044f981fda6006cb002ca4",
+      "created_at": "2026-12-14T15:34:24.451Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -21625,8 +21627,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-research-knowledge-intelligence-nvidia-qw.md",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "content_hash": "5e2057a5b4381f1cc65b048a0a7593bcc90be0360c17bf33bd383fa7c0920ae2",
-      "created_at": "2026-12-12T18:25:53.355Z"
+      "content_hash": "c7cae7097e1d6e50038c15391d8c5e8bc059ca603e3cefb4020145b7b66c7ca1",
+      "created_at": "2026-12-14T15:34:09.431Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian",
@@ -21685,8 +21687,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
-      "content_hash": "48a6b5b0c6b8cb12c9f981d916fab05644663a017473d6659b1bd34b0ff1e9a0",
-      "created_at": "2026-12-12T18:26:12.429Z"
+      "content_hash": "6e085417e3a9306497d6b1162ceb72807c3c239192856b6a0be22f3e47558cc9",
+      "created_at": "2026-12-14T15:34:29.717Z"
     },
     "DOM-H-E5AA5217": {
       "record_id": "DOM-H-E5AA5217",
@@ -27188,8 +27190,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "19a3546bffc3aaff6af0e508a4b5df894d06d6033b2fcfac4350725ef42a0ea7",
-      "created_at": "2026-12-09T01:40:12.682Z"
+      "content_hash": "72f06f2c3f0b002827796fe70dbcb0c3720af97afdbc6c929cdd4651ec747dd8",
+      "created_at": "2026-12-14T15:34:24.016Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -51170,8 +51172,8 @@
       "title": "Technical Construction Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-rust-anything-technical-construction-intelligence-erkamyaman-rust-any.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "cf395aa2758e65ba5653a53fc500f77d34aba2220f700f9834afc83334575a43",
-      "created_at": "2026-11-29T00:38:07.900Z"
+      "content_hash": "b0dc02870ad9e959479f84fd74f7c4832556eaa769f79bcf8f8a01a008c7be63",
+      "created_at": "2026-12-14T15:34:12.769Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva",
@@ -51179,8 +51181,8 @@
       "title": "Technical Construction Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-rust-anything-learnings-technical-construction-intelligence-erkamyama.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "464ce582ac58c78f2f802a2bad4bf50857f1dd2577006095c02370cc05785ceb",
-      "created_at": "2026-11-29T00:38:17.909Z"
+      "content_hash": "38d562cfe678deebfaae95d1395a1d379aae38e41f2f343aff017208374d8a0c",
+      "created_at": "2026-12-14T15:34:28.878Z"
     },
     "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-core-invariants",
@@ -72454,6 +72456,24 @@
       "repository": "langchain4j-langchain4j-learnings",
       "content_hash": "97954d9699ab180e383e9aab1a697c9f8aaacca0e0e9022606489911cf031718",
       "created_at": "2026-12-14T15:24:05.249Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
+      "repository": "ParthJadhav/app-store-screenshots",
+      "content_hash": "bdea4c831185043955fd2a3149285cbd47d9e468a301316472600edeb5bad37e",
+      "created_at": "2026-12-14T15:34:19.680Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-learnings-technical-construction-intelligence-.md",
+      "repository": "parthjadhav-app-store-screenshots-learnings",
+      "content_hash": "830dceba39fd3b8edd982f5496bddf424c136c03c0f1332a6dfc901890cad788",
+      "created_at": "2026-12-14T15:34:31.562Z"
     }
   }
 }

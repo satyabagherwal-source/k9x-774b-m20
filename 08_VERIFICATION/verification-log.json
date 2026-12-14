@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-PTLR",
-    "timestamp": "2026-12-12T09:28:32.799Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "e7530e1048b777bbeac4894dcbcdc7218ac567e111a269cafcda7b96bf339d02",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-7UES",
-    "timestamp": "2026-12-12T09:42:33.652Z",
-    "repository": "jialinyyzz/humanizer",
-    "learningId": "learn-huggingface-jialinyyzz-humanizer",
-    "contentHash": "284c8bfa4a0392835532ee6c28e78c1ee7b6338c60b4a0ae40d0b03fa1405000",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-7WFV",
-    "timestamp": "2026-12-12T09:42:36.283Z",
-    "repository": "domcyrus/rustnet",
-    "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "3b1a5539fa9ebd8ab3589b156cc4662a086e5f5303105103fe95418193ee4f84",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-82BX",
-    "timestamp": "2026-12-12T09:42:43.917Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "327c066ccabdd5ef0c480d5811d7117ea279ba12184cddc238fdf8eabd601f92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-86QJ",
-    "timestamp": "2026-12-12T09:42:49.627Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "698bed4917a02be2d343ad254ae5484804a9d8a9a9ed2d39343ccd989d41ed9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-881L",
     "timestamp": "2026-12-12T09:42:51.321Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7415,81 @@
     "repository": "langchain4j/langchain4j",
     "learningId": "learn-github-langchain4j-langchain4j",
     "contentHash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NP3K",
+    "timestamp": "2026-12-14T15:34:09.104Z",
+    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+    "contentHash": "75b42f79982721972a2e878d1c435b6587dbd794c242107e25aa8e53e8fa2101",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NRGN",
+    "timestamp": "2026-12-14T15:34:12.167Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "5dfcb65297c6c8e1eda23a4b76d10b574f8ab620f9e9e177e3e61a44b11b3526",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NWT5",
+    "timestamp": "2026-12-14T15:34:19.097Z",
+    "repository": "ParthJadhav/app-store-screenshots",
+    "learningId": "learn-github-parthjadhav-app-store-screenshots",
+    "contentHash": "c4b6ff08e111dcaf146bbee39766b26fd49a74425467aba767e573ca31216ffa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-O03D",
+    "timestamp": "2026-12-14T15:34:23.353Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "58a93ac2fc9998b6b40e913da6a6d23c7a0c745b9965d98fade12326c30c0ca2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-O0E9",
+    "timestamp": "2026-12-14T15:34:23.745Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

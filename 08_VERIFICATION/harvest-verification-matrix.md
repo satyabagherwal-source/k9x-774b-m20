@@ -18923,3 +18923,8 @@
 | `CYCLE-20261214-A68B` | `2026-12-14T15:23:38.123Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`df47ee4a...`) |
 | `CYCLE-20261214-AI36` | `2026-12-14T15:23:53.490Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14006` | Yes (`f3641d60...`) |
 | `CYCLE-20261214-AJ07` | `2026-12-14T15:23:54.679Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14007` | Yes (`048b0b8d...`) |
+| `CYCLE-20261214-NP3K` | `2026-12-14T15:34:09.104Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`75b42f79...`) |
+| `CYCLE-20261214-NRGN` | `2026-12-14T15:34:12.167Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14008` | Yes (`5dfcb652...`) |
+| `CYCLE-20261214-NWT5` | `2026-12-14T15:34:19.097Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14009` | Yes (`c4b6ff08...`) |
+| `CYCLE-20261214-O03D` | `2026-12-14T15:34:23.353Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 1692` | Yes (`58a93ac2...`) |
+| `CYCLE-20261214-O0E9` | `2026-12-14T15:34:23.745Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14010` | Yes (`295ec236...`) |

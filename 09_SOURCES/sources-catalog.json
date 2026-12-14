@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "577a3b5c6d0ba8f197dc6f6d8f909787e052cbe0e21726cb58d42c42d40f3325",
-    "lastHarvestedAt": "2026-12-12T18:25:52.906Z",
+    "contentHash": "75b42f79982721972a2e878d1c435b6587dbd794c242107e25aa8e53e8fa2101",
+    "lastHarvestedAt": "2026-12-14T15:34:09.108Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "b01806a8",
+    "sourceVersion": "dfb714d0",
     "license": "Apache-2.0",
-    "contentHash": "c8a56cfa49109e9aab9a9cbf8bd879f5b15458bd3cd6985889b1b7b380fe5efb",
-    "lastHarvestedAt": "2026-12-11T10:01:48.038Z",
+    "contentHash": "58a93ac2fc9998b6b40e913da6a6d23c7a0c745b9965d98fade12326c30c0ca2",
+    "lastHarvestedAt": "2026-12-14T15:34:23.358Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "ea511942",
+    "sourceVersion": "e2d68203",
     "license": "MIT",
-    "contentHash": "f059c19c409326a3cfff067fc3bc550914bdfca8fd4abeaf1db936966a6719a5",
-    "lastHarvestedAt": "2026-12-08T05:33:29.917Z",
+    "contentHash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
+    "lastHarvestedAt": "2026-12-14T15:34:23.749Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -7963,10 +7963,10 @@
     "repository": "ParthJadhav/app-store-screenshots",
     "platform": "github",
     "sourceUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "sourceVersion": "e889033b",
+    "sourceVersion": "3d80fb04",
     "license": "MIT",
-    "contentHash": "e68cb05d5383419a5dbeef5a4e1178a24bf6f992071ff78aec1194a75b9f66a2",
-    "lastHarvestedAt": "2026-11-08T03:07:53.665Z",
+    "contentHash": "c4b6ff08e111dcaf146bbee39766b26fd49a74425467aba767e573ca31216ffa",
+    "lastHarvestedAt": "2026-12-14T15:34:19.101Z",
     "learningId": "learn-github-parthjadhav-app-store-screenshots"
   },
   "juanpe-about-swiftui": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "ee55c32b",
+    "sourceVersion": "8b2b69ba",
     "license": "MIT",
-    "contentHash": "016ad990f15a64abdb4cc76de355757ad45f1bf3f090c5337dc866f4c4b47070",
-    "lastHarvestedAt": "2026-12-12T19:26:46.579Z",
+    "contentHash": "5dfcb65297c6c8e1eda23a4b76d10b574f8ab620f9e9e177e3e61a44b11b3526",
+    "lastHarvestedAt": "2026-12-14T15:34:12.172Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

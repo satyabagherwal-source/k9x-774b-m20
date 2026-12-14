@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T15:24:04.256Z",
+  "updated_at": "2026-12-14T15:34:30.948Z",
   "stats": {
-    "total_discovered": 18222,
-    "approved_pending_harvest": 17342,
+    "total_discovered": 18233,
+    "approved_pending_harvest": 17351,
     "harvested_count": 0,
-    "rejected_count": 880,
+    "rejected_count": 882,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17265,
+      "COMMUNITY_AND_EXPERT": 17276,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -394754,6 +394754,234 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
         "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-2B51B974A276": {
+      "id": "SRC-2B51B974A276",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/docs/examples/first-port.md",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/docs/examples/first-port.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:27.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-8624BD9ADA30": {
+      "id": "SRC-8624BD9ADA30",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/codegen_batch.rs",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/codegen_batch.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:27.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-77A630EF771D": {
+      "id": "SRC-77A630EF771D",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/batch_sweep.mjs",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/batch_sweep.mjs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:28.081Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-4F938A48F86D": {
+      "id": "SRC-4F938A48F86D",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/tests/native.rs",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/tests/native.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:28.224Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-CF984084703A": {
+      "id": "SRC-CF984084703A",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots",
+      "title": "https://github.com/ParthJadhav/app-store-screenshots",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:30.086Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-9BDFF8B9C6A1": {
+      "id": "SRC-9BDFF8B9C6A1",
+      "url": "http://localhost:${process.env.SCREENSHOTS_E2E_PORT",
+      "title": "http://localhost:${process.env.SCREENSHOTS_E2E_PORT",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-14T15:34:30.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-CA1E4E24FDC0": {
+      "id": "SRC-CA1E4E24FDC0",
+      "url": "https://github.com/user-attachments/assets/526aeb76-4980-43a8-b0ea-bbeed451ee22",
+      "title": "https://github.com/user-attachments/assets/526aeb76-4980-43a8-b0ea-bbeed451ee22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:30.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-63D579E31FC6": {
+      "id": "SRC-63D579E31FC6",
+      "url": "https://github.com/MakersMCP/easybrandkit",
+      "title": "https://github.com/MakersMCP/easybrandkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:30.518Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-375D99AF2353": {
+      "id": "SRC-375D99AF2353",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications",
+      "title": "https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:30.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-C4E6FC1499EB": {
+      "id": "SRC-C4E6FC1499EB",
+      "url": "https://evil.example/",
+      "title": "https://evil.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T15:34:30.808Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
+      }
+    },
+    "SRC-1603418291A9": {
+      "id": "SRC-1603418291A9",
+      "url": "http://localhost:9999/",
+      "title": "http://localhost:9999/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-14T15:34:30.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md",
+        "fileName": "parthjadhav-app-store-screenshots-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T15:23:54.700Z",
+  "last_updated": "2026-12-14T15:34:23.758Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2631,14 +2631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "content_hash": "577a3b5c6d0ba8f197dc6f6d8f909787e052cbe0e21726cb58d42c42d40f3325",
-      "verified_at": "2026-12-12T18:25:52.918Z",
+      "content_hash": "75b42f79982721972a2e878d1c435b6587dbd794c242107e25aa8e53e8fa2101",
+      "verified_at": "2026-12-14T15:34:09.117Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T18:25:52.918Z"
+      "last_updated": "2026-12-14T15:34:09.117Z"
     },
     "OpenMOSS-Team/MOSS-Image-Base": {
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "c8a56cfa49109e9aab9a9cbf8bd879f5b15458bd3cd6985889b1b7b380fe5efb",
-      "verified_at": "2026-12-11T10:01:48.047Z",
+      "content_hash": "58a93ac2fc9998b6b40e913da6a6d23c7a0c745b9965d98fade12326c30c0ca2",
+      "verified_at": "2026-12-14T15:34:23.367Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:01:48.047Z"
+      "last_updated": "2026-12-14T15:34:23.367Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "f059c19c409326a3cfff067fc3bc550914bdfca8fd4abeaf1db936966a6719a5",
-      "verified_at": "2026-12-08T05:33:29.926Z",
+      "content_hash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
+      "verified_at": "2026-12-14T15:34:23.758Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:33:29.926Z"
+      "last_updated": "2026-12-14T15:34:23.758Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -11976,14 +11976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parthjadhav-app-store-screenshots",
-      "content_hash": "e68cb05d5383419a5dbeef5a4e1178a24bf6f992071ff78aec1194a75b9f66a2",
-      "verified_at": "2026-11-08T03:07:53.675Z",
+      "content_hash": "c4b6ff08e111dcaf146bbee39766b26fd49a74425467aba767e573ca31216ffa",
+      "verified_at": "2026-12-14T15:34:19.109Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-08T03:07:53.675Z"
+      "last_updated": "2026-12-14T15:34:19.109Z"
     },
     "Juanpe/About-SwiftUI": {
       "repository": "Juanpe/About-SwiftUI",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "016ad990f15a64abdb4cc76de355757ad45f1bf3f090c5337dc866f4c4b47070",
-      "verified_at": "2026-12-12T19:26:46.589Z",
+      "content_hash": "5dfcb65297c6c8e1eda23a4b76d10b574f8ab620f9e9e177e3e61a44b11b3526",
+      "verified_at": "2026-12-14T15:34:12.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T19:26:46.589Z"
+      "last_updated": "2026-12-14T15:34:12.180Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T15:23:58.986Z",
-    "lastVerified": "2026-12-14T15:23:58.986Z",
+    "lastChecked": "2026-12-14T15:34:27.492Z",
+    "lastVerified": "2026-12-14T15:34:27.492Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -180,9 +180,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T14:27:27.465Z",
+    "lastChecked": "2026-12-14T15:34:20.837Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T14:27:27.465Z"
+    "lastVerified": "2026-12-14T15:34:20.837Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1630,9 +1630,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-13T11:53:15.214Z",
+    "lastChecked": "2026-12-14T15:34:18.066Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-13T11:53:15.214Z"
+    "lastVerified": "2026-12-14T15:34:18.066Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -1890,11 +1890,21 @@
     "lastVerified": "2026-12-14T13:16:53.645Z"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy",
+    "name": "mitmproxy/mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-14T06:58:36.917Z",
-    "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-14T06:58:36.917Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-14T15:34:22.250Z",
+    "lastVerified": "2026-12-14T15:34:22.250Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -2290,11 +2300,21 @@
     "lastVerified": "2026-12-13T14:35:48.353Z"
   },
   "karmada-io-karmada": {
-    "name": "karmada",
+    "name": "karmada-io/karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
-    "lastChecked": "2026-12-13T14:35:50.659Z",
-    "revisionIdentifier": "b01806a8",
-    "lastVerified": "2026-12-13T14:35:50.659Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T15:34:22.297Z",
+    "lastVerified": "2026-12-14T15:34:22.297Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "58a93ac2fc9998b6b40e913da6a6d23c7a0c745b9965d98fade12326c30c0ca2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "giancarloerra-socraticode": {
     "name": "giancarloerra/SocratiCode",
@@ -7562,5 +7582,56 @@
     "lastChecked": "2026-12-14T15:23:39.756Z",
     "revisionIdentifier": "c0ff6c65",
     "lastVerified": "2026-12-14T15:23:39.756Z"
+  },
+  "erkamyaman-rust-anything": {
+    "name": "erkamyaman/rust-anything",
+    "officialUrl": "https://github.com/erkamyaman/rust-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T15:34:10.754Z",
+    "lastVerified": "2026-12-14T15:34:10.754Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "5dfcb65297c6c8e1eda23a4b76d10b574f8ab620f9e9e177e3e61a44b11b3526",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-qwen3.8-flash-next-fp4-local": {
+    "name": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "officialUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T15:34:08.241Z",
+    "lastVerified": "2026-12-14T15:34:08.241Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+    "contentHash": "75b42f79982721972a2e878d1c435b6587dbd794c242107e25aa8e53e8fa2101",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "parthjadhav-app-store-screenshots": {
+    "name": "ParthJadhav/app-store-screenshots",
+    "officialUrl": "https://github.com/ParthJadhav/app-store-screenshots",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-14T15:34:17.704Z",
+    "lastVerified": "2026-12-14T15:34:17.704Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-parthjadhav-app-store-screenshots",
+    "contentHash": "c4b6ff08e111dcaf146bbee39766b26fd49a74425467aba767e573ca31216ffa",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

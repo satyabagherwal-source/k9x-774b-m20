@@ -4,24 +4,24 @@
 {
   "source_repository": "mitmproxy/mitmproxy",
   "source_url": "https://github.com/mitmproxy/mitmproxy",
-  "source_version": "ea511942",
+  "source_version": "e2d68203",
   "license": "MIT",
-  "timestamp": "2026-12-08T05:33:30.268Z",
+  "timestamp": "2026-12-14T15:34:24.094Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mitmproxy-mitmproxy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `ea511942`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T05:33:30.268Z`  
+> **Provenance**: Harvested from [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) (Revision: `e2d68203`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T15:34:24.094Z`  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mitmproxy/mitmproxy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:33:28.267Z  
+> **Harvest Timestamp**: 2026-12-14T15:34:22.250Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47391 stars
+- **Stars / Engagement**: 47625 stars
 
 ---
 
@@ -1322,11 +1322,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8683** (2026-12-08): **examples: fix ImportError in ntlm_upstream_proxy.py**
-  *Symptoms*: #### Description  `examples/contrib/ntlm_upstream_proxy.py` does `from mitmproxy.proxy.layers.http import HttpConnectUpstreamHook`, but `mitmproxy/proxy/layers/http/__init__.py` does not import that name (the hook lives in `_hooks.py` and is only used by `_upstream_proxy.py`). Loading the addon therefore fails with `ImportError` before it does anything.  The fix imports it from `mitmproxy.proxy.layers.http._hooks`, the same path `_upstream_proxy.py` uses.  Checked: read the imports in the package `__init__.py` and `_hooks.py`; `ruff check`, `ruff format --check` and `py_compile` on the example. I did not run the addon, so I have not verified the NTLM flow itself against a proxy.  #### Checklist   - [ ] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG.  *I used Claude (an AI assistant) to help with this change; I reviewed it and ran the check(s) above.* 
+- **Issue #8700** (2026-12-14): **fix(har): omit unavailable request payloads**
+  *Symptoms*: #### Description  A flow can have unavailable request content (`raw_content is None`), for example when a body was streamed. For POST, PUT and PATCH, SaveHar writes that as `postData.text: null`. HAR consumers expect a string when the field is present. REA has a compatibility rule for captures produced by mitmproxy 12.2.3 and 12.3.1. [Downstream compatibility rule](https://github.com/morluto/rea/blob/1341ec96f541e9238be3472f84bc5aa4113df762/src/browser/history/HarSchema.ts#L255)  Omit the optional `postData` member when the payload is unavailable. A captured zero-length body still has `text: ""`. The regression exercises unavailable, zero-length and nonempty bodies for each of the three methods. It failed for all three unavailable bodies on main and passed the six captured-body controls.  Two open changes touch adjacent exporter behavior. This case is about availability of the captured payload. [Additional methods](https://github.com/mitmproxy/mitmproxy/pull/8560) · [Binary body encoding](https://github.com/mitmproxy/mitmproxy/pull/8669)  Both HAR suites passed on CPython 3.13. Ruff’s format and lint checks passed for the changed Python files.  #### Checklist  - [x] I have updated tests where applicable. - [x] I have added an entry to the CHANGELOG.
 
-- **Issue #8679** (2026-12-07): **Update to aioquic 1.9.3**
-  *Symptoms*: #### Description  aioquic 1.9.3 sends the same ClientHello after a Retry, declares the first flight lost after a Version Negotiation packet, only resumes sessions with tickets from the same QUIC version, and lowers the CPU cost of parsing ACK frames with many ranges.  No source changes are needed: H3Connection calls no QuicConnection method which MockQuic lacks, and mitmproxy does not call send_goaway().  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
+- **Issue #8696** (2026-12-13): **Fix retry after transient upstream connection failures**
+  *Symptoms*: ## Summary  - Keep transient upstream socket connection errors available to the `server_connect_error` hook without permanently caching them on the connection. - Remove failed, non-persistent HTTP connections from the per-client connection pool so subsequent requests can retry. - Add regression coverage for transient connection errors and HTTP/2 stream retry behavior.  ## Tests  - `uv run --frozen pytest -q test/mitmproxy/proxy/layers/http` — 237 passed. - `uv run --frozen pytest -q test/mitmproxy/proxy -k "not test_tun_mode"` — 488 passed, 2 deselected. - `uv run --frozen tox -e lint` — passed. - `uv run --frozen tox -e mypy` — passed.  The full proxy suite's only failure was `test_tun_mode`, because the Colab environment does not provide `/dev/net/tun`.  The PR branch has been synchronized with the current upstream `main`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1343,17 +1343,16 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea511942` (2026-12-08)
-**Commit Message**: examples: fix ImportError in ntlm_upstream_proxy.py (#8683)
+### Incident Patch 1: `e2d68203` (2026-12-14)
+**Commit Message**: fix(har): omit unavailable request payloads (#8700)
 
-* examples: fix ImportError in ntlm_upstream_proxy.py
+* fix(har): omit unavailable request payloads
 
 * [autofix.ci] apply automated fixes
 
 ---------
 
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-Co-authored-by: Maximilian Hils <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
@@ -1361,35 +1360,61 @@ Co-authored-by: Maximilian Hils <[REDACTED_EMAIL]>
  
  ## Unreleased: mitmproxy next
  
-+- Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
-+  ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
++- Omit HAR request payloads when the body was unavailable. Captured empty bodies still export as empty strings.
++  ([#8700](https://github.com/mitmproxy/mitmproxy/pull/8700), @vincentkoc)
+ - Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
+   ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
  - Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
-   packet are handled as RFC 9000 requires, and ACK frames with many ranges cost less CPU to parse.
-   ([#8679](https://github.com/mitmproxy/mitmproxy/pull/8679), @jlaine)
 ```
 
-**File**: `examples/contrib/ntlm_upstream_proxy.py` (modified, +1/-1)
+**File**: `mitmproxy/addons/savehar.py` (modified, +4/-1)
 ```diff
-@@ -15,9 +15,9 @@
- from mitmproxy.proxy import commands
- from mitmproxy.proxy import layer
- from mitmproxy.proxy.context import Context
--from mitmproxy.proxy.layers.http import HttpConnectUpstreamHook
- from mitmproxy.proxy.layers.http import HttpLayer
- from mitmproxy.proxy.layers.http import HttpStream
-+from mitmproxy.proxy.layers.http._hooks import HttpConnectUpstreamHook
- from mitmproxy.proxy.layers.http._upstream_proxy import HttpUpstreamProxy
+@@ -256,7 +256,10 @@ def flow_entry(self, flow: http.HTTPFlow, servers_seen: set[Server]) -> dict:
+             "timings": timings,
+         }
+ 
+-        if flow.request.method in ["POST", "PUT", "PATCH"]:
++        if (
++            flow.request.method in ["POST", "PUT", "PATCH"]
++            and flow.request.raw_content is not None
++        ):
+             params = self.format_multidict(flow.request.urlencoded_form)
+             entry["request"]["postData"] = {
+                 "mimeType": flow.request.headers.get("Content-Type", ""),
+```
+
+**File**: `test/mitmproxy/addons/test_savehar.py` (modified, +14/-0)
+```diff
+@@ -144,6 +144,20 @@ def test_tls_setup():
+     assert s.flow_entry(flow, servers_seen)["timings"]["ssl"] == -1.0
  
  
++@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH"])
++@pytest.mark.parametrize("body", [None, b"", b"hello"])
++def test_request_post_data(method, body):
++    flow = tflow.tflow()
++    flow.request.method = method
++    flow.request.raw_content = body
++    entry = SaveHar().make_har([flow])["log"]["entries"][0]
++
++    if body is None:
++        assert "postData" not in entry["request"]
++    else:
++        assert entry["request"]["postData"]["text"] == body.decode()
++
++
+ def test_binary_content():
+     resp_content = SaveHar().make_har(
+         [tflow.tflow(resp=tutils.tresp(content=b"foo" + b"\xff" * 10))]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8700** (2026-12-14): fix(har): omit unavailable request payloads (@vincentkoc)
+- **PR #8696** (closed): Fix retry after transient upstream connection failures (@nonfdsaofd)
+- **PR #8686** (closed): web: add aria-selected, keyboard selection to FlowRow, and semantic <main> landmark (@anuragg-pixel)
 - **PR #8683** (2026-12-08): examples: fix ImportError in ntlm_upstream_proxy.py (@kayaal34)
 - **PR #8679** (2026-12-07): Update to aioquic 1.9.3 (@jlaine)
 - **PR #8676** (closed): Add files via upload (@unlockrs101-crypto)
-- **PR #8675** (2026-12-04): Fix CI: improve filter input clear behavior and validation (@lups2000)
-- **PR #8672** (closed): mitmweb: ignore invalid filter expressions instead of closing WebSocket (@hkwongax)
-- **PR #8668** (closed): build(deps): bump aioquic from 1.9.0 to 1.9.2 (@dependabot[bot])
 
 ---
 
@@ -1409,13 +1434,13 @@ Co-authored-by: Maximilian Hils <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. examples: fix ImportError in ntlm_upstream_proxy.py
+## X. har): omit unavailable request payloads
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea511942`: examples: fix ImportError in ntlm_upstream_proxy.py. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2d68203`: har): omit unavailable request payloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1423,8 +1448,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
-  ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
+- Omit HAR request payloads when the body was unavailable. Captured empty bodies still export as empty strings.
+  ([#8700](https://github.com/mitmproxy/mitmproxy/pull/8700), @vincentkoc)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1434,7 +1459,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea511942` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2d68203` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

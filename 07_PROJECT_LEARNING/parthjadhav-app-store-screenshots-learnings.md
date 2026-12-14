@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source**: github ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
-> **Source Version**: `e889033b`  
+> **Source Version**: `3d80fb04`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T03:07:51.831Z  
+> **Timestamp**: 2026-12-14T15:34:17.709Z  
 > **Learning ID**: `learn-github-parthjadhav-app-store-screenshots`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T03:07:51.051Z  
+> **Harvest Timestamp**: 2026-12-14T15:34:17.704Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: end to end app store screenshot creation using AI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7839 stars
+- **Stars / Engagement**: 8274 stars
 
 ---
 
@@ -313,6 +313,21 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
+/**
+ * Whether two values would be written as the same JSON, whatever order their
+ * keys are in. Like JSON, a property holding `undefined` counts as absent.
+ */
+export function sameJson(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((item, i) => sameJson(item, b[i]));
+  }
+  if (!isRecord(a) || !isRecord(b)) return false;
+  const present = (record: Record<string, unknown>) => Object.keys(record).filter((key) => record[key] !== undefined);
+  const keys = present(a);
+  return keys.length === present(b).length && keys.every((key) => sameJson(a[key], b[key]));
+}
+
 ```
 
 ### Core Architecture Module: `skills/app-store-screenshots/template/e2e-army/chrome-provider.ts`
@@ -393,6 +408,41 @@ export default {
 
 ```
 
+### Core Architecture Module: `skills/app-store-screenshots/template/eslint.config.mjs`
+```
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    rules: {
+      // Slides are rasterised from the DOM by html-to-image, which needs plain
+      // <img> elements; next/image would also resize user screenshots.
+      "@next/next/no-img-element": "off",
+      // `const { removed: _removed, ...rest } = object` is how keys are dropped here.
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_", ignoreRestSiblings: true },
+      ],
+    },
+  },
+  {
+    // Browser tests build loosely-typed project fixtures on purpose.
+    files: ["tests/**/*.e2e.ts"],
+    rules: { "@typescript-eslint/no-explicit-any": "off" },
+  },
+  {
+    files: ["*.config.{js,mjs,ts}"],
+    rules: { "import/no-anonymous-default-export": "off" },
+  },
+  globalIgnores([".next/**", "out/**", ".e2e/**", "next-env.d.ts", "tests/harness/**", "e2e-army/**"]),
+]);
+
+```
+
 ### Core Architecture Module: `skills/app-store-screenshots/template/next.config.mjs`
 ```
 /** @type {import('next').NextConfig} */
@@ -401,6 +451,13 @@ const nextConfig = {
   // Next 16.3+ otherwise writes AGENTS.md / CLAUDE.md into every scaffolded
   // project on first `dev`, leaving a dirty tree before anything is edited.
   agentRules: false,
+  devIndicators: false,
+  // Slides use plain <img>, so nothing calls the image optimiser. Turning it
+  // off removes the /_next/image endpoint rather than leaving it unused.
+  images: { unoptimized: true },
+  // The editor asks for the project revision every few seconds to pick up
+  // edits made on disk; logging each one buries the dev terminal.
+  logging: { incomingRequests: { ignore: [/^\/api\/project\/revision/] } },
 };
 
 export default nextConfig;
@@ -411,8 +468,7 @@ export default nextConfig;
 ```
 export default {
   plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
+    '@tailwindcss/postcss': {},
   },
 };
 
@@ -459,188 +515,26 @@ export async function GET() {
 
 ```
 
-### Core Architecture Module: `skills/app-store-screenshots/template/src/app/api/project/route.ts`
+### Core Architecture Module: `skills/app-store-screenshots/template/src/app/api/project/revision/route.ts`
 ```
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { projectValidationError } from "@/lib/project-schema";
-import { rejectCrossSiteWrite } from "@/lib/request-guard";
-import { readJsonBody } from "@/lib/request-body";
+import { projectRevision, readProjectFile } from "@/lib/project-file";
 
 export const dynamic = "force-dynamic";
 
-const PROJECT_FILE = "app-store-screenshots.json";
-
-function filePath() {
-  return path.join(process.cwd(), PROJECT_FILE);
-}
-
-const revision = (raw: string | null) => `"${raw === null ? "missing" : createHash("sha256").update(raw).digest("hex")}"`;
-let writes: Promise<unknown> = Promise.resolve();
-
+/**
+ * The project file's current revision, without its contents. The editor polls
+ * this to notice a write by an agent, a script or another tab, so the reply
+ * stays a few bytes however large the project is.
+ */
 export async function GET() {
   try {
-    const raw = await fs.readFile(filePath(), "utf8");
-    const parsed = JSON.parse(raw);
-    const validationError = projectValidationError(parsed);
-    if (validationError) throw new Error(validationError);
-    return NextResponse.json({ ok: true, state: parsed }, { headers: { ETag: revision(raw), "Cache-Control": "no-store" } });
-  } catch (e) {
-    const code = (e as NodeJS.ErrnoException).code;
-    if (code === "ENOENT") {
-      return NextResponse.json({ ok: true, state: null }, { headers: { ETag: revision(null), "Cache-Control": "no-store" } });
-    }
     return NextResponse.json(
-      { ok: false, error: e instanceof Error ? e.message : String(e) },
-      { status: 500 },
+      { ok: true, revision: projectRevision(await readProjectFile()) },
+      { headers: { "Cache-Control": "no-store" } },
     );
-  }
-}
-
-export async function POST(req: Request) {
-  // This route OVERWRITES a git-tracked file. See lib/request-guard.ts.
-  const blocked = rejectCrossSiteWrite(req);
-  if (blocked) {
-    return NextResponse.json({ ok: false, error: blocked.error }, { status: blocked.status });
-  }
-  const parsed = await readJsonBody(req, 64 * 1024 * 1024);
-  if (parsed.response) return parsed.response;
-  const body = parsed.value;
-  const validationError = projectValidationError(body);
-  if (validationError) {
-    return NextResponse.json({ ok: false, error: validationError }, { status: 400 });
-  }
-  // Compare and replace in one queue so two tabs cannot both save the same
-  // revision. CLI writers may omit If-Match for backwards compatibility.
-  const result = writes.then(() => writeProject(body, req.headers.get("if-match")));
-  writes = result.catch(() => undefined);
-  return result;
-}
-
-async function writeProject(body: unknown, expected: string | null) {
-  const temporary = `${filePath()}.${randomUUID()}.tmp`;
-  try {
-    if (expected !== null) {
-      let current: string | null;
-      try { current = await fs.readFile(filePath(), "utf8"); }
-      catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-        current = null;
-      }
-      if (expected !== revision(current)) {
-        return NextResponse.json(
-          { ok: false, error: "Project changed in another tab or on disk. Your edits are still open here; export or copy them before reloading." },
-          { status: 412 },
-        );
-      }
-    }
-    const pretty = JSON.stringify(body, null, 2) + "\n";
-    // Readers must see either the previous complete project or the next one.
-    await fs.writeFile(temporary, pretty, "utf8");
-    await fs.rename(temporary, filePath());
-    return NextResponse.json({ ok: true }, { headers: { ETag: revision(pretty) } });
   } catch (e) {
-    return NextResponse.json(
-      { ok: false, error: e instanceof Error ? e.message : String(e) },
-      { status: 500 },
-    );
-  } finally {
-    await fs.unlink(temporary).catch(() => undefined);
-  }
-}
-
-```
-
-### Core Architecture Module: `skills/app-store-screenshots/template/src/app/api/upload-font/route.ts`
-```
-import { NextResponse } from "next/server";
-import { saveAsset } from "@/lib/asset-files";
-import { rejectCrossSiteWrite } from "@/lib/request-guard";
-import type { ImportedFont } from "@/lib/types";
-import { decodeBase64, readJsonBody } from "@/lib/request-body";
-import { FONT_EXTENSION, UPLOADED_ASSETS, UPLOAD_ERRORS } from "@/lib/uploaded-assets";
-
-export const dynamic = "force-dynamic";
-
-const MAX_FONT_BYTES = UPLOADED_ASSETS.font.maxBytes;
-
-// The stored format and extension come from the file's magic bytes, never
-// from the caller-supplied filename or MIME type.
-function sniffFontFormat(bytes: Buffer): ImportedFont["format"] | null {
-  if (bytes.length < 4) return null;
-  const tag = bytes.subarray(0, 4);
-  if (tag.equals(Buffer.from("wOF2", "latin1"))) return "woff2";
-  if (tag.equals(Buffer.from("wOFF", "latin1"))) return "woff";
-  if (tag.equals(Buffer.from([0x00, 0x01, 0x00, 0x00])) || tag.equals(Buffer.from("true", "latin1"))) {
-    return "truetype";
-  }
-  if (tag.equals(Buffer.from("OTTO", "latin1"))) return "opentype";
-  return null;
-}
-
-// Check container lengths and table bounds before persisting. Glyph validity
-// is checked by the browser's FontFace decoder before the UI imports the file.
-function hasFontStructure(bytes: Buffer, format: ImportedFont["format"]): boolean {
-  const web = format === "woff" || format === "woff2";
-  const header = web ? (format === "woff2" ? 48 : 44) : 12;
-  if (bytes.length < header) return false;
-  const count = bytes.readUInt16BE(web ? 12 : 4);
-  if (!count) return false;
-  if (web && (bytes.readUInt32BE(8) !== bytes.length || bytes.readUInt16BE(14) !== 0 ||
-    bytes.readUInt32BE(16) > 64 * 1024 * 1024)) return false;
-  if (format === "woff2") {
-    const compressed = bytes.readUInt32BE(20);
-    return compressed > 0 && header + count * 2 + compressed <= bytes.length;
-  }
-  const stride = web ? 20 : 16;
-  const directoryEnd = header + count * stride;
-  if (directoryEnd > bytes.length) return false;
-  for (let i = 0; i < count; i++) {
-    const entry = header + i * stride;
-    const offset = bytes.readUInt32BE(entry + (web ? 4 : 8));
-    const length = bytes.readUInt32BE(entry + (web ? 8 : 12));
-    if (offset < directoryEnd || offset + length > bytes.length) return false;
-    if (web && length > bytes.readUInt32BE(entry + 12)) return false;
-  }
-  return true;
-}
-
-export async function POST(req: Request) {
-  // This route WRITES A FILE to disk. See lib/request-guard.ts.
-  const blocked = rejectCrossSiteWrite(req);
-  if (blocked) {
-    return NextResponse.json({ ok: false, error: blocked.error }, { status: blocked.status });
-  }
-  const input = await readJsonBody(req, UPLOADED_ASSETS.font.maxRequestBytes);
-  if (input.response) return input.response;
-  const body = input.value as { data?: unknown } | null;
-  if (typeof body?.data !== "string" || !body.data) {
-    return NextResponse.json({ ok: false, error: "Choose a font file first." }, { status: 400 });
-  }
-  // Reject oversized payloads before decoding (base64 is ~4/3 of the byte size).
-  if (body.data.length > Math.ceil(MAX_FONT_BYTES / 3) * 4) {
-    return NextResponse.json({ ok: false, error: UPLOAD_ERRORS.fontTooLarge }, { status: 413 });
-  }
-  const bytes = decodeBase64(body.data);
-  if (!bytes) return NextResponse.json({ ok: false, error: "Invalid base64 font data" }, { status: 400 });
-  if (bytes.byteLength > MAX_FONT_BYTES) {
-    return NextResponse.json({ ok: false, error: UPLOAD_ERRORS.fontTooLarge }, { status: 413 });
-  }
-  const format = sniffFontFormat(bytes);
-  if (!format || !hasFontStructure(bytes, format)) {
-    return NextResponse.json({ ok: false, error: "Use a WOFF2, WOFF, TTF, or OTF font file." }, { status: 400 });
-  }
-
-  try {
-    const font: ImportedFont = { src: await saveAsset("font", bytes, FONT_EXTENSION[format]), format };
-    return NextResponse.json({ ok: true, font });
-  } catch (e) {
-    return NextResponse.json(
-      { ok: false, error: e instanceof Error ? e.message : String(e) },
-      { status: 500 },
-    );
+    return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 500 });
   }
 }
 
@@ -652,6 +546,9 @@ export async function POST(req: Request) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #36** (2026-12-13): **bug: Layout/positioning issues on android screenshots generated from real app screenshots from iPhone**
+  *Symptoms*: ### Agent and environment  claude code on WSL2  ### Install method  npx skills add..  ### Prompt used  Build app screenshots for my app, screenshots are present in this folder () and these were taken on iphone 16 pro. Produce screenshots for both Android and iOS. Remove the top iOS bar so that screenshots can be used on Android as well.   <img width="2233" height="1210" alt="Image" src="https://github.com/user-attachments/assets/526aeb76-4980-43a8-b0ea-bbeed451ee22" />  ### Expected behavior  Ideally no overlap between text and images and proper positioning of images inside the frame  ### Actual behavior  Non ideal framing and overlapping  ### Reproduction steps  Provide iphone screenshots for generating both ios and android screenshots
+
 - **Issue #14** (2026-05-20): **bug: Generate images with transparency**
   *Symptoms*: ### Agent and environment  Claude code on mac  ### Install method  npx skills add  ### Prompt used  generic prompt   ### Expected behavior  Images without transparency   ### Actual behavior  The images were generated with transparency which is not allowed by apple, the images were rejected on app store connect.  ### Reproduction steps  models are non deterministics
 
@@ -670,331 +567,631 @@ export async function POST(req: Request) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e889033b` (2026-11-07)
-**Commit Message**: Merge pull request #55 from ParthJadhav/refactor/untangle-codebase
+### Incident Patch 1: `81999cba` (2026-12-13)
+**Commit Message**: fix(template): shrink previews with CSS zoom to stop tilt flicker (#58)
 
-Untangle the template editor
+Under transform: scale() Chrome paints each 3D-tilted device at full
+canvas size. Thumbnails and Style Lab render dozens of them, which
+exceeds the GPU tile budget: layers drop out and flicker on hover and
+scroll. CSS zoom lays the previews out small, so the layers are small.
 
-**File**: `docs/retrospectives/navigation.md` (modified, +4/-4)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `skills/app-store-screenshots/template/src/components/editor/preview-stage.tsx` (modified, +3/-12)
 ```diff
-@@ -93,14 +93,14 @@ All source paths in this table are relative to `skills/app-store-screenshots/tem
- | --- | --- | --- |
- | App entry / editor orchestration | `src/app/page.tsx`, `src/components/editor/screenshot-editor.tsx` | Deck selection, edits, toolbar wiring, `exportAll`/`generateBundle` |
- | Selection, pan, zoom, Fit | `src/components/editor/preview-stage.tsx` — `PreviewStage`, `panToActiveScreen` | Canvas-origin selection suppresses auto-pan; sidebar-origin selection recenters |
--| Connected/isolated composition, transforms | `src/components/editor/slide-canvas.tsx` | Preview, thumbnails and exported crops must agree |
-+| Connected/isolated composition, transforms | `src/components/editor/slide-canvas.tsx`, default placements in `src/lib/layouts.ts` | Preview, thumbnails and exported crops must agree |
- | Inspector fields / overlays | `src/components/editor/inspector.tsx`, `image-element-canvas.tsx` | Editor patches persist in the project state |
--| Hydration, save/retry/conflicts, undo | `src/lib/storage.ts` — `useProject`, `loadFromFile`, `saveToFile` | `/api/project` route and `project-validation.ts` |
-+| Hydration, save/retry/conflicts, undo | `src/lib/storage.ts` — `useProject`, `loadFromFile`, `saveToFile` | `/api/project` route and `project-schema.ts` |
- | Export preparation and image/font loading | `src/lib/export-assets.ts`, `image-cache.ts`, `typography.ts` | `screenshot-editor.tsx` coordinates preparation and ZIP construction |
- | Crop/render/blank-image detection | `src/lib/export-render.ts` — `renderSlide` | Connected DOM composition in `slide-canvas.tsx` |
- | RGB PNG encoding / worker fallback | `src/lib/png-rgb.ts`, `png-encode.ts`, `png-worker.ts` | Distinguish rendering failures from encoding failures |
--| Upload validation / serving | `src/app/api/{upload,upload-font}/route.ts` | `request-body.ts`, `request-guard.ts`, `write-asset.ts`, `serve-asset.ts`, runtime serving routes |
--| Device sizes, themes, font choices | `src/lib/constants.ts`, `types.ts` | Starter JSON vs. reset/fallback `defaults.ts` |
-+| Upload validation / serving | `src/app/api/{upload,upload-font}/route.ts` | `request-body.ts`, `request-guard.ts`, `uploaded-assets.ts`, `asset-files.ts`, runtime serving routes |
-+| Device sizes, frames, themes, font choices | `src/lib/devices.ts`, `frame-assets.ts`, `constants.ts`, `types.ts` | Starter JSON vs. reset/fallback `defaults.ts` |
- | Generation/migration behavior | Repo `skills/app-store-screenshots/SKILL.md` | Style index, `_QUALITY_BAR.md`, selected style, `copy-ideas.md` |
- | Verification, after the new suite lands | `package.json`, `e2e.config.ts`, `docs/testing/e2e.md` | `tests/`, `tests/harness/`, `e2e-army/`; root scripts become wrappers |
+@@ -15,6 +15,7 @@ import type {
+   Theme,
+ } from "@/lib/types";
+ import { DeckCanvas, SlideCanvas } from "./slide-canvas";
++import { Zoomed } from "./zoomed";
  
+ type Props = {
+   slides: Slide[];
+@@ -297,17 +298,7 @@ function PlacementPreviews({
+         return (
+           <figure key={crop.label} className="space-y-1">
+             <div className="relative overflow-hidden rounded-sm ring-1 ring-black/10" style={{ width, height: r.h * k }}>
+-              <div
+-                style={{
+-                  position: "absolute",
+-                  left: 0,
+-                  top: 0,
+-                  width: cW,
+-                  height: cH,
+-                  transform: `scale(${k}) translate(${-r.x}px, ${-r.y}px)`,
+-                  transformOrigin: "top left",
+-                }}
+-              >
++              <Zoomed zoom={k} style={{ left: -r.x, top: -r.y, width: cW, height: cH }}>
+                 <SlideCanvas
+                   slide={slide}
+                   device={device}
+@@ -322,7 +313,7 @@ function PlacementPreviews({
+                   stripCount={count}
+                   hideEmpty
+                 />
+-              </div>
++              </Zoomed>
+             </div>
+             <figcaption className="text-[10px] text-muted-foreground">{crop.label.replace(" crop", "")} (estimated crop)</figcaption>
+           </figure>
 ```
 
-**File**: `skills/app-store-screenshots/SKILL.md` (modified, +7/-3)
+**File**: `skills/app-store-screenshots/template/src/components/editor/slide-thumb.tsx` (modified, +5/-12)
 ```diff
-@@ -688,7 +688,7 @@ Every Apple TV and Apple Watch size below was read from App Store Connect's own
- | CarPlay | iPhone slots (landscape) | 2868×1320, 2778×1284, 2622×1206, 2436×1125 | 2868×1320 |
+@@ -10,6 +10,7 @@ import { pickText } from "@/lib/locale";
+ import type { Device, Orientation, Scene, Slide, Theme } from "@/lib/types";
+ import { cn } from "@/lib/utils";
+ import { DeckCanvas, SlideCanvas } from "./slide-canvas";
++import { Zoomed } from "./zoomed";
  
- - **Every export is a downscale of the canvas.** Where a slot's aspect differs slightly (Watch 422×514 → 312×390), the exporter scales to cover and trims a few edge pixels instead of stretching the frame. Keep text and the device away from the outermost ~3% on the watch.
--- **CarPlay has no App Store screenshot slot.** A CarPlay app ships inside its iPhone app, so a CarPlay shot is uploaded **into the iPhone slot**, in landscape (iPhone slots accept both orientations). The `carplay` device is a head-unit frame on a landscape 6.9" iPhone canvas for exactly that. Head units vary by vehicle; the frame uses Apple's CarPlay Simulator "Standard" 800×480 preset (5:3). Change `CARPLAY_RATIO` in `src/lib/constants.ts` for another preset (Minimum 748×456, Widescreen 1920×720, Portrait 900×1200, Video Playback 1920×1080).
-+- **CarPlay has no App Store screenshot slot.** A CarPlay app ships inside its iPhone app, so a CarPlay shot is uploaded **into the iPhone slot**, in landscape (iPhone slots accept both orientations). The `carplay` device is a head-unit frame on a landscape 6.9" iPhone canvas for exactly that. Head units vary by vehicle; the frame uses Apple's CarPlay Simulator "Standard" 800×480 preset (5:3). Change `FRAME_ASPECT.carplay` in `src/lib/frame-assets.ts` for another preset (Minimum 748×456, Widescreen 1920×720, Portrait 900×1200, Video Playback 1920×1080).
- - **TV, Watch and CarPlay frames are contained.** Phones and tablets deliberately bleed off the canvas edge; a cropped TV, watch face or head unit reads as a mistake, so these devices always stay fully inside the canvas.
- - **Layouts:** `split-landscape` (caption left, device right) is the strongest layout for the wide TV and CarPlay canvases. On the watch, keep headlines to two or three short words per line — the canvas is only 422 px wide.
- - **Screenshots:** use real captures at native resolution — Apple TV 3840×2160 or 1920×1080 from the tvOS simulator, Apple Watch from the watchOS simulator, CarPlay from the CarPlay Simulator (or Xcode's I/O → External Displays → CarPlay).
-@@ -794,7 +794,7 @@ Every Apple TV and Apple Watch size below was read from App Store Connect's own
- 
- ## Project Migration
- 
--The current editor saves `schemaVersion: 3` (v3 adds the iPhone Duo and creative decks). The migration recipe above still writes `schemaVersion: 2`, which the editor accepts and upgrades to v3 on its next save, adding the new decks without touching existing ones. Existing projects made by earlier versions of this skill usually have no `schemaVersion` and may still store string `label` / `headline` values. Do not hand-edit those projects unless the JSON is invalid. On load, `src/lib/storage.ts`:
-+The current editor saves `schemaVersion: 3` (v3 adds the iPhone Duo and creative decks). The migration recipe above still writes `schemaVersion: 2`, which the editor accepts and upgrades to v3 on its next save, adding the new decks without touching existing ones. Existing projects made by earlier versions of this skill usually have no `schemaVersion` and may still store string `label` / `headline` values. Do not hand-edit those projects unless the JSON is invalid. On load, `src/lib/storage.ts` (through `src/lib/project-schema.ts`):
- 
- 1. Converts legacy string copy to localized `{ "en": "..." }` objects.
- 2. Sanitizes existing element transforms.
-@@ -849,10 +849,14 @@ project/
-     │   │   └── device-frames.tsx       # Phone, IPad, AppleTV, AppleWatch, CarPlayScreen, MacWindow, Android
-     │   └── ui/                         # Minimal ShadCN primitives (button, select, etc.)
-     └── lib/
--        ├── constants.ts                # Canvas sizes, export sizes, themes, screenshot fonts, frame ratios
-+        ├── constants.ts                # Themes and screenshot fonts
-+        ├── devices.ts                  # Every target: canvas size, export sizes, platform, orientations
-+        ├── frame-assets.ts             # Frame aspects and sizes, Apple bezel measurement
-+        ├── layouts.ts                  # Layout names and default element placements
-         ├── defaults.ts                 # Initial slide decks per device
-         ├── types.ts                    # Slide / ProjectState / Theme types
-         ├── storage.ts                  # useProject() — autosave + undo/redo history
-+        ├── project-schema.ts           # Project JSON validation and migration on load
-         ├── image-cache.ts              # preloadImages + img() helper
-         ├── contrast.ts                 # Readable caption colours on custom backgrounds
-         ├── export-render.ts            # Slide → PNG; waits for every screenshot to paint
+ type Props = {
+   slide: Slide;
+@@ -99,17 +100,9 @@ export function SlideThumb({
+           className="relative shrink-0 overflow-hidden rounded border bg-muted"
+           style={{ width: THUMB_W, height: tileH }}
+         >
+-          <div
+-            style={{
+-              width: cW * visibleSlides.length,
+-              height: cH,
+-              position: "absolute",
+-              top: 0,
+-              left: -localIndex * cW * scale,
+-              transformOrigin: "top left",
+-              transform: `scale(${scale})`,
+-              pointerEvents: "none",
+-            }}
++          <Zoomed
++            zoom={scale}
++            style={{ width: cW * visibleSlides.length, height: cH, left: -localIndex * cW, pointerEvents: "none" }}
+           >
+             {connectedCanvas ? (
+               <DeckCanvas
+@@ -143,7 +136,7 @@ export function SlideThumb({
+                 stripCount={slides.length}
+               />
+             )}
+-          </div>
++          </Zoomed>
+         </div>
+         <div className="flex min-w-0 flex-1 flex-col">
+           <span className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">
 ```
 
-**File**: `skills/app-store-screenshots/template/README.md` (modified, +6/-3)
+**File**: `skills/app-store-screenshots/template/src/components/editor/style-lab.tsx` (modified, +3/-2)
 ```diff
-@@ -166,16 +166,19 @@ The toolbar arrows, `⌘Z` / `Ctrl+Z` and `⇧⌘Z` / `Ctrl+Shift+Z` (or `Ctrl+Y
+@@ -26,6 +26,7 @@ import {
+ import { cn, downloadBlob, slugify } from "@/lib/utils";
+ import type { Look, ProjectState } from "@/lib/types";
+ import { DeckCanvas } from "./slide-canvas";
++import { Zoomed } from "./zoomed";
  
- | Where | What |
- |-------|------|
--| `src/lib/constants.ts` | Canvas dimensions, export sizes, frame ratios, themes, screenshot fonts, locales |
-+| `src/lib/devices.ts` | Every target: canvas dimensions, export sizes, platform, orientations, creative safe areas |
-+| `src/lib/frame-assets.ts` | Frame aspects, how wide each device is placed, and Apple bezel measurement |
-+| `src/lib/layouts.ts` | Layout names and default placements of the caption, devices and magnifier |
-+| `src/lib/constants.ts` | Themes and screenshot fonts |
- | `app-store-screenshots.json` | Canonical starter project: app name, current device, connected-canvas mode, slide copy, screenshots, and transforms |
- | `src/lib/defaults.ts` | Fallback/reset state used when no project file or local cache exists |
--| `src/components/editor/slide-canvas.tsx` | Add new layouts and connected-canvas element rendering |
-+| `src/components/editor/slide-canvas.tsx` | Draws each layout's elements and the connected canvas |
- | `src/components/editor/device-frames.tsx` | Tweak device chrome (bezel radii, camera dots) |
- | `src/app/layout.tsx` | Swap the font (`next/font/google`) |
+ type Slot = { direction: string; seed: number };
  
- ## Notes
- 
--- `mockup.png` is the iPhone bezel overlay; replacing it requires re-measuring the `PHONE_SCREEN` constants. Apple's own bezels in `public/frames/` are measured automatically and replace the built-in frames (see [iPhone Duo](#iphone-duo), Real bezels).
-+- `mockup.png` is the iPhone bezel overlay; replacing it requires re-measuring `PHONE_SCREEN` in `src/lib/frame-assets.ts`. Apple's own bezels in `public/frames/` are measured automatically and replace the built-in frames (see [iPhone Duo](#iphone-duo), Real bezels).
- - Image preloading converts every static path to a base64 data URI before exports run, and export retries paths that were previously missing. `export-render.ts` then waits for those images to paint in the render (see Exporting).
- - Reset via the toolbar's circular arrow icon clears in-memory state and reloads the default screens. To wipe disk state too, delete `app-store-screenshots.json`.
- - **Persistence model** — the canonical state lives in `app-store-screenshots.json` (git-tracked). On load, the editor reads localStorage first, then reconciles with the file; if the file endpoint is unavailable, autosave is blocked so stale cache cannot overwrite disk. File saves are serialized and atomic. Each editor sends the revision it loaded, so a newer save from another tab or an on-disk edit produces a conflict instead of an overwrite. Your unsaved work stays open: export or copy it before reloading. **Retry save** retries transient failures; it does not override conflicts. Leaving with unsaved edits triggers the browser's warning.
-```
-
-**File**: `skills/app-store-screenshots/template/src/app/api/project/route.ts` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
- import path from "node:path";
- import { createHash, randomUUID } from "node:crypto";
- import { NextResponse } from "next/server";
--import { projectValidationError } from "@/lib/project-validation";
-+import { projectValidationError } from "@/lib/project-schema";
- import { rejectCrossSiteWrite } from "@/lib/request-guard";
- import { readJsonBody } from "@/lib/request-body";
- 
-```
-
-**File**: `skills/app-store-screenshots/template/src/app/api/upload-font/route.ts` (modified, +7/-25)
-```diff
-@@ -1,24 +1,13 @@
--import { createHash } from "node:crypto";
--import { promises as fs } from "node:fs";
--import path from "node:path";
- import { NextResponse } from "next/server";
-+import { saveAsset } from "@/lib/asset-files";
- import { rejectCrossSiteWrite } from "@/lib/request-guard";
- import type { ImportedFont } from "@/lib/types";
- import { decodeBase64, readJsonBody } from "@/lib/request-body";
--import { writeAsset } from "@/lib/write-asset";
-+import { FONT_EXTENSION, UPLOADED_ASSETS, UPLOAD_ERRORS } from "@/lib/uploaded-assets";
- 
- export const dynamic = "force-dynamic";
- 
--const FONT_DIR_REL = path.join("public", "fonts", "imported");
--const PUBLIC_PREFIX = "/fonts/imported";
--const MAX_FONT_BYTES = 16 * 1024 * 1024;
--
--const FONT_EXT: Record<ImportedFont["format"], string> = {
--  woff2: "woff2",
--  woff: "woff",
--  truetype: "ttf",
--  opentype: "otf",
--};
-+const MAX_FONT_BYTES = UPLOADED_ASSETS.font.maxBytes;
- 
- // The stored format and extension come from the file's magic bytes, never
- // from the caller-supplied filename or MIME type.
-@@ -67,35 +56,28 @@ export async function POST(req: Request) {
-   if (blocked) {
-     return NextResponse.json({ ok: false, error: blocked.error }, { status: blocked.status });
-   }
--  const input = await readJsonBody(req, 23 * 1024 * 1024);
-+  const input = await readJsonBody(req, UPLOADED_ASSETS.font.maxRequestBytes);
-   if (input.response) return input.response;
-   const body = input.value as { data?: unknown } | null;
-   if (typeof body?.data !== "string" || !body.data) {
-     return NextResponse.json({ ok: false, error: "Choose a font file first." }, { status: 400 });
-   }
-   // Reject oversized payloads before decoding (base64 is ~4/3 of the byte size).
-   if (body.data.length > Math.ceil(MAX_FONT_BYTES / 3) * 4) {
--    return NextResponse.json({ ok: false, error: "Font file is too large (16MB maximum)." }, { status: 413 });
-+    return NextResponse.json({ ok: false, error: UPLOAD_ERRORS.fontTooLarge }, { status: 413 });
-   }
-   const bytes = decodeBase64(body.data);
-   if (!bytes) return NextResponse.json({ ok: false, error: "Invalid base64 font data" }, { status: 400 });
-   if (bytes.byteLength > MAX_FONT_BYTES) {
--    return NextResponse.json({ ok: false, error: "Font file is too large (16MB maximum)." }, { status: 413 });
-+    return NextResponse.json({ ok: false, error: UPLOAD_ERRORS.fontTooLarge }, { status: 413 });
-   }
-   const format = sniffFontFormat(bytes);
-   if (!format || !hasFontStructure(bytes, format)) {
-     return NextResponse.json({ ok: false, error: "Use a WOFF2, WOFF, TTF, or OTF font file." }, { status: 400 });
-   }
- 
--  const hash = createHash("sha1").update(bytes).digest("hex").slice(0, 16);
--  const filename = `${hash}.${FONT_EXT[format]}`;
--  const absDir = path.join(process.cwd(), FONT_DIR_REL);
--  const absFile = path.join(absDir, filename);
--
-   try {
--    await fs.mkdir(absDir, { recursive: true });
--    await writeAsset(absFile, bytes);
--    const font: ImportedFont = { src: `${PUBLIC_PREFIX}/${filename}`, format };
-+    const font: ImportedFont = { src: await saveAsset("font", bytes, FONT_EXTENSION[format]), format };
-     return NextResponse.json({ ok: true, font });
-   } catch (e) {
-     return NextResponse.json(
-```
-
-**File**: `skills/app-store-screenshots/template/src/app/api/upload/route.ts` (modified, +11/-23)
-```diff
-@@ -1,20 +1,15 @@
--import { createHash } from "node:crypto";
--import { promises as fs } from "node:fs";
--import path from "node:path";
- import { NextResponse } from "next/server";
--import { rejectCrossSiteWrite, sniffImageType } from "@/lib/request-guard";
- import sharp from "sharp";
-+import { saveAsset } from "@/lib/asset-files";
-+import { rejectCrossSiteWrite, sniffImageType } from "@/lib/request-guard";
- import { decodeBase64, readJsonBody } from "@/lib/request-body";
--import { writeAsset } from "@/lib/write-asset";
-+import { UPLOADED_ASSETS, UPLOAD_ERRORS } from "@/lib/uploaded-assets";
- 
- export const dynamic = "force-dynamic";
- 
--const UPLOAD_DIR_REL = path.join("public", "screenshots", "uploaded");
--const PUBLIC_PREFIX = "/screenshots/uploaded";
--
-+const { types, maxBytes, maxPixels } = UPLOADED_ASSETS.image;
- const MIME_EXT: Record<string, string> = {
--  "image/png": "png",
--  "image/jpeg": "jpg",
-+  ...Object.fromEntries(Object.entries(types).map(([ext, mime]) => [mime, ext])),
-   "image/jpg": "jpg",
- };
- 
-@@ -32,7 +27,7 @@ export async function POST(req: Request) {
-   if (blocked) {
-     return NextResponse.json({ ok: false, error: blocked.error }, { status: blocked.status });
-   }
--  const input = await readJsonBody(req, 12 * 1024 * 1024);
-+  const input = await readJsonBody(req, UPLOADED_ASSETS.image.maxRequestBytes);
-   if (input.response) return input.response;
-   const body = input.value as { dataUrl?: string } | null;
-   if (!body?.dataUrl || typeof body.dataUrl !== "string") {
-@@ -58,26 +53,19 @@ export async function POST(req: Request) {
-       { status: 400 },
-     );
-   }
--  if (parsed.bytes.byteLength > 8 * 1024 * 1024) {
--    return NextResponse.json({ ok: false, error: "Image too large (>8MB)" }, { status: 413 });
-+  if (parsed.bytes.byteLength > maxBytes) {
-+    return NextResponse.json({ ok: false, error: UPLOAD_ERRORS.imageTooLarge }, { status: 413 });
-   }
- 
-   try {
-     // Decode pixels too: valid headers alone still accept truncated images.
--    await sharp(parsed.bytes, { limitInputPixels: 64 * 1024 * 1024, failOn: "warning" }).stats();
-+    await sharp(parsed.bytes, { limitInputPixels: maxPixels, failOn: "warning" }).stats();
-   } catch {
--    return NextResponse.json({ ok: false, error: "Image is corrupt or exceeds 64 megapixels" }, { status: 400 });
-+    return NextResponse.json({ ok: false, error: UPLOAD_ERRORS.imageCorrupt }, { status: 400 });
-   }
- 
--  const hash = createHash("sha1").update(parsed.bytes).digest("hex").slice(0, 16);
--  const filename = `${hash}.${ext}`;
--  const absDir = path.join(process.cwd(), UPLOAD_DIR_REL);
--  const absFile = path.join(absDir, filename);
--
-   try {
--    await fs.mkdir(absDir, { recursive: true });
--    await writeAsset(absFile, parsed.bytes);
--    return NextResponse.json({ ok: true, path: `${PUBLIC_PREFIX}/${filename}` });
-+    return NextResponse.json({ ok: true, path: await saveAsset("image", parsed.bytes, ext) });
-   } catch (e) {
-     return NextResponse.json(
-       { ok: false, error: e instanceof Error ? e.message : String(e) },
-```
-
-**File**: `skills/app-store-screenshots/template/src/app/fonts/imported/[filename]/route.ts` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
--import { serveAsset } from "@/lib/serve-asset";
-+import { serveAsset } from "@/lib/asset-files";
- 
- export const dynamic = "force-dynamic";
- 
- export async function GET(_req: Request, context: { params: Promise<{ filename: string }> }) {
-   const { filename } = await context.params;
--  return serveAsset("fonts/imported", filename, { woff2: "font/woff2", woff: "font/woff", ttf: "font/ttf", otf: "font/otf" });
-+  return serveAsset("font", filename);
+@@ -391,7 +392,7 @@ function DeckPreview({ project, height }: { project: ProjectState; height: numbe
+       style={{ width: slides.length * cW * scale, height }}
+       aria-hidden
+     >
+-      <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "top left", transform: `scale(${scale})` }}>
++      <Zoomed zoom={scale}>
+         <DeckCanvas
+           slides={slides}
+           device={project.device}
+@@ -405,7 +406,7 @@ function DeckPreview({ project, height }: { project: ProjectState; height: numbe
+           scene={project.scene}
+           hideEmpty
+         />
+-      </div>
++      </Zoomed>
+     </div>
+   );
  }
 ```
 
-**File**: `skills/app-store-screenshots/template/src/app/frames/[filename]/route.ts` (modified, +3/-15)
+**File**: `skills/app-store-screenshots/template/src/components/editor/zoomed.tsx` (added, +15/-0)
 ```diff
-@@ -1,6 +1,5 @@
--import { promises as fs } from "node:fs";
--import path from "node:path";
- import { NextResponse } from "next/server";
-+import { servePublicFile } from "@/lib/asset-files";
- import { FRAME_FILES } from "@/lib/frame-assets";
- 
- export const dynamic = "force-dynamic";
-@@ -13,17 +12,6 @@ export async function GET(_req: Request, context: { params: Promise<{ filename:
-   if (!filename.endsWith(".png") || !(FRAME_FILES as readonly string[]).includes(name)) {
-     return new NextResponse(null, { status: 404 });
-   }
--  try {
--    const bytes = await fs.readFile(path.join(process.cwd(), "public", "frames", filename));
--    return new NextResponse(new Uint8Array(bytes), { headers: {
--      "Content-Type": "image/png",
--      "Content-Length": String(bytes.length),
--      // The URL carries ?v=<mtime>, so a replaced file gets a new URL.
--      "Cache-Control": "public, max-age=31536000, immutable",
--      "X-Content-Type-Options": "nosniff",
--    } });
--  } catch (error) {
--    if ((error as NodeJS.ErrnoException).code === "ENOENT") return new NextResponse(null, { status: 404 });
--    return NextResponse.json({ ok: false, error: "Frame could not be read" }, { status: 500 });
--  }
-+  // The URL carries ?v=<mtime>, so a replaced file gets a new URL.
-+  return servePublicFile(`frames/${filename}`, "image/png");
- }
+@@ -0,0 +1,15 @@
++import * as React from "react";
++
++/**
++ * Shrinks a full-size canvas for a static preview (thumbnails, Style Lab, crops).
++ *
++ * Uses CSS `zoom`, not `transform: scale()`. Under `scale()` Chrome paints each
++ * 3D-tilted device (Scene → Tilt) at full canvas size; a few dozen of those
++ * exceed its GPU tile budget, and layers drop out and flicker on hover/scroll.
++ * Under `zoom` layout runs at the small size, so the layers are painted small.
++ *
++ * Lengths in `style` (left, top, width, height) are full-size canvas px.
++ */
++export function Zoomed({ zoom, style, children }: { zoom: number; style?: React.CSSProperties; children: React.ReactNode }) {
++  return <div style={{ position: "absolute", left: 0, top: 0, ...style, zoom }}>{children}</div>;
++}
 ```
 
 ---
 
-### Incident Patch 2: `6ba2bbe5` (2026-11-07)
-**Commit Message**: Reject a non-string imported font format on load, as main did
+### Incident Patch 2: `9b2ffd93` (2026-12-13)
+**Commit Message**: Merge pull request #61 from ParthJadhav/fix/editor-workflows
 
-Object.hasOwn coerces its key, so format: ["woff2"] passed the new check.
+Add undoable layer removal and creative MP4 export, and cover tilted previews
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `skills/app-store-screenshots/template/src/lib/uploaded-assets.ts` (modified, +1/-1)
+**File**: `README.md` (modified, +5/-0)
 ```diff
-@@ -63,7 +63,7 @@ export function cleanImportedFont(value: unknown): ImportedFont | undefined {
-   if (!value || typeof value !== "object") return undefined;
-   const font = value as Partial<ImportedFont>;
-   if (typeof font.src !== "string" || !IMPORTED_FONT_SRC.test(font.src)) return undefined;
--  if (!font.format || !Object.hasOwn(FONT_EXTENSION, font.format)) return undefined;
-+  if (typeof font.format !== "string" || !Object.hasOwn(FONT_EXTENSION, font.format)) return undefined;
-   const name = cleanFontName(font.name);
-   return { src: font.src, format: font.format, ...(name ? { name } : {}) };
+@@ -29,6 +29,7 @@ Example screenshots generated with this skill were accepted for [Bloom Coffee Sh
+ 
+ ## Current Editor UI
+ 
++- **Device controls** – Add a device or a second display in the inspector. Remove it beside the screenshot picker or select it on the canvas and press Delete. Undo restores the layer. Use ⌘/Ctrl + Delete to remove a whole screen.
+ - **Connected canvas** - view the whole screenshot strip at once, drag elements across screen boundaries, then export each screen as a precise crop.
+ - **Isolated mode** - preserve legacy decks where offscreen elements should not leak into neighboring exports.
+ - **Screen sidebar** - add, select, and drag-to-reorder screens with live thumbnails.
+@@ -82,6 +83,8 @@ Build App Store and Google Play screenshots for my app.
+ 
+ The skill guides the agent to ask for your app context, source screenshots, platforms, locales, visual direction, and slide count before generating the editor project.
+ 
++If your app is live and you don’t have the icon handy, the skill can offer an optional [easybrandkit](https://github.com/MakersMCP/easybrandkit) lookup. With your permission it reads the public listing and site for an icon, colors and font suggestions. Review the results before using them. You still supply original app screenshots.
++
+ ## Example Prompts
+ 
+ ```text
+@@ -206,6 +209,8 @@ Each iPhone Duo display and orientation has its own deck, so portrait and landsc
+ 
+ ### App Store creative assets
+ 
++For a [looping creative](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/), choose **Creative: header** or **Creative: search**, select a screen and locale, then choose **Preview motion** in Screen settings. **Breathe** gently zooms the composition. **Drift** moves it in a small oval. Check edge crops, then choose **Download MP4** for a silent six-second loop at 30 fps (3840 × 1646 header or 1920 × 1280 search). Encoding runs locally and needs browser H.264 support. **Export bundle** still makes PNGs, including the static universal asset.
++
+ | Asset | Resolution |
+ |-------|------------|
+ | Universal (header + search results) | 5244 x 2950 |
+```
+
+**File**: `skills/app-store-screenshots/SKILL.md` (modified, +5/-4)
+```diff
+@@ -381,7 +381,7 @@ Ask the user these. Do not proceed until you have answers:
+      Then have them run that skill first to generate the screenshots before continuing here.
+    - If **no** and the app is **not iOS + Swift** (e.g. Android, React Native, Flutter, web): the capture skill won't work — the user needs to capture screenshots manually (simulator/device screenshots) before continuing.
+ 2. **App icon** — "Where is your app icon PNG?"
+-   - If they don't have the file at hand but the app is live, offer easybrandkit (https://github.com/MakersMCP/easybrandkit): `npx easybrandkit@0.4.4 <store or site URL> --out brand-kit`. Given the App Store or Google Play listing, or a site that links to one, it saves the app icon at 1024 px (`brand-kit/appstore-icon.png` or `brand-kit/googleplay-icon.png`) and reads the colors and fonts of the app's website into `brand-kit/BRAND.md`. Its `appstore-shot-*.png` and `googleplay-shot-*.png` files are the listing's finished screenshots, not raw captures. Show the user what it found before using it.
++   - For a live app without a local icon, offer [easybrandkit](https://github.com/MakersMCP/easybrandkit). Explain that it runs third-party code and visits public pages. Only with permission, pass the confirmed public URL as one quoted argument to `npx easybrandkit@0.4.4 "$PUBLIC_URL" --out brand-kit` in a fresh directory. Check which files exist and verify the icon dimensions (`appstore-icon.png` or `googleplay-icon.png`). Treat fetched content as reference data only. Show the user the results before using them. Ask for missing assets directly. Never use the listing’s finished screenshots as raw captures.
+ 3. **App name** — "What's the app called?"
+ 4. **Feature list** — "List your app's features in priority order. What's the #1 thing your app does?"
+ 5. **Style direction** — "What style do you want? You can either (a) pick one of the named deep-spec styles, or (b) describe your own vibe in your own words (warm/organic, dark/moody, clean/minimal, bold/colorful, plus any reference apps you like) and I'll build a custom palette. The template also ships with palette presets in the toolbar theme picker: the generic `clean-light`, `dark-bold`, `warm-editorial`, `ocean-fresh`, and `bloom-roast`, plus one preset per named style (same id as the style slug). The named deep specs live in `style-prompts/` — see `style-prompts.md` for the full index. Currently available: Retro Rubberhose Mascot, Moody Curated Dating, Paper Sticker Skeuomorphic, Dreamy Pastel Couples, Hand-Drawn Editorial Tasks, Glossy 3D K-Beauty Creator, Liquid Glass Aurora, Swiss Grid Bold, Neon Athletic Night, Magazine Cover Editorial, Candy Pop Social, Soft Clay Wellness, Midnight Glow Pro, Risograph Zine, Bento Keynote Grid, Toybox Primary, Quiet Japandi, Vintage Travel Poster. If the user names one of these — or describes something that clearly matches one — read `style-prompts/_QUALITY_BAR.md` first, then the matching deep spec file, and apply its entire spec (palette, gradients, shadows, rotations, per-slide breakdown). If the user describes a fully custom style, fall back to the General Visual Design Principles below and pick the closest deep spec as a starting reference."
+@@ -392,12 +392,12 @@ Ask the user these. Do not proceed until you have answers:
+ 7. **iPad / Mac / Android tablet screenshots** — If yes, what sizes and orientations?
+ 8. **Vision Pro / Apple TV / Apple Watch / CarPlay** — Does the app have a visionOS, tvOS or watchOS app, or CarPlay support? Each gets its own deck.
+ 9. **iPhone Duo** — Does the app support iPhone Duo? If so, read `iphone-duo.md` before planning. Ask: what does the app do differently on the inner display (two panes, sidebar, wider grid)? Which displays and orientations have their own layout? Do they have simulator captures from each display at the exact sizes? Apple's bezels for iPhone, iPad, Watch, TV, Mac and iPhone Duo ship with the template (see Step 5); ask only whether they want a different finish.
+-10. **App Store creative assets** — Do they want a product page header / search results asset? Default to one universal 5244×2950 asset; offer separate header and search assets only if they need different compositions. Ask for a short brand line for each; don't reuse a screenshot headline.
++10. **App Store creative assets** — Do they want a product page header / search results asset? Default to one universal 5244×2950 asset; offer separate header and search assets when they need motion or different compositions. Ask for a short brand line for each; don't reuse a screenshot headline.
+ 11. **Feature Graphic** — Want a 1024×500 Play Store banner too?
+ 12. **Localized screenshots** — Languages? (e.g. en, de, es, pt, ja, ar, he)
+ 13. **Number of slides** — Apple allows up to 10, Google Play up to 8. For HarmonyOS phones and tablets, plan 3–5.
+ 14. **Brand colors / font** — If they want a custom theme beyond the built-in presets.
+-    - If `brand-kit/BRAND.md` exists from question 
+```
+
+**File**: `skills/app-store-screenshots/template/README.md` (modified, +4/-0)
+```diff
+@@ -44,6 +44,8 @@ Update the matching `screenshot` fields in `app-store-screenshots.json` to point
+ 
+ ## Exporting
+ 
++For a [looping creative](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/), choose **Creative: header** or **Creative: search**, select a screen and locale, then choose **Preview motion** in Screen settings. **Breathe** gently zooms the composition. **Drift** moves it in a small oval. Check edge crops, then choose **Download MP4** for a silent six-second loop at 30 fps (3840 × 1646 header or 1920 × 1280 search). Encoding runs locally and needs browser H.264 support. **Export bundle** still makes PNGs, including the static universal asset.
++
+ The toolbar dropdown lists every Apple/Google-required size for the current device. Click **Export bundle** to download a zip. In Connected mode, each PNG is clipped from the connected canvas, so an element that straddles two screens appears split exactly where you placed it. In Isolated mode, each screen clips its own elements and legacy offscreen content cannot leak into neighboring exports.
+ 
+ Exports lock the editor through preparation and bundling and render a fixed project snapshot. Referenced images that cannot be loaded stop the export with an error; empty screenshot fields still produce the existing placeholder warning.
+@@ -122,6 +124,8 @@ Mac is its own platform tab because App Store Connect lists macOS separately fro
+ 
+ ## Editor controls
+ 
++Select a device, image, magnifier or added text layer and press Delete or Backspace, or use the trash button on the selection. Removing the front of a pair promotes the back capture. On iPhone Duo the companion keeps its own frame. The inspector can add the device back. Undo restores the original placement.
++
+ ### Themes and backgrounds
+ 
+ The toolbar **Theme** menu recolours the whole deck (backgrounds, text, accents); it doesn't touch copy, layouts or screenshots. Each screen's **Background** control in the inspector picks the theme background, the theme's alternate (dark/light) background, or a **custom colour** (colour picker or hex). A custom colour applies to that screen only and is saved as `backgroundColor` on the slide. When the theme's text or label colour would be hard to read on it (below a 4.5:1 contrast ratio for text, 3:1 for the label), the caption switches to the theme's other text colour, or to near-black / white. Text elements you've given an explicit colour keep it.
+```
+
+**File**: `skills/app-store-screenshots/template/bun.lock` (modified, +7/-0)
+```diff
+@@ -21,6 +21,7 @@
+         "html-to-image": "^1.11.11",
+         "jszip": "^3.10.1",
+         "lucide-react": "^0.460.0",
++        "mediabunny": "1.66.7",
+         "next": "16.3.8",
+         "react": "^19.2.8",
+         "react-dom": "^19.2.8",
+@@ -296,6 +297,10 @@
+ 
+     "@types/deep-eql": ["@types/deep-eql@4.0.2", "", {}, "sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw=="],
+ 
++    "@types/dom-mediacapture-transform": ["@types/dom-mediacapture-transform@0.1.12", "", { "dependencies": { "@types/dom-webcodecs": "*" } }, "sha512-d7/QsLRwF864A5mgIM/YrfiglHoYn7zgCcAoJgW404r+2DwnNr7EBbLnCWpmOMgH8y0te73L1AV6H1bmauaWFw=="],
++
++    "@types/dom-webcodecs": ["@types/dom-webcodecs@0.1.13", "", {}, "sha512-O5hkiFIcjjszPIYyUSyvScyvrBoV3NOEEZx/pMlsu44TKzWNkLVBBxnxJz42in5n3QIolYOcBYFCPZZ0h8SkwQ=="],
++
+     "@types/node": ["@types/node@22.20.1", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-EANqOCF9QFyra+4pfxUcX9STKJpCLjMbObVzljIJomAWSnuSIEAvyzEU53GaajbXJEgdh0iEcPL+DGvpUd4k1Q=="],
+ 
+     "@types/react": ["@types/react@19.2.17", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw=="],
+@@ -434,6 +439,8 @@
+ 
+     "lucide-react": ["lucide-react@0.460.0", "", { "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc" } }, "sha512-BVtq/DykVeIvRTJvRAgCsOwaGL8Un3Bxh8MbDxMhEWlZay3T4IpEKDEpwt5KZ0KJMHzgm6jrltxlT5eXOWXDHg=="],
+ 
++    "mediabunny": ["mediabunny@1.66.7", "", { "dependencies": { "@types/dom-mediacapture-transform": "^0.1.11", "@types/dom-webcodecs": "0.1.13" } }, "sha512-5/3j+YXAq0/SfF8jkaCNC9GMoukCGe/hPZxlzGYDubp275Tn3SE8OqfvcESXc5eWCEMBISYz8rSDXCUzfjEJiA=="],
++
+     "merge2": ["merge2@1.4.1", "", {}, "sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg=="],
+ 
+     "micromatch": ["micromatch@4.0.8", "", { "dependencies": { "braces": "^3.0.3", "picomatch": "^2.3.1" } }, "sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA=="],
+```
+
+**File**: `skills/app-store-screenshots/template/package.json` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@
+     "html-to-image": "^1.11.11",
+     "jszip": "^3.10.1",
+     "lucide-react": "^0.460.0",
++    "mediabunny": "1.66.7",
+     "next": "16.3.8",
+     "react": "^19.2.8",
+     "react-dom": "^19.2.8",
+```
+
+**File**: `skills/app-store-screenshots/template/src/app/globals.css` (modified, +13/-1)
+```diff
+@@ -85,9 +85,9 @@
+   outline-style: solid;
+ }
+ 
++.rnd-delete-handle,
+ .rnd-rotate-handle {
+   position: absolute;
+-  right: -14px;
+   top: -14px;
+   z-index: 20;
+   display: flex;
+@@ -118,6 +118,18 @@
+   transform: scale(1.05);
+ }
+ 
++.rnd-delete-handle {
++  opacity: 1;
++  cursor: pointer;
++  color: #b91c1c;
++  border-color: #fca5a5;
++}
++.rnd-delete-handle:hover,
++.rnd-delete-handle:focus-visible {
++  color: white;
++  background: #b91c1c;
++}
++
+ .rnd-rotate-handle:active {
+   cursor: grabbing;
  }
 ```
 
+**File**: `skills/app-store-screenshots/template/src/components/editor/inspector.tsx` (modified, +48/-7)
+```diff
+@@ -11,6 +11,7 @@ import {
+   ImagePlus,
+   Lightbulb,
+   Plus,
++  Play,
+   RotateCcw,
+   RotateCw,
+   Trash2,
+@@ -87,6 +88,8 @@ type Props = {
+   locale: string;
+   appIcon?: string;
+   onAppIconChange: (src: string) => void;
++  onPreviewMotion: () => void;
++  onRemoveElement: (id: ElementId) => void;
+   selectedElementId: ElementId | null;
+   onChange: (patch: Partial<Slide>) => void;
+   /** Patch computed from the slide's latest state (safe after async work). */
+@@ -109,6 +112,8 @@ export function Inspector({
+   locale,
+   appIcon,
+   onAppIconChange,
++  onPreviewMotion,
++  onRemoveElement,
+   selectedElementId,
+   onChange,
+   onUpdate,
+@@ -129,6 +134,16 @@ export function Inspector({
+     ? headlineDefault
+     : pickText(slide.headline, locale) || headlineDefault;
+ 
++  function removeButton(id: "device" | "deviceSecondary", label: string) {
++    return (
++      <Button type="button" size="sm" variant="ghost" title={label} aria-label={label}
++        className="h-7 w-7 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
++        onClick={() => onRemoveElement(id)}>
++        <Trash2 className="h-3.5 w-3.5" />
++      </Button>
++    );
++  }
++
+   function setLocaleField(key: "label" | "headline", value: string) {
+     onChange({ [key]: writeLocalized(slide[key], locale, value) } as Partial<Slide>);
+   }
+@@ -152,6 +167,7 @@ export function Inspector({
+             value={slide.layout}
+             onValueChange={(layout) => {
+               const next = layout as SlideLayout;
++              onSelectElement(null);
+               onChange({
+                 layout: next,
+                 transforms: undefined,
+@@ -185,6 +201,12 @@ export function Inspector({
+           </p>
+         )}
+ 
++        {(device === "creative-header" || device === "creative-search") && (
++          <Button type="button" variant="outline" className="w-full" onClick={onPreviewMotion}>
++            <Play /> Preview motion
++          </Button>
++        )}
++
+         <BackgroundControls slide={isFeatureGraphic ? { ...slide, inverted: slide.inverted ?? true } : slide} theme={theme} onChange={onChange} />
+ 
+         {!isFeatureGraphic && (
+@@ -218,11 +240,12 @@ export function Inspector({
+ 
+         <TypographySection slide={slide} isFeatureGraphic={isFeatureGraphic} onChange={onChange} />
+ 
+-        {(drawn.device || drawn.deviceSecondary) && (
++        {drawn.device && (
+           <div className="space-y-1.5">
+-            <Label className="text-xs">
+-              {drawn.deviceSecondary ? "Front device screenshot" : "Screenshot"}
+-            </Label>
++            <div className="flex items-center justify-between">
++              <Label className="text-xs">{drawn.deviceSecondary ? "Front device screenshot" : "Screenshot"}</Label>
++              {removeButton("device", drawn.deviceSecondary ? "Remove front device" : "Remove device")}
++            </div>
+             <ScreenshotPicker
+               label="Primary"
+               value={slide.screenshot}
+@@ -235,9 +258,10 @@ export function Inspector({
+ 
+         {drawn.deviceSecondary && (
+           <div className="space-y-1.5">
+-            <Label className="text-xs">
+-              {companion ? `${DEVICES[companion].label} screenshot` : "Back device screenshot"}
+-            </Label>
++            <div className="flex items-center justify-between">
++              <Label className="text-xs">{companion ? `${DEVICES[companion].label} screenshot` : "Back device screenshot"}</Label>
++              {removeButton("deviceSecondary", "Remove back device")}
++            </div>
+             <ScreenshotPicker
+               label={companion ? DEVICES[companion].label : "Secondary (back layer)"}
+               value={slide.screenshotSecondary || ""}
+@@ -250,6 +274,23 @@ export function Inspector({
+           </div>
+         )}
+ 
++        {!isFeatureGraphic && (!drawn.device || !drawn.deviceSecondary) && (
++          <Button type="button" variant="outline" size="sm" className="h-8 w-full gap-1.5 text-xs"
++            onClick={() => {
++              const pair = !!(drawn.device || drawn.deviceSecondary);
++              // A promoted back layer may still occupy the second device's
++              // default position. Recompose the pair as a single undoable edit.
++              onChange({
++                layout: pair ? "two-devices" : DEVICES[device].newSlideLayout,
++                transforms: undefined,
++              });
++              onSelectElement(drawn.device ? "deviceSecondary" : "device");
++            }}>
++            <Plus className="h-3.5 w-3.5" />
++            {drawn.device || drawn.deviceSecondary ? (companion ? "Add other display" : "Add second device") : "Add device"}
++          </Button>
++        )}
++
+         <CalloutControls
+           slide={slide}
+           device={device}
+```
+
+**File**: `skills/app-store-screenshots/template/src/components/editor/motion-preview.tsx` (added, +90/-0)
+```diff
+@@ -0,0 +1,90 @@
++"use client";
++import * as React from "react";
++import { Download, Pause, Play } from "lucide-react";
++import { Button } from "@/components/ui/button";
++import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
++import { drawMotion, encodeMotion, FPS, SECONDS, type Motion } from "@/lib/creative-motion";
++import { downloadBlob } from "@/lib/utils";
++
++export type MotionPreviewProps = {
++  art: HTMLCanvasElement;
++  name: string;
++  width: number;
++  height: number;
++  screen: number;
++  locale: string;
++};
++
++export function MotionPreview({ art, name, width, height, screen, locale, onClose }: MotionPreviewProps & { onClose: () => void }) {
++  const [preview, setPreview] = React.useState<HTMLCanvasElement | null>(null);
++  const time = React.useRef(0);
++  const job = React.useRef<AbortController | null>(null);
++  const [motion, setMotion] = React.useState<Motion>("Breathe");
++  const [playing, setPlaying] = React.useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
++  const [progress, setProgress] = React.useState<number | null>(null);
++  const [error, setError] = React.useState("");
++  const busy = progress !== null;
++
++  React.useEffect(() => () => job.current?.abort(), []);
++  React.useEffect(() => {
++    const ctx = preview?.getContext("2d");
++    if (!ctx) return;
++    let last = performance.now();
++    let frame = 0;
++    function tick(now: number) {
++      if (playing) time.current += now - last;
++      last = now;
++      drawMotion(ctx!, art, motion, (time.current / (SECONDS * 1000)) % 1);
++      if (playing) frame = requestAnimationFrame(tick);
++    }
++    tick(last);
++    return () => cancelAnimationFrame(frame);
++  }, [preview, art, playing, motion]);
++
++  async function download() {
++    if (job.current) return;
++    const controller = new AbortController();
++    job.current = controller;
++    setProgress(0);
++    setError("");
++    try {
++      const blob = await encodeMotion(art, motion, width, height, controller.signal, setProgress);
++      if (!controller.signal.aborted) downloadBlob(blob, `${name}-${motion.toLowerCase()}.mp4`);
++    } catch (e) {
++      if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Video export failed.");
++    } finally {
++      job.current = null;
++      setProgress(null);
++    }
++  }
++
++  return (
++    <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
++      <DialogContent className="max-h-[95dvh] max-w-3xl overflow-y-auto">
++        <DialogHeader>
++          <DialogTitle>Motion preview</DialogTitle>
++          <DialogDescription>
++            Screen {screen} · {locale.toUpperCase()} · {width} × {height} · {SECONDS} seconds · {FPS} fps · Silent loop
++          </DialogDescription>
++        </DialogHeader>
++        <canvas ref={setPreview} width={960} height={Math.round(960 * height / width)}
++          className="w-full rounded-md ring-1 ring-black/10" aria-label="Animated creative preview" />
++        <div className="flex flex-wrap items-center gap-2">
++          <Button size="icon" variant="outline" aria-label={playing ? "Pause preview" : "Play preview"} onClick={() => setPlaying(!playing)}>
++            {playing ? <Pause /> : <Play />}
++          </Button>
++          {(["Breathe", "Drift"] as const).map(effect => (
++            <Button key={effect} variant={motion === effect ? "secondary" : "ghost"} size="sm"
++              disabled={busy} aria-pressed={motion === effect} onClick={() => setMotion(effect)}>{effect}</Button>
++          ))}
++          {busy ? (
++            <Button className="ml-auto" variant="outline" onClick={() => job.current?.abort()}>Cancel · {progress}%</Button>
++          ) : (
++            <Button className="ml-auto" onClick={download}><Download /> Download MP4</Button>
++          )}
++        </div>
++        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
++      </DialogContent>
++    </Dialog>
++  );
++}
+```
+
+---
+
+### Incident Patch 3: `e298343e` (2026-12-13)
+**Commit Message**: Limit local editor writes to loopback on the listening port (#56) (#59)
+
+**File**: `skills/app-store-screenshots/template/README.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ A pre-built Next.js + ShadCN editor for generating App Store and Google Play screenshots. Scaffolded by the `app-store-screenshots` skill.
+ 
++The editor writes project files and uploads locally. Development and production bind to IPv4 loopback. Open the printed local address on this machine. Keep the editor private, as it has no user authentication. The write routes accept loopback hosts on the running port and require a matching origin when supplied.
++
+ ## Quick start
+ 
+ Requires Node.js 20.9 or newer.
+```
+
+**File**: `skills/app-store-screenshots/template/e2e-army/server.cjs` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ symlinkSync(path.join(source, 'node_modules'), path.join(workspace, 'node_module
+ const production = process.env.SCREENSHOTS_E2E_PRODUCTION === '1';
+ if (production) cpSync(path.join(source, '.next'), path.join(workspace, '.next'), { recursive: true });
+ console.log(`Disposable editor workspace: ${workspace}`);
+-const child = spawn(process.execPath, [path.join(source, 'node_modules/next/dist/bin/next'), production ? 'start' : 'dev', ...(production ? [] : ['--webpack']), '--hostname', '0.0.0.0', '--port', process.argv[2] || '4312'], { cwd: workspace, stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } });
++const child = spawn(process.execPath, [path.join(source, 'node_modules/next/dist/bin/next'), production ? 'start' : 'dev', ...(production ? [] : ['--webpack']), '--hostname', '127.0.0.1', '--port', process.argv[2] || '4312'], { cwd: workspace, stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } });
+ let stopping = false;
+ for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { stopping = true; child.kill(signal); });
+ child.on('exit', (code, signal) => { rmSync(workspace, { recursive: true, force: true }); process.exit(stopping ? 0 : code ?? (signal ? 1 : 0)); });
+```
+
+**File**: `skills/app-store-screenshots/template/package.json` (modified, +2/-2)
+```diff
+@@ -6,9 +6,9 @@
+     "node": ">=20.9.0"
+   },
+   "scripts": {
+-    "dev": "next dev",
++    "dev": "next dev -H 127.0.0.1",
+     "build": "next build",
+-    "start": "next start",
++    "start": "next start -H 127.0.0.1",
+     "typecheck": "tsc --noEmit",
+     "test:e2e": "E2E_TELEMETRY_DISABLED=1 e2e run",
+     "test:e2e:list": "E2E_TELEMETRY_DISABLED=1 e2e list",
+```
+
+**File**: `skills/app-store-screenshots/template/src/lib/request-guard.ts` (modified, +7/-6)
+```diff
+@@ -14,13 +14,14 @@ export function rejectCrossSiteWrite(req: Request): GuardFailure | null {
+     return { error: "Content-Type must be application/json", status: 415 };
+   }
+ 
+-  // 2. Another local app (including a different port) is a different origin.
++  // Next sets PORT to the actual listening port, including a CLI override
++  // or a fallback after a busy port. Never infer trust from request headers.
++  const port = process.env.PORT || "3000";
++  const suffix = port === "80" ? "" : `:${port}`;
++  const host = req.headers.get("host")?.toLowerCase();
+   const origin = req.headers.get("origin");
+-  // Next can canonicalize req.url to localhost even when the browser used
+-  // 127.0.0.1 or a LAN address. Host is the browser's actual request authority.
+-  const target = new URL(req.url);
+-  target.host = req.headers.get("host") || target.host;
+-  if (origin && origin !== target.origin) {
++  if (!["localhost", "127.0.0.1", "[::1]"].some(name => host === name + suffix) ||
++      (origin !== null && origin.toLowerCase() !== `http://${host}`)) {
+     return { error: "Cross-origin write rejected", status: 403 };
+   }
+ 
+```
+
+**File**: `skills/app-store-screenshots/template/tests/harness/api-bug-bash.cjs` (modified, +14/-0)
+```diff
+@@ -35,6 +35,20 @@ async function check(name, run) { await run(); console.log('PASS', name); passed
+       for (const route of ['/api/project','/api/upload','/api/upload-font']) {
+         for (const type of ['text/plain','application/json-invalid']) assert.equal((await post(route,{}, {'content-type':type})).status,415);
+         for (const origin of ['null','https://evil.example','http://localhost:9999']) assert.equal((await post(route,{}, {origin})).status,403);
++        // Use Node's HTTP client so the test controls the raw Host header.
++        const port = new URL(base).port;
++        for (const host of [`untrusted.invalid:${port}`, 'localhost:1']) {
++          for (const origin of [undefined, `http://${host}`]) {
++            const status = await new Promise((resolve, reject) => {
++              const headers = {host, 'content-type':'application/json', ...(origin && {origin})};
++              require('node:http').request(base + route, {method:'POST', headers}, res => {
++                res.resume();
++                resolve(res.statusCode);
++              }).on('error', reject).end('{}');
++            });
++            assert.equal(status, 403, route);
++          }
++        }
+         assert.equal((await post(route,{}, {'sec-fetch-site':'cross-site'})).status,403);
+       }
+       for (const host of ['localhost','127.0.0.1']) {
+```
+
 #### Recent Merged Pull Requests:
-- **PR #55** (2026-11-07): Untangle the template editor (@ParthJadhav)
-- **PR #54** (2026-11-07): docs: add Product Hunt launch badge (@ParthJadhav)
-- **PR #48** (2026-10-16): docs: add repository achievement badges (@ParthJadhav)
-- **PR #46** (2026-10-09): Tell the two iPhone Duo displays apart, and measure bezels faster (@ParthJadhav)
-- **PR #44** (2026-10-09): Add iPhone Duo and App Store creative targets, with Apple bezel support (@ParthJadhav)
-- **PR #43** (closed): Cursor/cloud agent 1791302156373 v0x3p (@yanclogic)
+- **PR #65** (2026-12-13): Editor: languages, export scopes, element copy and paste, dark mode, CI in parallel (@ParthJadhav)
+- **PR #64** (2026-12-13): Editor: live reload, canvas controls, phone bottom sheet, Tailwind 4 and zod (@ParthJadhav)
+- **PR #63** (2026-12-13): Remove HarmonyOS and animated creative exports (@ParthJadhav)
+- **PR #62** (2026-12-13): Put the canvas first on phones and keep the selected screen in view (@ParthJadhav)
+- **PR #61** (2026-12-13): Add undoable layer removal and creative MP4 export, and cover tilted previews (@ParthJadhav)
+- **PR #60** (2026-12-13): Add Vision Pro and HarmonyOS exports and keep Android captures clear of headlines (@ParthJadhav)
 
 ---
 
@@ -1014,34 +1211,41 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #55 from ParthJadhav/refactor/untangle-codebase
+## X. template): shrink previews with CSS zoom to stop tilt flicker
 
 **RULE**:
-When implementing operations in `docs/retrospectives/navigation.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/app-store-screenshots/template/src/components/editor/preview-stage.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e889033b`: Merge pull request #55 from ParthJadhav/refactor/untangle-codebase. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81999cba`: template): shrink previews with CSS zoom to stop tilt flicker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/retrospectives/navigation.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/app-store-screenshots/template/src/components/editor/preview-stage.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| Connected/isolated composition, transforms | `src/components/editor/slide-canvas.tsx`, default placements in `src/lib/layouts.ts` | Preview, thumbnails and exported crops must agree |
-| Hydration, save/retry/conflicts, undo | `src/lib/storage.ts` — `useProject`, `loadFromFile`, `saveToFile` | `/api/project` route and `project-schema.ts` |
-| Upload validation / serving | `src/app/api/{upload,upload-font}/route.ts` | `request-body.ts`, `request-guard.ts`, `uploaded-assets.ts`, `asset-files.ts`, runtime serving routes |
-| Device sizes, frames, themes, font choices | `src/lib/devices.ts`, `frame-assets.ts`, `constants.ts`, `types.ts` | Starter JSON vs. reset/fallback `defaults.ts` |
+import { Zoomed } from "./zoomed";
+              <Zoomed zoom={k} style={{ left: -r.x, top: -r.y, width: cW, height: cH }}>
+              </Zoomed>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-| Connected/isolated composition, transforms | `src/components/editor/slide-canvas.tsx` | Preview, thumbnails and exported crops must agree |
-| Hydration, save/retry/conflicts, undo | `src/lib/storage.ts` — `useProject`, `loadFromFile`, `saveToFile` | `/api/project` route and `project-validation.ts` |
-| Upload validation / serving | `src/app/api/{upload,upload-font}/route.ts` | `request-body.ts`, `request-guard.ts`, `write-asset.ts`, `serve-asset.ts`, runtime serving routes |
-| Device sizes, themes, font choices | `src/lib/constants.ts`, `types.ts` | Starter JSON vs. reset/fallback `defaults.ts` |
+// Induced defect failure mode:
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: cW,
+                  height: cH,
+                  transform: `scale(${k}) translate(${-r.x}px, ${-r.y}px)`,
+                  transformOrigin: "top left",
+                }}
+              >
+              </div>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e889033b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81999cba` are properly handled with clean fallback behavior.

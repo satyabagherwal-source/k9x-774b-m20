@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T19:27:04.131Z",
+  "timestamp": "2026-12-14T15:34:28.467Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T19:27:04.131Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T15:34:28.467Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `ee55c32b`  
+> **Source Version**: `8b2b69ba`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T19:26:44.922Z  
+> **Timestamp**: 2026-12-14T15:34:10.759Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:26:44.916Z  
+> **Harvest Timestamp**: 2026-12-14T15:34:10.754Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 16328 stars
+- **Stars / Engagement**: 16677 stars
 
 ---
 
@@ -1944,11 +1944,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2326** (2026-12-13): **Boolean N-API batches fail `bench --batch-sweep` even when both recorded calls match**
+  *Symptoms*: The two-call example passes `diff` with `2/2 cases match`. The sweep stops with `batch size 1 mismatch at case 1`.  ### Reproduce  Complete the [first-port walkthrough](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/docs/examples/first-port.md#change-one-line-and-replay-the-same-calls) through the corrected `hasAt` implementation. Run these commands from `rust-anything-example`.  ```sh rust-anything refresh rust/check-rs --batch hasAt:text rust-anything build rust/check-rs rust-anything diff rust/check-rs rust-anything bench rust/check-rs --batch-sweep hasAt --batch-sizes 1,2 --min-ms 1 ```  The [generated boolean batch](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/codegen_batch.rs#L300-L303) returns `Uint8Array [1, 0]` for these inputs. The [sweep comparison](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/batch_sweep.mjs#L120-L126) checks `Object.is(1, true)`, which fails.  ### Acceptance  - Decode exactly 0 and 1 for declared boolean batch results. Keep strict equality for numbers and reject incorrect boolean results. - Extend the [native sweep test](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/tests/native.rs#L2858-L2882) to cover true, false and a partial final batch. The command above should report timings for both sizes.
+
 - **Issue #2150** (2026-12-11): **Hard-coded /bin/kill: cancel and timeout don't work on NixOS/Nix**
   *Symptoms*: ### What happened  While packaging rust-anything for Nix I found that timeouts and cancels kill the process group with `Command::new("/bin/kill")` (process.rs, app.rs, harness.rs, harness_swift.rs). There is no /bin/kill on NixOS or in the Nix build sandbox. The error is swallowed (`let _ =`), so only the direct child gets killed and its descendants keep running.  It also breaks 8 unit tests (list below). One more test calls /bin/echo by absolute path.  The simplest fix would be "kill" resolved via PATH. Alternatively rustix::process::kill_process_group, since rustix is already a dependency. I'm happy to send a PR for whichever you prefer.  ### How to reproduce  ```shell Make /bin/kill unreachable on Linux (e.g. bind-mount /dev/null over it in a mount namespace, keep `kill` on PATH) and run:    cargo test --lib -- cancelled_call descendant_holding  8 tests fail, e.g.:   process::tests::a_cancelled_call_stops_its_programs_and_starts_no_more   process::tests::a_descendant_holding_the_pipes_does_not_outlast_the_limit   harness::tests::a_cancelled_call_stops_the_driver_it_runs   mcp::tests::a_cancelled_call_has_its_child_killed_and_is_waited_for_at_the_end_of_input   (plus 4 more of the same kind in app, harness, mcp and process)  With "/bin/kill" changed to "kill" in the four places, they all pass. ```  ### Output  ```text process.rs:1104:9: assertion failed: !out.success() ```  ### rust-anything version  5.3.1  ### Language being ported  Not language specific  ### Environment  
-
-- **Issue #2078** (2026-12-10): **C++: Unsuccessful port of JavaScriptCore, failed at the first step**
-  *Symptoms*: ### What happened  i gave claude code the JSCore checkout from the webkit repository (https://github.com/webkit/webkit). and it said the following: "I haven't started porting or launched any agents. Before splitting this across agents, I need you to choose an approach, because rust-anything can't port JavaScriptCore the way its normal process expects." followed by "What I found  - Size: this checkout's JavaScriptCore is about 1.14 million lines of C++. It also needs WTF (605k lines), the LLInt interpreter written in offlineasm (22.7k lines), the Ruby assembler that builds it (13k), Python code generators (12.5k) and built-in functions written in JS (3.5k). It has several JIT tiers (Baseline, DFG, FTL/B3/Air, the Wasm compilers and the regex JIT). There is a built jsc at WebKitBuild/JSCOnly/Release/bin/jsc. The JSTests folder isn't in this checkout. - rust-anything doesn't support C++. analyze --whole-app treated the code as C and read only the header files:   - 1,992 of 2,014 files failed to parse.   - It found no good first units to port.   - It marked 26 core folders (runtime/, parser/, bytecode/, heap/, jit/, dfg/, wasm/…) as "keep in the original".   - It took the program for a server, because of the remote inspector socket.   - It listed 1,078 decisions, mostly side effects of the wrong language. I won't walk you through those.    So its per-unit check (record, diff, gate) can't compare C++ engine code against the original. I won't claim that check passed for any engine 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1965,343 +1965,384 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31356448` (2026-12-12)
-**Commit Message**: Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness (#2223)
+### Incident Patch 1: `a42e16de` (2026-12-13)
+**Commit Message**: Limit the exception identity fixture to its intended public parser
 
-* Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and rando
-
-* Drop tests/swift_clock.rs, the unit tests cover the same rows; changelog line for #2203
-
----------
-
-Co-authored-by: t <t@t>
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `tests/error_classes_jvm_php_ruby_cs.rs` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
-+  `Date()` and `UUID()` already did (#2203).
- - `record --help`, the MCP `record` tool's `test_command` and the Ruby language page say that
-   `--from-tests` captures Ruby test suites too (`-- bundle exec rspec`). Before, they named only
-   TS/JS and Python (#2193).
-```
-
-**File**: `src/lang/effects.rs` (modified, +15/-0)
-```diff
-@@ -745,6 +745,11 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             "arc4random_buf(",
-             "drand48(",
-             "CFAbsoluteTimeGetCurrent(",
-+            // The media clock, and the Foundation classes that read the clock and draw the same
-+            // random id as `Date()` and `UUID()`.
-+            "CACurrentMediaTime(",
-+            "NSDate()",
-+            "NSUUID()",
-             "DispatchTime.now(",
-             "mach_absolute_time(",
-             "Date(timeIntervalSinceNow:",
-@@ -3607,10 +3612,14 @@ mod tests {
-             "return String(describing: SuspendingClock.now)",
-             "return String(describing: SuspendingClock().now)",
-             "return time(nil)",
-+            "return CACurrentMediaTime()",
-+            "return NSDate().timeIntervalSince1970",
-         ] {
-             let code = format!("public func f() -> Double {{\n    {body}\n}}");
-             assert!(reason(Lang::Swift, &[], &code).is_some(), "{body}");
-         }
-+        let uuid = "public func f() -> String {\n    return NSUUID().uuidString\n}";
-+        assert!(reason(Lang::Swift, &[], uuid).is_some(), "NSUUID");
-         // A fixed date from the argument, and an instance property, are not the clock.
-         for body in [
-             "return Date(timeIntervalSince1970: x).timeIntervalSince1970",
-@@ -4489,6 +4498,12 @@ function f(): string {
-                 "public func stamp() -> Double {\n    return CFAbsoluteTimeGetCurrent()\n}\n",
-                 Risk::ClockAndRandom,
-             ),
-+            (
-+                Lang::Swift,
-+                "Media.swift",
-+                "public func mediaTime() -> Double {\n    return CACurrentMediaTime()\n}\n",
-+                Risk::ClockAndRandom,
-+            ),
+@@ -778,6 +778,7 @@ fn python_ports_raise_the_units_own_exception_class() {
              (
-                 Lang::Ruby,
-                 "deck.rb",
+                 "parse/__init__.py",
+                 r##"import builtins
++__all__ = ["parse"]
+ class ParseError(ValueError):
+     pass
+ class TypeError(Exception):
 ```
 
 ---
 
-### Incident Patch 2: `0d6d352e` (2026-12-12)
-**Commit Message**: fix(java): let callers of functional operator methods bridge (#2250)
+### Incident Patch 2: `de950ee7` (2026-12-13)
+**Commit Message**: Check the three contributor regressions for JVM namespaces and PowerShell CRs against integrated parsers
 
-* fix(java): keep functional operator signatures from blocking callers
-
-* fix(java): preserve state blockers alongside callbacks
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `src/lang/effects.rs` (modified, +26/-0)
 ```diff
-@@ -26,6 +26,9 @@
-   (also as `[IO.Path]::`) or `New-TemporaryFile` stays in PowerShell, like C#'s
-   `Path.GetTempFileName()` already did. A longer cmdlet name such as `New-TemporaryFileName` is
-   not matched (#2188).
-+- Java: methods that take or return a `UnaryOperator`, `BinaryOperator`, `BiConsumer` or
-+  `BiPredicate` stay in Java because they take or return a function. Callers with bridgeable
-+  signatures can now be selected independently (#2243).
- - Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
-   `Date()` and `UUID()` already did (#2203).
- - `record --help`, the MCP `record` tool's `test_command` and the Ruby language page say that
-```
-
-**File**: `docs/STATUS.md` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
- | `analyze` scope, public API, merged cycles, why-these-picks and Node version (TS/JS; scope's folder rule and merging in every language) | Tested | `tests/analyze.rs` on a written monorepo (private package, root scripts, a tool config, a file no entry imports, a runtime cycle, a callback export) and `src/analyze/scope.rs`, `src/ts/engines.rs` unit tests; output compared byte for byte across two copies written in opposite orders. Tried by hand on maskito 5.6.1 (2026-12-07, macOS arm64): 106 units became 30, demo and Cypress packages left out, entries found through tsconfig `paths`, the engines warning under Node 22. Entry mapping from `dist/` paths back to `src/` is a heuristic; packages built by a bundler config with no `exports`/`main` and no tsconfig `paths` are planned whole |
- | Parameters decoded inside a function in `analyze` and `record` (TS/JS) | Tested | an exported function that passes a parameter, directly or through one local, to `JSON.parse`, `atob`, `Buffer.from` with `base64`/`base64url`/`hex`, `decodeURIComponent` or `new URLSearchParams` is named with the call and its line (`src/ts/scan.rs`, `tests/analyze.rs`), and `record` lists it after its summary (`tests/loop.rs`, the #679 `payloadDate` shape); both commands recommend real payloads with `--inputs` even for decoders that accept any string. A function that only calls `JSON.stringify` is not. Python is not checked yet |
- | Ported functions that log or warn, in `analyze` and `bridge` (Python, TS/JS) | Tested | a function whose only side effect is Python `logging` (`logging.info` and the other level calls, a logger from `logging.getLogger`, a module-level `logger` assigned from it), Python `warnings.warn` or TS/JS `process.emitWarning` is bridged, and its unit's `notes` (`analyze --json`, the MCP `analyze` result) and `bridge`'s notes name it with what the port changes; one that also prints to standard error, reads the environment or uses global state stays in the original (`src/lang/effects.rs`, `src/lang/python.rs` and `src/ts/exports.rs` unit tests, `tests/json_output.rs`). `logging` and `warnings` imported under another name (`import logging as lg`, `from logging import info`, `import warnings as w`, `from warnings import warn`) are recognised. A logger imported from another module, a logger used in a class method, and `from logging import *` or `from warnings import *` are not. `process.emitWarning` is also recognised through a module-level import from `process` or `node:process`, `const { emitWarning } = process` or `require('process')`, not through a destructuring inside the function |
--| Calls followed in `bridge` and `analyze` (Java, Kotlin) | Tested | a function reaching a class object, a singleton (`X.instance()`, `getInstance()`) or, in Java, a static field that is not `final`, directly or through another function of the unit, stays in the original, chains named (`tests/state_through_calls.rs`); calls are not followed into other units, and other languages do not list calls yet |
-+| Calls followed in `bridge` and `analyze` (Java, Kotlin) | Tested | a function reaching a class object, a singleton (`X.instance()`, `getInstance()`) or, in Java, a static field that is not `final`, directly or through another function of the unit, stays in the original, chains named (`tests/state_through_calls.rs`); a Java method kept for a `java.util.function` operator, consumer or predicate parameter can still have bridgeable callers; calls are not followed into other units, and other languages do not list calls yet |
- | `BigDecimal` and `BigInteger` seams (Java) | Tested | a method taking or returning `java.math.BigDecimal` or `BigInteger` stays in Java without passing a state reason to its callers, unless it also reads app state, the clock or the default locale (`src/lang/java.rs`, `a_seam_over_a_bigdecimal_method_is_bridged_but_not_one_over_state`). Run by hand on 2026-12-05 (Linux x86-64, OpenJDK 21.0.13): a String seam over a `HALF_UP` fee and `HALF_EVEN` tax was bridged with a synthetic Java payment-message unit (UPI and CBDC style XML, ISO 8583 helpers); 4,096/4,096 cases matched and gate passed; the fixture is not kept in the repository |
- | Arguments after the call and standard output in `record` and `diff` | Tested (TS/JS napi, Python, Ruby, Go, Java, Kotlin, PHP, C#) | Python replay checks a mutated keyword argument whose binding name differs from its original spelling (`tests/post_call_state.rs`). A call that writes an empty string (`sys.stdout.write("")`), alone or beside printed text, is recorded with `stdout_empty` (with an empty `stdout` when it printed nothing), and `diff` names it in a note instead of passing it in silence, since a port's `stdout` string holds text, not the calls that wrote it (`tests/post_call_state.rs`, 2026-12-08, macOS arm64); the generated Python shadow counts the calls that made an empty write it could not compare in `stats["
-```
-
-**File**: `docs/types.md` (modified, +1/-1)
-```diff
-@@ -228,7 +228,7 @@ and so are any other returned pointer ("who frees it must be designed") and vari
- | `TreeSet<String>`, `SortedSet<String>`, `NavigableSet<String>`, `LinkedHashSet<String>` | `Vec<String>` | in the set's order; repeated elements are a mismatch |
- | `Set<String>`, `HashSet<String>` | refused | an unordered collection |
- | `BigInteger`, `BigDecimal` | refused | an immutable JDK value: bridge a `public static` seam that takes and returns its `toString()` text |
--| `Function<Integer, Integer>`, `Runnable` | refused | takes or returns a function |
-+| `Function<Integer, Integer>`, `UnaryOperator<Integer>`, `Runnable` | refused | takes or returns a function |
- | `Stream<String>` | refused | a lazy sequence |
- 
- Generic and variadic methods are refused.
-```
-
-**File**: `src/lang/java.rs` (modified, +72/-11)
-```diff
-@@ -503,7 +503,7 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
-         _ => (t, Vec::new()),
-     };
-     let qualified = head.trim();
--    let head = qualified.rsplit('.').next().unwrap_or(qualified);
-+    let head = qualified.rsplit('.').next().unwrap_or(qualified).trim();
-     let arg = |i: usize| -> Result<String, String> {
-         args.get(i).map_or_else(
-             || Err(format!("raw `{head}`")),
-@@ -546,9 +546,18 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
-         "Set" | "HashSet" if jdk_set(qualified) => {
-             return Err(format!("uses `{head}`, an unordered collection"));
-         }
-+        "UnaryOperator" | "BinaryOperator" | "BiConsumer" | "BiPredicate"
-+            if qualified == head
-+                || qualified
-+                    .split('.')
-+                    .map(str::trim)
-+                    .eq(["java", "util", "function", head]) =>
-+        {
-+            return Err(FUNCTION_REASON.into());
-+        }
-         "Function" | "BiFunction" | "Supplier" | "Consumer" | "Predicate" | "Runnable"
-         | "Callable" | "Comparator" => {
--            return Err("takes or returns a function".into());
-+            return Err(FUNCTION_REASON.into());
-         }
-         "Stream" | "Iterator" | "IntStream" => {
-             return Err(format!("uses `{head}`, a lazy sequence"));
-@@ -566,6 +575,8 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
- /// `new BigDecimal(String)` reads back with the same scale) can be bridged.
- pub const JDK_VALUE_PREFIX: &str = "uses `java.math.";
- 
-+const FUNCTION_REASON: &str = "takes or returns a function";
-+
- fn jdk_value(head: &str) -> String {
-     format!(
-         "{JDK_VALUE_PREFIX}{head}`, an immutable JDK value: bridge a `public static` seam that takes and \
-@@ -582,12 +593,17 @@ fn jdk_math(qualified: &str) -> bool {
-     }
- }
- 
--/// Records `reason` as the method's blocker. The first reason wins, except that one callers
--/// inherit (a project class, state) replaces a JDK value reason, which they do not.
-+/// A callback or immutable JDK value keeps this method in Java, but a separate state
-+/// dependency must still be visible to its callers.
-+fn yields_to_state(reason: &str) -> bool {
-+    reason == FUNCTION_REASON || reason.starts_with(JDK_VALUE_PREFIX)
-+}
-+
-+/// Records the first blocker unless a later state dependency must propagate to callers.
- fn keep_reason(blocker: &mut Option<String>, reason: String) {
-     match blocker {
-         None => *blocker = Some(reason),
--        Some(b) if b.starts_with(JDK_VALUE_PREFIX) && super::holds_state(&reason) => *b = reason,
-+        Some(b) if yields_to_state(b) && super::holds_state(&reason) => *b = reason,
-         Some(_) => {}
-     }
- }
-@@ -784,12 +800,7 @@ pub fn exports(path: &str, source: &str) -> Vec<ExportedFn> {
-             // A port would read the machine it runs on, not the one the original ran on, so a
-             // method that reads the clock or the default locale stays here (issue #745, after its
-             // first part landed in 36c426e).
--            // A JDK value type keeps the method here but is not state, so it must not hide state
--            // the method also reads: that reason is the one callers inherit.
--            let value_only = blocker
--                .as_deref()
--                .is_some_and(|b| b.starts_with(JDK_VALUE_PREFIX));
--            if blocker.is_none() || value_only {
-+            if blocker.as_deref().is_none_or(yields_to_state) {
-                 let state = super::reads_clock(&calls)
-                     .or_else(|| super::reads_default_locale(&calls))
-                     .or_else(|| super::reads_singleton(&calls))
-@@ -1343,6 +1354,33 @@ public class Totals {
+@@ -5736,6 +5736,32 @@ end
          );
      }
  
 +    #[test]
-+    fn a_callback_does_not_hide_a_project_class_from_callers() {
-+        let source = r#"import java.util.function.UnaryOperator;
-+class Config {}
-+public class Ops {
-+    public static String apply(UnaryOperator<String> f, Config config, String s) {
-+        return f.apply(s);
-+    }
-+    public static String shout(String s) {
-+        return apply(String::toUpperCase, new Config(), s);
-+    }
-+}"#;
-+        let fns = exports("Ops.java", source);
-+        let at = |name: &str| fns.iter().position(|f| f.name == name).unwrap();
-+        assert_eq!(
-+            fns[at("apply")].blocker.as_deref(),
-+            Some("uses the class `Config`")
-+        );
-+        let chained = crate::bridge::state_through_calls(&fns);
-+        assert!(
-+            chained[at("shout")]
-+                .as_deref()
-+                .is_some_and(|r| r.contains("uses the class `Config`")),
-+            "{chained:?}"
-+        );
-+    }
-+
-     #[test]
-     fn a_bigdecimal_does_not_hide_a_project_class_from_callers() {
-         let source = "package a;\n\
-@@ -1472,6 +1510,29 @@ public class Totals {
-         );
-         assert_eq!(java_to_ts("double[]").unwrap(), "number[]");
-         as
-```
-
----
-
-### Incident Patch 3: `ee55c32b` (2026-12-12)
-**Commit Message**: fix(rules): read a hand-written RULES.md with its byte-order mark and in UTF-16, instead of as no rules (#2258)
-
-* fix(rules): read a hand-written RULES.md with its byte-order mark and in UTF-16, instead of as no rules
-
-* docs(changelog): RULES.md with a byte-order mark or in UTF-16 (#2258)
-
-Co-authored-by: 吴佳浩Alben <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `rules` and every agent prompt read a hand-written `rust/RULES.md` saved with a byte-order mark
-+  or as UTF-16 (Notepad, PowerShell 5's `>`), as the other hand-edited files are read. Before, the
-+  mark hid the first rule and a UTF-16 file read as no rules (#2258).
- - `doctor` prints a broken Codex `config.toml` as one line in the `Codex mcp` row, the position and
-   the message (`TOML parse error at line 3, column 13: unclosed array`), so the table and the `fix:`
-   line stay in place. `--json` carries the same line (#2262).
-```
-
-**File**: `src/rules.rs` (modified, +46/-1)
-```diff
-@@ -114,8 +114,15 @@ fn collapse_whitespace(rule: &str) -> String {
- }
- 
- /// The rules in the repository's rules file, in order; none when it does not exist.
-+///
-+/// The file is written by hand, so it is read as the other hand-edited files are
-+/// (`known_failures`, `known_diffs`, `analyze::read_source`): a byte-order mark is not part of the
-+/// first rule, and a file a Windows editor saved as UTF-16 still gives its rules instead of none.
- pub fn load(root: &Path) -> Vec<String> {
--    parse(&std::fs::read_to_string(file(root)).unwrap_or_default())
-+    let Some((text, _)) = crate::analyze::read_source(&file(root)) else {
-+        return Vec::new();
-+    };
-+    parse(crate::lang::without_bom(&text))
- }
- 
- /// Appends each rule that is not in the file yet, creating the file when needed. With no rules
-@@ -249,6 +256,44 @@ mod tests {
-         assert!(out.added.is_empty());
-     }
- 
-+    #[test]
-+    fn a_rules_file_a_windows_editor_saved_keeps_every_rule() {
-+        let dir = crate::app::temp_dir("rules-encoded").unwrap();
-+        std::fs::create_dir_all(dir.join("rust")).unwrap();
-+        let path = dir.join(FILE);
-+        let rules = ["keep the empty array first", "tabs count as one column"];
-+        // Notepad saves UTF-8 with a byte-order mark; Windows PowerShell 5's `>` and `Out-File`
-+        // save UTF-16 with one. The first line here is a rule and not a heading, as in a file
-+        // written by hand or emptied and started again.
-+        for text in [
-+            format!("- {}\n- {}\n", rules[0], rules[1]),
-+            format!("# Port rules\n\n- {}\n- {}\n", rules[0], rules[1]),
++    fn fully_qualified_kotlin_io_print_is_stdout() {
++        for code in [
++            "fun f(x: Int): Int { println(x); return x }",
++            "fun f(x: Int): Int { kotlin.io.println(x); return x }",
 +        ] {
-+            std::fs::write(&path, format!("\u{feff}{text}").as_bytes()).unwrap();
-+            let marked = load(&dir);
-+            let wide: Vec<u8> = format!("\u{feff}{text}")
-+                .encode_utf16()
-+                .flat_map(u16::to_le_bytes)
-+                .collect();
-+            std::fs::write(&path, wide).unwrap();
-+            let utf16 = load(&dir);
-+            let asked = section(&dir);
-+            assert_eq!(
-+                marked, rules,
-+                "a byte-order mark is not part of the first rule ({text:?})"
-+            );
-+            assert_eq!(
-+                utf16, rules,
-+                "a UTF-16 rules file keeps its rules ({text:?})"
-+            );
++            assert!(observed(Lang::Kotlin, &[], code).prints, "{code}");
++        }
++    }
++
++    #[test]
++    fn fully_qualified_java_charset_is_a_shared_state_risk() {
++        for code in [
++            "public static Object f() { return Charset.defaultCharset(); }",
++            "public static Object f() { return java.nio.charset.Charset.defaultCharset(); }",
++        ] {
++            let mut facts = crate::ts::scan::FileFacts::default();
++            scan_risks(Lang::Java, code, &mut facts);
 +            assert!(
-+                utf16.iter().all(|r| asked.contains(&format!("- {r}\n"))),
-+                "an agent prompt keeps every rule ({text:?}): {asked}"
++                facts.risks.contains_key(&crate::risks::Risk::SharedState),
++                "{code}: {:?}",
++                facts.risks
 +            );
 +        }
-+        std::fs::remove_dir_all(&dir).unwrap();
 +    }
 +
      #[test]
-     fn rules_added_at_once_are_all_kept() {
-         for run in 0..50 {
+     fn jvm_namespaces_do_not_reclassify_other_languages() {
+         assert_eq!(
+```
+
+**File**: `src/lang/powershell.rs` (modified, +6/-0)
+```diff
+@@ -1286,6 +1286,12 @@ mod tests {
+         assert_eq!(required_modules(text), ["Pester", "PSReadLine"]);
+     }
+ 
++    #[test]
++    fn a_lone_carriage_return_ends_a_comment() {
++        let text = "@{\rModuleVersion = '1.0'\r# note\rRequiredModules = @('Pester')\r}\r";
++        assert_eq!(required_modules(text), ["Pester"]);
++    }
++
+     #[test]
+     fn a_double_here_string_keeps_quotes_literal() {
+         let text = "@{\n    ModuleVersion = '1.0'\n    Description = @\"\nA \u{201c}quoted\u{201d} \"value\".\n\"@\n    RequiredModules = @(\n        # 'OldModule'\n        'Pester'\n    )\n}\n";
+```
+
+---
+
+### Incident Patch 3: `a9746a28` (2026-12-14)
+**Commit Message**: Publish incremental Rust migration guide, seven Pro skills and checkout evidence
+
+**File**: `website/components/pro/CheckoutExample.tsx` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++// Synthetic checkout from the v6.0.0 walkthrough. Amounts are shipping fees in USD.
++const orders = [
++  { subtotal: 49, original: 5, port: 5, fixed: 5 },
++  { subtotal: 50, original: 0, port: 5, fixed: 0 },
++  { subtotal: 51, original: 0, port: 0, fixed: 0 },
++]
++const link = 'font-medium text-fg underline underline-offset-4 hover:text-rust'
++
++export default function CheckoutExample() {
++  return (
++    <section id="case-study" aria-labelledby="checkout-title" className="mt-14 scroll-mt-24 border-t border-line pt-10">
++      <p className="font-mono text-sm text-rust">Case study · Checkout service</p>
++      <h2 id="checkout-title" className="mt-3 font-display text-3xl font-semibold tracking-tight text-balance">
++        Catching a shipping error at the order threshold
++      </h2>
++      <div className="mt-5 grid items-start gap-7 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
++        <div className="space-y-4 leading-relaxed text-muted">
++          <p>
++            In this checkout simulation, <strong className="font-semibold text-fg">orders of $50 or more ship free</strong>.
++            The Rust rewrite used <code className="text-fg">&gt;</code> instead of <code className="text-fg">&gt;=</code>.
++            Both recorded orders and 20 additional comparisons passed because none hit the threshold.
++          </p>
++          <p>
++            We specified the threshold in the migration review skill. It flagged the missing case, an order of exactly $50.
++            Replaying that order with the free CLI exposed an incorrect $5 delivery charge.
++          </p>
++          <p>
++            After the fix, all three orders and 21 additional comparisons matched. Restoring the bug made the new test fail.
++          </p>
++          <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1 text-sm">
++            <a href="/reports/checkout-migration-v6.pdf" className={link}>Sample report (PDF, 3 pages)</a>
++            <a href="/docs/introduction/quick-start#reproduce-the-checkout-example" className={link}>Run it with the free CLI</a>
++          </div>
++        </div>
++        <figure className="min-w-0 rounded-xl border border-line bg-card">
++          <figcaption id="fees-title" className="flex flex-wrap justify-between gap-1 border-b border-line px-4 py-4 sm:px-6">
++            <span className="font-semibold">Delivery fee by order subtotal</span>
++            <span className="font-mono text-xs leading-6 text-muted">USD · TypeScript to Rust</span>
++          </figcaption>
++          <table aria-labelledby="fees-title" className="w-full table-fixed text-[13px] tabular-nums sm:text-[15px]">
++            <thead className="text-muted">
++              <tr>
++                {['Subtotal', 'Original', 'First port', 'After fix'].map((label) => (
++                  <th scope="col" className="px-1 py-3 text-center font-medium" key={label}>{label}</th>
++                ))}
++              </tr>
++            </thead>
++            <tbody>
++              {orders.map(({ subtotal, original, port, fixed }) => (
++                <tr key={subtotal} className={port !== original ? 'bg-bad-soft' : ''}>
++                  <th scope="row" className="py-3 text-center font-semibold">${subtotal}</th>
++                  {[original, port, fixed].map((fee, i) => (
++                    <td key={i} className={fee !== original ? 'text-center font-semibold text-bad' : 'text-center'}>
++                      {fee ? '$' + fee : 'Free'}
++                      {fee !== original && <span className="block text-xs"> Error</span>}
++                    </td>
++                  ))}
++                </tr>
++              ))}
++            </tbody>
++          </table>
++          <p className="mt-2 border-t border-line px-4 py-4 text-sm leading-relaxed text-muted sm:px-6">
++            Rust Anything v6.0.0 · Synthetic inputs. This check covers the delivery fee calculation only.
++          </p>
++        </figure>
++      </div>
++    </section>
++  )
++}
+```
+
+**File**: `website/components/pro/Faq.tsx` (modified, +14/-4)
+```diff
+@@ -6,15 +6,25 @@ const FAQ = [
+     q: 'Do I need Pro to verify a port?',
+     a: (
+       <>
+-        No. The free CLI records cases, checks output and runs the gate. Pro gives an agent additional guidance on
+-        dependencies and porting. You still need to review changes and{' '}
++        No. The free CLI records behavior, compares outputs and runs the gate. You can add any test input yourself.
++        Pro adds specialist workflows for checking business rules and preparing a report. You still need to review changes and{' '}
+         <a className={link} href="/verify">
+           check the resulting behavior
+         </a>
+         .
+       </>
+     ),
+   },
++  {
++    q: 'Does a passing report mean the migration is complete?',
++    a: (
++      <>
++        A pass covers the comparisons you ran. The report separates matches from accepted differences, skipped cases
++        and missing evidence. Review the remaining risks, measure how often calls still use the original and{' '}
++        <a className={link} href="/docs/guides/rollout">test your rollback plan</a> before switching traffic.
++      </>
++    ),
++  },
+   {
+     q: 'Will Pro cover my dependencies?',
+     a: (
+@@ -33,8 +43,8 @@ const FAQ = [
+     a: (
+       <>
+         Your client sends the license key for authentication and tool arguments such as package names and search terms.
+-        Lookups don’t require file uploads. Review what your agent sends and keep private code and secrets out of search
+-        terms. Your agent provider has its own data policies.
++        The gap detector and report generator run locally. Keep recordings, database snapshots and license keys out
++        of prompts and search terms. Your agent provider has its own data policies.
+       </>
+     ),
+   },
+```
+
+**File**: `website/components/pro/Pricing.tsx` (modified, +1/-1)
+```diff
+@@ -74,7 +74,7 @@ export default function Pricing() {
+           <h3 className="text-lg font-semibold text-rust">Pro</h3>
+           <Rate rate={PRO} />
+           <div className={details}>
+-            <p>One developer gets unlimited crate lookups, porting recipes and private skills through hosted MCP.</p>
++            <p>One developer gets unlimited crate lookups, porting recipes and all seven migration skills through hosted MCP.</p>
+             <p>Use Claude Code, Codex, Cursor or VS Code with a license key.</p>
+           </div>
+           <div className="mt-auto text-sm">
+```
+
+**File**: `website/components/pro/SetupGuide.tsx` (modified, +25/-0)
+```diff
+@@ -3,6 +3,7 @@ import CopyButton from './CopyButton'
+ 
+ const NAME = 'rust-anything-pro'
+ const CHECK = `Use ${NAME} to call crate_lookup for the npm package express. Show the tool result.`
++const SKILLS = `Use ${NAME} to call skills_list. Show the available skills, then fetch the migration-review manifest with skill_get. Do not write files or run commands yet.`
+ const ENV = 'RUST_ANYTHING_PRO_KEY'
+ const ENV_NOTE = `Set ${ENV} to your key in the environment that starts the client. Restart the client from that environment. Keep the key out of shell history and project files.`
+ 
+@@ -116,6 +117,30 @@ export default function SetupGuide() {
+           from the model alone doesn’t confirm the connection.
+         </p>
+       </section>
++      <section id="install-skills" className="scroll-mt-24">
++        <h2 className="text-xl font-semibold text-fg">4. Install a migration skill</h2>
++        <p className="mt-2">
++          Choose one of the <a href="/pro#skills" className="underline underline-offset-4 hover:text-fg">seven skills</a>.
++          Start with this prompt to inspect the files for a migration review.
++        </p>
++        <div className="my-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-card p-4 text-fg">
++          <p className="min-w-[min(100%,16rem)] flex-1 font-mono text-sm leading-relaxed">{SKILLS}</p>
++          <CopyButton text={SKILLS} label="Copy skill prompt" />
++        </div>
++        <p>
++          Ask your agent to download the listed files using <code>skill_get</code>, follow each{' '}
++          <code>next_offset</code> until it is null and verify the file sizes and SHA-256 hashes against the manifest.
++          Save the files together in your private skills directory. Review the instructions before running any scripts.
++        </p>
++        <p className="mt-3">
++          Migration review uses Rust Anything v6 and Python 3.11 or newer. Run it locally and keep raw recordings
++          out of chat. You can try the{' '}
++          <a href="/docs/introduction/quick-start#reproduce-the-checkout-example" className="underline underline-offset-4 hover:text-fg">
++            checkout example
++          </a>{' '}
++          with synthetic data first.
++        </p>
++      </section>
+     </div>
+   )
+ }
+```
+
+**File**: `website/components/pro/SkillCatalog.tsx` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++import { proSkills } from '../../lib/proSkills'
++
++export default function SkillCatalog() {
++  return (
++    <section id="skills" aria-labelledby="skills-title" className="mt-14 scroll-mt-24 border-t border-line pt-10">
++      <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_2fr]">
++        <div>
++          <h2 id="skills-title" className="font-display text-3xl font-semibold tracking-tight text-balance">
++            Seven migration skills
++          </h2>
++          <p className="mt-3 max-w-lg leading-relaxed text-muted">
++            Each skill gives your coding agent a workflow for a specific task. Use the skill name to request it from the
++            Pro MCP server.
++          </p>
++          <a href="/pro/setup#install-skills" className="mt-5 inline-block font-medium underline underline-offset-4 hover:text-rust">
++            How to install a skill
++          </a>
++        </div>
++        <dl className="divide-y divide-line">
++          {proSkills.map((skill) => (
++            <div key={skill.id} className="py-5 first:pt-0 last:pb-0">
++              <dt className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
++                <span className="text-[17px] font-semibold">{skill.title}</span>
++                <code className="font-mono text-[13px] text-rust">{skill.id}</code>
++              </dt>
++              <dd className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-muted">{skill.description}</dd>
++            </div>
++          ))}
++        </dl>
++      </div>
++    </section>
++  )
++}
+```
+
+**File**: `website/components/site/SearchDialog.tsx` (modified, +4/-2)
+```diff
+@@ -2,6 +2,7 @@ import type { Messages } from '../../lib/messages/en'
+ import { useEffect, useMemo, useRef, useState } from 'react'
+ import { createPortal } from 'react-dom'
+ import { SearchIcon, CloseIcon } from './icons'
++import { proSkills } from '../../lib/proSkills'
+ import { withLocale } from '../../lib/locales'
+ 
+ interface Entry {
+@@ -33,9 +34,10 @@ function loadIndex(locale: string) {
+           {
+             href: '/pro',
+             title: 'Rust Anything Pro',
+-            description: 'Pricing, plans and billing',
++            description: 'Migration skills, reports, pricing and billing',
+             headings: [],
+-            body: 'pricing cost billing teams',
++            body: 'pricing cost billing teams coverage gaps shipping checkout case study migration reports skills ' +
++              proSkills.map((skill) => skill.id).join(' '),
+           },
+           {
+             href: '/pro/setup',
+```
+
+**File**: `website/lib/messages/en.ts` (modified, +1/-1)
+```diff
+@@ -126,7 +126,7 @@ export const en = {
+     } as Record<string, string>,
+   },
+   hero: {
+-    announce: 'Crate lookups and porting recipes for your agent',
++    announce: 'Seven migration skills and a printable review report',
+     title1: 'Rewrite your app in Rust.',
+     title2: 'Check it against the original.',
+     sub: 'Record real inputs and outputs, replay them against your Rust port and inspect every difference. Run the free CLI locally, with or without an agent.',
+```
+
+**File**: `website/lib/proSkills.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++// Public catalog only. The licensed files are delivered by the Pro MCP server.
++export const proSkills = [
++  {
++    id: 'migration-review',
++    title: 'Plan and review a migration',
++    description: 'Choose a first module, check for missing inputs around business rules and prepare a printable report.',
++  },
++  {
++    id: 'port-pitfalls',
++    title: 'Check library behavior',
++    description: 'Identify differences in rounding, sorting, string length and JSON output before choosing a Rust crate.',
++  },
++  {
++    id: 'port-web-server',
++    title: 'Move an HTTP service',
++    description: 'Port one route at a time and check status codes, headers, query parameters and error responses.',
++  },
++  {
++    id: 'port-database-layer',
++    title: 'Migrate database access',
++    description: 'Check how Rust handles nulls, numeric types, row ordering and transaction outcomes.',
++  },
++  {
++    id: 'port-cli',
++    title: 'Preserve a CLI contract',
++    description: 'Keep help text, exit codes and output streams consistent for scripts that depend on them.',
++  },
++  {
++    id: 'port-erp-reports',
++    title: 'Reconcile invoice exports',
++    description: 'Compare individual rows and CSV formatting to catch billing errors that cancel out in the grand total.',
++  },
++  {
++    id: 'fix-diff-mismatches',
++    title: 'Investigate failing cases',
++    description: 'Group differences by cause, find a relevant porting recipe and rerun the cases that exposed the issue.',
++  },
++] as const
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2273** (2026-12-12): fix(doctor): name `mcpServers` that is not an object instead of suggesting `setup` (@hemanthexe)
-- **PR #2271** (2026-12-12): fix(audit): name the crate folder relatively in enable's preflight notes, so the log keeps no absolute path (@XiaoBinGan)
-- **PR #2270** (2026-12-12): `diff --help` and the MCP `redact` option call redacted output 'safe to (@flaviomartil)
-- **PR #2269** (2026-12-12): docs: name every captured stdout call in "What a call is compared on" (@leninworld)
-- **PR #2268** (2026-12-12): fix(log): name `go` in `log --help` and the MCP `log` tool (@leninworld)
-- **PR #2267** (2026-12-12): fix(android): name ANDROID_NDK_HOME when it hides a usable NDK (@Jackzigen)
+- **PR #2342** (2026-12-13): fix(bench): decode boolean N-API results during batch sweeps (@ChinesePrince07)
+- **PR #2325** (2026-12-13): Measure Node batch crossover and publish all 150 Three-rs timing pairs for v6.0.0 (@erkamyaman)
+- **PR #2324** (2026-12-13): Integrate contributor fixes for verification, language bridges and agent guides for 6.0 (@erkamyaman)
+- **PR #2323** (2026-12-13): chore(skill): guard CLI and language skill sections with SkillUnit target blocks (@Elecash)
+- **PR #2321** (2026-12-13): docs(skill): sync CLI flags, subcommands, and language notes with src/ (@Elecash)
+- **PR #2320** (2026-12-13): Plan safer Rust ports and verify input coverage, mutations and replay evidence (@erkamyaman)
 
 ---
 
@@ -2321,22 +2362,21 @@ Co-authored-by: Kam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness
+## X. Limit the exception identity fixture to its intended public parser
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/error_classes_jvm_php_ruby_cs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31356448`: Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a42e16de`: Limit the exception identity fixture to its intended public parser. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/error_classes_jvm_php_ruby_cs.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
-  `Date()` and `UUID()` already did (#2203).
+__all__ = ["parse"]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2346,7 +2386,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31356448` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a42e16de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

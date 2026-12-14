@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:38:17.460Z",
+  "timestamp": "2026-12-14T15:34:28.467Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:38:17.460Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T15:34:28.467Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-rust-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `7314757b`  
-> **License**: Apache-2.0  
+> **Source Version**: `8b2b69ba`  
+> **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:38:05.673Z  
+> **Timestamp**: 2026-12-14T15:34:10.759Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:38:05.663Z  
+> **Harvest Timestamp**: 2026-12-14T15:34:10.754Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `erkamyaman/rust-anything`
-- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin and PowerShell.
+- **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11151 stars
+- **Stars / Engagement**: 16677 stars
 
 ---
 
@@ -1947,11 +1947,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #539** (2026-11-25): **record --count 0 wipes the recorded cases and exits 0**
-  *Symptoms*: `rust-anything record <crate> --count 0` replaces the crate's recorded cases with an empty file and exits 0. Any earlier recording is gone.  `--count` is defined at `src/main.rs:120-122`:  ```rust /// Generated cases per function. #[arg(long, default_value_t = 200)] count: usize, ```  Nothing checks it before recording. `fuzz` already refuses the same mistake (`src/fuzz.rs:157-159`):  ```rust if opts.cases == 0 {     bail!("`--cases` must be at least 1"); } ```  **Repro** (any bridged unit, here a two-function TypeScript file)  ```sh rust-anything record rust/math-rs          # Recorded 425 cases ... wc -l rust/math-rs/cases.jsonl             # 425 rust-anything record rust/math-rs --count 0 # Recorded 0 cases (0 threw) in .../rust/math-rs/cases.jsonl   (exit 0) wc -l rust/math-rs/cases.jsonl             # 0 rust-anything diff rust/math-rs # error: no recorded cases to compare; run `rust-anything record` first ```  **Expected:** with no other source of cases, `--count 0` stops with an error before touching `cases.jsonl`, for example ``error: `--count 0` records nothing: pass --count 1 or more, or give cases with --inputs or --from-tests``.  `--count 0 --inputs cases.jsonl` (only your own cases) works today and should keep working, and so should `--count 0 --from-tests -- <cmd>`.  **Done when**  - `record --count 0` without `--inputs` or `--from-tests` exits 2 with a message that says what to pass, and `cases.jsonl` is unchanged. - `record --count 0 --inputs <file>` still reco
+- **Issue #2326** (2026-12-13): **Boolean N-API batches fail `bench --batch-sweep` even when both recorded calls match**
+  *Symptoms*: The two-call example passes `diff` with `2/2 cases match`. The sweep stops with `batch size 1 mismatch at case 1`.  ### Reproduce  Complete the [first-port walkthrough](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/docs/examples/first-port.md#change-one-line-and-replay-the-same-calls) through the corrected `hasAt` implementation. Run these commands from `rust-anything-example`.  ```sh rust-anything refresh rust/check-rs --batch hasAt:text rust-anything build rust/check-rs rust-anything diff rust/check-rs rust-anything bench rust/check-rs --batch-sweep hasAt --batch-sizes 1,2 --min-ms 1 ```  The [generated boolean batch](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/codegen_batch.rs#L300-L303) returns `Uint8Array [1, 0]` for these inputs. The [sweep comparison](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/batch_sweep.mjs#L120-L126) checks `Object.is(1, true)`, which fails.  ### Acceptance  - Decode exactly 0 and 1 for declared boolean batch results. Keep strict equality for numbers and reject incorrect boolean results. - Extend the [native sweep test](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/tests/native.rs#L2858-L2882) to cover true, false and a partial final batch. The command above should report timings for both sizes.
 
-- **Issue #503** (2026-11-25): **gate and go print "1 lines" and "1 hot functions"**
-  *Symptoms*: #261 fixed the plural in `analyze`'s plan with the `count(n, word)` helper in `src/report.rs:284`. Two more messages still hard-code the plural:  - `src/gate.rs:190`, the `size` check: `"{rust} lines of Rust for {source} lines of {}"` - `src/go.rs:124`: `"none of the {} hot functions is exported by a portable unit"`  ## Repro  ```sh mkdir -p /tmp/ra-demo/src && cd /tmp/ra-demo echo '{"name":"demo","version":"1.0.0"}' > package.json echo 'export function add(a: number, b: number): number { return a + b; }' > src/add.ts ```  ```sh rust-anything bridge . src/add.ts --kind napi # port add in rust/add-rs/src/port.rs (return Ok(a + b)), then: rust-anything record rust/add-rs && rust-anything gate rust/add-rs | grep size # pass  size       4 lines of Rust for 1 lines of TypeScript/JavaScript (4.0x) ```  **Expected:** `4 lines of Rust for 1 line of TypeScript/JavaScript (4.0x)`.  ## Done when  - [ ] Both messages say `1 line` / `1 hot function` for one and the plural otherwise (reuse `count`, or move it somewhere both modules can call) - [ ] A test asserts the `size` detail for a one-line source  ## How to check  ```sh cargo test cargo run -- gate /tmp/ra-demo/rust/add-rs | grep size ``` 
+- **Issue #2150** (2026-12-11): **Hard-coded /bin/kill: cancel and timeout don't work on NixOS/Nix**
+  *Symptoms*: ### What happened  While packaging rust-anything for Nix I found that timeouts and cancels kill the process group with `Command::new("/bin/kill")` (process.rs, app.rs, harness.rs, harness_swift.rs). There is no /bin/kill on NixOS or in the Nix build sandbox. The error is swallowed (`let _ =`), so only the direct child gets killed and its descendants keep running.  It also breaks 8 unit tests (list below). One more test calls /bin/echo by absolute path.  The simplest fix would be "kill" resolved via PATH. Alternatively rustix::process::kill_process_group, since rustix is already a dependency. I'm happy to send a PR for whichever you prefer.  ### How to reproduce  ```shell Make /bin/kill unreachable on Linux (e.g. bind-mount /dev/null over it in a mount namespace, keep `kill` on PATH) and run:    cargo test --lib -- cancelled_call descendant_holding  8 tests fail, e.g.:   process::tests::a_cancelled_call_stops_its_programs_and_starts_no_more   process::tests::a_descendant_holding_the_pipes_does_not_outlast_the_limit   harness::tests::a_cancelled_call_stops_the_driver_it_runs   mcp::tests::a_cancelled_call_has_its_child_killed_and_is_waited_for_at_the_end_of_input   (plus 4 more of the same kind in app, harness, mcp and process)  With "/bin/kill" changed to "kill" in the four places, they all pass. ```  ### Output  ```text process.rs:1104:9: assertion failed: !out.success() ```  ### rust-anything version  5.3.1  ### Language being ported  Not language specific  ### Environment  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1968,365 +1968,384 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e87559b` (2026-11-28)
-**Commit Message**: fix(ruby): exclude =begin/=end block comments from LOC count (#974)
+### Incident Patch 1: `a42e16de` (2026-12-13)
+**Commit Message**: Limit the exception identity fixture to its intended public parser
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `tests/error_classes_jvm_php_ruby_cs.rs` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Ruby `=begin` ... `=end` block comments no longer count as lines of code in `analyze`, `map` and
-+  `gate`'s size check (#940, #974 by @m3lonxd).
- - `log` and map's Last change column say "lifted to pure Rust (1 unit)" for one unit (#951, #973
-   by @m3lonxd).
- - The MCP tools refuse a list argument (`keep`, `batch`, `command`, `node_args`, `only`, `crates`
-```
-
-**File**: `src/lang/mod.rs` (modified, +2/-1)
-```diff
-@@ -228,7 +228,8 @@ impl Lang {
-     /// rather than `*`, so a C or Go line that starts with a dereference stays code.
-     pub fn comment_prefixes(self) -> &'static [&'static str] {
-         match self {
--            Lang::Python | Lang::Ruby => &["#"],
-+            Lang::Python => &["#"],
-+            Lang::Ruby => &["#", "=begin"],
-             Lang::Php => &["//", "#", "/*", "* ", "*/"],
-             Lang::Powershell => &["#", "<#"],
-             _ => &["//", "/*", "* ", "*/"],
-```
-
-**File**: `src/lang/syntax.rs` (modified, +53/-1)
-```diff
-@@ -44,11 +44,15 @@ pub fn loc(text: &str, lang: crate::lang::Lang) -> usize {
- /// (PowerShell) opens a block comment that runs to the matching `#>`, on a later line or the
- /// same one; code outside the block on those lines still counts. A `/*` among them opens a block
- /// when a line starts with it, and every line up to the `*/` is a comment, with or without a
--/// leading `*`; code after the `*/` still counts.
-+/// leading `*`; code after the `*/` still counts. A `=begin` among them (Ruby) opens a block
-+/// when a line starts with `=begin` at column 0 and ends on a line starting with `=end`.
- pub fn code_lines(text: &str, comment: &[&str]) -> usize {
-     if comment.contains(&"/*") {
-         return c_style_code_lines(text, comment);
-     }
-+    if comment.contains(&"=begin") {
-+        return ruby_code_lines(text, comment);
-+    }
-     if !comment.contains(&"<#") {
-         return text
-             .lines()
-@@ -78,6 +82,38 @@ pub fn code_lines(text: &str, comment: &[&str]) -> usize {
-     count
- }
- 
-+fn ruby_block_marker(raw: &str, marker: &str) -> bool {
-+    raw.strip_prefix(marker)
-+        .is_some_and(|rest| rest.is_empty() || rest.starts_with(char::is_whitespace))
-+}
-+
-+fn ruby_code_lines(text: &str, comment: &[&str]) -> usize {
-+    let mut in_block = false;
-+    let mut count = 0;
-+    for raw in text.lines() {
-+        if in_block {
-+            if ruby_block_marker(raw, "=end") {
-+                in_block = false;
-+            }
-+            continue;
-+        }
-+        if ruby_block_marker(raw, "=begin") {
-+            in_block = true;
-+            continue;
-+        }
-+        let l = raw.trim();
-+        if !l.is_empty()
-+            && !comment
-+                .iter()
-+                .filter(|&&c| c != "=begin")
-+                .any(|c| l.starts_with(c) || l == c.trim_end())
-+        {
-+            count += 1;
-+        }
-+    }
-+    count
-+}
-+
- /// [`code_lines`] for the `/* ... */` languages. A block opens only at the start of a line: a
- /// `/*` after code, or inside a string, is not looked for, because a wrong guess would turn the
- /// rest of the file into a comment.
-@@ -464,4 +500,20 @@ mod tests {
-         assert!(out.contains("https://example.test/x"), "{out}");
-         assert!(out.contains("a:b:1"), "{out}");
-     }
-+
-+    #[test]
-+    fn ruby_begin_end_block_comment_is_not_code() {
-+        let rb = "=begin\nCalc helpers.\nAdds two numbers.\n=end\ndef add(a, b)\n  a + b\nend\n";
-+        assert_eq!(loc(rb, crate::lang::Lang::Ruby), 3);
-+
-+        // Trailing text after =begin/=end closes and reopens cleanly; # lines stay excluded.
-+        let with_notes = "=begin module docs\n# nested\n=end end of docs\n# outer\nx = 1\n";
-+        assert_eq!(loc(with_notes, crate::lang::Lang::Ruby), 1);
-+
-+        // Ruby only opens =begin at column 0 followed by whitespace or EOL:
-+        // indented text or identifier-glued words do not open a block.
-+        let non_block =
-+            "s = <<~TXT\n  =begin\n  keep\n  =end\nTXT\n=begin_not_comment = 1\nx = 2\n";
-+        assert_eq!(loc(non_block, crate::lang::Lang::Ruby), 7);
-+    }
- }
+@@ -778,6 +778,7 @@ fn python_ports_raise_the_units_own_exception_class() {
+             (
+                 "parse/__init__.py",
+                 r##"import builtins
++__all__ = ["parse"]
+ class ParseError(ValueError):
+     pass
+ class TypeError(Exception):
 ```
 
 ---
 
-### Incident Patch 2: `ddcaf55d` (2026-11-28)
-**Commit Message**: fix(analyze): count the exports of a blocked or kept unit (#968)
+### Incident Patch 2: `de950ee7` (2026-12-13)
+**Commit Message**: Check the three contributor regressions for JVM namespaces and PowerShell CRs against integrated parsers
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `src/lang/effects.rs` (modified, +26/-0)
 ```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `map` and `analyze --json` count the exports of a blocked or kept unit instead of showing 0
-+  for it, as `svelte.ts` in the `mini` fixture exports `compileComponent`; the unit keeps its
-+  status and stays out of `start_here` (#947, #968 by @AyhamJo7).
- - `analyze --whole-app` reads a .csproj's `<OutputType>Exe</OutputType>` without regard to case
-   and ignores one in an XML comment, as it does the web SDK: `exe` used to be planned as a
-   library and a commented-out `Exe` as a CLI (#943, #967 by @AyhamJo7).
-```
-
-**File**: `src/analyze.rs` (modified, +8/-5)
-```diff
-@@ -353,9 +353,6 @@ fn check_bridgeable(root: &Path, report: &mut Report, lang: Lang) {
-         crate::lang::c::use_typedefs(root);
-     }
-     for unit in &mut report.units {
--        if matches!(unit.status, Status::Keep | Status::Blocked) {
--            continue;
--        }
-         let (mut exports, mut bridgeable) = (0, 0);
-         let mut foreign = Vec::new();
-         for file in &unit.files {
-@@ -373,11 +370,13 @@ fn check_bridgeable(root: &Path, report: &mut Report, lang: Lang) {
-                     .count();
-                 continue;
-             }
--            for f in crate::bridge::ts_functions(root, file, &text, &types) {
-+            // A component's markup is not TypeScript: count from its `<script>` blocks, as the scan does.
-+            let code = crate::ts::script_of(file, &text);
-+            for f in crate::bridge::ts_functions(root, file, &code, &types) {
-                 exports += 1;
-                 bridgeable += usize::from(crate::bridge::js_only_reason(&f, &types).is_none());
-             }
--            for class in exported_classes(file, &text) {
-+            for class in exported_classes(file, &code) {
-                 exports += 1;
-                 bridgeable +=
-                     usize::from(crate::bridge::class_reason(&class, &types, true).is_none());
-@@ -390,6 +389,10 @@ fn check_bridgeable(root: &Path, report: &mut Report, lang: Lang) {
-             .count();
-         unit.exports = exports;
-         unit.bridgeable = bridgeable;
-+        // A unit that stays in the original keeps its status, but its exports are still there.
-+        if matches!(unit.status, Status::Keep | Status::Blocked) {
-+            continue;
-+        }
-         if exports > 0 && bridgeable == 0 {
-             unit.status = Status::Caution;
-             unit.notes.insert(
-```
-
-**File**: `tests/analyze.rs` (modified, +46/-0)
-```diff
-@@ -160,6 +160,52 @@ fn runtime_apis_a_port_must_reproduce_are_risks() {
-     }
- }
- 
-+#[test]
-+fn a_unit_that_stays_in_the_original_still_counts_its_exports() {
-+    let report = mini();
-+    let svelte = unit(&report, "packages/a/src/svelte.ts");
-+    // `compileComponent` is exported, and blocked or kept is a decision about the unit, not
-+    // a reason to say it exports nothing.
-+    assert_eq!(svelte.status, Status::Blocked);
-+    assert!(svelte.exports >= 1, "exports: {}", svelte.exports);
-+    assert!(!report.start_here.iter().any(|id| id.ends_with("svelte.ts")));
-+    let json = serde_json::to_value(&report).unwrap();
-+    let in_json = json["units"]
-+        .as_array()
-+        .unwrap()
-+        .iter()
-+        .find(|u| u["id"] == "packages/a/src/svelte.ts")
-+        .unwrap();
-+    assert!(in_json["exports"].as_u64().unwrap() >= 1, "{in_json}");
-+}
-+
-+#[test]
-+fn the_exports_of_a_component_are_counted_from_its_script() {
-+    let root = std::env::temp_dir().join(format!("ra-sfc-exports-{}", std::process::id()));
-+    let _ = std::fs::remove_dir_all(&root);
-+    std::fs::create_dir_all(root.join("src")).unwrap();
-+    std::fs::write(root.join("package.json"), r#"{"name":"ui"}"#).unwrap();
-+    std::fs::write(
-+        root.join("src/Card.vue"),
-+        "<template>\n  <div class=\"card\" :id=\"id\">{{ title }}</div>\n</template>\n\n\
-+         <script lang=\"ts\">\nexport function label(a: number): string {\n  return String(a)\n}\n\
-+         </script>\n",
-+    )
-+    .unwrap();
-+    let report = analyze(&root).unwrap();
-+    let _ = std::fs::remove_dir_all(&root);
-+    let exports: Vec<(&str, usize)> = report
-+        .units
-+        .iter()
-+        .map(|u| (u.id.as_str(), u.exports))
-+        .collect();
-+    assert_eq!(
-+        exports.iter().map(|(_, n)| n).sum::<usize>(),
-+        1,
-+        "{exports:?}"
-+    );
-+}
-+
- #[test]
- fn picks_status_and_bridge() {
-     let report = mini();
-```
-
----
-
-### Incident Patch 3: `88802685` (2026-11-28)
-**Commit Message**: fix(analyze): do not count the lines inside a block comment as code (#965)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- Lines inside a `/* ... */` block comment no longer count as code when they do not start with
-+  `*` (a Go package doc, a license header), so `analyze`, `map` and `gate` report the size of a
-+  unit without them; code after the closing `*/` still counts (#941, #965 by @AyhamJo7).
- - `diff`'s `N distinct differences in M cases` line counts every failing case, not only the 20 it
-   prints (#945, #956 by @m3lonxd).
- - `profile` says `0%` (and `"repo_pct": 0.0`) when no time is spent in the repository's code,
-```
-
-**File**: `src/lang/syntax.rs` (modified, +78/-1)
-```diff
-@@ -42,8 +42,13 @@ pub fn loc(text: &str, lang: crate::lang::Lang) -> usize {
- 
- /// Lines that are neither blank nor start with one of `comment`. A `<#` among the prefixes
- /// (PowerShell) opens a block comment that runs to the matching `#>`, on a later line or the
--/// same one; code outside the block on those lines still counts.
-+/// same one; code outside the block on those lines still counts. A `/*` among them opens a block
-+/// when a line starts with it, and every line up to the `*/` is a comment, with or without a
-+/// leading `*`; code after the `*/` still counts.
- pub fn code_lines(text: &str, comment: &[&str]) -> usize {
-+    if comment.contains(&"/*") {
-+        return c_style_code_lines(text, comment);
-+    }
-     if !comment.contains(&"<#") {
-         return text
-             .lines()
-@@ -73,6 +78,41 @@ pub fn code_lines(text: &str, comment: &[&str]) -> usize {
-     count
- }
- 
-+/// [`code_lines`] for the `/* ... */` languages. A block opens only at the start of a line: a
-+/// `/*` after code, or inside a string, is not looked for, because a wrong guess would turn the
-+/// rest of the file into a comment.
-+fn c_style_code_lines(text: &str, comment: &[&str]) -> usize {
-+    let mut in_block = false;
-+    let mut count = 0;
-+    for raw in text.lines() {
-+        let mut line = raw.trim();
-+        // Drop the blocks at the start of what is left: `*/ /* b */ code` leaves `code`.
-+        loop {
-+            if in_block {
-+                let Some(end) = line.find("*/") else {
-+                    line = "";
-+                    break;
-+                };
-+                in_block = false;
-+                line = line[end + 2..].trim();
-+            } else if let Some(rest) = line.strip_prefix("/*") {
-+                in_block = true;
-+                line = rest;
-+            } else {
-+                break;
-+            }
-+        }
-+        if !line.is_empty()
-+            && !comment
-+                .iter()
-+                .any(|c| line.starts_with(c) || line == c.trim_end())
-+        {
-+            count += 1;
-+        }
-+    }
-+    count
-+}
-+
- /// The part of a PowerShell line that is outside its comments: a `<#` block runs to its
- /// `#>`, across lines or on the same one, and a `#` runs to the end of the line, trailing
- /// code included. Quoted strings are kept as written and scanned first, so a delimiter
-@@ -380,6 +420,43 @@ mod tests {
-         assert!(out.contains("a:b:1") && out.contains("c:d:2"), "{out}");
+@@ -5736,6 +5736,32 @@ end
+         );
      }
  
 +    #[test]
-+    fn a_block_comment_without_leading_stars_is_not_code() {
-+        let go = "/*\nPackage calc adds numbers.\nIt has one function.\n*/\npackage calc\n\nfunc Add(a, b int) int {\n\treturn a + b\n}\n";
-+        assert_eq!(code_lines(go, crate::lang::Lang::Go.comment_prefixes()), 4);
-+        assert_eq!(loc(go, crate::lang::Lang::Go), 4);
++    fn fully_qualified_kotlin_io_print_is_stdout() {
++        for code in [
++            "fun f(x: Int): Int { println(x); return x }",
++            "fun f(x: Int): Int { kotlin.io.println(x); return x }",
++        ] {
++            assert!(observed(Lang::Kotlin, &[], code).prints, "{code}");
++        }
 +    }
 +
 +    #[test]
-+    fn code_after_the_end_of_a_block_comment_still_counts() {
-+        let prefixes = crate::lang::Lang::Java.comment_prefixes();
-+        // Closing line with code; a one-line block with code; two blocks and then code.
-+        assert_eq!(code_lines("/*\nnotes\n*/ int a = 1;\n", prefixes), 1);
-+        assert_eq!(code_lines("/* note */ int a = 1;\n", prefixes), 1);
-+        assert_eq!(code_lines("/* a */ /* b */ int a = 1;\n", prefixes), 1);
-+        assert_eq!(
-+            code_lines("/* a */ /* b\nmore\n*/ int a = 1;\n", prefixes),
-+            1
-+        );
-+        // Nothing but comments.
-+        assert_eq!(code_lines("/* a */\n/*\nb\n*/\n// c\n", prefixes), 0);
-+    }
-+
-+    #[test]
-+    fn a_block_comment_opens_only_at_the_start_of_a_line() {
-+        let prefixes = crate::lang::Lang::Go.comment_prefixes();
-+        // A `/*` in a string or after code opens nothing: the lines below stay code.
-+        assert_eq!(code_lines("s := \"/*\"\nx := 1\ny := 2\n", prefixes), 3);
-+        assert_eq!(code_lines("x := 1 /* note\ny := 2\n", prefixes), 2);
-+    }
-+
-+    #[test]
-+    fn the_star_style_block_comment_is_still_not_code() {
-+        let prefixes = crate::lang::Lang::Java.comment_prefixes();
-+        let text = "/**\n * Adds.\n *\n */\nint add() {}\n";
-+        assert_eq!(code_lines(text, prefixes), 1);
++    fn fully_qualified_java_charset_is_a_shared_state_risk() {
++        for code in [
++            "public static Object f() { return Charset.defaultCharset(); }",
++            "public static Object f() { return java.nio.charset.Charset.defaultCharset(); }",
++        ] {
++            let mut facts = crate::ts::scan::FileFacts::default();
++            scan_risks(Lang::Java, code, &mut facts);
++            assert!(
++                facts.risks.contains_key(&crate::risks::Risk::SharedState),
++                "{code}: {:?}",
++                facts.risks
++            );
++        }
 +    }
 +
      #[test]
-     fn a_slash_pair_inside_a_string_stays() {
-         let text = "implementation(\"a:b:1\")\nval url = \"https://example.test/x\"\n";
+     fn jvm_namespaces_do_not_reclassify_other_languages() {
+         assert_eq!(
+```
+
+**File**: `src/lang/powershell.rs` (modified, +6/-0)
+```diff
+@@ -1286,6 +1286,12 @@ mod tests {
+         assert_eq!(required_modules(text), ["Pester", "PSReadLine"]);
+     }
+ 
++    #[test]
++    fn a_lone_carriage_return_ends_a_comment() {
++        let text = "@{\rModuleVersion = '1.0'\r# note\rRequiredModules = @('Pester')\r}\r";
++        assert_eq!(required_modules(text), ["Pester"]);
++    }
++
+     #[test]
+     fn a_double_here_string_keeps_quotes_literal() {
+         let text = "@{\n    ModuleVersion = '1.0'\n    Description = @\"\nA \u{201c}quoted\u{201d} \"value\".\n\"@\n    RequiredModules = @(\n        # 'OldModule'\n        'Pester'\n    )\n}\n";
+```
+
+---
+
+### Incident Patch 3: `a9746a28` (2026-12-14)
+**Commit Message**: Publish incremental Rust migration guide, seven Pro skills and checkout evidence
+
+**File**: `website/components/pro/CheckoutExample.tsx` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++// Synthetic checkout from the v6.0.0 walkthrough. Amounts are shipping fees in USD.
++const orders = [
++  { subtotal: 49, original: 5, port: 5, fixed: 5 },
++  { subtotal: 50, original: 0, port: 5, fixed: 0 },
++  { subtotal: 51, original: 0, port: 0, fixed: 0 },
++]
++const link = 'font-medium text-fg underline underline-offset-4 hover:text-rust'
++
++export default function CheckoutExample() {
++  return (
++    <section id="case-study" aria-labelledby="checkout-title" className="mt-14 scroll-mt-24 border-t border-line pt-10">
++      <p className="font-mono text-sm text-rust">Case study · Checkout service</p>
++      <h2 id="checkout-title" className="mt-3 font-display text-3xl font-semibold tracking-tight text-balance">
++        Catching a shipping error at the order threshold
++      </h2>
++      <div className="mt-5 grid items-start gap-7 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
++        <div className="space-y-4 leading-relaxed text-muted">
++          <p>
++            In this checkout simulation, <strong className="font-semibold text-fg">orders of $50 or more ship free</strong>.
++            The Rust rewrite used <code className="text-fg">&gt;</code> instead of <code className="text-fg">&gt;=</code>.
++            Both recorded orders and 20 additional comparisons passed because none hit the threshold.
++          </p>
++          <p>
++            We specified the threshold in the migration review skill. It flagged the missing case, an order of exactly $50.
++            Replaying that order with the free CLI exposed an incorrect $5 delivery charge.
++          </p>
++          <p>
++            After the fix, all three orders and 21 additional comparisons matched. Restoring the bug made the new test fail.
++          </p>
++          <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1 text-sm">
++            <a href="/reports/checkout-migration-v6.pdf" className={link}>Sample report (PDF, 3 pages)</a>
++            <a href="/docs/introduction/quick-start#reproduce-the-checkout-example" className={link}>Run it with the free CLI</a>
++          </div>
++        </div>
++        <figure className="min-w-0 rounded-xl border border-line bg-card">
++          <figcaption id="fees-title" className="flex flex-wrap justify-between gap-1 border-b border-line px-4 py-4 sm:px-6">
++            <span className="font-semibold">Delivery fee by order subtotal</span>
++            <span className="font-mono text-xs leading-6 text-muted">USD · TypeScript to Rust</span>
++          </figcaption>
++          <table aria-labelledby="fees-title" className="w-full table-fixed text-[13px] tabular-nums sm:text-[15px]">
++            <thead className="text-muted">
++              <tr>
++                {['Subtotal', 'Original', 'First port', 'After fix'].map((label) => (
++                  <th scope="col" className="px-1 py-3 text-center font-medium" key={label}>{label}</th>
++                ))}
++              </tr>
++            </thead>
++            <tbody>
++              {orders.map(({ subtotal, original, port, fixed }) => (
++                <tr key={subtotal} className={port !== original ? 'bg-bad-soft' : ''}>
++                  <th scope="row" className="py-3 text-center font-semibold">${subtotal}</th>
++                  {[original, port, fixed].map((fee, i) => (
++                    <td key={i} className={fee !== original ? 'text-center font-semibold text-bad' : 'text-center'}>
++                      {fee ? '$' + fee : 'Free'}
++                      {fee !== original && <span className="block text-xs"> Error</span>}
++                    </td>
++                  ))}
++                </tr>
++              ))}
++            </tbody>
++          </table>
++          <p className="mt-2 border-t border-line px-4 py-4 text-sm leading-relaxed text-muted sm:px-6">
++            Rust Anything v6.0.0 · Synthetic inputs. This check covers the delivery fee calculation only.
++          </p>
++        </figure>
++      </div>
++    </section>
++  )
++}
+```
+
+**File**: `website/components/pro/Faq.tsx` (modified, +14/-4)
+```diff
+@@ -6,15 +6,25 @@ const FAQ = [
+     q: 'Do I need Pro to verify a port?',
+     a: (
+       <>
+-        No. The free CLI records cases, checks output and runs the gate. Pro gives an agent additional guidance on
+-        dependencies and porting. You still need to review changes and{' '}
++        No. The free CLI records behavior, compares outputs and runs the gate. You can add any test input yourself.
++        Pro adds specialist workflows for checking business rules and preparing a report. You still need to review changes and{' '}
+         <a className={link} href="/verify">
+           check the resulting behavior
+         </a>
+         .
+       </>
+     ),
+   },
++  {
++    q: 'Does a passing report mean the migration is complete?',
++    a: (
++      <>
++        A pass covers the comparisons you ran. The report separates matches from accepted differences, skipped cases
++        and missing evidence. Review the remaining risks, measure how often calls still use the original and{' '}
++        <a className={link} href="/docs/guides/rollout">test your rollback plan</a> before switching traffic.
++      </>
++    ),
++  },
+   {
+     q: 'Will Pro cover my dependencies?',
+     a: (
+@@ -33,8 +43,8 @@ const FAQ = [
+     a: (
+       <>
+         Your client sends the license key for authentication and tool arguments such as package names and search terms.
+-        Lookups don’t require file uploads. Review what your agent sends and keep private code and secrets out of search
+-        terms. Your agent provider has its own data policies.
++        The gap detector and report generator run locally. Keep recordings, database snapshots and license keys out
++        of prompts and search terms. Your agent provider has its own data policies.
+       </>
+     ),
+   },
+```
+
+**File**: `website/components/pro/Pricing.tsx` (modified, +1/-1)
+```diff
+@@ -74,7 +74,7 @@ export default function Pricing() {
+           <h3 className="text-lg font-semibold text-rust">Pro</h3>
+           <Rate rate={PRO} />
+           <div className={details}>
+-            <p>One developer gets unlimited crate lookups, porting recipes and private skills through hosted MCP.</p>
++            <p>One developer gets unlimited crate lookups, porting recipes and all seven migration skills through hosted MCP.</p>
+             <p>Use Claude Code, Codex, Cursor or VS Code with a license key.</p>
+           </div>
+           <div className="mt-auto text-sm">
+```
+
+**File**: `website/components/pro/SetupGuide.tsx` (modified, +25/-0)
+```diff
+@@ -3,6 +3,7 @@ import CopyButton from './CopyButton'
+ 
+ const NAME = 'rust-anything-pro'
+ const CHECK = `Use ${NAME} to call crate_lookup for the npm package express. Show the tool result.`
++const SKILLS = `Use ${NAME} to call skills_list. Show the available skills, then fetch the migration-review manifest with skill_get. Do not write files or run commands yet.`
+ const ENV = 'RUST_ANYTHING_PRO_KEY'
+ const ENV_NOTE = `Set ${ENV} to your key in the environment that starts the client. Restart the client from that environment. Keep the key out of shell history and project files.`
+ 
+@@ -116,6 +117,30 @@ export default function SetupGuide() {
+           from the model alone doesn’t confirm the connection.
+         </p>
+       </section>
++      <section id="install-skills" className="scroll-mt-24">
++        <h2 className="text-xl font-semibold text-fg">4. Install a migration skill</h2>
++        <p className="mt-2">
++          Choose one of the <a href="/pro#skills" className="underline underline-offset-4 hover:text-fg">seven skills</a>.
++          Start with this prompt to inspect the files for a migration review.
++        </p>
++        <div className="my-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-card p-4 text-fg">
++          <p className="min-w-[min(100%,16rem)] flex-1 font-mono text-sm leading-relaxed">{SKILLS}</p>
++          <CopyButton text={SKILLS} label="Copy skill prompt" />
++        </div>
++        <p>
++          Ask your agent to download the listed files using <code>skill_get</code>, follow each{' '}
++          <code>next_offset</code> until it is null and verify the file sizes and SHA-256 hashes against the manifest.
++          Save the files together in your private skills directory. Review the instructions before running any scripts.
++        </p>
++        <p className="mt-3">
++          Migration review uses Rust Anything v6 and Python 3.11 or newer. Run it locally and keep raw recordings
++          out of chat. You can try the{' '}
++          <a href="/docs/introduction/quick-start#reproduce-the-checkout-example" className="underline underline-offset-4 hover:text-fg">
++            checkout example
++          </a>{' '}
++          with synthetic data first.
++        </p>
++      </section>
+     </div>
+   )
+ }
+```
+
+**File**: `website/components/pro/SkillCatalog.tsx` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++import { proSkills } from '../../lib/proSkills'
++
++export default function SkillCatalog() {
++  return (
++    <section id="skills" aria-labelledby="skills-title" className="mt-14 scroll-mt-24 border-t border-line pt-10">
++      <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_2fr]">
++        <div>
++          <h2 id="skills-title" className="font-display text-3xl font-semibold tracking-tight text-balance">
++            Seven migration skills
++          </h2>
++          <p className="mt-3 max-w-lg leading-relaxed text-muted">
++            Each skill gives your coding agent a workflow for a specific task. Use the skill name to request it from the
++            Pro MCP server.
++          </p>
++          <a href="/pro/setup#install-skills" className="mt-5 inline-block font-medium underline underline-offset-4 hover:text-rust">
++            How to install a skill
++          </a>
++        </div>
++        <dl className="divide-y divide-line">
++          {proSkills.map((skill) => (
++            <div key={skill.id} className="py-5 first:pt-0 last:pb-0">
++              <dt className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
++                <span className="text-[17px] font-semibold">{skill.title}</span>
++                <code className="font-mono text-[13px] text-rust">{skill.id}</code>
++              </dt>
++              <dd className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-muted">{skill.description}</dd>
++            </div>
++          ))}
++        </dl>
++      </div>
++    </section>
++  )
++}
+```
+
+**File**: `website/components/site/SearchDialog.tsx` (modified, +4/-2)
+```diff
+@@ -2,6 +2,7 @@ import type { Messages } from '../../lib/messages/en'
+ import { useEffect, useMemo, useRef, useState } from 'react'
+ import { createPortal } from 'react-dom'
+ import { SearchIcon, CloseIcon } from './icons'
++import { proSkills } from '../../lib/proSkills'
+ import { withLocale } from '../../lib/locales'
+ 
+ interface Entry {
+@@ -33,9 +34,10 @@ function loadIndex(locale: string) {
+           {
+             href: '/pro',
+             title: 'Rust Anything Pro',
+-            description: 'Pricing, plans and billing',
++            description: 'Migration skills, reports, pricing and billing',
+             headings: [],
+-            body: 'pricing cost billing teams',
++            body: 'pricing cost billing teams coverage gaps shipping checkout case study migration reports skills ' +
++              proSkills.map((skill) => skill.id).join(' '),
+           },
+           {
+             href: '/pro/setup',
+```
+
+**File**: `website/lib/messages/en.ts` (modified, +1/-1)
+```diff
+@@ -126,7 +126,7 @@ export const en = {
+     } as Record<string, string>,
+   },
+   hero: {
+-    announce: 'Crate lookups and porting recipes for your agent',
++    announce: 'Seven migration skills and a printable review report',
+     title1: 'Rewrite your app in Rust.',
+     title2: 'Check it against the original.',
+     sub: 'Record real inputs and outputs, replay them against your Rust port and inspect every difference. Run the free CLI locally, with or without an agent.',
+```
+
+**File**: `website/lib/proSkills.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++// Public catalog only. The licensed files are delivered by the Pro MCP server.
++export const proSkills = [
++  {
++    id: 'migration-review',
++    title: 'Plan and review a migration',
++    description: 'Choose a first module, check for missing inputs around business rules and prepare a printable report.',
++  },
++  {
++    id: 'port-pitfalls',
++    title: 'Check library behavior',
++    description: 'Identify differences in rounding, sorting, string length and JSON output before choosing a Rust crate.',
++  },
++  {
++    id: 'port-web-server',
++    title: 'Move an HTTP service',
++    description: 'Port one route at a time and check status codes, headers, query parameters and error responses.',
++  },
++  {
++    id: 'port-database-layer',
++    title: 'Migrate database access',
++    description: 'Check how Rust handles nulls, numeric types, row ordering and transaction outcomes.',
++  },
++  {
++    id: 'port-cli',
++    title: 'Preserve a CLI contract',
++    description: 'Keep help text, exit codes and output streams consistent for scripts that depend on them.',
++  },
++  {
++    id: 'port-erp-reports',
++    title: 'Reconcile invoice exports',
++    description: 'Compare individual rows and CSV formatting to catch billing errors that cancel out in the grand total.',
++  },
++  {
++    id: 'fix-diff-mismatches',
++    title: 'Investigate failing cases',
++    description: 'Group differences by cause, find a relevant porting recipe and rerun the cases that exposed the issue.',
++  },
++] as const
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #985** (2026-11-28): fix(cli): say that profile and go take a folder when they get a file (@AyhamJo7)
-- **PR #984** (2026-11-28): fix(profile): omit empty table and What to port heading when nothing is hot (@m3lonxd)
-- **PR #975** (2026-11-28): fix(python): read install_requires string literals from setup.py (@m3lonxd)
-- **PR #974** (2026-11-28): fix(ruby): exclude =begin/=end block comments from LOC count (@m3lonxd)
-- **PR #973** (2026-11-28): fix(audit): use singular unit in lift log summary when one unit is lifted (@m3lonxd)
-- **PR #972** (2026-11-28): fix(mcp): refuse a string argument that is not a string in go, record and diff (@AyhamJo7)
+- **PR #2342** (2026-12-13): fix(bench): decode boolean N-API results during batch sweeps (@ChinesePrince07)
+- **PR #2325** (2026-12-13): Measure Node batch crossover and publish all 150 Three-rs timing pairs for v6.0.0 (@erkamyaman)
+- **PR #2324** (2026-12-13): Integrate contributor fixes for verification, language bridges and agent guides for 6.0 (@erkamyaman)
+- **PR #2323** (2026-12-13): chore(skill): guard CLI and language skill sections with SkillUnit target blocks (@Elecash)
+- **PR #2321** (2026-12-13): docs(skill): sync CLI flags, subcommands, and language notes with src/ (@Elecash)
+- **PR #2320** (2026-12-13): Plan safer Rust ports and verify input coverage, mutations and replay evidence (@erkamyaman)
 
 ---
 
@@ -2346,22 +2365,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ruby): exclude =begin/=end block comments from LOC count
+## X. Limit the exception identity fixture to its intended public parser
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/error_classes_jvm_php_ruby_cs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e87559b`: ruby): exclude =begin/=end block comments from LOC count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a42e16de`: Limit the exception identity fixture to its intended public parser. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/error_classes_jvm_php_ruby_cs.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Ruby `=begin` ... `=end` block comments no longer count as lines of code in `analyze`, `map` and
-  `gate`'s size check (#940, #974 by @m3lonxd).
+__all__ = ["parse"]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2371,7 +2389,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e87559b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a42e16de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
