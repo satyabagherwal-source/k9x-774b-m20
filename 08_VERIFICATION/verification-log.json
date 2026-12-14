@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-XPI0",
-    "timestamp": "2026-12-12T10:30:39.960Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "f7ddf17c752d9f8060855858b63e1bdaa7b888cb01412eb06baebf1f6b059afa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-G8RH",
-    "timestamp": "2026-12-12T10:45:04.733Z",
-    "repository": "canberkkkkkk/ema-lightning",
-    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-    "contentHash": "03015ccce70b94d3feacd0e9ce6b0691237bc08dcb88d7ddf970afb52c82d27b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-GAY8",
-    "timestamp": "2026-12-12T10:45:07.568Z",
-    "repository": "jhspetersson/fselect",
-    "learningId": "learn-github-jhspetersson-fselect",
-    "contentHash": "abf9c205cb5b714c293f4c52e6e1cfa9efec879f1a199dc53399853ddfdf5f81",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-GGEX",
-    "timestamp": "2026-12-12T10:45:14.649Z",
-    "repository": "Tencent-TDS/KuiklyUI",
-    "learningId": "learn-github-tencent-tds-kuiklyui",
-    "contentHash": "1abadd8562b352acf51d7b6041acbcdb425d975a788ffcca661f3a47e37ddd66",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-GKFU",
-    "timestamp": "2026-12-12T10:45:19.866Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "26d0111ac3b13039e06e389eacf00de59e296bc1ff6a7e5b387a3b4c088ca26a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-VBY8",
     "timestamp": "2026-12-12T10:56:48.704Z",
     "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -7490,6 +7415,81 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-E5AQ",
+    "timestamp": "2026-12-14T16:50:42.386Z",
+    "repository": "datalab-to/indra-ocr",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "ec77e933867e7252333ac31c9483c9d263555a51485e2e93ff95656143b032a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-E8I7",
+    "timestamp": "2026-12-14T16:50:46.543Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "c72d0de7ea7453ad0081f79f386f530f93969b788eeb5c62e5bd412375362562",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-EBBF",
+    "timestamp": "2026-12-14T16:50:50.187Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "acd789f6c4ab7b5f421247c7330898d649843c2cbe9606ab926b0f7f7f44dbd1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-EF8T",
+    "timestamp": "2026-12-14T16:50:55.277Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "cb845e5ecfaecc56e250eb13308f53860cc5dd08a65c639e2fb9ae5e7e2f00b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-EI07",
+    "timestamp": "2026-12-14T16:50:58.855Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "ec95336d64392967166921a1393311b14ea228c81892efe0374f371f55d63b4b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

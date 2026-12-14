@@ -18939,3 +18939,9 @@
 | `CYCLE-20261214-AMEU` | `2026-12-14T16:19:58.326Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`765aaeef...`) |
 | `CYCLE-20261214-AOAP` | `2026-12-14T16:20:00.769Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14015` | Yes (`0a0680e9...`) |
 | `CYCLE-20261214-B3N5` | `2026-12-14T16:20:20.657Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14016` | Yes (`e3ba2834...`) |
+| `CYCLE-20261214-E5AQ` | `2026-12-14T16:50:42.386Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`ec77e933...`) |
+| `CYCLE-20261214-E8I7` | `2026-12-14T16:50:46.543Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14017` | Yes (`c72d0de7...`) |
+| `CYCLE-20261214-EBBF` | `2026-12-14T16:50:50.187Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`acd789f6...`) |
+| `CYCLE-20261214-EF8T` | `2026-12-14T16:50:55.277Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14018` | Yes (`cb845e5e...`) |
+| `CYCLE-20261214-EI07` | `2026-12-14T16:50:58.855Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14019` | Yes (`ec95336d...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T16:51:45.547Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E8DCE946` [Domain D] | Yes (`46e0d85e...`) |

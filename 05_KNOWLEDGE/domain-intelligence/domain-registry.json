@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T16:20:28.780Z",
-  "total_records": 4084,
+  "last_updated": "2026-12-14T16:51:46.250Z",
+  "total_records": 4085,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1365,
+      "total": 1366,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1480,7 +1480,8 @@
         "DOM-D-8BD893A5",
         "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari",
         "DOM-D-14AF18D0",
-        "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning"
+        "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning",
+        "DOM-D-E8DCE946"
       ]
     },
     "E": {
@@ -16468,8 +16469,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "7e5f17a27775f50491f672f2b742830653e260aef56beac8d918b0d1f07dee7b",
-      "created_at": "2026-12-12T19:02:43.701Z"
+      "content_hash": "f770ed7455e0a275dae73169969603495c1f5c289b9562768b25739136cdb214",
+      "created_at": "2026-12-14T16:50:56.155Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -22111,8 +22112,8 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-research-knowledge-intelligence-datalab-to-indra-ocr-cor.md",
       "repository": "datalab-to/indra-ocr",
-      "content_hash": "0fa0949be9bdfd371836f9ab0d1ad95bfd40cb06e77c66722778cf3f9f7d7d33",
-      "created_at": "2026-12-12T19:15:26.325Z"
+      "content_hash": "4aaac78afb534de744ce4a9879c3ce45dd98ffe2ac909e35623cb8066fa05841",
+      "created_at": "2026-12-14T16:50:42.895Z"
     },
     "DOM-D-1138A8F2": {
       "record_id": "DOM-D-1138A8F2",
@@ -22162,8 +22163,8 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-learnings-research-knowledge-intelligence-hf-datalab-to-.md",
       "repository": "hf-datalab-to-indra-ocr-learnings",
-      "content_hash": "8774aa3b26784a632cf6e7c29699ba936dc250cf8cbdd4d9b5d0ee21ac1b4c2d",
-      "created_at": "2026-12-12T19:15:37.658Z"
+      "content_hash": "92885c491e809e50657983c24562b67c391b5b59098fce85914f0c3795a82214",
+      "created_at": "2026-12-14T16:51:05.719Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -26654,8 +26655,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "237af2cf777b3dc9d247ce0cd9afc70b9040f4fa272c337df1252cc09f133366",
-      "created_at": "2026-12-11T17:49:26.421Z"
+      "content_hash": "1452b94eee71a4f649f7783574911bffed619cd2be83ad465282bb02ed0c9c1d",
+      "created_at": "2026-12-14T16:50:59.744Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -53251,8 +53252,8 @@
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "repository": "momenbasel/PureMac",
-      "content_hash": "9bc90252893f90f8c6ce280389b9e0e3b0d9a3cf97368ba46dcf589db6c06b0a",
-      "created_at": "2026-12-12T19:02:41.228Z"
+      "content_hash": "7d1ae4334116e93b1862421b0d81aca0bb00ef671b96e96f59a80ea5f3e4a6cf",
+      "created_at": "2026-12-14T16:50:50.664Z"
     },
     "DOM-D-C3063963": {
       "record_id": "DOM-D-C3063963",
@@ -53302,8 +53303,8 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
       "repository": "momenbasel-puremac-learnings",
-      "content_hash": "5680603fbd66f3f35d427091e96d53632bf98a5862cf490967b4055a13bc0422",
-      "created_at": "2026-12-12T19:03:02.183Z"
+      "content_hash": "119f2ba9e13ec4ee6d65a84d0f0cf51a75d592a1b90d3e1b4929f2415351c3ca",
+      "created_at": "2026-12-14T16:51:46.250Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
@@ -66451,8 +66452,8 @@
       "title": "Architecture Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-indexable-inc-blaze-architecture-intelligence-indexable-inc-blaze-core-invariant.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "9b9b9e582e8f0c8837be47de1577447c84152c2e588979dc126da1db473b2ed0",
-      "created_at": "2026-12-10T12:08:39.796Z"
+      "content_hash": "e17ad8e6e3bb5d586a957139c4b9f309bf1d814c6060b8e2312d657d59b7737b",
+      "created_at": "2026-12-14T16:50:47.444Z"
     },
     "DOM-H-3CD84C07": {
       "record_id": "DOM-H-3CD84C07",
@@ -66502,8 +66503,8 @@
       "title": "Architecture Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-indexable-inc-blaze-learnings-architecture-intelligence-indexable-inc-blaze-lear.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "f8380b6f2935edbc0f500371de61017e68cac814fdd15732b7cbd3492ac4b3fb",
-      "created_at": "2026-12-10T12:09:24.100Z"
+      "content_hash": "62e2df005d71cb236d26344b03fadf1d88cd644d53550655df3b1261fc4b6584",
+      "created_at": "2026-12-14T16:51:04.473Z"
     },
     "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
@@ -72523,6 +72524,48 @@
       "confidence": 0.63,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T15:50:23.285Z"
+    },
+    "DOM-D-E8DCE946": {
+      "record_id": "DOM-D-E8DCE946",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): momenbasel/PureMac",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  \n> **Source Version**: `7793f32c`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synth",
+      "content_hash": "46e0d85e9cd4d2508ba838cb30a7e9ee47b8539e4cd481be96554a8710973ff3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba",
+      "provenance": {
+        "source_uri": "project://momenbasel-puremac/momenbasel-puremac-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T16:51:06.103Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (momenbasel-puremac)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of momenbasel-puremac"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T16:51:45.467Z"
     }
   }
 }

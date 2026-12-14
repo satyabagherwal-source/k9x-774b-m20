@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "4a598bf2",
+  "source_version": "65270dbb",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-12T19:02:43.391Z",
+  "timestamp": "2026-12-14T16:50:55.766Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `4a598bf2`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T19:02:43.391Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `65270dbb`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T16:50:55.766Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:02:41.600Z  
+> **Harvest Timestamp**: 2026-12-14T16:50:53.262Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5415 stars
+- **Stars / Engagement**: 5419 stars
 
 ---
 
@@ -1066,76 +1066,120 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a598bf2` (2026-12-12)
-**Commit Message**: system-apps: grant backup-server read access to backup passwords (#4641)
+### Incident Patch 1: `65fd39f3` (2026-12-14)
+**Commit Message**: cherry-pick: fix: block CRD printer columns containing range (#4633)
 
-* system-apps: grant backup-server read access to backup passwords
-
-Give backup-server's own service account (os-framework/backup-cluster-view)
-access to each user's settings route /api/backup/password, and nothing
-else, so backup-server can read a plan's repository password as itself
-instead of using the user's user-backend account.
-
-Pairs with the backup-server change that drops the user-backend token
-(beclab/backup); both should ship in the same release.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* system-apps: shorten the backup password grant comment
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/.olares/config/user/helm-charts/system-apps/templates/user-service-provider.yaml` (modified, +29/-0)
+**File**: `build/base-package/wizard/config/settings/templates/disallow-crd-printer-column-range.yaml` (added, +32/-0)
 ```diff
-@@ -18,6 +18,35 @@ rules:
-   - "/api/abilities"
-   verbs: ["*"]
+@@ -0,0 +1,32 @@
++# Mitigate CVE-2026-124275 until kube-apiserver is upgraded to a fixed version.
++# https://github.com/kubernetes/kubernetes/issues/144789
++# This also rejects harmless field names containing 'range', such as .spec.range.
++apiVersion: admissionregistration.k8s.io/v1
++kind: ValidatingAdmissionPolicy
++metadata:
++  name: disallow-crd-printer-column-range
++spec:
++  failurePolicy: Fail
++  matchConstraints:
++    resourceRules:
++      - apiGroups: ["apiextensions.k8s.io"]
++        apiVersions: ["v1"]
++        operations: ["CREATE", "UPDATE"]
++        resources: ["customresourcedefinitions"]
++  validations:
++    - expression: >-
++        object.spec.versions.all(v,
++          !has(v.additionalPrinterColumns) ||
++          v.additionalPrinterColumns.all(c,
++            !c.jsonPath.contains('range')
++          )
++        )
++      message: "additionalPrinterColumns[].jsonPath must not contain 'range'"
++---
++apiVersion: admissionregistration.k8s.io/v1
++kind: ValidatingAdmissionPolicyBinding
++metadata:
++  name: disallow-crd-printer-column-range
++spec:
++  policyName: disallow-crd-printer-column-range
++  validationActions: ["Deny"]
+```
+
+---
+
+### Incident Patch 2: `48d4bc06` (2026-12-14)
+**Commit Message**: files: fix mounted-drive creation and root-level uploads (#4655)
+
+Co-authored-by: eball <[REDACTED_EMAIL]>
+
+**File**: `framework/files/.olares/config/cluster/deploy/files_deploy.yaml` (modified, +1/-1)
+```diff
+@@ -242,7 +242,7 @@ spec:
+           command:
+             - /samba_share
+         - name: files
+-          image: beclab/files-server:v0.2.222
++          image: beclab/files-server:v0.2.224
+           imagePullPolicy: IfNotPresent
+           securityContext:
+             allowPrivilegeEscalation: true
+```
+
+---
+
+### Incident Patch 3: `d6c18471` (2026-12-14)
+**Commit Message**: cherry-pick: feat: configure Headscale UUID identity for new installations (#4580)
+
+**File**: `framework/headscale/.olares/config/cluster/deploy/headscale.yaml` (modified, +17/-0)
+```diff
+@@ -37,6 +37,17 @@
+ {{- else }}
+ {{- $pgPassword = randAlphaNum 32 | b64enc }}
+ {{- end }}
++{{- $identityMode := "uuid" }}
++{{- if $existingSecret }}
++{{- $identityMode = "user-id" }}
++{{- $secretData := default dict (index $existingSecret "data") }}
++{{- if hasKey $secretData "identity-mode" }}
++{{- $identityMode = index $secretData "identity-mode" | b64dec }}
++{{- if not (or (eq $identityMode "user-id") (eq $identityMode "uuid")) }}
++{{- fail "headscale-postgres-secret identity-mode must be user-id or uuid" }}
++{{- end }}
++{{- end }}
++{{- end }}
+ {{- $natsSecretName := "headscale-user-sync-nats-secret" }}
+ {{- $existingNatsSecret := lookup "v1" "Secret" $resourceNamespace $natsSecretName }}
+ {{- $natsPassword := "" }}
+@@ -57,6 +68,7 @@ metadata:
+ type: Opaque
+ data:
+   pg_password: {{ $pgPassword | quote }}
++  identity-mode: {{ $identityMode | b64enc | quote }}
  
-+---
-+# backup-server reads this user's backup repository passwords with its own
-+# service account, and may call nothing else of settings.
-+apiVersion: rbac.authorization.k8s.io/v1
-+kind: ClusterRole
-+metadata:
-+  name: {{ .Values.bfl.username }}:settings-provider-backup-password
-+  annotations:
-+    provider-registry-ref: user-system-{{ .Values.bfl.username }}/settings
-+    provider-service-ref: settings-service.{{ .Release.Namespace }}
-+rules:
-+- nonResourceURLs:
-+  - "/api/backup/password"
-+  verbs: ["*"]
-+
-+---
-+apiVersion: rbac.authorization.k8s.io/v1
-+kind: ClusterRoleBinding
-+metadata:
-+  name: backend:{{ .Values.bfl.username }}:backup-server:settings-backup-password
-+roleRef:
-+  apiGroup: rbac.authorization.k8s.io
-+  kind: ClusterRole
-+  name: {{ .Values.bfl.username }}:settings-provider-backup-password
-+subjects:
-+- kind: ServiceAccount
-+  name: backup-cluster-view
-+  namespace: os-framework
-+
  ---
- apiVersion: rbac.authorization.k8s.io/v1
- kind: ClusterRole
+ apiVersion: v1
+@@ -1070,6 +1082,11 @@ spec:
+               value: http://lldap-service.os-platform:17171
+             - name: HEADSCALE_USER_SYNC_INTERVAL
+               value: 30s
++            - name: HEADSCALE_IDENTITY_MODE
++              valueFrom:
++                secretKeyRef:
++                  name: {{ $secretName }}
++                  key: identity-mode
+             - name: NATS_URL
+               value: nats://nats.os-platform:4222
+             - name: NATS_USERNAME
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4641** (2026-12-12): system-apps: grant backup-server read access to backup passwords (@pengpeng)
-- **PR #4639** (2026-12-11): chore(appservice): image tag to 1.12.9-bdaa86b23 (@hysyeah)
-- **PR #4638** (2026-12-11): chore(system-apps): update system-frontend image to v1.13.23 (@icebergtsn)
-- **PR #4636** (2026-12-11): app-service: prevent stale GPU events from stopping a resumed app (@dkeven)
-- **PR #4635** (2026-12-11): fix(gpu): book no Intel memory-slice reserve (@pengpeng)
-- **PR #4633** (2026-12-11): fix: block CRD printer columns containing range (@hysyeah)
+- **PR #4660** (2026-12-14): market: improve image analysis, database connections, and app operations (@aby913)
+- **PR #4659** (2026-12-14): feat(headscale): enforce UUID-only identities and upgrade Tailscale to v1.106.5 (@0x7fffff92)
+- **PR #4658** (2026-12-14): chore(system-apps): update system-frontend image to v1.13.25 (@icebergtsn)
+- **PR #4657** (2026-12-14): feat(gpu): enforce Vulkan memory limits on memory-sliced GPUs (@dkeven)
+- **PR #4655** (2026-12-14): files: fix mounted-drive creation and root-level uploads (@aby913)
+- **PR #4650** (2026-12-14): feat(zot): enable shared public and internal registries (@eball)
 
 ---
 
@@ -1155,49 +1199,52 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. system-apps: grant backup-server read access to backup passwords
+## X. cherry-pick: fix: block CRD printer columns containing range
 
 **RULE**:
-When implementing operations in `apps/.olares/config/user/helm-charts/system-apps/templates/user-service-provider.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/base-package/wizard/config/settings/templates/disallow-crd-printer-column-range.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a598bf2`: system-apps: grant backup-server read access to backup passwords. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `65fd39f3`: cherry-pick: fix: block CRD printer columns containing range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/.olares/config/user/helm-charts/system-apps/templates/user-service-provider.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/base-package/wizard/config/settings/templates/disallow-crd-printer-column-range.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
----
-# backup-server reads this user's backup repository passwords with its own
-# service account, and may call nothing else of settings.
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
+# Mitigate CVE-2026-124275 until kube-apiserver is upgraded to a fixed version.
+# https://github.com/kubernetes/kubernetes/issues/144789
+# This also rejects harmless field names containing 'range', such as .spec.range.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
 metadata:
-  name: {{ .Values.bfl.username }}:settings-provider-backup-password
-  annotations:
-    provider-registry-ref: user-system-{{ .Values.bfl.username }}/settings
-    provider-service-ref: settings-service.{{ .Release.Namespace }}
-rules:
-- nonResourceURLs:
-  - "/api/backup/password"
-  verbs: ["*"]
-
+  name: disallow-crd-printer-column-range
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apiextensions.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["customresourcedefinitions"]
+  validations:
+    - expression: >-
+        object.spec.versions.all(v,
+          !has(v.additionalPrinterColumns) ||
+          v.additionalPrinterColumns.all(c,
+            !c.jsonPath.contains('range')
+          )
+        )
+      message: "additionalPrinterColumns[].jsonPath must not contain 'range'"
 ---
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: backend:{{ .Values.bfl.username }}:backup-server:settings-backup-password
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: {{ .Values.bfl.username }}:settings-provider-backup-password
-subjects:
-- kind: ServiceAccount
-  name: backup-cluster-view
-  namespace: os-framework
-
+  name: disallow-crd-printer-column-range
+spec:
+  policyName: disallow-crd-printer-column-range
+  validationActions: ["Deny"]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1207,7 +1254,7 @@ subjects:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a598bf2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `65fd39f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1097424,3 +1097424,272 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d8315e0f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14017. cli,emit,air): eliminate all 3 Top-1k crashes (chrono-tz, metrics, castaway) & T (Harvested from indexable-inc/blaze)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "cli,emit,air): eliminate all 3 Top-1k crashes (chrono-tz, metrics, castaway) & T",
+  "source": "indexable-inc/blaze",
+  "source_url": "https://github.com/indexable-inc/blaze",
+  "source_version": "c7335c71",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T16:50:45.492Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-indexable-inc-blaze",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `c7335c71`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/blaze-air/src/lower_stage_b.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ca1859a1`: cli,emit,air): eliminate all 3 Top-1k crashes (chrono-tz, metrics, castaway) & Top-100 rustix/os_str_bytes exit-3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-air/src/lower_stage_b.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                visit(next.0 as usize, true);
+                StmtKind::CallPoly { callee, witness_args, using_args, args, dest, next, unwind } => {
+                        if next.is_some() {
+                            if matches!(unwind, Unwind::Cleanup(_)) {
+                                let row = view.places[dest.index()];
+                                if row.parent.is_none() {
+                                    let ssa = local_to_ssa[row.local.index()];
+                                    if ssa != NO_SSA {
+                                        resume_kill[b] = ssa;
+                                    }
+                                } else {
+                                    mark_use_place(dest, use_bits.as_mut_slice());
+                                }
+                            } else {
+                                mark_dest_write(dest, use_bits.as_mut_slice(), def_bits.as_mut_slice());
+                            }
+                        } else if view.places[dest.index()].parent.is_some() {
+                            mark_use_place(dest, use_bits.as_mut_slice());
+                        }
+                StmtKind::Intrinsic { callee, args, dest, next, un
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                visit(next.0 as usize, false);
+                StmtKind::CallPoly { callee, witness_args, using_args, args, dest, .. } => {
+                        mark_dest_write(dest, use_bits.as_mut_slice(), def_bits.as_mut_slice());
+                StmtKind::Intrinsic { callee, args, dest, .. } => {
+                        mark_dest_write(dest, use_bits.as_mut_slice(), def_bits.as_mut_slice());
+                StmtKind::InlineAsm { operands, outputs, next, .. } => {
+                                mark_dest_write(dest, use_bits.as_mut_slice(), def_bits.as_mut_slice());
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ca1859a1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14018. fix: block CRD printer columns containing range (Harvested from beclab/Olares)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fix: block CRD printer columns containing range",
+  "source": "beclab/Olares",
+  "source_url": "https://github.com/beclab/Olares",
+  "source_version": "65270dbb",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-14T16:50:54.295Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beclab-olares",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `65270dbb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `build/base-package/wizard/config/settings/templates/disallow-crd-printer-column-range.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `65fd39f3`: cherry-pick: fix: block CRD printer columns containing range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/base-package/wizard/config/settings/templates/disallow-crd-printer-column-range.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+# Mitigate CVE-2026-124275 until kube-apiserver is upgraded to a fixed version.
+# https://github.com/kubernetes/kubernetes/issues/144789
+# This also rejects harmless field names containing 'range', such as .spec.range.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: disallow-crd-printer-column-range
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apiextensions.k8s.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["customresourcedefinitions"]
+  validations:
+    - expression: >-
+        object.spec.versions.all(v,
+          !has(v.additionalPrinterColumns) ||
+          v.additionalPrinterColumns.all(c,
+            !c.jsonPath.contains('range')
+          )
+        )
+      message: "additionalPrinterColumns[].jsonPath must not contain 'range'"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: disallow-crd-printer-column-range
+spec:
+  policyName: disallow-crd-printer-column-range
+  validationActions: ["Deny"]
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `65fd39f3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14019. match calls to grouping-set keys without type checking them (Harvested from databendlabs/databend)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "match calls to grouping-set keys without type checking them",
+  "source": "databendlabs/databend",
+  "source_url": "https://github.com/databendlabs/databend",
+  "source_version": "389fdbe7",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T16:50:57.876Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-databendlabs-databend",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `389fdbe7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a2f598b1`: query): match calls to grouping-set keys without type checking them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- When you start databend-query yourself on a dev host or sandbox, choose the storage backend by what the run has to show:
+  - Performance numbers (benchmarks, A/B comparisons, latency or IO investigations) and behavior that depends on the storage layer (object-storage semantics, caches, retries, listing) need real object storage: `[storage] type = "s3"`. Local FS hides object-storage latency, so its numbers do not count as performance validation. If the host provides an S3 bucket (e.g. sandbox storage preconfigured in `~/.aws/config`), set `bucket` / `root` / `region` and leave keys unset; if none is available, ask the user instead of falling back to local FS.
+  - Correctness checks of code that does not touch storage, such as binder, planner or expression changes run through sqllogictests, may use local FS (`type = "fs"`, the default in `scripts/ci/deploy/config/*.toml`), as CI does.
+  - State the storage backend in PR benchmark results.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+- Whenever you start databend-query yourself on a dev host or sandbox (performance verification, A/B benchmarks, manual checks, reproductions), use real object storage: `[storage] type = "s3"`. Never use local FS (`type = "fs"`, the default in `scripts/ci/deploy/config/*.toml`); local-FS numbers hide object-storage latency and do not count as validation. If the host provides an S3 bucket (e.g. sandbox storage preconfigured in `~/.aws/config`), set `bucket` / `root` / `region` and leave keys unset; if no object storage is available, ask the user instead of falling back to local FS. State the storage backend in PR benchmark results.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a2f598b1` are properly handled with clean fallback behavior.

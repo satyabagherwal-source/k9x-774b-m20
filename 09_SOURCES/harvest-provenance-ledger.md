@@ -18972,3 +18972,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-14T16:19:58.333Z |
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `77167b98` | Multi-dimensional audit evidence | 2026-12-14T16:20:00.776Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d8315e0f` | Multi-dimensional audit evidence | 2026-12-14T16:20:20.663Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-14T16:50:42.392Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `c7335c71` | Multi-dimensional audit evidence | 2026-12-14T16:50:46.549Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `7793f32c` | Multi-dimensional audit evidence | 2026-12-14T16:50:50.193Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `65270dbb` | Multi-dimensional audit evidence | 2026-12-14T16:50:55.283Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `389fdbe7` | Multi-dimensional audit evidence | 2026-12-14T16:50:58.860Z |
+| `learn-dom-d-e8dce946` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-14T16:51:45.547Z |
