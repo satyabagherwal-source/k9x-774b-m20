@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T14:06:34.070Z",
+  "updated_at": "2026-12-14T14:27:56.615Z",
   "stats": {
-    "total_discovered": 18207,
-    "approved_pending_harvest": 17328,
+    "total_discovered": 18209,
+    "approved_pending_harvest": 17330,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17254,
+      "COMMUNITY_AND_EXPERT": 17256,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -394431,6 +394431,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-46F17A98A6D9": {
+      "id": "SRC-46F17A98A6D9",
+      "url": "https://redirect.github.com/kubernetes/kubernetes/releases/tag/v1.37.4",
+      "title": "https://redirect.github.com/kubernetes/kubernetes/releases/tag/v1.37.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T14:27:56.451Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-41EC0E45BE10": {
+      "id": "SRC-41EC0E45BE10",
+      "url": "https://redirect.github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4",
+      "title": "https://redirect.github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T14:27:56.615Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

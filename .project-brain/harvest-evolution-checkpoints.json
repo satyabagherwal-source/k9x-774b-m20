@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T14:06:35.434Z",
+  "last_updated": "2026-12-14T14:27:57.965Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T13:17:04.252Z",
@@ -398,9 +398,9 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-14T06:09:03.675Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-14T14:27:56.290Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "falkordb-falkordb-learnings.md": {
       "processed_at": "2026-12-13T11:07:04.309Z",
@@ -1558,9 +1558,9 @@
       "staged_for_review": 0
     },
     "nats-io-nats.go-learnings.md": {
-      "processed_at": "2026-12-11T09:13:40.141Z",
+      "processed_at": "2026-12-14T14:27:54.908Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-unsloth-flint-gguf-learnings.md": {
       "processed_at": "2026-12-08T05:58:07.647Z",
@@ -2858,7 +2858,7 @@
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-community-1-learnings.md": {
-      "processed_at": "2026-12-12T17:34:52.788Z",
+      "processed_at": "2026-12-14T14:27:54.209Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4873,7 +4873,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10749,
+  "total_dossiers_evaluated": 10752,
   "total_canonical_promoted": 965,
-  "total_staged_for_review": 7952
+  "total_staged_for_review": 7954
 }

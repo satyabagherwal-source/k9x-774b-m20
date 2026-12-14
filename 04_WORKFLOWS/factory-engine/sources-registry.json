@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T14:06:31.235Z",
-    "lastVerified": "2026-12-14T14:06:31.235Z",
+    "lastChecked": "2026-12-14T14:27:54.011Z",
+    "lastVerified": "2026-12-14T14:27:54.011Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -180,9 +180,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T12:59:15.996Z",
+    "lastChecked": "2026-12-14T14:27:27.465Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T12:59:15.996Z"
+    "lastVerified": "2026-12-14T14:27:27.465Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1332,9 +1332,9 @@
   "seaql-sea-orm": {
     "name": "sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
-    "lastChecked": "2026-12-13T10:48:42.204Z",
+    "lastChecked": "2026-12-14T14:27:24.898Z",
     "revisionIdentifier": "568447b0",
-    "lastVerified": "2026-12-13T10:48:42.204Z"
+    "lastVerified": "2026-12-14T14:27:24.898Z"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB/FalkorDB",
@@ -1595,14 +1595,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T06:08:18.608Z",
-    "lastVerified": "2026-12-14T06:08:18.608Z",
+    "lastChecked": "2026-12-14T14:27:32.277Z",
+    "lastVerified": "2026-12-14T14:27:32.277Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "a01bab7c401785eddb4c3fb7c3faad6ffc43398018835f3ea7d4b941c9110259",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "b28e9b5d76e07200b9efd55e9d640e880592b78cfd1428c327d23d40985a8439",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2040,11 +2040,21 @@
     "lastVerified": "2026-12-13T13:32:57.265Z"
   },
   "nats-io-nats.go": {
-    "name": "nats.go",
+    "name": "nats-io/nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
-    "lastChecked": "2026-12-13T13:32:59.619Z",
-    "revisionIdentifier": "9668b88d",
-    "lastVerified": "2026-12-13T13:32:59.619Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T14:27:26.601Z",
+    "lastVerified": "2026-12-14T14:27:26.601Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "cdb68df611d1ffa9b65bae1669a17a3b31a9efca1bd55f75ec4a0e7680f6aa6f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "infiniflow-infinity": {
     "name": "infinity",
@@ -7388,5 +7398,36 @@
     "lastChecked": "2026-12-14T14:06:18.936Z",
     "revisionIdentifier": "3231e33a",
     "lastVerified": "2026-12-14T14:06:18.936Z"
+  },
+  "matthart1983-netwatch": {
+    "name": "netwatch",
+    "officialUrl": "https://github.com/matthart1983/netwatch",
+    "lastChecked": "2026-12-14T14:27:12.406Z",
+    "revisionIdentifier": "98319b96",
+    "lastVerified": "2026-12-14T14:27:12.406Z"
+  },
+  "hf-pyannote-speaker-diarization-community-1": {
+    "name": "pyannote/speaker-diarization-community-1",
+    "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T14:27:15.206Z",
+    "lastVerified": "2026-12-14T14:27:15.206Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+    "contentHash": "db063dae9d100c04d6b443f96e07e070c5b69f6827c6ac51f1059b3c44f072f3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sindresorhus-gifski": {
+    "name": "Gifski",
+    "officialUrl": "https://github.com/sindresorhus/Gifski",
+    "lastChecked": "2026-12-14T14:27:17.442Z",
+    "revisionIdentifier": "e184b284",
+    "lastVerified": "2026-12-14T14:27:17.442Z"
   }
 }

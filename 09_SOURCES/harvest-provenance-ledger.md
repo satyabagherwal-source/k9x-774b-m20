@@ -18943,3 +18943,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-14T14:06:17.180Z |
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `e0f9adf2` | Multi-dimensional audit evidence | 2026-12-14T14:06:19.898Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `fe9ab8b6` | Multi-dimensional audit evidence | 2026-12-14T14:06:27.510Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `76396969` | Multi-dimensional audit evidence | 2026-12-14T14:27:32.021Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `900caa80` | Multi-dimensional audit evidence | 2026-12-14T14:27:33.446Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-14T14:27:50.912Z |

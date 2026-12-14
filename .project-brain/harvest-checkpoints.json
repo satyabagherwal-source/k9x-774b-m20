@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T14:06:27.520Z",
+  "last_updated": "2026-12-14T14:27:50.921Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2406,14 +2406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "content_hash": "18a1eb62abc61cad30acc8776fb88693dc36d15672e00221e68349250794762c",
-      "verified_at": "2026-12-12T17:34:34.759Z",
+      "content_hash": "db063dae9d100c04d6b443f96e07e070c5b69f6827c6ac51f1059b3c44f072f3",
+      "verified_at": "2026-12-14T14:27:50.920Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:34:34.759Z"
+      "last_updated": "2026-12-14T14:27:50.920Z"
     },
     "meta-models/Muse-Spark-Open-816B-A42B": {
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "91f4f4cb4c562967cda6159a198666a9ba52d395861493b72b63f80f6dce7b26",
-      "verified_at": "2026-12-11T09:12:07.114Z",
+      "content_hash": "cdb68df611d1ffa9b65bae1669a17a3b31a9efca1bd55f75ec4a0e7680f6aa6f",
+      "verified_at": "2026-12-14T14:27:32.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:12:07.114Z"
+      "last_updated": "2026-12-14T14:27:32.030Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "a01bab7c401785eddb4c3fb7c3faad6ffc43398018835f3ea7d4b941c9110259",
-      "verified_at": "2026-12-14T06:08:19.577Z",
+      "content_hash": "b28e9b5d76e07200b9efd55e9d640e880592b78cfd1428c327d23d40985a8439",
+      "verified_at": "2026-12-14T14:27:33.455Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:08:19.577Z"
+      "last_updated": "2026-12-14T14:27:33.455Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

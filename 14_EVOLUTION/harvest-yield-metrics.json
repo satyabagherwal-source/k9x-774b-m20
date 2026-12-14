@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T14:06:27.516Z",
-  "total_cycles_completed": 17812,
-  "total_learnings_persisted": 17812,
-  "total_rules_promoted": 15151,
+  "last_updated": "2026-12-14T14:27:50.918Z",
+  "total_cycles_completed": 17815,
+  "total_learnings_persisted": 17815,
+  "total_rules_promoted": 15153,
   "history": [
-    {
-      "timestamp": "2026-12-13T17:30:17.915Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T17:42:21.383Z",
-      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T17:55:09.133Z",
-      "repository": "google/electra-base-discriminator",
-      "learningId": "learn-huggingface-google-electra-base-discriminator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T17:55:23.460Z",
       "repository": "doobidoo/mcp-memory-service",
@@ -1403,6 +1382,27 @@
       "repository": "authzed/spicedb",
       "learningId": "learn-github-authzed-spicedb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T14:27:32.027Z",
+      "repository": "nats-io/nats.go",
+      "learningId": "learn-github-nats-io-nats-go",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T14:27:33.452Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T14:27:50.918Z",
+      "repository": "pyannote/speaker-diarization-community-1",
+      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

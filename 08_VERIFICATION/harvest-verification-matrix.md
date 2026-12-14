@@ -18910,3 +18910,6 @@
 | `CYCLE-20261214-IP92` | `2026-12-14T14:06:17.174Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`00235c87...`) |
 | `CYCLE-20261214-IRCK` | `2026-12-14T14:06:19.892Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13997` | Yes (`fa20016c...`) |
 | `CYCLE-20261214-IX80` | `2026-12-14T14:06:27.504Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13998` | Yes (`e0c2ea72...`) |
+| `CYCLE-20261214-A0XB` | `2026-12-14T14:27:32.015Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13999` | Yes (`cdb68df6...`) |
+| `CYCLE-20261214-A20X` | `2026-12-14T14:27:33.441Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`b28e9b5d...`) |
+| `CYCLE-20261214-AFI3` | `2026-12-14T14:27:50.907Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`db063dae...`) |

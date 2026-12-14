@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T14:06:34.596Z",
+  "last_updated": "2026-12-14T14:27:57.204Z",
   "directives": [
     {
       "id": "CD-001",
@@ -19274,14 +19274,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-GO1L",
+      "id": "CD-A2AE",
       "directive_title": "update cilium-{runtime,builder}",
       "source_repo": "cilium/cilium",
-      "source_commit": "acbcea57",
-      "staged_file": "11_INBOX/candidate-directives/CD-GO1L-update-cilium-runtime-builder.md",
+      "source_commit": "900caa80",
+      "staged_file": "11_INBOX/candidate-directives/CD-A2AE-update-cilium-runtime-builder.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-13",
+      "date_staged": "2026-12-14",
       "domain_letter": "H"
     },
     {
@@ -46846,14 +46846,14 @@
       "domain_letter": "F"
     },
     {
-      "id": "CD-GRGT",
+      "id": "CD-AKCZ",
       "directive_title": "images: update cilium-{runtime,builder}",
       "source_repo": "cilium-cilium-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GRGT-images-update-cilium-runtime-builder.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-AKCZ-images-update-cilium-runtime-builder.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-13",
+      "date_staged": "2026-12-14",
       "domain_letter": "H"
     },
     {
@@ -146886,6 +146886,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-AJ18",
+      "directive_title": "[FIXED] Remove pending requests when sending fails",
+      "source_repo": "nats-io-nats.go-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AJ18-fixed-remove-pending-requests-when-sending-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1E966C",
+      "directive_title": "[FIXED] Remove pending requests when sending fails",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats.go",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1E966C--fixed-remove-pending-requests-when-send.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-1BA7B1",
+      "directive_title": "images: update cilium-{runtime,builder}",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cilium-cilium",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1BA7B1-images-update-cilium-runtime-builder-.md",
+      "staged_date": "2026-12-14"
     }
   ]
 }
