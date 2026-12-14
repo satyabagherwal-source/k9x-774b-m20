@@ -4,22 +4,22 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "435740bf",
+  "source_version": "78db1d56",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-12T11:10:40.302Z",
+  "timestamp": "2026-12-14T06:34:49.699Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `435740bf`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T11:10:40.302Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `78db1d56`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T06:34:49.699Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `volcengine/OpenViking` (Commit: `435740bf`)
+- **Target Repository**: `volcengine/OpenViking` (Commit: `78db1d56`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T11:10:38.354Z  
+> **Harvest Timestamp**: 2026-12-14T06:34:47.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43574 stars
+- **Stars / Engagement**: 43632 stars
 
 ---
 
@@ -1310,657 +1310,128 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `435740bf` (2026-12-11)
-**Commit Message**: fix(localfs): preserve directory read errors and parallelize listings (#9276)
+### Incident Patch 1: `78db1d56` (2026-12-14)
+**Commit Message**: fix(compile): 收紧输出目录命名空间校验与定时字段整数类型校验 (#9326)
 
-* fix(localfs): preserve directory read errors and parallelize listings
+复用 uri_validation.matches_content_kind 校验 Compile 输出目录，防止 user 下的
+sessions/privacy 等非资源路径借 classify_uri 默认兜底绕过检查；同时将
+ScheduleTime/WeeklySchedule 的 hour/minute/weekday 收紧为 StrictInt，拒绝
+字符串与布尔值隐式强转。
 
-Inspect metadata only after failed file reads to preserve directory
-errors on Windows without adding checks to successful file reads.
-
-Process entry metadata concurrently for listings with more than four
-entries under a shared process-wide budget, preserving listing results.
-
-Refs: #9271
-
-* fix(localfs): preserve permission errors after failed metadata reads
-
-Classify missing paths only when metadata returns NotFound. Preserve
-the original read error for inaccessible parent directories so clients
-continue to receive permission errors instead of missing-file errors.
-
-Cover parent-directory permissions, directory reads, and missing files.
-
-* test(localfs): remove parent permission regression test
-
-* fix(localfs): bound metadata work and skip redundant error checks
-
-Reuse the NAS grep concurrency window and cap metadata work at 64 jobs
-per process to reduce contention on Tokio's shared blocking pool.
-
-Return definite filesystem errors without another metadata lookup while
-preserving the fallback for ambiguous directory and permission e
-
-**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +135/-38)
+**File**: `openviking/service/compile_service.py` (modified, +7/-6)
 ```diff
-@@ -4,10 +4,12 @@
- //! providing direct access to local files and directories.
- 
- use async_trait::async_trait;
-+use futures::{StreamExt, TryStreamExt};
- use std::fs;
- use std::path::{Path, PathBuf};
- use std::sync::atomic::{AtomicUsize, Ordering};
--use std::sync::{Arc, Mutex};
-+use std::sync::{Arc, LazyLock, Mutex};
-+use tokio::sync::Semaphore;
- 
- use std::io::{self, ErrorKind};
- 
-@@ -28,6 +30,17 @@ use crate::core::types::{
-     GrepResult, PluginConfig, WriteFlag,
- };
- 
-+const SERIAL_METADATA_THRESHOLD: usize = 4;
-+const METADATA_IO_BUDGET: usize = 64;
-+static METADATA_IO: LazyLock<Arc<Semaphore>> =
-+    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
-+
-+/// Hold completed small listings or entries awaiting parallel metadata reads.
-+enum DirectoryListing {
-+    Ready(Vec<FileInfo>),
-+    Pending(Vec<io::Result<fs::DirEntry>>),
-+}
-+
- struct LocalGrepSink<'a> {
-     file: String,
-     collector: GrepLineCollector<'a>,
-@@ -358,18 +371,29 @@ impl LocalFileSystem {
-         }
-     }
- 
-+    /// Return target file information for `entry`, or None if its target disappeared.
-+    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
-+        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
-+            entry.file_name().to_string_lossy().to_string(),
-+            metadata.len(),
-+            if metadata.is_dir() { 0o755 } else { 0o644 },
-+            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
-+            metadata.is_dir(),
-+        )))
-+    }
-+
-     /// Map local file failures into stable filesystem error categories.
-     fn map_error(path: &str, error: std::io::Error) -> Error {
--        if error.kind() == std::io::ErrorKind::NotFound {
-+        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
-             return Error::NotFound(path.to_string());
-         }
--        if error.kind() == std::io::ErrorKind::IsADirectory {
-+        if error.kind() == ErrorKind::IsADirectory {
-             return Error::plugin(format!("is a directory: {}", path));
-         }
-         Error::plugin(format!("failed to read file: {}", error))
-     }
- 
--    /// Run blocking local filesystem work on a dedicated thread.
-+    /// Run blocking local filesystem work on Tokio's shared blocking pool.
-     async fn run_blocking_fs<T, F>(job: F) -> Result<T>
-     where
-         T: Send + 'static,
-@@ -380,6 +404,20 @@ impl LocalFileSystem {
-             .map_err(|e| Error::Internal(format!("spawn_blocking failed: {}", e)))?
-     }
- 
-+    /// Run `job` under the shared metadata budget and return its result.
-+    async fn run_metadata_io<T, F>(job: F) -> Result<T>
-+    where
-+        T: Send + 'static,
-+        F: FnOnce() -> Result<T> + Send + 'static,
-+    {
-+        let permit = METADATA_IO.clone().acquire_owned().await
-+            .map_err(|e| Error::Internal(format!("metadata I/O budget closed: {}", e)))?;
-+        Self::run_blocking_fs(move || {
-+            let _permit = permit;
-+            job()
-+        }).await
-+    }
-+
-     /// Convert an exclude path (plugin-relative "virtual mount" form, often starts with "/")
-     /// into a query-root-relative path.
-     ///
-@@ -1013,11 +1051,23 @@ impl FileSystem for LocalFileSystem {
-         Ok(())
-     }
- 
-+    /// Read bytes for path, offset and size; return legacy filesystem errors on failure.
-     async fn read(&self, path: &str, offset: u64, size: u64) -> Result<Vec<u8>> {
-         let local_path = self.resolve_path(path)?;
- 
-         // Read file
--        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
-+        let data = fs::read(&local_path).map_err(|e| {
-+            if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory) {
-+                return Self::map_error(path, e);
-+            }
-+            match fs::metadata(&local_path) {
-+                Err(error) if error.kind() == ErrorKind::NotFound => Error::NotFound(path.to_string()),
-+                Ok(metadata) if metadata.is_dir() => {
-+                    Error::plugin(format!("is a directory: {}", path))
-+                }
-+                _ => Self::map_error(path, e),
-+            }
-+        })?;
- 
-         // Apply offset and size
-         let file_size = data.len() as u64;
-@@ -1111,6 +1161,8 @@ impl FileSystem for LocalFileSystem {
-         Self::run_blocking_fs(move || Self::compare_and_remove_locked(local_path, expected)).await
-     }
- 
-+    /// List `path` entries with `offset`, `limit`, `sort_by`, and `sort_order`.
-+    /// Returns file information or an error if the directory cannot be read.
-     async fn read_dir(
-         &self,
-         path: &str,
-@@ -1122,46 +1174,52 @@ impl FileSystem for LocalFileSystem {
-         let local_path = self.resolve_path(path)?;
-         let path = path.to_string();
- 
--        let entries = Self::run_blocking_fs(move || {
--            // Check if directory exists
--            if !local_path.exists() {
--                ret
-```
-
----
-
-### Incident Patch 2: `5573452c` (2026-12-11)
-**Commit Message**: fix(compile): tolerate empty L0 and bound target tag retries (#9266)
-
-Compile target tagging retried forever when a directory refresh left an empty-body .abstract.md: finalize_compile_directories raised InvalidArgumentError, which the processor treated as retryable.
-
-Write a deterministic fallback for an empty L0 and skip an empty L1, then classify failures in the processor: business/argument errors fail immediately, lock contention keeps waiting, and other failures stop after 60 attempts. Retries log at WARNING and only the terminal failure logs an ERROR with the existing safe error_stack filter.
-
-**File**: `openviking/service/fs_service.py` (modified, +7/-1)
-```diff
-@@ -2406,7 +2406,13 @@ async def finalize_compile_directories(
-                     )
-                     await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
-                 if not body_for_preview(raw).strip():
--                    raise InvalidArgumentError(f"Directory summary is empty: {uri}/{name}")
-+                    # An empty L0 cannot be tagged; an empty L1 is optional.
-+                    if level == 1:
-+                        continue
-+                    raw = render_abstract_overview(
-+                        ContextLevel.ABSTRACT, uri, "This is the compile generated folder"
-+                    )
-+                    await viking_fs.write_file(f"{uri}/{name}", raw, ctx=ctx, lease_ref=lease)
-                 summaries[level] = raw
-         finally:
-             await run_to_completion(lambda: agfs.pathlock_release(lease))
-```
-
-**File**: `openviking/storage/queuefs/compile_target_tag_processor.py` (modified, +50/-9)
-```diff
-@@ -19,16 +19,22 @@
-     extract_task_metadata,
- )
- from openviking.storage.errors import HandoffRecoveryRequired
--from openviking.storage.pathlock_recovery import is_stale_compile_lease
-+from openviking.storage.pathlock_recovery import (
-+    is_compile_lock_conflict,
-+    is_stale_compile_lease,
-+)
- from openviking.storage.pathlock_transfer import PathLockGuard
- from openviking.storage.queuefs import QueueManager, get_queue_manager
- from openviking.storage.queuefs.named_queue import DequeueHandlerBase
- from openviking.storage.queuefs.process_result import ProcessResult
-+from openviking_cli.exceptions import InvalidArgumentError
- from openviking_cli.session.user_id import UserIdentifier
- from openviking_cli.utils import get_logger
- 
- logger = get_logger(__name__)
- ATTEMPT_TIMEOUT_SECONDS = 30.0
-+# Lock contention waits indefinitely; other failures stop after this many attempts.
-+MAX_RETRY_ATTEMPTS = 60
- 
- 
- class CompileTargetTagProcessor(DequeueHandlerBase):
-@@ -87,6 +93,7 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
-         guard = PathLockGuard(agfs)
-         try:
-             with bind_task_context_from_message(data):
-+                lock_wait = False
-                 try:
-                     async with timeout(ATTEMPT_TIMEOUT_SECONDS):
-                         if handoff:
-@@ -115,9 +122,31 @@ async def on_dequeue(self, data: dict | None) -> ProcessResult:
-                         ):
-                             return ProcessResult.success()
-                 except Exception as exc:
--                    self._warn(payload, retry, exc)
-+                    # Business/argument failures cannot converge by retrying.
-+                    if isinstance(exc, InvalidArgumentError):
-+                        self._log_terminal(payload, exc, "finalize")
-+                        return ProcessResult.failed(
-+                            f"Compile target tag failed: {type(exc).__name__}: {exc}"
-+                        )
-+                    # A reindex/refresh legitimately holds the tree; wait for it.
-+                    lock_wait = is_compile_lock_conflict(exc)
-+                    if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
-+                        self._log_terminal(payload, exc, "finalize")
-+                        return ProcessResult.failed(
-+                            "Compile target tag retry limit reached: "
-+                            f"{type(exc).__name__}"
-+                        )
-+                    self._warn(payload, retry, exc, "finalize")
-+                if not lock_wait and retry + 1 >= MAX_RETRY_ATTEMPTS:
-+                    self._log_terminal(payload, None, "index")
-+                    return ProcessResult.failed(
-+                        "Compile target tag retry limit reached: directory index not visible"
-+                    )
-+                delay_cap = 10.0 if lock_wait else 60.0
-                 payload["retry_count"] = retry + 1
--                return await self._requeue(payload, min(60.0, 5.0 * 2 ** min(retry, 4)), guard)
-+                return await self._requeue(
-+                    payload, min(delay_cap, 5.0 * 2 ** min(retry, 4)), guard
-+                )
-         except CancelledError:
-             if guard.lease is None and not guard.transferred:
-                 await run_to_completion(lambda: self.on_cancelled(payload))
-@@ -154,19 +183,31 @@ async def enqueue():
-                     await self.on_cancelled(payload)
-                 return ProcessResult.cancelled()
-             except Exception as exc:
--                self._warn(payload, failures, exc)
-+                self._warn(payload, failures, exc, "requeue")
-                 if lease is not None and guard.lease is lease and is_stale_compile_lease(exc):
-                     guard.detach()
-                 failures += 1
-                 delay = min(60.0, delay * 2)
- 
-     @staticmethod
--    def _warn(payload: dict, attempt: int, error: Exception) -> None:
--        """Log the first failure and exponentially spaced repeats without raw errors."""
--        if attempt == 0 or attempt & (attempt - 1) == 0:
--            logger.info(
--                "Compile target tag retry attempt=%d error_type=%s",
-+    def _warn(payload: dict, attempt: int, error: Exception, stage: str) -> None:
-+        """Log retryable failures without a stack; only terminal failures carry one."""
-+        if attempt <= 3 or attempt & (attempt - 1) == 0:
-+            logger.warning(
-+                "Compile target tag retry attempt=%d stage=%s error_type=%s",
-                 attempt + 1,
-+                stage,
-                 type(error).__name__,
-                 extra=safe_log_fields({"task_id": payload.get("task_id")}),
-             )
-+
-+    @staticmethod
-+    def _log_terminal(payload: dict, error: Exception | None, stage: str) -> None:
-+        """Log the one terminal failure with a safe stack."""
-+        logger.error(
-+            "Compile target tag terminal failure stage=%s error_type=%s",
-+        
-```
-
-**File**: `tests/storage/test_content_write_processor.py` (modified, +47/-2)
-```diff
-@@ -5,13 +5,15 @@
- 
+@@ -17,7 +17,7 @@
+ from openviking.core.identifiers import MAX_IDENTIFIER_LENGTH, validate_user_id
+ from openviking.core.namespace import classify_uri, uri_parts
+ from openviking.core.path_variables import resolve_path_variables
+-from openviking.core.uri_validation import validate_request_viking_uri
++from openviking.core.uri_validation import matches_content_kind, validate_request_viking_uri
+ from openviking.observability.log_safety import short_hash
+ from openviking.pyagfs.exceptions import AGFSInternalError
  from openviking.server.identity import RequestContext, Role
- from openviking.service import fs_service as fs_module
-+from openviking.service.fs_service import FSService
- from openviking.service.task_store import PersistentTaskStore
- from openviking.service.task_tracker import TaskTracker, set_task_tracker
- from openviking.storage.errors import LockAcquisitionError
- from openviking.storage.queuefs import compile_target_tag_processor as tag_module
- from openviking.storage.queuefs.content_write_msg import ContentWriteMsg
- from openviking.storage.queuefs.content_write_processor import ContentWriteProcessor
- from openviking.storage.queuefs.process_result import ProcessOutcome
-+from openviking_cli.exceptions import InvalidArgumentError
- from openviking_cli.session.user_id import UserIdentifier
- from tests.test_task_tracker import _FakeAgfs
- 
-@@ -107,17 +109,60 @@ async def test_compile_tag_retry_preserves_work_and_progress(monkeypatch, pendin
-         "last_index_enqueue": 42,
-     }
-     if isinstance(pending, LockAcquisitionError):
--        payload.update(retry_count=512, lock_retry_count=500)
-+        payload.update(retry_count=2)
-     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
-     assert result.outcome is ProcessOutcome.REQUEUED
-     retry = manager.enqueue.await_args.args[1]
-     assert retry == {**payload, "retry_count": payload.get("retry_count", 0) + 1}
--    tag_module.sleep.assert_awaited_once_with(60.0 if "retry_count" in payload else 5.0)
-+    tag_module.sleep.assert_awaited_once_with(10.0 if "retry_count" in payload else 5.0)
-     result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(retry)
-     assert result.outcome is ProcessOutcome.SUCCESS
-     manager.enqueue.assert_awaited_once()
- 
- 
-+@pytest.mark.parametrize(
-+    "error,retry_count,outcome,needle",
-+    [
-+        (InvalidArgumentError("Directory summary is empty"), 0, ProcessOutcome.FAILED, "empty"),
-+        (OSError("store offline"), tag_module.MAX_RETRY_ATTEMPTS - 1, ProcessOutcome.FAILED, "limit"),
-+        (LockAcquisitionError("busy"), tag_module.MAX_RETRY_ATTEMPTS + 10, ProcessOutcome.REQUEUED, None),
-+    ],
-+)
-+async def test_compile_tag_failure_policy(monkeypatch, error, retry_count, outcome, needle):
-+    """Business errors fail, other transient errors are bounded, locks keep waiting."""
-+    fs = SimpleNamespace(finalize_compile_directories=AsyncMock(side_effect=error))
-+    manager = SimpleNamespace(enqueue=AsyncMock())
-+    monkeypatch.setattr(tag_module, "get_queue_manager", lambda: manager)
-+    monkeypatch.setattr(tag_module, "sleep", AsyncMock())
-+    payload = {
-+        "uri": "viking://resources/output", "account_id": "account", "user_id": "user",
-+        "task_id": "tag-task", "_task_work_id": "tag-work", "retry_count": retry_count,
-+    }
-+    result = await tag_module.CompileTargetTagProcessor(fs).on_dequeue(payload)
-+    assert result.outcome is outcome
-+    if needle:
-+        assert needle in result.error
-+        manager.enqueue.assert_not_awaited()
-+    else:
-+        assert manager.enqueue.await_args.args[1]["retry_count"] == retry_count + 1
-+
-+
-+async def test_finalize_regenerates_empty_abstract():
-+    agfs = SimpleNamespace(pathlock_acquire_tree=AsyncMock(return_value={}), pathlock_release=AsyncMock())
-+    vfs = SimpleNamespace(
-+        stat_raw=AsyncMock(return_value={"isDir": True}), _ensure_access=AsyncMock(),
-+        _async_agfs=agfs, _uri_to_path=lambda *a, **k: "/p", write_file=AsyncMock(),
-+        read_file=AsyncMock(side_effect=["---\ndirectory: viking://resources/out/\n---\n", FileNotFoundError()]),
-+    )
-+    svc = SimpleNamespace(
-+        _ensure_initialized=lambda: vfs, _reject_storage_internal_target=lambda u: None,
-+        _directory_index_records=AsyncMock(side_effect=RuntimeError("stop")),
-+    )
-+    with pytest.raises(RuntimeError, match="stop"):
-+        await FSService.finalize_compile_directories(svc, "viking://resources/out", _ctx(), progress={})
-+    assert "compile generated folder" in vfs.write_file.await_args.args[1]
-+
-+
- async def test_compile_tag_requeues_and_reacquires_stale_lease(monkeypatch):
-     stale = ValueError("invalid lock request: owned lease capability does not match ref 'old'")
-     scope = [{"path": "/local/_system/compile_locks/account/output", "kind": "tree"}]
-```
-
----
-
-### Incident Patch 3: `840e997d` (2026-12-10)
-**Commit Message**: fix(retrieval): count recall requests for dedup cooldown (#8925)
-
-* fix(retrieval): count recall requests for dedup cooldown
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-
-* fix(retrieval): cool dedup_turns over the next N recalls
-
-Follow-up on the recall-counter clock:
-
-- cooled_uris compares with <=, so dedup_turns=N skips a served URI on
-  the next N recalls (dedup_turns=1 had no effect before).
-- Drop the message-count seed: the clock is the stored updated_turn + 1,
-  or 1 when the ledger is missing or unreadable. An existing ledger keeps
-  counting up from its stored value, so upgrading keeps its cooldowns.
-- record() skips the write when nothing was served and the ledger holds
-  no entries, so cold sessions write no file and an empty recall after a
-  failed read cannot wipe the ledger.
-- Replace the fake-filesystem pipeline test with N+1 boundary checks in
-  the AGFS round-trip test, parametrized over dedup_turns 1 and 5.
-- Docs: the window counts recalls (one per user prompt in the shared
-  flow); drop the capture-off limit that no longer applies.
-
----------
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-Co-authored-by: Zhengxiao Wu <[REDACTED_EMAIL]>
-
-**File**: `docs/en/agent-integrations/16-capability-reference.md` (modified, +1/-2)
-```diff
-@@ -244,8 +244,7 @@ The server handles a session ID in two ways:
- Cross-turn deduplication (`dedup_turns`):
- 
- - The server default in context mode is **0**, which disables it. The shared flow sends 5 (`recallDedupTurns`). A direct API caller must send `dedup_turns` itself; a session ID alone does not turn deduplication on.
--- The window counts messages, not conversation rounds. When both user and assistant messages are captured, 5 covers about two rounds.
--- With automatic capture off and recall on, the message count never moves, so a memory already injected stays suppressed for the rest of the session. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
-+- The window counts recalls on the session, not messages. The shared flow recalls once per user prompt, so 5 skips a served memory for the next five prompts, however many messages each turn appends and whether or not automatic capture is on. Set `OPENVIKING_RECALL_DEDUP_TURNS=0` to turn deduplication off.
- - OpenClaw now uses the shared flow from `before_prompt_build`, with the same cross-turn deduplication. It caches the accepted block for retries of that prompt. Counterpart hosts include the current peer in recall cache and duplicate-prompt keys, so identical prompts from different senders are queried separately.
- 
- <a id="_3-2-2-decision-matrix"></a>
-```
-
-**File**: `docs/en/api/06-retrieval.md` (modified, +1/-1)
-```diff
-@@ -740,7 +740,7 @@ Injecting context every turn used to mean searching per type, reading each hit b
- | `quotas` | object | None | Per-bucket first-pass limits whose sum caps the candidates; slots a bucket leaves unused go to the best remaining hits of the other buckets, and `0` turns a bucket off. Keys are `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`. Explicit quotas ignore `limit` |
- | `purpose` | `chat` \| `coding` | None | Enables six-domain bucket sampling with the preset quotas below. Applies only when `quotas` is not given |
- | `detail` | `abstract` \| `overview` \| `full` \| object | None | Requests one starting/maximum tier for every entry. Entries whose requested tier is unavailable or does not fit step down instead of being truncated. Omitted, each category takes its default tier (below). Also accepts a per-category object such as `{"events":"overview","preferences":"abstract"}`; categories left out keep their default. `"auto"` is a deprecated spelling and behaves as if omitted |
--| `dedup_turns` | int | 0 | Cooldown window in turns; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
-+| `dedup_turns` | int | 0 | Cooldown window counted in recalls on the session (the shared flow recalls once per user prompt): a URI served by one recall is skipped by the next N; needs `session_id`. Ledger lives at `{session_uri}/.recall_log.json` |
- | `exclude_uris` | string[] | [] | Stateless dedup fallback, up to 200 entries, unioned with `dedup_turns`. A directory URI excludes its whole subtree, so echo a served directory as its `.abstract.md` and `.overview.md` URIs to exclude just that node; `dedup_turns` cools served URIs exactly |
- | `peer_scope` | `actor` \| `all` | `all` | `actor` excludes other peers while keeping global, self-owned and current-actor content |
- | `other_peer_penalty` | number \| object | per-category defaults | Score penalty applied to other-peer hits |
-```
-
-**File**: `docs/zh/agent-integrations/16-capability-reference.md` (modified, +1/-2)
-```diff
-@@ -244,8 +244,7 @@ Hermes 目录插件使用当前 profile 的 `config.yaml` 中的 `mcp_servers.op
- 跨轮去重（`dedup_turns`）：
- 
- - 服务端在 context 模式下的默认值是 **0**，即关闭。共享流程发送 5（`recallDedupTurns`）。直接调用 API 时必须自己发送 `dedup_turns`，只带会话 ID 不会开启去重。
--- 窗口按消息条数计算，不按对话轮。同时捕获用户和助手消息时，5 大约覆盖两轮。
--- 关闭自动捕获但开启召回时，消息数不会增长，已注入过的记忆会在整个会话里一直被抑制。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
-+- 窗口按该会话的召回次数计算，不按消息条数。共享流程每次用户提问召回一次，所以 5 表示已注入的记忆在接下来五次提问中跳过，与每轮追加多少条消息、是否开启自动捕获都无关。设置 `OPENVIKING_RECALL_DEDUP_TURNS=0` 可以关闭去重。
- - OpenClaw 现在从 `before_prompt_build` 调用共享流程，使用相同的跨轮去重，并为本轮重试缓存已接纳的上下文块。聊天对象类型的宿主将当前 peer 纳入召回缓存和重复提问判定，不同发送者的相同提问会分别查询。
- 
- <a id="_3-2-2-decision-matrix"></a>
-```
-
-**File**: `docs/zh/api/06-retrieval.md` (modified, +1/-1)
-```diff
-@@ -740,7 +740,7 @@ Agent 插件每轮注入上下文时，过去需要按类型逐个检索、再
- | `quotas` | object | None | 各桶首轮条数上限，总和即候选上限；某个桶用不满的名额会让给其他桶剩余的最佳命中，`0` 表示关闭该桶。键取 `events`/`entities`/`preferences`/`experiences`/`resources`/`skills`。显式传入后忽略 `limit` |
- | `purpose` | `chat` \| `coding` | None | 按下表的分类配额启用六域分桶采样；仅在未显式传 `quotas` 时生效 |
- | `detail` | `abstract` \| `overview` \| `full` \| object | None | 为每条结果请求同一个起始档和最高档；请求档不可用或装不进预算时仍逐档退档而不截断。省略时按类别取默认档（见下）。也可传按类别的对象，如 `{"events":"overview","preferences":"abstract"}`，未列出的类别仍取默认档。`"auto"` 是已废弃的写法，等价于省略 |
--| `dedup_turns` | int | 0 | 跨轮冷却轮数，需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
-+| `dedup_turns` | int | 0 | 冷却窗口，按该会话的召回次数计算（共享流程每次用户提问召回一次）：某次召回返回的 URI 在接下来 N 次召回中跳过；需要 `session_id`；账本存在 `{session_uri}/.recall_log.json` |
- | `exclude_uris` | string[] | [] | 无状态去重兜底，最多 200 条，与 `dedup_turns` 取并集。目录 URI 会排除整棵子树；只想排除已返回的目录节点本身时，回传它的 `.abstract.md` 和 `.overview.md` URI；`dedup_turns` 只冷却原样返回过的 URI |
- | `peer_scope` | `actor` \| `all` | `all` | `actor` 排除其他 peer，但仍保留全局、User 自有和当前 Actor Peer 内容 |
- | `other_peer_penalty` | number \| object | 按类型默认值 | 对其他 peer 结果施加的分数折损 |
-```
-
-**File**: `openviking/retrieve/context_assembler/ledger.py` (modified, +23/-23)
-```diff
-@@ -25,34 +25,22 @@
- MAX_LEDGER_URIS = 500
- 
- 
--def _record_turn(record: Any) -> Optional[int]:
--    """Turn a stored record was written at, or ``None`` when it is unusable.
-+def _record_turn(record: Any, key: str = "turn") -> Optional[int]:
-+    """Turn stored under ``key`` in a record, or ``None`` when it is unusable.
- 
-     The ledger is a file on disk: a half-written or hand-edited record must
-     degrade to "no dedup for that URI", never fail the request that reads it.
-     """
-     if not isinstance(record, dict):
-         return None
-     try:
--        return int(record.get("turn", 0))
-+        return int(record.get(key, 0))
-     except (TypeError, ValueError):
-         return None
- 
- 
--def _resolve_turn(session: Any) -> int:
--    """Monotonic message counter used as the turn clock."""
--    meta = getattr(session, "meta", None)
--    total = getattr(meta, "total_message_count", None) if meta is not None else None
--    live = len(getattr(session, "messages", None) or [])
--    try:
--        total_int = int(total) if total is not None else 0
--    except (TypeError, ValueError):
--        total_int = 0
--    return max(total_int, live)
--
--
- class RecallLedger:
--    """Turn-distance cooldown over URIs already served in this session."""
-+    """Recall-distance cooldown over URIs already served in this session."""
- 
-     def __init__(
-         self,
-@@ -94,7 +82,7 @@ async def load(
-             service=service,
-             ctx=ctx,
-             session_uri=session_uri,
--            turn=_resolve_turn(session),
-+            turn=0,
-             dedup_turns=dedup_turns,
-         )
-         try:
-@@ -117,6 +105,8 @@ async def load(
-             )
-             ledger._data = {}
-             ledger.status = "new"
-+        # The clock counts recalls: each one runs one past the last persisted.
-+        ledger._turn = (_record_turn(ledger._data, "updated_turn") or 0) + 1
-         return ledger
- 
-     @property
-@@ -128,27 +118,37 @@ def _entries(self) -> Dict[str, Any]:
-         return entries if isinstance(entries, dict) else {}
- 
-     def cooled_uris(self) -> Set[str]:
--        """URIs served within the last ``dedup_turns`` turns."""
-+        """URIs served by any of the previous ``dedup_turns`` recalls."""
-         cooled: Set[str] = set()
-         for uri, record in self._entries().items():
-             served_turn = _record_turn(record)
-             if served_turn is None or served_turn > self._turn:
--                # Archive rotation reset the clock; treat the record as expired.
-+                # Only corrupt data puts a record ahead of the clock; treat it as expired.
-                 continue
-             if record.get("detail") == "uri":
-                 # A bare URI carried no content, so the next turn is free to
-                 # serve it again — the entry lost to budget pressure, not to
-                 # the reader having already seen it.
-                 continue
--            if self._turn - served_turn < self._dedup_turns:
-+            if self._turn - served_turn <= self._dedup_turns:
-                 cooled.add(str(uri))
-         return cooled
- 
-     async def record(self, entries: Iterable[Any]) -> None:
--        """Upsert served URIs at the current turn; failures are non-fatal."""
-+        """Persist the current recall turn and any served URIs.
-+
-+        Every recall calls this, even one that served nothing, so the clock
-+        advances once per request instead of once per appended message.
-+        Failures are non-fatal.
-+        """
-         viking_fs = getattr(self._service, "viking_fs", None)
-         if viking_fs is None:
+@@ -1445,17 +1445,18 @@ def _validate_target(target: str) -> None:
+                     "Compile Skill target must be a supported skills namespace"
+                 )
              return
-+        entries = list(entries)
-+        if not entries and not self._entries():
-+            # Nothing to cool: skip the write, so a cold session creates no file
-+            # and an empty recall after a failed read cannot wipe the ledger.
+-        if classification.context_type not in {"resource", "memory"}:
+-            raise InvalidArgumentError(
+-                "Compile target must be a resource, memory, or skills directory"
+-            )
+         if classification.context_type == "memory":
+             if (
+                 classification.content_index is None
+                 or len(parts) <= classification.content_index + 1
+             ):
+                 raise InvalidArgumentError("Compile target must be inside a memory type directory")
+-        elif parts == ["resources"] or (
 +            return
-         stored = dict(self._entries())
-         for entry in entries:
-             uri = str(getattr(entry, "uri", "") or "")
-@@ -158,8 +158,8 @@ async def record(self, entries: Iterable[Any]) -> None:
- 
-         keep_from = self._turn - (self._dedup_turns * 4)
-         turns = {uri: _record_turn(record) for uri, record in stored.items()}
--        # A record ahead of the clock survived an archive rotation and can never
--        # expire on its own; drop it here rather than let it hold a slot.
-+        # A record ahead of the clock (only corrupt data) can never expire on its
-+        # own; drop it here rather than let it hold a slot.
-         pruned = {
-             uri: record
-             for uri, record in stored.items()
-```
-
-**File**: `openviking/retrieve/context_assembler/pipeline.py` (modified, +3/-2)
-```diff
-@@ -240,9 +240,10 @@ async def assemble_context(
-     # A digest that reports no relevant memory blanks the block, so this turn
-     # served nothing: recording those URIs would cool them for `dedup_turns`
-     # turns without the reader ever having seen them, and hold them back from
--    # the later turn they are relevant to.
-+    # the later turn they are relevant to. The ledger still records the empty
-+    # turn so its recall clock advances.
-     served = plan.entries if rewrite_status != "no_relevant" else []
--    if ledger and served:
-+    if ledger:
-         try:
-             await ledger.record(served)
-         except Exception as exc:
-```
-
-**File**: `tests/server/test_api_search_context.py` (modified, +17/-4)
-```diff
-@@ -308,10 +308,12 @@ async def fake_find(**kwargs):
-     assert by_uri[directory_uri]["text"] == "Entities directory: projects, people and software."
- 
- 
-+@pytest.mark.parametrize("dedup_turns", [1, 5])
- async def test_context_mode_dedup_ledger_round_trips_through_agfs(
-     client: httpx.AsyncClient,
-     service,
-     monkeypatch,
-+    dedup_turns,
- ):
-     file_uri = "viking://user/default/memories/events/repeat.md"
-     ctx = RequestContext(user=UserIdentifier.the_default_user("default"), role=Role.ROOT)
-@@ -328,7 +330,7 @@ async def fake_find(**kwargs):
-         "query": "repeat",
-         "mode": "context",
-         "session_id": session_id,
--        "dedup_turns": 3,
-+        "dedup_turns": dedup_turns,
-         "query_expansion": "off",
-     }
- 
-@@ -339,9 +341,20 @@ async def fake_find(**kwargs):
-     ledger = json.loads(await service.viking_fs.read_file(ledger_uri, ctx=ctx))
-     assert file_uri in ledger["entries"]
- 
--    second = await client.post("/api/v1/search/search", json=payload)
--    assert second.json()["result"]["entries"] == []
--    assert second.json()["result"]["stats"]["dedup"]["cooled"] == 1
-+    # The window counts recalls, not messages: a turn appending many messages
-+    # keeps the URI cooled for the next N recalls, and recall N+1 serves it again.
-+    for _ in range(dedup_turns):
-+        for i in range(6):
-+            await client.post(
-+                f"/api/v1/sessions/{session_id}/messages",
-+                json={"role": "user", "content": f"tool output {i}"},
++        if not matches_content_kind(target, "resource"):
++            raise InvalidArgumentError(
++                "Compile target must be a resource, memory, or skills directory"
 +            )
-+        cooled = await client.post("/api/v1/search/search", json=payload)
-+        assert cooled.json()["result"]["entries"] == []
-+        assert cooled.json()["result"]["stats"]["dedup"]["cooled"] == 1
-+
-+    again = await client.post("/api/v1/search/search", json=payload)
-+    assert [entry["uri"] for entry in again.json()["result"]["entries"]] == [file_uri]
++        if parts == ["resources"] or (
+             classification.content_index is not None
+             and len(parts) <= classification.content_index + 1
+         ):
+```
+
+**File**: `openviking/service/compile_targets.py` (modified, +4/-3)
+```diff
+@@ -39,6 +39,7 @@
+     BeforeValidator,
+     ConfigDict,
+     Field,
++    StrictInt,
+     TypeAdapter,
+     ValidationError,
+     WithJsonSchema,
+@@ -216,8 +217,8 @@ def execution_signature(record: Mapping[str, Any]) -> str:
+ class ScheduleTime(TypedDict, total=False):
+     """Beijing wall-clock time. Omit both parts to assign a minute before 04:00."""
+ 
+-    hour: Annotated[int, Field(ge=0, le=23)]
+-    minute: Annotated[int, Field(ge=0, le=59)]
++    hour: Annotated[StrictInt, Field(ge=0, le=23)]
++    minute: Annotated[StrictInt, Field(ge=0, le=59)]
  
  
- async def test_context_mode_first_recall_materializes_session_and_records_ledger(
+ class DailySchedule(ScheduleTime):
+@@ -230,7 +231,7 @@ class WeeklySchedule(ScheduleTime):
+     """Run on one ISO weekday (Monday=1 through Sunday=7), assigned if omitted."""
+ 
+     frequency: Literal["weekly"]
+-    weekday: NotRequired[Annotated[int, Field(ge=1, le=7)]]
++    weekday: NotRequired[Annotated[StrictInt, Field(ge=1, le=7)]]
+ 
+ 
+ UpdateSchedule = Annotated[Union[DailySchedule, WeeklySchedule], Field(discriminator="frequency")]
+```
+
+**File**: `tests/server/test_compile_configurations.py` (modified, +19/-1)
+```diff
+@@ -331,6 +331,17 @@ async def test_creation_rejects_invalid_input_before_side_effects(
+         assert "compile_name" in response.text
+     for args, reason in (
+         ({"auto_update": "false"}, "args.auto_update must be a boolean"),
++        (
++            {
++                "auto_update": True,
++                "update_schedule": {"frequency": "daily", "hour": "2", "minute": 0},
++            },
++            "Invalid update_schedule:",
++        ),
++        (
++            {"auto_update": True, "update_schedule": {"frequency": "weekly", "weekday": True}},
++            "Invalid update_schedule:",
++        ),
+         (
+             {"mode": "full", "changes": {}, "last_compile_time": 1},
+             "Compile execution controls are server-owned: changes, last_compile_time, mode",
+@@ -804,7 +815,14 @@ async def test_compile_admission_rejects_invalid_inputs_before_publication(
+ ):
+     ctx, runtime = await prepare(service, app, monkeypatch)
+     inputs = SAVED_INPUTS if endpoint.endswith("/create") else INPUTS
+-    for target in (SOURCE, f"{SOURCE}/child", "viking://~/memories/experiences/project/"):
++    for target in (
++        SOURCE,
++        f"{SOURCE}/child",
++        "viking://~/memories/experiences/project/",
++        "viking://~/sessions/compile-out",
++        "viking://~/privacy/compile-out",
++        "viking://agent/custom/compile-out",
++    ):
+         response = await client.post(endpoint, json={**inputs, "to": target})
+         assert response.status_code == 400, response.text
+     service.fs.ensure_compile_target.assert_not_awaited()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9297** (closed): feat(tags): preserve case and allow equals in values (@zhoujh01)
-- **PR #9281** (closed): fix(localfs): treat ENOTDIR as absent when reading a file path component (@xixi-box)
-- **PR #9276** (2026-12-11): fix(localfs): preserve directory read errors and parallelize listings (@baojun-zhang)
-- **PR #9275** (2026-12-11): refactor(tasks): remove legacy in-memory delivery guards (@runyunzhou)
-- **PR #9271** (2026-12-11): perf(localfs): remove redundant metadata check from file reads (@baojun-zhang)
-- **PR #9269** (2026-12-11): feat(grep): 在搜索匹配结果中返回完整文件大小 (@hezhang-1216)
+- **PR #9331** (2026-12-14): feat(metrics): 按模型请求刷新 AIMD 窗口并区分模型类型 (@zhoujh01)
+- **PR #9326** (2026-12-14): fix(compile): 收紧输出目录命名空间校验与定时字段整数类型校验 (@qin-ctx)
+- **PR #9322** (2026-12-14): docs: refresh WeChat group QR code (@ZaynJarvis)
+- **PR #9313** (2026-12-13): feat(plugins): expose per-harness plugin_version in channels.json (@yufeng201)
+- **PR #9311** (2026-12-13): docs(superagent): add SuperAgent docs section, 6 design articles, and image lightbox (@krsish)
+- **PR #9305** (2026-12-13): fix(superagent): keep the console reachable, and say how it was not (@openviking-superagent)
 
 ---
 
@@ -1980,66 +1451,42 @@ Co-authored-by: Zhengxiao Wu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. localfs): preserve directory read errors and parallelize listings
+## X. compile): 收紧输出目录命名空间校验与定时字段整数类型校验
 
 **RULE**:
-When implementing operations in `crates/ragfs/src/plugins/localfs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/service/compile_service.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `435740bf`: localfs): preserve directory read errors and parallelize listings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78db1d56`: compile): 收紧输出目录命名空间校验与定时字段整数类型校验. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/plugins/localfs/mod.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/service/compile_service.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-use futures::{StreamExt, TryStreamExt};
-use std::sync::{Arc, LazyLock, Mutex};
-use tokio::sync::Semaphore;
-const SERIAL_METADATA_THRESHOLD: usize = 4;
-const METADATA_IO_BUDGET: usize = 64;
-static METADATA_IO: LazyLock<Arc<Semaphore>> =
-    LazyLock::new(|| Arc::new(Semaphore::new(METADATA_IO_BUDGET)));
-
-/// Hold completed small listings or entries awaiting parallel metadata reads.
-enum DirectoryListing {
-    Ready(Vec<FileInfo>),
-    Pending(Vec<io::Result<fs::DirEntry>>),
-}
-
-    /// Return target file information for `entry`, or None if its target disappeared.
-    fn read_entry_info(entry: fs::DirEntry) -> Result<Option<FileInfo>> {
-        Ok(Self::read_entry_metadata(&entry)?.map(|metadata| FileInfo::new(
-            entry.file_name().to_string_lossy().to_string(),
-            metadata.len(),
-            if metadata.is_dir() { 0o755 } else { 0o644 },
-            metadata.modified().unwrap_or(std::time::SystemTime::UNIX_EPOCH),
-            metadata.is_dir(),
-        )))
-    }
-
-        if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
-        if error.kind() == ErrorKind::IsADirectory {
-    /// Run blocking local filesystem work on Tokio's shared blocking
+from openviking.core.uri_validation import matches_content_kind, validate_request_viking_uri
+            return
+        if not matches_content_kind(target, "resource"):
+            raise InvalidArgumentError(
+                "Compile target must be a resource, memory, or skills directory"
+            )
+        if parts == ["resources"] or (
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-use std::sync::{Arc, Mutex};
-        if error.kind() == std::io::ErrorKind::NotFound {
-        if error.kind() == std::io::ErrorKind::IsADirectory {
-    /// Run blocking local filesystem work on a dedicated thread.
-        let data = fs::read(&local_path).map_err(|e| Self::map_error(path, e))?;
-        let entries = Self::run_blocking_fs(move || {
-            // Check if directory exists
-            if !local_path.exists() {
-                ret
+from openviking.core.uri_validation import validate_request_viking_uri
+        if classification.context_type not in {"resource", "memory"}:
+            raise InvalidArgumentError(
+                "Compile target must be a resource, memory, or skills directory"
+            )
+        elif parts == ["resources"] or (
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `435740bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78db1d56` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

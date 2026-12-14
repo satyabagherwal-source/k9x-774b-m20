@@ -18847,3 +18847,7 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a726e010` | Multi-dimensional audit evidence | 2026-12-14T06:08:19.566Z |
 | `learn-dom-d-d7231362` | `project://cilium-cilium` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-14T06:09:03.675Z |
 | `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-14T06:20:59.220Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T06:34:34.152Z |
+| `learn-github-joreilly-peopleinspace` | `https://github.com/joreilly/PeopleInSpace` | `42f3d94e` | Multi-dimensional audit evidence | 2026-12-14T06:34:41.853Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `a8c32a78` | Multi-dimensional audit evidence | 2026-12-14T06:34:46.353Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `78db1d56` | Multi-dimensional audit evidence | 2026-12-14T06:34:49.347Z |

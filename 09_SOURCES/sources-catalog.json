@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
-    "lastHarvestedAt": "2026-12-12T11:15:12.631Z",
+    "contentHash": "a20548a02f4804c463ac454f06d48dc495b45141ba3e729612aa1fbdde1eaee4",
+    "lastHarvestedAt": "2026-12-14T06:34:34.152Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "435740bf",
+    "sourceVersion": "78db1d56",
     "license": "AGPL-3.0",
-    "contentHash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
-    "lastHarvestedAt": "2026-12-12T11:10:39.970Z",
+    "contentHash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
+    "lastHarvestedAt": "2026-12-14T06:34:49.347Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "0818c00e",
+    "sourceVersion": "a8c32a78",
     "license": "AGPL-3.0",
-    "contentHash": "941f3ea17070a66ea622fc7cd35c5a460f8b797638e52652ac18cb1dc322197c",
-    "lastHarvestedAt": "2026-12-11T17:25:37.208Z",
+    "contentHash": "069b5366af64e10c14eeb0736cba18cb87cb866b59136494b88eb44e2499adf0",
+    "lastHarvestedAt": "2026-12-14T06:34:46.353Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -7193,10 +7193,10 @@
     "repository": "joreilly/PeopleInSpace",
     "platform": "github",
     "sourceUrl": "https://github.com/joreilly/PeopleInSpace",
-    "sourceVersion": "def72752",
+    "sourceVersion": "42f3d94e",
     "license": "Apache-2.0",
-    "contentHash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
-    "lastHarvestedAt": "2026-12-12T10:56:56.112Z",
+    "contentHash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
+    "lastHarvestedAt": "2026-12-14T06:34:41.853Z",
     "learningId": "learn-github-joreilly-peopleinspace"
   },
   "valeriansaliou-sonic": {

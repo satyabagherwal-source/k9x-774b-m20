@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T05:41:35.638Z",
+  "updated_at": "2026-12-14T06:34:54.927Z",
   "stats": {
-    "total_discovered": 18128,
-    "approved_pending_harvest": 17249,
+    "total_discovered": 18132,
+    "approved_pending_harvest": 17253,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17175,
+      "COMMUNITY_AND_EXPERT": 17179,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -392693,6 +392693,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
         "fileName": "fabio-rovai-open-ontologies-learnings.md"
+      }
+    },
+    "SRC-A38627553D89": {
+      "id": "SRC-A38627553D89",
+      "url": "https://aka.ms/WinSDKProjectURL",
+      "title": "https://aka.ms/WinSDKProjectURL",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:34:54.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+        "fileName": "joreilly-peopleinspace-learnings.md"
+      }
+    },
+    "SRC-1D0C726ADCA2": {
+      "id": "SRC-1D0C726ADCA2",
+      "url": "https://developer.mend.io/api/mc/badges/age/nuget/Microsoft.Windows.SDK.BuildTools/10.0.28000.3231?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/nuget/Microsoft.Windows.SDK.BuildTools/10.0.28000.3231?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:34:54.556Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+        "fileName": "joreilly-peopleinspace-learnings.md"
+      }
+    },
+    "SRC-2AE2CEF3ED37": {
+      "id": "SRC-2AE2CEF3ED37",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/nuget/Microsoft.Windows.SDK.BuildTools/10.0.28000.2957/10.0.28000.3231?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/nuget/Microsoft.Windows.SDK.BuildTools/10.0.28000.2957/10.0.28000.3231?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:34:54.723Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+        "fileName": "joreilly-peopleinspace-learnings.md"
+      }
+    },
+    "SRC-FA74F63FF60C": {
+      "id": "SRC-FA74F63FF60C",
+      "url": "https://developer.mend.io/github/joreilly/PeopleInSpace",
+      "title": "https://developer.mend.io/github/joreilly/PeopleInSpace",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:34:54.927Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+        "fileName": "joreilly-peopleinspace-learnings.md"
       }
     }
   }

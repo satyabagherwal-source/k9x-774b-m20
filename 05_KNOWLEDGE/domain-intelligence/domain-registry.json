@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T06:21:14.604Z",
+  "last_updated": "2026-12-14T06:34:57.925Z",
   "total_records": 4037,
   "domains": {
     "A": {
@@ -10614,8 +10614,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "b28cdade462370c8c436cb21a00548ccf2873b5c1416dfcbb807c0278d842d2d",
-      "created_at": "2026-12-12T11:10:40.616Z"
+      "content_hash": "41505ae78095619044bcfd6da56c137ce4c999140c3b72fcbe9e4df5e7d6aced",
+      "created_at": "2026-12-14T06:34:49.999Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -14751,8 +14751,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "b9b47dbc14f6efa3c46bd65b99be600a13243adb620387b924146a1f13cccbb7",
-      "created_at": "2026-12-11T17:25:37.843Z"
+      "content_hash": "0df72e815d3a029e093af967bf3f2dfcab097d4cbba7c88b187d868552b2f8f3",
+      "created_at": "2026-12-14T06:34:46.983Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -19102,8 +19102,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-research-knowledge-intelligence-autotru.md",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "content_hash": "8040e52b7d48df503481b2afb4e7632be721d82565364a6f8c70a418d1b7cc7d",
-      "created_at": "2026-12-06T03:35:35.333Z"
+      "content_hash": "602c0f2db3dd2c163a864df48278af0747524852c6e064e29b5d6d5dd0883af0",
+      "created_at": "2026-12-14T06:34:34.482Z"
     },
     "domain_intelligence-architecture-intelligence-meta-folly-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meta-folly-core-invariants",
@@ -19189,8 +19189,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-research-knowledge-intelligen.md",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
-      "content_hash": "082905cb7c7c0fcbbc9c838862b15a8eb398e4fee1260f36f2846101ea2c86ea",
-      "created_at": "2026-12-06T03:35:48.159Z"
+      "content_hash": "08526a19c15ff83be16f0480718559c8cc3dd0d15e818283665b5387584be8c1",
+      "created_at": "2026-12-14T06:34:53.661Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -24495,8 +24495,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "295d32bb17bec052d9203ae4bfd3c027c2f5fffec3e657a9143d25cfbe880685",
-      "created_at": "2026-12-11T17:26:20.021Z"
+      "content_hash": "8685d94142a4a5c802800150ec1bc7bcc601ca43d451294b7df5561e57e8b90b",
+      "created_at": "2026-12-14T06:34:57.925Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -69029,8 +69029,8 @@
       "title": "Architecture Intelligence: joreilly/PeopleInSpace Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-architecture-intelligence-joreilly-peopleinspace-core-inv.md",
       "repository": "joreilly/PeopleInSpace",
-      "content_hash": "34fea1a8d6e3063afebf22e8d37d0989ae39f922b3c75d9157c8438b806d4085",
-      "created_at": "2026-12-12T10:56:56.689Z"
+      "content_hash": "12df783033c8a6f383cf4d676e5f6eeed92e10b45d4ed6786b5d08920f1323eb",
+      "created_at": "2026-12-14T06:34:42.507Z"
     },
     "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants",
@@ -69038,8 +69038,8 @@
       "title": "Architecture Intelligence: joreilly-peopleinspace-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-learnings-architecture-intelligence-joreilly-peopleinspac.md",
       "repository": "joreilly-peopleinspace-learnings",
-      "content_hash": "48854dbbe180d6817aa17c9935701d7e363a4b44c7b77726d6b9a8fd5d26cdf7",
-      "created_at": "2026-12-12T10:57:03.111Z"
+      "content_hash": "5902b77d17d33bdc83d97ba418ac0169999f0ad64219e5cbb84737e7a32c1b7d",
+      "created_at": "2026-12-14T06:34:55.608Z"
     },
     "DOM-H-ED8ECAA8": {
       "record_id": "DOM-H-ED8ECAA8",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T06:20:59.228Z",
+  "last_updated": "2026-12-14T06:34:49.357Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -155,14 +155,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "content_hash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
-      "verified_at": "2026-12-12T11:15:12.640Z",
+      "content_hash": "a20548a02f4804c463ac454f06d48dc495b45141ba3e729612aa1fbdde1eaee4",
+      "verified_at": "2026-12-14T06:34:34.161Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T11:15:12.640Z"
+      "last_updated": "2026-12-14T06:34:34.161Z"
     },
     "LiquidAI/d1-3B": {
       "repository": "LiquidAI/d1-3B",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
-      "verified_at": "2026-12-12T11:10:39.979Z",
+      "content_hash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
+      "verified_at": "2026-12-14T06:34:49.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T11:10:39.979Z"
+      "last_updated": "2026-12-14T06:34:49.356Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "941f3ea17070a66ea622fc7cd35c5a460f8b797638e52652ac18cb1dc322197c",
-      "verified_at": "2026-12-11T17:25:37.216Z",
+      "content_hash": "069b5366af64e10c14eeb0736cba18cb87cb866b59136494b88eb44e2499adf0",
+      "verified_at": "2026-12-14T06:34:46.362Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:25:37.216Z"
+      "last_updated": "2026-12-14T06:34:46.362Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -10836,14 +10836,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-peopleinspace",
-      "content_hash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
-      "verified_at": "2026-12-12T10:56:56.121Z",
+      "content_hash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
+      "verified_at": "2026-12-14T06:34:41.862Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:56:56.121Z"
+      "last_updated": "2026-12-14T06:34:41.862Z"
     },
     "valeriansaliou/sonic": {
       "repository": "valeriansaliou/sonic",

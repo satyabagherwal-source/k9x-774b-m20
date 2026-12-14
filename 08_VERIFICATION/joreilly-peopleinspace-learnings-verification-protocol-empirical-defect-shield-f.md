@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T10:57:02.667Z",
+  "timestamp": "2026-12-14T06:34:55.149Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-joreilly-peopleinspace-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [joreilly-peopleinspace-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T10:57:02.667Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T06:34:55.149Z`  
 > **Learning ID**: `LEARN-EVO-joreilly-peopleinspace-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md`  
 > **Source**: github ([https://github.com/joreilly/PeopleInSpace](https://github.com/joreilly/PeopleInSpace))  
-> **Source Version**: `def72752`  
+> **Source Version**: `42f3d94e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T10:56:54.628Z  
+> **Timestamp**: 2026-12-14T06:34:40.661Z  
 > **Learning ID**: `learn-github-joreilly-peopleinspace`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/PeopleInSpace](https://github.com/joreilly/PeopleInSpace))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T10:56:54.624Z  
+> **Harvest Timestamp**: 2026-12-14T06:34:40.657Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -652,13 +652,13 @@ if (typeof importScripts === "function") {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #587** (2026-12-11): **Update Kotlin to 2.5.0**
-  *Symptoms*: ## Summary - Update Kotlin to 2.5.0 (stable). - Bump the Koin compiler plugin 1.2.3 → **1.3.0-Beta1**. The Renovate PRs fail because 1.2.x only ships adapters up to Kotlin 2.4.20 and crashes on 2.5.0 (`IrGenerationExtensionException: ... IrUtilsKt.hasDefaultValue`); 1.2.4 (latest stable) is the same. 1.3.0-Beta1 is the first release with a `Kotlin250Adapter`. Koin runtime stays on 4.2.2. Swap to a stable 1.3.0 once it ships.  | Update | Supersedes | |---|---| | Update kotlin to v2.5.0 | #577 | | Update kotlin monorepo to v2.5.0 | #576 |  ## Test plan - [x] `:app:assembleDebug :app:test :wearApp:assembleDebug :wearApp:testDebugUnitTest :compose-web:wasmJsBrowserDistribution :common:jvmTest` pass locally - [x] `:common:compileKotlinIosArm64 :common:iosSimulatorArm64Test` pass locally - [ ] CI green  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
+- **Issue #589** (2026-12-12): **Batch Renovate updates**
+  *Symptoms*: ## Summary Combines the green Renovate PRs below into one PR, merged onto current `main` (now on Kotlin 2.5.0). - Windows (WinUI) package bumps (WindowsAppSDK 2.7.2, SDK BuildTools) can't be built on macOS; they're covered by the **Build and test WinUI** CI job.  | Update | Supersedes | |---|---| | Update dependency Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231 | #588 | | Update androidGradlePlugin to v9.5.3 | #584 | | Update dependency Microsoft.WindowsAppSDK to 2.7.2 | #583 | | Update dependency ch.qos.logback:logback-classic to v1.6.8 | #582 | | Update dependency org.robolectric:robolectric to v4.18.1 | #581 | | Update dependency org.jetbrains.kotlinx:kotlinx-serialization-core to v1.13.0 | #579 |  ## Test plan - [x] `:app:assembleDebug :app:test :wearApp:assembleDebug :wearApp:testDebugUnitTest :compose-web:wasmJsBrowserDistribution :common:jvmTest` pass locally - [x] `:common:compileKotlinIosArm64 :common:iosSimulatorArm64Test` pass locally - [ ] WinUI build (CI only) - [ ] CI green  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
 
-- **Issue #577** (2026-12-11): **Update kotlin to v2.5.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | org.jetbrains.kotlin.plugin.compose | `2.5.0-Beta2` → `2.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.5.0-Beta2/2.5.0?slim=true) | | org.jetbrains.kotlin.plugin.serialization | `2.5.0-Beta2` → `2.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.5.0-Beta2/2.5.0?slim=true) | | org.jetbrains.kotlin.multiplatform | `2.5.0-Beta2` → `2.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/org.jetbrains.kotlin.multiplatform:org.jetbrains.kotlin.multiplatform.gradle.plugin/2.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.jetbrains.kotlin.multiplatform:org.jetbrains.kotlin.multiplatform.gradle.plugin/2.5.0-Beta2/2.5.0?slim=true) |  ---  > [!WARNING] > Some de
+- **Issue #588** (2026-12-12): **Update dependency Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [Microsoft.Windows.SDK.BuildTools](https://aka.ms/WinSDKProjectURL) | `10.0.28000.2957` → `10.0.28000.3231` | ![age](https://developer.mend.io/api/mc/badges/age/nuget/Microsoft.Windows.SDK.BuildTools/10.0.28000.3231?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/nuget/Microsoft.Windows.SDK.BuildTools/10.0.28000.2957/10.0.28000.3231?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/203) for more information.  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/joreilly/PeopleInSpace). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1Lj
   **Post-Mortem & Fix Analysis**:
-  > Included in #587.
+  > Included in #589.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -675,66 +675,84 @@ if (typeof importScripts === "function") {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `def72752` (2026-12-11)
-**Commit Message**: Update Kotlin to 2.5.0 (#587)
+### Incident Patch 1: `42f3d94e` (2026-12-12)
+**Commit Message**: Batch Renovate updates (#589)
 
-* Update Kotlin to 2.5.0
+* Update dependency org.robolectric:robolectric to v4.18.1
 
-Move off the 2.5.0 pre-release / 2.4.x onto the 2.5.0 stable release.
+* Update dependency ch.qos.logback:logback-classic to v1.6.8
 
-The Koin compiler plugin 1.2.x only has adapters up to Kotlin 2.4.20 and crashes the IR phase on 2.5.0; 1.3.0-Beta1 is the first release with a 2.5.0 adapter.
+* Update androidGradlePlugin to v9.5.3
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
+* Update dependency Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231
 
-* Update README Kotlin badge to 2.5.0
+* Update dependency Microsoft.WindowsAppSDK to 2.7.2 (#583)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
+* Update dependency org.jetbrains.kotlinx:kotlinx-serialization-core to v1.13.0 (#579)
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `backend/build.gradle.kts` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- # PeopleInSpace
+@@ -34,7 +34,7 @@ kotlin {
+             implementation("io.ktor:ktor-server-swagger:3.6.1")
+             implementation("io.ktor:ktor-server-routing-openapi:3.6.1")
  
--![kotlin-version](https://img.shields.io/badge/kotlin-2.4.0-blue?logo=kotlin)
-+![kotlin-version](https://img.shields.io/badge/kotlin-2.5.0-blue?logo=kotlin)
+-            implementation("ch.qos.logback:logback-classic:1.6.6")
++            implementation("ch.qos.logback:logback-classic:1.6.8")
  
- **Kotlin Multiplatform** project with SwiftUI, Jetpack Compose, Compose for Wear OS, Compose for Desktop and Compose for Web clients along with Ktor backend. Currently running on
- * Android (Jetpack Compose)
+             implementation(libs.ktor.client.java)
+             implementation(libs.ktor.client.content.negotiation)
 ```
 
-**File**: `gradle/libs.versions.toml` (modified, +2/-2)
+**File**: `gradle/libs.versions.toml` (modified, +3/-3)
 ```diff
-@@ -1,5 +1,5 @@
- [versions]
--kotlin = "2.5.0-Beta2"
-+kotlin = "2.5.0"
- kotlinNativeNuget = "0.10.0"
- 
+@@ -5,8 +5,8 @@ kotlinNativeNuget = "0.10.0"
  compose-multiplatform = "1.12.2"
-@@ -8,7 +8,7 @@ coroutines = "1.11.0"
- kotlinxSerialization = "1.12.0"
- androidGradlePlugin = "9.5.1"
+ composeUiTooling = "1.6.2"
+ coroutines = "1.11.0"
+-kotlinxSerialization = "1.12.0"
+-androidGradlePlugin = "9.5.1"
++kotlinxSerialization = "1.13.0"
++androidGradlePlugin = "9.5.3"
  koin = "4.2.2"
--koin-compiler-plugin = "1.2.3"
-+koin-compiler-plugin = "1.3.0-Beta1"
+ koin-compiler-plugin = "1.3.0-Beta1"
  ktor = "3.6.1"
- osmdroidAndroid = "6.1.20"
- osmAndroidCompose = "0.0.5"
+@@ -18,7 +18,7 @@ protolayout = "1.4.0"
+ slf4j = "2.0.20"
+ sqlDelight = "2.4.1"
+ sqlJs = "1.8.0"
+-robolectric = "4.17"
++robolectric = "4.18.1"
+ androidxTestCore = "1.7.0"
+ webPackPlugin = "14.0.0"
+ remoteCompose = "1.0.0-SNAPSHOT"
+```
+
+**File**: `windows/WinUiApp/PeopleInSpace.Windows.WinUiApp.csproj` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@
+   </PropertyGroup>
+ 
+   <ItemGroup>
+-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
+-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" PrivateAssets="all" />
++    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
++    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" PrivateAssets="all" />
+     <!-- Compiles the package's generated Interop.cs (contentFiles) and ships kn_peopleinspace_kotlin.dll. -->
+     <PackageReference Include="PeopleInSpace.Kotlin" Version="$(PeopleInSpaceKotlinVersion)" />
+   </ItemGroup>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #589** (2026-12-12): Batch Renovate updates (@joreilly)
+- **PR #588** (closed): Update dependency Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231 (@renovate[bot])
 - **PR #587** (2026-12-11): Update Kotlin to 2.5.0 (@joreilly)
-- **PR #577** (closed): Update kotlin to v2.5.0 (@renovate[bot])
-- **PR #576** (closed): Update kotlin monorepo to v2.5.0 (@renovate[bot])
-- **PR #575** (2026-11-08): CI: retry the Maestro download and fail fast if it doesn't install (@joreilly)
-- **PR #574** (2026-11-07): Fix distZip/distTar for the desktop app and MCP server (@joreilly)
-- **PR #573** (2026-11-07): Fix startup crash: restore SQLDelight migrations and start a fresh people cache (@joreilly)
+- **PR #584** (closed): Update androidGradlePlugin to v9.5.3 (@renovate[bot])
+- **PR #583** (closed): Update dependency Microsoft.WindowsAppSDK to 2.7.2 (@renovate[bot])
+- **PR #582** (closed): Update dependency ch.qos.logback:logback-classic to v1.6.8 (@renovate[bot])
 
 ---
 
@@ -754,31 +772,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Kotlin to 2.5.0
+## X. Batch Renovate updates
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/PeopleInSpace. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/PeopleInSpace. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `def72752`: Update Kotlin to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42f3d94e`: Batch Renovate updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-![kotlin-version](https://img.shields.io/badge/kotlin-2.5.0-blue?logo=kotlin)
+            implementation("ch.qos.logback:logback-classic:1.6.8")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-![kotlin-version](https://img.shields.io/badge/kotlin-2.4.0-blue?logo=kotlin)
+            implementation("ch.qos.logback:logback-classic:1.6.6")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `def72752` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42f3d94e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

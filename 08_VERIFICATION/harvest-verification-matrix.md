@@ -18814,3 +18814,7 @@
 | `CYCLE-20261214-G1GO` | `2026-12-14T06:08:19.560Z` | `cilium/cilium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cilium-cilium-learnings.md` | Yes (`a01bab7c...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T06:09:03.675Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D7231362` [Domain D] | Yes (`cb63ff27...`) |
 | `CYCLE-20261214-WBM8` | `2026-12-14T06:20:59.216Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`4031b154...`) |
+| `CYCLE-20261214-DSF6` | `2026-12-14T06:34:34.146Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | Yes (`a20548a0...`) |
+| `CYCLE-20261214-DYD3` | `2026-12-14T06:34:41.847Z` | `joreilly/PeopleInSpace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 4285` | Yes (`33b55723...`) |
+| `CYCLE-20261214-E1U3` | `2026-12-14T06:34:46.347Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13924` | Yes (`069b5366...`) |
+| `CYCLE-20261214-E459` | `2026-12-14T06:34:49.341Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13925` | Yes (`7023196b...`) |
