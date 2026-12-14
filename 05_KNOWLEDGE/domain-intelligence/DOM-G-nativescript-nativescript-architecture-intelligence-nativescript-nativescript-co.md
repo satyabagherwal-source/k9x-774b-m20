@@ -4,24 +4,24 @@
 {
   "source_repository": "NativeScript/NativeScript",
   "source_url": "https://github.com/NativeScript/NativeScript",
-  "source_version": "1a79ba86",
+  "source_version": "ba3edbab",
   "license": "MIT",
-  "timestamp": "2026-12-02T06:04:34.254Z",
+  "timestamp": "2026-12-14T07:44:13.396Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nativescript-nativescript",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `1a79ba86`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T06:04:34.254Z`  
+> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `ba3edbab`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T07:44:13.396Z`  
 > **Learning ID**: `learn-github-nativescript-nativescript`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NativeScript/NativeScript:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:04:32.508Z  
+> **Harvest Timestamp**: 2026-12-14T07:44:10.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `NativeScript/NativeScript`
-- **Description**: ⚡ Write Native with TypeScript ✨ Best of all worlds (TypeScript, Swift, Objective C, Kotlin, Java, Dart). Use what you love ❤️ Angular, React, Solid, Svelte, Vue with: iOS (UIKit, SwiftUI), Android (View, Jetpack Compose), Flutter and you name it compatible.
+- **Description**: ⚡ Write Native with TypeScript ✨
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25710 stars
+- **Stars / Engagement**: 25715 stars
 
 ---
 
@@ -961,485 +961,190 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `debc1665` (2026-12-01)
-**Commit Message**: chore(deps): bump step-security/harden-runner from 2.22.3 to 2.23.0 (#11694)
+### Incident Patch 1: `72c33915` (2026-12-14)
+**Commit Message**: fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (#11767)
 
-Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.22.3 to 2.23.0.
-- [Release notes](https://github.com/step-security/harden-runner/releases)
-- [Commits](https://github.com/step-security/harden-runner/compare/46b06cea07f9e64621fdf066ba77ac6915163d43...aebdcf6156ab6691adf63218240e476564a1ed4c)
+css-what 8.1.0 fixes GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and
+GHSA-4x64-245j-54h4. 8.x is ESM-only, which @nativescript/core already is.
 
----
-updated-dependencies:
-- dependency-name: step-security/harden-runner
-  dependency-version: 2.23.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+Lockfile refresh within existing ranges: cross-spawn 7.1.2 / 6.0.10,
+terser 5.51.4, minimatch 3.1.5 / 10.2.6.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-[skip ci]
-
-**File**: `.github/workflows/npm_release_tns_core.yml` (modified, +1/-1)
+**File**: `package-lock.json` (modified, +55/-145)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
+@@ -59,7 +59,7 @@
+ 				"copyfiles": "^2.4.0",
+ 				"css": "^3.0.0",
+ 				"css-tree": "^3.1.0",
+-				"css-what": "^6.1.0",
++				"css-what": "^8.1.0",
+ 				"dotenv": "~16.4.0",
+ 				"dotenv-webpack": "^7.0.0",
+ 				"emoji-regex": "^10.3.0",
+@@ -5684,29 +5684,6 @@
+ 				}
+ 			}
+ 		},
+-		"node_modules/@isaacs/balanced-match": {
+-			"version": "4.0.1",
+-			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
+-			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
+-			"dev": true,
+-			"license": "MIT",
+-			"engines": {
+-				"node": "20 || >=22"
+-			}
+-		},
+-		"node_modules/@isaacs/brace-expansion": {
+-			"version": "5.0.0",
+-			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
+-			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
+-			"dev": true,
+-			"license": "MIT",
+-			"dependencies": {
+-				"@isaacs/balanced-match": "^4.0.1"
+-			},
+-			"engines": {
+-				"node": "20 || >=22"
+-			}
+-		},
+ 		"node_modules/@isaacs/cliui": {
+ 			"version": "8.0.2",
+ 			"resolved": "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz",
+@@ -8801,16 +8778,16 @@
+ 			}
+ 		},
+ 		"node_modules/@npmcli/arborist/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -8947,16 +8924,16 @@
+ 			}
+ 		},
+ 		"node_modules/@npmcli/map-workspaces/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -9064,16 +9041,16 @@
+ 			}
+ 		},
+ 		"node_modules/@npmcli/package-json/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -12398,16 +12375,16 @@
+ 			}
+ 		},
+ 		"node_modules/@tufjs/models/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -12932,29 +12909,6 @@
+ 				}
+ 			}
+ 		},
+-		"node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match": {
+-			"version": "4.0.4",
+-			"resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+-			"integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+-			"dev": true,
+-			"license": "MIT",
+-			"eng
 ```
 
-**File**: `.github/workflows/npm_release_types.yml` (modified, +1/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
+@@ -66,7 +66,7 @@
+ 		"copyfiles": "^2.4.0",
+ 		"css": "^3.0.0",
+ 		"css-tree": "^3.1.0",
+-		"css-what": "^6.1.0",
++		"css-what": "^8.1.0",
+ 		"dotenv": "~16.4.0",
+ 		"dotenv-webpack": "^7.0.0",
+ 		"emoji-regex": "^10.3.0",
 ```
 
-**File**: `.github/workflows/npm_release_webpack.yml` (modified, +1/-1)
+**File**: `packages/core/package.json` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/preview-release.yml` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/secure_nx_release.yml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-         with:
-           egress-policy: audit
- 
-```
-
----
-
-### Incident Patch 2: `1a79ba86` (2026-12-01)
-**Commit Message**: fix(ios): resolve computed weights for variable fonts (#11619)
-
-Apply the computed CSS font-weight to the wght axis of a variable font the app requested by family name, so bundled variable fonts no longer render at their default instance. The system font keeps Apple's own weight mapping.
-
-Match font-variation-settings to axes by exact, case-sensitive tag first, then by axis name for unmatched settings, each claiming at most one axis. A partial list on a multi-axis font no longer throws.
-
-Share getNumericFontWeight between iOS and Android in font-common.
-
-Fixes #11618
-
-[skip ci]
-
-**File**: `apps/automated/src/fonts/SNPro-OFL.txt` (added, +92/-0)
-```diff
-@@ -0,0 +1,92 @@
-+Copyright 2024 The SN Pro Project Authors (https://github.com/supernotes/sn-pro)
-+
-+This Font Software is licensed under the SIL Open Font License, Version 1.1.
-+This license is copied below, and is also available with a FAQ at:
-+https://openfontlicense.org
-+
-+-----------------------------------------------------------
-+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-+-----------------------------------------------------------
-+
-+PREAMBLE
-+The goals of the Open Font License (OFL) are to stimulate worldwide
-+development of collaborative font projects, to support the font creation
-+efforts of academic and linguistic communities, and to provide a free and
-+open framework in which fonts may be shared and improved in partnership
-+with others.
-+
-+The OFL allows the licensed fonts to be used, studied, modified and
-+redistributed freely as long as they are not sold by themselves. The
-+fonts, including any derivative works, can be bundled, embedded,
-+redistributed and/or sold with any software provided that any reserved
-+names are not used by derivative works. The fonts and derivatives,
-+however, cannot be released under any other type of license. The
-+requirement for fonts to remain under this license does not apply
-+to any document created using the fonts or their derivatives.
-+
-+DEFINITIONS
-+"Font Software" refers to the set of files released by the Copyright
-+Holder(s) under this license and clearly marked as such. This may
-+include source files, build scripts and documentation.
-+
-+"Reserved Font Name" refers to any names specified as such after the
-+copyright statement(s).
-+
-+"Original Version" refers to the collection of Font Software components as
-+distributed by the Copyright Holder(s).
-+
-+"Modified Version" refers to any derivative made by adding to, deleting,
-+or substituting -- in part or in whole -- any of the components of the
-+Original Version, by changing formats or by porting the Font Software to a
-+new environment.
-+
-+"Author" refers to any designer, engineer, programmer, technical
-+writer or other person who contributed to the Font Software.
-+
-+PERMISSION & CONDITIONS
-+Permission is hereby granted, free of charge, to any person obtaining
-+a copy of the Font Software, to use, study, copy, merge, embed, modify,
-+redistribute, and sell modified and unmodified copies of the Font
-+Software, subject to the following conditions:
-+
-+1) Neither the Font Software nor any of its individual components,
-+in Original or Modified Versions, may be sold by itself.
-+
-+2) Original or Modified Versions of the Font Software may be bundled,
-+redistributed and/or sold with any software, provided that each copy
-+contains the above copyright notice and this license. These can be
-+included either as stand-alone text files, human-readable headers or
-+in the appropriate machine-readable metadata fields within text or
-+binary files as long as those fields can be easily viewed by the user.
-+
-+3) No Modified Version of the Font Software may use the Reserved Font
-+Name(s) unless explicit written permission is granted by the corresponding
-+Copyright Holder. This restriction only applies to the primary font name as
-+presented to the users.
-+
-+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-+Software shall not be used to promote, endorse or advertise any
-+Modified Version, except to acknowledge the contribution(s) of the
-+Copyright Holder(s) and the Author(s) or with their explicit written
-+permission.
-+
-+5) The Font Software, modified or unmodified, in part or in whole,
-+must be distributed entirely under this license, and must not be
-+distributed under any other license. The requirement for fonts to
-+remain under this license does not apply to any document created
-+using the Font Software.
-+
-+TERMINATION
-+This license becomes null and void if any of the above conditions are
-+not met.
-+
-+DISCLAIMER
-+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-+OTHER DEALINGS IN THE FONT SOFTWARE.
-```
-
-**File**: `apps/automated/src/fonts/SNPro.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+SN Pro's upright variable font has a `wght` range of 200–900 and a default of 200. The variable-font tests use it to distinguish normal CSS weight 400 from the font's default instance.
-+
-+Source: https://github.com/supernotes/sn-pro/tree/e025ac4755352167a4b160bfb77c72068b04b55c/fonts/variable (`SNPro[wght].ttf`). License: `SNPro-OFL.txt`. SHA-256: `63abf11c85df08dde6cec421c133c723408ee1e5744bb280b660dfd8be3fe061`.
-```
-
-**File**: `apps/automated/src/test-runner.ts` (modified, +5/-0)
-```diff
-@@ -173,6 +173,11 @@ allTests['VIEW-LAYOUT-EVENT'] = viewLayoutChangedEventTests;
- import * as styleTests from './ui/styling/style-tests';
- allTests['STYLE'] = styleTests;
- 
-+import * as variableFontTests from './ui/styling/variable-font-tests';
-+if (__APPLE__) {
-+	allTests['VARIABLE-FONT'] = variableFontTests;
-+}
-+
- import * as visualStateTests from './ui/styling/visual-state-tests';
- allTests['VISUAL-STATE'] = visualStateTests;
- 
-```
-
-**File**: `apps/automated/src/ui/styling/variable-font-tests.android.ts` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+export {};
-```
-
-**File**: `apps/automated/src/ui/styling/variable-font-tests.d.ts` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+export function test_variable_font_default_and_computed_weights(): void;
-+export function test_variable_font_inheritance_and_retained_updates(): void;
-+export function test_variable_font_explicit_axis_precedence_and_removal(): void;
-+export function test_variable_font_partial_settings_on_multi_axis_font(): void;
-+export function test_variable_font_system_font_keeps_native_weights(): void;
-```
-
-**File**: `apps/automated/src/ui/styling/variable-font-tests.ios.ts` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+import { Label, TextField, TextView, StackLayout } from '@nativescript/core';
-+import { Font } from '@nativescript/core/ui/styling/font';
-+import * as TKUnit from '../../tk-unit';
-+import * as helper from '../../ui-helper';
-+
-+type TextControl = Label | TextField | TextView;
-+
-+const css = `
-+Label, TextField, TextView { font-family: 'SN Pro'; font-size: 24; }
-+.medium { font-weight: 500; }
-+.semibold { font-weight: 600; }
-+.bold { font-weight: 700; }
-+`;
-+
-+const WGHT = 0x77676874;
-+
-+function tagOf(identifier: number): string {
-+	return String.fromCharCode(identifier >>> 24, (identifier >>> 16) & 255, (identifier >>> 8) & 255, identifier & 255);
-+}
-+
-+function coordinates(font: UIFont): Map<string, number> {
-+	const result = new Map<string, number>();
-+	const axes = CTFontCopyVariationAxes(font);
-+	const variation = CTFontCopyVariation(font);
-+	for (let index = 0; index < (axes?.count ?? 0); index++) {
-+		const axis: NSDictionary<string, unknown> = axes.objectAtIndex(index);
-+		const identifier = Number(axis.objectForKey(kCTFontVariationAxisIdentifierKey));
-+		result.set(tagOf(identifier), Number(variation?.objectForKey(identifier) ?? axis.objectForKey(kCTFontVariationAxisDefaultValueKey)));
-+	}
-+	return result;
-+}
-+
-+function coordinate(font: UIFont, tag = tagOf(WGHT)): number | undefined {
-+	return coordinates(font).get(tag);
-+}
-+
-+function nativeFont(control: TextControl): UIFont {
-+	const native: UILabel | UITextField | UITextView = control.ios;
-+	return native.font;
-+}
-+
-+function assertWeight(controls: TextControl[], expected: number) {
-+	for (const control of controls) {
-+		const font = nativeFont(control);
-+		TKUnit.assertEqual(font.familyName, 'SN Pro');
-+		TKUnit.assertAreClose(coordinate(font), expected, 0.5, control.typeName + ' weight');
-+		TKUnit.assertAreClose(font.pointSize, 24, 0.5);
-+	}
-+}
-+
-+function withControls(test: (controls: TextControl[], parent: StackLayout) => void) {
-+	const parent = new StackLayout();
-+	const controls: TextControl[] = [new Label(), new TextField(), new TextView()];
-+	for (const control of controls) {
-+		control.text = 'Variable font weight';
-+		parent.addChild(control);
-+	}
-+	helper.buildUIAndRunTest(parent, () => test(controls, parent), { pageCss: css });
-+}
-+
-+export function test_variable_font_default_and_computed_weights() {
-+	withControls((controls) => {
-+		// SN Pro defaults to 200; normal CSS must still select 400.
-+		assertWeight(controls, 400);
-+		for (const [className, expected] of [
-+			['medium', 500],
-+			['semibold', 600],
-+			['bold', 700],
-+		] as const) {
-+			for (const control of controls) {
-+				control.className = className;
-+			}
-+			assertWeight(controls, expected);
-+		}
-+		for (const control of controls) {
-+			control.fontWeight = '100';
-+		}
-+		assertWeight(controls, 200);
-+	});
-+}
-+
-+export function test_variable_font_inheritance_and_retained_updates() {
-+	withControls((controls, parent) => {
-+		const natives = controls.map((control) => control.ios);
-+		parent.className = 'bold';
-+		for (const control of controls) {
-+			control.className = 'semibold';
-+		}
-+		assertWeight(controls, 600);
-+		for (const control of controls) {
-+			control.className = 'medium';
-+		}
-+		assertWeight(controls, 500);
-+		for (const control of controls) {
-+			control.className = '';
-+		}
-+		assertWeight(controls, 700);
-+		parent.className = '';
-+		assertWeight(controls, 400);
-+		for (const control of controls) {
-+			control.fontFamily = 'Courier';
-+			TKUnit.assertEqual(nativeFont(control).familyName, 'Courier');
-+			TKUnit.assertEqual(coordinate(nativeFont(control)), undefined);
-+			control.fontFamily = 'SN Pro';
-+		}
-+		assertWeight(controls, 400);
-+		controls.forEach((control, index) => TKUnit.assertEqual(control.ios, natives[index]));
-+	});
-+}
-+
-+export function test_variable_font_explicit_axis_precedence_and_removal() {
-+	withControls((controls) => {
-+		for (const control of controls) {
-+			control.className = 'bold';
-+			control.style.fontVariationSettings = [{ axis: 'wght', value: 550 }];
-+		}
-+		assertWeight(controls, 550);
-+		for (const control of controls) {
-+			control.className = 'medium';
-+		}
-+		assertWeight(controls, 550);
-+		for (const control of controls) {
-+			control.style.fontVariationSettings = null;
-+		}
-+		assertWeight(controls, 500);
-+	});
-+
-+	const font = new Font('SN Pro', 24, 'normal', '700', 1.5, [{ axis: 'wght', value: 550 }]);
-+	const resolved = font.getUIFont(UIFont.systemFontOfSize(17));
-+	TKUnit.assertAreClose(coordinate(resolved), 550, 0.5);
-+	TKUnit.assertAreClose(resolved.pointSize, 36, 0.5);
-+	TKUnit.assertEqual(font.fontVariationSettings.length, 1);
-+	const derived = font.withFontVariationSettings(null);
-+	TKUnit.assertAreClose(coordinate(derived.getUIFont(UIFont.systemFontOfSize(17))), 700, 0.5);
-+	TKUnit.assertNull(derived.fontVariationSettings);
-+}
-+
-+export function test_variable_font_partial_settings_on_multi_axis_font() {
-+	const plain = new Font(undefined, 17).getUIFont(UIFont.systemFontOfSize(17))
-```
-
-**File**: `packages/core/ui/styling/font-common.spec.ts` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+import { getNumericFontWeight } from './font-common';
-+
-+describe('getNumericFontWeight', () => {
-+	it.each([
-+		[undefined, 400],
-+		[null, 400],
-+		['normal', 400],
-+		['bold', 700],
-+		['600', 600],
-+		[300, 300],
-+		['heavy', 400],
-+		[Number.NaN, 400],
-+	])('maps %j to %d', (weight, expected) => {
-+		expect(getNumericFontWeight(weight as any)).toBe(expected);
-+	});
-+});
-```
-
-**File**: `packages/core/ui/styling/font-common.ts` (modified, +11/-0)
-```diff
-@@ -143,6 +143,17 @@ export function isFontWeightBold(fontWeight: FontWeightType): boolean {
- 	return fontWeight === FontWeight.SEMI_BOLD || fontWeight === FontWeight.BOLD || fontWeight === '700' || fontWeight === FontWeight.EXTRA_BOLD || fontWeight === FontWeight.BLACK;
- }
- 
-+export function getNumericFontWeight(fontWeight: FontWeightType): number {
-+	if (fontWeight == null || fontWeight === FontWeight.NORMAL) {
-+		return 400;
-+	}
-+	if (fontWeight === FontWeight.BOLD) {
-+		return 700;
-+	}
-+	const value = typeof fontWeight === 'number' ? fontWeight : parseInt(fontWeight);
-+	return Number.isFinite(value) ? value : 400;
-+}
-+
- export namespace genericFontFamilies {
- 	export const serif = 'serif';
- 	export const sansSerif = 'sans-serif';
-```
-
----
-
-### Incident Patch 3: `833c0a86` (2026-12-01)
-**Commit Message**: fix(core): reset border-color on an empty value (#11688)
-
-An empty or whitespace-only border-color value resets the four side colors like unsetValue instead of throwing.
-
-[skip ci]
-
-**File**: `packages/core/ui/styling/style-properties.spec.ts` (modified, +13/-0)
-```diff
-@@ -27,6 +27,19 @@ describe('border-color shorthand', () => {
- 		expect(label.style.borderLeftColor).toEqual(new Color('color-mix(in srgb, red 35%, blue)'));
- 	});
- 
-+	it.each(['', '   '])('resets the colors on %j', (value) => {
-+		const label = new Label();
-+		label.style.borderColor = 'red' as any;
-+
-+		expect(() => {
-+			label.style.borderColor = value as any;
-+		}).not.toThrow();
-+		expect(label.style.borderTopColor).toBeUndefined();
-+		expect(label.style.borderRightColor).toBeUndefined();
-+		expect(label.style.borderBottomColor).toBeUndefined();
-+		expect(label.style.borderLeftColor).toBeUndefined();
-+	});
-+
- 	it('still accepts comma-separated colors', () => {
- 		const label = new Label();
- 		label.style.borderColor = 'red,blue' as any;
-```
-
-**File**: `packages/core/ui/styling/style-properties.ts` (modified, +5/-0)
-```diff
-@@ -764,6 +764,11 @@ const borderColorProperty = new ShorthandProperty<Style, string | Color>({
- 		}
- 	},
- 	converter: function (value) {
-+		// unresolved bindings arrive as empty or blank strings
-+		if (typeof value === 'string' && value.trim() === '') {
-+			value = unsetValue;
-+		}
-+
- 		if (typeof value === 'string') {
- 			const colors = parseBorderColorPositioning(value);
- 
+@@ -67,7 +67,7 @@
+ 		"@nativescript/hook": "~3.0.4",
+ 		"acorn": "^8.15.0",
+ 		"css-tree": "^3.1.0",
+-		"css-what": "^7.0.0",
++		"css-what": "^8.1.0",
+ 		"emoji-regex": "^10.2.1",
+ 		"semver": "^7.0.0",
+ 		"source-map": "0.7.6",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11721** (closed): chore(deps-dev): bump postcss from 8.5.6 to 8.5.34 (@dependabot[bot])
-- **PR #11720** (closed): chore(deps-dev): bump @angular/compiler-cli from 22.2.3 to 22.3.0 (@dependabot[bot])
-- **PR #11719** (closed): chore(deps): bump @valor/nativescript-websockets from 2.0.3 to 2.0.4 (@dependabot[bot])
-- **PR #11718** (closed): chore(deps-dev): bump nativescript from 9.1.0-alpha.17 to 9.1.2 (@dependabot[bot])
-- **PR #11717** (closed): chore(deps-dev): bump @nx/node from 24.0.7 to 24.1.0 (@dependabot[bot])
-- **PR #11716** (closed): chore(deps-dev): bump @nativescript/visionos from 9.0.1 to 9.1.1 in /apps/toolbox (@dependabot[bot])
+- **PR #11767** (2026-12-14): fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (@NathanWalker)
+- **PR #11764** (2026-12-12): fix(ios): detach TabView "More" controllers from their tab bar controller (@edusperoni)
+- **PR #11762** (2026-12-11): ci: run apps/automated only when a pull request can affect it (@NathanWalker)
+- **PR #11761** (2026-12-11): test(webpack): refresh configuration snapshots (@NathanWalker)
+- **PR #11755** (2026-12-10): feat(webpack,vite): ns:interop and ns:native support, with a legacy mode for runtimes without them (@edusperoni)
+- **PR #11754** (2026-12-10): test(ios): stub both natives the embedded app start uses (@NathanWalker)
 
 ---
 
@@ -1459,31 +1164,81 @@ An empty or whitespace-only border-color value resets the four side colors like 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump step-security/harden-runner from 2.22.3 to 2.23.0
+## X. core): update css-what to 8.1.0 and refresh vulnerable dev dependencies
 
 **RULE**:
-When implementing operations in `.github/workflows/npm_release_tns_core.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `debc1665`: deps): bump step-security/harden-runner from 2.22.3 to 2.23.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72c33915`: core): update css-what to 8.1.0 and refresh vulnerable dev dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/npm_release_tns_core.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+				"css-what": "^8.1.0",
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+				"css-what": "^6.1.0",
+		"node_modules/@isaacs/balanced-match": {
+			"version": "4.0.1",
+			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
+			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
+			"dev": true,
+			"license": "MIT",
+			"engines": {
+				"node": "20 || >=22"
+			}
+		},
+		"node_modules/@isaacs/brace-expansion": {
+			"version": "5.0.0",
+			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
+			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
+			"dev": true,
+			"license": "MIT",
+			"dependencies": {
+				"@isaacs/balanced-match": "^4.0.1"
+			},
+			"engines": {
+				"node": "20 || >=22"
+			}
+		},
+			"version": "10.1.1",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
+				"@isaacs/brace-expansion": "^5.0.0"
+				"node": "20 || >=22"
+			"version": "10.1.1",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `debc1665` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72c33915` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

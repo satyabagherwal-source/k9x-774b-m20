@@ -18829,3 +18829,7 @@
 | `CYCLE-20261214-DU9D` | `2026-12-14T07:30:35.761Z` | `nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md` | Yes (`06f1dcb7...`) |
 | `CYCLE-20261214-DW8C` | `2026-12-14T07:30:38.316Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`e7a57696...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T07:31:13.913Z` | `hf-nokeepai-qwen4-35b-a3b-unbound-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-72D0B4C0` [Domain D] | Yes (`3080a095...`) |
+| `CYCLE-20261214-V72X` | `2026-12-14T07:44:05.529Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`50bc3a36...`) |
+| `CYCLE-20261214-V8QQ` | `2026-12-14T07:44:07.682Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13930` | Yes (`bf5ebe37...`) |
+| `CYCLE-20261214-VCSR` | `2026-12-14T07:44:12.939Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13931` | Yes (`d192bb65...`) |
+| `CYCLE-20261214-VIZ6` | `2026-12-14T07:44:20.946Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13932` | Yes (`7ec073f4...`) |

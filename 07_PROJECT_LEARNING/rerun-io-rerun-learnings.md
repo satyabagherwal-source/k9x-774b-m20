@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source**: github ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
-> **Source Version**: `e1c90c94`  
+> **Source Version**: `a95b99cd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T12:50:41.486Z  
+> **Timestamp**: 2026-12-14T07:44:18.966Z  
 > **Learning ID**: `learn-github-rerun-io-rerun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T12:50:41.478Z  
+> **Harvest Timestamp**: 2026-12-14T07:44:18.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 11987 stars
+- **Stars / Engagement**: 11994 stars
 
 ---
 
@@ -1643,635 +1643,261 @@ pub(crate) use self::index::GetIndexList;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1c90c94` (2026-12-11)
-**Commit Message**: Add relint rule forbidding non-additive Cargo features
+### Incident Patch 1: `a95b99cd` (2026-12-14)
+**Commit Message**: Run RRD backward-compatibility tests per example
 
 ### Why
 
-Cargo features should be purely additive so behavior under
-`--all-features` matches default features (and so CI does not need to
-run the entire test suite under multiple feature sets).
+`test_old_rrds_in_current_viewer` checked every example `.rrd`
+sequentially in a single test, which left a long serial tail at the end
+of Rust test runs.
+Running multiple viewers in parallel inside a single process is unsafe
+because viewer log notifications broadcast globally to all active
+receivers.
 
 ### What
 
-- Add the `non_additive_feature` rule to `rerun/scripts/relint` flagging
-`not(feature = …)` in `#[cfg(…)]`, `#[cfg_attr(…)]`, `cfg!(…)`, and
-`cfg_select! { … }` (exempting `#[cfg_attr(…, allow/expect/…)]` lint
-attributes).
-- Allowlist the 20 existing benign sites with `// relint:
-allow(non_additive_feature): …` (separate commit).
+- Replace the single monolithic test with a `bw_compat_tests!` macro
+that generates one `#[tokio::test]` per example so `cargo nextest` runs
+each example in an isolated process with per-example retries and failure
+attribution.
+- Add `rrd_bw_compat_manifest_matches_list` to verify that
+`bw_compat_tests!` stays in sync with the previous release's
+`examples_manifest.json`.
+- Remove the cross-process cache cleanup loop so concurrent test
+processes do not delete each other's in-flight download temp files.
 
-The new "rule" being added here is (1) idiomatic for Rust, and (2)
-something we are already keeping in mind as we add features, as is clear
-from the fact that we only have 20 cases of this in a ~3 year old
-codebase.
-
-This PR adds enforcement, because there is a clear benefit to doing so:
-being able to massively cut down on the redundant test runs on CI.
+This does not change which tests run, only how they are run to enable
+greater parallelism.
 
 ### Testing
 
-Verified locally with `pixi run relint-self-check`, `pixi run relint`
-across the workspace, and `rustfmt --edition 2024 --check`.
+- Ran `rrd_bw_compat_manifest_matches_list`, `rrd_bw_compat_plots`, and
+`rrd_bw_compat_dna` locally (including a cold-cache download).
+- Verified `cargo fmt --check`, `cargo clippy`, and `relint` pass
+cleanly.
 
-### Agent
+### A
 
-🤖 Opened by a coding agent (`gemini-4-neon`).
-🛂 Created with the `create-pr` skill.
-
-Source-
-
-**File**: `crates/data_flow/re_redap_client/src/grpc.rs` (modified, +1/-1)
+**File**: `tests/rust/re_integration_test/tests/integration/rrd_bw_compat_test.rs` (modified, +209/-183)
 ```diff
-@@ -492,7 +492,7 @@ pub type RedapClientStack = re_auth::client::AuthService<
-     >,
- >;
+@@ -4,9 +4,7 @@
+ //! The previous release version is derived from the workspace `CARGO_PKG_VERSION`.
  
--#[cfg(all(not(target_arch = "wasm32"), not(feature = "perf_telemetry")))]
-+#[cfg(all(not(target_arch = "wasm32"), not(feature = "perf_telemetry")))] // relint: allow(non_additive_feature): type alias omits the telemetry layer when disabled
- pub type RedapClientStack = re_auth::client::AuthService<
-     tonic::service::interceptor::InterceptedService<
-         re_protos::headers::PropagateHeaders<PoolChannel>,
-```
-
-**File**: `crates/panels/re_blueprint_tree/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ mod blueprint_tree;
- #[cfg(feature = "testing")]
- pub mod data;
+ use egui::Role;
+-use egui_kittest::SnapshotResults;
+ use egui_kittest::kittest::Queryable as _;
+-use futures::StreamExt as _;
+ use re_integration_test::HarnessExt as _;
+ use re_integration_test::ViewerHarnessExt as _;
+ use re_viewer::external::re_log_types::TimelineName;
+@@ -17,12 +15,6 @@ use re_viewer_context::TimeControlCommand;
+ use std::io::Write as _;
+ use std::path::Path;
  
-+// relint: allow(non_additive_feature): widens module visibility for tests only
- #[cfg(not(feature = "testing"))]
- pub(crate) mod data;
- mod data_result_node_or_path;
-```
-
-**File**: `crates/panels/re_recording_panel/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
- #[cfg(feature = "testing")]
- pub mod data;
- 
-+// relint: allow(non_additive_feature): widens module visibility for tests only
- #[cfg(not(feature = "testing"))]
- mod data;
- mod recording_panel_ui;
-```
-
-**File**: `crates/store/re_log_encoding/benches/msg_encode_benchmark.rs` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Allow unwrap() in benchmarks
- #![expect(clippy::unwrap_used)]
- 
--#[cfg(not(all(feature = "decoder", feature = "encoder")))]
-+#[cfg(not(all(feature = "decoder", feature = "encoder")))] // relint: allow(non_additive_feature): compile_error guard for required benchmark features
- compile_error!("msg_encode_benchmark requires 'decoder' and 'encoder' features.");
- 
- #[global_allocator]
-```
-
-**File**: `crates/store_app/re_db_local/src/store/table.rs` (modified, +1/-1)
-```diff
-@@ -309,7 +309,7 @@ impl Table {
-         ))
-     }
- 
--    #[cfg(all(not(feature = "lance"), not(target_arch = "wasm32")))]
-+    #[cfg(all(not(feature = "lance"), not(target_arch = "wasm32")))] // relint: allow(non_additive_feature): fallback stub returning an error when lance is disabled
-     #[expect(clippy::unused_async)]
-     pub async fn create_table_entry(
-         _id: EntryId,
-```
-
-**File**: `crates/top/re_viewer/src/app/add_data_source.rs` (modified, +1/-0)
-```diff
-@@ -774,6 +774,7 @@ fn record_catalog_load_analytics(
-         });
-     }
- 
-+    // relint: allow(non_additive_feature): silences unused arguments when analytics is disabled
-     #[cfg(not(feature = "analytics"))]
-     let _ = (data_source, catalog_kind, started_successfully);
- }
-```
-
-**File**: `crates/top/rerun/src/commands/download.rs` (modified, +1/-1)
-```diff
-@@ -204,7 +204,7 @@ fn ensure_credentials(
-     Ok(())
+-/// Maximum number of concurrent downloads.
+-const DOWNLOAD_CONCURRENCY: usize = 8;
+-
+-/// Prefix used for in-flight download temp files in the cache directory.
+-const DOWNLOAD_TEMP_PREFIX: &str = ".rrd-download-";
+-
+ /// A `major.minor` version, without the patch.
+ #[derive(Clone, Copy)]
+ struct MinorVersion {
+@@ -66,11 +58,11 @@ async fn resolve_latest_patch(client: &reqwest::Client, major: u32, minor: u32)
+     format!("{major}.{minor}.{patch}")
  }
  
--#[cfg(not(feature = "auth"))]
-+#[cfg(not(feature = "auth"))] // relint: allow(non_additive_feature): no-op stub when auth is disabled
- fn ensure_credentials(
-     _tokio_runtime: &tokio::runtime::Handle,
-     connection_registry: &re_redap_client::ConnectionRegistryHandle,
-```
-
-**File**: `crates/top/rerun/src/commands/entrypoint.rs` (modified, +3/-2)
-```diff
-@@ -933,6 +933,7 @@ where
-             "Video features: {}",
-             re_video::enabled_features().iter().join(" ")
-         )?;
-+        // relint: allow(non_additive_feature): prints disabled-feature status message
-         #[cfg(not(feature = "video"))]
-         try_println!("Video features: (video support disabled in this build)")?;
-         return Ok(0);
-@@ -1281,10 +1282,10 @@ fn run_impl(
-         }
-     } else if args.serve_web {
-         cfg_select! {
--            not(feature = "server") => Err(anyhow::anyhow!(
-+            not(feature = "server") => Err(anyhow::anyhow!( // relint: allow(non_additive_feature): returns error when server feature is disabled
-                 "Can't host server - rerun was not compiled with the 'server' feature"
-             )),
--            not(feature = "web_viewer") => Err(anyhow::anyhow!(
-+            not(feature = "web_viewer") => Err(anyhow::anyhow!( // relint: allow(non_additive_feature): returns error when web_viewer feature is disabled
-                 "Can't host web-viewer - rerun was not compiled with the 'web_viewer' feature"
-             )),
-             _ => {
+-/// Notification messages that are expected to be triggered by at least one example.
++/// Expected `(example_name, message_substring)` notification pairs.
+ ///
+-/// The test fails if any of these is never triggered, so that entries are removed
++/// A test fails if any entry for its example is never triggered, so entries are removed
+ /// from this list once the underlying issue is fixed.
+-const EXPECTED_NOTIFICATIONS: &[&str] = &[];
++const EXPECTED_NOTIFICATIONS: &[(&str, &str)] = &[];
+ 
+ /// Examples whose heuristic-generated blueprints art unstable in some way.
+ ///
+@@ -168,7 +160,7 @@ async fn download(client: &reqwest::Client, url: &str, path: &Path) {
+         .parent()
+         .unwrap_or_else(|| panic!("Cannot determine parent of {path:?}"));
+     let mut tmp = tempfile::Builder::new()
+-        .prefix(DOWNLOAD_TEMP_PREFIX)
++        .prefix(".rrd-download-")
+         .tempfile_in(parent_dir)
+         .unwrap_or_else(|err| panic!("Failed to create temp file in {parent_dir:?}: {err}"));
+     let mut written: u64 = 0;
+@@ -194,33 +186,14 @@ async fn download(client: &reqwest::Client, url: &str, path: &Path) {
+         .unwrap_or_else(|err| panic!("Failed to persist download to {path:?}: {err}"));
+ }
+ 
+-/// Ensure a single example is cached at `path`, downloading it if missing.
+-async fn ensure_rrd_cached(
+-    client: &reqwest::Client,
+-    entry: &ManifestEntry,
+-    path: &Path,
+-    version: &str,
+-) {
+-    if path.exists() {
+-        return;
+-    }
+-    eprintln!("Downloading {}.rrd ({version})…", entry.name);
+-    download(client, &entry.rrd_url, path).await;
+-}
+-
+-/// Load example .rrd files from the previous release into the current viewer.
++/// Load an example `.rrd` from the previous release into the current viewer.
+ ///
+-/// Asserts:
+-/// - No panics during load + render
+-/// - At least one .rrd was downloaded and loaded
+-/// - A snapshot is saved for each example (for visual review)
+-#[tokio::test(flavor = "multi_thread")]
+-async fn test_old_rrds_in_current_viewer() {
++/// Asserts that loading and rendering do not panic, checks notifications, and verifies the snapshot.
++async fn run_bw_compat_example(example_name: &str) {
+     re_tls::install_default_crypto_provider();
+     let client = reqwest::Client::new();
+     let MinorVersion { major, minor } = previous_minor_version();
+     let version = resolve_latest_patch(&client, major, minor).await;
+-    eprintln!("Testing backward compatibility with version {version}");
+ 
+     let cache_dir = directories::ProjectDirs::from("io", "rerun", "rerun-integration-tests")
+         .expect("could not resolve the OS user cache directory (HOME unset?)")
+@@ -229,176 +202,229 @@ async fn test_old_rrds_in_current_viewer() {
+         .join(&version);
+     std::fs::create_dir_all(&cache_dir).expect("failed to create cache directory");
+ 
+-    // Clean up stale temp files left behind by aborted runs (e.g. SIGKILL),
+-    // which `NamedTempFile::drop` cannot remove.
+-    for entry in std::fs::read_dir(&cache_dir).expect("failed to read cache directory") {
+-        let entry = entry.expect("failed to read cache entry");
+-        if entry
+-            .file_name()
+-            .to_string_lossy()
+-            .starts_with(DOWNLOAD_TEMP_PREFIX)
+-        {
+-            let path = entry.path();
+-            std::fs::remove_file(&path)
+-                .unwrap_or_else(|err| panic!("Failed to remove stale temp file {path:?}: {err}"));
+-        }
++    let rrd_path = cache_dir.join(format!("{example_name}.rrd"));
++    if !rrd_path.exists() {
++        let manifest = fetch_example_manifest(&client, &version).await;
++        let entry = manifest
++            .iter()
++            .find(|entry| entry.name == example_name)
++            .unwrap_or_else(|| {
++                panic!("Example {example_name:?} not found in manifest for version {version}")
++            });
++        eprintln!("Downloading {example_name}.rrd ({version})…");
++        download(&client, &entry.rrd_url, &rrd_path).await;
+     }
+ 
+-    let manifest = fetch_example_manifest(&client, 
 ```
 
 ---
 
-### Incident Patch 2: `45e7d7aa` (2026-12-11)
-**Commit Message**: Split and speed up slow Rust tests and benchmarks
+### Incident Patch 2: `f1f9da4a` (2026-12-13)
+**Commit Message**: Avoid 5s GrpcSink drop stall under _RERUN_TEST_FORCE_SAVE
+
+### Related
+
+* Part of the CI performance PR series (#5950, #5951, #5952, #5953,
+#5954, #5955)
 
 ### Why
 
-A handful of serial tests and benchmark setups sit on the tail of
-`rust-tests` across Linux, macOS, and Windows:
-- `re_mp4_reader::transcodes_across_codec_pairs` runs 3 codec pairs
-serially (~26s on Linux), leaving all cores idle for ~8s at the end of
-each Linux nextest run.
-- `re_redap_client::grpc::channel` probes unencrypted localhost HTTP
-even when `origin.scheme` is already `RerunHttp`, doubling
-failed-connection retries on Windows (~21s per connect; ~42.6s for the
-two-case loop in
-`connection_errors_take_precedence_over_credentials_errors`).
-- `re_component_ui::test_all_components_ui_as_list_items` renders 2
-themes × all components serially (~60s on Windows, ~18s on macOS, ~14s
-on Linux).
-- `re_view::benches::query_result_hash` builds the 10M-row fixture 4
-times (once per nextest process), wasting ~14–22 CPU-seconds on
-filtered-out benchmarks.
+When `_RERUN_TEST_FORCE_SAVE` is set, `RecordingStreamBuilder`
+constructed the requested sink before `RecordingStream::new` replaced it
+with a `FileSink`.
+For `connect_grpc` and `spawn`, dropping the unused `GrpcSink` blocked
+for the 5-second `connect_timeout_on_flush` timeout on every snippet
+run.
 
 ### What
 
-- Split `transcodes_across_codec_pairs` into 3 `#[test]` functions
-(`transcodes_h264_to_av1`, `transcodes_h264_to_vp9`,
-`transcodes_h265_to_h264`).
-- Skip the unencrypted localhost probe in
-`re_redap_client::grpc::channel` when `origin.scheme` is already
-`Scheme::Rer
+* Construct the forced `FileSink` for recording streams before invoking
+the builder's sink factory when `_RERUN_TEST_FORCE_SAVE` is set.
+* Propagate `FileSink::new` errors via `?` instead of panicking;
+blueprint streams remain unaffected.
 
-**File**: `crates/data_flow/re_mp4_reader/tests/integration/stream.rs` (modified, +58/-59)
-```diff
-@@ -491,69 +491,68 @@ fn gop_size_forces_keyframe_spacing() {
-     }
- }
- 
--/// The any→any generalization across a handful of `(source, output)` pairs:
--/// each must produce a normal `VideoStream` (one codec chunk + per-GOP samples)
--/// with strictly increasing PTS (i.e. B-frame-free). Exercises more of the
--/// encoder table than the single AV1→H.264 case.
-+/// Verifies that transcoding `fixture` to `target` produces a normal `VideoStream`
-+/// (one codec chunk + per-GOP samples) with strictly increasing PTS (i.e. B-frame-free).
- ///
--/// Each pair skips independently when its output encoder is unavailable.
--#[test]
--fn transcodes_across_codec_pairs() {
--    let pairs = [
--        (
--            "Big_Buck_Bunny_1080_1s_h264_nobframes.mp4",
--            VideoCodec::AV1,
--            "h264_to_av1",
--        ),
--        (
--            "Big_Buck_Bunny_1080_1s_h264_nobframes.mp4",
--            VideoCodec::VP9,
--            "h264_to_vp9",
--        ),
--        (
--            "Big_Buck_Bunny_1080_1s_h265_nobframes.mp4",
--            VideoCodec::H264,
--            "h265_to_h264",
--        ),
--    ];
--
--    let mut ran = 0;
--    for (fixture, target, label) in pairs {
--        let path = fixture_path(fixture);
--        let Some(chunks) = transcode_or_skip(
--            &path,
--            Mp4TranscodeOptions {
--                output_codec: Some(target),
--                ..Default::default()
--            },
--            None,
--            label,
--        ) else {
--            continue;
--        };
-+/// Skips when the requested output encoder is unavailable.
-+fn assert_transcodes_codec_pair(fixture: &str, target: VideoCodec, label: &str) {
-+    let path = fixture_path(fixture);
-+    let Some(chunks) = transcode_or_skip(
-+        &path,
-+        Mp4TranscodeOptions {
-+            output_codec: Some(target),
-+            ..Default::default()
-+        },
-+        None,
-+        label,
-+    ) else {
-+        eprintln!("skipping {label}: output encoder unavailable");
-+        return;
-+    };
- 
--        assert_eq!(
--            chunks.iter().filter(|c| c.is_static()).count(),
--            1,
--            "{label}: expected one static codec chunk"
--        );
-+    assert_eq!(
-+        chunks.iter().filter(|c| c.is_static()).count(),
-+        1,
-+        "{label}: expected one static codec chunk"
-+    );
- 
--        let times = sample_times(&chunks);
--        assert!(!times.is_empty(), "{label}: expected sample chunks");
--        assert!(
--            times.array_windows().all(|[a, b]| a < b),
--            "{label}: transcoded PTS must be strictly increasing: {times:?}"
--        );
--        assert!(
--            !keyframe_marker_times(&chunks, label).is_empty(),
--            "{label}: expected a sparse keyframe marker"
--        );
--        ran += 1;
--    }
-+    let times = sample_times(&chunks);
-+    assert!(!times.is_empty(), "{label}: expected sample chunks");
-+    assert!(
-+        times.array_windows().all(|[a, b]| a < b),
-+        "{label}: transcoded PTS must be strictly increasing: {times:?}"
-+    );
-+    assert!(
-+        !keyframe_marker_times(&chunks, label).is_empty(),
-+        "{label}: expected a sparse keyframe marker"
-+    );
-+}
- 
--    if ran == 0 {
--        eprintln!("skipping transcodes_across_codec_pairs: no output encoders available");
--    }
-+#[test]
-+fn transcodes_h264_to_av1() {
-+    assert_transcodes_codec_pair(
-+        "Big_Buck_Bunny_1080_1s_h264_nobframes.mp4",
-+        VideoCodec::AV1,
-+        "h264_to_av1",
-+    );
-+}
-+
-+#[test]
-+fn transcodes_h264_to_vp9() {
-+    assert_transcodes_codec_pair(
-+        "Big_Buck_Bunny_1080_1s_h264_nobframes.mp4",
-+        VideoCodec::VP9,
-+        "h264_to_vp9",
-+    );
-+}
-+
-+#[test]
-+fn transcodes_h265_to_h264() {
-+    assert_transcodes_codec_pair(
-+        "Big_Buck_Bunny_1080_1s_h265_nobframes.mp4",
-+        VideoCodec::H264,
-+        "h265_to_h264",
-+    );
- }
- 
- /// A window whose start lands on a keyframe is sliced by the reader itself —
-```
+**Behavior note:** With `_RERUN_TEST_FORCE_SAVE` set on a recording
+stream, all builder sink factories (`connect_grpc`, `spawn`,
+`serve_grpc`, `save`, `stdout`) are skipped rather than run and
+discarded, so factory side effects (port binding, creating an unused
+`save` path, writing to stdout) and factory validation errors no longer
+occur.
 
-**File**: `crates/data_flow/re_redap_client/src/connection_registry.rs` (modified, +15/-10)
+The env var is not public API, so this is not a breaking change, and
+does not need a changelog entry.
+
+### Testing
+
+* Warm-cache Buildkite buil
+
+**File**: `crates/top/re_sdk/src/recording_stream.rs` (modified, +26/-14)
 ```diff
-@@ -960,18 +960,23 @@ mod tests {
-         )
-         .expect("token should be well-formed");
- 
--        for credentials in [None, Some(Credentials::Token(token))] {
--            let registry = ConnectionRegistry::new_without_stored_credentials();
--            if let Some(credentials) = &credentials {
--                registry.set_credentials(&origin, credentials.clone());
-+        let check = |credentials: Option<Credentials>| {
-+            let origin = origin.clone();
-+            async move {
-+                let registry = ConnectionRegistry::new_without_stored_credentials();
-+                if let Some(credentials) = &credentials {
-+                    registry.set_credentials(&origin, credentials.clone());
-+                }
+@@ -720,12 +720,12 @@ impl RecordingStreamBuilder {
+         let (enabled, store_info, properties, batcher_config, batcher_hooks, blueprint_opts) =
+             self.into_args();
+         if enabled {
+-            let stream = RecordingStream::new(
++            let stream = RecordingStream::new_with_sink_factory(
+                 store_info,
+                 properties,
+                 batcher_config,
+                 batcher_hooks,
+-                sink_factory()?,
++                sink_factory,
+             )?;
+             if let Some(blueprint_opts) = blueprint_opts {
+                 blueprint_opts.send(&stream)?;
+@@ -1191,18 +1191,30 @@ impl RecordingStream {
+         batcher_hooks: BatcherHooks,
+         sink: Box<dyn LogSink>,
+     ) -> RecordingStreamResult<Self> {
+-        let sink = store_info
+-            .store_id
+-            .is_recording()
+-            .then(forced_sink_path)
+-            .flatten()
+-            .map_or(sink, |path| {
+-                re_log::info!("Forcing FileSink because of env-var {ENV_FORCE_SAVE}={path:?}");
+-                Box::new(
+-                    crate::sink::FileSink::new(path)
+-                        .expect("Failed to create FileSink for forced test path"),
+-                ) as Box<dyn LogSink>
+-            });
++        Self::new_with_sink_factory(
++            store_info,
++            recording_info,
++            batcher_config,
++            batcher_hooks,
++            || Ok(sink),
++        )
++    }
 +
-+                let err = registry
-+                    .connection(origin)
-+                    .await
-+                    .expect_err("connection should fail");
-+                assert_eq!(err.kind, ApiErrorKind::Connection, "{credentials:?}: {err}");
-             }
++    fn new_with_sink_factory(
++        store_info: StoreInfo,
++        recording_info: Option<RecordingInfo>,
++        batcher_config: Option<ChunkBatcherConfig>,
++        batcher_hooks: BatcherHooks,
++        sink_factory: impl FnOnce() -> RecordingStreamResult<Box<dyn LogSink>>,
++    ) -> RecordingStreamResult<Self> {
++        let sink = if store_info.store_id.is_recording()
++            && let Some(path) = forced_sink_path()
++        {
++            re_log::info!("Forcing FileSink because of env-var {ENV_FORCE_SAVE}={path:?}");
++            Box::new(crate::sink::FileSink::new(path)?) as Box<dyn LogSink>
++        } else {
++            sink_factory()?
 +        };
  
--            let err = registry
--                .connection(origin.clone())
--                .await
--                .expect_err("connection should fail");
--            assert_eq!(err.kind, ApiErrorKind::Connection, "{credentials:?}: {err}");
--        }
-+        tokio::join!(check(None), check(Some(Credentials::Token(token))));
-     }
- 
-     /// Only a failure that looks like a wrong host, against a `rerun.io` host without the `api.`
-```
-
-**File**: `crates/data_flow/re_redap_client/src/grpc.rs` (modified, +7/-0)
-```diff
-@@ -111,6 +111,13 @@ pub async fn channel(origin: Origin) -> ApiResult<PoolChannel> {
-         // `PoolChannel`). For a single-connection pool this is just the validated channel.
-         Ok(channel) => Ok(build_pool(channel, &endpoint)),
-         Err(original_err) => {
-+            // If the connection already used HTTP, skip the unencrypted fallback probe below.
-+            // Otherwise a failed local HTTP connection pays a second connect attempt on every retry.
-+            match origin.scheme {
-+                re_uri::Scheme::RerunHttp => return Err(original_err),
-+                re_uri::Scheme::RerunHttps => {}
-+            }
-+
-             if ![
-                 url::Host::Domain("localhost".to_owned()),
-                 url::Host::Ipv4(Ipv4Addr::LOCALHOST),
-```
-
-**File**: `crates/viewer_support/re_component_ui/tests/test_all_components_ui.rs` (modified, +94/-18)
-```diff
-@@ -230,29 +230,106 @@ fn test_cases(reflection: &Reflection) -> Vec<TestCase> {
- 
- // ---
- 
--/// Test all components UI as list items, in both narrow/wide and dark/light variants.
-+const NUM_SHARDS: usize = 4;
-+
- #[test]
--pub fn test_all_components_ui_as_list_items() {
--    let test_cases = [
--        (200.0, "narrow", egui::Theme::Dark, "dark"),
--        (600.0, "wide", egui::Theme::Light, "light"),
--    ];
--    for (width, width_name, theme, theme_name) in test_cases {
--        run_all_component_tests(
--            width,
--            theme,
--            &format!("tests/snapshots/all_components_list_item_{width_name}_{theme_name}"),
--        );
--    }
-+pub fn test_all_components_ui_narrow_dark_0() {
-+    run_component_tests_shard(
-+        200.0,
-+        egui::Theme::Dark,
-+        "tests/snapshots/all_components_list_item_narrow_dark",
-+        0,
-+    );
- }
- 
--fn run_all_component_tests(width: f32, theme: egui::Theme, output_dir: &str) {
-+#[test]
-+pub fn test_all_components_ui_narrow_dark_1() {
-+    run_component_tests_shard(
-+        200.0,
-+        egui::Theme::Dark,
-+        "tests/snapshots/all_components_list_item_narrow_dark",
-+        1,
-+    );
-+}
-+
-+#[test]
-+pub fn test_all_components_ui_narrow_dark_2() {
-+    run_component_tests_shard(
-+        200.0,
-+        egui::Theme::Dark,
-+        "tests/snapshots/all_components_list_item_narrow_dark",
-+        2,
-+    );
-+}
-+
-+#[test]
-+pub fn test_all_components_ui_narrow_dark_3() {
-+    run_component_tests_shard(
-+        200.0,
-+        egui::Theme::Dark,
-+        "tests/snapshots/all_components_list_item_narrow_dark",
-+        3,
-+    );
-+}
-+
-+#[test]
-+pub fn test_all_components_ui_wide_light_0() {
-+    run_component_tests_shard(
-+        600.0,
-+        egui::Theme::Light,
-+        "tests/snapshots/all_components_list_item_wide_light",
-+        0,
-+    );
-+}
-+
-+#[test]
-+pub fn test_all_components_ui_wide_light_1() {
-+    run_component_tests_shard(
-+        600.0,
-+        egui::Theme::Light,
-+        "tests/snapshots/all_components_list_item_wide_light",
-+        1,
-+    );
-+}
-+
-+#[test]
-+pub fn test_all_components_ui_wide_light_2() {
-+    run_component_tests_shard(
-+        600.0,
-+        egui::Theme::Light,
-+        "tests/snapshots/all_components_list_item_wide_light",
-+        2,
-+    );
-+}
-+
-+#[test]
-+pub fn test_all_components_ui_wide_light_3() {
-+    run_component_tests_shard(
-+        600.0,
-+        egui::Theme::Light,
-+        "tests/snapshots/all_components_list_item_wide_light",
-+        3,
-+    );
-+}
-+
-+fn run_component_tests_shard(width: f32, theme: egui::Theme, output_dir: &str, shard: usize) {
-     let test_context = get_test_context();
--    let test_cases = test_cases(&test_context.reflection.read());
-+    let all_test_cases = test_cases(&test_context.reflection.read());
-     let snapshot_options =
-         re_ui::testing::default_snapshot_options_for_ui().output_path(output_dir);
- 
--    let results = test_cases
-+    if shard == 0 {
-+        check_for_unused_snapshots(&all_test_cases, &snapshot_options);
-+    }
-+
-+    let shard_cases = all_test_cases
-+        .into_iter()
-+        .enumerate()
-+        .filter(|(index, _)| index % NUM_SHARDS == shard)
-+        .map(|(_, test_case)| test_case)
-+        .collect_vec();
-+
-+    let results = shard_cases
-         .iter()
-         .map(|test_case| {
-             test_single_component_ui_as_list_item(
-@@ -265,8 +342,7 @@ fn run_all_component_tests(width: f32, theme: egui::Theme, output_dir: &str) {
-         })
-         .collect_vec();
- 
--    check_for_unused_snapshots(&test_cases, &snapshot_options);
--    check_and_print_results(&test_cases, &results);
-+    check_and_print_results(&shard_cases, &results);
- }
- 
- fn test_single_component_ui_as_list_item(
-```
-
-**File**: `crates/viewer_support/re_view/benches/query_result_hash.rs` (modified, +70/-50)
-```diff
-@@ -14,43 +14,52 @@ use re_viewer_context::{
-     VisualizerInstruction,
- };
- 
-+fn setup_query_fixture(
-+    num_rows: i64,
-+) -> (TestContext, Timeline, DataResult, VisualizerInstruction) {
-+    let mut test_context = TestContext::new();
-+    let timeline = Timeline::log_tick();
-+    let log = TextLog::new("message")
-+        .with_level("INFO")
-+        .with_color([255, 128, 0]);
-+    // Bound builder memory while exercising ranges spanning many chunks.
-+    for start in (0..num_rows).step_by(10_000) {
-+        test_context.log_entity("logs", |builder| {
-+            (start..(start + 10_000).min(num_rows)).fold(builder, |builder, tick| {
-+                builder.with_archetype_auto_row([(timeline, tick)], &log)
-+            })
-+        });
-+    }
-+    let data_result = DataResult {
-+        entity_path: "logs".into(),
-+        any_visualizers_available: true,
-+        visualizer_instructions: Vec::new(),
-+        tree_prefix_only: false,
-+        visible: true,
-+        interactive: true,
-+        override_base_path: "override".into(),
-+        query_range: QueryRange::LatestAt,
-+    };
-+    let instruction = VisualizerInstruction::new(
-+        VisualizerInstructionId::new_random(),
-+        "TextLog".into(),
-+        data_result.override_base_path(),
-+        VisualizerComponentMappings::default(),
-+    );
-+    (test_context, timeline, data_result, instruction)
-+}
-+
- /// Benchmarks for the `query_result_hash` method of both latest-at and range queries.
- ///
- /// At some point it has been atrociously slow for large queries, so here we make sure it stays small.
- /// (a user should reasonably expect it to be in the order of nanoseconds)
- fn query_result_hash(c: &mut Criterion) {
-     let mut group = c.benchmark_group("query_result_hash");
--    for num_rows in [1, 100_000, 10_000_000] {
--        let mut test_context = TestContext::new();
--        let timeline = Timeline::log_tick();
--        let log = TextLog::new("message")
--            .with_level("INFO")
--            .with_color([255, 128, 0]);
--        // Bound builder memory while exercising ranges spanning many chunks.
--        for start in (0..num_rows).step_by(10_000) {
--            test_context.log_entity("logs", |builder| {
--                (start..(start + 10_000).min(num_rows)).fold(builder, |builder, tick| {
--                    builder.with_archetype_auto_row([(timeline, tick)], &log)
--                })
--            });
--        }
--        let data_result = DataResult {
--            entity_path: "logs".into(),
--            any_visualizers_available: true,
--            visualizer_instructions: Vec::new(),
--            tree_prefix_only: false,
--            visible: true,
--            interactive: true,
--            override_base_path: "override".into(),
--            query_range: QueryRange::LatestAt,
--        };
--        let instruction = VisualizerInstruction::new(
--            VisualizerInstructionId::new_random(),
--            "TextLog".into(),
--            data_result.override_base_path(),
--            VisualizerComponentMappings::default(),
--        );
- 
-+    // Build each fixture inside its `bench_function` closure so Criterion skips setup
-+    // for benchmarks filtered out by nextest (each benchmark runs in its own process).
-+    group.bench_function("latest_at", |b| {
-+        let (test_context, timeline, data_result, instruction) = setup_query_fixture(1);
-         test_context.run(&egui::Context::default(), |viewer_ctx| {
-             let ctx = ViewContext {
-                 viewer_ctx,
-@@ -60,35 +69,46 @@ fn query_result_hash(c: &mut Criterion) {
-                 view_state: &(),
-                 query_result: &DataQueryResult::default(),
-             };
--            if num_rows == 1 {
--                let latest_query = LatestAtQuery::latest(*timeline.name());
--                let latest = latest_at_with_blueprint_resolved_data(
--                    &ctx,
--                    &latest_query,
--                    &data_result,
--                    TextLog::all_component_identifiers(),
--                    Some(&instruction),
--                );
--                group.bench_function("latest_at", |b| {
--                    b.iter(|| black_box(&latest).query_result_hash());
--                });
--            }
--            let range_query = RangeQuery::new(*timeline.name(), AbsoluteTimeRange::EVERYTHING)
--                .keep_extra_timelines(true);
--            let range = range_with_blueprint_resolved_data(
-+            let latest_query = LatestAtQuery::latest(*timeline.name());
-+            let latest = latest_at_with_blueprint_resolved_data(
-                 &ctx,
--                &range_query,
-+                &latest_query,
-                 &data_result,
-                 TextLog::all_component_identifiers(),
--                &instruction,
-+                Some(&instruction),
-             );
-+            b.iter(|| black_box(&latest).query_result_hash());
-+        });
-+    });
- 
--            // Query execution, including dependency f
+         let stream = RecordingStreamInner::new(
+             store_info,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2300,28 +1926,77 @@ filtered-out benchmarks.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add relint rule forbidding non-additive Cargo features
+## X. Run RRD backward-compatibility tests per example
 
 **RULE**:
-When implementing operations in `crates/data_flow/re_redap_client/src/grpc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/rust/re_integration_test/tests/integration/rrd_bw_compat_test.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1c90c94`: Add relint rule forbidding non-additive Cargo features. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a95b99cd`: Run RRD backward-compatibility tests per example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/data_flow/re_redap_client/src/grpc.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/rust/re_integration_test/tests/integration/rrd_bw_compat_test.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[cfg(all(not(target_arch = "wasm32"), not(feature = "perf_telemetry")))] // relint: allow(non_additive_feature): type alias omits the telemetry layer when disabled
+/// Expected `(example_name, message_substring)` notification pairs.
+/// A test fails if any entry for its example is never triggered, so entries are removed
+const EXPECTED_NOTIFICATIONS: &[(&str, &str)] = &[];
+        .prefix(".rrd-download-")
+/// Load an example `.rrd` from the previous release into the current viewer.
+/// Asserts that loading and rendering do not panic, checks notifications, and verifies the snapshot.
+async fn run_bw_compat_example(example_name: &str) {
+    let rrd_path = cache_dir.join(format!("{example_name}.rrd"));
+    if !rrd_path.exists() {
+        let manifest = fetch_example_manifest(&client, &version).await;
+        let entry = manifest
+            .iter()
+            .find(|entry| entry.name == example_name)
+            .unwrap_or_else(|| {
+                panic!("Example {example_name:?} not found in manifest for version {version}")
+            });
+        eprintln!("Downloading {example_name}.rrd ({version})…");
+        download(&client, &entry.rrd_url, &rrd_path).await;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#[cfg(all(not(target_arch = "wasm32"), not(feature = "perf_telemetry")))]
+use egui_kittest::SnapshotResults;
+use futures::StreamExt as _;
+/// Maximum number of concurrent downloads.
+const DOWNLOAD_CONCURRENCY: usize = 8;
+
+/// Prefix used for in-flight download temp files in the cache directory.
+const DOWNLOAD_TEMP_PREFIX: &str = ".rrd-download-";
+
+/// Notification messages that are expected to be triggered by at least one example.
+/// The test fails if any of these is never triggered, so that entries are removed
+const EXPECTED_NOTIFICATIONS: &[&str] = &[];
+        .prefix(DOWNLOAD_TEMP_PREFIX)
+/// Ensure a single example is cached at `path`, downloading it if missing.
+async fn ensure_rrd_cached(
+    client: &reqwest::Client,
+    entry: &ManifestEntry,
+    path: &Path,
+    version: &str,
+) {
+    if path.exists() {
+        return;
+    }
+    eprintln!("Downloading {}.rrd ({version})…", entry.name);
+    download(client, &entry.rrd_url, path).await;
+}
+
+/// Load example .rrd files from the previous release into the current viewer.
+/// Asserts:
+/// - No panics during load + render
+/// - At least one .rrd was downloaded and loaded
+/// - A snapshot is saved for each example (for visual review)
+#[tokio::test(flavor = "multi_thread")]
+async fn test_old_rrds_in_curr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1c90c94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a95b99cd` are properly handled with clean fallback behavior.

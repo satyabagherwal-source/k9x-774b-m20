@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-IMM9",
-    "timestamp": "2026-12-12T03:47:01.761Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "c4b9391d8bf6be39ac65ee99abf939d48366ad0c83d28e4c2a485c1d663605e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-YX1X",
-    "timestamp": "2026-12-12T03:59:41.781Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "4cac1fecb4b83c825a2eac70265a865b2824fca30fd7a29352a2e08b451c58c7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-CXXD",
-    "timestamp": "2026-12-12T04:10:36.097Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-CZIA",
-    "timestamp": "2026-12-12T04:10:38.146Z",
-    "repository": "cloudwego/volo",
-    "learningId": "learn-github-cloudwego-volo",
-    "contentHash": "d50d2cdb6d2997844bfd3dec71178cbc2ac7ea48007ace0f2e80aafdf2c5b60c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-D4W7",
     "timestamp": "2026-12-12T04:10:45.127Z",
     "repository": "gocd/gocd",
@@ -7492,6 +7432,66 @@
     "contentHash": "e7a5769652d5782a3d0144d9fb35cc8b7b9fc1c075d9e85c58da6960be2b9884",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-V72X",
+    "timestamp": "2026-12-14T07:44:05.529Z",
+    "repository": "Qwen/Qwen3-4B",
+    "learningId": "learn-huggingface-qwen-qwen3-4b",
+    "contentHash": "50bc3a3603f07f968e0fe914136f9470ad73e2b7e69178295b19181d30178fa6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-V8QQ",
+    "timestamp": "2026-12-14T07:44:07.682Z",
+    "repository": "pamburus/hl",
+    "learningId": "learn-github-pamburus-hl",
+    "contentHash": "bf5ebe37a8b4a067e338f8a705ff94aa4ddd654adb8270ac433dc2f9a62c6b45",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-VCSR",
+    "timestamp": "2026-12-14T07:44:12.939Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "d192bb65d1d2cce50d2e41c7db6454860ef2f5dfdb44c6b57cd722c77039376e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-VIZ6",
+    "timestamp": "2026-12-14T07:44:20.946Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

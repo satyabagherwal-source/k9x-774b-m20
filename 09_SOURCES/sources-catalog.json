@@ -1035,8 +1035,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceVersion": "hf-qwen-qwen3-4b",
     "license": "Open-Source",
-    "contentHash": "4d655db46125cb0e55b5d2df9f1629aa931bd3a60b720e9af13dcaaa2bdf1e6e",
-    "lastHarvestedAt": "2026-12-12T12:50:27.841Z",
+    "contentHash": "50bc3a3603f07f968e0fe914136f9470ad73e2b7e69178295b19181d30178fa6",
+    "lastHarvestedAt": "2026-12-14T07:44:05.535Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b"
   },
   "hf-fermionresearch-phonon-2": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "cfc2b60e",
+    "sourceVersion": "ba3edbab",
     "license": "MIT",
-    "contentHash": "52ba2edc888fc364d91c4124476172912c0a8fc7f18c70beeb776b97baf97220",
-    "lastHarvestedAt": "2026-12-12T12:34:26.053Z",
+    "contentHash": "d192bb65d1d2cce50d2e41c7db6454860ef2f5dfdb44c6b57cd722c77039376e",
+    "lastHarvestedAt": "2026-12-14T07:44:12.945Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "3aae7bc7",
+    "sourceVersion": "c82c99b9",
     "license": "MIT",
-    "contentHash": "b9d8366f507ad693264ad4e92a9cc1afc92a96a329eff90b9c0e027fe3abd38f",
-    "lastHarvestedAt": "2026-10-25T05:06:38.959Z",
+    "contentHash": "bf5ebe37a8b4a067e338f8a705ff94aa4ddd654adb8270ac433dc2f9a62c6b45",
+    "lastHarvestedAt": "2026-12-14T07:44:07.690Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "e1c90c94",
+    "sourceVersion": "a95b99cd",
     "license": "Apache-2.0",
-    "contentHash": "825e51a0afde071c7754ffc277304f665c4071ae48106ac04230c2d16f5da2a2",
-    "lastHarvestedAt": "2026-12-12T12:50:43.437Z",
+    "contentHash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
+    "lastHarvestedAt": "2026-12-14T07:44:20.952Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

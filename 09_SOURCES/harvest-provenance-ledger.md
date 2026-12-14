@@ -18862,3 +18862,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf` | `https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | `hf-nokeepa` | Multi-dimensional audit evidence | 2026-12-14T07:30:35.765Z |
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-14T07:30:38.320Z |
 | `learn-dom-d-72d0b4c0` | `project://hf-nokeepai-qwen4-35b-a3b-unbound-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md` | 2026-12-14T07:31:13.913Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-14T07:44:05.535Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `c82c99b9` | Multi-dimensional audit evidence | 2026-12-14T07:44:07.690Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `ba3edbab` | Multi-dimensional audit evidence | 2026-12-14T07:44:12.945Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `a95b99cd` | Multi-dimensional audit evidence | 2026-12-14T07:44:20.952Z |

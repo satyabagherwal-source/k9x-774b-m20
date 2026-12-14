@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T07:31:18.486Z",
-  "total_records": 4040,
+  "last_updated": "2026-12-14T07:44:32.322Z",
+  "total_records": 4042,
   "domains": {
     "A": {
       "total": 40,
@@ -1679,7 +1679,7 @@
       ]
     },
     "G": {
-      "total": 626,
+      "total": 628,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2306,7 +2306,9 @@
         "domain_intelligence-architecture-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-core",
         "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-core-invariants",
-        "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-kaijuengine-kaiju-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants",
+        "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants"
       ]
     },
     "H": {
@@ -19561,8 +19563,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "06ff4c319d59f0d07421f4fcbe75ea94f312e54c83a6d4bec6e7003f1dd5c428",
-      "created_at": "2026-12-12T12:50:28.360Z"
+      "content_hash": "b2838ffa902331bf509d5149bf91a0860261fd7388b2368705a0ab6615915531",
+      "created_at": "2026-12-14T07:44:06.070Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -19612,8 +19614,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "5e6cf6448dc0950645c9c2da1959c453e4224893863218f90995aefb37511146",
-      "created_at": "2026-12-12T12:50:50.305Z"
+      "content_hash": "717d1d7ad83c9cdef8ee462433c2279cd50017e66e0e19806064b019e6e8083c",
+      "created_at": "2026-12-14T07:44:29.001Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -21386,8 +21388,8 @@
       "title": "Architecture Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nativescript-nativescript-architecture-intelligence-nativescript-nativescript-co.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "6858a7d88f20e0840c5d0137737845dd37b2f6c0bbbdf9b573e321f48b9a0259",
-      "created_at": "2026-12-02T06:04:34.513Z"
+      "content_hash": "0881a617a4d7b22fdc8c17195254c39d2d151d921c88175bc072f8246c70b78b",
+      "created_at": "2026-12-14T07:44:13.789Z"
     },
     "DOM-J-6AB1B121": {
       "record_id": "DOM-J-6AB1B121",
@@ -21452,8 +21454,8 @@
       "title": "Architecture Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nativescript-nativescript-learnings-architecture-intelligence-nativescript-nativ.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "8cd068edd0836c892c1ea6931e94b72b117f9504922c868b6571d93888af9d52",
-      "created_at": "2026-12-02T06:04:42.626Z"
+      "content_hash": "02b22bb1bfb1e913b547b7c175867567d63e09e0a6b254b2b67d3e4acb061eb1",
+      "created_at": "2026-12-14T07:44:32.322Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants",
@@ -65918,8 +65920,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "80c08cc11d01cfdbe9bd6d0c468d2589e0d3289e3458394fa301371e93b8505b",
-      "created_at": "2026-12-12T12:50:44.292Z"
+      "content_hash": "3e3f2c315b5185b908b04be808849caf8d60247a8d37373719164cf475caf687",
+      "created_at": "2026-12-14T07:44:21.825Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -71595,6 +71597,24 @@
       "repository": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
       "content_hash": "db4ff0fd9ae5b73befdb5eb54f1b77a110e26bd173420c12a92f5c3a99b05eb8",
       "created_at": "2026-12-14T07:31:14.437Z"
+    },
+    "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pamburus/hl Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
+      "repository": "pamburus/hl",
+      "content_hash": "1a4d7afa0f35cc9b82c5a7bb819e2c334daa37363731f3c70805479a66395346",
+      "created_at": "2026-12-14T07:44:08.647Z"
+    },
+    "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-learnings-architecture-intelligence-pamburus-hl-learnings-core-invar.md",
+      "repository": "pamburus-hl-learnings",
+      "content_hash": "351de6a70b38ded61b65b0f0a9a2e967b6b087848dc1625befdec96aa6f6745e",
+      "created_at": "2026-12-14T07:44:27.725Z"
     }
   }
 }

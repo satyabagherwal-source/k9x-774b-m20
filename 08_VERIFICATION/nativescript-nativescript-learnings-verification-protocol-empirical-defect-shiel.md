@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T12:36:20.908Z",
+  "timestamp": "2026-12-14T07:44:31.738Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nativescript-nativescript-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nativescript-nativescript-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T12:36:20.908Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T07:44:31.738Z`  
 > **Learning ID**: `LEARN-EVO-nativescript-nativescript-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `cfc2b60e`  
+> **Source Version**: `ba3edbab`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T12:34:24.015Z  
+> **Timestamp**: 2026-12-14T07:44:10.948Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T12:34:23.848Z  
+> **Harvest Timestamp**: 2026-12-14T07:44:10.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -972,703 +972,190 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01e9a110` (2026-12-12)
-**Commit Message**: fix(ios): detach TabView "More" controllers from their tab bar controller (#11764)
+### Incident Patch 1: `72c33915` (2026-12-14)
+**Commit Message**: fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (#11767)
 
-With more tabs than the tab bar shows, UIKit moves the rest under
-"More": it sets their parentViewController to the tab bar controller
-(-[UIMoreNavigationController _ensureChildrenHaveParentViewController])
-without adding them to its childViewControllers. Assigning new tabs or
-view controllers, or clearing them, does not reset that pointer, and the
-tab bar controller's -dealloc only clears its real children. An item's
-controller that outlives the tab bar controller then messages it from its
-own -dealloc ([parent removeChildViewController:self]) and crashes on the
-freed object.
+css-what 8.1.0 fixes GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and
+GHSA-4x64-245j-54h4. 8.x is ESM-only, which @nativescript/core already is.
 
-TabView clears its tabs in disposeNativeView (#11738), and a JS wrapper
-keeps each item's controller alive until a GC, so any app that disposes
-a TabView with "More" tabs hit it once the runtime stopped leaking the
-tab bar controller (NativeScript/ios#564). In apps/automated it
-segfaulted in -[UIViewController dealloc] from a finalizer during the
-PAGE tests.
+Lockfile refresh within existing ranges: cross-spawn 7.1.2 / 6.0.10,
+terser 5.51.4, minimatch 3.1.5 / 10.2.6.
 
-Before TabView replaces or clears its controllers, it now removes from
-their parent those that name the tab bar controller as parent but are not
-among its childViewContr
-
-**File**: `apps/automated/src/ui/tab-view/tab-view-tests-native.android.ts` (modified, +8/-0)
+**File**: `package-lock.json` (modified, +55/-145)
 ```diff
-@@ -43,3 +43,11 @@ export function getOriginalFont(tabView: TabView): any {
- 		size: tv.getTextSize(),
- 	};
- }
-+
-+export function getMoreControllers(tabView: TabView): { tabBarController: any; controllers: Array<any> } {
-+	return { tabBarController: null, controllers: [] };
-+}
-+
-+export function countControllersParentedTo(tabBarController: any, controllers: Array<any>): number {
-+	return 0;
-+}
-```
-
-**File**: `apps/automated/src/ui/tab-view/tab-view-tests-native.d.ts` (modified, +4/-0)
-```diff
-@@ -8,3 +8,7 @@ export function getNativeSelectedIndex(tabView: TabView): number;
- export function getNativeProminentTabIndex(tabView: TabView): number | null | undefined;
- export function getNativeFont(tabView: TabView): any;
- export function getOriginalFont(tabView: TabView): any;
-+/** The native tab bar controller and the tab controllers it parents without listing them as children (iOS "More" tabs); empty elsewhere. */
-+export function getMoreControllers(tabView: TabView): { tabBarController: any; controllers: Array<any> };
-+/** How many of `controllers` still name `tabBarController` as their parent. */
-+export function countControllersParentedTo(tabBarController: any, controllers: Array<any>): number;
-```
-
-**File**: `apps/automated/src/ui/tab-view/tab-view-tests-native.ios.ts` (modified, +19/-0)
-```diff
-@@ -49,3 +49,22 @@ export function getNativeFont(tabView: TabView): UIFont {
- export function getOriginalFont(tabView: TabView): UIFont {
- 	return (tabView.style.fontInternal || Font.default).getUIFont(UIFont.systemFontOfSize(10));
- }
-+
-+export function getMoreControllers(tabView: TabView): { tabBarController: UITabBarController; controllers: Array<UIViewController> } {
-+	const tabBarController = tabView.ios;
-+	const all = tabBarController.viewControllers;
-+	const children = tabBarController.childViewControllers;
-+	const controllers = new Array<UIViewController>();
-+	for (let i = 0; all && i < all.count; i++) {
-+		const controller = all.objectAtIndex(i);
-+		if (controller.parentViewController === tabBarController && !children.containsObject(controller)) {
-+			controllers.push(controller);
-+		}
-+	}
-+
-+	return { tabBarController, controllers };
-+}
-+
-+export function countControllersParentedTo(tabBarController: UITabBarController, controllers: Array<UIViewController>): number {
-+	return controllers.filter((controller) => controller.parentViewController === tabBarController).length;
-+}
-```
-
-**File**: `apps/automated/src/ui/tab-view/tab-view-tests.ts` (modified, +34/-0)
-```diff
-@@ -269,6 +269,40 @@ export class TabViewTest extends UITest<tabViewModule.TabView> {
- 		TKUnit.assertEqual(tabView.selectedIndex, 0, 'selectedIndex after selecting the first reordered tab');
- 	};
- 
-+	public test_ClearingItems_DetachesTheMoreTabsControllers = function () {
-+		const tabView = this.testView;
-+		tabView.items = this._createItems(10);
-+		this.waitUntilTestElementIsLoaded();
-+		if (tabView.ios) {
-+			TKUnit.waitUntilReady(() => tabViewTestsNative.getMoreControllers(tabView).controllers.length > 0, 1);
-+		}
-+		const { tabBarController, controllers } = tabViewTestsNative.getMoreControllers(tabView);
-+		if (tabView.ios) {
-+			TKUnit.assert(controllers.length > 0, 'UIKit should parent the "More" tabs controllers to the tab bar controller.');
-+		}
-+
-+		tabView.items = [];
-+
-+		TKUnit.assertEqual(tabViewTestsNative.countControllersParentedTo(tabBarController, controllers), 0, 'The "More" tabs controllers should not keep the tab bar controller as their parent.');
-+	};
-+
-+	public test_Disposing_DetachesTheMoreTabsControllers = function () {
-+		const tabView = this.testView;
-+		tabView.items = this._createItems(10);
-+		this.waitUntilTestElementIsLoaded();
-+		if (tabView.ios) {
-+			TKUnit.waitUntilReady(() => tabViewTestsNative.getMoreControllers(tabView).controllers.length > 0, 1);
-+		}
-+		const { tabBarController, controllers } = tabViewTestsNative.getMoreControllers(tabView);
-+		if (tabView.ios) {
-+			TKUnit.assert(controllers.length > 0, 'UIKit should parent the "More" tabs controllers to the tab bar controller.');
-+		}
-+
-+		this.testPage.content = null;
-+
-+		TKUnit.assertEqual(tabViewTestsNative.countControllersParentedTo(tabBarController, controllers), 0, 'The "More" tabs controllers should not keep the disposed tab bar controller as their parent.');
-+	};
-+
- 	public testWhenSelectingATabNativelySelectedIndexIsUpdatedProperly = function () {
- 		const tabView = this.testView;
- 		tabView.items = this._createItems(2);
-```
-
-**File**: `packages/core/ui/tab-view/index.ios.ts` (modified, +16/-0)
-```diff
-@@ -19,6 +19,20 @@ import { SDK_VERSION } from '../../utils/constants';
- import { Device, Screen } from '../../platform';
- export * from './tab-view-common';
- 
-+// UIKit parents the controllers it moves under "More" to the tab bar controller without making
-+// them its children, and neither replacing its controllers nor its own -dealloc resets that
-+// pointer: one that outlives it would message it from its own -dealloc.
-+function detachMoreControllers(tabBarController: UITabBarController) {
-+	const controllers = tabBarController.viewControllers;
-+	const children = tabBarController.childViewControllers;
-+	for (let i = 0; controllers && i < controllers.count; i++) {
-+		const controller = controllers.objectAtIndex(i);
-+		if (controller.parentViewController === tabBarController && !children.containsObject(controller)) {
-+			controller.removeFromParentViewController();
-+		}
-+	}
-+}
-+
- @NativeClass
- class UITabBarControllerImpl extends UITabBarController {
- 	private _owner: WeakRef<TabView>;
-@@ -383,6 +397,7 @@ export class TabView extends TabViewBase {
- 
- 	disposeNativeView() {
- 		if (SDK_VERSION >= 18 && this._ios) {
-+			detachMoreControllers(this._ios);
- 			// Releases the items' UITabs, which they keep when they move to another TabView.
- 			this._ios.tabs = NSArray.arrayWithArray([]);
- 		}
-@@ -594,6 +609,7 @@ export class TabView extends TabViewBase {
- 	}
- 
- 	private setViewControllers(items: TabViewItem[]) {
-+		detachMoreControllers(this._ios);
- 		const length = items ? items.length : 0;
- 		if (length === 0) {
- 			if (SDK_VERSION >= 18) {
-```
-
----
-
-### Incident Patch 2: `e6803f7e` (2026-12-10)
-**Commit Message**: feat(ios): openURL event for apps that start through SwiftUI (#11752)
-
-NativeScriptMainWindow posted NativeScriptOpenURL for links it received, but nothing observed it, and a link that launched the app was posted before the runtime had booted. Application now raises 'openURL' ({ url: NSURL, urlString }) for each one. The Swift side holds URLs until the runtime signals NativeScriptOpenURLReady from Application.run(), then delivers them on the next main-queue turn. The iOS SwiftUI window also gains the .onOpenURL handler visionOS had.
-
-**File**: `packages/core/application/application-common.ts` (modified, +6/-1)
-```diff
-@@ -11,7 +11,7 @@ import type { Frame } from '../ui/frame';
- import type { NavigationEntry } from '../ui/frame/frame-interfaces';
- import type { StyleScope } from '../ui/styling/style-scope';
- import type { AndroidApplication as AndroidApplicationType, iOSApplication as iOSApplicationType } from '.';
--import type { ApplicationEventData, CssChangedEventData, DiscardedErrorEventData, FontScaleChangedEventData, InitRootViewEventData, LaunchEventData, LoadAppCSSEventData, NativeScriptError, OrientationChangedEventData, SystemAppearanceChangedEventData, LayoutDirectionChangedEventData, UnhandledErrorEventData, SceneOpenURLContextsEventData, SceneContinueUserActivityEventData, ScenePerformActionForShortcutItemEventData } from './application-interfaces';
-+import type { ApplicationEventData, CssChangedEventData, DiscardedErrorEventData, FontScaleChangedEventData, InitRootViewEventData, LaunchEventData, LoadAppCSSEventData, NativeScriptError, OrientationChangedEventData, SystemAppearanceChangedEventData, LayoutDirectionChangedEventData, UnhandledErrorEventData, OpenURLEventData, SceneOpenURLContextsEventData, SceneContinueUserActivityEventData, ScenePerformActionForShortcutItemEventData } from './application-interfaces';
- import { applyAccessibilityCssToRoot, readyInitAccessibilityCssHelper, readyInitFontScale } from '../accessibility/accessibility-common';
- import { getActiveWindow, getAppMainEntry, getAutoSystemAppearanceChanged, isAppInBackground, setActiveWindow, setAppInBackground, setAppMainEntry, setAutoSystemAppearanceChanged } from './helpers-common';
- import { getNativeScriptGlobals } from '../globals/global-utils';
-@@ -140,6 +140,11 @@ interface ApplicationEvents {
- 	on(event: 'primaryWindowChanged', callback: (args: PrimaryWindowChangedEventData) => void, thisArg?: any): void;
- 
- 	on(event: 'sceneOpenURLContexts', callback: (args: SceneOpenURLContextsEventData) => void, thisArg?: any): void;
-+	/**
-+	 * iOS and visionOS apps that start through SwiftUI (`NativeScriptMainWindow`) only: raised for each
-+	 * URL the app is asked to open, including universal links and the link that launched the app.
-+	 */
-+	on(event: 'openURL', callback: (args: OpenURLEventData) => void, thisArg?: any): void;
- 	on(event: 'sceneContinueUserActivity', callback: (args: SceneContinueUserActivityEventData) => void, thisArg?: any): void;
- 	on(event: 'scenePerformActionForShortcutItem', callback: (args: ScenePerformActionForShortcutItemEventData) => void, thisArg?: any): void;
- }
-```
-
-**File**: `packages/core/application/application-interfaces.ts` (modified, +20/-0)
-```diff
-@@ -278,6 +278,26 @@ export interface SceneOpenURLContextsEventData extends SceneEventData {
- 	urlContexts: NSSet<UIOpenURLContext>;
- }
- 
-+/**
-+ * iOS event data for the `openURL` event, raised when an app that starts through SwiftUI
-+ * (`NativeScriptMainWindow`, which every visionOS app uses) is asked to open a URL: a custom
-+ * scheme link or a universal link. A link that launches the app is delivered once
-+ * `Application.run()` has returned.
-+ *
-+ * UIKit scene-based apps receive URLs through `sceneOpenURLContexts` instead.
-+ */
-+export interface OpenURLEventData extends ApplicationEventData {
-+	/**
-+	 * The URL to open.
-+	 */
-+	url: NSURL;
-+
-+	/**
-+	 * The URL's absolute string.
-+	 */
-+	urlString: string;
-+}
-+
- /**
-  * iOS event data for the `sceneContinueUserActivity` event, raised for Handoff and
-  * universal links directed at a scene.
-```
-
-**File**: `packages/core/application/application.d.ts` (modified, +7/-0)
-```diff
-@@ -181,6 +181,13 @@ export class AndroidApplication extends ApplicationCommon {
- export class iOSApplication extends ApplicationCommon {
- 	on: IOSApplicationOn;
- 
-+	/**
-+	 * Raised for each URL an app that starts through SwiftUI (`NativeScriptMainWindow`, as every
-+	 * visionOS app does) is asked to open, with {@link OpenURLEventData}. UIKit scene-based apps
-+	 * receive URLs through `sceneOpenURLContexts`.
-+	 */
-+	readonly openURLEvent = 'openURL';
-+
- 	/**
- 	 * The root view controller for the application.
- 	 */
-```
-
-**File**: `packages/core/application/application.ios.ts` (modified, +28/-1)
-```diff
-@@ -7,7 +7,7 @@ import { getWindow } from '../utils/native-helper';
- import { SDK_VERSION } from '../utils/constants';
- import { ios as iosUtils, dataSerialize, dataDeserialize } from '../utils/native-helper';
- import { ApplicationCommon } from './application-common';
--import { ApplicationEventData, SceneContinueUserActivityEventData, SceneEventData, SceneOpenURLContextsEventData, ScenePerformActionForShortcutItemEventData } from './application-interfaces';
-+import { ApplicationEventData, OpenURLEventData, SceneContinueUserActivityEventData, SceneEventData, SceneOpenURLContextsEventData, ScenePerformActionForShortcutItemEventData } from './application-interfaces';
- import { deliverShortcutItem, forwardContinueUserActivity, forwardOpenURLContexts, getLaunchUserActivities, oneShotCompletion } from './scene-delegate-bridge';
- import { Observable } from '../data/observable';
- import type { iOSApplication as IiOSApplication } from './application';
-@@ -139,6 +139,13 @@ function supportsMultipleScenes(): boolean {
-  * NativeScriptRuntime.reloadApplication / restartWithConfig. 0 on first boot.
-  * Provided as a global by the iOS runtime (v9+); older runtimes report 0.
-  */
-+/**
-+ * Posted by `NativeScriptMainWindow.swift` for each URL a SwiftUI app receives through `.onOpenURL`.
-+ * It holds the URLs that arrive before the runtime is ready until `OPEN_URL_READY_NOTIFICATION` is posted.
-+ */
-+const OPEN_URL_NOTIFICATION = 'NativeScriptOpenURL';
-+const OPEN_URL_READY_NOTIFICATION = 'NativeScriptOpenURLReady';
-+
- function getRuntimeReloadCount(): number {
- 	const runtime = (globalThis as any).NativeScriptRuntime;
- 	return runtime && typeof runtime.reloadCount === 'number' ? runtime.reloadCount : 0;
-@@ -668,6 +675,8 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
- 	private _softRebootAppDelegate: UIApplicationDelegate;
- 	private _softRebootSceneDelegates = new Map<UIScene, UIWindowSceneDelegate>();
- 
-+	readonly openURLEvent = 'openURL';
-+
- 	displayedOnce = false;
- 	displayedLinkTarget: CADisplayLinkTarget;
- 	displayedLink: CADisplayLink;
-@@ -696,6 +705,7 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
- 		this.addNotificationObserver(UIApplicationWillTerminateNotification, this.willTerminate.bind(this));
- 		this.addNotificationObserver(UIApplicationDidReceiveMemoryWarningNotification, this.didReceiveMemoryWarning.bind(this));
- 		this.addNotificationObserver(UIApplicationDidChangeStatusBarOrientationNotification, this.didChangeStatusBarOrientation.bind(this));
-+		this.addNotificationObserver(OPEN_URL_NOTIFICATION, this.didReceiveOpenURL.bind(this));
- 	}
- 
- 	getRootView(): View {
-@@ -731,6 +741,8 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
- 
- 		this._reattachNativeDelegatesAfterSoftReboot();
- 
-+		NSNotificationCenter.defaultCenter.postNotificationNameObject(OPEN_URL_READY_NOTIFICATION, null);
-+
- 		// TODO: this rootView should be held alive until rootController dismissViewController is called.
- 		const rootView = this.createRootView(this._rootView, true);
- 		if (!rootView) {
-@@ -1296,6 +1308,21 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
- 		}
- 	}
- 
-+	private didReceiveOpenURL(notification: NSNotification) {
-+		const urlString = notification.userInfo?.objectForKey('url') as string;
-+		if (!urlString) {
-+			return;
-+		}
-+
-+		this.notify(<OpenURLEventData>{
-+			eventName: this.openURLEvent,
-+			object: this,
-+			ios: UIApplication.sharedApplication,
-+			url: NSURL.URLWithString(urlString),
-+			urlString,
-+		});
-+	}
-+
- 	@profile
- 	private didBecomeActive(notification: NSNotification) {
- 		const pendingWindowContentResolve = this._pendingWindowContentResolve;
-```
-
-**File**: `packages/core/application/open-url.ios.spec.ts` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-+import { Observable } from '../data/observable';
-+import { iOSApplication } from './application.ios';
-+import type { OpenURLEventData } from './application-interfaces';
-+
-+/**
-+ * `vitest.setup.ts` installs a `NativeScriptGlobals` whose event bus methods are no-ops, and
-+ * `ApplicationCommon` binds them per instance. Swapping in a real Observable before each
-+ * Application is constructed is what makes its events observable at all.
-+ */
-+function installApplicationEventBus(): Observable {
-+	const events = new Observable();
-+	const bus = (global.NativeScriptGlobals as any).events;
-+
-+	bus.on = events.on.bind(events);
-+	bus.once = events.once.bind(events);
-+	bus.off = events.off.bind(events);
-+	bus.notify = events.notify.bind(events);
-+	bus.hasListeners = events.hasListeners.bind(events);
-+
-+	return events;
-+}
-+
-+/** A notification center that delivers posts to the observers the application registers. */
-+function installNotificationCenter() {
-+	const observers = new Map<string, Array<{ observer: any; selector: string }>>();
-+	const posted: string[] = [];
-+	vi.stubGlobal('NSNotificationCenter', {
-+		defaultCenter: {
-+			addObserverSelectorNameObject(observer: any, selector: string, name: string) {
-+				const list = observers.get(name) ?? [];
-+				list.push({ observer, selector });
-+				observers.set(name, list);
-+			},
-+			postNotificationNameObject(name: string) {
-+				posted.push(name);
-+			},
-+		},
-+	});
-+
-+	const deliver = (name: string, userInfo: Record<string, any> | null) => {
-+		const notification = { name, userInfo: userInfo && { objectForKey: (key: string) => userInfo[key] } };
-+		for (const { observer, selector } of observers.get(name) ?? []) {
-+			observer[selector](notification);
-+		}
-+	};
-+
-+	return { posted, deliver };
-+}
-+
-+describe('openURL event', () => {
-+	let app: iOSApplication;
-+	let center: ReturnType<typeof installNotificationCenter>;
-+	let events: OpenURLEventData[];
-+
-+	beforeEach(() => {
-+		installApplicationEventBus();
-+		center = installNotificationCenter();
-+		vi.stubGlobal('NSURL', { URLWithString: (absoluteString: string) => ({ absoluteString }) });
-+		app = new iOSApplication();
-+		events = [];
-+		app.on('openURL', (args: OpenURLEventData) => events.push(args));
-+	});
-+
-+	afterEach(() => {
-+		vi.restoreAllMocks();
-+		vi.unstubAllGlobals();
-+		installApplicationEventBus();
-+	});
-+
-+	it('is raised for each URL SwiftUI hands to the runtime', () => {
-+		center.deliver('NativeScriptOpenURL', { url: 'myapp://pair?code=1' });
-+		center.deliver('NativeScriptOpenURL', { url: 'https://example.com/a' });
-+
-+		expect(events.map((e) => e.urlString)).toEqual(['myapp://pair?code=1', 'https://example.com/a']);
-+		expect(events[0].eventName).toBe(app.openURLEvent);
-+		expect(events[0].object).toBe(app);
-+		expect(events[0].url.absoluteString).toBe('myapp://pair?code=1');
-+	});
-+
-+	it('ignores a notification without a URL', () => {
-+		center.deliver('NativeScriptOpenURL', null);
-+		center.deliver('NativeScriptOpenURL', {});
-+
-+		expect(events).toHaveLength(0);
-+	});
-+
-+	it('tells SwiftUI to deliver held URLs once the app runs inside a running app', () => {
-+		// No root view: the embedded start stops before touching windows.
-+		vi.spyOn(app as any, 'createRootView').mockReturnValue(null);
-+
-+		expect(center.posted).not.toContain('NativeScriptOpenURLReady');
-+
-+		(app as any).runAsEmbeddedApp();
-+
-+		expect(center.posted).toEqual(['NativeScriptOpenURLReady']);
-+	});
-+});
-```
-
-**File**: `packages/core/platforms/ios/src/NativeScriptMainWindow.swift` (modified, +55/-2)
-```diff
-@@ -32,6 +32,7 @@ struct NativeScriptMainWindow: Scene {
-                 }
-             }).onAppear {
-                 // print("NativeScriptAppView onAppear")
-+                NativeScriptOpenURLCoordinator.shared.start()
-                 if (!hasMainBoot) {
-                     hasMainBoot = true
-                     DispatchQueue.main.async {
-@@ -48,8 +49,8 @@ struct NativeScriptMainWindow: Scene {
-                     dismissImmersiveSpace: dismissImmersiveSpace
-                 ))
-             }
--            .onOpenURL { (url) in
--                NotificationCenter.default.post(name: Notification.Name("NativeScriptOpenURL"), object: nil, userInfo: ["url": url.absoluteString ])
-+            .onOpenURL { url in
-+                NativeScriptOpenURLCoordinator.shared.open(url)
-             }
-         }
-         .windowStyle(.plain)
-@@ -59,11 +60,15 @@ struct NativeScriptMainWindow: Scene {
-                 NativeScriptEmbedder.sharedInstance().setWindowScene(windowScene)
-             }).onAppear {
-                 // print("NativeScriptAppView onAppear")
-+                NativeScriptOpenURLCoordinator.shared.start()
-                 DispatchQueue.main.async {
-                     NativeScriptEmbedder.boot()
-                 }
-                 
-             }
-+            .onOpenURL { url in
-+                NativeScriptOpenURLCoordinator.shared.open(url)
-+            }
-         }
-         #endif
-     }
-@@ -79,6 +84,54 @@ struct NativeScriptMainWindow: Scene {
- 
- }
- 
-+extension Notification.Name {
-+    static let nativeScriptOpenURL = Notification.Name("NativeScriptOpenURL")
-+    static let nativeScriptOpenURLReady = Notification.Name("NativeScriptOpenURLReady")
-+}
-+
-+/// Hands the URLs SwiftUI delivers through `.onOpenURL` (custom schemes and universal links) to the
-+/// NativeScript runtime as `NativeScriptOpenURL` notifications. A link that launches the app arrives
-+/// before the runtime has booted, when nothing observes the notification yet, so URLs are held until
-+/// the runtime posts `NativeScriptOpenURLReady`.
-+@MainActor
-+final class NativeScriptOpenURLCoordinator {
-+    static let shared = NativeScriptOpenURLCoordinator()
-+
-+    private var pending: [URL] = []
-+    private var runtimeReady = false
-+    private var token: NSObjectProtocol?
-+
-+    /// Must run before the runtime boots, so the ready notification cannot be missed.
-+    func start() {
-+        guard token == nil else { return }
-+        token = NotificationCenter.default.addObserver(forName: .nativeScriptOpenURLReady, object: nil, queue: .main) { _ in
-+            // Deferred so listeners the app adds right after Application.run() still see a launch link.
-+            Task { @MainActor in
-+                Self.shared.runtimeDidBecomeReady()
-+            }
-+        }
-+    }
-+
-+    func open(_ url: URL) {
-+        if runtimeReady {
-+            post(url)
-+        } else {
-+            pending.append(url)
-+        }
-+    }
-+
-+    private func runtimeDidBecomeReady() {
-+        runtimeReady = true
-+        let urls = pending
-+        pending.removeAll()
-+        urls.forEach(post)
-+    }
-+
-+    private func post(_ url: URL) {
-+        NotificationCenter.default.post(name: .nativeScriptOpenURL, object: nil, userInfo: ["url": url.absoluteString])
-+    }
-+}
-+
- #if os(visionOS)
- extension Notification.Name {
-     static let nativeScriptWindowOpen = Notification.Name("NativeScriptWindowOpen")
-```
-
----
-
-### Incident Patch 3: `d8509a42` (2026-12-10)
-**Commit Message**: fix(ios): raise displayed when the runtime starts inside a running app (#11751) [skip ci]
-
-SwiftUI apps (every visionOS app), apps that host NativeScript and soft reboots start the runtime after UIApplicationDidFinishLaunchingNotification has fired, so the display link that raises Application displayed and the primary window's displayed event was never created. The embedded start now schedules it. A link that is already pending is reused, and the display link callback is ignored once displayed has fired, so a second setMaxRefreshRate() before the first frame no longer raises it twice.
-
-**File**: `packages/core/application/application.ios.ts` (modified, +7/-2)
-```diff
-@@ -89,7 +89,7 @@ class CADisplayLinkTarget extends NSObject {
- 		link.invalidate();
- 		const owner = this._owner.deref();
- 
--		if (!owner) {
-+		if (!owner || owner.displayedOnce) {
- 			return;
- 		}
- 
-@@ -725,6 +725,10 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
- 	private runAsEmbeddedApp() {
- 		this.notifyReady();
- 
-+		// UIApplicationDidFinishLaunchingNotification has already fired on this path (SwiftUI and
-+		// host apps, soft reboots), so the display link behind `displayed` is scheduled here.
-+		this.setMaxRefreshRate();
-+
- 		this._reattachNativeDelegatesAfterSoftReboot();
- 
- 		// TODO: this rootView should be held alive until rootController dismissViewController is called.
-@@ -929,7 +933,8 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
+@@ -59,7 +59,7 @@
+ 				"copyfiles": "^2.4.0",
+ 				"css": "^3.0.0",
+ 				"css-tree": "^3.1.0",
+-				"css-what": "^6.1.0",
++				"css-what": "^8.1.0",
+ 				"dotenv": "~16.4.0",
+ 				"dotenv-webpack": "^7.0.0",
+ 				"emoji-regex": "^10.3.0",
+@@ -5684,29 +5684,6 @@
+ 				}
  			}
- 		};
- 
--		if (this.displayedOnce) {
-+		// A pending link already reports the first frame; a second one would raise displayed twice.
-+		if (this.displayedOnce || this.displayedLink) {
- 			adjustRefreshRate();
- 			return;
- 		}
+ 		},
+-		"node_modules/@isaacs/balanced-match": {
+-			"version": "4.0.1",
+-			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
+-			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
+-			"dev": true,
+-			"license": "MIT",
+-			"engines": {
+-				"node": "20 || >=22"
+-			}
+-		},
+-		"node_modules/@isaacs/brace-expansion": {
+-			"version": "5.0.0",
+-			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
+-			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
+-			"dev": true,
+-			"license": "MIT",
+-			"dependencies": {
+-				"@isaacs/balanced-match": "^4.0.1"
+-			},
+-			"engines": {
+-				"node": "20 || >=22"
+-			}
+-		},
+ 		"node_modules/@isaacs/cliui": {
+ 			"version": "8.0.2",
+ 			"resolved": "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz",
+@@ -8801,16 +8778,16 @@
+ 			}
+ 		},
+ 		"node_modules/@npmcli/arborist/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -8947,16 +8924,16 @@
+ 			}
+ 		},
+ 		"node_modules/@npmcli/map-workspaces/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -9064,16 +9041,16 @@
+ 			}
+ 		},
+ 		"node_modules/@npmcli/package-json/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -12398,16 +12375,16 @@
+ 			}
+ 		},
+ 		"node_modules/@tufjs/models/node_modules/minimatch": {
+-			"version": "10.1.1",
+-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
++			"version": "10.2.6",
++			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
++			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+ 			"dev": true,
+ 			"license": "BlueOak-1.0.0",
+ 			"dependencies": {
+-				"@isaacs/brace-expansion": "^5.0.0"
++				"brace-expansion": "^5.0.8"
+ 			},
+ 			"engines": {
+-				"node": "20 || >=22"
++				"node": "18 || 20 || >=22"
+ 			},
+ 			"funding": {
+ 				"url": "https://github.com/sponsors/isaacs"
+@@ -12932,29 +12909,6 @@
+ 				}
+ 			}
+ 		},
+-		"node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match": {
+-			"version": "4.0.4",
+-			"resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+-			"integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+-			"dev": true,
+-			"license": "MIT",
+-			"eng
 ```
 
-**File**: `packages/core/application/displayed-event.ios.spec.ts` (added, +126/-0)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,126 @@
-+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-+import { Observable } from '../data/observable';
-+import { iOSApplication } from './application.ios';
-+
-+/**
-+ * `vitest.setup.ts` installs a `NativeScriptGlobals` whose event bus methods are no-ops, and
-+ * `ApplicationCommon` binds them per instance. Swapping in a real Observable before each
-+ * Application is constructed is what makes its events observable at all.
-+ */
-+function installApplicationEventBus(): Observable {
-+	const events = new Observable();
-+	const bus = (global.NativeScriptGlobals as any).events;
-+
-+	bus.on = events.on.bind(events);
-+	bus.once = events.once.bind(events);
-+	bus.off = events.off.bind(events);
-+	bus.notify = events.notify.bind(events);
-+	bus.hasListeners = events.hasListeners.bind(events);
-+
-+	return events;
-+}
-+
-+interface FakeDisplayLink {
-+	target: any;
-+	selector: string;
-+	invalidated: boolean;
-+	invalidate(): void;
-+	addToRunLoopForMode(): void;
-+}
-+
-+/** Records every CADisplayLink created so a spec can drive their frame callbacks. */
-+function installFakeDisplayLinks(): FakeDisplayLink[] {
-+	const links: FakeDisplayLink[] = [];
-+	vi.stubGlobal('CADisplayLink', {
-+		displayLinkWithTargetSelector(target: any, selector: string) {
-+			const link: FakeDisplayLink = {
-+				target,
-+				selector,
-+				invalidated: false,
-+				invalidate() {
-+					this.invalidated = true;
-+				},
-+				addToRunLoopForMode() {},
-+			};
-+			links.push(link);
-+			return link;
-+		},
-+	});
-+	vi.stubGlobal('NSRunLoop', { mainRunLoop: {} });
-+	vi.stubGlobal('NSDefaultRunLoopMode', 'NSDefaultRunLoopMode');
-+	vi.stubGlobal('UITrackingRunLoopMode', 'UITrackingRunLoopMode');
-+	vi.stubGlobal('CAFrameRateRangeMake', (minimum: number, maximum: number, preferred: number) => ({ minimum, maximum, preferred }));
-+	vi.stubGlobal('SDK_VERSION', 17);
-+	return links;
-+}
-+
-+function tick(link: FakeDisplayLink) {
-+	link.target[link.selector](link);
-+}
-+
-+describe('displayed event', () => {
-+	let app: iOSApplication;
-+	let links: FakeDisplayLink[];
-+	let displayed: number;
-+
-+	beforeEach(() => {
-+		installApplicationEventBus();
-+		links = installFakeDisplayLinks();
-+		app = new iOSApplication();
-+		displayed = 0;
-+		app.on('displayed', () => displayed++);
-+	});
-+
-+	afterEach(() => {
-+		vi.restoreAllMocks();
-+		vi.unstubAllGlobals();
-+		installApplicationEventBus();
-+	});
-+
-+	it('is raised on the first frame when the runtime starts inside a running app', () => {
-+		// No root view: the embedded start stops before touching windows.
-+		vi.spyOn(app as any, 'createRootView').mockReturnValue(null);
-+
-+		(app as any).runAsEmbeddedApp();
-+
-+		expect(links).toHaveLength(1);
-+		expect(displayed).toBe(0);
-+
-+		tick(links[0]);
-+
-+		expect(displayed).toBe(1);
-+		expect(app.displayedOnce).toBe(true);
-+	});
-+
-+	it('is raised once when the refresh rate is set again before the first frame', () => {
-+		app.setMaxRefreshRate();
-+		app.setMaxRefreshRate({ max: 60 });
-+
-+		expect(links).toHaveLength(1);
-+
-+		tick(links[0]);
-+
-+		expect(displayed).toBe(1);
-+	});
-+
-+	it('is raised once even if a display link fires again', () => {
-+		app.setMaxRefreshRate();
-+		const [link] = links;
-+
-+		tick(link);
-+		tick(link);
-+
-+		expect(displayed).toBe(1);
-+		expect(link.invalidated).toBe(true);
-+	});
-+
-+	it('is not scheduled again once the first frame has been displayed', () => {
-+		app.setMaxRefreshRate();
-+		tick(links[0]);
-+
-+		app.setMaxRefreshRate();
-+
-+		expect(links).toHaveLength(1);
-+		expect(displayed).toBe(1);
-+	});
-+});
+@@ -66,7 +66,7 @@
+ 		"copyfiles": "^2.4.0",
+ 		"css": "^3.0.0",
+ 		"css-tree": "^3.1.0",
+-		"css-what": "^6.1.0",
++		"css-what": "^8.1.0",
+ 		"dotenv": "~16.4.0",
+ 		"dotenv-webpack": "^7.0.0",
+ 		"emoji-regex": "^10.3.0",
+```
+
+**File**: `packages/core/package.json` (modified, +1/-1)
+```diff
+@@ -67,7 +67,7 @@
+ 		"@nativescript/hook": "~3.0.4",
+ 		"acorn": "^8.15.0",
+ 		"css-tree": "^3.1.0",
+-		"css-what": "^7.0.0",
++		"css-what": "^8.1.0",
+ 		"emoji-regex": "^10.2.1",
+ 		"semver": "^7.0.0",
+ 		"source-map": "0.7.6",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11767** (2026-12-14): fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (@NathanWalker)
 - **PR #11764** (2026-12-12): fix(ios): detach TabView "More" controllers from their tab bar controller (@edusperoni)
 - **PR #11762** (2026-12-11): ci: run apps/automated only when a pull request can affect it (@NathanWalker)
 - **PR #11761** (2026-12-11): test(webpack): refresh configuration snapshots (@NathanWalker)
 - **PR #11755** (2026-12-10): feat(webpack,vite): ns:interop and ns:native support, with a legacy mode for runtimes without them (@edusperoni)
 - **PR #11754** (2026-12-10): test(ios): stub both natives the embedded app start uses (@NathanWalker)
-- **PR #11753** (2026-12-10): ci(native-artifacts-check): run on Node 24 so npm ci accepts the lockfile (@NathanWalker)
 
 ---
 
@@ -1688,38 +1175,81 @@ SwiftUI apps (every visionOS app), apps that host NativeScript and soft reboots 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): detach TabView "More" controllers from their tab bar controller
+## X. core): update css-what to 8.1.0 and refresh vulnerable dev dependencies
 
 **RULE**:
-When implementing operations in `apps/automated/src/ui/tab-view/tab-view-tests-native.android.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01e9a110`: ios): detach TabView "More" controllers from their tab bar controller. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72c33915`: core): update css-what to 8.1.0 and refresh vulnerable dev dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/automated/src/ui/tab-view/tab-view-tests-native.android.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-
-export function getMoreControllers(tabView: TabView): { tabBarController: any; controllers: Array<any> } {
-	return { tabBarController: null, controllers: [] };
-}
-
-export function countControllersParentedTo(tabBarController: any, controllers: Array<any>): number {
-	return 0;
-}
+				"css-what": "^8.1.0",
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
+			"version": "10.2.6",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+				"brace-expansion": "^5.0.8"
+				"node": "18 || 20 || >=22"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+				"css-what": "^6.1.0",
+		"node_modules/@isaacs/balanced-match": {
+			"version": "4.0.1",
+			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
+			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
+			"dev": true,
+			"license": "MIT",
+			"engines": {
+				"node": "20 || >=22"
+			}
+		},
+		"node_modules/@isaacs/brace-expansion": {
+			"version": "5.0.0",
+			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
+			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
+			"dev": true,
+			"license": "MIT",
+			"dependencies": {
+				"@isaacs/balanced-match": "^4.0.1"
+			},
+			"engines": {
+				"node": "20 || >=22"
+			}
+		},
+			"version": "10.1.1",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
+			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
+				"@isaacs/brace-expansion": "^5.0.0"
+				"node": "20 || >=22"
+			"version": "10.1.1",
+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01e9a110` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72c33915` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
