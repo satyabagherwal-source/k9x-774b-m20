@@ -18830,3 +18830,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-14T04:50:58.570Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `d97384f4` | Multi-dimensional audit evidence | 2026-12-14T04:51:08.015Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `4296cee5` | Multi-dimensional audit evidence | 2026-12-14T04:51:12.703Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-14T05:02:20.166Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `f7dca7bf` | Multi-dimensional audit evidence | 2026-12-14T05:02:27.683Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `50c8e1be` | Multi-dimensional audit evidence | 2026-12-14T05:02:31.082Z |

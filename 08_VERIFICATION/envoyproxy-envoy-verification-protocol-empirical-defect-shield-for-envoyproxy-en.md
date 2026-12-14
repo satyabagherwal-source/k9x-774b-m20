@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "07137ac6",
+  "source_version": "50c8e1be",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T09:13:47.443Z",
+  "timestamp": "2026-12-14T05:02:31.411Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `07137ac6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T09:13:47.443Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `50c8e1be`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T05:02:31.411Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `07137ac6`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `50c8e1be`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T09:13:45.545Z  
+> **Harvest Timestamp**: 2026-12-14T05:02:29.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29371 stars
+- **Stars / Engagement**: 29375 stars
 
 ---
 
@@ -472,8 +472,9 @@ public:
   }
   bool isProcessingHeader() { return filterState() == FilterState::ProcessingHeader; }
 
+  // Only safe on the worker thread: this dereferences the filter callbacks, which are owned by the
+  // stream. Code that may run on a Go thread must use Filter::isThreadSafe() instead.
   bool isThreadSafe() { return getFilterCallbacks()->dispatcher().isThreadSafe(); };
-  Event::Dispatcher& getDispatcher() { return getFilterCallbacks()->dispatcher(); }
 
   /* data buffer */
   // add data to state buffer
@@ -1038,8 +1039,8 @@ public:
 - **Issue #49979** (2026-12-11): **Assertion failure in CustomInlineHeaderRegistry::registerInlineHeader during server_fuzz_test fuzzing**
   *Symptoms*: [crash_inline_headers.zip](https://github.com/user-attachments/files/36063551/crash_inline_headers.zip)  Originally reported by @evdakim1234  ----------  ### Summary  During fuzz testing of Envoy v1.34.4 with ClusterFuzzLite and UndefinedBehaviorSanitizer (UBSan), an assertion failure was observed in the server_fuzz_test target.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader() when the code attempts to register an inline HTTP header after the corresponding registry has already been finalized.  The observed behavior causes the fuzz target to abort. It is currently unclear whether this issue is limited to the fuzzing environment or can also occur during normal Envoy operation.  ### Details  Description  During fuzz testing of Envoy v1.34.4 using ClusterFuzzLite with UBSan, the server_fuzz_test target encountered an assertion failure in the custom inline HTTP header registration mechanism.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader():  Source: envoy/http/header_map.h  Assertion:  ASSERT(!mutableFinalized<type>());  This assertion ensures that no additional inline headers are registered after the registry has been finalized.  Observed behavior  The fuzz target aborts when an attempt is made to register an inline header while the corresponding registry is already in the finalized state.  Possible cause  One possible explanation is related to repeated initialization of Envoy server instances within the same fuzzing process.  The
 
-- **Issue #49753** (2026-12-09): **access_loggers/stats: `envoy --mode validate` exits with SIGSEGV after "configuration OK" when `stats_scope.sharing_name` is set**
-  *Symptoms*: **Title:** access_loggers/stats: `envoy --mode validate` exits with SIGSEGV after "configuration OK" when `stats_scope.sharing_name` is set  **Description:**  `envoy --mode validate` crashes with SIGSEGV after it prints `configuration '...' OK` when the config has a stats access logger (`envoy.access_loggers.stats`) with `stats_scope.sharing_name` set. The same config without `sharing_name` validates and exits 0.  Root cause: when `sharing_name` is set, `ScopeProviderSingleton::getScope()` (`source/extensions/access_loggers/stats/scope_provider_singleton.cc`) installs a cleanup callback on the shared scope. The callback captures the main thread dispatcher by reference and posts the cache erase to it. The shared scope can outlive that dispatcher:  - `Stats::IsolatedStoreImpl`, which validation mode uses, holds strong references to every scope it creates until the store is destroyed. - In `Server::validateConfig()` the store is a local declared before the `ValidationInstance` that owns the dispatcher. The store is therefore destroyed last, and the scope's cleanup callback then calls `post()` on a destroyed dispatcher.  In the normal server (`ThreadLocalStoreImpl`), scopes are only weakly referenced. The shared scope goes away together with the listeners, while the dispatcher is still alive, so the bug does not show up there. Any other setup where a shared scope outlives the main thread dispatcher is exposed in the same way.  The bug was introduced with `sharing_name` in #43625 
+- **Issue #49767** (2026-12-13): **custom_response: LocalResponsePolicy with preserve_response_code_details reads freed memory (corrupted %RESPONSE_CODE_DETAILS%)**
+  *Symptoms*: First reported privately (GHSA-cc79-j73r-87xq). The maintainers confirmed the bug and the suggested fix, and asked for a public issue because the `custom_response` filter and the `LocalResponsePolicy` extension are `wip` and outside the security process. ---  *Description*:  When the `envoy.filters.http.custom_response` filter replaces a local reply using a `LocalResponsePolicy` with `preserve_response_code_details: true`, the access-log value of `%RESPONSE_CODE_DETAILS%` is corrupted: the first 8 bytes of the original details are replaced by what looks like a heap address, and the rest of the original string follows.  - Expected: `rbac_access_denied_matched_policy[DENY]` - Actual: `À[µ?Wp\u0000\u0000ess_denied_matched_policy[DENY]`  In a minimal reproduction (below) it happens on **150 of 150** requests denied by RBAC on a route whose 403 is rewritten by the custom response. On a larger deployment we also saw it on upstream resets: `upstream_reset_before_response_started{connection_termination}` logged as `<8 bytes>_reset_before_response_started{connection_termination}`.  **Analysis.** `source/extensions/http/custom_response/local_response_policy/local_response_policy.cc`, `LocalResponsePolicy::encodeHeaders()` (added by #46600), identical on `main` as of 2026-12-02:  ```cpp   // Resolve details before sendLocalReply, which overwrites response_code_details.   absl::string_view details;   if (response_code_details_.has_value()) {     details = *response_code_details_;   } els
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1056,611 +1057,817 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3233bacb` (2026-12-11)
-**Commit Message**: watchdog: fix a crash in profile_action from a dangling factory context (#49512)
+### Incident Patch 1: `50c8e1be` (2026-12-14)
+**Commit Message**: stats: test and fix a race for histogram destruction (#49937)
 
-Commit Message: watchdog: fix a crash in profile_action from a dangling
-factory context
+Commit Message: fix histogram use-after-free in
+ThreadLocalStoreImpl::shutdownThreading()
+Additional Description: When iterating on #49906 , Copilot found this
+pre-existing race. This PR breaks it out as a separate fix.
 
-Additional Description:
-`GuardDogImpl` builds its actions from a `GuardDogActionFactoryContext`
-that is a local in its constructor. `ProfileAction` kept a reference to
-it and read `context_.api_` in `run()`, so the first watchdog event that
-ran the action crashed the guard dog thread. With the action on
-`MEGAMISS`, any main-thread stall over 1s crashes Envoy. This keeps
-`Api::Api&` instead, and documents on `createGuardDogActionFromProto`
-that the context is only valid during the call. Affects every release
-since 1.16.
+Fixes a use-after-free in `ThreadLocalStoreImpl::shutdownThreading()`
+when `ParentHistogramImpl` instances are released during shutdown.
 
-Originally opened through security disclosure process but was determined
-to be a bug, not a CVE.
+Previously, `shutdownThreading()` set `shutting_down_ = true` without
+holding `hist_mutex_` and then cleared
+`central_cache_entries_to_cleanup_` before locking `hist_mutex_` to mark
+and clear `histogram_set_`:
 
-AI Disclaimer: code change created with AI assistance, fully reviewed by
-me prior to opening.
+1. `shutting_down_ = true` is written before `hist_mutex_` is acquired.
+2. Either `central_cache_entries_to_cleanup_.clear()` (on the main
+thread) or a concurrent thread dropping the last reference to a
+`ParentHistogramImpl` enters
+`ThreadLocalStoreImpl::decHistogramRefCount()`, observes `shutting_down_
+== true`, skips `histogram_set_.erase()`, and frees the
+`ParentHistogramImpl`.
+3. `shutdownThreading()` then acquires `hist_mutex_` and iterates
+`histogram_set_`, calling `histogram->setShuttingDown(true)` on the
+freed pointer.
 
-Risk Level: Low
-Testing: New unit test `DoesNotUseFactoryContextAfterConstruction` fails
-without the fix and passes with it. Reproduced on released images from
-1.16.0 to main.
-Docs Changes: N/A
-Release Notes: Added.
-Platform Specific Features: N/A
+This change moves the `hist_mutex
 
----------
-
-Signed-off-by: Derek Argueta <[REDACTED_EMAIL]>
-
-**File**: `changelogs/current/bug_fixes/watchdog__profile-action-dangling-context.rst` (added, +2/-0)
+**File**: `source/common/stats/thread_local_store.cc` (modified, +19/-10)
 ```diff
-@@ -0,0 +1,2 @@
-+Fixed a crash in ``envoy.watchdog.profile_action``: the first time its watchdog event fired, the
-+action read a factory context that had been destroyed when the guard dog finished construction.
-```
-
-**File**: `envoy/server/guarddog_config.h` (modified, +2/-1)
-```diff
-@@ -54,7 +54,8 @@ class GuardDogActionFactory : public Config::TypedFactory {
-    * Creates a particular GuardDog Action factory implementation.
-    *
-    * @param config supplies the configuration for the action.
--   * @param context supplies the GuardDog Action's context.
-+   * @param context supplies the GuardDog Action's context. It is only valid during this call:
-+   *        keep the references it holds (api_, dispatcher_, stats_), not the context itself.
-    * @return GuardDogActionPtr the GuardDogAction object.
-    */
-   virtual GuardDogActionPtr createGuardDogActionFromProto(
-```
-
-**File**: `source/extensions/watchdog/profile_action/profile_action.cc` (modified, +4/-4)
-```diff
-@@ -43,7 +43,7 @@ ProfileAction::ProfileAction(
-               absl::StrCat(context.guarddog_name_, ".profile_action.successfully_captured"),
-               context.stats_.symbolTable())
-               .statName())),
--      context_(context), timer_cb_(context_.dispatcher_.createTimer([this] {
-+      api_(context.api_), timer_cb_(context.dispatcher_.createTimer([this] {
-         if (Profiler::Cpu::profilerEnabled()) {
-           Profiler::Cpu::stopProfiler();
-           running_profile_ = false;
-@@ -53,7 +53,7 @@ ProfileAction::ProfileAction(
-           return;
-         }
+@@ -28,6 +28,7 @@ namespace Stats {
+ const char ThreadLocalStoreImpl::DeleteScopeSync[] = "delete-scope";
+ const char ThreadLocalStoreImpl::IterateScopeSync[] = "iterate-scope";
+ const char ThreadLocalStoreImpl::MainDispatcherCleanupSync[] = "main-dispatcher-cleanup";
++const char ThreadLocalStoreImpl::ShutdownThreadingSync[] = "shutdown-threading";
  
--        if (!context_.api_.fileSystem().fileExists(profile_filename_)) {
-+        if (!api_.fileSystem().fileExists(profile_filename_)) {
-           ENVOY_LOG_MISC(error, "Profile file {} wasn't created!", profile_filename_);
-         } else {
-           profiles_successfully_captured_.inc();
-@@ -82,14 +82,14 @@ void ProfileAction::run(
-     return;
-   }
- 
--  auto& fs = context_.api_.fileSystem();
-+  auto& fs = api_.fileSystem();
-   if (!fs.directoryExists(path_)) {
-     ENVOY_LOG_MISC(error, "Profile Action: Directory path {} doesn't exist.", path_);
-     return;
-   }
- 
-   // Generate file path for output and try to profile
--  profile_filename_ = generateProfileFilePath(path_, context_.api_.timeSource());
-+  profile_filename_ = generateProfileFilePath(path_, api_.timeSource());
- 
-   if (!Profiler::Cpu::profilerEnabled()) {
-     if (Profiler::Cpu::startProfiler(profile_filename_)) {
-```
-
-**File**: `source/extensions/watchdog/profile_action/profile_action.h` (modified, +2/-1)
-```diff
-@@ -3,6 +3,7 @@
- #include <chrono>
- #include <optional>
- 
-+#include "envoy/api/api.h"
- #include "envoy/extensions/watchdog/profile_action/v3/profile_action.pb.h"
- #include "envoy/server/guarddog_config.h"
- #include "envoy/thread/thread.h"
-@@ -33,7 +34,7 @@ class ProfileAction : public Server::Configuration::GuardDogAction {
-   Stats::Counter& profiles_attempted_;
-   Stats::Counter& profiles_successfully_captured_;
-   uint64_t profiles_started_ = 0;
--  Server::Configuration::GuardDogActionFactoryContext& context_;
-+  Api::Api& api_;
-   Event::TimerPtr timer_cb_;
- };
- 
-```
-
-**File**: `test/extensions/watchdog/profile_action/BUILD` (modified, +1/-0)
-```diff
-@@ -24,6 +24,7 @@ envoy_extension_cc_test(
-         "//source/extensions/watchdog/profile_action:config",
-         "//source/extensions/watchdog/profile_action:profile_action_lib",
-         "//test/common/stats:stat_test_utility_lib",
-+        "//test/mocks/api:api_mocks",
-         "//test/mocks/event:event_mocks",
-         "//test/test_common:environment_lib",
-         "//test/test_common:simulated_time_system_lib",
-```
-
-**File**: `test/extensions/watchdog/profile_action/profile_action_test.cc` (modified, +28/-0)
-```diff
-@@ -1,4 +1,5 @@
- #include <memory>
-+#include <optional>
- 
- #include "envoy/common/time.h"
- #include "envoy/config/bootstrap/v3/bootstrap.pb.h"
-@@ -15,6 +16,7 @@
- #include "source/extensions/watchdog/profile_action/profile_action.h"
- 
- #include "test/common/stats/stat_test_utility.h"
-+#include "test/mocks/api/mocks.h"
- #include "test/test_common/environment.h"
- #include "test/test_common/simulated_time_system.h"
- #include "test/test_common/test_time.h"
-@@ -262,6 +264,32 @@ TEST_F(ProfileActionTest, ShouldNotProfileIfDirectoryDoesNotExist) {
-   EXPECT_FALSE(api_->fileSystem().directoryExists(nonexistant_path));
+ ThreadLocalStoreImpl::ThreadLocalStoreImpl(Allocator& alloc)
+     : alloc_(alloc), tag_producer_(std::make_unique<TagProducerImpl>()),
+@@ -284,9 +285,25 @@ void ThreadLocalStoreImpl::initializeThreading(Event::Dispatcher& main_thread_di
  }
  
-+// GuardDogImpl builds its actions from a factory context that is destroyed when its constructor
-+// returns, so the action must not keep a reference to the context.
-+TEST_F(ProfileActionTest, DoesNotUseFactoryContextAfterConstruction) {
-+  envoy::extensions::watchdog::profile_action::v3::ProfileActionConfig config;
-+  const std::string nonexistent_path = test_path_ + "/nonexistent_dir/";
-+  config.set_profile_path(nonexistent_path);
+ void ThreadLocalStoreImpl::shutdownThreading() {
+-  // This will block both future cache fills as well as cache flushes.
+-  shutting_down_ = true;
+   ASSERT(!tls_.has_value() || tls_->isShutdown());
++  sync_.syncPoint(ShutdownThreadingSync);
 +
-+  std::optional<Server::Configuration::GuardDogActionFactoryContext> context;
-+  context.emplace(Server::Configuration::GuardDogActionFactoryContext{*api_, *dispatcher_,
-+                                                                      *stats_.rootScope(), "test"});
-+  action_ = std::make_unique<ProfileAction>(config, *context);
-+
-+  // Put a context with a different Api in the same storage, as a later stack frame would.
-+  testing::StrictMock<Api::MockApi> other_api;
-+  EXPECT_CALL(other_api, fileSystem()).Times(0);
-+  context.reset();
-+  context.emplace(Server::Configuration::GuardDogActionFactoryContext{other_api, *dispatcher_,
-+                                                                      *stats_.rootScope(), "test"});
-+
-+  const auto now = api_->timeSource().monotonicTime();
-+  action_->run(envoy::config::bootstrap::v3::Watchdog::WatchdogAction::MEGAMISS,
-+               {{Thread::ThreadId(10), now}}, now);
-+
-+  EXPECT_EQ(TestUtility::findCounter(stats_, "test.profile_action.attempted")->value(), 1);
-+}
-+
- TEST_F(ProfileActionTest, ShouldNotProfileIfNoTids) {
-   // Create configuration.
-   envoy::extensions::watchdog::profile_action::v3::ProfileActionConfig config;
-```
-
----
-
-### Incident Patch 2: `2cab0bda` (2026-12-11)
-**Commit Message**: mcp: Fix Content-Length mismatch when rewriting trace context before end_stream (#50077)
-
-<!--
-!!!ATTENTION!!!
-
-If you are fixing **any** crash or **any** potential security issue,
-**do not
-open a pull request**.
-
-Instead, please
-[open a GitHub Security
-Advisory](https://github.com/envoyproxy/envoy/security/advisories/new)
-(preferred). Alternatively, you may email
-[REDACTED_EMAIL].
-
-Thank you in advance for helping to keep Envoy secure.
-
-!!!ATTENTION!!!
-
-For an explanation of how to fill out the fields, please see the
-relevant section
-in
-[PULL_REQUESTS.md](https://github.com/envoyproxy/envoy/blob/main/PULL_REQUESTS.md)
-
-!!!ATTENTION!!!
-
-Please check the [use of generative AI
-policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md?plain=1#L41).
-
-You may use generative AI only if you fully understand the code. You
-need to disclose
-this usage in the PR description to ensure transparency.
--->
-
-Commit Message:
-Additional Description: This PR was created with help from generative AI
-(Gemini). I fully understand the code.
-Risk Level: Low, bug fix for behavior gated by experimental option
-(`REWRITE_AND_REPARENT_SPAN`)
-Testing: Added unit tests
-Docs Changes:
-Release Notes:
-Pla
-
-**File**: `source/extensions/filters/http/mcp/mcp_filter.cc` (modified, +35/-9)
-```diff
-@@ -4,6 +4,7 @@
- #include <array>
- #include <cstddef>
- #include <cstdint>
-+#include <limits>
- #include <memory>
- #include <optional>
- #include <string>
-@@ -37,6 +38,7 @@
- #include "absl/status/status.h"
- #include "absl/status/statusor.h"
- #include "absl/strings/match.h"
-+#include "absl/strings/numbers.h"
- #include "absl/strings/str_cat.h"
- #include "absl/strings/str_join.h"
- #include "absl/strings/str_split.h"
-@@ -623,7 +625,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
-           return Http::FilterDataStatus::StopIterationNoBuffer;
-         } else {
-           passthrough_reason_ = Filters::Common::Mcp::Status::NotJsonRpc;
--          return completeParsing(data);
-+          return completeParsing(data, end_stream);
-         }
-       }
- 
-@@ -636,7 +638,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
-         // partial-parse error is expected and intentionally ignored.
-         const absl::Status finalize_status = parser_->finishParse();
-         ENVOY_LOG(trace, "mcp early termination finalize status: {}", finalize_status.message());
--        return completeParsing(data);
-+        return completeParsing(data, end_stream);
-       }
-     }
- 
-@@ -666,7 +668,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
-         return Http::FilterDataStatus::StopIterationNoBuffer;
-       }
-       passthrough_reason_ = Filters::Common::Mcp::Status::NotJsonRpc;
--      return completeParsing(data);
-+      return completeParsing(data, end_stream);
-     }
-     if (!final_status.ok() || truncated_by_limit) {
-       if (!shouldRejectRequest()) {
-@@ -677,7 +679,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
-           ENVOY_LOG(debug, "parse error in PASS_THROUGH mode; proceeding");
-           passthrough_reason_ = Filters::Common::Mcp::Status::ParseError;
-         }
--        return completeParsing(data);
-+        return completeParsing(data, end_stream);
-       }
-       Filters::Common::Mcp::Status status = Filters::Common::Mcp::Status::ParseError;
-       if (truncated_by_limit) {
-@@ -687,7 +689,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
-       sendErrorReply("reached end_stream or configured body size, don't get enough data.", status);
-       return Http::FilterDataStatus::StopIterationNoBuffer;
-     }
--    return completeParsing(data);
-+    return completeParsing(data, end_stream);
-   }
- 
-   return Http::FilterDataStatus::StopIterationAndWatermark;
-@@ -893,7 +895,7 @@ McpFilter::ProtocolVersionValidationResult McpFilter::validateProtocolVersion()
-   return ProtocolVersionValidationResult::Ok;
- }
- 
--Http::FilterDataStatus McpFilter::completeParsing(Buffer::Instance& data) {
-+Http::FilterDataStatus McpFilter::completeParsing(Buffer::Instance& data, bool end_stream) {
-   parsing_complete_ = true;
-   is_mcp_request_ = parser_->isValidMcpRequest();
- 
-@@ -999,7 +1001,7 @@ Http::FilterDataStatus McpFilter::completeParsing(Buffer::Instance& data) {
-       const auto& meta_fields = meta_value->struct_value().fields();
-       if (config_->propagateTraceContext().has_value()) {
-         injectTraceContextIntoHeaders(meta_fields, *headers);
--        maybeReparentActiveSpan(meta_fields, *headers, data);
-+        maybeReparentActiveSpan(meta_fields, *headers, data, end_stream);
-       }
- 
-       if (config_->propagateBaggage().has_value()) {
-@@ -1111,7 +1113,7 @@ void McpFilter::setDynamicMetadataStatus(Protobuf::Struct metadata) {
- // traceparent. We must rewrite the body so any upstream spans are descendants of the active span.
- void McpFilter::maybeReparentActiveSpan(
-     const Protobuf::Map<std::string, Protobuf::Value>& meta_fields, Http::RequestHeaderMap& headers,
--    Buffer::Instance& data) {
-+    Buffer::Instance& data, bool end_stream) {
-   bool update_parent = false;
-   bool rewrite_body_and_headers = false;
- 
-@@ -1159,12 +1161,36 @@ void McpFilter::maybeReparentActiveSpan(
-       [&decoding_buffer](Buffer::Instance& b) { decoding_buffer = &b; });
-   ASSERT(decoding_buffer != nullptr);
- 
-+  const uint64_t original_length = decoding_buffer->length();
-   if (absl::Status status = JsonPathParser::rewriteTraceContext(*decoding_buffer, new_parent_id,
-                                                                 active_span.getTracestate());
-       !status.ok()) {
-     ENVOY_LOG_EVERY_POW_2(warn, "MCP filter failed to rewrite traceparent: {}", status.ToString());
--  } else {
-+    return;
-+  } else if (end_stream) {
-     headers.setContentLength(decoding_buffer->length());
-+  } else if (headers.ContentLength() != nullptr) {
-+    const uint64_t rewritten_length{decoding_buffer->length()};
-+    if (rewritten_length != original_length) {
-+      uint64_t content_length = 0;
-+      if (!absl::SimpleAtoi(headers.getContentLengthValue(), &content_length)) {
-+        headers.removeContentLength();
-+      } else if (rewritten_length > original_leng
-```
-
-**File**: `source/extensions/filters/http/mcp/mcp_filter.h` (modified, +3/-2)
-```diff
-@@ -225,12 +225,13 @@ class McpFilter : public Http::PassThroughFilter, public Logger::Loggable<Logger
-     Mismatch,
-   };
-   ProtocolVersionValidationResult validateProtocolVersion() const;
--  Http::FilterDataStatus completeParsing(Buffer::Instance& data);
-+  Http::FilterDataStatus completeParsing(Buffer::Instance& data, bool end_stream);
-   void setDynamicMetadataStatus(Protobuf::Struct metadata);
-   void populateMetadataFromHeaders();
-   bool shouldUseNewSpecSemantics() const;
-   void maybeReparentActiveSpan(const Protobuf::Map<std::string, Protobuf::Value>& meta_fields,
--                               Http::RequestHeaderMap& headers, Buffer::Instance& data);
-+                               Http::RequestHeaderMap& headers, Buffer::Instance& data,
-+                               bool end_stream);
- 
-   McpFilterConfigSharedPtr config_;
-   Http::StreamDecoderFilterCallbacks* decoder_callbacks_{};
-```
-
-**File**: `test/extensions/filters/http/mcp/mcp_filter_test.cc` (modified, +128/-0)
-```diff
-@@ -4355,6 +4355,134 @@ TEST_F(McpFilterTest, TraceContextReparentActiveSpan) {
-   }
- }
- 
-+TEST_F(McpFilterTest, TraceContextRewriteContentLengthBeforeEndStream) {
-+  using ::envoy::extensions::filters::http::mcp::v3::Mcp;
-+
-+  // SPELLCHECKER(off)
-+  static constexpr absl::string_view kChunk1WithTracestate =
-+      R"({"jsonrpc":"2.0","method":"tools/call","id":1,"params":{"name":"test","_meta":{"traceparent":"00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01","tracestate":"rojo=00f067aa0ba902b7"},"payload":")";
-+  static constexpr absl::string_view kChunk1WithoutTracestate =
-+      R"({"jsonrpc":"2.0","method":"tools/call","id":1,"params":{"name":"test","_meta":{"traceparent":"00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"},"payload":")";
-+  static constexpr absl::string_view kChunk2 = R"(remaining-body-bytes"}})";
-+  // SPELLCHECKER(on)
-+
-+  struct TestCase {
-+    absl::string_view label;
-+    absl::string_view chunk1;
-+    absl::string_view active_span_tracestate;
-+    std::optional<std::string> incoming_content_length;
-+    std::optional<std::string> expected_content_length;
-+  };
-+
-+  // SPELLCHECKER(off)
-+  // kChunk1WithTracestate has tracestate "rojo=00f067aa0ba902b7" (21 bytes).
-+  // kChunk1WithoutTracestate inserts `,"tracestate":"<ts>"` (16 + ts.size() bytes).
-+  // SPELLCHECKER(on)
-+  const uint64_t total_with_ts = kChunk1WithTracestate.size() + kChunk2.size();
-+  const uint64_t total_without_ts = kChunk1WithoutTracestate.size() + kChunk2.size();
-+  // "a=1" is 3 bytes vs 21 bytes => delta = -18.
-+  // "foobar=123" inserted => `,"tracestate":"foobar=123"` => delta = +26.
-+  const TestCase kTestCases[] = {
-+      {
-+          .label = "chunked request (no Content-Length) does not add Content-Length",
-+          .chunk1 = kChunk1WithoutTracestate,
-+          .active_span_tracestate = "foobar=123",
-+          .incoming_content_length = std::nullopt,
-+          .expected_content_length = std::nullopt,
-+      },
-+      {
-+          .label = "Content-Length unchanged when rewrite delta is zero",
-+          .chunk1 = kChunk1WithTracestate,
-+          .active_span_tracestate = "",
-+          .incoming_content_length = absl::StrCat(total_with_ts),
-+          .expected_content_length = absl::StrCat(total_with_ts),
-+      },
-+      {
-+          .label = "Content-Length increased by positive rewrite delta",
-+          .chunk1 = kChunk1WithoutTracestate,
-+          .active_span_tracestate = "foobar=123",
-+          .incoming_content_length = absl::StrCat(total_without_ts),
-+          .expected_content_length = absl::StrCat(total_without_ts + 26),
-+      },
-+      {
-+          .label = "Content-Length decreased by negative rewrite delta",
-+          .chunk1 = kChunk1WithTracestate,
-+          .active_span_tracestate = "a=1",
-+          .incoming_content_length = absl::StrCat(total_with_ts),
-+          .expected_content_length = absl::StrCat(total_with_ts - 18),
-+      },
-+      {
-+          .label = "invalid Content-Length removed when rewrite delta is nonzero",
-+          .chunk1 = kChunk1WithoutTracestate,
-+          .active_span_tracestate = "foobar=123",
-+          .incoming_content_length = "not-a-number",
-+          .expected_content_length = std::nullopt,
-+      },
-+      {
-+          .label = "Content-Length overflow removes header",
-+          .chunk1 = kChunk1WithoutTracestate,
-+          .active_span_tracestate = "foobar=123",
-+          .incoming_content_length = absl::StrCat(std::numeric_limits<uint64_t>::max()),
-+          .expected_content_length = std::nullopt,
-+      },
-+      {
-+          .label = "Content-Length underflow removes header",
-+          .chunk1 = kChunk1WithTracestate,
-+          .active_span_tracestate = "a=1",
-+          .incoming_content_length = "5",
-+          .expected_content_length = std::nullopt,
-+      },
-+  };
-+
-+  for (const TestCase& tc : kTestCases) {
-+    SCOPED_TRACE(tc.label);
-+
-+    Mcp proto_config;
-+    proto_config.set_traffic_mode(Mcp::PASS_THROUGH);
-+    proto_config.mutable_max_request_body_size()->set_value(tc.chunk1.size());
-+    proto_config.mutable_propagate_trace_context()->set_mode(
-+        Mcp::TraceContextPropagationConfig::REWRITE_AND_REPARENT_SPAN);
-+    config_ = std::make_shared<McpFilterConfig>(proto_config, "test.", factory_context_.scope());
-+    filter_ = std::make_unique<McpFilter>(config_);
-+    filter_->setDecoderFilterCallbacks(decoder_callbacks_);
-+
-+    Http::TestRequestHeaderMapImpl headers{
-+        {":method", "POST"},
-+        {"content-type", "application/json"},
-+        {"accept", "application/json, text/event-stream"},
-+    };
-+    if (tc.incoming_content_length.has_value()) {
-+      headers.setCopy(Http::Headers::get().ContentLength, *tc.incoming_content_length);
++  // Set shutting_down_ and mark/clear histogram_set_ together under hist_mutex_
++  // so neither central_cache_entries_to_cleanup_.clear() below nor a concurrent
++  // thread releasing the final ParentHistogramImpl reference can observe
++  // shutting_down_ == true, skip erasing from histogram_set_, and free the
++  // histogram before the loop below marks it as shutting down.
++  {
++    Thread::LockGuard lock(hist_mutex_);
++    // This will block both future cache fills as well as cache flushes.
++    shutting_down_ = true;
++    for (ParentHistogramImpl* histogram : histogram_set_) {
++      histogram->setShuttingDown(true);
 +    }
-+    ON_CALL(decoder_callbacks_, requestHeaders())
-+        .WillByDefault(Return(Http::RequestHeaderMapOptRef(headers)));
-+    EXPECT_EQ(Http::FilterHeadersStatus::StopIteration, filter_->decodeHeaders(headers, false));
-+
-+    Buffer::Own
-```
-
----
-
-### Incident Patch 3: `aa68caa1` (2026-12-11)
-**Commit Message**: load_balancing_policies: allow temporary weight sum > UINT32_MAX with PENDING_DYNAMIC_REMOVAL (#48979)
-
-Commit Message:
-When active health checking retains removed hosts marked
-`PENDING_DYNAMIC_REMOVAL` alongside newly validated endpoints in the
-same priority, the combined `HostVector` weight sum can temporarily
-exceed `UINT32_MAX` even though each individual EDS update satisfied
-`validateEndpoints()`. In
-`ThreadAwareLoadBalancerBase::normalizeHostWeights()`, this previously
-triggered a false `IS_ENVOY_BUG` and skipped host weight normalization.
-
-Allow the `uint64_t` host weight sum in `normalizeHostWeights()` to
-exceed `UINT32_MAX` when at least one host in the vector carries
-`PENDING_DYNAMIC_REMOVAL`, while still enforcing the `IS_ENVOY_BUG`
-invariant when no `PENDING_DYNAMIC_REMOVAL` hosts are present.
-
-Additional Description:
-Standalone prerequisite bug fix for `graceful_host_removal` (#48961),
-also applicable whenever active health checking retains
-`PENDING_DYNAMIC_REMOVAL` hosts under `ignore_health_on_host_removal:
-false`. Generative AI tooling was used to assist with porting,
-splitting, and formatting this pull request; all code and tests were
-reviewed and verified by the a
-
-**File**: `changelogs/current/bug_fixes/load_balancing__pending-dynamic-removal-weight-sum.rst` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+Fixed ``ThreadAwareLoadBalancerBase`` triggering a false ``ENVOY_BUG`` and skipping weight
-+normalization when hosts retained with ``PENDING_DYNAMIC_REMOVAL`` temporarily push a
-+priority's combined host weight sum above ``UINT32_MAX``.
-```
-
-**File**: `source/extensions/load_balancing_policies/common/thread_aware_lb_impl.cc` (modified, +16/-8)
-```diff
-@@ -1,5 +1,6 @@
- #include "source/extensions/load_balancing_policies/common/thread_aware_lb_impl.h"
++    histogram_set_.clear();
++    sinked_histograms_.clear();
++    histograms_to_cleanup_.clear();
++  }
  
-+#include <limits>
- #include <memory>
- #include <random>
- 
-@@ -18,19 +19,26 @@ namespace {
- void normalizeHostWeights(const HostVector& hosts, double normalized_locality_weight,
-                           NormalizedHostWeightVector& normalized_host_weights,
-                           double& min_normalized_weight, double& max_normalized_weight) {
--  // sum should be at most uint32_t max value, so we can validate it by accumulating into unit64_t
--  // and making sure there was no overflow
--  uint64_t sum = 0;
-+  // Regular (non-PENDING_DYNAMIC_REMOVAL) host weights must sum to at most uint32_t max value for
-+  // validated endpoints. Hosts temporarily retained with PENDING_DYNAMIC_REMOVAL are excluded from
-+  // this validation sum so their retained weights do not trigger a false ENVOY_BUG alongside newly
-+  // added endpoints, while all hosts contribute to total_sum for weight normalization.
-+  uint64_t total_sum = 0;
-+  uint64_t regular_sum = 0;
-   for (const auto& host : hosts) {
--    sum += host->weight();
--    if (sum > std::numeric_limits<uint32_t>::max()) {
--      IS_ENVOY_BUG("weights should have been previously validated in validateEndpoints()");
--      return;
-+    const uint32_t weight = host->weight();
-+    total_sum += weight;
-+    if (!host->healthFlagGet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL)) {
-+      regular_sum += weight;
-+      if (regular_sum > std::numeric_limits<uint32_t>::max()) {
-+        IS_ENVOY_BUG("weights should have been previously validated in validateEndpoints()");
-+        return;
-+      }
-     }
+   // We can't call runOnAllThreads here as global threading has already been shutdown. It is okay
+   // to simply clear the scopes and central cache entries here as they will be cleaned up during
+@@ -296,14 +313,6 @@ void ThreadLocalStoreImpl::shutdownThreading() {
+     scopes_to_cleanup_.clear();
+     central_cache_entries_to_cleanup_.clear();
    }
- 
-   for (const auto& host : hosts) {
--    const double weight = host->weight() * normalized_locality_weight / sum;
-+    const double weight = host->weight() * normalized_locality_weight / total_sum;
-     normalized_host_weights.push_back({host, weight});
-     min_normalized_weight = std::min(min_normalized_weight, weight);
-     max_normalized_weight = std::max(max_normalized_weight, weight);
-```
-
-**File**: `test/extensions/load_balancing_policies/ring_hash/ring_hash_lb_test.cc` (modified, +37/-0)
-```diff
-@@ -1500,6 +1500,43 @@ TEST_P(RingHashLoadBalancerTest, HostnameFallbackToAddress) {
-   }
+-
+-  Thread::LockGuard lock(hist_mutex_);
+-  for (ParentHistogramImpl* histogram : histogram_set_) {
+-    histogram->setShuttingDown(true);
+-  }
+-  histogram_set_.clear();
+-  sinked_histograms_.clear();
+-  histograms_to_cleanup_.clear();
  }
  
-+TEST_P(RingHashLoadBalancerTest, HostWeightsExceedingUint32MaxWithPendingDynamicRemoval) {
-+  HostSharedPtr retained_host = makeTestHost(info_, "tcp://127.0.0.1:80", 3000000000U);
-+  retained_host->healthFlagSet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL);
-+  HostSharedPtr new_host = makeTestHost(info_, "tcp://127.0.0.1:81", 3000000000U);
-+  hostSet().hosts_ = {retained_host, new_host};
-+  hostSet().healthy_hosts_ = hostSet().hosts_;
-+  hostSet().runCallbacks({}, {});
+ void ThreadLocalStoreImpl::mergeHistograms(PostMergeCb merge_complete_cb) {
+```
+
+**File**: `source/common/stats/thread_local_store.h` (modified, +1/-0)
+```diff
+@@ -166,6 +166,7 @@ class ThreadLocalStoreImpl : Logger::Loggable<Logger::Id::stats>, public StoreRo
+   static const char DeleteScopeSync[];
+   static const char IterateScopeSync[];
+   static const char MainDispatcherCleanupSync[];
++  static const char ShutdownThreadingSync[];
+ 
+   explicit ThreadLocalStoreImpl(Allocator& alloc);
+   ~ThreadLocalStoreImpl() override;
+```
+
+**File**: `test/common/stats/BUILD` (modified, +1/-0)
+```diff
+@@ -413,6 +413,7 @@ envoy_cc_test(
+         "//test/mocks/stats:stats_mocks",
+         "//test/test_common:logging_lib",
+         "//test/test_common:test_time_lib",
++        "//test/test_common:thread_factory_for_test_lib",
+         "//test/test_common:utility_lib",
+         "@envoy_api//envoy/config/metrics/v3:pkg_cc_proto",
+     ],
+```
+
+**File**: `test/common/stats/thread_local_store_test.cc` (modified, +65/-0)
+```diff
+@@ -29,6 +29,7 @@
+ #include "test/mocks/stats/mocks.h"
+ #include "test/mocks/thread_local/mocks.h"
+ #include "test/test_common/logging.h"
++#include "test/test_common/thread_factory_for_test.h"
+ #include "test/test_common/utility.h"
+ 
+ #include "absl/strings/str_split.h"
+@@ -3823,5 +3824,69 @@ TEST_F(ThreadLocalStoreExplicitTagsTest, TagStatCreationMatrixOnTaggedScope) {
+   ASSERT_EQ(2, c4.tags().size());
+ }
+ 
++// Regression test for shutdownThreading() setting shutting_down_ before
++// marking/clearing histogram_set_: if central_cache_entries_to_cleanup_.clear()
++// drops the last reference to a ParentHistogramImpl, decHistogramRefCount()
++// observes shutting_down_ == true, skips erasing from histogram_set_, and frees
++// the histogram before the subsequent histogram_set_ loop calls setShuttingDown().
++TEST_F(StatsThreadLocalStoreTest, ShutdownThreadingPendingScopeHistogramRelease) {
++  std::vector<Event::PostCb> posted_callbacks;
++  ON_CALL(main_thread_dispatcher_, post(_)).WillByDefault([&](Event::PostCb cb) {
++    posted_callbacks.push_back(std::move(cb));
++  });
 +
-+  init();
-+  // Both hosts are normalized proportionally onto the ring even though their weights sum above
-+  // UINT32_MAX.
-+  EXPECT_EQ(1024, lb_->stats().size_.value());
-+  EXPECT_EQ(512, lb_->stats().min_hashes_per_host_.value());
-+  EXPECT_EQ(512, lb_->stats().max_hashes_per_host_.value());
-+  LoadBalancerPtr lb = lb_->factory()->create(lb_params_);
-+  TestLoadBalancerContext context(0);
-+  EXPECT_NE(nullptr, lb->chooseHost(&context).host);
++  // Create a histogram in a temporary scope before initializeThreading() so its
++  // sole reference is held by the scope's CentralCacheEntry (not in TLS cache).
++  ScopeSharedPtr temp_scope = store_->createScope("pending_shutdown.");
++  temp_scope->histogramFromString("h", Histogram::Unit::Unspecified);
++  ASSERT_EQ(1, store_->histograms().size());
 +
-+  retained_host->healthFlagClear(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL);
-+  EXPECT_ENVOY_BUG(hostSet().runCallbacks({}, {}),
-+                   "weights should have been previously validated in validateEndpoints()");
++  store_->initializeThreading(main_thread_dispatcher_, tls_);
++
++  // Dropping temp_scope queues its CentralCacheEntry in
++  // central_cache_entries_to_cleanup_ and posts clearScopesFromCaches(), which
++  // has not run yet when shutdownThreading() executes.
++  temp_scope.reset();
++  ASSERT_EQ(1, posted_callbacks.size());
++
++  tls_.shutdownGlobalThreading();
++  store_->shutdownThreading();
++  tls_.shutdownThread();
 +}
 +
-+TEST_P(RingHashLoadBalancerTest, RegularHostWeightsExceedingUint32MaxWithPendingDynamicRemoval) {
-+  init();
++// Regression test verifying that a worker releasing the final reference to a
++// ParentHistogramImpl while shutdownThreading() is paused just before acquiring
++// hist_mutex_ cannot observe shutting_down_ == true and free the histogram
++// without removing it from histogram_set_.
++TEST_F(StatsThreadLocalStoreTest, ShutdownThreadingConcurrentHistogramRelease) {
++  ON_CALL(main_thread_dispatcher_, post(_)).WillByDefault([](Event::PostCb) {});
 +
-+  HostSharedPtr retained_host = makeTestHost(info_, "tcp://127.0.0.1:80", 100U);
-+  retained_host->healthFlagSet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL);
-+  HostSharedPtr regular_host_1 = makeTestHost(info_, "tcp://127.0.0.1:81", 3000000000U);
-+  HostSharedPtr regular_host_2 = makeTestHost(info_, "tcp://127.0.0.1:82", 3000000000U);
-+  hostSet().hosts_ = {retained_host, regular_host_1, regular_host_2};
-+  hostSet().healthy_hosts_ = hostSet().hosts_;
++  ParentHistogramSharedPtr sole_histogram;
++  {
++    ScopeSharedPtr temp_scope = store_->createScope("concurrent_shutdown.");
++    temp_scope->histogramFromString("h", Histogram::Unit::Unspecified);
++    ASSERT_EQ(1, store_->histograms().size());
++    sole_histogram = store_->histograms()[0];
++  }
++  ASSERT_EQ(1, sole_histogram.use_count());
 +
-+  EXPECT_ENVOY_BUG(hostSet().runCallbacks({}, {}),
-+                   "weights should have been previously validated in validateEndpoints()");
++  store_->initializeThreading(main_thread_dispatcher_, tls_);
++  tls_.shutdownGlobalThreading();
++
++  store_->sync().enable();
++  store_->sync().waitOn(ThreadLocalStoreImpl::ShutdownThreadingSync);
++
++  Thread::ThreadFactory& thread_factory = Thread::threadFactoryForTest();
++  Thread::ThreadPtr worker = thread_factory.createThread([&]() {
++    store_->sync().barrierOn(ThreadLocalStoreImpl::ShutdownThreadingSync);
++    sole_histogram.reset();
++    store_->sync().signal(ThreadLocalStoreImpl::ShutdownThreadingSync);
++  });
++
++  store_->shutdownThreading();
++  worker->join();
++  tls_.shutdownThread();
 +}
 +
- } // namespace
- } // namespace Upstream
+ } // namespace Stats
  } // namespace Envoy
 ```
 
+---
+
+### Incident Patch 2: `aedd5713` (2026-12-13)
+**Commit Message**: golang: fix use-after-free when Go calls back while the stream is destroyed (#50040)
+
+Commit Message: golang: fix use-after-free when Go calls back while the
+stream is destroyed
+
+Additional Description:
+
+When Go calls back into Envoy from a goroutine, e.g. `Continue()`, the
+filter checked which thread it was on and posted to the worker thread
+through `ProcessorState::isThreadSafe()` and
+`ProcessorState::getDispatcher()`. Both are
+`getFilterCallbacks()->dispatcher()`, which dereferences the filter
+callbacks owned by the stream. The cgo wrapper keeps the `Filter` alive
+for the call, but not the stream. If the worker thread ran `onDestroy()`
+and freed the stream between the `hasDestroyed()` check and the post,
+e.g. on a downstream reset, the Go thread read freed memory. `mutex_`
+was not held across the two.
+
+This affected `continueStatus`, `sendLocalReply`, `addData`,
+`injectData`, `setHeader`, `removeHeader`, `setTrailer`, `removeTrailer`
+and `setUpstreamOverrideHost`.
+
+The change:
+
+- `Filter::isThreadSafe()` compares thread ids, so it dereferences
+nothing. `offThreadMutex()` uses it too.
+- Posts that were not already under `mutex_` go through
+`Filter::postToWorker()`, which holds `m
+
+**File**: `changelogs/current/bug_fixes/golang__off-thread-dispatcher-use-after-free.rst` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++Fixed a use-after-free in the Go HTTP filter when a goroutine called back into Envoy, for example
++to continue the filter chain, while the stream was being destroyed on the worker thread. The filter
++looked up the dispatcher through the stream's filter callbacks, which could already be freed, and
++nothing stopped the stream from being destroyed between the filter's destroy check and its post to
++the worker thread.
+```
+
+**File**: `contrib/golang/filters/http/source/golang_filter.cc` (modified, +38/-38)
+```diff
+@@ -392,7 +392,7 @@ bool Filter::doTrailer(ProcessorState& state, Http::HeaderMap& trailers) {
+ /*** APIs for go call C ***/
+ 
+ void Filter::continueStatusInternal(ProcessorState& state, GolangStatus status) {
+-  ASSERT(state.isThreadSafe());
++  ASSERT(isThreadSafe());
+   auto saved_state = state.filterState();
+ 
+   auto done = state.handleGolangStatus(status);
+@@ -470,7 +470,7 @@ void Filter::sendLocalReplyInternal(
+     ProcessorState& state, Http::Code response_code, absl::string_view body_text,
+     std::function<void(Http::ResponseHeaderMap& headers)> modify_headers,
+     Grpc::Status::GrpcStatus grpc_status, absl::string_view details) {
+-  ASSERT(state.isThreadSafe());
++  ASSERT(isThreadSafe());
+   ENVOY_LOG(debug, "sendLocalReply Internal, state: {}, response code: {}", state.stateStr(),
+             int(response_code));
+ 
+@@ -501,9 +501,9 @@ Filter::sendLocalReply(ProcessorState& state, Http::Code response_code, std::str
+   // would re-enter the C++ state machine before handle*GolangStatus consumes the
+   // returned status, tripping its ASSERT (see #44704).
+   auto weak_ptr = weak_from_this();
+-  state.getDispatcher().post([this, &state, weak_ptr, response_code, body_text, modify_headers,
+-                              grpc_status, details] {
+-    if (!weak_ptr.expired() && !hasDestroyed()) {
++  postToWorker([this, &state, weak_ptr, response_code, body_text, modify_headers, grpc_status,
++                details] {
++    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
+       sendLocalReplyInternal(state, response_code, body_text, modify_headers, grpc_status, details);
+     } else {
+       ENVOY_LOG(debug, "golang filter has gone or destroyed in sendLocalReply");
+@@ -540,8 +540,8 @@ CAPIStatus Filter::continueStatus(ProcessorState& state, GolangStatus status) {
+   // would re-enter the C++ state machine before handle*GolangStatus consumes the
+   // returned status, tripping its ASSERT (see #44704).
+   auto weak_ptr = weak_from_this();
+-  state.getDispatcher().post([this, &state, weak_ptr, status] {
+-    if (!weak_ptr.expired() && !hasDestroyed()) {
++  postToWorker([this, &state, weak_ptr, status] {
++    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
+       continueStatusInternal(state, status);
+     } else {
+       ENVOY_LOG(debug, "golang filter has gone or destroyed in continueStatus event");
+@@ -573,7 +573,7 @@ CAPIStatus Filter::addData(ProcessorState& state, absl::string_view data, bool i
+   // Off the worker thread, we cannot touch the filter-chain buffer directly, so post a copy of
+   // the data to the dispatcher; the lambda re-checks hasDestroyed() under acquire ordering since
+   // onDestroy may have run between post and dispatch.
+-  if (state.isThreadSafe()) {
++  if (isThreadSafe()) {
+     Buffer::OwnedImpl buffer;
+     buffer.add(data);
+     state.addData(buffer, is_streaming);
+@@ -582,8 +582,8 @@ CAPIStatus Filter::addData(ProcessorState& state, absl::string_view data, bool i
+ 
+   auto weak_ptr = weak_from_this();
+   auto data_str = std::string(data);
+-  state.getDispatcher().post([this, weak_ptr, &state, data_str, is_streaming] {
+-    if (!weak_ptr.expired() && !hasDestroyed()) {
++  postToWorker([this, weak_ptr, &state, data_str, is_streaming] {
++    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
+       Buffer::OwnedImpl buffer;
+       buffer.add(data_str);
+       state.addData(buffer, is_streaming);
+@@ -615,15 +615,15 @@ CAPIStatus Filter::injectData(ProcessorState& state, absl::string_view data) {
+     return CAPIStatus::CAPIInvalidPhase;
+   }
+ 
+-  if (state.isThreadSafe()) {
++  if (isThreadSafe()) {
+     ENVOY_LOG(error, "injectData is not supported when calling inside the callback context");
+     return CAPIStatus::CAPIInvalidScene;
+   }
+ 
+   auto data_to_write = std::make_shared<Buffer::OwnedImpl>(data);
+   auto weak_ptr = weak_from_this();
+-  state.getDispatcher().post([this, &state, weak_ptr, data_to_write] {
+-    if (!weak_ptr.expired() && !hasDestroyed()) {
++  postToWorker([this, &state, weak_ptr, data_to_write] {
++    if (auto self = weak_ptr.lock(); self != nullptr && !hasDestroyed()) {
+       ENVOY_LOG(debug, "golang filter inject data to filter chain, length: {}",
+                 data_to_write->length());
+       state.injectDataToFilterChain(*data_to_write, false);
+@@ -737,7 +737,7 @@ CAPIStatus Filter::setHeader(ProcessorState& state, absl::string_view key, absl:
+     return CAPIStatus::CAPIInvalidPhase;
+   }
+ 
+-  if (state.isThreadSafe()) {
++  if (isThreadSafe()) {
+     // it's safe to write header in the safe thread.
+     switch (act) {
+     case HeaderAdd:
+@@ -760,8 +760,8 @@ CAPIStatus Filter::setHeader(ProcessorState& state, absl::string_view key, absl:
+     // dispatch a callback to write header in the envoy safe thread, to make the write operation
+     // safety. otherwise, there might be race between reading in the envoy worker thread and writing
+     // in the Go thread.
+-    state.getDispatche
+```
+
+**File**: `contrib/golang/filters/http/source/golang_filter.h` (modified, +28/-8)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ #include <atomic>
+ #include <optional>
++#include <thread>
+ 
+ #include "envoy/access_log/access_log.h"
+ #include "envoy/http/filter.h"
+@@ -279,6 +280,7 @@ class Filter : public Http::StreamFilter,
+     decoding_state_.setDecoderFilterCallbacks(callbacks);
+     // We initializes dispatcher as soon as it is available.
+     dispatcher_ = &callbacks.dispatcher();
++    worker_thread_id_ = std::this_thread::get_id();
+   }
+ 
+   // Http::StreamEncoderFilter
+@@ -356,7 +358,19 @@ class Filter : public Http::StreamFilter,
+   bool hasDestroyed() { return has_destroyed_.load(std::memory_order_acquire); };
+   const StreamInfo::StreamInfo& streamInfo() const { return decoding_state_.streamInfo(); }
+   StreamInfo::StreamInfo& streamInfo() { return decoding_state_.streamInfo(); }
+-  bool isThreadSafe() { return decoding_state_.isThreadSafe(); };
++  // Whether the caller is on the worker thread of this stream. This is called from Go threads, so
++  // it must not dereference anything that the worker thread may be destroying at the same time:
++  // neither the filter callbacks, which are owned by the stream, nor the dispatcher.
++  bool isThreadSafe() const { return std::this_thread::get_id() == worker_thread_id_; };
++  // Posts to the worker thread, usually from a Go thread. mutex_ is held across the destroy check
++  // and the post, so that onDestroy() on the worker thread waits for it: the worker thread, and so
++  // its dispatcher, cannot go away in between. Nothing is posted once the filter is destroyed.
++  void postToWorker(Event::PostCb cb) ABSL_LOCKS_EXCLUDED(mutex_) {
++    Thread::LockGuard lock(mutex_);
++    if (!hasDestroyed()) {
++      dispatcher_->post(std::move(cb));
++    }
++  }
+   // Lock for CAPI methods guarded by mutex_, null on the worker thread. See mutex_ below.
+   Thread::BasicLockable* offThreadMutex() { return isThreadSafe() ? nullptr : &mutex_; }
+   Event::Dispatcher& getDispatcher() { return *dispatcher_; }
+@@ -410,9 +424,10 @@ class Filter : public Http::StreamFilter,
+   DecodingProcessorState& decoding_state_;
+   EncodingProcessorState& encoding_state_;
+ 
+-  Event::Dispatcher* dispatcher_;
++  Event::Dispatcher* dispatcher_{nullptr};
++  std::thread::id worker_thread_id_;
+ 
+-  // mutex_ has two distinct roles:
++  // mutex_ has three distinct roles:
+   //
+   // 1. Serialises off-thread Go callers that write to req_->strValue (getStringValue,
+   //    getDynamicMetadata, getStringFilterState, getStringProperty, getSecret) so that
+@@ -433,14 +448,19 @@ class Filter : public Http::StreamFilter,
+   //    and committed to the deref, so the lock acquisition in onDestroy is what actually
+   //    serialises the two sides.
+   //
+-  // Only off-thread callers take mutex_ (see offThreadMutex()). On the worker thread, onDestroy()
+-  // cannot run concurrently with a CAPI call, and the Go side already serialises every
+-  // req_->strValue writer under httpRequest.mutex.
++  // 3. Fences the destroy check and the post to the worker thread in postToWorker(). A Go
++  //    thread that has seen the filter as not destroyed must be able to post before the
++  //    worker thread, and its dispatcher, can go away. onDestroy() waits on mutex_ for it.
++  //
++  // For roles 1 and 2 only off-thread callers take mutex_ (see offThreadMutex()). On the worker
++  // thread, onDestroy() cannot run concurrently with a CAPI call, and the Go side already
++  // serialises every req_->strValue writer under httpRequest.mutex. postToWorker() always takes
++  // it, as it does not know which thread it is on; it must not be called with mutex_ held.
+   //
+   // The bare destroy-flag check (`if (hasDestroyed()) return CAPIFilterIsDestroy;`) does
+   // NOT require this mutex; see has_destroyed_ below. CAPI methods whose only Envoy-side
+-  // work is either Filter-owned (e.g. doDataList buffers) or runs on the worker thread
+-  // (via dispatcher.post or under isThreadSafe()) do not need to take mutex_ at all.
++  // work is either Filter-owned (e.g. doDataList buffers) or runs inline on the worker thread
++  // (under isThreadSafe()) do not need to take mutex_ at all.
+   Thread::MutexBasicLockable mutex_{};
+   // Set exactly once by onDestroy() while holding mutex_ (acq_rel exchange), read lock-free
+   // by hasDestroyed() (acquire load) from any thread. Concurrent cgo callers from Go bail
+```
+
+**File**: `contrib/golang/filters/http/source/processor_state.h` (modified, +2/-1)
+```diff
+@@ -101,8 +101,9 @@ class ProcessorState : public processState,
+   }
+   bool isProcessingHeader() { return filterState() == FilterState::ProcessingHeader; }
+ 
++  // Only safe on the worker thread: this dereferences the filter callbacks, which are owned by the
++  // stream. Code that may run on a Go thread must use Filter::isThreadSafe() instead.
+   bool isThreadSafe() { return getFilterCallbacks()->dispatcher().isThreadSafe(); };
+-  Event::Dispatcher& getDispatcher() { return getFilterCallbacks()->dispatcher(); }
+ 
+   /* data buffer */
+   // add data to state buffer
+```
+
+**File**: `contrib/golang/filters/http/test/golang_filter_test.cc` (modified, +69/-0)
+```diff
+@@ -1,5 +1,6 @@
+ #include <cstdint>
+ #include <memory>
++#include <thread>
+ 
+ #include "envoy/config/core/v3/base.pb.h"
+ 
+@@ -336,6 +337,74 @@ TEST_F(GolangHttpFilterTest, ContinueStatusFromInsideHeaderCgoCallbackPostsToDis
+   delete filter->testReq();
+ }
+ 
++// A Go thread that continues the filter must not go through the stream's filter callbacks to
++// find the dispatcher: they are owned by the stream, which the worker thread may be destroying.
++TEST_F(GolangHttpFilterTest, ContinueStatusFromGoThreadDoesNotUseFilterCallbacks) {
++  auto dso_lib = std::make_shared<NiceMock<Dso::MockHttpFilterDsoImpl>>();
++  ON_CALL(*dso_lib, envoyGoFilterNewHttpPluginConfig(_)).WillByDefault(Return(1));
++
++  const auto yaml = R"EOF(
++    library_id: test
++    library_path: test
++    plugin_name: test
++    )EOF";
++  envoy::extensions::filters::http::golang::v3alpha::Config proto_config;
++  TestUtility::loadFromYaml(yaml, proto_config);
++  NiceMock<Server::Configuration::MockFactoryContext> mock_context;
++  auto config = std::make_shared<FilterConfig>(proto_config, dso_lib, "", mock_context);
++  ASSERT_TRUE(config->newGoPluginConfig().ok());
++
++  NiceMock<Http::MockStreamDecoderFilterCallbacks> mock_callbacks;
++  NiceMock<Http::MockStreamEncoderFilterCallbacks> mock_enc_callbacks;
++  NiceMock<Envoy::Network::MockConnection> mock_connection;
++  auto addr = (*Network::Address::PipeInstance::create("/test/test.sock")).release();
++  Network::Address::InstanceConstSharedPtr addr_ptr(addr);
++  ON_CALL(mock_callbacks, connection())
++      .WillByDefault(Return(OptRef<const Network::Connection>{mock_connection}));
++  mock_connection.stream_info_.downstream_connection_info_provider_->setRemoteAddress(addr_ptr);
++  mock_connection.stream_info_.downstream_connection_info_provider_->setLocalAddress(addr_ptr);
++
++  auto filter = std::make_shared<TestFilter>(config, dso_lib, 0);
++  filter->setDecoderFilterCallbacks(mock_callbacks);
++  filter->setEncoderFilterCallbacks(mock_enc_callbacks);
++
++  // Go keeps processing the headers, as it would in a goroutine.
++  EXPECT_CALL(*dso_lib, envoyGoFilterOnHttpHeader(_, _, _, _))
++      .WillOnce(Return(static_cast<uint64_t>(GolangStatus::Running)));
++  Http::TestRequestHeaderMapImpl request_headers{{":path", "/"}};
++  EXPECT_EQ(Http::FilterHeadersStatus::StopIteration,
++            filter->decodeHeaders(request_headers, false));
++
++  // Capture the post rather than running it inline.
++  Event::PostCb captured_post;
++  EXPECT_CALL(mock_callbacks.dispatcher_, post(_)).WillOnce([&captured_post](Event::PostCb cb) {
++    captured_post = std::move(cb);
++  });
++  EXPECT_CALL(mock_callbacks, dispatcher()).Times(0);
++  EXPECT_CALL(mock_enc_callbacks, dispatcher()).Times(0);
++
++  CAPIStatus status = CAPIStatus::CAPIInternalFailure;
++  std::thread go_thread([&filter, &status] {
++    status = filter->continueStatus(filter->testDecodingState(), GolangStatus::Continue);
++  });
++  go_thread.join();
++
++  EXPECT_EQ(CAPIStatus::CAPIOK, status);
++  EXPECT_TRUE(captured_post != nullptr);
++  testing::Mock::VerifyAndClearExpectations(&mock_callbacks);
++  testing::Mock::VerifyAndClearExpectations(&mock_enc_callbacks);
++
++  // Once the filter is destroyed, nothing more is posted.
++  filter->onDestroy();
++  std::thread late_go_thread([&filter, &status] {
++    status = filter->continueStatus(filter->testDecodingState(), GolangStatus::Continue);
++  });
++  late_go_thread.join();
++  EXPECT_EQ(CAPIStatus::CAPIFilterIsDestroy, status);
++
++  delete filter->testReq();
++}
++
+ } // namespace
+ } // namespace Golang
+ } // namespace HttpFilters
+```
+
+---
+
+### Incident Patch 3: `92364e19` (2026-12-13)
+**Commit Message**: dynamic_modules: reset the stream after a panic in a Rust HTTP filter event hook (#50092)
+
+## Description
+
+This PR makes the Rust SDK's `CatchUnwind` wrapper of an HTTP filter
+reset the stream after a panic in a callout stream complete or reset
+hook, or in a downstream watermark hook. Today the wrapper only marks
+the filter failed there and leaves the stream to a later hook that
+returns a status, so a stream that runs no such hook, such as one whose
+filter waits for a callout stream after the whole request arrived, stays
+open until a timeout. A configuration that disables its later hooks
+through #49904 hits the same gap, so this PR should merge before that
+one.
+
+The wrapper schedules the reset rather than resetting from inside the
+hook, since a watermark hook runs inside the codec's write of the
+stream, and a callout stream complete or reset hook runs before the
+module's send or reset of the callout returns, which a watermark hook
+can make. A hook that returns a status and runs such a nested hook that
+panics now ends the stream itself, and the wrapper drops a scheduled
+reset once it ends the stream another way. This change was split out of
+#49904 at review. This PR was written with
+
+**File**: `changelogs/current/minor_behavior_changes/dynamic_modules__rust-sdk-catch-unwind-event-hook-panic-resets.rst` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++Changed the Rust SDK's ``CatchUnwind`` wrapper of a dynamic modules HTTP filter to reset the stream
++after a panic in the filter's HTTP callout stream complete or reset hook, or in a downstream
++watermark hook. It used to only mark the filter failed there and rely on a later hook that returns
++a status, such as the request body or response headers hook, to fail the stream, and a stream that
++runs no such hook, such as one whose filter waits for a callout stream after the whole request
++arrived, stayed open until a timeout. The reset runs from the next scheduled event of the filter,
++so it does not run from inside the hook that panicked. A hook that returns a status and runs a
++nested hook that panics and resets the stream or schedules a reset now sends the 500 response or
++resets the stream itself, rather than returning the filter's own status. The reset needs the
++wrapper's own scheduled event, so the wrapper must be the filter that Envoy calls rather than a
++part of another filter.
+```
+
+**File**: `docs/root/intro/arch_overview/advanced/dynamic_modules.rst` (modified, +9/-0)
+```diff
+@@ -181,6 +181,15 @@ stream complete and callout callbacks, so a module that releases a resource in o
+ rely on it after a panic. A panic in a notification callback, such as a watermark or the local
+ reply callback, is only logged, and the filter keeps running.
+ 
++With the wrapper, a panic in an HTTP filter's callout stream complete or reset callback, or in a
++downstream watermark callback, resets the stream, unlike the guard alone, which only logs a panic
++in a watermark callback. The wrapper schedules the reset rather than resetting from inside the
++callback, since a watermark callback runs inside the codec's write of the stream, and a callout
++stream complete or reset callback runs before the module's send or reset of the callout returns,
++which a watermark callback can make. The next scheduled event of the filter carries it out, so the
++wrapper must be the filter that Envoy calls. A status-returning callback that runs a nested
++callback that resets the stream or schedules a reset ends the stream itself.
++
+ Getting started
+ --------------------------
+ 
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/catch_unwind.rs` (modified, +116/-38)
+```diff
+@@ -8,7 +8,22 @@
+ ///
+ /// Subsequent callbacks on a poisoned wrapper are not forwarded to the filter:
+ /// - Status-returning callbacks fail closed (apply the same fail-closed action as a panic).
+-/// - Late async, event, and cleanup callbacks are silently skipped.
++/// - Late async, event, and cleanup callbacks are silently skipped, except that the next scheduled
++///   event carries out a stream reset that a panic scheduled.
++///
++/// An HTTP filter that panics in an asynchronous or event hook ends the stream, so the stream fails
++/// closed even when no later hook that returns a status runs to fail it, such as when the filter
++/// waits for a callout stream after the whole request arrived. A panic in `on_http_callout_done`,
++/// `on_scheduled` or a callout stream headers, data or trailers hook resets the stream from that
++/// hook. A panic in a callout stream complete or reset hook, or in a downstream watermark hook,
++/// schedules the reset instead, which the next scheduled event of the poisoned wrapper carries out,
++/// since a watermark hook runs inside the codec's write of the stream, and a callout stream
++/// complete or reset hook runs before the module's send or reset of the callout returns, which a
++/// watermark hook can make. A hook that returns a status and runs a nested hook that resets the
++/// stream or schedules a reset ends the stream itself, as a panic in its own call does, and
++/// whenever the wrapper ends the stream itself, it drops a reset that is still scheduled. Envoy
++/// drops the reset once the stream has completed. The reset needs the wrapper's own
++/// `on_scheduled`, so the wrapper must be the filter that Envoy calls rather than a part of one.
+ ///
+ /// The filter is borrowed in place for each callback rather than moved out, so synchronous
+ /// re-entrancy (Envoy calling back into the same wrapper while a callback is still on the stack,
+@@ -36,6 +51,11 @@ pub struct CatchUnwind<F> {
+   filter: F,
+   // Cell so the `&self` HTTP hooks can still mark the wrapper poisoned.
+   poisoned: std::cell::Cell<bool>,
++  // Set when a panic scheduled a stream reset that the next `on_scheduled` carries out.
++  reset_scheduled: std::cell::Cell<bool>,
++  // Set once the wrapper reset the stream itself, from the hook that panicked or from a scheduled
++  // event.
++  stream_reset: std::cell::Cell<bool>,
+ }
+ 
+ enum CatchError {
+@@ -48,6 +68,8 @@ impl<F> CatchUnwind<F> {
+     Self {
+       filter,
+       poisoned: std::cell::Cell::new(false),
++      reset_scheduled: std::cell::Cell::new(false),
++      stream_reset: std::cell::Cell::new(false),
+     }
+   }
+ 
+@@ -77,23 +99,38 @@ impl<F> CatchUnwind<F> {
+     }
+   }
+ 
+-  /// `&self` counterpart to [`catch`](Self::catch), used by the HTTP filter hooks.
++  /// `&self` counterpart to [`catch`](Self::catch), used by the request and response headers, body
++  /// and trailers hooks, each of which applies its fail-closed action on `Err`.
++  ///
++  /// A call that returns normally after a nested hook of the same wrapper reset the stream or
++  /// scheduled a reset fails closed too, so the status hook ends the stream itself rather than
++  /// returning the filter's own status for a stream that is ending. Since every `Err` ends the
++  /// stream, it also drops a reset that is still scheduled, which would otherwise reset the stream
++  /// a second time.
+   fn catch_ref<R>(&self, name: &str, f: impl FnOnce(&F) -> R) -> Result<R, ()> {
+-    if self.poisoned.get() {
+-      return Err(());
+-    }
+-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&self.filter))) {
+-      Ok(val) => Ok(val),
+-      Err(panic) => {
+-        crate::envoy_log_error!(
+-          "{}: caught panic: {}",
+-          name,
+-          crate::panic_payload_to_string(panic)
+-        );
+-        self.poisoned.set(true);
+-        Err(())
+-      },
++    let result = if self.poisoned.get() {
++      Err(())
++    } else {
++      match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(&self.filter))) {
++        // The wrapper resets or schedules a reset only once it is poisoned, which it was not on
++        // entry, so either one here comes from a nested hook of this call.
++        Ok(_) if self.reset_scheduled.get() || self.stream_reset.get() => Err(()),
++        Ok(val) => Ok(val),
++        Err(panic) => {
++          crate::envoy_log_error!(
++            "{}: caught panic: {}",
++            name,
++            crate::panic_payload_to_string(panic)
++          );
++          self.poisoned.set(true);
++          Err(())
++        },
++      }
++    };
++    if result.is_err() {
++      self.reset_scheduled.set(false);
+     }
++    result
+   }
+ 
+   /// `&self` counterpart to [`catch_or_skip`](Self::catch_or_skip), used by the HTTP filter hooks.
+@@ -151,7 +188,7 @@ use crate::buffer::EnvoyBuffer;
+ // ---------------------------------------------------------------------------
+ // HttpFilter
+ // ---------------------------------------------------------------------------
+-use crate::h
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +391/-0)
+```diff
+@@ -7560,6 +7560,397 @@ fn test_catch_unwind_http_scheduled_after_poison_is_skipped() {
+   );
+ }
+ 
++// A panic in a callout stream end hook or a downstream watermark hook schedules a stream reset,
++// since those hooks can run inside the stream's own teardown or write, so the stream fails closed
++// even when no later hook runs to fail it. The scheduled event resets the stream once.
++#[test]
++fn test_catch_unwind_http_event_hook_panic_schedules_the_reset() {
++  struct PanicFilter;
++  impl<EHF: EnvoyHttpFilter> HttpFilter<EHF> for PanicFilter {
++    fn on_http_stream_complete(&self, _envoy_filter: &mut EHF, _stream_handle: u64) {
++      panic!("intentional panic in on_http_stream_complete");
++    }
++    fn on_http_stream_reset(
++      &self,
++      _envoy_filter: &mut EHF,
++      _stream_handle: u64,
++      _reset_reason: abi::envoy_dynamic_module_type_http_stream_reset_reason,
++    ) {
++      panic!("intentional panic in on_http_stream_reset");
++    }
++    fn on_downstream_above_write_buffer_high_watermark(&self, _envoy_filter: &mut EHF) {
++      panic!("intentional panic in on_downstream_above_write_buffer_high_watermark");
++    }
++    fn on_downstream_below_write_buffer_low_watermark(&self, _envoy_filter: &mut EHF) {
++      panic!("intentional panic in on_downstream_below_write_buffer_low_watermark");
++    }
++  }
++
++  type Hook = fn(&CatchUnwind<PanicFilter>, &mut MockEnvoyHttpFilter);
++  let hooks: [Hook; 4] = [
++    |w, e| HttpFilter::on_http_stream_complete(w, e, 1),
++    |w, e| {
++      HttpFilter::on_http_stream_reset(
++        w,
++        e,
++        1,
++        abi::envoy_dynamic_module_type_http_stream_reset_reason::LocalReset,
++      )
++    },
++    |w, e| HttpFilter::on_downstream_above_write_buffer_high_watermark(w, e),
++    |w, e| HttpFilter::on_downstream_below_write_buffer_low_watermark(w, e),
++  ];
++  for hook in hooks {
++    let wrapper = CatchUnwind::new(PanicFilter);
++    let mut envoy_filter = MockEnvoyHttpFilter::default();
++    // The mock expects no reset yet, so a reset from inside the hook fails the test.
++    envoy_filter.expect_new_scheduler().times(1).returning(|| {
++      let mut scheduler = MockEnvoyHttpFilterScheduler::new();
++      scheduler.expect_commit().times(1).return_const(());
++      Box::new(scheduler)
++    });
++    hook(&wrapper, &mut envoy_filter);
++    // The wrapper is poisoned, so the same hook again neither calls the filter nor schedules.
++    hook(&wrapper, &mut envoy_filter);
++    envoy_filter.checkpoint();
++
++    envoy_filter.expect_reset_stream().times(1).return_const(());
++    HttpFilter::on_scheduled(&wrapper, &mut envoy_filter, 0);
++    // The reset runs once, and a later event on the poisoned wrapper is skipped.
++    HttpFilter::on_scheduled(&wrapper, &mut envoy_filter, 0);
++    envoy_filter.checkpoint();
++  }
++}
++
++// A status hook whose call poisons the wrapper through a nested hook, such as a callout stream
++// reset hook that a module's reset of its callout runs inline and that panics, fails the stream
++// closed itself, rather than returning the filter's own status and leaving the stream to the reset
++// that the nested hook scheduled.
++#[test]
++fn test_catch_unwind_http_status_hook_fails_closed_when_a_nested_hook_panics() {
++  thread_local! {
++    static WRAPPER_PTR: std::cell::Cell<*const std::ffi::c_void> =
++      const { std::cell::Cell::new(std::ptr::null()) };
++  }
++  struct NestedPanicFilter;
++  impl HttpFilter<MockEnvoyHttpFilter> for NestedPanicFilter {
++    fn on_request_headers(
++      &self,
++      envoy_filter: &mut MockEnvoyHttpFilter,
++      _end_of_stream: bool,
++    ) -> abi::envoy_dynamic_module_type_on_http_filter_request_headers_status {
++      let wrapper =
++        unsafe { &*(WRAPPER_PTR.with(|p| p.get()) as *const CatchUnwind<NestedPanicFilter>) };
++      HttpFilter::on_http_stream_reset(
++        wrapper,
++        envoy_filter,
++        1,
++        abi::envoy_dynamic_module_type_http_stream_reset_reason::LocalReset,
++      );
++      abi::envoy_dynamic_module_type_on_http_filter_request_headers_status::Continue
++    }
++    fn on_http_stream_reset(
++      &self,
++      _envoy_filter: &mut MockEnvoyHttpFilter,
++      _stream_handle: u64,
++      _reset_reason: abi::envoy_dynamic_module_type_http_stream_reset_reason,
++    ) {
++      panic!("intentional panic in on_http_stream_reset");
++    }
++  }
++
++  let wrapper = CatchUnwind::new(NestedPanicFilter);
++  WRAPPER_PTR.with(|p| p.set(&wrapper as *const CatchUnwind<NestedPanicFilter> as *const _));
++  let mut envoy_filter = MockEnvoyHttpFilter::default();
++  envoy_filter.expect_new_scheduler().times(1).returning(|| {
++    let mut scheduler = MockEnvoyHttpFilterScheduler::new();
++    scheduler.expect_commit().times(1).return_const(());
++    Box::new(scheduler)
++  });
++  envoy_filter
++    .expect_send_response()
++    .withf(|status, _, _, _| *status == 500)
++    .times(1)
++    .return_const(());
++  assert_eq!(
++    HttpFilter::on_request_headers(&wrapper, &mut envoy_filter, false),
++  
+```
+
 #### Recent Merged Pull Requests:
+- **PR #50092** (2026-12-13): dynamic_modules: reset the stream after a panic in a Rust HTTP filter event hook (@agrawroh)
 - **PR #50077** (2026-12-11): mcp: Fix Content-Length mismatch when rewriting trace context before end_stream (@dmcardle)
 - **PR #50073** (2026-12-11): ci/report: Fix the JUnit upload when there is only one artifact (@phlax)
 - **PR #50066** (2026-12-11): ci/report: Upload the CI site's data in two jobs, and fetch less to make it (@phlax)
 - **PR #50065** (2026-12-11): test: keep the days until a cert expires from failing across midnight (@phlax)
 - **PR #50058** (closed): http: let a filter name a load shed point that skips it under overload (@codefromthecrypt)
-- **PR #50054** (closed): dynamic_modules: give filters load shed points on listeners that bypass the overload manager (@codefromthecrypt)
 
 ---
 
@@ -1680,32 +1887,58 @@ reviewed and verified by the a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. watchdog: fix a crash in profile_action from a dangling factory context
+## X. stats: test and fix a race for histogram destruction
 
 **RULE**:
-When implementing operations in `changelogs/current/bug_fixes/watchdog__profile-action-dangling-context.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `source/common/stats/thread_local_store.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3233bacb`: watchdog: fix a crash in profile_action from a dangling factory context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50c8e1be`: stats: test and fix a race for histogram destruction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/watchdog__profile-action-dangling-context.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/common/stats/thread_local_store.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Fixed a crash in ``envoy.watchdog.profile_action``: the first time its watchdog event fired, the
-action read a factory context that had been destroyed when the guard dog finished construction.
+const char ThreadLocalStoreImpl::ShutdownThreadingSync[] = "shutdown-threading";
+  sync_.syncPoint(ShutdownThreadingSync);
+
+  // Set shutting_down_ and mark/clear histogram_set_ together under hist_mutex_
+  // so neither central_cache_entries_to_cleanup_.clear() below nor a concurrent
+  // thread releasing the final ParentHistogramImpl reference can observe
+  // shutting_down_ == true, skip erasing from histogram_set_, and free the
+  // histogram before the loop below marks it as shutting down.
+  {
+    Thread::LockGuard lock(hist_mutex_);
+    // This will block both future cache fills as well as cache flushes.
+    shutting_down_ = true;
+    for (ParentHistogramImpl* histogram : histogram_set_) {
+      histogram->setShuttingDown(true);
+    }
+    histogram_set_.clear();
+    sinked_histograms_.clear();
+    histograms_to_cleanup_.clear();
+  }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  // This will block both future cache fills as well as cache flushes.
+  shutting_down_ = true;
+
+  Thread::LockGuard lock(hist_mutex_);
+  for (ParentHistogramImpl* histogram : histogram_set_) {
+    histogram->setShuttingDown(true);
+  }
+  histogram_set_.clear();
+  sinked_histograms_.clear();
+  histograms_to_cleanup_.clear();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3233bacb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50c8e1be` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

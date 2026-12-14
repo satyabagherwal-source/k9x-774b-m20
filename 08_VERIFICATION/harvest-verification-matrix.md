@@ -18797,3 +18797,6 @@
 | `CYCLE-20261214-OKG3` | `2026-12-14T04:50:58.563Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`c081695c...`) |
 | `CYCLE-20261214-ORQH` | `2026-12-14T04:51:08.009Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13918` | Yes (`29f41dfe...`) |
 | `CYCLE-20261214-OVCO` | `2026-12-14T04:51:12.696Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13919` | Yes (`2643447a...`) |
+| `CYCLE-20261214-36DD` | `2026-12-14T05:02:20.161Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`fe434699...`) |
+| `CYCLE-20261214-3C66` | `2026-12-14T05:02:27.678Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13920` | Yes (`b8a3a15c...`) |
+| `CYCLE-20261214-3ESK` | `2026-12-14T05:02:31.076Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13921` | Yes (`418704e0...`) |

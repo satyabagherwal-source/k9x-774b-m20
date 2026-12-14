@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
-    "lastHarvestedAt": "2026-12-12T09:27:54.709Z",
+    "contentHash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
+    "lastHarvestedAt": "2026-12-14T05:02:20.166Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "07137ac6",
+    "sourceVersion": "50c8e1be",
     "license": "Apache-2.0",
-    "contentHash": "66f5d4990cc5aaf147fc8743a9c027e6b00755eb87d140a2e900fb8d9b594a4b",
-    "lastHarvestedAt": "2026-12-12T09:13:47.123Z",
+    "contentHash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
+    "lastHarvestedAt": "2026-12-14T05:02:31.082Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -7023,10 +7023,10 @@
     "repository": "mikepenz/AboutLibraries",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/AboutLibraries",
-    "sourceVersion": "08b25785",
+    "sourceVersion": "f7dca7bf",
     "license": "Apache-2.0",
-    "contentHash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
-    "lastHarvestedAt": "2026-12-10T06:14:27.441Z",
+    "contentHash": "b8a3a15cadcdfa279e13d6acd67e2838c690c40d9d2a88e3586a0e4e434d4e13",
+    "lastHarvestedAt": "2026-12-14T05:02:27.683Z",
     "learningId": "learn-github-mikepenz-aboutlibraries"
   },
   "tursodatabase-turso": {

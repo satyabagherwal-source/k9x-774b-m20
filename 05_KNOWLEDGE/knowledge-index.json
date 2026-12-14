@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T04:51:22.057Z",
+  "last_updated": "2026-12-14T05:02:37.848Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35307,
+  "total_items": 35313,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217535,8 +217535,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "07137ac6",
-      "content_hash": "66f5d4990cc5aaf147fc8743a9c027e6b00755eb87d140a2e900fb8d9b594a4b",
+      "source_version": "50c8e1be",
+      "content_hash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -217674,6 +217674,11 @@
           "number": 13653,
           "title": "fix a crash in profile_action from a dangling factory context",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13921,
+          "title": "test and fix a race for histogram destruction",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217681,7 +217686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T09:13:46.778Z",
+      "verified_at": "2026-12-14T05:02:30.773Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217723,10 +217728,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "07137ac6",
-      "content_hash": "9d13f2654b5d2f52625225af1447a0f2c1ba3da4ab813e452586447d04b054a2",
+      "source_version": "50c8e1be",
+      "content_hash": "c8606810bdfa7738c46bc3184c13895592acd831bf8b0bf213d3af351791703b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T09:13:47.740Z"
+      "persisted_at": "2026-12-14T05:02:31.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -217735,10 +217740,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "07137ac6",
-      "content_hash": "914b592273df8d44a8fe68ce125c4d2e2cdc967f130ceed0af6a6dda5f5e9cd9",
+      "source_version": "50c8e1be",
+      "content_hash": "6e79153c5de9a5a2bbe5d3923895e8e64e0b66f1ae331097c58383ddf37d53f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T09:13:47.999Z"
+      "persisted_at": "2026-12-14T05:02:31.931Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -218224,9 +218229,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec6ea5007f632ba1954c945d666f352ca3b9020cb0c92789f30421a3a014a868",
+      "content_hash": "cf5b6c940b7f2ba28c3a670300cae32496940094c318da15b7c4c2b18375606a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T09:13:56.841Z"
+      "persisted_at": "2026-12-14T05:02:37.607Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -218236,9 +218241,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3b5b10654516a6871773245a27305a5539322965d4e4ddf383e06f8212c45ac",
+      "content_hash": "bf81723f8721e85e27b27ecb43c728699843b023a992a46ef8f9724e68d82e4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T09:13:57.107Z"
+      "persisted_at": "2026-12-14T05:02:37.848Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -241613,7 +241618,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
+      "content_hash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
       "dossier_path": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "promoted_rules": [
@@ -241633,7 +241638,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T09:27:54.333Z",
+      "verified_at": "2026-12-14T05:02:19.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241650,9 +241655,9 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "repository": "mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "b3197143a71625de54465cf4ae4ff2ce3a472cb19061be9f861ca7deb75e65e6",
+      "content_hash": "a617ccd36efd8472e5f4250b381a3e495274dcf5918bebe4620dc785a515b4e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:39:13.753Z"
+      "persisted_at": "2026-12-14T05:02:20.484Z"
     },
     "learn-github-zed-industries-zed": {
       "learning_id": "learn-github-zed-industries-zed",
@@ -241886,9 +241891,9 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "da1236e0db081178d64889e646aac7569dd10d1b75349bf727d74aa403f7bc5a",
+      "content_hash": "270c71580b6861e32f1ad186535bd54e97f0d5519d2a14b30fcf71cf89b22cf7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:39:27.953Z"
+      "persisted_at": "2026-12-14T05:02:35.229Z"
     },
     "learn-huggingface-jialinyyzz-humanizer": {
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
@@ -250616,8 +250621,8 @@
       "slug": "mikepenz-aboutlibraries",
       "platform": "github",
       "source_url": "https://github.com/mikepenz/AboutLibraries",
-      "source_version": "08b25785",
-      "content_hash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
+      "source_version": "f7dca7bf",
+      "content_hash": "b8a3a15cadcdfa279e13d6acd67e2838c690c40d9d2a88e3586a0e4e434d4e13",
       "dossier_path": "07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
       "promoted_rules": [
@@ -250645,6 +250650,11 @@
           "number": 13287,
           "title": "Empirical Invariant Guard in build.gradle.kts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13920,
+          "title": "update mikepenz/release-changelog-builder-action action to v6.6.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250652,7 +250662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:14:27.104Z",
+      "verified_at": "2026-12-14T05:02:27.347Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250694,10 +250704,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-architecture-intelligence-mikepenz-aboutlibraries-core-i.md",
       "title": "Architecture Intelligence: mikepenz/AboutLibraries Core Invariants",
       "repository": "mikepenz/AboutLibraries",
-      "source_version": "08b25785",
-      "content_hash": "99b689a5a12b20bf1226196479d55a4ae62ec0a0ffb64e39fe65aec3f4199f16",
+      "source_version": "f7dca7bf",
+      "content_hash": "529654543d6d3b26de60e39cdf1881212b06e35bd93b0580143eb6993716d10b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:14:28.035Z"
+      "persisted_at": "2026-12-14T05:02:28.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries",
@@ -250706,10 +250716,10 @@
       "relative_path": "08_VERIFICATION/mikepenz-aboutlibraries-verification-protocol-empirical-defect-shield-for-mikepe.md",
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz/AboutLibraries",
       "repository": "mikepenz/AboutLibraries",
-      "source_version": "08b25785",
-      "content_hash": "4157776826fc9fe4601ca74f358c7e4abf5305967cd558f9217cbd2abdad2a92",
+      "source_version": "f7dca7bf",
+      "content_hash": "616afd0d0fe707091979034f53530894421fd006172f61dbdfa014df9ccb5741",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:14:28.302Z"
+      "persisted_at": "2026-12-14T05:02:28.514Z"
     },
     "rule-8547": {
       "learning_id": "rule-8547",
@@ -250805,9 +250815,9 @@
       "title": "Architecture Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
       "repository": "mikepenz-aboutlibraries-learnings",
       "source_version": "HEAD",
-      "content_hash": "60e1362ef4cce7119fad3c6ebc2820d1f7dd43fc2988ce5d78db8ed314946234",
+      "content_hash": "c82e839f4bfaf904e43db633f98c52234611830a0d20b3ae2aef5273e470255f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:14:43.747Z"
+      "persisted_at": "2026-12-14T05:02:36.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries-learni",
@@ -250817,9 +250827,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz-aboutlibraries-learnings",
       "repository": "mikepenz-aboutlibraries-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc4b82d4c22627c238ea8db1650222dc6b374df8335a5062ac76e483db5645ec",
+      "content_hash": "1a973eb18843e4bf27cf8bd33e030f9ba956fd77eca4388a1b015b19ea140e38",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:14:44.018Z"
+      "persisted_at": "2026-12-14T05:02:36.630Z"
     },
     "learn-huggingface-speridlabs-iris-3b": {
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
@@ -493426,6 +493436,82 @@
       "content_hash": "7b7a864e8b8a4ea7d31c9c83680e4750441cff97a8df77b628e01fd9f2041f84",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T04:51:21.217Z"
+    },
+    "rule-13920": {
+      "learning_id": "rule-13920",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13920,
+      "title": "update mikepenz/release-changelog-builder-action action to v6.6.0",
+      "source_url": "https://github.com/mikepenz/AboutLibraries",
+      "source_version": "f7dca7bf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T05:02:27.347Z"
+    },
+    "candidate_directive-update-mikepenz-release-changelog-builder-action-action-to-v6-6-0": {
+      "item_id": "candidate_directive-update-mikepenz-release-changelog-builder-action-action-to-v6-6-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3CEX-update-mikepenz-release-changelog-builder-action-action-to-v6-6-0.md",
+      "title": "update mikepenz/release-changelog-builder-action action to v6.6.0",
+      "repository": "mikepenz/AboutLibraries",
+      "source_version": "f7dca7bf",
+      "content_hash": "a10792ba552676bf07d56389873017f00ae6bf04b3ec58bc3f04cd490c96065f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T05:02:27.994Z"
+    },
+    "rule-13921": {
+      "learning_id": "rule-13921",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13921,
+      "title": "test and fix a race for histogram destruction",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "50c8e1be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T05:02:30.773Z"
+    },
+    "candidate_directive-test-and-fix-a-race-for-histogram-destruction": {
+      "item_id": "candidate_directive-test-and-fix-a-race-for-histogram-destruction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3F1S-test-and-fix-a-race-for-histogram-destruction.md",
+      "title": "test and fix a race for histogram destruction",
+      "repository": "envoyproxy/envoy",
+      "source_version": "50c8e1be",
+      "content_hash": "fcd28c3a070d3ef38a4d990dc1fdd3fc9dcfbf9468a6baca266656cdcd989cd0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T05:02:31.411Z"
+    },
+    "candidate_directive-deps-update-mikepenz-release-changelog-builder-action-action-to-v6-6-0": {
+      "item_id": "candidate_directive-deps-update-mikepenz-release-changelog-builder-action-action-to-v6-6-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3IOB-deps-update-mikepenz-release-changelog-builder-action-action-to-v6-6-0.md",
+      "title": "deps): update mikepenz/release-changelog-builder-action action to v6.6.0",
+      "repository": "mikepenz-aboutlibraries-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae1f0e6df5ce7764f3557ca6dc0ff5223dfe266ce1c66ffda7d95e83ba667552",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T05:02:36.108Z"
+    },
+    "candidate_directive-stats-test-and-fix-a-race-for-histogram-destruction": {
+      "item_id": "candidate_directive-stats-test-and-fix-a-race-for-histogram-destruction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3JM7-stats-test-and-fix-a-race-for-histogram-destruction.md",
+      "title": "stats: test and fix a race for histogram destruction",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f39a2eaa0aa674909e156337fad82ae30bc8b6205881345dec20d654ee71e2ac",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T05:02:37.330Z"
     }
   },
   "ai-builder-brain": {

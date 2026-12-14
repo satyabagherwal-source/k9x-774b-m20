@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T04:51:12.715Z",
+  "last_updated": "2026-12-14T05:02:31.091Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1745,14 +1745,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "content_hash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
-      "verified_at": "2026-12-12T09:27:54.716Z",
+      "content_hash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
+      "verified_at": "2026-12-14T05:02:20.174Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:27:54.716Z"
+      "last_updated": "2026-12-14T05:02:20.174Z"
     },
     "jialinyyzz/humanizer": {
       "repository": "jialinyyzz/humanizer",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "66f5d4990cc5aaf147fc8743a9c027e6b00755eb87d140a2e900fb8d9b594a4b",
-      "verified_at": "2026-12-12T09:13:47.131Z",
+      "content_hash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
+      "verified_at": "2026-12-14T05:02:31.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:13:47.131Z"
+      "last_updated": "2026-12-14T05:02:31.091Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
-      "verified_at": "2026-12-10T06:14:27.450Z",
+      "content_hash": "b8a3a15cadcdfa279e13d6acd67e2838c690c40d9d2a88e3586a0e4e434d4e13",
+      "verified_at": "2026-12-14T05:02:27.692Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:14:27.450Z"
+      "last_updated": "2026-12-14T05:02:27.692Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",

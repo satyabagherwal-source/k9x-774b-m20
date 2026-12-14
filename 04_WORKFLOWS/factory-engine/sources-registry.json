@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T04:12:34.555Z",
+    "lastChecked": "2026-12-14T05:02:31.672Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T04:12:34.555Z"
+    "lastVerified": "2026-12-14T05:02:31.672Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T04:51:16.872Z",
-    "lastVerified": "2026-12-14T04:51:16.872Z",
+    "lastChecked": "2026-12-14T05:02:34.685Z",
+    "lastVerified": "2026-12-14T05:02:34.685Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1142,9 +1142,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-13T23:22:09.782Z",
+    "lastChecked": "2026-12-14T05:02:26.544Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-13T23:22:09.782Z"
+    "lastVerified": "2026-12-14T05:02:26.544Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -5676,5 +5676,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crate-ci-typos": {
+    "name": "typos",
+    "officialUrl": "https://github.com/crate-ci/typos",
+    "lastChecked": "2026-12-14T05:02:16.663Z",
+    "revisionIdentifier": "60a2afea",
+    "lastVerified": "2026-12-14T05:02:16.663Z"
+  },
+  "hf-mudler-locate-anything.cpp-gguf": {
+    "name": "mudler/locate-anything.cpp-gguf",
+    "officialUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T05:02:19.306Z",
+    "lastVerified": "2026-12-14T05:02:19.306Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+    "contentHash": "fe434699552c21c0ae3b52ef65916329fd515d04fed253ba5b05e0afecc4b652",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mikepenz-aboutlibraries": {
+    "name": "mikepenz/AboutLibraries",
+    "officialUrl": "https://github.com/mikepenz/AboutLibraries",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-14T05:02:26.150Z",
+    "lastVerified": "2026-12-14T05:02:26.150Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mikepenz-aboutlibraries",
+    "contentHash": "b8a3a15cadcdfa279e13d6acd67e2838c690c40d9d2a88e3586a0e4e434d4e13",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "envoyproxy-envoy": {
+    "name": "envoyproxy/envoy",
+    "officialUrl": "https://github.com/envoyproxy/envoy",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-14T05:02:29.598Z",
+    "lastVerified": "2026-12-14T05:02:29.598Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "418704e082d573c371a9cb016fa38fd4d615e461a86d0f2c5d41e50a565cf1b9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "duckdb-duckdb": {
+    "name": "duckdb",
+    "officialUrl": "https://github.com/duckdb/duckdb",
+    "lastChecked": "2026-12-14T05:02:29.365Z",
+    "revisionIdentifier": "bdceff3c",
+    "lastVerified": "2026-12-14T05:02:29.365Z"
   }
 }
