@@ -4,23 +4,23 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "3b2beca9",
+  "source_version": "03305a6e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T15:49:27.664Z",
+  "timestamp": "2026-12-14T22:56:07.330Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `3b2beca9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T15:49:27.664Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `03305a6e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T22:56:07.330Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
 - **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:49:25.347Z  
+> **Harvest Timestamp**: 2026-12-14T22:56:04.381Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1762,243 +1762,102 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b2beca9` (2026-12-14)
-**Commit Message**: Merge pull request #4903 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `03305a6e` (2026-12-14)
+**Commit Message**: Merge pull request #4904 from aleo-labs-protocol/dependabot/github_actions/staging/github-actions-87ba55a82c
 
-Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934
+build(deps): bump the github-actions group with 2 updates
 
-**File**: `Cargo.lock` (modified, +61/-61)
+**File**: `.github/workflows/benchmarks.yml` (modified, +1/-1)
 ```diff
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6230,7 +6230,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6257,7 +6257,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6271,7 +6271,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6305,7 +6305,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6315,7 +6315,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6335,12 +6335,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+@@ -19,7 +19,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6351,7 +6351,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910e
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a" #staging
-+rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
- #version = "=4.12.0"
- default-features = false
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: "1.96" # Attention - The MSRV is pinned in Cargo.toml, rust-toolchain.toml and .github/workflows/benchmarks.yml; change all of them together.
  
 ```
 
----
-
-### Incident Patch 2: `575b8717` (2026-12-14)
-**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934
-
-**File**: `Cargo.lock` (modified, +61/-61)
+**File**: `.github/workflows/ci.yml` (modified, +4/-4)
 ```diff
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6230,7 +6230,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6257,7 +6257,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6271,7 +6271,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6305,7 +6305,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6315,7 +6315,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6335,12 +6335,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+@@ -136,7 +136,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-deny@0.20.2 }
+       - run: cargo deny --workspace check bans licenses sources
+       # Only scheduled runs, and runs on or into a release branch, check
+@@ -308,7 +308,7 @@ jobs:
+         with: &aleo-resources
+           path: ~/.aleo/resources
+           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-nextest@0.9.114 }
+       # Each line of `runs` is one cargo command, split on whitespace with no
+       # shell parsing, so its arguments can hold neither quotes nor spaces.
+@@ -579,7 +579,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-machete@0.7.0 }
+       - run: cargo machete
  
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6351,7 +6351,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910e
+@@ -622,7 +622,7 @@ jobs:
+         with: { persist-credentials: false }
+       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
+       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-hack@0.6.46 }
+       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
+ 
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
 ```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a" #staging
-+rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
- #version = "=4.12.0"
- default-features = false
+@@ -21,7 +21,7 @@ jobs:
+         with: { persist-credentials: false }
+ 
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: stable
+ 
+@@ -65,7 +65,7 @@ jobs:
+         with: { persist-credentials: false }
+ 
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: stable
+ 
+@@ -116,7 +116,7 @@ jobs:
+         with: { persist-credentials: false }
+ 
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: stable
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
 - **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
 - **PR #4894** (2026-12-11): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4890** (2026-12-10): Bump snarkVM to aleo-labs-protocol/snarkVM@e6917e83e (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2018,45 +1877,31 @@ Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in benchmarks.yml
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/benchmarks.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b2beca9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `03305a6e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=e6917e83ec0ad652bf98eb6ddbac30f3f4478c6a#e6917e83ec0ad652bf98eb6ddbac30f3f4
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b2beca9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `03305a6e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

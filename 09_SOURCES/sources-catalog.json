@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "3b2beca9",
+    "sourceVersion": "03305a6e",
     "license": "Apache-2.0",
-    "contentHash": "c3ee8ba5545e4ec6d98b5b80e8bf94c8ce26b0cc70382f036b859ecfe60f2579",
-    "lastHarvestedAt": "2026-12-14T15:49:27.120Z",
+    "contentHash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
+    "lastHarvestedAt": "2026-12-14T22:56:06.878Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a19961b3",
+    "sourceVersion": "fb94a9e0",
     "license": "Apache-2.0",
-    "contentHash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
-    "lastHarvestedAt": "2026-12-14T21:08:41.248Z",
+    "contentHash": "021421408b46bc302b7cf382de2d41f8cc4dbf17bd428f27b12af1f39f8d77ee",
+    "lastHarvestedAt": "2026-12-14T22:56:12.989Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "b7d8af5c",
+    "sourceVersion": "43caf862",
     "license": "Apache-2.0",
-    "contentHash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
-    "lastHarvestedAt": "2026-12-13T21:08:00.145Z",
+    "contentHash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
+    "lastHarvestedAt": "2026-12-14T22:56:04.403Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {

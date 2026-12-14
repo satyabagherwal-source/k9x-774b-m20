@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T22:41:59.690Z",
+  "last_updated": "2026-12-14T22:56:24.879Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-13T19:42:44.830Z",
+      "processed_at": "2026-12-14T22:56:20.217Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-14T21:08:47.502Z",
+      "processed_at": "2026-12-14T22:56:22.182Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -943,7 +943,7 @@
       "staged_for_review": 1
     },
     "clastix-kamaji-learnings.md": {
-      "processed_at": "2026-12-13T21:08:40.358Z",
+      "processed_at": "2026-12-14T22:56:17.776Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4883,7 +4883,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10848,
+  "total_dossiers_evaluated": 10851,
   "total_canonical_promoted": 968,
-  "total_staged_for_review": 8038
+  "total_staged_for_review": 8041
 }

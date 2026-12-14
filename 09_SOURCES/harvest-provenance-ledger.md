@@ -19028,3 +19028,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fc92c858` | Multi-dimensional audit evidence | 2026-12-14T22:29:47.533Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `6c52343d` | Multi-dimensional audit evidence | 2026-12-14T22:41:39.021Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `7195382a` | Multi-dimensional audit evidence | 2026-12-14T22:41:49.041Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `43caf862` | Multi-dimensional audit evidence | 2026-12-14T22:56:04.403Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `03305a6e` | Multi-dimensional audit evidence | 2026-12-14T22:56:06.878Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fb94a9e0` | Multi-dimensional audit evidence | 2026-12-14T22:56:12.989Z |

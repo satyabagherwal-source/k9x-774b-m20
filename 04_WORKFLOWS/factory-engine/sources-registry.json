@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T22:41:53.058Z",
-    "lastVerified": "2026-12-14T22:41:53.058Z",
+    "lastChecked": "2026-12-14T22:56:17.445Z",
+    "lastVerified": "2026-12-14T22:56:17.445Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -277,22 +277,21 @@
     "lastVerified": "2026-12-14T09:24:08.171Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T22:03:19.776Z",
-    "lastVerified": "2026-12-14T22:03:19.776Z",
+    "lastChecked": "2026-12-14T22:56:10.753Z",
+    "lastVerified": "2026-12-14T22:56:10.753Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
+    "contentHash": "021421408b46bc302b7cf382de2d41f8cc4dbf17bd428f27b12af1f39f8d77ee",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a19961b3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1647,9 +1646,9 @@
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
-    "lastChecked": "2026-12-13T11:53:02.222Z",
+    "lastChecked": "2026-12-14T22:55:50.165Z",
     "revisionIdentifier": "d59f31bb",
-    "lastVerified": "2026-12-13T11:53:02.222Z"
+    "lastVerified": "2026-12-14T22:55:50.165Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -2048,12 +2047,12 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T15:49:25.347Z",
-    "lastVerified": "2026-12-14T15:49:25.347Z",
+    "lastChecked": "2026-12-14T22:56:04.381Z",
+    "lastVerified": "2026-12-14T22:56:04.381Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "c3ee8ba5545e4ec6d98b5b80e8bf94c8ce26b0cc70382f036b859ecfe60f2579",
+    "contentHash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3402,9 +3401,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-13T18:53:09.779Z",
+    "lastChecked": "2026-12-14T22:56:02.707Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-13T18:53:09.779Z"
+    "lastVerified": "2026-12-14T22:56:02.707Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -4002,12 +4001,12 @@
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T21:07:58.472Z",
-    "lastVerified": "2026-12-13T21:07:58.472Z",
+    "lastChecked": "2026-12-14T22:56:01.953Z",
+    "lastVerified": "2026-12-14T22:56:01.953Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
+    "contentHash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -8474,5 +8473,19 @@
     "lastChecked": "2026-12-14T22:41:38.932Z",
     "revisionIdentifier": "b6284ebd",
     "lastVerified": "2026-12-14T22:41:38.932Z"
+  },
+  "lokoe-mehdi-scouter": {
+    "name": "scouter",
+    "officialUrl": "https://github.com/lokoe-mehdi/scouter",
+    "lastChecked": "2026-12-14T22:55:52.684Z",
+    "revisionIdentifier": "e8edc3c5",
+    "lastVerified": "2026-12-14T22:55:52.684Z"
+  },
+  "productdevbook-port-killer": {
+    "name": "port-killer",
+    "officialUrl": "https://github.com/productdevbook/port-killer",
+    "lastChecked": "2026-12-14T22:55:55.097Z",
+    "revisionIdentifier": "2209b0fd",
+    "lastVerified": "2026-12-14T22:55:55.097Z"
   }
 }

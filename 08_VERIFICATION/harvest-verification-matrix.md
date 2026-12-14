@@ -18995,3 +18995,6 @@
 | `CYCLE-20261214-I7PJ` | `2026-12-14T22:29:47.527Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`2678881b...`) |
 | `CYCLE-20261214-XGP3` | `2026-12-14T22:41:39.015Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14059` | Yes (`cfb4f075...`) |
 | `CYCLE-20261214-XOFG` | `2026-12-14T22:41:49.036Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14060` | Yes (`0c2a6b06...`) |
+| `CYCLE-20261214-G0FG` | `2026-12-14T22:56:04.396Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14061` | Yes (`a5f876e1...`) |
+| `CYCLE-20261214-G2C7` | `2026-12-14T22:56:06.871Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14062` | Yes (`9a11ef2e...`) |
+| `CYCLE-20261214-G71X` | `2026-12-14T22:56:12.981Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14063` | Yes (`02142140...`) |

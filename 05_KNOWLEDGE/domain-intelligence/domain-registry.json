@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T22:41:59.093Z",
+  "last_updated": "2026-12-14T22:56:24.080Z",
   "total_records": 4096,
   "domains": {
     "A": {
@@ -10200,10 +10200,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "6cf9b7eb3350365d27dc2ed101d0148e2886089e960e507951530779d660dfea",
-      "created_at": "2026-12-14T19:39:13.327Z"
+      "content_hash": "34c91f1b6191c0f8a3f81607794590b8513d5ac01dc80097c4a7fd7fd770a852",
+      "created_at": "2026-12-14T22:56:07.787Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -17175,8 +17175,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "dfb7596889ef7adcb5b96eb3fd374ce411ce35614daa632c50c48927a6de802c",
-      "created_at": "2026-12-14T12:06:44.798Z"
+      "content_hash": "d339654a1212318ff462a8915e523e2e73a07dbddb9c423ce2e61364ec445d1c",
+      "created_at": "2026-12-14T22:56:13.987Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17625,8 +17625,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "55a06a5e155c847b6275bb3ad1b7b543f5bef89ad8aa6580c651ca9d2a71ec07",
-      "created_at": "2026-12-14T12:06:50.882Z"
+      "content_hash": "46dd9eae2b3a116eee35854665475de9f6a47c75ab5ee92c7b0ae21a67daed88",
+      "created_at": "2026-12-14T22:56:24.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -25018,8 +25018,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "05488f5a26697785691c44bb211f87e4c65ef0d116e13769e46ffdd4fd683675",
-      "created_at": "2026-12-13T21:08:00.910Z"
+      "content_hash": "83f130292a6268e139adea4adc7e13bd9277eb821cf873dca29a7c083848940b",
+      "created_at": "2026-12-14T22:56:05.482Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -25027,8 +25027,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "fca938b3bf5a6bfcea5195df5c0b618a6111f21f794e65fe3e4abe194bf50772",
-      "created_at": "2026-12-13T21:08:41.969Z"
+      "content_hash": "d30711f6267519301ea4167ed5db6f8f95605c26fe9dca7a29943d5c2b04e2b9",
+      "created_at": "2026-12-14T22:56:19.358Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -25618,8 +25618,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "5ac1972e32de5d6c144407f63890b11635a7d26f79efa534689be5e184143fa7",
-      "created_at": "2026-12-13T19:42:45.561Z"
+      "content_hash": "90e3cead70effff3d45a7ec4c99fe9dabb23a079f611d4829b780526770a0166",
+      "created_at": "2026-12-14T22:56:21.285Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",

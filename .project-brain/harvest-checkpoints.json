@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T22:41:49.052Z",
+  "last_updated": "2026-12-14T22:56:13.003Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "97777af191e262862dbd6a0440e0bbb917ea680acdd41461d76f18eecd00548c",
-      "verified_at": "2026-12-14T19:39:12.685Z",
+      "content_hash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
+      "verified_at": "2026-12-14T22:56:06.891Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T19:39:12.685Z"
+      "last_updated": "2026-12-14T22:56:06.891Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
-      "verified_at": "2026-12-14T21:08:41.259Z",
+      "content_hash": "021421408b46bc302b7cf382de2d41f8cc4dbf17bd428f27b12af1f39f8d77ee",
+      "verified_at": "2026-12-14T22:56:13.002Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T21:08:41.259Z"
+      "last_updated": "2026-12-14T22:56:13.002Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
-      "verified_at": "2026-12-13T21:08:00.155Z",
+      "content_hash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
+      "verified_at": "2026-12-14T22:56:04.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T21:08:00.155Z"
+      "last_updated": "2026-12-14T22:56:04.416Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
