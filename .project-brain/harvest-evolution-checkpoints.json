@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T23:34:18.465Z",
+  "last_updated": "2026-12-14T23:45:04.674Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-14T22:41:57.988Z",
+      "processed_at": "2026-12-14T23:45:01.306Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-14T20:38:43.658Z",
+      "processed_at": "2026-12-14T23:45:02.920Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -463,9 +463,9 @@
       "staged_for_review": 1
     },
     "risingwavelabs-risingwave-learnings.md": {
-      "processed_at": "2026-12-13T19:42:46.127Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-14T23:44:58.058Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "flox-flox-learnings.md": {
       "processed_at": "2026-12-14T23:34:13.318Z",
@@ -4888,7 +4888,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10860,
-  "total_canonical_promoted": 969,
-  "total_staged_for_review": 8049
+  "total_dossiers_evaluated": 10863,
+  "total_canonical_promoted": 970,
+  "total_staged_for_review": 8051
 }

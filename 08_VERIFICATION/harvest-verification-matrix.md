@@ -19006,3 +19006,5 @@
 | `CYCLE-20261214-SQ1B` | `2026-12-14T23:33:57.071Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14066` | Yes (`ee8ebb0c...`) |
 | `CYCLE-20261214-SWHZ` | `2026-12-14T23:34:05.447Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14067` | Yes (`0a9312af...`) |
 | `CYCLE-20261214-SZ93` | `2026-12-14T23:34:09.015Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14068` | Yes (`be69c289...`) |
+| `CYCLE-20261214-67Q7` | `2026-12-14T23:44:26.527Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14069` | Yes (`5c2fcd99...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T23:44:58.058Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-80E49DAD` [Domain K] | Yes (`5d056a68...`) |

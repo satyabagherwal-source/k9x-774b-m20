@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-8MX5",
-    "timestamp": "2026-12-12T16:15:05.225Z",
-    "repository": "thaw-app/Thaw",
-    "learningId": "learn-github-thaw-app-thaw",
-    "contentHash": "3d8e1ff946d4655e5b9c89f83b50ee20b76476e12dac08d5976d460bba8e6c09",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-8SEN",
     "timestamp": "2026-12-12T16:15:12.335Z",
     "repository": "tursodatabase/turso",
@@ -7490,6 +7475,21 @@
     "repository": "pixeltable/pixeltable",
     "learningId": "learn-github-pixeltable-pixeltable",
     "contentHash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-67Q7",
+    "timestamp": "2026-12-14T23:44:26.527Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "5c2fcd997a0aa30c3744c70e37f66f1b7745f778e378805d32a7cd26663e3453",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

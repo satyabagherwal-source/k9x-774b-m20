@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T23:34:17.670Z",
-  "total_records": 4099,
+  "last_updated": "2026-12-14T23:45:04.135Z",
+  "total_records": 4100,
   "domains": {
     "A": {
       "total": 40,
@@ -3760,7 +3760,7 @@
       ]
     },
     "K": {
-      "total": 328,
+      "total": 329,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4089,7 +4089,8 @@
         "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants",
         "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-learnings-core-inva"
+        "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-learnings-core-inva",
+        "DOM-K-80E49DAD"
       ]
     },
     "L": {
@@ -10832,8 +10833,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9321590c9fafc7baf3ac464b24f476ea843962bead80880deafc13c772a74755",
-      "created_at": "2026-12-14T20:38:45.099Z"
+      "content_hash": "1e9e4c8e5a13dd8a8f7a0e6252208b19e9f5c37acb04fbf55330757877c27f5d",
+      "created_at": "2026-12-14T23:45:04.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13490,8 +13491,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "d0776ac89400b06b3ae5ef6617cdbd8bf0b3e01553a200a58d64ebf728f2fb73",
-      "created_at": "2026-12-14T22:41:59.093Z"
+      "content_hash": "c130f7f15f2184046ffb44ea84233969fc0263cd81d0d1e04b77f776978b0b7c",
+      "created_at": "2026-12-14T23:45:02.332Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -36309,8 +36310,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "f6092a8c56d8bea3a9f0fe31d1468c187b7fb6de996d28cb3b8022b166d37996",
-      "created_at": "2026-12-13T19:42:40.858Z"
+      "content_hash": "e2dcce35aab78296c17f61569c5fbe6b7723b4ee8221ac2ba5c523b012c8ff05",
+      "created_at": "2026-12-14T23:44:27.204Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -36318,8 +36319,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-learnings-quality-verification-intelligence-risingwave.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "12e8e52022ae08b485eeaa7389ab41bc8e82d490f141d184f03298a1972b2da4",
-      "created_at": "2026-12-13T19:42:47.056Z"
+      "content_hash": "16eb18abd1315f3c83d9a2405fd5a72392adbb1d1e964eb2aeec347e75695822",
+      "created_at": "2026-12-14T23:45:00.498Z"
     },
     "DOM-H-52039FE3": {
       "record_id": "DOM-H-52039FE3",
@@ -72739,6 +72740,48 @@
       "repository": "nitrictech-nitric-learnings",
       "content_hash": "d1ef1bd266594f008d74c9467536741728a17a822dfc88ef52abf71c3e2ae3ec",
       "created_at": "2026-12-14T23:10:17.939Z"
+    },
+    "DOM-K-80E49DAD": {
+      "record_id": "DOM-K-80E49DAD",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test): unblock Pub/Sub test data setup by pinning pin-project-lite",
+      "content": "When implementing operations in `e2e_test/source_inline/pubsub/prepare-data.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "5d056a68d807c78792bf8df8d341e3e4353cc459c645bfdba04c8f1d06ecb4d9",
+      "summary": "Prevents defects observed in production commit `63431962`: test): unblock Pub/Sub test data setup by pinning pin-project-lite. Unvalidated e -> When implementing operations in `e2e_test/source_inline/pubsub/prepare-data.rs`, engineers MUST enforce rigorous boundary validation, safe s",
+      "provenance": {
+        "source_uri": "project://risingwavelabs-risingwave/risingwavelabs-risingwave-learnings.md",
+        "source_version": "753962f5",
+        "observed_at": "2026-12-14T23:44:25.032Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (risingwavelabs-risingwave)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of risingwavelabs-risingwave"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T23:44:57.991Z"
     }
   }
 }

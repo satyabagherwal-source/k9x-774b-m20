@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "be0db46a",
+    "sourceVersion": "753962f5",
     "license": "Apache-2.0",
-    "contentHash": "1ce79f0a09f6870b7a0c5720caebbf5081f024317388f0fbe9d1f419d173217f",
-    "lastHarvestedAt": "2026-12-13T19:42:40.224Z",
+    "contentHash": "5c2fcd997a0aa30c3744c70e37f66f1b7745f778e378805d32a7cd26663e3453",
+    "lastHarvestedAt": "2026-12-14T23:44:26.533Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {

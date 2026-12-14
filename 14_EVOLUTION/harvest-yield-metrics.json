@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T23:34:09.027Z",
-  "total_cycles_completed": 17904,
-  "total_learnings_persisted": 17904,
-  "total_rules_promoted": 15229,
+  "last_updated": "2026-12-14T23:44:26.538Z",
+  "total_cycles_completed": 17905,
+  "total_learnings_persisted": 17905,
+  "total_rules_promoted": 15230,
   "history": [
-    {
-      "timestamp": "2026-12-14T03:47:32.933Z",
-      "repository": "google/gemma-4-31B-it",
-      "learningId": "learn-huggingface-google-gemma-4-31b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T04:00:31.942Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T23:34:09.027Z",
       "repository": "pixeltable/pixeltable",
       "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T23:44:26.538Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
