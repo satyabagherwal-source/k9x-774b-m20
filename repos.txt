@@ -5948,3 +5948,7 @@ https://huggingface.co/Cloudflare/clef-2
 # --- Automatically Discovered by AI Scout Engine [2026-12-14T05:40:19.192Z] ---
 # [AI-AGENTS] KaijuEngine/kaiju (2823 score) - Open source 2D and 3D game engine built with Go and Vulkan. Visual tools for art
 https://github.com/KaijuEngine/kaiju
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-14T07:30:29.143Z] ---
+# [HUGGINGFACE-AI-MODELS] nokeepai/Qwen4-35B-A3B-Unbound-GGUF (7080 score) - Verified Hugging Face Model: nokeepai/Qwen4-35B-A3B-Unbound-GGUF (508 likes, 104
+https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T07:20:38.826Z",
+  "last_updated": "2026-12-14T07:30:38.328Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -275,14 +275,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
-      "verified_at": "2026-12-12T12:36:13.032Z",
+      "content_hash": "e7a5769652d5782a3d0144d9fb35cc8b7b9fc1c075d9e85c58da6960be2b9884",
+      "verified_at": "2026-12-14T07:30:38.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T12:36:13.032Z"
+      "last_updated": "2026-12-14T07:30:38.327Z"
     },
     "deepseek-ai/DeepSeek-R1": {
       "repository": "deepseek-ai/DeepSeek-R1",
@@ -22469,6 +22469,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-14T05:40:27.130Z"
+    },
+    "nokeepai/Qwen4-35B-A3B-Unbound-GGUF": {
+      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "content_hash": "06f1dcb763af7fd3c953d0ff80134a5b537397d3c4e7ae525bbfacd5480854a3",
+      "verified_at": "2026-12-14T07:30:35.773Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-14T07:30:35.773Z"
     }
   },
   "repos": {

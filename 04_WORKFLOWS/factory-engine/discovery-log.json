@@ -24142,5 +24142,17 @@
     "qualityScore": 2823,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-14T05:36:47.085Z"
+  },
+  {
+    "name": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "fullName": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: nokeepai/Qwen4-35B-A3B-Unbound-GGUF (508 likes, 1042437 downloads)",
+    "likes": 508,
+    "downloads": 1042437,
+    "qualityScore": 7080,
+    "discoveredAt": "2026-12-14T07:28:21.237Z"
   }
 ]

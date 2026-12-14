@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T07:20:46.540Z",
-  "total_verified_learnings": 9312,
+  "last_updated": "2026-12-14T07:31:18.486Z",
+  "total_verified_learnings": 9313,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35336,
+  "total_items": 35339,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246907,7 +246907,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
+      "content_hash": "e7a5769652d5782a3d0144d9fb35cc8b7b9fc1c075d9e85c58da6960be2b9884",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -246927,7 +246927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T12:36:12.534Z",
+      "verified_at": "2026-12-14T07:30:38.023Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246944,9 +246944,9 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "20a59b2e2b4f431be1541ffa79079abdf4b822107d203c22b723e7af7097721f",
+      "content_hash": "cda4c1719835b490a236113452a87261c5abf9a222d124818ea2219e77dd67d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:26:14.596Z"
+      "persisted_at": "2026-12-14T07:30:38.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-",
@@ -246956,9 +246956,9 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f68048172e99d6b877640ba840ce9ba4ba9b6664eb8a4f7b2d8fefa171efd003",
+      "content_hash": "b8c765e6df74fd8061aa664b3001df75a06d3285d29d5c78bf1e888b9f569e15",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T10:26:26.237Z"
+      "persisted_at": "2026-12-14T07:31:15.320Z"
     },
     "learn-github-aws-aws-cdk": {
       "learning_id": "learn-github-aws-aws-cdk",
@@ -247309,9 +247309,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c42ab80669593715a0b2a5bba4fbac30822cd1e1d224855d6c3460037dd5757",
+      "content_hash": "60b6c3fc88903887619e1482cd5766af932e24df76334bbf010fa4346edf582c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T07:09:33.834Z"
+      "persisted_at": "2026-12-14T07:31:18.486Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -493865,6 +493865,57 @@
       "content_hash": "d66a187404806a5b67dabf815181593750978351479e8c8e66b39be196423cbb",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T07:20:43.464Z"
+    },
+    "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf": {
+      "learning_id": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "slug": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "source_version": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "content_hash": "06f1dcb763af7fd3c953d0ff80134a5b537397d3c4e7ae525bbfacd5480854a3",
+      "dossier_path": "07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-14T07:30:35.408Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-nokeepai-qwen4-35b-a3b-unbound-gguf-core-invaria": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-nokeepai-qwen4-35b-a3b-unbound-gguf-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-research-knowledge-intelligence-nokeepai-.md",
+      "title": "Research & Knowledge Intelligence: nokeepai/Qwen4-35B-A3B-Unbound-GGUF Core Invariants",
+      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "source_version": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "content_hash": "2871e29a352bd8d0b30452a12dba74bd5e586885794d7053de55c001dbb7057d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T07:30:36.110Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings-research-knowledge-intelligence.md",
+      "title": "Research & Knowledge Intelligence: hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings Core Invariants",
+      "repository": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db4ff0fd9ae5b73befdb5eb54f1b77a110e26bd173420c12a92f5c3a99b05eb8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T07:31:14.437Z"
     }
   },
   "ai-builder-brain": {

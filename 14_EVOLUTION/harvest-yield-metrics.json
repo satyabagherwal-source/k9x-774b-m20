@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T07:20:38.823Z",
-  "total_cycles_completed": 17745,
-  "total_learnings_persisted": 17745,
+  "last_updated": "2026-12-14T07:30:38.325Z",
+  "total_cycles_completed": 17747,
+  "total_learnings_persisted": 17747,
   "total_rules_promoted": 15080,
   "history": [
-    {
-      "timestamp": "2026-12-13T09:33:48.340Z",
-      "repository": "XingChen-AGI/TeleOCR",
-      "learningId": "learn-huggingface-xingchen-agi-teleocr",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T09:33:49.172Z",
-      "repository": "sharkdp/fd",
-      "learningId": "learn-github-sharkdp-fd",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T09:45:43.680Z",
       "repository": "tursodatabase/turso",
@@ -1403,6 +1389,20 @@
       "repository": "tw93/Mole",
       "learningId": "learn-github-tw93-mole",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T07:30:35.771Z",
+      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T07:30:38.325Z",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T07:20:45.283Z",
+  "updated_at": "2026-12-14T07:31:13.976Z",
   "stats": {
-    "total_discovered": 18138,
-    "approved_pending_harvest": 17259,
+    "total_discovered": 18139,
+    "approved_pending_harvest": 17260,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17185,
+      "COMMUNITY_AND_EXPERT": 17186,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -392913,6 +392913,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
         "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-A963C372F4B4": {
+      "id": "SRC-A963C372F4B4",
+      "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "title": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T07:31:13.976Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md",
+        "fileName": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md"
       }
     }
   }

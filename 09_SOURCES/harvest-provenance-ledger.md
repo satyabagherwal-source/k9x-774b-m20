@@ -18859,3 +18859,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-14T07:20:31.471Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `0ea1a192` | Multi-dimensional audit evidence | 2026-12-14T07:20:34.194Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `1b414c50` | Multi-dimensional audit evidence | 2026-12-14T07:20:38.817Z |
+| `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf` | `https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | `hf-nokeepa` | Multi-dimensional audit evidence | 2026-12-14T07:30:35.765Z |
+| `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-14T07:30:38.320Z |
+| `learn-dom-d-72d0b4c0` | `project://hf-nokeepai-qwen4-35b-a3b-unbound-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md` | 2026-12-14T07:31:13.913Z |

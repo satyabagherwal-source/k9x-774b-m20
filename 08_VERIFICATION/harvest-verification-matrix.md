@@ -18826,3 +18826,6 @@
 | `CYCLE-20261214-0VZE` | `2026-12-14T07:20:31.466Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`cbd98095...`) |
 | `CYCLE-20261214-0Y31` | `2026-12-14T07:20:34.189Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13928` | Yes (`a6101d39...`) |
 | `CYCLE-20261214-11NF` | `2026-12-14T07:20:38.811Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13929` | Yes (`6d28bcc1...`) |
+| `CYCLE-20261214-DU9D` | `2026-12-14T07:30:35.761Z` | `nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md` | Yes (`06f1dcb7...`) |
+| `CYCLE-20261214-DW8C` | `2026-12-14T07:30:38.316Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`e7a57696...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T07:31:13.913Z` | `hf-nokeepai-qwen4-35b-a3b-unbound-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-72D0B4C0` [Domain D] | Yes (`3080a095...`) |

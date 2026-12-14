@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T07:20:45.723Z",
+  "last_updated": "2026-12-14T07:31:16.680Z",
   "directives": [
     {
       "id": "CD-001",
@@ -145702,6 +145702,24 @@
       "source_repo": "tw93-mole",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-521E84-docs-sync-mark-2418-linux-lock-order-and.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-E03EAC",
+      "directive_title": "Forensic Learning Record (Deep Inspection): SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E03EAC-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-9B85A0",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B85A0-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-14"
     }
   ]

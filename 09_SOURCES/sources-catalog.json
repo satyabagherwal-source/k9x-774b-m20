@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
-    "lastHarvestedAt": "2026-12-12T12:36:13.020Z",
+    "contentHash": "e7a5769652d5782a3d0144d9fb35cc8b7b9fc1c075d9e85c58da6960be2b9884",
+    "lastHarvestedAt": "2026-12-14T07:30:38.320Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {
@@ -14838,5 +14838,15 @@
     "contentHash": "6163814456e8b58a756efbb1ff3f12c2cf64933d0370395a86e3e943320e2e85",
     "lastHarvestedAt": "2026-12-14T05:40:27.117Z",
     "learningId": "learn-github-kaijuengine-kaiju"
+  },
+  "hf-nokeepai-qwen4-35b-a3b-unbound-gguf": {
+    "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "sourceVersion": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
+    "license": "Open-Source",
+    "contentHash": "06f1dcb763af7fd3c953d0ff80134a5b537397d3c4e7ae525bbfacd5480854a3",
+    "lastHarvestedAt": "2026-12-14T07:30:35.765Z",
+    "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf"
   }
 }
