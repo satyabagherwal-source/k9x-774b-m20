@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T03:25:09.972Z",
-    "lastVerified": "2026-12-14T03:25:09.972Z",
+    "lastChecked": "2026-12-14T03:36:29.307Z",
+    "lastVerified": "2026-12-14T03:36:29.307Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T02:49:32.005Z",
-    "lastVerified": "2026-12-14T02:49:32.005Z",
+    "lastChecked": "2026-12-14T03:36:29.300Z",
+    "lastVerified": "2026-12-14T03:36:29.300Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -677,9 +677,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-13T22:03:13.049Z",
+    "lastChecked": "2026-12-14T03:36:24.295Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-13T22:03:13.049Z"
+    "lastVerified": "2026-12-14T03:36:24.295Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -5281,5 +5281,50 @@
     "lastChecked": "2026-12-14T03:25:07.479Z",
     "revisionIdentifier": "2eca0edb",
     "lastVerified": "2026-12-14T03:25:07.479Z"
+  },
+  "pauljuliusmartinez-jless": {
+    "name": "jless",
+    "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
+    "lastChecked": "2026-12-14T03:36:14.242Z",
+    "revisionIdentifier": "e6cdef71",
+    "lastVerified": "2026-12-14T03:36:14.242Z"
+  },
+  "hf-baai-bge-base-en-v1.5": {
+    "name": "BAAI/bge-base-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T03:36:17.140Z",
+    "lastVerified": "2026-12-14T03:36:17.140Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+    "contentHash": "ee1b0add32281a8d134490fa564f9f8a3ad055f899e20e6672f996c9afda3b9f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sqldelight-sqldelight": {
+    "name": "sqldelight",
+    "officialUrl": "https://github.com/sqldelight/sqldelight",
+    "lastChecked": "2026-12-14T03:36:19.462Z",
+    "revisionIdentifier": "74b446bc",
+    "lastVerified": "2026-12-14T03:36:19.462Z"
+  },
+  "rook-rook": {
+    "name": "rook",
+    "officialUrl": "https://github.com/rook/rook",
+    "lastChecked": "2026-12-14T03:36:21.870Z",
+    "revisionIdentifier": "0ceb8845",
+    "lastVerified": "2026-12-14T03:36:21.870Z"
+  },
+  "activeloopai-deeplake": {
+    "name": "deeplake",
+    "officialUrl": "https://github.com/activeloopai/deeplake",
+    "lastChecked": "2026-12-14T03:36:26.865Z",
+    "revisionIdentifier": "f432041f",
+    "lastVerified": "2026-12-14T03:36:26.865Z"
   }
 }

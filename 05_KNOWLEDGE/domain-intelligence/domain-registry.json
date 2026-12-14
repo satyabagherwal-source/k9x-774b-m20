@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T03:25:15.404Z",
+  "last_updated": "2026-12-14T03:36:32.502Z",
   "total_records": 4029,
   "domains": {
     "A": {
@@ -13420,8 +13420,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "bed15c758359e98e5838c51b7ad8cc7e8e4a28363b112f52458839e8ba41117e",
-      "created_at": "2026-12-14T02:38:01.605Z"
+      "content_hash": "9686eb2b4d9b19f0c431eae3cc82591b9e59fd94f6dd037372067c382980789d",
+      "created_at": "2026-12-14T03:36:32.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16820,8 +16820,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c4aa6d75923432aca8e25c1f00d6cb1d2821f9942b95e0cd7b2db0f97c944dac",
-      "created_at": "2026-12-14T03:25:15.404Z"
+      "content_hash": "45d1f0048b61842c83e5ba6d1f2867c879f5d11e4f5c763bd053d391985c06d4",
+      "created_at": "2026-12-14T03:36:31.159Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17723,8 +17723,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "ffdb7264e5dedc3618a879a91919108cfd35b6014c9afac913257d8ab6928be0",
-      "created_at": "2026-12-12T07:42:30.630Z"
+      "content_hash": "2aad84618597107143a8753e8a7f01f7ec88d9275a7c3ff12fdbbd0bd9be9d2e",
+      "created_at": "2026-12-14T03:36:18.331Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -17774,8 +17774,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "8daaf4af8fd28bfc6ec68fb845c550043e696c44d182d28f2ca9ceefc6bb44e6",
-      "created_at": "2026-12-12T07:42:42.474Z"
+      "content_hash": "f2803e4fc2cbf824db6d4a773ab4ac6eef5b01d754d1fee85a1e5e4fe0ae4069",
+      "created_at": "2026-12-14T03:36:29.873Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
