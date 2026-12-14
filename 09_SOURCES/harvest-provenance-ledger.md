@@ -18946,3 +18946,7 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `76396969` | Multi-dimensional audit evidence | 2026-12-14T14:27:32.021Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `900caa80` | Multi-dimensional audit evidence | 2026-12-14T14:27:33.446Z |
 | `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-14T14:27:50.912Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `e0667a05` | Multi-dimensional audit evidence | 2026-12-14T14:45:56.482Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `5ef81651` | Multi-dimensional audit evidence | 2026-12-14T14:47:43.184Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-14T14:48:08.767Z |
+| `learn-dom-h-c3566e17` | `project://hf-meta-models-muse-spark-open-816b-a42b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | 2026-12-14T14:48:46.931Z |

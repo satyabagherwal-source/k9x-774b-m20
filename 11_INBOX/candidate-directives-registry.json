@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T14:27:57.204Z",
+  "last_updated": "2026-12-14T14:48:54.176Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146915,6 +146915,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1BA7B1-images-update-cilium-runtime-builder-.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-XPGG",
+      "directive_title": "bump the modules group with 13 updates",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "e0667a05",
+      "staged_file": "11_INBOX/candidate-directives/CD-XPGG-bump-the-modules-group-with-13-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZZS9",
+      "directive_title": "adapt KubeVirt VM domain spec for ARM64 nodes",
+      "source_repo": "goodrain/rainbond",
+      "source_commit": "5ef81651",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZZS9-adapt-kubevirt-vm-domain-spec-for-arm64-nodes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-01B33E",
+      "directive_title": "Silent Deadlock on Ingestion of Empty Hub Repositories (BUG-MUSE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-meta-models-muse-spark-open-816b-a42b",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-01B33E-silent-deadlock-on-ingestion-of-empty-hu.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-1D3A",
+      "directive_title": "Ultra-Scale MoE Manifest Pre-Flight Verification & Atomic Weight Barrier",
+      "source_repo": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1D3A-ultra-scale-moe-manifest-pre-flight-verification-atomic-weight-barrier.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-1D3B",
+      "directive_title": "Guarded Sparse MoE Dispatch with Token Drop & Overflow Circuit Breaker",
+      "source_repo": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1D3B-guarded-sparse-moe-dispatch-with-token-drop-overflow-circuit-breaker.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1GDI",
+      "directive_title": "vm): adapt KubeVirt VM domain spec for ARM64 nodes",
+      "source_repo": "goodrain-rainbond-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1GDI-vm-adapt-kubevirt-vm-domain-spec-for-arm64-nodes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1I8W",
+      "directive_title": "deps): bump the modules group with 13 updates",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1I8W-deps-bump-the-modules-group-with-13-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
     }
   ]
 }

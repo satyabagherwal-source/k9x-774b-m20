@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "540a6738b1b735da60d9ddcd8ddc0b79eb770b747344cfc0c305f598a04bd090",
-    "lastHarvestedAt": "2026-12-12T17:47:40.794Z",
+    "contentHash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
+    "lastHarvestedAt": "2026-12-14T14:48:08.767Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "d25ca3c9",
+    "sourceVersion": "5ef81651",
     "license": "NOASSERTION",
-    "contentHash": "82e99b648b01ff26df1cb26a1b110af55768646d0eda2c31e33f480f615d484e",
-    "lastHarvestedAt": "2026-12-13T13:48:47.402Z",
+    "contentHash": "313cb1934aa351f84210cb94a9104849fadb177deb7463f73ca3d4c474d0bd65",
+    "lastHarvestedAt": "2026-12-14T14:47:43.184Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "556c98fc",
+    "sourceVersion": "e0667a05",
     "license": "MIT",
-    "contentHash": "9a7a7fbddfedd118f96722e66e2f3292aa9dcb42ebbbbb6ba1a0c813d45c7b7c",
-    "lastHarvestedAt": "2026-12-11T23:00:01.903Z",
+    "contentHash": "bb9ccfd6358beab1db7c007457b454e4a3d35db7a1eb3580b1cca3c7dfca0c17",
+    "lastHarvestedAt": "2026-12-14T14:45:56.482Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

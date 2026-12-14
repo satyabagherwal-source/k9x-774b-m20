@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T14:27:57.499Z",
-  "total_records": 4078,
+  "last_updated": "2026-12-14T14:48:54.588Z",
+  "total_records": 4079,
   "domains": {
     "A": {
       "total": 40,
@@ -2325,7 +2325,7 @@
       ]
     },
     "H": {
-      "total": 1071,
+      "total": 1072,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3397,7 +3397,8 @@
         "DOM-H-BDC71955",
         "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-core-invariants",
         "DOM-H-6FA3578E",
-        "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in"
+        "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-in",
+        "DOM-H-C3566E17"
       ]
     },
     "I": {
@@ -17427,8 +17428,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "09c5b2093c604de551d9620e733e0caeed04d715abccd042c38485e471f79b10",
-      "created_at": "2026-12-11T23:00:02.570Z"
+      "content_hash": "e183e661b83c342462a906f2a1d0393aae5319acefb4e20dc9d2cf2c66568af0",
+      "created_at": "2026-12-14T14:45:57.238Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21976,8 +21977,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "beaad29c857196a5f3dfbc74326aa5a6fcd37f61b8e8fc7b9bd09a6449f5c731",
-      "created_at": "2026-12-11T23:00:07.397Z"
+      "content_hash": "3eb3e2197b85c4b4d90d912c7e2ca3d11bdb7edcd48233193a4ba3335222be4f",
+      "created_at": "2026-12-14T14:48:54.588Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -23762,8 +23763,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "54e3596f7158c106dadf22f64a46bc7d0c350d18da9051d37b9eb7f63696228b",
-      "created_at": "2026-12-13T13:48:48.274Z"
+      "content_hash": "a58bb43740480e5d9227b7ca721d982ccd4c7311d860b1e9f0d0a356b656b250",
+      "created_at": "2026-12-14T14:47:43.996Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23831,8 +23832,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "815c60bc1ee43fd2ee5f0a1ab4bf2aba0fec78c1174e43df60db821e87021dbd",
-      "created_at": "2026-12-13T13:50:27.654Z"
+      "content_hash": "b30953de0ba53f451feebb2a90e439a682e51a22f23bd0114be7b3620f3803f3",
+      "created_at": "2026-12-14T14:48:52.187Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -61057,8 +61058,8 @@
       "title": "Technical Construction Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-spark-open-816b-a42b-technical-construction-intelligence-met.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "content_hash": "a139263574fe2b5405fa7436ece897e8f151bba8ff41082e41939e7ac38ea12d",
-      "created_at": "2026-12-06T09:04:41.343Z"
+      "content_hash": "2ea81c58569c0ea823f5bfc367678cfa085efdb6d5f6965cbd2805648419418b",
+      "created_at": "2026-12-14T14:48:09.444Z"
     },
     "DOM-J-F98F3534": {
       "record_id": "DOM-J-F98F3534",
@@ -61100,8 +61101,8 @@
       "title": "Technical Construction Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-spark-open-816b-a42b-learnings-technical-construction-intell.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
-      "content_hash": "6fa174f7d0c64c9711b07ed9f4a8f16c1f002553f55674820295a7de800521d3",
-      "created_at": "2026-12-06T09:05:52.227Z"
+      "content_hash": "4ca8f71517c0f071b194f89b4a293144c3837415fd4e3f1f80ec4074f1b479fd",
+      "created_at": "2026-12-14T14:48:49.889Z"
     },
     "DOM-H-B380850D": {
       "record_id": "DOM-H-B380850D",
@@ -72399,6 +72400,40 @@
       "repository": "mrjackwills-oxker-learnings",
       "content_hash": "fed5659b5984f09e37081921f136316deb6639e94f138fa2731e6877fc0a9b5d",
       "created_at": "2026-12-14T13:42:26.518Z"
+    },
+    "DOM-H-C3566E17": {
+      "record_id": "DOM-H-C3566E17",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "All-to-All EP Communication Deadlock on Imbalanced Expert Routing (BUG-MUSE-02)",
+      "content": "Non-uniform sparse routing across high-parameter nodes must always negotiate buffer layouts via static metadata or dynamic count synchronization before dispatching collective tensor operations.",
+      "content_hash": "9d40dde86ac8e83e34878759c76fc680a5e76bc08a32def1b5dcdd7d1545c1e2",
+      "summary": "Dynamic activation sizing during All-to-All collective without an upfront `all_gather` of per-rank message counts. -> Non-uniform sparse routing across high-parameter nodes must always negotiate buffer layouts via static metadata or dynamic count synchroniza",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-spark-open-816b-a42b/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T14:48:13.154Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-spark-open-816b-a42b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Scaling equation 816B/42B implies an expert routing fan-out where Top-K with $E=64$ requires static buffer guarantees."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T14:48:46.848Z"
     }
   }
 }

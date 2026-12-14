@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T14:27:57.747Z",
+  "last_updated": "2026-12-14T14:48:54.923Z",
   "total_verified_learnings": 9316,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35535,
+  "total_items": 35545,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238195,8 +238195,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "556c98fc",
-      "content_hash": "9a7a7fbddfedd118f96722e66e2f3292aa9dcb42ebbbbb6ba1a0c813d45c7b7c",
+      "source_version": "e0667a05",
+      "content_hash": "bb9ccfd6358beab1db7c007457b454e4a3d35db7a1eb3580b1cca3c7dfca0c17",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -238409,6 +238409,11 @@
           "number": 13567,
           "title": "keep sending the group's requests after one of them fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14000,
+          "title": "bump the modules group with 13 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238416,7 +238421,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T23:00:01.542Z",
+      "verified_at": "2026-12-14T14:45:56.025Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238458,10 +238463,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "556c98fc",
-      "content_hash": "09c5b2093c604de551d9620e733e0caeed04d715abccd042c38485e471f79b10",
+      "source_version": "e0667a05",
+      "content_hash": "e183e661b83c342462a906f2a1d0393aae5319acefb4e20dc9d2cf2c66568af0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:00:02.570Z"
+      "persisted_at": "2026-12-14T14:45:57.238Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -238470,10 +238475,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "556c98fc",
-      "content_hash": "c864567b47b4c0796f999fede6a46e6667df3a925e3ee5b30f6aef3071b3aded",
+      "source_version": "e0667a05",
+      "content_hash": "c1437e97471ddfd9c38ce7a97779752daabf86a18a0d4078c2ec8f225994aad6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:00:02.853Z"
+      "persisted_at": "2026-12-14T14:45:57.670Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -255352,7 +255357,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "540a6738b1b735da60d9ddcd8ddc0b79eb770b747344cfc0c305f598a04bd090",
+      "content_hash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "promoted_rules": [
@@ -255365,6 +255370,16 @@
           "number": 12582,
           "title": "MoE Top-K Routing Normalization & Fallback Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14002,
+          "title": "Ultra-Scale MoE Manifest Pre-Flight Verification & Atomic Weight Barrier",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14003,
+          "title": "Guarded Sparse MoE Dispatch with Token Drop & Overflow Circuit Breaker",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255372,7 +255387,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:47:40.424Z",
+      "verified_at": "2026-12-14T14:48:08.320Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257239,9 +257254,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "beaad29c857196a5f3dfbc74326aa5a6fcd37f61b8e8fc7b9bd09a6449f5c731",
+      "content_hash": "3eb3e2197b85c4b4d90d912c7e2ca3d11bdb7edcd48233193a4ba3335222be4f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:00:07.397Z"
+      "persisted_at": "2026-12-14T14:48:54.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -257251,9 +257266,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "e74e104ddf43b48c4419a08201d4bb6658471b722d1bd1e223e51b0b1d71570b",
+      "content_hash": "1ef082c3e58cac43f38d65277e92d34f5eedc31e4b04ba20b60f430bccdba1a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:00:07.690Z"
+      "persisted_at": "2026-12-14T14:48:54.923Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -263386,8 +263401,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "d25ca3c9",
-      "content_hash": "82e99b648b01ff26df1cb26a1b110af55768646d0eda2c31e33f480f615d484e",
+      "source_version": "5ef81651",
+      "content_hash": "313cb1934aa351f84210cb94a9104849fadb177deb7463f73ca3d4c474d0bd65",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -263475,6 +263490,11 @@
           "number": 13865,
           "title": "harden VM lifecycle, native restore, and pod status",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14001,
+          "title": "adapt KubeVirt VM domain spec for ARM64 nodes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263482,7 +263502,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T13:48:46.903Z",
+      "verified_at": "2026-12-14T14:47:42.687Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263524,10 +263544,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "d25ca3c9",
-      "content_hash": "54e3596f7158c106dadf22f64a46bc7d0c350d18da9051d37b9eb7f63696228b",
+      "source_version": "5ef81651",
+      "content_hash": "a58bb43740480e5d9227b7ca721d982ccd4c7311d860b1e9f0d0a356b656b250",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T13:48:48.274Z"
+      "persisted_at": "2026-12-14T14:47:43.996Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -263536,10 +263556,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "d25ca3c9",
-      "content_hash": "81baf97a1d7d2c45aa5cfe88d9424e1190407db2c829fe47f034e3b975ede54d",
+      "source_version": "5ef81651",
+      "content_hash": "3e88687c51d0257824e4576b65b15afdeb7668a3958f89d9376993b4a636c29b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T13:48:48.725Z"
+      "persisted_at": "2026-12-14T14:47:44.300Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -263652,9 +263672,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "815c60bc1ee43fd2ee5f0a1ab4bf2aba0fec78c1174e43df60db821e87021dbd",
+      "content_hash": "b30953de0ba53f451feebb2a90e439a682e51a22f23bd0114be7b3620f3803f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T13:50:27.654Z"
+      "persisted_at": "2026-12-14T14:48:52.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -263664,9 +263684,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "4de1b0e8e395918723a8f2050c445749cad33b0ad6f47bf5f472cb7b46ef92bb",
+      "content_hash": "20853fd63e77962131c24113a4a45338ac0a3832303efd0f837a6f1bd29601d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T13:50:28.070Z"
+      "persisted_at": "2026-12-14T14:48:52.522Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -442362,9 +442382,9 @@
       "title": "Technical Construction Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "a139263574fe2b5405fa7436ece897e8f151bba8ff41082e41939e7ac38ea12d",
+      "content_hash": "2ea81c58569c0ea823f5bfc367678cfa085efdb6d5f6965cbd2805648419418b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T09:04:41.343Z"
+      "persisted_at": "2026-12-14T14:48:09.444Z"
     },
     "agent_contract-agent-contract-meta-models-muse-spark-open-816b-a42b-autonomous-specialist-perso": {
       "item_id": "agent_contract-agent-contract-meta-models-muse-spark-open-816b-a42b-autonomous-specialist-perso",
@@ -442386,9 +442406,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meta-models/Muse-Spark-Open-816B-A42B",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "19b76d34c706a19229cb5295f8d320302c09855454df1dddb34788d1b9f90e95",
+      "content_hash": "14148af281b04bb887e913f1094f0fc8c2720a8c33b6ed420e8f63c29f8e986b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T09:04:41.939Z"
+      "persisted_at": "2026-12-14T14:48:09.856Z"
     },
     "rule-12583": {
       "learning_id": "rule-12583",
@@ -442588,9 +442608,9 @@
       "title": "Technical Construction Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fa174f7d0c64c9711b07ed9f4a8f16c1f002553f55674820295a7de800521d3",
+      "content_hash": "4ca8f71517c0f071b194f89b4a293144c3837415fd4e3f1f80ec4074f1b479fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T09:05:52.227Z"
+      "persisted_at": "2026-12-14T14:48:49.889Z"
     },
     "agent_contract-agent-contract-hf-meta-models-muse-spark-open-816b-a42b-learnings-autonomous-spe": {
       "item_id": "agent_contract-agent-contract-hf-meta-models-muse-spark-open-816b-a42b-learnings-autonomous-spe",
@@ -442612,9 +442632,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-meta-models-muse-spark-open-816b-a42b-learnings",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
       "source_version": "HEAD",
-      "content_hash": "23d054a0e23eb83af68914d2e0dab6559626f2e5d11fb2e4c5d47320179fbc9e",
+      "content_hash": "b0c1a46883053b61b660ac56655dce827087a9230e7742184fca2f9c701b10fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T09:05:52.893Z"
+      "persisted_at": "2026-12-14T14:48:50.295Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-react-hook-form-react-hook-form-learn": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-react-hook-form-react-hook-form-learn",
@@ -496813,6 +496833,134 @@
       "content_hash": "7bd380c64f78036583abb7f888bf782a2116d1c3088b22d4a4402638662fd50a",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T14:27:55.485Z"
+    },
+    "rule-14000": {
+      "learning_id": "rule-14000",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14000,
+      "title": "bump the modules group with 13 updates",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "e0667a05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T14:45:56.025Z"
+    },
+    "candidate_directive-bump-the-modules-group-with-13-updates": {
+      "item_id": "candidate_directive-bump-the-modules-group-with-13-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XPGG-bump-the-modules-group-with-13-updates.md",
+      "title": "bump the modules group with 13 updates",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "e0667a05",
+      "content_hash": "7b52a8e9a7f8e1c08c996772f67cd56e273fca5e1649da44b25fba15741b06ba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T14:45:56.897Z"
+    },
+    "rule-14001": {
+      "learning_id": "rule-14001",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14001,
+      "title": "adapt KubeVirt VM domain spec for ARM64 nodes",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "5ef81651",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T14:47:42.687Z"
+    },
+    "candidate_directive-adapt-kubevirt-vm-domain-spec-for-arm64-nodes": {
+      "item_id": "candidate_directive-adapt-kubevirt-vm-domain-spec-for-arm64-nodes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZZS9-adapt-kubevirt-vm-domain-spec-for-arm64-nodes.md",
+      "title": "adapt KubeVirt VM domain spec for ARM64 nodes",
+      "repository": "goodrain/rainbond",
+      "source_version": "5ef81651",
+      "content_hash": "88449643b1afa1cd2d9a68591eab3ae335a4324f838a1cc8904e4bee3631de2d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T14:47:43.595Z"
+    },
+    "rule-14002": {
+      "learning_id": "rule-14002",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14002,
+      "title": "Ultra-Scale MoE Manifest Pre-Flight Verification & Atomic Weight Barrier",
+      "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T14:48:08.320Z"
+    },
+    "rule-14003": {
+      "learning_id": "rule-14003",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14003,
+      "title": "Guarded Sparse MoE Dispatch with Token Drop & Overflow Circuit Breaker",
+      "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T14:48:08.320Z"
+    },
+    "candidate_directive-ultra-scale-moe-manifest-pre-flight-verification-atomic-weight-barrier": {
+      "item_id": "candidate_directive-ultra-scale-moe-manifest-pre-flight-verification-atomic-weight-barrier",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1D3A-ultra-scale-moe-manifest-pre-flight-verification-atomic-weight-barrier.md",
+      "title": "Ultra-Scale MoE Manifest Pre-Flight Verification & Atomic Weight Barrier",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54f0bd323128ff1289496a38d6fd4263d07765a1d43da8334f2f7ea35a12c37a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T14:48:47.496Z"
+    },
+    "candidate_directive-guarded-sparse-moe-dispatch-with-token-drop-overflow-circuit-breaker": {
+      "item_id": "candidate_directive-guarded-sparse-moe-dispatch-with-token-drop-overflow-circuit-breaker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1D3B-guarded-sparse-moe-dispatch-with-token-drop-overflow-circuit-breaker.md",
+      "title": "Guarded Sparse MoE Dispatch with Token Drop & Overflow Circuit Breaker",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9cbb78f455a2b9e057ac4887851d36f8b526e437af1a81649fa2928ee69ef663",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T14:48:47.955Z"
+    },
+    "candidate_directive-vm-adapt-kubevirt-vm-domain-spec-for-arm64-nodes": {
+      "item_id": "candidate_directive-vm-adapt-kubevirt-vm-domain-spec-for-arm64-nodes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GDI-vm-adapt-kubevirt-vm-domain-spec-for-arm64-nodes.md",
+      "title": "vm): adapt KubeVirt VM domain spec for ARM64 nodes",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f8a96786480d2f5fce2a28261fa684918453d7df69df5e9e641c76891120ad4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T14:48:51.751Z"
+    },
+    "candidate_directive-deps-bump-the-modules-group-with-13-updates": {
+      "item_id": "candidate_directive-deps-bump-the-modules-group-with-13-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1I8W-deps-bump-the-modules-group-with-13-updates.md",
+      "title": "deps): bump the modules group with 13 updates",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61f197794ef471ffda4cff7be73420b4721f9ec73a5743f0bb05386f4723e2f6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T14:48:54.176Z"
     }
   },
   "ai-builder-brain": {

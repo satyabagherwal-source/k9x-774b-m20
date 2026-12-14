@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T14:27:54.011Z",
-    "lastVerified": "2026-12-14T14:27:54.011Z",
+    "lastChecked": "2026-12-14T14:48:12.961Z",
+    "lastVerified": "2026-12-14T14:48:12.961Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -251,8 +251,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T13:17:01.143Z",
-    "lastVerified": "2026-12-14T13:17:01.143Z",
+    "lastChecked": "2026-12-14T14:45:50.850Z",
+    "lastVerified": "2026-12-14T14:45:50.850Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1404,9 +1404,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-13T11:02:09.116Z",
+    "lastChecked": "2026-12-14T14:45:48.307Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-13T11:02:09.116Z"
+    "lastVerified": "2026-12-14T14:45:48.307Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -1663,11 +1663,21 @@
     "lastVerified": "2026-12-14T12:21:03.059Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
-    "lastChecked": "2026-12-14T06:21:05.879Z",
-    "revisionIdentifier": "556c98fc",
-    "lastVerified": "2026-12-14T06:21:05.879Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T14:45:54.540Z",
+    "lastVerified": "2026-12-14T14:45:54.540Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "bb9ccfd6358beab1db7c007457b454e4a3d35db7a1eb3580b1cca3c7dfca0c17",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -2099,14 +2109,14 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T13:48:45.253Z",
-    "lastVerified": "2026-12-13T13:48:45.253Z",
+    "lastChecked": "2026-12-14T14:45:50.535Z",
+    "lastVerified": "2026-12-14T14:45:50.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "82e99b648b01ff26df1cb26a1b110af55768646d0eda2c31e33f480f615d484e",
+    "contentHash": "313cb1934aa351f84210cb94a9104849fadb177deb7463f73ca3d4c474d0bd65",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7429,5 +7439,36 @@
     "lastChecked": "2026-12-14T14:27:17.442Z",
     "revisionIdentifier": "e184b284",
     "lastVerified": "2026-12-14T14:27:17.442Z"
+  },
+  "yyjeqhc-webcodex": {
+    "name": "webcodex",
+    "officialUrl": "https://github.com/yyjeqhc/webcodex",
+    "lastChecked": "2026-12-14T14:45:35.919Z",
+    "revisionIdentifier": "0474f790",
+    "lastVerified": "2026-12-14T14:45:35.919Z"
+  },
+  "hf-meta-models-muse-spark-open-816b-a42b": {
+    "name": "meta-models/Muse-Spark-Open-816B-A42B",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T14:45:38.479Z",
+    "lastVerified": "2026-12-14T14:45:38.479Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "swiftuix-swiftuix": {
+    "name": "SwiftUIX",
+    "officialUrl": "https://github.com/SwiftUIX/SwiftUIX",
+    "lastChecked": "2026-12-14T14:45:40.863Z",
+    "revisionIdentifier": "3a99044b",
+    "lastVerified": "2026-12-14T14:45:40.863Z"
   }
 }

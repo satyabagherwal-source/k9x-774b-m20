@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T13:00:02.538Z",
+  "updated_at": "2026-12-14T14:48:46.926Z",
   "statistics": {
-    "total_nodes": 978,
+    "total_nodes": 979,
     "total_edges": 352,
     "domain_distribution": {
       "D": 499,
       "M": 1,
-      "H": 242,
+      "H": 243,
       "J": 30,
       "K": 83,
       "L": 23,
@@ -21796,6 +21796,28 @@
       ],
       "created_at": "2026-12-14T13:00:02.538Z",
       "updated_at": "2026-12-14T13:00:02.538Z"
+    },
+    "DOM-H-C3566E17": {
+      "id": "DOM-H-C3566E17",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "All-to-All EP Communication Deadlock on Imbalanced Expert Routing (BUG-MUSE-02)",
+      "summary": "Dynamic activation sizing during All-to-All collective without an upfront `all_gather` of per-rank message counts. -> Non-uniform sparse routing across high-parameter nodes must always negotiate buffer layouts via static metadata or dynamic count synchroniza",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-models-muse-spark-open-816b-a42b/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T14:48:13.154Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-spark-open-816b-a42b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T14:48:46.926Z",
+      "updated_at": "2026-12-14T14:48:46.926Z"
     }
   },
   "edges": [

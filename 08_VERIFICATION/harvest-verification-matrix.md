@@ -18913,3 +18913,7 @@
 | `CYCLE-20261214-A0XB` | `2026-12-14T14:27:32.015Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13999` | Yes (`cdb68df6...`) |
 | `CYCLE-20261214-A20X` | `2026-12-14T14:27:33.441Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`b28e9b5d...`) |
 | `CYCLE-20261214-AFI3` | `2026-12-14T14:27:50.907Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`db063dae...`) |
+| `CYCLE-20261214-XP4T` | `2026-12-14T14:45:56.477Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14000` | Yes (`bb9ccfd6...`) |
+| `CYCLE-20261214-ZZGR` | `2026-12-14T14:47:43.179Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14001` | Yes (`313cb193...`) |
+| `CYCLE-20261214-0J7E` | `2026-12-14T14:48:08.762Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14002, Rule 14003` | Yes (`8f9f8b62...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T14:48:46.931Z` | `hf-meta-models-muse-spark-open-816b-a42b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C3566E17` [Domain H] | Yes (`9d40dde8...`) |

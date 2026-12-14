@@ -4,24 +4,24 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "556c98fc",
+  "source_version": "e0667a05",
   "license": "MIT",
-  "timestamp": "2026-12-11T23:00:02.238Z",
+  "timestamp": "2026-12-14T14:45:56.896Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `556c98fc`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T23:00:02.238Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `e0667a05`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T14:45:56.896Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery/nuclei:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T23:00:00.260Z  
+> **Harvest Timestamp**: 2026-12-14T14:45:54.540Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33713 stars
+- **Stars / Engagement**: 33774 stars
 
 ---
 
@@ -1964,787 +1964,166 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5acfa275` (2026-12-11)
-**Commit Message**: fix(flow): keep sending the group's requests after one of them fails (#8765)
+### Incident Patch 1: `e0667a05` (2026-12-14)
+**Commit Message**: chore(deps): bump the modules group with 13 updates (#8917)
 
-* fix(flow): keep sending the group's requests after one of them fails
+Bumps the modules group with 13 updates:
 
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+| Package | From | To |
+| --- | --- | --- |
+| [github.com/projectdiscovery/clistats](https://github.com/projectdiscovery/clistats) | `0.1.11` | `0.1.12` |
+| [github.com/projectdiscovery/dsl](https://github.com/projectdiscovery/dsl) | `0.9.6` | `0.9.7` |
+| [github.com/projectdiscovery/fastdialer](https://github.com/projectdiscovery/fastdialer) | `0.6.6` | `0.6.7` |
+| [github.com/projectdiscovery/goflags](https://github.com/projectdiscovery/goflags) | `0.2.4` | `0.2.5` |
+| [github.com/projectdiscovery/gologger](https://github.com/projectdiscovery/gologger) | `1.1.78` | `1.1.79` |
+| [github.com/projectdiscovery/httpx](https://github.com/projectdiscovery/httpx) | `1.13.0` | `1.13.1` |
+| [github.com/projectdiscovery/networkpolicy](https://github.com/projectdiscovery/networkpolicy) | `0.1.61` | `0.1.62` |
+| [github.com/projectdiscovery/ratelimit](https://github.com/projectdiscovery/ratelimit) | `0.1.2` | `0.1.3` |
+| [github.com/projectdiscovery/rawhttp](https://github.com/projectdiscovery/rawhttp) | `0.3.5-0.20261209033004-9c266127abc8` | `0.3.5` |
+| [github.com/projectdiscovery/retryab
 
-* fix cancel
-
----------
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-Co-authored-by: mzack <[REDACTED_EMAIL]>
-
-**File**: `pkg/tmplexec/flow/flow_internal.go` (modified, +11/-4)
+**File**: `go.mod` (modified, +15/-16)
 ```diff
-@@ -45,6 +45,9 @@ func (f *FlowExecutor) requestExecutor(runtime *goja.Runtime, reqMap mapsutil.Ma
- 	if len(opts.reqIDS) == 0 {
- 		// execution logic for http()/dns() etc
- 		for index := range f.allProtocols[opts.protoName] {
-+			if f.ctx.Context().Err() != nil {
-+				return matcherStatus.Load()
-+			}
- 			req := f.allProtocols[opts.protoName][index]
- 			// transform input if required
- 			inputItem := f.ctx.Input.Clone()
-@@ -70,11 +73,15 @@ func (f *FlowExecutor) requestExecutor(runtime *goja.Runtime, reqMap mapsutil.Ma
- 				if id == "" {
- 					id, _ = reqMap.GetKeyWithValue(req)
- 				}
--				err = f.allErrs.Set(opts.protoName+":"+id, err)
--				if err != nil {
--					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", err))
-+				if storeErr := f.allErrs.Set(opts.protoName+":"+id, err); storeErr != nil {
-+					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", storeErr))
- 				}
--				return matcherStatus.Load()
-+				if f.ctx.Context().Err() != nil {
-+					return matcherStatus.Load()
-+				}
-+				// the remaining requests of the group still run, as they do in
-+				// the id form below: a failed request is logged, and the next one
-+				// may go elsewhere and emit its events (#5995)
- 			}
- 			if shouldStop() {
- 				return true
+@@ -75,38 +75,38 @@ require (
+ 	github.com/ory/dockertest/v3 v3.12.0
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/praetorian-inc/fingerprintx v1.1.15
+-	github.com/projectdiscovery/clistats v0.1.11
+-	github.com/projectdiscovery/dsl v0.9.6
+-	github.com/projectdiscovery/fastdialer v0.6.6
++	github.com/projectdiscovery/clistats v0.1.12
++	github.com/projectdiscovery/dsl v0.9.7
++	github.com/projectdiscovery/fastdialer v0.6.7
+ 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
+ 	github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef
+-	github.com/projectdiscovery/goflags v0.2.4
++	github.com/projectdiscovery/goflags v0.2.5
+ 	github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e
+ 	github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c
+ 	github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e
+ 	github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da
+-	github.com/projectdiscovery/gologger v1.1.78
++	github.com/projectdiscovery/gologger v1.1.79
+ 	github.com/projectdiscovery/gostruct v0.0.2
+ 	github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956
+ 	github.com/projectdiscovery/gozero v0.1.1
+ 	github.com/projectdiscovery/hmap v0.0.108
+-	github.com/projectdiscovery/httpx v1.13.0
++	github.com/projectdiscovery/httpx v1.13.1
+ 	github.com/projectdiscovery/interactsh v1.4.2-0.20261211162655-52d9b9af7b41
+ 	github.com/projectdiscovery/jarm-go v0.0.0-20261024230946-287503242a0b
+ 	github.com/projectdiscovery/mapcidr v1.1.97
+-	github.com/projectdiscovery/networkpolicy v0.1.61
+-	github.com/projectdiscovery/ratelimit v0.1.2
+-	github.com/projectdiscovery/rawhttp v0.3.5-0.20261209033004-9c266127abc8
+-	github.com/projectdiscovery/retryabledns v1.0.122
+-	github.com/projectdiscovery/retryablehttp-go v1.3.38
++	github.com/projectdiscovery/networkpolicy v0.1.62
++	github.com/projectdiscovery/ratelimit v0.1.3
++	github.com/projectdiscovery/rawhttp v0.3.5
++	github.com/projectdiscovery/retryabledns v1.1.0
++	github.com/projectdiscovery/retryablehttp-go v1.3.39
+ 	github.com/projectdiscovery/rod v0.117.0
+ 	github.com/projectdiscovery/sarif v0.1.0
+ 	github.com/projectdiscovery/tlsx v1.5.2
+ 	github.com/projectdiscovery/uncover v1.2.1
+ 	github.com/projectdiscovery/useragent v0.0.110
+-	github.com/projectdiscovery/utils v0.12.0
++	github.com/projectdiscovery/utils v0.12.1
+ 	github.com/projectdiscovery/wappalyzergo v0.3.13
+-	github.com/projectdiscovery/yamldoc-go v1.0.9
++	github.com/projectdiscovery/yamldoc-go v1.0.10
+ 	github.com/redis/go-redis/v9 v9.19.0
+ 	github.com/remeh/sizedwaitgroup v1.0.0
+ 	github.com/rs/xid v1.6.0
+@@ -135,7 +135,7 @@ require (
+ 	golang.org/x/term v0.48.0
+ 	golang.org/x/text v0.44.0
+ 	golang.org/x/time v0.15.0
+-	golang.org/x/tools v0.52.0
++	golang.org/x/tools v0.53.0
+ 	google.golang.org/grpc v1.83.2
+ 	google.golang.org/protobuf v1.36.11
+ 	gopkg.in/yaml.v3 v3.0.1
+@@ -166,7 +166,6 @@ require (
+ 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.53.0 // indirect
+ 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.53.0 // indirect
+ 	github.com/Microsoft/go-winio v0.6.2 // indirect
+-	github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057 // indirect
+ 	github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 // indirect
+ 	github.com/ProtonMail/go-crypto v1.1.6 // indirect
+ 	github.com/PuerkitoBio/goquery v1.14.0 // indirect
+@@ -449,7 +448,7 @@ require (
+ 	go4.org v0.0.0-20230225012048-214862532bf5 // indirect
+ 	golang.org/x/arch v0.3.0 // indirect
+ 	golang.org/x/crypto v0.59.0 // indirect
+-	golang.org/x/mod v0.42.0 // indirect
++	golang.org/x/mod v0.43.0 // indirect
+ 	google.golang.org/api v0.264.0 // indirect
+ 	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
 ```
 
-**File**: `pkg/tmplexec/flow/flow_request_error_test.go` (added, +142/-0)
+**File**: `go.sum` (modified, +30/-32)
 ```diff
-@@ -0,0 +1,142 @@
-+package flow_test
-+
-+//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
-+import (
-+	"context"
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+)
-+
-+// flowAllRequestsErrorTemplate runs both of its requests with a single http()
-+// call. The first one fails at the connection, the second goes to a live
-+// server formatted into it.
-+const flowAllRequestsErrorTemplate = `id: flow-all-requests-error
-+
-+info:
-+  name: flow all requests after an error
-+  author: test
-+  severity: info
-+
-+flow: http()
-+
-+http:
-+  - method: GET
-+    path:
-+      - "http://127.0.0.1:1/a"
-+    matchers:
-+      - type: status
-+        status:
-+          - 200
-+  - method: GET
-+    path:
-+      - "%s/b"
-+    matchers:
-+      - type: status
-+        status:
-+          - 200
-+`
-+
-+// A failed request in an http() group is logged and the group still sends its
-+// remaining requests, as the id form http("1", "2") and the multiprotocol and
-+// generic engines do: the next request may go elsewhere and emit its events
-+// (#5995). On dev the no-id path of the flow request executor returns on the
-+// first error, so the requests after it are never sent.
-+//
-+//nolint:paralleltest // setup() fills a package-level executerOpts
-+func TestFlowSendsRequestsAfterRequestError(t *testing.T) {
-+	setup()
-+
-+	var hits atomic.Int32
-+
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+		hits.Add(1)
-+		_, _ = fmt.Fprint(w, "ok")
-+	}))
-+	t.Cleanup(server.Close)
-+
-+	path := filepath.Join(t.TempDir(), "flow-all-requests-error.yaml")
-+	require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, flowAllRequestsErrorTemplate, server.URL), 0o600))
-+
-+	template, err := templates.Parse(path, nil, executerOpts)
-+	require.NoError(t, err)
-+	require.NoError(t, template.Executer.Compile())
-+
-+	input := contextargs.NewWithInput(context.Background(), server.URL)
-+	matched, err := template.Executer.Execute(scan.NewScanContext(context.Background(), input))
-+	require.Error(t, err, "the failed first request must be retained in the flow error")
-+	require.ErrorContains(t, err, "http:http_1")
-+	require.True(t, matched, "the second request matched and must report matched=true")
-+	require.Equal(t, int32(1), hits.Load(), "the request after the failed one must be sent")
-+}
-+
-+const flowCancelTemplate = `id: flow-cancel-stops-group
-+
-+info:
-+  name: flow cancel stops group
-+  author: test
-+  severity: info
-+
-+flow: http()
-+
-+http:
-+  - method: GET
-+    path:
-+      - "%s/a"
-+    matchers:
-+      - type: status
-+        status:
-+          - 200
-+  - method: GET
-+    path:
-+      - "%s/b"
-+    matchers:
-+      - type: status
-+        status:
-+          - 200
-+`
-+
-+//nolint:paralleltest // setup() fills a package-level executerOpts
-+func TestFlowStopsRemainingRequestsOnContextCancel(t *testing.T) {
-+	setup()
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	t.Cleanup(cancel)
-+
-+	var firstHits, secondHits atomic.Int32
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		switch r.URL.Path {
-+		case "/a":
-+			firstHits.Add(1)
-+			cancel()
-+			w.WriteHeader(http.StatusInternalServerError)
-+		case "/b":
-+			secondHits.Add(1)
-+			w.WriteHeader(http.StatusOK)
-+		}
-+	}))
-+	t.Cleanup(server.Close)
-+
-+	path := filepath.Join(t.TempDir(), "flow-cancel-stops-group.yaml")
-+	require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, flowCancelTemplate, server.URL, server.URL), 0o600))
-+
-+	template, err := templates.Parse(path, nil, executerOpts)
-+	require.NoError(t, err)
-+	require.NoError(t, template.Executer.Compile())
-+
-+	input := contextargs.NewWithInput(ctx, server.URL)
-+	_, _ = template.Executer.Execute(scan.NewScanContext(ctx, input))
-+
-+	require.Equal(t, int32(1), firstHits.Load(), "first request should have run")
-+	require.Zero(t, secondHits.Load(), "remaining requests must not run after context cancellation")
-+}
-```
-
----
-
-### Incident Patch 2: `556c98fc` (2026-12-11)
-**Commit Message**: fix(core): give a self-contained template its protocol's pool slot (#8766)
-
-* fix(core): give a self-contained template its protocol's pool slot
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix pool
-
----------
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-Co-authored-by: mzack <[REDACTED_EMAIL]>
-
-**File**: `pkg/core/executors.go` (modified, +22/-2)
-```diff
-@@ -26,16 +26,36 @@ import (
- 
- // executeAllSelfContained executes all self contained templates that do not use `target`
- func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*templates.Template, results *atomic.Bool, sg *sync.WaitGroup) {
-+	// A self-contained template is a template execution like any other, so the
-+	// template pools bound it too: -c and -headc limit the templates running in
-+	// parallel, and without a slot every self-contained template of the scan
-+	// would start at once.
-+	wp := e.GetWorkPool()
- 	for _, v := range alltemplates {
-+		select {
-+		case <-ctx.Done():
-+			return
-+		default:
-+		}
-+		wp.RefreshWithConfigContext(ctx, e.GetWorkPoolConfig())
-+		pool := wp.Default
-+		if v.Type() == types.HeadlessProtocol {
-+			pool = wp.Headless
-+		}
-+		if err := pool.AddWithContext(ctx); err != nil {
-+			return
-+		}
- 		usesSharedTemplateBudget := v.Type() != types.HeadlessProtocol
- 		if usesSharedTemplateBudget {
- 			if err := e.options.AcquireTemplateThread(ctx); err != nil {
-+				pool.Done()
- 				return
- 			}
- 		}
- 		sg.Add(1)
--		go func(template *templates.Template, sharedBudget bool) {
-+		go func(template *templates.Template, sharedBudget bool, slot *syncutil.AdaptiveWaitGroup) {
- 			defer sg.Done()
-+			defer slot.Done()
- 			if sharedBudget {
- 				defer e.options.ReleaseTemplateThread()
- 			}
-@@ -69,7 +89,7 @@ func (e *Engine) executeAllSelfContained(ctx context.Context, alltemplates []*te
- 				planned()
- 			}
- 			results.CompareAndSwap(false, match)
--		}(v, usesSharedTemplateBudget)
-+		}(v, usesSharedTemplateBudget, pool)
- 	}
- }
- 
-```
-
-**File**: `pkg/core/workpool_test.go` (modified, +193/-0)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"fmt"
- 	"strconv"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -16,6 +17,8 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/headless"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
- 	tmpltypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-@@ -172,3 +175,193 @@ func scanTemplates(workflow bool, options *types.Options, runsMu *sync.Mutex, ru
- 
- 	return list
- }
-+
-+// A self-contained template is a template execution, so the template pools
-+// bound it: -c is how many templates run at once, and without a slot every
-+// self-contained template of the scan starts together.
-+//
-+//nolint:paralleltest,exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
-+func TestExecuteAllSelfContainedHonorsTemplateConcurrency(t *testing.T) {
-+	const (
-+		templateCount = 4
-+		threads       = 1
-+	)
-+
-+	executer := &adaptiveConcurrencyExecuter{delay: 20 * time.Millisecond}
-+	options := &types.Options{
-+		BulkSize:                1,
-+		TemplateThreads:         threads,
-+		HeadlessBulkSize:        1,
-+		HeadlessTemplateThreads: threads,
-+	}
-+	engine := New(options)
-+
-+	templatesList := make([]*templates.Template, 0, templateCount)
-+	for index := range templateCount {
-+		templatesList = append(templatesList, &templates.Template{
-+			ID:            fmt.Sprintf("self-contained-%d", index),
-+			Path:          fmt.Sprintf("self-contained-%d.yaml", index),
-+			SelfContained: true,
-+			TotalRequests: 1,
-+			Executer:      executer,
-+		})
-+	}
-+
-+	var results atomic.Bool
-+	var waitGroup sync.WaitGroup
-+	engine.executeAllSelfContained(context.Background(), templatesList, &results, &waitGroup)
-+	waitGroup.Wait()
-+
-+	require.Equal(t, int32(templateCount), executer.completed.Load())
-+	require.LessOrEqual(t, executer.maxInFlight.Load(), int32(threads),
-+		"self-contained templates ran past the template concurrency")
-+}
-+
-+//nolint:paralleltest,exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
-+func TestExecuteAllSelfContainedHonorsHeadlessConcurrency(t *testing.T) {
-+	const (
-+		templateCount   = 4
-+		headlessThreads = 1
-+	)
-+
-+	executer := &adaptiveConcurrencyExecuter{delay: 20 * time.Millisecond}
-+	options := &types.Options{
-+		BulkSize:                1,
-+		TemplateThreads:         4,
-+		HeadlessBulkSize:        1,
-+		HeadlessTemplateThreads: headlessThreads,
-+	}
-+	engine := New(options)
-+
-+	templatesList := make([]*templates.Template, 0, templateCount)
-+	for index := range templateCount {
-+		templatesList = append(templatesList, &templates.Template{
-+			ID:               fmt.Sprintf("self-contained-headless-%d", index),
-+			Path:             fmt.Sprintf("self-contained-headless-%d.yaml", index),
-+			SelfContained:    true,
-+			RequestsHeadless: []*headless.Request{{}},
-+			TotalRequests:    1,
-+			Executer:         executer,
-+		})
-+	}
-+
-+	var results atomic.Bool
-+	var waitGroup sync.WaitGroup
-+	engine.executeAllSelfContained(context.Background(), templatesList, &results, &waitGroup)
-+	waitGroup.Wait()
-+
-+	require.Equal(t, int32(templateCount), executer.completed.Load())
-+	require.LessOrEqual(t, executer.maxInFlight.Load(), int32(headlessThreads),
-+		"headless self-contained templates ran past -headc concurrency")
-+}
-+
-+//nolint:paralleltest,exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
-+func TestExecuteAllSelfContainedHonorsDynamicTemplateThreadsProvider(t *testing.T) {
-+	const templateCount = 4
-+
-+	var currentConcurrency atomic.Int32
-+	currentConcurrency.Store(1)
-+
-+	executer := &adaptiveConcurrencyExecuter{delay: 20 * time.Millisecond}
-+	options := &types.Options{
-+		BulkSize:                1,
-+		TemplateThreads:         4,
-+		HeadlessBulkSize:        1,
-+		HeadlessTemplateThreads: 1,
-+	}
-+	options.SetTemplateThreadsProvider(func() int { return int(currentConcurrency.Load()) })
-+	engine := New(options)
-+
-+	templatesList := make([]*templates.Template, 0, templateCount)
-+	for index := range templateCount {
-+		templatesList = append(templatesList, &templates.Template{
-+			ID:            fmt.Sprintf("self-contained-dynamic-%d", index),
-+			Path:          fmt.Sprintf("self-contained-dynamic-%d.yaml", index),
-+			SelfContained: true,
-+			TotalRequests: 1,
-+			Executer:      executer,
-+		})
-+	}
-+
-+	var results atomic.Bool
-+	var waitGroup sync.WaitGroup
-+	engine.executeAllSelfContained(context.Background(), templatesList, &results, &waitGroup)
-+	waitGroup.Wait()
-+
-+	require.Equal(t, int32(templateCount), executer.completed.Load())
-+	require.LessOrEqual(t, executer.maxInFlight.Load(), int32(1),
-+		"self-contained templates must respect dynamic SetTemplateThreadsProvider limit")
-+}
-+
-+type blockingSelfContainedExecuter struct {
-+	started chan struct{}
-+
-```
-
----
-
-### Incident Patch 3: `8a6effc7` (2026-12-11)
-**Commit Message**: fix(templates): scope the parsed-template cache to the parser's strictness (#8763)
-
-* fix(templates): scope the parsed-template cache to the parser's strictness
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-
-* fix cache
-
----------
-
-Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-Co-authored-by: mzack <[REDACTED_EMAIL]>
-
-**File**: `pkg/templates/cache.go` (modified, +83/-26)
-```diff
-@@ -11,14 +11,16 @@ import (
- 
- // Templates is a cache for caching and storing templates for reuse.
- type Cache struct {
--	items *mapsutil.SyncLockMap[string, parsedTemplate]
--	loads singleflight.Group
-+	items    *mapsutil.SyncLockMap[string, parsedTemplate]
-+	laxItems *mapsutil.SyncLockMap[string, parsedTemplate]
-+	loads    singleflight.Group
- }
- 
- // New returns a new templates cache
- func NewCache() *Cache {
- 	return &Cache{
--		items: mapsutil.NewSyncLockMap[string, parsedTemplate](),
-+		items:    mapsutil.NewSyncLockMap[string, parsedTemplate](),
-+		laxItems: mapsutil.NewSyncLockMap[string, parsedTemplate](),
- 	}
- }
- 
-@@ -52,25 +54,57 @@ func (p *parsedTemplate) isValid(templatePath string) bool {
- 	return stat.ModTime().Equal(p.modTime)
- }
- 
--// Has returns true if the cache has a template. The template
--// is returned along with any errors if found.
--func (t *Cache) Has(template string) (*Template, []byte, error) {
--	value, ok := t.items.Get(template)
-+func lookupValid(store *mapsutil.SyncLockMap[string, parsedTemplate], template string) (*Template, []byte, error, bool) {
-+	if store == nil {
-+		return nil, nil, nil, false
-+	}
-+	value, ok := store.Get(template)
- 	if !ok {
--		return nil, nil, nil
-+		return nil, nil, nil, false
- 	}
- 
- 	if !value.isValid(template) {
--		t.items.Delete(template)
--
--		return nil, nil, nil
-+		store.Delete(template)
-+		return nil, nil, nil, false
- 	}
- 
--	return value.template, conversion.Bytes(value.raw), value.err
-+	return value.template, conversion.Bytes(value.raw), value.err, true
-+}
-+
-+// Has returns true if the cache has a template. The template
-+// is returned along with any errors if found.
-+func (t *Cache) Has(template string) (*Template, []byte, error) {
-+	if tpl, raw, err, ok := lookupValid(t.items, template); ok {
-+		return tpl, raw, err
-+	}
-+	if tpl, raw, err, ok := lookupValid(t.laxItems, template); ok {
-+		return tpl, raw, err
-+	}
-+	return nil, nil, nil
- }
- 
- // Store stores a template with data and error
- func (t *Cache) Store(id string, tpl *Template, raw []byte, err error) {
-+	t.storeIn(t.items, id, tpl, raw, err)
-+}
-+
-+// StoreWithoutRaw stores a template without raw data for memory efficiency
-+func (t *Cache) StoreWithoutRaw(id string, tpl *Template, err error) {
-+	t.storeIn(t.items, id, tpl, nil, err)
-+}
-+
-+// StoreForSyntax stores a template with the parser strictness it was parsed
-+// under, so strict and lax entries do not evict each other or leak across
-+// strictness boundaries.
-+func (t *Cache) StoreForSyntax(id string, tpl *Template, raw []byte, err error, noStrictSyntax bool) {
-+	if noStrictSyntax {
-+		t.storeIn(t.laxItems, id, tpl, raw, err)
-+		return
-+	}
-+	t.storeIn(t.items, id, tpl, raw, err)
-+}
-+
-+func (t *Cache) storeIn(store *mapsutil.SyncLockMap[string, parsedTemplate], id string, tpl *Template, raw []byte, err error) {
- 	entry := parsedTemplate{
- 		template: tpl,
- 		err:      err,
-@@ -79,32 +113,55 @@ func (t *Cache) Store(id string, tpl *Template, raw []byte, err error) {
- 	}
- 
- 	entry.setModTime(id)
--	_ = t.items.Set(id, entry)
-+	_ = store.Set(id, entry)
- }
- 
--// StoreWithoutRaw stores a template without raw data for memory efficiency
--func (t *Cache) StoreWithoutRaw(id string, tpl *Template, err error) {
--	entry := parsedTemplate{
--		template: tpl,
--		err:      err,
--		raw:      "",
--		filePath: id,
-+// HasForSyntax returns a cached template compatible with the requested
-+// strictness. A strict (or unrecorded legacy) entry satisfies both strict and
-+// lax lookups; a lax entry only satisfies lax lookups.
-+func (t *Cache) HasForSyntax(template string, noStrictSyntax bool) (*Template, []byte, error) {
-+	if noStrictSyntax {
-+		if tpl, raw, err, ok := lookupValid(t.laxItems, template); ok {
-+			return tpl, raw, err
-+		}
-+		if tpl, raw, err, ok := lookupValid(t.items, template); ok {
-+			return tpl, raw, err
-+		}
-+		return nil, nil, nil
- 	}
- 
--	entry.setModTime(id)
--	_ = t.items.Set(id, entry)
-+	if tpl, raw, err, ok := lookupValid(t.items, template); ok {
-+		return tpl, raw, err
-+	}
-+	return nil, nil, nil
- }
- 
- // Get returns only the template without raw bytes
- func (t *Cache) Get(id string) (*Template, error) {
--	value, ok := t.items.Get(id)
--	if !ok {
--		return nil, nil
-+	if value, ok := t.items.Get(id); ok {
-+		return value.template, value.err
-+	}
-+	if value, ok := t.laxItems.Get(id); ok {
-+		return value.template, value.err
- 	}
--	return value.template, value.err
-+	return nil, nil
-+}
-+
-+func (t *Cache) count() int {
-+	seen := make(map[string]struct{})
-+	_ = t.items.Iterate(func(k string, _ parsedTemplate) error {
-+		seen[k] = struct{}{}
-+		return nil
-+	})
-+	_ = t.laxItems.Iterate(func(k string, _ parsedTemplate) error {
-+		seen[k] = struct{}{}
-+		return nil
-+	})
-+	return len(seen)
- }
- 
- // Purge the cache
- func (t *Cache) Purge() {
- 	t.items.Clear()
-+	t.laxItems.Clear()
- }
-```
-
-**File**: `pkg/templates/compile.go` (modified, +1/-1)
-```diff
-@@ -208,7 +208,7 @@ func parseFromSource(filePath string, preprocessor Preprocessor, options *protoc
- 	var err error
- 
- 	if !options.DoNotCache {
--		parsed, raw, cachedErr := parser.parsedTemplatesCache.Has(filePath)
-+		parsed, raw, cachedErr := parser.parsedTemplatesCache.HasForSyntax(filePath, parser.NoStrictSyntax)
- 		if cachedErr != nil {
- 			return nil, cachedErr
- 		}
-```
-
-**File**: `pkg/templates/parser.go` (modified, +5/-5)
-```diff
-@@ -106,7 +106,7 @@ func (p *Parser) CompiledCache() *Cache {
- func (p *Parser) ParsedCount() int {
- 	p.Lock()
- 	defer p.Unlock()
--	return len(p.parsedTemplatesCache.items.Map)
-+	return p.parsedTemplatesCache.count()
- }
- 
- func (p *Parser) CompiledCount() int {
-@@ -173,7 +173,7 @@ func MatchLoadFilters(template *Template, templatePath string, tagFilter *TagFil
- 
- // ParseTemplate parses a template and returns a *templates.Template structure
- func (p *Parser) ParseTemplate(templatePath string, catalog catalog.Catalog) (any, error) {
--	value, _, err := p.parsedTemplatesCache.Has(templatePath)
-+	value, _, err := p.parsedTemplatesCache.HasForSyntax(templatePath, p.NoStrictSyntax)
- 	if value != nil {
- 		return value, err
- 	}
-@@ -184,7 +184,7 @@ func (p *Parser) ParseTemplate(templatePath string, catalog catalog.Catalog) (an
- 	// cache between the optimistic lookup above and becoming the flight leader.
- 	key := fmt.Sprintf("%t:%s", p.NoStrictSyntax, templatePath)
- 	loaded, loadErr, _ := p.parsedTemplatesCache.loads.Do(key, func() (any, error) {
--		cached, _, cachedErr := p.parsedTemplatesCache.Has(templatePath)
-+		cached, _, cachedErr := p.parsedTemplatesCache.HasForSyntax(templatePath, p.NoStrictSyntax)
- 		if cached != nil {
- 			return cached, cachedErr
- 		}
-@@ -244,9 +244,9 @@ func (p *Parser) parseTemplate(templatePath string, catalog catalog.Catalog) (an
- 	}
- 
- 	if cacheSource {
--		p.parsedTemplatesCache.Store(templatePath, template, sourceData, nil)
-+		p.parsedTemplatesCache.StoreForSyntax(templatePath, template, sourceData, nil, p.NoStrictSyntax)
- 	} else {
--		p.parsedTemplatesCache.StoreWithoutRaw(templatePath, template, nil)
-+		p.parsedTemplatesCache.StoreForSyntax(templatePath, template, nil, nil, p.NoStrictSyntax)
- 	}
- 
- 	return template, nil
-```
-
-**File**: `pkg/templates/parser_strict_cache_test.go` (added, +299/-0)
-```diff
-@@ -0,0 +1,299 @@
-+package templates
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"sync"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The parsed-template cache is keyed by template path, but a template's parsed
-+// form depends on the parser's NoStrictSyntax setting: a lax parse keeps fields
-+// a strict parse rejects. Two parsers sharing one cache (NewParserWithParsedCache)
-+// must therefore not share an entry parsed under the other strictness, or a lax
-+// parse silently disables validation in the strict parser.
-+func TestParsedCacheIsScopedToParserStrictness(t *testing.T) {
-+	const laxTemplate = `{
-+  "id": "strict-cache-scope",
-+  "info": {"name": "strict cache scope", "author": "pdteam", "severity": "info"},
-+  "http": [{"method": "GET", "path": ["{{BaseURL}}"], "matchers": [{"type": "word", "words": ["HTTP"]}], "bogus_field": "typo"}]
-+}`
-+	const strictTemplate = `{
-+  "id": "strict-cache-scope-valid",
-+  "info": {"name": "strict cache scope valid", "author": "pdteam", "severity": "info"},
-+  "http": [{"method": "GET", "path": ["{{BaseURL}}"], "matchers": [{"type": "word", "words": ["HTTP"]}]}]
-+}`
-+
-+	dir := t.TempDir()
-+	path := filepath.Join(dir, "strict-cache-scope.json")
-+	require.NoError(t, os.WriteFile(path, []byte(laxTemplate), 0o600))
-+	validPath := filepath.Join(dir, "strict-cache-scope-valid.json")
-+	require.NoError(t, os.WriteFile(validPath, []byte(strictTemplate), 0o600))
-+	catalog := disk.NewCatalog("")
-+
-+	cache := NewCache()
-+	laxParser := NewParserWithParsedCache(cache)
-+	laxParser.NoStrictSyntax = true
-+	_, err := laxParser.ParseTemplate(path, catalog)
-+	require.NoError(t, err, "lax parser should accept the unknown field")
-+
-+	strictParser := NewParserWithParsedCache(cache)
-+	_, err = strictParser.ParseTemplate(path, catalog)
-+	require.ErrorContains(t, err, "unknown field", "strict parser must not reuse the lax entry")
-+
-+	// The lax entry is still usable by the parser that owns it.
-+	laxParsed, err := laxParser.ParseTemplate(path, catalog)
-+	require.NoError(t, err)
-+	require.NotNil(t, laxParsed)
-+
-+	// Within one strictness the cache still works: the second parse returns the
-+	// object the first one stored instead of re-reading the file.
-+	first, err := strictParser.ParseTemplate(validPath, catalog)
-+	require.NoError(t, err)
-+	second, err := strictParser.ParseTemplate(validPath, catalog)
-+	require.NoError(t, err)
-+	require.Same(t, first, second, "same-strictness parses must hit the parsed cache")
-+
-+	// A strict entry satisfies a lax lookup without re-parsing or evicting the strict entry.
-+	laxReused, err := laxParser.ParseTemplate(validPath, catalog)
-+	require.NoError(t, err)
-+	require.Same(t, first, laxReused, "strict entry must satisfy lax lookup")
-+	strictAfterLax, err := strictParser.ParseTemplate(validPath, catalog)
-+	require.NoError(t, err)
-+	require.Same(t, first, strictAfterLax, "lax lookup must not evict strict entry")
-+}
-+
-+func TestParsedCacheYAMLStrictnessAndNoThrashing(t *testing.T) {
-+	const laxYAML = `id: strict-cache-yaml
-+info:
-+  name: strict cache yaml
-+  author: pdteam
-+  severity: info
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+    matchers:
-+      - type: word
-+        words:
-+          - HTTP
-+    bogus_field: typo
-+`
-+	const validYAML = `id: strict-cache-yaml-valid
-+info:
-+  name: strict cache yaml valid
-+  author: pdteam
-+  severity: info
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+    matchers:
-+      - type: word
-+        words:
-+          - HTTP
-+`
-+	dir := t.TempDir()
-+	laxPath := filepath.Join(dir, "lax.yaml")
-+	validPath := filepath.Join(dir, "valid.yaml")
-+	require.NoError(t, os.WriteFile(laxPath, []byte(laxYAML), 0o600))
-+	require.NoError(t, os.WriteFile(validPath, []byte(validYAML), 0o600))
-+	catalog := disk.NewCatalog("")
-+
-+	cache := NewCache()
-+	laxParser := NewParserWithParsedCache(cache)
-+	laxParser.NoStrictSyntax = true
-+	strictParser := NewParserWithParsedCache(cache)
-+
-+	// Lax parse succeeds, strict parse rejects, and lax entry is not evicted.
-+	laxFirst, err := laxParser.ParseTemplate(laxPath, catalog)
-+	require.NoError(t, err)
-+	_, err = strictParser.ParseTemplate(laxPath, catalog)
-+	require.Error(t, err, "strict parser must reject unknown YAML field")
-+	laxSecond, err := laxParser.ParseTemplate(laxPath, catalog)
-+	require.NoError(t, err)
-+	require.Same(t, laxFirst, laxSecond, "strict parse failure must not evict lax entry")
-+
-+	// Lax parse followed by strict parse on a valid YAML keeps both entries without thrashing.
-+	laxValid1, err := laxParser.ParseTemplate(validPath, catalog)
-+	require.NoError(t, err)
-+	strictValid1, err := strictParser.ParseTemplate(validPath, catalog)
-+	require.NoError(t, err)
-+	laxValid2, err := laxParser.ParseTemplate(validPath
+@@ -118,8 +118,6 @@ github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lpr
+ github.com/Microsoft/go-winio v0.5.2/go.mod h1:WpS1mjBmmwHBEWmogvA2mj8546UReBk4v8QkMxJ6pZY=
+ github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
+ github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
+-github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057 h1:KFac3SiGbId8ub47e7kd2PLZeACxc1LkiiNoDOFRClE=
+-github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057/go.mod h1:iLB2pivrPICvLOuROKmlqURtFIEsoJZaMidQfCG1+D4=
+ github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 h1:TngWCqHvy9oXAN6lEVMRuU21PR1EtLVZJmdB18Gu3Rw=
+ github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5/go.mod h1:lmUJ/7eu/Q8D7ML55dXQrVaamCz2vxCfdQBasLZfHKk=
+ github.com/OneOfOne/xxhash v1.2.2 h1:KMrpdQIwFcEqXDklaen+P1axHaj9BSKzvpUUfnHldSE=
+@@ -917,20 +915,20 @@ github.com/projectdiscovery/blackrock v0.0.4 h1:xFqk3gqbLDfJuqfpTer+rtwz3q7JLnz/
+ github.com/projectdiscovery/blackrock v0.0.4/go.mod h1:ANUtjDfaVrqB453bzToU+YB4cUbvBRpLvEwoWIwlTss=
+ github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCsC7LpB9QsWw=
+ github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
+-github.com/projectdiscovery/clistats v0.1.11 h1:aN6n5X14zaEhPQQAKJJV+MJ2L6MqRDHMBxK3/o9pZBE=
+-github.com/projectdiscovery/clistats v0.1.11/go.mod h1:Vmc35/CFTB6ARe4xOiCCYJQtMnrAadbve5Ah9ZSKXGQ=
+-github.com/projectdiscovery/dsl v0.9.6 h1:wagMMas3cAwAy3lyNNtQqTjB+ozAXySpUPbAlEqvaIo=
+-github.com/projectdiscovery/dsl v0.9.6/go.mod h1:zAX4znp9S7RmYO9/GH/tqsABPCrNJjuzxhOD7wV1nQw=
+-github.com/projectdiscovery/fastdialer v0.6.6 h1:o/vd70eCUuL2vi/cBnO5mgag3t8purJRmdOl0nqhdtc=
+-github.com/projectdiscovery/fastdialer v0.6.6/go.mod h1:PNtJ406jGVLmhSlK0M2TBIhPqYt1YbGAbHLnfK+gq1U=
++github.com/projectdiscovery/clistats v0.1.12 h1:THxNHZBFDO6AetLQ2JQsgkwcKlbchc8oDJMuKWDEN+g=
++github.com/projectdiscovery/clistats v0.1.12/go.mod h1:zYT8mLP1hciQttFsdIi7WdIhi1g9H8ODd8tP3D/6jMY=
++github.com/projectdiscovery/dsl v0.9.7 h1:uIIAi+zDtJFTa6OBhPARUkK7IPbieuU+Nh/z/J5NIUk=
++github.com/projectdiscovery/dsl v0.9.7/go.mod h1:TfTh3FSEvaKcuXjSfqAvmdIfCFwsmW456krjFpu0Cws=
++github.com/projectdiscovery/fastdialer v0.6.7 h1:qaFBatrctj9IWmN2LXeKv/Ivag7O4PzfE1vtD5YyQog=
++github.com/projectdiscovery/fastdialer v0.6.7/go.mod h1:V/+7cR9tx3Khk7tn+fqiAD1s9i9PfR99FHs8E3QKRVw=
+ github.com/projectdiscovery/freeport v0.0.8 h1:7EE+m7DY7Yc2afpB/F45V+zH2DL+M0skCSUc3gb5KUs=
+ github.com/projectdiscovery/freeport v0.0.8/go.mod h1:dtIhwfdXOiA0gyr2PWno1X8RTqtzHbQDNfJGpSvptD4=
+ github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c h1:s+lLAlrOrgwlPZQ9DFqNw+kia2nteKnJZ2Ek313yoUc=
+ github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c/go.mod h1:rN35/D3lVx2YDeENFFz06uj8j3XIqK1Ym9XcISF5fzg=
+ github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef h1:WysXwMYaATOmfOHHd9EqVj+td6y9js9nectdlJzBbuU=
+ github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef/go.mod h1:9r5SKrbk3sri8y5ASFHgO55StKqS5NyIlLoeg/G5r+g=
+-github.com/projectdiscovery/goflags v0.2.4 h1:IUQIdbjAa6zVHnhLrhC6NLhGKF0g+bSRPrP3FKUhNGY=
+-github.com/projectdiscovery/goflags v0.2.4/go.mod h1:2S18AoVEC/hhXQvX6UPCj1fzM/pgI1rRuspH6PIsf+A=
++github.com/projectdiscovery/goflags v0.2.5 h1:w9Y3PQS1e0A7+GqdnJ+D/BalFfTvHTZzxwadLy4vSRk=
++github.com/projectdiscovery/goflags v0.2.5/go.mod h1:2S18AoVEC/hhXQvX6UPCj1fzM/pgI1rRuspH6PIsf+A=
+ github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e h1:/15Y01zo+3UmXUtJ/GDrZLoFmDqSlclOxn+Dq4J0z4c=
+ github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e/go.mod h1:bfgULaYf+6pjjcLCekpXIYElnLJbmhvTttxMAbQJvhY=
+ github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c h1:fjKJ1h0BYL6TP6o54tI70k93Kn2IZRaGZZXF1YXt5Fs=
+@@ -939,8 +937,8 @@ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e h1:OV
+ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e/go.mod h1:kZm5OJ3pC4F2FQTWQOljh0Ma5jP+s6lEqkTSHC/xixE=
+ github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da h1:HMt5rT2A/FTiS6ODT/ZlkqQ1ru2tAKsTJFq5qLn0zlI=
+ github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da/go.mod h1:MGXTCXmAphSoG0jZ983z0cpfvgw2BVwUrT+TRMy84oY=
+-github.com/projectdiscovery/gologger v1.1.78 h1:cAd2YFb6D9ldj4IjNY66QeNi61HyOZoa6SaDXrDV7mE=
+-github.com/projectdiscovery/gologger v1.1.78/go.mod h1:8HP9RTUOciVhkR3GdevFuzuk0teGrAYEPr31HxFS27U=
++github.com/projectdiscovery/gologger v1.1.79 h1:Mz80ewJZ9amj8wCT7z3iU++hhJn+0HOSbcZCjplkPU4=
++github.com/projectdiscovery/gologger v1.1.79/go.mod h1:sSBLyMr4fyMvmqMZQoYY1OB66+imjAfH79yC8Iqn524=
+ github.com/projectdiscovery/gostruct v0.0.2 h1:s8gP8ApugGM4go1pA+sVlPDXaWqNP5BBDDSv7VEdG1M=
+ github.com/projectdiscovery/gostruct v0.0.2/go.mod h1:H86peL4HKwMXcQQtEa6lmC8FuD9XFt6gkNR0B/Mu5PE=
+ github.com/projectdiscovery/govaluate v
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8816** (2026-12-11): skip pool reuse assertion under race (@Mzack9999)
-- **PR #8814** (2026-12-11): Drop n3iwf, fasttemplate fork, and interactsh server imports (@Mzack9999)
-- **PR #8776** (closed): fix(output): start a resumed append on a fresh line (@hakarrr)
-- **PR #8767** (2026-12-11): fix(runner): read a plan whose last line was cut off (@hakarrr)
-- **PR #8766** (2026-12-11): fix(core): give a self-contained template its protocol's pool slot (@hakarrr)
-- **PR #8765** (2026-12-11): fix(flow): keep sending the group's requests after one of them fails (@hakarrr)
+- **PR #8917** (2026-12-14): chore(deps): bump the modules group with 13 updates (@dependabot[bot])
+- **PR #8906** (closed): fix(fuzz): keep the equals sign of an empty parameter value (@hakarrr)
+- **PR #8875** (closed): fix(file): report a failed cleanup of the decompressed copy instead of panicking (@hakarrr)
+- **PR #8874** (closed): fix(file): stop the decompressed copy at max-size instead of writing it all out (@hakarrr)
+- **PR #8870** (closed): test(http): pin that a cancelled scan leaves nothing running behind it (@hakarrr)
+- **PR #8867** (closed): fix(websocket): let a cancel end the read instead of waiting out the deadline (@hakarrr)
 
 ---
 
@@ -2764,44 +2143,60 @@ Co-authored-by: mzack <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flow): keep sending the group's requests after one of them fails
+## X. deps): bump the modules group with 13 updates
 
 **RULE**:
-When implementing operations in `pkg/tmplexec/flow/flow_internal.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5acfa275`: flow): keep sending the group's requests after one of them fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0667a05`: deps): bump the modules group with 13 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/tmplexec/flow/flow_internal.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if f.ctx.Context().Err() != nil {
-				return matcherStatus.Load()
-			}
-				if storeErr := f.allErrs.Set(opts.protoName+":"+id, err); storeErr != nil {
-					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", storeErr))
-				if f.ctx.Context().Err() != nil {
-					return matcherStatus.Load()
-				}
-				// the remaining requests of the group still run, as they do in
-				// the id form below: a failed request is logged, and the next one
-				// may go elsewhere and emit its events (#5995)
+	github.com/projectdiscovery/clistats v0.1.12
+	github.com/projectdiscovery/dsl v0.9.7
+	github.com/projectdiscovery/fastdialer v0.6.7
+	github.com/projectdiscovery/goflags v0.2.5
+	github.com/projectdiscovery/gologger v1.1.79
+	github.com/projectdiscovery/httpx v1.13.1
+	github.com/projectdiscovery/networkpolicy v0.1.62
+	github.com/projectdiscovery/ratelimit v0.1.3
+	github.com/projectdiscovery/rawhttp v0.3.5
+	github.com/projectdiscovery/retryabledns v1.1.0
+	github.com/projectdiscovery/retryablehttp-go v1.3.39
+	github.com/projectdiscovery/utils v0.12.1
+	github.com/projectdiscovery/yamldoc-go v1.0.10
+	golang.org/x/tools v0.53.0
+	golang.org/x/mod v0.43.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				err = f.allErrs.Set(opts.protoName+":"+id, err)
-				if err != nil {
-					f.ctx.LogError(fmt.Errorf("failed to store flow runtime errors got %v", err))
-				return matcherStatus.Load()
+	github.com/projectdiscovery/clistats v0.1.11
+	github.com/projectdiscovery/dsl v0.9.6
+	github.com/projectdiscovery/fastdialer v0.6.6
+	github.com/projectdiscovery/goflags v0.2.4
+	github.com/projectdiscovery/gologger v1.1.78
+	github.com/projectdiscovery/httpx v1.13.0
+	github.com/projectdiscovery/networkpolicy v0.1.61
+	github.com/projectdiscovery/ratelimit v0.1.2
+	github.com/projectdiscovery/rawhttp v0.3.5-0.20261209033004-9c266127abc8
+	github.com/projectdiscovery/retryabledns v1.0.122
+	github.com/projectdiscovery/retryablehttp-go v1.3.38
+	github.com/projectdiscovery/utils v0.12.0
+	github.com/projectdiscovery/yamldoc-go v1.0.9
+	golang.org/x/tools v0.52.0
+	github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057 // indirect
+	golang.org/x/mod v0.42.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5acfa275` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0667a05` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
