@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
-    "lastHarvestedAt": "2026-12-12T15:07:12.352Z",
+    "contentHash": "34d03fe4c0e8a928d479a750c03025dee5c79716a61d569a5d5003e72cb4b09c",
+    "lastHarvestedAt": "2026-12-14T11:05:55.121Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "3786cb60",
+    "sourceVersion": "56aa7999",
     "license": "NOASSERTION",
-    "contentHash": "af60a11e1f7e0fee6b4b08b17742fb55eca3c09cbbd2927b21557c9ce228fa86",
-    "lastHarvestedAt": "2026-12-12T15:57:29.882Z",
+    "contentHash": "a81b4dfbf2c589dfe572143462e7c3c364927029b639a87bc288d7b47173a657",
+    "lastHarvestedAt": "2026-12-14T11:05:53.510Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

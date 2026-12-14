@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T10:47:40.140Z",
-  "total_cycles_completed": 17778,
-  "total_learnings_persisted": 17778,
-  "total_rules_promoted": 15129,
+  "last_updated": "2026-12-14T11:05:55.128Z",
+  "total_cycles_completed": 17780,
+  "total_learnings_persisted": 17780,
+  "total_rules_promoted": 15130,
   "history": [
-    {
-      "timestamp": "2026-12-13T12:38:45.722Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T12:52:17.730Z",
-      "repository": "orcarouter/OrcaSAQ-2-27B",
-      "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T12:52:33.701Z",
       "repository": "databendlabs/databend",
@@ -1403,6 +1389,20 @@
       "repository": "speridlabs/iris-3b",
       "learningId": "learn-huggingface-speridlabs-iris-3b",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T11:05:53.516Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T11:05:55.128Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

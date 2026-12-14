@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T10:47:44.057Z",
-    "lastVerified": "2026-12-14T10:47:44.057Z",
+    "lastChecked": "2026-12-14T11:06:02.374Z",
+    "lastVerified": "2026-12-14T11:06:02.374Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -251,8 +251,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T09:47:09.546Z",
-    "lastVerified": "2026-12-14T09:47:09.546Z",
+    "lastChecked": "2026-12-14T11:06:02.366Z",
+    "lastVerified": "2026-12-14T11:06:02.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -518,9 +518,9 @@
   "qdrant-qdrant": {
     "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
-    "lastChecked": "2026-12-13T07:56:47.059Z",
+    "lastChecked": "2026-12-14T11:05:59.869Z",
     "revisionIdentifier": "9195906a",
-    "lastVerified": "2026-12-13T07:56:47.059Z"
+    "lastVerified": "2026-12-14T11:05:59.869Z"
   },
   "automattic-harper": {
     "name": "harper",
@@ -779,9 +779,9 @@
   "rustls-rustls": {
     "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-14T03:47:39.286Z",
+    "lastChecked": "2026-12-14T11:05:57.479Z",
     "revisionIdentifier": "96b105bc",
-    "lastVerified": "2026-12-14T03:47:39.286Z"
+    "lastVerified": "2026-12-14T11:05:57.479Z"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -1265,12 +1265,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nats-io-nats-server": {
-    "name": "nats-io/nats-server",
+    "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T10:48:40.205Z",
-    "lastVerified": "2026-12-13T10:48:40.205Z",
+    "lastChecked": "2026-12-14T11:05:55.614Z",
+    "lastVerified": "2026-12-14T11:05:55.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-server",
@@ -1279,7 +1279,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1d46c491"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -6866,5 +6867,46 @@
     "lastChecked": "2026-12-14T10:44:23.584Z",
     "revisionIdentifier": "f95cdff4",
     "lastVerified": "2026-12-14T10:44:23.584Z"
+  },
+  "oven-sh-bun": {
+    "name": "oven-sh/bun",
+    "officialUrl": "https://github.com/oven-sh/bun",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T11:05:51.770Z",
+    "lastVerified": "2026-12-14T11:05:51.770Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "a81b4dfbf2c589dfe572143462e7c3c364927029b639a87bc288d7b47173a657",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-abenzerps-qwen-image-2.1-uncensored-quantized": {
+    "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "officialUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T11:05:50.061Z",
+    "lastVerified": "2026-12-14T11:05:50.061Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "34d03fe4c0e8a928d479a750c03025dee5c79716a61d569a5d5003e72cb4b09c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "codeeditapp-codeedit": {
+    "name": "CodeEdit",
+    "officialUrl": "https://github.com/CodeEditApp/CodeEdit",
+    "lastChecked": "2026-12-14T11:05:52.352Z",
+    "revisionIdentifier": "fa2aebd8",
+    "lastVerified": "2026-12-14T11:05:52.352Z"
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-6BGI",
-    "timestamp": "2026-12-12T05:57:25.506Z",
-    "repository": "FacebookAI/xlm-roberta-base",
-    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-    "contentHash": "1b80c8212a61db685a2fe037ababae1801a4c1b6057c9120765d346c91cd2698",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-6HVG",
-    "timestamp": "2026-12-12T05:57:33.820Z",
-    "repository": "open-ani/animeko",
-    "learningId": "learn-github-open-ani-animeko",
-    "contentHash": "64cf96978143f9cc1d9f21b762a052fc0209efe8464765fe3ff6d0ca30c90dfe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-6NN4",
     "timestamp": "2026-12-12T05:57:41.296Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7492,6 +7462,36 @@
     "contentHash": "d1696f713b88f9a88f27ddebb3c8359fa83e331388e44cc232d618fe44c812b5",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2PNK",
+    "timestamp": "2026-12-14T11:05:53.504Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "a81b4dfbf2c589dfe572143462e7c3c364927029b639a87bc288d7b47173a657",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2QWA",
+    "timestamp": "2026-12-14T11:05:55.114Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "34d03fe4c0e8a928d479a750c03025dee5c79716a61d569a5d5003e72cb4b09c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

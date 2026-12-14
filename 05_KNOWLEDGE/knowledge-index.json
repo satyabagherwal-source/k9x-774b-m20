@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T10:48:51.383Z",
+  "last_updated": "2026-12-14T11:06:06.595Z",
   "total_verified_learnings": 9314,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35469,
+  "total_items": 35472,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb2fda2b9ad61b6459850c424b819a7d8907857f0a4d789f8dabb842ca8c0b66",
+      "content_hash": "d6ba8e4afb0828a097ab7f2d17ee3e045c72be120e23d46f0899538470f959f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T09:26:57.942Z"
+      "persisted_at": "2026-12-14T11:06:06.280Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c7f97e37199bb6735f993869121b0c699a48987c14fdbee9a3f693d2f2d14f0",
+      "content_hash": "0a32b137f3b583aa5cff34e9f3073e8ccdd00059ac7008ca469c9438d5d15990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:26:58.220Z"
+      "persisted_at": "2026-12-14T11:06:06.595Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -242876,8 +242876,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "3786cb60",
-      "content_hash": "af60a11e1f7e0fee6b4b08b17742fb55eca3c09cbbd2927b21557c9ce228fa86",
+      "source_version": "56aa7999",
+      "content_hash": "a81b4dfbf2c589dfe572143462e7c3c364927029b639a87bc288d7b47173a657",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -242980,6 +242980,11 @@
           "number": 13717,
           "title": "fix a missed remote free and remaining regressions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13977,
+          "title": "fix races in the socket, hot, module graph, DNS, IPC and SQL tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242987,7 +242992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:57:29.595Z",
+      "verified_at": "2026-12-14T11:05:53.153Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243003,10 +243008,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "3786cb60",
-      "content_hash": "c91369dad3d5adb6a4798e01b4e409e76f19f1635ee43661f6c83531262b0497",
+      "source_version": "56aa7999",
+      "content_hash": "f3f6a3fc60a4326bd77952491d79b5193fbf6cf1667ca9bdbbde0fb42459eade",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:57:30.467Z"
+      "persisted_at": "2026-12-14T11:05:54.166Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -243015,10 +243020,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "3786cb60",
-      "content_hash": "8f5af263067dfc1967e58849690c715a2efc4cf43f2eaeeb77ec8e09a484811e",
+      "source_version": "56aa7999",
+      "content_hash": "dd42818c97622b2abfb6ec408b0f3cd4bbd3f394eb259bbcf7c29cea816ed97b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:57:30.696Z"
+      "persisted_at": "2026-12-14T11:05:54.456Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -243083,9 +243088,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "68208c5cef26b50f1e11f2642eeff343fde12c8d6f4b05e9d99f8321e7f89b5b",
+      "content_hash": "0b2761345868c7842cc35a8fe2660196cbb53fe478384f281cb9024f32689eca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:57:46.574Z"
+      "persisted_at": "2026-12-14T11:06:03.766Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -243095,9 +243100,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e9f3efa55901f6718aebf662bfb3b8bf671dda7c642be45e20386412f8128ae",
+      "content_hash": "6a4acadeceee11d305cb5afce9264eaeca5b0d0ebd2334eceed2015dd6114e5e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:57:46.803Z"
+      "persisted_at": "2026-12-14T11:06:04.036Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -251331,13 +251336,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "00015bdb451575b5daa8bcf00f7f61920700370bc65bfc3910f5ceef3d08e23b",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "5da1706b48df776a243161978f10a2a65a07a4a00daf9abc1f075b3a5e061564",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T07:09:12.691Z"
+      "persisted_at": "2026-12-14T11:05:55.506Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -251505,9 +251510,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "b931236174b3933e704b61511181433a76114151be5de273b64257e57f24f6b5",
+      "content_hash": "b4195b15eb4555f20e1b507670d2a86bcf5233c4fd8e27a7166a6c0924f22057",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T15:07:28.672Z"
+      "persisted_at": "2026-12-14T11:06:04.907Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -272483,10 +272488,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "3786cb60",
-      "content_hash": "a350c6632f61668604c5578be701a04da5b14dc22ac6557a7dc23133cc4c1fdd",
+      "source_version": "56aa7999",
+      "content_hash": "ab5328e3ad01254ff8d35f7f62c9dad063d0264eb840a42c6cbddc438801d5cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:57:30.920Z"
+      "persisted_at": "2026-12-14T11:05:54.760Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -272508,9 +272513,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fe94f4edd603ad35739024fc07633b22a7cabc4f4efe55789e4d6a8126b446d",
+      "content_hash": "e96123e20b4c49a88619eab6e5199a47a210401178f0fb6a58f19471c3482856",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:57:47.007Z"
+      "persisted_at": "2026-12-14T11:06:04.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -492593,13 +492598,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JHI5-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZAD-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "14e66a2394515c6aae51ed7604c805de6417f76bfffd61d0470dbf14b0c3d6c2",
+      "content_hash": "cf96fc034752e4e52268023cca479fcb30192e34345e9f7809906464fc91aff1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T09:26:57.630Z"
+      "persisted_at": "2026-12-14T11:06:05.990Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -495828,6 +495833,44 @@
       "content_hash": "afe45399a99fa7c19d901dadc7f445a3820ff3532cab4c2fc6bbe5a1679a31e0",
       "domain_letter": "K",
       "persisted_at": "2026-12-14T10:48:16.697Z"
+    },
+    "rule-13977": {
+      "learning_id": "rule-13977",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13977,
+      "title": "fix races in the socket, hot, module graph, DNS, IPC and SQL tests",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "56aa7999",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T11:05:53.153Z"
+    },
+    "candidate_directive-fix-races-in-the-socket-hot-module-graph-dns-ipc-and-sql-tests": {
+      "item_id": "candidate_directive-fix-races-in-the-socket-hot-module-graph-dns-ipc-and-sql-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2PXG-fix-races-in-the-socket-hot-module-graph-dns-ipc-and-sql-tests.md",
+      "title": "fix races in the socket, hot, module graph, DNS, IPC and SQL tests",
+      "repository": "oven-sh/bun",
+      "source_version": "56aa7999",
+      "content_hash": "8c0fbcc38f0ba9c3dc6575fa5dea9c6f6ae5b4cb13baa2e9634de3be59440dbe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T11:05:53.861Z"
+    },
+    "candidate_directive-test-fix-races-in-the-socket-hot-module-graph-dns-ipc-and-sql-tests": {
+      "item_id": "candidate_directive-test-fix-races-in-the-socket-hot-module-graph-dns-ipc-and-sql-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2XCS-test-fix-races-in-the-socket-hot-module-graph-dns-ipc-and-sql-tests.md",
+      "title": "test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ffcb5340499500ba3fb63bfd0305abf3c130c4e1f204236016a924c087954df",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T11:06:03.486Z"
     }
   },
   "ai-builder-brain": {

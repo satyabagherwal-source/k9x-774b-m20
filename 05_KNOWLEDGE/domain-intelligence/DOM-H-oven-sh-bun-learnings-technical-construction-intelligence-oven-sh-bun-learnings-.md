@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T15:57:46.187Z",
+  "timestamp": "2026-12-14T11:06:03.305Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oven-sh-bun-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oven-sh-bun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T15:57:46.187Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T11:06:03.305Z`  
 > **Learning ID**: `LEARN-EVO-oven-sh-bun-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oven-sh-bun-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
-> **Source Version**: `3786cb60`  
+> **Source Version**: `56aa7999`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T15:57:28.602Z  
+> **Timestamp**: 2026-12-14T11:05:51.866Z  
 > **Learning ID**: `learn-github-oven-sh-bun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:57:28.597Z  
+> **Harvest Timestamp**: 2026-12-14T11:05:51.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97348 stars
+- **Stars / Engagement**: 97363 stars
 
 ---
 
@@ -1001,11 +1001,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50496** (2026-12-11): **bun.lock leaves out a registry package's peer dependency when the package also lists it in dependencies**
-  *Symptoms*: ### What version of Bun is running?  1.5.0-canary.1+11f320e47  ### What platform is your computer?  Microsoft Windows NT 10.0.26300.0 x64  ### What steps can reproduce the bug?  I found this when a dependency audit of mine, which reads each package's peers from `bun.lock`, reported that nothing asks for `react-native-screens`, which `expo-router` lists as a peer. A registry package that names one package in both `dependencies` and `peerDependencies` gets a `bun.lock` entry with it under `dependencies` only.  `@react-native/codegen@0.88.1` lists `@babel/core` under `dependencies` (`^7.25.2`) and under `peerDependencies` (`*`).  Gist: https://gist.github.com/YevheniiKotyrlo/b404bbbee2e15fca6455f6e630095d71  1. `package.json`: `{ "dependencies": { "@react-native/codegen": "0.88.1" } }` 2. `bun install` 3. Compare `node_modules/@react-native/codegen/package.json`'s `peerDependencies` with its `bun.lock` entry.  `bash ./repro.sh` in the gist runs all three with the `bun` on `PATH` (or the one `BUN` names).  ### What is the expected behavior?  The `bun.lock` entry keeps `"peerDependencies": { "@babel/core": "*" }` beside its `dependencies`.  ### What do you see instead?  ``` bun 1.5.0-canary.1+11f320e47, MINGW64_NT-10.0-26300 3.6.10-5a1665c8.x86_64 x86_64 unknown node_modules/@react-native/codegen/package.json peerDependencies: {"@babel/core":"*"} bun.lock:         "@react-native/codegen": "0.88.1",     "@react-native/codegen": ["@react-native/codegen@0.88.1", "", { "dependencies":
+- **Issue #50633** (2026-12-13): **Bun.build on Windows: metafile paths of files on another drive are written as "../../../../C:/..."**
+  *Symptoms*: ### What version of Bun is running?  1.4.5 (`oven-sh/setup-bun` with `bun-version: 1.4.5`). Not checked on canary.  ### What platform is your computer?  GitHub Actions `windows-latest` (Windows Server, x64). Seen in CI only; I have no Windows machine, so this is not verified locally.  ### What steps can reproduce the bug?  On a runner the checkout is on `D:\a\<repo>\<repo>` and the temp directory is on `C:\`. Build an app that lives in a temp directory, with the working directory in the checkout:  ```ts // build.ts, run with cwd = D:\a\<repo>\<repo> import { mkdtemp, writeFile } from "node:fs/promises"; import { tmpdir } from "node:os"; import { join } from "node:path";  const dir = await mkdtemp(join(tmpdir(), "app-")); // C:\Users\RUNNER~1\AppData\Local\Temp\app-XXXXXX await writeFile(join(dir, "entry.ts"), "console.log(1);\n"); const result = await Bun.build({ entrypoints: [join(dir, "entry.ts")], outdir: join(dir, "out"), metafile: true }); console.log(Object.keys(result.metafile.inputs)); console.log(Object.values(result.metafile.outputs).map((o) => o.entryPoint)); ```  ### What is the expected behavior?  A path that has no relative form from the working directory is written absolute, the way `path.win32.relative("D:\\a\\x", "C:\\y\\z")` returns `C:\\y\\z`: `C:/Users/RUNNER~1/AppData/Local/Temp/app-XXXXXX/entry.ts`.  ### What do you see instead?  From our CI log (names shortened, Bun 1.4.5): every `entryPoint` of a file on `C:` is  ``` ../../../../C:/Users/RUNNER~1/AppDa
 
-- **Issue #50427** (2026-12-11): **Child process stdout stops being read after its one-shot poll fires (esbuild service hangs; macOS kqueue and Linux epoll)**
-  *Symptoms*: ### What version of Bun is running?  1.4.5 (a7733435c)  ### What platform is your computer?  macOS 27.2.1 arm64, and Linux 7.3.6 x86_64  ### What steps can reproduce the bug?  We do not have a standalone repro yet. It happens in one large `bun test` file that, in the same process:  - uses esbuild 0.27.0's JS API (`context()` + `rebuild()` with async `onLoad`/`onResolve` plugins, so esbuild also sends requests to the host). esbuild's API spawns its service with `child_process.spawn(..., { stdio: ["pipe", "pipe", "inherit"] })`, calls `stdout.unref()` once, and toggles `child.ref()`/`child.unref()` per request. - spawns many short `git` children with `Bun.spawn` (stdout/stderr piped), runs `Bun.serve`, `fs.watch({ recursive: true })` and `fs/promises` `cp`.  Rates: about 1 run in 3 to 5 on macOS under load, always at the same test. On Linux, 25 of 139 runs with 16 copies in parallel, also always at the same test. Plain esbuild traffic (about 500k calls in 13 min on macOS under load) and esbuild plus `fs/promises` `cp` (about 1M calls on Linux) did not reproduce it.  ### What is the expected behavior?  Bytes the child writes to its stdout reach `child.stdout`'s `data` listeners.  ### What do you see instead?  At some point Bun stops reading the child's stdout, for good:  - esbuild has written its message (a reply or a plugin request). The bytes sit unread in Bun's end of the socket for as long as the process lives: 280 to 445 bytes on macOS (`netstat -anv -f unix` Recv-Q), 82 to
+- **Issue #50627** (2026-12-13): **`lint --no-script` still runs the script**
+  *Symptoms*: ### What version of Bun is running?  1.4.5+a7733435c  ### What platform is your computer?  Linux 6.12.118+deb13-amd64 x86_64 unknown  ### What steps can reproduce the bug?  ```bash root@e478b2ed1729:/npm# cat package.json {   "name": "repro",   "version": "0.0.0",   "scripts": {     "lint": "false"   },   "private": true,   "dependencies": {   },   "devDependencies": {   } } root@e478b2ed1729:/npm# bun lint $ false error: script "lint" exited with code 1 root@e478b2ed1729:/npm# bun lint --no-script $ false --no-script error: script "lint" exited with code 1 root@e478b2ed1729:/npm# bun --no-script lint $ false error: script "lint" exited with code 1 root@e478b2ed1729:/npm#  ```  ### What is the expected behavior?  Bun runs its linter.  ### What do you see instead?  Bun runs the `lint` script from `package.json`.  ### Additional information  thx :) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1022,854 +1022,1019 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71d69986` (2026-12-10)
-**Commit Message**: malloc: fix a missed remote free and remaining regressions (#50406)
+### Incident Patch 1: `58a80c85` (2026-12-14)
+**Commit Message**: test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests (#50564)
 
 ### What does this PR do?
 
-Fixes remaining bugs and regressions in the new allocator. Supersedes
-https://github.com/oven-sh/bun/pull/50388, whose fix and test are the
-second commit.
+Fixes the causes of thirty-four flakes. Only tests change.
 
-| Bug | Fix |
-|---|---|
-| A page that another thread emptied while it was put down stayed with
-its thread | `Shard::file` always publishes the list and looks again |
-| Where `malloc` is exported, a preloaded wrapper of `madvise`,
-`mprotect` or `getauxval` that allocates crashed the start | Direct
-system calls, and `__getauxval` on glibc |
-| A seccomp list without `clock_gettime` killed the process or stopped
-purges | Call the vDSO, with the system call as fallback |
-| Under `ulimit -v`, no thread could start after buffers used up the
-address space | Once no arena fits, the first block of 64 KiB to 16 MiB
-to fail does so 16 MiB early. `--aot` programs are unchanged |
-| On macOS, an `--aot` program kept its footprint after a spawn with
-`uid` or `terminal` | The spawning VM's object heap is left out of that
-`fork` |
-| On Linux, filling a zeroed block where an untouched one was faulted
-twice per page | Discard its untouched end instead of
+| test | cause | failures before → after |
+|---|---|---|
+| `dns-resolver-concurrent-timeout` (macOS) | `(benchmark)` of
+`websocket-server` ran beside it. Its 300,000 echoes are a packet each,
+and the loopback of macOS dropped a third of the datagrams of other
+processes. The case itself timed out twice in CI. On macOS it now sends
+the same messages in rounds, and takes 0.7 s instead of 1.1 to 3.1 s |
+beside that file: 330/1,534 → 0/1,509 |
+| `aot/heavy-test-files-run-apart` (order) | compared lines that two
+workers write at about the same time. It now checks which worker got
+which files | busy cores: 3/556 → 0/569, a late first worker: 40/40 →
+0/40 |
+| `aot/heavy-test-files-run-apart` (replaced worker) | could stop the
+coordinator on its way to read a frame of the other worker. It then read
+the end of that file ahead of the news of the kill | that order forced,
+with the output of CI: 40/40 → 0/40 |
+| `hot` (keeps the timers) | could write the watched file ahead of the
+first `stat()` of `watchFile()`, which runs on a
 
-**File**: `src/jsc/bindings/BunAOTRuntime.cpp` (modified, +14/-0)
+**File**: `test/aot/heavy-test-files-run-apart.test.ts` (modified, +32/-20)
 ```diff
-@@ -34,6 +34,9 @@
- #if ENABLE(AOT) && OS(LINUX)
- #include <unistd.h>
- #endif
-+#if OS(DARWIN)
-+#include <mach/mach.h>
-+#endif
+@@ -25,6 +25,9 @@ const waitFor = (name = "") =>
+   `const { readFileSync } = require("node:fs");
+     while (!readFileSync(process.env.TRAIL, "utf8").includes("start ${name}\\n")) await Bun.sleep(5);`;
  
- #if ENABLE(AOT)
- static_assert(sizeof(JSC::AOT::Wire::ImageVerdict) == sizeof(uint32_t));
-@@ -121,6 +124,17 @@ void leaveCellCage()
-     heapInCage = nullptr;
++const sayWorker = (name: string) =>
++  `appendFileSync(process.env.TRAIL, "worker" + process.env.BUN_TEST_WORKER_ID + " ${name}\\n");`;
++
+ const startOf = (code: string) => `Bun.spawnSync([process.execPath, "-e", ${JSON.stringify(code)}]);`;
+ 
+ type Measured = { milliseconds: number; megabytes?: number; waitsFor?: string };
+@@ -39,7 +42,11 @@ async function trailOf(records: { [name: string]: Measured }, words: string, ...
+     ...Object.fromEntries(
+       names.map(name => [
+         `${name}.test.js`,
+-        fileThatTakes(name, records[name].milliseconds, waitFor(records[name].waitsFor)),
++        fileThatTakes(
++          name,
++          records[name].waitsFor ? 0 : records[name].milliseconds,
++          sayWorker(name) + waitFor(records[name].waitsFor),
++        ),
+       ]),
+     ),
+     "timings.json": JSON.stringify({
+@@ -58,7 +65,12 @@ async function trailOf(records: { [name: string]: Measured }, words: string, ...
+     exitCode: 0,
+     passed: String(names.length),
+   });
+-  return readFileSync(trail, "utf8").trim().split("\n");
++  const lines = readFileSync(trail, "utf8").trim().split("\n");
++  return {
++    trail: lines.filter(line => !line.startsWith("worker")),
++    filesOf: (worker: number) =>
++      lines.filter(line => line.startsWith(`worker${worker} `)).map(line => line.split(" ")[1]),
++  };
  }
  
-+#if OS(DARWIN)
-+// All of the range at once: macOS also ignores MADV_FREE_REUSABLE in a mapping that was split.
-+void setCellCageIsInherited(bool isInherited)
-+{
-+    if (!heapInCage || !JSC::MarkedBlockCage::isRequired())
-+        return;
-+    auto& cage = heapInCage->cage();
-+    vm_inherit(mach_task_self(), cage.start(), cage.size(), isInherited ? VM_INHERIT_COPY : VM_INHERIT_NONE);
-+}
-+#endif
-+
- void requireCellCage(JSC::VM& vm)
- {
-     // Also for a Worker that runs without the image.
-```
-
-**File**: `src/jsc/bindings/bun-spawn.cpp` (modified, +15/-0)
-```diff
-@@ -23,6 +23,13 @@
+ function mostAtOnce(trail: string[], isCounted: (name: string) => boolean) {
+@@ -78,7 +90,7 @@ test.each([["one program", "TestRunLayers:0"]])(
+     // Files without a record, and files that took a gigabyte or less, run at once as before.
+     for (let k = 0; k < 4; k++) records[`slow${k}`] = { milliseconds: 600, megabytes: k < 2 ? 1024 : undefined };
+     for (let k = 0; k < 10; k++) records[`light${k}`] = { milliseconds: 40, megabytes: 20 + k };
+-    const trail = await trailOf(records, words, "--parallel=6");
++    const { trail } = await trailOf(records, words, "--parallel=6");
+     let [now, most] = [0, 0];
+     for (const line of trail) {
+       const [event, name] = line.split(" ");
+@@ -93,10 +105,10 @@ test.each([["one program", "TestRunLayers:0"]])(
  
- extern char** environ;
- 
-+#if OS(DARWIN)
-+// BunAOTRuntime.cpp
-+namespace Bun {
-+void setCellCageIsInherited(bool);
-+}
-+#endif
-+
- #ifndef CLOSE_RANGE_CLOEXEC
- #define CLOSE_RANGE_CLOEXEC (1U << 2)
- #endif
-@@ -561,7 +568,15 @@ extern "C" ssize_t posix_spawn_bun(
- #else
-     // On macOS, we must use fork() because vfork() is more strictly enforced.
-     // This code path should only be used for PTY spawns on macOS.
-+#if OS(DARWIN)
-+    // The child needs no JavaScript object, and macOS would take no page of a cage back that was part of a fork.
-+    Bun::setCellCageIsInherited(false);
-+#endif
-     child = fork();
-+#if OS(DARWIN)
-+    if (child != 0)
-+        Bun::setCellCageIsInherited(true);
-+#endif
-     if (child == 0) {
-         // Close read end in child
-         close(errpipe[0]);
-```
-
-**File**: `src/malloc/README.md` (modified, +3/-2)
-```diff
-@@ -56,7 +56,8 @@ since their last sweep. So a remote free in such a page always moves or posts it
- 
- On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. macOS keeps
- the contents until it needs the memory, so there a purge first clears what is resident. A huge zeroed block that is mostly not
--resident gets a mapping of its own there. On Linux only its pages that do not read as zeros are cleared.
-+resident gets a mapping of its own there, unless such mappings turned out to be filled. On Linux its untouched end is
-+discarded, and of the rest only the pages that do not read as zeros are cleared. On Windows it is committed anew from 16 MiB on.
- Mapping over part of an arena is no substitute: the old pages stay in their VM object, and
- `MADV_FREE_REUSABLE` silently does nothing for an object that two map entries share.
- 
-@@ -66,7 +67,7 @@ zeros. The records of heaps and threads are only kept for reuse.
- ## Running out of address space
- 
- A block of 4 KiB or more that finds no slice goes in a gap between larger ones. An allocation that still fails is tried once
--more after a collection.
-+more after a collection. Once no arena fits, the first block of 64 KiB to 16 MiB to fail does so 16 MiB early, for threads' stacks.
- 
- 4 MiB of the first arena are kept for slabs, and used when nothing else is left. JavaScript can catch the failure of a large
- buffer, and the garbage collector then needs small blocks that it cannot do without. They stay committed, so that a
-```
-
-**File**: `src/malloc/arena.rs` (modified, +107/-14)
-```diff
-@@ -563,6 +563,15 @@ impl Arena {
-     }
- 
-     fn did_decommit(&self, group: usize, mask: u64) {
-+        if self.is_exclusive {
-+            let part = Part {
-+                group,
-+                mask,
-+                offset: 0,
-+            };
-+            let slices = bits::count(mask & !self.uncommitted(part));
-+            EXCLUSIVE_SLICES.update(Relaxed, Relaxed, |it| it.saturating_sub(slices));
-+        }
-         match self.starts_uncommitted {
-             true => clear_bits(&self.groups[group].commit_changed, mask),
-             false => set_bits(&self.groups[group].commit_changed, mask),
-@@ -572,6 +581,9 @@ impl Arena {
-     /// Commits slices that the caller took, and a few after them to save the next calls.
-     #[cold]
-     fn commit(&self, index: usize, count: usize) -> bool {
-+        if count > 1 && !self.is_exclusive {
-+            BUFFERS_GREW.set(true);
-+        }
-         let ahead = self.free_from(index + count, COMMIT_AHEAD);
-         let ahead = ahead * usize::from(self.try_take(index + count, ahead));
-         let is_done = (ahead != 0 && self.commit_exactly(index, count + ahead, false))
-@@ -591,7 +603,11 @@ impl Arena {
-         let is_done = unsafe { os::commit(start, size, may_wait) };
-         for part in parts(index, count).filter(|_| is_done) {
-             let group = &self.groups[part.group];
--            (group.commit_changed).fetch_xor(self.uncommitted(part), Relaxed);
-+            let new = self.uncommitted(part);
-+            group.commit_changed.fetch_xor(new, Relaxed);
-+            if self.is_exclusive {
-+                EXCLUSIVE_SLICES.fetch_add(bits::count(new), Relaxed);
-+            }
-             group.charge(part.mask);
-         }
-         is_done
-@@ -769,6 +785,9 @@ fn commits_eagerly() -> bool {
- /// `None` without the address space to find out.
- #[expect(unsafe_code)]
- fn would_commit(size: usize, may_wait: bool) -> Option<bool> {
-+    if !may_wait && !os::may_have_room_to_commit(size) {
-+        return Some(false);
-+    }
-     // SAFETY: the mapping was just made.
-     os::reserve(0, size, false).map(|start| unsafe {
-         let is_granted = os::commit(start, size, may_wait);
-@@ -777,6 +796,11 @@ fn would_commit(size: usize, may_wait: bool) -> Option<bool> {
-     })
- }
- 
-+/// Since `leaves_room_to_collect` last gave credit.
-+static BUFFERS_GREW: AtomicBool = AtomicBool::new(false);
-+/// How many slices the exclusive arenas have committed.
-+static EXCLUSIVE_SLICES: AtomicUsize = AtomicUsize::new(0);
-+
- /// Whether the system would commit `size` bytes, and then a 32nd of the memory in use for the garbage collector.
- /// Memory is low from a 16th on.
- fn leaves_room_to_collect(size: usize, may_wait: bool) -> bool {
-@@ -786,20 +810,26 @@ fn leaves_room_to_collect(size: usize, may_wait: bool) -> bool {
-     if commits_eagerly() || CREDIT.try_update(Relaxed, Relaxed, spend).is_ok() {
-         return true;
-     }
--    let credit = (stats::COMMITTED.current() / 64).next_multiple_of(SLICE);
-+    // More than this is mostly buffers, which take no memory to collect.
-+    let most = 4 * EXCLUSIVE_SLICES.get() * SLICE + (128 << 20);
-+    let credit = (stats::COMMITTED.current().min(most) / 64).next_multiple_of(SLICE);
-     let Some(is_plenty) = would_commit(size + 4 * credit, false) else {
-         return true;
-     };
-     if is_plenty {
-         CREDIT.set(credit);
-         OVERDRAWN.set(0);
-+        BUFFERS_GREW.set(false);
-         return true;
-     }
-     // This credit also spaces out the collections.
-     let (reserve, credit) = (2 * credit, credit / 2);
--    let is_granted = would_commit(size + reserve + credit, may_wait) != Some(false)
-+    // Buffers take the reserve anyway, and a program can catch their failure but rarely that of an object.
-+    let is_granted = (BUFFERS_GREW.get()
-+        || would_commit(size + reserve + credit, may_wait) != Some(false))
-         && ON_LOW_MEMORY.get().is_some_and(|call| call());
-     CREDIT.set(if is_granted { credit } else { 0 });
-+    BUFFERS_GREW.fetch_and(!is_granted, Relaxed);
-     // Elsewhere a purge gives no commit back.
-     if cfg!(windows) && is_granted {
-         OVERDRAWN.fetch_add((size + credit) / SLICE, Relaxed);
-@@ -903,11 +933,33 @@ pub(crate) fn claim(
-         Some((arena, (index, slices))) => {
-             (arena.prepare(index, slices)).or_else(|| claim_after_refusal(only, least))
-         }
--        None if only.is_some() => None,
-+        None if only.is_some() || (least > 1 && !may_map_buffer(least)) => None,
-         None => map(least, SLICE),
-     }
- }
- 
-+/// An allocation has failed since there last was plenty of address space.
-+pub(crate) static HAS_FAILED: AtomicBool = AtomicBool::new(false);
-+
-+/// Where no arena fits any more, the first buffer to fail leaves room for the stacks of the threads that start next.
-+#[cold]
-+#[expect(unsafe_code)]
-+fn may_map_buffer(slices: usize) -> bool {
-+    const ROOM: usize = 16 << 20;
-+    // So large a buffer usually leaves that much when it fails, a
-```
-
-**File**: `src/malloc/block.rs` (modified, +1/-0)
-```diff
-@@ -198,6 +198,7 @@ fn collect_and_retry(size: usize, zero: bool, heap: Target, align: usize) -> *mu
- 
- #[cold]
- pub(crate) fn out_of_memory(size: usize) -> *mut c_void {
-+    arena::HAS_FAILED.set(true);
-     report::warn(format_args!("cannot allocate {size} bytes"));
-     fail(ENOMEM)
- }
-```
-
-**File**: `src/malloc/free.rs` (modified, +11/-1)
-```diff
-@@ -135,7 +135,7 @@ fn free_elsewhere(address: usize, page: &'static Page, index: u16) {
-     if !page.has_remote.load(SeqCst) {
-         page.has_remote.swap(true, SeqCst);
-     }
--    // In this order: a sweep lists the page with a plain store before it sets the flag.
-+    // In this order: a sweep lists the page before it sets the flag.
-     let (is_swept, list) = (page.is_swept.load(SeqCst), page.published_list());
-     let may_move = match kind {
-         _ if matches!(list, List::NONE | List::HELD | List::CURRENT) => false,
-@@ -200,6 +200,16 @@ fn is_adopted_for_one_block(slab: Slab) -> bool {
-     orphans::blocks_worth_adopting(slab) == 1
- }
- 
-+/// For a shard of a thread that ends, and so never moves on.
-+pub(crate) fn list_put_off(shard: &Shard) {
-+    for page in shard.last_foreign.iter().filter_map(|it| it.take()) {
-+        let list = page.published_list();
-+        if list.is_of_orphans() {
-+            did_free_remotely(page, shard.heap(), list);
-+        }
-+    }
-+}
-+
- /// Makes an orphan this thread's, so that the rest of its blocks are freed without atomic operations.
- #[inline]
- fn take_over(page: &'static Page, kind: Kind, heap: &'static Heap) -> Option<Interest> {
-```
-
-**File**: `src/malloc/heap.rs` (modified, +1/-0)
-```diff
-@@ -143,6 +143,7 @@ impl Heap {
-         if !(shard.heap.is(self) && shard.thread.is(thread)) {
-             return;
-         }
-+        crate::free::list_put_off(shard);
-         thread.detach(shard, &orphans::abandon_for_good);
-         let mut link = &self.others;
-         while let Some(other) = link.get() {
-```
-
-**File**: `src/malloc/huge.rs` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ pub(crate) fn allocate(
-     };
-     // The block begins less than a unit into the claim.
-     let claim = match zero && only.is_none() && slices > 1 && !cfg!(bun_asan) {
--        true => arena::zeroed(claim, size + UNIT, align),
-+        true => arena::zeroed(claim, size + UNIT, align)?,
-         false => claim,
-     };
-     // Buffers that all start on a system page compete for the same cache sets.
-```
-
----
-
-### Incident Patch 2: `5c59d76b` (2026-12-10)
-**Commit Message**: malloc: lazy zeroing, out-of-memory recovery and deadlock fixes (#50361)
-
-### What does this PR do?
-
-Follow-up to https://github.com/oven-sh/bun/pull/50355.
-
-**Zeroed memory stays untouched**
-
-- A reused zeroed block over 512 KiB is not paged in. Linux clears only
-the pages that do not read as zeros, and macOS maps a new block if most
-of it is not resident. Cycling 128 untouched 1 MiB blocks takes 0 MB
-instead of 128, and clearing filled ones takes about 10% longer. Linux
-does not use `mincore`, which systemd's `@system-service` filter kills.
-- On macOS a purge clears resident pages first, so `calloc` need not
-touch them later.
-
-**Out of memory**
-
-- Under a commit limit, a compiled program's object heap asks for a full
-collection about 5% before the limit, and stops 3 to 4% before it, so
-that the collector has room.
-- A block of 4 KiB or more that finds no slice goes in a gap between
-larger ones.
-- A refused commit is retried without look-ahead, and on slices that may
-be committed already.
-- On Windows, a compiled program's object heap waits out a brief refusal
-again. If it reaches a limit that stays despite that collection, it
-waits 1.6 s once, and the limit is remembered until a 
-
-**File**: `src/crash_handler/compiled_frames.rs` (modified, +9/-7)
-```diff
-@@ -21,7 +21,8 @@ unsafe extern "C" {
- }
- 
- const SECONDS_TO_DESCRIBE_FRAMES: u32 = 2;
--const OBJECT_NAME: &[u8] = b"aot";
-+/// The object of a frame in compiled code, as the link of a crash report names it.
-+pub(crate) const OBJECT_NAME: &[u8] = b"aot";
- const ID_DIGITS_IN_REPORT: usize = 16;
- 
- /// The start of a build ID, as a report has it.
-@@ -33,12 +34,13 @@ fn own_short_build_id() -> Option<ShortBuildId> {
-     Some(digits)
- }
- 
--/// The object of a frame in compiled code, as the link of a crash report names it.
--pub(crate) fn object_name(names_build: bool) -> Box<[u8]> {
--    match own_short_build_id().filter(|_| names_build) {
--        Some(id) => [OBJECT_NAME, &id[..]].concat().into_boxed_slice(),
--        None => Box::from(OBJECT_NAME),
--    }
-+/// For the first such frame.
-+pub(crate) fn object_name_with_build() -> Option<[u8; OBJECT_NAME.len() + ID_DIGITS_IN_REPORT]> {
-+    let mut name = [0; OBJECT_NAME.len() + ID_DIGITS_IN_REPORT];
-+    let (object, build) = name.split_at_mut(OBJECT_NAME.len());
-+    object.copy_from_slice(OBJECT_NAME);
-+    build.copy_from_slice(&own_short_build_id()?);
-+    Some(name)
- }
- 
- pub(crate) fn offset_in_code(address: usize) -> Option<i32> {
-```
-
-**File**: `src/crash_handler/lib.rs` (modified, +22/-34)
-```diff
-@@ -234,7 +234,8 @@ pub mod debug {
-             if !self.address_map.contains_key(&m.base_address) {
-                 let obj_di = Box::new(Module {
-                     base_address: m.base_address,
--                    name: m.name,
-+                    // SAFETY: an object with a frame on the stack is loaded.
-+                    name: unsafe { m.name() }.into(),
-                 });
-                 self.address_map.insert(m.base_address, obj_di);
-             }
-@@ -314,8 +315,9 @@ pub mod debug {
- 
-     #[cfg(not(any(target_vendor = "apple", windows)))]
-     fn lookup_module_name_dl(address: usize) -> Option<Box<[u8]>> {
--        bun_sys::elf::find_loaded_module(address)
--            .map(|m| bun_paths::basename(&m.name).to_vec().into_boxed_slice())
-+        let module = bun_sys::elf::find_loaded_module(address)?;
-+        // SAFETY: an object with a frame on the stack is loaded.
-+        Some(bun_paths::basename(unsafe { module.name() }).into())
-     }
- 
-     #[cfg(target_vendor = "apple")]
-@@ -2607,21 +2609,19 @@ mod draft {
-         "unknown"
-     };
- 
--    struct StackLine {
-+    struct StackLine<'a> {
-         address: i32,
-         // None -> from bun.exe
--        object: Option<Box<[u8]>>,
--        // Box<[u8]> rather than a borrowed slice into caller's `name_bytes`,
--        // since the only caller writes into a stack buffer and the value is consumed immediately.
-+        object: Option<&'a [u8]>,
-     }
- 
--    impl StackLine {
-+    impl<'a> StackLine<'a> {
-         /// `None` implies the trace is not known.
--        fn from_address(addr: usize, name_bytes: &mut [u8]) -> Option<StackLine> {
-+        fn from_address(addr: usize, name_bytes: &'a mut [u8]) -> Option<StackLine<'a>> {
-             if let Some(address) = crate::compiled_frames::offset_in_code(addr.saturating_sub(1)) {
-                 return Some(StackLine {
-                     address,
--                    object: Some(crate::compiled_frames::object_name(false)),
-+                    object: Some(crate::compiled_frames::OBJECT_NAME),
-                 });
-             }
- 
-@@ -2646,8 +2646,8 @@ mod draft {
- 
-                     object: if name != image_path.as_slice() {
-                         let basename = bun_paths::basename(name);
--                        Some(Box::<[u8]>::from(
--                            &*strings::convert_utf16_to_utf8_in_buffer(name_bytes, basename),
-+                        Some(&*strings::convert_utf16_to_utf8_in_buffer(
-+                            name_bytes, basename,
-                         ))
-                     } else {
-                         None
-@@ -2727,7 +2727,10 @@ mod draft {
-             }
-         }
- 
--        fn write_encoded(self_: Option<&StackLine>, writer: &mut impl Write) -> crate::Result<()> {
-+        fn write_encoded(
-+            self_: Option<&StackLine<'_>>,
-+            writer: &mut impl Write,
-+        ) -> crate::Result<()> {
-             let Some(known) = self_ else {
-                 writer.write_all(b"_")?;
-                 return Ok(());
-@@ -2784,14 +2787,14 @@ mod draft {
- 
-         let mut name_bytes: [u8; 1024] = [0; 1024];
- 
--        let mut names_build = true;
-+        let mut name_with_build = crate::compiled_frames::object_name_with_build();
-         for &addr in opts.trace {
-             let mut line = StackLine::from_address(addr, &mut name_bytes);
-             let is_compiled =
-                 crate::compiled_frames::offset_in_code(addr.saturating_sub(1)).is_some();
--            if let Some(line) = line.as_mut().filter(|_| is_compiled && names_build) {
--                line.object = Some(crate::compiled_frames::object_name(true));
--                names_build = false;
-+            let name = name_with_build.take_if(|_| is_compiled);
-+            if let (Some(line), Some(name)) = (&mut line, &name) {
-+                line.object = Some(name);
-             }
-             StackLine::write_encoded(line.as_ref(), writer)?;
-         }
-@@ -3007,23 +3010,8 @@ mod draft {
-                 cmd_line.const_slice().as_ptr().cast(),
-                 core::ptr::null(),
-             ];
--            // SAFETY: fork is async-signal-safe; we're already in the crash path
--            let result = unsafe { libc::fork() };
--            match result {
--                // child
--                0 => {
--                    let _ = bun_sys::close(bun_sys::Fd::stdin());
--                    let _ = bun_sys::close(bun_sys::Fd::stdout());
--                    // SAFETY: argv is NUL-terminated array of NUL-terminated strings; environ is the
--                    // process environment block
--                    unsafe {
--                        libc::execve(argv[0], argv.as_ptr(), bun_core::c_environ());
--                    }
--                    Global::_exit(0);
--                }
--                // success and failure cases: ignore the result
--                _ => {}
--            }
-+            // SAFETY: argv is a NULL-terminated array of NUL-terminated strings.
-+            unsa
-```
-
-**File**: `src/jsc/VM.rs` (modified, +4/-1)
-```diff
-@@ -15,6 +15,7 @@ unsafe extern "C" {
-     safe fn JSC__VM__reportExtraMemoryAllocated(vm: &VM, owner: JSValue, size: usize);
-     safe fn JSC__VM__shrinkFootprint(vm: &VM);
-     safe fn JSC__VM__runGC(vm: &VM, sync: bool) -> usize;
-+    safe fn Bun__zeroStackBelow();
-     safe fn JSC__VM__heapSize(vm: &VM) -> usize;
-     safe fn JSC__VM__heapCapacity(vm: &VM) -> usize;
-     safe fn JSC__VM__extraMemorySize(vm: &VM) -> usize;
-@@ -76,7 +77,9 @@ impl VM {
-     }
- 
-     pub fn run_gc(&self, sync: bool) -> usize {
--        JSC__VM__runGC(self, sync)
-+        Bun__zeroStackBelow();
-+        // A tail call would put its frame above what was zeroed.
-+        core::hint::black_box(JSC__VM__runGC(self, sync))
-     }
- 
-     pub(crate) fn heap_size(&self) -> usize {
-```
-
-**File**: `src/jsc/bindings/BunAOTRuntime.cpp` (modified, +29/-2)
-```diff
-@@ -97,15 +97,42 @@ void initializeCellCage()
-         exitForCageError(result.error());
- }
- 
--void requireCellCage()
-+static constinit thread_local bool threadCreatesVMs = false;
-+static constinit thread_local JSC::Heap* heapInCage = nullptr;
-+
-+#if ENABLE(AOT)
-+// Asks for a collection at the next allocation that may run one. Failing this one instead would end the process where none may.
-+static bool collectSoon()
-+{
-+    if (heapInCage)
-+        heapInCage->cage().didFindNoRoomWithoutCollecting();
-+    // JSCWarmUpCage stands down when it is refused, and then its VM's thread gets here.
-+    return threadCreatesVMs;
-+}
-+#endif
-+
-+void willCreateVM()
-+{
-+    threadCreatesVMs = true;
-+}
-+
-+void leaveCellCage()
-+{
-+    heapInCage = nullptr;
-+}
-+
-+void requireCellCage(JSC::VM& vm)
- {
-+    // Also for a Worker that runs without the image.
-+    heapInCage = &vm.heap;
- #if ENABLE(AOT)
-     const JSC::AOT::Image* image = JSC::AOT::Image::current();
-     if (!image || image->header().options.useWideReferences())
-         return;
-     if (auto result = JSC::MarkedBlockCage::require(); !result)
-         exitForCageError(result.error());
--    mi_let_exclusive_arenas_fail();
-+    static constexpr auto onLowMemory = &collectSoon;
-+    mi_let_exclusive_arenas_fail(&onLowMemory);
- #endif
- }
- 
-```
-
-**File**: `src/jsc/bindings/ZigGlobalObject.cpp` (modified, +6/-2)
-```diff
-@@ -282,7 +282,9 @@ void noteImportCallForLint(Zig::GlobalObject*);
- // BunAOTRuntime.cpp
- namespace Bun {
- void initializeCellCage();
--void requireCellCage();
-+void requireCellCage(JSC::VM&);
-+void leaveCellCage();
-+void willCreateVM();
- void saveBackEndOptionDefaults();
- void discardBackEndOptionsOfEnvironment();
- }
-@@ -704,6 +706,7 @@ const JSC::GlobalObjectMethodTable& methodTableOfProgram(int32_t executionContex
- extern "C" JSC::JSGlobalObject* Zig__GlobalObject__create(int32_t executionContextId, bool miniMode, bool evalMode, WorkerKind workerKind)
- {
-     auto heapSize = miniMode ? JSC::HeapType::Small : JSC::HeapType::Large;
-+    Bun::willCreateVM();
-     RefPtr<JSC::VM> vmPtr = JSC::VM::tryCreate(heapSize);
-     if (!vmPtr) [[unlikely]] {
-         BUN_PANIC("Failed to allocate JavaScriptCore Virtual Machine. Did your computer run out of memory? Or maybe you compiled Bun with a mismatching libc++ version or compiler?");
-@@ -775,7 +778,7 @@ extern "C" JSC::JSGlobalObject* Zig__GlobalObject__create(int32_t executionConte
-         }
-     };
- 
--    Bun::requireCellCage();
-+    Bun::requireCellCage(vm);
-     auto* globalObject = createGlobalObject();
-     if (!globalObject) [[unlikely]] {
-         BUN_PANIC("Failed to allocate JavaScript global object. Did your computer run out of memory?");
-@@ -5113,6 +5116,7 @@ extern "C" void Bun__GlobalObject__clearExceptionsForExit(Zig::GlobalObject* glo
- static void destroyVM(JSC::VM& vm)
- {
-     auto identifier = vm.identifier();
-+    Bun::leaveCellCage();
-     vm.heap.collectNow(JSC::Sync, JSC::CollectionScope::Full);
-     // Every JSLockHolder still on the native stack (process.exit() from inside a JS callback,
-     // the worker thread's manual API lock) holds a RefPtr<VM> that will never destruct because
-```
-
-**File**: `src/jsc/bindings/ZigSourceProvider.cpp` (modified, +6/-0)
-```diff
-@@ -35,6 +35,11 @@ RefPtr<JSC::CachedBytecode> ResolvedSourceBytecode::take()
-     return bytecode;
- }
- 
-+// BunAOTRuntime.cpp
-+namespace Bun {
-+void willCreateVM();
-+}
-+
- namespace Zig {
- 
- using SourceOrigin = JSC::SourceOrigin;
-@@ -177,6 +182,7 @@ JSC::VM& vmForBytecodeCache()
- {
-     if (!s_vmForBytecodeCache) {
-         const auto heapSize = JSC::HeapType::Small;
-+        Bun::willCreateVM();
-         auto vmPtr = JSC::VM::tryCreate(heapSize);
-         vmPtr->refSuppressingSaferCPPChecking();
-         s_vmForBytecodeCache = vmPtr.get();
-```
-
-**File**: `src/jsc/bindings/bindings.cpp` (modified, +14/-1)
-```diff
-@@ -5492,7 +5492,18 @@ JSC::EncodedJSValue JSC__JSValue__toError_(JSC::EncodedJSValue JSValue0)
- 
- #pragma mark - JSC::VM
- 
--size_t JSC__VM__runGC(JSC::VM* vm, bool sync)
-+// sanitizeStack only clears below the frames that call it, and those have slots that they never write,
-+// like the argument home space on Windows x64. A cell's address left there keeps the cell alive.
-+extern "C" NEVER_INLINE SUPPRESS_ASAN void Bun__zeroStackBelow()
-+{
-+    // The frames down to the collector take 2.3 KB in a debug build.
-+    volatile uintptr_t words[3584 / sizeof(uintptr_t)];
-+    for (auto& word : words)
-+        word = 0;
-+}
-+
-+// Its frame has to lie on what VM::run_gc() zeroed.
-+NEVER_INLINE size_t JSC__VM__runGC(JSC::VM* vm, bool sync)
- {
-     JSC::JSLockHolder lock(vm);
- 
-@@ -5511,12 +5522,14 @@ size_t JSC__VM__runGC(JSC::VM* vm, bool sync)
-         // A compilation that is under way, or done and not installed yet, holds the values it was started with.
-         vm->heap.completeAllJITPlans();
-         vm->heap.deleteAllUnlinkedCodeBlocks(JSC::PreventCollectionAndDeleteAllCode);
-+        Bun__zeroStackBelow();
-         vm->heap.collectNow(JSC::Sync, JSC::CollectionScope::Full);
- #if IS_MALLOC_DEBUGGING_ENABLED && OS(DARWIN)
-         malloc_zone_pressure_relief(nullptr, 0);
- #endif
-     } else {
-         vm->heap.deleteAllUnlinkedCodeBlocks(JSC::DeleteAllCodeIfNotCollecting);
-+        Bun__zeroStackBelow();
-         vm->heap.collectSync(JSC::CollectionScope::Full);
-     }
- 
-```
-
-**File**: `src/malloc/README.md` (modified, +6/-3)
-```diff
-@@ -54,16 +54,19 @@ The scavenger's thread purges slices that stay free, within `purge_delay`. A thr
- the free parts of the others (`sweep.rs`). Sweeps skip the orphans that are already swept, and the threads that have not woken
- since their last sweep. So a remote free in such a page always moves or posts it.
- 
--On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. On macOS only
--memory that was never used does. Mapping over part of an arena there is no substitute: the old pages stay in their VM object, and
-+On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. macOS keeps
-+the contents until it needs the memory, so there a purge first clears what is resident. A huge zeroed block that is mostly not
-+resident gets a mapping of its own there. On Linux only its pages that do not read as zeros are cleared.
-+Mapping over part of an arena is no substitute: the old pages stay in their VM object, and
- `MADV_FREE_REUSABLE` silently does nothing for an object that two map entries share.
- 
- A purge of many slices also discards their bitmaps and page records. They stay mapped, and a stale reference reads
- zeros. The records of heaps and threads are only kept for reuse.
- 
- ## Running out of address space
- 
--An allocation that fails is tried once more after a collection.
-+A block of 4 KiB or more that finds no slice goes in a gap between larger ones. An allocation that still fails is tried once
-+more after a collection.
- 
- 4 MiB of the first arena are kept for slabs, and used when nothing else is left. JavaScript can catch the failure of a large
- buffer, and the garbage collector then needs small blocks that it cannot do without. They stay committed, so that a
-```
-
----
-
-### Incident Patch 3: `a3a0123c` (2026-12-11)
-**Commit Message**: bun check: fix a crash on a computed key of an invalid type (#50397)
-
-### What does this PR do?
-
-`bun check` crashed with a segmentation fault, and printed no errors, on
-this mistake:
-
-```ts
-declare const keys: unknown[];
-let all;
-for (const key of keys) {
-  all?.toString();
-  all = { [key]: all };
-}
-```
-
-It now reports TS2464 for `key`, like `tsc`.
-
-A member whose name no property can have adds nothing to the type of the
-literal: a computed key of an invalid type, a bigint (`{ 1n: all }`), or
-a private name outside a class. `resolve_spread_symbols` read such a
-member anyway. Here its type has the literal in it, through the loop, so
-the walk never ended. It now leaves such a member out. That also removes
-false circularity errors (TS7022, TS7023) that such a member could cause
-beside a repeated name.
-
-Not new: 1.4.6 crashes too.
-
-Not fixed: `for (const [a, b] of [[{ a }, 1], ["c", 2]]) {}` crashes in
-the same place, for another reason. There the type of the literal really
-contains itself. A limit on how often a literal is entered stopped the
-crash, but made other programs run for more than 30 seconds.
-
-### How did you verify your code works?
-
-- Nine new tests in
-`test/cli/check/lite
-
-**File**: `src/sema/check/expr.rs` (modified, +18/-2)
-```diff
-@@ -5684,6 +5684,23 @@ impl<'p, 's> Checker<'p, 's> {
-         trim_trivia_end(before_signature).ends_with(b"?")
-     }
- 
-+    fn is_assignable_to_key(&mut self, ty: TypeId) -> bool {
-+        let any_key = self.union(&[TypeId::STRING, TypeId::NUMBER, TypeId::SYMBOL]);
-+        self.is_assignable(ty, any_key)
-+    }
-+
-+    /// Whether the member `p` of an object literal has a name that no property can have. It's no part of the literal's type.
-+    pub(super) fn has_invalid_name(&mut self, file: FileId, p: PropId) -> bool {
-+        if self.name_of_literal_member(file, p).is_some() {
-+            return false;
-+        }
-+        let PropKey::Computed(k) = self.hir(file)[p].key else {
-+            return true;
-+        };
-+        let key = self.type_of_expr(file, k);
-+        !self.is_assignable_to_key(key)
-+    }
-+
-     /// `getObjectLiteralIndexInfo` for each of string, number and symbol that's the type of a
-     /// computed name among `run`, some members of an object literal (`checkObjectLiteral`). The
-     /// value type covers every member of `run` with a name of that kind.
-@@ -5710,8 +5727,7 @@ impl<'p, 's> Checker<'p, 's> {
-                 expected[2] = true;
-             } else {
-                 // A key of any other type is an error and contributes nothing.
--                let any_key = self.union(&[TypeId::STRING, TypeId::NUMBER, TypeId::SYMBOL]);
--                expected[0] |= self.is_assignable(key, any_key);
-+                expected[0] |= self.is_assignable_to_key(key);
-             }
-         }
-         if !expected.contains(&true) {
-```
-
-**File**: `src/sema/check/shape.rs` (modified, +4/-2)
-```diff
-@@ -4423,7 +4423,9 @@ impl<'p, 's> Checker<'p, 's> {
-                         }
-                         may_repeat = false;
-                     }
--                    self.resolve_spread_symbols_in(member, is_widening);
-+                    if !self.has_invalid_name(file, p) {
-+                        self.resolve_spread_symbols_in(member, is_widening);
-+                    }
-                 }
-             }
-             TypeData::Synth(shape) => {
-@@ -4495,7 +4497,7 @@ impl<'p, 's> Checker<'p, 's> {
-         let hir = self.hir(file);
-         let prop = &hir[p];
-         match prop.kind {
--            PropKind::Init | PropKind::Shorthand => {
-+            PropKind::Init | PropKind::Shorthand if !self.has_invalid_name(file, p) => {
-                 let member = self.type_of_literal_prop(file, p);
-                 self.resolve_spread_symbols_in(member, is_widening);
-             }
-```
-
-**File**: `test/cli/check/literals-nested-in-one-another.test.ts` (modified, +42/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { expect, test } from "bun:test";
--import { bunExe, tempDir } from "harness";
-+import { bunEnv, bunExe, tempDir } from "harness";
- import { run } from "../../aot/harness/run";
- 
- const tsconfig = JSON.stringify({
-@@ -128,3 +128,44 @@ test("literals nested 300 deep are what they are nested 2 deep", async () => {
-   const [shallow, deep] = await Promise.all([messages(2), messages(300)]);
-   expect(deep).toEqual(shallow);
+ test("as long as a heavy file is left, the others get what fits beside it", async () => {
+   // By time alone the order is a, heavy, b, c, d, e. Two workers: beside the heavy file there is room for one average file, 861 MB.
+-  const trail = await trailOf(
++  const { filesOf } = await trailOf(
+     {
+       a: { milliseconds: 1600, megabytes: 900 },
+-      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "b" },
++      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "a" },
+       b: { milliseconds: 90, megabytes: 862 },
+       c: { milliseconds: 80, megabytes: 400 },
+       d: { milliseconds: 70 },
+@@ -106,15 +118,8 @@ test("as long as a heavy file is left, the others get what fits beside it", asyn
+     "--parallel=2",
+   );
+   // The heavy file begins first, so that nothing large is begun ahead of it. A file without a record counts as light. What fits goes
+-  // by time, and of what does not fit the lightest goes first.
+-  expect(trail.filter(line => line.startsWith("start"))).toEqual([
+-    "start heavy",
+-    "start c",
+-    "start d",
+-    "start e",
+-    "start b",
+-    "start a",
+-  ]);
++  // by time, and of what does not fit the lightest goes first. The second worker is started when the first has a file.
++  expect([filesOf(1), filesOf(2)]).toEqual([["heavy"], ["c", "d", "e", "b", "a"]]);
  });
+ 
+ // `untilEveryThreadIs` reads /proc.
+@@ -132,6 +137,7 @@ test.skipIf(!isLinux)("the process that replaces a worker that waited for room g
+       import { test } from "bun:test";
+       import { existsSync, writeFileSync } from "node:fs";
+       test("largest", () => {
++        writeFileSync("begun", "");
+         while (!existsSync("go")) Bun.sleepSync(1);
+         setTimeout(() => writeFileSync("reported", ""));
+       }, 100_000);`,
+@@ -153,6 +159,13 @@ test.skipIf(!isLinux)("the process that replaces a worker that waited for room g
+     stderr: "pipe",
+   });
+   const letLargestEnd = () => writeFileSync(join(String(dir), "go"), "");
++  const untilThereIs = async (file: string) => {
++    const deadline = performance.now() + 30_000;
++    while (!existsSync(join(String(dir), file))) {
++      if (performance.now() > deadline) throw new Error(`the largest file has not ${file}`);
++      await Bun.sleep(1);
++    }
++  };
+   let stderr = "";
+   let replaced: Promise<void> | undefined;
+   for await (const chunk of proc.stderr.pipeThrough(new TextDecoderStream())) {
+@@ -161,17 +174,16 @@ test.skipIf(!isLinux)("the process that replaces a worker that waited for room g
+     const pids = /\(pass\) pids (\d+) (\d+)[^]*::endgroup::/.exec(stderr);
+     if (!pids) continue;
+     replaced ??= (async ([coordinator, worker]) => {
+-      proc
+```
+
+**File**: `test/cli/hot/hot.test.ts` (modified, +83/-180)
+```diff
+@@ -1,20 +1,11 @@
+ import { spawn } from "bun";
+ import { dlopen } from "bun:ffi";
+ import { beforeEach, expect, it } from "bun:test";
+-import {
+-  copyFileSync,
+-  cpSync,
+-  mkdirSync,
+-  readFileSync,
+-  realpathSync,
+-  renameSync,
+-  rmSync,
+-  unlinkSync,
+-  writeFileSync,
+-} from "fs";
++import { cpSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync } from "fs";
+ import {
+   bunEnv,
+   bunExe,
++  forEachLine,
+   isASAN,
+   isDebug,
+   isLinux,
+@@ -413,124 +404,49 @@ it(
+   timeout,
+ );
+ 
+-it(
+-  "should hot reload when a file is deleted and rewritten",
+-  async () => {
+-    try {
+-      const root = hotRunnerRoot + ".tmp.js";
+-      copyFileSync(hotRunnerRoot, root);
+-      var runner = spawn({
+-        cmd: [bunExe(), "--hot", "run", root],
+-        env: bunEnv,
+-        cwd,
+-        stdout: "pipe",
+-        stderr: "inherit",
+-        stdin: "ignore",
+-      });
+-
+-      var reloadCounter = 0;
+-
+-      async function onReload() {
+-        const contents = readFileSync(root, "utf-8");
+-        rmSync(root);
+-        writeFileSync(root, contents);
+-      }
+-
+-      var str = "";
+-      for await (const line of runner.stdout) {
+-        str += new TextDecoder().decode(line);
+-        var any = false;
+-        if (!/\[#!root\].*[0-9]\n/g.test(str)) continue;
+-
+-        for (let line of str.split("\n")) {
+-          if (!line.includes("[#!root]")) continue;
+-          reloadCounter++;
+-          str = "";
+-
+-          if (reloadCounter === 3) {
+-            runner.unref();
+-            runner.kill();
+-            break;
+-          }
+-
+-          expect(line).toContain(`[#!root] Reloaded: ${reloadCounter}`);
+-          any = true;
+-        }
+-
+-        if (any) await onReload();
+-      }
+-      rmSync(root);
+-      expect(reloadCounter).toBe(3);
+-    } finally {
+-      // @ts-ignore
+-      runner?.unref?.();
+-      // @ts-ignore
+-      runner?.kill?.(9);
+-    }
+-  },
+-  timeout,
+-);
+-
+-it(
+-  "should hot reload when a file is renamed() into place",
+-  async () => {
++it.each<[string, (path: string, contents: string) => void]>([
++  [
++    "deleted and rewritten",
++    (path, contents) => {
++      rmSync(path);
++      writeFileSync(path, contents);
++    },
++  ],
++  [
++    "renamed() into place",
++    (path, contents) => {
++      writeFileSync(path + ".tmpfile", contents);
++      rmSync(path);
++      renameSync(path + ".tmpfile", path);
++    },
++  ],
++])(
++  "should hot reload when a file is %s",
++  async (_, save) => {
+     const root = hotRunnerRoot + ".tmp.js";
+-    copyFileSync(hotRunnerRoot, root);
+-    try {
+-      var runner = spawn({
+-        cmd: [bunExe(), "--hot", "run", root],
+-        env: bunEnv,
+-        cwd,
+-        stdout: "pipe",
+-        stderr: "inherit",
+-        stdin: "ignore",
+-      });
+-
+-      var reloadCounter = 0;
+-
+-      async function onReload() {
+-        const contents = readFileSync(root, "utf-8");
+-        rmSync(root + ".tmpfile", { force: true });
+-        await 1;
+-        writeFileSync(root + ".tmpfile", contents);
+-        await 1;
+-        rmSync(root);
+-        await 1;
+-        renameSync(root + ".tmpfile", root);
+-        await 1;
+-      }
+-
+-      var str = "";
+-      for await (const line of runner.stdout) {
+-        str += new TextDecoder().decode(line);
+-        var any = false;
+-        if (!/\[#!root\].*[0-9]\n/g.test(str)) continue;
+-
+-        for (let line of str.split("\n")) {
+-          if (!line.includes("[#!root]")) continue;
+-          reloadCounter++;
+-          str = "";
+-
+-          if (reloadCounter === 3) {
+-            runner.unref();
+-            runner.kill();
+-            break;
+-          }
+-
+-          expect(line).toContain(`[#!root] Reloaded: ${reloadCounter}`);
+-          any = true;
+-        }
++    const source = readFileSync(hotRunnerRoot, "utf-8");
++    const contentsOf = (saves: number) => `${source}console.write("[#!save] ${saves}\\n");\n`;
++    writeFileSync(root, contentsOf(0));
++    await using runner = spawn({
++      cmd: [bunExe(), "--hot", "run", root],
++      env: bunEnv,
++      cwd,
++      stdout: "pipe",
++      stderr: "inherit",
++      stdin: "ignore",
++    });
+ 
+-        if (any) await onReload();
+-      }
+-      rmSync(root);
+-      expect(reloadCounter).toBe(3);
+-    } finally {
+-      // @ts-ignore
+-      runner?.unref?.();
+-      // @ts-ignore
+-      runner?.kill?.(9);
++    let saves = 0;
++    let runs = 0;
++    for await (const line of forEachLine(runner.stdout)) {
++      if (line.includes("[#!root]")) expect(line).toEndWith(` Reloaded: ${++runs}`);
++      // A save is several changes, so it can run more than once.
++      if (line !== `[#!save] ${saves}`) continue;
++      if (++saves === 3) break;
++      save(root, contentsOf(saves));
+     }
++    expect(saves).toBe(3);
++    expect(runs).toBeGreaterThanOrEqual(3);
+   },
+   timeout,
+ );
+@@ -1315,13 +1231,13 @@ it.each([
+   const source = (run: number, tail: string) => `
+     globalThis.run = ${run};
+     globalThis.kept ??= setIn
+```
+
+**File**: `test/cli/inspect/BunFrontendDevServer.test.ts` (modified, +3/-3)
+```diff
+@@ -1061,13 +1061,13 @@ test("BunFrontendDevServer and HTTPServer domains keep emitting after an inspect
+     const pending = new Map<number, (msg: any) => void>();
+     const firstDevServerEvent = Promise.withResolvers<string>();
+     const firstHttpServerEvent = Promise.withResolvers<string>();
+-    const clientDisconnected = Promise.withResolvers<void>();
++    const clientDisconnected = Promise.withResolvers<string>();
+     ws.addEventListener("message", ({ data }) => {
+       const msg = JSON.parse(String(data));
+       if (msg.id !== undefined) pending.get(msg.id)?.(msg);
+       else if (msg.method?.startsWith("BunFrontendDevServer.")) firstDevServerEvent.resolve(msg.method);
+       else if (msg.method?.startsWith("HTTPServer.")) firstHttpServerEvent.resolve(msg.method);
+-      if (msg.method === "BunFrontendDevServer.clientDisconnected") clientDisconnected.resolve();
++      if (msg.method === "BunFrontendDevServer.clientDisconnected") clientDisconnected.resolve(msg.method);
+     });
+     const send = (method: string) => {
+       const id = nextId++;
+@@ -1101,7 +1101,7 @@ test("BunFrontendDevServer and HTTPServer domains keep emitting after an inspect
+     };
+     // Otherwise it can be the first event of the next session.
+     hmr.close();
+-    await Promise.race([clientDisconnected.promise, timeout]);
++    expect(await Promise.race([clientDisconnected.promise, timeout])).toBe("BunFrontendDevServer.clientDisconnected");
+ 
+     const closed = Promise.withResolvers<void>();
+     ws.addEventListener("close", () => closed.resolve());
+```
+
+**File**: `test/cli/install/bun-install-git-deps.test.ts` (modified, +3/-1)
+```diff
+@@ -4289,7 +4289,9 @@ for (const linker of ["hoisted", "isolated"] as const) {
+       );
+     }
+     // It's a separate file, so editing one doesn't edit the other.
+-    expect(lstatSync(join(checkout, "to-a-file.js")).ino).not.toBe(lstatSync(join(checkout, "index.js")).ino);
++    // A number rounds the ids of NTFS from 2 ** 53 on.
++    const inode = (name: string) => lstatSync(join(checkout, name), { bigint: true }).ino;
++    expect(inode("to-a-file.js")).not.toBe(inode("index.js"));
+     // nothing that git or the install needed on the way is left beside the bare clone and the checkout
+     expect(readdirSync(cache).filter(entry => !entry.endsWith(".git") && !entry.startsWith("@G@"))).toEqual([]);
+     expect(exitCode).toBe(0);
+```
+
+**File**: `test/cli/lint/lint.test.ts` (modified, +2/-0)
+```diff
+@@ -10,6 +10,7 @@ import {
+   isMusl,
+   isWindows,
+   normalizeBunSnapshot,
++  reservePids,
+   runCommandMaxRSS,
+   tempDir,
+   withoutAsanQuarantine,
+@@ -13851,6 +13852,7 @@ foo(b)
+         const pid = Number(readFileSync(file, "utf8"));
+         try {
+           expect(isRunning(pid)).toBe(true);
++          reservePids(pid);
+           proc.kill("SIGKILL");
+           await proc.exited;
+           expect(await until(() => !isRunning(pid))).toBe(true);
+```
+
+**File**: `test/cli/run/filter-workspace.test.ts` (modified, +4/-8)
+```diff
+@@ -8,6 +8,7 @@ import {
+   isWindows,
+   makeTreeSync,
+   MAX_PATH_BYTES,
++  reservePids,
+   runBunInstall,
+   tempDir,
+   tempDirWithFiles,
+@@ -1283,6 +1284,7 @@ describe.skipIf(!isWindows).each([
+           throw new Error(`leaf never wrote pidfile; stderr:\n${stderr}`);
+         }
+         expect(isAlive(leafPid)).toBe(true);
++        reservePids(leafPid);
+ 
+         // TerminateProcess on the parent — same effect as the second Ctrl+C
+         // (default handler) or the first Ctrl+C's abort() path once the direct
+@@ -1417,13 +1419,13 @@ describe("output timing", () => {
+       }),
+       "packages/late/late.js": `
+         const child = Bun.spawn({
+-          cmd: [process.execPath, "-e", "await Bun.sleep(30_000); console.log('late-line')"],
++          // 30 s, or until the test removes the folder.
++          cmd: [process.execPath, "-e", "for (let i = 0; i < 1500 && fs.existsSync('late.js'); i++) await Bun.sleep(20); console.log('late-line')"],
+           stdio: ["ignore", "inherit", "inherit"],
+           // Windows: keep the child out of this process's kill-on-close job.
+           detached: true,
+         });
+         child.unref();
+-        await Bun.write("pid.txt", String(child.pid));
+         console.log("early-line");
+       `,
+     });
+@@ -1438,12 +1440,6 @@ describe("output timing", () => {
+       stderr: "pipe",
+     });
+     const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
+-    // Reap the pipe-holding child so nothing outlives the test. Guard the pid:
+-    // kill(0) would signal this whole process group.
+-    try {
+-      const pid = Number(await Bun.file(join(String(dir), "packages", "late", "pid.txt")).text());
+-      if (Number.isInteger(pid) && pid > 0) process.kill(pid, "SIGKILL");
+-    } catch {}
+     expect(stdout).toContain("early-line");
+     expect(stdout).toContain("Exited with code 0");
+     // The run ends when the script exits; the child's much later write goes to
+```
+
+**File**: `test/cli/run/multi-run.test.ts` (modified, +5/-16)
+```diff
+@@ -969,13 +969,13 @@ describe.concurrent("timing edge cases", () => {
+     using dir = tempDir("mr-late-output", {
+       "late.js": `
+         const child = Bun.spawn({
+-          cmd: [process.execPath, "-e", "await Bun.sleep(30_000); console.log('late-line')"],
++          // 30 s, or until the test removes the folder.
++          cmd: [process.execPath, "-e", "for (let i = 0; i < 1500 && fs.existsSync('late.js'); i++) await Bun.sleep(20); console.log('late-line')"],
+           stdio: ["ignore", "inherit", "inherit"],
+           // Windows: keep the child out of this process's kill-on-close job.
+           detached: true,
+         });
+         child.unref();
+-        await Bun.write("pid.txt", String(child.pid));
+         console.log("early-line");
+       `,
+       "package.json": JSON.stringify({
+@@ -991,12 +991,6 @@ describe.concurrent("timing edge cases", () => {
+     const r = await runMulti(["run", "--sequential", "late", "other"], String(dir), {
+       BUN_FEATURE_FLAG_NO_ORPHANS: undefined,
+     });
+-    // Reap the pipe-holding child so nothing outlives the test. Guard the pid:
+-    // kill(0) would signal this whole process group.
+-    try {
+-      const pid = Number(await Bun.file(path.join(String(dir), "pid.txt")).text());
+-      if (Number.isInteger(pid) && pid > 0) process.kill(pid, "SIGKILL");
+-    } catch {}
+     expectPrefixed(r.stdout, "late", "early-line");
+     expectPrefixed(r.stdout, "other", "other-ran");
+     // The run ends when the script exits; the child's much later write goes to
+@@ -1038,12 +1032,13 @@ describe.concurrent("timing edge cases", () => {
+     using dir = tempDir("mr-abort-late", {
+       "bg.js": `
+         const child = Bun.spawn({
+-          cmd: [process.execPath, "-e", "await Bun.sleep(30_000)"],
++          // 30 s, or until the test removes the folder.
++          cmd: [process.execPath, "-e", "for (let i = 0; i < 1500 && fs.existsSync('bg.js'); i++) await Bun.sleep(20)"],
+           stdio: ["ignore", "inherit", "inherit"],
+           detached: true,
+         });
+         child.unref();
+-        await Bun.write("ready.txt", String(child.pid));
++        await Bun.write("ready.txt", "");
+       `,
+       "fail.js": `
+         while (!(await Bun.file("ready.txt").exists())) await Bun.sleep(10);
+@@ -1060,12 +1055,6 @@ describe.concurrent("timing edge cases", () => {
+     const r = await runMulti(["run", "--parallel", "fail", "bg"], String(dir), {
+       BUN_FEATURE_FLAG_NO_ORPHANS: undefined,
+     });
+-    // Reap the pipe-holding child so nothing outlives the test. Guard the pid:
+-    // kill(0) would signal this whole process group.
+-    try {
+-      const pid = Number(await Bun.file(path.join(String(dir), "ready.txt")).text());
+-      if (Number.isInteger(pid) && pid > 0) process.kill(pid, "SIGKILL");
+-    } catch {}
+     expectExited(r.stderr, "fail", 1);
+     expect(r.exitCode).toBe(1);
+     // Waiting out the child's 30s sleep means the abort bypass regressed.
+```
+
+**File**: `test/cli/run/no-orphans.test.ts` (modified, +3/-1)
+```diff
+@@ -1,6 +1,6 @@
+ import { dlopen, FFIType } from "bun:ffi";
+ import { describe, expect, setDefaultTimeout, test } from "bun:test";
+-import { bunEnv, bunExe, isLinux, isMusl, isRoot, isWindows, tempDir, type DirectoryTree } from "harness";
++import { bunEnv, bunExe, isLinux, isMusl, isRoot, isWindows, reservePids, tempDir, type DirectoryTree } from "harness";
+ import { chmodSync, readFileSync } from "node:fs";
+ import { setTimeout as sleep } from "node:timers/promises";
+ 
+@@ -115,6 +115,7 @@ async function spawnTree(noOrphans: string | undefined, childScript = "child.js"
+   expect(bunPid).toBeGreaterThan(0);
+   expect(bunPpid).toBe(sh.pid);
+   expect(grandchildPid).toBeGreaterThan(0);
++  reservePids(bunPid, grandchildPid);
+ 
+   return { sh, bunPid, grandchildPid };
+ }
+@@ -1042,6 +1043,7 @@ async function spawnTreeWindows(argv: readonly string[], extraEnv: NodeJS.Dict<s
+     } catch {}
+     if (leafPid === 0) await sleep(25);
+   }
++  if (leafPid > 0) reservePids(leafPid);
+   return {
+     bun,
+     leafPid,
+```
+
+---
+
+### Incident Patch 2: `2d72f6a7` (2026-12-14)
+**Commit Message**: test: fix flakes in the install, AOT and Windows ARM tests (#50565)
+
+### What does this PR do?
+
+Fixes the causes of nineteen flakes, seven of them on Windows 11
+aarch64. Only tests change.
+
+| test | cause | failures before → after |
+|---|---|---|
+| `build-scaling-4` (macOS) | wrote a line to a command that does not
+wait for one and had ended (`EPIPE`) | forced, 40/40 → 0/40 |
+| `aot/under-zombie-mode` | read a large cell after the allocator had it
+back. It now checks that nothing of what the cell held is left, and
+fails 500/500 with the mode off. Its stack clearing is gone | 15/3,000 →
+0/10,000 |
+| `jsonl-parse-chunk-utf8` | timed 2.7 MB, so the time went by the
+memory traffic of other processes. It now takes 90 KB, and no allocator
+switch. Same bound of 2.25. 1.4.4 reads over 6 instead of 3.1 to 5.4 |
+never over the bound here. The ratio: 0.93 to 1.98 → 1.25 to 1.39, also
+with AVX-512 VBMI2 |
+| `bun-add`, `symlink-path-traversal` | dripped a tarball that fits in
+one read of the client, which then does not stream it. It is larger than
+a read now, as in `bun-install-streaming-extract` | 3/400 → 0/400 on
+Windows. 6 tests → 0 with a client that reads late |
+| `compile-trim-remove` | t
+
+**File**: `test/aot/analysis-scaling/measure-check.ts` (modified, +77/-9)
+```diff
+@@ -1,8 +1,16 @@
++import { dlopen, ptr } from "bun:ffi";
+ import { bunEnv, bunExe } from "harness";
+ import { join } from "path";
+ import { declare } from "../harness/capabilities";
+-import { memoryLimit } from "../harness/memory-limit";
+-import { measureHere, notCounted, openInstructionCounter, sayOnce, type Measured } from "./measure-here";
++import { endAtMemoryLimit, memoryLimit } from "../harness/memory-limit";
++import {
++  measureHere,
++  notCounted,
++  openInstructionCounter,
++  runOnceUnmeasured,
++  sayOnce,
++  type Measured,
++} from "./measure-here";
+ 
+ export { openInstructionCounter } from "./measure-here";
+ 
+@@ -52,13 +60,73 @@ export async function measureCommand(
+   killAfter = killAfterMilliseconds,
+   env: Record<string, string | undefined> = bunEnv,
+   expectedExitCode = 0,
+-): Promise<{ instructions?: number; stdout: string; stderr: string }> {
+-  const { instructions, stdout, stderr } = accepted(
+-    command,
+-    expectedExitCode,
+-    await measureHere(cwd, command, killAfter, env),
+-  );
+-  return { instructions, stdout, stderr };
++): Promise<Pick<Measured, "instructions" | "processorMicroseconds" | "stdout" | "stderr">> {
++  const run = await measureHere(cwd, command, killAfter, env);
++  const { instructions, stdout, stderr } = accepted(command, expectedExitCode, run);
++  return { instructions, processorMicroseconds: run.processorMicroseconds, stdout, stderr };
++}
 +
-+const invalidType = "error TS2464: A computed property name must be of type 'string', 'number', 'symbol', or 'any'.";
-+const bigint = "error TS1539: A 'bigint' literal cannot be used as a property name.";
-+const privateName = "error TS18016: Private identifiers are not allowed outside class bodies.";
-+const repeatedName = "error TS1117: An object literal cannot have multiple properties with the same name.";
-+const inLoop = (literal: string) => `declare const keys: unknown[]; let all;
-+for (const key of keys) { all?.toString(); all = ${literal}; }
-+export {};
-+`;
-+// To read the last member would be a cycle.
-+const besideRepeatedNames = (name: string) => `declare const key: unknown; let y: { a?: number } | { z: string };
-+const x = (y = { a: 1, a: 2, ${name}: { get b() { return x; } } });
-+export {};
-+`;
++/** What `/usr/bin/time -l` prints at the end of a process, so far. A thread's part is added when it leaves its processor, so none may be running. */
++function instructionsOnMacOS(pid: number) {
++  const { proc_pidinfo, proc_pid_rusage } = dlopen("/usr/lib/libSystem.B.dylib", {
++    proc_pidinfo: { args: ["i32", "i32", "u64", "ptr", "i32"], returns: "i32" },
++    proc_pid_rusage: { args: ["i32", "i32", "ptr"], returns: "i32" },
++  }).symbols;
++  const PROC_PIDTASKINFO = 4,
++    pti_numrunning = 22,
++    RUSAGE_INFO_V4 = 4,
++    ri_instructions = 31;
++  const task = new Int32Array(24);
++  const usage = new BigUint64Array(37);
++  return async () => {
++    while (proc_pidinfo(pid, PROC_PIDTASKINFO, 0n, ptr(task), task.byteLength) > 0 && task[pti_numrunning] > 0)
++      await Bun.sleep(1);
++    return proc_pid_rusage(pid, RUSAGE_INFO_V4, ptr(usage)) === 0 ? Number(usage[ri_instructions]) : undefined;
++  };
++}
 +
-+test.concurrent.each([
-+  [inLoop("{ [key]: all }"), [`52): ${invalidType}`]],
-+  [inLoop("{ a: { [key]: all } }"), [`57): ${invalidType}`]],
-+  [inLoop("{ a: [{ [key]: all }] }"), [`58): ${invalidType}`]],
-+  [inLoop("{ ...{ a: { [key]: all } } }"), [`62): ${invalidType}`]],
-+  [inLoop("{ 1n: all }"), [`52): ${bigint}`]],
-+  [inLoop("{ a: [{ 1n: all }] }"), [`58): ${bigint}`]],
-+  [inLoop("{ #x: all }"), [`52): ${privateName}`]],
-+  [besideRepeatedNames("[key]"), [`24): ${repeatedName}`, `30): ${invalidType}`]],
-+  [besideRepeatedNames("1n"), [`24): ${repeatedName}`, `30): ${bigint}`]],
-+])("a member whose name no property can have is no part of a literal (%#)", async (source, errors) => {
-+  using dir = tempDir("check-literals-nested-in-one-another", {
-+    "tsconfig.json": JSON.stringify({
-+      compilerOptions: { ...JSON.parse(tsconfig).compilerOptions, noImplicitAny: true },
-+    }),
-+    "a.ts": source,
++/** As `measureCommand`, from the first line that the command prints to the second. It reads a byte after each. Throws where nothing counts. */
++export async function measureBetweenLines(cwd: string, command: string[], killAfter = killAfterMilliseconds) {
++  const isDarwin = process.platform === "darwin";
++  if (isDarwin) await runOnceUnmeasured(cwd, command, killAfter, bunEnv);
++  await using child = Bun.spawn({
++    cmd: isDarwin ? command : ["/bin/sh", "-c", 'read line; exec "$0" "$@"', ...command],
++    cwd,
++    env: bunEnv,
++    stdin: "pipe",
++    stdout: "pipe",
++    stderr: "pipe",
++    timeout: killAfter,
++    killSignal: "SIGKILL",
 +  });
-+  const command = [bunExe(), "check", "--no-pretty"];
-+  const { stdout, stderr, exitCode } = await run(command, String(dir), { ...bunEnv, NO_COLOR: "1" });
-+  const actual = stdout.split("\n").filter(line => line.includes("error TS"));
-+  expect({ errors: actual, stderr: exitCode === 1 ? "" : stderr, exitCode }).toEqual({
-+    errors: errors.map(error => `a.ts(2,${error}`),
-+    stderr: "",
-+    exitCode: 1,
++  using held = endAtMemoryLimit(child);
++  const close = isDarwin ? undefined : openInstructionCounter(child.pid);
++  using _ = { [Symbol.dispose]: () => close?.() };
++  const readNow = isDarwin ? instructionsOnMacOS(child.pid) : close?.readNow;
++  // A child that is gone is reported below, by how it ended.
++  const goOn = async () => void (child.stdin.write("\n"), await child.stdin.flush());
++  if (!isDarwin) await goOn();
++  const stderr = child.stderr.text();
++  const readings: (number | undefined)[] = [];
++  let stdout = "";
++  for await (const chunk of child.stdout.pipeThrough(new TextDecoderStream())) {
++    stdout += chunk;
++    if (!chunk.endsWith("\n")) continue;
++    readings.push(await readNow?.());
++    await goOn().catch(() => {});
++  }
++  accepted(command, 0, {
++    peakBytes: 0,
++    stdout,
++    stderr: await stderr,
++    exitCode: await child.exited,
++    signalCode: child.signalCode,
++    exceededMemoryLimit: held.exceeded,
 +  });
-+});
++  const [first, second] = readings;
++  if (readings.length !== 2 || stdout.split("\n").length !== 3 || !first || !second)
++    throw new Error(`${command.join(" ")}: counted ${readings.join(", ")} at the lines of\n${stdout}`);
++  return second - first;
+ }
+ 
+ /**
+```
+
+**File**: `test/aot/analysis-scaling/measure-here.ts` (modified, +12/-3)
+```diff
+@@ -61,6 +61,7 @@ export function sayOnce(line: string) {
+ 
+ export type Measured = {
+   instructions?: number;
++  processorMicroseconds?: number;
+   /** On Linux never less than the most that this process has had resident: see `measureCommandWithMemory` of ./measure-check.ts. */
+   peakBytes: number;
+   stdout: string;
+@@ -79,7 +80,12 @@ function fileOf(path: string) {
+   const stats = statSync(path, { throwIfNoEntry: false });
+   return stats ? `${stats.dev}:${stats.ino}:${stats.mtimeMs}` : path;
+ }
+-async function runOnceUnmeasured(cwd: string, cmd: string[], timeout: number, env: Record<string, string | undefined>) {
++export async function runOnceUnmeasured(
++  cwd: string,
++  cmd: string[],
++  timeout: number,
++  env: Record<string, string | undefined>,
++) {
+   const file = fileOf(cmd[0]);
+   if (filesThatHaveRun.has(file)) return;
+   filesThatHaveRun.add(file);
+@@ -120,14 +126,17 @@ export async function measureHere(
+   });
+   // Several commands are measured at once. On Linux the shell becomes the command, so the child is what holds the memory.
+   using held = endAtMemoryLimit(child);
+-  const readInstructions = isDarwin || isWindows ? undefined : openInstructionCounter(child.pid);
+-  child.stdin.write("\n");
++  const waitsForLine = !isDarwin && !isWindows;
++  const readInstructions = waitsForLine ? openInstructionCounter(child.pid) : undefined;
++  // Any other child can be gone by now.
++  if (waitsForLine) child.stdin.write("\n");
+   child.stdin.end();
+   const [stdout, stderr, exitCode] = await Promise.all([child.stdout.text(), child.stderr.text(), child.exited]);
+   return {
+     instructions: isDarwin
+       ? Number(/(\d+)\s+instructions retired/.exec(stderr)?.[1]) || undefined
+       : readInstructions?.(),
++    processorMicroseconds: Number(child.resourceUsage()!.cpuTime.total),
+     peakBytes: isDarwin ? Number(/(\d+)\s+maximum resident set size/.exec(stderr)?.[1]) : child.resourceUsage()!.maxRSS,
+     stdout,
+     stderr,
+```
+
+**File**: `test/aot/deep-equality-of-objects-with-keys-in-another-order-takes-linear-time.test.ts` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ // Deep equality of objects whose keys are in another order takes linear time in a compiled program.
++// Runs alone: it judges by the time of comparisons that take milliseconds.
+ import { expect } from "bun:test";
+ import { bunEnv, bunExe, isWindows, tempDir } from "harness";
+ import { join } from "node:path";
+```
+
+**File**: `test/aot/parallel/a-construct-laid-above-requests/what-a-fresh-request-holds-under-its-symbols.cjs` (modified, +1/-2)
+```diff
+@@ -23,9 +23,8 @@ const kinds = {
+     const line = await new Promise(done => {
+       const socket = net.connect(server.address().port, "127.0.0.1");
+       let got = "";
+-      const limit = setTimeout(() => socket.destroy(), 500);
+       socket.on("data", chunk => { got += chunk.toString("latin1"); if (got.includes("\r\n\r\nx")) socket.destroy(); });
+-      socket.on("close", () => { clearTimeout(limit); done(got.replace(/Date: [A-Z][^\r]*GMT/, "Date: <now>").replace(/\r\n/g, " | ")); });
++      socket.on("close", () => { done(got.replace(/Date: [A-Z][^\r]*GMT/, "Date: <now>").replace(/\r\n/g, " | ")); });
+       socket.on("error", () => {});
+       socket.write("GET / HTTP/1.1\r\nHost: a\r\n\r\n");
+     });
+```
+
+**File**: `test/aot/parallel/a-header-value-acts-while-the-head-is-made/its-to-string-lays-an-accessor-on-the-response.mjs` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ for (const call of ["end", "write, end"]) {
+         notes = [];
+         let seen = "no answer";
+         try {
+-          const got = await fetch("http://127.0.0.1:" + server.address().port, { signal: AbortSignal.timeout(3000) });
++          const got = await fetch("http://127.0.0.1:" + server.address().port);
+           seen = `${got.status} ${got.statusText} | length ${got.headers.get("content-length")} encoding ${got.headers.get("transfer-encoding")} ${JSON.stringify(await got.text())}`;
+         } catch {}
+         console.log(`${row.join(" . ")}: ${seen} ${notes.join()}`);
+```
+
+**File**: `test/aot/parallel/a-job-of-a-commonjs-file-requires-a-module-that-imports-it/by-import/main.mjs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+ // The file runs once when a job of it imports a module that imports the file.
+ import * as counter from "./counter.cjs";
+ console.log("main", counter.number, counter.default.number);
+-setTimeout(() => console.log("later", counter.number, counter.default.number, globalThis.runs), 20);
++process.on("exit", () => console.log("later", counter.number, counter.default.number, globalThis.runs));
+```
+
+**File**: `test/aot/parallel/a-member-that-the-program-lays-on-a-prototype-of-the-library/wrap-of-the-library-lays-its-own-arrow-on-the-prototype-of-an-heir.mjs` (modified, +1/-1)
+```diff
+@@ -4,5 +4,5 @@ function Other(a, b, c, d, e, f, g, h) { http.IncomingMessage.call(this, a, b, c
+ let byLibrary = 0, byProgram = 0; const old = new events.EventEmitter(); old.pause = () => {}; old.resume = () => { byLibrary++; old.emit("data", "y"); };
+ Ask.prototype._readableState = new stream.Readable({ highWaterMark: 0 })._readableState; stream.Readable.prototype.wrap.call(Ask.prototype, old); old.emit("data", "x");
+ Other.prototype._read = function () { byProgram++; };
+-async function post(Class) { const server = http.createServer({ IncomingMessage: Class }, (req, res) => { let body = ""; req.on("data", chunk => { body += chunk; }); req.on("end", () => res.end(body)); }); await new Promise(done => server.listen(0, "127.0.0.1", done)); const answer = await fetch(`http://127.0.0.1:${server.address().port}/`, { method: "POST", body: "made up body", signal: AbortSignal.timeout(3000) }).then(it => it.text(), () => "none"); server.close(); server.closeAllConnections(); return answer; }
++async function post(Class) { const server = http.createServer({ IncomingMessage: Class }, (req, res) => { let body = ""; req.on("data", chunk => { body += chunk; }); req.on("end", () => res.end(body)); }); await new Promise(done => server.listen(0, "127.0.0.1", done)); const answer = await fetch(`http://127.0.0.1:${server.address().port}/`, { method: "POST", body: "made up body" }).then(it => it.text(), () => "none"); server.close(); server.closeAllConnections(); return answer; }
+ console.log(await post(Ask), await post(Other), `same ${byLibrary === byProgram}`, byProgram > 0);
+```
+
+**File**: `test/aot/parallel/a-readable-is-born-below-what-the-program-has-laid/nothing-as-a-value-under-the-name-on-the-prototype-of-requests.cjs` (modified, +1/-3)
+```diff
+@@ -8,9 +8,7 @@ const server = http.createServer((request, response) => {
+ });
+ const ask = async path => {
+   try {
+-    const answer = await fetch("http://127.0.0.1:" + server.address().port + path, {
+-      signal: AbortSignal.timeout(2000),
+-    });
++    const answer = await fetch("http://127.0.0.1:" + server.address().port + path);
+     say(path, "is answered", answer.status, await answer.text());
+   } catch (error) {
+     say(path, "fails", error.name);
+```
+
+---
+
+### Incident Patch 3: `f6eb9327` (2026-12-14)
+**Commit Message**: test: record each order file in a folder of its own, and collect in the require.cache leak test (#50657)
+
+### What does this PR do?
+
+Only tests change.
+
+| File | Cause | Fix |
+|---|---|---|
+| `bun-build-compile`, "a process that sends itself a fatal signal"
+(`ENOENT` in 148191, 148114 and some 50 builds before) | Seven runs
+recorded into one folder at once. The file is written under a temporary
+name, the time XOR the pid, and two runs that end together can pick the
+same one | Each gets a folder. So do the two runs of the Worker test |
+| `require-cache`, "via import() with a lot of long export names" (ASAN:
+148191, 145860) | Each import leaves 1.5 MB until the collection at the
+end, and ASAN gives back what is freed every 5 s. The result went by
+whether that came before the first reading | It collects every ten
+imports. The limit stays |
+| `bun-build-compile`, `a-damaged-list-…`, `crash-in-compiled-code` (not
+seen in CI) | They wrote to an executable that had just run. Linux 6.18
+answers `ETXTBSY` for 10 to 100 ms after a process with threads has
+ended | They write a new file |
+
+The collision of the first row stays in the runtime.
+[#50648](https://github.com/oven-sh/bun/pull/50648) 
+
+**File**: `test/aot/a-damaged-list-of-package-names-says-so.test.ts` (modified, +4/-3)
+```diff
+@@ -1,6 +1,6 @@
+ import { expect } from "bun:test";
+ import { bunEnv, bunExe, isMacOS, tempDir } from "harness";
+-import { chmodSync, readFileSync, writeFileSync } from "node:fs";
++import { readFileSync, rmSync, writeFileSync } from "node:fs";
+ import { join } from "node:path";
+ import { run } from "./harness/run";
+ import { test } from "./supported";
+@@ -41,8 +41,9 @@ if (name) console.log(require(name));
+     const at = bytes.indexOf(Buffer.from("/node_modules/aaa-store/$bunfs"));
+     expect(at).toBeGreaterThan(0);
+     bytes.write("zzz", at + "/node_modules/".length);
+-    writeFileSync(outfile, bytes);
+-    chmodSync(outfile, 0o755);
++    // Linux 6.18 refuses to write to the executable of a process with threads for some milliseconds after its end.
++    rmSync(outfile);
++    writeFileSync(outfile, bytes, { mode: 0o755 });
+     const started = await run([outfile], String(dir), bunEnv);
+     expect({ stdout: started.stdout, exitCode: started.exitCode }).toEqual({ stdout: "started\n", exitCode: 0 });
+     const damaged = await run([outfile, "bbb-store"], String(dir), bunEnv);
+```
+
+**File**: `test/aot/crash-in-compiled-code.test.ts` (modified, +4/-3)
+```diff
+@@ -3,7 +3,7 @@
+ // the executable gets a load from a low address written over its code.
+ import { expect } from "bun:test";
+ import { bunEnv, bunExe, isASAN, isLinux, isMacOS, isWindows, tempDir } from "harness";
+-import { chmodSync, readFileSync, writeFileSync } from "node:fs";
++import { readFileSync, rmSync, writeFileSync } from "node:fs";
+ import { join } from "node:path";
+ import { locksEnvironment } from "./hardened";
+ import { without } from "./harness/capabilities";
+@@ -147,8 +147,9 @@ class Executable {
+   writeWithFaultAt(addresses: number | number[], path: string, fault = loadFromLowAddress) {
+     const planted = Buffer.from(this.bytes);
+     for (const address of [addresses].flat()) fault.copy(planted, this.offsetOf(address));
+-    writeFileSync(path, planted);
+-    chmodSync(path, 0o755);
++    // Linux 6.18 refuses to write to the executable of a process with threads for some milliseconds after its end.
++    rmSync(path, { force: true });
++    writeFileSync(path, planted, { mode: 0o755 });
+   }
+ }
+ 
+```
+
+**File**: `test/bundler/bun-build-compile.test.ts` (modified, +34/-13)
+```diff
+@@ -20,10 +20,12 @@ import {
+   cpSync,
+   existsSync,
+   mkdirSync,
++  mkdtempSync,
+   openSync,
+   readdirSync,
+   readFileSync,
+   readSync,
++  rmSync,
+   statSync,
+   writeFileSync,
+ } from "node:fs";
+@@ -34,6 +36,15 @@ import { isHardened, locksEnvironment } from "../aot/hardened";
+ // harness.ts takes the variable out of bunEnv where the environment is locked. An executable that is not compiled ahead of time reads it there too.
+ const envWithInternals = { ...bunEnv, BUN_FEATURE_FLAG_INTERNAL_FOR_TESTING: "1" };
+ 
++// Linux 6.18 refuses to write to the executable of a process with threads for some milliseconds after its end.
++function replaceExecutable(path: string, bytes: Buffer) {
++  rmSync(path);
++  writeFileSync(path, bytes, { mode: 0o755 });
++}
++
++// An order file is written under a temporary name, the time XOR the pid, which two runs that end together can share.
++const orderFileBelow = (dir: string) => join(mkdtempSync(join(dir, "order-")), "app.order");
++
+ describe("Bun.build compile", () => {
+   test("compile with current platform target string", async () => {
+     using dir = tempDir("build-compile-target", {
+@@ -961,7 +972,7 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
+             edited++;
+           }
+           expect(edited).toBe(1);
+-          writeFileSync(outfile, file);
++          replaceExecutable(outfile, file);
+ 
+           const unused = await record("unused.order");
+           // app.js ran from its bytecode; lazy.js is neither evaluated nor not, and none of its functions is listed.
+@@ -1240,19 +1251,21 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
+         });
+         const [, , buildExit] = await Promise.all([build.stdout.text(), build.stderr.text(), build.exited]);
+         expect(buildExit).toBe(0);
+-        const record = async (argv: string[], out: string) => {
++        const record = async (argv: string[]) => {
++          const out = orderFileBelow(workerCwd);
+           await using proc = Bun.spawn({
+             cmd: [join(workerCwd, exe("app")), ...argv],
+-            env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: join(workerCwd, out) },
++            env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: out },
+             stdout: "pipe",
+             stderr: "pipe",
+           });
+           const [stdout, , exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
+-          const lines = (await Bun.file(join(workerCwd, out)).text()).split("\n");
++          const lines = (await Bun.file(out).text()).split("\n");
+           const of = (kind: string) =>
+             new Set(lines.filter(line => line.startsWith(kind + " ")).map(line => line.slice(2)));
+           const other = lines.filter(line => !/^(v3|[FSMNK] [0-9a-f]{16}|)$/.test(line));
+           return {
++            out,
+             stdout,
+             exitCode,
+             other,
+@@ -1262,7 +1275,7 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
+             notDecoded: of("K"),
+           };
+         };
+-        const [alone, withWorker] = await Promise.all([record([], "alone.order"), record(["worker"], "worker.order")]);
++        const [alone, withWorker] = await Promise.all([record([]), record(["worker"])]);
+         expect({ stdout: alone.stdout, exitCode: alone.exitCode, other: alone.other }).toEqual({
+           stdout: "MAINMAIN no worker\n",
+           exitCode: 0,
+@@ -1284,7 +1297,14 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
+ 
+         // bytecodeOrderStats() counts per thread, in a Worker too.
+         await using ordered = Bun.spawn({
+-          cmd: [bunExe(), "build", ...workerBuildArgs, "--bytecode-order=worker.order", "--outfile", exe("ordered")],
++          cmd: [
++            bunExe(),
++            "build",
++            ...workerBuildArgs,
++            `--bytecode-order=${withWorker.out}`,
++            "--outfile",
++            exe("ordered"),
++          ],
+           env: bunEnv,
+           cwd: workerCwd,
+           stdout: "pipe",
+@@ -1746,21 +1766,22 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
+           "SIGWINCH: the recording goes on",
+           async () => {
+             const dir = built;
+-            const record = async (argv: string[], name: string) => {
++            const record = async (argv: string[]) => {
++              const out = orderFileBelow(dir);
+               await using proc = Bun.spawn({
+                 cmd: [join(dir, exe("app")), ...argv],
+-                env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: join(dir, name) },
++                env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: out },
+                 stdout: "pipe",
+                 stderr: "pipe",
+               });
+               const [stdout, , exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
+-              const lines = (await Bun.file(join(dir, name)).text()).split("\n");
++              const lines = (await Bun.file(out).text()).split("\n");
+               return { stdout, exitCode, decoded: lines.filter(line =>
+```
+
+**File**: `test/cli/run/require-cache.test.ts` (modified, +10/-9)
+```diff
+@@ -284,17 +284,18 @@ describe.concurrent("require.cache", () => {
+             delete require.cache[path];
+           }
+ 
+-          for (let i = 0; i < ${isASAN ? 40 : 50}; i++) {
+-            await import(path);
+-            bust();
++          // Each import leaves 1.5 MB that the collector does not count, and ASAN gives back what is freed every 5 s.
++          async function load(count) {
++            for (let i = 1; i <= count; i++) {
++              await import(path);
++              bust();
++              if (i % 10 === 0) gc(true);
++            }
+           }
+-          gc(true);
++
++          await load(${isASAN ? 40 : 50});
+           const baseline = rss();
+-          for (let i = 0; i < ${isASAN ? 60 : 250}; i++) {
+-            await import(path);
+-            bust(path);
+-          }
+-          gc(true);
++          await load(${isASAN ? 60 : 250});
+           const after = rss();
+           const diff = after - baseline;
+           console.log("RSS diff", (diff / 1024 / 1024) | 0, "MB");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50529** (2026-12-12): bun check: fix false errors, and don't check files twice (@Jarred-Sumner)
-- **PR #50520** (closed): fix: resolve #13656 - Add WebTransport support (@laikhlas009-maker)
-- **PR #50514** (closed): test: FTL arguments elimination keeps a check that cannot pass (issue #50400) (@vpffl5854-alt)
-- **PR #50509** (2026-12-12): AOT: fork() in executables, module mocks, ES5 classes, WebKit update (@Jarred-Sumner)
-- **PR #50508** (2026-12-12): tls: don't let a resumed session skip pskCallback (@dylan-conway)
-- **PR #50487** (closed): bun fmt: don't overflow on a Flow function type with an object as its only parameter (@sosukesuzuki)
+- **PR #50689** (2026-12-14): Rule out impossible states with types instead of runtime checks (@dylan-conway)
+- **PR #50683** (2026-12-14): verify-baseline: allowlist `llint_bytecode_entry` on Windows x64 (@dylan-conway)
+- **PR #50680** (2026-12-14): install: pass the lockfile and the manager's fields as disjoint borrows (@dylan-conway)
+- **PR #50676** (closed): fs.watch: do not report a directory again at the end of its rename (Linux) (@dylan-conway)
+- **PR #50672** (2026-12-14): Pass the parser a borrowed host instead of type-erased pointers (@dylan-conway)
+- **PR #50671** (2026-12-14): Remove JsCell from 80 fields (@dylan-conway)
 
 ---
 
@@ -1889,44 +2054,68 @@ crash, but made other programs run for more than 30 seconds.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. malloc: fix a missed remote free and remaining regressions
+## X. test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests
 
 **RULE**:
-When implementing operations in `src/jsc/bindings/BunAOTRuntime.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/aot/heavy-test-files-run-apart.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71d69986`: malloc: fix a missed remote free and remaining regressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58a80c85`: test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jsc/bindings/BunAOTRuntime.cpp`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/aot/heavy-test-files-run-apart.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#if OS(DARWIN)
-#include <mach/mach.h>
-#endif
-#if OS(DARWIN)
-// All of the range at once: macOS also ignores MADV_FREE_REUSABLE in a mapping that was split.
-void setCellCageIsInherited(bool isInherited)
-{
-    if (!heapInCage || !JSC::MarkedBlockCage::isRequired())
-        return;
-    auto& cage = heapInCage->cage();
-    vm_inherit(mach_task_self(), cage.start(), cage.size(), isInherited ? VM_INHERIT_COPY : VM_INHERIT_NONE);
-}
-#endif
+const sayWorker = (name: string) =>
+  `appendFileSync(process.env.TRAIL, "worker" + process.env.BUN_TEST_WORKER_ID + " ${name}\\n");`;
 
+        fileThatTakes(
+          name,
+          records[name].waitsFor ? 0 : records[name].milliseconds,
+          sayWorker(name) + waitFor(records[name].waitsFor),
+        ),
+  const lines = readFileSync(trail, "utf8").trim().split("\n");
+  return {
+    trail: lines.filter(line => !line.startsWith("worker")),
+    filesOf: (worker: number) =>
+      lines.filter(line => line.startsWith(`worker${worker} `)).map(line => line.split(" ")[1]),
+  };
+    const { trail } = await trailOf(records, words, "--parallel=6");
+  const { filesOf } = await trailOf(
+      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "a" },
+  // by time, and of what does not fit the lightest goes first. The second worker is started when the first has a file.
+  expect([filesOf(1), filesOf(2)]).toEqual([["heavy"], ["c", "d", "e", "b", "a"]]);
+        writeFileSync("begun", "");
+  const untilThereIs = async (file: string) => {
+    const deadline = performance.now() + 30_000;
+    while (!existsSync(join(String(dir), file))) {
+      if (performance.now() > deadline) throw new E
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        fileThatTakes(name, records[name].milliseconds, waitFor(records[name].waitsFor)),
+  return readFileSync(trail, "utf8").trim().split("\n");
+    const trail = await trailOf(records, words, "--parallel=6");
+  const trail = await trailOf(
+      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "b" },
+  // by time, and of what does not fit the lightest goes first.
+  expect(trail.filter(line => line.startsWith("start"))).toEqual([
+    "start heavy",
+    "start c",
+    "start d",
+    "start e",
+    "start b",
+    "start a",
+  ]);
+      proc
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71d69986` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58a80c85` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

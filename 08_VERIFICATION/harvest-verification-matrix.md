@@ -18872,3 +18872,5 @@
 | `CYCLE-20261214-FA01` | `2026-12-14T10:47:40.129Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13975, Rule 13976` | Yes (`d1696f71...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:48:14.269Z` | `hf-speridlabs-iris-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BDC71955` [Domain H] | Yes (`e9c82bab...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T10:48:49.490Z` | `vectifyai-pageindex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-9622BE35` [Domain L] | Yes (`836b4543...`) |
+| `CYCLE-20261214-2PNK` | `2026-12-14T11:05:53.504Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13977` | Yes (`a81b4dfb...`) |
+| `CYCLE-20261214-2QWA` | `2026-12-14T11:05:55.114Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`34d03fe4...`) |
