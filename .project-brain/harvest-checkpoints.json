@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T04:37:42.209Z",
+  "last_updated": "2026-12-14T04:51:12.715Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "3a8a6aad85a989fce2252ce9021fc4af6fae32219064cb7039d3ec94699d999e",
-      "verified_at": "2026-12-12T09:13:36.661Z",
+      "content_hash": "c081695ce7d691300b67cb535abaebfbd4ea2ab99c913124381c21550eaeda1f",
+      "verified_at": "2026-12-14T04:50:58.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:13:36.661Z"
+      "last_updated": "2026-12-14T04:50:58.582Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "50ff4dcb36ff9a044caace11271ee13fe18ecb56911e7e867cd5a24b07dd2f12",
-      "verified_at": "2026-12-12T09:13:51.457Z",
+      "content_hash": "2643447a658e289528cdc0506ecc3680e62219de7eab14dcf71e3460499bd8f5",
+      "verified_at": "2026-12-14T04:51:12.714Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:13:51.457Z"
+      "last_updated": "2026-12-14T04:51:12.715Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "db15c133efd6ea2ba0d7efa6a8105c136ce8ba01a29727ac1adb6bdba74d36a8",
-      "verified_at": "2026-12-12T08:59:46.567Z",
+      "content_hash": "29f41dfea898d34ba14c8f40175b4953ed18f6cf472f6ce39b5a48653dd1d7de",
+      "verified_at": "2026-12-14T04:51:08.027Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:59:46.567Z"
+      "last_updated": "2026-12-14T04:51:08.027Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",

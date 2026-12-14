@@ -18827,3 +18827,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-14T04:37:26.508Z |
 | `learn-github-onejs-one` | `https://github.com/onejs/one` | `8134c661` | Multi-dimensional audit evidence | 2026-12-14T04:37:35.101Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `2df28075` | Multi-dimensional audit evidence | 2026-12-14T04:37:42.197Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-14T04:50:58.570Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `d97384f4` | Multi-dimensional audit evidence | 2026-12-14T04:51:08.015Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `4296cee5` | Multi-dimensional audit evidence | 2026-12-14T04:51:12.703Z |

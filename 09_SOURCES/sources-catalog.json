@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "3a8a6aad85a989fce2252ce9021fc4af6fae32219064cb7039d3ec94699d999e",
-    "lastHarvestedAt": "2026-12-12T09:13:36.652Z",
+    "contentHash": "c081695ce7d691300b67cb535abaebfbd4ea2ab99c913124381c21550eaeda1f",
+    "lastHarvestedAt": "2026-12-14T04:50:58.570Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "a87e27ab",
+    "sourceVersion": "4296cee5",
     "license": "NOASSERTION",
-    "contentHash": "50ff4dcb36ff9a044caace11271ee13fe18ecb56911e7e867cd5a24b07dd2f12",
-    "lastHarvestedAt": "2026-12-12T09:13:51.448Z",
+    "contentHash": "2643447a658e289528cdc0506ecc3680e62219de7eab14dcf71e3460499bd8f5",
+    "lastHarvestedAt": "2026-12-14T04:51:12.703Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "33f8ae8b",
+    "sourceVersion": "d97384f4",
     "license": "MIT",
-    "contentHash": "db15c133efd6ea2ba0d7efa6a8105c136ce8ba01a29727ac1adb6bdba74d36a8",
-    "lastHarvestedAt": "2026-12-12T08:59:46.560Z",
+    "contentHash": "29f41dfea898d34ba14c8f40175b4953ed18f6cf472f6ce39b5a48653dd1d7de",
+    "lastHarvestedAt": "2026-12-14T04:51:08.015Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T04:37:50.348Z",
+  "last_updated": "2026-12-14T04:51:21.635Z",
   "total_records": 4033,
   "domains": {
     "A": {
@@ -9866,8 +9866,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "15d800a8c5fb49b38c80fc18230fe9abdbf2cf71208e7e5c80ef056d01b75bcc",
-      "created_at": "2026-12-12T09:13:52.069Z"
+      "content_hash": "f95959778f315c011f8c398d299420e233b62f677413f13c592c09ac590a1883",
+      "created_at": "2026-12-14T04:51:13.561Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9884,8 +9884,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "c567b6941e1b1bef918dc4713be0406dc248988bdda1ab6dec7a4a7488f9d9ee",
-      "created_at": "2026-12-12T09:13:58.167Z"
+      "content_hash": "af3cbea40ca3ff4c6ae81fc355fd9e7fecdfa9dd8a37f830480ec471e96f2906",
+      "created_at": "2026-12-14T04:51:21.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -12422,8 +12422,8 @@
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "repository": "temporalio/temporal",
-      "content_hash": "9388f8ad6fea30914822db82325d75493483e75fb12cd44808397e02082b23bd",
-      "created_at": "2026-12-11T01:45:44.672Z"
+      "content_hash": "710402f925379bec15d88112c4ec031e79f62fc4b3ef28baeffbdc7eb0c7c57f",
+      "created_at": "2026-12-14T04:51:08.943Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants",
@@ -12449,8 +12449,8 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-learnings-content-information-intelligence-temporalio-tempor.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "4c48f30d2b7ab9c23bda7d6f96af1c3ed37698ecfa3904a48c190b67fcfd139d",
-      "created_at": "2026-12-11T01:45:55.805Z"
+      "content_hash": "93c2ea73a81ae328c9c535465cb5b7445fd1391e6ea2c7940bb12f465988a27f",
+      "created_at": "2026-12-14T04:51:19.654Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -18264,8 +18264,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-research-knowledge-intelligence-zai-org-glm-5-3-core-invarian.md",
       "repository": "zai-org/GLM-5.3",
-      "content_hash": "ca03453e8d72b470939387a137c123c3e91ba5f8c1c402e02eae87791cbcd178",
-      "created_at": "2026-12-12T09:13:36.974Z"
+      "content_hash": "d0f2dc622f0e7663cb92e4e2ca465a13ebfcfa0f888de96384870cd8ec42b441",
+      "created_at": "2026-12-14T04:50:58.997Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants",
@@ -18351,8 +18351,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-3-.md",
       "repository": "hf-zai-org-glm-5.3-learnings",
-      "content_hash": "ad717f21e138aac637eb3fd5e588a049630cbd3d51bddbeb8ef507a6f7399f07",
-      "created_at": "2026-12-12T09:13:55.622Z"
+      "content_hash": "6412a86e2983dc3638db7f5de8f6baf4b86ec2685fdf5f3a6475de6e10d74af4",
+      "created_at": "2026-12-14T04:51:17.622Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari",

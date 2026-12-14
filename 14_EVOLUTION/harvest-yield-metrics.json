@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T04:37:42.204Z",
-  "total_cycles_completed": 17715,
-  "total_learnings_persisted": 17715,
-  "total_rules_promoted": 15065,
+  "last_updated": "2026-12-14T04:51:12.711Z",
+  "total_cycles_completed": 17718,
+  "total_learnings_persisted": 17718,
+  "total_rules_promoted": 15067,
   "history": [
-    {
-      "timestamp": "2026-12-13T05:44:18.685Z",
-      "repository": "prof18/feed-flow",
-      "learningId": "learn-github-prof18-feed-flow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T05:44:27.685Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T05:57:32.242Z",
-      "repository": "tmolavi/siteprobe",
-      "learningId": "learn-github-tmolavi-siteprobe",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T05:57:34.557Z",
       "repository": "yshrsmz/BuildKonfig",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-14T04:37:42.204Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T04:50:58.578Z",
+      "repository": "zai-org/GLM-5.3",
+      "learningId": "learn-huggingface-zai-org-glm-5-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T04:51:08.023Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T04:51:12.711Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -18794,3 +18794,6 @@
 | `CYCLE-20261214-75UT` | `2026-12-14T04:37:26.501Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`20b96124...`) |
 | `CYCLE-20261214-7CHJ` | `2026-12-14T04:37:35.095Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13916` | Yes (`8d066789...`) |
 | `CYCLE-20261214-7HYM` | `2026-12-14T04:37:42.190Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13917` | Yes (`8437e952...`) |
+| `CYCLE-20261214-OKG3` | `2026-12-14T04:50:58.563Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`c081695c...`) |
+| `CYCLE-20261214-ORQH` | `2026-12-14T04:51:08.009Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13918` | Yes (`29f41dfe...`) |
+| `CYCLE-20261214-OVCO` | `2026-12-14T04:51:12.696Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13919` | Yes (`2643447a...`) |
