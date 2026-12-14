@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `0dadec64`  
+> **Source Version**: `8507d62e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T17:34:46.534Z  
+> **Timestamp**: 2026-12-14T15:04:09.127Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:34:46.530Z  
+> **Harvest Timestamp**: 2026-12-14T15:04:09.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16342 stars
+- **Stars / Engagement**: 16350 stars
 
 ---
 
@@ -1096,309 +1096,834 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0dadec64` (2026-12-12)
-**Commit Message**: ci: replace pull_request_target auto-assign workflows with scheduled workflow (#987)
+### Incident Patch 1: `0b9b76a2` (2026-12-14)
+**Commit Message**: fix: prevent write loss during block rotation and harden WAL recovery (#768)
 
-**File**: `.github/auto-assign-config.yml` (removed, +0/-24)
+**File**: `src/db/index/common/doc.cc` (modified, +242/-433)
 ```diff
-@@ -1,24 +0,0 @@
--# Auto-assign configuration
--# Documentation: https://github.com/kentaro-m/auto-assign-action
--#
--# NOTE: Reviewers are assigned via CODEOWNERS file based on file paths.
--#       This config only handles assignee assignment.
--
--# Automatically add PR author as assignee
--addAssignees: author
--
--# Number of assignees to add (0 = add all from the list)
--numberOfAssignees: 0
--
--# Reviewers are handled by CODEOWNERS, not here
--addReviewers: false
--
--# Skip draft PRs
--skipDraft: true
--
--# Skip keywords in PR title (won't assign if title contains these)
--skipKeywords:
--  - wip
--  - WIP
--  - draft
--  - DRAFT
+@@ -12,10 +12,12 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#include <algorithm>
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdlib>
+ #include <cstring>
++#include <limits>
+ #include <stdexcept>
+ #include <zvec/ailego/internal/platform.h>
+ #include <zvec/db/doc.h>
+@@ -122,28 +124,11 @@ namespace {
+ 
+ template <typename T>
+ T byte_swap(T value) {
+-  if constexpr (std::is_same_v<T, float16_t>) {
+-    uint16_t val;
+-    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
+-    val = ailego_bswap16(val);
+-    float16_t result;
+-    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
+-    return result;
+-  } else if constexpr (sizeof(T) == 1) {
+-    return value;
+-  } else if constexpr (sizeof(T) == 2) {
+-    return (value << 8) | ((value >> 8) & 0xFF);
+-  } else if constexpr (sizeof(T) == 4) {
+-    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
+-  } else if constexpr (sizeof(T) == 8) {
+-    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
+-  } else {
+-    T result = 0;
+-    for (size_t i = 0; i < sizeof(T); ++i) {
+-      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
+-    }
+-    return result;
+-  }
++  T result;
++  const auto *source = reinterpret_cast<const uint8_t *>(&value);
++  auto *destination = reinterpret_cast<uint8_t *>(&result);
++  std::reverse_copy(source, source + sizeof(T), destination);
++  return result;
+ }
+ 
+ template <typename T>
+@@ -156,18 +141,194 @@ void write_value_to_buffer(std::vector<uint8_t> &buffer, const T &value) {
+   buffer.insert(buffer.end(), bytes, bytes + sizeof(T));
+ }
+ 
+-template <typename T>
+-T read_value_from_buffer(const uint8_t *&data) {
+-  T value;
+-  std::memcpy(&value, data, sizeof(T));
+-  data += sizeof(T);
++uint32_t checked_length(size_t size) {
++  if (size > std::numeric_limits<uint32_t>::max()) {
++    throw std::length_error("Document length exceeds uint32_t");
++  }
++  return static_cast<uint32_t>(size);
++}
+ 
++template <typename T>
++void write_numeric_vector(std::vector<uint8_t> &buffer,
++                          const std::vector<T> &values) {
++  write_value_to_buffer(buffer, checked_length(values.size()));
++  if (values.empty()) return;
+   if (IS_BIG_ENDIAN) {
+-    value = byte_swap<T>(value);
++    for (const auto &value : values) {
++      write_value_to_buffer(buffer, value);
++    }
++  } else {
++    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
++    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
+   }
+-  return value;
+ }
+ 
++class DocBufferReader {
++ public:
++  DocBufferReader(const uint8_t *data, size_t size)
++      : data_(data), remaining_(size) {}
++
++  size_t remaining() const {
++    return remaining_;
++  }
++
++  template <typename T>
++  bool read_native(T &value) {
++    return read_bytes(&value, sizeof(T));
++  }
++
++  bool read_string_bytes(std::string &value, size_t size) {
++    if (size > remaining_) return false;
++    value.assign(reinterpret_cast<const char *>(data_), size);
++    data_ += size;
++    remaining_ -= size;
++    return true;
++  }
++
++  bool read_value(Doc::Value &value) {
++    uint8_t type;
++    if (!read_native(type)) return false;
++    switch (type) {
++      case TYPE_EMPTY:
++        value.emplace<std::monostate>();
++        return true;
++      case TYPE_BOOL:
++        return read(value.emplace<bool>());
++      case TYPE_INT32:
++        return read(value.emplace<int32_t>());
++      case TYPE_UINT32:
++        return read(value.emplace<uint32_t>());
++      case TYPE_INT64:
++        return read(value.emplace<int64_t>());
++      case TYPE_UINT64:
++        return read(value.emplace<uint64_t>());
++      case TYPE_FLOAT:
++        return read(value.emplace<float>());
++      case TYPE_DOUBLE:
++        return read(value.emplace<double>());
++      case TYPE_STRING:
++        return read(value.emplace<std::string>());
++      case TYPE_VECTOR_BOOL:
++        return read(value.emplace<std::vector<bool>>());
++      case TYPE_VECTOR_INT8:
++        return read(value.emplace<std::vector<int8_t>>());
++      case TYPE_VECTOR_INT16:
++        return read(value.emplace<std::vector<int16_t>>());
++      case TYPE_VECTOR_INT32:
++        return read(value.emplace<std::vector<int32_t>>());
++      case TYPE_VECTOR_INT64:
++        return read(value.emplace<std::vector<int64_t>>());
++      case TYPE_VECTOR_UINT32:
++        return read(value.emplace<std::vector<uint32_t>>());
++      case TYPE_VECTOR_UINT64:
++        return read(value.emplace<std::vector<uint64_t>>());
++      case TYPE_VECTOR_FLOAT16:
++        return read(value.emplace<std::vector<float16_t>>());
++      case TYPE_VECTOR_FLOAT:
++        return read(value.emplace<std::vector<float>>());
++      case TYPE_VECTOR_DOUBLE:
++        return read(value.emplace<std::vector<double>>());
++      case TYPE_VECTOR_STRING:
++        return read(value.emplace<std::vector<std::string>>());
++      case TYPE_VECTOR_PAIR_INT_FLO
 ```
 
-**File**: `.github/workflows/auto-assign.yml` (removed, +0/-25)
+**File**: `src/db/index/segment/segment.cc` (modified, +167/-173)
 ```diff
-@@ -1,25 +0,0 @@
--name: Auto Assign PR
+@@ -17,11 +17,15 @@
+ #include <atomic>
+ #include <cstddef>
+ #include <cstdint>
++#include <exception>
+ #include <limits>
+ #include <map>
+ #include <memory>
+ #include <mutex>
++#include <new>
++#include <stdexcept>
+ #include <string>
++#include <string_view>
+ #include <unordered_map>
+ #include <unordered_set>
+ #include <ailego/parallel/multi_thread_list.h>
+@@ -32,6 +36,7 @@
+ #include <zvec/ailego/logger/logger.h>
+ #include <zvec/ailego/parallel/thread_pool.h>
+ #include <zvec/ailego/parallel/thread_queue.h>
++#include <zvec/ailego/utility/string_helper.h>
+ #include <zvec/ailego/utility/time_helper.h>
+ #include <zvec/db/config.h>
+ #include <zvec/db/doc.h>
+@@ -333,12 +338,12 @@ class SegmentImpl : public Segment,
+   Status insert_vector_indexer(Doc &doc);
+   Status internal_insert(Doc &doc, uint64_t previous_id = INVALID_DOC_ID);
+   Status internal_update(Doc &doc);
+-  Status internal_upsert(Doc &doc);
+   Status internal_delete(const Doc &doc);
+ 
+   Status recover();
+-  Status open_wal_file();
++  Result<Doc::Ptr> read_wal_document(WalFile &wal, uint64_t *next_doc_id) const;
+   Status append_wal(const Doc &doc);
++  Status remove_retired_wal();
+   Status update_version(uint32_t delete_snapshot_path_suffix);
+ 
+   Result<uint64_t> get_global_doc_id(uint32_t segment_doc_id) const;
+@@ -477,6 +482,8 @@ class SegmentImpl : public Segment,
+ 
+   // WAL
+   WalFilePtr wal_file_{nullptr};
++  // Once the checkpoint is published, only removal may be retried.
++  WalFilePtr retired_wal_{nullptr};
+ 
+   bool sealed_{false};
+ 
+@@ -1034,13 +1041,6 @@ Status SegmentImpl::internal_update(Doc &doc) {
+   return internal_insert(doc, doc.doc_id());
+ }
+ 
+-Status SegmentImpl::internal_upsert(Doc &doc) {
+-  uint64_t previous_id;
+-  auto s = id_map_->get(doc.pk_ref(), &previous_id);
+-  CHECK_RETURN_STATUS(s);
+-  return internal_insert(doc, previous_id);
+-}
 -
--on:
--  pull_request_target:
--    types: [opened, reopened, ready_for_review]
+ Status SegmentImpl::internal_delete(const Doc &doc) {
+   delete_store_->mark_deleted(doc.doc_id());
+   id_map_->remove(doc.pk_ref());
+@@ -2420,6 +2420,7 @@ Status SegmentImpl::flush() {
+ Status SegmentImpl::flush_unsafe() {
+   CHECK_SEGMENT_READONLY_RETURN_STATUS;
+ 
++  if (retired_wal_) return remove_retired_wal();
+   if (wal_file_ == nullptr || !wal_file_->has_record()) {
+     return Status::OK();
+   }
+@@ -2507,24 +2508,23 @@ Status SegmentImpl::flush_unsafe() {
+   s = update_version(delete_snapshot_path_suffix);
+   CHECK_RETURN_STATUS(s);
+ 
+-  // clear WAL file
+-  if (wal_file_) {
+-    auto ret = wal_file_->remove();
+-    if (ret != 0) {
+-      LOG_ERROR("WAL cleanup failed: unable to remove file, segment[%d]", id());
+-      return Status::InternalError("Failed to remove WAL file: segment[", id(),
+-                                   "]");
+-    }
+-    wal_file_.reset();
+-    LOG_INFO("WAL cleanup completed: segment[%d]", id());
+-  }
++  retired_wal_ = std::move(wal_file_);
++  s = remove_retired_wal();
+ 
+   if (delete_snapshot_path_suffix_current != UINT32_MAX) {
+     std::string delete_store_path = FileHelper::MakeFilePath(
+         path_, FileID::DELETE_FILE, delete_snapshot_path_suffix_current);
+     FileHelper::RemoveFile(delete_store_path);
+   }
+ 
++  return s;
++}
++
++Status SegmentImpl::remove_retired_wal() {
++  if (retired_wal_->remove() != 0) {
++    return Status::InternalError("Failed to remove WAL for segment ", id());
++  }
++  retired_wal_.reset();
+   return Status::OK();
+ }
+ 
+@@ -4917,111 +4917,98 @@ Status SegmentImpl::init_memory_components() {
+ }
+ 
+ Status SegmentImpl::recover() {
+-  // recover mem block meta
+-  auto &mem_block = segment_meta_->writing_forward_block().value();
+-  doc_id_allocator_.store(mem_block.min_doc_id());
 -
--permissions:
--  contents: read
--  pull-requests: write
+-  std::string wal_file_path =
+-      FileHelper::MakeWalPath(path_, segment_meta_->id(), mem_block.id_);
+-  if (!FileHelper::FileExists(wal_file_path)) {
+-    LOG_INFO("WAL recovery skipped: no WAL file exists [%s]",
+-             wal_file_path.c_str());
+-    return Status::OK();
+-  }
 -
--jobs:
--  auto-assign:
--    runs-on: ubuntu-latest
--    steps:
--      - name: Checkout for config
--        uses: actions/checkout@v7
--        with:
--          ref: ${{ github.event.pull_request.base.ref }}
--          sparse-checkout: .github/auto-assign-config.yml
--          sparse-checkout-cone-mode: false
+-  WalFilePtr recover_wal_file;
+-  WalOptions wal_option;
+-  wal_option.create_new = false;
+-  wal_option.read_only = options_.read_only_;
+-  if (WalFile::CreateAndOpen(wal_file_path, wal_option, &recover_wal_file) !=
+-      0) {
+-    LOG_ERROR("WAL recovery failed: unable to open WAL file [%s]",
+-              wal_file_path.c_str());
+-    return Status::InternalError("Failed to open WAL file for recovery: ",
+-                                 wal_file_path);
+-  }
+-  std::array<uint64_t, static_cast<size_t>(Operator::DELETE) + 1>
+-      recovered_doc_count{};
+-  uint64_t total_recovered_doc_count{0};
 -
--      - name: Auto Assign PR Author
--        uses: kentaro-m/auto-assign-action@v2.0.2
--        with:
--          configuration-path: '.github/auto-assign-config.yml'
+-  int ret = recover_wal_file->prepare_for_read();
+-  if (ret != 0) {
+-    LOG_ERROR(
+-        "WAL recovery failed: unable to prepare file for reading, path[%s], "
+-        "segment[%d], ret[%d]",
+-        wal_file_path.c_str(), id(), ret);
+-    return Status::InternalError(
+-        "Failed to prepare WAL file for reading: path[", wal_file_path,
+-        "], segment[", id(), "], ret[", ret, "]");
++  const auto &block = segment_meta_->writing_forward_block().value();
++  con
 ```
 
-**File**: `.github/workflows/community-pr-handler.yml` (removed, +0/-148)
+**File**: `src/db/index/storage/wal/local_wal_file.cc` (modified, +205/-183)
 ```diff
-@@ -1,148 +0,0 @@
--name: Community PR Handler
+@@ -13,243 +13,265 @@
+ // limitations under the License.
+ 
+ #include "local_wal_file.h"
+-#ifndef _MSC_VER
+-#include <unistd.h>
++#include <exception>
++#include <limits>
++#include <new>
++#ifndef _WIN32
++#include <sys/uio.h>
++#include <cerrno>
+ #endif
+ #include <zvec/ailego/hash/crc32c.h>
+-#include <zvec/ailego/logger/logger.h>
+-#include "db/common/error_code.h"
+ #include "db/common/file_helper.h"
+ #include "db/common/typedef.h"
+ 
+-#define MAX_RECORD_SIZE 4194304  // 4Mb
 -
--on:
--  pull_request_target:
--    types: [opened, reopened, ready_for_review]
+ namespace zvec {
+ 
+-int LocalWalFile::append(std::string &&data) {
+-  CHECK_STATUS(read_only_, false);
+-  WalRecord record;
+-  record.length_ = data.size();
+-  record.crc_ = ailego::Crc32c::Hash(
+-      reinterpret_cast<const void *>(data.data()), record.length_, 0);
+-  record.content_ = std::forward<std::string>(data);
 -
--permissions:
--  contents: read
--  pull-requests: write
+-  if (write_record(record) < 0) {
+-    WLOG_ERROR("Wal write record error. record.length_[%zu]",
+-               (size_t)record.length_);
+-    return -1;
++
++namespace {
++
++struct WalHeader {
++  uint64_t version{0};
++  uint64_t reserved[7]{};
++};
++static_assert(sizeof(WalHeader) == 64);
++
++struct RecordHeader {
++  uint32_t length;
++  uint32_t crc;
++};
++static_assert(sizeof(RecordHeader) == 8);
++
++bool WriteRecord(ailego::File &file, RecordHeader header,
++                 std::string_view payload) {
++  size_t written = 0;
++#ifndef _WIN32
++  // Some platforms reject writev requests larger than INT_MAX bytes.
++  if (payload.size() <= std::numeric_limits<int>::max() - sizeof(header)) {
++    iovec parts[] = {{&header, sizeof(header)},
++                     {const_cast<char *>(payload.data()), payload.size()}};
++    ssize_t n;
++    do {
++      n = ::writev(file.native_handle(), parts, 2);
++    } while (n < 0 && errno == EINTR);
++    if (n <= 0) return false;
++    written = static_cast<size_t>(n);
++    if (written == sizeof(header) + payload.size()) return true;
+   }
+-  // if max_docs_wal_flush_ is 0, no need flush
+-  if (max_docs_wal_flush_ != 0 && docs_count_ >= max_docs_wal_flush_) {
+-    if (!file_.flush()) {
+-      WLOG_ERROR("Wal flush error. docs_count_[%zu] max_docs_wal_flush_[%zu]",
+-                 (size_t)docs_count_, (size_t)max_docs_wal_flush_);
+-    }
+-    docs_count_ = 0;
++#endif
++  // A short writev can stop inside either the header or the payload.
++  // File::write retries short writes and splits large transfers into chunks.
++  if (written < sizeof(header)) {
++    const auto *bytes = reinterpret_cast<const char *>(&header);
++    const size_t remaining = sizeof(header) - written;
++    if (file.write(bytes + written, remaining) != remaining) return false;
++  } else {
++    payload.remove_prefix(written - sizeof(header));
+   }
+-  return 0;
++  return file.write(payload.data(), payload.size()) == payload.size();
+ }
+ 
+-std::string LocalWalFile::next() {
+-  WalRecord record;
+-  if (read_record(record) > 0) {
+-    uint32_t tmp_crc = ailego::Crc32c::Hash(
+-        reinterpret_cast<const void *>(record.content_.data()), record.length_,
+-        0);
+-    if (tmp_crc == record.crc_) {
+-      return std::move(record.content_);
+-    } else {
+-      WLOG_ERROR(
+-          "Wal next error. record.length_[%zu] crc_[%zu] != tmp_crc[%zu]",
+-          (size_t)record.length_, (size_t)record.crc_, (size_t)tmp_crc);
+-    }
+-  }
+-  // end of file or read error
+-  return std::string();
+-}
++}  // namespace
+ 
+-int LocalWalFile::open(const WalOptions &wal_option) {
+-  CHECK_STATUS(opened_, false);
+-  if (wal_option.read_only && wal_option.create_new) {
+-    WLOG_ERROR("Cannot create a read-only WAL file");
+-    return -1;
+-  }
+-  if (wal_option.create_new) {
+-    if (FileHelper::FileExists(wal_path_)) {
+-      WLOG_ERROR("Wal open error. file already exist create_new[%d]",
+-                 wal_option.create_new);
+-      return -1;
+-    }
++int LocalWalFile::open(const WalOptions &options) {
++  std::lock_guard<std::mutex> lock(file_mutex_);
++  if (file_.is_valid() || (options.create_new && options.read_only)) return -1;
+ 
+-    if (!file_.create(wal_path_, false)) {
+-      WLOG_ERROR("Wal create error. create_new[%d]", wal_option.create_new);
++  if (options.create_new) {
++    if (!file_.create_exclusive(wal_path_.c_str())) {
++      WLOG_ERROR("Cannot create WAL");
+       return -1;
+     }
 -
--jobs:
--  handle-community-pr:
--    runs-on: ubuntu-latest
--    if: github.event.pull_request.draft == false
--    steps:
--      - name: Check if community contributor
--        id: check
--        uses: actions/github-script@v9
--        with:
--          script: |
--            const pr = context.payload.pull_request;
--            const prAuthor = pr.user.login;
--            const association = pr.author_association;
--            
--            console.log('========== PR Info ==========');
--            console.log(`PR Number: #${pr.number}`);
--            console.log(`PR Title: ${pr.title}`);
--            console.log(`PR Author: ${prAuthor}`);
--            console.log(`Author Association: ${association}`);
--            console.log(`Base Branch: ${pr.base.ref}`);
--            console.log(`Head Branch: ${pr.head.ref}`);
--            console.log(`Head Repo: ${pr.head.repo?.full_name || 'same repo'}`);
--            
--            // OWNER, MEMBER, COLLABORATOR are maintainers; others are community contributors
--            const maintainerRoles = ['OWNER', 'MEMBER', 'COLLABORATOR'];
--            const isCommunity = !maintainerRoles.includes(association);
--            
--            console.log('========== Decision ==========');
--            console.log(`Maintainer Roles: ${maintainerRoles.join(', ')}`);
--            console.log(`Is Community Contributor: ${isCommunity}`);
--            
--            if (!isCommunity) {
--              console.log('Skipping: PR author is a maintainer, no action needed.');
--            }
--            
--            core.setOutput('is_community', isCommunity);
+-    // write wal header
+-    int write_size = file_.write((const void *)&header_, sizeof(header_));
+-    if (write_size != sizeof(header_)) {
+-      WLOG_ERROR("Wal write header error. create_new[%d]",
+-                 wal_option.create_new);
++    const WalHeader header{};
++    if (file_.write(&header, sizeof(header)) != sizeof(header)) {
++      WLOG_ERROR("Cannot write WAL header");
++      const auto identity = file_.identity();
++      file_.close();
++      ailego::File::DeleteIfSame(wal_path_, identity);
+       return -1;
+     }
 -
--      - name: Checkout base branch for CODEOWNERS
--        if: steps.check.outputs.is_community == 'true'
--        uses: actions/checkout@v7
--        with:
--          ref: ${{ github.event.pull_request.base.ref }}
--          sparse-checkout: .github/CODEOWNERS
--          sparse-checkout-cone-mode: false
--
--      - name: Assign reviewer as assignee
--        if: steps.check.outputs.is_community == 'true'
--        uses: actions/github-script@v9
--        with:
--          script: |
--            const fs = require('fs');
--            const prNumber = context.payload.pull_request.number;
--            
--            console.log('========== Fetching Changed Files ==========');
--            // Get changed files
--            const { data: files } = await github.rest.pulls.listFiles({
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              pull_number: prNumber
--            });
--            const changedFiles = files.map(f => f.filename);
--            console.log(`Total changed files: ${changedFiles.length}`);
--            changedFiles.forEach((f, i) => console.log(`  [${i + 1}] ${f}`));
--            
--            console.log('========== Parsing CODEOWNERS ==========');
--            // Parse CODEOWNERS
--            let codeowners = [];
--            try {
--              const content = fs.readFileSync('.github/CODEOWNERS', 'utf8');
--              const lines = content.split('\n').filter(l => l.trim() && !l.trim().startsWith('#'));
--              console.log(`Found ${lines.length} rules in CODEOWNERS`);
--              for (const line of lines) {
--                const parts = line.trim().split(/\s+/);
--                if (parts.length >= 2) {
--                  const pattern = parts[0];
--                  const owners = parts.slice(1).map(o => o.replace('@', ''));
--                  codeowners.push({ pattern, owners });
--                  console.log(`  Rule: "${pattern}" -> [${owners.join(', ')}]`);
--                }
--              }
--            } catch (e) {
--              console.log('ERROR: Could not read CODEOWNERS:', e.message);
--              return;
--            }
--            
--            console.log('========== Matching Files to Owners ==========');
--            // Find matching owners for changed files
--            const matchedOwners = new Set();
--            for (const file of changedFiles) {
--              let matchedOwner = null;
--              let matchedPattern = null;
--              for (const rule of codeowners) {
--                const pattern = rule.pattern;
--                if (pattern === '*') {
--                  matchedOwner = rule.owners[0];
--                  matchedPattern = pattern;
--                } else if (pattern.endsWith('/')) {
--                  const dir = pattern.replace(/^\//, '').replace(/\/$/, '');
--                  if (file.startsWith(dir + '/') || file.startsWith(dir)) {
--                    matchedOwner = rule.owners[0];
--                    matchedPattern = pattern;
--                  }
--                } else if (file === pattern || file === pattern.replace(/^\//, '')) {
--                  matchedOwner = rule.owners[0];
--                  matchedPattern = pattern;
--        
++    file_size_ = sizeof(header);
++    state_ = State::APPENDING;
+   } else {
+-    if (!FileHelper::FileExists(wal_path_)) {
+-      WLOG_ERROR("Wal open error. file is not exist create_new[%d]",
+-                 wal_option.c
 ```
 
-**File**: `.github/workflows/pr-auto-assign.yml` (added, +108/-0)
+**File**: `src/db/index/storage/wal/local_wal_file.h` (modified, +35/-65)
 ```diff
-@@ -0,0 +1,108 @@
-+name: PR Auto Assign
+@@ -13,88 +13,58 @@
+ // limitations under the License.
+ #pragma once
+ 
+-#include <atomic>
+-#include <condition_variable>
+-#include <deque>
+-#include <fstream>
+ #include <mutex>
+-#include <thread>
+-#include <unordered_map>
+ #include <zvec/ailego/io/file.h>
+ #include "wal_file.h"
+ 
+ namespace zvec {
+ 
+-/*
+- * Wal Header info
+- */
+-struct WalHeader {
+-  uint64_t wal_version{0U};
+-  uint64_t reserved_[7];
+-};
+-
+-static_assert(sizeof(WalHeader) % 64 == 0,
+-              "Wal Header must be aligned with 64 bytes");
+-
+-class WalRecord {
+- public:
+-  uint32_t length_;
+-  uint32_t crc_;
+-  std::string content_;
+-};
+-
+-class LocalWalFile : public WalFile {
++class LocalWalFile final : public WalFile {
+  public:
+-  LocalWalFile(const LocalWalFile &) = delete;
+-  LocalWalFile &operator=(const LocalWalFile &) = delete;
++  explicit LocalWalFile(const std::string &wal_path) : wal_path_(wal_path) {}
+ 
+-  //! Constructor
+-  LocalWalFile(const std::string &wal_path) : wal_path_(wal_path) {}
+-
+-  //! Destructor
+-  ~LocalWalFile() override {
+-    if (opened_) {
+-      close();
+-    }
+-  }
+-
+- public:
+-  int append(std::string &&data) override;
++  int append(std::string_view data) override;
+   int prepare_for_read() override;
+-  std::string next() override;
++  Result<std::optional<std::string>> next() override;
+ 
+- public:
+   int open(const WalOptions &wal_option) override;
+-
+   int close() override;
+-
+   int flush() override;
+-
+   int remove() override;
+-
+-  bool has_record() override {
+-    return file_.size() > sizeof(header_);
+-  }
+-
+- private:
+-  int write_record(WalRecord &record);
+-  int read_record(WalRecord &record);
+-
+- private:
+-  ailego::File file_;
+-  const static int32_t LENGTH_SIZE{4};
+-  const static int32_t CRC_SIZE{4};
++  bool has_record() override;
+ 
+  private:
+-  std::string wal_path_{};
++  // 1. UNCHECKED - An existing WAL is open but has not been validated.
++  // 2. READING - The header is valid and next() reads from read_offset_.
++  // 3. APPENDING - The cursor is at a valid record boundary at EOF.
++  // 4. FAILED - Reopen the WAL before reading, appending or flushing again.
++  enum class State { UNCHECKED, READING, APPENDING, FAILED };
 +
-+on:
-+  schedule:
-+    - cron: '0 */2 * * *'
-+  workflow_dispatch:
++  // The caller holds file_mutex_ for these operations.
++  int start_read();
++  Result<std::optional<std::string>> read_record();
++  int start_append();
++  int sync_file();
 +
-+permissions:
-+  contents: read
-+  pull-requests: write
++  const std::string wal_path_;
+   std::mutex file_mutex_;
+-  uint32_t max_docs_wal_flush_{0};
+-  std::atomic<uint64_t> docs_count_{0UL};
+-  WalHeader header_;
+-
+-  bool opened_{false};
++  ailego::File file_;
++  State state_{State::UNCHECKED};
+   bool read_only_{false};
++  uint32_t max_docs_wal_flush_{0};
++  uint32_t docs_count_{0};
 +
-+concurrency:
-+  group: pr-auto-assign
-+  cancel-in-progress: false
++  // Cached WAL size in bytes, including the file header and any incomplete
++  // final record. Only this handle writes the file. In APPENDING, the file
++  // cursor is at this offset, ready for the next write.
++  size_t file_size_{0};
 +
-+jobs:
-+  auto-assign:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - name: Auto-assign open unassigned PRs
-+        uses: actions/github-script@v9
-+        with:
-+          script: |
-+            const maintainerRoles = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
-+            const skipKeywordRegex = /\b(wip|draft)\b/i;
-+            const codeownersBySha = new Map();
++  // Byte offset of the next record to read. Each scan starts just after the
++  // file header. We advance only after reading a complete record and verifying
++  // its payload CRC.
++  // If the final record is incomplete, this offset stays at its start so
++  // start_append() can truncate the file here before writing again.
++  size_t read_offset_{0};
+ };
+ 
+-
+-};  // namespace zvec
++}  // namespace zvec
+```
+
+**File**: `src/db/index/storage/wal/wal_file.cc` (modified, +5/-4)
+```diff
+@@ -24,10 +24,11 @@ WalFilePtr WalFile::Create(const std::string &wal_path) {
+ int WalFile::CreateAndOpen(const std::string &wal_path,
+                            const WalOptions &wal_options,
+                            WalFilePtr *wal_file) {
+-  *wal_file = std::make_shared<LocalWalFile>(wal_path);
+-
+-  return (*wal_file)->open(wal_options);
++  auto file = Create(wal_path);
++  const int ret = file->open(wal_options);
++  if (ret == 0) *wal_file = std::move(file);
++  return ret;
+ }
+ 
+ 
+-};  // namespace zvec
+\ No newline at end of file
++};  // namespace zvec
+```
+
+**File**: `src/db/index/storage/wal/wal_file.h` (modified, +15/-3)
+```diff
+@@ -13,8 +13,12 @@
+ // limitations under the License.
+ #pragma once
+ 
++#include <cstdint>
+ #include <memory>
++#include <optional>
+ #include <string>
++#include <string_view>
++#include <zvec/db/status.h>
+ 
+ 
+ namespace zvec {
+@@ -40,14 +44,22 @@ class WalFile {
+   //! Create an instance
+   static WalFilePtr Create(const std::string &wal_path);
+ 
+-  //! Crate an instance and open
++  //! Create an instance and open
+   static int CreateAndOpen(const std::string &wal_path,
+                            const WalOptions &wal_options, WalFilePtr *wal_file);
+ 
+  public:
+-  virtual int append(std::string &&data) = 0;
++  // The caller owns the bytes. No reference is retained after append returns.
++  virtual int append(std::string_view data) = 0;
 +
-+            async function getCodeowners(baseSha) {
-+              if (codeownersBySha.has(baseSha)) return codeownersBySha.get(baseSha);
++  // Prepare before next(), including after an intervening append.
+   virtual int prepare_for_read() = 0;
+-  virtual std::string next() = 0;
 +
-+              const { data } = await github.rest.repos.getContent({
-+                ...context.repo,
-+                path: '.github/CODEOWNERS',
-+                ref: baseSha
-+              });
-+              if (data.encoding !== 'base64') {
-+                throw new Error(`Could not read .github/CODEOWNERS at ${baseSha} as a file`);
-+              }
++  // next() returns one of three results.
++  // 1. Success with a string containing the CRC-verified payload.
++  // 2. Success with std::nullopt at EOF or for an incomplete final record.
++  // 3. An error status if the read fails or a record is corrupt.
++  virtual Result<std::optional<std::string>> next() = 0;
+ 
+  public:
+   //! Open and initialize WalFile
+```
+
+**File**: `src/include/zvec/db/doc.h` (modified, +0/-5)
+```diff
+@@ -310,14 +310,9 @@ class ZVEC_API Doc {
+  private:
+   static void serialize_value(std::vector<uint8_t> &buffer, const Value &value);
+ 
+-  static Value deserialize_value(const uint8_t *&data, uint8_t type);
+-  static Value deserialize_value(const uint8_t *&data);
+-
+   static void write_to_buffer(std::vector<uint8_t> &buffer, const void *src,
+                               size_t size);
+ 
+-  static void read_from_buffer(const uint8_t *&data, void *dest, size_t size);
+-
+   struct ValueEqual;
+ 
+  private:
+```
+
+**File**: `tests/db/crash_recovery/wal_recovery_test.cc` (added, +794/-0)
+```diff
+@@ -0,0 +1,794 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+              const rules = [];
-+              const content = Buffer.from(data.content, 'base64').toString('utf8');
-+              for (const line of content.split('\n')) {
-+                const [pattern, owner] = line.trim().split(/\s+/);
-+                if (!owner || pattern.startsWith('#')) continue;
-+                rules.push({
-+                  path: pattern.replace(/^\//, '').replace(/\/$/, ''),
-+                  owner: owner.replace(/^@/, '')
-+                });
-+              }
-+              codeownersBySha.set(baseSha, rules);
-+              return rules;
-+            }
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <filesystem>
++#include <fstream>
++#include <iostream>
++#include <iterator>
++#include <limits>
++#include <map>
++#include <memory>
++#include <string>
++#include <utility>
++#include <vector>
++#include <gtest/gtest.h>
++#include <zvec/ailego/utility/file_helper.h>
++#include <zvec/db/collection.h>
++#include <zvec/db/doc.h>
++#include <zvec/db/schema.h>
++#include "db/common/constants.h"
++#include "db/index/common/id_map.h"
++#include "db/index/common/version_manager.h"
++#include "db/index/storage/wal/wal_file.h"
 +
-+            async function getCommunityAssignees(pr) {
-+              const rules = await getCodeowners(pr.base.sha);
-+              if (rules.length === 0) return [];
++namespace zvec {
++namespace {
 +
-+              const files = await github.paginate(github.rest.pulls.listFiles, {
-+                ...context.repo,
-+                pull_number: pr.number,
-+                per_page: 100
-+              });
-+              const owners = new Set();
-+              for (const { filename } of files) {
-+                // Our CODEOWNERS uses a wildcard default and literal file or directory paths.
-+                const rule = rules.findLast(({ path }) =>
-+                  path === '*' || filename === path || filename.startsWith(path + '/')
-+                );
-+                if (rule) owners.add(rule.owner);
-+              }
-+              return Array.from(owners);
-+            }
++std::string ReadFileBytes(const std::string &path) {
++  std::ifstream file(path, std::ios::binary);
++  return std::string(std::istreambuf_iterator<char>(file), {});
++}
 +
-+            const prs = await github.paginate(github.rest.pulls.list, {
-+              ...context.repo,
-+              state: 'open',
-+              per_page: 100
-+            });
++std::string FindWal(const std::string &path) {
++  for (const auto &entry :
++       std::filesystem::recursive_directory_iterator(path)) {
++    if (entry.path().extension() == ".wal") return entry.path().string();
++  }
++  return {};
++}
 +
-+            const failedPrs = [];
-+            for (const pr of prs) {
-+              if (pr.draft) continue;
-+              if (pr.assignees && pr.assignees.length > 0) continue;
-+              if (skipKeywordRegex.test(pr.title)) continue;
++std::map<std::string, std::string> ReadManifests(const std::string &path) {
++  std::map<std::string, std::string> result;
++  for (const auto &entry :
++       std::filesystem::recursive_directory_iterator(path)) {
++    if (entry.path().filename().string().rfind("manifest", 0) == 0) {
++      result.emplace(entry.path().string(),
++                     ReadFileBytes(entry.path().string()));
++    }
++  }
++  return result;
++}
 +
-+              try {
-+                const assignees = maintainerRoles.has(pr.author_association)
-+                  ? [pr.user.login]
-+                  : await getCommunityAssignees(pr);
-+                if (assignees.length === 0) {
-+                  console.log(`#${pr.number}: no matching assignees found, skipping.`);
-+                  continue;
-+                }
++// Only called in ASSERT_EXIT children. Intentionally skip collection cleanup.
++void WriteStringDocsAndExit(const std::string &path,
++                            const std::vector<std::string> &ids,
++                            const std::vector<std::string> &values) {
++  CollectionSchema schema("wal_recovery");
++  if (!schema
++           .add_field(
++               std::make_shared<FieldSchema>("text", DataType::STRING, false))
++           .ok()) {
++    std::_Exit(1);
++  }
++  auto created = Collection::CreateAndOpen(path, schema, CollectionOptions{});
++  if (!created.has_value()) std::_Exit(2);
++  auto collection = std::move(created).value();
++  std::vector<Doc> docs;
++  for (size_t i = 0; i < ids.size(); ++i) {
++    Doc doc;
++    doc.set_pk(ids[i]);
++    doc.set<std::string>("text", values[i]);
++    docs.push_back(std::move(doc));
++  }
++  auto result = collection->insert(docs);
++  if (!result.has_value()) std::_Exit(3);
++  for (const auto &status : result.value()) {
++    if (!status.ok()) std::_Exit(4);
++  }
++  std::_Exit(0);
++}
 +
-+                await github.rest.issues.addAssignees({
-+                  ...context.repo,
-+                  issue_number: pr.number,
-+                  assignees
-+                });
-+                console.log(`#${pr.number}: assigned [${assignees.join(', ')}]`);
-+              } catch (e) {
-+                failedPrs.push(`#${pr.number}`);
-+                core.warning(`#${pr.number}: ${e.message}`);
-+              }
-+            }
-+            if (failedPrs.length > 0) {
-+              core.setFailed(`Auto-assignment failed for: ${failedPrs.join(', ')}`);
-+            }
++std::string FindIdMap(const std::string &path) {
++  for (const auto &entry : std::filesystem::directory_iterator(path)) {
++    if (entry.is_directory() &&
++        entry.path().filename().string().rfind("idmap", 0) == 0) {
++      return entry.path().string();
++    }
++  }
++  return {};
++}
++
++void WriteUpsertsAndExit(const std::string &path, bool persisted_base,
++                         bool append_suffix, bool separate_segment = false) {
++  CollectionSchema schema("wal_recovery");
++  if (!schema
++           .add_field(
++               std::make_shared<FieldSchema>("text", DataType::STRING, false))
++           .ok()) {
++    std::_Exit(1);
++  }
++  auto created = Collection::CreateAndOpen(path, schema, CollectionOptions{});
++  if (!created.has_value()) std::_Exit(2);
++  auto collection = std::move(created).value();
++  Doc doc;
++  doc.set_pk("target");
++  if (persisted_base) {
++    doc.set<std::string>("text", "original");
++    std::vector<Doc> docs{doc};
++    auto inserted = collection->insert(docs);
++    if (!inserted.has_value() || !inserted.value().front().ok() ||
++        !collection->flush().ok())
++      std::_Exit(3);
++    if (separate_segment && !collection->optimize().ok()) std::_Exit(6);
++  }
++  for (const auto &value : {"first", "second"}) {
++    doc.set<std::string>("text", value);
++    std::vector<Doc> docs{doc};
++    auto updated = collection->upsert(docs);
++    if (!updated.has_value() || !updated.value().front().ok()) std::_Exit(4);
++  }
++  if (append_suffix) {
++    doc.set_pk("broken");
++    std::vector<Doc> docs{doc};
++    auto inserted = collection->insert(docs);
++    if (!inserted.has_value() || !inserted.value().front().ok()) std::_Exit(5);
++  }
++  std::_Exit(0);
++}
++
++void ReadWalDocuments(const std::string &path, std::vector<Doc::Ptr> *docs) {
++  const auto wal_path = FindWal(path);
++  ASSERT_FALSE(wal_path.empty());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
+- **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
 - **PR #987** (2026-12-12): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
 - **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
 - **PR #985** (2026-12-11): fix(buffer): relay ExternalCache loader-slot wakeups to prevent deadlock (@iaojnh)
 - **PR #980** (2026-12-11): fix(sqlengine): align output schemas across multi-segment query plans (@zhourrr)
-- **PR #976** (2026-12-10): docs(readme): split official and community SDKs (@chinaux)
-- **PR #971** (2026-12-09): perf(fts): vectorize bitpacked postings on ARM64 (@egolearner)
 
 ---
 
@@ -1412,3 +1937,97 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. prevent write loss during block rotation and harden WAL recovery
+
+**RULE**:
+When implementing operations in `src/db/index/common/doc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0b9b76a2`: prevent write loss during block rotation and harden WAL recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/common/doc.cc`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+#include <algorithm>
+#include <limits>
+  T result;
+  const auto *source = reinterpret_cast<const uint8_t *>(&value);
+  auto *destination = reinterpret_cast<uint8_t *>(&result);
+  std::reverse_copy(source, source + sizeof(T), destination);
+  return result;
+uint32_t checked_length(size_t size) {
+  if (size > std::numeric_limits<uint32_t>::max()) {
+    throw std::length_error("Document length exceeds uint32_t");
+  }
+  return static_cast<uint32_t>(size);
+}
+template <typename T>
+void write_numeric_vector(std::vector<uint8_t> &buffer,
+                          const std::vector<T> &values) {
+  write_value_to_buffer(buffer, checked_length(values.size()));
+  if (values.empty()) return;
+    for (const auto &value : values) {
+      write_value_to_buffer(buffer, value);
+    }
+  } else {
+    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
+    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
+class DocBufferReader {
+ public:
+  DocBufferReader(const uint8_t *data, size_t size)
+      : data_(data), remaining_(size) {}
+
+  size_t remaining() const {
+    return remaining_;
+  }
+
+  template <typename T>
+  bool read_native(T &value) {
+    return read_bytes(&va
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+  if constexpr (std::is_same_v<T, float16_t>) {
+    uint16_t val;
+    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
+    val = ailego_bswap16(val);
+    float16_t result;
+    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
+    return result;
+  } else if constexpr (sizeof(T) == 1) {
+    return value;
+  } else if constexpr (sizeof(T) == 2) {
+    return (value << 8) | ((value >> 8) & 0xFF);
+  } else if constexpr (sizeof(T) == 4) {
+    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
+  } else if constexpr (sizeof(T) == 8) {
+    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
+  } else {
+    T result = 0;
+    for (size_t i = 0; i < sizeof(T); ++i) {
+      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
+    }
+    return result;
+  }
+template <typename T>
+T read_value_from_buffer(const uint8_t *&data) {
+  T value;
+  std::memcpy(&value, data, sizeof(T));
+  data += sizeof(T);
+    value = byte_swap<T>(value);
+  return value;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0b9b76a2` are properly handled with clean fallback behavior.

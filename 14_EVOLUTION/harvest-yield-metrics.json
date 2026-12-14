@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T14:48:08.773Z",
-  "total_cycles_completed": 17818,
-  "total_learnings_persisted": 17818,
-  "total_rules_promoted": 15157,
+  "last_updated": "2026-12-14T15:04:10.823Z",
+  "total_cycles_completed": 17821,
+  "total_learnings_persisted": 17821,
+  "total_rules_promoted": 15159,
   "history": [
-    {
-      "timestamp": "2026-12-13T18:40:13.425Z",
-      "repository": "Qwen/Qwen3-0.6B",
-      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T18:53:01.098Z",
-      "repository": "google-t5/t5-small",
-      "learningId": "learn-huggingface-google-t5-t5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T18:53:02.860Z",
-      "repository": "timvisee/ffsend",
-      "learningId": "learn-github-timvisee-ffsend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T19:06:25.672Z",
       "repository": "amazon/chronos-2",
@@ -1403,6 +1382,27 @@
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T15:03:54.347Z",
+      "repository": "black-forest-labs/flux-3-image-klein-comfy",
+      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T15:03:59.071Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T15:04:10.823Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

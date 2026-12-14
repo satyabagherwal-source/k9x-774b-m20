@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T13:45:52.571Z",
+  "timestamp": "2026-12-14T15:04:17.622Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-alibaba-zvec-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alibaba-zvec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T13:45:52.571Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T15:04:17.622Z`  
 > **Learning ID**: `LEARN-EVO-alibaba-zvec-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba-zvec-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `af852205`  
+> **Source Version**: `8507d62e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:45:44.013Z  
+> **Timestamp**: 2026-12-14T15:04:09.127Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:45:44.008Z  
+> **Harvest Timestamp**: 2026-12-14T15:04:09.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16324 stars
+- **Stars / Engagement**: 16350 stars
 
 ---
 
@@ -1103,11 +1103,11 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #886** (2026-11-11): **[Bug]: HNSW + INT8/INT4 + enable_rotate=True returns near-random results after optimize() (regression in 0.8.0)**
-  *Symptoms*: ### Description   On 0.8.0 and 0.8.1, a newly created HNSW index with scalar quantization (INT8 or INT4) and QuantizerParam(enable_rotate=True) returns wrong neighbours after Collection.optimize(). A query with a document's own vector almost never returns that document. Results are correct before optimize, and Flat and IVF indexes with the same settings are correct. On 0.7.0 the same script gives full recall.   HNSW collections built with rotation on 0.7.0, then opened, written to and re-optimized on 0.8.1, keep full recall. Only indexes created on 0.8.x are affected.   The same happens at dim=32 and with INT4. In a 4-dimension example, the exact match scores about 1.0 after optimize (it should be about 0), and the ranking is scrambled.   Also reproduces at scale: SIFT1M (1M × 128, L2), HNSW + INT8 + enable_rotate=True on 0.8.1 gives recall@10 = 0.000 at every ef from 40 to 200, with or without the refiner. Plain INT8 HNSW on the same data is unaffected.    Environment: zvec 0.8.1 from PyPI (cp312 wheel), macOS (Darwin 25.5), Apple Silicon arm64, Python 3.12.   Possibly related: the Turbo quantizer and distance-kernel migration in 0.8.0 (#716, #735, #773).  ### Steps to Reproduce  ```python import random, tempfile, zvec   zvec.init(log_dir=tempfile.mkdtemp())  random.seed(0)  dim, n = 128, 500  vecs = {str(i): [random.gauss(0, 1) for _ in range(dim)] for i in range(n)}   for rotate in (False, True):      ip = zvec.HnswIndexParam(          metric_type=zvec.MetricType.COSINE,  
+- **Issue #983** (2026-12-11): **[Bug] optimize() can return another document’s vector after merging segments with trailing NULL vectors**
+  *Symptoms*: After `optimize()` merges two segments, a primary-key fetch can return a vector belonging to a different document. The following reproduces with the public C++ `Collection` API, using inserts only. The schema has no full-text index.  ### Reproduction  1. Create a writable collection with a nullable 4-dimensional `VECTOR_FP32` field named `vec` and a Flat/L2 index. 2. Insert primary key `"0"` with `vec = [1,0,0,0]`, then `"1"` with `vec` omitted. For an omitted vector, skip `Doc::set` for that field. 3. Call `collection->create_iterator()` and let the iterator go out of scope. This seals the first segment. 4. Insert `"2"` with `vec = [3,0,0,0]`, then `"3"` with `vec` omitted. 5. Fetch `"2"` using `collection->fetch({"2"}, std::nullopt, true)`. Its vector is `[3,0,0,0]`. 6. Call `collection->optimize(OptimizeOptions{1})`. It succeeds. Fetch primary keys `"0"`, `"1"` and `"2"` individually with vectors enabled.  | Primary key | Expected after optimize | Observed after optimize | | --- | --- | --- | | `"0"` | `[1,0,0,0]` | `[1,0,0,0]` | | `"1"` | Document with `vec` absent | Document with `[3,0,0,0]`, the vector inserted for `"2"` | | `"2"` | Document with `[3,0,0,0]` | Fetch reports success and the map contains `"2"`, but its document pointer is null |  Reproduced on macOS arm64 in a Debug build based on `132086d6` (#980). This reproduction reads by primary key and does not use the FTS projection described in #982. Related nullable-vector reports include #691 and #791. 
 
-- **Issue #849** (2026-11-13): **[Bug]: Refiner on unquantized ANN indexes fails only after optimize**
-  *Symptoms*: ### Description  With zvec 0.8.0, enabling the refiner on an unquantized dense HNSW, IVF, or DiskANN field succeeds before `optimize()`, but the same query fails with an internal error after optimization. Optimization itself succeeds, and ordinary queries still work.  The issue is the missing validation and state-dependent behavior of an unsupported parameter combination. Supporting refinement for unquantized ANN indexes is not necessary to resolve this: a clear, consistent `InvalidArgument` from the C++ database query layer would be preferable.  ### Steps to Reproduce  Tested using the published `@zvec/zvec@0.8.0` Node.js binding and its prebuilt macOS ARM64 binary, rather than a locally modified C++ build.  1. Create a dense FP32 field with 64 dimensions and L2 distance. Select HNSW, IVF, or DiskANN with `quantizeType: UNDEFINED`. 2. Insert 12,000 vectors. 3. Query with `isUsingRefiner: true`: succeeds. 4. Call `optimizeSync()`: succeeds, with index completeness reaching 1. 5. Query with `isUsingRefiner: false`: succeeds. 6. Repeat the query with `isUsingRefiner: true`: fails. 7. Repeat with FP16 quantization as a control: all steps succeed for all three index types.  | Index | Quantization | Refiner before optimize | Ordinary query after optimize | Refiner after optimize | | --- | --- | --- | --- | --- | | HNSW | UNDEFINED | Pass | Pass | Fail | | IVF | UNDEFINED | Pass | Pass | Fail | | DiskANN | UNDEFINED | Pass | Pass | Fail | | HNSW | FP16 | Pass | Pass | Pass | | IVF 
+- **Issue #982** (2026-12-11): **[Bug] FTS hits with omitted nullable vectors fail or return a zero vector with include_vector enabled**
+  *Symptoms*: Full-text search should return a matching document when one of its requested vector fields is nullable and was omitted at insert time. The field should remain absent in the returned `Doc`. A genuine all-zero dense vector should still be returned.  I reproduced two cases with the public C++ API on a single writing segment, before calling `flush()` or `optimize()`. This was a macOS arm64 Debug build of #980 at `132086d6`, with a local change wiring FTS output to the existing `FetchVectorOp`. The published PR commit alone does not yet contain that FTS vector projection.  ### Reproduction  Create an FTS-indexed string field `content` (whitespace tokenizer) and a nullable 4-dimensional `VECTOR_FP32` field `vec` (Flat/L2). Give every document `content = "hello"`. Run each case in a fresh collection, inserting rows in the order shown. Omit `vec` by skipping `Doc::set` for that field. The per-document insert statuses are OK.  | Inserted vector values | FTS result with vectors requested | | --- | --- | | `[1,2,3,4]`, omitted | The entire query fails with `fetch vector failed:Failed to fetch vector from index`. The same query with vectors disabled returns both hits. | | `[1,2,3,4]`, omitted, `[3,2,3,4]` | All three hits are returned. The middle document has `[0,0,0,0]` for `vec`. |  ```cpp SearchQuery q; q.topk_ = 3; q.target_.field_name_ = "content"; q.target_.clause_ = FtsClause{"hello", ""}; q.include_vector_ = true; auto hits = collection->query(q); ```  The trailing-row failure al
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1124,82 +1124,834 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af852205` (2026-12-07)
-**Commit Message**: docs: update README highlights for v0.9.0 (#967)
+### Incident Patch 1: `0b9b76a2` (2026-12-14)
+**Commit Message**: fix: prevent write loss during block rotation and harden WAL recovery (#768)
 
-**File**: `README.md` (modified, +9/-9)
+**File**: `src/db/index/common/doc.cc` (modified, +242/-433)
 ```diff
-@@ -33,17 +33,17 @@
- **Zvec** is an open-source, in-process vector database — lightweight, lightning-fast, and designed to embed directly into applications. Battle-tested within Alibaba Group, it delivers production-grade, low-latency and scalable similarity search with minimal setup.
+@@ -12,10 +12,12 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
- > [!Important]
--> 🚀 **v0.8.0**
-+> 🚀 **v0.9.0 Highlights**
- >
--> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
--> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
--> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
--> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
--    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
--> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
--> - **Bug fixes and improvements**: Added more flexible **UTF-8 document IDs** up to 1,024 bytes; fixed concurrent reads during segment switches, index rebuilding with deleted rows, and correctness issues in **LIKE** and floating-point range filters.
-+> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
-+> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
-+> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
-+> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
-+> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by full names or component words.
-+> - **Leaner, more accurate Chinese search**: Reduced **Jieba** initialization time and memory usage, and fixed false matches caused by whitespace tokens.
-+> - **Richer features, stronger reliability**: **HNSW / IVF** support **PQ4/PQ8** with optional **OPQ**, the C API adds grouped vector queries, and Python offers more flexible segment and query configuration. Fixed issues with index maintenance, PQ / RaBitQ scores, concurrent reads, WAL recovery, and cross-platform compatibility.
- >
--> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
-+> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
++#include <algorithm>
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdlib>
+ #include <cstring>
++#include <limits>
+ #include <stdexcept>
+ #include <zvec/ailego/internal/platform.h>
+ #include <zvec/db/doc.h>
+@@ -122,28 +124,11 @@ namespace {
  
- [^query-performance]: Measured on GIST 1M with L2 distance, INT8 quantization, and HNSW on a 16-core Linux ARM64 system.
+ template <typename T>
+ T byte_swap(T value) {
+-  if constexpr (std::is_same_v<T, float16_t>) {
+-    uint16_t val;
+-    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
+-    val = ailego_bswap16(val);
+-    float16_t result;
+-    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
+-    return result;
+-  } else if constexpr (sizeof(T) == 1) {
+-    return value;
+-  } else if constexpr (sizeof(T) == 2) {
+-    return (value << 8) | ((value >> 8) & 0xFF);
+-  } else if constexpr (sizeof(T) == 4) {
+-    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
+-  } else if constexpr (sizeof(T) == 8) {
+-    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
+-  } else {
+-    T result = 0;
+-    for (size_t i = 0; i < sizeof(T); ++i) {
+-      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
+-    }
+-    return result;
+-  }
++  T result;
++  const auto *source = reinterpret_cast<const uint8_t *>(&value);
++  auto *destination = reinterpret_cast<uint8_t *>(&result);
++  std::reverse_copy(source, source + sizeof(T), destination);
++  return result;
+ }
  
+ template <typename T>
+@@ -156,18 +141,194 @@ void write_value_to_buffer(std::vector<uint8_t> &buffer, const T &value) {
+   buffer.insert(buffer.end(), bytes, bytes + sizeof(T));
+ }
+ 
+-template <typename T>
+-T read_value_from_buffer(const uint8_t *&data) {
+-  T value;
+-  std::memcpy(&value, data, sizeof(T));
+-  data += sizeof(T);
++uint32_t checked_length(size_t size) {
++  if (size > std::numeric_limits<uint32_t>::max()) {
++    throw std::length_error("Document length exceeds uint32_t");
++  }
++  return static_cast<uint32_t>(size);
++}
+ 
++template <typename T>
++void write_numeric_vector(std::vector<uint8_t> &buffer,
++                          const std::vector<T> &values) {
++  write_value_to_buffer(buffer, checked_length(values.size()));
++  if (values.empty()) return;
+   if (IS_BIG_ENDIAN) {
+-    value = byte_swap<T>(value);
++    for (const auto &value : values) {
++      write_value_to_buffer(buffer, value);
++    }
++  } else {
++    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
++    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
+   }
+-  return value;
+ }
+ 
++class DocBufferReader {
++ public:
++  DocBufferReader(const uint8_t *data, size_t size)
++      : data_(data), remaining_(size) {}
++
++  size_t remaining() const {
++    return remaining_;
++  }
++
++  template <typename T>
++  bool read_native(T &value) {
++    return read_bytes(&value, sizeof(T));
++  }
++
++  bool read_string_bytes(std::string &value, size_t size) {
++    if (size > remaining_) return false;
++    value.assign(reinterpret_cast<const char *>(data_), size);
++    data_ += size;
++    remaining_ -= size;
++    return true;
++  }
++
++  bool read_value(Doc::Value &value) {
++    uint8_t type;
++    if (!read_native(type)) return false;
++    switch (type) {
++      case TYPE_EMPTY:
++        value.emplace<std::monostate>();
++        return true;
++      case TYPE_BOOL:
++        return read(value.emplace<bool>());
++      case TYPE_INT32:
++        return read(value.emplace<int32_t>());
++      case TYPE_UINT32:
++        return read(value.emplace<uint32_t>());
++      case TYPE_INT64:
++        return read(value.emplace<int64_t>());
++      case TYPE_UINT64:
++        return read(value.emplace<uint64_t>());
++      case TYPE_FLOAT:
++        return read(value.emplace<float>());
++      case TYPE_DOUBLE:
++        return read(value.emplace<double>());
++      case TYPE_STRING:
++        return read(value.emplace<std::string>());
++      case TYPE_VECTOR_BOOL:
++        return read(value.emplace<std::vector<bool>>());
++      case TYPE_VECTOR_INT8:
++        return read(value.emplace<std::vector<int8_t>>());
++      case TYPE_VECTOR_INT16:
++        return read(value.emplace<std::vector<int16_t>>());
++      case TYPE_VECTOR_INT32:
++        return read(value.emplace<std::vector<int32_t>>());
++      case TYPE_VECTOR_INT64:
++        return read(value.emplace<std::vector<int64_t>>());
++      case TYPE_VECTOR_UINT32:
++        return read(value.emplace<std::vector<uint32_t>>());
++      case TYPE_VECTOR_UINT64:
++        return read(value.emplace<std::vector<uint64_t>>());
++      case TYPE_VECTOR_FLOAT16:
++        return read(value.emplace<std::vector<float16_t>>());
++      case TYPE_VECTOR_FLOAT:
++        return read(value.emplace<std::vector<float>>());
++      case TYPE_VECTOR_DOUBLE:
++        return read(value.emplace<std::vector<double>>());
++      case TYPE_VECTOR_STRING:
++        return read(value.emplace<std::vector<std::string>>());
++      case TYPE_VECTOR_PAIR_INT_FLO
 ```
 
-**File**: `README_CN.md` (modified, +9/-13)
+**File**: `src/db/index/segment/segment.cc` (modified, +167/-173)
 ```diff
-@@ -33,21 +33,17 @@
- **Zvec** 是一款开源的嵌入式(进程内)向量数据库 — 轻量、极速，可直接嵌入应用程序。以极简的配置提供生产级、低延迟、可扩展的向量检索能力。
+@@ -17,11 +17,15 @@
+ #include <atomic>
+ #include <cstddef>
+ #include <cstdint>
++#include <exception>
+ #include <limits>
+ #include <map>
+ #include <memory>
+ #include <mutex>
++#include <new>
++#include <stdexcept>
+ #include <string>
++#include <string_view>
+ #include <unordered_map>
+ #include <unordered_set>
+ #include <ailego/parallel/multi_thread_list.h>
+@@ -32,6 +36,7 @@
+ #include <zvec/ailego/logger/logger.h>
+ #include <zvec/ailego/parallel/thread_pool.h>
+ #include <zvec/ailego/parallel/thread_queue.h>
++#include <zvec/ailego/utility/string_helper.h>
+ #include <zvec/ailego/utility/time_helper.h>
+ #include <zvec/db/config.h>
+ #include <zvec/db/doc.h>
+@@ -333,12 +338,12 @@ class SegmentImpl : public Segment,
+   Status insert_vector_indexer(Doc &doc);
+   Status internal_insert(Doc &doc, uint64_t previous_id = INVALID_DOC_ID);
+   Status internal_update(Doc &doc);
+-  Status internal_upsert(Doc &doc);
+   Status internal_delete(const Doc &doc);
  
- > [!IMPORTANT]
--> 🚀 **v0.8.0**
-+> 🚀 **v0.9.0 更新亮点**
- >
--> - **平台覆盖更广**：新增 **Intel Mac、Windows ARM64** 构建、wheel 与 SDK， **DiskANN 扩展至 Windows、Android 和 iOS**，
--    **RaBitQ 新增 Windows x86_64 支持**。
--> - **中文全文检索开箱即用**：内置 **Jieba 中文词典和 HMM 模型**，无需单独部署词典文件或配置词典路径。
--> - **建图更省内存、更快**：降低 **IVF / DiskANN** 建图与合并时的峰值内存，通过向量复用与批量查找加速 **HNSW RaBitQ**
--    建图；建图与嵌套训练更严格地遵守配置的线程数限制。
--> - **距离计算全面提速**：大范围重构量化器和距离计算，多种量化类型与距离度量均受益， **INT4 内核**和 **Linux
--    ARM64** 场景下尤为明显。
--> - **更快的检索**：新增更快的 **Uniform 系列量化器**，优化 **Vamana** 图布局与预取。Uniform 量化避免逐点分数反算，但共享
--    Min/Max 可能增大量化误差、降低召回率。
--> - **修复与改进**：支持更灵活的 **UTF-8 文档 ID**，长度上限提升至 1,024 字节；修复分段切换时的并发读取、含删除记录的索引重建，以及
--    **LIKE、浮点范围过滤**等正确性问题。
-+> - **平台支持更广**：**RaBitQ** 支持 Linux、macOS、Android、iOS 的 ARM64 平台及 Intel Mac；**DiskANN** 支持 Intel Mac 和 Windows ARM64。
-+> - **Filter 性能重点升级**：范围筛选与逐候选过滤双线提速，减少重复读取、加锁和条件计算。累计前缀范围查询基准中提速约 **6 倍**。
-+> - **建图与查询开销更低**：降低 **DiskANN / IVF** 建图与合并、部分 **HNSW** 建图的内存开销，测试场景下峰值内存降低约 **一半**；仅需 ID 或少量字段的查询更轻量，并改善缓存与 DiskANN 查询内存管理。
-+> - **向量检索与建图更快**：加速只读 **HNSW / Vamana** 查询、**IVF** 查询和 **Flat** 批量查询，SIFT 数据上仅返回 ID 与分数的查询基准中吞吐约翻倍；优化 HNSW 建图与 FP16 / ARM NEON 计算，减少图搜索中的候选管理开销。
-+> - **代码搜索更好用**：新增可选的 **`code` 分词过滤器**，支持拆分驼峰、缩写和下划线标识符，既能搜完整名称，也能搜组成词。
-+> - **中文搜索更轻、更准确**：降低 **Jieba** 初始化时间与内存占用，修复空格造成的错误匹配。
-+> - **功能更丰富，运行更稳定**：**HNSW / IVF** 支持 **PQ4、PQ8** 和可选 **OPQ**，C API 新增分组向量查询，Python 提供更灵活的分段与查询配置；修复索引维护、PQ / RaBitQ 分数、并发读取、WAL 恢复及跨平台兼容问题。
- >
--> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
-+> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
+   Status recover();
+-  Status open_wal_file();
++  Result<Doc::Ptr> read_wal_document(WalFile &wal, uint64_t *next_doc_id) const;
+   Status append_wal(const Doc &doc);
++  Status remove_retired_wal();
+   Status update_version(uint32_t delete_snapshot_path_suffix);
+ 
+   Result<uint64_t> get_global_doc_id(uint32_t segment_doc_id) const;
+@@ -477,6 +482,8 @@ class SegmentImpl : public Segment,
+ 
+   // WAL
+   WalFilePtr wal_file_{nullptr};
++  // Once the checkpoint is published, only removal may be retried.
++  WalFilePtr retired_wal_{nullptr};
+ 
+   bool sealed_{false};
+ 
+@@ -1034,13 +1041,6 @@ Status SegmentImpl::internal_update(Doc &doc) {
+   return internal_insert(doc, doc.doc_id());
+ }
+ 
+-Status SegmentImpl::internal_upsert(Doc &doc) {
+-  uint64_t previous_id;
+-  auto s = id_map_->get(doc.pk_ref(), &previous_id);
+-  CHECK_RETURN_STATUS(s);
+-  return internal_insert(doc, previous_id);
+-}
+-
+ Status SegmentImpl::internal_delete(const Doc &doc) {
+   delete_store_->mark_deleted(doc.doc_id());
+   id_map_->remove(doc.pk_ref());
+@@ -2420,6 +2420,7 @@ Status SegmentImpl::flush() {
+ Status SegmentImpl::flush_unsafe() {
+   CHECK_SEGMENT_READONLY_RETURN_STATUS;
+ 
++  if (retired_wal_) return remove_retired_wal();
+   if (wal_file_ == nullptr || !wal_file_->has_record()) {
+     return Status::OK();
+   }
+@@ -2507,24 +2508,23 @@ Status SegmentImpl::flush_unsafe() {
+   s = update_version(delete_snapshot_path_suffix);
+   CHECK_RETURN_STATUS(s);
+ 
+-  // clear WAL file
+-  if (wal_file_) {
+-    auto ret = wal_file_->remove();
+-    if (ret != 0) {
+-      LOG_ERROR("WAL cleanup failed: unable to remove file, segment[%d]", id());
+-      return Status::InternalError("Failed to remove WAL file: segment[", id(),
+-                                   "]");
+-    }
+-    wal_file_.reset();
+-    LOG_INFO("WAL cleanup completed: segment[%d]", id());
+-  }
++  retired_wal_ = std::move(wal_file_);
++  s = remove_retired_wal();
+ 
+   if (delete_snapshot_path_suffix_current != UINT32_MAX) {
+     std::string delete_store_path = FileHelper::MakeFilePath(
+         path_, FileID::DELETE_FILE, delete_snapshot_path_suffix_current);
+     FileHelper::RemoveFile(delete_store_path);
+   }
+ 
++  return s;
++}
++
++Status SegmentImpl::remove_retired_wal() {
++  if (retired_wal_->remove() != 0) {
++    return Status::InternalError("Failed to remove WAL for segment ", id());
++  }
++  retired_wal_.reset();
+   return Status::OK();
+ }
+ 
+@@ -4917,111 +4917,98 @@ Status SegmentImpl::init_memory_components() {
+ }
+ 
+ Status SegmentImpl::recover() {
+-  // recover mem block meta
+-  auto &mem_block = segment_meta_->writing_forward_block().value();
+-  doc_id_allocator_.store(mem_block.min_doc_id());
+-
+-  std::string wal_file_path =
+-      FileHelper::MakeWalPath(path_, segment_meta_->id(), mem_block.id_);
+-  if (!FileHelper::FileExists(wal_file_path)) {
+-    LOG_INFO("WAL recovery skipped: no WAL file exists [%s]",
+-             wal_file_path.c_str());
+-    return Status::OK();
+-  }
+-
+-  WalFilePtr recover_wal_file;
+-  WalOptions wal_option;
+-  wal_option.create_new = false;
+-  wal_option.read_only = options_.read_only_;
+-  if (WalFile::CreateAndOpen(wal_file_path, wal_option, &recover_wal_file) !=
+-      0) {
+-    LOG_ERROR("WAL recovery failed: unable to open WAL file [%s]",
+-              wal_file_path.c_str());
+-    return Status::InternalError("Failed to open WAL file for recovery: ",
+-                                 wal_file_path);
+-  }
+-  std::array<uint64_t, static_cast<size_t>(Operator::DELETE) + 1>
+-      recovered_doc_count{};
+-  uint64_t total_recovered_doc_count{0};
+-
+-  int ret = recover_wal_file->prepare_for_read();
+-  if (ret != 0) {
+-    LOG_ERROR(
+-        "WAL recovery failed: unable to prepare file for reading, path[%s], "
+-        "segment[%d], ret[%d]",
+-        wal_file_path.c_str(), id(), ret);
+-    return Status::InternalError(
+-        "Failed to prepare WAL file for reading: path[", wal_file_path,
+-        "], segment[", id(), "], ret[", ret, "]");
++  const auto &block = segment_meta_->writing_forward_block().value();
++  con
+```
+
+**File**: `src/db/index/storage/wal/local_wal_file.cc` (modified, +205/-183)
+```diff
+@@ -13,243 +13,265 @@
+ // limitations under the License.
+ 
+ #include "local_wal_file.h"
+-#ifndef _MSC_VER
+-#include <unistd.h>
++#include <exception>
++#include <limits>
++#include <new>
++#ifndef _WIN32
++#include <sys/uio.h>
++#include <cerrno>
+ #endif
+ #include <zvec/ailego/hash/crc32c.h>
+-#include <zvec/ailego/logger/logger.h>
+-#include "db/common/error_code.h"
+ #include "db/common/file_helper.h"
+ #include "db/common/typedef.h"
+ 
+-#define MAX_RECORD_SIZE 4194304  // 4Mb
+-
+ namespace zvec {
+ 
+-int LocalWalFile::append(std::string &&data) {
+-  CHECK_STATUS(read_only_, false);
+-  WalRecord record;
+-  record.length_ = data.size();
+-  record.crc_ = ailego::Crc32c::Hash(
+-      reinterpret_cast<const void *>(data.data()), record.length_, 0);
+-  record.content_ = std::forward<std::string>(data);
+-
+-  if (write_record(record) < 0) {
+-    WLOG_ERROR("Wal write record error. record.length_[%zu]",
+-               (size_t)record.length_);
+-    return -1;
++
++namespace {
++
++struct WalHeader {
++  uint64_t version{0};
++  uint64_t reserved[7]{};
++};
++static_assert(sizeof(WalHeader) == 64);
++
++struct RecordHeader {
++  uint32_t length;
++  uint32_t crc;
++};
++static_assert(sizeof(RecordHeader) == 8);
++
++bool WriteRecord(ailego::File &file, RecordHeader header,
++                 std::string_view payload) {
++  size_t written = 0;
++#ifndef _WIN32
++  // Some platforms reject writev requests larger than INT_MAX bytes.
++  if (payload.size() <= std::numeric_limits<int>::max() - sizeof(header)) {
++    iovec parts[] = {{&header, sizeof(header)},
++                     {const_cast<char *>(payload.data()), payload.size()}};
++    ssize_t n;
++    do {
++      n = ::writev(file.native_handle(), parts, 2);
++    } while (n < 0 && errno == EINTR);
++    if (n <= 0) return false;
++    written = static_cast<size_t>(n);
++    if (written == sizeof(header) + payload.size()) return true;
+   }
+-  // if max_docs_wal_flush_ is 0, no need flush
+-  if (max_docs_wal_flush_ != 0 && docs_count_ >= max_docs_wal_flush_) {
+-    if (!file_.flush()) {
+-      WLOG_ERROR("Wal flush error. docs_count_[%zu] max_docs_wal_flush_[%zu]",
+-                 (size_t)docs_count_, (size_t)max_docs_wal_flush_);
+-    }
+-    docs_count_ = 0;
++#endif
++  // A short writev can stop inside either the header or the payload.
++  // File::write retries short writes and splits large transfers into chunks.
++  if (written < sizeof(header)) {
++    const auto *bytes = reinterpret_cast<const char *>(&header);
++    const size_t remaining = sizeof(header) - written;
++    if (file.write(bytes + written, remaining) != remaining) return false;
++  } else {
++    payload.remove_prefix(written - sizeof(header));
+   }
+-  return 0;
++  return file.write(payload.data(), payload.size()) == payload.size();
+ }
+ 
+-std::string LocalWalFile::next() {
+-  WalRecord record;
+-  if (read_record(record) > 0) {
+-    uint32_t tmp_crc = ailego::Crc32c::Hash(
+-        reinterpret_cast<const void *>(record.content_.data()), record.length_,
+-        0);
+-    if (tmp_crc == record.crc_) {
+-      return std::move(record.content_);
+-    } else {
+-      WLOG_ERROR(
+-          "Wal next error. record.length_[%zu] crc_[%zu] != tmp_crc[%zu]",
+-          (size_t)record.length_, (size_t)record.crc_, (size_t)tmp_crc);
+-    }
+-  }
+-  // end of file or read error
+-  return std::string();
+-}
++}  // namespace
+ 
+-int LocalWalFile::open(const WalOptions &wal_option) {
+-  CHECK_STATUS(opened_, false);
+-  if (wal_option.read_only && wal_option.create_new) {
+-    WLOG_ERROR("Cannot create a read-only WAL file");
+-    return -1;
+-  }
+-  if (wal_option.create_new) {
+-    if (FileHelper::FileExists(wal_path_)) {
+-      WLOG_ERROR("Wal open error. file already exist create_new[%d]",
+-                 wal_option.create_new);
+-      return -1;
+-    }
++int LocalWalFile::open(const WalOptions &options) {
++  std::lock_guard<std::mutex> lock(file_mutex_);
++  if (file_.is_valid() || (options.create_new && options.read_only)) return -1;
+ 
+-    if (!file_.create(wal_path_, false)) {
+-      WLOG_ERROR("Wal create error. create_new[%d]", wal_option.create_new);
++  if (options.create_new) {
++    if (!file_.create_exclusive(wal_path_.c_str())) {
++      WLOG_ERROR("Cannot create WAL");
+       return -1;
+     }
+-
+-    // write wal header
+-    int write_size = file_.write((const void *)&header_, sizeof(header_));
+-    if (write_size != sizeof(header_)) {
+-      WLOG_ERROR("Wal write header error. create_new[%d]",
+-                 wal_option.create_new);
++    const WalHeader header{};
++    if (file_.write(&header, sizeof(header)) != sizeof(header)) {
++      WLOG_ERROR("Cannot write WAL header");
++      const auto identity = file_.identity();
++      file_.close();
++      ailego::File::DeleteIfSame(wal_path_, identity);
+       return -1;
+     }
+-
++    file_size_ = sizeof(header);
++    state_ = State::APPENDING;
+   } else {
+-    if (!FileHelper::FileExists(wal_path_)) {
+-      WLOG_ERROR("Wal open error. file is not exist create_new[%d]",
+-                 wal_option.c
+```
+
+**File**: `src/db/index/storage/wal/local_wal_file.h` (modified, +35/-65)
+```diff
+@@ -13,88 +13,58 @@
+ // limitations under the License.
+ #pragma once
+ 
+-#include <atomic>
+-#include <condition_variable>
+-#include <deque>
+-#include <fstream>
+ #include <mutex>
+-#include <thread>
+-#include <unordered_map>
+ #include <zvec/ailego/io/file.h>
+ #include "wal_file.h"
+ 
+ namespace zvec {
+ 
+-/*
+- * Wal Header info
+- */
+-struct WalHeader {
+-  uint64_t wal_version{0U};
+-  uint64_t reserved_[7];
+-};
+-
+-static_assert(sizeof(WalHeader) % 64 == 0,
+-              "Wal Header must be aligned with 64 bytes");
+-
+-class WalRecord {
+- public:
+-  uint32_t length_;
+-  uint32_t crc_;
+-  std::string content_;
+-};
+-
+-class LocalWalFile : public WalFile {
++class LocalWalFile final : public WalFile {
+  public:
+-  LocalWalFile(const LocalWalFile &) = delete;
+-  LocalWalFile &operator=(const LocalWalFile &) = delete;
++  explicit LocalWalFile(const std::string &wal_path) : wal_path_(wal_path) {}
+ 
+-  //! Constructor
+-  LocalWalFile(const std::string &wal_path) : wal_path_(wal_path) {}
+-
+-  //! Destructor
+-  ~LocalWalFile() override {
+-    if (opened_) {
+-      close();
+-    }
+-  }
+-
+- public:
+-  int append(std::string &&data) override;
++  int append(std::string_view data) override;
+   int prepare_for_read() override;
+-  std::string next() override;
++  Result<std::optional<std::string>> next() override;
+ 
+- public:
+   int open(const WalOptions &wal_option) override;
+-
+   int close() override;
+-
+   int flush() override;
+-
+   int remove() override;
+-
+-  bool has_record() override {
+-    return file_.size() > sizeof(header_);
+-  }
+-
+- private:
+-  int write_record(WalRecord &record);
+-  int read_record(WalRecord &record);
+-
+- private:
+-  ailego::File file_;
+-  const static int32_t LENGTH_SIZE{4};
+-  const static int32_t CRC_SIZE{4};
++  bool has_record() override;
+ 
+  private:
+-  std::string wal_path_{};
++  // 1. UNCHECKED - An existing WAL is open but has not been validated.
++  // 2. READING - The header is valid and next() reads from read_offset_.
++  // 3. APPENDING - The cursor is at a valid record boundary at EOF.
++  // 4. FAILED - Reopen the WAL before reading, appending or flushing again.
++  enum class State { UNCHECKED, READING, APPENDING, FAILED };
++
++  // The caller holds file_mutex_ for these operations.
++  int start_read();
++  Result<std::optional<std::string>> read_record();
++  int start_append();
++  int sync_file();
++
++  const std::string wal_path_;
+   std::mutex file_mutex_;
+-  uint32_t max_docs_wal_flush_{0};
+-  std::atomic<uint64_t> docs_count_{0UL};
+-  WalHeader header_;
+-
+-  bool opened_{false};
++  ailego::File file_;
++  State state_{State::UNCHECKED};
+   bool read_only_{false};
++  uint32_t max_docs_wal_flush_{0};
++  uint32_t docs_count_{0};
++
++  // Cached WAL size in bytes, including the file header and any incomplete
++  // final record. Only this handle writes the file. In APPENDING, the file
++  // cursor is at this offset, ready for the next write.
++  size_t file_size_{0};
++
++  // Byte offset of the next record to read. Each scan starts just after the
++  // file header. We advance only after reading a complete record and verifying
++  // its payload CRC.
++  // If the final record is incomplete, this offset stays at its start so
++  // start_append() can truncate the file here before writing again.
++  size_t read_offset_{0};
+ };
+ 
+-
+-};  // namespace zvec
++}  // namespace zvec
+```
+
+**File**: `src/db/index/storage/wal/wal_file.cc` (modified, +5/-4)
+```diff
+@@ -24,10 +24,11 @@ WalFilePtr WalFile::Create(const std::string &wal_path) {
+ int WalFile::CreateAndOpen(const std::string &wal_path,
+                            const WalOptions &wal_options,
+                            WalFilePtr *wal_file) {
+-  *wal_file = std::make_shared<LocalWalFile>(wal_path);
+-
+-  return (*wal_file)->open(wal_options);
++  auto file = Create(wal_path);
++  const int ret = file->open(wal_options);
++  if (ret == 0) *wal_file = std::move(file);
++  return ret;
+ }
  
  
- ## 💫 核心特性
+-};  // namespace zvec
+\ No newline at end of file
++};  // namespace zvec
+```
+
+**File**: `src/db/index/storage/wal/wal_file.h` (modified, +15/-3)
+```diff
+@@ -13,8 +13,12 @@
+ // limitations under the License.
+ #pragma once
+ 
++#include <cstdint>
+ #include <memory>
++#include <optional>
+ #include <string>
++#include <string_view>
++#include <zvec/db/status.h>
+ 
+ 
+ namespace zvec {
+@@ -40,14 +44,22 @@ class WalFile {
+   //! Create an instance
+   static WalFilePtr Create(const std::string &wal_path);
+ 
+-  //! Crate an instance and open
++  //! Create an instance and open
+   static int CreateAndOpen(const std::string &wal_path,
+                            const WalOptions &wal_options, WalFilePtr *wal_file);
+ 
+  public:
+-  virtual int append(std::string &&data) = 0;
++  // The caller owns the bytes. No reference is retained after append returns.
++  virtual int append(std::string_view data) = 0;
++
++  // Prepare before next(), including after an intervening append.
+   virtual int prepare_for_read() = 0;
+-  virtual std::string next() = 0;
++
++  // next() returns one of three results.
++  // 1. Success with a string containing the CRC-verified payload.
++  // 2. Success with std::nullopt at EOF or for an incomplete final record.
++  // 3. An error status if the read fails or a record is corrupt.
++  virtual Result<std::optional<std::string>> next() = 0;
+ 
+  public:
+   //! Open and initialize WalFile
+```
+
+**File**: `src/include/zvec/db/doc.h` (modified, +0/-5)
+```diff
+@@ -310,14 +310,9 @@ class ZVEC_API Doc {
+  private:
+   static void serialize_value(std::vector<uint8_t> &buffer, const Value &value);
+ 
+-  static Value deserialize_value(const uint8_t *&data, uint8_t type);
+-  static Value deserialize_value(const uint8_t *&data);
+-
+   static void write_to_buffer(std::vector<uint8_t> &buffer, const void *src,
+                               size_t size);
+ 
+-  static void read_from_buffer(const uint8_t *&data, void *dest, size_t size);
+-
+   struct ValueEqual;
+ 
+  private:
+```
+
+**File**: `tests/db/crash_recovery/wal_recovery_test.cc` (added, +794/-0)
+```diff
+@@ -0,0 +1,794 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <filesystem>
++#include <fstream>
++#include <iostream>
++#include <iterator>
++#include <limits>
++#include <map>
++#include <memory>
++#include <string>
++#include <utility>
++#include <vector>
++#include <gtest/gtest.h>
++#include <zvec/ailego/utility/file_helper.h>
++#include <zvec/db/collection.h>
++#include <zvec/db/doc.h>
++#include <zvec/db/schema.h>
++#include "db/common/constants.h"
++#include "db/index/common/id_map.h"
++#include "db/index/common/version_manager.h"
++#include "db/index/storage/wal/wal_file.h"
++
++namespace zvec {
++namespace {
++
++std::string ReadFileBytes(const std::string &path) {
++  std::ifstream file(path, std::ios::binary);
++  return std::string(std::istreambuf_iterator<char>(file), {});
++}
++
++std::string FindWal(const std::string &path) {
++  for (const auto &entry :
++       std::filesystem::recursive_directory_iterator(path)) {
++    if (entry.path().extension() == ".wal") return entry.path().string();
++  }
++  return {};
++}
++
++std::map<std::string, std::string> ReadManifests(const std::string &path) {
++  std::map<std::string, std::string> result;
++  for (const auto &entry :
++       std::filesystem::recursive_directory_iterator(path)) {
++    if (entry.path().filename().string().rfind("manifest", 0) == 0) {
++      result.emplace(entry.path().string(),
++                     ReadFileBytes(entry.path().string()));
++    }
++  }
++  return result;
++}
++
++// Only called in ASSERT_EXIT children. Intentionally skip collection cleanup.
++void WriteStringDocsAndExit(const std::string &path,
++                            const std::vector<std::string> &ids,
++                            const std::vector<std::string> &values) {
++  CollectionSchema schema("wal_recovery");
++  if (!schema
++           .add_field(
++               std::make_shared<FieldSchema>("text", DataType::STRING, false))
++           .ok()) {
++    std::_Exit(1);
++  }
++  auto created = Collection::CreateAndOpen(path, schema, CollectionOptions{});
++  if (!created.has_value()) std::_Exit(2);
++  auto collection = std::move(created).value();
++  std::vector<Doc> docs;
++  for (size_t i = 0; i < ids.size(); ++i) {
++    Doc doc;
++    doc.set_pk(ids[i]);
++    doc.set<std::string>("text", values[i]);
++    docs.push_back(std::move(doc));
++  }
++  auto result = collection->insert(docs);
++  if (!result.has_value()) std::_Exit(3);
++  for (const auto &status : result.value()) {
++    if (!status.ok()) std::_Exit(4);
++  }
++  std::_Exit(0);
++}
++
++std::string FindIdMap(const std::string &path) {
++  for (const auto &entry : std::filesystem::directory_iterator(path)) {
++    if (entry.is_directory() &&
++        entry.path().filename().string().rfind("idmap", 0) == 0) {
++      return entry.path().string();
++    }
++  }
++  return {};
++}
++
++void WriteUpsertsAndExit(const std::string &path, bool persisted_base,
++                         bool append_suffix, bool separate_segment = false) {
++  CollectionSchema schema("wal_recovery");
++  if (!schema
++           .add_field(
++               std::make_shared<FieldSchema>("text", DataType::STRING, false))
++           .ok()) {
++    std::_Exit(1);
++  }
++  auto created = Collection::CreateAndOpen(path, schema, CollectionOptions{});
++  if (!created.has_value()) std::_Exit(2);
++  auto collection = std::move(created).value();
++  Doc doc;
++  doc.set_pk("target");
++  if (persisted_base) {
++    doc.set<std::string>("text", "original");
++    std::vector<Doc> docs{doc};
++    auto inserted = collection->insert(docs);
++    if (!inserted.has_value() || !inserted.value().front().ok() ||
++        !collection->flush().ok())
++      std::_Exit(3);
++    if (separate_segment && !collection->optimize().ok()) std::_Exit(6);
++  }
++  for (const auto &value : {"first", "second"}) {
++    doc.set<std::string>("text", value);
++    std::vector<Doc> docs{doc};
++    auto updated = collection->upsert(docs);
++    if (!updated.has_value() || !updated.value().front().ok()) std::_Exit(4);
++  }
++  if (append_suffix) {
++    doc.set_pk("broken");
++    std::vector<Doc> docs{doc};
++    auto inserted = collection->insert(docs);
++    if (!inserted.has_value() || !inserted.value().front().ok()) std::_Exit(5);
++  }
++  std::_Exit(0);
++}
++
++void ReadWalDocuments(const std::string &path, std::vector<Doc::Ptr> *docs) {
++  const auto wal_path = FindWal(path);
++  ASSERT_FALSE(wal_path.empty());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #967** (2026-12-07): docs: update README highlights for v0.9.0 (@JalinWang)
-- **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
-- **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
-- **PR #959** (2026-12-04): feat(schema): expose the per-segment document limit in Python (@zhourrr)
-- **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
-- **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
+- **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
+- **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
+- **PR #987** (2026-12-12): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
+- **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
+- **PR #985** (2026-12-11): fix(buffer): relay ExternalCache loader-slot wakeups to prevent deadlock (@iaojnh)
+- **PR #980** (2026-12-11): fix(sqlengine): align output schemas across multi-segment query plans (@zhourrr)
 
 ---
 
@@ -1219,43 +1971,94 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update README highlights for v0.9.0
+## X. prevent write loss during block rotation and harden WAL recovery
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/index/common/doc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af852205`: docs: update README highlights for v0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b9b76a2`: prevent write loss during block rotation and harden WAL recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/common/doc.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-> 🚀 **v0.9.0 Highlights**
-> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
-> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
-> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
-> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
-> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by f
+#include <algorithm>
+#include <limits>
+  T result;
+  const auto *source = reinterpret_cast<const uint8_t *>(&value);
+  auto *destination = reinterpret_cast<uint8_t *>(&result);
+  std::reverse_copy(source, source + sizeof(T), destination);
+  return result;
+uint32_t checked_length(size_t size) {
+  if (size > std::numeric_limits<uint32_t>::max()) {
+    throw std::length_error("Document length exceeds uint32_t");
+  }
+  return static_cast<uint32_t>(size);
+}
+template <typename T>
+void write_numeric_vector(std::vector<uint8_t> &buffer,
+                          const std::vector<T> &values) {
+  write_value_to_buffer(buffer, checked_length(values.size()));
+  if (values.empty()) return;
+    for (const auto &value : values) {
+      write_value_to_buffer(buffer, value);
+    }
+  } else {
+    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
+    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
+class DocBufferReader {
+ public:
+  DocBufferReader(const uint8_t *data, size_t size)
+      : data_(data), remaining_(size) {}
+
+  size_t remaining() const {
+    return remaining_;
+  }
+
+  template <typename T>
+  bool read_native(T &value) {
+    return read_bytes(&va
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-> 🚀 **v0.8.0**
-> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
-> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
-> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
-> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
-    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
-> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
-> - **Bug fixes and improvements**: Added more flexible **UTF-8 documen
+  if constexpr (std::is_same_v<T, float16_t>) {
+    uint16_t val;
+    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
+    val = ailego_bswap16(val);
+    float16_t result;
+    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
+    return result;
+  } else if constexpr (sizeof(T) == 1) {
+    return value;
+  } else if constexpr (sizeof(T) == 2) {
+    return (value << 8) | ((value >> 8) & 0xFF);
+  } else if constexpr (sizeof(T) == 4) {
+    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
+  } else if constexpr (sizeof(T) == 8) {
+    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
+  } else {
+    T result = 0;
+    for (size_t i = 0; i < sizeof(T); ++i) {
+      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
+    }
+    return result;
+  }
+template <typename T>
+T read_value_from_buffer(const uint8_t *&data) {
+  T value;
+  std::memcpy(&value, data, sizeof(T));
+  data += sizeof(T);
+    value = byte_swap<T>(value);
+  return value;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af852205` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b9b76a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

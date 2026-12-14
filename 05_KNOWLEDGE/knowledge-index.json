@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T14:48:54.923Z",
+  "last_updated": "2026-12-14T15:04:18.353Z",
   "total_verified_learnings": 9316,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35545,
+  "total_items": 35550,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217158,8 +217158,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "0dadec64",
-      "content_hash": "c3917e0f70b893fcfdea802f11f0a6c9b8d0719dc14be89254ac4c89ada8a609",
+      "source_version": "8507d62e",
+      "content_hash": "49a4601f5c103bc1c4f9fff2e5993f7249748114ed6b3a168ade6af918c9669a",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -217247,6 +217247,11 @@
           "number": 13522,
           "title": "relay ExternalCache loader-slot wakeups to prevent deadlock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14005,
+          "title": "prevent write loss during block rotation and harden WAL recovery",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217254,7 +217259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:34:47.062Z",
+      "verified_at": "2026-12-14T15:04:10.426Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217308,10 +217313,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "3a748b9a",
-      "content_hash": "d691453576b4ad5d30e596245c233d7f4e497c41fe09a3425fe1e2933f901138",
+      "source_version": "8507d62e",
+      "content_hash": "373f1ed77653d41f2afddcf7e47aeeada6b388e1b5d92bef019c71748f079a12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:35:31.441Z"
+      "persisted_at": "2026-12-14T15:04:11.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -217381,9 +217386,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "526c58effd93191e3599008a27806733cdcc35a59520739d5fe22b48a170c80c",
+      "content_hash": "c5772f4a5e30fbcabb6d844e5d885aa77eb73b899c3d13fc6aefb0da1d92f036",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:36:54.468Z"
+      "persisted_at": "2026-12-14T15:04:18.353Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -255655,7 +255660,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "098326fc1599518556a4a9c8dac1d20def731c3ccfe79169b82a2f205b2fc442",
+      "content_hash": "5942b2b6b9f5be7f7c5e24ba9816bb34c3588e9f4adca6cf7d18a56536b36aaf",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "promoted_rules": [
@@ -255680,7 +255685,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:57:30.910Z",
+      "verified_at": "2026-12-14T15:03:53.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255697,9 +255702,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "36d3523fd6750a44d56673a3d29c31ee58e4c8b7b254ad1de3c27c2da226cbed",
+      "content_hash": "3fc7d13d4b19c642e9172071e114160e86e0ce1fe6e5139890e9874fee7a5b9c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T17:57:31.540Z"
+      "persisted_at": "2026-12-14T15:03:54.696Z"
     },
     "learn-github-kuddev-pebrel": {
       "learning_id": "learn-github-kuddev-pebrel",
@@ -255867,9 +255872,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b60ec7d7d7ad65ddfe0ff69ddfcb1754a8965f0289d452380ce0e2f9f4fa386",
+      "content_hash": "27910d26a9fa0a1efba4274b3271f2a507cd9acdde10f2b3bfd8cddddcb6a52b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T17:57:44.354Z"
+      "persisted_at": "2026-12-14T15:04:17.029Z"
     },
     "learn-github-zeronsh-zeron": {
       "learning_id": "learn-github-zeronsh-zeron",
@@ -258361,8 +258366,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "1b3d879d",
-      "content_hash": "4746cc99969a52fdddd46c7fb875c3c899e82e01248ee155e108cdbc2c73473f",
+      "source_version": "c8ca486a",
+      "content_hash": "fc54b7a1dc8358d1363075665866aa85c1df2211812513681f2c80ead19d7837",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -258470,6 +258475,11 @@
           "number": 13742,
           "title": "bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14004,
+          "title": "reserve what a remote execution VM writes, not its sparse disks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258477,7 +258487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T19:02:36.877Z",
+      "verified_at": "2026-12-14T15:03:58.710Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258519,10 +258529,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "1b3d879d",
-      "content_hash": "d2301b65ce7ce25bba1fa9851f77ee69868783fd059fddc300014f230cd91102",
+      "source_version": "c8ca486a",
+      "content_hash": "fb3ec0afec23ce76f138f808711928bab2dfc131fda214c3f730b562cf120984",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T19:02:37.866Z"
+      "persisted_at": "2026-12-14T15:03:59.706Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -258531,10 +258541,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "1b3d879d",
-      "content_hash": "2a55e3f7ccb9e77b5c9d8be84b31cb9c6ca530be6d9ecd08dcdc13c876a923d3",
+      "source_version": "c8ca486a",
+      "content_hash": "e42935973bb228eaeadde13eb17d46879bcec2f318a5e934270e813a3d5d95cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:02:38.366Z"
+      "persisted_at": "2026-12-14T15:03:59.985Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -258852,9 +258862,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0508a2964d8b85ae30acc18695523689d7451dd72c928c76820ea016169cbda",
+      "content_hash": "b0adf4ae84b60695a815bd066e9d7ef8bcd4e3a84cc43a26ba99871fd7bc72ba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T19:03:00.008Z"
+      "persisted_at": "2026-12-14T15:04:16.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -258864,9 +258874,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "adb5c8a425c4cd786548f96b0d7277f9951e0a8c2c414d872582184426159a33",
+      "content_hash": "8f413ac1787eee610f5eba79449929c050defc177170449571052835fc281175",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:03:00.493Z"
+      "persisted_at": "2026-12-14T15:04:16.406Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -276635,10 +276645,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "0dadec64",
-      "content_hash": "9b875440419bdb8b584754e6da998b240929a62cade027a124a12e18f8c96513",
+      "source_version": "8507d62e",
+      "content_hash": "8fbe6bfec548080963ca1cd58472499262c2087726a7faac527b242591ab53b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:34:47.882Z"
+      "persisted_at": "2026-12-14T15:04:11.457Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -326955,9 +326965,9 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6eb20600105265056fae1f51350ed7110c595be91bb9a857829bff091e5bcff",
+      "content_hash": "b326f1ecceb8acac8cda56252068a507ec25c51510934001c0697b1d7fe1321f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:45:52.987Z"
+      "persisted_at": "2026-12-14T15:04:18.086Z"
     },
     "rule-9637": {
       "learning_id": "rule-9637",
@@ -496961,6 +496971,70 @@
       "content_hash": "61f197794ef471ffda4cff7be73420b4721f9ec73a5743f0bb05386f4723e2f6",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T14:48:54.176Z"
+    },
+    "rule-14004": {
+      "learning_id": "rule-14004",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14004,
+      "title": "reserve what a remote execution VM writes, not its sparse disks",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "c8ca486a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T15:03:58.710Z"
+    },
+    "candidate_directive-reserve-what-a-remote-execution-vm-writes-not-its-sparse-disks": {
+      "item_id": "candidate_directive-reserve-what-a-remote-execution-vm-writes-not-its-sparse-disks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KWQ6-reserve-what-a-remote-execution-vm-writes-not-its-sparse-disks.md",
+      "title": "reserve what a remote execution VM writes, not its sparse disks",
+      "repository": "tuist/tuist",
+      "source_version": "c8ca486a",
+      "content_hash": "a866acf1e5d42aef7979b1b3973bbc96f18983d26b9c6a625dd6cf68c077986b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T15:03:59.408Z"
+    },
+    "rule-14005": {
+      "learning_id": "rule-14005",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14005,
+      "title": "prevent write loss during block rotation and harden WAL recovery",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "8507d62e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T15:04:10.426Z"
+    },
+    "candidate_directive-prevent-write-loss-during-block-rotation-and-harden-wal-recovery": {
+      "item_id": "candidate_directive-prevent-write-loss-during-block-rotation-and-harden-wal-recovery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LAWS-prevent-write-loss-during-block-rotation-and-harden-wal-recovery.md",
+      "title": "prevent write loss during block rotation and harden WAL recovery",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0848e095e8e264944c74beff8b0cdc8622b36c361f99b1b64116877a12cc10c8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T15:04:17.794Z"
+    },
+    "candidate_directive-server-reserve-what-a-remote-execution-vm-writes-not-its-sparse-disks": {
+      "item_id": "candidate_directive-server-reserve-what-a-remote-execution-vm-writes-not-its-sparse-disks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L9F2-server-reserve-what-a-remote-execution-vm-writes-not-its-sparse-disks.md",
+      "title": "server): reserve what a remote execution VM writes, not its sparse disks",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "620475f2bff82c6237249715c20d77d672c14db4eeb1aabd9232afeba79c02a6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T15:04:15.855Z"
     }
   },
   "ai-builder-brain": {

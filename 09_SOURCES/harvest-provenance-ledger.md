@@ -18950,3 +18950,6 @@ Every entry in this ledger must capture:
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `5ef81651` | Multi-dimensional audit evidence | 2026-12-14T14:47:43.184Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-14T14:48:08.767Z |
 | `learn-dom-h-c3566e17` | `project://hf-meta-models-muse-spark-open-816b-a42b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | 2026-12-14T14:48:46.931Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-14T15:03:54.340Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `c8ca486a` | Multi-dimensional audit evidence | 2026-12-14T15:03:59.065Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `8507d62e` | Multi-dimensional audit evidence | 2026-12-14T15:04:10.817Z |

@@ -1575,8 +1575,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein-comfy",
     "license": "Open-Source",
-    "contentHash": "098326fc1599518556a4a9c8dac1d20def731c3ccfe79169b82a2f205b2fc442",
-    "lastHarvestedAt": "2026-12-12T17:57:31.252Z",
+    "contentHash": "5942b2b6b9f5be7f7c5e24ba9816bb34c3588e9f4adca6cf7d18a56536b36aaf",
+    "lastHarvestedAt": "2026-12-14T15:03:54.340Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy"
   },
   "dayuanjiang-next-ai-draw-io": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "0dadec64",
+    "sourceVersion": "8507d62e",
     "license": "Apache-2.0",
-    "contentHash": "c3917e0f70b893fcfdea802f11f0a6c9b8d0719dc14be89254ac4c89ada8a609",
-    "lastHarvestedAt": "2026-12-12T17:34:47.480Z",
+    "contentHash": "49a4601f5c103bc1c4f9fff2e5993f7249748114ed6b3a168ade6af918c9669a",
+    "lastHarvestedAt": "2026-12-14T15:04:10.817Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "1b3d879d",
+    "sourceVersion": "c8ca486a",
     "license": "NOASSERTION",
-    "contentHash": "4746cc99969a52fdddd46c7fb875c3c899e82e01248ee155e108cdbc2c73473f",
-    "lastHarvestedAt": "2026-12-12T19:02:37.204Z",
+    "contentHash": "fc54b7a1dc8358d1363075665866aa85c1df2211812513681f2c80ead19d7837",
+    "lastHarvestedAt": "2026-12-14T15:03:59.065Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

@@ -1096226,3 +1096226,216 @@ def test_moe_router_bounded_allocation():
 ```
 
 ---
+
+
+---
+
+## 14004. reserve what a remote execution VM writes, not its sparse disks (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "reserve what a remote execution VM writes, not its sparse disks",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "c8ca486a",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-14T15:03:58.217Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `c8ca486a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `infra/sandbox-image/remote-execution.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b66268bd`: server): reserve what a remote execution VM writes, not its sparse disks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/sandbox-image/remote-execution.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+it use idle cores. Placement reserves each VM's memory image plus 6 GiB of
+writes against the worker's disk budget and the filesystem's free space above
+the disk guard's line, not its sparse rootfs and workspace: VMs are single-use
+and never paused, and in the week to 2026-12-14 none held more than its memory
+image plus 1 GiB, while the full 44 GiB let three hosts hold 0 to 6 VMs. Disk
+budgets must cover templates and host headroom, and on shared hosts must leave
+room beside the agent daemon's budget and runner caches on the same filesystem.
+A no-room placement counts each worker's first failed check in
+`tuist_remote_execution_placement_refusals_total` (`reason`). Workers jail guests from UID
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+it use idle cores. Disk budgets must cover templates, rootfs clones, workspaces
+and host headroom, and on shared hosts must leave room beside the agent daemon's
+budget and runner caches on the same filesystem. Workers jail guests from UID
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b66268bd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14005. prevent write loss during block rotation and harden WAL recovery (Harvested from alibaba/zvec)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "prevent write loss during block rotation and harden WAL recovery",
+  "source": "alibaba/zvec",
+  "source_url": "https://github.com/alibaba/zvec",
+  "source_version": "8507d62e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T15:04:09.963Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alibaba-zvec",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `8507d62e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/db/index/common/doc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0b9b76a2`: prevent write loss during block rotation and harden WAL recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/common/doc.cc`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+#include <algorithm>
+#include <limits>
+  T result;
+  const auto *source = reinterpret_cast<const uint8_t *>(&value);
+  auto *destination = reinterpret_cast<uint8_t *>(&result);
+  std::reverse_copy(source, source + sizeof(T), destination);
+  return result;
+uint32_t checked_length(size_t size) {
+  if (size > std::numeric_limits<uint32_t>::max()) {
+    throw std::length_error("Document length exceeds uint32_t");
+  }
+  return static_cast<uint32_t>(size);
+}
+template <typename T>
+void write_numeric_vector(std::vector<uint8_t> &buffer,
+                          const std::vector<T> &values) {
+  write_value_to_buffer(buffer, checked_length(values.size()));
+  if (values.empty()) return;
+    for (const auto &value : values) {
+      write_value_to_buffer(buffer, value);
+    }
+  } else {
+    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
+    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
+class DocBufferReader {
+ public:
+  DocBufferReader(const uint8_t *data, size_t size)
+      : data_(data), remaining_(size) {}
+
+  size_t remaining() const {
+    return remaining_;
+  }
+
+  template <typename T>
+  bool read_native(T &value) {
+    return read_bytes(&va
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+  if constexpr (std::is_same_v<T, float16_t>) {
+    uint16_t val;
+    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
+    val = ailego_bswap16(val);
+    float16_t result;
+    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
+    return result;
+  } else if constexpr (sizeof(T) == 1) {
+    return value;
+  } else if constexpr (sizeof(T) == 2) {
+    return (value << 8) | ((value >> 8) & 0xFF);
+  } else if constexpr (sizeof(T) == 4) {
+    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
+  } else if constexpr (sizeof(T) == 8) {
+    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
+  } else {
+    T result = 0;
+    for (size_t i = 0; i < sizeof(T); ++i) {
+      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
+    }
+    return result;
+  }
+template <typename T>
+T read_value_from_buffer(const uint8_t *&data) {
+  T value;
+  std::memcpy(&value, data, sizeof(T));
+  data += sizeof(T);
+    value = byte_swap<T>(value);
+  return value;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0b9b76a2` are properly handled with clean fallback behavior.

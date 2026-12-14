@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T14:48:54.588Z",
+  "last_updated": "2026-12-14T15:04:18.086Z",
   "total_records": 4079,
   "domains": {
     "A": {
@@ -21509,8 +21509,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-research-knowledge-intelligence-bl.md",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "content_hash": "36d3523fd6750a44d56673a3d29c31ee58e4c8b7b254ad1de3c27c2da226cbed",
-      "created_at": "2026-12-12T17:57:31.540Z"
+      "content_hash": "3fc7d13d4b19c642e9172071e114160e86e0ce1fe6e5139890e9874fee7a5b9c",
+      "created_at": "2026-12-14T15:03:54.696Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants",
@@ -21578,8 +21578,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-research-knowledge-intel.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
-      "content_hash": "4b60ec7d7d7ad65ddfe0ff69ddfcb1754a8965f0289d452380ce0e2f9f4fa386",
-      "created_at": "2026-12-12T17:57:44.354Z"
+      "content_hash": "27910d26a9fa0a1efba4274b3271f2a507cd9acdde10f2b3bfd8cddddcb6a52b",
+      "created_at": "2026-12-14T15:04:17.029Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants",
@@ -22415,8 +22415,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "d2301b65ce7ce25bba1fa9851f77ee69868783fd059fddc300014f230cd91102",
-      "created_at": "2026-12-12T19:02:37.866Z"
+      "content_hash": "fb3ec0afec23ce76f138f808711928bab2dfc131fda214c3f730b562cf120984",
+      "created_at": "2026-12-14T15:03:59.706Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -22442,8 +22442,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "a0508a2964d8b85ae30acc18695523689d7451dd72c928c76820ea016169cbda",
-      "created_at": "2026-12-12T19:03:00.008Z"
+      "content_hash": "b0adf4ae84b60695a815bd066e9d7ef8bcd4e3a84cc43a26ba99871fd7bc72ba",
+      "created_at": "2026-12-14T15:04:16.135Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -26454,8 +26454,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "9b875440419bdb8b584754e6da998b240929a62cade027a124a12e18f8c96513",
-      "created_at": "2026-12-12T17:34:47.882Z"
+      "content_hash": "8fbe6bfec548080963ca1cd58472499262c2087726a7faac527b242591ab53b5",
+      "created_at": "2026-12-14T15:04:11.457Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -38451,8 +38451,8 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-learnings-technical-construction-intelligence-alibaba-zvec-learning.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "a6eb20600105265056fae1f51350ed7110c595be91bb9a857829bff091e5bcff",
-      "created_at": "2026-12-08T13:45:52.987Z"
+      "content_hash": "b326f1ecceb8acac8cda56252068a507ec25c51510934001c0697b1d7fe1321f",
+      "created_at": "2026-12-14T15:04:18.086Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants",

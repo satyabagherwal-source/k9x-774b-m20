@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T13:42:14.891Z",
+    "lastChecked": "2026-12-14T15:04:05.879Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T13:42:14.891Z"
+    "lastVerified": "2026-12-14T15:04:05.879Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T14:48:12.961Z",
-    "lastVerified": "2026-12-14T14:48:12.961Z",
+    "lastChecked": "2026-12-14T15:04:14.528Z",
+    "lastVerified": "2026-12-14T15:04:14.528Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1464,11 +1464,21 @@
     "lastVerified": "2026-12-14T13:42:10.231Z"
   },
   "alibaba-zvec": {
-    "name": "zvec",
+    "name": "alibaba/zvec",
     "officialUrl": "https://github.com/alibaba/zvec",
-    "lastChecked": "2026-12-13T11:23:03.527Z",
-    "revisionIdentifier": "0dadec64",
-    "lastVerified": "2026-12-13T11:23:03.527Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-14T15:04:09.121Z",
+    "lastVerified": "2026-12-14T15:04:09.121Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "49a4601f5c103bc1c4f9fff2e5993f7249748114ed6b3a168ade6af918c9669a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "metalbear-co-mirrord": {
     "name": "metalbear-co/mirrord",
@@ -1735,12 +1745,12 @@
     "lastVerified": "2026-12-14T12:41:47.869Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T06:34:44.608Z",
-    "lastVerified": "2026-12-14T06:34:44.608Z",
+    "lastChecked": "2026-12-14T15:04:01.091Z",
+    "lastVerified": "2026-12-14T15:04:01.091Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -1749,7 +1759,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a8c32a78"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -2172,9 +2183,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-13T14:05:03.062Z",
+    "lastChecked": "2026-12-14T15:03:58.442Z",
     "revisionIdentifier": "19612685",
-    "lastVerified": "2026-12-13T14:05:03.062Z"
+    "lastVerified": "2026-12-14T15:03:58.442Z"
   },
   "crate-crate": {
     "name": "crate",
@@ -7470,5 +7481,46 @@
     "lastChecked": "2026-12-14T14:45:40.863Z",
     "revisionIdentifier": "3a99044b",
     "lastVerified": "2026-12-14T14:45:40.863Z"
+  },
+  "tuist-tuist": {
+    "name": "tuist/tuist",
+    "officialUrl": "https://github.com/tuist/tuist",
+    "sourceType": "github",
+    "technology": "Elixir",
+    "lastChecked": "2026-12-14T15:03:57.429Z",
+    "lastVerified": "2026-12-14T15:03:57.429Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "fc54b7a1dc8358d1363075665866aa85c1df2211812513681f2c80ead19d7837",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-black-forest-labs-flux-3-image-klein-comfy": {
+    "name": "black-forest-labs/flux-3-image-klein-comfy",
+    "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T15:03:53.416Z",
+    "lastVerified": "2026-12-14T15:03:53.416Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "5942b2b6b9f5be7f7c5e24ba9816bb34c3588e9f4adca6cf7d18a56536b36aaf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mochidiffusion-mochidiffusion": {
+    "name": "MochiDiffusion",
+    "officialUrl": "https://github.com/MochiDiffusion/MochiDiffusion",
+    "lastChecked": "2026-12-14T15:03:56.077Z",
+    "revisionIdentifier": "e9e0d755",
+    "lastVerified": "2026-12-14T15:03:56.077Z"
   }
 }

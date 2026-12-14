@@ -18917,3 +18917,6 @@
 | `CYCLE-20261214-ZZGR` | `2026-12-14T14:47:43.179Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14001` | Yes (`313cb193...`) |
 | `CYCLE-20261214-0J7E` | `2026-12-14T14:48:08.762Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14002, Rule 14003` | Yes (`8f9f8b62...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T14:48:46.931Z` | `hf-meta-models-muse-spark-open-816b-a42b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C3566E17` [Domain H] | Yes (`9d40dde8...`) |
+| `CYCLE-20261214-KST9` | `2026-12-14T15:03:54.333Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`5942b2b6...`) |
+| `CYCLE-20261214-KWGJ` | `2026-12-14T15:03:59.059Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14004` | Yes (`fc54b7a1...`) |
+| `CYCLE-20261214-L5IZ` | `2026-12-14T15:04:10.811Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14005` | Yes (`49a4601f...`) |

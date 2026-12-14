@@ -4,22 +4,22 @@
 {
   "source_repository": "tuist/tuist",
   "source_url": "https://github.com/tuist/tuist",
-  "source_version": "1b3d879d",
+  "source_version": "c8ca486a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T19:02:37.587Z",
+  "timestamp": "2026-12-14T15:03:59.407Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tuist-tuist",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `1b3d879d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T19:02:37.587Z`  
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `c8ca486a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T15:03:59.407Z`  
 > **Learning ID**: `learn-github-tuist-tuist`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tuist/tuist` (Commit: `1b3d879d`)
+- **Target Repository**: `tuist/tuist` (Commit: `c8ca486a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:02:35.777Z  
+> **Harvest Timestamp**: 2026-12-14T15:03:57.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5881 stars
+- **Stars / Engagement**: 5882 stars
 
 ---
 
@@ -639,461 +639,479 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `822224ca` (2026-12-10)
-**Commit Message**: fix(server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS
+### Incident Patch 1: `b66268bd` (2026-12-14)
+**Commit Message**: fix(server): reserve what a remote execution VM writes, not its sparse disks
 
-Erlang/OTP's 2026-12-09 advisory GHSA-2h93-86rm-vw2c (CVE-2026-123639,
-CVSS 8.7) lets a TLS server we connect to burn CPU in our node with an
-unordered, padded certificate chain. On ssl 11.7.9 (OTP 29.1.3) the
-client verifies a signature for every pair of certificates whose names
-match, with keys the server chooses, before any trust check and
-regardless of `verify`. The work runs as ordinary NIF calls in the TLS
-connection process, which neither the connect timeout nor killing the
-caller interrupts.
+Placement reserved each remote execution VM's whole 30 GiB workspace,
+12 GiB rootfs and memory image, about 44 GiB, against the worker's
+disk budget and the free space above the disk guard's line. The three
+pinned RE hosts share /data with Orbs and the runner cache, so on
+2026-12-12 they held 0 to 6 VMs at once while their CPUs sat 60-90%
+idle, 76-87% of preparations returned no_node and Bazel queue p95
+reached about 600 s.
 
-The server connects to tenant-chosen hosts through Tuist.OAuth2.SSRFGuard
-(MCP event callbacks, webhook endpoints, self-hosted GitLab and GitHub
-Enterprise, SSO, OIDC JWKS). Locally, one PinnedHTTP request with
-SSRFGuard's options against a malicious server presenting 197
-certificates (3072-bit RSA keys with a ~3070-bit exponent) took 138 s
-to fail with unknown_ca on 29.1.3, and 0.09 s on 29.2. Four at once
-held both schedulers of a two-scheduler node at 100% for 285 s and made
-a 128 ms task take 40 s. With MCP subscribe, any signed-in user can
-trigger this on demand: the verification request gives up after 5 s,
-bu
+VMs are single-use and never paused, and in the week to 2026-12-14 none
+held more than its memory image plus 1 GiB. Reserve the memory image
+plus 6 GiB of writes instead; the disk guard stays the backstop.
 
-**File**: `.github/workflows/tuist-ex.yml` (modified, +2/-2)
-```diff
-@@ -51,9 +51,9 @@ jobs:
-       matrix:
-         include:
-           - elixir: 1.18.4-otp-27
--            erlang: 27.3.4.20
-+            erlang: 27.3.4.21
-           - elixir: 1.20.5
--            erlang: 29.1.3
-+            erlang: 29.2
-     env:
-       MISE_ELIXIR_VERSION: ${{ matrix.elixir }}
-       MISE_ERLANG_VERSION: ${{ matrix.erlang }}
-```
+Count each worker's first failed check when a VM finds no room
+(tuist_remote_execution_placement_refusals_total, by reason), so a
+no_node preparation says what binds.
 
-**File**: `atlas/Dockerfile` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@
- # in CI without a moving tag serving a stale image. A reference with both a
- # tag and a digest is pulled by the digest alone, so each image is written
- # out as one literal and its tag and digest change in the same edit.
--ARG BUILDER_IMAGE=hexpm/elixir:1.20.5-erlang-29.1.3-debian-trixie-20261123-slim@sha256:dd2f7f6045aeb22b7645270a32c32d531671cec4371cec13eb897f064240a176
-+ARG BUILDER_IMAGE=hexpm/elixir:1.20.5-erlang-29.2-debian-trixie-20261123-slim@sha256:0f79ca207fc3e2974f95b5f820361dd771262d91217e9ac4d62a91483fee6b05
- ARG RUNNER_IMAGE=debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f
- 
- # Keep Aube 1.6.2's esbuild behavior, but rebuild its embedded TLS verifier/roots.
-```
-
-**File**: `condukt/mise.lock` (modified, +21/-21)
-```diff
-@@ -33,50 +33,50 @@ checksum = "sha256:3e76be45d819bc65f238c308ad29bcc91e06effeb6508a92f57dd65f48371
- url = "https://builds.hex.pm/builds/elixir/v1.19.7-otp-28.zip"
- 
- [[tools.erlang]]
--version = "28.5.0.9"
-+version = "28.5.0.10"
- backend = "core:erlang"
- 
- [tools.erlang.options]
- precompiled_os = "ubuntu-24.04"
- 
- [tools.erlang."platforms.linux-arm64"]
--checksum = "sha256:2440c969d391d153f02ddbeba84ee83e220446fd276d02f21f17a24c4c97b1ab"
--url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-24.04/OTP-28.5.0.9.tar.gz"
-+checksum = "sha256:14eabc660890690d4959efcc6fb77fb3a0917ad38324693f92cec6b4bee50f85"
-+url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-24.04/OTP-28.5.0.10.tar.gz"
- 
- [tools.erlang."platforms.linux-x64"]
--checksum = "sha256:3ad819b0b70b89312b7a9420ed0f77448a1f5970a5fb577bd44321231496c15d"
--url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-28.5.0.9.tar.gz"
-+checksum = "sha256:bccd959650616b6b7833a3857354a0e3fc5d26d7f181a47deb8edf2ff69f8f3a"
-+url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-28.5.0.10.tar.gz"
- 
- [[tools.erlang]]
--version = "28.5.0.9"
-+version = "28.5.0.10"
- backend = "core:erlang"
- 
- [tools.erlang."platforms.linux-arm64-musl"]
--checksum = "sha256:3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c"
--url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.9/otp_src_28.5.0.9.tar.gz"
--url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787561199"
-+checksum = "sha256:b90f92a1be8a55b0c8ce02080ca76350214513817ee9f83e20a5a4c7f03bfe39"
-+url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_src_28.5.0.10.tar.gz"
-+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855516323"
- install = "source"
- 
- [tools.erlang."platforms.linux-x64-musl"]
--checksum = "sha256:3ecc6abcaed81fa45f17aabe7677136aaf53247d533727fe51a778c369d2142c"
--url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.9/otp_src_28.5.0.9.tar.gz"
--url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787561199"
-+checksum = "sha256:b90f92a1be8a55b0c8ce02080ca76350214513817ee9f83e20a5a4c7f03bfe39"
-+url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_src_28.5.0.10.tar.gz"
-+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855516323"
- install = "source"
- 
- [tools.erlang."platforms.macos-arm64"]
--checksum = "sha256:3e072e843ea425d42d4ac6186f0ae9869737d0bd516b92229a7b84c2ef3f7b70"
--url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.9/otp-aarch64-apple-darwin.tar.gz"
--url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787355969"
-+checksum = "sha256:2cf7836cf2bc4d4e691295d46121033696bf371205a30cb4d5a8ef13b5331d75"
-+url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.10/otp-aarch64-apple-darwin.tar.gz"
-+url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855250769"
- 
- [tools.erlang."platforms.macos-x64"]
--checksum = "sha256:9c5725fc900f4cc08c8411fbd6bb1148dfc593dd472b2fbf8417c7d434655b67"
--url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.9/otp-x86_64-apple-darwin.tar.gz"
--url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787378195"
-+checksum = "sha256:2594fed4e6ece26d97fe5299b7e4c859fdd87b88a854bdda822c963bb5ee39d6"
-+url = "https://github.com/erlef/otp_builds/releases/download/OTP-28.5.0.10/otp-x86_64-apple-darwin.tar.gz"
-+url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855281552"
- 
- [tools.erlang."platforms.windows-x64"]
--checksum = "sha256:c0c2fbb07187b32a2c6f22a15135abafc20f638886838e0902895d502ddc728f"
--url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.9/otp_win64_28.5.0.9.zip"
--url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787887417"
-+checksum = "sha256:efbd81d313d6897fcc902e2deef856d61033ff8ab6a5165211249b6a7c36cec2"
-+url = "https://github.com/erlang/otp/releases/download/OTP-28.5.0.10/otp_win64_28.5.0.10.zip"
-+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855912803"
- 
- [[tools.git-cliff]]
- version = "2.12.0"
-```
-
-**File**: `condukt/mise.toml` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- lockfile = true
- 
- [tools]
--erlang = "28.5.0.9"
-+erlang = "28.5.0.10"
- elixir = "1.19.7-otp-28"
- git-cliff = "2.12.0"
- rust = "1.91"
-```
-
-**File**: `infra/sandbox-image/Dockerfile` (modified, +2/-2)
-```diff
-@@ -68,8 +68,8 @@ RUN sed -i -E "s#https?://(archive|security)\.ubuntu\.com/ubuntu/?#${UBUNTU_MIRR
- RUN apt-get update && apt-get install -y --no-install-recommends \
-         ca-certificates curl unzip libssl3t64 libncurses6 libtinfo6 \
-     && rm -rf /var/lib/apt/lists/*
--ARG ERLANG_VERSION=29.1.3
--ARG ERLANG_SHA256=1436e790ad4d3d0e8737c3f81010df48460be8bb981b24395ffdb50eb2bdf322
-+ARG ERLANG_VERSION=29.2
-+ARG ERLANG_SHA256=ae41f072f9a07336cdd921c8f53eb81c12ae8fc6d9140dd6c17703f2b51ca30b
- ARG ELIXIR_VERSION=1.20.5
- ARG ELIXIR_SHA256=f424d6f0bb710a1d4898f2645d8ad6cab3f5eab8d71848c0dda2579d3a8e8a06
- ARG HEX_VERSION=2.7.0
-```
-
-**File**: `luft-server/Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- ARG ELIXIR_VERSION=1.20.5
--ARG OTP_VERSION=29.1.3
-+ARG OTP_VERSION=29.2
- ARG DEBIAN_VERSION=trixie-20261123-slim
- 
- ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
-```
-
-**File**: `luft-server/mise.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [tools]
- elixir = "1.20.5"
--erlang = "29.1.3"
-+erlang = "29.2"
- 
- # Threads use remote sandboxes and runners, not Condukt's optional local NIF
- # backends, whose precompiled downloads otherwise fail the compile. CI and the
-```
-
-**File**: `mise.lock` (modified, +33/-16)
-```diff
-@@ -207,33 +207,50 @@ checksum = "sha256:d059cfde1f16618d4c651f02dc5c5387f0b8c66e088489849660688ff315e
- url = "https://builds.hex.pm/builds/elixir/v1.20.5.zip"
- 
- [[tools.erlang]]
--version = "29.1.3"
-+version = "29.2"
-+backend = "core:erlang"
-+
-+[tools.erlang.options]
-+precompiled_os = "ubuntu-24.04"
-+
-+[tools.erlang."platforms.linux-arm64"]
-+checksum = "sha256:37cac958c6e82708d08018d0a5915a18b41367c8b8791976ff69a1d91a16371d"
-+url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-24.04/OTP-29.2.tar.gz"
-+
-+[tools.erlang."platforms.linux-x64"]
-+checksum = "sha256:ae41f072f9a07336cdd921c8f53eb81c12ae8fc6d9140dd6c17703f2b51ca30b"
-+url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-24.04/OTP-29.2.tar.gz"
-+
-+[[tools.erlang]]
-+version = "29.2"
- backend = "core:erlang"
- 
- [tools.erlang."platforms.linux-arm64-musl"]
--checksum = "sha256:44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2"
--url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_src_29.1.3.tar.gz"
--url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787474544"
-+checksum = "sha256:b5d2a40c3503c0f2e930e69eb349b50cdf6a52dbcbc56c7efc8c0942dd27d0b1"
-+url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_src_29.2.tar.gz"
-+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855229613"
-+install = "source"
- 
- [tools.erlang."platforms.linux-x64-musl"]
--checksum = "sha256:44d8ee7f0964537ddb328fe2f6307d3338c3fdd1b2826938d490907771ba70d2"
--url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_src_29.1.3.tar.gz"
--url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787474544"
-+checksum = "sha256:b5d2a40c3503c0f2e930e69eb349b50cdf6a52dbcbc56c7efc8c0942dd27d0b1"
-+url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_src_29.2.tar.gz"
-+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855229613"
-+install = "source"
- 
- [tools.erlang."platforms.macos-arm64"]
--checksum = "sha256:fedfd0ef48f3290cf144a0a20d77fb840e95b934073d2378d60f1fad7c91a837"
--url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.1.3/otp-aarch64-apple-darwin.tar.gz"
--url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787066834"
-+checksum = "sha256:f9fce77979a54aac1e0a8a7b95c1fa4c2d2e54b4151901dec811b5998384efbb"
-+url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2/otp-aarch64-apple-darwin.tar.gz"
-+url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855122881"
- 
- [tools.erlang."platforms.macos-x64"]
--checksum = "sha256:57be7830b29cdbbcecda8fced4d818803a1c88bf8f74c882049d31fcb84edb64"
--url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.1.3/otp-x86_64-apple-darwin.tar.gz"
--url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/787082477"
-+checksum = "sha256:9c2eb443a401e644b14d99d61af9bf3b41fb7807876c9a66d4954c32ff9f993d"
-+url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2/otp-x86_64-apple-darwin.tar.gz"
-+url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855152142"
- 
- [tools.erlang."platforms.windows-x64"]
--checksum = "sha256:b47fa07264ef4d2847d20c76568c240dfe0970f5d52099d9615d3a4f6a4482b2"
--url = "https://github.com/erlang/otp/releases/download/OTP-29.1.3/otp_win64_29.1.3.zip"
--url_api = "https://api.github.com/repos/erlang/otp/releases/assets/787360105"
-+checksum = "sha256:828c45b311888da7dc51bec2ec0054e5e391eaaa119a5a9dc53a769bc977a8b9"
-+url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_win64_29.2.zip"
-+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855913212"
- 
- [[tools.git-cliff]]
- version = "2.6.0"
-```
-
----
-
-### Incident Patch 2: `bf06dd59` (2026-12-10)
-**Commit Message**: fix(server): cap TLS handshake messages from tenant-chosen hosts
-
-Tuist.OAuth2.SSRFGuard.connect_options/1 configures every outbound TLS
-connection to a host a tenant controls. ssl processes the server's
-certificate chain before any trust decision, in a process that neither
-the connect timeout nor the caller can stop, and up to the default
-256 KiB max_handshake_size. CVE-2026-123639 showed that work can grow
-with the square of the certificate count; OTP 29.2 bounds it, and this
-bounds the input for the next such bug.
-
-Cap handshake messages at 64 KiB. On OTP 29.1.3 that cut the worst
-chain we built from 138 s to 8 s of one scheduler, and the 254 KiB chain
-is refused in 0.1 s. A three-certificate 4096-bit chain whose leaf
-carries 150 SANs (11 KiB) still connects; public chains are a few KiB.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a25e94-46a2-7639-9722-4e9bfdce21fe
-Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
-
-**File**: `server/lib/tuist/oauth2/ssrf_guard.ex` (modified, +10/-0)
-```diff
-@@ -51,6 +51,15 @@ defmodule Tuist.OAuth2.SSRFGuard do
-   The `:hostname` key tells Mint to use the original hostname for SNI and
-   the `Host:` header. The `:transport_opts` configure peer verification
-   against the original hostname's certificate chain.
-+
-+  `:max_handshake_size` caps each handshake message the server sends. The
-+  host is tenant-controlled, and `ssl` works through the certificate chain
-+  before any trust decision, in the connection process, where neither the
-+  connect timeout nor killing the caller interrupts it. On OTP before 29.2,
-+  28.5.0.10 and 27.3.4.21 (CVE-2026-123639) that work grows with the square
-+  of the certificate count: one unordered chain at the default 256 KiB limit
-+  kept a scheduler busy for over two minutes, and at 64 KiB for about eight
-+  seconds. Real chains are a few KiB.
-   """
-   def connect_options(hostname) do
-     [
-@@ -60,6 +69,7 @@ defmodule Tuist.OAuth2.SSRFGuard do
-         cacerts: :public_key.cacerts_get(),
-         server_name_indication: String.to_charlist(hostname),
-         depth: 3,
-+        max_handshake_size: 65_536,
-         customize_hostname_check: [
-           match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
-         ]
-```
-
-**File**: `server/test/tuist/oauth2/ssrf_guard_test.exs` (modified, +7/-0)
-```diff
-@@ -126,6 +126,13 @@ defmodule Tuist.OAuth2.SSRFGuardTest do
-       assert match_fun == :public_key.pkix_verify_hostname_match_fun(:https)
-     end
- 
-+    test "transport_opts cap handshake messages below ssl's 256 KiB default" do
-+      opts = SSRFGuard.connect_options("idp.example.com")
-+      transport = Keyword.fetch!(opts, :transport_opts)
-+
-+      assert Keyword.fetch!(transport, :max_handshake_size) == 65_536
-+    end
-+
-     test "transport_opts include a populated CA trust store" do
-       opts = SSRFGuard.connect_options("idp.example.com")
-       transport = Keyword.fetch!(opts, :transport_opts)
-```
-
----
-
-### Incident Patch 3: `7b45b0a1` (2026-12-11)
-**Commit Message**: refactor(server): move the drain flag to Tuist.Draining
-
-Sandbox capacity, in the Tuist boundary, needs to know when the server
-drains, and Tuist cannot depend on TuistWeb. Behavior is unchanged.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a26578-8d52-7749-b8bb-f2ac81d620e0
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2694b-b264-7474-a31d-d36b7538371c
 Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/helm.yml` (modified, +2/-2)
+**File**: `infra/sandbox-image/remote-execution.md` (modified, +9/-3)
 ```diff
-@@ -51,7 +51,7 @@ on:
-       - .github/scripts/cilium-udp-probe*
-       - .github/workflows/tuist-ops-deployment.yml
-       - .github/workflows/server-deployment.yml
--      - server/lib/tuist_web/draining.ex
-+      - server/lib/tuist/draining.ex
-       - kura/ops/helm/kura/**
-       - .github/workflows/helm.yml
-   pull_request:
-@@ -79,7 +79,7 @@ on:
-       - .github/scripts/cilium-udp-probe*
-       - .github/workflows/tuist-ops-deployment.yml
-       - .github/workflows/server-deployment.yml
--      - server/lib/tuist_web/draining.ex
-+      - server/lib/tuist/draining.ex
-       - kura/ops/helm/kura/**
-       - .github/workflows/helm.yml
-   merge_group: {}
+@@ -418,9 +418,15 @@ Placement requires the deployment's image ready on the node, memory/disk capacit
+ `execution_deadlines` capability; old daemons are rejected. Each slot is 2 vCPUs,
+ 4 GiB guest RAM, 64 MiB VM overhead and a 10 GiB workspace; the daemon reserves
+ another 512 MiB. On shared hosts only the floor's CPU is requested; guests above
+-it use idle cores. Disk budgets must cover templates, rootfs clones, workspaces
+-and host headroom, and on shared hosts must leave room beside the agent daemon's
+-budget and runner caches on the same filesystem. Workers jail guests from UID
++it use idle cores. Placement reserves each VM's memory image plus 6 GiB of
++writes against the worker's disk budget and the filesystem's free space above
++the disk guard's line, not its sparse rootfs and workspace: VMs are single-use
++and never paused, and in the week to 2026-12-14 none held more than its memory
++image plus 1 GiB, while the full 44 GiB let three hosts hold 0 to 6 VMs. Disk
++budgets must cover templates and host headroom, and on shared hosts must leave
++room beside the agent daemon's budget and runner caches on the same filesystem.
++A no-room placement counts each worker's first failed check in
++`tuist_remote_execution_placement_refusals_total` (`reason`). Workers jail guests from UID
+ 30000 so their jails never share a UID with the agent daemon's.
+ 
+ Disconnecting a client does not cancel its operation. The API does not implement
 ```
 
-**File**: `infra/AGENTS.md` (modified, +1/-1)
+**File**: `server/lib/tuist/remote_execution/prom_ex_plugin.ex` (modified, +6/-0)
 ```diff
-@@ -51,7 +51,7 @@ When editing this chart, anything gated behind `managedSecrets` must stay gated
- 
- macOS RunnerPools name their runner image by digest. `server-deployment.yml` resolves each profile of the deployed `runner-image@<semver>` release to the digest GHCR serves for its tag and passes them as `runnersFleet.runnerImageDigests`; it keeps a pool on its current digest until the hosts serving it have pulled the new one, or after an hour once three quarters of them have (`.github/scripts/runner-image-staging-gate.sh`, see `tart-kubelet/AGENTS.md`); `tuist.macosRunnerImage` renders the tag only for an `xcodeOverrides[].imageTag` pin or a render without digests (CI, local). The runners-controller and tart-kubelet compare and key goldens on the ref string, so a tag ref would roll pools and cold-pull hosts for every release, even one that re-tags unchanged content.
- 
--Server rollouts: a server pod's `preStop` creates `/tmp/tuist-server-draining` and waits 15 s while endpoints stop routing to it. During that wait the release (`TuistWeb.Draining`) answers HTTP/1.x with `Connection: close`, so kept-alive connections close after a complete response; clients drop idle connections after 10 s, so none is left idle when the listener stops. Bandit's and Oban's 15 s shutdown timeouts follow within the 60 s grace period. The managed server Ingress sets `proxy-next-upstream: "error timeout"` (3 tries) and the main controller `retry-non-idempotent: "false"`: nginx moves a request to another pod only when it could not connect (refused, unreachable, connect timeout; nginx's `request_sent` is still 0), for every method, and `proxy-request-buffering: off` stops any retry once it started sending, so nothing that reached Phoenix is replayed. `mise/tasks/helm/server-rollout.sh` checks all of this on the rendered charts.
-+Server rollouts: a server pod's `preStop` creates `/tmp/tuist-server-draining` and waits 15 s while endpoints stop routing to it. During that wait the release (`Tuist.Draining`) answers HTTP/1.x with `Connection: close`, so kept-alive connections close after a complete response; clients drop idle connections after 10 s, so none is left idle when the listener stops. Bandit's and Oban's 15 s shutdown timeouts follow within the 60 s grace period. The managed server Ingress sets `proxy-next-upstream: "error timeout"` (3 tries) and the main controller `retry-non-idempotent: "false"`: nginx moves a request to another pod only when it could not connect (refused, unreachable, connect timeout; nginx's `request_sent` is still 0), for every method, and `proxy-request-buffering: off` stops any retry once it started sending, so nothing that reached Phoenix is replayed. `mise/tasks/helm/server-rollout.sh` checks all of this on the rendered charts.
- 
- Two grace-period garbage collectors live here, both off or in dry-run by default and both documented at length in their own templates: `released-pv-reaper` (orphaned Hetzner block volumes) and `tailscale-device-reaper` (abandoned tagged tailnet devices). The Tailscale one runs per env and each instance requires `tailscaleDeviceReaper.tags` set to that env's ACL tags — all envs share a single tailnet, and that list is what confines a reaper to its own devices. It must match the tag scope of the env's OAuth client; see §5d of [`k8s/onboarding.md`](k8s/onboarding.md).
- 
+@@ -51,6 +51,12 @@ defmodule Tuist.RemoteExecution.PromExPlugin do
+           description:
+             "Steps of a VM's preparation: the account lock, the reserve around it, placement (node lock and carve-out growth included), the node's create and the CAS preconnect."
+         ),
++        counter([:tuist, :remote_execution, :placement_refusals, :total],
++          event_name: [:tuist, :remote_execution, :placement_refusal],
++          tags: [:reason],
++          description:
++            "Workers a VM placement found no room on, by the first check that failed: disk_guard, cpu, disk_budget, disk_space, filesystem, memory (no growth or a held lock), or no_worker."
++        ),
+         counter([:tuist, :remote_execution, :task_sizing, :total],
+           event_name: [:tuist, :remote_execution, :task_sizing],
+           tags: [:reason],
 ```
 
-**File**: `infra/helm/tuist/templates/server-deployment.yaml` (modified, +1/-1)
+**File**: `server/lib/tuist/sandboxes/AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -292,7 +292,7 @@ spec:
-             preStop:
-               exec:
-                 # Drain while endpoints stop routing here: the release answers with
--                # `Connection: close` once the file exists (TuistWeb.Draining).
-+                # `Connection: close` once the file exists (Tuist.Draining).
-                 command: ["sh", "-c", "touch /tmp/tuist-server-draining; sleep 15"]
-           resources:
-             {{- toYaml .Values.server.resources | nindent 12 }}
+@@ -73,7 +73,9 @@ See [the rollout and recovery contract](../../../../infra/sandbox-image/remote-e
+   ceiling (the template's `rootfs_bytes`, the largest of its tags on the
+   node, which is also what sandboxd grows an older sandbox's rootfs to;
+   `workspace_gb` and the memory
+-  image, all fixed-size files, plus 64 MiB): a new sandbox only goes to a
++  image, all fixed-size files, plus 64 MiB; a remote execution VM reserves
++  its memory image plus 6 GiB of writes instead, since it is single-use and
++  never paused): a new sandbox only goes to a
+   node whose disk budget holds its ceiling on top of the ceilings of the
+   rows placed there (creating, running, resuming) and of errored rows
+   whose jail the node still reports, checked under the node's lock. An
 ```
 
-**File**: `infra/mise/tasks/helm/server-rollout.sh` (modified, +3/-3)
+**File**: `server/lib/tuist/sandboxes/capacity.ex` (modified, +46/-5)
 ```diff
-@@ -2,7 +2,7 @@
- #MISE description="Check that server pods drain before they stop and the edge retries only requests that never reached a pod"
- set -euo pipefail
+@@ -121,6 +121,15 @@ defmodule Tuist.Sandboxes.Capacity do
+   # against a new sandbox's whole ceiling above the disk guard's line
+   # (`filesystem_room?/2`), so a host near its /data peak takes none.
+   @running_orb_disk_growth_bytes 12 * @gib
++  # What a remote execution VM may write beyond its memory image, instead of
++  # its 30 GiB workspace and 12 GiB rootfs: both are sparse clones, a VM runs
++  # one action for at most ten minutes and is never paused. In the week to
++  # 2026-12-14 a worker's VMs held at most their memory images plus under
++  # 1 GiB each. Reserving the whole 44 GiB let three hosts' free /data hold
++  # 0 to 6 VMs while their CPUs sat 60-90% idle, and 76-87% of preparations
++  # found no node. The disk guard still stops placements on a host that
++  # nears its kubelet line.
++  @execution_disk_writes_bytes 6 * @gib
+   @charged_states [:creating, :resuming, :running]
+   @placed_states [:creating, :resuming, :running, :paused]
+   @advisory_lock_namespace 7_302
+@@ -681,6 +690,9 @@ defmodule Tuist.Sandboxes.Capacity do
+   never above the guest's size, as its memory is charged. Reserving the
+   whole limit left a 100 GiB budget room for two 4 GiB sandboxes.
+   """
++  def disk_ceiling_bytes(%{purpose: :remote_execution} = sandbox, _node),
++    do: memory_image_bytes(sandbox) + @execution_disk_writes_bytes + @sandbox_disk_overhead_bytes
++
+   def disk_ceiling_bytes(%{workspace_gb: workspace_gb} = sandbox, node) do
+     (workspace_gb || 0) * @gib + memory_image_bytes(sandbox) + rootfs_bytes(node, Map.get(sandbox, :template)) +
+       @sandbox_disk_overhead_bytes
+@@ -758,6 +770,7 @@ defmodule Tuist.Sandboxes.Capacity do
+         select: %{
+           id: s.id,
+           state: s.state,
++          purpose: s.purpose,
+           workspace_gb: s.workspace_gb,
+           memory_mb: s.memory_mb,
+           memory_limit_mb: s.memory_limit_mb,
+@@ -1081,6 +1094,7 @@ defmodule Tuist.Sandboxes.Capacity do
+     from(s in Sandbox,
+       where: s.node_name == ^node_name and s.state in ^@charged_states and s.id not in ^reported_ids,
+       select: %{
++        purpose: s.purpose,
+         workspace_gb: s.workspace_gb,
+         memory_mb: s.memory_mb,
+         memory_limit_mb: s.memory_limit_mb,
+@@ -1128,10 +1142,8 @@ defmodule Tuist.Sandboxes.Capacity do
+   callers can tell that wait for room from the VM's preparation.
+   """
+   def place_execution(%Sandbox{} = sandbox, image_tag, on_grow \\ fn -> :ok end) do
+-    candidates =
+-      Enum.filter(Nodes.connected_nodes(), fn node ->
+-        execution_node?(node, image_tag, sandbox) and not disk_guarded?(node.name)
+-      end)
++    workers = Enum.filter(Nodes.connected_nodes(), &execution_node?(&1, image_tag, sandbox))
++    candidates = Enum.reject(workers, &disk_guarded?(&1.name))
  
--# A server pod's preStop marks it draining (the file TuistWeb.Draining polls)
-+# A server pod's preStop marks it draining (the file Tuist.Draining polls)
- # and waits while endpoints stop routing to it. Its grace period must cover that
- # wait, Bandit's shutdown_timeout and Oban's shutdown grace period (15 s each).
- # The managed server Ingress moves a request to another pod only on a connect
-@@ -24,8 +24,8 @@ render() {
-   helm template "$@" | yq -o json -I0 'select(.kind != null)' | jq -s . > "$WORK/$out.json"
- }
+     charge = charge_bytes(sandbox)
  
--drain_file="$(sed -n 's/^  @file_path "\(.*\)"$/\1/p' "$ROOT/server/lib/tuist_web/draining.ex")"
--[ -n "$drain_file" ] || fail "TuistWeb.Draining declares no @file_path"
-+drain_file="$(sed -n 's/^  @file_path "\(.*\)"$/\1/p' "$ROOT/server/lib/tuist/draining.ex")"
-+[ -n "$drain_file" ] || fail "Tuist.Draining declares no @file_path"
- 
- helm dependency update "$HELM/platform" >/dev/null
- 
-```
-
-**File**: `server/lib/tuist.ex` (modified, +1/-0)
-```diff
-@@ -318,6 +318,7 @@ defmodule Tuist do
-       # but we should aim to make them domain-agnostic. To know if they are Tuist-agnostic
-       # a good rule of thumb is to ask if they can work as a standalone library.
-       Analytics,
-+      Draining,
-       Environment,
-       FeatureFlags,
-       Pulse,
-```
-
-**File**: `server/lib/tuist/application.ex` (modified, +2/-2)
-```diff
-@@ -78,7 +78,7 @@ defmodule Tuist.Application do
- 
-   @impl true
-   def prep_stop(state) do
--    TuistWeb.Draining.start()
-+    Tuist.Draining.start()
-     EndpointDrainer.drain(TuistWeb.Endpoint)
-     state
+@@ -1154,11 +1166,40 @@ defmodule Tuist.Sandboxes.Capacity do
+              :ok <- reserve.(grown, :wait) do
+           {:ok, grown.name}
+         else
+-          _no_room -> {:error, :no_capacity}
++          _no_room ->
++            record_execution_refusals(workers, sandbox)
++            {:error, :no_capacity}
+         end
+     end
    end
-@@ -422,7 +422,7 @@ defmodule Tuist.Application do
-         dev_content_children() ++
-         redis_children() ++
-         [
--          TuistWeb.Draining,
-+          Tuist.Draining,
-           TuistWeb.TrustedProxies,
-           TuistWeb.LargeBodyLimiter,
-           TuistWeb.Endpoint,
-```
-
-**File**: `server/lib/tuist/application/AGENTS.md` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- - Start Redis and both persistent limiter clients before the endpoint, Oban and Once gRPC ingress so they outlive traffic and draining jobs. This orders clients, not backend readiness; shared failures follow the explicit limiter policy.
- - Keep the endpoint before Oban so workers can access endpoint configuration throughout startup and shutdown. Keep queues in Oban's configuration so its internal supervisors can restore consumers.
- - `Tuist.Application.prep_stop/1` calls `EndpointDrainer` before the application supervision tree stops. It drains Phoenix sockets and Bandit connections while Oban and endpoint configuration remain available.
--- `TuistWeb.Draining` (started before the endpoint) polls for `/tmp/tuist-server-draining`, which the pod's `preStop` creates, and `prep_stop` sets it too. While it is set, `TuistWeb.Plugs.DrainingPlug` (first plug in the endpoint) adds `Connection: close` to HTTP/1.x responses so each connection closes after a complete response; HTTP/2 forbids the header. The flag only changes connection reuse: `/ready` and every response are otherwise unchanged. The `preStop` wait (15 s) must exceed the clients' 10 s idle timeout plus the 500 ms poll; Bandit's `shutdown_timeout` (15 s) then covers in-flight requests.
-+- `Tuist.Draining` (started before the endpoint) polls for `/tmp/tuist-server-draining`, which the pod's `preStop` creates, and `prep_stop` sets it too. While it is set, `TuistWeb.Plugs.DrainingPlug` (first plug in the endpoint) adds `Connection: close` to HTTP/1.x responses so each connection closes after a complete response; HTTP/2 forbids the header. The flag only changes connection reuse: `/ready` and every response are otherwise unchanged. The `preStop` wait (15 s) must exceed the clients' 10 s idle timeout plus the 500 ms poll; Bandit's `shutdown_timeout` (15 s) then covers in-flight requests.
- - Drain socket transports before the Bandit servers, following Phoenix's shutdown order. Terminate children through their supervisor so they are not restarted; leave endpoint configuration alive for Oban's subsequent job drain.
- - `RuntimeChildren` derives role-specific children without starting processes. Configured discovery starts before database/traffic children so connections can converge before serving requests; a later startup failure can still churn membership. Its `retain_cluster_node/1` callback prevents DNS polling from explicitly disconnecting healthy peers, not actual node/TCP failure or OTP partition prevention. A shared cookie makes image upgrades mixed-version clusters; the first migration from image-baked cookies temporarily leaves separate islands.
- - Start the disposable, size-limited `Tuist.OIDC.JWKSCache` next to the shared cache and before the endpoint in every mode that serves workload token exchanges.
-```
-
-**File**: `server/lib/tuist/draining.ex` (renamed, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--defmodule TuistWeb.Draining do
-+defmodule Tuist.Draining do
-   @moduledoc """
-   Whether this server is draining before it stops.
  
++  # One `[:tuist, :remote_execution, :placement_refusal]` per worker a VM
++  # found no room on, naming the first check it failed, so a `no_node`
++  # preparation says what binds. `memory` covers a carve-out that could not
++  # grow (grant, ceiling, deferral) and a lock a concurrent placement held.
++  defp record_execution_refusals([], _sandbox), do: execution_refused(nil, :no_worker)
++
++  defp record_execution_refusals(workers, sandbox),
++    do: Enum.each(workers, &execution_refused(&1.name, execution_refusal(&1, sandbox)))
++
++  defp execution_refusal(node, sandbox) do
++    cond do
++      disk_guarded?(node.name) -> :disk_guard
++      Sandbox.guaranteed_cpu_milli(sandbox) > execution_cpu_room_milli(node) -> :cpu
++      not disk_room?(node, sandbox) -> :disk_budget
++      not disk_space?(node, sandbox) -> :disk_space
++      not filesystem_room?(node, sandbox) -> :filesystem
++      true -> :memory
++    end
++  end
++
++  defp execution_refused(node_name, reason) do
++    :telemetry.execute([:tuist, :remote_execution, :placement_refusal], %{count: 1}, %{
++      reason: Atom.to_string(reason),
++      node: node_name
++    })
++  end
++
+   @doc """
+   The execution image of the deployment: the `bazel` template tag the most
+   connected execution daemons vote for, the greater tag on a tie, or nil
+```
+
+**File**: `server/test/tuist/sandboxes/capacity_test.exs` (modified, +24/-5)
+```diff
+@@ -1585,16 +1585,33 @@ defmodule Tuist.Sandboxes.CapacityTest do
+       assert {:ok, ^node} = Capacity.place_execution(execution_vm(), image)
+     end
+ 
+-    test "execution VMs need free space above the kubelet's line for their whole ceiling, whatever their budget" do
+-      # The worker's budget takes many VMs, but the filesystem it shares
+-      # with the host's agent daemon has 50 GiB above the 200 GiB line:
+-      # one 30 + 4 GiB ceiling.
++    test "execution VMs need free space above the kubelet's line for what they write, not their sparse workspace" do
++      # The worker's budget, memory and CPU take many VMs, but the filesystem
++      # it shares with the host's agent daemon has 50 GiB above the 200 GiB
++      # line (less 1 GiB headroom): four 4 GiB memory images with 6 GiB of
++      # writes each, where reserving the 30 GiB workspace took one.
+       {node, image} =
+         connect_execution(%{
++          capacity: %{memory_bytes: 24 * @gib, cpus: 16},
++          elastic: %{memory_floor_bytes: 24 * @gib, memory_ceiling_bytes: 24 * @gib},
+           disk: %{total_bytes: 1000 * @gib, available_bytes: 251 * @gib, sandboxes_bytes: 0, budget_bytes: 500 * @gib}
+         })
+ 
+       reject(&KubernetesClient.resize_sandbox_daemon_memory/3)
++      test = self()
++      handler = "execution-refusal-#{node}"
++
++      :telemetry.attach(
++        handler,
++        [:tuist, :remote_execution, :placement_refusal],
++        fn
++          _event, _measurements, %{node: ^node, reason: reason}, _config -> send(test, {:refused, reason})
++          _event, _measurements, _metadata, _config -> :ok
++        end,
++        nil
++      )
++
++      on_exit(fn -> :telemetry.detach(handler) end)
+ 
+       vm = fn ->
+         sandbox_fixture(
+@@ -1607,8 +1624,10 @@ defmodule Tuist.Sandboxes.CapacityTest do
+         )
+       end
+ 
+-      assert {:ok, ^node} = Capacity.place_execution(vm.(), image)
++      for _ <- 1..4, do: assert({:ok, ^node} = Capacity.place_execution(vm.(), image))
++      refute_received {:refused, _reason}
+       assert {:error, :no_capacity} = Capacity.place_execution(vm.(), image)
++      assert_received {:refused, "filesystem"}
+     end
+ 
+     test "execution VMs go to the host with the most free CPU before the most free memory" do
+```
+
+---
+
+### Incident Patch 2: `d48a1170` (2026-12-14)
+**Commit Message**: fix(infra): mount Docker data roots without write barriers
+
+Runner Docker data roots are ext4 images loop-mounted in the guest. A
+saved data root's image sits on a virtio-fs share, so every flush BuildKit
+issues on a layer commit or an image unpack travels to the host's disk. On
+staging a cold Docker build of runnersbench's image took a median 137.6 s
+with barriers and 119.6 s without (3 to 5 reps each), close to the 117.5 s
+of a tmpfs data root; I/O stalls fell from about 15% to zero.
+
+Mount every data root with nobarrier: the supervisor's saved, ephemeral
+fallback and merge mounts, and the dind sidecar's first ephemeral mount.
+A crash can only damage the job's own branch, which the host publishes only
+after a clean unmount and a clean superblock, and ephemeral roots are
+discarded after the job. A fresh loop,nobarrier mount with the dind image's
+busybox mount was checked on staging.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a219b4-d4fd-72f3-9de7-83024881ef2b
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `infra/linux-runner-image/AGENTS.md` (modified, +2/-1)
+```diff
+@@ -548,7 +548,8 @@ PID/mount namespaces. Roll out controller and runner image together on idle pods
+   `docker.img` file, and sends the supervisor a `switch` (a JSON object without
+   descriptors on the mount socket). The supervisor stops the idle dockerd,
+   unmounts the ephemeral data root, loop-mounts the image at `/var/lib/docker`
+-  and starts dockerd again. An image the kernel refuses to mount is formatted
++  without write barriers (`dockerMountOptions`; flushes over virtio-fs cost a
++  cold build 18 s) and starts dockerd again. An image the kernel refuses to mount is formatted
+   empty with the host's format arguments and mounted again, the switch answers
+   `reset` and the teardown reports it, so that job replaces the saved data root;
+   any other failure remounts the ephemeral root. It switches at most once per pod. The hook records `/home/runner/.tuist-docker.json`.
+```
+
+**File**: `infra/linux-runner-image/cmd/tuist-cache-volume/dind_linux.go` (modified, +11/-4)
+```diff
+@@ -26,6 +26,13 @@ import (
+ 
+ const dockerDataRoot = "/var/lib/docker"
+ 
++// dockerMountOptions mount every data root without write barriers. A saved
++// data root's image sits on a virtio-fs share, where each flush reaches the
++// host's disk: a cold BuildKit build took 138 s with barriers and 120 s
++// without (staging, 2026-12-14). A crash can only damage the job's own branch,
++// which the host never publishes without a clean unmount and a clean superblock.
++const dockerMountOptions = "loop,nobarrier"
++
+ // dindMemoryFile is where the sidecar publishes its cgroup's memory for the
+ // runner's vitals.sh. /var/run is the dind-sock volume both containers mount;
+ // the runner cannot read the sidecar's cgroup, where job containers live.
+@@ -588,13 +595,13 @@ func (d *daemon) switchRoot(source string) error {
+ 	if out, err := d.run(ctx, "umount", d.dataRoot); err != nil {
+ 		return d.fallback(ctx, fmt.Errorf("unmount ephemeral data root: %s", strings.TrimSpace(string(out))), false)
+ 	}
+-	if _, err := d.run(ctx, "mount", "-o", "loop", image, d.dataRoot); err != nil {
++	if _, err := d.run(ctx, "mount", "-o", dockerMountOptions, image, d.dataRoot); err != nil {
+ 		// The saved data root is one this kernel refuses. The job starts its own
+ 		// branch empty instead, and its teardown replaces the saved one.
+ 		if out, err := d.run(ctx, "mkfs.ext4", append(slices.Clone(dockerFormatArgs), image)...); err != nil {
+ 			return d.fallback(ctx, fmt.Errorf("format docker volume: %s", strings.TrimSpace(string(out))), false)
+ 		}
+-		if out, err := d.run(ctx, "mount", "-o", "loop", image, d.dataRoot); err != nil {
++		if out, err := d.run(ctx, "mount", "-o", dockerMountOptions, image, d.dataRoot); err != nil {
+ 			return d.fallback(ctx, fmt.Errorf("mount docker volume: %s", strings.TrimSpace(string(out))), false)
+ 		}
+ 		d.reset = true
+@@ -622,7 +629,7 @@ func (d *daemon) fallback(ctx context.Context, cause error, mounted bool) error
+ 	if mounted {
+ 		_, _ = d.run(ctx, "umount", d.dataRoot)
+ 	}
+-	_, _ = d.run(ctx, "mount", "-o", "loop", d.ephemeral, d.dataRoot)
++	_, _ = d.run(ctx, "mount", "-o", dockerMountOptions, d.ephemeral, d.dataRoot)
+ 	if err := d.start(); err != nil {
+ 		return errors.Join(cause, err)
+ 	}
+@@ -690,7 +697,7 @@ func (d *daemon) merge(ctx context.Context, source string, report *dockerTeardow
+ 	if err := os.MkdirAll(d.mergeRoot, 0700); err != nil {
+ 		return "", err
+ 	}
+-	if out, err := d.run(ctx, "mount", "-o", "loop", image, d.mergeRoot); err != nil {
++	if out, err := d.run(ctx, "mount", "-o", dockerMountOptions, image, d.mergeRoot); err != nil {
+ 		return "", fmt.Errorf("mount saved head: %s", strings.TrimSpace(string(out)))
+ 	}
+ 	defer func() {
+```
+
+**File**: `infra/linux-runner-image/cmd/tuist-cache-volume/dind_linux_test.go` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ func TestSwitchFallsBackWhenTheFormattedRootStillFailsToMount(t *testing.T) {
+ 	if d.state != "ephemeral" {
+ 		t.Fatalf("state %s", d.state)
+ 	}
+-	if !strings.Contains(strings.Join(*calls, "\n"), "mount -o loop /ephemeral.img "+d.dataRoot) {
++	if !strings.Contains(strings.Join(*calls, "\n"), "mount -o loop,nobarrier /ephemeral.img "+d.dataRoot) {
+ 		t.Fatalf("did not return to the ephemeral data root: %v", *calls)
+ 	}
+ }
+```
+
+**File**: `infra/runners-controller/AGENTS.md` (modified, +1/-1)
+```diff
+@@ -1637,7 +1637,7 @@ Kata's two recommended workarounds are tmpfs `medium: Memory`
+ capped) or a loop-mounted disk image. We pick the loop-mount:
+ the sidecar entrypoint `truncate`s a sparse 100 GiB file on
+ the virtio-fs-backed `dind-storage` volume, `mkfs.ext4`s it,
+-mounts it `-o loop` onto `/var/lib/docker`. Dockerd then sees
++mounts it `-o loop,nobarrier` onto `/var/lib/docker`. Dockerd then sees
+ a real kernel-native ext4 filesystem inside the kata VM, with
+ full `trusted.*` xattr support — overlay2 initializes
+ normally and BuildKit picks the overlayfs snapshotter. The
+```
+
+**File**: `infra/runners-controller/internal/podtemplate/podtemplate.go` (modified, +1/-1)
+```diff
+@@ -675,7 +675,7 @@ func Build(pool *tuistv1.RunnerPool, podName, saName, dispatchURL, dispatchInter
+ 						"truncate -s 100G /mnt/dind-disk/disk.img && " +
+ 						"mkfs.ext4 -q -F /mnt/dind-disk/disk.img && " +
+ 						"mkdir -p /var/lib/docker && " +
+-						"mount -o loop /mnt/dind-disk/disk.img /var/lib/docker && " +
++						"mount -o loop,nobarrier /mnt/dind-disk/disk.img /var/lib/docker && " +
+ 						start,
+ 				},
+ 				SecurityContext: &corev1.SecurityContext{
+```
+
+**File**: `infra/runners-controller/internal/podtemplate/podtemplate_test.go` (modified, +2/-2)
+```diff
+@@ -998,7 +998,7 @@ func TestBuild_DockerKVMSetupPrecedesEveryDaemonMode(t *testing.T) {
+ 				// commands: no mounts, real devices or Docker are touched. This
+ 				// catches shell-list precedence letting dockerd start after a
+ 				// failed setup, particularly the mount-server background mode.
+-				_, command, ok := strings.Cut(command, "mount -o loop /mnt/dind-disk/disk.img /var/lib/docker && ")
++				_, command, ok := strings.Cut(command, "mount -o loop,nobarrier /mnt/dind-disk/disk.img /var/lib/docker && ")
+ 				if !ok || !strings.Contains(command, "/dev/kvm") {
+ 					t.Fatal("missing KVM setup before Docker startup")
+ 				}
+@@ -1828,7 +1828,7 @@ func TestDockerCacheOffKeepsTheSidecarCommand(t *testing.T) {
+ 	pool.Spec.CacheVolumeRoot = "/var/lib/cache"
+ 	pool.Spec.CacheVolumeURL = "http://agent:8090"
+ 	dind := initContainer(t, build(t, pool), "dind")
+-	want := "set -e && ulimit -n 1048576 && mkdir -p /sys/fs/cgroup/init && (xargs -rn1 < /sys/fs/cgroup/cgroup.procs > /sys/fs/cgroup/init/cgroup.procs || :) && sed -e 's/ / +/g' -e 's/^/+/' < /sys/fs/cgroup/cgroup.controllers > /sys/fs/cgroup/cgroup.subtree_control && apk add --no-cache e2fsprogs >/dev/null && mkdir -p /mnt/dind-disk && truncate -s 100G /mnt/dind-disk/disk.img && mkfs.ext4 -q -F /mnt/dind-disk/disk.img && mkdir -p /var/lib/docker && mount -o loop /mnt/dind-disk/disk.img /var/lib/docker && " +
++	want := "set -e && ulimit -n 1048576 && mkdir -p /sys/fs/cgroup/init && (xargs -rn1 < /sys/fs/cgroup/cgroup.procs > /sys/fs/cgroup/init/cgroup.procs || :) && sed -e 's/ / +/g' -e 's/^/+/' < /sys/fs/cgroup/cgroup.controllers > /sys/fs/cgroup/cgroup.subtree_control && apk add --no-cache e2fsprogs >/dev/null && mkdir -p /mnt/dind-disk && truncate -s 100G /mnt/dind-disk/disk.img && mkfs.ext4 -q -F /mnt/dind-disk/disk.img && mkdir -p /var/lib/docker && mount -o loop,nobarrier /mnt/dind-disk/disk.img /var/lib/docker && " +
+ 		"until [ -x /home/runner/actions-runner/externals/tuist-cache-volume ]; do sleep 0.1; done && " +
+ 		"rm -f " + workPath + "/.tuist-cache-mount.sock && (/home/runner/actions-runner/externals/tuist-cache-volume mount-server " + workPath + "/.tuist-cache-mount.sock " + workPath + "/_tuist_cache &); " +
+ 		"exec dockerd --host=unix:///var/run/docker.sock --group=123 --default-ulimit nofile=1048576:1048576"
+```
+
+---
+
+### Incident Patch 3: `a589c5b4` (2026-12-14)
+**Commit Message**: docs(server): document ssh tuist.run and announce it in the changelog
+
+The sandboxes guide gains a Connect with SSH section: the production host
+key fingerprint, the browser link with its confirmation code for a key
+that is not on a profile yet, the lobby commands, connecting by name,
+single commands, agent forwarding on Macs and the <name>.tuist.run
+config rule. It follows the key flow as it is now: keys are added only
+through the browser, so the lobby documents ssh-key ls and rm.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23ca5-f6e2-74fe-9d75-defeca8052bc
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `server/priv/docs/en/guides/features/sandboxes.md` (modified, +55/-0)
+```diff
+@@ -17,6 +17,7 @@ Linux and macOS sandboxes are available to every Tuist account. You can use them
+ - **<.localized_link href="/guides/features/sandboxes/claude">Claude</.localized_link>**: run Claude Managed Agents sessions and Claude Code cloud sessions (claude.ai, the desktop and mobile apps, and `claude --cloud`) on Tuist.
+ - **<.localized_link href="/guides/features/sandboxes/gemini">Gemini</.localized_link>**: run Google's Gemini Managed Agents self-hosted environments on Tuist, on Linux or macOS.
+ - **[The Tuist CLI](#cli)**: create sandboxes and run commands in them from your terminal, or from your own tools through the API.
++- **[SSH](#ssh)**: `ssh tuist.run` reaches your sandboxes with the SSH keys on your Tuist profile, no CLI needed.
+ 
+ ## Get started with the CLI {#cli}
+ 
+@@ -103,6 +104,60 @@ Every command you start with `tuist sandbox exec` also gets what a Tuist runner
+ 
+ The token is minted for each command and can only be exchanged for a Tuist token while that command runs, so a sandbox never holds a long-lived credential. It never grants more than the person or token that started the command can do with the cache: members of an account whose cache only tokens can write get read access, and an account token needs cache scopes, such as `ci`, alongside `account:sandboxes:write` for the sandbox to use the cache at all. Variables you pass with `--env` take precedence.
+ 
++## Connect with SSH {#ssh}
++
++Reach your sandboxes with plain `ssh` and the SSH keys on your Tuist profile. You don't need the Tuist CLI.
++
++```bash
++ssh tuist.run
++```
++
++The first time, check that ssh shows the host key fingerprint `SHA256:6VIg9iEeqjM+pdowZfik8EWTGog+OE4N5V8KL7m6DBQ` before you accept it. If your key isn't on your profile yet, the terminal prints a link and a code. Open the link, sign in to Tuist, check that the page shows the same code, and approve. The page then shows a confirmation code: type it into the terminal, and the same SSH session continues. Only open a link your own terminal printed, and never share the confirmation code. You can also add keys under **Settings > Authentication > SSH keys**, and remove them there or with `ssh-key rm`. Security keys (`sk-` keys) aren't supported.
++
++`ssh tuist.run` opens a prompt for managing your sandboxes. It isn't a shell:
++
++| Command | What it does |
++| --- | --- |
++| `ls` | List your sandboxes in every account you belong to |
++| `new` | Create a sandbox; see the flags below |
++| `ssh <name or id>` | Open a shell in a sandbox |
++| `whoami` | Show who your key signs you in as |
++| `ssh-key ls`, `ssh-key rm <fingerprint or name>` | List or remove the SSH keys on your profile |
++| `help` | List the commands |
++
++Each command also runs on its own, such as `ssh tuist.run ls` or `ssh tuist.run new --macos`; add `--json` for machine-readable output.
++
++`new` creates a Linux sandbox in your personal account. Add `--macos` for a Mac, `--account <handle>` for an organization and `--name <name>` to choose its name instead of a generated one, such as `brisk-otter`. `--repository <owner/name>` gives one ready for that repository, in the account whose project is connected to it: a Linux sandbox booted from the repository's `[sandbox.linux]` prebuild, with the checkout in `/workspace/amp/repo`, or with `--macos` a [ready Mac](#ready-macs), cloned to `~/work/<name>`.
++
++Connect to a sandbox directly with its name or ID, or the first characters of the ID, as the user name:
++
++```bash
++ssh my-app@tuist.run                  # a shell, resuming the sandbox if it's paused
++ssh my-app@tuist.run make test        # one command; ssh exits with its status
++ssh my-org@tuist.run                  # the account's newest running, else paused, sandbox
++```
++
++On Linux you sign in as `user` in `/workspace`; on macOS, as the user sandbox commands run as. A sandbox stays awake while you're connected. Access follows the same rules as the CLI: you need permission to run commands in the sandbox, and removing your key, leaving the organization or a change to your organization's SSO or two-factor requirements closes open sessions within two minutes. Sessions carry a shell or a command; `scp`, `sftp` and port forwarding aren't supported yet.
++
++To clone private repositories with your own SSH key on a Mac, connect with `ssh -A`. The sandbox then uses your laptop's SSH agent for as long as you're connected, without the key leaving your laptop, so `git clone git@github.com:owner/repo.git` works. Anyone who can run commands in that sandbox can also use your agent while you're connected, so forward it only to sandboxes you trust. Linux sandboxes don't support agent forwarding yet. To copy a file, pipe it through a command, such as `ssh my-app@tuist.run 'cat > notes.txt' < notes.txt`.
++
++With OpenSSH 10 or later, you can also connect with `ssh <name>.tuist.run`. SSH doesn't tell the server which hostname you typed, so add a rule that sends it as the user name, once, above any `Host *` block that sets a `Use
+```
+
+**File**: `server/priv/marketing/changelog/2026.12.14-ssh-sandboxes.md` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++---
++title: Connect to Tuist sandboxes with plain ssh
++description: "Create a Linux or macOS sandbox and open a shell in it with ssh tuist.run. Your first connection links your SSH key to your Tuist account, and no CLI is needed."
++category: "Product"
++---
++
++You can now reach your sandboxes from any terminal with `ssh`, without installing the Tuist CLI:
++
++```bash
++ssh tuist.run new --name my-linux-sandbox
++ssh my-linux-sandbox@tuist.run
++```
++
++Add `--macos` to `new` for a Mac. The first time you connect, the terminal prints a link: sign in to Tuist, approve, and type the code the page shows back into the terminal, and the key is on your profile for every later session. Connecting to a paused sandbox resumes it.
++
++`ssh tuist.run` on its own opens a prompt that lists, creates and connects to the sandboxes of every account you belong to. `new --repository owner/name` gives you one with the repository already checked out and prebuilt. You can also run a single command, such as `ssh my-linux-sandbox@tuist.run make test`, and on a Mac clone private repositories with your own key through `ssh -A`.
++
++With OpenSSH 10 or later, run `tuist sandbox ssh-config >> ~/.ssh/config` once and connect with `ssh my-linux-sandbox.tuist.run`.
++
++The [sandboxes guide](/en/docs/guides/features/sandboxes#ssh) covers the commands, access rules and SSH key setup.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1122,33 +1140,41 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS
+## X. server): reserve what a remote execution VM writes, not its sparse disks
 
 **RULE**:
-When implementing operations in `.github/workflows/tuist-ex.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/sandbox-image/remote-execution.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `822224ca`: server): bump Erlang/OTP to 29.2 for the TLS certificate-chain DoS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b66268bd`: server): reserve what a remote execution VM writes, not its sparse disks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tuist-ex.yml`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/sandbox-image/remote-execution.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-            erlang: 27.3.4.21
-            erlang: 29.2
+it use idle cores. Placement reserves each VM's memory image plus 6 GiB of
+writes against the worker's disk budget and the filesystem's free space above
+the disk guard's line, not its sparse rootfs and workspace: VMs are single-use
+and never paused, and in the week to 2026-12-14 none held more than its memory
+image plus 1 GiB, while the full 44 GiB let three hosts hold 0 to 6 VMs. Disk
+budgets must cover templates and host headroom, and on shared hosts must leave
+room beside the agent daemon's budget and runner caches on the same filesystem.
+A no-room placement counts each worker's first failed check in
+`tuist_remote_execution_placement_refusals_total` (`reason`). Workers jail guests from UID
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-            erlang: 27.3.4.20
-            erlang: 29.1.3
+it use idle cores. Disk budgets must cover templates, rootfs clones, workspaces
+and host headroom, and on shared hosts must leave room beside the agent daemon's
+budget and runner caches on the same filesystem. Workers jail guests from UID
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `822224ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b66268bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
