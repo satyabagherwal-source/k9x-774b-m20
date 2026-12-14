@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T02:00:51.699Z",
-  "total_records": 4028,
+  "last_updated": "2026-12-14T02:14:51.894Z",
+  "total_records": 4029,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1354,
+      "total": 1355,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1469,7 +1469,8 @@
         "DOM-D-440A3095",
         "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-2-core-invariants",
         "DOM-D-37E10F32",
-        "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-2-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
+        "DOM-D-06669E68"
       ]
     },
     "E": {
@@ -17071,8 +17072,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-research-knowledge-intelligence-qwen-qwen3-vl-8b-in.md",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "content_hash": "a5ad381f069bd4d641b63985d9798e85dbca4b2edfc3f2940a8dd0c7ba90b105",
-      "created_at": "2026-12-12T06:20:02.428Z"
+      "content_hash": "493419c3c0d3899e11d2b9d90c27429635b571ac5155a9d29a75b8b5ea97e757",
+      "created_at": "2026-12-14T02:13:53.885Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -17167,8 +17168,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
-      "content_hash": "68b70e28e68d3c5c8f195202a8136eb0de3396bf8801d6c647e4a4afb44b8583",
-      "created_at": "2026-12-12T06:20:24.105Z"
+      "content_hash": "9c1b425bc8c07f754111ae67b9a68c1b7becc161efc3ba61c16bc48721f09d5d",
+      "created_at": "2026-12-14T02:14:14.111Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -19120,8 +19121,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "31c13f7d787fd6a3373feb5299a75e3dca3f2cadc552abfd8feef22c6fc5dbdc",
-      "created_at": "2026-12-12T06:20:20.308Z"
+      "content_hash": "3d8233ddf71d446fb9b8d0d86e2b8430dfb87031de70640b19a3c9d1df16ad8c",
+      "created_at": "2026-12-14T02:14:10.415Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -25181,8 +25182,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "ca996f99408479eb386cd1d0b18fde2b42a2e76c6b0ac85092b76dc852f22d17",
-      "created_at": "2026-12-12T06:20:25.337Z"
+      "content_hash": "ae682a578ee0f5ebe3a5388df700e3cb6b2bad20e69bd5f54319236093744cea",
+      "created_at": "2026-12-14T02:14:51.894Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -71343,6 +71344,48 @@
       "repository": "meshery-meshery-learnings",
       "content_hash": "82f83c7bf8719693cd1d88807cf06960e750bcae20695de668044fa12afe04b2",
       "created_at": "2026-12-13T23:33:54.656Z"
+    },
+    "DOM-D-06669E68": {
+      "record_id": "DOM-D-06669E68",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ydb-platform/ydb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  \n> **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  \n> **Source Version**: `d1f2ce9d`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synt",
+      "content_hash": "27caa94312bbfa89c570ae74cdcaafb8cf3de852a286fc7c54ede141491eba20",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  \n> **Source**: github ([https://github.com/ydb-platf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  \n> **Source**: github ([https://github.com/ydb-platf",
+      "provenance": {
+        "source_uri": "project://ydb-platform-ydb/ydb-platform-ydb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T02:14:14.473Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ydb-platform-ydb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of ydb-platform-ydb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T02:14:51.247Z"
     }
   }
 }

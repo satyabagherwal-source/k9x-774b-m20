@@ -1155,8 +1155,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceVersion": "hf-qwen-qwen3-vl-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "700786cfafafce6f8c049ce665e5b016e788931dcea3e0f80a14845c704a17a4",
-    "lastHarvestedAt": "2026-12-12T06:20:02.038Z",
+    "contentHash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
+    "lastHarvestedAt": "2026-12-14T02:13:53.418Z",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "a0e48098",
+    "sourceVersion": "d1f2ce9d",
     "license": "Apache-2.0",
-    "contentHash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
-    "lastHarvestedAt": "2026-12-12T06:20:19.501Z",
+    "contentHash": "20b896f540441d092ab53792d6cbfd960f81652a7827a8130b54af118c357d0d",
+    "lastHarvestedAt": "2026-12-14T02:14:09.935Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {

@@ -18804,3 +18804,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `240f7aeb` | Multi-dimensional audit evidence | 2026-12-14T02:00:34.631Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bc2e1c1c` | Multi-dimensional audit evidence | 2026-12-14T02:00:43.073Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2e30688d` | Multi-dimensional audit evidence | 2026-12-14T02:00:44.366Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-14T02:13:53.418Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `d1f2ce9d` | Multi-dimensional audit evidence | 2026-12-14T02:14:09.935Z |
+| `learn-dom-d-06669e68` | `project://ydb-platform-ydb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md` | 2026-12-14T02:14:51.311Z |

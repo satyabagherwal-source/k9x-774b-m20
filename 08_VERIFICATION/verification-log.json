@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-2A9G",
-    "timestamp": "2026-12-11T23:22:22.708Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "ab7699a9acd681509855a95d8d692f35768a81d963f93f6062ee734d1e9a8598",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-H6FN",
-    "timestamp": "2026-12-11T23:33:57.587Z",
-    "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-    "contentHash": "f997f95a6e6186d3c953dfd139b4dd97e0d3f18cd04fbdc45bc6a89c2f64d190",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-HBEI",
     "timestamp": "2026-12-11T23:34:04.026Z",
     "repository": "margelo/react-native-mmkv",
@@ -7492,6 +7462,36 @@
     "contentHash": "197509ba8c3fe5abaa8366f55d4755efa382b449dcb24f0b43f8d2fe1c1263c4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2JYC",
+    "timestamp": "2026-12-14T02:13:53.412Z",
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+    "contentHash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2WP5",
+    "timestamp": "2026-12-14T02:14:09.929Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "20b896f540441d092ab53792d6cbfd960f81652a7827a8130b54af118c357d0d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

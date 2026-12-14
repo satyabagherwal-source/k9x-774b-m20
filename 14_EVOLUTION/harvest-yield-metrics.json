@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T02:00:44.372Z",
-  "total_cycles_completed": 17693,
-  "total_learnings_persisted": 17693,
+  "last_updated": "2026-12-14T02:14:09.942Z",
+  "total_cycles_completed": 17695,
+  "total_learnings_persisted": 17695,
   "total_rules_promoted": 15058,
   "history": [
-    {
-      "timestamp": "2026-12-13T02:28:40.757Z",
-      "repository": "wrong-nebula/sculta",
-      "learningId": "learn-github-wrong-nebula-sculta",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T02:28:53.943Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T02:41:03.794Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:13:53.426Z",
+      "repository": "Qwen/Qwen3-VL-8B-Instruct",
+      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:14:09.942Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

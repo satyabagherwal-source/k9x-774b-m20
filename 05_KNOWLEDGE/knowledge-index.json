@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T02:00:51.982Z",
+  "last_updated": "2026-12-14T02:14:53.105Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -235919,7 +235919,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "700786cfafafce6f8c049ce665e5b016e788931dcea3e0f80a14845c704a17a4",
+      "content_hash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -235928,7 +235928,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T06:20:01.652Z",
+      "verified_at": "2026-12-14T02:13:52.992Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235945,9 +235945,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "a5ad381f069bd4d641b63985d9798e85dbca4b2edfc3f2940a8dd0c7ba90b105",
+      "content_hash": "493419c3c0d3899e11d2b9d90c27429635b571ac5155a9d29a75b8b5ea97e757",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:20:02.428Z"
+      "persisted_at": "2026-12-14T02:13:53.885Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -237093,9 +237093,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "68b70e28e68d3c5c8f195202a8136eb0de3396bf8801d6c647e4a4afb44b8583",
+      "content_hash": "9c1b425bc8c07f754111ae67b9a68c1b7becc161efc3ba61c16bc48721f09d5d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:20:24.105Z"
+      "persisted_at": "2026-12-14T02:14:14.111Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -244948,8 +244948,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "a0e48098",
-      "content_hash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
+      "source_version": "d1f2ce9d",
+      "content_hash": "20b896f540441d092ab53792d6cbfd960f81652a7827a8130b54af118c357d0d",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -245074,7 +245074,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T06:20:19.040Z",
+      "verified_at": "2026-12-14T02:14:09.461Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245116,10 +245116,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "a0e48098",
-      "content_hash": "31c13f7d787fd6a3373feb5299a75e3dca3f2cadc552abfd8feef22c6fc5dbdc",
+      "source_version": "d1f2ce9d",
+      "content_hash": "3d8233ddf71d446fb9b8d0d86e2b8430dfb87031de70640b19a3c9d1df16ad8c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T06:20:20.308Z"
+      "persisted_at": "2026-12-14T02:14:10.415Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -268840,9 +268840,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca996f99408479eb386cd1d0b18fde2b42a2e76c6b0ac85092b76dc852f22d17",
+      "content_hash": "ae682a578ee0f5ebe3a5388df700e3cb6b2bad20e69bd5f54319236093744cea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T06:20:25.337Z"
+      "persisted_at": "2026-12-14T02:14:51.894Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -483921,13 +483921,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N0UU-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3U0H-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb104d2d471aa97610f60d7f7105f2a96bee867505ce46a38c8b948caf9a3ed7",
+      "content_hash": "5b994cfb01419ce0a2e3609bb82a15a7f1ba855f764b1b1f0c40efc7122986fc",
       "domain_letter": "M",
-      "persisted_at": "2026-12-13T21:21:52.663Z"
+      "persisted_at": "2026-12-14T02:14:53.105Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",

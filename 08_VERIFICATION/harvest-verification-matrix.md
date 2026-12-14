@@ -18771,3 +18771,6 @@
 | `CYCLE-20261214-LFLT` | `2026-12-14T02:00:34.625Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13908` | Yes (`d9e38007...`) |
 | `CYCLE-20261214-LM4B` | `2026-12-14T02:00:43.067Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13909` | Yes (`f17b734c...`) |
 | `CYCLE-20261214-LN48` | `2026-12-14T02:00:44.360Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13910` | Yes (`197509ba...`) |
+| `CYCLE-20261214-2JYC` | `2026-12-14T02:13:53.412Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`09af7420...`) |
+| `CYCLE-20261214-2WP5` | `2026-12-14T02:14:09.929Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md` | Yes (`20b896f5...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T02:14:51.311Z` | `ydb-platform-ydb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-06669E68` [Domain D] | Yes (`27caa943...`) |
