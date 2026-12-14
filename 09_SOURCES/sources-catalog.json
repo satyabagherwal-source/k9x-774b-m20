@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
-    "lastHarvestedAt": "2026-12-12T18:11:12.876Z",
+    "contentHash": "df47ee4a4db8ecb206a253e5d836e4c26a9769730885d1c9110bbcfaa0217f9b",
+    "lastHarvestedAt": "2026-12-14T15:23:38.129Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "d9010138",
+    "sourceVersion": "bbf727de",
     "license": "BSD-3-Clause",
-    "contentHash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
-    "lastHarvestedAt": "2026-12-13T12:38:45.714Z",
+    "contentHash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
+    "lastHarvestedAt": "2026-12-14T15:23:53.497Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "779187cb",
+    "sourceVersion": "b736da08",
     "license": "Apache-2.0",
-    "contentHash": "153eca1d01dc71b1a37db46f74dc0ced389755c6f2a05ce59ac57e7eb5345f60",
-    "lastHarvestedAt": "2026-12-12T17:47:54.341Z",
+    "contentHash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
+    "lastHarvestedAt": "2026-12-14T15:23:54.686Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {

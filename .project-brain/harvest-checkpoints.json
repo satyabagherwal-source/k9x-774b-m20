@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T15:04:10.827Z",
+  "last_updated": "2026-12-14T15:23:54.700Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2616,14 +2616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "content_hash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
-      "verified_at": "2026-12-12T18:11:12.888Z",
+      "content_hash": "df47ee4a4db8ecb206a253e5d836e4c26a9769730885d1c9110bbcfaa0217f9b",
+      "verified_at": "2026-12-14T15:23:38.142Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T18:11:12.888Z"
+      "last_updated": "2026-12-14T15:23:38.142Z"
     },
     "nvidia/Qwen3.8-Flash-Next-FP4-Local": {
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
-      "verified_at": "2026-12-13T12:38:45.726Z",
+      "content_hash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
+      "verified_at": "2026-12-14T15:23:53.510Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T12:38:45.726Z"
+      "last_updated": "2026-12-14T15:23:53.510Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "153eca1d01dc71b1a37db46f74dc0ced389755c6f2a05ce59ac57e7eb5345f60",
-      "verified_at": "2026-12-12T17:47:54.350Z",
+      "content_hash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
+      "verified_at": "2026-12-14T15:23:54.699Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:47:54.350Z"
+      "last_updated": "2026-12-14T15:23:54.699Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",

@@ -18920,3 +18920,6 @@
 | `CYCLE-20261214-KST9` | `2026-12-14T15:03:54.333Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`5942b2b6...`) |
 | `CYCLE-20261214-KWGJ` | `2026-12-14T15:03:59.059Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14004` | Yes (`fc54b7a1...`) |
 | `CYCLE-20261214-L5IZ` | `2026-12-14T15:04:10.811Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14005` | Yes (`49a4601f...`) |
+| `CYCLE-20261214-A68B` | `2026-12-14T15:23:38.123Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`df47ee4a...`) |
+| `CYCLE-20261214-AI36` | `2026-12-14T15:23:53.490Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14006` | Yes (`f3641d60...`) |
+| `CYCLE-20261214-AJ07` | `2026-12-14T15:23:54.679Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14007` | Yes (`048b0b8d...`) |

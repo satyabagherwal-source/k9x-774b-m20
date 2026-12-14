@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `d9010138`  
+> **Source Version**: `bbf727de`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T12:38:43.691Z  
+> **Timestamp**: 2026-12-14T15:23:51.222Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T12:38:43.685Z  
+> **Harvest Timestamp**: 2026-12-14T15:23:51.216Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40751 stars
+- **Stars / Engagement**: 40853 stars
 
 ---
 
@@ -800,11 +800,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23170** (2026-12-13): **Unstable image tag isn't being updated on dockerhub**
+  *Symptoms*: ### What is the issue?  For some reason the unstable image tag on docker hub stopped getting new versions. https://hub.docker.com/r/tailscale/tailscale/tags it hasn't been updated in 21 days so it hasn't received any of the 1.106 and forward updates. `latest` and `stable` tags are also a month behind but it looks like from https://github.com/tailscale/tailscale/issues/23167 that that was intentional, but that issue does not call out the unstable tag.  ### Steps to reproduce  Look at the tags here https://hub.docker.com/r/tailscale/tailscale/tags  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+
 - **Issue #23167** (2026-12-13): **Docker latest and stable tags not updated**
   *Symptoms*: ### What is the issue?  The Tailscale container on docker hub gets updated with the new versions of Tailscale and the version tags are created. However, the latest and stable tags are not updated to point to the newest version tag.   ### Steps to reproduce  Look at the tags in docker hub and see a tag for the latest version (currently v1.106.5) but the latest and stable tags have the same hash as v1.104.7 which is many versions old.   ### Are there any recent changes that introduced the issue?  No  ### OS  Linux  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
-
-- **Issue #23147** (2026-12-13): **Exit node killswitch blocks IPv6 Router Advertisements on Windows**
-  *Symptoms*: With an exit node in use on Windows, inbound Router Advertisements (and Redirects) from the LAN router are dropped, so IPv6 default routes and SLAAC addresses stop being refreshed.  `permitNDP` in `wf/firewall.go` ignores the remote address it is passed and always matches `ff02::2`. For RAs and Redirects that should be a source in `fe80::/10`, so those two rules never match. It has been like this since 7027fa06c3 (#1751).  It only shows when no link-local prefix is among the permitted local routes; with "allow LAN access" and a `fe80::/64` route, the local-route permits hide it.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,487 +821,479 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9010138` (2026-12-13)
-**Commit Message**: cmd/k8s-operator: keep reconciling other ProxyGroups when one ProxyClass is missing (#22561)
+### Incident Patch 1: `bbf727de` (2026-12-03)
+**Commit Message**: ipn/ipnlocal: clean up b.mu handling around TKA RPCs
 
-nodeHandlerForProxyGroup returned nil as soon as one ProxyGroup referenced a
-ProxyClass that doesn't exist (or had an invalid static endpoints selector),
-dropping reconcile requests for every ProxyGroup after it. Skip just that
-ProxyGroup with continue, as nodeHandlerForConnector already does.
+setControlClientStatusLocked dropped b.mu mid-function for TKA sync RPCs
+and then kept using state computed before the unlock, including for its
+startLocked and handleNetmapExpiry callers that assume b.mu is held
+throughout. Split it into two locked halves that share one ipn.Notify.
+Only SetControlClientStatus unlocks between them, and only when TKA
+actually needs a sync. Also make the TKA sync abandon its work if b.tka
+or the profile changes while b.mu is released for an RPC.
 
-Fixes #22499
+Likewise, TailnetLockModify and TailnetLockSubmitRecoveryAUM now do their
+RPCs outside the locked section, and TailnetLockAffectedSigs no longer
+verifies control's response against a different profile's authority.
+Add a test for TailnetLockModify, which had none.
 
-Signed-off-by: Alex <[REDACTED_EMAIL]>
+This is prep for moving more of Tailnet Lock into its
+./feature/tailnetlock directory.
 
-**File**: `cmd/k8s-operator/operator.go` (modified, +2/-2)
+Updates #12614
+
+Change-Id: I59f7cffc26877afe15cb0f0a6103ff943d9af74a
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `ipn/ipnlocal/local.go` (modified, +121/-65)
 ```diff
-@@ -1043,7 +1043,7 @@ func nodeHandlerForProxyGroup(cl client.Client, defaultProxyClass string, logger
- 				if !apierrors.IsNotFound(err) {
- 					logger.Debugf("error getting ProxyClass %q: %v", pg.Spec.ProxyClass, err)
- 				}
--				return nil
-+				continue
- 			}
- 
- 			stat := proxyClass.Spec.StaticEndpoints
-@@ -1063,7 +1063,7 @@ func nodeHandlerForProxyGroup(cl client.Client, defaultProxyClass string, logger
- 			})
- 			if err != nil {
- 				logger.Debugf("error converting `spec.staticEndpoints.nodePort.selector` to Selector: %v", err)
--				return nil
-+				continue
- 			}
- 
- 			if selector.Matches(klabels.Set(o.GetLabels())) {
-```
-
-**File**: `cmd/k8s-operator/operator_test.go` (modified, +50/-0)
-```diff
-@@ -2351,6 +2351,56 @@ func TestNodeHandlerForConnector(t *testing.T) {
- 	})
+@@ -1931,8 +1931,35 @@ func (b *LocalBackend) SetControlClientStatus(c controlclient.Client, st control
+ 		return
+ 	}
+ 	b.mu.Lock()
+-	defer b.mu.Unlock()
+-	b.setControlClientStatusLocked(c, st)
++	var notify ipn.Notify
++	prefs, ok := b.setControlClientStatusPrefsLocked(c, st, &notify)
++	if !ok {
++		b.mu.Unlock()
++		return
++	}
++	if st.NetMap != nil && b.tkaNeedsSyncLocked(st.NetMap) {
++		// TKA sync does network RPCs, which must not be done while
++		// holding b.mu. Nothing computed above carries across this
++		// unlock except notify; [LocalBackend.setControlClientStatusNetmapLocked]
++		// starts fresh from the current state.
++		//
++		// TODO(bradfitz): when TKA moves to feature/tailnetlock, replace
++		// this with an ipnext hook called without b.mu, taking narrow
++		// inputs (TKA enabled, TKA head, node key) rather than the netmap.
++		b.mu.Unlock()
++		if err := b.tkaSyncIfNeeded(st.NetMap, prefs); err != nil {
++			// The netmap is still applied below. If the sync failed or was
++			// abandoned (such as with [errTKAStateChanged] after a
++			// concurrent TailnetLockForceLocalDisable), the netmap is
++			// still the latest one from control for this profile, and it
++			// is filtered against whatever b.tka is now. A profile switch
++			// or logout replaces b.cc, which the netmap half checks.
++			b.logf("[v1] TKA sync error: %v", err)
++		}
++		b.mu.Lock()
++	}
++	b.setControlClientStatusNetmapLocked(c, st, &notify)
++	b.mu.Unlock()
  }
  
-+func TestNodeHandlerForProxyGroup(t *testing.T) {
-+	pc := &tsapi.ProxyClass{
-+		ObjectMeta: metav1.ObjectMeta{Name: "static-endpoints"},
-+		Spec: tsapi.ProxyClassSpec{
-+			StaticEndpoints: &tsapi.StaticEndpointsConfig{
-+				NodePort: &tsapi.NodePortConfig{
-+					Ports:    []tsapi.PortRange{{Port: 30001, EndPort: 30003}},
-+					Selector: map[string]string{"zone": "eu"},
-+				},
-+			},
-+		},
-+	}
-+	pgs := []*tsapi.ProxyGroup{
-+		{
-+			ObjectMeta: metav1.ObjectMeta{Name: "b-matching"},
-+			Spec:       tsapi.ProxyGroupSpec{ProxyClass: pc.Name},
-+		},
-+		// References a ProxyClass that does not exist. This must not
-+		// prevent other ProxyGroups from being reconciled.
-+		{
-+			ObjectMeta: metav1.ObjectMeta{Name: "a-missing-proxyclass"},
-+			Spec:       tsapi.ProxyGroupSpec{ProxyClass: "does-not-exist"},
-+		},
-+		// Also matches the node, listed after the ProxyGroup with the
-+		// missing ProxyClass.
-+		{
-+			ObjectMeta: metav1.ObjectMeta{Name: "c-matching-after-missing"},
-+			Spec:       tsapi.ProxyGroupSpec{ProxyClass: pc.Name},
-+		},
-+	}
-+	fc := fake.NewClientBuilder().
-+		WithScheme(tsapi.GlobalScheme).
-+		WithObjects(pc).
-+		Build()
-+	for _, pg := range pgs {
-+		mustCreate(t, fc, pg)
-+	}
-+	handler := nodeHandlerForProxyGroup(fc, "", zap.Must(zap.NewDevelopment()).Sugar())
-+
-+	node := &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "node-a", Labels: map[string]string{"zone": "eu"}}}
-+	got := handler(t.Context(), node)
-+	want := []reconcile.Request{
-+		{NamespacedName: types.NamespacedName{Name: "b-matching"}},
-+		{NamespacedName: types.NamespacedName{Name: "c-matching-after-missing"}},
-+	}
-+	if diff := cmp.Diff(want, got); diff != "" {
-+		t.Fatalf("unexpected reconcile requests (-want +got):\n%s", diff)
+ // nodeRemovedWarnable is set while control says this node has been deleted.
+@@ -1959,18 +1986,39 @@ func (b *LocalBackend) setNodeRemovedLocked(removed bool) {
+ 	}
+ }
+ 
+-// setControlClientStatusLocked is the locked version of SetControlClientStatus.
++// setControlClientStatusLocked is like [LocalBackend.SetControlClientStatus]
++// but never releases b.mu, so it does not sync TKA state with control.
++// It is used for statuses that don't come from a live map poll: a cached
++// netmap loaded at startup and netmap expiry re-runs.
+ //
+ // b.mu must be held.
+ func (b *LocalBackend) setControlClientStatusLocked(c controlclient.Client, st controlclient.Status) {
++	var notify ipn.Notify
++	if _, ok := b.setControlClientStatusPrefsLocked(c, st, &notify); ok {
++		b.setControlClientStatusNetmapLocked(c, st, &notify)
 +	}
 +}
 +
- func TestStateSecretHandlerForProxyGroup(t *testing.T) {
- 	for _, tc := range []struct {
- 		name   string
++// setControlClientStatusPrefsLocked is the first half of handling a status
++// update from the control client. It handles errors, key expiry, auth state
++// and prefs updates, and it initializes TKA state for the (possibly new)
++// current profile. Changes for the IPN bus are recorded in notify, which
++// [LocalBackend.setControlClientStatusNetmapLocked] sends.
++//
++// It reports whether the caller should proceed with
++// [LocalBackend.setControlClientStatusNetmapLocked], along with the prefs to
++// use for TKA sync. If not, notify is left zero.
++//
++// b.mu must be held.
++func (b *LocalBackend) setControlClientStatusPrefsLocked(c controlclient.Client, st controlclient.Status, notify *ipn.Notify) (_ ipn.PrefsView, ok bool) {
+ 	if b.cc != c {
+ 		b.logf("Ignoring SetControlClientStatus from old client")
+-		return
++		return ipn.PrefsView{}, false
+ 	}
+ 	if st.Err != nil {
+ 		if errors.Is(st.Err, io.EOF) {
+ 			b.logf("[v1] Received error: EOF")
+-			return
++			return ipn.PrefsView{}, false
+ 		}
+ 		b.logf("Received error: %v", st.Err)
+ 		if vizerr, ok := vizerror.As(st.Err); ok {
+@@ -1981,29 +2029,9 @@ func (b *LocalBackend) setControlClientStatusLocked(c controlclient.Client, st c
+ 			b.setNodeRemovedLocked(true)
+ 			b.stateMachineLocked()
+ 		}
+-		return
+-	}
+-
+-	if !b.applyControlClientStatusLocked(c, st) {
+-		return
++		return ipn.PrefsView{}, false
+ 	}
+-	if st.URL != "" {
+-		b.logf("Received auth URL: %.20v...", st.URL)
+-		b.setAuthURLLocked(st.URL)
+-	}
+-	b.stateMachineLocked()
+-	// This is currently (2020-07-28) necessary; conditionally disabling it is fragile!
+-	// This is where netmap information gets propagated to router and magicsock.
+-	b.authReconfigLocked()
+-}
+ 
+-// applyControlClientStatusLocked applies a status that carries no error. It
+-// updates the login state, the prefs, the netmap, and the exit node, sends
+-// one [ipn.Notify] for everything it changed, and reports whether the caller
+-// should go on to run the state machine.
+-//
+-// b.mu must be held.
+-func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st controlclient.Status) (runStateMachine bool) {
+ 	// Track the number of calls
+ 	currCall := b.numClientStatusCalls.Add(1)
+ 
+@@ -2038,16 +2066,6 @@ func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st
+ 		}
+ 	}
+ 
+-	// notify collects the login, prefs, netmap, and exit node changes from
+-	// this status. The deferred call sends it on every return, if any
+-	// field was set.
+-	var notify ipn.Notify
+-	defer func() {
+-		if !notify.IsZero() {
+-			b.sendLocked(notify)
+-		}
+-	}()
+-
+ 	wasBlocked := b.blocked
+ 	authWasInProgress := b.authURL != ""
+ 	keyExpiryExtended := false
+@@ -2121,7 +2139,7 @@ func (b *LocalB
+```
+
+**File**: `ipn/ipnlocal/tailnet-lock.go` (modified, +103/-65)
+```diff
+@@ -337,6 +337,40 @@ func (r *rotationTracker) obsoleteKeys() set.Set[key.NodePublic] {
+ 	return r.obsolete
+ }
+ 
++// tkaNeedsSyncLocked reports whether [LocalBackend.tkaSyncIfNeeded] has any
++// work to do for nm, so callers can avoid releasing b.mu when it doesn't.
++//
++// b.mu must be held.
++func (b *LocalBackend) tkaNeedsSyncLocked(nm *netmap.NetworkMap) bool {
++	if b.tka == nil {
++		return b.capTailnetLock && nm.TKAEnabled
++	}
++	return !nm.TKAEnabled || b.tka.authority.Head() != nm.TKAHead
++}
++
++// errTKAStateChanged is returned by TKA sync when b.tka or the current
++// profile changed while b.mu was released for an RPC to control.
++var errTKAStateChanged = errors.New("TKA state or profile changed during sync")
++
++// tkaUnlockedRPC releases b.mu, calls rpc, and re-acquires b.mu.
++//
++// If b.tka or the current profile changed while b.mu was released, the
++// result of rpc no longer applies to the local state, and tkaUnlockedRPC
++// returns [errTKAStateChanged].
++//
++// b.mu must be held.
++func tkaUnlockedRPC[T any](b *LocalBackend, rpc func() (T, error)) (T, error) {
++	wantTKA, wantProfile := b.tka, b.pm.CurrentProfile().ID()
++	b.mu.Unlock()
++	res, err := rpc()
++	b.mu.Lock()
++	if b.tka != wantTKA || b.pm.CurrentProfile().ID() != wantProfile {
++		var zero T
++		return zero, errTKAStateChanged
++	}
++	return res, err
++}
++
+ // tkaSyncIfNeeded examines TKA info reported from the control plane,
+ // performing the steps necessary to synchronize local tka state.
+ //
+@@ -352,8 +386,8 @@ func (r *rotationTracker) obsoleteKeys() set.Set[key.NodePublic] {
+ //   - Everything up to date: All other cases.
+ //     ∴ no action necessary.
+ //
+-// tkaSyncIfNeeded immediately takes b.takeSyncLock which is held throughout,
+-// and may take b.mu as required.
++// b.mu must not be held. tkaSyncIfNeeded takes b.tkaSyncLock, which is held
++// throughout, and then b.mu, which is released only around RPCs to control.
+ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsView) error {
+ 	b.tkaSyncLock.Lock() // take tkaSyncLock to make this function an exclusive section.
+ 	defer b.tkaSyncLock.Unlock()
+@@ -389,9 +423,9 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
+ 
+ 		// Regardless of whether we are moving to disabled or enabled, we
+ 		// need information from the tka bootstrap endpoint.
+-		b.mu.Unlock()
+-		bs, err := b.tkaFetchBootstrap(ourNodeKey, ourHead)
+-		b.mu.Lock()
++		bs, err := tkaUnlockedRPC(b, func() (*tailcfg.TKABootstrapResponse, error) {
++			return b.tkaFetchBootstrap(ourNodeKey, ourHead)
++		})
+ 		if err != nil {
+ 			return fmt.Errorf("fetching bootstrap: %w", err)
+ 		}
+@@ -436,20 +470,20 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
+ 	return nil
+ }
+ 
+-// tkaSyncLocked synchronizes TKA state with control. b.mu must be held
+-// and tka must be initialized. b.mu will be stepped out of (and back into)
+-// during network RPCs.
++// tkaSyncLocked synchronizes TKA state with control.
+ //
+-// b.mu must be held.
++// b.mu must be held and b.tka must be non-nil. b.mu is released around RPCs
++// to control. If b.tka or the current profile changes meanwhile,
++// tkaSyncLocked returns [errTKAStateChanged] without touching the new state.
+ func (b *LocalBackend) tkaSyncLocked(ourNodeKey key.NodePublic) error {
+ 	offer, err := b.tka.authority.SyncOffer(b.tka.storage)
+ 	if err != nil {
+ 		return fmt.Errorf("offer: %w", err)
+ 	}
+ 
+-	b.mu.Unlock()
+-	offerResp, err := b.tkaDoSyncOffer(ourNodeKey, offer)
+-	b.mu.Lock()
++	offerResp, err := tkaUnlockedRPC(b, func() (*tailcfg.TKASyncOfferResponse, error) {
++		return b.tkaDoSyncOffer(ourNodeKey, offer)
++	})
+ 	if err != nil {
+ 		return fmt.Errorf("offer RPC: %w", err)
+ 	}
+@@ -492,9 +526,9 @@ func (b *LocalBackend) tkaSyncLocked(ourNodeKey key.NodePublic) error {
+ 	// NOTE(tom): We always send this RPC so control knows what TKA
+ 	// head we landed at.
+ 	head := b.tka.authority.Head()
+-	b.mu.Unlock()
+-	sendResp, err := b.tkaDoSyncSend(ourNodeKey, head, toSendAUMs, false)
+-	b.mu.Lock()
++	sendResp, err := tkaUnlockedRPC(b, func() (*tailcfg.TKASyncSendResponse, error) {
++		return b.tkaDoSyncSend(ourNodeKey, head, toSendAUMs, false)
++	})
+ 	if err != nil {
+ 		return fmt.Errorf("send RPC: %v", err)
+ 	}
+@@ -902,6 +936,37 @@ func (b *LocalBackend) TailnetLockModify(addKeys, removeKeys []tka.Key) (err err
+ 		}
+ 	}()
+ 
++	ourNodeKey, head, aums, err := b.tkaModifyAUMs(addKeys, removeKeys)
++	if err != nil {
++		return err
++	}
++	if len(aums) == 0 {
++		return nil
++	}
++
++	resp, err := b.tkaDoSyncSend(ourNodeKey, head, aums, true)
++	if err != nil {
++		return err
++	}
++
++	var controlHead tka.AUMHash
++	if err := controlHead.UnmarshalText([]byte(resp.Head)); err != nil {
++		return err
++	}
++
++	lastHead := aums[len(aums)-1].Hash()
++	if controlHead != lastHead {
++		return errors.New("control tka head differs from submitted AUM, try again")
++	}
++
++	return nil
++}
++
++// tkaModifyAUMs returns the AUMs that add addKeys and remove 
+```
+
+**File**: `ipn/ipnlocal/tailnet-lock_test.go` (modified, +56/-0)
+```diff
+@@ -1087,6 +1087,62 @@ func TestTKARecoverCompromisedKeyFlow(t *testing.T) {
+ 	}
+ }
+ 
++func TestTailnetLockModify(t *testing.T) {
++	nodePriv := key.NewNode()
++	nlPriv := key.NewTLPrivate()
++	pm := setupProfileManager(t, nodePriv, nlPriv)
++
++	ourKey := tka.Key{Kind: tka.Key25519, Public: nlPriv.Public().Verifier(), Votes: 2}
++	state := tka.CreateStateForTest(ourKey)
++	varRoot, chonk := setupChonkStorage(t, pm)
++	authority, genesis, err := tka.Create(chonk, state, nlPriv)
++	if err != nil {
++		t.Fatalf("tka.Create() failed: %v", err)
++	}
++
++	// Control has its own copy of the authority, so the node's local state
++	// only changes if it syncs.
++	controlChonk := tka.ChonkMem()
++	controlAuthority, err := tka.Bootstrap(controlChonk, genesis)
++	if err != nil {
++		t.Fatalf("tka.Bootstrap() failed: %v", err)
++	}
++
++	ts, client := fakeNoiseServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		defer r.Body.Close()
++		switch r.URL.Path {
++		case "/machine/tka/sync/send":
++			if err := tkatest.HandleTKASyncSend(w, r, controlAuthority, controlChonk); err != nil {
++				t.Errorf("HandleTKASyncSend: %v", err)
++			}
++		default:
++			t.Errorf("unhandled endpoint path: %v", r.URL.Path)
++			w.WriteHeader(404)
++		}
++	}))
++	defer ts.Close()
++	b := newLocalBackendForTKA(t, varRoot, client, pm, authority, chonk)
++
++	newPriv := key.NewTLPrivate()
++	newKey := tka.Key{Kind: tka.Key25519, Public: newPriv.Public().Verifier(), Votes: 1}
++	if err := b.TailnetLockModify([]tka.Key{newKey}, nil); err != nil {
++		t.Fatalf("TailnetLockModify() failed: %v", err)
++	}
++	if !controlAuthority.KeyTrusted(newPriv.KeyID()) {
++		t.Error("control does not trust the added key")
++	}
++	if authority.KeyTrusted(newPriv.KeyID()) {
++		t.Error("local authority trusts the added key before any sync")
++	}
++
++	// A node whose tailnet lock key isn't trusted fails before any RPC.
++	untrustedPM := setupProfileManager(t, nodePriv, key.NewTLPrivate())
++	untrusted := newLocalBackendForTKA(t, varRoot, client, untrustedPM, authority, chonk)
++	if err := untrusted.TailnetLockModify([]tka.Key{newKey}, nil); err == nil {
++		t.Error("TailnetLockModify() with an untrusted key succeeded")
++	}
++}
++
+ func TestRotationTracker(t *testing.T) {
+ 	newNK := func(idx byte) key.NodePublic {
+ 		// single-byte public key to make it human-readable in tests.
+```
+
+**File**: `ipn/ipnlocal/tailnetlock_disabled.go` (modified, +2/-0)
+```diff
+@@ -24,6 +24,8 @@ func (b *LocalBackend) tkaSyncIfNeeded(nm *netmap.NetworkMap, prefs ipn.PrefsVie
+ 	return nil
+ }
+ 
++func (b *LocalBackend) tkaNeedsSyncLocked(nm *netmap.NetworkMap) bool { return false }
++
+ func (b *LocalBackend) tkaFilterNetmapLocked(nm *netmap.NetworkMap) {}
+ 
+ func (b *LocalBackend) tkaFilterDeltaMutsLocked(muts []netmap.NodeMutation) []netmap.NodeMutation {
 ```
 
 ---
 
-### Incident Patch 2: `903eec7d` (2026-12-11)
-**Commit Message**: feature/acme,ipn/ipnlocal: tighten Funnel TLS-ALPN-01 and BYO domain checks
+### Incident Patch 2: `f4fd712c` (2026-11-18)
+**Commit Message**: ipn/prefs: reorder prefs.Equal() to put cheap comparisons first
 
-Never classify *.ts.net hostnames as bring-your-own Funnel domains when
-they are absent from the netmap's CertDomains; those are stale serve
-configs (for example after a node rename) that previously caused hourly
-tls-alpn-01 NXDOMAIN failures against Let's Encrypt.
+We were following this somewhat, but not consistently, and it wasn't obvious
+to new readers that it was the preferred pattern. Make it consistent and
+document the rule.
 
-Also check before attempting tls-alpn-01 that the node has the Funnel
-capability and that LocalBackend's Serve TLS stack actually terminates
-port 443 (excluding tsnet.ListenFunnel, raw TCP forwarding, and plain
-HTTP), and skip challenge fulfillment for already-valid authorizations.
+Updates #cleanup
 
-Updates tailscale/corp#41736
+Change-Id: Ib3f4d7eb3a64d9d6947a16b169cbfa5cfe8b8bc4
+Signed-off-by: Alex Chan <[REDACTED_EMAIL]>
 
-Change-Id: I7b77f49e7e99e519059daa0f378a7a0c0b6e4beb
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `feature/acme/cert.go` (modified, +28/-7)
+**File**: `ipn/prefs.go` (modified, +18/-15)
 ```diff
-@@ -309,8 +309,13 @@ func (e *extension) shouldUseACMETLSALPN01(b *ipnlocal.LocalBackend, domain stri
- 		logf("acme: using dns-01: tls-alpn-01 does not support wildcard certificates")
+@@ -696,12 +696,9 @@ func (p *Prefs) Equals(p2 *Prefs) bool {
  		return false
  	}
--	if !b.HasFunnelForHostPort(domain, 443) {
--		logf("acme: using dns-01: Funnel is not enabled for %s:443", domain)
-+	nm := b.NetMapNoPeers()
-+	if nm == nil || !nm.AllCaps.Contains(nodecap.Funnel) {
-+		logf("acme: using dns-01: Funnel capability is not enabled for this node")
-+		return false
-+	}
-+	if !b.CanServeACMETLSALPN01(domain) {
-+		logf("acme: using dns-01: Funnel TLS-ALPN-01 is not served for %s:443", domain)
- 		return false
- 	}
- 	if e.isBYOFunnelDomain(b, domain) {
-@@ -329,19 +334,32 @@ func (e *extension) shouldUseACMETLSALPN01(b *ipnlocal.LocalBackend, domain stri
+ 
+-	return p.ControlURL == p2.ControlURL &&
+-		p.RouteAll == p2.RouteAll &&
+-		p.ExitNodeID == p2.ExitNodeID &&
+-		p.ExitNodeIP == p2.ExitNodeIP &&
+-		p.AutoExitNode == p2.AutoExitNode &&
+-		p.InternalExitNodePrior == p2.InternalExitNodePrior &&
++	// These comparisons are ordered to do cheap comparisons first
++	// in the short-circuits.
++	return p.RouteAll == p2.RouteAll &&
+ 		p.ExitNodeAllowLANAccess == p2.ExitNodeAllowLANAccess &&
+ 		p.CorpDNS == p2.CorpDNS &&
+ 		p.RunSSH == p2.RunSSH &&
+@@ -711,25 +708,31 @@ func (p *Prefs) Equals(p2 *Prefs) bool {
+ 		p.LoggedOut == p2.LoggedOut &&
+ 		p.NotepadURLs == p2.NotepadURLs &&
+ 		p.ShieldsUp == p2.ShieldsUp &&
++		p.ForceDaemon == p2.ForceDaemon &&
++		p.Egg == p2.Egg &&
+ 		p.NoSNAT == p2.NoSNAT &&
+ 		p.NoStatefulFiltering == p2.NoStatefulFiltering &&
+ 		p.NetfilterMode == p2.NetfilterMode &&
+-		p.OperatorUser == p2.OperatorUser &&
++		p.PostureChecking == p2.PostureChecking &&
++		p.RemoteConfig == p2.RemoteConfig &&
++		compareUint16Ptrs(p.RelayServerPort, p2.RelayServerPort) &&
++		p.ControlURL == p2.ControlURL &&
++		p.ExitNodeID == p2.ExitNodeID &&
++		p.ExitNodeIP == p2.ExitNodeIP &&
++		p.AutoExitNode == p2.AutoExitNode &&
++		p.InternalExitNodePrior == p2.InternalExitNodePrior &&
+ 		p.Hostname == p2.Hostname &&
+-		p.ForceDaemon == p2.ForceDaemon &&
+-		slices.Equal(p.AdvertiseRoutes, p2.AdvertiseRoutes) &&
++		p.OperatorUser == p2.OperatorUser &&
++		p.ProfileName == p2.ProfileName &&
++		p.NetfilterKind == p2.NetfilterKind &&
++		p.Tailnet == p2.Tailnet &&
+ 		slices.Equal(p.AdvertiseTags, p2.AdvertiseTags) &&
++		slices.Equal(p.AdvertiseRoutes, p2.AdvertiseRoutes) &&
+ 		slices.Equal(p.AdvertiseServices, p2.AdvertiseServices) &&
+ 		p.Persist.Equals(p2.Persist) &&
+-		p.ProfileName == p2.ProfileName &&
+ 		p.AutoUpdate.Equals(p2.AutoUpdate) &&
+ 		p.AppConnector == p2.AppConnector &&
+-		p.PostureChecking == p2.PostureChecking &&
+ 		slices.EqualFunc(p.DriveShares, p2.DriveShares, drive.SharesEqual) &&
+-		p.NetfilterKind == p2.NetfilterKind &&
+-		p.Tailnet == p2.Tailnet &&
+-		p.RemoteConfig == p2.RemoteConfig &&
+-		compareUint16Ptrs(p.RelayServerPort, p2.RelayServerPort) &&
+ 		slices.Equal(p.RelayServerStaticEndpoints, p2.RelayServerStaticEndpoints)
  }
  
- // isBYOFunnelDomain reports whether domain is a "bring your own" Funnel
--// hostname: a domain that is not in the netmap's CertDomains but is
--// referenced as a Funnel target on :443 by the local serve config.
-+// hostname: a non-ts.net domain that is not in the netmap's CertDomains
-+// but is served over Funnel with TLS termination on :443 by the local
-+// serve config while the node has the Funnel capability.
- // BYO domains can only be issued via tls-alpn-01 because control does
- // not own their DNS zone.
- func (e *extension) isBYOFunnelDomain(b *ipnlocal.LocalBackend, domain string) bool {
--	if domain == "" || isWildcardDomain(domain) {
-+	if domain == "" || isWildcardDomain(domain) || isTSNetDomain(domain) {
- 		return false
- 	}
- 	nm := b.NetMapNoPeers()
--	if nm != nil && slices.Contains(nm.DNS.CertDomains, domain) {
-+	if nm == nil || !nm.AllCaps.Contains(nodecap.Funnel) {
-+		return false
-+	}
-+	if slices.Contains(nm.DNS.CertDomains, domain) {
- 		return false
- 	}
--	return b.HasFunnelForHostPort(domain, 443)
-+	return b.CanServeACMETLSALPN01(domain)
-+}
-+
-+// isTSNetDomain reports whether domain is in the Tailscale-managed ts.net
-+// zone. A ts.net hostname absent from the netmap's CertDomains is a stale
-+// serve config entry (for example after a node rename or tailnet change),
-+// never a bring-your-own Funnel domain.
-+func isTSNetDomain(domain string) bool {
-+	d := strings.ToLower(strings.TrimSuffix(domain, "."))
-+	return d == "ts.net" || strings.HasSuffix(d, ".ts.net")
- }
- 
- func challengeByType(challenges []*xacme.Challenge, typ string) *xacme.Challenge {
-@@ -683,6 +701,9 @@ func (e *extension) issueACMECert(ctx context.Context, b *ipnlocal.LocalBackend,
- 			return nil, err
- 		}
- 		args.traceACME(az)
-+		if az.Status == xacme.StatusValid {
-+			continue
-+		}
- 		switch args.challengeType {
- 		case acmeChallengeTLSALPN01:
- 			ch := challengeByType(az.Challenges, string(acmeChallengeTLSALPN01))
 ```
 
-**File**: `feature/acme/cert_test.go` (modified, +179/-27)
+**File**: `ipn/prefs_test.go` (modified, +10/-0)
 ```diff
-@@ -20,6 +20,8 @@ import (
- 	"errors"
- 	"maps"
- 	"math/big"
-+	"net"
-+	"net/netip"
- 	"os"
- 	"path/filepath"
- 	"slices"
-@@ -302,41 +304,141 @@ func TestShouldUseACMETLSALPN01(t *testing.T) {
- 	)
- 	previous := &ipnlocal.TLSCertKeyPair{}
- 
--	setFunnel := func(b *ipnlocal.LocalBackend, hosts ...string) {
-+	httpsTCP := map[uint16]*ipn.TCPPortHandler{443: {HTTPS: true}}
-+	terminateTLSTCP := map[uint16]*ipn.TCPPortHandler{443: {TCPForward: "127.0.0.1:8080", TerminateTLS: tsNetDomain}}
-+	rawForwardTCP := map[uint16]*ipn.TCPPortHandler{443: {TCPForward: "127.0.0.1:8080"}}
-+	plainHTTPTCP := map[uint16]*ipn.TCPPortHandler{443: {HTTP: true}}
-+
-+	setServe := func(b *ipnlocal.LocalBackend, tcp map[uint16]*ipn.TCPPortHandler, hosts ...string) {
- 		funnel := map[ipn.HostPort]bool{}
- 		for _, h := range hosts {
- 			funnel[ipn.HostPort(h+":443")] = true
- 		}
--		b.ForTest().SetServeConfig((&ipn.ServeConfig{AllowFunnel: funnel}).View())
-+		b.ForTest().SetServeConfig((&ipn.ServeConfig{
-+			TCP:         tcp,
-+			AllowFunnel: funnel,
-+		}).View())
- 	}
--	setNetmap := func(b *ipnlocal.LocalBackend, certDomains ...string) {
-+	setNetmap := func(b *ipnlocal.LocalBackend, caps []nodecap.Cap, certDomains ...string) {
- 		b.ForTest().SetNetMap(&netmap.NetworkMap{
- 			SelfNode: (&tailcfg.Node{}).View(),
-+			AllCaps:  set.SetOf(caps),
- 			DNS:      tailcfg.DNSConfig{CertDomains: certDomains},
- 		})
- 	}
- 
-+	funnelCap := []nodecap.Cap{nodecap.Funnel}
-+
- 	tests := []struct {
--		name     string
--		domain   string
--		previous *ipnlocal.TLSCertKeyPair
--		funnel   []string
--		netmap   []string // CertDomains; if nil, no netmap installed
--		want     bool
-+		name             string
-+		domain           string
-+		previous         *ipnlocal.TLSCertKeyPair
-+		funnel           []string
-+		tcp              map[uint16]*ipn.TCPPortHandler
-+		caps             []nodecap.Cap
-+		netmap           []string // CertDomains; if nil, no netmap installed
-+		customFunnelPort uint16   // if non-zero, install a custom Funnel flow handler for this port
-+		want             bool
- 	}{
- 		{
- 			name:     "tsnet_renewal",
- 			domain:   tsNetDomain,
- 			previous: previous,
- 			funnel:   []string{tsNetDomain},
-+			tcp:      httpsTCP,
-+			caps:     funnelCap,
- 			netmap:   []string{tsNetDomain},
- 			want:     true,
+@@ -401,6 +401,16 @@ func TestPrefsEqual(t *testing.T) {
+ 			&Prefs{RelayServerStaticEndpoints: aps("[2001:db8::1]:40000", "192.0.2.1:40000")},
+ 			false,
  		},
 +		{
-+			name:     "tsnet_renewal_terminate_tls",
-+			domain:   tsNetDomain,
-+			previous: previous,
-+			funnel:   []string{tsNetDomain},
-+			tcp:      terminateTLSTCP,
-+			caps:     funnelCap,
-+			netmap:   []string{tsNetDomain},
-+			want:     true,
++			&Prefs{Egg: true},
++			&Prefs{Egg: true},
++			true,
 +		},
 +		{
-+			name:     "tsnet_renewal_no_funnel_cap",
-+			domain:   tsNetDomain,
-+			previous: previous,
-+			funnel:   []string{tsNetDomain},
-+			tcp:      httpsTCP,
-+			caps:     nil,
-+			netmap:   []string{tsNetDomain},
-+			want:     false,
++			&Prefs{Egg: true},
++			&Prefs{Egg: false},
++			false,
 +		},
-+		{
-+			name:     "tsnet_renewal_no_tcp443",
-+			domain:   tsNetDomain,
-+			previous: previous,
-+			funnel:   []string{tsNetDomain},
-+			tcp:      nil,
-+			caps:     funnelCap,
-+			netmap:   []string{tsNetDomain},
-+			want:     false,
-+		},
-+		{
-+			name:     "tsnet_renewal_raw_tcp_forward",
-+			domain:   tsNetDomain,
-+			previous: previous,
-+			funnel:   []string{tsNetDomain},
-+			tcp:      rawForwardTCP,
-+			caps:     funnelCap,
-+			netmap:   []string{tsNetDomain},
-+			want:     false,
-+		},
-+		{
-+			name:     "tsnet_renewal_plain_http",
-+			domain:   tsNetDomain,
-+			previous: previous,
-+			funnel:   []string{tsNetDomain},
-+			tcp:      plainHTTPTCP,
-+			caps:     funnelCap,
-+			netmap:   []string{tsNetDomain},
-+			want:     false,
-+		},
-+		{
-+			name:             "tsnet_renewal_custom_funnel_handler_443",
-+			domain:           tsNetDomain,
-+			previous:         previous,
-+			funnel:           []string{tsNetDomain},
-+			tcp:              httpsTCP,
-+			caps:             funnelCap,
-+			netmap:           []string{tsNetDomain},
-+			customFunnelPort: 443,
-+			want:             false,
-+		},
-+		{
-+			name:             "tsnet_renewal_custom_funnel_handler_other_port",
-+			domain:           tsNetDomain,
-+			previous:         previous,
-+			funnel:           []string{tsNetDomain},
-+			tcp:              httpsTCP,
-+			caps:             funnelCap,
-+			netmap:           []string{tsNetDomain},
-+			customFunnelPort: 8443,
-+			want:             true,
-+		},
- 		{
- 			name:     "tsnet_first_issuance_prefers_dns01",
- 			domain:   tsNetDomain,
- 			previous: nil,
- 			funnel:   []string{tsNetDomain},
-+			tcp:      httpsTCP,
-+			caps:     funnelCap,
-+			netmap:   []string{tsNetDomain},
-+			want:     false,
-+		},
-+		{
-+			name:     "stale_tsnet_not_byo",
-+			domain:   "old-node.tail123.ts.net",
-+			previous: nil,
-+			funnel:   []string{"old-node.tail123.ts.net"},
-+			tcp:      httpsTCP,
-+			caps:     funnelCap,
- 			netmap:   []string{tsNetDomain},
- 			want:     false,
- 		},
-@@ -345,6 +447,8 @@ func TestShouldUseACMETLSALPN01(t *testing.T) {
- 			domain:   "*." + tsNetDomain,
- 			previous: previous,
- 			funnel:   []string{tsNetDomain},
-+			tcp:      httpsTCP,
-+			caps:     funnelCap,
- 			netmap: 
-```
-
-**File**: `feature/acme/issue_test.go` (modified, +52/-0)
-```diff
-@@ -761,6 +761,58 @@ func TestEnsureAccount_RolloverPersistFailureReturnsError(t *testing.T) {
  	}
- }
- 
-+// TestIssueACMECertSkipsValidAuthorization verifies that when an order reuses
-+// an already-valid authorization (whose Challenges list only contains the
-+// completed dns-01 challenge), tls-alpn-01 issuance skips challenge fulfillment
-+// and succeeds instead of failing with "tls-alpn-01 challenge not offered".
-+func TestIssueACMECertSkipsValidAuthorization(t *testing.T) {
-+	const domain = "example.com"
-+	var (
-+		s              *acmetest.Server
-+		clientChalReqs atomic.Int64
-+	)
-+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if strings.HasPrefix(r.URL.Path, "/challenge/") {
-+			clientChalReqs.Add(1)
-+		}
-+		s.ServeHTTP(w, r)
-+		if r.URL.Path == "/new-order" {
-+			// Pre-validate the order's authorization (ID 2, challenge ID 3)
-+			// to simulate a cached dns-01 authorization from an earlier order.
-+			req := httptest.NewRequest(httpm.POST, "/challenge/3", strings.NewReader("{}"))
-+			rec := httptest.NewRecorder()
-+			s.ServeHTTP(rec, req)
-+			if rec.Code != http.StatusOK {
-+				t.Errorf("pre-validating challenge 3: status %d: %s", rec.Code, rec.Body.String())
-+			}
-+		}
-+	}))
-+	t.Cleanup(ts.Close)
-+	s = acmetest.New(ts.URL)
-+	s.ChallengeType = "dns-01"
-+	s.Validate = func(string, string) error { return nil }
-+
-+	e := &extension{logf: t.Logf}
-+	roots := x509.NewCertPool()
-+	roots.AddCert(s.Root())
-+	cs := certStateStore{StateStore: new(mem.Store), testRoots: roots}
-+	pair, err := e.issueACMECert(t.Context(), nil, newTestACMEClient(t, s), acmeCertIssueArgs{
-+		cs:            cs,
-+		logf:          t.Logf,
-+		domain:        domain,
-+		challengeType: acmeChallengeTLSALPN01,
-+	})
-+	if err != nil {
-+		t.Fatalf("issueACMECert: %v", err)
-+	}
-+	if pair == nil || len(pair.CertPEM) == 0 || len(pair.KeyPEM) == 0 {
-+		t.Fatalf("issueACMECert returned incomplete pair: %+v", pair)
-+	}
-+	if n := clientChalReqs.Load(); n != 0 {
-+		t.Errorf("client posted to /challenge/ %d times; want 0 for already-valid authorization", n)
-+	}
-+}
-+
- func TestEnsureAccount_ConcurrentP256RolloverRotatesOnce(t *testing.T) {
- 	oldKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
- 	if err != nil {
-```
-
-**File**: `ipn/ipnlocal/serve.go` (modified, +40/-0)
-```diff
-@@ -1629,6 +1629,46 @@ func (b *LocalBackend) HasFunnelForHostPort(host string, port uint16) bool {
- 	return b.serveConfig.HasFunnelForTarget(hp)
- }
- 
-+// CanServeACMETLSALPN01 reports whether incoming Funnel connections for
-+// domain:443 will be terminated by this LocalBackend's Serve TLS stack,
-+// which answers ACME tls-alpn-01 challenges via [LocalBackend.serveTLSConfig].
-+//
-+// It returns false when Funnel is not enabled for domain:443, when a
-+// custom Funnel flow handler (such as tsnet's ListenFunnel) owns port 443,
-+// or when port 443 is not configured to terminate TLS in tailscaled (such
-+// as raw TCP forwarding or plain HTTP).
-+func (b *LocalBackend) CanServeACMETLSALPN01(domain string) bool {
-+	if domain == "" {
-+		return false
-+	}
-+	b.mu.Lock()
-+	sc := b.serveConfig
-+	getFunnel := b.getTCPHandlerForFunnelFlow
-+	b.mu.Unlock()
-+
-+	if !sc.Valid() {
-+		return false
-+	}
-+	hp := ipn.HostPort(net.JoinHostPort(domain, "443"))
-+	if !sc.HasFunnelForTarget(hp) {
-+		return false
-+	}
-+	if getFunnel != nil {
-+		// HandleIngressTCPConn dispatches to getTCPHandlerForFunnelFlow before
-+		// tcpHandlerForServe, so serveTLSConfig never sees port 443 handshakes
-+		// when a custom Funnel handler (such as tsnet.ListenFunnel) owns it.
-+		if getFunnel(netip.AddrPortFrom(netip.IPv4Unspecified(), 443), 443) != nil ||
-+			getFunnel(netip.AddrPortFrom(netip.IPv6Unspecified(), 443), 443) != nil {
-+			return false
-+		}
-+	}
-+	tcph, ok := sc.FindTCP(443)
-+	if !ok {
-+		return false
-+	}
-+	return tcph.HTTPS() || (tcph.TCPForward() != "" && tcph.TerminateTLS() != "")
-+}
-+
- // setServeProxyHandlersLocked ensures there is an http proxy handler for each
- // backend specified in serveConfig. It expects serveConfig to be valid and
- // up-to-date, so should be called after reloadServeConfigLocked.
-```
-
-**File**: `ipn/ipnlocal/serve_disabled.go` (modified, +4/-0)
-```diff
-@@ -41,6 +41,10 @@ func (*LocalBackend) HasFunnelForHostPort(host string, port uint16) bool {
- 	return false
- }
- 
-+func (*LocalBackend) CanServeACMETLSALPN01(domain string) bool {
-+	return false
-+}
-+
- func (b *LocalBackend) vipServicesFromPrefsLocked(prefs ipn.PrefsView) []*tailcfg.VIPService {
- 	return nil
- }
+ 	for i, tt := range tests {
+ 		got := tt.a.Equals(tt.b)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1330,30 +1322,87 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/k8s-operator: keep reconciling other ProxyGroups when one ProxyClass is miss
+## X. ipn/ipnlocal: clean up b.mu handling around TKA RPCs
 
 **RULE**:
-When implementing operations in `cmd/k8s-operator/operator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ipn/ipnlocal/local.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9010138`: cmd/k8s-operator: keep reconciling other ProxyGroups when one ProxyClass is missing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bbf727de`: ipn/ipnlocal: clean up b.mu handling around TKA RPCs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/operator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/local.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				continue
-				continue
+	var notify ipn.Notify
+	prefs, ok := b.setControlClientStatusPrefsLocked(c, st, &notify)
+	if !ok {
+		b.mu.Unlock()
+		return
+	}
+	if st.NetMap != nil && b.tkaNeedsSyncLocked(st.NetMap) {
+		// TKA sync does network RPCs, which must not be done while
+		// holding b.mu. Nothing computed above carries across this
+		// unlock except notify; [LocalBackend.setControlClientStatusNetmapLocked]
+		// starts fresh from the current state.
+		//
+		// TODO(bradfitz): when TKA moves to feature/tailnetlock, replace
+		// this with an ipnext hook called without b.mu, taking narrow
+		// inputs (TKA enabled, TKA head, node key) rather than the netmap.
+		b.mu.Unlock()
+		if err := b.tkaSyncIfNeeded(st.NetMap, prefs); err != nil {
+			// The netmap is still applied below. If the sync failed or was
+			// abandoned (such as with [errTKAStateChanged] after a
+			// concurrent TailnetLockForceLocalDisable), the netmap is
+			// still the latest one from control for this profile, and it
+			// is filtered against whatever b.tka is now. A profile switch
+			// or logout replaces b.cc, which the netmap half checks.
+			b.logf("[v1] TKA sync error: %v", err)
+		}
+		b.mu.Lock()
+	}
+	b.setControlClientStatusNetmapLocked(c, st
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				return nil
-				return nil
+	defer b.mu.Unlock()
+	b.setControlClientStatusLocked(c, st)
+// setControlClientStatusLocked is the locked version of SetControlClientStatus.
+		return
+			return
+		return
+	}
+
+	if !b.applyControlClientStatusLocked(c, st) {
+		return
+	if st.URL != "" {
+		b.logf("Received auth URL: %.20v...", st.URL)
+		b.setAuthURLLocked(st.URL)
+	}
+	b.stateMachineLocked()
+	// This is currently (2020-07-28) necessary; conditionally disabling it is fragile!
+	// This is where netmap information gets propagated to router and magicsock.
+	b.authReconfigLocked()
+}
+// applyControlClientStatusLocked applies a status that carries no error. It
+// updates the login state, the prefs, the netmap, and the exit node, sends
+// one [ipn.Notify] for everything it changed, and reports whether the caller
+// should go on to run the state machine.
+//
+// b.mu must be held.
+func (b *LocalBackend) applyControlClientStatusLocked(c controlclient.Client, st controlclient.Status) (runStateMachine bool) {
+	// notify collects the login, prefs, netmap, and exit node changes from
+	// this status. The deferred call sends it on every return, if any
+	// field was set.
+	var notify ipn.Notify
+	defer func() {
+		if !notify.IsZero() {
+			b.sendL
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9010138` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bbf727de` are properly handled with clean fallback behavior.

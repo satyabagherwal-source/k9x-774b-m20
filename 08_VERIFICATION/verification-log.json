@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-6U7H",
-    "timestamp": "2026-12-12T09:13:47.117Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "66f5d4990cc5aaf147fc8743a9c027e6b00755eb87d140a2e900fb8d9b594a4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-6XJM",
-    "timestamp": "2026-12-12T09:13:51.442Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "50ff4dcb36ff9a044caace11271ee13fe18ecb56911e7e867cd5a24b07dd2f12",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-P07L",
-    "timestamp": "2026-12-12T09:27:54.705Z",
-    "repository": "mudler/locate-anything.cpp-gguf",
-    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "b1fa1c0147eea3c5c0cd906b9293e05b5c8ee8cbd629de1c93f5d86935bc22c0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-PTLR",
     "timestamp": "2026-12-12T09:28:32.799Z",
     "repository": "duckdb/duckdb",
@@ -7490,6 +7445,51 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "49a4601f5c103bc1c4f9fff2e5993f7249748114ed6b3a168ade6af918c9669a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-A68B",
+    "timestamp": "2026-12-14T15:23:38.123Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "df47ee4a4db8ecb206a253e5d836e4c26a9769730885d1c9110bbcfaa0217f9b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-AI36",
+    "timestamp": "2026-12-14T15:23:53.490Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-AJ07",
+    "timestamp": "2026-12-14T15:23:54.679Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

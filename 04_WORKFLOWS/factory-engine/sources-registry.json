@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T15:04:14.528Z",
-    "lastVerified": "2026-12-14T15:04:14.528Z",
+    "lastChecked": "2026-12-14T15:23:58.986Z",
+    "lastVerified": "2026-12-14T15:23:58.986Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T14:06:29.008Z",
-    "lastVerified": "2026-12-14T14:06:29.008Z",
+    "lastChecked": "2026-12-14T15:23:49.308Z",
+    "lastVerified": "2026-12-14T15:23:49.308Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1546,11 +1546,21 @@
     "lastVerified": "2026-12-14T14:06:23.769Z"
   },
   "langchain4j-langchain4j": {
-    "name": "langchain4j",
+    "name": "langchain4j/langchain4j",
     "officialUrl": "https://github.com/langchain4j/langchain4j",
-    "lastChecked": "2026-12-13T11:37:37.132Z",
-    "revisionIdentifier": "779187cb",
-    "lastVerified": "2026-12-13T11:37:37.132Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-14T15:23:52.464Z",
+    "lastVerified": "2026-12-14T15:23:52.464Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "048b0b8de07aff21f980739b460215a8e88555d87e20e0c6633b849044f8614e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
@@ -1818,22 +1828,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale",
+    "name": "tailscale/tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T06:45:54.891Z",
-    "lastVerified": "2026-12-14T06:45:54.891Z",
+    "lastChecked": "2026-12-14T15:23:51.216Z",
+    "lastVerified": "2026-12-14T15:23:51.216Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "f3b45cbf7f5caa7300205b70b00dd68a5bd83c73b5d146a647a342458b9653ab",
+    "contentHash": "f3641d60e5fe4541709be928d19bc9f4540c1a72af4665ac303199fefeeb8a15",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d9010138"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -2228,9 +2237,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-13T14:17:23.264Z",
+    "lastChecked": "2026-12-14T15:23:41.824Z",
     "revisionIdentifier": "c8c3cdf6",
-    "lastVerified": "2026-12-13T14:17:23.264Z"
+    "lastVerified": "2026-12-14T15:23:41.824Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -7522,5 +7531,36 @@
     "lastChecked": "2026-12-14T15:03:56.077Z",
     "revisionIdentifier": "e9e0d755",
     "lastVerified": "2026-12-14T15:03:56.077Z"
+  },
+  "folkbench-folkbench": {
+    "name": "folkbench",
+    "officialUrl": "https://github.com/Folkbench/folkbench",
+    "lastChecked": "2026-12-14T15:23:34.213Z",
+    "revisionIdentifier": "9474530f",
+    "lastVerified": "2026-12-14T15:23:34.213Z"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T15:23:36.904Z",
+    "lastVerified": "2026-12-14T15:23:36.904Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "df47ee4a4db8ecb206a253e5d836e4c26a9769730885d1c9110bbcfaa0217f9b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "swiftkickmobile-swiftmessages": {
+    "name": "SwiftMessages",
+    "officialUrl": "https://github.com/SwiftKickMobile/SwiftMessages",
+    "lastChecked": "2026-12-14T15:23:39.756Z",
+    "revisionIdentifier": "c0ff6c65",
+    "lastVerified": "2026-12-14T15:23:39.756Z"
   }
 }

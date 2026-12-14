@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T15:04:18.086Z",
-  "total_records": 4079,
+  "last_updated": "2026-12-14T15:24:05.249Z",
+  "total_records": 4081,
   "domains": {
     "A": {
       "total": 40,
@@ -1686,7 +1686,7 @@
       ]
     },
     "G": {
-      "total": 634,
+      "total": 636,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2321,7 +2321,9 @@
         "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants",
-        "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-mrjackwills-oxker-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-core-invariants",
+        "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9966,8 +9968,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "430197c35ebfcd2ea95fa3a3cdb122e522eaab47bd14ac8ece853cf7ed699329",
-      "created_at": "2026-12-13T12:38:46.569Z"
+      "content_hash": "f11d4e6f800d034ee8b2b21a0d7ed7c08985e1d816b8dc3ea61fba00e08ab0c6",
+      "created_at": "2026-12-14T15:23:54.451Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14993,8 +14995,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "feadcc77888b56c8c540b48b11c594ac267362cbdd6e5f24a0b3fb205f47ac66",
-      "created_at": "2026-12-13T12:38:55.528Z"
+      "content_hash": "0e09ff383b9b0fee3233652f9e9b3d0789781c57d45fdbd993796dd233b485ea",
+      "created_at": "2026-12-14T15:24:01.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -35722,8 +35724,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-research-knowledge-intelligence-openbmb-mi.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "content_hash": "631afc2a5261980daa4e21fc4562793bb41139bbdcccea103ef76760100c5171",
-      "created_at": "2026-12-12T18:11:13.340Z"
+      "content_hash": "4c841b58fc924d78d7a67e3d3d44090939d493f8204e05a38288bb1dd547aebd",
+      "created_at": "2026-12-14T15:23:38.647Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants",
@@ -35782,8 +35784,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
-      "content_hash": "608fe7e25e475fa2c31e0ee88efea2f2f49935e2be6fe9bc935e83570fd08c35",
-      "created_at": "2026-12-12T18:12:12.595Z"
+      "content_hash": "c70000576767e91aa0126efbeca7435749ec7504bde1c332e94cb33662623505",
+      "created_at": "2026-12-14T15:23:59.867Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -72434,6 +72436,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T14:48:46.848Z"
+    },
+    "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: langchain4j/langchain4j Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-langchain4j-langchain4j-architecture-intelligence-langchain4j-langchain4j-core-i.md",
+      "repository": "langchain4j/langchain4j",
+      "content_hash": "fdaa4662911d1a4dfa3d1f5afb398499ae42d005587702c4d85a4dd7b0025da6",
+      "created_at": "2026-12-14T15:23:55.631Z"
+    },
+    "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-langchain4j-langchain4j-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: langchain4j-langchain4j-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-langchain4j-langchain4j-learnings-architecture-intelligence-langchain4j-langchai.md",
+      "repository": "langchain4j-langchain4j-learnings",
+      "content_hash": "97954d9699ab180e383e9aab1a697c9f8aaacca0e0e9022606489911cf031718",
+      "created_at": "2026-12-14T15:24:05.249Z"
     }
   }
 }

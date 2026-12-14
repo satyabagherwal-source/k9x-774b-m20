@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `779187cb`  
+> **Source Version**: `b736da08`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T17:47:52.709Z  
+> **Timestamp**: 2026-12-14T15:23:52.473Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:47:52.703Z  
+> **Harvest Timestamp**: 2026-12-14T15:23:52.464Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13505 stars
+- **Stars / Engagement**: 13508 stars
 
 ---
 
@@ -862,369 +862,485 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c96e337` (2026-12-11)
-**Commit Message**: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension (#7526)
-
-<!--
-Thank you so much for your contribution!
-
-Please fill in all the sections below.
-Please open the PR as ready for review (not as a draft), with tests and
-documentation already included.
-Please note that PRs with breaking changes, or without tests and
-documentation, will be rejected.
-
-Please note that PRs will be reviewed based on the priority of the
-issues they address.
-We ask for your patience. We are doing our best to review your PR as
-quickly as possible.
-Please refrain from pinging and asking when it will be reviewed. Thank
-you for understanding!
--->
-
-## Issue
-
-No issue. Follow-up of #7490: with it, quarkus-langchain4j runs the AI
-Service tool loop instead of its own for blocking, `TokenStream` and
-`Multi` methods. That work found four bugs that affect every user, and a
-few gaps the extension has to work around.
-
-Closes #
+### Incident Patch 1: `b736da08` (2026-12-14)
+**Commit Message**: Update Jackson to 2.23.1 and 3.3.1 (#7585)
 
 ## Change
 
-### Bugs fixed
+Updates Jackson 2 from 2.23.0 to 2.23.1 and Jackson 3 from 3.3.0 to
+3.3.1.
 
-- **A method with a direct return type returned `null` after an
-immediate tool.** When the LLM first called an ordinary tool and then,
-in a later response, a tool with `ReturnBehavior.IMMEDIATE`, `String
-chat(...)` returned `null` (`Result<St
+Both releases fix security advisories in `jackson-databind`:
+- 2.23.1:
+[GHSA-x6mh-m44j-q5vw](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-x6mh-m44j-q5vw)
+(CVE-2026-142548), and the fix for CVE-2026-142546
+(FasterXML/jackson-databind#6482)
+- 3.3.1:
+[GHSA-wvjw-39xc-4jxc](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wvjw-39xc-4jxc)
+(CVE-2026-142546) and
+[GHSA-6rrf-47c2-6jh9](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-6rrf-47c2-6jh9)
+(CVE-2026-150521)
 
-**File**: `docs/docs/tutorials/ai-services.md` (modified, +53/-19)
+Renovate waits 7 days after a release, so it would open this update only
+after about 2026-12-20.
+
+## Jackson 3 defaults
+
+Jackson 3.3.1 adds `MapperFeature.DEFAULT_VIEW_INCLUSION` to
+`configureForJackson2()`. `Jackson3DefaultsTest` caught this.
+`Jackson3Defaults` now enables it as well, like the other Jackson 2
+defaults that Jackson 3 changed.
+The LangChain4j codecs never activate a JSON view, so their output does
+not change.
+
+## Checks
+
+- Unit tests of `langchain4j-core`, `langchain4j-core-jackson3`,
+`langchain4j-http-client`, `la
+
+**File**: `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java` (modified, +1/-0)
 ```diff
-@@ -725,7 +725,21 @@ it is called instead of `onCompleteResponse(...)` when the invocation suspends.
+@@ -35,6 +35,7 @@ public static JsonMapper.Builder pinJackson2Defaults(JsonMapper.Builder builder)
+                 // silently left empty on deserialization
+                 .enable(MapperFeature.ALLOW_FINAL_FIELDS_AS_MUTATORS)
+                 .enable(MapperFeature.USE_GETTERS_AS_SETTERS)
++                .enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
+                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                 .enable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
+                 // Deliberately more lenient than Jackson 2, which fails on "" for an enum: providers
+```
+
+**File**: `langchain4j-parent/pom.xml` (modified, +2/-2)
+```diff
+@@ -56,8 +56,8 @@
+         <aws.java.sdk.version>2.60.2</aws.java.sdk.version>
+         <azure-sdk.version>1.3.10</azure-sdk.version>
+         <blockhound.version>1.0.18.RELEASE</blockhound.version>
+-        <jackson.version>2.23.0</jackson.version>
+-        <jackson3.version>3.3.0</jackson3.version>
++        <jackson.version>2.23.1</jackson.version>
++        <jackson3.version>3.3.1</jackson3.version>
+         <jspecify.version>1.0.1</jspecify.version>
+         <jtokkit.version>1.1.0</jtokkit.version>
+         <junit.version>6.0.3</junit.version>
+```
+
+---
+
+### Incident Patch 2: `b4495f5c` (2026-12-14)
+**Commit Message**: TypeSafe: support images in decision model input (#6754)
+
+## Issue
+Closes #6713
+
+Supersedes #6714 (closed after its fork was deleted). Same change,
+rebased on the typed `DecisionInput` from #6739/#6741.
+
+## Change
+
+`TypeSafeDecisionModel` now accepts PNG/JPEG images (base64), sent as
+System One [`assets`](https://docs.typesafe.ai/go/images) with the
+`TypeSafe-Danger-Zone-Images: true` header. Other formats and URL images
+throw `UnsupportedFeatureException`; size limits are left to the server.
+Requests without images are unchanged. Images inside a conversation
+(`inputMessages(...)`) are still unsupported and throw
+`UnsupportedFeatureException`, as before.
+
+Each image is replaced in the input by a random reference that is new
+for each request, because the server replaces every occurrence of a
+reference in the request: text of the input cannot contain it by chance.
+
+A list of contents:
+
+```java
+DecisionRequest.builder()
+        .inputContents(List.of(
+                TextContent.from("Is it damaged?"),
+                ImageContent.from(base64Png, "image/png"),
+                ImageContent.from(base64Jpeg, "image/jpeg")))
+        .question("damaged", YesNoQuestion.from("Is the item dam
+
+**File**: `docs/docs/integrations/decision-models/index.md` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ sidebar_position: 0
+ | [Ollama](/integrations/decision-models/ollama)                      | `langchain4j-ollama`           | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅                                                                                  | 🆘                                                 |
+ | [OpenAI](/integrations/decision-models/open-ai)                     | `langchain4j-open-ai`          | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ✅                                               | ✅                                         | ✅                                                               | ❌                                                                                  | ✅                                                 |
+ | [OpenAI Official](/integrations/decision-models/open-ai)            | `langchain4j-open-ai-official` | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ✅                                               | ✅                                         |                                                                 | ❌                                                                                  | ✅                                                 |
+-| [TypeSafe](/integrations/decision-models/typesafe)                  | `langchain4j-typesafe`         | ✅/✅/✅                             | ✅                     | text, structured, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅ (any server implementing the System One API, see [here](/integrations/decision-models/typesafe#other-servers)) | 🆘                                                 |
++| [TypeSafe](/integrations/decision-models/typesafe)                  | `langchain4j-typesafe`         | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅ (any server implementing the System One API, see [here](/integrations/decision-models/typesafe#other-servers)) | 🆘                                                 |
  
- ### Streaming Cancellation
+ Legend:
  
--If you wish to cancel the streaming, you can do so from one of the following callbacks:
-+If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
-+```java
-+TokenStream tokenStream = assistant.chat("Tell me a joke");
-+tokenStream
-+    .onPartialResponse((String partialResponse) -> process(partialResponse))
-+    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
-+    .onCancelled(() -> futureResponse.cancel(false))
-+    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
-+    .start();
+```
+
+**File**: `docs/docs/integrations/decision-models/typesafe.md` (modified, +30/-5)
+```diff
+@@ -86,12 +86,35 @@ The model supports the `YesNoQuestion`, `ChoiceQuestion` and `ScaleQuestion` que
+ In the TypeSafe documentation, yes/no questions are called "noul" questions, scale questions are called "score"
+ questions, and the input is called the "state". A scale level with a description (`level(label, description)`) is
+ sent as an object with a `label` and a `description`.
+-The API accepts text only: text contents are sent as their text, and images throw an `UnsupportedFeatureException`
+-without calling the API. A conversation (`inputMessages(...)`) is sent as a
+-[transcript](/tutorials/decision-models#conversations), as `{"messages": [...]}`; images in it throw an
+-`UnsupportedFeatureException`.
++Text contents are sent as their text, and images as described in [Images](#images). A conversation
++(`inputMessages(...)`) is sent as a [transcript](/tutorials/decision-models#conversations), as `{"messages": [...]}`;
++images in it throw an `UnsupportedFeatureException`.
+ The confidence of choice and scale answers is computed by the server.
+ 
++### Images
 +
-+// later, for example when the user presses "Stop":
-+tokenStream.cancel();
++Jev 1.13 and later can judge images. This is an [experimental feature](https://docs.typesafe.ai/go/images) of the
++API: TypeSafe says it is not ready for production yet, and its format and limits can change between releases.
++Images can be part of a list of contents (`inputContents(...)`), or values of named fields (`inputFields(...)`), so
++that a question can refer to them by name:
++
++```java
++DecisionRequest request = DecisionRequest.builder()
++        .inputFields(Map.of(
++                "comment", "Arrived like this",
++                "photo", ImageContent.from(base64Image, "image/jpeg")))
++        .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
++        .build();
 +```
 +
-+You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
- - `onPartialResponseWithContext(BiConsumer<PartialResponse, PartialResponseContext>)`
- - `onPartialThinkingWithContext(BiConsumer<PartialThinking, PartialThinkingContext>)`
++Each image is sent as an asset, and replaced in the input by a random reference that the server replaces with the
++image. When the request contains images, the `TypeSafe-Danger-Zone-Images: true` header is sent to enable the feature.
++Only PNG and JPEG images given as base64 data are supported: other formats and images given by URL throw an
++`UnsupportedFeatureException` without calling the API. Other limits are checked by the server, see the
++[TypeSafe documentation](https://docs.typesafe.ai/go/images): for example, each side must be 280 to 1568 pixels, an
++image can be at most 16 MiB and the request body at most 32 MiB.
++Like all models, decision models answer less reliably about images than about text, so keep the questions simple.
++
+ Answers are validated against the request: a missing answer, an answer of the wrong type, an option that was not
+ offered, a probability outside of 0 to 1, or a scale mean outside of the levels throws
+ `InvalidDecisionResponseException`. Levels of a scale answer without a reported probability get a probability of 0.
+@@ -129,7 +152,9 @@ Values are written to JSON as they are, so a `Map` value becomes a JSON object a
+ A custom parameter with the same name as a parameter that LangChain4j sends, such as `model`, replaces it. To choose
+ the model, use `modelName(...)`: a `model` custom parameter is not reflected in `modelName()` or in what listeners
+ receive. Answers are always read against the questions of the `DecisionRequest`, so do not replace `questions` or
+-`state`.
++`state`. Images in the input are sent as `assets` that the `state` refers to, so a request with images and a custom
++`state` or `assets` fails with an `IllegalArgumentException`. If the request has no images but a custom `assets`, the
++`TypeSafe-Danger-Zone-Images: true` header is sent.
  
-@@ -739,29 +753,49 @@ tokenStream
+ Passing the parameters class of another decision model to `TypeSafeDecisionModel` fails with an
+ `IllegalArgumentException`. `DecisionRequestParameters.builder()`, which has only the parameters common to all
+```
+
+**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModel.java` (modified, +4/-3)
+```diff
+@@ -41,9 +41,10 @@
+  *         .modelName("jev-latest")
+  *         .build();
+  * }</pre>
+- * The input can be text, named fields (sent as a JSON object), a list of text contents, or a conversation (sent as a
+- * JSON transcript, {@code {"messages": [...]}}); images are not supported and throw an
+- * {@link dev.langchain4j.exception.UnsupportedFeatureException}.
++ * The input can be text, named fields (sent as a JSON object), a list of contents, or a conversation (sent as a
++ * JSON transcript, {@code {"messages": [...]}}). PNG and JPEG images given as base64 data are supported in a list of
++ * contents and as values of named fields (sent as System One assets); images in a conversation, images given by URL and
++ * other formats throw an {@link dev.langchain4j.exception.UnsupportedFeatureException}.
+  *
+  * @since 1.21.0
+  */
+```
+
+**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeClient.java` (modified, +5/-0)
+```diff
+@@ -81,6 +81,11 @@ private HttpRequest toHttpRequest(TypeSafeRequest request) {
+         if (authorizationHeader != null) {
+             builder.addHeader("Authorization", authorizationHeader);
          }
-     })
-     .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
-+    .onCancelled(() -> futureResponse.cancel(false))
-     .onError((Throwable error) -> futureResponse.completeExceptionally(error))
-     .start();
- ```
- 
--When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
--so the response that is being streamed delivers no further partial responses.
--Work that is already under way still reports through its callbacks:
-+The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
-+support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
-+`UnsupportedFeatureException`.
-+
-+Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
-+that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
-+response, after the tools ran. `TokenStream.cancel()` needs no callback, so it also works before the first partial
-+response, between two requests to the LLM, and with a model that gives no `StreamingHandle`. Such a model cannot be
-+stopped: it generates its response to the end, and what it streams is dropped.
-+
-+When the call is cancelled, LangChain4j will close the connection and stop the streaming, call `onCancelled`, and
-+invoke no callback any more: no further partial responses, no `onCompleteResponse`, and no `onError` either, also
-+when something fails after the cancellation. So register `onCancelled` to end what waits for `onCompleteResponse` or
-+`onError` (like the `futureResponse.join()` above).
-+Only work that is already under way still reports through its callbacks:
- - a tool call that is already running calls `onToolExecuted` when it finishes;
--- a response that had fully arrived and is being processed when you cancel is processed to the end:
--  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
--  `onCompleteResponse` when it is the final answer,
--  and `onError` when one of its tool calls fails with an error that ends the call.
--
--A tool call that has not started when you cancel does not start, for example one that is still waiting for a
--thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
--`beforeToolExecution` nor `onToolExecuted`.
--Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
--for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
--still run.
--
--A response that arrives after the cancellation is not processed: no further request is sent to the LLM, and
--nothing more is delivered. If the AI Service is built with `.compensateOnToolErrors(true)`, cancelling also
--rolls back the tool calls that already succeeded
-+- a response with tool calls that had fully arrived and is being processed when you cancel can still call
-+  `onIntermediateResponse`.
-+
-+A call ends once, either as completed or as cancelled. If you cancel while the final answer is being processed,
-+for example while its output guardrails run, it is not delivered: `onCompleteResponse` is not called, `onCancelled`
-+is, and listeners get an `AiServiceCancelledEvent`. Once `onCompleteResponse` is called, the call has completed, and
-+cancelling does nothing: `onCancelled` is not called. The same holds for `onToolApprovalRequested`.
-+The code that calls `cancel()` cannot tell which of the two happened, because the response can complete on another
-+thread at the same moment. That is why it should not end what waits for the response itself, and leave that to
-+`onCancelled`.
-+
-+`onCancelled` is called on the thread that cancels, before `cancel()` returns, when t
-```
-
-**File**: `docs/docs/tutorials/observability.md` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ The following types of events are currently available:
- | [`AiServiceResponseReceivedEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceResponseReceivedEvent.java) | Invoked when a response from an LLM is received. Contains the LLM response along with the corresponding request. It is important to note that this can be invoked multiple times during a single AiService invocation when tools exist or an output guardrail reprompts the LLM.<br/><br/> Contains information such as the system message and the user message.<br/><br/>Not every invocation will receive this event. If an invocation fails it will receive an [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java) instead, and if it is cancelled, an [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java). |
- | [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java)                       | Fired when an invocation with an LLM fails. The failure could be because of network failure, AiService unavailable, input/output guardrails blocking the request, or many other reasons.<br/><br/>Contains information about the failure that occurred.                                                                                                                                                                                                                                                                                                                                                                       |
- | [`AiServiceCompletedEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCompletedEvent.java)               | Invoked when an LLM invocation has completed successfully.<br/><br/>Not every invocation will receive this event. If an invocation fails it will receive an [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java) instead, and if it is cancelled, an [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java).<br/><br/>Contains information about the result of the invocation.                                                                                                                                                                                                          |
--| [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java) | Invoked when an invocation is cancelled before it completes: the returned `CompletableFuture` or `Flow.Publisher` subscription is cancelled, or `StreamingHandle.cancel()` is called from a `TokenStream` callback that receives a context, such as `onPartialResponseWithContext` (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)). It means that cancellation was requested: the model provider or a tool may still finish work that was already running. A cancelled invocation receives neither an `AiServiceCompletedEvent` nor an `AiServiceErrorEvent`. No token usage is reported for a request that was cancelled, although the provider may still bill for it. Experimental. |
-+| [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java) | Invoked when an invocation is cancelled before it completes: the returned `CompletableFuture` or `Flow.Publisher` subscription is cancelled, `TokenStream.cancel()` is called, or `StreamingHandle.cancel()` is called from a `TokenStream` callback that receives a context, such as `onPartialResponseWithContext` (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)). It means that cancellation was requested: the model provider or a tool may still finish work that was already running. A cancelled invocation receives neither an `AiServiceCompletedEvent` nor an `AiServiceErrorEvent`. No token usage is reported for a request that was cancelled, although the provider may still bill for it. Experimental. |
- | [`AiServiceInvocationSummaryEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceInvocationSummaryEvent.java) | Invoked once per AiService invocation, after its [`AiS
-```
-
-**File**: `docs/docs/tutorials/response-streaming.md` (modified, +3/-0)
-```diff
-@@ -304,3 +304,6 @@ model.chat(userMessage, new StreamingChatResponseHandler() {
- 
- When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming.
- Once `StreamingHandle.cancel()` has been called, `StreamingChatResponseHandler` will not receive any further callbacks.
-+
-+To cancel a streaming [AI Service](/tutorials/ai-services), call `cancel()` on its `TokenStream`
-+(see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)).
-```
-
-**File**: `docs/docs/tutorials/tools.md` (modified, +33/-8)
-```diff
-@@ -1616,18 +1616,40 @@ of those calls, and an immediate return does not keep sensitive data away from t
- 
- Output guardrails (`@OutputGuardrails`) do not run on an immediate return, because the LLM has not produced a final answer to check. [Tool guardrails](/tutorials/tool-guardrails) do run: the guarded result is what the `Result` holds, and a call that a tool input or output guardrail rejects does not return immediately (the LLM gets the failure message instead).
- 
-+:::note
-+A tool choice of `ToolChoice.REQUIRED`, set in the default request parameters of the model or in the
-+`ChatRequestParameters` of the AI Service method, applies to every request of an AI Service invocation, also to the
-+requests that follow the tool calls. The LLM is then forced to call a tool again after each tool call, until the
-+invocation fails because `maxToolCallingRoundTrips` is exceeded. Such an AI Service needs a tool that returns
-+immediately, which ends the invocation without another request, or a
-+[`chatRequestTransformer`](/tutorials/ai-services#programmatic-chatrequest-rewriting) that sets the tool choice to
-+`AUTO` once the request has tool results.
-+:::
-+
- #### Non-`Result` AI Service method Return Types
- 
- If your AI Service method signatures do not return a `Result` type, then your
- chat method calls may or may not succeed when there are immediate tool calls based on the following rules:
- 
- * If an AI Service method return type is void, the request will succeed.
--* If there are any non-immediate tool calls, the request will fail with a `IllegalConfigurationException` exception.
-+* If there are any non-immediate tool calls (a `TO_LLM` tool before a last `IMMEDIATE_IF_LAST` tool), the request will fail with a `IllegalConfigurationException` exception.
- * If all tool executions have a null (or void) result and the return type is not a primitive, the request will succeed and the return value will be `null`.
- * If there is one and only one non-null tool execution result, and the result can be resolved to the return type, then the request will succeed and return that tool result.
- * If there are multiple non-null tool execution results, the request will fail with a `IllegalConfigurationException` exception.
- * If there is one tool execution result and it cannot be resolved to the return type, the request will fail with a `IllegalConfigurationException` exception.
- 
-+These rules are about the tool calls of the LLM response that ended the loop, which is the response the
-+[immediate-return rule](#immediate-return-rule-with-multiple-tool-calls-in-a-single-response) was applied to. The tool
-+calls of the earlier LLM responses, whose results were sent to the LLM, do not count: the LLM can look something up
-+with an ordinary tool, then call an immediate tool whose value the method returns. A `Result` lists the tool
-+executions of every LLM response.
-+
-+Whether a request fails under these rules depends on the tools the LLM chose to call in that response, and it is
-+only known once they ran: a tool that fails makes the LLM process the results instead of returning immediately. The
-+tools have run by then, and their results are in the `ChatMemory`, so the conversation can go on. If the LLM can call
-+a tool with `IMMEDIATE_IF_LAST` together with ordinary tools, or several immediate tools that return a value, use
-+`Result` as the return type, which has no such limits.
-+
- The tool execution result in these rules is the Java object that a `@Tool` method returned
- (`ToolExecution.resultObject()`), not the text the LLM would see. A programmatic `ToolExecutor` or an MCP tool usually
- has no such object, so its result counts as `null`. A
-@@ -2357,8 +2379,9 @@ To let the LLM correct wrong tool arguments instead of ending the call, configur
- :::
- 
- The rollback also happens when you cancel the call: when you cancel the returned `CompletableFuture`,
--cancel the subscription to the `Flow.Publisher`, or call `cancel()` on the `StreamingHandle` that a
--`TokenStream` callback receives in its context, for example in `onPartialResponseWithContext`
-+cancel the subscription to the `Flow.Publisher`, or call `cancel()` on the `TokenStream` or on the
-+`StreamingHandle` that a `TokenStream` callback receives in its context, for example in
-+`onPartialResponseWithContext`
- (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)).
- This also applies to a "stop" button that cancels the call while the final answer is streaming:
- the tool calls that already ran are undone, even though only the answer was stopped.
-@@ -2367,16 +2390,18 @@ compensating action is undone. So the rollback can still be running after the ca
- A tool call that has not started yet when you cancel (for example, one that is still waiting for a thread of the
- tool executor) does not start at all: its tool does not run, `beforeToolExecution` and `afterToolExecution` are
- not called, and it fires no `ToolExecutedEvent` or `ToolCompensatedEvent`, since there is nothing to un
-```
-
-**File**: `langchain4j-core/src/main/java/dev/langchain4j/agent/tool/ReturnBehavior.java` (modified, +12/-6)
-```diff
-@@ -48,10 +48,14 @@
-  * If the AI Service has a chat memory, the tool results are added to it before the AI Service returns,
-  * whatever the behavior, so they are sent to the LLM on later calls that use the same memory.
-  * <p>
-- * {@link #IMMEDIATE} and {@link #IMMEDIATE_IF_LAST} are only allowed on AI services declaring
-- * {@code dev.langchain4j.service.Result} as their return type. Using either on a service with
-- * a different return type causes an {@code IllegalConfigurationException} the first time an
-- * immediate return would occur.
-+ * {@link #IMMEDIATE} and {@link #IMMEDIATE_IF_LAST} are meant for AI Service methods declaring
-+ * {@code dev.langchain4j.service.Result} as their return type, which holds the result of every tool.
-+ * A method with another return type can end with an immediate return too, with the tools of the LLM
-+ * response that ended the loop (the tools of the earlier responses do not count): a {@code void}
-+ * method returns; any other method returns {@code null} when none of these tools returned a value,
-+ * or the value that exactly one of them returned, when it is of the return type of the method. In
-+ * every other case (one of these tools is {@link #TO_LLM}, several of them returned a value, the
-+ * value is of another type) the invocation fails with an {@code IllegalConfigurationException}.
-  */
- @Experimental
- public enum ReturnBehavior {
-@@ -81,7 +85,8 @@ public enum ReturnBehavior {
-      *   [IMMEDIATE, TO_LLM]                      -&gt; reprocess
-      * </pre>
-      * <p>
--     * Only allowed on AI services returning {@code dev.langchain4j.service.Result}.
-+     * For AI Service methods that do not return {@code dev.langchain4j.service.Result}, see the
-+     * {@link ReturnBehavior class-level Javadoc}.
-      */
-     IMMEDIATE,
- 
-@@ -110,7 +115,8 @@ public enum ReturnBehavior {
-      *   [TO_LLM, IMMEDIATE_IF_LAST, IMMEDIATE]   -&gt; reprocess  (not last; TO_LLM disqualifies all-immediate rule)
-      * </pre>
-      * <p>
--     * Only allowed on AI services returning {@code dev.langchain4j.service.Result}.
-+     * For AI Service methods that do not return {@code dev.langchain4j.service.Result}, see the
-+     * {@link ReturnBehavior class-level Javadoc}.
-      */
-     IMMEDIATE_IF_LAST;
- }
-```
-
-**File**: `langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolExecutedEvent.java` (modified, +6/-0)
-```diff
-@@ -11,6 +11,12 @@
- /**
-  * Invoked after the tool is executed.
-  * It is important to note that this can be invoked multiple times within a single AI Service invocation.
-+ * <p>
-+ * The LLM can call several tools in one response. AI Services fire the events of these tool calls together, once
-+ * every tool of the response has ended, in the order of the tool calls in the response, also when the tools ran
-+ * concurrently or one of them failed the invocation. So an event is not fired at the time its tool ended, and it
-+ * carries no time: to measure a tool, use {@code AiServices.beforeToolExecution(...)} and
-+ * {@code AiServices.afterToolExecution(...)}, which are called right before and right after each tool.
-  */
- public interface ToolExecutedEvent extends AiServiceEvent {
- 
-```
-
-**File**: `langchain4j-kotlin/revapi.json` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+[
-+  {
-+    "extension": "revapi.differences",
-+    "configuration": {
-+      "ignore": true,
-+      "differences": [
-+        {
-+          "code": "java.annotation.attributeValueChanged",
-+          "new": "class dev.langchain4j.kotlin.service.TokenStreamExtensionsKt",
-+          "annotationType": "kotlin.Metadata",
-+          "justification": "kotlin.Metadata is written by the Kotlin compiler and lists every function of the file, private ones included; its new private functions change no public signature"
++        if (request.assets != null
++                || request.customParameters != null && request.customParameters.containsKey("assets")) {
++            // images are an experimental feature that the API accepts only with this header
++            builder.addHeader("TypeSafe-Danger-Zone-Images", "true");
 +        }
-+      ]
-+    }
-+  }
-+]
+         Map<String, String> customHeaders = customHeadersSupplier.get();
+         if (customHeaders != null) {
+             customHeaders.forEach(builder::addHeader);
 ```
 
-**File**: `langchain4j-kotlin/src/main/kotlin/dev/langchain4j/kotlin/service/TokenStreamExtensions.kt` (modified, +27/-3)
+**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeMapper.java` (modified, +74/-16)
 ```diff
-@@ -1,8 +1,11 @@
- package dev.langchain4j.kotlin.service
+@@ -7,7 +7,9 @@
  
-+import dev.langchain4j.exception.UnsupportedFeatureException
- import dev.langchain4j.kotlin.model.chat.StreamingChatModelReply
- import dev.langchain4j.service.TokenStream
-+import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.channels.BufferOverflow
-+import kotlinx.coroutines.channels.ProducerScope
- import kotlinx.coroutines.channels.awaitClose
- import kotlinx.coroutines.flow.Flow
- import kotlinx.coroutines.flow.buffer
-@@ -21,6 +24,8 @@ public const val DEFAULT_BUFFER_CAPACITY: Int = 32768
-  *
-  * Converts a [TokenStream] into a [Flow] of strings which emits partial responses
-  * as they are streamed, and closes when the stream is complete or encounters an error.
-+ * Cancelling the collector of the flow cancels the [TokenStream] (see [TokenStream.cancel]), and a [TokenStream]
-+ * that is cancelled elsewhere ends the flow with a [CancellationException].
-  *
-  * @param bufferCapacity The capacity of the buffer used in the flow to control backpressure.
-  *    Defaults to [DEFAULT_BUFFER_CAPACITY] if not specified.
-@@ -46,8 +51,9 @@ public fun TokenStream.asFlow(
-             close()
-         }
-         onError { close(it) }
-+        endWhenCancelled(this@asFlow)
-         start()
--        awaitClose()
-+        awaitClose { cancelIfSupported(this@asFlow) }
-     }.buffer(
-         capacity = bufferCapacity, onBufferOverflow = onBufferOverflow
-     )
-@@ -59,7 +65,8 @@ public fun TokenStream.asFlow(
-  * This function utilizes a coroutine-based flow to provide real-time updates of the
-  * streaming response. The flow handles partial responses, the final complete response, and
-  * errors that may occur during the streaming process. Responses are buffered with the specified
-- * capacity.
-+ * capacity. Cancelling the collector of the flow cancels the `TokenStream` (see [TokenStream.cancel]), and a
-+ * `TokenStream` that is cancelled elsewhere ends the flow with a [CancellationException].
-  *
-  * @param bufferCapacity The capacity of the flow buffer, which determines how many items can
-  *                       be collected before backpressure occurs. Defaults to [DEFAULT_BUFFER_CAPACITY].
-@@ -82,6 +89,23 @@ public fun TokenStream.asReplyFlow(
-             close()
-         }
-         onError { throwable -> close(throwable) }
-+        endWhenCancelled(this@asReplyFlow)
-         start()
--        awaitClose()
-+        awaitClose { cancelIfSupported(this@asReplyFlow) }
-     }.buffer(capacity = bufferCapacity, onBufferOverflow = onBufferOverflow)
+ import dev.langchain4j.Internal;
+ import dev.langchain4j.exception.InvalidDecisionResponseException;
++import dev.langchain4j.data.image.Image;
+ import dev.langchain4j.data.message.Content;
++import dev.langchain4j.data.message.ImageContent;
+ import dev.langchain4j.data.message.ToolExecutionResultMessage;
+ import dev.langchain4j.data.message.UserMessage;
+ import dev.langchain4j.data.message.ChatMessage;
+@@ -34,7 +36,9 @@
+ import java.util.ArrayList;
+ import java.util.LinkedHashMap;
+ import java.util.List;
++import java.util.Locale;
+ import java.util.Map;
++import java.util.UUID;
+ import org.jspecify.annotations.Nullable;
+ 
+ /**
+@@ -46,6 +50,9 @@ public final class TypeSafeMapper {
+ 
+     private static final double PROBABILITY_TOLERANCE = 1e-6;
+ 
++    private static final Map<String, String> IMAGE_FORMATS =
++            Map.of("image/png", "png", "image/jpeg", "jpeg", "image/jpg", "jpg");
 +
-+private fun ProducerScope<*>.endWhenCancelled(tokenStream: TokenStream) {
-+    try {
-+        tokenStream.onCancelled { close(CancellationException("The TokenStream was cancelled")) }
-+    } catch (ignored: UnsupportedFeatureException) {
-+        // a TokenStream that does not support cancellation is not cancelled elsewhere either
-+    }
-+}
+     private TypeSafeMapper() {}
+ 
+     public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
+@@ -56,7 +63,9 @@ public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
+         }
+         TypeSafeRequest typeSafeRequest = new TypeSafeRequest();
+         typeSafeRequest.model = request.modelName();
+-        typeSafeRequest.state = state(request.input());
++        Assets assets = new Assets();
++        typeSafeRequest.state = state(request.input(), assets);
++        typeSafeRequest.assets = assets.byReference.isEmpty() ? null : assets.byReference;
+         typeSafeRequest.questions = new LinkedHashMap<>();
+         request.questions()
+                 .forEach((name, question) ->
+@@ -70,29 +79,40 @@ public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
+                         + "Either add the instructions to the questions in the custom 'questions', "
+                         + "or remove the custom 'questions'");
+             }
++            if (typeSafeRequest.assets != null
++                    && (customParameters.containsKey("state") || customParameters.containsKey("assets"))) {
++                throw new IllegalArgumentException("Images in the input of the DecisionRequest cannot be combined "
++                        + "with the custom parameter 'state' or 'assets': the images are sent as assets that the state "
++                        + "refers to. Either send the images only in the input, or send both 'state' and 'assets' as "
++                        + "custom parameters");
++            }
+             typeSafeRequest.customParameters = customParameters;
+             // a custom parameter replaces the field of the same name, which is then omitted (not sent twice)
+             if (customParameters.containsKey("model")) typeSafeRequest.model = null;
+             if (customParameters.containsKey("state")) typeSafeRequest.state = null;
+             if (customParameters.containsKey("questions")) typeSafeRequest.questions = null;
++            if (customParameters.containsKey("assets")) typeSafeRequest.assets = null;
+         }
+         return typeSafeRequest;
+     }
+ 
+-    private static Object state(DecisionInput input) {
++    private static Object state(DecisionInput input, Assets assets) {
+         if (input instanceof TextInput text) {
+             return text.text();
+         } else if (input instanceof FieldsInput fields) {
+-            // text contents are sent as their text, other contents (such as images) are not supported
+             Map<String, Object> state = new LinkedHashMap<>();
+-            fields.fields().forEach((name, value) -> state.put(
+-                    name,
+-                    value instanceof Content || value instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Content
+-                            ? text(value instanceof Content ? List.of(value) : (List<?>) value)
+-                            : value));
++            fields.fields().forEach((name, value) -> {
++                if (value instanceof Content content) {
++                    state.put(name, text(List.of(content), assets));
++                } else if (value instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Content) {
++                    state.put(name, text(list, assets));
++                } else {
++                    state.put(name, value);
++                }
++            });
+             return state;
+         } else if (input instanceof ContentsInput contents) {
+-            return text(contents.contents());
++            return text(contents.contents(), assets);
+         } else if (input instanceof MessagesInput messages) {
+             for (ChatMessage message : messages.messages()) {
+                 List<Content> contents = message instanceof UserMessage userMessage
+@@ -101,7 +121,7 @@ private static Object state(DecisionInput input) {
+                 for (Content content : contents) {
+                     if (!(content instanceof TextContent)) {
+                         throw new UnsupportedFeatureException(
+-   
+```
+
+**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeRequest.java` (modified, +6/-0)
+```diff
+@@ -20,6 +20,12 @@ public class TypeSafeRequest {
+     @JsonInclude(NON_NULL)
+     public Map<String, TypeSafeQuestion> questions;
+ 
++    /**
++     * The images, by the reference that stands for each of them in the {@link #state}.
++     */
++    @JsonInclude(NON_NULL)
++    public Map<String, Map<String, String>> assets;
 +
-+private fun cancelIfSupported(tokenStream: TokenStream) {
-+    try {
-+        tokenStream.cancel() // does nothing when the stream has ended
-+    } catch (ignored: UnsupportedFeatureException) {
-+        // a TokenStream that does not support cancellation runs to its end
+     @JsonIgnore
+     public Map<String, Object> customParameters;
+ 
+```
+
+**File**: `langchain4j-typesafe/src/test/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModelIT.java` (modified, +26/-0)
+```diff
+@@ -3,6 +3,7 @@
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
++import dev.langchain4j.data.message.ImageContent;
+ import dev.langchain4j.model.decision.DecisionModel;
+ import dev.langchain4j.model.decision.common.AbstractDecisionModelIT;
+ import dev.langchain4j.model.decision.listener.DecisionModelListener;
+@@ -12,6 +13,7 @@
+ import dev.langchain4j.exception.AuthenticationException;
+ import dev.langchain4j.model.decision.request.DecisionRequestParameters;
+ import java.util.List;
++import java.util.Map;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+ 
+@@ -71,6 +73,30 @@ void should_decide_async_with_model_name_from_request() throws Exception {
+         assertThat(response.modelName()).isEqualTo("jev-1.13.0");
+     }
+ 
++    // 400 × 400 pixels: TypeSafe needs at least 280 pixels on each side
++    private static final String RED_SQUARE_ON_WHITE_PNG =
++            "iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX////cFBTlJRwCAAAAQklEQVR42u3LMQ0AAAgDsPk3DQYQsJD2bwIAAAAAAAAAAAC0moOiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKF0FAPhrAe2WdDU3mpMPAAAAAElFTkSuQmCC";
++
++    @Test
++    void should_decide_about_images() {
++
++        // given
++        DecisionRequest request = DecisionRequest.builder()
++                .inputFields(Map.of(
++                        "comment", "The photo of my order",
++                        "photo", ImageContent.from(RED_SQUARE_ON_WHITE_PNG, "image/png")))
++                .question("red", YesNoQuestion.from("Does `photo` show a red square?"))
++                .question("blue", YesNoQuestion.from("Does `photo` show a blue circle?"))
++                .build();
++
++        // when
++        DecisionResponse response = model.decide(request);
++
++        // then
++        assertThat(response.yesNo("red").probability()).isGreaterThan(0.5);
++        assertThat(response.yesNo("blue").probability()).isLessThan(0.5);
 +    }
-+}
++
+     @Test
+     void should_fail_with_wrong_api_key() {
+ 
+```
+
+**File**: `langchain4j-typesafe/src/test/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModelTest.java` (modified, +201/-26)
+```diff
+@@ -158,6 +158,63 @@ void should_send_custom_parameters_set_on_builder() throws Exception {
+         assertThat(body).containsOnlyOnce("\"questions\"");
+     }
+ 
++    @ParameterizedTest
++    @CsvSource({"state", "assets"})
++    void should_reject_images_together_with_custom_state_or_assets_without_calling_the_api(String parameter) {
++
++        // given
++        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
++        TypeSafeDecisionModel model = model(httpClient);
++        DecisionRequest request = DecisionRequest.builder()
++                .inputFields(Map.of("photo", ImageContent.from("iVBORw0KGgo=", "image/png")))
++                .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
++                .parameters(TypeSafeDecisionRequestParameters.builder()
++                        .customParameters(Map.of(parameter, Map.of()))
++                        .build())
++                .build();
++
++        // when-then
++        assertThatThrownBy(() -> model.decide(request))
++                .isInstanceOf(IllegalArgumentException.class)
++                .hasMessage("Images in the input of the DecisionRequest cannot be combined with the custom parameter "
++                        + "'state' or 'assets': the images are sent as assets that the state refers to. Either send "
++                        + "the images only in the input, or send both 'state' and 'assets' as custom parameters");
++        assertThat(model.decideAsync(request))
++                .failsWithin(Duration.ofSeconds(1))
++                .withThrowableOfType(ExecutionException.class)
++                .withCauseInstanceOf(IllegalArgumentException.class);
++        assertThat(httpClient.requests()).isEmpty();
++    }
++
++    @Test
++    void should_send_images_header_with_custom_assets() {
++
++        // given
++        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
++        Map<String, Object> assets =
++                Map.of("{{photo}}", Map.of("type", "image", "format", "png", "data_base64", "iVBORw0KGgo="));
++        TypeSafeDecisionModel model = TypeSafeDecisionModel.builder()
++                .httpClientBuilder(new MockHttpClientBuilder(httpClient))
++                .apiKey("test-key")
++                .modelName("jev-latest")
++                .customParameters(Map.of("state", Map.of("photo", "{{photo}}"), "assets", assets))
++                .build();
++
++        // when
++        model.decide(DecisionRequest.builder()
++                .input("replaced by the custom state")
++                .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
++                .build());
++
++        // then
++        HttpRequest request = httpClient.request();
++        assertThat(request.headers().get("TypeSafe-Danger-Zone-Images")).containsExactly("true");
++        assertThat(Json.fromJson(request.body(), Map.class))
++                .containsEntry("state", Map.of("photo", "{{photo}}"))
++                .containsEntry("assets", assets);
++        assertThat(request.body()).containsOnlyOnce("\"assets\"");
++    }
++
+     @Test
+     void should_replace_builder_custom_parameters_per_request() throws Exception {
+ 
+@@ -371,27 +428,167 @@ void should_reject_images_in_conversation_without_calling_the_api() {
+         // when-then
+         assertThatThrownBy(() -> model(httpClient).decide(request))
+                 .isInstanceOf(UnsupportedFeatureException.class)
+-                .hasMessage("TypeSafe supports only text input, but the input contains IMAGE");
++                .hasMessage("TypeSafe supports only text in a conversation, but it contains IMAGE");
+         assertThat(httpClient.requests()).isEmpty();
+     }
+ 
++    private static final String DAMAGED_RESPONSE = """
++            {"model": "jev-1.14.0", "answers": {"damaged": {"type": "noul", "noul": 0.9}}}
++            """;
++
++    @Test
++    void should_send_images_as_assets() {
++
++        // given
++        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
++        TypeSafeDecisionModel model = model(httpClient);
++
++        // when
++        model.decide(DecisionRequest.builder()
++                .inputContents(List.of(
++                        TextContent.from("Is it damaged?"),
++                        ImageContent.from("iVBORw0KGgo=", "image/png"),
++                        ImageContent.from("/9j/4AAQ", "image/jpeg")))
++                .question("damaged", YesNoQuestion.from("Is the item damaged?"))
++                .build());
++
++        // then
++        HttpRequest request = httpClient.request();
++        assertThat(request.headers().get("TypeSafe-Danger-Zone-Images")).containsExactly("true");
++        Map<?, ?> body = Json.fromJson(request.body(), Map.class);
++        List<String> references = imageReferences(body);
++        assertThat(references).hasSize(2).allMatch(reference -> reference.matches(IMAGE_REFERENCE));
++        assertThat(body.get("state"))
++             
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7585** (2026-12-14): Update Jackson to 2.23.1 and 3.3.1 (@dliubarskyi)
+- **PR #7584** (2026-12-14): Update JSqlParser from 4.9 to 5.2 and keep SQL filter behaviour (@dliubarskyi)
+- **PR #7577** (2026-12-14): Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1 (@renovate[bot])
 - **PR #7554** (2026-12-11): Docs: link the planned release dates from the stability page (@dliubarskyi)
+- **PR #7552** (2026-12-14): Update Node.js to v26 (@renovate[bot])
 - **PR #7551** (2026-12-11): Caching proxy ITs: reach the caching proxies over HTTPS (@dliubarskyi)
-- **PR #7550** (2026-12-11): Docs: trailing-slash URLs, new RAG introduction, page descriptions, release versions, community version workflow, 404 page and context7.json (@dliubarskyi)
-- **PR #7548** (2026-12-11): Docs: add a blog, with a highlights post for 1.25 (@dliubarskyi)
-- **PR #7547** (2026-12-11): Docs: add a "Stability and Versioning" page (@dliubarskyi)
-- **PR #7546** (2026-12-11): Docs: proof line under the hero, "AI Agents in Java" and "When to Use What" pages (@dliubarskyi)
 
 ---
 
@@ -1244,66 +1360,28 @@ chat(...)` returned `null` (`Result<St
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension
+## X. Update Jackson to 2.23.1 and 3.3.1
 
 **RULE**:
-When implementing operations in `docs/docs/tutorials/ai-services.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c96e337`: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b736da08`: Update Jackson to 2.23.1 and 3.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/ai-services.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
-```java
-TokenStream tokenStream = assistant.chat("Tell me a joke");
-tokenStream
-    .onPartialResponse((String partialResponse) -> process(partialResponse))
-    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
-    .onCancelled(() -> futureResponse.cancel(false))
-    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
-    .start();
-
-// later, for example when the user presses "Stop":
-tokenStream.cancel();
-```
-
-You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
-    .onCancelled(() -> futureResponse.cancel(false))
-The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
-support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
-`UnsupportedFeatureException`.
-
-Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
-that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
-response, after the to
+                .enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-If you wish to cancel the streaming, you can do so from one of the following callbacks:
-When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
-so the response that is being streamed delivers no further partial responses.
-Work that is already under way still reports through its callbacks:
-- a response that had fully arrived and is being processed when you cancel is processed to the end:
-  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
-  `onCompleteResponse` when it is the final answer,
-  and `onError` when one of its tool calls fails with an error that ends the call.
-
-A tool call that has not started when you cancel does not start, for example one that is still waiting for a
-thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
-`beforeToolExecution` nor `onToolExecuted`.
-Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
-for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
-still run.
-
-A response that arrives 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c96e337` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b736da08` are properly handled with clean fallback behavior.
