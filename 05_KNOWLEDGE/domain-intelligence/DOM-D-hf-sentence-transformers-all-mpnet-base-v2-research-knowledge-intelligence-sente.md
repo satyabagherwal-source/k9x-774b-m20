@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
   "source_version": "hf-sentence-transformers-all-mpnet-base-v2",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T05:25:50.486Z",
+  "timestamp": "2026-12-14T01:10:46.294Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sentence-transformers/all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2) (Revision: `hf-sentenc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T05:25:50.486Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T01:10:46.294Z`  
 > **Learning ID**: `learn-huggingface-sentence-transformers-all-mpnet-base-v2`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sentence-transformers/all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:25:49.144Z  
+> **Harvest Timestamp**: 2026-12-14T01:10:45.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 17402050 downloads | 1326 likes
+- **Stars / Engagement**: 17201638 downloads | 1331 likes
 
 ---
 

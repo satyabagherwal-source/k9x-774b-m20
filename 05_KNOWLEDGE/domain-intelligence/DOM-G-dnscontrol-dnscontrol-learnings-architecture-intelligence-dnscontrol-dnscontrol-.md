@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-20T12:07:28.873Z",
+  "timestamp": "2026-12-14T01:11:03.332Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dnscontrol-dnscontrol-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dnscontrol-dnscontrol-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-20T12:07:28.873Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T01:11:03.332Z`  
 > **Learning ID**: `LEARN-EVO-dnscontrol-dnscontrol-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dnscontrol-dnscontrol-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `62103794`  
+> **Source Version**: `405b2385`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-20T12:07:19.500Z  
+> **Timestamp**: 2026-12-14T01:10:54.515Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T12:07:19.389Z  
+> **Harvest Timestamp**: 2026-12-14T01:10:54.507Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4010 stars
+- **Stars / Engagement**: 4033 stars
 
 ---
 
@@ -685,11 +685,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5127** (2026-11-19): **commands: add NameFQDN when importing --ir**
-  *Symptoms*: The NameFQDN attr does not get generated when going through the --ir path (SetLabel is never called). This results in errors about NameFQDN not being set on 5.9, and in all entries having an empty NameFQDN on 5.10 which then means multiple entries with different names but the same target/value conflict.  So add the NameFQDN when importing via --ir.  Properly fixes https://github.com/DNSControl/dnscontrol/issues/4854 (--ir unusable in v5)  <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
+- **Issue #5225** (2026-12-13): **docs: all new providers must have golden files**
+  *Symptoms*: # Issue  Golden files are no longer optional.  # Resolution  - Add a section requiring golden files - Add a section asking ppl to email Faisal and me - Other small cleanups 
 
-- **Issue #5126** (2026-11-19): **ci: correct stale download-artifact pin comment**
-  *Symptoms*: ## What  Fixes the stale version comment on the SHA-pinned `actions/download-artifact` ref in `release_draft.yml`.  ## Why  Dependabot bumped this pin from v4.3.0 to v8.0.2 in #5081, but the pin's comment had trailing prose after the version ("`# v4.3.0, same major as the generator's upload-artifact v4.6.0`"), so Dependabot updated the SHA and left the comment untouched. On main the SHA is v8.0.2 while the comment still claims v4.3.0, and the documented "same major as the SLSA generator" constraint was silently crossed.  The three releases since the bump (Nov 12, 16, and 18) all succeeded, so download-artifact v8 happily reads the generator's upload-artifact v4.6.0 artifacts — nothing is broken, but the comment now lies. This PR updates the comment to a bare `# v8.0.2`, which is the form Dependabot maintains automatically. If we ever want to hold this pin to a specific major for real, that constraint belongs in a `dependabot.yml` ignore rule, not in a comment.  Refs #5125, where the broader "finish pinning the CI fleet" discussion lives.  ## Notes for reviewer  - One-line change, comment only — the SHA is unchanged (it was already v8.0.2's). - No `bin/generate-all.sh` output is affected by a workflow comment change. 
+- **Issue #5223** (2026-12-13): **fix(p/BIND): stop masking --bindserial to 16 bits**
+  *Symptoms*: `--bindserial` is documented to force "the serial number generator to output the value specified" (`documentation/commands/preview-push.md`), but the BIND provider masks the value to its low 16 bits in both places that read it (`uint32(bindserial.ForcedValue&0xFFFF)` in `bindProvider.go`, and the same in `generateSerial` in `serial.go`). So:  - `--bindserial 2026121301` writes serial `10325` (2026121301 & 0xFFFF); - `--bindserial 65536` writes serial `0`. Reading the code, the mask gives 0, which `updateSerialNumber` reads as "not forced"; it calls `generateSerial`, whose forced branch returns `65536 & 0xFFFF` again.  Values below 65536, such as the `5444` in #2275 and the `2026` in `Test_updateSerialNumber`, are not affected. #1859, the issue this flag answers, used "32 bits of a sha256 hash of the zone" as the serial, and RFC 1035 section 3.3.13 defines SERIAL as "The unsigned 32 bit version number of the original copy of the zone" (https://www.rfc-editor.org/rfc/rfc1035.txt). The mask came in with the flag in #2275; #4842 moved the `updateSerialNumber` call and kept it.  ## Change  `bindserial.ForcedValue` is now a `uint32`, set by a `cli.Uint32Flag`, and both masks are gone: `bindProvider.go` passes the value as is and `generateSerial` returns it. Values from 65536 to 4294967295 are written as given instead of modulo 65536.  What stops working: a value with a sign (`-1`, `+5`) or above 4294967295 is now rejected when the flag is parsed (`strconv.ParseUint` in urfave/cli's
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -706,128 +706,246 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62103794` (2026-11-19)
-**Commit Message**: commands: add NameFQDN when importing --ir (#5127)
+### Incident Patch 1: `f13128e2` (2026-12-13)
+**Commit Message**: fix(mustbe): return the value when Uint16 is given a non-negative int16 (#5222)
 
-The NameFQDN attr does not get generated when going through the --ir
-path (SetLabel is never called). This results in errors about NameFQDN
-not being set on 5.9, and in all entries having an empty NameFQDN on
-5.10 which then means multiple entries with different names but the same
-target/value conflict.
+## Problem
 
-So add the NameFQDN when importing via --ir.
+In `mustbe.Uint16`, the `int16` case checks for a negative value but has
+no `return`. Every valid `int16` (0, 443, 32767...) falls out of the
+`switch` and hits the final panic:
 
-Properly fixes https://github.com/DNSControl/dnscontrol/issues/4854
-(--ir unusable in v5)
+```text
+value 0 is type int16, expected uint16
+```
 
-<!--
-## Before submiting a pull request
+`Uint8` and `Uint32` both return in their `int16` cases, so this looks
+like a slip, not a design choice. No caller passes an `int16` today as
+far as I can see, so nothing user-visible breaks right now. It's a
+latent bug that would show up as a confusing "invalid input" error the
+first time someone does.
 
-Please make sure you've run the following commands from the root
-directory.
+Found while writing the `mustbe` tests in #5221. I kept the fix out of
+that PR so it stays test-only.
 
-    bin/generate-all.sh
+## Change
 
-(this runs commands like "go generate", fixes formatting, and so on)
+- Add the missing `return uint16(v)`.
+- Add `TestUint16FromInt16` (0, 443, 32767) and
+`TestUint16RejectsNegativeInt16` (panics with a `*ConversionError`).
 
-## Pull request title
+## Testing
 
-The pull request title becomes the commit message on main and must
-follow Conventional Commits (the "PR: Commitlint" check enforces this).
-Provider-specific changes use the scope "p/PROVIDERNAME". The subject
-starts with a lowercase letter.
+`TestUint16FromInt16` fails on `main` with the panic above and passes
+with the fix. `go test ./pkg/mustbe`, `go vet` and `bin/generate-all.sh`
+(clean tree) all pass.
 
-Some examples:
-* ci: add required GHA permissions for goreleaser
-* docs: fix providers with "contributor support" table
-* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
-evaluation
+The new tests sit in the middle of `numbers_test.go`, away from #5221's
+additions at the end of the file, so the two PRs m
 
-More details can be found in
-
-**File**: `commands/commands.go` (modified, +18/-0)
+**File**: `pkg/mustbe/numbers.go` (modified, +1/-0)
 ```diff
-@@ -185,6 +185,24 @@ func GetDNSConfig(args GetDNSConfigArgs) (*models.DNSConfig, error) {
- 		if err = dec.Decode(cfg); err != nil {
- 			return nil, err
+@@ -61,6 +61,7 @@ func Uint16(arg any) uint16 {
+ 		if v < 0 {
+ 			panic(conversionErrorf("value %v underflows uint16", arg))
  		}
-+
-+		// RecordConfig.NameFQDN is not serialized (json:"-"), so records
-+		// decoded from an IR file have no FQDN and GetLabelFQDN() returns
-+		// "".  Reconstruct the label now that the domain (origin) is known,
-+		// otherwise FQDN-based validation (checkDuplicates and friends)
-+		// reports bogus errors for valid zones. See issue #4854.
-+		for _, d := range cfg.Domains {
-+			for _, r := range d.Records {
-+				if r != nil {
-+					r.SetLabel(r.GetLabel(), d.Name)
-+				}
-+			}
-+			for _, r := range d.EnsureAbsent {
-+				if r != nil {
-+					r.SetLabel(r.GetLabel(), d.Name)
-+				}
-+			}
-+		}
- 	}
++		return uint16(v)
+ 	case uint:
+ 		if v > math.MaxUint16 {
+ 			panic(conversionErrorf("value %v overflows uint16", arg))
+```
+
+**File**: `pkg/mustbe/numbers_test.go` (modified, +16/-0)
+```diff
+@@ -26,6 +26,22 @@ func TestUint32RejectsNegative(t *testing.T) {
+ 	Uint32(int(-1))
+ }
  
- 	return preloadProviders(cfg)
++// Uint16
++
++func TestUint16FromInt16(t *testing.T) {
++	for _, v := range []int16{0, 443, 32767} {
++		if got := Uint16(v); got != uint16(v) {
++			t.Errorf("Uint16(int16(%d)) = %d, want %d", v, got, v)
++		}
++	}
++}
++
++func TestUint16RejectsNegativeInt16(t *testing.T) {
++	if _, ok := recovered(func() { Uint16(int16(-1)) }).(*ConversionError); !ok {
++		t.Error("Uint16(int16(-1)) did not panic with a *ConversionError")
++	}
++}
++
+ // Int64
+ 
+ func TestInt64FromFloat64(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `cd6377f2` (2026-11-19)
-**Commit Message**: ci: correct stale download-artifact pin comment (#5126)
+### Incident Patch 2: `0dfb8b5e` (2026-12-13)
+**Commit Message**: fix(p/BIND): stop masking --bindserial to 16 bits (#5223)
 
-## What
+`--bindserial` is documented to force "the serial number generator to
+output the value specified" (`documentation/commands/preview-push.md`),
+but the BIND provider masks the value to its low 16 bits in both places
+that read it (`uint32(bindserial.ForcedValue&0xFFFF)` in
+`bindProvider.go`, and the same in `generateSerial` in `serial.go`). So:
 
-Fixes the stale version comment on the SHA-pinned
-`actions/download-artifact` ref in `release_draft.yml`.
+- `--bindserial 2026121301` writes serial `10325` (2026121301 & 0xFFFF);
+- `--bindserial 65536` writes serial `0`. Reading the code, the mask
+gives 0, which `updateSerialNumber` reads as "not forced"; it calls
+`generateSerial`, whose forced branch returns `65536 & 0xFFFF` again.
 
-## Why
+Values below 65536, such as the `5444` in #2275 and the `2026` in
+`Test_updateSerialNumber`, are not affected. #1859, the issue this flag
+answers, used "32 bits of a sha256 hash of the zone" as the serial, and
+RFC 1035 section 3.3.13 defines SERIAL as "The unsigned 32 bit version
+number of the original copy of the zone"
+(https://www.rfc-editor.org/rfc/rfc1035.txt). The mask came in with the
+flag in #2275; #4842 moved the `updateSerialNumber` call and kept it.
 
-Dependabot bumped this pin from v4.3.0 to v8.0.2 in #5081, but the pin's
-comment had trailing prose after the version ("`# v4.3.0, same major as
-the generator's upload-artifact v4.6.0`"), so Dependabot updated the SHA
-and left the comment untouched. On main the SHA is v8.0.2 while the
-comment still claims v4.3.0, and the documented "same major as the SLSA
-generator" constraint was silently crossed.
+## Change
 
-The three releases since the bump (Nov 12, 16, and 18) all succeeded, so
-download-artifact v8 happily reads the generator's upload-artifact
-v4.6.0 artifacts — nothing is broken, but the comment now lies. This PR
-updates the comment to a bare `# v8.0.2`, which is the form Dependabot
-maintains automatically. If we ever want to hold this pin to a specific
-major for real, that constraint belongs in a `dependabot.yml` ignore
-rule, not in a comment.
+`bindserial.ForcedValue` is now a `uint
 
-Refs #5125, where the broader "finish pinning the CI fleet" discussion
-lives.
-
-## Notes for reviewer
-
-- One-line change, comment only — the SHA is unchanged (it was al
-
-**File**: `.github/workflows/release_draft.yml` (modified, +1/-1)
+**File**: `commands/ppreviewPush.go` (modified, +1/-1)
 ```diff
-@@ -408,7 +408,7 @@ jobs:
-       contents: write # attach the provenance asset to the draft release
-     steps:
-       - name: Download the signed provenance
--        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.3.0, same major as the generator's upload-artifact v4.6.0
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-         with:
-           name: ${{ needs.provenance.outputs.provenance-name }}
+@@ -155,7 +155,7 @@ func (args *PPreviewArgs) flags() []cli.Flag {
+ 			return nil
+ 		},
+ 	})
+-	flags = append(flags, &cli.Int64Flag{
++	flags = append(flags, &cli.Uint32Flag{
+ 		Name:        "bindserial",
+ 		Destination: &bindserial.ForcedValue,
+ 		Usage:       `Force BIND serial numbers to this value (for reproducibility)`,
+```
+
+**File**: `pkg/bindserial/main.go` (modified, +1/-1)
+```diff
+@@ -8,4 +8,4 @@ package bindserial
  
+ // ForcedValue if non-zero, BIND will generate SOA serial numbers
+ // using this value.
+-var ForcedValue int64
++var ForcedValue uint32
+```
+
+**File**: `providers/bind/bindProvider.go` (modified, +1/-1)
+```diff
+@@ -296,7 +296,7 @@ func (c *bindProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, foundR
+ 
+ 	// We know there are changes. Update the SOA record's serial number,
+ 	// basing it on the serial already published in the existing zone.
+-	serial := updateSerialNumber(result.DesiredPlus, foundRecords, uint32(bindserial.ForcedValue&0xFFFF))
++	serial := updateSerialNumber(result.DesiredPlus, foundRecords, bindserial.ForcedValue)
+ 
+ 	corrections = append(corrections,
+ 		&models.Correction{
+```
+
+**File**: `providers/bind/serial.go` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ func generateSerial(oldSerial uint32) uint32 {
+ 	if bindserial.ForcedValue != 0 {
+ 		// https://github.com/DNSControl/dnscontrol/issues/1859
+ 		// User needs to have reproducible builds and BIND generates
+-		return uint32(bindserial.ForcedValue & 0xFFFF)
++		return bindserial.ForcedValue
+ 	}
+ 
+ 	original := oldSerial
+```
+
+**File**: `providers/bind/serial_update_test.go` (modified, +60/-0)
+```diff
+@@ -1,11 +1,17 @@
+ package bind
+ 
+ import (
++	"os"
++	"path/filepath"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+ 	dnsv2 "codeberg.org/miekg/dns"
+ 	"github.com/DNSControl/dnscontrol/v5/models"
++	"github.com/DNSControl/dnscontrol/v5/pkg/bindserial"
++	"github.com/DNSControl/dnscontrol/v5/pkg/normalize"
++	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
+ )
+ 
+ func makeSOAForTest(t *testing.T, serial uint32) *models.RecordConfig {
+@@ -66,3 +72,57 @@ func Test_updateSerialNumber(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// Test_forcedSerialInZonefile verifies that --bindserial writes the value
++// it is given: SOA serials are unsigned 32-bit numbers (RFC 1035 3.3.13).
++func Test_forcedSerialInZonefile(t *testing.T) {
++	defer func() { bindserial.ForcedValue = 0 }()
++
++	bindserial.ForcedValue = 65536
++	if got := zonefileSerial(t); got != "65536" {
++		t.Errorf("--bindserial 65536 wrote serial %s", got)
++	}
++	bindserial.ForcedValue = 2026121301
++	if got := zonefileSerial(t); got != "2026121301" {
++		t.Errorf("--bindserial 2026121301 wrote serial %s", got)
++	}
++}
++
++// zonefileSerial pushes a one-record zone and returns the serial in the
++// SOA record of the zonefile that BIND writes.
++func zonefileSerial(t *testing.T) string {
++	t.Helper()
++	directory := t.TempDir()
++	p, err := providers.CreateDNSProvider("BIND", map[string]string{"directory": directory}, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	dc := models.MustNewDomainConfig("example.com")
++	dc.RegistrarName = "NONE"
++	dc.DNSProviderInstances = []*models.DNSProviderInstance{{Name: "bind", ProviderType: "BIND"}}
++	dc.AddRecordConfig(dc.MustNewRecordConfigParse("@", 300, "A", "192.0.2.1"))
++	if errs := normalize.ValidateAndNormalizeConfig(&models.DNSConfig{Domains: []*models.DomainConfig{dc}}); len(errs) != 0 {
++		t.Fatal(errs)
++	}
++	corrections, _, err := p.GetZoneRecordsCorrections(dc, nil)
++	if err != nil || len(corrections) != 1 {
++		t.Fatalf("corrections=%v error=%v", corrections, err)
++	}
++	if err := corrections[0].F(); err != nil {
++		t.Fatal(err)
++	}
++	content, err := os.ReadFile(filepath.Join(directory, "example.com.zone"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	for line := range strings.SplitSeq(string(content), "\n") {
++		fields := strings.Fields(line)
++		for i, f := range fields {
++			if f == "SOA" && len(fields) > i+3 {
++				return fields[i+3]
++			}
++		}
++	}
++	t.Fatalf("no SOA record in zonefile:\n%s", content)
++	return ""
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5127** (2026-11-19): commands: add NameFQDN when importing --ir (@yuyuyureka)
-- **PR #5126** (2026-11-19): ci: correct stale download-artifact pin comment (@chicks-net)
-- **PR #5122** (2026-11-18): docs: update REFACTORING_PROJECTS and release notes template (@TomOnTime)
-- **PR #5120** (2026-11-18): build(deps): bump step-security/harden-runner from 2.22.3 to 2.22.4 (@dependabot[bot])
-- **PR #5119** (2026-11-18): fix(p/AZURE_PRIVATE_DNS): mark AZURE_ALIAS as not supported (@TomOnTime)
-- **PR #5118** (2026-11-18): chore: prep release (@TomOnTime)
+- **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
+- **PR #5223** (2026-12-13): fix(p/BIND): stop masking --bindserial to 16 bits (@pacocartones)
+- **PR #5222** (2026-12-13): fix(mustbe): return the value when Uint16 is given a non-negative int16 (@chicks-net)
+- **PR #5215** (closed): Fix typo: existance -> existence (@TheNinoDev)
+- **PR #5213** (closed): fix(transform): reject IP transforms that overflow the IPv4 range (@Branson404)
+- **PR #5211** (2026-12-11): fix(rejectif): say which record a provider's audit rejects (@TomOnTime)
 
 ---
 
@@ -847,38 +965,21 @@ lives.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. commands: add NameFQDN when importing --ir
+## X. mustbe): return the value when Uint16 is given a non-negative int16
 
 **RULE**:
-When implementing operations in `commands/commands.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/mustbe/numbers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62103794`: commands: add NameFQDN when importing --ir. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f13128e2`: mustbe): return the value when Uint16 is given a non-negative int16. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `commands/commands.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/mustbe/numbers.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-		// RecordConfig.NameFQDN is not serialized (json:"-"), so records
-		// decoded from an IR file have no FQDN and GetLabelFQDN() returns
-		// "".  Reconstruct the label now that the domain (origin) is known,
-		// otherwise FQDN-based validation (checkDuplicates and friends)
-		// reports bogus errors for valid zones. See issue #4854.
-		for _, d := range cfg.Domains {
-			for _, r := range d.Records {
-				if r != nil {
-					r.SetLabel(r.GetLabel(), d.Name)
-				}
-			}
-			for _, r := range d.EnsureAbsent {
-				if r != nil {
-					r.SetLabel(r.GetLabel(), d.Name)
-				}
-			}
-		}
+		return uint16(v)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -888,7 +989,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62103794` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f13128e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

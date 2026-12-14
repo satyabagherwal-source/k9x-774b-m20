@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T05:15:09.459Z",
+  "timestamp": "2026-12-14T01:11:01.214Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T05:15:09.459Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T01:11:01.214Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `1a22820a`  
+> **Source Version**: `496995bc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:13:16.991Z  
+> **Timestamp**: 2026-12-14T01:10:52.427Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:13:16.883Z  
+> **Harvest Timestamp**: 2026-12-14T01:10:52.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5705 stars
+- **Stars / Engagement**: 5717 stars
 
 ---
 
@@ -1772,11 +1772,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5514** (2026-12-11): **iOS simulator: fill intermittently refuses a focused React Native input after the HID focus tap**
-  *Symptoms*: ## Summary  On an iOS simulator, `fill` on a React Native text input sometimes fails with `No focused text input was available for typing.` At that moment the field is visibly focused: the caret is shown and the keyboard is up. In a partner replay on 0.22.0 it failed in 1 of 2 runs. The same replay passed on a 0.22 nightly built before #5491.  ## Likely cause  #5491 focuses an unfocused, bound fill target with one simulator HID tap. It then polls the re-resolved input for `hasKeyboardFocus` until a readiness timeout. When focus is never confirmed, it throws `TextEntryFocusNotConfirmed`. The #5491 review already noted the risk: a field that becomes first responder but does not report `hasKeyboardFocus` in time would now time out where the earlier route succeeded.  ## Steps to reproduce  On a local iOS 27 simulator (iPhone 17 Pro), with the Expo Explore Wallet example app:  1. `agent-device open com.expo-explore.example.wallet explore-example-wallet://auth/sign-up` 2. `agent-device snapshot -i` 3. `agent-device fill @<Full name ref> "Review User"` 4. Relaunch the app and repeat. It fails intermittently: 1 failure in 2 runs.  ## Expected  `fill` types into the focused field, or falls back to the previous focus route, when the field shows focus but the readback lags.  ## Actual  `fill` fails with `TEXT_INPUT_NOT_FOCUSED` / "No focused text input was available for typing."  ## Notes  - Affects 0.21.48 and 0.22.0, which both include #5491. - No daemon log of the failing run exists.
+- **Issue #5574** (2026-12-13): **iOS Simulator: every tap fails while an external display is attached (`stage=sole-screen-size screens=2`)**
+  *Symptoms*: ## Summary  On an iOS Simulator with an external display attached (Simulator → I/O → External Displays), every `press` fails, in every app. The runner's HID tap path requires `XCUIScreen.screens.count == 1`, and an external display makes it 2.  ## Steps to reproduce  1. Boot an iPhone simulator (seen on iPhone 16 Pro, iOS 18.6). 2. In Simulator, choose **I/O → External Displays → 3840 × 2160**. 3. `agent-device open com.apple.Preferences` 4. `agent-device snapshot -i`, then `agent-device press` on any element.  Settings draws nothing on the external display, so this isn't about an app's external-display scene.  ## Actual  ``` Error (UNSUPPORTED_OPERATION): simulator tap could not send a touchscreen HID contact: the display size could not be read. May have reached the device. Next: Run snapshot to check the screen before you retry. Restart the simulator. If the failure persists, rebuild the runner. ```  Runner log:  ``` AGENT_DEVICE_RUNNER_APP_SCREEN_UNRESOLVED stage=sole-screen-size screens=2 bounds=(inf,inf 0x0) scale=0 raised=no AGENT_DEVICE_RUNNER_SIMULATOR_HID_TAP outcome=unavailable reason=the display size could not be read ```  The runner did resolve the app's phone window (393 × 852) before the screen-count check rejected the tap. Detaching the external display makes taps work again.  ## Expected  Taps reach the app's window on the built-in screen while an external display is attached.  ## Cause  `RunnerSoleScreenSize()` in `RunnerXCTestEventBridge.m` returns early whe
 
-- **Issue #5500** (2026-12-11): **A device-claim record that cannot be decoded is a permanent dead end: status cannot attribute it, release --stale refuses it, and no supported repair exists**
-  *Symptoms*: ## Summary  A device-claim record that cannot be decoded is classified `inconsistent`. `device status` can name the file but offers no next step; `device release --stale` refuses the claim by design (`claim-record-inconsistent`); and `device` does not accept `--state-dir`. The only route left is manual inspection and file removal, which is unsafe and undocumented as a supported recovery.  ## Observed  - Session `0cad5da6-093c-4da4-a8f4-d06f00226a5b` (2026-11-06, global agent-device 0.20.0 + raven 0.42.11, schema-3 claims):   `raven device devices --platform harmonyos --json` →   `Error (COMMAND_FAILED): Daemon registration ownership could not be verified.` and, from `device status`, `unknown claim: inconsistent`;   `Flag --state-dir is not supported for command device.` - Session `23e22c8a-521a-4b58-84cc-3ccf7eb989a7` (2026-11-24) shows the same registration refusal and a `daemon.lock` that is a regular JSON file.  The 0.20.0 client expects schema 1 and cannot decode the schema-3 claim; that is version skew. This issue is about the *undecodable-record state*, not about claiming the record is corrupt.  ## Current HEAD  Verified at `c2b61964cfee007d35edfcec4ef2873baaeea07a`:  - `packages/daemon-contracts/src/device-claim-inspection.ts` classifies a decode failure as `inconsistent`; `deviceClaimOwnerCannotRelease('inconsistent')` returns `false`. - `device status` reports `<fileName>: inconsistent`; the JSON does not carry a supported repair action. - `matchesClaimSelectors` ret
+- **Issue #5536** (2026-12-12): **test --reporter rejects absolute Windows paths to custom reporters**
+  *Symptoms*: `agent-device test` accepts a custom reporter module path. On `main` at `1a22820a`, the reporter parser rejects absolute Windows paths before it reaches the module loader.  For example, `agent-device test flow.ad --reporter 'C:\work\reporter.mjs'` should load the local module on Windows. Running the parser with that argument produced `INVALID_ARGS` and `Unknown test reporter "C"`. I reproduced the same result with `C:/work/reporter.mjs`. With `\\server\share\reporter.mjs`, it reports the entire UNC path as an unknown reporter.  The parser should recognize an absolute path for the host OS before splitting built-in reporter options at `:`. `junit:C:\reports\suite.xml` should continue to select the JUnit reporter. I verified the parser results in V8 against the upstream source. This reproduction does not require a device.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1793,1142 +1793,905 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c483457` (2026-12-11)
-**Commit Message**: fix(cli): clear human errors for cloud account blockers (#5517)
+### Incident Patch 1: `222c0ad8` (2026-12-13)
+**Commit Message**: perf(release): take the Apple runner compile off the build's critical path (#5562)
 
-* fix(cloud): report account blockers as ACCOUNT_ACTION_REQUIRED with their links
+* perf(release): take the Apple runner compile off the build's critical path
 
-A refused session start for an unfinished setup, a low balance or a
-spending limit is not an argument error, so it no longer reads as
-INVALID_ARGS or COMMAND_FAILED, and no usage line follows it. The Next
-step names each link on its own line. A team member gets the owner step
-without a link. A setup refusal that also carries the shortfall names
-both blockers in one error.
+The release build ran release:prepare serially on one 3-core macOS
+runner: 12.6 min for v0.22.3, 9.6 min for v0.22.2. Of that, 2.4 to
+3.7 min compiled the Apple runner for five platforms into a scratch
+directory that is deleted afterwards. Nothing from that compile is
+shipped.
+
+- compile-apple-runners runs that compile on its own GitHub-hosted
+  macOS runner beside the build, from the planned commit, with no
+  secrets and no cache. Publish waits for it, so a compile failure
+  still blocks the release. release:prepare keeps both halves for
+  local previews and prepack.
+- release-workspace pack runs up to 3 prepack builds at once. Each
+  builds only its own package's dist.
+- The site redeploy waits on the npm document the site build reads
+  (/agent-device/latest), with capped backoff up to 20 minutes. Its
+  old 5-minute wait failed on v0.22.3, where npm took 8 minutes.
+- The MCP Registry wait uses the same backoff and a 20-minute bound.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(cli): print a terminal failure once, as separate lines
+* fix(release): keep the 0.22 route 
 
-In a terminal, a failed command prints a blank line, then Error, Code,
-the dispatch fact and Next with each link on its own line, and the Log
-line last. With colors allowed, links are OSC 8 hyperlinks and the Log
-line is dim. Non-terminal stderr keeps the summary line first and last
-for agents that keep only one line (ADR 0010 decision 7, amended).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(cli): break the cloud refusal type cycle and keep terminal errors on one message line
-
-Move the balance and Next-step helpers into cloud-account-blocker
-
-**File**: `docs/adr/0010-error-system.md` (modified, +15/-2)
+**File**: `.github/workflows/publish-mcp-registry.yml` (modified, +16/-7)
 ```diff
-@@ -16,7 +16,7 @@
- - If the per-code default hint would mislead, supply a hint. If the default suffices, omit the hint.
- - When you wrap an error, preserve an existing hint and the cause chain.
- - Every consumer surface must carry at least code, message, and hint. Rehydration helpers copy all fields.
--- A failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. The diagnostic id is not printed.
-+- When stderr is not a terminal, a failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. In a terminal, it prints the error once as separate lines with the `Log:` line last. The diagnostic id is not printed.
- - The router's thrown-error finalizer attempts a diagnostics flush. `diagnosticId` requires an active request diagnostics scope, and `logPath` appears only when that flush produces a file. Returned or pre-scope failures may omit both fields. Messages must not embed raw stderr dumps or secrets.
+@@ -27,7 +27,7 @@ jobs:
+   publish-mcp-registry:
+     name: Publish MCP Registry
+     runs-on: blacksmith-4vcpu-ubuntu-2404
+-    timeout-minutes: 20
++    timeout-minutes: 30
+     env:
+       MCP_PUBLISHER_VERSION: v1.8.1
+       MCP_PUBLISHER_ASSET: mcp-publisher_linux_amd64.tar.gz
+@@ -74,23 +74,32 @@ jobs:
+         shell: bash
  
- ## Context
-@@ -93,7 +93,7 @@ Nothing documented the conventions, so each new site decided them again.
-    Messages must not embed raw stderr dumps or secrets.
-    Structured context belongs in `details`, which is redacted at normalize/write time.
+       # The registry rejects a server whose npm version it cannot see yet, and npm lists a version it
+-      # just accepted only after a few minutes. Wait for the version to appear, bounded.
++      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
++      # appear, bounded.
+       - name: Wait for the npm release to be listed
+         env:
+           RELEASE_TAG: ${{ inputs.release_tag }}
+         run: |
+           set -euo pipefail
+           package="$(node -p "require('./package.json').name")"
+           version="${RELEASE_TAG#v}"
+-          for _ in $(seq 1 40); do
+-            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
+-              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
++          # Every request, sleep and accepted answer fits inside the 20-minute budget.
++          deadline=$((SECONDS + 20 * 60))
++          delay=10
++          while [ "$SECONDS" -lt "$deadline" ]; do
++            remaining=$((deadline - SECONDS))
++            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
++              "https://registry.npmjs.org/${package}" \
++              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
++              [ "$SECONDS" -lt "$deadline" ]; then
+               echo "${package}@${version} is listed on npm."
+               exit 0
+             fi
+-            sleep 15
++            remaining=$((deadline - SECONDS))
++            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
++            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+           done
+-          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
++          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
+           exit 1
+         shell: bash
  
--7. **CLI human failure output.** stderr opens with one summary line and, when anything follows it,
-+7. **CLI human failure output.** When stderr is not a terminal, stderr opens with one summary line and, when anything follows it,
-    closes with the same line: `Error (CODE): <message>. <dispatch fact> Next: <step>`.
-    The dispatch fact is `Not dispatched.` or `May have reached the device.` from `details.dispatched`;
-    an unclassified failure states none. `Next` is the hint; an ambiguous match with two or three
-@@ -112,6 +112,19 @@ Nothing documented the conventions, so each new site decided them again.
-    Rejected: footer last (npm style), which loses the error under `tail`; error last only, which breaks
-    `head -1` readers; hiding the log path behind `--debug`, which forces a rerun to find evidence the
-    failure already wrote.
-+   In a terminal, a person reads the failure, so it prints once as separate lines: a blank line,
-+   `Error: <message>`, `Code: <CODE> (<reason>)`, the dispatch fact, `Next:` with each hint line
-+   (such as a link) on its own indented line, the body, and the `Log:` line last. When colors are
-+   allowed, the `Log:` line is dim. Only the recovery step that the terminal phrases from typed
-+   details can carry an underlined OSC 8 hyperlink, and only to a URL its throw site validated; server
-+   text, including the hint, stays plain.
-+   The JSON fields and the summary line keep the hint; the terminal may phrase the step from typed
-+   details. `NO_COLOR` turns the styling off even when `FORCE_COLOR` is set.
-+   Reason: in a terminal the repeated summary reads as a duplicate, and a long one-line summary
-+   hides the links; agents run the CLI without a terminal, so the measured layout still reaches them.
-+   This amendment narrows the scope of the summary-first-and-last layout to non-terminal stderr.
-+   Rejected: one layout for both readers, which either repeats the error to a person or loses it
-+   under `tail -1` for an agent.
-    Open gap: live output starts before the outcome is known: command progress lines (for example
-    from `doctor`) and the `--debug` daemon log stream. When a command streams either, only the last
-    line is guaranteed to be the summary. Buffering live output was rejected because it hides
 ```
 
-**File**: `packages/command-output/src/index.ts` (modified, +6/-1)
+**File**: `.github/workflows/release.yml` (modified, +48/-8)
 ```diff
-@@ -14,7 +14,12 @@ export {
- } from './output-common.ts';
- export { colorize, supportsColor } from './output/color.ts';
- export type { ColorStream } from './output/color.ts';
--export { formatHumanError } from './output/error.ts';
-+export {
-+  formatHumanError,
-+  formatTerminalError,
-+  isRecoveryLink,
-+  registerRecoveryLink,
-+} from './output/error.ts';
- export { formatDeliveredArtifactLines, serializeDevice } from './output/result-serialization.ts';
+@@ -257,6 +257,9 @@ jobs:
+       - name: Stamp release version
+         run: node .release-tools/scripts/release-version.mjs stamp "$VERSION"
  
- /** Renders a command's result through the family formatters; the formatter tables load on first call. */
++      # The planned source can be the 0.22 branch, so this job and compile-apple-runners call only
++      # scripts that every supported branch declares. On main, release:prepare leaves the Apple
++      # runner compile to compile-apple-runners, because that compile ships nothing.
+       - name: Build and verify every public package
+         run: pnpm release:prepare
+ 
+@@ -269,9 +272,36 @@ jobs:
+           if-no-files-found: error
+           retention-days: 14
+ 
++  # The package ships the runner source, and each host compiles it into its own cache. This job
++  # proves that the planned source compiles for every supported Apple platform. The products are
++  # removed, so the job uploads nothing, and the publish job waits for it.
++  compile-apple-runners:
++    name: Compile Apple runners
++    needs: plan
++    if: contains(fromJSON('["dry-run", "nightly", "stable"]'), needs.plan.outputs.mode)
++    runs-on: macos-26
++    timeout-minutes: 60
++    permissions:
++      contents: read
++    cache-mode: none
++    steps:
++      - name: Checkout
++        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++        with:
++          persist-credentials: false
++          ref: ${{ needs.plan.outputs.commit }}
++
++      - name: Setup toolchain
++        uses: ./.github/actions/setup-node-pnpm
++        with:
++          cache-store: 'false'
++
++      - name: Compile the runner for every Apple platform
++        run: pnpm package:xcuitest
++
+   publish:
+     name: Publish ${{ needs.plan.outputs.version }} to npm
+-    needs: [plan, build]
++    needs: [plan, build, compile-apple-runners]
+     if: contains(fromJSON('["nightly", "stable"]'), needs.plan.outputs.mode)
+     # npm provenance requires a GitHub-hosted runner.
+     runs-on: ubuntu-latest
+@@ -451,25 +481,35 @@ jobs:
+     needs: [plan, publish]
+     if: needs.plan.outputs.mode == 'stable'
+     runs-on: blacksmith-4vcpu-ubuntu-2404
+-    timeout-minutes: 10
++    timeout-minutes: 25
+     permissions: {}
+     steps:
+       # Any latest at or past this version will do: a newer stable release may already have
+-      # moved latest on, and the site only needs the current one.
++      # moved latest on, and the site only needs the current one. The wait reads the document the
++      # site build reads. npm served a new latest 4 to 8 minutes after publish in December 2026.
+       - name: Wait for npm to serve this release or a newer one as latest
+         env:
+           VERSION: ${{ needs.plan.outputs.version }}
+         run: |
+-          for attempt in $(seq 1 30); do
+-            latest="$(npm view agent-device@latest version 2>/dev/null || true)"
+-            if [ -n "$latest" ] &&
++          # Every request, sleep and accepted answer fits inside the 20-minute budget.
++          deadline=$((SECONDS + 20 * 60))
++          delay=10
++          while [ "$SECONDS" -lt "$deadline" ]; do
++            remaining=$((deadline - SECONDS))
++            latest="$(curl --fail --silent --show-error --max-time "$((remaining < 10 ? remaining : 10))" \
++              https://registry.npmjs.org/agent-device/latest |
++              node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.stdout.write(JSON.parse(s).version??""))' \
++              2>/dev/null || true)"
++            if [ "$SECONDS" -lt "$deadline" ] && [ -n "$latest" ] &&
+               [ "$(printf '%s\n' "$VERSION" "$latest" | sort -V | head -n 1)" = "$VERSION" ]; then
+               echo "npm serves $latest as latest."
+               exit 0
+             fi
+-            sleep 10
++            remaining=$((deadline - SECONDS))
++            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
++            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+           done
+-          echo "npm does not serve $VERSION or newer as latest after 5 minutes."
++          echo "::error::npm does not serve $VERSION or newer as latest after 20 minutes."
+           exit 1
+ 
+       - name: Trigger the site's production build
 ```
 
-**File**: `packages/command-output/src/output/error.test.ts` (modified, +92/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
- import { test } from 'vitest';
- import { AppError } from '@agent-device/kernel/errors';
- import { formatPinnedRef, REF_PIN_SEPARATOR } from '@agent-device/kernel/snapshot';
--import { CANDIDATE_REF_PREFIX, formatHumanError, type HumanErrorOptions } from './error.ts';
-+import {
-+  CANDIDATE_REF_PREFIX,
-+  formatHumanError,
-+  formatTerminalError,
-+  registerRecoveryLink,
-+  type HumanErrorOptions,
-+} from './error.ts';
- 
- // `CANDIDATE_REF_PREFIX` reads the printed ref at the head of an ambiguity candidate
- // line. It spells the kernel's pin grammar instead of importing it, because this module
-@@ -395,3 +401,88 @@ test('formatHumanError adds the command synopsis to an INVALID_ARGS Next step',
-   const notArgs = formatHumanError(new AppError('COMMAND_FAILED', 'boom'), { synopsis });
-   assert.equal(notArgs.summary.includes('Usage:'), false);
- });
-+
-+const ACCOUNT_REFUSAL = new AppError(
-+  'ACCOUNT_ACTION_REQUIRED',
-+  'Finish billing account setup before you can start a session.',
-+  {
-+    reason: 'setup_required',
-+    hint: 'Open https://cloud.example/app/settings to finish setup, then try again.',
-+    logPath: '/tmp/req.ndjson',
-+  },
-+);
-+const TERMINAL_NEXT =
-+  'Finish setup, then run the command again:\nhttps://cloud.example/app/settings';
-+
-+test('formatTerminalError puts the code, the Next step and each link on separate plain lines', () => {
-+  const { lines, log } = formatTerminalError(ACCOUNT_REFUSAL, { next: TERMINAL_NEXT });
-+
-+  assert.deepEqual(lines, [
-+    'Error: Finish billing account setup before you can start a session.',
-+    'Code: ACCOUNT_ACTION_REQUIRED (setup_required)',
-+    'Next: Finish setup, then run the command again:',
-+    '  https://cloud.example/app/settings',
-+  ]);
-+  assert.equal(log, 'Log: /tmp/req.ndjson');
-+  assert.equal(`${lines.join('\n')}${log}`.includes('\u001b'), false);
-+});
-+
-+test('formatTerminalError makes a registered recovery link an OSC 8 link and dims the log line', () => {
-+  const url = registerRecoveryLink('https://cloud.example/app/settings');
-+  const { lines, log } = formatTerminalError(ACCOUNT_REFUSAL, {
-+    styled: true,
-+    next: TERMINAL_NEXT,
-+  });
-+
-+  assert.ok(lines[0]!.includes('\u001b[31m'), 'the Error label is red');
-+  assert.equal(lines[3], `  \u001b]8;;${url}\u001b\\\u001b[4m${url}\u001b[24m\u001b]8;;\u001b\\`);
-+  assert.equal(log, '\u001b[2mLog: /tmp/req.ndjson\u001b[22m');
-+});
-+
-+test('formatTerminalError links only the recovery step, never server text, even with the same URL', () => {
-+  const linked = registerRecoveryLink('https://cloud.example/app/billing#top-up');
-+  const { lines } = formatTerminalError(
-+    new AppError('ACCOUNT_ACTION_REQUIRED', `Top up at ${linked} to continue.`, {
-+      hint: `Read https://docs.example/a_(b) and top up at ${linked}.`,
-+    }),
-+    { styled: true, next: `Top up the balance, then run the command again:\n${linked}` },
-+  );
-+  const link = `\u001b]8;;${linked}\u001b\\`;
-+
-+  assert.equal(lines[0]!.includes(link), false, 'the server message stays plain');
-+  assert.equal(lines.join('\n').includes('\u001b]8;;https://docs.example'), false);
-+  assert.ok(lines.at(-1)!.includes(link), 'the recovery step links the whole registered URL');
-+});
-+
-+test('formatTerminalError leaves a registered URL plain in a hint it did not phrase', () => {
-+  const linked = registerRecoveryLink('https://cloud.example/app/settings');
-+  const { lines } = formatTerminalError(
-+    new AppError('ACCOUNT_ACTION_REQUIRED', 'Finish setup.', {
-+      hint: `Open ${linked} to finish setup, then try again.`,
-+    }),
-+    { styled: true },
-+  );
-+
-+  assert.equal(lines.join('\n').includes('\u001b]8;;'), false);
-+});
-+
-+test('formatTerminalError escapes control characters before it adds its own styling', () => {
-+  const { lines } = formatTerminalError(
-+    new AppError('COMMAND_FAILED', 'bad\u001b[2Jtext', { hint: 'Open https://x.example/\u0007a' }),
-+    { styled: true },
-+  );
-+
-+  assert.equal(lines[0]!.includes('\u001b[2J'), false);
-+  assert.equal(lines.join('\n').includes('\u0007'), false);
-+});
-+
-+test('formatTerminalError adds a usage line only to an argument error', () => {
-+  const synopsis = 'agent-device connect cloud';
-+  const balance = formatTerminalError(
-+    new AppError('ACCOUNT_ACTION_REQUIRED', 'The cloud balance is too low.'),
-+    { synopsis },
-+  );
-+  assert.equal(balance.lines.join('\n').includes('Usage:'), false);
-+  const args = formatTerminalError(new AppError('INVALID_ARGS', 'Missing target.'), { synopsis });
-+  assert.equal(args.lines.at(-1), `  Usage: ${synopsis}`);
-+});
+@@ -82,7 +82,7 @@
+     "prepare:publish-assets": "node scripts/prepare-publish-assets.mjs",
+     "build:package": "pnpm build && pnpm package:xcuitest && pnpm prepare:publish-assets",
+     "package:npm": "pnpm build:package && pnpm check:package -- --require-apple-runner",
+-    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build:package && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
++    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build && pnpm prepare:publish-assets && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
+     "ad": "node bin/agent-device.mjs",
+     "bench:android:automation": "node scripts/bench-android-automation.mjs",
+     "bench:help-conformance": "node scripts/help-conformance-bench.mjs",
 ```
 
-**File**: `packages/command-output/src/output/error.ts` (modified, +128/-17)
+**File**: `scripts/release-workspace.mjs` (modified, +58/-15)
 ```diff
-@@ -7,16 +7,19 @@ import {
-   type ErrorCandidateView,
-   type NormalizedError,
- } from '@agent-device/kernel/errors';
-+import { escapeTerminalText } from '@agent-device/kernel/redaction';
- import { readResponseWarnings } from '@agent-device/kernel/success-text';
- import type { OutputReader } from '../output-common.ts';
- import { formatReplayDivergenceReport } from '@agent-device/contracts/replay-divergence-data';
- import { collapseWarningText, pinnedRefText } from '../output-common.ts';
-+import { colorize } from './color.ts';
+@@ -1,6 +1,8 @@
+-import { execFileSync } from 'node:child_process';
++import { execFileSync, spawn } from 'node:child_process';
+ import fs from 'node:fs';
++import os from 'node:os';
+ import path from 'node:path';
++import readline from 'node:readline';
  
- /**
-- * A failure as the CLI prints it on stderr. `summary` is one line that carries the code, the
-- * message, the typed dispatch fact and the Next step, so it stays complete when a caller keeps
-- * only the first or the last line. The writer prints it first and, when any `body` line or
-- * other output follows, prints it again last.
-+ * A failure as the CLI prints it on stderr when stderr is not a terminal. `summary` is one line
-+ * that carries the code, the message, the typed dispatch fact and the Next step, so it stays
-+ * complete when a caller keeps only the first or the last line. The writer prints it first and,
-+ * when any `body` line or other output follows, prints it again last. A terminal gets
-+ * `formatTerminalError` instead.
-  */
- export type HumanErrorView = {
-   summary: string;
-@@ -72,6 +75,124 @@ export function formatHumanError(
-   };
+ const root = process.cwd();
+ const [command, ...options] = process.argv.slice(2);
+@@ -36,7 +38,7 @@ if (command === 'sync') {
+     }
+   }
+   checkInstallHints();
+-  packWorkspacePackages();
++  await packWorkspacePackages();
  }
  
-+type TerminalErrorOptions = {
-+  showDetails?: boolean;
-+  synopsis?: string;
-+  /**
-+   * Style the text with escape codes: a red label, a dim log line, and each registered recovery
-+   * link (see `registerRecoveryLink`) in `next` as an underlined OSC 8 link.
-+   */
-+  styled?: boolean;
-+  /**
-+   * The Next step a person reads in place of the hint, one step or link per line, phrased by the
-+   * caller from typed details. It is the only text that can carry a link. The hint stays the
-+   * machine-readable step in `--json` and in the summary line.
-+   */
-+  next?: string;
-+};
-+
-+// The links a throw site validated, by exact text. Only these become clickable: a URL in server
-+// prose is shown as plain text, so a link never skips the checks its own field passed.
-+const RECOVERY_LINKS = new Set<string>();
-+
-+/** Marks a validated recovery link, such as a setup or top-up page, as safe to make clickable. */
-+export function registerRecoveryLink(url: string): string {
-+  RECOVERY_LINKS.add(url);
-+  return url;
-+}
-+
-+export function isRecoveryLink(text: unknown): text is string {
-+  return typeof text === 'string' && RECOVERY_LINKS.has(text);
-+}
-+
+ /**
+@@ -71,23 +73,64 @@ function syncVersions() {
+   }
+ }
+ 
+-function packWorkspacePackages() {
 +/**
-+ * A failure as a person reads it in a terminal: printed once, as separate lines. `lines` opens
-+ * with `Error:`, then the code, the dispatch fact and `Next:` with each extra hint line (such as a
-+ * link) on its own indented line, then the body. `log` is the `Log:` line, which the writer puts
-+ * last. With `styled`, every line is already escaped for the raw writer.
++ * Each `prepack` builds only its own package, from sources and the root build that are already in
++ * place, so packs run side by side. The bound keeps the builds within the release runner's cores.
 + */
-+export function formatTerminalError(
-+  err: AppError | NormalizedError,
-+  options: TerminalErrorOptions = {},
-+): { lines: string[]; log?: string } {
-+  const normalized = err instanceof AppError ? normalizeError(err) : err;
-+  const candidateViews = readErrorCandidateViews(normalized.details);
-+  const inlineCandidates =
-+    normalized.code === 'AMBIGUOUS_MATCH' ? readInlineCandidates(candidateViews) : undefined;
-+  const dispatched = readDispatchDisclosure(normalized.details);
-+  const reason = readReason(normalized);
-+  const next = nextStepLines(
-+    options.next === undefined ? normalized : { ...normalized, hint: options.next },
-+    dispatched,
-+    inlineCandidates,
-+    options.synopsis,
-+  );
-+  // Server text stays plain: only the recovery step a caller passes in `next` can carry a link.
-+  const style = options.styled ? escapeTerminalText : (line: string) => line;
-+  const stepStyle = options.styled && options.next !== undefined ? styleTerminalLine : style;
-+  const label = options.styled
-+    ? colorize('Error:', ['bold', 'red'], { validateStream: false })
-+    : 'Error:';
-+  const lines = [
-+    `${label} ${style(withFullStop(oneLine(normalized.message)))}`,
-+    style(`Code: ${normalized.code}${reason ? ` (${reason})` : ''}`),
-+    ...(dispatched ? [style(DISPATCH_SENTENCE[dispatched])] : []),
-+    ...next.map((line, index) => stepStyle(index === 0 ? `Next: ${line}` : `  ${line}`)),
-+    ...formatBody(normalized, {
-+      fullMessage: false,
-+      candidateViews: inlineCandidates ? [] : candidateViews,
-+      showDetails: options.showDetails,
-+      withLog: false,
-+    }).map(style),
-+  ];
-+  const log = formatLogLine(normalized);
-+  if (!log) return { lines };
-+  return {
-+    lines,
-+    log: options.styled ? colorize(log, 'dim', { validateStream: false }) : log,
++async function packWorkspacePackages() {
+   const destination = path.join(root, '.tmp', 'release');
+   fs.mkdirSync(destination, { recursive: true });
+-  for (const pkg of publicPackages) {
+-    const tarball = path.join(
+-      destination,
+-      `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
+-    );
+-    if (pkg.directory !== root) {
+-      execFileSync('pnpm', ['pack', '--out', tarball], { cwd: pkg.directory, stdio: 'inherit' });
++  const pending = [...publicPackages];
++  const worker = async () => {
++    for (let pkg = pending.shift(); pkg; pkg = pending.shift()) {
++      await packWorkspacePackage(pkg, destination);
+     }
+-    const packed = JSON.parse(
+-      execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
+-    );
+-    checkPackedIdentity(packed, pkg.manifest.name);
+-    checkPublishedDependencies(packed);
 +  };
-+}
-+
-+/**
-+ * Escapes a line and turns each registered recovery link in it into an underlined OSC 8 link whose
-+ * target is the whole registered URL. A link is a whole whitespace-separated word, optionally
-+ * followed by 
-```
-
-**File**: `packages/kernel/src/errors-code-policy.test.ts` (modified, +1/-0)
-```diff
-@@ -172,6 +172,7 @@ const EXPECTED_HINT_BY_CODE: Record<KnownAppErrorCode, string> = {
-   COMMAND_FAILED: 'Read the diagnostics log for the failing step.',
-   SESSION_NOT_FOUND: 'Run open <app> first, or pass an explicit device selector.',
-   UNAUTHORIZED: 'Refresh daemon metadata and retry the command.',
-+  ACCOUNT_ACTION_REQUIRED: 'Finish the step the cloud account needs, then run the command again.',
-   AMBIGUOUS_MATCH: 'Multiple candidates matched. Narrow the query or pass an exact identifier.',
-   REPLAY_DIVERGENCE:
-     'Repair the step from the divergence report: its screen and selector suggestions.',
-```
-
-**File**: `packages/kernel/src/errors.ts` (modified, +3/-0)
-```diff
-@@ -20,6 +20,7 @@ export const KNOWN_APP_ERROR_CODES = [
-   'COMMAND_FAILED',
-   'SESSION_NOT_FOUND',
-   'UNAUTHORIZED',
-+  'ACCOUNT_ACTION_REQUIRED',
-   'AMBIGUOUS_MATCH',
-   'REPLAY_DIVERGENCE',
-   'REPAIR_SESSION_EXPIRED',
-@@ -873,6 +874,8 @@ function codeRecoveryHint(code: string): string | undefined {
-       return 'This command is part of the planned API but is not implemented yet.';
-     case 'UNAUTHORIZED':
-       return 'Refresh daemon metadata and retry the command.';
-+    case 'ACCOUNT_ACTION_REQUIRED':
-+      return 'Finish the step the cloud account needs, then run the command again.';
-     case 'UNKNOWN':
-       return 'Unexpected internal error. Read the diagnostics log, and report it if the error persists.';
-     default:
-```
-
-**File**: `src/__tests__/cli-cloud-account-cleanup.test.ts` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+import { afterEach, expect, test, vi } from 'vitest';
-+import { runCliCapture } from './cli-capture.ts';
-+import { cloudEnv, connectArgs, stubCloudApi } from './cli-cloud-session.fixtures.ts';
-+
-+afterEach(() => {
-+  vi.unstubAllGlobals();
-+  vi.restoreAllMocks();
-+});
-+
-+test.each([
-+  {
-+    kind: 'setup',
-+    status: 403,
-+    body: {
-+      error: 'setup_required',
-+      message: 'Finish setup before you can start a session.',
-+      setupUrl: 'https://cloud.example/app/settings',
-+    },
-+  },
-+  {
-+    kind: 'balance',
-+    status: 402,
-+    body: {
-+      error: 'insufficient_balance',
-+      shortfallUsdMicros: '500000',
-+      topUpUrl: 'https://cloud.example/app/billing#top-up',
-+    },
-+  },
-+  { kind: 'key limit', status: 402, body: { error: 'key_budget_exceeded' } },
-+  { kind: 'account cap', status: 422, body: { error: 'account_cap_exceeded' } },
-+])(
-+  'a $kind refusal with an unconfirmed cleanup keeps only the cleanup hint in --json',
-+  async ({ status, body }) => {
-+    const env = cloudEnv();
-+    const fetchMock = stubCloudApi();
-+    fetchMock.mockResolvedValueOnce(Response.json(body, { status }));
-+    fetchMock.mockResolvedValue(new Response(null, { status: 503 }));
-+    const refused = await runCliCapture(connectArgs, { env });
-+    const { error } = JSON.parse(refused.stdout);
-+    expect(error.code).toBe('ACCOUNT_ACTION_REQUIRED');
-+    expect(error.details).toMatchObject({ reason: body.error, cleanup: 'unconfirmed' });
-+    expect(error.hint).toBe(
-+      'Run agent-device disconnect --session <name> to end what this connect left. If the hosted broker is still allocating, retry it after a minute; the lease and session also expire on their own.',
-+    );
-+  },
-+);
-+
-+test('a setup refusal without an accepted link keeps the diagnostics hint in --json', async () => {
-+  const env = cloudEnv();
-+  const fetchMock = stubCloudApi();
-+  fetchMock.mockResolvedValueOnce(
-+    Response.json(
-+      {
-+        error: 'setup_required',
-+        message: 'Your team owner needs to finish setup before you can start a session.',
-+      },
-+      { status: 403 },
-+    ),
-+  );
-+  fetchMock.mockResolvedValueOnce(Response.json({ error: 'not_found' }, { status: 404 }));
-+  const refused = await runCliCapture(connectArgs, { env });
-+  const { error } = JSON.parse(refused.stdout);
-+  expect(error.code).toBe('ACCOUNT_ACTION_REQUIRED');
-+  expect(error.hint).toBe('Read the diagnostics log for the failing step.');
-+  expect(error.details).toEqual({ status: 403, reason: 'setup_required', cleanup: 'released' });
-+});
-```
-
-**File**: `src/__tests__/cli-cloud-session-budget.test.ts` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ test.each([
-   fetchMock.mockResolvedValueOnce(Response.json({ error: 'not_found' }, { status: 404 }));
-   const refused = await runCliCapture(cappedArgs, { env });
-   const { error } = JSON.parse(refused.stdout);
--  expect(error.code).toBe('INVALID_ARGS');
-+  expect(error.code).toBe(rejection.status === 422 ? 'INVALID_ARGS' : 'ACCOUNT_ACTION_REQUIRED');
-   expect(error.hint).toEqual(expect.stringMatching(/^(Top up|Raise --max-usd)/));
-   expect(error.details).toEqual({
-     status: rejection.status,
-```
-
----
-
-### Incident Patch 2: `8bb8a669` (2026-12-11)
-**Commit Message**: fix(device): surface inconsistent claim diagnostics and scope undecoded selectors (#5527)
-
-* fix(device): surface inconsistent claim diagnostics and scope undecoded selectors
-
-Fixes #5500
-
-Keep the ADR 0040 fail-closed policy for undecodable device-claim records
-while making diagnostics exhaustive and filtering unrelated undecoded files
-out of scoped selector queries:
-
-- Return concrete decode errors from `decodeStoredDeviceClaimResult` (such as
-  unsupported schemaVersion, invalid claimOwnerKind, or deviceKey mismatch)
-  instead of dropping the reason on non-JSON decode failures.
-- Attach `filePath` and the shared manual recovery note to inspected claims,
-  `device status` (text and `--json`), `device release --stale` refusals, and
-  `DEVICE_IN_USE` conflict errors/hints.
-- Filter undecoded claim records out of scoped selector queries unless their
-  canonical SHA-256 filename matches the requested device id (or its host)
-  under the selected platform; route non-canonical undecodable conflicts to
-  unscoped `agent-device device status`.
-
-* fix(claims): address review diagnostics, host selector parity, and test coverage
-
-- Keep undecodable claim files visible for host-level selector
-
-**File**: `packages/daemon-contracts/src/device-claim-inspection.ts` (modified, +66/-12)
-```diff
-@@ -2,7 +2,9 @@ import fs from 'node:fs';
- import path from 'node:path';
- import type { EnvMap } from '@agent-device/kernel/source-value';
- import {
-+  canonicalDeviceId,
-   devicesOverlap,
-+  hostDeviceIdOf,
-   matchesPlatformSelector,
-   type PlatformSelector,
- } from '@agent-device/kernel/device';
-@@ -16,13 +18,18 @@ import {
- 
- import { isSupersededDaemonOwner } from './daemon-registration.ts';
- import { resolveDeviceClaimRoot } from '@agent-device/host-kit/path-resolution';
--import { decodeStoredDeviceClaim, type DeviceClaim } from './device-claim-record.ts';
-+import { claimFileNameMatchesDeviceSelector } from './device-claim-paths.ts';
-+import { decodeStoredDeviceClaimResult, type DeviceClaim } from './device-claim-record.ts';
-+
-+export const INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE =
-+  'No supported automatic repair; inspect or move this file only after all users stopped.';
- 
- export type DeviceClaimClassification = OwnerLiveness | 'inconsistent' | 'owner-daemon-superseded';
- 
- /** One inspected claim file. */
- export type InspectedDeviceClaim = {
-   fileName: string;
-+  filePath?: string;
-   deviceKey?: string;
-   claim?: DeviceClaim;
-   classification: DeviceClaimClassification;
-@@ -76,7 +83,7 @@ export function readDeviceClaimEntries(
-     .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
-     .map((entry) => readDeviceClaimEntry(path.join(root, entry.name)))
-     .filter((entry): entry is InspectedDeviceClaim => entry !== null)
--    .filter((entry) => matchesClaimSelectors(entry.claim, selectors));
-+    .filter((entry) => matchesClaimSelectors(entry, selectors));
- }
- 
- function claimOwnerPids(entries: readonly InspectedDeviceClaim[]): number[] {
-@@ -104,23 +111,62 @@ function readClaimDirectory(
-     const code = (error as NodeJS.ErrnoException).code;
-     if (code === 'ENOENT' || code === 'ENOTDIR') return { claims: [] };
-     return {
--      claims: [{ fileName: path.basename(root), classification: 'unknown', error: String(error) }],
-+      claims: [
-+        {
-+          fileName: path.basename(root),
-+          filePath: root,
-+          classification: 'unknown',
-+          error: String(error),
-+        },
-+      ],
-     };
-   }
- }
- 
- function matchesClaimSelectors(
--  claim: DeviceClaim | undefined,
-+  entry: InspectedDeviceClaim,
-   selectors: DeviceClaimSelectors,
- ): boolean {
--  if (!claim) return true;
-+  const claim = entry.claim;
-+  if (!claim) return matchesUndecodedClaimSelectors(entry.fileName, selectors);
-   return [
-     matchesClaimId(claim, selectors.udid ?? selectors.serial),
-     matchesClaimDevice(claim, selectors.device),
-     matchesClaimPlatform(claim, selectors.platform),
-   ].every(Boolean);
- }
- 
-+/**
-+ * Unscoped queries keep every undecodable/unreadable claim visible. Scoped queries match an
-+ * undecoded record when its canonical SHA-256 filename proves it belongs to the selected device
-+ * (or, for an app/web-session selector, its host) under the requested platform. Host-level
-+ * selectors on platforms that host scoped devices (`macos`, `apple`, `web`) also keep undecodable
-+ * files visible because SHA-256 filenames cannot rule out an undecodable `:app:` / `:session:`
-+ * claim on that host, matching `devicesOverlap` and fail-closed host acquisition.
-+ */
-+function matchesUndecodedClaimSelectors(
-+  fileName: string,
-+  selectors: DeviceClaimSelectors,
-+): boolean {
-+  const hasSelector = Boolean(
-+    selectors.platform || selectors.device || selectors.udid || selectors.serial,
-+  );
-+  if (!hasSelector) return true;
-+  const expectedId = selectors.udid ?? selectors.serial ?? selectors.device;
-+  if (!expectedId) return false;
-+  if (selectors.device && selectors.device !== expectedId) return false;
-+  if (claimFileNameMatchesDeviceSelector(fileName, expectedId, selectors.platform)) return true;
-+  const canonicalId = canonicalDeviceId(expectedId);
-+  return (
-+    platformSelectorCanHostScopedDevices(selectors.platform) &&
-+    hostDeviceIdOf(canonicalId) === canonicalId
-+  );
-+}
-+
-+function platformSelectorCanHostScopedDevices(platform: PlatformSelector | undefined): boolean {
-+  return platform === 'macos' || platform === 'apple' || platform === 'web';
-+}
-+
- /** A host selector also matches its app devices' claims, and an app device selector its host's. */
- function matchesClaimId(claim: DeviceClaim, expectedId: string | undefined): boolean {
-   return !expectedId || devicesOverlap(claim.device.id, expectedId);
-@@ -175,31 +221,39 @@ export async function classifyDeviceClaimEntries(
- export function readDeviceClaimEntry(filePath: string): InspectedDeviceClaim | null {
-   const fileName = path.basename(filePath);
-   try {
--    return inspectClaimContents(fileName, fs.readFileSync(filePath, 'utf8'));
-+    return inspectClaimContents(fileName, filePath, fs.readFileSync(filePath, 'utf8'));
-   } catch (error) {
-     const code = (error as NodeJS.ErrnoException).code;
-     if (code === 'ENOENT' || code === 'ENOTDIR') return null;
-     return {
-    
-```
-
-**File**: `packages/daemon-contracts/src/device-claim-paths.test.ts` (modified, +35/-1)
-```diff
-@@ -1,7 +1,11 @@
- import path from 'node:path';
- import { expect, test, vi } from 'vitest';
- import { deviceClaimFilePath } from '@agent-device/test-kit';
--import { resolveDeviceClaimPath } from './device-claim-paths.ts';
-+import {
-+  claimFileNameMatchesDeviceSelector,
-+  deviceClaimFileName,
-+  resolveDeviceClaimPath,
-+} from './device-claim-paths.ts';
- 
- const DEVICE_KEYS = ['local:android:none:emulator-5554', 'local:ios:ios:ABCD-1234'];
- 
-@@ -19,3 +23,33 @@ test('the restated path follows the claims directory override like the resolver'
-     expect(path.isAbsolute(deviceClaimFilePath(key))).toBe(true);
-   }
- });
-+
-+test('claimFileNameMatchesDeviceSelector matches canonical hashes and excludes unrelated files', () => {
-+  const androidFile = deviceClaimFileName('local:android:none:emulator-5554');
-+  const macHostFile = deviceClaimFileName('local:apple:macos:host-mac');
-+  const webHostFile = deviceClaimFileName('local:web:none:chrome');
-+  const iosFile = deviceClaimFileName('local:apple:ios:SIM-1');
-+
-+  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-5554', undefined)).toBe(true);
-+  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-5554', 'android')).toBe(true);
-+  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-5554', 'ios')).toBe(false);
-+  expect(claimFileNameMatchesDeviceSelector(androidFile, 'emulator-9999', 'android')).toBe(false);
-+  expect(claimFileNameMatchesDeviceSelector('corrupt.json', 'emulator-5554', 'android')).toBe(
-+    false,
-+  );
-+
-+  expect(claimFileNameMatchesDeviceSelector(iosFile, 'SIM-1', 'ios')).toBe(true);
-+  expect(claimFileNameMatchesDeviceSelector(iosFile, 'SIM-1', 'apple')).toBe(true);
-+  expect(claimFileNameMatchesDeviceSelector(iosFile, 'SIM-1', 'macos')).toBe(false);
-+
-+  // An undecodable host claim also blocks an app or web-session device on that host.
-+  expect(
-+    claimFileNameMatchesDeviceSelector(macHostFile, 'host-mac:app:com.Example.App', 'macos'),
-+  ).toBe(true);
-+  expect(claimFileNameMatchesDeviceSelector(webHostFile, 'chrome:session:p_checkout', 'web')).toBe(
-+    true,
-+  );
-+  expect(
-+    claimFileNameMatchesDeviceSelector(webHostFile, 'chrome:session:p_checkout', 'macos'),
-+  ).toBe(false);
-+});
-```
-
-**File**: `packages/daemon-contracts/src/device-claim-paths.ts` (modified, +55/-2)
-```diff
-@@ -3,12 +3,38 @@ import crypto from 'node:crypto';
- import path from 'node:path';
- import type { EnvMap } from '@agent-device/kernel/source-value';
- import {
-+  canonicalDeviceId,
-+  hostDeviceIdOf,
-+  matchesPlatformSelector,
-+  PLATFORMS,
-   type AppleOS,
-   type DeviceIdentity,
-   type DeviceInfo,
-   type Platform,
-+  type PlatformSelector,
- } from '@agent-device/kernel/device';
- 
-+const ALL_APPLE_OS: Readonly<Record<AppleOS, true>> = {
-+  ios: true,
-+  ipados: true,
-+  tvos: true,
-+  watchos: true,
-+  visionos: true,
-+  macos: true,
-+};
-+
-+const LOCAL_CLAIM_PLATFORM_COMBINATIONS: readonly Readonly<{
-+  platform: Platform;
-+  appleOs?: AppleOS;
-+}>[] = [
-+  ...PLATFORMS.filter((platform) => platform !== 'apple').map((platform) => ({ platform })),
-+  { platform: 'apple' },
-+  ...(Object.keys(ALL_APPLE_OS) as AppleOS[]).map((appleOs) => ({
-+    platform: 'apple' as const,
-+    appleOs,
-+  })),
-+];
-+
- export function canonicalLocalDeviceKey(device: DeviceInfo | DeviceIdentity): string {
-   return formatLocalDeviceKey(
-     'family' in device ? device.family : device.platform,
-@@ -25,7 +51,34 @@ function formatLocalDeviceKey(
-   return `local:${platform}:${appleOs ?? 'none'}:${id}`;
- }
- 
--export function resolveDeviceClaimPath(deviceKey: string, env: EnvMap): string {
-+export function deviceClaimFileName(deviceKey: string): string {
-   const hash = crypto.createHash('sha256').update(deviceKey).digest('hex');
--  return path.join(resolveDeviceClaimRoot(env), `${hash}.json`);
-+  return `${hash}.json`;
-+}
-+
-+export function resolveDeviceClaimPath(deviceKey: string, env: EnvMap): string {
-+  return path.join(resolveDeviceClaimRoot(env), deviceClaimFileName(deviceKey));
-+}
-+
-+/**
-+ * Whether `fileName` is the canonical SHA-256 claim filename of `deviceId` (or, for a host-scoped
-+ * app/web device, its host) under any platform matching `platformSelector`.
-+ */
-+export function claimFileNameMatchesDeviceSelector(
-+  fileName: string,
-+  deviceId: string,
-+  platformSelector: PlatformSelector | undefined,
-+): boolean {
-+  const canonicalId = canonicalDeviceId(deviceId);
-+  const hostId = hostDeviceIdOf(canonicalId);
-+  const candidateIds = hostId === canonicalId ? [canonicalId] : [canonicalId, hostId];
-+  return LOCAL_CLAIM_PLATFORM_COMBINATIONS.some(
-+    (entry) =>
-+      matchesPlatformSelector(entry, platformSelector) &&
-+      candidateIds.some(
-+        (candidateId) =>
-+          deviceClaimFileName(formatLocalDeviceKey(entry.platform, entry.appleOs, candidateId)) ===
-+          fileName,
-+      ),
-+  );
- }
-```
-
-**File**: `packages/daemon-contracts/src/device-claim-record.test.ts` (modified, +150/-34)
-```diff
-@@ -1,5 +1,5 @@
- import { expect, test } from 'vitest';
--import { decodeStoredDeviceClaim } from './device-claim-record.ts';
-+import { decodeStoredDeviceClaimResult } from './device-claim-record.ts';
- 
- const DEVICE_KEY = 'local:android:none:emulator-5554';
- 
-@@ -40,14 +40,14 @@ function currentClaim(overrides: Record<string, unknown> = {}): Record<string, u
- 
- test('v1, v2, and v3 records decode to the process-owned claim with its process principal intact', () => {
-   for (const raw of [legacyClaim(), v2Claim(), currentClaim()]) {
--    const record = decodeStoredDeviceClaim(raw);
--    expect(record).not.toBeNull();
--    if (!record) throw new Error('expected process-owned');
--    expect(record.schemaVersion).toBe(3);
--    expect(record.session).toBe('work');
--    expect(record.ownerPid).toBe(4242);
--    expect(record.ownerToken).toBe('token');
--    expect(record.transientCommand).toBeUndefined();
-+    const decoded = decodeStoredDeviceClaimResult(raw);
-+    expect(decoded.ok).toBe(true);
-+    if (!decoded.ok) throw new Error(`expected process-owned: ${decoded.error}`);
-+    expect(decoded.claim.schemaVersion).toBe(3);
-+    expect(decoded.claim.session).toBe('work');
-+    expect(decoded.claim.ownerPid).toBe(4242);
-+    expect(decoded.claim.ownerToken).toBe('token');
-+    expect(decoded.claim.transientCommand).toBeUndefined();
-   }
- });
- 
-@@ -60,47 +60,163 @@ test('a migrated record normalizes to the current schema and states no claim kin
-     legacyClaim({ session: 'transient:install' }),
-     v2Claim({ session: 'transient:install' }),
-   ]) {
--    const record = decodeStoredDeviceClaim(raw);
--    expect(record).not.toBeNull();
--    if (!record) throw new Error('expected a decoded claim');
--    expect(record.schemaVersion).toBe(3);
--    expect(record.session).toBe('transient:install');
--    expect(record.claimOwnerKind).toBe('unstated');
--    expect(record.transientCommand).toBeUndefined();
-+    const decoded = decodeStoredDeviceClaimResult(raw);
-+    expect(decoded.ok).toBe(true);
-+    if (!decoded.ok) throw new Error(`expected a decoded claim: ${decoded.error}`);
-+    expect(decoded.claim.schemaVersion).toBe(3);
-+    expect(decoded.claim.session).toBe('transient:install');
-+    expect(decoded.claim.claimOwnerKind).toBe('unstated');
-+    expect(decoded.claim.transientCommand).toBeUndefined();
-   }
- });
- 
- // A current record states its kind, and the kind fields have to agree. An open session may
- // legitimately be named after a command; a malformed kind fails the record closed.
- test('a current-version claim kind comes only from its stored fields', () => {
--  const named = decodeStoredDeviceClaim(currentClaim({ session: 'transient:install' }));
--  expect(named).not.toBeNull();
--  if (!named) throw new Error('expected a decoded claim');
--  expect(named.claimOwnerKind).toBe('open-session');
--  expect(named.transientCommand).toBeUndefined();
-+  const named = decodeStoredDeviceClaimResult(currentClaim({ session: 'transient:install' }));
-+  expect(named.ok).toBe(true);
-+  if (!named.ok) throw new Error(`expected a decoded claim: ${named.error}`);
-+  expect(named.claim.claimOwnerKind).toBe('open-session');
-+  expect(named.claim.transientCommand).toBeUndefined();
- 
--  const scoped = decodeStoredDeviceClaim(
-+  const scoped = decodeStoredDeviceClaimResult(
-     currentClaim({ claimOwnerKind: 'transient-command', transientCommand: 'install' }),
-   );
--  expect(scoped).not.toBeNull();
--  if (!scoped) throw new Error('expected a decoded claim');
--  expect(scoped.claimOwnerKind).toBe('transient-command');
--  expect(scoped.transientCommand).toBe('install');
-+  expect(scoped.ok).toBe(true);
-+  if (!scoped.ok) throw new Error(`expected a decoded claim: ${scoped.error}`);
-+  expect(scoped.claim.claimOwnerKind).toBe('transient-command');
-+  expect(scoped.claim.transientCommand).toBe('install');
- 
--  expect(decodeStoredDeviceClaim(currentClaim({ transientCommand: 'install' }))).toBeNull();
-+  expect(decodeStoredDeviceClaimResult(currentClaim({ transientCommand: 'install' }))).toEqual({
-+    ok: false,
-+    error: 'non-transient claim must not specify transientCommand',
-+  });
-   expect(
--    decodeStoredDeviceClaim(
-+    decodeStoredDeviceClaimResult(
-       currentClaim({ claimOwnerKind: 'transient-command', transientCommand: '' }),
-     ),
--  ).toBeNull();
--  expect(decodeStoredDeviceClaim(currentClaim({ claimOwnerKind: 'bogus' }))).toBeNull();
-+  ).toEqual({
-+    ok: false,
-+    error: 'transient-command claim is missing transientCommand',
-+  });
-+  expect(decodeStoredDeviceClaimResult(currentClaim({ claimOwnerKind: 'bogus' }))).toEqual({
-+    ok: false,
-+    error: 'unsupported claimOwnerKind "bogus"',
-+  });
- });
- 
--test('a record of an unknown schema version is unreadable', () => {
-+test('a record of an unknown schema version or mismatched key reports a concrete decode error', () => {
-   // A future-schema record carrying a whole process principal is still not migrated into a claim.
-   for (const schemaVersion of [0,
-```
-
-**File**: `packages/daemon-contracts/src/device-claim-record.ts` (modified, +124/-41)
-```diff
-@@ -78,40 +78,58 @@ export function ownershipFromClaim(claim: DeviceClaim): DeviceClaimSessionOwners
-   };
- }
- 
-+export type StoredDeviceClaimDecodeResult =
-+  | { ok: true; claim: DeviceClaim }
-+  | { ok: false; error: string };
-+
- /**
-  * Every stored record normalizes to the current schema so that a renewal or an abandon can write a
-  * decoded claim back without changing its shape. A v1/v2 record has no kind field, and the session
-  * label cannot supply one, so it decodes as `unstated`: it keeps its full principal for clearing,
-  * reconciliation, and stale settlement, and states no ownership kind.
-  */
--export function decodeStoredDeviceClaim(value: unknown): DeviceClaim | null {
--  if (!isRecord(value)) return null;
-+export function decodeStoredDeviceClaimResult(value: unknown): StoredDeviceClaimDecodeResult {
-+  if (!isRecord(value)) return { ok: false, error: 'claim record must be a JSON object' };
-   if (value.schemaVersion === DEVICE_CLAIM_SCHEMA_VERSION) return decodeCurrentClaim(value);
-   if (value.schemaVersion === 2) return decodeClaimBody(value, 'unstated');
-   if (value.schemaVersion === 1) return migrateLegacyClaim(value);
--  return null;
-+  return {
-+    ok: false,
-+    error: `unsupported claim schemaVersion ${JSON.stringify(value.schemaVersion)} (supported: 1, 2, ${DEVICE_CLAIM_SCHEMA_VERSION})`,
-+  };
- }
- 
- /**
-  * A current record states its kind, and the two kind fields have to agree: a command claim names
-  * its command, any other kind names none. Anything else fails the record closed rather than
-  * guessing which owner a session label suggests.
-  */
--function decodeCurrentClaim(raw: Record<string, unknown>): DeviceClaim | null {
-+function decodeCurrentClaim(raw: Record<string, unknown>): StoredDeviceClaimDecodeResult {
-   const { claimOwnerKind, transientCommand } = raw;
--  if (!isKnownOwnerKind(claimOwnerKind)) return null;
-+  if (!isKnownOwnerKind(claimOwnerKind)) {
-+    return {
-+      ok: false,
-+      error: `unsupported claimOwnerKind ${JSON.stringify(claimOwnerKind)}`,
-+    };
++  const concurrency = Math.min(3, os.availableParallelism());
++  // A failed pack stops its worker only; the others finish their current pack before all failures
++  // are reported together, so no build is still writing when this process exits.
++  const results = await Promise.allSettled(Array.from({ length: concurrency }, worker));
++  const failures = results.filter((result) => result.status === 'rejected');
++  if (failures.length > 0) {
++    throw new Error(failures.map((failure) => String(failure.reason?.message)).join('\n'), {
++      cause: failures.map((failure) => failure.reason),
++    });
 +  }
-   const unleasedLocal =
-     claimOwnerKind !== 'unstated' && raw.unleasedLocal === true
-       ? { unleasedLocal: true as const }
-       : {};
-   if (claimOwnerKind === 'transient-command') {
--    if (!isNonEmptyString(transientCommand)) return null;
--    const claim = decodeClaimBody(raw, claimOwnerKind);
--    return claim ? { ...claim, ...unleasedLocal, transientCommand } : null;
-+    if (!isNonEmptyString(transientCommand)) {
-+      return { ok: false, error: 'transient-command claim is missing transientCommand' };
++}
++
++async function packWorkspacePackage(pkg, destination) {
++  const tarball = path.join(
++    destination,
++    `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
++  );
++  if (pkg.directory !== root) {
++    await runPrefixed(pkg.manifest.name, 'pnpm', ['pack', '--out', tarball], pkg.directory);
+   }
++  const packed = JSON.parse(
++    execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
++  );
++  checkPackedIdentity(packed, pkg.manifest.name);
++  checkPublishedDependencies(packed);
++}
++
++/** Streams each output line as it arrives, labeled with the package, to the stream it came on. */
++function runPrefixed(label, command, args, cwd) {
++  return new Promise((resolve, reject) => {
++    const child = spawn(command, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
++    for (const [source, sink] of [
++      [child.stdout, process.stdout],
++      [child.stderr, process.stderr],
++    ]) {
++      readline
++        .createInterface({ input: source, crlfDelay: Infinity })
++        .on('line', (line) => sink.write(`[${label}] ${line}\n`));
 +    }
-+    const decoded = decodeClaimBody(raw, claimOwnerKind);
-+    return decoded.ok
-+      ? { ok: true, claim: { ...decoded.claim, ...unleasedLocal, transientCommand } }
-+      : decoded;
-   }
--  if (transientCommand !== undefined) return null;
--  const claim = decodeClaimBody(raw, claimOwnerKind);
--  return claim ? { ...claim, ...unleasedLocal } : null;
-+  if (transientCommand !== undefined) {
-+    return { ok: false, error: 'non-transient claim must not specify transientCommand' };
-+  }
-+  const decoded = decodeClaimBody(raw, claimOwnerKind);
-+  return decoded.ok ? { ok: true, claim: { ...decoded.claim, ...unleasedLocal } } : decoded;
++    child.once('error', reject);
++    child.once('close', (code, signal) => {
++      if (code === 0) resolve();
++      else reject(new Error(`Packing ${label} failed (${signal ?? `exit ${code}`}).`));
++    });
++  });
  }
  
- function isKnownOwnerKind(value: unknown): value is DeviceClaimOwnerKind {
-@@ -123,19 +141,32 @@ function isKnownOwnerKind(value: unknown): value is DeviceClaimOwnerKind {
- function decodeClaimBody(
-   raw: Record<string, unknown>,
-   claimOwnerKind: DeviceClaimOwnerKind,
--): DeviceClaim | null {
--  if (!isRecord(raw.device) || !isNonEmptyString(raw.device.name)) return null;
-+): StoredDeviceClaimDecodeResult {
-+  if (!isRecord(raw.device) || !isNonEmptyString(raw.device.name)) {
-+    return { ok: false, error: 'claim record is missing a valid device object or device name' };
-+  }
-   const identity = decodeDeviceIdentity(raw.device);
--  return identity ? decodeClaimFields(raw, identity, raw.device.name, claimOwnerKind) : null;
-+  return identity
-+    ? decodeClaimFields(raw, identity, raw.device.name, claimOwnerKind)
-+    : { ok: false, error: 'claim record has an invalid device identity' };
- }
- 
- /** Released schema-v1 claims differ only in device shape; they state no claim kind. */
--function migrateLegacyClaim(raw: Record<string, unknown>): DeviceClaim | null {
--  if (!isRecord(raw.device)) return null;
-+function migrateLegacyClaim(raw: Record<string, unknown>): StoredDeviceClaimDecodeResult {
-+  if (!isRecord(raw.device)) {
-+    return { ok: false, error: 'claim record is missing a valid device object' };
-+  }
-   const legacy = raw.device;
-   const name = legacy.name;
--  if (!isNonEmptyString(name)) return null;
--  if (!isPublicPlatform(legacy.platform)) return null;
-+  if (!isNonEmptyString(name)) {
-+    return { ok: false, error: 'claim record is missing a valid device name' };
-+  }
-+  if (!isPublicPlatform(legacy.platform)) {
-+    return {
-+      ok: false,
-+      error: `unsupported legacy device platform ${JSON.stringify(legac
+ function checkPublishedDependencies(packed) {
 ```
 
-**File**: `packages/daemon-contracts/src/device-claims-host-scan.test.ts` (modified, +1/-0)
+**File**: `test/ci/release-workflow.test.ts` (modified, +61/-2)
 ```diff
-@@ -105,6 +105,7 @@ async function seedForeignClaim(
-   fs.writeFileSync(file, JSON.stringify({ ...stored, ...owner }));
-   return {
-     fileName: path.basename(file),
-+    filePath: file,
-     deviceKey,
-     claim: { ...stored, ...owner },
-     classification,
-```
-
-**File**: `packages/daemon-contracts/src/device-claims.ts` (modified, +9/-1)
-```diff
-@@ -52,9 +52,13 @@ import {
- } from './device-claim-settlement.ts';
- import { withDeviceClaimLock, writeDeviceClaim } from './device-claim-store.ts';
- 
--export { canonicalLocalDeviceKey } from './device-claim-paths.ts';
-+export {
-+  canonicalLocalDeviceKey,
-+  claimFileNameMatchesDeviceSelector,
-+} from './device-claim-paths.ts';
- export { withDeviceClaimLockHeld } from './device-claim-store.ts';
- export {
-+  INCONSISTENT_DEVICE_CLAIM_RECOVERY_NOTE,
-   deviceClaimOwnerCannotRelease,
-   deviceClaimRefusalReason,
-   deviceClaimRequiresStaleInspection,
-@@ -574,9 +578,11 @@ export function deviceClaimIdentity(device: DeviceInfo): DeviceIdentity {
-  */
- export type DeviceClaimStaleReleaseOutcome = {
-   fileName: string;
-+  filePath?: string;
-   classification: DeviceClaimClassification;
-   status: 'released' | 'retained' | 'refused' | 'changed';
-   reason?: string;
-+  error?: string;
-   deviceKey?: string;
-   device?: DeviceClaim['device'];
-   session?: string;
-@@ -610,7 +616,9 @@ async function releaseInspectedStaleClaim(
-   const claim = entry.claim;
-   const base = {
-     fileName: entry.fileName,
-+    ...(entry.filePath ? { filePath: entry.filePath } : {}),
-     classification: entry.classification,
-+    ...(entry.error ? { error: entry.error } : {}),
-     ...(entry.deviceKey ? { deviceKey: entry.deviceKey } : {}),
-     ...(claim
-       ? {
-```
-
-**File**: `packages/daemon/src/resources/device/__tests__/device-claim-admission.test.ts` (modified, +6/-0)
-```diff
-@@ -712,6 +712,12 @@ test('an ordinary owner is refused for an unknown-schema claim record, not waved
-   expect(error.code).toBe('DEVICE_IN_USE');
-   expect(error.details?.reason).toBe('DEVICE_CLAIM_OWNER_UNCERTAIN');
-   expect(error.details?.classification).toBe('inconsistent');
-+  expect(error.details?.filePath).toBe(claimPath);
-+  expect(error.details?.decodeError).toBe('unsupported claim schemaVersion 4 (supported: 1, 2, 3)');
-+  expect(error.details?.manualRecovery).toContain('No supported automatic repair');
-+  expect(String(error.details?.hint)).toContain(claimPath);
-+  expect(String(error.details?.hint)).toContain('unsupported claim schemaVersion 4');
-+  expect(String(error.details?.hint)).toContain('No supported automatic repair');
-   await admission[Symbol.asyncDispose]();
-   expect(fs.readFileSync(claimPath, 'utf8')).toBe(record);
+@@ -247,9 +247,68 @@ test.each([
+   expect(readWorkflow(file).jobs[name]?.['cache-mode']).toBe('none');
  });
+ 
+-test('release publication follows the build directly', () => {
++test('release publication follows the build and the Apple runner compile', () => {
+   expect(workflow.jobs.build?.needs).toEqual(['plan', 'sign-helpers']);
+-  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build']);
++  expect(workflow.jobs['compile-apple-runners']?.needs).toBe('plan');
++  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build', 'compile-apple-runners']);
++});
++
++// Build and the Apple runner compile run scripts from the planned source, which can be the 0.22
++// branch, while this release.yml comes from main. They may call only package scripts that every
++// supported source branch declares. A new name here first has to land on each of those branches.
++const CROSS_BRANCH_PACKAGE_SCRIPTS = ['release:prepare', 'package:xcuitest'];
++
++test('planned-source jobs call only package scripts every source branch declares', () => {
++  const pnpmScripts = (job: string) =>
++    (workflow.jobs[job]?.steps ?? []).flatMap((step) =>
++      [...(step.run ?? '').matchAll(/\bpnpm (?:run )?([\w:-]+)/g)].map(([, name]) => name),
++    );
++  expect(pnpmScripts('build')).toEqual(['release:prepare']);
++  expect(pnpmScripts('compile-apple-runners')).toEqual(['package:xcuitest']);
++  for (const name of [...pnpmScripts('build'), ...pnpmScripts('compile-apple-runners')]) {
++    expect(CROSS_BRANCH_PACKAGE_SCRIPTS).toContain(name);
++  }
++});
++
++// On main the two jobs split what `build:package` compiles, so a release still compiles the Apple
++// runner and builds every package.
++test('main splits the package build between Build and the Apple runner compile', () => {
++  const scripts = (
++    JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
++      scripts: Record<string, string>;
++    }
++  ).scripts;
++  for (const name of CROSS_BRANCH_PACKAGE_SCRIPTS) expect(scripts[name]).toBeTruthy();
++  const prepare = scripts['release:prepare']!.split(' && ');
++  expect(prepare).not.toContain('pnpm package:xcuitest');
++  for (const step of scripts['build:package']!.split(' && ')) {
++    if (step !== 'pnpm package:xcuitest') expect(prepare).toContain(step);
++  }
++});
++
++test('the Apple runner compile runs the planned source on a GitHub-hosted runner without secrets', () => {
++  const job = workflow.jobs['compile-apple-runners'];
++  expect(job?.['runs-on']).toBe('macos-26');
++  expect(job?.['cache-mode']).toBe('none');
++  expect(job?.permissions).toEqual({ contents: 'read' });
++  expect(job?.environment).toBeUndefined();
++  expect(secretsOf(job ?? {})).toEqual([]);
++  const checkout = job?.steps?.find((step) => step.uses?.startsWith('actions/checkout@'));
++  expect(checkout?.with?.ref).toBe('${{ needs.plan.outputs.commit }}');
++  const setup = job?.steps?.find((step) => step.uses === './.github/actions/setup-node-pnpm');
++  expect(setup?.with?.['cache-store']).toBe('false');
++});
++
++test('the site redeploy waits on the npm document the site build reads', () => {
++  const site = fs.readFileSync(
++    path.join(repoRoot, 'website/src/pages/.well-known/mcp.json.ts'),
++    'utf8',
++  );
++  expect(site).toContain("'https://registry.npmjs.org/agent-device/latest'");
++  const wait = workflow.jobs['redeploy-site']?.steps?.find((step) =>
++    step.name?.startsWith('Wait for npm'),
++  );
++  expect(wait?.run).toContain('https://registry.npmjs.org/agent-device/latest');
+ });
+ 
+ test('the release build uses a GitHub-hosted runner and restores no dependency cache', () => {
 ```
 
 ---
 
-### Incident Patch 3: `4b3dad32` (2026-12-10)
-**Commit Message**: fix(daemon-client): name the legacy daemon.lock in the registration hint (#5497)
+### Incident Patch 2: `4ba7d88e` (2026-12-12)
+**Commit Message**: test(daemon-client): let the startup-timeout teardown observe the child's exit (#5559)
 
-* fix(daemon-client): name the legacy daemon.lock in the registration hint
+The timeout row jumps a stubbed clock past the startup deadline, and the
+mocked sleep advanced that clock without yielding real time. The SIGKILL
+exit wait (1000 ms, 100 ms polls) therefore ran its whole budget in well
+under a millisecond on Linux, where each poll is a /proc read. A loaded
+runner that had not yet delivered SIGKILL reported exit-timeout, and the
+retirement came back retained instead of retired.
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+After the jump, the pause now waits for the child's exit event before the
+fake clock moves, so the budget can no longer elapse before delivery.
 
-* fix(daemon-client): keep the legacy lock hint module-private
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-* fix(daemon-client): inspect a legacy lock on the startup path
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: 赵桂雄 <[REDACTED_EMAIL]>
-Co-authored-by: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-metadata.test.ts` (modified, +40/-4)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +4/-1)
 ```diff
-@@ -12,6 +12,7 @@ import {
-   readRegisteredDaemon,
-   type DaemonInfo,
- } from '../daemon-client-metadata.ts';
-+import { daemonRegistrationUnprovenError } from '../daemon-lifecycle-errors.ts';
- import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
- 
- const processTools = vi.hoisted(() => [] as string[]);
-@@ -119,12 +120,47 @@ test('unproven ownership is refused before nullable or required record lookup',
-   const [stateDir] = scratchStateDir();
-   const paths = resolveDaemonPaths(stateDir);
-   fs.writeFileSync(paths.lockPath, 'not a lock directory');
--  const unproven = (error: unknown) =>
--    error instanceof AppError &&
--    error.details?.reason === 'daemon_registration_unproven' &&
--    error.details?.stateDir === stateDir;
-+  const unproven = (error: unknown) => {
-+    if (!(error instanceof AppError)) return false;
-+    assert.equal(error.details?.reason, 'daemon_registration_unproven');
-+    assert.equal(error.details?.stateDir, stateDir);
-+    const inspection = error.details?.inspection as { reason?: string } | undefined;
-+    assert.equal(inspection?.reason, 'non-directory');
-+    const hint = String(error.details?.hint ?? '');
-+    assert.match(hint, /legacy lock file/);
-+    assert.ok(hint.includes(path.basename(paths.lockPath)));
-+    assert.ok(hint.includes('daemon.reclaim.lock'));
-+    return true;
-+  };
-   await assert.rejects(readRegisteredDaemon(paths), unproven);
-   await assert.rejects(readRegisteredDaemon(paths, { required: true }), unproven);
-+  assert.equal(fs.readFileSync(paths.lockPath, 'utf8'), 'not a lock directory');
-+});
-+
-+test('an unproven lock directory without an owner keeps the generic startup hint', async () => {
-+  const [stateDir] = scratchStateDir();
-+  const paths = resolveDaemonPaths(stateDir);
-+  fs.mkdirSync(paths.lockPath);
-+  await assert.rejects(readRegisteredDaemon(paths), (error: unknown) => {
-+    if (!(error instanceof AppError)) return false;
-+    assert.equal(error.details?.reason, 'daemon_registration_unproven');
-+    const hint = String(error.details?.hint ?? '');
-+    assert.match(hint, /Daemon startup did not establish a reachable owner/);
-+    assert.doesNotMatch(hint, /legacy lock file/);
-+    return true;
-+  });
-+});
-+
-+test('the startup path inspects a legacy lock when no inspection is supplied', () => {
-+  const [stateDir] = scratchStateDir();
-+  const paths = resolveDaemonPaths(stateDir);
-+  fs.writeFileSync(paths.lockPath, 'not a lock directory');
-+
-+  const error = daemonRegistrationUnprovenError(paths);
-+
-+  assert.match(String(error.details?.hint ?? ''), /legacy lock file/);
-+  const inspection = error.details?.inspection as { reason?: string } | undefined;
-+  assert.equal(inspection?.reason, 'non-directory');
- });
- 
- test('present invalid or unreadable metadata never admits a new daemon', async () => {
+@@ -239,11 +239,14 @@ test.for(['early exit', 'timeout'] as const)(
+       ]),
+     );
+     pause.mockImplementation(async (ms) => {
++      assert.ok(paths && child);
+       if (advanced) {
++        // Past the deadline, every wait is the teardown's wait for this child to leave. The fake
++        // clock moves only after the exit lands, or a SIGKILL budget elapses before delivery.
++        await child.exited;
+         now += ms;
+         return;
+       }
+-      assert.ok(paths && child);
+       await awaitFile(path.join(paths.baseDir, 'registration-held'));
+       if (failure === 'early exit') {
+         process.kill(child.pid, 'SIGTERM');
 ```
 
-**File**: `packages/daemon-client/src/daemon-lifecycle-errors.ts` (modified, +22/-3)
+---
+
+### Incident Patch 3: `28c91698` (2026-12-13)
+**Commit Message**: fix(maestro): lock no device for replays whose flow needs none (#5584)
+
+* fix(maestro): lock no device for replays whose flow needs none
+
+A Maestro replay with `--platform ios` resolved an advisory lock device
+during request binding even when its flow touched no device, so macOS
+hosts ran the simctl, xctrace, and devicectl inventory inside the replay
+deadline. The replay backend now reports `needsDevice` from source
+inspection, and request binding locks only the session when it is false.
+
+The package smoke drops its failing `xcrun` stub and runs the real path.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(maestro): apply device-free replay inspection to resume and bound sessions
+
+Source inspection now takes the request's platform and bundled flows, and
+reuses the compiler's static runFlow decision: a branch the selected
+platform or a constant condition omits no longer counts, and a bundled
+include is inspected instead of counted as a device step.
+
+Request binding applies an explicit `needsDevice: false` to a Maestro
+resume and to a replay on a bound session too. A bound session keeps its
+device id for the identity recheck, and a replay capture takes the bound
+device lo
+
+**File**: `packages/contracts/src/replay-backend.ts` (modified, +18/-1)
 ```diff
-@@ -1,7 +1,7 @@
+@@ -137,6 +137,19 @@ export type ReplaySourceInspection = Readonly<{
+   title: string | undefined;
+   /** A static app target the entry resolves to, for advisory device binding. */
+   appTarget: string | undefined;
++  /**
++   * False when no step a run of the source can take reaches a device; request binding then locks
++   * none. Without a request, steps that depend on its platform or bundled includes count.
++   */
++  needsDevice: boolean;
++}>;
++
++/** What request binding knows of a replay before it runs, for a request-aware inspection. */
++export type ReplaySourceInspectionRequest = Readonly<{
++  /** The platform the request selects, when it names one. */
++  platform: CommandFlags['platform'];
++  /** Reads a flow file the request carries, by resolved path. */
++  readSource: ReplayOptionalSourceReader;
+ }>;
+ 
+ /** Read a flow file or report that it is unavailable. */
+@@ -168,7 +181,11 @@ export type ReplayBackend<TId extends string = string> = Readonly<{
+     readSource: ReplayOptionalSourceReader;
+   }): Record<string, string>;
+   /** Reads title/app-target metadata from one source, without running it. Throws on an invalid flow. */
+-  inspectSource(source: string, sourcePath: string): ReplaySourceInspection;
++  inspectSource(
++    source: string,
++    sourcePath: string,
++    request?: ReplaySourceInspectionRequest,
++  ): ReplaySourceInspection;
+   /** Runs one replay through the backend's engine, owning no session or wire state. */
+   runReplay(command: ReplayBackendCommand): Promise<DaemonResponse>;
+   /** Converts a native `.ad` action list into the backend's own script format. */
+```
+
+**File**: `packages/daemon/src/server/__tests__/replay-device-selection.test.ts` (modified, +7/-4)
+```diff
+@@ -1,4 +1,5 @@
+ import { test, expect } from 'vitest';
++import assert from 'node:assert/strict';
  import fs from 'node:fs';
  import path from 'node:path';
- import type { EnvMap } from '@agent-device/kernel/source-value';
--import type { ProcessLockReading } from '@agent-device/host-kit/file';
-+import { readProcessLock, type ProcessLockReading } from '@agent-device/host-kit/file';
- import type { DaemonIdentity } from '@agent-device/contracts/client';
- import {
-   DAEMON_LIFECYCLE_REASONS,
-@@ -378,15 +378,34 @@ export function resolveDaemonStartupHint(
-   return `Daemon startup did not establish a reachable owner. ${artifacts ? `State was retained at ${artifacts}. ` : ''}Read daemon.log in the state directory. Before upgrading, stop all older clients and daemons with their original CLI and prevent them from returning to this state directory. Unverified lock state requires confirming every user stopped before manual recovery; deleting metadata alone is not a safe reset.`;
- }
+ import { parseReplayInput } from '@agent-device/ad-script';
+@@ -68,8 +69,9 @@ test('native replay uses its authored Android runtime setting without an iOS app
  
-+/**
-+ * A legacy agent-device release wrote `daemon.lock` as a regular JSON file, not as this build's
-+ * lock directory. The refusal is correct: this build cannot prove ownership of a file lock it
-+ * did not write. The generic startup hint is not actionable for that state, so name the file and
-+ * the recovery ADR 0030 defines: stop every user first, then remove the lock and reclaim guard.
-+ */
-+function legacyDaemonLockHint(
-+  paths: Pick<DaemonPaths, 'baseDir' | 'lockPath'>,
-+  inspection?: ProcessLockReading,
-+): string | undefined {
-+  if (inspection?.state !== 'unproven' || inspection.reason !== 'non-directory') return undefined;
-+  const stateDir = shellQuoteIfNeeded(paths.baseDir);
-+  const lockPath = shellQuoteIfNeeded(paths.lockPath);
-+  return `${lockPath} is a legacy lock file, not a lock directory. This build will not reclaim it. Stop every older client and daemon that uses ${stateDir} with its original CLI, confirm they exited, then remove ${lockPath} and any daemon.reclaim.lock beside it. Do not run an older build against this state directory again. Keep daemon.json, logs, and repair evidence, then retry.`;
+   // The request's own flags ride through untouched, so compare the decision this function makes:
+   // the authored platform, and no iOS app-probe options.
+-  expect(resolution?.flags.platform).toBe('android');
+-  expect(resolution?.options).toBeUndefined();
++  assert.ok(resolution && resolution !== 'deviceless');
++  expect(resolution.flags.platform).toBe('android');
++  expect(resolution.options).toBeUndefined();
+ });
+ 
+ test('a replay whose wire bundle has a malformed entry stays advisory', async () => {
+@@ -126,6 +128,7 @@ test('a Maestro flow pre-binds an iOS replay to its static appId', async () => {
+     process.env,
+   );
+ 
+-  expect(resolution?.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
+-  expect(resolution?.options).toBeDefined();
++  assert.ok(resolution && resolution !== 'deviceless');
++  expect(resolution.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
++  expect(resolution.options).toBeDefined();
+ });
+```
+
+**File**: `packages/daemon/src/server/__tests__/request-binding-replay.test.ts` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++import { beforeEach, expect, test, vi } from 'vitest';
++import fs from 'node:fs';
++import path from 'node:path';
++import { getResolveTargetDeviceMock } from '../../__tests__/support/request-router-dispatch-mocks.ts';
++import { maestroScriptSourceBundleFor } from '../../__tests__/support/replay-script-source-fixture.ts';
++import { daemonPlatformServicesFixture } from '../../__tests__/support/platform-services-fixture.ts';
++import { makeIosSession } from '../../__tests__/support/session-factories.ts';
++import { makeSessionStore } from '../../__tests__/support/store-factory.ts';
++import { createReplaySession } from '../../sessions/handlers/session-replay-command.ts';
++import { resolveRequestExecutionLockPlan } from '../request-binding.ts';
++import { makeAndroidDevice, makeIosDevice } from './request-router-open-harness.ts';
++import { mkdtempForTestSync } from '@agent-device/test-kit';
++import type { DaemonRequest } from '../../core/daemon-request.ts';
++
++// Device resolution is the only path from lock planning to the platform inventory (simctl,
++// xctrace, devicectl), so its call count is what a device-free replay must keep at zero.
++const mockResolveTargetDevice = vi.mocked(getResolveTargetDeviceMock());
++
++beforeEach(() => {
++  mockResolveTargetDevice.mockReset();
++});
++
++const SCRIPT_ONLY_FLOW = 'appId: com.example.app\n---\n- evalScript: ${output.value = "ok"}\n';
++const LAUNCH_FLOW = 'appId: com.example.app\n---\n- launchApp\n';
++
++async function maestroReplay(
++  session: string,
++  flow: string,
++  flags: DaemonRequest['flags'] = {},
++): Promise<DaemonRequest> {
++  const root = mkdtempForTestSync('agent-device-maestro-device-lock-');
++  const flowPath = path.join(root, 'flow.yaml');
++  fs.writeFileSync(flowPath, flow);
++  return {
++    token: 'test-token',
++    session,
++    command: 'replay',
++    positionals: [flowPath],
++    flags: {
++      platform: 'ios',
++      replayBackend: 'maestro',
++      replayScriptSource: await maestroScriptSourceBundleFor(flowPath),
++      ...flags,
++    },
++    meta: { cwd: root },
++  };
 +}
 +
- export function daemonRegistrationUnprovenError(
-   paths: DaemonPaths,
-   inspection?: ProcessLockReading,
- ): AppError {
-+  const reading = inspection ?? readProcessLock(paths.lockPath);
-   return new AppError('COMMAND_FAILED', 'Daemon registration ownership could not be verified.', {
-     reason: DAEMON_UNAVAILABLE_REASONS.registrationUnproven.reason,
--    inspection,
-+    inspection: reading,
-     stateDir: paths.baseDir,
--    hint: resolveDaemonStartupHint(getDaemonMetadataState(paths), paths),
-+    hint:
-+      legacyDaemonLockHint(paths, reading) ??
-+      resolveDaemonStartupHint(getDaemonMetadataState(paths), paths),
++test('a fresh device-free Maestro replay resolves and locks no device', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('fresh', SCRIPT_ONLY_FLOW),
++    sessionName: 'fresh',
++    env: {},
++  });
++
++  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
++  expect(plan).toEqual({ keys: ['session:fresh'], deviceId: undefined });
++});
++
++test('a fresh Maestro replay that launches its app resolves and locks that app simulator', async () => {
++  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-WITH-APP'));
++
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('fresh', LAUNCH_FLOW),
++    sessionName: 'fresh',
++    env: {},
++  });
++
++  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
++    expect.objectContaining({ platform: 'ios' }),
++    expect.objectContaining({ appleSimulatorAppTarget: 'com.example.app' }),
++  );
++  expect(plan).toEqual({
++    keys: ['session:fresh', 'device:SIM-WITH-APP'],
++    deviceId: 'SIM-WITH-APP',
++  });
++});
++
++test('a device-free Maestro resume resolves and locks no device', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('resume', SCRIPT_ONLY_FLOW, { replayFrom: 1 }),
++    sessionName: 'resume',
++    env: {},
++  });
++
++  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
++  expect(plan).toEqual({ keys: ['session:resume'], deviceId: undefined });
++});
++
++test('a Maestro resume with device steps keeps selector resolution', async () => {
++  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-SELECTED'));
++
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('resume', LAUNCH_FLOW, { replayFrom: 1 }),
++    sessionName: 'resume',
++    env: {},
++  });
++
++  // A resume does not pre-bind its app target; the request's own selector picks the device.
++  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
++    expect.objectContaining({ platform: 'ios' }),
++    expect.not.objectContaining({ appleSimulatorAppTarget: expect.anything() }),
++  );
++  expect(plan.keys).toEqual(['session:resume', 'device:SIM-SELECTED']);
++});
++
++test('a device-free Maestro replay on a bound session leaves the bound device unlocked', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('bound', SCRIPT_ONLY_FLOW),
++    sessionName: 'bound',
++    existingDevice: makeIosDevice('SIM-BOUND'),
++    env: {},
++  });
++
++  // The device id stays so the scope's session identity recheck still sees a rebind.
++  expect(plan).toEqual({ keys: ['session:bound'], deviceId: 'SIM-BOUND' });
++});
++
++test('a Maestro replay with device steps on a bound session locks the bound device', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('bound', LAUNCH_FLOW),
++    sessionName: 'bound',
++    existingDevic
+```
+
+**File**: `packages/daemon/src/server/replay-device-selection.ts` (modified, +69/-28)
+```diff
+@@ -8,7 +8,8 @@ import { buildOpenTargetDeviceResolutionOptions } from '@agent-device/device-sel
+ import type { EnvMap } from '@agent-device/kernel/source-value';
+ import type { CommandFlags } from '@agent-device/contracts/command';
+ import { readReplayScriptSourceFile } from '@agent-device/replay-port/script-source';
+-import type { ReplayBackend } from '@agent-device/contracts/replay-backend';
++import type { ReplayBackend, ReplaySourceInspection } from '@agent-device/contracts/replay-backend';
++import type { ReplayScriptSourceBundle } from '@agent-device/contracts/replay';
+ import type { DaemonRequest } from '../core/daemon-request.ts';
+ import {
+   appTargetResolutionOptions,
+@@ -22,9 +23,18 @@ export type ReplayTargetDeviceResolution = {
+   options: ResolveTargetDeviceOptions | undefined;
+ };
+ 
++/** The source declares that no step can reach a device, so the replay locks only its session. */
++type DevicelessReplay = 'deviceless';
++
++type ReplaySourceRead =
++  | Readonly<{ format: 'ad'; source: string }>
++  | Readonly<{ format: 'backend'; inspection: ReplaySourceInspection }>;
++
+ /**
+  * Finds a static first app target for fresh replay binding. Request binding
+  * must leave a first deep-link or dynamic open to normal device resolution.
++ * A resume keeps normal selector resolution, unless its backend declares
++ * that the run reaches no device.
+  *
+  * #1802: reads the request's replay script source bundle, never the
+  * filesystem. Before that this opened the caller's path here too, so against a
+@@ -37,42 +47,75 @@ export type ReplayTargetDeviceResolution = {
+ export async function buildReplayTargetDeviceResolution(
+   req: DaemonRequest,
+   env: EnvMap,
+-): Promise<ReplayTargetDeviceResolution | undefined> {
+-  if (req.command !== 'replay' || req.flags?.replayFrom !== undefined) return undefined;
++): Promise<ReplayTargetDeviceResolution | DevicelessReplay | undefined> {
++  const read = await readReplaySource(req, req.flags?.platform);
++  if (!read) return undefined;
++  if (read.format === 'backend' && isDevicelessInspection(read.inspection)) return 'deviceless';
++  if (req.flags?.replayFrom !== undefined) return undefined;
++  if (read.format === 'backend') {
++    return {
++      flags: req.flags ?? {},
++      options: buildMaestroReplayTargetDeviceResolutionOptions(
++        read.inspection.appTarget,
++        req.flags?.platform,
++        env,
++      ),
++    };
++  }
++  return await readAdvisoryResolution(async () =>
++    readAdScriptResolution(read.source, req.flags, env),
++  );
++}
++
++/** True when the replay's backend declares that no step of this request's run reaches a device. */
++export async function isDevicelessReplay(
++  req: DaemonRequest,
++  platform: CommandFlags['platform'],
++): Promise<boolean> {
++  const read = await readReplaySource(req, platform);
++  return read?.format === 'backend' && isDevicelessInspection(read.inspection);
++}
++
++/** Only an explicit declaration opts out: a plugin built before the field reports none. */
++function isDevicelessInspection(inspection: ReplaySourceInspection): boolean {
++  return inspection.needsDevice === false;
++}
++
++/** `platform` is the one the run will use, which decides the branches it can take. */
++async function readReplaySource(
++  req: DaemonRequest,
++  platform: CommandFlags['platform'],
++): Promise<ReplaySourceRead | undefined> {
++  if (req.command !== 'replay') return undefined;
+   const bundle = req.flags?.replayScriptSource;
+   if (!bundle) return undefined;
+-
+-  return readAdvisoryResolution(async () => {
+-    const resolved = bundle.entry;
+-    const source = readReplayScriptSourceFile(bundle, resolved);
+-    const backendId = resolveReplayFormat(resolved, req.flags?.replayBackend);
+-    if (backendId !== 'ad') {
+-      return await readBackendReplayResolution(backendId, source, resolved, req.flags, env);
+-    }
+-    return readAdScriptResolution(source, req.flags, env);
++  return await readAdvisoryResolution(async (): Promise<ReplaySourceRead> => {
++    const source = readReplayScriptSourceFile(bundle, bundle.entry);
++    const backendId = resolveReplayFormat(bundle.entry, req.flags?.replayBackend);
++    if (backendId === 'ad') return { format: 'ad', source };
++    return {
++      format: 'backend',
++      inspection: await inspectBackendSource(backendId, source, bundle, platform),
++    };
    });
  }
  
+-async function readBackendReplayResolution(
++async function inspectBackendSource(
+   backendId: ReplayBackendId,
+   source: string,
+-  resolvedPath: string,
+-  flags: DaemonRequest['flags'],
+-  env: EnvMap,
+-): Promise<ReplayTargetDeviceResolution> {
++  bundle: ReplayScriptSourceBundle,
++  platform: CommandFlags['platform'],
++): Promise<ReplaySourceInspection> {
+   // Function-scoped through the #3377 registry: request binding sits in the daemon's startup
+   // closure, and the engine sits one thunk behind the backend.
+   const backend: ReplayBackend = await (
+     await import('@agent-device/replay-port/replay-backend-registry')
+   ).getR
+```
+
+**File**: `packages/daemon/src/server/request-binding.ts` (modified, +34/-13)
+```diff
+@@ -10,9 +10,16 @@ import type { EnvMap } from '@agent-device/kernel/source-value';
+ import { hasDeviceSelectionInput } from '../core/device/device-selector-intent.ts';
+ import { applyRequestLockPolicy } from './request-lock-policy.ts';
+ import type { ResolveTargetDeviceOptions } from '@agent-device/device-selection/dispatch-resolve';
+-import { buildReplayTargetDeviceResolution } from './replay-device-selection.ts';
++import {
++  buildReplayTargetDeviceResolution,
++  isDevicelessReplay,
++} from './replay-device-selection.ts';
+ import { type SessionStore, SessionCoordinator } from '../core/session-store.ts';
+-import { hostAndDeviceIds, type DeviceInfo } from '@agent-device/kernel/device';
++import {
++  hostAndDeviceIds,
++  publicPlatformString,
++  type DeviceInfo,
++} from '@agent-device/kernel/device';
+ import type { DaemonRequest } from '../core/daemon-request.ts';
+ import type { SessionRef, SessionState } from '../core/session-state.ts';
+ import type { DaemonResponse } from '@agent-device/kernel/contracts';
+@@ -107,10 +114,12 @@ export function existingSessionExecutionLockKeys(
+ export type RequestExecutionLockPlan = {
+   keys: RequestExecutionLockKey[];
+   /**
+-   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when the plan locks
+-   * only the session. A caller that must look at this device before it holds the lock reads it
+-   * here rather than resolving a target of its own, so one request has one answer to "which
+-   * device am I waiting for"; the locked request still resolves and binds its device alone.
++   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when a fresh plan
++   * locks only the session. A caller that must look at this device before it holds the lock reads
++   * it here rather than resolving a target of its own, so one request has one answer to "which
++   * device am I waiting for"; the locked request still resolves and binds its device alone. On a
++   * bound session it is the session's device, also when a device-free replay leaves it unlocked,
++   * so the session identity recheck still sees a rebind.
+    */
+   deviceId: string | undefined;
+ };
+@@ -123,15 +132,25 @@ export type LockedRequestBinding = {
+ export function resolveRequestExecutionLockPlan(params: {
+   req: DaemonRequest;
+   sessionName: string;
+-  existingDeviceId?: string;
++  /** The device the addressed session is bound to, which the request runs on. */
++  existingDevice?: DeviceInfo;
+   env: EnvMap;
+ }): RequestExecutionLockPlan | Promise<RequestExecutionLockPlan> {
+-  const { req, sessionName, existingDeviceId, env } = params;
+-  if (existingDeviceId !== undefined) {
+-    return {
+-      keys: existingSessionExecutionLockKeys(sessionName, existingDeviceId),
+-      deviceId: existingDeviceId,
++  const { req, sessionName, existingDevice, env } = params;
++  if (existingDevice !== undefined) {
++    const plan = {
++      keys: existingSessionExecutionLockKeys(sessionName, existingDevice.id),
++      deviceId: existingDevice.id,
+     };
++    if (req.command !== 'replay') return plan;
++    // A replay that reaches no device leaves the bound device free. A failure capture takes its
++    // lock on demand through the request's device retention. The run uses the session device's
++    // platform whatever the request names, so that platform decides which branches can run.
++    return isDevicelessReplay(req, publicPlatformString(existingDevice)).then((deviceless) =>
++      deviceless
++        ? { keys: [sessionExecutionLockKey(sessionName)], deviceId: existingDevice.id }
++        : plan,
++    );
+   }
+ 
+   return resolveFreshSessionDevice(req, env).then((device) => {
+@@ -264,7 +283,9 @@ async function resolveOpenDeviceLock(req: DaemonRequest, env: EnvMap): Promise<O
+ }
+ 
+ async function resolveReplayDeviceLock(req: DaemonRequest, env: EnvMap) {
+-  return (await buildReplayTargetDeviceResolution(req, env)) ?? resolveExplicitDeviceLock(req, env);
++  const resolution = await buildReplayTargetDeviceResolution(req, env);
++  if (resolution === 'deviceless') return undefined;
++  return resolution ?? resolveExplicitDeviceLock(req, env);
+ }
+ 
+ function resolveExplicitDeviceLock(req: DaemonRequest, env: EnvMap) {
+```
+
+**File**: `packages/daemon/src/server/request-execution-scope.ts` (modified, +1/-1)
+```diff
+@@ -521,7 +521,7 @@ export async function createRequestExecutionScope(params: {
+           : resolveRequestExecutionLockPlan({
+               req: scopedReq,
+               sessionName,
+-              existingDeviceId: detachedObservationDevice?.id ?? observed?.session.device.id,
++              existingDevice: detachedObservationDevice ?? observed?.session.device,
+               env: sessionStore.host.env,
+             });
+       const lockPlan = plan instanceof Promise ? await plan : plan;
+```
+
+**File**: `packages/daemon/src/sessions/__tests__/session-idle-activity.test.ts` (modified, +1/-1)
+```diff
+@@ -217,7 +217,7 @@ test('the request plan for an existing session keeps the canonical session-first
+   const requestPlan = await resolveRequestExecutionLockPlan({
+     req: makeRequest({ command: 'snapshot' }),
+     sessionName: 'default',
+-    existingDeviceId: session.device.id,
++    existingDevice: session.device,
+     env: sessionStore.host.env,
+   });
+ 
+```
+
+**File**: `packages/daemon/src/sessions/handlers/session-replay-command.ts` (modified, +8/-0)
+```diff
+@@ -66,6 +66,11 @@ export const replayDaemonDependencies: ReplayDaemonDependencies = { resolveSessi
+ export type ReplayCaptureAdmission = Readonly<{
+   meta?: DaemonRequest['meta'];
+   isActive?: () => boolean;
++  /**
++   * Takes the bound device's execution lock before a capture. A replay whose source reaches no
++   * device runs on a bound session without that lock, so its failure capture takes it here.
++   */
++  retainDeviceExecutionLock?: (deviceId: string) => Promise<void>;
+ }> &
+   RuntimeAdmissionBindings;
+ 
+@@ -83,6 +88,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
+   inspectFacts,
+   bindDevice,
+   platformServices,
++  retainDeviceExecutionLock,
+ }) =>
+   await runReplayCommand({
+     ...splitReplayCommandRequest(req),
+@@ -93,6 +99,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
+       bindDevice,
+       platformServices,
+       isActive: req.internal?.sessionAuthorityActive,
++      retainDeviceExecutionLock,
+     }),
+     invoke: replayInvokeOverDispatch(invokeReplayAction ?? invoke, req),
+     dependencies: replayDaemonDependencies,
+@@ -434,6 +441,7 @@ export function createReplaySession(
+           if (!ref) {
+             throw new AppError('NO_ACTIVE_SESSION', `Session "${name}" is no longer active.`);
+           }
++          await capture?.retainDeviceExecutionLock?.(ref.session.device.id);
+           const captureCurrent = async () => {
+             const assertCurrent = () => {
+               signal?.throwIfAborted();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5534** (2026-12-11): fix(cli): keep connection-hosted.ts under the file length limit (@thymikee)
-- **PR #5531** (2026-12-11): docs: refresh DeviceRouter vendor capabilities (@thymikee)
-- **PR #5530** (closed): feat(plugins): keep installed first-party plugins on the core release (@thymikee)
-- **PR #5529** (2026-12-11): feat(router): add @agent-device/router for every DeviceRouter vendor plugin (@thymikee)
-- **PR #5527** (2026-12-11): fix(device): surface inconsistent claim diagnostics and scope undecoded selectors (@pingshengyanyuren-a11y)
-- **PR #5526** (2026-12-11): feat(cloud): send accepts to the readiness check and handle create's blocker codes (@thymikee)
+- **PR #5588** (2026-12-13): chore(gates): guard every release build that checks out the planned commit (@thymikee)
+- **PR #5585** (2026-12-13): docs(web): explain hosted CDP connection checks (@laotoutou)
+- **PR #5584** (2026-12-13): fix(maestro): lock no device for replays whose flow needs none (@thymikee)
+- **PR #5582** (2026-12-13): fix(daemon-client): count remote health checks against the command timeout (@PLASMA-FR)
+- **PR #5581** (closed): feat(android): add experimental Google apksim runtime backend (@okwasniewski)
+- **PR #5579** (2026-12-13): fix(ios-runner): measure the display a simulator HID tap dispatches on (@thymikee)
 
 ---
 
@@ -2948,42 +2711,52 @@ Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): clear human errors for cloud account blockers
+## X. release): take the Apple runner compile off the build's critical path
 
 **RULE**:
-When implementing operations in `docs/adr/0010-error-system.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish-mcp-registry.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c483457`: cli): clear human errors for cloud account blockers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `222c0ad8`: release): take the Apple runner compile off the build's critical path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/adr/0010-error-system.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-mcp-registry.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- When stderr is not a terminal, a failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. In a terminal, it prints the error once as separate lines with the `Log:` line last. The diagnostic id is not printed.
-7. **CLI human failure output.** When stderr is not a terminal, stderr opens with one summary line and, when anything follows it,
-   In a terminal, a person reads the failure, so it prints once as separate lines: a blank line,
-   `Error: <message>`, `Code: <CODE> (<reason>)`, the dispatch fact, `Next:` with each hint line
-   (such as a link) on its own indented line, the body, and the `Log:` line last. When colors are
-   allowed, the `Log:` line is dim. Only the recovery step that the terminal phrases from typed
-   details can carry an underlined OSC 8 hyperlink, and only to a URL its throw site validated; server
-   text, including the hint, stays plain.
-   The JSON fields and the summary line keep the hint; the terminal may phrase the step from typed
-   details. `NO_COLOR` turns the styling off even when `FORCE_COLOR` is set.
-   Reason: in a terminal the repeated summary reads as a duplicate, and a long 
+    timeout-minutes: 30
+      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
+      # appear, bounded.
+          # Every request, sleep and accepted answer fits inside the 20-minute budget.
+          deadline=$((SECONDS + 20 * 60))
+          delay=10
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            remaining=$((deadline - SECONDS))
+            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
+              "https://registry.npmjs.org/${package}" \
+              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
+              [ "$SECONDS" -lt "$deadline" ]; then
+            remaining=$((deadline - SECONDS))
+            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- A failed CLI command prints one summary line (code, message, dispatch fact, Next step) first and, when anything follows it, last. The diagnostic id is not printed.
-7. **CLI human failure output.** stderr opens with one summary line and, when anything follows it,
+    timeout-minutes: 20
+      # just accepted only after a few minutes. Wait for the version to appear, bounded.
+          for _ in $(seq 1 40); do
+            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
+              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
+            sleep 15
+          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c483457` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `222c0ad8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

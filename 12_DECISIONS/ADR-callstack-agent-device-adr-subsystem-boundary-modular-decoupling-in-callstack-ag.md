@@ -4,17 +4,17 @@
 {
   "source_repository": "callstack/agent-device",
   "source_url": "https://github.com/callstack/agent-device",
-  "source_version": "6e18ea33",
+  "source_version": "496995bc",
   "license": "MIT",
-  "timestamp": "2026-11-19T00:49:47.862Z",
+  "timestamp": "2026-12-14T01:10:54.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-callstack-agent-device",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `6e18ea33`).  
-> **License**: MIT | **Timestamp**: `2026-11-19T00:49:47.862Z`  
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `496995bc`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T01:10:54.367Z`  
 > **Learning ID**: `learn-github-callstack-agent-device`
 
 
@@ -30,7 +30,7 @@ During deep inspection of callstack/agent-device, modular boundaries, performanc
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T00:49:46.681Z  
+> **Harvest Timestamp**: 2026-12-14T01:10:52.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of callstack/agent-device, modular boundaries, performanc
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5443 stars
+- **Stars / Engagement**: 5717 stars
 
 ---
 
@@ -65,7 +65,7 @@ import type {
   AdReplayRunOutcome,
   AdReplayRunRequest,
   AdReplayStepRuntime,
-} from './runtime-port-types.ts';
+} from '@agent-device/contracts/ad-replay-execution';
 
 /**
  * #1478 P5 stage C2b: the `.ad` step-loop ENGINE policy, split out of
@@ -73,7 +73,7 @@ import type {
  * `resolveReplayStepResponse` / `buildReplayActionFailure`. Everything that
  * touches a real device, a snapshot, `SessionStore`, or the P4b repair
  * coordinator is daemon authority and stays behind the narrow
- * `AdReplayStepRuntime` capabilities (`./runtime-port-types.ts`) — this
+ * `AdReplayStepRuntime` capabilities (`@agent-device/contracts/ad-replay-execution`) — this
  * module only decides which action to run next, when to skip one, and when
  * to stop.
  *
@@ -82,7 +82,7 @@ import type {
  * vocabulary and the verify-then-dispatch orchestrator — both extracted out,
  * following `packages/maestro`'s own three-way split
  * (`runtime-port-types.ts` for the vocabulary, its engine files for the
- * orchestration logic). `./runtime-port-types.ts` now owns every
+ * orchestration logic). `@agent-device/contracts/ad-replay-execution` now owns every
  * `AdReplayStepRuntime`-adjacent type; `./verify-dispatch.ts` owns
  * `verifyAndDispatchStep` and its two dispatch helpers. This file is left
  * with exactly the loop (`runAdReplay`) and the terminal-close/executable-
@@ -225,8 +225,7 @@ export async function runAdReplay(
       artifactPaths,
     );
     snapshotDiagnosticSamples.push(...runtime.diagnosticsSince(sampleStart));
-    if (stepOutcome.status === 'ok') {
-      artifactPaths = stepOutcome.arti
+    if (stepOutco
 ```
 
 ### Core Architecture Module: `packages/ad-script/src/internal/script-utils.ts`
@@ -234,7 +233,7 @@ export async function runAdReplay(
 import type { SessionAction } from '@agent-device/contracts/session';
 import type { SessionRuntimeHints } from '@agent-device/kernel/contracts';
 import { appendScreenshotScriptFlags } from '@agent-device/contracts/capture';
-import { splitRefGenerationSuffix } from '@agent-device/kernel/snapshot';
+import { splitRecordedRefGenerationSuffix } from '@agent-device/kernel/snapshot';
 
 const SCRIPT_RUNTIME_PLATFORMS = {
   ios: true,
@@ -249,8 +248,9 @@ function isScriptRuntimePlatform(
 }
 
 /**
- * #1076 versioned refs: a recorded ref positional may carry a `~s<generation>`
- * pin from the client that issued it (`@e12~s3`). Generations are meaningless
+ * #1076 versioned refs: a recorded ref positional may carry a generation pin
+ * (`@e12-s3`, or the retired whole-token `@e12~s3` spelling from a script saved
+ * before the pin separator changed). Generations are meaningless
  * outside the session that minted them — a replayed script runs against a NEW
  * session with its own generation counter — so replay parsing and script
  * writing strip well-formed suffixes and IGNORE the generation instead of
@@ -260,7 +260,7 @@ function isScriptRuntimePlatform(
  */
 export function stripRecordedRefGeneration(token: string): string {
   if (!token.startsWith('@')) return token;
-  const split = splitRefGenerationSuffix(token);
+  const split = splitRecordedRefGenerationSuffix(token);
   return split?.base ?? token;
 }
 
@@ -293,18 +293,19 @@ const GESTURE_NUMERIC_FLAG_MAP = new Map<string, 'pointerCount' | 'holdMs' | 'co
 const TYPING_NUMERIC_FLAG_MAP = new Map<string, 'delayMs'>([['--delay-ms', 'delayMs']]);
 
 /**
- * `scroll`'s stop condition, in the script grammar beside its `recorded: true`
- * declaration (#3197): the hunt for an off-screen element IS the step, so a
- * recorded `scroll down --until <selector>` carries it and a hand-written script
- * can say the same. Without this the tokens fall through as positionals and the
- * daemon reads `--until` as the scroll amount. Distance stays a positional
- * (`scroll down 0.8`): `--pixels` and `--duration-ms` are `recorded: false`, and a
- * script grammar that accepted a flag the recorder cannot carry would write a line
- * the recording path could never reproduce.
+ * `scroll`'s stop condition and explicit distance, in the script grammar beside their
+ * `recorded: true` declarations (#3197, #5298): the hunt for an off-screen element IS
+ * the step, so a recorded `scroll down --until <selector>` carries it and a hand-written
+ * script can say the same. Without this the tokens fall through as positionals and the
+ * daemon reads `--until` as the scroll amount. Relative distance stays a positional
+ * (`scroll down 0.8`), while explicit pixel distance uses `--pixels <n>`. `--duration-ms`
+ * remains `recorded: false`, and a script grammar that accepted a flag the recorder cannot
+ * carry would write a line the recording path could never reproduce.
  */
 const SCROLL_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--until', { key: 'until', kind: 'string' }],
   ['--max-passes', { key: 'maxPasses', kind: 'int' }],
+  ['--pixels', { key: 'pixels', kind: 'int', min: 1, max: 100_000 }],
 ]);
 
 /**
@@ -324,19 +325,43 @@ const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--scope', { key: 'snapshotScope', kind: 'string' }],
 ]);
 
+/**
+ * `find`'s flags. `--first`/`--last` resolved an ambiguous match at record time, so the
+ * replayed step must carry the same positional choice, or it refuses with AMBIGUOUS_MATCH
+ * where the recording did not. `--raw`/`--depth` are the capture flags `find` accepts,
+ * and they are recorded too.
+ */
+const FIND_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+  ['--first', { key: 'findFirst', kind: 'boolean' }],
+  ['--last', { key: 'findLast', kind: 'boolean' }],
+  ['--raw', { key: 'snapshotRaw', kind: 'boolean' }],
+  ['--depth', { key: 'snapshotDepth', kind: 'int' }],
+]);
+
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
-  key: 'until' | 'maxPasses' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
+  key:
+    | 'until'
+    | 'maxPasses'
+    | 'pixels'
+    | 'snapshotRaw'
+    | 'snapshotDepth'
+    | 'snapshotScope'
+    | 'findFirst'
+    | 'findLast';
   kind: 'boolean' | 'int' | 'string';
+  min?: number;
+  max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`). */
-export type ScriptFlagCommand = 'scroll' | 'wait';
+/** The commands whose script line carries flags (`scroll`, `wait`, `find`). */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'find';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
   wait: WAIT_SCRIPT_FLAG_MAP,
+  find: FIND_SCRIPT_FLAG_MAP,
 };
 
 /** The commands whose script line carries flags, derived from the parse tables. */
@@ -375,6 +400,20 @@ function isScriptFlagCommand(command: string): command is ScriptFlagCommand {
  * declared script flags and, for a value kind, a value token follows; anything
  * else stays positional, so a hand-written target or text value is untouched.
  */
+function parseScriptIntFlag(entry: ScriptFlagEntry, token: string): number | null {
+  return entry.min !== undefined || entry.max !== undefined
+    ? parseIntTokenInRange(token, entry.min ?? 0, entry.max)
+    : parseNonNegativeIntToken(token);
+}
+
+function parseScriptFlagValue(
+  entry: ScriptFlagEntry,
+  nextArg: string | undefined,
+): string | number | null {
+  if (nextArg === undefined) return null;
+  return entry.kind === 'int' ? parseScriptIntFlag(entry, nextArg) : nextArg;
+}
+
 export function parseReplayCommandFlags(
   command: ScriptFlagCommand,
   args: string[],
@@ -386,8 +425,7 @@ export function parseReplayCommandFlags(
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index]!;
     const entry = flagMap.get(token);
-    const nextArg = args[index + 1];
-    if (entry === undefined || (entry.kind !== 'boolean' && nextArg === undefined)) {
+    if (entry === undefined) {
       positionals.push(token);
       continue;
     }
@@ -395,16 +433,12 @@ export function parseReplayCommandFlags(
       Object.assign(flags, { [entry.key]: true });
       continue;
     }
-    if (entry.kind === 'int') {
-      const parsed = parseNonNegativeIntToken(nextArg);
-      if (parsed === null) {
-        positionals.push(token);
-        continue;
-      }
-      Object.assign(flags, { [entry.key]: parsed });
-    } else {
-      Object.assign(flags, { [entry.key]: nextArg });
+    const value = parseScriptFlagValue(entry, args[index + 1]);
+    if (value === null) {
+      positionals.push(token);
+      continue;
     }
+    Object.assign(flags, { [entry.key]: value });
     index += 1;
   }
 
@@ -444,40 +478,7 @@ function formatScriptToken(value: string, canStayBare: (value: string) => boolea
 }
 
 function isStructuralScriptToken(value: string): boolean {
-  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(value);
-}
-
-function isBareScriptToken(value: string): boolean {
-  return BARE_SCRIPT_TOKEN_RE.test(value);
-}
-
-const TYPED_TEXT_COMMANDS = new Set(['fill', 'type']);
-
-type DivergenceActionLabelInput = {
-  command: string;
-  positionals: readonly string[];
-};
-
-/**
- * Action summary safe for the divergence report / user-facing failure text.
- * For typing commands the typed value is categorically dropped and replaced
- * with a `<text>` marker — fill text is never serialized (ADR 0012), not
- * merely redacted-if-secret-shaped. The target (selector / @ref / point)
- * still shows so the caller can see WHICH field failed.
- */
-export function formatDivergenceActionLabel(action: DivergenceActionLabelInput): string {
-  if (!TYPED_TEXT_COMMANDS.has(action.command)) {
-    const values = (action.positionals ?? []).map((value) => formatScriptArg(value));
-    return [action.command, ...values].join(' ');
-  }
-  const targetTokens = divergenceTypingTargetTokens(action);
-  const targetLabel = targetTokens.map((value) => formatScriptArg(value)).join(' ');
-  return [action.command, targetLabel, '<text>'].filter((part) => part.length > 0).join(' ');
-}
-
-/**
- * The identifying (non-text) positional tokens of a typing action:
- * `@ref`, a two-token point (`x y`), or
+  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(val
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -490,6 +491,7 @@ import {
   discloseUnclassifiedDispatch,
   isRequestCanceledError,
   type DispatchDisclosure,
+  type ReasonTable,
 } from '@agent-device/kernel/errors';
 import type { DeviceInfo } from '@agent-device/kernel/device';
 import type { ReadinessPhase } from '@agent-device/contracts/wait';
@@ -544,6 +546,14 @@ import {
   tryBeginRunnerRecycle,
 } from './runner-recycle-ledger.ts';
 
+const RUNNER_PREPARE_REASONS = {
+  // `prepare ios-runner` ran out of its deadline before the named `details.phase` began.
+  deadlineExpired: { reason: 'prepare_deadline_expired' },
+  // The cached runner failed its health check, and the rebuilt runner failed it too;
+  // `details.rebuiltFailureMessage` says how.
+  rebuiltRunnerUnhealthy: { reason: 'prepare_rebuilt_runner_unhealthy' },
+} as const satisfies ReasonTable<'prepare'>;
+
 export type PrepareIosRunnerOptions = AppleRunnerPrepareOptions;
 export type PrepareIosRunnerResult = AppleRunnerPrepareResult;
 
@@ -565,6 +575,7 @@ export async function prepareLocalIosRunner(
   // runner the loop's killed child was building meets a closed gate instead (#3220).
   const startAdmission = openRunnerStartLoopAdmission(device.id);
   let recoveryReason: string | undefined;
+  let suspect: SuspectCachedArtifact | undefined;
   try {
     for (let attempt = 1; attempt <= PREPARE_RUNNER_HEALTH_MAX_SESSION_ATTEMPTS; attempt += 1) {
       const result = await runPrepareAttempt({
@@ -574,9 +585,11 @@ export async function prepareLocalIosRunner(
         signal,
         attempt,
         recoveryReason,
+        suspect,
       });
       if (result.kind === 'prepared') return result.result;
       recoveryReason = result.recoveryReason;
+      suspect = result.suspect;
     }
   } finally {
     finishRunnerStartAdmission(startAdmission);
@@ -586,9 +599,19 @@ export async function prepareLocalIosRunner(
   throw new AppError('COMMAND_FAILED', 'iOS runner prepare failed');
 }
 
+type RestoredRunnerSession = RunnerSession & {
+  xctestrunArtifact: NonNullable<RunnerSession['xctestrunArtifact']>;
+};
+
+/** A restored artifact that a failed attempt indicted, and the failure that indicted it. */
+type SuspectCachedArtifact = Readonly<{
+  artifact: RestoredRunnerSession['xctestrunArtifact'];
+  reason: string;
+}>;
+
 type PrepareAttemptResult =
   | { kind: 'prepared'; result: PrepareIosRunnerResult }
-  | { kind: 'retry'; recoveryReason: string };
+  | { kind: 'retry'; recoveryReason: string; suspect: SuspectCachedArtifact | undefined };
 
 async function runPrepareAttempt(params: {
   device: DeviceInfo;
@@ -597,14 +620,24 @@ async function runPrepareAttempt(params: {
   signal: AbortSignal | undefined;
   attempt: number;
   recoveryReason: string | undefined;
+  suspect: SuspectCachedArtifact | undefined;
 }): Promise<PrepareAttemptResult> {
-  const { device, command, options, signal, attempt, recoveryReason } = params;
+  const { device, command, options, signal, attempt, recoveryReason, suspect } = params;
   const connectStartedAt = Date.now();
   assertRunnerStartAdmitsPreparation(device.id, options.startAdmission);
+  let sessionPhaseTimeouts: PrepareDeadlinePhaseTimeouts;
+  try {
+    sessionPhaseTimeouts = readPrepareDeadlinePhaseTimeouts(options, 'runner_session');
+  } catch (error) {
+    // The indicted attempt spent the deadline, so no rebuild fits in this prepare. Cleaning the
+    // artifact makes the next prepare build a fresh one.
+    if (suspect) await markRunnerXctestrunArtifactBadForRun(suspect.artifact, suspect.reason);
+    throw error;
+  }
   const session = await ensureRunnerSession(device, {
     ...options,
     cleanStaleBundles: attempt > 1 ? true : options.cleanStaleBundles,
-    ...readPrepareDeadlinePhaseTimeouts(options, 'runner_session'),
+    ...sessionPhaseTimeouts,
   });
   assertExpectedRunnerSession(session, options.expectedRunnerSessionId);
   const connectMs = Date.now() - connectStartedAt;
@@ -630,6 +663,7 @@ async function runPrepareAttempt(params: {
       signal,
       attempt,
       error,
+      suspect,
     });
   }
 }
@@ -642,6 +676,7 @@ async function handlePrepareHealthFailure(params: {
   signal: AbortSignal | undefined;
   attempt: number;
   error: unknown;
+  suspect: SuspectCachedArtifact | undefined;
 }): Promise<PrepareAttemptResult> {
   const { device, session, command, options, signal, attempt, error } = params;
   assertRunnerStartAdmitsPreparation(device.id, options.startAdmission);
@@ -652,7 +687,10 @@ async function handlePrepareHealthFailure(params: {
     throw error;
   }
   if (shouldRetainRunnerSession(appErr)) throw error;
-  if (attempt === 1 && shouldRecoverBadCachedRunnerArtifact(appErr, session)) {
+  // A slow boot on a loaded host fails the same way as a corrupt artifact, and the rebuild cleans
+  // a cache that concurrent sessions read. The first indictment retries on the cache; a retry that
+  // also fails, in any way, rebuilds it (#4689).
+  if (params.suspect && hasRestoredRunnerArtifact(session)) {
     return {
       kind: 'prepared',
       result: await recoverBadCachedRunnerArtifact({
@@ -661,7 +699,7 @@ async function handlePrepareHealthFailure(params: {
         command,
         options,
         signal,
-        error: appErr,
+        reason: params.suspect.reason,
       }),
     };
   }
@@ -688,21 +726,24 @@ async function handlePrepareHealthFailure(params: {
       reason,
     },
   });
-  return { kind: 'retry', recoveryReason: reason };
+  return {
+    kind: 'retry',
+    recoveryReason: reason,
+    suspect: shouldRecoverBadCachedRunnerArtifact(appErr, session)
+      ? { artifact: session.xctestrunArtifact, reason }
+      : undefined,
+  };
 }
 
 async function recoverBadCachedRunnerArtifact(params: {
   device: DeviceInfo;
-  session: RunnerSession & {
-    xctestrunArtifact: NonNullable<RunnerSession['xctestrunArtifact']>;
-  };
+  session: RestoredRunnerSession;
   command: RunnerCommand;
   options: PrepareIosRunnerOptions;
   signal: AbortSignal | undefined;
-  error: AppError;
+  reason: string;
 }): Promise<PrepareIosRunnerResult> {
-  const { device, session, command, options, signal, error } = params;
-  const reason = error.message || 'runner_health_failed';
+  const { device, session, command, options, signal, reason } = params;
   await invalidateRunnerSession(session, 'prepare_cached_runner_health_failed');
   await markRunnerXctestrunArtifactBadForRun(session.xctestrunArtifact, reason);
   const connectStartedAt = Date.now();
@@ -735,53 +776,7 @@ async function recoverBadCachedRunnerArtifact(params: {
       },
     });
     return recordPrepareResult(device, recovered);
-  } catch (error) {
-    await invalidateRunnerSessionBestEffort(rebuiltSession, 'prepare_rebuilt_runner_health_failed');
-    const wrapped = wrapPrepareHealthFailure(error, rebuiltSession, reason);
-    emitPrepareDiagnostic(device, {
-      cache: rebuiltSession.xctestrunArtifact?.cache,
-      artifact: rebuiltSession.xctestrunArtifact?.artifact,
-      buildMs: rebuiltSession.xctestrunArtifact?.buildMs,
-      connectMs,
-      healthCheckMs: 0,
-      xctestrunPath: rebuiltSession.xctestrunArtifact?.xctestrunPath,
-      failureReason: wrapped.message,
-    });
-    throw wrapped;
-  }
-}
-
-async function invalidateRunnerSessionBestEffort(
-  session: RunnerSession,
-  reason: Parameters<typeof invalidateRunnerSession>[1],
-): Promise<void> {
-  try {
-    await invalidateRunnerSession(session, reason);
-  } catch {}
-}
-
-function shouldRetryPrepareRunnerHealthFailure(error: AppError): boolean {
-  if (isRequestCanceledError(error)) return false;
-  return isRetryableRunnerError(error) || shouldRetryRunnerConnectError(error);
-}
-
-/**
- * Runs one runner command and discloses `dispatched: no` on a failure raised before the command
- * reached the exchange, or classified as a pre-send refusal by the recovery table.
- */
-export async function executeRunnerCommand(
-  device: DeviceInfo,
-  command: RunnerCommand,
-  options: AppleRunnerCommandOptions,
-): Promise<Record<string, unknown>> {
-  const exchange = { entered: false };
-  try {
-    return await executeRunnerCommandAttempt(device, command, options, exchange);
-  } catch (error) {
-    const failure = asAppError(error);
-    if (!exchange.entered) throw discloseDispatch(failure, 'no');
-    if (isRunnerPreSendRefusal(failure)) throw discloseUnclassifiedDispatch(failure, 'no');
-    thro
+  } catch (err
 ```
 
 ### Core Architecture Module: `packages/capture-kit/src/capture-admission/session-state-slice.ts`
@@ -1762,13 +1757,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4643** (2026-11-17): **An explicit --udid re-reads the simulator inventory on every command (~256 ms)**
-  *Symptoms*: ## Purpose  A command that names its device with `--udid` (or `--serial`) pays about 256 ms on every call, because the daemon re-reads the simulator inventory to resolve the device, even when the session is already bound to that device. `snapshot` skips this cost; other commands do not. Callers that always pass an explicit device, such as Expo Explore against a local simulator, pay it on every command of a run.  ## Observed (while measuring #4641; iPhone 17e simulator, iOS 27.0, warm daemon, n=8, wall-clock medians)  | Command | With `--udid` | Session only | | --- | --- | --- | | `keyboard status` (branch of #4642) | 476 ms | 232 ms | | `snapshot` | 320 ms | 300 ms |  The 256 ms comes from `resolveCommandDevice` (`packages/daemon/src/resources/session-device-resolution.ts`) re-reading the inventory.  ## Required behavior  - When an explicit selector matches the device the session is already bound to, resolve it from the session without an inventory read. This is what `snapshot` effectively gets today; find out why it differs and use one path. - Keep today's refusals: a selector that names a different device than the session's still refuses as it does now, and the device-claim rules stay unchanged. - Re-read the inventory only when the selector does not match the bound device, or when there is no session.  ## Done when  - Per-command timings with and without `--udid` are within noise of each other for a bound session, measured on a simulator for at least `keyboard status`, `p
+- **Issue #5574** (2026-12-13): **iOS Simulator: every tap fails while an external display is attached (`stage=sole-screen-size screens=2`)**
+  *Symptoms*: ## Summary  On an iOS Simulator with an external display attached (Simulator → I/O → External Displays), every `press` fails, in every app. The runner's HID tap path requires `XCUIScreen.screens.count == 1`, and an external display makes it 2.  ## Steps to reproduce  1. Boot an iPhone simulator (seen on iPhone 16 Pro, iOS 18.6). 2. In Simulator, choose **I/O → External Displays → 3840 × 2160**. 3. `agent-device open com.apple.Preferences` 4. `agent-device snapshot -i`, then `agent-device press` on any element.  Settings draws nothing on the external display, so this isn't about an app's external-display scene.  ## Actual  ``` Error (UNSUPPORTED_OPERATION): simulator tap could not send a touchscreen HID contact: the display size could not be read. May have reached the device. Next: Run snapshot to check the screen before you retry. Restart the simulator. If the failure persists, rebuild the runner. ```  Runner log:  ``` AGENT_DEVICE_RUNNER_APP_SCREEN_UNRESOLVED stage=sole-screen-size screens=2 bounds=(inf,inf 0x0) scale=0 raised=no AGENT_DEVICE_RUNNER_SIMULATOR_HID_TAP outcome=unavailable reason=the display size could not be read ```  The runner did resolve the app's phone window (393 × 852) before the screen-count check rejected the tap. Detaching the external display makes taps work again.  ## Expected  Taps reach the app's window on the built-in screen while an external display is attached.  ## Cause  `RunnerSoleScreenSize()` in `RunnerXCTestEventBridge.m` returns early whe
 
-- **Issue #4641** (2026-11-17): **iOS keyboard status takes ~1.4 s, about 5x a snapshot**
-  *Symptoms*: ## Purpose  `keyboard status` on iOS takes about 1.4 s per call, roughly 5× a full `snapshot` of the same screen. Callers that want to ask "is the keyboard up, and what is its return key" before acting pay more than a snapshot would cost them. Expo Explore kept its accessibility-tree heuristics for this reason.  ## Observed (0.21.39, iPhone Air simulator, iOS 27.0, warm daemon, keyboard up, wall clock per CLI call including node start)  - `keyboard status`: median 1397 ms, range 1367–1539 ms (n=8). - `snapshot`: median 260 ms, range 241–331 ms (n=8).  ## Required behavior  - Find where the time goes: runner query strategy, extra settle or idle waits, repeated tree reads. Include a timing breakdown in the PR. - Bring `keyboard status` to at most snapshot cost on the same screen, or explain the floor with evidence. - Keep the output contract (`visible`, `returnKey`, `returnKeyLabel`) unchanged.  ## Done when  Before/after timings at the same n on a simulator are recorded in the PR, and the iOS keyboard tests pass. 
-  **Post-Mortem & Fix Analysis**:
-  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  It reports existing CLI performance as too slow with concrete timings, environment, and a measurable target, making it an actionable performance defect rather than a new capability request.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
+- **Issue #5536** (2026-12-12): **test --reporter rejects absolute Windows paths to custom reporters**
+  *Symptoms*: `agent-device test` accepts a custom reporter module path. On `main` at `1a22820a`, the reporter parser rejects absolute Windows paths before it reaches the module loader.  For example, `agent-device test flow.ad --reporter 'C:\work\reporter.mjs'` should load the local module on Windows. Running the parser with that argument produced `INVALID_ARGS` and `Unknown test reporter "C"`. I reproduced the same result with `C:/work/reporter.mjs`. With `\\server\share\reporter.mjs`, it reports the entire UNC path as an unknown reporter.  The parser should recognize an absolute path for the host OS before splitting built-in reporter options at `:`. `junit:C:\reports\suite.xml` should continue to select the JUnit reporter. I verified the parser results in V8 against the upstream source. This reproduction does not require a device.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1785,1166 +1778,905 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ada87a3b` (2026-11-18)
-**Commit Message**: fix: judge a save-script destination another local user can steer (#4584)
+### Incident Patch 1: `222c0ad8` (2026-12-13)
+**Commit Message**: perf(release): take the Apple runner compile off the build's critical path (#5562)
 
-* fix(host-kit): refuse a script destination another local user can steer
+* perf(release): take the Apple runner compile off the build's critical path
 
-A publish resolved the destination by name, so a second local user who
-could write any directory on the way to it could replace that component,
-or leave a symbolic link there before the entry was created, and move the
-saved script wherever they chose.
+The release build ran release:prepare serially on one 3-core macOS
+runner: 12.6 min for v0.22.3, 9.6 min for v0.22.2. Of that, 2.4 to
+3.7 min compiled the Apple runner for five platforms into a scratch
+directory that is deleted afterwards. Nothing from that compile is
+shipped.
 
-`publishScriptFileSync` now asks first: `assertPrivateScriptDestination`
-walks each component with `lstat` and refuses the chain under
-`script_ancestor_untrusted` when a directory is writable by other, or by
-a group that is not this user's own private group, unless the sticky bit
-cancels the exposure. A symbolic link whose own directory others can
-create entries in is refused whatever it points at. Ubuntu and Debian set
-up every home directory as group-writable and owned by the user's private
-group, so that shape is admitted, and `privateGroupIds` is exported so
-the membership rule is testable on its own.
+- compile-apple-runners runs that compile on its own GitHub-hosted
+  macOS runner beside the build, from the planned commit, with no
+  secrets and no cache. Publish waits for it, so a compile failure
+  still blocks the release. release:prepare keeps both halves for
+  local previews and prepack.
+- release-workspace pack runs up to 3 prepack builds at once. Each
+  builds only its own package's dist.
+- The site redeploy waits on the npm document the site build reads
+  (/agent-device/latest), with capped backoff up to 20 minutes. Its
+  old 5-minute wait failed on v0.22.3, where npm took 8 minutes.
+- The MCP Registry wait uses the same backoff and a 20-minute bound.
 
-The caller also captures the parent's `dev:ino` before staging, and the
-publish compares it before the link or rename, so a parent swapped out by
-name while the file was written refus
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/adr/0016-active-session-script-publication.md` (modified, +38/-2)
+* fix(release): keep the 0.22 route 
+
+**File**: `.github/workflows/publish-mcp-registry.yml` (modified, +16/-7)
 ```diff
-@@ -24,6 +24,11 @@ This section is a normative summary.
- - Publication requires exactly one initial recorded `open`, a portable selector-`wait` destination guard after the last descriptor-classified mutating action, and no unresolved session-local `@ref`.
-   Since #1349, the `target-v1` annotation of the guard must be `verification: "verified"`.
-   Every refusal happens before filesystem work and names its recovery.
-+- The destination a caller names with `--save-script=<path>` is judged before anything is created.
-+  It must be absolute, and every directory the walk looks a name up in must be one no other non-root local user can change.
-+  What is missing is created one level at a time at 0700, inside the directory the walk just judged, and the script file is 0600.
-+  The rule is POSIX-only, and a refused destination leaves nothing behind.
-+  The daemon's own state-directory chain is outside this decision (#4649).
- - Repair transactions (ADR 0012) are disjoint from this lifecycle.
-   A session with `saveScriptBoundary` set refuses this action without a change to repair state.
- - A remote recording is delivered, not published (#4511 amendment).
-@@ -179,7 +184,7 @@ A change to that answer is a behavior change, not a derivation.
- **Amendment (#4511, shipped).** A remote caller cannot read the daemon target, so a remote `open --save-script=<path>` delivers its recording to the caller.
- It adds no state name, command, or flag:
+@@ -27,7 +27,7 @@ jobs:
+   publish-mcp-registry:
+     name: Publish MCP Registry
+     runs-on: blacksmith-4vcpu-ubuntu-2404
+-    timeout-minutes: 20
++    timeout-minutes: 30
+     env:
+       MCP_PUBLISHER_VERSION: v1.8.1
+       MCP_PUBLISHER_ASSET: mcp-publisher_linux_amd64.tar.gz
+@@ -74,23 +74,32 @@ jobs:
+         shell: bash
  
--- Before it sends the open, the client mints a random publication ID and records the destination and the `--force` grant under it in its state directory (`remote-connections/session-scripts/`), keyed by the endpoint, the tenant, the session, and that ID.
-+- Before it sends the open, the client mints a random publication ID and records the destination and the `--force` grant under it in its state directory (`remote-connections/session-scripts/`), keyed by the endpoint, the tenant, the session, and that ID. That directory is the client's own private state, not a script destination: the client creates it the way it always did, with one recursive `mkdir` that forces nothing on a directory that already stands, and the only file ever written there is the client's own record. The script itself is published by the daemon to its own sessions directory; the client's own copy goes to the caller's destination, judged by the rule under [Caller-named destination](#caller-named-destination).
-   The open carries the ID in `meta.scriptPublicationId` and never the caller path.
-   A daemon answer that does not name the ID removes the record.
-   A failed open may still have armed the recording, so it keeps its record.
-@@ -207,7 +212,35 @@ It adds no state name, command, or flag:
-   A batch whose steps record or close an armed remote recording is not refused. The daemon collects the versions and the close that the batch's steps wrote, and delivers them on the batch response as one `scriptDeliveryReceipt` (#4595).
- - The daemon reports the `script-artifacts` capability in `/health`, through a proxy in its upstream health; the client refuses a remote `--save-script` before dispatch without it.
+       # The registry rejects a server whose npm version it cannot see yet, and npm lists a version it
+-      # just accepted only after a few minutes. Wait for the version to appear, bounded.
++      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
++      # appear, bounded.
+       - name: Wait for the npm release to be listed
+         env:
+           RELEASE_TAG: ${{ inputs.release_tag }}
+         run: |
+           set -euo pipefail
+           package="$(node -p "require('./package.json').name")"
+           version="${RELEASE_TAG#v}"
+-          for _ in $(seq 1 40); do
+-            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
+-              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
++          # Every request, sleep and accepted answer fits inside the 20-minute budget.
++          deadline=$((SECONDS + 20 * 60))
++          delay=10
++          while [ "$SECONDS" -lt "$deadline" ]; do
++            remaining=$((deadline - SECONDS))
++            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
++              "https://registry.npmjs.org/${package}" \
++              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
++              [ "$SECONDS" -lt "$deadline" ]; then
+               echo "${package}@${version} is listed on npm."
+               exit 0
+             fi
+-            sleep 15
++            remaining=$((deadline - SECONDS))
++            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
++            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+           done
+-          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
++          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
+           exit 1
+         shell: bash
  
--The destination keeps local `--save-script` semantics: the client creates a missing parent directory and checks no ancestor ownership, so another local user who can write an ancestor directory can redirect the file, locally and remotely alike (#4565).
-+### Caller-named destination
-+
-+A destination a caller names — `--save-script=<path>` on the local route, or the same path in the remote client's publication record (#4511 amendment) — is judged before anything is created. Both routes expand the caller's path to an absolute one before asking host-kit, and host-kit refuses a relative one at its entry (`relative_destination`) on every platform. Walking a relative name would put the process's working directory in the judged chain, and Node answers that name from the first query after the last `chdir`, so it can be stale while the process stands elsewhere. Host-kit owns the whole sequence as ONE call — walk, refuse, create what is missing at 0700 inside the judged directory, judge again, answer with the judged directory and its identity — and both publishers make that one call before staging. The rule closes the window with PERMISSIONS, not with timing. It is POSIX-only: on Windows the walk does not run, owners, mode bits and link shape are not read, `chmod` toggles only the read-only bit, creation is a recursive `mkdir`, and access there is the ACL of the directory the operator chose.
-+A destination is accepted only when no other non-root local user can modify any directory the publish traverses. Each directory must be owned by the current user or by root, and its mode must keep its contents closed to others. Once that holds, nobody can swap a component out or plant one, so the path that was judged is the path the publish reaches, and nothing depends on when a directory was judged.
-+The walk emulates the kernel's own path
 ```
 
-**File**: `packages/daemon/src/__tests__/support/script-staging-failure.ts` (added, +27/-0)
+**File**: `.github/workflows/release.yml` (modified, +48/-8)
 ```diff
-@@ -0,0 +1,27 @@
-+import fs from 'node:fs';
-+import { vi } from 'vitest';
-+import { isPublishTemporarySiblingOf } from '@agent-device/test-kit';
+@@ -257,6 +257,9 @@ jobs:
+       - name: Stamp release version
+         run: node .release-tools/scripts/release-version.mjs stamp "$VERSION"
+ 
++      # The planned source can be the 0.22 branch, so this job and compile-apple-runners call only
++      # scripts that every supported branch declares. On main, release:prepare leaves the Apple
++      # runner compile to compile-apple-runners, because that compile ships nothing.
+       - name: Build and verify every public package
+         run: pnpm release:prepare
+ 
+@@ -269,9 +272,36 @@ jobs:
+           if-no-files-found: error
+           retention-days: 14
+ 
++  # The package ships the runner source, and each host compiles it into its own cache. This job
++  # proves that the planned source compiles for every supported Apple platform. The products are
++  # removed, so the job uploads nothing, and the publish job waits for it.
++  compile-apple-runners:
++    name: Compile Apple runners
++    needs: plan
++    if: contains(fromJSON('["dry-run", "nightly", "stable"]'), needs.plan.outputs.mode)
++    runs-on: macos-26
++    timeout-minutes: 60
++    permissions:
++      contents: read
++    cache-mode: none
++    steps:
++      - name: Checkout
++        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++        with:
++          persist-credentials: false
++          ref: ${{ needs.plan.outputs.commit }}
 +
++      - name: Setup toolchain
++        uses: ./.github/actions/setup-node-pnpm
++        with:
++          cache-store: 'false'
++
++      - name: Compile the runner for every Apple platform
++        run: pnpm package:xcuitest
++
+   publish:
+     name: Publish ${{ needs.plan.outputs.version }} to npm
+-    needs: [plan, build]
++    needs: [plan, build, compile-apple-runners]
+     if: contains(fromJSON('["nightly", "stable"]'), needs.plan.outputs.mode)
+     # npm provenance requires a GitHub-hosted runner.
+     runs-on: ubuntu-latest
+@@ -451,25 +481,35 @@ jobs:
+     needs: [plan, publish]
+     if: needs.plan.outputs.mode == 'stable'
+     runs-on: blacksmith-4vcpu-ubuntu-2404
+-    timeout-minutes: 10
++    timeout-minutes: 25
+     permissions: {}
+     steps:
+       # Any latest at or past this version will do: a newer stable release may already have
+-      # moved latest on, and the site only needs the current one.
++      # moved latest on, and the site only needs the current one. The wait reads the document the
++      # site build reads. npm served a new latest 4 to 8 minutes after publish in December 2026.
+       - name: Wait for npm to serve this release or a newer one as latest
+         env:
+           VERSION: ${{ needs.plan.outputs.version }}
+         run: |
+-          for attempt in $(seq 1 30); do
+-            latest="$(npm view agent-device@latest version 2>/dev/null || true)"
+-            if [ -n "$latest" ] &&
++          # Every request, sleep and accepted answer fits inside the 20-minute budget.
++          deadline=$((SECONDS + 20 * 60))
++          delay=10
++          while [ "$SECONDS" -lt "$deadline" ]; do
++            remaining=$((deadline - SECONDS))
++            latest="$(curl --fail --silent --show-error --max-time "$((remaining < 10 ? remaining : 10))" \
++              https://registry.npmjs.org/agent-device/latest |
++              node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.stdout.write(JSON.parse(s).version??""))' \
++              2>/dev/null || true)"
++            if [ "$SECONDS" -lt "$deadline" ] && [ -n "$latest" ] &&
+               [ "$(printf '%s\n' "$VERSION" "$latest" | sort -V | head -n 1)" = "$VERSION" ]; then
+               echo "npm serves $latest as latest."
+               exit 0
+             fi
+-            sleep 10
++            remaining=$((deadline - SECONDS))
++            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
++            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+           done
+-          echo "npm does not serve $VERSION or newer as latest after 5 minutes."
++          echo "::error::npm does not serve $VERSION or newer as latest after 20 minutes."
+           exit 1
+ 
+       - name: Trigger the site's production build
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@
+     "prepare:publish-assets": "node scripts/prepare-publish-assets.mjs",
+     "build:package": "pnpm build && pnpm package:xcuitest && pnpm prepare:publish-assets",
+     "package:npm": "pnpm build:package && pnpm check:package -- --require-apple-runner",
+-    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build:package && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
++    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build && pnpm prepare:publish-assets && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
+     "ad": "node bin/agent-device.mjs",
+     "bench:android:automation": "node scripts/bench-android-automation.mjs",
+     "bench:help-conformance": "node scripts/help-conformance-bench.mjs",
+```
+
+**File**: `scripts/release-workspace.mjs` (modified, +58/-15)
+```diff
+@@ -1,6 +1,8 @@
+-import { execFileSync } from 'node:child_process';
++import { execFileSync, spawn } from 'node:child_process';
+ import fs from 'node:fs';
++import os from 'node:os';
+ import path from 'node:path';
++import readline from 'node:readline';
+ 
+ const root = process.cwd();
+ const [command, ...options] = process.argv.slice(2);
+@@ -36,7 +38,7 @@ if (command === 'sync') {
+     }
+   }
+   checkInstallHints();
+-  packWorkspacePackages();
++  await packWorkspacePackages();
+ }
+ 
+ /**
+@@ -71,23 +73,64 @@ function syncVersions() {
+   }
+ }
+ 
+-function packWorkspacePackages() {
 +/**
-+ * Makes the staging write of a script publication fail, and only that write.
-+ *
-+ * A publication stages the recording in a private temp sibling of the destination and moves it into place,
-+ * so the seam where the filesystem can refuse a script is that one write. `test-kit`'s temp-path predicate
-+ * says which write it is, so the fixture does not have to know how the name is built.
-+ *
-+ * This replaces a fixture that made the destination's directory `0500`. That one asked the HOST whether a
-+ * write into it is allowed, and a caller the mode bits do not bind — root — writes straight through it, so
-+ * the write succeeded and the test that expected a failure failed with it. The failure injected here is the
-+ * fixture's own, which makes the outcome the same for every caller.
++ * Each `prepack` builds only its own package, from sources and the root build that are already in
++ * place, so packs run side by side. The bound keeps the builds within the release runner's cores.
 + */
-+export function failScriptStagingWrite(destination: string): void {
-+  const failure: NodeJS.ErrnoException = Object.assign(
-+    new Error(`EACCES: permission denied, open '${destination}'`),
-+    { code: 'EACCES', errno: -13, syscall: 'open', path: destination },
-+  );
-+  const realWriteFileSync = fs.writeFileSync;
-+  vi.spyOn(fs, 'writeFileSync').mockImplementation(((file: fs.PathLike | number, ...rest) => {
-+    if (isPublishTemporarySiblingOf(file, destination)) throw failure;
-+    return (realWriteFileSync as (...args: unknown[]) => unknown)(file, ...rest);
-+  }) as typeof fs.writeFileSync);
++async function packWorkspacePackages() {
+   const destination = path.join(root, '.tmp', 'release');
+   fs.mkdirSync(destination, { recursive: true });
+-  for (const pkg of publicPackages) {
+-    const tarball = path.join(
+-      destination,
+-      `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
+-    );
+-    if (pkg.directory !== root) {
+-      execFileSync('pnpm', ['pack', '--out', tarball], { cwd: pkg.directory, stdio: 'inherit' });
++  const pending = [...publicPackages];
++  const worker = async () => {
++    for (let pkg = pending.shift(); pkg; pkg = pending.shift()) {
++      await packWorkspacePackage(pkg, destination);
+     }
+-    const packed = JSON.parse(
+-      execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
+-    );
+-    checkPackedIdentity(packed, pkg.manifest.name);
+-    checkPublishedDependencies(packed);
++  };
++  const concurrency = Math.min(3, os.availableParallelism());
++  // A failed pack stops its worker only; the others finish their current pack before all failures
++  // are reported together, so no build is still writing when this process exits.
++  const results = await Promise.allSettled(Array.from({ length: concurrency }, worker));
++  const failures = results.filter((result) => result.status === 'rejected');
++  if (failures.length > 0) {
++    throw new Error(failures.map((failure) => String(failure.reason?.message)).join('\n'), {
++      cause: failures.map((failure) => failure.reason),
++    });
++  }
 +}
++
++async function packWorkspacePackage(pkg, destination) {
++  const tarball = path.join(
++    destination,
++    `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
++  );
++  if (pkg.directory !== root) {
++    await runPrefixed(pkg.manifest.name, 'pnpm', ['pack', '--out', tarball], pkg.directory);
+   }
++  const packed = JSON.parse(
++    execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
++  );
++  checkPackedIdentity(packed, pkg.manifest.name);
++  checkPublishedDependencies(packed);
++}
++
++/** Streams each output line as it arrives, labeled with the package, to the stream it came on. */
++function runPrefixed(label, command, args, cwd) {
++  return new Promise((resolve, reject) => {
++    const child = spawn(command, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
++    for (const [source, sink] of [
++      [child.stdout, process.stdout],
++      [child.stderr, process.stderr],
++    ]) {
++      readline
++        .createInterface({ input: source, crlfDelay: Infinity })
++        .on('line', (line) => sink.write(`[${label}] ${line}\n`));
++    }
++    child.once('error', reject);
++    child.once('close', (code, signal) => {
++      if (code === 0) resolve();
++      else reject(new Error(`Packing ${label} failed (${signal ?? `exit ${code}`}).`));
++    });
++  });
+ }
+ 
+ function checkPublishedDependencies(packed) {
 ```
 
-**File**: `packages/daemon/src/core/__tests__/session-script-writer-ancestry.test.ts` (added, +494/-0)
+**File**: `test/ci/release-workflow.test.ts` (modified, +61/-2)
 ```diff
-@@ -0,0 +1,494 @@
-+import { afterEach, expect, test, vi } from 'vitest';
+@@ -247,9 +247,68 @@ test.each([
+   expect(readWorkflow(file).jobs[name]?.['cache-mode']).toBe('none');
+ });
+ 
+-test('release publication follows the build directly', () => {
++test('release publication follows the build and the Apple runner compile', () => {
+   expect(workflow.jobs.build?.needs).toEqual(['plan', 'sign-helpers']);
+-  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build']);
++  expect(workflow.jobs['compile-apple-runners']?.needs).toBe('plan');
++  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build', 'compile-apple-runners']);
++});
++
++// Build and the Apple runner compile run scripts from the planned source, which can be the 0.22
++// branch, while this release.yml comes from main. They may call only package scripts that every
++// supported source branch declares. A new name here first has to land on each of those branches.
++const CROSS_BRANCH_PACKAGE_SCRIPTS = ['release:prepare', 'package:xcuitest'];
++
++test('planned-source jobs call only package scripts every source branch declares', () => {
++  const pnpmScripts = (job: string) =>
++    (workflow.jobs[job]?.steps ?? []).flatMap((step) =>
++      [...(step.run ?? '').matchAll(/\bpnpm (?:run )?([\w:-]+)/g)].map(([, name]) => name),
++    );
++  expect(pnpmScripts('build')).toEqual(['release:prepare']);
++  expect(pnpmScripts('compile-apple-runners')).toEqual(['package:xcuitest']);
++  for (const name of [...pnpmScripts('build'), ...pnpmScripts('compile-apple-runners')]) {
++    expect(CROSS_BRANCH_PACKAGE_SCRIPTS).toContain(name);
++  }
++});
++
++// On main the two jobs split what `build:package` compiles, so a release still compiles the Apple
++// runner and builds every package.
++test('main splits the package build between Build and the Apple runner compile', () => {
++  const scripts = (
++    JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
++      scripts: Record<string, string>;
++    }
++  ).scripts;
++  for (const name of CROSS_BRANCH_PACKAGE_SCRIPTS) expect(scripts[name]).toBeTruthy();
++  const prepare = scripts['release:prepare']!.split(' && ');
++  expect(prepare).not.toContain('pnpm package:xcuitest');
++  for (const step of scripts['build:package']!.split(' && ')) {
++    if (step !== 'pnpm package:xcuitest') expect(prepare).toContain(step);
++  }
++});
++
++test('the Apple runner compile runs the planned source on a GitHub-hosted runner without secrets', () => {
++  const job = workflow.jobs['compile-apple-runners'];
++  expect(job?.['runs-on']).toBe('macos-26');
++  expect(job?.['cache-mode']).toBe('none');
++  expect(job?.permissions).toEqual({ contents: 'read' });
++  expect(job?.environment).toBeUndefined();
++  expect(secretsOf(job ?? {})).toEqual([]);
++  const checkout = job?.steps?.find((step) => step.uses?.startsWith('actions/checkout@'));
++  expect(checkout?.with?.ref).toBe('${{ needs.plan.outputs.commit }}');
++  const setup = job?.steps?.find((step) => step.uses === './.github/actions/setup-node-pnpm');
++  expect(setup?.with?.['cache-store']).toBe('false');
++});
++
++test('the site redeploy waits on the npm document the site build reads', () => {
++  const site = fs.readFileSync(
++    path.join(repoRoot, 'website/src/pages/.well-known/mcp.json.ts'),
++    'utf8',
++  );
++  expect(site).toContain("'https://registry.npmjs.org/agent-device/latest'");
++  const wait = workflow.jobs['redeploy-site']?.steps?.find((step) =>
++    step.name?.startsWith('Wait for npm'),
++  );
++  expect(wait?.run).toContain('https://registry.npmjs.org/agent-device/latest');
+ });
+ 
+ test('the release build uses a GitHub-hosted runner and restores no dependency cache', () => {
+```
+
+---
+
+### Incident Patch 2: `4ba7d88e` (2026-12-12)
+**Commit Message**: test(daemon-client): let the startup-timeout teardown observe the child's exit (#5559)
+
+The timeout row jumps a stubbed clock past the startup deadline, and the
+mocked sleep advanced that clock without yielding real time. The SIGKILL
+exit wait (1000 ms, 100 ms polls) therefore ran its whole budget in well
+under a millisecond on Linux, where each poll is a /proc read. A loaded
+runner that had not yet delivered SIGKILL reported exit-timeout, and the
+retirement came back retained instead of retired.
+
+After the jump, the pause now waits for the child's exit event before the
+fake clock moves, so the budget can no longer elapse before delivery.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +4/-1)
+```diff
+@@ -239,11 +239,14 @@ test.for(['early exit', 'timeout'] as const)(
+       ]),
+     );
+     pause.mockImplementation(async (ms) => {
++      assert.ok(paths && child);
+       if (advanced) {
++        // Past the deadline, every wait is the teardown's wait for this child to leave. The fake
++        // clock moves only after the exit lands, or a SIGKILL budget elapses before delivery.
++        await child.exited;
+         now += ms;
+         return;
+       }
+-      assert.ok(paths && child);
+       await awaitFile(path.join(paths.baseDir, 'registration-held'));
+       if (failure === 'early exit') {
+         process.kill(child.pid, 'SIGTERM');
+```
+
+---
+
+### Incident Patch 3: `28c91698` (2026-12-13)
+**Commit Message**: fix(maestro): lock no device for replays whose flow needs none (#5584)
+
+* fix(maestro): lock no device for replays whose flow needs none
+
+A Maestro replay with `--platform ios` resolved an advisory lock device
+during request binding even when its flow touched no device, so macOS
+hosts ran the simctl, xctrace, and devicectl inventory inside the replay
+deadline. The replay backend now reports `needsDevice` from source
+inspection, and request binding locks only the session when it is false.
+
+The package smoke drops its failing `xcrun` stub and runs the real path.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(maestro): apply device-free replay inspection to resume and bound sessions
+
+Source inspection now takes the request's platform and bundled flows, and
+reuses the compiler's static runFlow decision: a branch the selected
+platform or a constant condition omits no longer counts, and a bundled
+include is inspected instead of counted as a device step.
+
+Request binding applies an explicit `needsDevice: false` to a Maestro
+resume and to a replay on a bound session too. A bound session keeps its
+device id for the identity recheck, and a replay capture takes the bound
+device lo
+
+**File**: `packages/contracts/src/replay-backend.ts` (modified, +18/-1)
+```diff
+@@ -137,6 +137,19 @@ export type ReplaySourceInspection = Readonly<{
+   title: string | undefined;
+   /** A static app target the entry resolves to, for advisory device binding. */
+   appTarget: string | undefined;
++  /**
++   * False when no step a run of the source can take reaches a device; request binding then locks
++   * none. Without a request, steps that depend on its platform or bundled includes count.
++   */
++  needsDevice: boolean;
++}>;
++
++/** What request binding knows of a replay before it runs, for a request-aware inspection. */
++export type ReplaySourceInspectionRequest = Readonly<{
++  /** The platform the request selects, when it names one. */
++  platform: CommandFlags['platform'];
++  /** Reads a flow file the request carries, by resolved path. */
++  readSource: ReplayOptionalSourceReader;
+ }>;
+ 
+ /** Read a flow file or report that it is unavailable. */
+@@ -168,7 +181,11 @@ export type ReplayBackend<TId extends string = string> = Readonly<{
+     readSource: ReplayOptionalSourceReader;
+   }): Record<string, string>;
+   /** Reads title/app-target metadata from one source, without running it. Throws on an invalid flow. */
+-  inspectSource(source: string, sourcePath: string): ReplaySourceInspection;
++  inspectSource(
++    source: string,
++    sourcePath: string,
++    request?: ReplaySourceInspectionRequest,
++  ): ReplaySourceInspection;
+   /** Runs one replay through the backend's engine, owning no session or wire state. */
+   runReplay(command: ReplayBackendCommand): Promise<DaemonResponse>;
+   /** Converts a native `.ad` action list into the backend's own script format. */
+```
+
+**File**: `packages/daemon/src/server/__tests__/replay-device-selection.test.ts` (modified, +7/-4)
+```diff
+@@ -1,4 +1,5 @@
+ import { test, expect } from 'vitest';
++import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { parseReplayInput } from '@agent-device/ad-script';
+@@ -68,8 +69,9 @@ test('native replay uses its authored Android runtime setting without an iOS app
+ 
+   // The request's own flags ride through untouched, so compare the decision this function makes:
+   // the authored platform, and no iOS app-probe options.
+-  expect(resolution?.flags.platform).toBe('android');
+-  expect(resolution?.options).toBeUndefined();
++  assert.ok(resolution && resolution !== 'deviceless');
++  expect(resolution.flags.platform).toBe('android');
++  expect(resolution.options).toBeUndefined();
+ });
+ 
+ test('a replay whose wire bundle has a malformed entry stays advisory', async () => {
+@@ -126,6 +128,7 @@ test('a Maestro flow pre-binds an iOS replay to its static appId', async () => {
+     process.env,
+   );
+ 
+-  expect(resolution?.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
+-  expect(resolution?.options).toBeDefined();
++  assert.ok(resolution && resolution !== 'deviceless');
++  expect(resolution.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
++  expect(resolution.options).toBeDefined();
+ });
+```
+
+**File**: `packages/daemon/src/server/__tests__/request-binding-replay.test.ts` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++import { beforeEach, expect, test, vi } from 'vitest';
 +import fs from 'node:fs';
 +import path from 'node:path';
-+import {
-+  FOREIGN_UID,
-+  createLiveTestHostEnvironment,
-+  mkdtempForTestSync,
-+  serveHostOwnership,
-+} from '@agent-device/test-kit';
-+import { SessionScriptWriter } from '../session-script-writer.ts';
-+import { makeAuthoringSession } from '../../__tests__/support/session-factories.ts';
++import { getResolveTargetDeviceMock } from '../../__tests__/support/request-router-dispatch-mocks.ts';
++import { maestroScriptSourceBundleFor } from '../../__tests__/support/replay-script-source-fixture.ts';
++import { daemonPlatformServicesFixture } from '../../__tests__/support/platform-services-fixture.ts';
++import { makeIosSession } from '../../__tests__/support/session-factories.ts';
++import { makeSessionStore } from '../../__tests__/support/store-factory.ts';
++import { createReplaySession } from '../../sessions/handlers/session-replay-command.ts';
++import { resolveRequestExecutionLockPlan } from '../request-binding.ts';
++import { makeAndroidDevice, makeIosDevice } from './request-router-open-harness.ts';
++import { mkdtempForTestSync } from '@agent-device/test-kit';
++import type { DaemonRequest } from '../../core/daemon-request.ts';
 +
-+const hostCwd = createLiveTestHostEnvironment().cwd;
-+const skipOnWindows = process.platform === 'win32' ? test.skip : test;
++// Device resolution is the only path from lock planning to the platform inventory (simctl,
++// xctrace, devicectl), so its call count is what a device-free replay must keep at zero.
++const mockResolveTargetDevice = vi.mocked(getResolveTargetDeviceMock());
 +
-+/** This process's ids. Windows has neither, and every test that uses them is skipped there. */
-+const currentUid = process.getuid?.() ?? -1;
-+const currentGid = process.getgid?.() ?? -1;
-+
-+afterEach(() => {
-+  vi.restoreAllMocks();
++beforeEach(() => {
++  mockResolveTargetDevice.mockReset();
 +});
 +
-+function action(command: string): {
-+  ts: number;
-+  command: string;
-+  positionals: string[];
-+  flags: Record<string, unknown>;
-+} {
-+  return { ts: Date.now(), command, positionals: ['Demo'], flags: {} };
-+}
++const SCRIPT_ONLY_FLOW = 'appId: com.example.app\n---\n- evalScript: ${output.value = "ok"}\n';
++const LAUNCH_FLOW = 'appId: com.example.app\n---\n- launchApp\n';
 +
-+function recordingTo(destination: string) {
-+  return makeAuthoringSession('journey', {
-+    scriptPublication: {
-+      kind: 'authoring',
-+      status: 'armed',
-+      target: { kind: 'explicit', path: destination, force: false },
++async function maestroReplay(
++  session: string,
++  flow: string,
++  flags: DaemonRequest['flags'] = {},
++): Promise<DaemonRequest> {
++  const root = mkdtempForTestSync('agent-device-maestro-device-lock-');
++  const flowPath = path.join(root, 'flow.yaml');
++  fs.writeFileSync(flowPath, flow);
++  return {
++    token: 'test-token',
++    session,
++    command: 'replay',
++    positionals: [flowPath],
++    flags: {
++      platform: 'ios',
++      replayBackend: 'maestro',
++      replayScriptSource: await maestroScriptSourceBundleFor(flowPath),
++      ...flags,
 +    },
-+    actions: [action('open')],
++    meta: { cwd: root },
++  };
++}
++
++test('a fresh device-free Maestro replay resolves and locks no device', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('fresh', SCRIPT_ONLY_FLOW),
++    sessionName: 'fresh',
++    env: {},
 +  });
-+}
 +
-+function root(): string {
-+  return fs.realpathSync(mkdtempForTestSync('agent-device-script-ancestry-'));
-+}
-+
-+function sharedDirectory(directory: string, mode: number): string {
-+  fs.mkdirSync(directory);
-+  fs.chmodSync(directory, mode);
-+  return directory;
-+}
-+
-+/** A scratch directory in this host's own primary group, at `mode`. */
-+function homeDirectory(directory: string, mode: number): string {
-+  fs.mkdirSync(directory);
-+  fs.chownSync(directory, currentUid, currentGid);
-+  fs.chmodSync(directory, mode);
-+  return directory;
-+}
-+
-+function writerFor(directory: string): SessionScriptWriter {
-+  return new SessionScriptWriter(path.join(directory, 'sessions'), hostCwd);
-+}
-+
-+function refusal(result: ReturnType<SessionScriptWriter['write']>): Record<string, unknown> {
-+  expect(result.written).toBe(false);
-+  if (result.written || !result.error) throw new Error('expected a refused write');
-+  return result.error.details as Record<string, unknown>;
-+}
-+
-+skipOnWindows('an ordinary recording saves under a chain only this user can write', () => {
-+  const directory = root();
-+  const destination = path.join(directory, 'workflows', 'journey.ad');
-+
-+  const result = writerFor(directory).write(recordingTo(destination));
-+
-+  expect(result.written).toBe(true);
-+  expect(fs.readFileSync(destination, 'utf8')).toContain('open');
++  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
++  expect(plan).toEqual({ keys: ['session:fresh'], deviceId: undefined });
 +});
 +
-+skipOnWindows('a recording saves a script no other local user can read', () => {
-+  const directory = root();
-+  const destination = path.join(directory, 'workflows', 'journey.ad');
++test('a fresh Maestro replay that launches its app resolves and locks that app simulator', async () => {
++  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-WITH-APP'));
 +
-+  const result = writerFor(directory).write(recordingTo(destination));
-+
-+  expect(result.written).toBe(true);
-+  expect(fs.lstatSync(destination).mode & 0o777).toBe(0o600);
-+});
-+
-+skipOnWindows('a recording refuses a destination under a world-writable directory', () => {
-+  const directory = root();
-+  const shared = sharedDirectory(path.join(directory, 'shared'), 0o777);
-+  const destination = path.join(shared, 'journey.ad');
-+
-+  const details = refusal(writerFor(directory).write(recordingTo(destination)));
-+
-+  expect(details).toMatchObject({
-+    reason: 'script_ancestor_untrusted',
-+    exposure: 'world_writable',
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('fresh', LAUNCH_FLOW),
++    sessionName: 'fresh',
++    env: {},
 +  });
-+  expect(fs.existsSync(destination)).toBe(false);
-+});
 +
-+skipOnWindows('a refused destination with a missing parent leaves no directories behind', () => {
-+  // `close --save-script /shared/recordings/journey.ad` where `recordings` is absent. Creating the missing
-+  // parent is what the caller asked for, so it cannot be judged only once it exists: a `mkdir -p` that runs
-+  // first leaves `recordings` standing in the open directory after the publish refuses, which is a
-+  // directory this user made in ground another local user owns the naming of. The chain that exists is
-+  // therefore asked about BEFORE anything is created, and again afterwards.
-+  const directory = root();
-+  const shared = sharedDirectory(path.join(directory, 'shared'), 0o777);
-+  const destination = path.join(shared, 'recordings', 'journey.ad');
-+
-+  const details = refusal(writerFor(directory).write(recordingTo(destination)));
-+
-+  expect(details).toMatchObject({
-+    reason: 'script_ancestor_untrusted',
-+    exposure: 'world_writable',
-+    ancestor: shared,
++  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
++    expect.objectContaining({ platform: 'ios' }),
++    expect.objectContaining({ appleSimulatorAppTarget: 'com.example.app' }),
++  );
++  expect(plan).toEqual({
++    keys: ['session:fresh', 'device:SIM-WITH-APP'],
++    deviceId: 'SIM-WITH-APP',
 +  });
-+  expect(fs.readdirSync(shared)).toEqual([]);
 +});
 +
-+skipOnWindows(
-+  'a recording that steps back out of a missing directory leaves no directories behind',
-+  () => {
-+    // `<private>/missing/../../shared/recordings/journey.ad`. The walk ends at `missing`, so `shared` is
-+    // never judged, and the `mkdir -p` this route runs resolves the two steps up as TEXT and builds
-+    // `<root>/shared/recordings` — the entry would be created in a world-writa
++test('a device-free Maestro resume resolves and locks no device', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('resume', SCRIPT_ONLY_FLOW, { replayFrom: 1 }),
++    sessionName: 'resume',
++    env: {},
++  });
++
++  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
++  expect(plan).toEqual({ keys: ['session:resume'], deviceId: undefined });
++});
++
++test('a Maestro resume with device steps keeps selector resolution', async () => {
++  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-SELECTED'));
++
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('resume', LAUNCH_FLOW, { replayFrom: 1 }),
++    sessionName: 'resume',
++    env: {},
++  });
++
++  // A resume does not pre-bind its app target; the request's own selector picks the device.
++  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
++    expect.objectContaining({ platform: 'ios' }),
++    expect.not.objectContaining({ appleSimulatorAppTarget: expect.anything() }),
++  );
++  expect(plan.keys).toEqual(['session:resume', 'device:SIM-SELECTED']);
++});
++
++test('a device-free Maestro replay on a bound session leaves the bound device unlocked', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('bound', SCRIPT_ONLY_FLOW),
++    sessionName: 'bound',
++    existingDevice: makeIosDevice('SIM-BOUND'),
++    env: {},
++  });
++
++  // The device id stays so the scope's session identity recheck still sees a rebind.
++  expect(plan).toEqual({ keys: ['session:bound'], deviceId: 'SIM-BOUND' });
++});
++
++test('a Maestro replay with device steps on a bound session locks the bound device', async () => {
++  const plan = await resolveRequestExecutionLockPlan({
++    req: await maestroReplay('bound', LAUNCH_FLOW),
++    sessionName: 'bound',
++    existingDevic
 ```
 
-**File**: `packages/daemon/src/core/__tests__/session-script-writer.test.ts` (modified, +11/-4)
+**File**: `packages/daemon/src/server/replay-device-selection.ts` (modified, +69/-28)
 ```diff
-@@ -15,6 +15,7 @@ import { markRepairTransactionComplete } from '../session-replay-transaction.ts'
- import { NO_SCRIPT_PUBLICATION, scriptTargetPath } from '../session-script-publication-state.ts';
- import { parseReplayScriptDetailed, resolveReplayAction } from '@agent-device/ad-script';
- import { createLiveTestHostEnvironment, mkdtempForTestSync } from '@agent-device/test-kit';
-+import { failScriptStagingWrite } from '../../__tests__/support/script-staging-failure.ts';
- 
- const hostCwd = createLiveTestHostEnvironment().cwd;
- 
-@@ -554,7 +555,10 @@ test('write(session) without { force: true } still refuses, even when a prior wr
- // concurrent race correctly without any lock — first writer wins, the loser
- // sees `EEXIST` and is refused.
- test('two writers racing on the SAME ABSENT target: exactly one linkSync wins, the other is refused (no lock involved)', () => {
--  const root = mkdtempForTestSync('agent-device-script-writer-race-');
-+  // Realpath'ed because the publish creates the entry in the directory the ancestry walk ANSWERED, and on
-+  // macOS `mkdtemp` spells the scratch root through the `/var` alias: this spy compares the entry's path
-+  // with the one it expects to see.
-+  const root = fs.realpathSync(mkdtempForTestSync('agent-device-script-writer-race-'));
-   const writer = new SessionScriptWriter(path.join(root, 'sessions'), hostCwd);
-   const healedPath = path.join(root, 'flows', 'login.healed.ad');
-   fs.mkdirSync(path.dirname(healedPath), { recursive: true });
-@@ -696,9 +700,12 @@ test('an ordinary (non-repair) recording now refuses an existing target too (beh
- test('an ordinary recording returns a filesystem write failure as a typed error, never a quiet skip', () => {
-   const root = mkdtempForTestSync('agent-device-script-writer-ordinary-fs-failure-');
-   const writer = new SessionScriptWriter(path.join(root, 'sessions'), hostCwd);
--  const blocker = path.join(root, 'blocker');
--  fs.writeFileSync(blocker, '');
--  const outPath = path.join(blocker, 'flow.ad');
-+  // The staging write of the publication is made to fail, so the failure the caller sees is the
-+  // filesystem's own and not an ancestry verdict. A directory the mode bits deny this user is not used
-+  // for that: mode bits do not bind root, so under a root caller the write would succeed and this test
-+  // would be reporting the host's permission model instead of the writer's error handling.
-+  const outPath = path.join(root, 'flow.ad');
-+  failScriptStagingWrite(outPath);
-   const session = makeAuthoringSession('default', {
-     scriptPublication: authoringPublication('armed', { path: outPath }),
-     actions: [action({ command: 'click', positionals: ['id="new"'] })],
-```
-
-**File**: `packages/daemon/src/core/__tests__/session-store-teardown-script.test.ts` (modified, +3/-2)
-```diff
-@@ -81,7 +81,8 @@ test.skipIf(process.platform === 'win32')(
-       expect(fs.statSync(result.path).mode & 0o777).toBe(0o600);
-     }
-     expect(localWrite).toMatchObject({ written: true, path: local });
--    const umask = process.umask();
--    expect(fs.statSync(local).mode & 0o777).toBe(0o666 & ~umask);
-+    // A target the caller names is published by host-kit's destination rule, which SAYS 0600 on the file
-+    // rather than asking for it, so the recording opens to nobody but its owner whatever the umask says.
-+    expect(fs.statSync(local).mode & 0o777).toBe(0o600);
-   },
- );
-```
-
-**File**: `packages/daemon/src/core/session-script-writer.ts` (modified, +25/-5)
-```diff
-@@ -19,7 +19,7 @@ import {
-   stripRecordedRefGeneration,
- } from '@agent-device/ad-script';
- import { expandSessionPath, safeSessionName } from '@agent-device/host-kit/session-paths';
--import { publishFileSync } from '@agent-device/host-kit/file';
-+import { publishFileSync, publishScriptFileSync } from '@agent-device/host-kit/file';
- import type { SessionState } from './session-state.ts';
+@@ -8,7 +8,8 @@ import { buildOpenTargetDeviceResolutionOptions } from '@agent-device/device-sel
+ import type { EnvMap } from '@agent-device/kernel/source-value';
+ import type { CommandFlags } from '@agent-device/contracts/command';
+ import { readReplayScriptSourceFile } from '@agent-device/replay-port/script-source';
+-import type { ReplayBackend } from '@agent-device/contracts/replay-backend';
++import type { ReplayBackend, ReplaySourceInspection } from '@agent-device/contracts/replay-backend';
++import type { ReplayScriptSourceBundle } from '@agent-device/contracts/replay';
+ import type { DaemonRequest } from '../core/daemon-request.ts';
  import {
-   NO_SCRIPT_PUBLICATION,
-@@ -133,8 +133,16 @@ export class SessionScriptWriter {
-       const remote =
-         session.scriptPublication?.kind === 'authoring' && session.scriptPublication.remoteDelivery;
-       scriptPath = remote ? this.remoteScriptPath() : this.resolveScriptPath(session);
--      const scriptDir = path.dirname(scriptPath);
--      if (!fs.existsSync(scriptDir)) fs.mkdirSync(scriptDir, { recursive: true });
-+      // A destination the CALLER named is the caller's own, and host-kit's destination rule is what judges it:
-+      // that route walks the chain, creates nothing outside what it judged, and writes the file at 0600. A path
-+      // of this daemon's own is made the way it has always been made (#4565).
-+      const callerOwnsDestination =
-+        !remote &&
-+        scriptTargetPath(session.scriptPublication ?? NO_SCRIPT_PUBLICATION) !== undefined;
-+      if (!callerOwnsDestination) {
-+        const scriptDir = path.dirname(scriptPath);
-+        if (!fs.existsSync(scriptDir)) fs.mkdirSync(scriptDir, { recursive: true });
-+      }
-       // #1258: `options.force` is the caller's already-merged decision
-       // (`effectiveWriteForce` — a live flag or the per-target grant), not
-       // read from `session` directly here, so this stays a pure
-@@ -143,6 +151,7 @@ export class SessionScriptWriter {
-         scriptPath,
-         script: prepared.script,
-         force: options?.force,
-+        callerOwnsDestination,
-         ...(remote ? { mode: 0o600 } : {}),
-       });
-       // COMMITTED: idempotent guard above + teardown's abort/tombstone routing.
-@@ -264,7 +273,6 @@ function toRepairCommitFailure(error: unknown, scriptPath: string | undefined):
-     },
-   );
- }
--
+   appTargetResolutionOptions,
+@@ -22,9 +23,18 @@ export type ReplayTargetDeviceResolution = {
+   options: ResolveTargetDeviceOptions | undefined;
+ };
+ 
++/** The source declares that no step can reach a device, so the replay locks only its session. */
++type DevicelessReplay = 'deviceless';
++
++type ReplaySourceRead =
++  | Readonly<{ format: 'ad'; source: string }>
++  | Readonly<{ format: 'backend'; inspection: ReplaySourceInspection }>;
++
  /**
-  * ADR 0012 decision 6, no-clobber (maintainer-approved simplification):
-  * publishes `script` to `scriptPath` atomically, refusing ANY pre-existing
-@@ -302,9 +310,21 @@ function publishHealedScriptAtomically(params: {
-   script: string;
-   force?: boolean;
-   mode?: number;
-+  callerOwnsDestination: boolean;
- }): void {
--  const { scriptPath, script, force, mode } = params;
-+  const { scriptPath, script, force, mode, callerOwnsDestination } = params;
-   try {
-+    if (callerOwnsDestination) {
-+      // host-kit owns this route's whole sequence (#4565): it walks the destination's chain, refuses a
-+      // destination another local user can steer BEFORE creating anything, creates what is missing one level
-+      // at a time at 0700 inside the directory it judged, and writes the script itself at 0600.
-+      publishScriptFileSync({
-+        destination: scriptPath,
-+        contents: script,
-+        publish: force ? 'replace' : 'link-exclusive',
-+      });
-+      return;
-+    }
-     publishFileSync({
-       destination: scriptPath,
-       contents: script,
-```
-
-**File**: `packages/daemon/src/server/__tests__/atomic-publish-ownership.test.ts` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ const PROCESS_LOCK_SOURCE = new URL(
- test('simple same-directory publishers use the shared atomic publish owner', () => {
-   for (const sourcePath of SIMPLE_PUBLISHERS) {
-     const source = fs.readFileSync(sourcePath, 'utf8');
--    assert.match(source, /publishFileSync/);
-+    assert.match(source, /publish(?:Script)?FileSync/);
-     assert.doesNotMatch(source, /fs\.(?:writeFileSync|renameSync)\s*\(/);
-   }
- });
-```
-
-**File**: `packages/daemon/src/sessions/session-lifecycle/internal/__tests__/session-close-script.test.ts` (modified, +7/-4)
-```diff
-@@ -16,6 +16,7 @@ import {
- } from '../session-close-script.ts';
- import { createLiveTestHostEnvironment, mkdtempForTestSync } from '@agent-device/test-kit';
- import { flushSessionEventLogWrites } from '@agent-device/session-journal/session-event-log';
-+import { failScriptStagingWrite } from '../../../../__tests__/support/script-staging-failure.ts';
- 
- const roots: string[] = [];
- 
-@@ -195,10 +196,12 @@ test('#1533: an ordinary armed authoring session still publishes on bare close',
- test('ordinary close reports a filesystem failure of its script write instead of a quiet success', () => {
-   const root = mkdtempForTestSync('agent-device-session-close-script-fs-');
-   roots.push(root);
--  // A regular file where the target directory must be: publishing into it fails with ENOTDIR.
--  const blocker = path.join(root, 'blocker');
--  fs.writeFileSync(blocker, '');
--  const targetPath = path.join(blocker, 'flow.ad');
-+  // The publication's staging write is made to fail, so the caller sees the filesystem's own failure and
-+  // not an ancestry refusal. A directory whose mode denies this user is not used for that: mode bits do
-+  // not bind root, so under a root caller the write would succeed and this test would be measuring the
-+  // host's permission model instead of what close does with a failure.
-+  const targetPath = path.join(root, 'flow.ad');
-+  failScriptStagingWrite(targetPath);
-   const { req, ref, sessionStore } = setup(
-     'fs-failure',
-     makeIosSession('fs-failure', {
-```
-
----
-
-### Incident Patch 2: `aa600e98` (2026-11-18)
-**Commit Message**: docs: write down trust boundaries, security review scope, and startup-path gates (#4679)
-
-* docs(agents): drop duplicated guidance
-
-Each removed line is already owned elsewhere: the AGENTS.md task router,
-another agent doc, code comments, type declarations, tests, or
-CONTRIBUTING.md. This makes room for security guidance within the
-agent-docs byte budget.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(agents): add security boundaries and a trust-boundary review trigger
-
-Write down who is trusted for which filesystem decision, the rules for
-a file written at a path another party chooses, and the destination
-classes. Add a design-review trigger and a scope rule to the review
-guide, and the startup-path and wire checks to the gates guide.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(adr): shorten ADR 0016's caller-named destination section
-
-Group the walk into labeled rules, move the path-shape examples into one
-case table with owning tests, and list the rejected alternatives. Record
-that the local file is exactly 0600 while the remote client requests
-0600 under the umask, and that resolveUserPath folds relative and ~/
-spellings before the walk. Point #4649
-
-**File**: `AGENTS.md` (modified, +13/-12)
-```diff
-@@ -5,12 +5,12 @@ The daemon owns sessions. Registry declarations route commands to platform runti
- 
- ## Task routing
- 
--Read each applicable row. Follow other links only when they apply.
-+Read each applicable row. Follow other links only as needed.
- 
- | When the task involves | Read |
- | --- | --- |
- | Domain vocabulary | `CONTEXT.md` |
--| Read architecture decisions | `docs/adr/README.md` |
-+| Architecture decisions | `docs/adr/README.md` |
- | Write or amend an ADR | `docs/adr/FORMAT.md` |
- | Source, package boundaries, routing, diagnostics, CI | `docs/agents/code-ownership.md` |
- | Checks or a failed gate | `docs/agents/testing.md` |
-@@ -22,42 +22,43 @@ Read each applicable row. Follow other links only when they apply.
- | A new or changed CLI flag | `docs/agents/cli-flags.md` |
- | A PR to open or update | `docs/agents/pull-requests.md` |
- | A change to review | `docs/agents/review.md` |
-+| Trust boundaries, untrusted paths, security review | `docs/agents/security.md` |
- | Device-facing changes or manual device verification | `docs/agents/device-verification.md` |
- | Issues, PRDs, or triage labels | `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` |
- | Web backend setup or diagnostics | `docs/agents/web-backend.md` |
- 
- A device-facing change affects live device behavior: dispatch, capture, interaction, app lifecycle, or native execution.
--If a daemon edit changes none of these, a device run is not required.
-+A daemon edit that changes none of these needs no device run.
- 
- The versioned CLI help owns command semantics. To drive an app, start with the skill's routing card.
- 
- ## Working rules
- 
--- Keep edits in the requested command family or module group. Examine other platforms only when the task requires it.
-+- Keep edits in the requested command family or module group. Examine other platforms only when the task needs it.
- - Fix a recurring failure at the owning type, registry, or construction path. Do not rebuild another owner's state.
- - Use typed reasons and details for behavior. Do not match error text.
- - Add compatibility or fallback behavior only on explicit request or approval. During a migration, remove superseded paths.
- - Encode invariants in names, types, and boundaries. Write comments only for public APIs, tool directives, or constraints that code cannot show.
- - Resolve a gate failure at the reported invariant. Do not suppress it. Do not add an allowlist to get a pass.
- - Use `@agent-device/selectors` to parse and match selectors. For other shared owners, see `docs/agents/code-ownership.md`.
--- Keep skills as routing cards. Keep `CONTEXT.md` as a glossary only. When behavior changes, update the owning help and user docs.
-+- Keep skills as routing cards. Keep `CONTEXT.md` a glossary only. When behavior changes, update the owning help and user docs.
- 
- ## Worktree setup
- 
- - Use `pnpm`. Use OXC to lint and format. Run `pnpm format` on the full repository.
--- In a new worktree, run `pnpm install --frozen-lockfile && pnpm build` before you test.
-+- In a new worktree, run `pnpm install --frozen-lockfile && pnpm build` before testing.
- - Do not change other worktrees, devices, sessions, dirty files, or experiments. Do not use `git stash`; all worktrees share it.
--- Do not copy `.env` into a worktree. For host credentials, source the main checkout's file by its absolute path.
--- Give each parallel worker different files and a different device. `pnpm check:affected --run`, `pnpm check`, and heavy `pnpm gate` ids share one lock.
-+- Do not copy `.env` into a worktree. For host credentials, source the main checkout's file by absolute path.
-+- Give each parallel worker different files and devices. `pnpm check:affected --run`, `pnpm check`, and heavy `pnpm gate` ids share one lock.
- - The layering scan reads only tracked files. Stage new modules before you trust its result.
- - When you rename a file, move its Fallow baseline entry. Do not regenerate unrelated baselines.
- 
--The validation lock automatically reclaims provably dead owners. An unknown owner continues to block.
--If the wait times out, report the printed owner and the lock state. Do not remove the lock manually.
-+The validation lock reclaims provably dead owners. An unknown owner blocks.
-+If the wait times out, report the printed owner and lock state. Do not remove the lock manually.
- 
- ## Agent docs
- 
--Write agent docs in ASD-STE100. Write one instruction in each sentence.
-+Write agent docs in ASD-STE100. Write one instruction per sentence.
- Put the condition before the instruction. Use one term for one concept.
--Keep commands and domain terms exact. Put specialized rules and new shared constraints in the owning task document, not in agent memory.
-+Keep commands and domain terms exact. Put specialized rules and new shared constraints in the owning task document, not agent memory.
- Before you add a reminder, delete duplicate or enforced rules.
-```
-
-**File**: `docs/adr/0016-active-session-script-publication.md` (modified, +53/-23)
-```diff
-@@ -25,9 +25,11 @@ This section is a normative summary.
-   Since #1349, the `target-v1` annotation of the guard must be `verification: "verified"`.
-   Every refusal happens before filesystem work and names its recovery.
- - The destination a caller names with `--save-script=<path>` is judged before anything is created.
--  It must be absolute, and every directory the walk looks a name up in must be one no other non-root local user can change.
--  What is missing is created one level at a time at 0700, inside the directory the walk just judged, and the script file is 0600.
--  The rule is POSIX-only, and a refused destination leaves nothing behind.
-+  Host-kit requires it absolute; `resolveUserPath` folds a relative or `~/` spelling lexically before that.
-+  Every directory the walk looks a name up in must be owned by the current user or root, and must be either closed to entries from others or sticky.
-+  What is missing is created one level at a time at 0700, inside the directory the walk just judged.
-+  The local file is exactly 0600. The remote client requests 0600, and the umask can narrow it.
-+  The rule is POSIX-only. A refusal before creation leaves nothing behind; a refusal after creation starts can leave the empty directories already created.
-   The daemon's own state-directory chain is outside this decision (#4649).
- - Repair transactions (ADR 0012) are disjoint from this lifecycle.
-   A session with `saveScriptBoundary` set refuses this action without a change to repair state.
-@@ -191,12 +193,12 @@ It adds no state name, command, or flag:
- - The daemon arms the recording under that ID, which `open` and `close` name in `scriptPublicationId`.
-   After each successful request that records into the ARMED recording, the daemon writes the recording so far, without a terminal `close`, and returns it as a `session-script` artifact with the ID and a growing `scriptRevision`.
-   The close-time write is the final version and has the highest revision; close takes it from the close-time write itself, so a capture that close stops first never hides recorded actions.
--  Each version, the final one included, is a fresh 0600 file in a 0700 directory under the daemon's sessions directory, and is downloaded once.
-+  Each version, the final one included, is a fresh file, requested at 0600 through the generic publisher, in a 0700 directory under the daemon's sessions directory, and is downloaded once.
-   It registers for download for the tenant that opened the recording, whatever the tenant, capture filters, or network marker of the request that recorded it.
- - The client writes a version only to the destination of a record that matches its ID and scope, and only when its revision is newer than the last published one.
-   The `savedScript` field and the `session-script` type are reserved for this path, so a script artifact under another field writes nothing.
-   Thus, a daemon response never establishes a destination, and another publication's or another session's version writes nothing.
--  The download streams, capped at 8 MiB, into a new 0600 file, created exclusively and never through a symbolic link, in a 0700 staging directory beside the destination.
-+  The download streams, capped at 8 MiB, into a new file requested at 0600, created exclusively and never through a symbolic link, in a staging directory beside the destination that is requested at 0700; the umask can narrow both modes.
-   Under the record lock, the record names the version and the staged file's device and inode before the rename or link, and the next version settles that entry from the destination's identity.
-   A second name keeps the staged inode, and its staging directory, on disk while the record may name it, so no later file can reuse that inode; settling or retiring the entry removes the staging directory.
-   The record lists each staging directory before a download writes to it, so retiring or sweeping the record also removes the staging that a crashed download left behind.
-@@ -214,32 +216,60 @@ It adds no state name, command, or flag:
- 
- ### Caller-named destination
- 
--A destination a caller names — `--save-script=<path>` on the local route, or the same path in the remote client's publication record (#4511 amendment) — is judged before anything is created. Both routes expand the caller's path to an absolute one before asking host-kit, and host-kit refuses a relative one at its entry (`relative_destination`) on every platform. Walking a relative name would put the process's working directory in the judged chain, and Node answers that name from the first query after the last `chdir`, so it can be stale while the process stands elsewhere. Host-kit owns the whole sequence as ONE call — walk, refuse, create what is missing at 0700 inside the judged directory, judge again, answer with the judged directory and its identity — and both publishers make that one call before staging. The rule closes the window with PERMISSIONS, not with timing. It is POSIX-o
-```
-
-**File**: `docs/adr/0027-descriptor-root-vs-eager-closure-budget.md` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ Rename canonicalization preserves a `git mv` of a module already inside the base
- It does not exempt a pre-existing external module moved into the closure.
- `scripts/__tests__/closure-growth-rule.ts` owns the rule.
- `scripts/__tests__/closure-growth-rule.test.ts` plants violations in every failing direction.
-+To check a change, stage new entry files, fetch `origin/main`, and run `pnpm exec vitest run --project unit-core scripts/__tests__/eager-closure-budgets.test.ts`.
- The hard ADR-0019 checks remain unchanged: façade exactness and no platform implementation before binding.
- The tolerance relaxes the module-count proxy, never the loading property.
- 
-```
-
-**File**: `docs/agents/cli-flags.md` (modified, +0/-5)
-```diff
-@@ -8,9 +8,6 @@ Pass a flag only through layers that consume it:
-    Update the command family metadata/schema that exposes the flag.
-    To find the owner, run `rg -n "<command>|helpDescription|summary|supportedFlags|allowedFlags" packages/command-surface/src src/commands src/cli/parser`.
-    For schema-only CLI commands, use `SCHEMA_ONLY_CLI_COMMAND_SCHEMAS` in `packages/command-surface/src/schema/command-overrides.ts`.
--   Each flag declaration requires `projectConfig` and `recorded`.
--   `projectConfig` permits a project `agent-device.json` to set the flag.
--   `recorded` makes the session recorder copy it into `SessionAction.flags`.
-    Only when repository control is safe, set `projectConfig: true`. Otherwise, a new flag is operator-only.
-    Only when a `.ad` recording must carry the flag, set `recorded: true`.
- 2. In `packages/command-surface/src/cli-grammar/*`, read the CLI flag into command input.
-@@ -31,7 +28,6 @@ Pass a flag only through layers that consume it:
- ## Where CLI help and schema live
- 
- - Long help prose is in `src/commands/schema/cli-help.ts`.
--  CLI input readers are in `packages/command-surface/src/cli-grammar/`.
- - `src/commands/schema/usage.ts` generates the synopsis `[label]` flag tail from `allowedFlags`.
-   Only when the command synopsis names fewer options, declare `usageFlags`.
-   For pure grammar or grammar with its own mutually-exclusive brackets, use `[]`.
-@@ -45,4 +41,3 @@ Pass a flag only through layers that consume it:
-   The parser rejects only options in rows. If it rejected `--json`, it would reject the command.
- - Keep command-specific usage/flag metadata with the command family metadata that owns the command.
- - Keep argument parsing in `src/cli/parser/`. Keep help rendering in `src/commands/schema/`.
--  Command schema metadata derives from command metadata, family declarations, and the schema-only merge in `packages/command-surface/src/schema/command-overrides.ts`.
-```
-
-**File**: `docs/agents/gates.md` (modified, +2/-2)
-```diff
-@@ -1,7 +1,5 @@
- # Maintain gates
- 
--For execution, read [validation](testing.md).
+  * Finds a static first app target for fresh replay binding. Request binding
+  * must leave a first deep-link or dynamic open to normal device resolution.
++ * A resume keeps normal selector resolution, unless its backend declares
++ * that the run reaches no device.
+  *
+  * #1802: reads the request's replay script source bundle, never the
+  * filesystem. Before that this opened the caller's path here too, so against a
+@@ -37,42 +47,75 @@ export type ReplayTargetDeviceResolution = {
+ export async function buildReplayTargetDeviceResolution(
+   req: DaemonRequest,
+   env: EnvMap,
+-): Promise<ReplayTargetDeviceResolution | undefined> {
+-  if (req.command !== 'replay' || req.flags?.replayFrom !== undefined) return undefined;
++): Promise<ReplayTargetDeviceResolution | DevicelessReplay | undefined> {
++  const read = await readReplaySource(req, req.flags?.platform);
++  if (!read) return undefined;
++  if (read.format === 'backend' && isDevicelessInspection(read.inspection)) return 'deviceless';
++  if (req.flags?.replayFrom !== undefined) return undefined;
++  if (read.format === 'backend') {
++    return {
++      flags: req.flags ?? {},
++      options: buildMaestroReplayTargetDeviceResolutionOptions(
++        read.inspection.appTarget,
++        req.flags?.platform,
++        env,
++      ),
++    };
++  }
++  return await readAdvisoryResolution(async () =>
++    readAdScriptResolution(read.source, req.flags, env),
++  );
++}
++
++/** True when the replay's backend declares that no step of this request's run reaches a device. */
++export async function isDevicelessReplay(
++  req: DaemonRequest,
++  platform: CommandFlags['platform'],
++): Promise<boolean> {
++  const read = await readReplaySource(req, platform);
++  return read?.format === 'backend' && isDevicelessInspection(read.inspection);
++}
++
++/** Only an explicit declaration opts out: a plugin built before the field reports none. */
++function isDevicelessInspection(inspection: ReplaySourceInspection): boolean {
++  return inspection.needsDevice === false;
++}
++
++/** `platform` is the one the run will use, which decides the branches it can take. */
++async function readReplaySource(
++  req: DaemonRequest,
++  platform: CommandFlags['platform'],
++): Promise<ReplaySourceRead | undefined> {
++  if (req.command !== 'replay') return undefined;
+   const bundle = req.flags?.replayScriptSource;
+   if (!bundle) return undefined;
 -
- `CHECK_CATALOG` in `scripts/check-affected/checks.ts` owns checks and commands.
- CI declares ownership through the shared `run-gate` action with a literal gate id.
- For a new check, update the catalog and executable model.
-@@ -28,3 +26,5 @@ Generate it or fetch evidence artifacts.
- Versioned corpora, schemas, fixtures, and golden tables remain source inputs.
- If TypeScript helpers cannot load, plain `.mjs` packaging fixtures keep child-process use local.
- Prefer `execFile`.
-+
-+For a startup-path import, follow ADR 0027. For a wire change, follow `test/wire-compat/README.md`.
-```
-
-**File**: `docs/agents/issue-tracker.md` (modified, +0/-2)
-```diff
-@@ -15,8 +15,6 @@ conditions, and dependencies. For a boundary change, include an API, data shape,
- If sandboxed `gh` fails with an authentication error, run the same command with host access, if permitted.
- Do not reconfigure credentials. If it fails again, report the command and blocker.
- 
--For label meanings and state flow, see `docs/agents/triage-labels.md`.
--
- ## Current state
- 
- When you change a decision or the scope of your issue, post a comment that starts with `Decision: <topic>:`.
-```
-
-**File**: `docs/agents/review.md` (modified, +5/-1)
-```diff
-@@ -18,7 +18,6 @@ Reopen a resolved concern only when new evidence changes the conclusion.
- - Routing and surfaces: trace through daemon and backend to the affected entrypoints.
-   Helper tests that bypass the router do not prove dispatch.
- - Typed errors: follow reasons from producers through normalization, transport, and consumers.
--  Never replace them with text matching.
- - Interaction paths: verify the claims in `packages/contracts/src/interaction-guarantees.ts` against native code.
-   Error-path delegation does not prove success-path parity.
-   Before you compare performance, prove that both paths are reachable.
-@@ -33,6 +32,11 @@ Reopen a resolved concern only when new evidence changes the conclusion.
- - Changed code: flag dead code, redundant guards, casts, narrating comments, and competing owners.
- - Help and user docs: trace changed behavior claims to code paths.
-   Block unsupported claims.
-+- New trust boundary: before you write code, get a rule and a case table reviewed.
-+  The table names who chooses the path, what the kernel resolves, what can change between checks, where bytes are first written, which failures keep the action result, and the accepted cases.
-+  If prose, tests, configuration, or dependencies change the security contract, review again.
-+  Fix a regression that this change introduces at every entry point.
-+  For an unrelated finding, link an existing independent issue.
- - Bulk prose rewrites (docs, ADRs, help): get a review from another model provider.
-   The reviewer compares each changed sentence with the base. A self-review is not evidence.
- 
-```
-
-**File**: `docs/agents/security.md` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+# Security boundaries
-+
-+The CLI client trusts its caller to choose local destinations.
-+The client trusts a remote daemon for data and validated identifiers.
-+Script publication takes no path from the daemon. Capture delivery still can (#4518).
-+The daemon trusts its state directory. Nobody trusts the network or other local users.
-+Out of scope: same uid, hostile root, ACLs, mounts, untrusted filesystems.
-+
-+## Applied today
-+
-+ADR 0016 judges caller-named script destinations on POSIX against the writing process's uid.
-+Both script publishers stage and commit inside the judged directory.
-+Remote script delivery caps bytes as they arrive.
-+
-+## Proposed in #4669; applies once approved
-+
-+- For caller output, judge each directory as ADR 0016 does.
-+- For a peer-named entry under a local root, validate the single-entry name before filesystem work.
-+
-+ADR 0016's staging and byte-cap rules are candidates for that migration.
-+Screenshot `--out`, contact sheets, the JUnit reporter, trace and recording outputs, client state, and daemon state do not follow these rules yet (#4669).
-```
-
----
-
-### Incident Patch 3: `6e18ea33` (2026-11-18)
-**Commit Message**: fix(replay): verify recorded targets through the request's own capture (#4705)
-
-* refactor(daemon): name the observation capture owner for every route, not just settle
-
-The capture a post-action observation polls is admitted for any route whose own action
-binding carries none. `--settle` was the first such route and the owner was named after
-it; the owner is the route's, not the flag's. Renamed to `observation-capture.ts` with
-`resolveObservationCapture` and the `observation_capture_unavailable` phase.
-
-No behavior change: same plan, same admit-once/bind-once, same degradation and disclosure.
-
-* fix(replay): verify recorded targets through the request's own capture
-
-Replay captured its target-verification tree through the legacy interactor, while the
-commands the replay dispatches, and so the recording itself, capture through the request-
-bound runtime. On an iOS simulator those are two projections of one screen: the XCTest
-runner's tree wraps the screen's content in an `other "<screen title>"` node the
-Simulator AX bridge's tree does not have. `target-v1` ancestry therefore disagreed with
-itself and an unchanged screen replayed as `identity-mismatch` on `ancestry[...]`.
-
-Replay no
-
-**File**: `packages/daemon/src/__tests__/support/handlers/session-command-harness.ts` (modified, +3/-1)
-```diff
-@@ -76,6 +76,7 @@ export const mockBindDeviceRuntime = vi.fn(
-   async (
-     device: DeviceInfo,
-     use,
-+    _cache?: 'bypass',
-     loadLifecycleOperations: LifecycleOperationsLoader = applicationLifecycleRuntimeFixture,
-   ) => narrowDeviceBinding(await readinessBinding(device, loadLifecycleOperations), use),
- );
-@@ -128,7 +129,8 @@ export async function handleSessionCommands(
-       params.bindDevice ??
-       (lifecycleOperationsLoader === undefined
-         ? mockBindDeviceRuntime
--        : (device, use) => mockBindDeviceRuntime(device, use, lifecycleOperationsLoader)),
-+        : (device, use, cache) =>
-+            mockBindDeviceRuntime(device, use, cache, lifecycleOperationsLoader)),
-     platformResourceCleanup: params.platformResourceCleanup ?? platformResourceCleanupFixture(),
-     reconcileOrphanedDeviceClaim: async () => ({
-       status: 'retained',
-```
-
-**File**: `packages/daemon/src/core/__tests__/observation-capture.test.ts` (renamed, +64/-22)
-```diff
-@@ -3,7 +3,7 @@ import { IOS_SIMULATOR } from '@agent-device/test-kit';
- import { makeIosSession } from '../../__tests__/support/session-factories.ts';
- import { daemonPlatformServicesFixture } from '../../__tests__/support/platform-services-fixture.ts';
- import { selectorCaptureFixture } from '../../__tests__/support/selector-capture-fixture.ts';
--import { resolveSettleObservationCapture } from '../settle-observation-capture.ts';
-+import { resolveObservationCapture } from '../observation-capture.ts';
- import { emitDiagnostic } from '@agent-device/host-kit/diagnostics';
- 
- vi.mock('@agent-device/host-kit/diagnostics', async (importOriginal) => {
-@@ -14,18 +14,20 @@ vi.mock('@agent-device/host-kit/diagnostics', async (importOriginal) => {
- // #3510: the capture a `--settle` observation polls on a route whose action runtime use carries
- // none. The guarantee it owes is producer identity with the command the caller runs next; the one it
- // must not break is that settling never fails the action it follows. These pin which plan gets
--// admitted, how often, and that every way an observation capture goes away degrades to no capture
--// while disclosing its typed reason.
-+// admitted, how often, and that the owner itself discloses each of its three outcomes: a bound
-+// capture (admitted + bound), a declared refusal, or a retryable failure of its own machinery.
- 
--const unavailablePhase = ['settle_observation_capture_unavailable'];
--
--/** Level included: a degrade the caller cannot see must not be info-only, which success drops. */
--function disclosures(): { level: string | undefined; data: Record<string, unknown> }[] {
-+/** Everything the owner discloses, with level: a loss on an ok-answering route must not be info-only. */
-+function disclosures(): {
-+  level: string | undefined;
-+  phase: string;
-+  data: Record<string, unknown>;
-+}[] {
-   return vi
-     .mocked(emitDiagnostic)
-     .mock.calls.flatMap(([event]) =>
--      event.phase === unavailablePhase[0] && event.data
--        ? [{ level: event.level, data: event.data }]
-+      event.phase?.startsWith('observation_capture_') && event.data
-+        ? [{ level: event.level, phase: event.phase, data: event.data }]
-         : [],
-     );
- }
-@@ -37,20 +39,34 @@ beforeEach(() => {
- test('an available plan inspects once and binds once for the whole observation', async () => {
-   const fixture = selectorCaptureFixture();
- 
--  const capture = await resolveSettleObservationCapture({
-+  const outcome = await resolveObservationCapture({
-     command: 'back',
-     session: makeIosSession('settle', { appBundleId: 'com.example.app' }),
-     inspectFacts: fixture.inspectFacts,
-     platformServices: daemonPlatformServicesFixture(),
-     bindDevice: fixture.bindDevice,
+-  return readAdvisoryResolution(async () => {
+-    const resolved = bundle.entry;
+-    const source = readReplayScriptSourceFile(bundle, resolved);
+-    const backendId = resolveReplayFormat(resolved, req.flags?.replayBackend);
+-    if (backendId !== 'ad') {
+-      return await readBackendReplayResolution(backendId, source, resolved, req.flags, env);
+-    }
+-    return readAdScriptResolution(source, req.flags, env);
++  return await readAdvisoryResolution(async (): Promise<ReplaySourceRead> => {
++    const source = readReplayScriptSourceFile(bundle, bundle.entry);
++    const backendId = resolveReplayFormat(bundle.entry, req.flags?.replayBackend);
++    if (backendId === 'ad') return { format: 'ad', source };
++    return {
++      format: 'backend',
++      inspection: await inspectBackendSource(backendId, source, bundle, platform),
++    };
    });
--  if (!capture) throw new Error('expected an admitted capture');
-+  if (outcome.kind !== 'captured') throw new Error('expected an admitted capture');
- 
-   expect(fixture.inspections).toEqual([IOS_SIMULATOR]);
-   expect(fixture.binds).toEqual([IOS_SIMULATOR]);
-+  // The success path is observable on the request's own record: one admitted and one bound entry
-+  // name the cell that reached a runtime capture, so a live trace counts binds without a fake.
-+  expect(disclosures()).toEqual([
-+    {
-+      level: 'info',
-+      phase: 'observation_capture_admitted',
-+      data: { command: 'back', plan: 'selector-active-app', deviceId: IOS_SIMULATOR.id },
-+    },
-+    {
-+      level: 'info',
-+      phase: 'observation_capture_bound',
-+      data: { command: 'back', plan: 'selector-active-app', deviceId: IOS_SIMULATOR.id },
-+    },
-+  ]);
- 
--  await capture({});
--  await capture({});
-+  await outcome.capture({});
-+  await outcome.capture({});
-   expect(fixture.binds).toEqual([IOS_SIMULATOR]);
-   expect(fixture.captures).toHaveLength(2);
- });
-@@ -79,25 +95,33 @@ test.each([
-   async ({ refusal, session, operation, reason }) => {
-     const fixture = selectorCaptureFixture(refusal);
- 
--    const capture = await resolveSettleObservationCapture({
-+    const outcome = await resolveObservationCapture({
-       command: 'back',
-       session: session(),
-       inspectFacts: fixture.inspectFacts,
-       platformServices: daemonPlatformServicesFixture(),
-       bindDevice: fixture.bindDevice,
-     });
- 
--    expect(capture).toBeUndefined();
-+    // The discriminated kind is all a caching caller reads: `refused` is stable until its plan
-+    // changes, and the owner discloses why.
-+    expect(outcome).toEqual({ kind: 'refused' });
-     expect(fixture.binds).toEqual([]);
-     expect(disclosures()).toEqual([
--      { level: 'warn', data: { command: 'back', outcome: 'refused', operation, reason } },
-+      {
-+        level: 'warn',
-+        phase: 'observation_capture_unavailable',
-+        data: { command: 'back', outcome: 'refused', operation, reason },
-+      },
-     ]);
-   },
- );
- 
--// The two ways the owner's own machinery can fail the observation after a valid plan. Both are
--// best-effort by contract: the command
-```
-
-**File**: `packages/daemon/src/core/observation-capture.ts` (added, +127/-0)
-```diff
-@@ -0,0 +1,127 @@
-+import type { BoundSnapshotCapture } from './snapshot-runtime-binding.ts';
-+import { bindAdmittedSnapshotCapture } from './snapshot-runtime-binding.ts';
-+import { admitRuntimePlan } from './session-runtime-admission.ts';
-+import {
-+  resolveSelectorCaptureRuntimePlan,
-+  type SelectorCaptureRuntimePlan,
-+} from '@agent-device/contracts/platform-runtime-operations';
-+import { emitDiagnostic } from '@agent-device/host-kit/diagnostics';
-+import type { RuntimeOperationUnavailability } from '@agent-device/contracts/platform-runtime';
-+import type { RuntimeAdmissionBindings } from './request-runtime-binding.ts';
-+import type { SessionState } from './session-state.ts';
-+
-+/**
-+ * The request-bound capture for an internal observation, on a request whose own action binding
-+ * carries none: a coordinate-targeted `press`/`fill` (whose point use declares none) or a
-+ * generic-route action (#3510). Those routes polled the legacy interactor while the commands the
-+ * caller runs next read the request-bound runtime, and on an iOS simulator those are two projections
-+ * of one tree.
-+ *
-+ * Admitting the `capture-only` plan the selector family polls under closes the split; where both
-+ * paths already reached the same tree, the admitted operation resolves to the implementation used
-+ * before. Observing is best-effort by contract, so nothing here may fail or cancel the work it
-+ * follows: the result is one of three mutually exclusive kinds — a bound `capture`, a `refused`
-+ * fact about the owner's declared support, or a `retryable` probe or bind failure. A caller that
-+ * reuses the answer across observations keeps `refused` until its plan changes and re-probes only
-+ * on `retryable`; it never restates what a probe or bind cost the observation. Every kind is
-+ * disclosed where it is decided: `admitted` and `bound` at info, so a request's own record shows
-+ * which cells reached a runtime capture, and the loss kinds at `warn` — an info-only degrade on a
-+ * route that answers `ok: true` is dropped on the success path, which is the passing-unnoticed the
-+ * loss disclosures guard against. Admitting through the side-effect-free facts probe and binding
-+ * only on admission keeps an optional observation from building a command-facing refusal response,
-+ * whose Apple branch live-probes the booted simulator set for a hint nothing shows.
-+ */
-+export async function resolveObservationCapture(
-+  params: Readonly<{ command: string; session: SessionState }> & RuntimeAdmissionBindings,
-+): Promise<ObservationCaptureOutcome> {
-+  const plan = resolveSelectorCaptureRuntimePlan({
-+    hasActiveApp: params.session.appBundleId !== undefined,
-+    intent: 'capture-only',
-+  });
-+  const admission = await admitObservationCapturePlan(params, plan);
-+  if (admission === undefined) return { kind: 'retryable' };
-+  if (!admission.admitted) {
-+    return refused({
-+      command: params.command,
-+      operation: admission.operation,
-+      reason: admission.fact.reason,
-+    });
-+  }
-+  emitDiagnostic({
-+    level: 'info',
-+    phase: 'observation_capture_admitted',
-+    data: { command: params.command, plan: plan.kind, deviceId: params.session.device.id },
-+  });
-+  try {
-+    const capture = await bindAdmittedSnapshotCapture({
-+      admission,
-+      bindDevice: params.bindDevice,
-+      platformServices: params.platformServices,
-+    });
-+    emitDiagnostic({
-+      level: 'info',
-+      phase: 'observation_capture_bound',
-+      data: { command: params.command, plan: plan.kind, deviceId: params.session.device.id },
-+    });
-+    return { kind: 'captured', capture };
-+  } catch (error) {
-+    return retryable({ command: params.command, failure: 'bind-failed', error });
-+  }
-+}
-+
-+/** A failed facts probe is the owner's own machinery failing: the retryable kind, disclosed once here. */
-+async function admitObservationCapturePlan(
-+  params: Readonly<{ command: string; session: SessionState }> & RuntimeAdmissionBindings,
-+  plan: SelectorCaptureRuntimePlan,
-+) {
-+  try {
-+    return await admitRuntimePlan({
-+      device: params.session.device,
-+      plan,
-+      inspectFacts: params.inspectFacts,
-+    });
-+  } catch (error) {
-+    retryable({ command: params.command, failure: 'admission-probe-failed', error });
-+    return undefined;
-+  }
-+}
-+
-+/** The three mutually exclusive answers; each carries only what its own branch decided. */
-+export type ObservationCaptureOutcome =
-+  | Readonly<{ kind: 'captured'; capture: BoundSnapshotCapture }>
-+  | Readonly<{ kind: 'refused' }>
-+  | Readonly<{ kind: 'retryable' }>;
-+
-+/** Discloses the declared refusal; the caller keeps it while its plan is unchanged. */
-+function refused(detail: {
-+  command: string;
-+  operation: string;
-+  reason: RuntimeOperationUnavailability['reason'];
-+}): Readonly<{ kind: 'refused' }> {
-+  emitDiagnostic({
-+    level: 'warn',
-+    phase: 'observation_capture_unavailable',
-+    data: { ...detail, outcome: 'refused' },
-+  });
-+  return { kind: '
-```
-
-**File**: `packages/daemon/src/core/request-runtime-binding.ts` (modified, +15/-6)
-```diff
-@@ -32,6 +32,7 @@ export type BindDeviceRuntime = <
- >(
-   device: DeviceInfo,
-   use: RuntimeUse<PlatformRuntimeOperations, Required, Preferred, Conditional>,
-+  cache?: 'bypass',
- ) => Promise<
-   BoundDeviceRuntime<RuntimeUse<PlatformRuntimeOperations, Required, Preferred, Conditional>>
- >;
-@@ -125,16 +126,24 @@ export function createRequestRuntimeBindings(params: {
-     return binding;
-   };
- 
--  const bindDevice: BindDeviceRuntime = async (device, use) => {
-+  const bindOrdinary = (device: DeviceInfo) =>
-+    params.gateway
-+      .bind({ device, intent: { kind: 'ordinary' }, scope: params.scope })
-+      .then(async (binding) => await adoptBinding(cleanups, binding, params.scope))
-+      .then(admitBinding);
-+
-+  const bindDevice: BindDeviceRuntime = async (device, use, cache) => {
-     params.admitDevice?.(device);
-+    if (cache === 'bypass') {
-+      return recordBoundMutations(
-+        narrowDeviceBinding(await bindOrdinary(device), use),
-+        params.dispatchLedger,
-+      );
-+    }
-     const key = JSON.stringify([deviceIdentityKey(deviceIdentity(device)), device.booted === true]);
-     let bindingPromise = bindings.get(key);
-     if (!bindingPromise) {
--      const intent: DeviceBindingIntent = { kind: 'ordinary' };
--      bindingPromise = params.gateway
--        .bind({ device, intent, scope: params.scope })
--        .then(async (binding) => await adoptBinding(cleanups, binding, params.scope))
--        .then(admitBinding);
-+      bindingPromise = bindOrdinary(device);
-       bindings.set(key, bindingPromise);
-       void bindingPromise.catch(() => {
-         if (bindings.get(key) === bindingPromise) bindings.delete(key);
-```
-
-**File**: `packages/daemon/src/core/settle-observation-capture.ts` (removed, +0/-100)
-```diff
-@@ -1,100 +0,0 @@
--import type { BoundSnapshotCapture } from './snapshot-runtime-binding.ts';
--import { bindAdmittedSnapshotCapture } from './snapshot-runtime-binding.ts';
--import { admitRuntimePlan } from './session-runtime-admission.ts';
--import {
--  resolveSelectorCaptureRuntimePlan,
--  type SelectorCaptureRuntimePlan,
--} from '@agent-device/contracts/platform-runtime-operations';
--import { emitDiagnostic } from '@agent-device/host-kit/diagnostics';
--import type { RuntimeOperationUnavailability } from '@agent-device/contracts/platform-runtime';
--import type { RuntimeAdmissionBindings } from './request-runtime-binding.ts';
--import type { SessionState } from './session-state.ts';
--
--/**
-- * The capture a post-action observation (`--settle`) polls, for a request whose own action binding
-- * carries none: a coordinate-targeted `press`/`fill` (whose point use declares none) or a
-- * generic-route action (#3510). Those routes polled the legacy interactor while the commands the
-- * caller runs next read the request-bound runtime, and on an iOS simulator those are two projections
-- * of one tree.
-- *
-- * Admitting the `capture-only` plan the selector family polls under closes the split; where both
-- * paths already reached the same tree, the admitted operation resolves to the implementation used
-- * before. Settling is best-effort by contract, so nothing here may fail or cancel the action it
-- * follows: every unavailability degrades to `undefined`, leaving the observation on the owner's own
-- * snapshot path, and discloses its typed reason. Admitting through the side-effect-free facts probe
-- * and binding only on admission keeps an optional observation from building a command-facing refusal
-- * response, whose Apple branch live-probes the booted simulator set for a hint nothing shows.
-- */
--export async function resolveSettleObservationCapture(
--  params: Readonly<{ command: string; session: SessionState }> & RuntimeAdmissionBindings,
--): Promise<BoundSnapshotCapture | undefined> {
--  const plan = resolveSelectorCaptureRuntimePlan({
--    hasActiveApp: params.session.appBundleId !== undefined,
--    intent: 'capture-only',
--  });
--  const admission = await admitObservationCapturePlan(params, plan);
--  if (admission === undefined) return undefined;
--  if (!admission.admitted) {
--    return unavailable({
--      command: params.command,
--      outcome: 'refused',
--      operation: admission.operation,
--      reason: admission.fact.reason,
--    });
--  }
--  try {
--    return await bindAdmittedSnapshotCapture({
--      admission,
--      bindDevice: params.bindDevice,
--      platformServices: params.platformServices,
--    });
--  } catch (error) {
--    return unavailable({ command: params.command, outcome: 'bind-failed', error });
--  }
--}
--
--/** `undefined` means the owner's facts probe failed: the caller degrades like any other refusal. */
--async function admitObservationCapturePlan(
--  params: Readonly<{ command: string; session: SessionState }> & RuntimeAdmissionBindings,
--  plan: SelectorCaptureRuntimePlan,
--) {
--  try {
--    return await admitRuntimePlan({
--      device: params.session.device,
--      plan,
--      inspectFacts: params.inspectFacts,
--    });
--  } catch (error) {
--    return unavailable({ command: params.command, outcome: 'admission-probe-failed', error });
--  }
--}
--
--/** Why the observation has to go without a capture, as one typed fact the caller can read. */
--type ObservationCaptureUnavailable = Readonly<{ command: string }> &
--  (
--    | Readonly<{
--        outcome: 'refused';
--        operation: string;
--        reason: RuntimeOperationUnavailability['reason'];
--      }>
--    | Readonly<{ outcome: 'admission-probe-failed' | 'bind-failed'; error: unknown }>
--  );
--
--function unavailable(detail: ObservationCaptureUnavailable): undefined {
--  emitDiagnostic({
--    // `warn`, not the default `info`: a degrade that answers `ok: true` is dropped at info level on
--    // the success path, which is the passing-unnoticed this discloses against.
--    level: 'warn',
--    phase: 'settle_observation_capture_unavailable',
--    // The error's name travels, never its message: request diagnostics keep user input out.
--    data:
--      detail.outcome === 'refused'
--        ? { ...detail }
--        : {
--            command: detail.command,
--            outcome: detail.outcome,
--            errorName: (detail.error as Error | undefined)?.name,
--          },
--  });
--  return undefined;
--}
-```
-
-**File**: `packages/daemon/src/execution/generic-settle.ts` (modified, +3/-3)
-```diff
-@@ -20,7 +20,7 @@ import {
- import type { BoundContextFromFlags } from '../core/context.ts';
- import type { RuntimeAdmissionBindings } from '../core/request-runtime-binding.ts';
- import type { DaemonPlatformServices } from '../core/platform-services.ts';
--import { resolveSettleObservationCapture } from '../core/settle-observation-capture.ts';
-+import { resolveObservationCapture } from '../core/observation-capture.ts';
- import { isOutdatedObservation, refFrameTree } from '../core/ref-frame.ts';
- import { issueSettleRefs } from './session-snapshot.ts';
- import type { SessionStore } from '../core/session-store.ts';
-@@ -156,7 +156,7 @@ async function createGenericSettleRuntime(
-   context: GenericSettleContext,
- ): Promise<Awaited<ReturnType<typeof createInteractionRuntime>> | undefined> {
-   try {
--    const boundCapture = await resolveSettleObservationCapture({
-+    const outcome = await resolveObservationCapture({
-       command: context.req.command,
-       session: context.session,
-       inspectFacts: context.inspectFacts,
-@@ -173,7 +173,7 @@ async function createGenericSettleRuntime(
-       contextFromFlags: context.contextFromFlags,
-       platformServices: context.platformServices,
-       captureSnapshotForSession,
--      settleObservationCapture: boundCapture,
-+      settleObservationCapture: outcome.kind === 'captured' ? outcome.capture : undefined,
-     });
-   } catch {
-     return undefined;
-```
-
-**File**: `packages/daemon/src/execution/interaction/internal/interaction-runtime.ts` (modified, +1/-1)
-```diff
-@@ -192,7 +192,7 @@ export function finalizeTouchInteraction(params: FinalizeTouchInteractionInput):
- /**
-  * The capture implementation every observation on this request reads the screen through: the action
-  * binding's own capture when its runtime use carries one, otherwise the capture the request admitted
-- * for its observations (`settle-observation-capture.ts`). Resolved once, at construction, so a route
-+ * for its observations (`observation-capture.ts`). Resolved once, at construction, so a route
-  * cannot answer one capture from the request-bound runtime and the next from the legacy path. Which
-  * backend a bound capture presents stays per-capture: the settle loop pins it once it sees a
-  * `private-ax` verdict.
-```
-
-**File**: `packages/daemon/src/execution/interaction/internal/interaction-touch-prepare.ts` (modified, +5/-4)
-```diff
-@@ -7,7 +7,7 @@ import {
- } from '../../../core/touch-runtime.ts';
- import { readSettleRequest } from './interaction-flags.ts';
- import type { BoundSnapshotCapture } from '../../../core/snapshot-runtime-binding.ts';
--import { resolveSettleObservationCapture } from '../../../core/settle-observation-capture.ts';
-+import { resolveObservationCapture } from '../../../core/observation-capture.ts';
- import type { InteractionRouteInput } from '../../../core/interaction/internal/types.ts';
- import type { DaemonFailureResponse } from '@agent-device/kernel/contracts';
- import { refusedBeforeDispatch } from '../../request-dispatch-disclosure.ts';
-@@ -51,8 +51,8 @@ export async function prepareTouchDispatch(
-   const owesObservationCapture =
-     touchExecutor.captureSnapshot === undefined &&
-     readSettleRequest(params.req.flags) !== undefined;
--  const settleObservationCapture = owesObservationCapture
--    ? await resolveSettleObservationCapture({
-+  const settleObservationOutcome = owesObservationCapture
-+    ? await resolveObservationCapture({
-         command: params.req.command,
-         session,
-         inspectFacts: params.inspectFacts,
-@@ -63,6 +63,7 @@ export async function prepareTouchDispatch(
-   return {
-     ok: true,
-     touchExecutor,
--    settleObservationCapture,
-+    settleObservationCapture:
-+      settleObservationOutcome?.kind === 'captured' ? settleObservationOutcome.capture : undefined,
-   };
  }
+ 
+-async function readBackendReplayResolution(
++async function inspectBackendSource(
+   backendId: ReplayBackendId,
+   source: string,
+-  resolvedPath: string,
+-  flags: DaemonRequest['flags'],
+-  env: EnvMap,
+-): Promise<ReplayTargetDeviceResolution> {
++  bundle: ReplayScriptSourceBundle,
++  platform: CommandFlags['platform'],
++): Promise<ReplaySourceInspection> {
+   // Function-scoped through the #3377 registry: request binding sits in the daemon's startup
+   // closure, and the engine sits one thunk behind the backend.
+   const backend: ReplayBackend = await (
+     await import('@agent-device/replay-port/replay-backend-registry')
+   ).getR
+```
+
+**File**: `packages/daemon/src/server/request-binding.ts` (modified, +34/-13)
+```diff
+@@ -10,9 +10,16 @@ import type { EnvMap } from '@agent-device/kernel/source-value';
+ import { hasDeviceSelectionInput } from '../core/device/device-selector-intent.ts';
+ import { applyRequestLockPolicy } from './request-lock-policy.ts';
+ import type { ResolveTargetDeviceOptions } from '@agent-device/device-selection/dispatch-resolve';
+-import { buildReplayTargetDeviceResolution } from './replay-device-selection.ts';
++import {
++  buildReplayTargetDeviceResolution,
++  isDevicelessReplay,
++} from './replay-device-selection.ts';
+ import { type SessionStore, SessionCoordinator } from '../core/session-store.ts';
+-import { hostAndDeviceIds, type DeviceInfo } from '@agent-device/kernel/device';
++import {
++  hostAndDeviceIds,
++  publicPlatformString,
++  type DeviceInfo,
++} from '@agent-device/kernel/device';
+ import type { DaemonRequest } from '../core/daemon-request.ts';
+ import type { SessionRef, SessionState } from '../core/session-state.ts';
+ import type { DaemonResponse } from '@agent-device/kernel/contracts';
+@@ -107,10 +114,12 @@ export function existingSessionExecutionLockKeys(
+ export type RequestExecutionLockPlan = {
+   keys: RequestExecutionLockKey[];
+   /**
+-   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when the plan locks
+-   * only the session. A caller that must look at this device before it holds the lock reads it
+-   * here rather than resolving a target of its own, so one request has one answer to "which
+-   * device am I waiting for"; the locked request still resolves and binds its device alone.
++   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when a fresh plan
++   * locks only the session. A caller that must look at this device before it holds the lock reads
++   * it here rather than resolving a target of its own, so one request has one answer to "which
++   * device am I waiting for"; the locked request still resolves and binds its device alone. On a
++   * bound session it is the session's device, also when a device-free replay leaves it unlocked,
++   * so the session identity recheck still sees a rebind.
+    */
+   deviceId: string | undefined;
+ };
+@@ -123,15 +132,25 @@ export type LockedRequestBinding = {
+ export function resolveRequestExecutionLockPlan(params: {
+   req: DaemonRequest;
+   sessionName: string;
+-  existingDeviceId?: string;
++  /** The device the addressed session is bound to, which the request runs on. */
++  existingDevice?: DeviceInfo;
+   env: EnvMap;
+ }): RequestExecutionLockPlan | Promise<RequestExecutionLockPlan> {
+-  const { req, sessionName, existingDeviceId, env } = params;
+-  if (existingDeviceId !== undefined) {
+-    return {
+-      keys: existingSessionExecutionLockKeys(sessionName, existingDeviceId),
+-      deviceId: existingDeviceId,
++  const { req, sessionName, existingDevice, env } = params;
++  if (existingDevice !== undefined) {
++    const plan = {
++      keys: existingSessionExecutionLockKeys(sessionName, existingDevice.id),
++      deviceId: existingDevice.id,
+     };
++    if (req.command !== 'replay') return plan;
++    // A replay that reaches no device leaves the bound device free. A failure capture takes its
++    // lock on demand through the request's device retention. The run uses the session device's
++    // platform whatever the request names, so that platform decides which branches can run.
++    return isDevicelessReplay(req, publicPlatformString(existingDevice)).then((deviceless) =>
++      deviceless
++        ? { keys: [sessionExecutionLockKey(sessionName)], deviceId: existingDevice.id }
++        : plan,
++    );
+   }
+ 
+   return resolveFreshSessionDevice(req, env).then((device) => {
+@@ -264,7 +283,9 @@ async function resolveOpenDeviceLock(req: DaemonRequest, env: EnvMap): Promise<O
+ }
+ 
+ async function resolveReplayDeviceLock(req: DaemonRequest, env: EnvMap) {
+-  return (await buildReplayTargetDeviceResolution(req, env)) ?? resolveExplicitDeviceLock(req, env);
++  const resolution = await buildReplayTargetDeviceResolution(req, env);
++  if (resolution === 'deviceless') return undefined;
++  return resolution ?? resolveExplicitDeviceLock(req, env);
+ }
+ 
+ function resolveExplicitDeviceLock(req: DaemonRequest, env: EnvMap) {
+```
+
+**File**: `packages/daemon/src/server/request-execution-scope.ts` (modified, +1/-1)
+```diff
+@@ -521,7 +521,7 @@ export async function createRequestExecutionScope(params: {
+           : resolveRequestExecutionLockPlan({
+               req: scopedReq,
+               sessionName,
+-              existingDeviceId: detachedObservationDevice?.id ?? observed?.session.device.id,
++              existingDevice: detachedObservationDevice ?? observed?.session.device,
+               env: sessionStore.host.env,
+             });
+       const lockPlan = plan instanceof Promise ? await plan : plan;
+```
+
+**File**: `packages/daemon/src/sessions/__tests__/session-idle-activity.test.ts` (modified, +1/-1)
+```diff
+@@ -217,7 +217,7 @@ test('the request plan for an existing session keeps the canonical session-first
+   const requestPlan = await resolveRequestExecutionLockPlan({
+     req: makeRequest({ command: 'snapshot' }),
+     sessionName: 'default',
+-    existingDeviceId: session.device.id,
++    existingDevice: session.device,
+     env: sessionStore.host.env,
+   });
+ 
+```
+
+**File**: `packages/daemon/src/sessions/handlers/session-replay-command.ts` (modified, +8/-0)
+```diff
+@@ -66,6 +66,11 @@ export const replayDaemonDependencies: ReplayDaemonDependencies = { resolveSessi
+ export type ReplayCaptureAdmission = Readonly<{
+   meta?: DaemonRequest['meta'];
+   isActive?: () => boolean;
++  /**
++   * Takes the bound device's execution lock before a capture. A replay whose source reaches no
++   * device runs on a bound session without that lock, so its failure capture takes it here.
++   */
++  retainDeviceExecutionLock?: (deviceId: string) => Promise<void>;
+ }> &
+   RuntimeAdmissionBindings;
+ 
+@@ -83,6 +88,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
+   inspectFacts,
+   bindDevice,
+   platformServices,
++  retainDeviceExecutionLock,
+ }) =>
+   await runReplayCommand({
+     ...splitReplayCommandRequest(req),
+@@ -93,6 +99,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
+       bindDevice,
+       platformServices,
+       isActive: req.internal?.sessionAuthorityActive,
++      retainDeviceExecutionLock,
+     }),
+     invoke: replayInvokeOverDispatch(invokeReplayAction ?? invoke, req),
+     dependencies: replayDaemonDependencies,
+@@ -434,6 +441,7 @@ export function createReplaySession(
+           if (!ref) {
+             throw new AppError('NO_ACTIVE_SESSION', `Session "${name}" is no longer active.`);
+           }
++          await capture?.retainDeviceExecutionLock?.(ref.session.device.id);
+           const captureCurrent = async () => {
+             const assertCurrent = () => {
+               signal?.throwIfAborted();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4712** (closed): revert(ci): run the Android smoke lane on four vCPU again (@thymikee)
-- **PR #4711** (2026-11-18): fix(test-app): handle sign-in cancellation and duplicate taps (@thymikee)
-- **PR #4708** (2026-11-18): test(test-app): add a sign-in sheet lab for the hosted web auth surface (@thymikee)
-- **PR #4707** (2026-11-18): chore(contracts): remove dead exports (@thymikee)
-- **PR #4706** (2026-11-18): chore(scripts): wire check-provider-plugin into package.json scripts (@thymikee)
-- **PR #4705** (2026-11-18): fix(replay): verify recorded targets through the request's own capture (@thymikee)
+- **PR #5588** (2026-12-13): chore(gates): guard every release build that checks out the planned commit (@thymikee)
+- **PR #5585** (2026-12-13): docs(web): explain hosted CDP connection checks (@laotoutou)
+- **PR #5584** (2026-12-13): fix(maestro): lock no device for replays whose flow needs none (@thymikee)
+- **PR #5582** (2026-12-13): fix(daemon-client): count remote health checks against the command timeout (@PLASMA-FR)
+- **PR #5581** (closed): feat(android): add experimental Google apksim runtime backend (@okwasniewski)
+- **PR #5579** (2026-12-13): fix(ios-runner): measure the display a simulator HID tap dispatches on (@thymikee)
 
 ---
 
@@ -2964,37 +2696,52 @@ Replay no
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. judge a save-script destination another local user can steer
+## X. release): take the Apple runner compile off the build's critical path
 
 **RULE**:
-When implementing operations in `docs/adr/0016-active-session-script-publication.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish-mcp-registry.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ada87a3b`: judge a save-script destination another local user can steer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `222c0ad8`: release): take the Apple runner compile off the build's critical path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/adr/0016-active-session-script-publication.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-mcp-registry.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- The destination a caller names with `--save-script=<path>` is judged before anything is created.
-  It must be absolute, and every directory the walk looks a name up in must be one no other non-root local user can change.
-  What is missing is created one level at a time at 0700, inside the directory the walk just judged, and the script file is 0600.
-  The rule is POSIX-only, and a refused destination leaves nothing behind.
-  The daemon's own state-directory chain is outside this decision (#4649).
-- Before it sends the open, the client mints a random publication ID and records the destination and the `--force` grant under it in its state directory (`remote-connections/session-scripts/`), keyed by the endpoint, the tenant, the session, and that ID. That directory is the client's own private state, not a script destination: the client creates it the way it always did, with one recursive `mkdir` that forces nothing on a directory that already stands, and the only file ever written there is the client's own record. The script itself is published by the daemon to its own sessions directory; the client's own copy goes to the caller's destination, judged by the rule under [Caller-named de
+    timeout-minutes: 30
+      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
+      # appear, bounded.
+          # Every request, sleep and accepted answer fits inside the 20-minute budget.
+          deadline=$((SECONDS + 20 * 60))
+          delay=10
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            remaining=$((deadline - SECONDS))
+            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
+              "https://registry.npmjs.org/${package}" \
+              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
+              [ "$SECONDS" -lt "$deadline" ]; then
+            remaining=$((deadline - SECONDS))
+            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
+          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- Before it sends the open, the client mints a random publication ID and records the destination and the `--force` grant under it in its state directory (`remote-connections/session-scripts/`), keyed by the endpoint, the tenant, the session, and that ID.
-The destination keeps local `--save-script` semantics: the client creates a missing parent directory and checks no ancestor ownership, so another local user who can write an ancestor directory can redirect the file, locally and remotely alike (#4565).
+    timeout-minutes: 20
+      # just accepted only after a few minutes. Wait for the version to appear, bounded.
+          for _ in $(seq 1 40); do
+            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
+              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
+            sleep 15
+          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ada87a3b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `222c0ad8` are properly handled with clean fallback behavior.
 
 
 ## Consequences

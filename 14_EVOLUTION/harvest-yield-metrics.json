@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T00:59:18.130Z",
-  "total_cycles_completed": 17681,
-  "total_learnings_persisted": 17681,
-  "total_rules_promoted": 15052,
+  "last_updated": "2026-12-14T01:10:56.178Z",
+  "total_cycles_completed": 17684,
+  "total_learnings_persisted": 17684,
+  "total_rules_promoted": 15054,
   "history": [
-    {
-      "timestamp": "2026-12-12T23:48:38.115Z",
-      "repository": "bernaferrari/FigmaToCode",
-      "learningId": "learn-github-bernaferrari-figmatocode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T00:13:22.618Z",
-      "repository": "buresdv/Cork",
-      "learningId": "learn-github-buresdv-cork",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T00:24:27.795Z",
-      "repository": "crawlseo/crawlseo",
-      "learningId": "learn-github-crawlseo-crawlseo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T00:24:38.952Z",
       "repository": "pixeltable/pixeltable",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-14T00:59:18.130Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T01:10:45.966Z",
+      "repository": "sentence-transformers/all-mpnet-base-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T01:10:54.025Z",
+      "repository": "callstack/agent-device",
+      "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T01:10:56.178Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

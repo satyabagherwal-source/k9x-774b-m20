@@ -18792,3 +18792,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-14T00:47:25.507Z |
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-14T00:59:02.629Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `dc2e9e07` | Multi-dimensional audit evidence | 2026-12-14T00:59:18.124Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-14T01:10:45.960Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `496995bc` | Multi-dimensional audit evidence | 2026-12-14T01:10:54.019Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `405b2385` | Multi-dimensional audit evidence | 2026-12-14T01:10:56.172Z |

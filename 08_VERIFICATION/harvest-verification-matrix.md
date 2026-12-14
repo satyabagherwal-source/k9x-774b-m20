@@ -18759,3 +18759,6 @@
 | `CYCLE-20261214-ZCXP` | `2026-12-14T00:47:25.501Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`68c8ff87...`) |
 | `CYCLE-20261214-EAU8` | `2026-12-14T00:59:02.624Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`9c60bebe...`) |
 | `CYCLE-20261214-EMSN` | `2026-12-14T00:59:18.119Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13904` | Yes (`d6b4ba31...`) |
+| `CYCLE-20261214-TDJ6` | `2026-12-14T01:10:45.954Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`76eaefb8...`) |
+| `CYCLE-20261214-TJR1` | `2026-12-14T01:10:54.013Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13905` | Yes (`9aec7404...`) |
+| `CYCLE-20261214-TLEU` | `2026-12-14T01:10:56.166Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13906` | Yes (`95483763...`) |

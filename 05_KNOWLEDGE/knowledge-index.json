@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T00:59:25.186Z",
+  "last_updated": "2026-12-14T01:11:04.052Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35267,
+  "total_items": 35273,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234272,7 +234272,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "4c6dc07003790de368684186e0fc4ed7069db342d9f02a6ac130e76cb3c43ec2",
+      "content_hash": "76eaefb8dd131b11620c1645d6b19c4fa3ecc60d013a611b3bc0f16696d44c42",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md",
       "promoted_rules": [],
@@ -234281,7 +234281,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:25:49.751Z",
+      "verified_at": "2026-12-14T01:10:45.624Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234298,9 +234298,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "repository": "sentence-transformers/all-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "d0a58943db5a43de2130629a1712926ccb8f0987d490539b854ad3d86f8a2fe2",
+      "content_hash": "a9c809c5a59d5a6a92ec621669cd74ebc9175be3f891d75ef6c5ecf5a4290a9c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T05:25:50.487Z"
+      "persisted_at": "2026-12-14T01:10:46.295Z"
     },
     "rule-8469": {
       "learning_id": "rule-8469",
@@ -234479,9 +234479,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "03bc70c458c60eea0e5fd4816411a384f32dd06038132faf7a0878ed17046c92",
+      "content_hash": "de89d806205d9ce11101f8ed9ad500d59a2104223530ce472e4028d5ca863650",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T05:26:10.960Z"
+      "persisted_at": "2026-12-14T01:11:00.418Z"
     },
     "candidate_directive-build-release-0-2-157": {
       "item_id": "candidate_directive-build-release-0-2-157",
@@ -243192,8 +243192,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "1a22820a",
-      "content_hash": "a746b24f329129b07b8b37e3ecbb5c3093c3264c1b95b5508b86fb4e46f071a5",
+      "source_version": "496995bc",
+      "content_hash": "9aec740463e6306dd3e860e449b81cbc6e73461ae2344b4ed815ff697591cf25",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -243261,6 +243261,11 @@
           "number": 13609,
           "title": "clear human errors for cloud account blockers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13905,
+          "title": "take the Apple runner compile off the build's critical path",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243268,7 +243273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:13:18.280Z",
+      "verified_at": "2026-12-14T01:10:53.689Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243310,10 +243315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "1a22820a",
-      "content_hash": "b9b3b49e22e8dc3d2865bc1e874cc378e05851719fdb4b8b253b2cef367c3b9f",
+      "source_version": "496995bc",
+      "content_hash": "29507d72193f0d4104dfa34844a7d78c04f75ca2f5fa900b8e14c7ac36b75c2f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T05:13:19.516Z"
+      "persisted_at": "2026-12-14T01:10:54.677Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona",
@@ -243322,10 +243327,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "1a22820a",
-      "content_hash": "7721fafa3883bd64baa1d270048f33efef7f25e2724fa3567e64de0b4ab980eb",
+      "source_version": "496995bc",
+      "content_hash": "53d6b78da8bbe8598465393d4a5bfe57bfed78e0e718c5c937e2004b08c7befb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T05:13:19.851Z"
+      "persisted_at": "2026-12-14T01:10:55.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -243578,9 +243583,9 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "08f178dc506978b20caa7e717398b9f94977bac1be0962fb9a14787a1ba9385c",
+      "content_hash": "f50be27daa27843f0cbf01c2080f410a9deadc8ecc83c06eae370f942d7df1b3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T05:15:10.048Z"
+      "persisted_at": "2026-12-14T01:11:01.674Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona",
@@ -243590,9 +243595,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "9afc4b8a7cea12b458fb004cceba9f28e61181584f4bdc824172972b5d43b038",
+      "content_hash": "d85ab1e913a44083d9b614717879e164a20b6f55e458ba4453b97b052af627e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T05:15:10.375Z"
+      "persisted_at": "2026-12-14T01:11:02.190Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -243602,9 +243607,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "b48ee496c00edf99a88f6f83402d31cb8444aa5864d31f92afffe7d9c1b80894",
+      "content_hash": "1c6db7f30f2807a734cf075c42194fdbe7d2a6422476eecc0e90f467f0c1a7b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:15:10.702Z"
+      "persisted_at": "2026-12-14T01:11:02.431Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -251083,8 +251088,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "0dffafa7",
-      "content_hash": "ebcc4fa7e6b8a3e77d5bfbdf8053c5e5310bbee2ee8b9b6086b6b9dcc2bfc761",
+      "source_version": "405b2385",
+      "content_hash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -251162,6 +251167,11 @@
           "number": 13610,
           "title": "report a recovered panic as a bug unless the input is invalid",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13906,
+          "title": "return the value when Uint16 is given a non-negative int16",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251169,7 +251179,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:13:21.177Z",
+      "verified_at": "2026-12-14T01:10:55.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251211,10 +251221,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "62103794",
-      "content_hash": "174726f8f2614446a4fc8dfcab22a6c4820971df23b8e244d6ec4f34406211af",
+      "source_version": "405b2385",
+      "content_hash": "7a2aa636a4d4f6a0dde843fd1c9128d6d8dbeb03c1b2db4789cc05686c01c216",
       "domain_letter": "G",
-      "persisted_at": "2026-11-20T12:07:20.791Z"
+      "persisted_at": "2026-12-14T01:10:56.800Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol",
@@ -251223,10 +251233,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "0dffafa7",
-      "content_hash": "48d36c0c18c631d7329a6c1109f837da2da6aa7f52b752915b30fd5ea4816214",
+      "source_version": "405b2385",
+      "content_hash": "bae43fc814d8d58de97fd00f6d74e03141d584f40700422cb7cec14c28ac1431",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:13:22.583Z"
+      "persisted_at": "2026-12-14T01:10:57.090Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -251260,9 +251270,9 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "59f642ba62e2574c6aeef4563a1c87009bc75de899ae94ee77a1fe36412d1f5c",
+      "content_hash": "b3405e470ab317361391092a9fa2baf7c2709a4963ab20599784d5c0dec7c3ed",
       "domain_letter": "G",
-      "persisted_at": "2026-11-20T12:07:29.102Z"
+      "persisted_at": "2026-12-14T01:11:03.792Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning",
@@ -251272,9 +251282,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff38b693b4443b8a4f25ac3e662ceddfd24a1cdc7903d75d7d22e18c0e6c4537",
+      "content_hash": "de76c2a5c28b308c4ecf56ff874b04ff12d11dce4996e59f943dbfdd94e97698",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:15:12.384Z"
+      "persisted_at": "2026-12-14T01:11:04.052Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -311489,10 +311499,10 @@
       "relative_path": "12_DECISIONS/ADR-callstack-agent-device-adr-subsystem-boundary-modular-decoupling-in-callstack-ag.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "6e18ea33",
-      "content_hash": "3b06d0132df52aee05810c2cc076205095434f5734905c01ca4760a82f2120c1",
+      "source_version": "496995bc",
+      "content_hash": "d1c40fd5de1c7108742702066e99ec6db0461721466f91796d5e37fd84e69db8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T00:49:48.157Z"
+      "persisted_at": "2026-12-14T01:10:54.960Z"
     },
     "learn-github-octodns-octodns": {
       "learning_id": "learn-github-octodns-octodns",
@@ -311650,9 +311660,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b818a07adadf3847c720d715ef23274aea1db1e22818cc5b4aad43559016466",
+      "content_hash": "3e10a69d98833f992d258ba1a5e0ebde62f39e1376848da86d47d89335b5b64b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T00:50:28.452Z"
+      "persisted_at": "2026-12-14T01:11:01.955Z"
     },
     "candidate_directive-bump-rustls": {
       "item_id": "candidate_directive-bump-rustls",
@@ -492841,6 +492851,82 @@
       "content_hash": "fc3a342ccb319d0c70acbba621071689c3615a9ce7ea15f224ecdba270abc565",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T00:59:23.258Z"
+    },
+    "rule-13905": {
+      "learning_id": "rule-13905",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13905,
+      "title": "take the Apple runner compile off the build's critical path",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "496995bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T01:10:53.689Z"
+    },
+    "candidate_directive-take-the-apple-runner-compile-off-the-build-s-critical-path": {
+      "item_id": "candidate_directive-take-the-apple-runner-compile-off-the-build-s-critical-path",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TK0R-take-the-apple-runner-compile-off-the-build-s-critical-path.md",
+      "title": "take the Apple runner compile off the build's critical path",
+      "repository": "callstack/agent-device",
+      "source_version": "496995bc",
+      "content_hash": "560e940dfb55430c1d706be88eeaaf02f3312f7837af9bc925b5f9b8960897fd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T01:10:54.368Z"
+    },
+    "rule-13906": {
+      "learning_id": "rule-13906",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13906,
+      "title": "return the value when Uint16 is given a non-negative int16",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "405b2385",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T01:10:55.833Z"
+    },
+    "candidate_directive-return-the-value-when-uint16-is-given-a-non-negative-int16": {
+      "item_id": "candidate_directive-return-the-value-when-uint16-is-given-a-non-negative-int16",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TLO8-return-the-value-when-uint16-is-given-a-non-negative-int16.md",
+      "title": "return the value when Uint16 is given a non-negative int16",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "405b2385",
+      "content_hash": "974510ff82ef4e5b5456dee1a0ac7a9a18702b5a264a846204ac9bb8ce35bd83",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T01:10:56.505Z"
+    },
+    "candidate_directive-release-take-the-apple-runner-compile-off-the-build-s-critical-path": {
+      "item_id": "candidate_directive-release-take-the-apple-runner-compile-off-the-build-s-critical-path",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPFY-release-take-the-apple-runner-compile-off-the-build-s-critical-path.md",
+      "title": "release): take the Apple runner compile off the build's critical path",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8913396ea98b8cbece829d43588a9222e048dfdac27f00cf36a6eb2ec9414a23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T01:11:01.394Z"
+    },
+    "candidate_directive-mustbe-return-the-value-when-uint16-is-given-a-non-negative-int16": {
+      "item_id": "candidate_directive-mustbe-return-the-value-when-uint16-is-given-a-non-negative-int16",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TR2E-mustbe-return-the-value-when-uint16-is-given-a-non-negative-int16.md",
+      "title": "mustbe): return the value when Uint16 is given a non-negative int16",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e69ebd47d11f9c58d0a7437efd4e91075e934cbc118d534676c6690da537c124",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T01:11:03.495Z"
     }
   },
   "ai-builder-brain": {

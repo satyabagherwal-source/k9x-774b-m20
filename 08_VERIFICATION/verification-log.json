@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-YU7D",
-    "timestamp": "2026-12-11T22:23:42.697Z",
-    "repository": "google-bert/bert-base-uncased",
-    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "49838dee3dad2be43aea21b53d348348c236f57ff871ac5bd63ef364c614763c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-Z2FK",
-    "timestamp": "2026-12-11T22:23:53.360Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-CYEP",
-    "timestamp": "2026-12-11T22:34:41.329Z",
-    "repository": "facebook/universal-brain-base",
-    "learningId": "learn-huggingface-facebook-universal-brain-base",
-    "contentHash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-D0D7",
     "timestamp": "2026-12-11T22:34:43.867Z",
     "repository": "BAAI/bge-m3",
@@ -7490,6 +7445,51 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-TDJ6",
+    "timestamp": "2026-12-14T01:10:45.954Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "76eaefb8dd131b11620c1645d6b19c4fa3ecc60d013a611b3bc0f16696d44c42",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-TJR1",
+    "timestamp": "2026-12-14T01:10:54.013Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "9aec740463e6306dd3e860e449b81cbc6e73461ae2344b4ed815ff697591cf25",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-TLEU",
+    "timestamp": "2026-12-14T01:10:56.166Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

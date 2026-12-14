@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T00:59:21.733Z",
-    "lastVerified": "2026-12-14T00:59:21.733Z",
+    "lastChecked": "2026-12-14T01:10:59.858Z",
+    "lastVerified": "2026-12-14T01:10:59.858Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T00:24:47.420Z",
-    "lastVerified": "2026-12-14T00:24:47.420Z",
+    "lastChecked": "2026-12-14T01:10:57.614Z",
+    "lastVerified": "2026-12-14T01:10:57.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1731,9 +1731,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-13T19:30:40.265Z",
+    "lastChecked": "2026-12-14T01:10:52.295Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-13T19:30:40.265Z"
+    "lastVerified": "2026-12-14T01:10:52.295Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -4650,5 +4650,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dicklesworthstone-destructive_command_guard": {
+    "name": "destructive_command_guard",
+    "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
+    "lastChecked": "2026-12-14T01:10:42.128Z",
+    "revisionIdentifier": "4d962a93",
+    "lastVerified": "2026-12-14T01:10:42.128Z"
+  },
+  "hf-sentence-transformers-all-mpnet-base-v2": {
+    "name": "sentence-transformers/all-mpnet-base-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T01:10:45.004Z",
+    "lastVerified": "2026-12-14T01:10:45.004Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "76eaefb8dd131b11620c1645d6b19c4fa3ecc60d013a611b3bc0f16696d44c42",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "callstack-agent-device": {
+    "name": "callstack/agent-device",
+    "officialUrl": "https://github.com/callstack/agent-device",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-14T01:10:52.421Z",
+    "lastVerified": "2026-12-14T01:10:52.421Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "9aec740463e6306dd3e860e449b81cbc6e73461ae2344b4ed815ff697591cf25",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dnscontrol-dnscontrol": {
+    "name": "DNSControl/dnscontrol",
+    "officialUrl": "https://github.com/DNSControl/dnscontrol",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T01:10:54.507Z",
+    "lastVerified": "2026-12-14T01:10:54.507Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-zookeeper": {
+    "name": "zookeeper",
+    "officialUrl": "https://github.com/apache/zookeeper",
+    "lastChecked": "2026-12-14T01:10:54.831Z",
+    "revisionIdentifier": "2b86687b",
+    "lastVerified": "2026-12-14T01:10:54.831Z"
   }
 }
