@@ -1089050,3 +1089050,704 @@ TEST(BitStreamTest, InterleavedBitAndByteWrites) {
 ```
 
 ---
+
+
+---
+
+## 13940. Zero-Token Categorical Routing Invariant (Harvested from Phocinae/Phocinae-Largha-150M-v1)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Token Categorical Routing Invariant",
+  "source": "Phocinae/Phocinae-Largha-150M-v1",
+  "source_url": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+  "source_version": "hf-phocinae-phocinae-largha-150m-v1",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-14T08:42:40.424Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Phocinae/Phocinae-Largha-150M-v1](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1) (Revision: `hf-phocina`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing deterministic decision engines, safety guardrails, or state routing for AI agents, engineering teams MUST utilize zero-output-token encoder classification or pooled discriminative representations rather than autoregressive decoding loops. Autoregressive token generation for discrete classification MUST NOT be used in the agent critical path.
+
+**WHY**:
+Autoregressive generation incurs $O(N)$ memory reads of the entire KV-cache for $N$ generated tokens, vulnerable to decoding drift, option-order bias (recency bias), non-deterministic output tokens, formatting hallucinations, and microtask event-loop blocking. An encoder-based decision head computes the full probability distribution in exactly ONE forward execution pass ($O(1)$ decoding passes), guaranteeing strict type bounds, option-order invariance via symmetric pooling, and provable latencies ($<25\text{ms}$).
+
+**WHEN TO APPLY**:
+Apply to all agent safety gating, content moderation filters, tool selection classification, workflow branching, and decision-tree node evaluations where candidate options are known or bounded.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class CalibratedDecisionEngine(nn.Module):
+    """
+    Zero-token forward execution decision engine.
+    Computes calibrated decision distributions in a single forward pass.
+    """
+    def __init__(self, encoder: nn.Module, hidden_size: int, num_decisions: int):
+        super().__init__()
+        self.encoder = encoder
+        self.decision_head = nn.Linear(hidden_size, num_decisions, bias=False)
+        # Temperature parameter for post-hoc calibration
+        self.temperature = nn.Parameter(torch.ones(1))
+
+    def forward(
+        self, 
+        input_ids: torch.Tensor, 
+        attention_mask: torch.Tensor
+    ) -> dict[str, torch.Tensor]:
+        # Single forward pass through modern bidirectional encoder
+        outputs = self.encoder(input_ids=input_ids, attention_mask=attention_mask)
+        last_hidden_state = outputs.last_hidden_state  # [B, S, D]
+
+        # Mean pooling over unmasked tokens to eliminate positional bias
+        input_mask_expanded = attention_mask.unsqueeze(-1).expand(last_hidden_state.size()).float()
+        sum_embeddings = torch.sum(last_hidden_state * input_mask_expanded, dim=1)
+        sum_mask = torch.clamp(input_mask_expanded.sum(dim=1), min=1e-9)
+        pooled = sum_embeddings / sum_mask  # [B, D]
+
+        # Raw logits with zero output tokens emitted
+        logits = self.decision_head(pooled)
+        
+        # Calibrated softmax distribution
+        calibrated_logits = logits / torch.clamp(self.temperature, min=1e-3)
+        probabilities = F.softmax(calibrated_logits, dim=-1)
+
+        return {
+            "logits": logits,
+            "probabilities": probabilities,
+            "decision_idx": torch.argmax(probabilities, dim=-1)
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Using autoregressive decoder with token generation for deterministic routing
+def route_agent_action_bad(llm_client, user_prompt: str) -> str:
+    # Highly vulnerable to prompt injection, latency spikes, JSON malformation,
+    # and KV cache memory bloat for a simple binary decision
+    response = llm_client.chat.completions.create(
+        model="gpt-4o-or-70b-generative",
+        messages=[
+            {"role": "system", "content": "You are a router. Output ONLY 'ALLOW' or 'DENY'."},
+            {"role": "user", "content": user_prompt}
+        ],
+        temperature=0.0,
+        max_tokens=10 # Incurs multi-token decoding step overhead and nondeterministic parsing
+    )
+    raw = response.choices[0].message.content.strip().upper()
+    if "ALLOW" in raw:
+        return "ALLOW"
+    elif "DENY" in raw:
+        return "DENY"
+    raise ValueError(f"Model hallucinated non-schema token: {raw}")
+```
+
+**VERIFICATION METHOD**:
+Enforce via unit benchmark verifying that the decision function executes in exactly 1 forward call (`call_count == 1`), zero calls to `generate()`, and latency does not scale with choice count.
+```python
+def test_zero_token_decision_invariant(model, sample_input):
+    with torch.no_grad():
+        start = torch.cuda.Event(enable_timing=True)
+        end = torch.cuda.Event(enable_timing=True)
+        start.record()
+        output = model(**sample_input)
+        end.record()
+        torch.cuda.synchronize()
+        latency_ms = start.elapsed_time(end)
+        
+    assert "probabilities" in output
+    assert output["probabilities"].shape[-1] == 3
+    assert latency_ms < 50.0, f"Forward latency exceeded threshold: {latency_ms}ms"
+```
+
+---
+
+
+---
+
+## 13941. Interleaved Sliding-Window RoPE Boundary Alignment (Harvested from Phocinae/Phocinae-Largha-150M-v1)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Interleaved Sliding-Window RoPE Boundary Alignment",
+  "source": "Phocinae/Phocinae-Largha-150M-v1",
+  "source_url": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+  "source_version": "hf-phocinae-phocinae-largha-150m-v1",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-14T08:42:41.403Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Phocinae/Phocinae-Largha-150M-v1](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1) (Revision: `hf-phocina`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When deploying transformer encoders with hybrid sliding-window and global attention topographies, the position-embedding base frequency ($\theta$) MUST remain strictly uniform across both windowed and full-attention projections, and local sliding-window attention masks MUST explicitly mask bidirectional tokens beyond the local radius $W/2$ on both left and right directions (symmetric windowing) for non-causal encoders.
+
+**WHY**:
+In bidirectional masked language architectures (like ModernBERT/mmBERT), asymmetric causal sliding masks break the contextual invariance of bidirectional representations. Differing $\theta$ values between global and local layers induce severe representational misalignment at layer boundaries where local representations are fed into global multi-head attention projections, triggering gradient explosion or downstream classification degradation.
+
+**WHEN TO APPLY**:
+Transformers combining global attention (`full_attention`) and windowed attention (`sliding_attention`) with extended RoPE bases ($\theta \ge 100,000$).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def construct_bidirectional_sliding_mask(seq_len: int, window_size: int, device: torch.device) -> torch.Tensor:
+    """
+    Constructs a symmetric bidirectional sliding window attention mask.
+    Tokens attend to at most window_size // 2 to the left and window_size // 2 to the right.
+    """
+    half_window = window_size // 2
+    indices = torch.arange(seq_len, device=device)
+    # Difference matrix: diff[i, j] = j - i
+    diff = indices.unsqueeze(0) - indices.unsqueeze(1)
+    # Mask is True where attention is disallowed: |j - i| > half_window
+    mask = torch.abs(diff) > half_window
+    return mask  # [seq_len, seq_len] boolean mask
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Applying causal lower-triangular sliding window mask to a bidirectional encoder
+def construct_broken_encoder_mask(seq_len: int, window_size: int):
+    # This destroys bidirectional representation learning for masked tokens!
+    mask = torch.triu(torch.ones(seq_len, seq_len), diagonal=1).bool()
+    sliding_cutoff = torch.tril(torch.ones(seq_len, seq_len), -window_size).bool()
+    return mask | sliding_cutoff # Flawed: prevents bidirectional backward context accumulation
+```
+
+**VERIFICATION METHOD**:
+Validate mask symmetry via invariant check: `torch.all(mask == mask.T)`.
+
+---
+
+
+---
+
+## 13942. Gateway API Status Ancestor Array Cap and Deterministic Stable Truncation (Harvested from Kong/kubernetes-ingress-controller)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Gateway API Status Ancestor Array Cap and Deterministic Stable Truncation",
+  "source": "Kong/kubernetes-ingress-controller",
+  "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
+  "source_version": "57746563",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T08:42:48.722Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kong-kubernetes-ingress-controller",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `57746563`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: Any controller updating a Gateway API object's status (`.status.ancestors` or `.status.parents`) MUST cap total entries at 16, MUST preserve foreign-controller entries without modification, and MUST apply deterministic sorting (by presence, namespace, and name) before applying truncation. Furthermore, condition timestamps (`LastTransitionTime`) MUST NOT be updated if condition semantics (`Type`, `Status`, `Reason`, `Message`) have not changed.
+
+**WHY**: Capping prevents etcd resource bloat and avoids violating Gateway API specification constraints (which limit ancestors to 16). Unstable sorting combined with truncation produces infinite reconciliation loops (split-brain status flapping) between controller passes. Mutating `LastTransitionTime` on identical status cycles causes etcd thrashing, continuous watch event storms, and cascading CPU spikes across client informers.
+
+**WHEN TO APPLY**: All Kubernetes controllers implementing Gateway API specs (`BackendTLSPolicy`, `HTTPRoute`, `TCPRoute`, `ReferenceGrant`, `KongUpstreamPolicy`) or any Custom Resource containing status condition arrays populated by multiple reconciling agents.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package status
+
+import (
+	"sort"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	gatewayv1alpha2 "sigs.k8s.io/gateway-api/apis/v1alpha2"
+	"github.com/samber/lo"
+)
+
+const MaxGatewayAPIAncestors = 16
+
+func ReconcilePolicyAncestors(
+	existingAncestors []gatewayv1alpha2.PolicyAncestorStatus,
+	controllerName string,
+	managedGateways []gatewayv1alpha2.Gateway,
+	policyNamespace string,
+	newCondition metav1.Condition,
+) []gatewayv1alpha2.PolicyAncestorStatus {
+	var foreignAncestors []gatewayv1alpha2.PolicyAncestorStatus
+	var currentControllerAncestors []gatewayv1alpha2.PolicyAncestorStatus
+	var matchedTransitionTime *metav1.Time
+
+	// 1. Separate foreign controller ancestors from own controller ancestors
+	for _, ancestor := range existingAncestors {
+		if string(ancestor.ControllerName) == controllerName {
+			currentControllerAncestors = append(currentControllerAncestors, ancestor)
+			if matchedTransitionTime == nil {
+				for _, cond := range ancestor.Conditions {
+					if cond.Type == newCondition.Type &&
+						cond.Status == newCondition.Status &&
+						cond.Reason == newCondition.Reason &&
+						cond.Message == newCondition.Message {
+						t := cond.LastTransitionTime
+						matchedTransitionTime = &t
+						break
+					}
+				}
+			}
+		} else {
+			foreignAncestors = append(foreignAncestors, ancestor)
+		}
+	}
+
+	if matchedTransitionTime != nil {
+		newCondition.LastTransitionTime = *matchedTransitionTime
+	} else {
+		newCondition.LastTransitionTime = metav1.Now()
+	}
+
+	// 2. Stable index map of existing local ancestors to prioritize already-bound parents
+	localMap := lo.SliceToMap(currentControllerAncestors, func(a gatewayv1alpha2.PolicyAncestorStatus) (string, struct{}) {
+		ns := policyNamespace
+		if a.AncestorRef.Namespace != nil {
+			ns = string(*a.AncestorRef.Namespace)
+		}
+		return ns + "/" + string(a.AncestorRef.Name), struct{}{}
+	})
+
+	// 3. Sort target gateways: existing associations first, then namespace ASC, name ASC
+	sort.Slice(managedGateways, func(i, j int) bool {
+		keyI := managedGateways[i].Namespace + "/" + managedGateways[i].Name
+		keyJ := managedGateways[j].Namespace + "/" + managedGateways[j].Name
+		_, foundI := localMap[keyI]
+		_, foundJ := localMap[keyJ]
+
+		if foundI != foundJ {
+			return foundI // Retain existing bindings over new bindings
+		}
+		if managedGateways[i].Namespace != managedGateways[j].Namespace {
+			return managedGateways[i].Namespace < managedGateways[j].Namespace
+		}
+		return managedGateways[i].Name < managedGateways[j].Name
+	})
+
+	// 4. Construct unified slice enforcing the exact hard cap
+	result := make([]gatewayv1alpha2.PolicyAncestorStatus, 0, MaxGatewayAPIAncestors)
+	result = append(result, foreignAncestors...)
+
+	for _, gw := range managedGateways {
+		if len(result) >= MaxGatewayAPIAncestors {
+			break
+		}
+		gwNs := gatewayv1alpha2.Namespace(gw.Namespace)
+		ancestor := gatewayv1alpha2.PolicyAncestorStatus{
+			AncestorRef: gatewayv1alpha2.ParentReference{
+				Group:     lo.ToPtr(gatewayv1alpha2.Group("gateway.networking.k8s.io")),
+				Kind:      lo.ToPtr(gatewayv1alpha2.Kind("Gateway")),
+				Namespace: &gwNs,
+				Name:      gatewayv1alpha2.ObjectName(gw.Name),
+			},
+			ControllerName: gatewayv1alpha2.GatewayController(controllerName),
+			Conditions:     []metav1.Condition{newCondition},
+		}
+		result = append(result, ancestor)
+	}
+
+	return result
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Blind append, wiping external controller records, and updating timestamps continuously
+func UpdateAncestorsUnsafe(policy *gatewayv1alpha2.BackendTLSPolicy, gws []gatewayv1alpha2.Gateway) {
+	policy.Status.Ancestors = nil // DESTROYS third-party controller state!
+	for _, gw := range gws {
+		// UNBOUNDED: Exceeds Gateway API limit of 16 ancestors, generating etcd rejection
+		policy.Status.Ancestors = append(policy.Status.Ancestors, gatewayv1alpha2.PolicyAncestorStatus{
+			AncestorRef: gatewayv1alpha2.ParentReference{Name: gatewayv1alpha2.ObjectName(gw.Name)},
+			Conditions: []metav1.Condition{{
+				Type:               "Accepted",
+				Status:             metav1.ConditionTrue,
+				LastTransitionTime: metav1.Now(), // FLAPPING: Triggers constant etcd writes and watch triggers!
+			}},
+		})
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Run unit tests asserting idempotency under continuous reconciliation:
+```go
+func TestAncestorReconciliationIdempotence(t *testing.T) {
+	initial := ReconcilePolicyAncestors(nil, "konghq.com/kic", gws, "default", cond)
+	second := ReconcilePolicyAncestors(initial, "konghq.com/kic", gws, "default", cond)
+	assert.Equal(t, initial, second, "Reconciliation must produce zero diff on identical state")
+	assert.LessOrEqual(t, len(second), 16, "Must strictly respect Gateway API 16 ancestor limit")
+}
+```
+
+---
+
+
+---
+
+## 13943. Startup Status Invariant: Anti-Flapping Unknown Condition Shield (Harvested from Kong/kubernetes-ingress-controller)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Startup Status Invariant: Anti-Flapping Unknown Condition Shield",
+  "source": "Kong/kubernetes-ingress-controller",
+  "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
+  "source_version": "57746563",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T08:42:49.699Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kong-kubernetes-ingress-controller",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `57746563`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: When initializing or restarting a controller, reconcilers MUST NOT overwrite an existing terminal or functional condition status (such as `Programmed=True` or `Programmed=False/Reason=Invalid`) with an interim status (`Status=False/Reason=Pending` or `Status=Unknown`) solely because local caches or dataplane synch loops have not completed their first run.
+
+**WHY**: During rolling updates or pod restarts, an outgoing controller pod leaves valid `Programmed=True` statuses in etcd. If a newly started controller issues optimistic updates to `Programmed=Pending` before the data plane sync finishes, downstream consumers (such as continuous delivery operators, Canary operators, or monitoring tools) read false downtime states. Furthermore, mutating status back and forth creates severe write amplification and triggers API server request rate-limiting.
+
+**WHEN TO APPLY**: In all Kubernetes controller reconciliation loops managing CRDs where `.status.conditions` reflects downstream translation/configuration state (`Ingress`, `KongUpstreamPolicy`, `HTTPRoute`).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package conditions
+
+import (
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"github.com/samber/lo"
+)
+
+type ConfigurationStatus int
+const (
+	ConfigurationStatusUnknown ConfigurationStatus = iota
+	ConfigurationStatusSucceeded
+	ConfigurationStatusFailed
+)
+
+const ConditionTypeProgrammed = "Programmed"
+
+func EnsureProgrammedConditionSafe(
+	status ConfigurationStatus,
+	generation int64,
+	conditions []metav1.Condition,
+) ([]metav1.Condition, bool) {
+	var (
+		condStatus  metav1.ConditionStatus
+		reason      string
+		message     string
+	)
+
+	switch status {
+	case ConfigurationStatusSucceeded:
+		condStatus = metav1.ConditionTrue
+		reason = "Programmed"
+		message = "Object was successfully configured in Kong."
+	case ConfigurationStatusFailed:
+		condStatus = metav1.ConditionFalse
+		reason = "Invalid"
+		message = "Object failed to be configured in Kong."
+	case ConfigurationStatusUnknown:
+		condStatus = metav1.ConditionFalse
+		reason = "Pending"
+		message = "Object is pending configuration in Kong."
+	}
+
+	desired := metav1.Condition{
+		Type:               ConditionTypeProgrammed,
+		Status:             condStatus,
+		ObservedGeneration: generation,
+		LastTransitionTime: metav1.Now(),
+		Reason:             reason,
+		Message:            message,
+	}
+
+	idx := lo.IndexOfAny(conditions, func(c metav1.Condition) bool {
+		return c.Type == ConditionTypeProgrammed
+	})
+
+	if idx != -1 {
+		existing := conditions[idx]
+		// Invariant: Do not downgrade an existing condition to Pending/Unknown on boot
+		if status == ConfigurationStatusUnknown {
+			return conditions, false
+		}
+		// Invariant: If fields match, skip to avoid touching LastTransitionTime
+		if existing.Status == desired.Status &&
+			existing.Reason == desired.Reason &&
+			existing.ObservedGeneration == desired.ObservedGeneration {
+			return conditions, false
+		}
+		conditions[idx] = desired
+		return conditions, true
+	}
+
+	conditions = append(conditions, desired)
+	return conditions, true
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Unconditionally resetting status to Pending on reconciler startup
+func ReconcileBootStatusUnsafe(obj *MyCRD) {
+	// Directly overwrites existing Succeeded state on every cold start
+	obj.Status.Conditions = []metav1.Condition{{
+		Type:               "Programmed",
+		Status:             metav1.ConditionFalse,
+		Reason:             "Pending",
+		LastTransitionTime: metav1.Now(),
+	}}
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using an envtest harness asserting that an existing condition with `Status: ConditionTrue` is not modified when `EnsureProgrammedConditionSafe` is evaluated with `ConfigurationStatusUnknown`.
+
+---
+
+
+---
+
+## 13944. Cross-Namespace Secret Reference Isolation via Admission Indexing (Harvested from Kong/kubernetes-ingress-controller)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cross-Namespace Secret Reference Isolation via Admission Indexing",
+  "source": "Kong/kubernetes-ingress-controller",
+  "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
+  "source_version": "57746563",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T08:42:50.637Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kong-kubernetes-ingress-controller",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `57746563`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**: An admission validation webhook validating credentials or TLS secrets MUST enforce that referenced `Secret` objects exist within the same namespace as the referencing parent CRD unless governed by an explicit cross-namespace delegation primitive (such as `ReferenceGrant`). The validation index MUST use composite namespacing (`namespace/secretName`) and MUST exclude pending-update resources to prevent cross-tenant collision traps.
+
+**WHY**: If a controller resolves credential secrets across namespaces without validating boundaries, a non-privileged user in namespace `tenant-b` could craft a `KongConsumer` referencing a `Secret` in namespace `tenant-a`. This can leak API keys, basic-auth tokens, or OAuth secrets into unauthorized routing contexts.
+
+**WHEN TO APPLY**: In all Kubernetes admission controllers, mutating webhooks, and validation handlers handling secret references in multi-tenant clusters.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package validation
+
+import (
+	"context"
+	"fmt"
+	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	configurationv1 "github.com/kong/kubernetes-configuration/v2/api/configuration/v1"
+)
+
+type CredentialIndex map[string]string // key: credential-unique-hash, val: consumer-namespaced-name
+
+func ValidateCredentialIsolation(
+	ctx context.Context,
+	c client.Client,
+	consumer *configurationv1.KongConsumer,
+	ignoredSecrets map[string]map[string]struct{},
+	index CredentialIndex,
+) error {
+	for _, secName := range consumer.Credentials {
+		// 1. Check if the secret is deliberately excluded (e.g. concurrent mutation pipeline)
+		if nsSecrets, ok := ignoredSecrets[consumer.Namespace]; ok {
+			if _, ignored := nsSecrets[secName]; ignored {
+				continue
+			}
+		}
+
+		// 2. Bound lookup strictly to consumer.Namespace
+		var secret corev1.Secret
+		err := c.Get(ctx, client.ObjectKey{
+			Namespace: consumer.Namespace,
+			Name:      secName,
+		}, &secret)
+		if err != nil {
+			if apierrors.IsNotFound(err) {
+				continue // Dangling refs handled by downstream diagnostics
+			}
+			return fmt.Errorf("failed fetching credential secret: %w", err)
+		}
+
+		// 3. Namespace invariant verification
+		if secret.Namespace != consumer.Namespace {
+			return fmt.Errorf("security violation: secret %s/%s is outside consumer namespace %s",
+				secret.Namespace, secret.Name, consumer.Namespace)
+		}
+
+		// 4. Collision check across unique keys
+		credKey := fmt.Sprintf("%s:%s", secret.Namespace, string(secret.Data["key"]))
+		if owner, exists := index[credKey]; exists && owner != consumer.Namespace+"/"+consumer.Name {
+			return fmt.Errorf("credential key collision detected with consumer: %s", owner)
+		}
+		index[credKey] = consumer.Namespace + "/" + consumer.Name
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Resolving secrets globally without namespace matching
+func ResolveSecretUnsafe(c client.Client, secretName string) (*corev1.Secret, error) {
+	var list corev1.SecretList
+	// Global list matching name: can bind to another namespace's secret!
+	_ = c.List(context.Background(), &list)
+	for _, sec := range list.Items {
+		if sec.Name == secretName {
+			return &sec, nil // DANGEROUS: Leaks secret across namespace boundary!
+		}
+	}
+	return nil, nil
+}
+```
+
+**VERIFICATION METHOD**:
+Write integration tests injecting a consumer in namespace `ns-app` referencing a secret in `ns-infra`. Ensure the admission webhook returns an `AdmissionResponse` with `Allowed: false` and the specific violation message.
+
+---

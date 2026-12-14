@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T07:30:49.784Z",
+    "lastChecked": "2026-12-14T08:40:23.510Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T07:30:49.784Z"
+    "lastVerified": "2026-12-14T08:40:23.510Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T08:20:46.218Z",
-    "lastVerified": "2026-12-14T08:20:46.218Z",
+    "lastChecked": "2026-12-14T08:42:56.533Z",
+    "lastVerified": "2026-12-14T08:42:56.533Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -93,9 +93,9 @@
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "lastChecked": "2026-12-13T06:46:49.980Z",
+    "lastChecked": "2026-12-14T08:40:21.038Z",
     "revisionIdentifier": "53ac2230",
-    "lastVerified": "2026-12-13T06:46:49.980Z"
+    "lastVerified": "2026-12-14T08:40:21.038Z"
   },
   "dathere-qsv": {
     "name": "qsv",
@@ -357,9 +357,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-14T02:37:53.388Z",
+    "lastChecked": "2026-12-14T08:40:18.495Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-14T02:37:53.388Z"
+    "lastVerified": "2026-12-14T08:40:18.495Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -740,11 +740,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kong-kubernetes-ingress-controller": {
-    "name": "kubernetes-ingress-controller",
+    "name": "Kong/kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-13T08:53:50.835Z",
-    "revisionIdentifier": "ce9acbb1",
-    "lastVerified": "2026-12-13T08:53:50.835Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T08:40:19.754Z",
+    "lastVerified": "2026-12-14T08:40:19.754Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kong-kubernetes-ingress-controller",
+    "contentHash": "eea029033a3f3366ab033af434440b81d01f8f462deb94f57a5c5d223c1babd4",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -6519,5 +6529,36 @@
     "lastChecked": "2026-12-14T08:18:24.070Z",
     "revisionIdentifier": "666a7437",
     "lastVerified": "2026-12-14T08:18:24.070Z"
+  },
+  "veirt-weathr": {
+    "name": "weathr",
+    "officialUrl": "https://github.com/Veirt/weathr",
+    "lastChecked": "2026-12-14T08:40:08.508Z",
+    "revisionIdentifier": "7d403a0c",
+    "lastVerified": "2026-12-14T08:40:08.508Z"
+  },
+  "hf-phocinae-phocinae-largha-150m-v1": {
+    "name": "Phocinae/Phocinae-Largha-150M-v1",
+    "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T08:40:11.064Z",
+    "lastVerified": "2026-12-14T08:40:11.064Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "97c70339fd535ad076fbc69879b359f48f26f5e60b94bfa96367d46392d1e3d6",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "microsoft-react-native-windows": {
+    "name": "react-native-windows",
+    "officialUrl": "https://github.com/microsoft/react-native-windows",
+    "lastChecked": "2026-12-14T08:40:13.628Z",
+    "revisionIdentifier": "ddc7c72e",
+    "lastVerified": "2026-12-14T08:40:13.628Z"
   }
 }

@@ -465,8 +465,8 @@
     "sourceUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceVersion": "hf-phocinae-phocinae-largha-150m-v1",
     "license": "Open-Source",
-    "contentHash": "09d4c1dcd4ad0b25ed6e0bb462a8c29b9da4491020c82c83e334d6417014dcb7",
-    "lastHarvestedAt": "2026-12-12T13:32:26.392Z",
+    "contentHash": "97c70339fd535ad076fbc69879b359f48f26f5e60b94bfa96367d46392d1e3d6",
+    "lastHarvestedAt": "2026-12-14T08:42:42.375Z",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1"
   },
   "hf-comfy-org-qwen-image-2.1": {
@@ -6993,10 +6993,10 @@
     "repository": "Kong/kubernetes-ingress-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "sourceVersion": "ce9acbb1",
+    "sourceVersion": "57746563",
     "license": "Apache-2.0",
-    "contentHash": "b43ae095f71b653f25151dd2db3495d1a4ccb249094323e24370035a62cc6f3d",
-    "lastHarvestedAt": "2026-12-11T14:50:10.781Z",
+    "contentHash": "eea029033a3f3366ab033af434440b81d01f8f462deb94f57a5c5d223c1babd4",
+    "lastHarvestedAt": "2026-12-14T08:42:51.686Z",
     "learningId": "learn-github-kong-kubernetes-ingress-controller"
   },
   "hf-comfy-org-z_image_turbo": {

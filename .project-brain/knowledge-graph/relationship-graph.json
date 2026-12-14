@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-14T08:23:21.882Z",
+  "updated_at": "2026-12-14T08:45:07.742Z",
   "statistics": {
-    "total_nodes": 965,
+    "total_nodes": 968,
     "total_edges": 352,
     "domain_distribution": {
       "D": 496,
       "M": 1,
-      "H": 237,
+      "H": 239,
       "J": 30,
-      "K": 81,
+      "K": 82,
       "L": 22,
       "G": 1,
       "F": 60,
@@ -21510,6 +21510,72 @@
       ],
       "created_at": "2026-12-14T08:23:21.882Z",
       "updated_at": "2026-12-14T08:23:21.882Z"
+    },
+    "DOM-H-5FF28DF7": {
+      "id": "DOM-H-5FF28DF7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Hugging Face Standard Pipeline Crash on Custom Forward Topology (BUG-PHOCINAE-01)",
+      "summary": "ModernBERT's Hugging Face implementation in `transformers` v5.17.0 binds `ModernBertForMaskedLM` strictly to masked token recovery with pred -> When publishing dual-use or custom-headed models on Hugging Face, never rely on mismatched standard `architectures` config keys without regi",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-phocinae-phocinae-largha-150m-v1/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:42:56.754Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-phocinae-phocinae-largha-150m-v1)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T08:43:32.519Z",
+      "updated_at": "2026-12-14T08:43:32.519Z"
+    },
+    "DOM-K-BCE2A11D": {
+      "id": "DOM-K-BCE2A11D",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Numerical Instability in Mean Pooling Under Zero-Mask Edge Case (BUG-PHOCINAE-02)",
+      "summary": "Naive mean pooling implementations divide directly by `attention_mask.sum(dim=1, keepdim=True)`. When sum is 0, float division results in `i -> Invariant denominator clamping is mandatory for every dynamic pooling layer operating on arbitrary-length sequence batches.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-phocinae-phocinae-largha-150m-v1/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:42:56.755Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-phocinae-phocinae-largha-150m-v1)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-14T08:44:15.041Z",
+      "updated_at": "2026-12-14T08:44:15.041Z"
+    },
+    "DOM-H-A92A6482": {
+      "id": "DOM-H-A92A6482",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Kong OSS 3.9 Dataplane Translation Crash (BUG-KIC-7869)",
+      "summary": "A feature gate and translator golden test for Enterprise consumers/TLS rules leaked into the default translation path. KIC failed to verify  -> Declarative configuration generators targeting heterogeneous runtime engines (OSS vs Enterprise, or differing minor versions) must evaluate ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kong-kubernetes-ingress-controller/kong-kubernetes-ingress-controller-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:44:17.278Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kong-kubernetes-ingress-controller)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-14T08:45:07.742Z",
+      "updated_at": "2026-12-14T08:45:07.742Z"
     }
   },
   "edges": [

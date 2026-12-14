@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T08:20:41.047Z",
+  "last_updated": "2026-12-14T08:42:51.698Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1835,14 +1835,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "09d4c1dcd4ad0b25ed6e0bb462a8c29b9da4491020c82c83e334d6417014dcb7",
-      "verified_at": "2026-12-12T13:32:26.403Z",
+      "content_hash": "97c70339fd535ad076fbc69879b359f48f26f5e60b94bfa96367d46392d1e3d6",
+      "verified_at": "2026-12-14T08:42:42.386Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:32:26.403Z"
+      "last_updated": "2026-12-14T08:42:42.386Z"
     },
     "microsoft/FrogNano-4B-2609": {
       "repository": "microsoft/FrogNano-4B-2609",
@@ -10551,14 +10551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kong-kubernetes-ingress-controller",
-      "content_hash": "b43ae095f71b653f25151dd2db3495d1a4ccb249094323e24370035a62cc6f3d",
-      "verified_at": "2026-12-11T14:50:10.793Z",
+      "content_hash": "eea029033a3f3366ab033af434440b81d01f8f462deb94f57a5c5d223c1babd4",
+      "verified_at": "2026-12-14T08:42:51.697Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:50:10.793Z"
+      "last_updated": "2026-12-14T08:42:51.697Z"
     },
     "Comfy-Org/z_image_turbo": {
       "repository": "Comfy-Org/z_image_turbo",

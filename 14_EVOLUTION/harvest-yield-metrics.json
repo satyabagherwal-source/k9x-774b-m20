@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T08:20:41.042Z",
-  "total_cycles_completed": 17756,
-  "total_learnings_persisted": 17756,
-  "total_rules_promoted": 15090,
+  "last_updated": "2026-12-14T08:42:51.694Z",
+  "total_cycles_completed": 17758,
+  "total_learnings_persisted": 17758,
+  "total_rules_promoted": 15095,
   "history": [
-    {
-      "timestamp": "2026-12-13T10:22:18.093Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T10:37:19.609Z",
-      "repository": "Lightricks/LTX-2.5",
-      "learningId": "learn-huggingface-lightricks-ltx-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T10:48:32.884Z",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T08:20:41.042Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T08:42:42.382Z",
+      "repository": "Phocinae/Phocinae-Largha-150M-v1",
+      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T08:42:51.694Z",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "learningId": "learn-github-kong-kubernetes-ingress-controller",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

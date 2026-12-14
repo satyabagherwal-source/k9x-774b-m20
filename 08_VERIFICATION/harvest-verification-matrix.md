@@ -18841,3 +18841,8 @@
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:21:28.184Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-77E79456` [Domain H] | Yes (`a01920a5...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:22:19.305Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-746F0834` [Domain H] | Yes (`6cea9643...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:23:21.889Z` | `starrocks-starrocks` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-9B1322C6` [Domain I] | Yes (`def561a9...`) |
+| `CYCLE-20261214-YKOX` | `2026-12-14T08:42:42.369Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13940, Rule 13941` | Yes (`97c70339...`) |
+| `CYCLE-20261214-YRVL` | `2026-12-14T08:42:51.681Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13942, Rule 13943, Rule 13944` | Yes (`eea02903...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:43:32.524Z` | `hf-phocinae-phocinae-largha-150m-v1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5FF28DF7` [Domain H] | Yes (`f4063139...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:44:15.047Z` | `hf-phocinae-phocinae-largha-150m-v1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-BCE2A11D` [Domain K] | Yes (`adc76a7c...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T08:45:07.747Z` | `kong-kubernetes-ingress-controller` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A92A6482` [Domain H] | Yes (`e4fbc539...`) |

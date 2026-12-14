@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T08:23:31.171Z",
-  "total_records": 4047,
+  "last_updated": "2026-12-14T08:45:16.684Z",
+  "total_records": 4052,
   "domains": {
     "A": {
       "total": 40,
@@ -2312,7 +2312,7 @@
       ]
     },
     "H": {
-      "total": 1058,
+      "total": 1062,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3371,7 +3371,11 @@
         "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants",
         "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-learnings-core-invaria",
         "DOM-H-77E79456",
-        "DOM-H-746F0834"
+        "DOM-H-746F0834",
+        "domain_intelligence-technical-construction-intelligence-phocinae-phocinae-largha-150m-v1-core-invari",
+        "DOM-H-5FF28DF7",
+        "domain_intelligence-technical-construction-intelligence-hf-phocinae-phocinae-largha-150m-v1-learning",
+        "DOM-H-A92A6482"
       ]
     },
     "I": {
@@ -3718,7 +3722,7 @@
       ]
     },
     "K": {
-      "total": 319,
+      "total": 320,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4038,7 +4042,8 @@
         "domain_intelligence-quality-verification-intelligence-mattermost-mattermost-learnings-core-invariant",
         "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core",
-        "DOM-K-489D44C8"
+        "DOM-K-489D44C8",
+        "DOM-K-BCE2A11D"
       ]
     },
     "L": {
@@ -16838,8 +16843,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c0f45044ae5a58a0035195935915df26276c837d91c8719388cb2f25888c7c22",
-      "created_at": "2026-12-14T07:09:35.216Z"
+      "content_hash": "6d3a5bb4d4daf596e31e8b4abd0c955485f380ea26e61da674ba3c8fefc90041",
+      "created_at": "2026-12-14T08:45:16.684Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -37924,8 +37929,8 @@
       "title": "Architecture Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-architecture-intelligence-kong-kubernetes-ing.md",
       "repository": "Kong/kubernetes-ingress-controller",
-      "content_hash": "0c4e24e649854e8c64f721153f352803970ab9a0e06744081f218eef680eba6f",
-      "created_at": "2026-12-11T14:50:11.811Z"
+      "content_hash": "83f4b48fccc2b055a179a80bfda5d44d0613e212307f30f634366cbe782fe5ce",
+      "created_at": "2026-12-14T08:42:53.268Z"
     },
     "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva",
@@ -37933,8 +37938,8 @@
       "title": "Architecture Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-learnings-architecture-intelligence-kong-kube.md",
       "repository": "kong-kubernetes-ingress-controller-learnings",
-      "content_hash": "311df88fd22705da6ef105837940247044f3181049606be4abc747ee7da81b9c",
-      "created_at": "2026-12-11T14:50:22.730Z"
+      "content_hash": "c05989dbf8d12eb49a61565b019a2536eef6d380b5faa99576bad86bdd95d39e",
+      "created_at": "2026-12-14T08:45:14.215Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants",
@@ -71740,6 +71745,126 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T08:23:21.816Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-phocinae-phocinae-largha-150m-v1-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-phocinae-phocinae-largha-150m-v1-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-phocinae-phocinae-largha-150m-v1-technical-construction-intelligence-phocinae.md",
+      "repository": "Phocinae/Phocinae-Largha-150M-v1",
+      "content_hash": "e3fcfa57b1bd122df4cf69b9cb5605db9f513e87cbb84f7894aa0eda4d4f059d",
+      "created_at": "2026-12-14T08:42:43.148Z"
+    },
+    "DOM-H-5FF28DF7": {
+      "record_id": "DOM-H-5FF28DF7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Hugging Face Standard Pipeline Crash on Custom Forward Topology (BUG-PHOCINAE-01)",
+      "content": "When publishing dual-use or custom-headed models on Hugging Face, never rely on mismatched standard `architectures` config keys without registering custom model mappings (`AutoConfig.register`, `AutoModel.register`) or publishing a dedicated inference harness.",
+      "content_hash": "f4063139b09bff17fb70832712e36288f4eca175f0a91bf54dab103edafbf7b1",
+      "summary": "ModernBERT's Hugging Face implementation in `transformers` v5.17.0 binds `ModernBertForMaskedLM` strictly to masked token recovery with pred -> When publishing dual-use or custom-headed models on Hugging Face, never rely on mismatched standard `architectures` config keys without regi",
+      "provenance": {
+        "source_uri": "project://hf-phocinae-phocinae-largha-150m-v1/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:42:56.754Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-phocinae-phocinae-largha-150m-v1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` lines 2-4:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T08:43:32.457Z"
+    },
+    "DOM-K-BCE2A11D": {
+      "record_id": "DOM-K-BCE2A11D",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Numerical Instability in Mean Pooling Under Zero-Mask Edge Case (BUG-PHOCINAE-02)",
+      "content": "Invariant denominator clamping is mandatory for every dynamic pooling layer operating on arbitrary-length sequence batches.",
+      "content_hash": "adc76a7c0ee60a8c95f166863941b87f64bbc96cd312898bbc67515417207773",
+      "summary": "Naive mean pooling implementations divide directly by `attention_mask.sum(dim=1, keepdim=True)`. When sum is 0, float division results in `i -> Invariant denominator clamping is mandatory for every dynamic pooling layer operating on arbitrary-length sequence batches.",
+      "provenance": {
+        "source_uri": "project://hf-phocinae-phocinae-largha-150m-v1/hf-phocinae-phocinae-largha-150m-v1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:42:56.755Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-phocinae-phocinae-largha-150m-v1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`: `\"classifier_pooling\": \"mean\"`, `\"layer_norm_eps\": 1e-05`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T08:44:14.972Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-phocinae-phocinae-largha-150m-v1-learning": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-phocinae-phocinae-largha-150m-v1-learning",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-phocinae-phocinae-largha-150m-v1-learnings-technical-construction-intelligenc.md",
+      "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
+      "content_hash": "e18050bfb30863547d24aba86b6252156e6f6aa1b526e16a75ae229eedfe3fb5",
+      "created_at": "2026-12-14T08:44:16.520Z"
+    },
+    "DOM-H-A92A6482": {
+      "record_id": "DOM-H-A92A6482",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Kong OSS 3.9 Dataplane Translation Crash (BUG-KIC-7869)",
+      "content": "Declarative configuration generators targeting heterogeneous runtime engines (OSS vs Enterprise, or differing minor versions) must evaluate capability vectors dynamically against the discovered runtime version before generating configuration trees.",
+      "content_hash": "e4fbc539ea741aef195b5f192a52d1f6bcbf97fb076b15bd7cf08bf620dec795",
+      "summary": "A feature gate and translator golden test for Enterprise consumers/TLS rules leaked into the default translation path. KIC failed to verify  -> Declarative configuration generators targeting heterogeneous runtime engines (OSS vs Enterprise, or differing minor versions) must evaluate ",
+      "provenance": {
+        "source_uri": "project://kong-kubernetes-ingress-controller/kong-kubernetes-ingress-controller-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T08:44:17.278Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kong-kubernetes-ingress-controller)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #7869, PR #7853, Golden file notes indicating test expectations diverged between Enterprise Edition (EE) and Open Source Software (OSS)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T08:45:07.671Z"
     }
   }
 }

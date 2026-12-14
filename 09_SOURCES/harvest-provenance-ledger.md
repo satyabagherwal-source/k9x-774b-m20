@@ -18874,3 +18874,8 @@ Every entry in this ledger must capture:
 | `learn-dom-h-77e79456` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-14T08:21:28.184Z |
 | `learn-dom-h-746f0834` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-14T08:22:19.305Z |
 | `learn-dom-i-9b1322c6` | `project://starrocks-starrocks` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | 2026-12-14T08:23:21.889Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-14T08:42:42.375Z |
+| `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `57746563` | Multi-dimensional audit evidence | 2026-12-14T08:42:51.686Z |
+| `learn-dom-h-5ff28df7` | `project://hf-phocinae-phocinae-largha-150m-v1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | 2026-12-14T08:43:32.524Z |
+| `learn-dom-k-bce2a11d` | `project://hf-phocinae-phocinae-largha-150m-v1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | 2026-12-14T08:44:15.047Z |
+| `learn-dom-h-a92a6482` | `project://kong-kubernetes-ingress-controller` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md` | 2026-12-14T08:45:07.747Z |
