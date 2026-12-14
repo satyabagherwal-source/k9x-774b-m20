@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T18:50:27.650Z",
+  "updated_at": "2026-12-14T19:39:24.067Z",
   "stats": {
-    "total_discovered": 18255,
-    "approved_pending_harvest": 17373,
+    "total_discovered": 18260,
+    "approved_pending_harvest": 17378,
     "harvested_count": 0,
     "rejected_count": 882,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17298,
+      "COMMUNITY_AND_EXPERT": 17303,
       "OFFICIAL_DOCUMENTATION": 544,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -395466,6 +395466,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
         "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-6AFC1640B177": {
+      "id": "SRC-6AFC1640B177",
+      "url": "https://github.com/simple-icons/simple-icons/blob/develop/icons/databricks.svg",
+      "title": "https://github.com/simple-icons/simple-icons/blob/develop/icons/databricks.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T19:39:21.854Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+        "fileName": "dosco-graphjin-learnings.md"
+      }
+    },
+    "SRC-C1C23503597A": {
+      "id": "SRC-C1C23503597A",
+      "url": "https://github.com/dtolnay/rust-toolchain",
+      "title": "https://github.com/dtolnay/rust-toolchain",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T19:39:23.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-740B6CC7D0F4": {
+      "id": "SRC-740B6CC7D0F4",
+      "url": "https://github.com/dtolnay/rust-toolchain/releases",
+      "title": "https://github.com/dtolnay/rust-toolchain/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T19:39:23.637Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-846F409AC57A": {
+      "id": "SRC-846F409AC57A",
+      "url": "https://github.com/dtolnay/rust-toolchain/compare/683b588c487a69d01f6c6ddf40f036ff682cc2c8...d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+      "title": "https://github.com/dtolnay/rust-toolchain/compare/683b588c487a69d01f6c6ddf40f036ff682cc2c8...d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T19:39:23.780Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-C348DEDB1C06": {
+      "id": "SRC-C348DEDB1C06",
+      "url": "https://github.com/taiki-e/install-action/compare/b581dad4aab2de49d9f6c9a8dfadeeef765c8960...b1bff72f9b577aab3eca17ec2d85fb5926c2c457",
+      "title": "https://github.com/taiki-e/install-action/compare/b581dad4aab2de49d9f6c9a8dfadeeef765c8960...b1bff72f9b577aab3eca17ec2d85fb5926c2c457",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T19:39:24.067Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

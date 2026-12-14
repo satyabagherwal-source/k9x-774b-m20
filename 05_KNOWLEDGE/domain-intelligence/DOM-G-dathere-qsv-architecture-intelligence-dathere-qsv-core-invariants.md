@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "d8315e0f",
+  "source_version": "700e36e6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T16:20:21.014Z",
+  "timestamp": "2026-12-14T19:39:16.412Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d8315e0f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T16:20:21.014Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `700e36e6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T19:39:16.412Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T16:20:18.926Z  
+> **Harvest Timestamp**: 2026-12-14T19:39:14.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2293,327 +2293,240 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8315e0f` (2026-12-14)
-**Commit Message**: fix(validate): keep validate's outputs no more readable than the input (#5199)
+### Incident Patch 1: `700e36e6` (2026-12-14)
+**Commit Message**: fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (#5202)
 
-* fix(validate): keep .valid, .invalid and the error report no more readable than the input
+* fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries
 
-validate's outputs hold the input's rows and values, but were created at
-the umask default, so a 0600 CSV yielded 0644 outputs (--split-ragged's
-.valid was the exception, at tempfile's 0600). Build all three through
-util::DerivedFile, as the stats and frequency caches are (#4619): a
-sibling temp created owner-only, widened to the existing output's mode
-(or the umask default) intersected with the input's, then renamed into
-place.
+geozero's GeoJSON reader passes each feature's index as its top-level
+geometry's index, and GeoJsonLineWriter writes a separating comma before
+any geometry whose index is > 0 inside a feature. So every feature after
+the first came out as `"geometry": ,{...}`, which isn't valid JSON.
 
-The mode comes from the user's file: the input itself in JSON Schema
-mode; in --split-ragged mode the file as given, the .sz file, or the zip
-archive. Piped stdin has no such file, so its outputs take no source
-mode (DerivedFile::create_unsourced). The #5198 behaviours for symlinked
-and read-only reports now apply to all three outputs.
+Reproject, which already sits in front of every output writer, now
+passes 0 as the index of a feature's top-level geometry (as the other
+readers do), tracking nesting depth so that the members of polygons,
+multi-geometries and geometry collections keep their indexes and
+separators.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): validate outputs no more readable than the input (#5199)
+Fixes #5201
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(validate): only refuse a read-only output that would be replaced (r
+* docs(changelog): geoconvert GeoJSONL fix (#5202); backtick a doc type name
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ### Fixed
  
-+- `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
++- `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
+ - `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
  - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
  - `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
- - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
 ```
 
-**File**: `src/cmd/validate.rs` (modified, +204/-137)
+**File**: `src/cmd/geoconvert.rs` (modified, +88/-32)
 ```diff
-@@ -2239,6 +2239,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     // don't panic; first-call value wins, which is fine for a single-shot command.
-     let _ = DELIMITER.set(args.flag_delimiter);
+@@ -758,6 +758,8 @@ struct Reproject<'a, P> {
+     skip:        &'a BTreeSet<u64>,
+     skipping:    bool,
+     skipped:     u64,
++    /// How deeply nested the current geometry call is (see `geometry_idx`).
++    depth:       usize,
+     failure:     Option<TransformFailure>,
+ }
  
-+    // the file the outputs take their mode from: the input as Config resolved it (a `dc:`
-+    // reference is the cached file). The stdin spool is ours, not the user's.
-+    let output_source: Option<PathBuf> = if stdin_input {
-+        None
-+    } else {
-+        Some(rconfig.path.clone().unwrap_or_else(|| input_path.clone()))
-+    };
-+
-     // in --split-ragged mode, read flexibly so ragged rows don't abort; we detect and
-     // quarantine them ourselves. rconfig stays flexible so split_invalid_records' re-read
-     // (which demuxes the same ragged rows) also tolerates them.
-@@ -2548,7 +2556,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
-             let report = match error_report.as_mut() {
-                 Some(report) => report,
--                None => error_report.insert(ErrorReport::create(&output_base)?),
-+                None => error_report
-+                    .insert(ErrorReport::create(output_source.as_deref(), &output_base)?),
-             };
-             report.write_row(row_number_string, &field_errors)?;
-             if let Some(sarif_results) = sarif_results.as_mut() {
-@@ -2655,6 +2664,7 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
- 
-         split_invalid_records(
-             &rconfig,
-+            output_source.as_deref(),
-             &valid_flags[..],
-             &headers,
-             &input_path,
-@@ -2836,6 +2846,7 @@ fn validate_rfc4180_mode(args: &Args) -> CliResult<()> {
-             &valid_suffix,
-             &invalid_suffix,
-             &output_base,
-+            permission_source(&source),
-         );
-         // remove_dir only removes an empty folder, so this never removes split files
-         for dir in &created_dirs {
-@@ -3002,6 +3013,7 @@ fn validate_single_file_rfc4180(
-     valid_suffix: &str,
-     invalid_suffix: &str,
-     output_base: &str,
-+    output_source: Option<&Path>,
- ) -> CliResult<u64> {
-     // first, let's validate the header row
-     let mut header_msg = String::new();
-@@ -3092,42 +3104,19 @@ fn validate_single_file_rfc4180(
-             ByteRecord::new()
-         };
- 
--        // Stream valid rows to a temp file in the target directory, then rename it into
--        // `<output_base>.<valid_suffix>` only if we actually quarantine a ragged row. This way a
--        // clean file never truncates or deletes a pre-existing `.valid` file (matching JSON Schema
--        // mode's "no output when all valid"), and an aborted run leaves no stray files — the
--        // NamedTempFile removes itself on drop. The `.invalid` writer and error report are likewise
--        // created lazily, only once the first ragged row is seen.
-+        // Stream valid rows to a temp `OutputFile`, renamed into `<output_base>.<valid_suffix>`
-+        // only if we actually quarantine a ragged row. This way a clean file never truncates or
-+        // deletes a pre-existing `.valid` file (matching JSON Schema mode's "no output when all
-+        // valid"), and an aborted run leaves no stray files - the temp is removed on drop. The
-+        // `.invalid` writer and error report are likewise created lazily, only once the first
-+        // ragged row is seen.
-         let valid_path = format!("{output_base}.{valid_suffix}");
--        let valid_dir = std::path::Path::new(&valid_path)
--            .parent()
--            .filter(|p| !p.as_os_str().is_empty())
--            .map_or_else(
--                || std::path::PathBuf::from("."),
--                std::path::Path::to_path_buf,
--            );
--        let valid_tmp = tempfile::Builder::new()
--            .prefix(".qsv-validate-")
--            .tempfile_in(&valid_dir)?;
--        // clone the temp file's handle so `valid_tmp` still owns the NamedTempFile for persist().
--        // Mirror Config::writer()'s io_writer(): snappy-compress the temp when the final path is
--        // `.sz` (e.g. `--valid csv.sz`), so the valid output stays consistent with the invalid
--        // writer (which goes through Config::writer()).
--        let valid_cfg = Config::new(Some(&valid_path));
--        let valid_handle = valid_tmp.as_file().try_clone()?;
--        // use the unconditional `is_snappy_extension` helper rather than `Config::is_snappy()`,
--        // which is `#[cfg(feature = "polars")]`-gated and would break non-polars builds (qsvlite).
--        let valid_sink: Box<dyn std::io::Write + 'static> =
--            if crate::config::is_snappy_extension(std::path::Path::new(&valid_path)) {
--                Box::new(snap::write::FrameEncoder::new(valid_handle))
--            } else {
--                Box::new(valid_handle)
--            };
--        let mut valid_wtr = vali
-```
-
-**File**: `src/util/derived_file.rs` (modified, +21/-4)
-```diff
-@@ -151,6 +151,17 @@ impl DerivedFile {
-     /// `source` as described on the type. `tag` names the temp (`.qsv-<tag>-<pid>-<seq>.tmp`)
-     /// so a stray is attributable to the artifact that left it.
-     pub fn create(source: &Path, dest: &Path, tag: &str) -> CliResult<Self> {
-+        Self::create_from(Some(source), dest, tag)
-+    }
-+
-+    /// Like `create`, for an artifact with no source file to take a mode from (piped stdin):
-+    /// rule 1 alone applies, so a new artifact gets the umask default and a replaced one keeps
-+    /// its mode.
-+    pub fn create_unsourced(dest: &Path, tag: &str) -> CliResult<Self> {
-+        Self::create_from(None, dest, tag)
-+    }
-+
-+    fn create_from(source: Option<&Path>, dest: &Path, tag: &str) -> CliResult<Self> {
-         let dir = dest
-             .parent()
-             .filter(|p| !p.as_os_str().is_empty())
-@@ -162,8 +173,14 @@ impl DerivedFile {
-         let (create_mode, target_mode, source_gid, source_group_as_other) = {
-             use std::os::unix::fs::{MetadataExt, PermissionsExt};
- 
--            let src = std::fs::metadata(source)?;
--            let input_mode = src.permissions().mode() & 0o777;
-+            let (input_mode, source_gid) = match source {
-+                Some(source) => {
-+                    let src = std::fs::metadata(source)?;
-+                    (src.permissions().mode() & 0o777, Some(src.gid()))
-+                },
-+                // nothing to intersect with, and no group to compare against
-+                None => (0o777, None),
-+            };
-             let base_mode = match std::fs::metadata(dest) {
-                 // refreshing: start from the mode the user left on the artifact. No probe needed.
-                 Ok(existing) => existing.permissions().mode() & 0o777,
-@@ -176,7 +193,7 @@ impl DerivedFile {
-             (
-                 (base_mode & input_mode) & 0o700,
-                 base_mode & input_mode,
--                src.gid(),
-+                source_gid,
-                 // the source's GROUP bits shifted into the OTHER position - rule 4
-                 (input_mode & 0o070) >> 3,
-             )
-@@ -243,7 +260,7 @@ impl DerivedFile {
-             use std::os::unix::fs::{MetadataExt, PermissionsExt};
- 
-             let meta = derived.file.metadata()?;
--            let allowed = if meta.gid() == source_gid {
-+            let allowed = if source_gid.is_none_or(|gid| meta.gid() == gid) {
-                 target_mode
-             } else {
-                 target_mode & (0o700 | source_group_as_other)
-```
-
-**File**: `tests/test_validate.rs` (modified, +281/-3)
-```diff
-@@ -1487,7 +1487,7 @@ fn assert_no_error_report_temp(wrk: &Workdir) {
-         .filter(|e| {
-             e.file_name()
-                 .to_string_lossy()
--                .starts_with(".qsv-validate-errors-")
-+                .starts_with(".qsv-validate-")
+@@ -773,6 +775,7 @@ impl<'a, P> Reproject<'a, P> {
+             skip,
+             skipping: false,
+             skipped: 0,
++            depth: 0,
+             failure: None,
+         }
+     }
+@@ -787,6 +790,15 @@ impl<'a, P> Reproject<'a, P> {
          })
-         .collect();
-     assert!(strays.is_empty(), "stray temp files: {strays:?}");
-@@ -1565,10 +1565,13 @@ fn validate_read_error_keeps_earlier_error_report() {
- fn validate_replaced_error_report_keeps_its_mode() {
-     use std::os::unix::fs::PermissionsExt;
+     }
  
--    for mode in [0o600, 0o666] {
-+    // a replaced report keeps its mode, but never beyond the source's (0644 here)
-+    for (mode, expected) in [(0o600, 0o600), (0o666, 0o644)] {
-         let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
-         wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-         wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
-+        std::fs::set_permissions(wrk.path("data.csv"), std::fs::Permissions::from_mode(0o644))
-+            .unwrap();
-         let report_path = wrk.path("data.csv.validation-errors.tsv");
-         wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-         std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
-@@ -1587,7 +1590,7 @@ fn validate_replaced_error_report_keeps_its_mode() {
-             .permissions()
-             .mode()
-             & 0o777;
--        assert_eq!(got, mode, "report mode {got:o}, expected {mode:o}");
-+        assert_eq!(got, expected, "report mode {got:o}, expected {expected:o}");
++    /// The index to give a geometry: 0 for a top-level one. geozero's GeoJSON
++    /// reader passes a feature's index as its geometry's, and `GeoJsonLineWriter`
++    /// then writes a separating comma before every feature's geometry but the
++    /// first, breaking the JSON (#5201). A feature's top-level geometry is its
++    /// only one, as other readers have it.
++    const fn geometry_idx(&self, idx: usize) -> usize {
++        if self.depth == 0 { 0 } else { idx }
++    }
++
+     fn take_error(&mut self) -> CliResult<()> {
+         let Some(TransformFailure { kind, x, y }) = self.failure.take() else {
+             return Ok(());
+@@ -907,6 +919,40 @@ fn warn_skipped_pole_features(skip: &BTreeSet<u64>) {
      }
  }
  
-@@ -1654,6 +1657,281 @@ fn validate_symlinked_error_report_writes_its_target() {
-     }
- }
- 
-+#[cfg(unix)]
-+fn mode_of(path: &std::path::Path) -> u32 {
-+    use std::os::unix::fs::PermissionsExt;
-+    std::fs::metadata(path).unwrap().permissions().mode() & 0o777
++/// Forward a geometry's `*_begin` methods (whose last argument is `idx`) to
++/// `self.inner`, one level deeper.
++macro_rules! forward_begin {
++    ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
++        $(
++            fn $method(&mut self, $($arg: $ty,)* idx: usize) -> geozero::error::Result<()> {
++                if self.skipping {
++                    return Ok(());
++                }
++                let idx = self.geometry_idx(idx);
++                self.depth += 1;
++                self.inner.$method($($arg,)* idx)
++            }
++        )*
++    };
 +}
 +
-+#[test]
-+#[cfg(unix)]
-+fn validate_outputs_no_wider_than_source() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    // (JSON Schema mode?, data); both write .valid, .invalid and the report
-+    let runs = [(true, "n,s\n1,a\n9,b\n"), (false, "n,s\n1,a\n2\n")];
-+    for (schema, data) in runs {
-+        for source_mode in [0o600, 0o644] {
-+            for replacing in [false, true] {
-+                let wrk = Workdir::new("validate_outputs_no_wider_than_source").flexible(true);
-+                wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+                wrk.create_from_string("data.csv", data);
-+                std::fs::set_permissions(
-+                    wrk.path("data.csv"),
-+                    std::fs::Permissions::from_mode(source_mode),
-+                )
-+                .unwrap();
-+                let outputs = [
-+                    "data.csv.valid",
-+                    "data.csv.invalid",
-+                    "data.csv.validation-errors.tsv",
-+                ];
-+                if replacing {
-+                    for output in outputs {
-+                        wrk.create_from_string(output, "earlier\n");
-+                        std::fs::set_permissions(
-+                            wrk.path(output),
-+                            std::fs::Permissions::from_mode(0o644),
-+                        )
-+                        .unwrap();
-+                    }
++/// Forward a geometry's `*_end` methods (whose last argument is `idx`) to
++/// `self.inner`, one level up.
++macro_rules! forward_end {
++    ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
++        $(
++            fn $method(&mut self, $($arg: $ty,)* idx: usize) -> geozero::error::Result<()> {
++                if self.skipping {
++                    return Ok(());
 +                }
-+
-+                let mut cmd = wrk.command("validate");
-+                if schema {
-+                    cmd.args(["data.csv", "schema.json"]);
-+                } else {
-+                    cmd.args(["--split-ragged", "data.csv"]);
-+                }
-+                wrk.assert_err(&mut cmd);
-+
-+                for output in outputs {
-+                    let got = mode_of(&wrk.path(output));
-+                    let case = format!(
-+                        "{output} (schema: {schema}, source {source_mode:o}, replacing: \
-+                         {replacing})"
-+                    );
-+                    assert_eq!(got & !source_mode, 0, "{case}: mode {got:o}");
-+                    if replacing {
-+                        assert_eq!(got, 0o644 & source_mode, "{case}: mode {got:o}");
-+                    }
-+                }
-+                assert_no_error_report_temp(&wrk);
++                self.depth = self.depth.saturating_sub(1);
++                let idx = self.geometry_idx(idx);
++                self.inner.$method($($arg,)* idx)
 +            }
-+        }
++        )*
++    };
++}
++
+ /// Forward `GeomProcessor`/`FeatureProcessor` methods to `self.inner`.
+ macro_rules! forward {
+     ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
+@@ -965,38 +1011,48 @@ impl<P: FeatureProcessor> FeatureProcessor for Reproject<'_, P> {
+ }
+ 
+ impl<P: FeatureProcessor> GeomProcessor for Reproject<'_, P> {
+-    forward! {
+-        empty_point(idx: usize);
+-        point_begin(idx: usize);
+-        point_end(idx: usize);
+-        multipoint_begin(size: usize, idx: usize);
+-        multipoint_end(idx: usize);
+-        linestring_begin(tagged: bool, size: usize, idx: usize);
+-        linestring_end(tagged: bool, idx: usize);
+-        multilinestring_begin(size: usize, idx: usize);
+-        multilinestring_end(idx: usize);
+-        polygon_begin(tagged: bool, size: usize, idx: usize);
+-        polygon_end(tagged: bool, idx: usize);
+-        multipolygon_begin(size: usize, idx: usize);
+-        multipolygon_end(idx: usize);
+-        geometrycollection_begin(size: usize, idx: usize);
+-        geometrycollection_end(idx: usize);
+-        circularstring_begin(size: usize, idx: usize);
+-        circularstring_end(idx: usize);
+-        compoundcurve_begin(size: usize, idx: usize);
+-        compoundcurve_end(idx: usize);
+-        curvepolygon_begin(size: usize, idx: usize);
+-        curvepolygon_end(idx: usize);
+-        multicurve_begin(size: usize, idx: usize);
+-        multicurve_end(idx: usize);
+-        multisurface_begin(size: usize, idx: usize);
+-        multisurface_end(idx: usize);
+-        triangle_begin(tagged: bool, size: usize, idx: usize);
+-        triangle_end(tagged: bool, idx: usize);
+-        polyhedralsurface_begin(size: usize, idx: usize);
+-        polyhedralsurface_end(idx: usize);
+-        tin_begin(size: usize, idx: usize);
+-        tin_end(idx: usize);
++    forward_begin! {
++        point_begin();
++        multipoint_begin(size: usize);
++        linestring_begin(tagged: bool, size: usize);
++        multilinestring_begin(size: usize);
++        polygon_begin(tagged: bool, size: usize);
++        multipolygon_begin(size: usize);
++        geometrycollection_begin(size: usize);
++        circularstring_begin(size: usize);
++        compoundcurve_begin(size: usize);
++        curvepolygon_begin(size: usize);
++        multicurve_begin(size: usize);
++        multisurface_begin(size: usize);
++        triangle_begin(tagged: bool, size: usize);
++        polyhedralsurface_begin(size: usize);
++        tin_begin(size: usize);
++    }
++
++    forward_end! {
++        point_end();
++        multipoint_end();
++        lin
+```
+
+**File**: `tests/test_geoconvert.rs` (modified, +40/-0)
+```diff
+@@ -1008,6 +1008,46 @@ fn geoconvert_geojson_reproject_to_utm() {
+     assert_eq!(round_numbers(&got[1][0], 2), "POINT(583959.37 4507351.00)");
+ }
+ 
++#[test]
++fn geoconvert_geojson_to_geojsonl_every_line_is_valid() {
++    // geozero's GeoJSON reader passes each feature's index as its geometry's,
++    // and GeoJsonLineWriter wrote `"geometry": ,{` for every feature after the
++    // first (#5201). Nested members must keep their separators.
++    let wrk = Workdir::new("geoconvert_geojson_to_geojsonl_every_line_is_valid");
++    let geometries = [
++        r#"{"type":"Point","coordinates":[0,0]}"#,
++        r#"{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]],[[0.2,0.2],[0.3,0.2],[0.3,0.3],[0.2,0.2]]]}"#,
++        r#"{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2]},{"type":"MultiPolygon","coordinates":[[[[0,0],[1,0],[1,1],[0,0]]],[[[5,5],[6,5],[6,6],[5,5]]]]}]}"#,
++        r#"{"type":"MultiLineString","coordinates":[[[0,0],[1,1]],[[2,2],[3,3]]]}"#,
++    ];
++    let features: Vec<String> = geometries
++        .iter()
++        .enumerate()
++        .map(|(i, geometry)| {
++            format!(r#"{{"type":"Feature","properties":{{"id":{i}}},"geometry":{geometry}}}"#)
++        })
++        .collect();
++    wrk.create_from_string(
++        "data.geojson",
++        &format!(
++            r#"{{"type":"FeatureCollection","features":[{}]}}"#,
++            features.join(",")
++        ),
++    );
++
++    let mut cmd = wrk.command("geoconvert");
++    cmd.args(["data.geojson", "geojson", "geojsonl"]);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let lines: Vec<&str> = got.lines().collect();
++    assert_eq!(lines.len(), geometries.len(), "got: {got}");
++    for (line, geometry) in lines.iter().zip(geometries) {
++        let feature: serde_json::Value =
++            serde_json::from_str(line).unwrap_or_else(|e| panic!("{e}: {line}"));
++        let expected: serde_json::Value = serde_json::from_str(geometry).unwrap();
++        assert_eq!(feature["geometry"], expected, "line: {line}");
 +    }
 +}
 +
-+#[test]
-+#[cfg(unix)]
-+fn validate_split_ragged_compressed_outputs_take_the_archive_mode() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    // the mode comes from the .sz file or zip archive as given, not the temp it is unpacked to
-+    for source_mode in [0o600, 0o644] {
-+        for zip in [false, true] {
-+            let wrk =
-+                Workdir::new("validate_split_ragged_compressed_outputs_take_the_archive_mode")
-+                    .flexible(true);
-+            let (input, base) = if zip {
-+                create_zip(&wrk, "data.zip", &[("data.csv", "x,y\n1,2\n3\n")]);
-+                ("data.zip", "data.zip.data.csv")
-+            } else {
-+                wrk.create_from_string("data.csv", "x,y\n1,2\n3\n");
-+       
+ // geoconvert_points_poles: "south" (0,-90), "origin" (0,0), "north" (45,90), "east" (10,10)
+ const POLE_WARNING: &str = "Skipped 2 feature(s) with a vertex at a pole (latitude 90 or -90), \
+                             which the target CRS (--to-crs) cannot represent.";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5202** (2026-12-14): fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (@jqnatividad)
+- **PR #5200** (2026-12-14): feat(geoconvert): reproject coordinates with --from-crs/--to-crs (@jqnatividad)
 - **PR #5199** (2026-12-14): fix(validate): keep validate's outputs no more readable than the input (@jqnatividad)
 - **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
 - **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
 - **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
-- **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
-- **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
 
 ---
 
@@ -2633,13 +2546,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): keep validate's outputs no more readable than the input
+## X. geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8315e0f`: validate): keep validate's outputs no more readable than the input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `700e36e6`: geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2647,7 +2560,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
+- `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2657,7 +2570,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8315e0f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `700e36e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

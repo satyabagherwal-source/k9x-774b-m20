@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T19:26:51.258Z",
+  "last_updated": "2026-12-14T19:39:25.087Z",
   "total_verified_learnings": 9317,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35626,
+  "total_items": 35635,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "d8315e0f",
-      "content_hash": "80293c810c266a50b0e237e31ca9444c4aa171a9d0b7b1516f2cbf5e2cfc0a09",
+      "source_version": "700e36e6",
+      "content_hash": "b4d7dd51b327864bcf69add3f589ee1070578f60613db11f47c3c490c4061964",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T16:20:21.609Z"
+      "persisted_at": "2026-12-14T19:39:17.007Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "3b2beca9",
-      "content_hash": "60005bd6bcb7d49c4a3ab1c27d2a19e879441ab1d5006570a4f816f9bf1445cc",
+      "source_version": "03305a6e",
+      "content_hash": "6cf9b7eb3350365d27dc2ed101d0148e2886089e960e507951530779d660dfea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T15:49:28.088Z"
+      "persisted_at": "2026-12-14T19:39:13.327Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "3b2beca9",
-      "content_hash": "a66b3db3205fabc89194b12ea6e410d9f9992d0a938932ae666698ab0440c8fc",
+      "source_version": "03305a6e",
+      "content_hash": "a8623d17fe507b22fea2cedc086081628275f79fe910ce1ce59e7eed7d1d2ab5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T15:49:28.485Z"
+      "persisted_at": "2026-12-14T19:39:13.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9b96aa8bd4768be3f4260e6d11ce015c6f7964c4da1a7e1d527fface826a16e",
+      "content_hash": "1842d6c320551202f4a0a5397ca86ce662309a4051ff2dd1b569eff6e8c32712",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T16:38:28.709Z"
+      "persisted_at": "2026-12-14T19:39:24.801Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -217765,13 +217765,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "05e457a4",
-      "content_hash": "2679b0d66cbe5ba553e869b435aa2c1a266ee03b8a36c80b269497c87de466ef",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "03305a6e",
+      "content_hash": "97777af191e262862dbd6a0440e0bbb917ea680acdd41461d76f18eecd00548c",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217982,6 +217982,11 @@
           "number": 12812,
           "title": "build(deps): bump http",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14036,
+          "title": "build(deps): bump the github-actions group with 2 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217989,7 +217994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T19:42:34.895Z",
+      "verified_at": "2026-12-14T19:39:12.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223261,8 +223266,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "d8315e0f",
-      "content_hash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
+      "source_version": "700e36e6",
+      "content_hash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223770,6 +223775,11 @@
           "number": 14016,
           "title": "keep validate's outputs no more readable than the input",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14037,
+          "title": "stop GeoJSON → GeoJSONL writing a stray comma before geometries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223777,7 +223787,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:20:20.255Z",
+      "verified_at": "2026-12-14T19:39:15.654Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223844,9 +223854,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1c4406d8dfbd037bf61cf9e24f0a2047f53be7ee9a57d5047a857e06d6ac507",
+      "content_hash": "033b35d7cf98933c2f123e6bf4d7d779374d6f9e4266dae7ec85e354a796abf1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:38:28.981Z"
+      "persisted_at": "2026-12-14T19:39:25.087Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -225359,10 +225369,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "d8315e0f",
-      "content_hash": "30208c4b23effb3d8d1b7da62c8aed31ef17f1a85396f80a969dc96698520cb0",
+      "source_version": "700e36e6",
+      "content_hash": "63e979872fffa38cab3d855257ef0b7474ceb3bd0ad35b899d888162bd04e36d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T16:20:21.321Z"
+      "persisted_at": "2026-12-14T19:39:16.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -238897,9 +238907,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fc9bd16d1e9ea74714f03965a4e304d3cef90137dcc4dee2908f57f5e385ea8",
+      "content_hash": "8f16a3d2cd5a0f096b4731dae7e865210fee62a9940e2ee6d7c7e241ae2413d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T21:19:01.244Z"
+      "persisted_at": "2026-12-14T19:39:22.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -238909,9 +238919,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fef391e909cbfe9f4381b71244eef5ec1affe942c114dabdc5f7e7306344b25",
+      "content_hash": "fcb2dcf54f19dc9c0f1a0fa413078268468d48c54c362a8435f69220d1d1e5d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T21:19:01.552Z"
+      "persisted_at": "2026-12-14T19:39:22.912Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -249370,8 +249380,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "7da2b84d",
-      "content_hash": "2e76d0ca2447251e1ffeacaf438260a88785fa20ca4ddac083e7a7b8924ce2f1",
+      "source_version": "10e63c92",
+      "content_hash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -249509,6 +249519,11 @@
           "number": 13815,
           "title": "POSIX/Fish Shell Wrapper Subshell Abort Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14034,
+          "title": "record a merge-tree probe's outcome even after wt exits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249516,7 +249531,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T08:25:52.845Z",
+      "verified_at": "2026-12-14T19:39:01.632Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249558,10 +249573,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "c1df78fd",
-      "content_hash": "1d2affce0256d5cde00ed2290c52f7755563cd4feace5d137c7171f35dcee0d3",
+      "source_version": "10e63c92",
+      "content_hash": "1466c043c2d6a225758d1e4d0a7cf1c7165bed19054ee97b2a0233ee79647a60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T22:43:02.685Z"
+      "persisted_at": "2026-12-14T19:39:02.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -249570,10 +249585,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "7da2b84d",
-      "content_hash": "5822cd6812b8cbb0c18536dc6a658eaf413425e4bd7aab67698462576bdcc4a9",
+      "source_version": "10e63c92",
+      "content_hash": "e3872c30342d33936d6c0f919514c3ca1c66a938f21c3c27f388681108f69d35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T08:25:55.415Z"
+      "persisted_at": "2026-12-14T19:39:03.057Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -249595,9 +249610,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "bca57309ca9726f6f39ef4cb20102dc2d01199918b764253f8501699fbbd4c5c",
+      "content_hash": "320825b1031e37a61e5b5227fab1e456ae6d61b4168340efe0d4d612062aa569",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T22:43:20.342Z"
+      "persisted_at": "2026-12-14T19:39:21.075Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -249607,9 +249622,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "a348738206dac04c0d18dc05c2878bfe62e057056cbfee5429a7dc2a6cd4e5e9",
+      "content_hash": "74b746a28a46d5cb6c14f5e6de2ed354b0cdfff2aab9efaee1f4576b67eb3b40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T08:26:18.193Z"
+      "persisted_at": "2026-12-14T19:39:21.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -329422,13 +329437,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
+      "source_url": "https://github.com/dosco/graphjin",
       "source_version": "1684e70d",
-      "content_hash": "94cc6aa9dce08c1c42ebd7d619e8c27c21904899f9786f46b363bf91a1dc25a0",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "content_hash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -329569,6 +329584,11 @@
           "number": 13758,
           "title": "test(eval): watch-disable case drops \"in production\" and requires the watch chan",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14035,
+          "title": "docs(site): show warehouse and SaaS source logos",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -329576,7 +329596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:08:15.401Z",
+      "verified_at": "2026-12-14T19:39:10.372Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -329601,13 +329621,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
       "source_version": "1684e70d",
-      "content_hash": "c3afc3167e7f7277c5e4fc996c260e349051efbddce2023217f42c3c20f34281",
+      "content_hash": "68dd539ce1c48059d58eac62a3e5d87b8be131b183d91c440997be1ed55f7115",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T06:08:17.092Z"
+      "persisted_at": "2026-12-14T19:39:11.767Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -337557,13 +337577,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
       "source_version": "1684e70d",
-      "content_hash": "2c8ba99e17b176c1267c620c603352f96f2e748351a2ae302c0f0bddf082099c",
+      "content_hash": "31f36fb7a7f41e9b3bf961265999e093f696dc65d54bfff490217985bd62022b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:08:16.719Z"
+      "persisted_at": "2026-12-14T19:39:11.459Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -498158,6 +498178,122 @@
       "content_hash": "ef52c983f726e31dcad9cd3a0f3e8941150fb0aa7a03122aa7d3bbcf812be98d",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T19:15:11.875Z"
+    },
+    "rule-14034": {
+      "learning_id": "rule-14034",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14034,
+      "title": "record a merge-tree probe's outcome even after wt exits",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "10e63c92",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T19:39:01.632Z"
+    },
+    "candidate_directive-record-a-merge-tree-probe-s-outcome-even-after-wt-exits": {
+      "item_id": "candidate_directive-record-a-merge-tree-probe-s-outcome-even-after-wt-exits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EMHP-record-a-merge-tree-probe-s-outcome-even-after-wt-exits.md",
+      "title": "record a merge-tree probe's outcome even after wt exits",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "10e63c92",
+      "content_hash": "c86964c8df8e1bb8440a9d9561f020443ea669683f39e30a1950cce4cd205222",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-14T19:39:02.366Z"
+    },
+    "rule-14035": {
+      "learning_id": "rule-14035",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14035,
+      "title": "docs(site): show warehouse and SaaS source logos",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "1684e70d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T19:39:10.372Z"
+    },
+    "candidate_directive-docs-site-show-warehouse-and-saas-source-logos": {
+      "item_id": "candidate_directive-docs-site-show-warehouse-and-saas-source-logos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F1VV-docs-site-show-warehouse-and-saas-source-logos.md",
+      "title": "docs(site): show warehouse and SaaS source logos",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "703615d9e4aeaed9955e7bed7fa0be630f25a5800280dfcdda6011b8d5a434e2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T19:39:22.316Z"
+    },
+    "rule-14036": {
+      "learning_id": "rule-14036",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14036,
+      "title": "build(deps): bump the github-actions group with 2 updates",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "03305a6e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T19:39:12.282Z"
+    },
+    "candidate_directive-build-deps-bump-the-github-actions-group-with-2-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-github-actions-group-with-2-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F3JP-build-deps-bump-the-github-actions-group-with-2-updates.md",
+      "title": "build(deps): bump the github-actions group with 2 updates",
+      "repository": "provablehq-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8599146ccaf13d255fbf6f336d033cc7541404ee30efe070bf9ac49736c25bf5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T19:39:24.470Z"
+    },
+    "rule-14037": {
+      "learning_id": "rule-14037",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14037,
+      "title": "stop GeoJSON → GeoJSONL writing a stray comma before geometries",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "700e36e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T19:39:15.654Z"
+    },
+    "candidate_directive-stop-geojson-geojsonl-writing-a-stray-comma-before-geometries": {
+      "item_id": "candidate_directive-stop-geojson-geojsonl-writing-a-stray-comma-before-geometries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXBW-stop-geojson-geojsonl-writing-a-stray-comma-before-geometries.md",
+      "title": "stop GeoJSON → GeoJSONL writing a stray comma before geometries",
+      "repository": "dathere/qsv",
+      "source_version": "700e36e6",
+      "content_hash": "4ade8ebb16921b2e46aabba44a500e2b38990114c38bc4497c056514a42e1e43",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T19:39:16.413Z"
+    },
+    "candidate_directive-list-record-a-merge-tree-probe-s-outcome-even-after-wt-exits": {
+      "item_id": "candidate_directive-list-record-a-merge-tree-probe-s-outcome-even-after-wt-exits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F0O4-list-record-a-merge-tree-probe-s-outcome-even-after-wt-exits.md",
+      "title": "list): record a merge-tree probe's outcome even after wt exits",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8614ab11a548ccaaca49cfede63a174833bcf5915aab4de65d98d5f2b8d5816",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-14T19:39:20.741Z"
     }
   },
   "ai-builder-brain": {

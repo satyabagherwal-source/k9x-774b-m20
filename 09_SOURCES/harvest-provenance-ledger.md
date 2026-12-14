@@ -18994,3 +18994,7 @@ Every entry in this ledger must capture:
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `b6db1b26` | Multi-dimensional audit evidence | 2026-12-14T18:50:21.447Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `f0c1cd3b` | Multi-dimensional audit evidence | 2026-12-14T19:14:58.545Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `26fd3c3b` | Multi-dimensional audit evidence | 2026-12-14T19:15:07.118Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `10e63c92` | Multi-dimensional audit evidence | 2026-12-14T19:39:01.999Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `1684e70d` | Multi-dimensional audit evidence | 2026-12-14T19:39:10.784Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `03305a6e` | Multi-dimensional audit evidence | 2026-12-14T19:39:12.677Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `700e36e6` | Multi-dimensional audit evidence | 2026-12-14T19:39:16.064Z |

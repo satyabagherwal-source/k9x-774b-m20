@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T19:26:51.496Z",
+  "last_updated": "2026-12-14T19:39:25.336Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T19:02:22.722Z",
@@ -293,9 +293,9 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-12-13T08:26:16.092Z",
+      "processed_at": "2026-12-14T19:39:20.037Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-baidu-ernie-5.5-flash-base-learnings.md": {
       "processed_at": "2026-12-08T21:46:42.606Z",
@@ -2058,7 +2058,7 @@
       "staged_for_review": 1
     },
     "provablehq-snarkos-learnings.md": {
-      "processed_at": "2026-12-13T16:38:27.985Z",
+      "processed_at": "2026-12-14T19:39:23.215Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2588,7 +2588,7 @@
       "staged_for_review": 0
     },
     "dosco-graphjin-learnings.md": {
-      "processed_at": "2026-12-12T21:19:00.392Z",
+      "processed_at": "2026-12-14T19:39:21.669Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4878,7 +4878,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10806,
+  "total_dossiers_evaluated": 10809,
   "total_canonical_promoted": 968,
-  "total_staged_for_review": 7997
+  "total_staged_for_review": 8000
 }

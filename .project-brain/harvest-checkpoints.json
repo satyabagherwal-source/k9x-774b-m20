@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T19:15:07.128Z",
+  "last_updated": "2026-12-14T19:39:16.074Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "c3ee8ba5545e4ec6d98b5b80e8bf94c8ce26b0cc70382f036b859ecfe60f2579",
-      "verified_at": "2026-12-14T15:49:27.133Z",
+      "content_hash": "97777af191e262862dbd6a0440e0bbb917ea680acdd41461d76f18eecd00548c",
+      "verified_at": "2026-12-14T19:39:12.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:49:27.133Z"
+      "last_updated": "2026-12-14T19:39:12.685Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "2e76d0ca2447251e1ffeacaf438260a88785fa20ca4ddac083e7a7b8924ce2f1",
-      "verified_at": "2026-12-13T08:25:53.275Z",
+      "content_hash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
+      "verified_at": "2026-12-14T19:39:02.008Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T08:25:53.275Z"
+      "last_updated": "2026-12-14T19:39:02.008Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
-      "verified_at": "2026-12-14T16:20:20.673Z",
+      "content_hash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
+      "verified_at": "2026-12-14T19:39:16.073Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T16:20:20.673Z"
+      "last_updated": "2026-12-14T19:39:16.073Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "94cc6aa9dce08c1c42ebd7d619e8c27c21904899f9786f46b363bf91a1dc25a0",
-      "verified_at": "2026-12-14T06:08:15.848Z",
+      "content_hash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
+      "verified_at": "2026-12-14T19:39:10.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:08:15.848Z"
+      "last_updated": "2026-12-14T19:39:10.795Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

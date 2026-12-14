@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "7da2b84d",
+    "sourceVersion": "10e63c92",
     "license": "Apache-2.0",
-    "contentHash": "2e76d0ca2447251e1ffeacaf438260a88785fa20ca4ddac083e7a7b8924ce2f1",
-    "lastHarvestedAt": "2026-12-13T08:25:53.264Z",
+    "contentHash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
+    "lastHarvestedAt": "2026-12-14T19:39:01.999Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "d8315e0f",
+    "sourceVersion": "700e36e6",
     "license": "NOASSERTION",
-    "contentHash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
-    "lastHarvestedAt": "2026-12-14T16:20:20.663Z",
+    "contentHash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
+    "lastHarvestedAt": "2026-12-14T19:39:16.064Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "05e457a4",
+    "sourceVersion": "03305a6e",
     "license": "Apache-2.0",
-    "contentHash": "1094d492ed9e5d9e6ff499fc77d513286e3d27d198db0957fab79c5598ca6839",
-    "lastHarvestedAt": "2026-12-13T16:38:23.493Z",
+    "contentHash": "97777af191e262862dbd6a0440e0bbb917ea680acdd41461d76f18eecd00548c",
+    "lastHarvestedAt": "2026-12-14T19:39:12.677Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "988fe3e4",
+    "sourceVersion": "1684e70d",
     "license": "Apache-2.0",
-    "contentHash": "15026f9b66e2f98e19ff79a2675849cfb16baadff6aafd976eca7211d8315d00",
-    "lastHarvestedAt": "2026-12-12T21:18:19.814Z",
+    "contentHash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
+    "lastHarvestedAt": "2026-12-14T19:39:10.784Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {

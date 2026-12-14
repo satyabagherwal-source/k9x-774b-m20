@@ -18961,3 +18961,7 @@
 | `CYCLE-20261214-O0OX` | `2026-12-14T18:50:21.441Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14031` | Yes (`b79834d3...`) |
 | `CYCLE-20261214-JOFG` | `2026-12-14T19:14:58.540Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14032` | Yes (`2ec8df4e...`) |
 | `CYCLE-20261214-JV1K` | `2026-12-14T19:15:07.112Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14033` | Yes (`6c2d2dd2...`) |
+| `CYCLE-20261214-EM7D` | `2026-12-14T19:39:01.993Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14034` | Yes (`321aa52f...`) |
+| `CYCLE-20261214-ESZE` | `2026-12-14T19:39:10.778Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14035` | Yes (`c5db4b3d...`) |
+| `CYCLE-20261214-EUFZ` | `2026-12-14T19:39:12.671Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14036` | Yes (`97777af1...`) |
+| `CYCLE-20261214-EX22` | `2026-12-14T19:39:16.058Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14037` | Yes (`f8fa0f92...`) |

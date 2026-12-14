@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T22:43:19.795Z",
+  "timestamp": "2026-12-14T19:39:20.548Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T22:43:19.795Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T19:39:20.548Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty-worktrunk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `c1df78fd`  
+> **Source Version**: `10e63c92`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T22:43:00.265Z  
+> **Timestamp**: 2026-12-14T19:39:00.329Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T22:43:00.044Z  
+> **Harvest Timestamp**: 2026-12-14T19:39:00.163Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13022 stars
+- **Stars / Engagement**: 13029 stars
 
 ---
 
@@ -760,7 +760,7 @@ impl HookOptions {
 //! - CI status cache (`.git/wt/cache/ci-status/`, plus the PR-number width
 //!   ratchet in `.git/wt/cache/pr-number/`)
 //! - Summary cache (`.git/wt/cache/summary/`)
-//! - Git commands cache (`.git/wt/cache/{merge-tree-conflicts,is-ancestor,picker-preview,…}/`)
+//! - Git commands cache (`.git/wt/cache/{merge-tree,is-ancestor,picker-preview,…}/`)
 //!   — one user-facing category covering every SHA-keyed disk cache, even
 //!   when implementation lives in different modules (`sha_cache` for parsed
 //!   results, `commands::picker::preview_cache` for rendered previews)
@@ -968,7 +968,7 @@ fn list_trash_entries(repo: &Repository) -> anyhow::Result<Vec<TrashEntry>> {
     }
 
     let mut out: Vec<TrashEntry> = std::fs::read_dir(&trash_dir)?
-        .filter
+        .filter_map(|entr
 ```
 
 ### Core Architecture Module: `src/commands/hook_announcement.rs`
@@ -2045,720 +2045,761 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b4a7daa` (2026-12-12)
-**Commit Message**: fix: refuse on a killed HEAD read, and two smaller release-review fixes (#5102)
+### Incident Patch 1: `00436cba` (2026-12-14)
+**Commit Message**: fix(list): record a merge-tree probe's outcome even after wt exits (#4922)
 
-- `WorkingTree::head_sha` read any `rev-parse` failure as an unborn
-branch. When a signal killed that read during `wt remove --force -D`,
-the backup was recorded without the branch tip, and the unmerged branch
-was then deleted. It now passes `--quiet`, whose status 1 alone means
-HEAD names no commit, and returns any other failure as an error, so the
-removal refuses.
-- `wt step prune` skipped its `--min-age` check for a linked worktree
-whose creation time it couldn't read. Such a worktree now counts as new.
-No filesystem this was checked on lacks both readings, so this one has
-no regression test.
-- The signal module spec and AGENTS.md said a captured child's failure
-never coincides with a cancellation. That is false when a parallel
-command such as `wt step prune` runs a foreground hook on one thread
-while another captures Git output. They now say to call
-`check_cancelled()` before falling back on such a failure.
+## Summary
 
-The first two only add refusals: a removal or prune that used to go
-ahead on a failed read now stops. The HEAD-read case was reproduced on
-main with a `git` shim that kills `rev-parse --verify 
+`wt list` and the picker run `git merge-tree --write-tree <target>
+<branch>` once per row, and three columns read its result: the conflict
+column, the integration column, and `^…±`. Since #4274, a started probe
+is `finish_once_started`, so leaving the picker (or hitting a
+`list.timeout-ms` deadline) doesn't signal it, because a killed merge
+driver strands `.merge_file_*` files in the worktree (#4273). Before
+this PR, wt recorded the result only after the probe returned. If wt had
+already exited, the result was thrown away and the next list ran the
+same probe again. With a slow merge driver, that pair never got cached
+(#4585).
 
-**File**: `AGENTS.md` (modified, +1/-1)
+The `wt` binary now runs each uncached probe as `wt _merge-tree-probe`,
+a hidden subcommand. It runs `git merge-tree --write-tree` and, for a
+clean merge, `git diff-tree --shortstat` from the target to the merged
+tree. It records the outcome in the `merge-tree` cache, then prints it
+as JSON. The outcome is `conflict`, or `clean` with the merged tree and
+its line counts, so a probe that outlived wt answers all three columns
+on the next run. The probe measures the line count
+
+**File**: `src/commands/config/state.rs` (modified, +1/-1)
 ```diff
-@@ -88,7 +88,7 @@ Worktrunk touches the network only when the user asks for it. The first Reposito
- 
- Foreground commands share the caller's native job group, so a terminal Ctrl-C reaches wt as well as its children. A command is cancelled when wt itself receives SIGINT or SIGTERM. A child that a signal ended while wt received none has failed, like a child that exited nonzero, because that signal was addressed to the child.
- 
--- While no foreground child runs, the signal ends wt natively at once. That covers captured children, such as a Git command whose output wt reads, so code that handles a captured child's failure has no cancellation to check for.
-+- While no foreground child runs anywhere in wt, the signal ends wt natively at once, captured children included. A parallel command such as wt step prune can run a hook on one thread while another captures Git output; a Ctrl-C then kills the captured Git while wt keeps running. Code that falls back on a captured child's failure, rather than propagating it, calls check_cancelled() from src/signal_forwarder.rs first.
- - While a foreground child runs, such as a hook, an alias step or a for-each visit, wt waits for the child, which handles the key its own way. Then wt starts nothing more and exits interrupted, whatever status the child chose. wt forwards a SIGTERM addressed to it. A loop that continues past a failed foreground child calls err.interrupt_signal() from ErrorExt first and propagates WorktrunkError::Interrupted.
- - A final interactive child (a pager, an --execute program, a custom subcommand, an alias's last serial step) owns the key as input instead. wt takes on its exit, including the signal that ended it.
- 
+@@ -29,7 +29,7 @@
+ //! - CI status cache (`.git/wt/cache/ci-status/`, plus the PR-number width
+ //!   ratchet in `.git/wt/cache/pr-number/`)
+ //! - Summary cache (`.git/wt/cache/summary/`)
+-//! - Git commands cache (`.git/wt/cache/{merge-tree-conflicts,is-ancestor,picker-preview,…}/`)
++//! - Git commands cache (`.git/wt/cache/{merge-tree,is-ancestor,picker-preview,…}/`)
+ //!   — one user-facing category covering every SHA-keyed disk cache, even
+ //!   when implementation lives in different modules (`sha_cache` for parsed
+ //!   results, `commands::picker::preview_cache` for rendered previews)
 ```
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `src/commands/list/collect/mod.rs` (modified, +7/-8)
 ```diff
-@@ -24,7 +24,7 @@
+@@ -338,12 +338,11 @@
+ //!
+ //! | Directory | Module | Key | Staleness |
+ //! |-----------|--------|-----|-----------|
+-//! | `merge-tree-conflicts/` | `git::repository::sha_cache` | `{sha1}-{sha2}.json` (sorted) | Never — content-addressed |
++//! | `merge-tree/` | `git::repository::sha_cache` | `{target_sha}-{branch_sha}.json` | Never — content-addressed |
+ //! | `merge-add-probe/` | `git::repository::sha_cache` | `{branch_sha}-{target_sha}.json` | Never — content-addressed |
+ //! | `is-ancestor/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
+ //! | `has-added-changes/` | `git::repository::sha_cache` | `{branch_sha}-{target_sha}.json` | Never — content-addressed |
+ //! | `diff-stats/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
+-//! | `merge-add-stats/` | `git::repository::sha_cache` | `{target_sha}-{branch_sha}.json` | Never — content-addressed |
+ //! | `ahead-behind/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
+ //! | `merge-base/` | `git::repository::sha_cache` | `{sha1}-{sha2}.json` (sorted) | Never — content-addressed |
+ //! | `ci-status/` | `commands::list::ci_status::cache` | `{branch}.json` | TTL 30–60s + HEAD SHA check |
+@@ -352,7 +351,7 @@
+ //! ### Key schemes
+ //!
+ //! - **SHA-pair**: pure function of two commit SHAs. Never stale, no TTL, no invalidation.
+-//!   Used by all `sha_cache` kinds (merge-tree conflicts, merge-add probes, ancestry
++//!   Used by all `sha_cache` kinds (merge-tree outcomes, merge-add probes, ancestry
+ //!   checks, file-change probes, diff stats, ahead/behind counts, merge-base).
+ //! - **Branch + TTL + HEAD**: external mutable state (CI API, remote refs). TTL bounds
+ //!   staleness; the HEAD check invalidates early when the branch moves.
+@@ -366,12 +365,12 @@
+ //!
+ //! | Task | Cache |
+ //! |------|-------|
+-//! | `MergeTreeConflicts` | `sha_cache` (merge-tree-conflicts) |
+-//! | `WorkingTreeConflicts` | `sha_cache` (merge-tree-conflicts, tree-SHA keyed) |
+-//! | `WouldMergeAdd` | `sha_cache` (merge-add-probe) |
++//! | `MergeTreeConflicts` | `sha_cache` (merge-tree) |
++//! | `WorkingTreeConflicts` | `sha_cache` (merge-tree, tree-SHA keyed) |
++//! | `WouldMergeAdd` | `sha_cache` (merge-add-probe, then merge-tree) |
+ //! | `IsAncestor` | `sha_cache` (is-ancestor) |
+ //! | `HasFileChanges` | `sha_cache` (has-added-changes) |
+-//! | `BranchDiff` | `sha_cache` (merge-add-stats; diff-stats for the three-dot fallback on a conflicting merge; both skipped when sparse checkout is active) |
++//! | `BranchDiff` | `sha_cache` (merge-tree; diff-stats for the three-dot fallback on a conflicting merge; both skipped when sparse checkout is active) |
+ //! | `AheadBehind`, `Upstream` | One SHA cache for both columns, primed from scheduled comparisons. |
+ //! | `CiStatus` | `ci_status::cache` |
+ //! | `SummaryGenerate` | `summary` |
+@@ -1149,7 +1148,7 @@ pub fn collect(
  
- - **Local branches named like another ref**: `wt remove` and `wt step prune` judged an unmerged local branch named `origin/feat` by the remote branch of that name, and one named `refs/heads/feat` by the branch `feat`, and could delete it. Each is now judged by its own commits. ([#5063](https://github.com/max-sixty/worktrunk/pull/5063), [#5086](https://github.com/max-sixty/worktrunk/pull/5086))
- 
--- **Commands ended by a signal `wt` didn't receive**: a hook or Git command that something like `pkill` ends with SIGINT or SIGTERM fails rather than cancelling `wt`, so `for-each` and multi-target `remove` carry on. When a signal such as SIGKILL ends `wt remove --force`'s `git status`, it now refuses rather than discarding changes without a backup. ([#5085](https://github.com/max-sixty/worktrunk/pull/5085))
-+- **Commands ended by a signal `wt` didn't receive**: a hook or Git command that something like `pkill` ends with SIGINT or SIGTERM fails rather than cancelling `wt`, so `for-each` and multi-target `remove` carry on. When any signal ends `wt remove --force`'s `git status` or `git rev-parse HEAD`, it refuses rather than remove the worktree without a complete backup. ([#5085](https://github.com/max-sixty/worktrunk/pull/5085), [#5102](https://github.com/max-sixty/worktrunk/pull/5102))
- 
- - **Messages in unusual setups**: without shell integration, `wt remove` and `wt merge` warn that the shell can't follow, even with the primary worktree's HEAD detached; switch hints give detached worktrees' paths; `wt config update` keeps `hostname` in a misplaced `[forge]` section; `wt config shell uninstall` counts fish when only its completion file remains. ([#5055](https://github.com/max-sixty/worktrunk/pull/5055), [#5071](https://github.com/max-sixty/worktrunk/pull/5071), [#5038](https://github.com/max-sixty/worktrunk/pull/5038), [#5043](https://github.com/max-sixty/worktrunk/pull/5043), [#5075](https://github.com/max-sixty/worktrunk/pull/5075))
- 
+     // When the persisted default doesn't resolve, drop it for downstream
+     // tasks. Tasks that resolve against it (ahead-behind,
+-    // merge-tree-conflicts, etc.) would otherwise emit a cascade of "ambiguous
++    // merge-tree, etc.) would otherwise emit a cascade of "ambiguous
+     // argument" errors; passing `None` here preserves the old None-returns
+     // silent-skip behavior that callers already handle for repos with no
+     // default branch. This follows the missing value, not the warning: a repo
 ```
 
-**File**: `src/commands/step/prune.rs` (modified, +12/-16)
+**File**: `src/commands/list/mod.rs` (modified, +2/-2)
 ```diff
-@@ -504,7 +504,9 @@ fn check_one(
-     let deletes_branch = plan.as_ref().is_some_and(RemovalPlan::deletes_branch);
-     let age = if min_age_duration > Duration::ZERO {
-         match &item.source {
--            CheckSource::Linked { wt_idx } => worktree_age(repo, &worktrees[*wt_idx], now_secs)?,
-+            CheckSource::Linked { wt_idx } => {
-+                Some(worktree_age(repo, &worktrees[*wt_idx], now_secs)?)
-+            }
-             CheckSource::Orphan => Some(orphan_branch_age(
-                 repo,
-                 &item.integration_ref,
-@@ -686,28 +688,22 @@ fn gather_check_items(
- ///
- /// Tries `git_dir.created()` first; on filesystems that don't track creation
- /// time (e.g. older ext4) falls back to the `commondir` mtime, which git
--/// touches when the worktree is first created.
--fn worktree_age(
--    repo: &Repository,
--    wt: &WorktreeInfo,
--    now_secs: u64,
--) -> anyhow::Result<Option<Duration>> {
-+/// touches when the worktree is first created. A worktree with neither counts
-+/// as new, so the guard skips it rather than prune one it can't age.
-+fn worktree_age(repo: &Repository, wt: &WorktreeInfo, now_secs: u64) -> anyhow::Result<Duration> {
-     let wt_tree = repo.worktree_at(&wt.path);
-     let git_dir = wt_tree.git_dir().context("resolving worktree git dir")?;
-     let metadata = fs::metadata(&git_dir).context("Failed to read worktree git dir")?;
-     let created = metadata
-         .created()
-         .or_else(|_| fs::metadata(git_dir.join("commondir")).and_then(|m| m.modified()));
- 
--    let Ok(created) = created else {
--        return Ok(None);
--    };
--    let Ok(created_epoch) = created.duration_since(std::time::UNIX_EPOCH) else {
--        return Ok(None);
--    };
--    Ok(Some(Duration::from_secs(
--        now_secs.saturating_sub(created_epoch.as_secs()),
--    )))
-+    let created_epoch = created
-+        .ok()
-+        .and_then(|created| created.duration_since(std::time::UNIX_EPOCH).ok());
-+    Ok(created_epoch.map_or(Duration::ZERO, |created| {
-+        Duration::from_secs(now_secs.saturating_sub(created.as_secs()))
-+    }))
+@@ -65,8 +65,8 @@
+ //!   branch, shared by the conflict probe, the integration probe and the branch line
+ //!   diff (one spawn per pair; see `Repository::merge_tree_outcome`)
+ //! - `git diff-tree -r --shortstat --find-renames <target> <merged-tree>` - Branch line
+-//!   diffs: what merging would add. A conflicting merge falls back to
+-//!   `<merge-base> <head>` (uses tree objects)
++//!   diffs: what merging would add, measured by the same probe. A conflicting merge
++//!   falls back to `<merge-base> <head>` (uses tree objects)
+ //! - `git rev-parse <ref>` - Ref resolution (uses ref cache)
+ //!
+ //! Both line-diff columns use plumbing with rename detection on, so the user's diff
+```
+
+**File**: `src/git/diff.rs` (modified, +7/-0)
+```diff
+@@ -163,6 +163,13 @@ impl PlumbingDiff {
+     }
  }
  
- /// Resolve the age of an orphan branch from when its oldest reflog entry was
++/// `git diff-tree` arguments for the line counts `wt list` reports from
++/// tree-ish `from` to `to`, read with [`LineDiff::from_shortstat`]. Pathspecs
++/// go after them.
++pub(crate) fn tree_shortstat_args<'a>(from: &'a str, to: &'a str) -> Vec<&'a str> {
++    PlumbingDiff::Tree.args(&["-r", "--shortstat", "--find-renames", from, to, "--"])
++}
++
+ #[cfg(test)]
+ mod tests {
+     use insta::assert_snapshot;
 ```
 
-**File**: `src/git/repository/working_tree.rs` (modified, +19/-7)
+**File**: `src/git/merge_tree_probe.rs` (added, +242/-0)
 ```diff
-@@ -626,14 +626,26 @@ impl<'a> WorkingTree<'a> {
-     /// surface stale in template variables (`{{ commit }}`) for hooks that
-     /// fire after the move. The fork is cheap (~5 ms) and only fires on the
-     /// few paths that need a HEAD SHA. A detached HEAD resolves to its
--    /// SHA; any `rev-parse` failure, an unborn branch included, maps to `None`,
--    /// so this never returns `Err`.
-+    /// SHA. `--quiet` exits 1 only when HEAD names no commit; any other
-+    /// failure, such as a killed `git`, is an error rather than evidence of
-+    /// an unborn branch, since a caller like [`Self::create_removal_backup`]
-+    /// would otherwise drop the branch tip.
-     pub fn head_sha(&self) -> anyhow::Result<Option<String>> {
--        Ok(self
--            .run_command(&["rev-parse", "--verify", "--end-of-options", "HEAD"])
--            .ok()
--            .map(|s| s.trim().to_owned())
--            .filter(|s| !s.is_empty()))
-+        const ARGS: [&str; 5] = [
-+            "rev-parse",
-+            "--verify",
-+            "--quiet",
-+            "--end-of-options",
-+            "HEAD",
-+        ];
-+        let output = self.run_command_output(&ARGS)?;
-+        match output.status.code() {
-+            Some(0) => Ok(Some(
-+                String::from_utf8_lossy(&output.stdout).trim().to_owned(),
-+            )),
-+            Some(1) => Ok(None),
-+            _ => Err(CommandError::from_failed_output("git", &ARGS, &output).into()),
+@@ -0,0 +1,242 @@
++//! The `git merge-tree` probe, which records its own outcome.
++//!
++//! `wt list` and the picker run `git merge-tree --write-tree <target>
++//! <branch>` once per row, and three columns read the result: the conflict
++//! column, the integration column (is the merged tree the target's tree?) and
++//! `^…±` (the lines the merged tree changes against the target). A probe that
++//! has started is never signalled: a merge driver killed partway through
++//! strands `.merge_file_*` files in the user's worktree (#4273). So when wt
++//! exits first (leaving the picker, a `list.timeout-ms` deadline), the probe
++//! outlives it. If wt were the one to record the outcome, it would be lost and
++//! the next list would run the same probe again, so with a slow merge driver a
++//! pair could stay unanswered indefinitely (#4585).
++//!
++//! The probe therefore records the outcome itself, in the `merge-tree` cache,
++//! as a `MergeTreeOutcome` that carries everything those columns derive from
++//! the merged tree. That includes `^…±`'s line counts, which need the tree
++//! object, measured here while it still exists: `wt list` writes it into a
++//! temporary object database that goes away after the run. The caller skips
++//! the count where nothing would read it: a dirty worktree's probe, which
++//! answers only the conflict column, and a sparse checkout, whose `^…±`
++//! counts only the checkout's paths and so diffs a tree of its own.
++//!
++//! The binary runs the probe as `wt _merge-tree-probe`, a hidden subcommand
++//! that records the outcome and prints it as JSON, or relays the failing git
++//! command's stderr and exit status. Decisions and invariants:
++//!
++//! - **Record before output.** The supervisor captures git's stdout and stderr
++//!   through its own pipes, so a merge driver writing to stderr after the
++//!   caller has exited cannot SIGPIPE git. The outcome is recorded before
++//!   anything is printed. A write to a closed pipe is an ignored error in Rust.
++//! - **Same signals as git.** The caller spawns the supervisor with
++//!   `finish_once_started`, and it stays in the caller's process group, so a
++//!   terminal Ctrl-C reaches both it and git, as on a direct git spawn. `main`
++//!   dispatches the subcommand before it installs any signal handling, so the
++//!   supervisor dies of the signal by default. A git that died of a signal is
++//!   re-raised, so the caller classifies it the same way.
++//! - **Cheap startup.** `main` dispatches the subcommand before config loading,
++//!   repository discovery and the thread pool. The caller passes the cache
++//!   directory explicitly, so the supervisor makes no git call besides the
++//!   probe's own.
++//! - **Opt-in.** Only the `wt` binary can run the subcommand, so it enables the
++//!   supervisor with [`enable`]. Other users of the library (unit tests,
++//!   benchmarks) run `probe` in-process.
++
++use std::ffi::OsString;
++use std::io::Write;
++use std::path::{Path, PathBuf};
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicBool, Ordering};
++
++use anyhow::Context;
++
++use super::{CommandError, LineDiff};
++use crate::shell_exec::Cmd;
++
++/// The hidden subcommand name `main` dispatches on.
++pub const SUBCOMMAND: &str = "_merge-tree-probe";
++
++/// What `git merge-tree --write-tree <a> <b>` found, with what `wt` derives
++/// from the merged tree.
++#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++#[serde(rename_all = "snake_case")]
++pub(crate) enum MergeTreeOutcome {
++    /// `tree` is the merged tree; `diff` counts the lines it changes against
++    /// `a`, or is `None` when the probe didn't count them. The tree object may
++    /// no longer exist, so read `diff` rather than diffing `tree`.
++    Clean {
++        tree: String,
++        diff: Option<LineDiff>,
++    },
++    Conflict,
++}
++
++static ENABLED: AtomicBool = AtomicBool::new(false);
++
++/// Run future probes through `wt _merge-tree-probe`. Called by the `wt` binary,
++/// whose executable is the one that handles the subcommand.
++pub fn enable() {
++    ENABLED.store(true, Ordering::Relaxed);
++}
++
++/// The executable to run the supervisor with, or `None` to run [`probe`]
++/// in-process.
++pub(crate) fn supervisor_program() -> Option<&'static Path> {
++    static PROGRAM: OnceLock<Option<PathBuf>> = OnceLock::new();
++    if !ENABLED.load(Ordering::Relaxed) {
++        return None;
++    }
++    PROGRAM
++        .get_or_init(|| std::env::current_exe().ok())
++        .as_deref()
++}
++
++/// Supervisor arguments, after the subcommand name: [`probe`]'s arguments,
++/// with `--count` last when `count` is set.
++pub(crate) fn supervisor_args(
++    cache_dir: &Path,
++    a: &str,
++    b: &str,
++    key: &str,
++    count: bool,
++) -> Vec<OsString> {
++    let mut args = vec![
++        SUBCOMMAND.into(),
++        cache_dir.into(),
++        a.into(),
++        b.into(),
++        key.into(),
++    ];
++    args.extend(count.then(|| "--count".into()));
++    args
++}
++
++/// Run `git me
+```
+
+**File**: `src/git/mod.rs` (modified, +1/-0)
+```diff
+@@ -51,6 +51,7 @@ mod error;
+ mod error_class;
+ pub(crate) use error::error_chain_message;
+ pub mod fsmonitor;
++pub mod merge_tree_probe;
+ mod parse;
+ #[cfg(unix)]
+ pub mod reap;
+```
+
+**File**: `src/git/repository/diff.rs` (modified, +31/-53)
+```diff
+@@ -6,10 +6,10 @@ use std::path::PathBuf;
+ use anyhow::{Context, bail};
+ use dashmap::mapref::entry::Entry;
+ 
++use crate::git::merge_tree_probe::MergeTreeOutcome;
+ use crate::git::{CommandError, PlumbingDiff};
+ use crate::shell_exec::Cmd;
+ 
+-use super::integration::MergeTreeOutcome;
+ use super::working_tree::{TempIndex, WorkingTree, path_to_logging_context};
+ use super::{DiffStats, LineDiff, Repository};
+ 
+@@ -758,71 +758,50 @@ impl Repository {
+     /// branch against the target's current content, so counts can also differ
+     /// from the three-dot diff on a branch the target has since overlapped.
+     ///
+-    /// Shares the merge-tree subprocess with the integration and conflict
+-    /// probes through the in-memory merge-tree map, so the cold cost over the
+-    /// three-dot diff is one tree-to-tree diff in its place. Falls back to the
+-    /// three-dot [`Self::branch_diff_stats_by_sha`] when there is no merged
+-    /// tree to measure — a conflicting merge, or an orphan branch.
+-    ///
+-    /// Caches the stats, never the merged tree: nothing references the tree
+-    /// `merge-tree --write-tree` writes, so `git gc` can prune it.
++    /// Reads the line counts the merge-tree probe measured, which it shares
++    /// with the integration and conflict probes (see
++    /// `Repository::merge_tree_outcome`), so a warm run spawns nothing. Falls
++    /// back to the three-dot [`Self::branch_diff_stats_by_sha`] when there is
++    /// no merged tree to measure — a conflicting merge, or an orphan branch.
+     pub fn merge_add_diff_stats_by_sha(
+         &self,
+         target_sha: &str,
+         branch_sha: &str,
+-    ) -> anyhow::Result<LineDiff> {
+-        // Same sparse-checkout rule as the three-dot diff: the pathspec makes
+-        // the result depend on the checkout, not only the two SHAs.
+-        let sparse_paths = self.sparse_checkout_paths();
+-        if !sparse_paths.is_empty() {
+-            return self.compute_merge_add_diff_stats(target_sha, branch_sha, sparse_paths);
+-        }
+-
+-        match self
+-            .cache
+-            .merge_add_stats
+-            .entry((target_sha.to_string(), branch_sha.to_string()))
+-        {
+-            Entry::Occupied(e) => Ok(*e.get()),
+-            Entry::Vacant(e) => {
+-                if let Some(cached) =
+-                    super::sha_cache::merge_add_stats(self, target_sha, branch_sha)
+-                {
+-                    return Ok(*e.insert(cached));
+-                }
+-                let result =
+-                    self.compute_merge_add_diff_stats(target_sha, branch_sha, sparse_paths)?;
+-                super::sha_cache::put_merge_add_stats(self, target_sha, branch_sha, result);
+-                Ok(*e.insert(result))
+-            }
+-        }
+-    }
+-
+-    fn compute_merge_add_diff_stats(
+-        &self,
+-        target_sha: &str,
+-        branch_sha: &str,
+-        sparse_paths: &[String],
+     ) -> anyhow::Result<LineDiff> {
+         // Unrelated histories can't be merge-tree simulated (git refuses with
+         // exit 128); the three-dot path reports them as empty.
+         if self.merge_base_by_sha(target_sha, branch_sha)?.is_none() {
+             return self.branch_diff_stats_by_sha(target_sha, branch_sha);
+         }
+-        let merged_tree = match self.merge_tree_outcome(target_sha, branch_sha)? {
+-            MergeTreeOutcome::Clean { tree } => tree,
+-            MergeTreeOutcome::Conflict => {
+-                return self.branch_diff_stats_by_sha(target_sha, branch_sha);
++
++        let sparse_paths = self.sparse_checkout_paths();
++        let outcome = match self.merge_tree_outcome(target_sha, branch_sha)? {
++            // The counts cover every path, so only a full checkout reads them.
++            MergeTreeOutcome::Clean {
++                diff: Some(diff), ..
++            } if sparse_paths.is_empty() => return Ok(diff),
++            // Same sparse-checkout rule as the three-dot diff: the pathspec
++            // makes the count depend on the checkout, not only the two SHAs.
++            // Measure a tree this process merged, since a recorded outcome's
++            // tree may no longer exist.
++            MergeTreeOutcome::Clean { .. } => {
++                self.probed_merge_tree_outcome(target_sha, branch_sha)?
+             }
++            conflict => conflict,
+         };
+-
+-        let _guard = super::super::HEAVY_OPS_SEMAPHORE.acquire();
+-        self.tree_shortstat(target_sha, &merged_tree, sparse_paths)
++        match outcome {
++            MergeTreeOutcome::Clean { tree, .. } => {
++                let _guard = super::super::HEAVY_OPS_SEMAPHORE.acquire();
++                self.tree_shortstat(target_sha, &tree, sparse_paths)
++            }
++            MergeTreeOutcome::Conflict => self.branch_diff_stats_by_sha(target_sha, branch_sha),
 +        }
      }
  
-     /// The tree-ish the index is compared against for staged changes: HEAD,
+     /// `git diff-tree --shortstat` line counts from tree-ish `from` to `to`,
+-    /// limited to `sparse_paths` when a sparse checkout is active. Shared by
+-    ///
 ```
 
-**File**: `src/signal_forwarder.rs` (modified, +9/-4)
+**File**: `src/git/repository/integration.rs` (modified, +107/-103)
 ```diff
-@@ -17,10 +17,15 @@
- //! received none has failed, like a child that exited nonzero, because that
- //! signal was addressed to the child.
- //!
--//! With no foreground child running, both signals keep their native default
--//! and end wt at once. That covers captured children, such as every Git
--//! command whose output wt reads, and the gaps between pipeline steps, so code
--//! that handles a captured child's failure has no cancellation to check for.
-+//! While no foreground child runs anywhere in wt, both signals keep their
-+//! native default and end wt at once. In a command that runs one step at a
-+//! time, that covers captured children, such as the Git commands whose output
-+//! wt reads, and the gaps between pipeline steps. A command that runs steps in
-+//! parallel, as `wt step prune` does, can have a foreground hook on one thread
-+//! while another thread captures Git output. A Ctrl-C then reaches the
-+//! captured Git, which dies of it, while wt records the key and keeps running.
-+//! So code that falls back on a captured child's failure, rather than
-+//! propagating it, calls [`check_cancelled`] first.
- //! The error of a foreground child carries the signal wt received while it ran
- //! ([`interrupt_signal`](crate::git::ErrorExt::interrupt_signal)), and a loop
- //! that continues past failures checks it before its next step.
-```
-
-**File**: `tests/integration_tests/remove.rs` (modified, +57/-0)
-```diff
-@@ -1818,6 +1818,63 @@ exec {real_git} "$@"
-     assert_eq!(fs::read_dir(&temp_dir).unwrap().count(), 0);
- }
+@@ -7,6 +7,7 @@ use anyhow::{Context, bail};
+ use serde::{Deserialize, Serialize};
  
-+/// A killed read of the worktree's `HEAD` is a failure, not an unborn branch:
-+/// read as one, `--force -D` backed up the changes without the branch tip and
-+/// then deleted the unmerged branch.
-+#[cfg(unix)]
-+#[rstest]
-+fn test_remove_force_keeps_branch_when_head_read_is_killed(mut repo: TestRepo) {
-+    use std::os::unix::fs::PermissionsExt;
+ use super::{RefSnapshot, Repository};
++use crate::git::merge_tree_probe::{self, MergeTreeOutcome};
+ use crate::git::{IntegrationReason, PlumbingDiff, check_integration, compute_integration_lazy};
+ use crate::shell_exec::Cmd;
+ 
+@@ -136,19 +137,6 @@ pub struct MergeProbeResult {
+ /// tuning.
+ const PATCH_ID_SCAN_MAX_COMMITS: usize = 500;
+ 
+-/// Outcome of `git merge-tree --write-tree`, classified by exit code.
+-///
+-/// Exit 0 → `Clean` carrying the resulting tree SHA; exit 1 → `Conflict`;
+-/// anything else is an error (the helper bails). Both merge-tree callers
+-/// share this dispatch; they differ only in what they do with a clean tree.
+-/// `Clone` + `Debug` so the outcome can be memoized in
+-/// [`RepoCache::merge_tree`](super::RepoCache::merge_tree).
+-#[derive(Debug, Clone)]
+-pub(in crate::git) enum MergeTreeOutcome {
+-    Clean { tree: String },
+-    Conflict,
+-}
+-
+ impl Repository {
+     /// Check if `base_sha` is an ancestor of `head_sha`, taking commit SHAs
+     /// directly. Hits the persistent SHA-keyed cache without resolving any
+@@ -232,11 +220,14 @@ impl Repository {
+         base_sha: &str,
+         head_sha: &str,
+     ) -> anyhow::Result<bool> {
+-        if let Some(cached) = super::sha_cache::merge_conflicts(self, base_sha, head_sha) {
+-            return Ok(cached);
++        // Unrelated histories (no common ancestor) can't be merged — that's a conflict.
++        if self.merge_base_by_sha(base_sha, head_sha)?.is_none() {
++            return Ok(true);
+         }
+-
+-        self.run_merge_tree(base_sha, head_sha, base_sha, head_sha)
++        Ok(matches!(
++            self.merge_tree_outcome(base_sha, head_sha)?,
++            MergeTreeOutcome::Conflict
++        ))
+     }
+ 
+     /// Check merge conflicts for a working tree represented by a tree SHA.
+@@ -257,9 +248,14 @@ impl Repository {
+         branch_head_sha: &str,
+         tree_sha: &str,
+     ) -> anyhow::Result<bool> {
+-        let cache_head = format!("{branch_head_sha}+{tree_sha}");
+-        if let Some(cached) = super::sha_cache::merge_conflicts(self, base_sha, &cache_head) {
+-            return Ok(cached);
++        let key = format!("{branch_head_sha}+{tree_sha}");
++        if let Some(cached) = super::sha_cache::merge_tree(self, base_sha, &key) {
++            return Ok(matches!(cached, MergeTreeOutcome::Conflict));
++        }
++        // The ephemeral commit's only parent is the branch HEAD, so the two
++        // share a merge-base with `base_sha`.
++        if self.merge_base_by_sha(base_sha, branch_head_sha)?.is_none() {
++            return Ok(true);
+         }
+ 
+         // Cache miss — create an ephemeral commit so merge-tree can resolve
+@@ -278,101 +274,85 @@ impl Repository {
+             "-m",
+             "",
+         ])?;
+-        let head_commit = head_commit.trim();
+ 
+-        self.run_merge_tree(base_sha, head_commit, base_sha, &cache_head)
++        // No other caller passes the ephemeral commit, so this probe skips the
++        // in-memory memo.
++        Ok(matches!(
++            self.compute_merge_tree_outcome(base_sha, head_commit.trim(), Some(&key))?,
++            MergeTreeOutcome::Conflict
++        ))
+     }
+ 
+-    /// Run `git merge-tree --write-tree <a> <b>`, memoizing the outcome in the
+-    /// in-memory [`RepoCache::merge_tree`](super::RepoCache::merge_tree) cache.
+-    ///
+-    /// `git merge-tree` is the costliest operation in `wt list`, and three
+-    /// callers ask it the same question per row: [`Self::run_merge_tree`]
+-    /// wants the conflict bit (for the `WouldConflict` column),
+-    /// [`Self::would_merge_add_to_target`] wants the resulting tree (for the
+-    /// integration column), and [`Self::merge_add_diff_stats_by_sha`] diffs
+-    /// that tree against the target (for the `^…±` column) — all run
+-    /// `merge-tree --write-tree <target> <branch>`. Their persistent caches
+-    /// (`merge-tree-conflicts`, `merge-add-probe`, `merge-add-stats`) are
+-    /// keyed separately, so on a cold run none sees the others and the
+-    /// subprocess would fire once per caller. The shared entry lock collapses
+-    /// them — and any cross-row repeat of the same pair — to a single spawn,
+-    /// mirroring [`Self::merge_base_by_sha`].
++    /// The outcome of `git merge-tree --write-tree <a> <b>`: one a probe
++    /// recorded, else a fresh one from [`Self::probed_merge_tree_outcome`].
++    /// The conflict, integration and `^…±` checks all read it; see
++    /// [`crate::git::merge_tree_probe`].
+     pub(super) fn merge_tree_outcome(&self, a: &str, b: &str) -> anyhow::Result<MergeTreeOutcome> {
+-        use dashmap::mapref::entry::Entry;
+-
+-        // Keyed in call order, not normalized: every dedup call site passes
+-        // `(target, branch)`, so they already share a key, and the cached
+-        // outcome (a conflict flag, or the order-independent clean-merge tree)
+-        // doesn't depend on argument order — a symm
+```
+
+---
+
+### Incident Patch 2: `50a277f9` (2026-12-13)
+**Commit Message**: fix: create missing parent directories when wt step relocate moves a worktree (#5120)
+
+`wt step relocate` moved linked worktrees with `git worktree move`,
+which doesn't create leading directories, so a `worktree-path` template
+nesting worktrees under a directory nothing had created yet failed with
+`fatal: failed to move … No such file or directory` (exit 5). `wt switch
+--create` with the same template already worked because `git worktree
+add` creates parents. Relocate now creates the destination's parent
+before the move. The main-worktree path already goes through `git
+worktree add`, and the swap/cycle paths move into the staging directory
+(created already) or into a target whose occupant just vacated it, so
+only this call needed the change.
+
+`test_relocate_creates_missing_parent_dirs` relocates to
+`../nested/deeper/{{ branch | sanitize }}`; it failed with the reported
+error before the change and passes after, and
+`test_relocate_parent_dir_blocked_by_file` checks that a file in the way
+of the parent directory fails with a clear error and leaves the worktree
+where it was.
+
+Closes #5115 — automated triage
+
+---------
+
+Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
+
+**File**: `src/commands/relocate.rs` (modified, +7/-0)
+```diff
+@@ -691,6 +691,13 @@ impl<'a> RelocationExecutor<'a> {
+         if is_main {
+             self.move_main_worktree(idx, default_branch)?;
+         } else {
++            // `git worktree move` doesn't create leading directories, unlike
++            // the `git worktree add` behind `wt switch --create`.
++            dest_path
++                .parent()
++                .map(std::fs::create_dir_all)
++                .transpose()
++                .with_context(|| format!("Failed to create the parent of {dest_display}"))?;
+             let src = src_path.to_string_lossy();
+             let dest = dest_path.to_string_lossy();
+             self.repo
+```
+
+**File**: `tests/integration_tests/step_relocate.rs` (modified, +69/-0)
+```diff
+@@ -1889,3 +1889,72 @@ fn test_relocate_main_leaves_shell_in_nested_worktree(repo: TestRepo) {
+         "the shell in `other` should stay put, not follow `feature`"
+     );
+ }
 +
-+    let worktree = repo.add_feature();
-+    fs::write(worktree.join("untracked.txt"), "recover this content\n").unwrap();
-+    let tip = repo.git_output(&["rev-parse", "refs/heads/feature"]);
-+    let scratch = worktrunk::testing::test_tempdir();
-+    let bin_dir = scratch.path().join("bin");
-+    fs::create_dir(&bin_dir).unwrap();
-+    let real_git = which::which("git").unwrap();
-+    let real_git = shell_escape::unix::escape(real_git.to_string_lossy());
-+    let shim = bin_dir.join("git");
-+    fs::write(
-+        &shim,
-+        format!(
-+            r#"#!/bin/sh
-+if [ "$1" = rev-parse ] && [ "$2" = --verify ] && [ "$(pwd -P)" = "$WORKTRUNK_TEST_KILL_IN" ]; then
-+  for last; do :; done
-+  [ "$last" = HEAD ] && kill -KILL $$
-+fi
-+exec {real_git} "$@"
-+"#
-+        ),
-+    )
-+    .unwrap();
-+    fs::set_permissions(&shim, fs::Permissions::from_mode(0o755)).unwrap();
-+    let mut paths: Vec<_> = std::env::split_paths(&std::env::var_os("PATH").unwrap()).collect();
-+    paths.insert(0, bin_dir);
-+    let output = repo
-+        .wt_command()
-+        .args([
-+            "remove",
-+            "feature",
-+            "--force",
-+            "-D",
-+            "--foreground",
-+            "--no-hooks",
-+            "--yes",
-+        ])
-+        .env("PATH", std::env::join_paths(paths).unwrap())
-+        .env(
-+            "WORKTRUNK_TEST_KILL_IN",
-+            dunce::canonicalize(&worktree).unwrap(),
-+        )
++/// A template that nests worktrees under directories nothing has created yet
++/// still relocates: `git worktree move` doesn't create leading directories, so
++/// relocate creates the destination's parent first, as `wt switch --create`
++/// (via `git worktree add`) does for the same template.
++#[rstest]
++fn test_relocate_creates_missing_parent_dirs(repo: TestRepo) {
++    let parent = worktree_parent(&repo);
++
++    let wrong_path = parent.join("wrong-location");
++    repo.run_git(&[
++        "worktree",
++        "add",
++        "-b",
++        "feature",
++        wrong_path.to_str().unwrap(),
++    ]);
++
++    let worktrunk_config = r#"
++worktree-path = "../nested/deeper/{{ branch | sanitize }}"
++"#;
++    fs::write(repo.test_config_path(), worktrunk_config).unwrap();
++
++    let expected_path = parent.join("nested/deeper/feature");
++    assert!(!expected_path.parent().unwrap().exists());
++
++    let output = make_snapshot_cmd(&repo, "step", &["relocate", "feature"], None)
++        .output()
++        .unwrap();
++    assert!(
++        output.status.success(),
++        "relocate should succeed: {}",
++        String::from_utf8_lossy(&output.stderr)
++    );
++
++    assert!(!wrong_path.exists(), "old path should be gone");
++    assert_branch_at(&repo, &expected_path, "feature");
++}
++
++/// When the destination's parent can't be created (a file sits where a
++/// directory is needed), relocate fails clearly and leaves the worktree put.
++#[rstest]
++fn test_relocate_parent_dir_blocked_by_file(repo: TestRepo) {
++    let parent = worktree_parent(&repo);
++
++    let wrong_path = parent.join("wrong-location");
++    repo.run_git(&[
++        "worktree",
++        "add",
++        "-b",
++        "feature",
++        wrong_path.to_str().unwrap(),
++    ]);
++
++    let worktrunk_config = r#"
++worktree-path = "../blocker/{{ branch | sanitize }}"
++"#;
++    fs::write(repo.test_config_path(), worktrunk_config).unwrap();
++    fs::write(parent.join("blocker"), "not a directory").unwrap();
++
++    let output = make_snapshot_cmd(&repo, "step", &["relocate", "feature"], None)
 +        .output()
 +        .unwrap();
 +    let stderr = String::from_utf8_lossy(&output.stderr);
-+    assert_eq!(output.status.code(), Some(5), "stderr:\n{stderr}");
-+    assert!(worktree.join("untracked.txt").exists(), "stderr:\n{stderr}");
-+    assert_eq!(repo.git_output(&["rev-parse", "refs/heads/feature"]), tip);
++    assert!(!output.status.success(), "relocate should fail: {stderr}");
++    assert!(stderr.contains("Failed to create"), "{stderr}");
++
++    assert_branch_at(&repo, &wrong_path, "feature");
 +}
-+
- /// A `--force` backup that git can't take refuses the removal, before the
- /// discard is announced. An untracked nested repo with no commits can't be
- /// added to the snapshot.
 ```
 
 ---
 
-### Incident Patch 2: `82ff1ad7` (2026-12-12)
-**Commit Message**: fix(remove): let a trash drain whose repository is gone exit quietly (#5084)
+### Incident Patch 3: `6ca7df39` (2026-12-13)
+**Commit Message**: fix(shell): stop the PowerShell wrapper when its cd file can't be created (#5117)
 
-`wt remove` starts a detached `wt _drain-trash` to delete the removed
-files. If the whole repository is deleted before that process starts, it
-failed to find the repository, and the error path for a deleted current
-directory then searched every sibling directory for a repository to
-recover into, at two `git` calls each. Nobody reads that hint from a
-detached process.
+When the PowerShell wrapper can't create its cd file, it now stops
+before running `wt`, with `$LASTEXITCODE` set to 1. #5109 made the zsh
+and fish wrappers stop the same way when `mktemp` fails, and bash
+already did.
 
-The drain now exits successfully when its repository is gone, since the
-trash went with it. With 100 sibling repositories, the orphaned drain
-goes from 203 `git` calls to 1.
+Before this change, the wrapper didn't stop when
+`[System.IO.Path]::GetTempFileName()` threw, for example because
+`$env:TMP` / `$env:TMPDIR` named a path that couldn't hold a file. A
+.NET exception doesn't end a PowerShell function, so the wrapper:
 
-In practice this is the test suite's cost: each removal test deletes its
-repository while a drain may still be starting, and all the test
-repositories are siblings. During a full run I counted 262 of these
-processes alive at once, while unrelated tests were hitting their
-60-second waits (other work was loading the machine too).
+1. assigned `$null` to `WORKTRUNK_DIRECTIVE_CD_FILE`, which removes the
+variable, so `wt` ran as if shell integration weren't installed
+2. left `$LASTEXITCODE` at 0
+3. printed a second error from `Test-Path -LiteralPath $null`
 
-Extends the existing `_drain-trash` test with a deleted repository.
+The call now sits in `try`/`catch`. The `catch` re-emits the exception
+with `Write-Error`, sets `$LASTEXITCODE = 1` and returns, the same way
+the "worktrunk not found" branch above it does.
 
-> _This was written by Claude Code on behalf of max-sixty_
+Found in this week's sweep of recently fixed failure mechanisms, as the
+shell #5109 didn't cover. Nushell's `mktemp` already raises an error
+that ends the wrapper.
 
-**File**: `src/main.rs` (modified, +8/-3)
+**Test:** `test_powershell_wrapper_stops_when_temp_file_fails` po
+
+**File**: `src/shell/snapshots/worktrunk__shell__tests__init_powershell.snap` (modified, +9/-1)
 ```diff
-@@ -984,9 +984,14 @@ fn dispatch_command(
-             expected_tip.as_deref(),
-             force_delete,
-         ),
--        Commands::InternalDrainTrash => {
--            worktrunk::git::drain_trash(&Repository::current()?.wt_trash_dir())
--        }
-+        Commands::InternalDrainTrash => match Repository::current() {
-+            Ok(repo) => worktrunk::git::drain_trash(&repo.wt_trash_dir()),
-+            // The repository was deleted after the removal that started this
-+            // drain, along with its trash. Reporting that as a failure would
-+            // search every sibling directory for one to recover into.
-+            Err(_) if !worktrunk::git::base_path().exists() => Ok(()),
-+            Err(error) => Err(error),
-+        },
-         // `working_dir` is the top-level `-C <path>` flag, applied as the
-         // child's current directory so global `-C` works for custom
-         // subcommands the same way it does for built-ins.
-```
-
-**File**: `tests/integration_tests/remove.rs` (modified, +11/-0)
-```diff
-@@ -4963,6 +4963,17 @@ fn test_drain_trash_derives_the_trash_from_the_repository(repo: TestRepo) {
-         String::from_utf8_lossy(&output.stderr)
-     );
-     assert!(!staged.exists());
-+
-+    // A repository deleted before its drain starts took the trash with it.
-+    let output = repo
-+        .wt_command()
-+        .arg("-C")
-+        .arg(outside.path().join("deleted/.git"))
-+        .arg("_drain-trash")
-+        .output()
-+        .unwrap();
-+    assert!(output.status.success());
-+    assert_eq!(String::from_utf8_lossy(&output.stderr), "");
- }
- 
- /// Run as a `!wt` alias, `wt remove` inherits a `GIT_DIR` naming the invoking
-```
-
----
-
-### Incident Patch 3: `d4effa50` (2026-12-12)
-**Commit Message**: fix(hook): a failing foreground post-hook step stops its pipeline and fails the command (#5101)
-
-`wt hook post-* --foreground` now runs the same steps as the default
-background run, and fails when a step fails. Before, it ran every step
-after a failing one and exited 0, so a CI job that runs a post hook in
-the foreground passed even when a step failed. The hook docs already
-said "A failing step aborts the rest of the pipeline".
-
-In the background, each source (the user's config and the project's) is
-its own pipeline: a failing step skips the rest of that source's steps,
-and the other source's steps still run. The foreground run now does the
-same, prints each failure as it happens, and exits with the failure's
-status (4 for a failed step, 2 for a template error) once both sources
-have finished. `pre-*` hooks still stop everything at the first failure,
-because the operation is cancelled anyway.
-
-Max asked for this change and chose this behavior. It matches GitHub
-Actions, where a failed step skips the rest of its job and the other
-jobs still run.
-
-**Where to look:** `run_post_hooks_foreground` in
-`src/commands/hooks.rs`. `FailureStrategy` existed only for the old
-keep-going behavior,
-
-**File**: `.claude/skills/writing-user-outputs/SKILL.md` (modified, +1/-1)
-```diff
-@@ -277,7 +277,7 @@ Use the appropriate helper function:
- ```rust
- // Pre-hooks: user is at cwd, no cd happens
- execute_planned_hook(&plan, anchor, &ctx, HookType::PreMerge, &extra_vars,
--    FailureStrategy::FailFast, crate::output::pre_hook_display_path(ctx.worktree_path))?;
-+    crate::output::pre_hook_display_path(ctx.worktree_path))?;
- 
- // Post-hooks: user will cd to destination if shell integration active
- register_planned(&mut announcer, &plan, anchor, &ctx, HookType::PostSwitch, &extra_vars,
-```
-
-**File**: `src/commands/alias.rs` (modified, +3/-3)
-```diff
-@@ -59,8 +59,8 @@ use worktrunk::trace::Span;
- 
- use crate::commands::command_approval::approve_alias_commands;
- use crate::commands::command_executor::{
--    CommandContext, FailureStrategy, PipelineKind, PreparedCommand, build_hook_context,
--    execute_pipeline_foreground, map_config_steps,
-+    CommandContext, PipelineKind, PreparedCommand, build_hook_context, execute_pipeline_foreground,
-+    map_config_steps,
- };
- use crate::commands::hook_announcement::{
-     SourcedStep, format_pipeline_summary_from_names, step_names_from_config,
-@@ -749,7 +749,7 @@ fn run_alias(
-         )
-     };
- 
--    execute_pipeline_foreground(&foreground_steps, repo, &wt_path, FailureStrategy::FailFast)
-+    execute_pipeline_foreground(&foreground_steps, repo, &wt_path)
- }
- 
- /// Which help page is being augmented. Controls the "shadowed by built-in"
-```
-
-**File**: `src/commands/command_executor.rs` (modified, +61/-131)
-```diff
-@@ -20,8 +20,8 @@ use worktrunk::git::{ErrorExt, Repository, WorktrunkError};
- use worktrunk::path::{format_path_for_display, to_posix_path};
- use worktrunk::shell_exec::ShellEscapeMode;
- use worktrunk::styling::{
--    eprintln, error_message, format_bash_with_gutter, format_with_gutter, info_message,
--    progress_message, verbosity,
-+    eprintln, format_bash_with_gutter, format_with_gutter, info_message, progress_message,
-+    verbosity,
- };
- use worktrunk::trace::Span;
- 
-@@ -76,12 +76,12 @@ impl PreparedStep {
-     }
- }
- 
--/// Wraps a command failure (FailFast path) into the final error.
-+/// Wraps a command failure into the final error.
- ///
- /// Receives the failing command and its original error, retaining typed status
- /// and the source of spawn failures. Signal-derived errors bypass this
- /// wrapper and short-circuit to `Interrupted` — see
--/// [`handle_command_error`] for the rationale.
-+/// [`command_error`] for the rationale.
- ///
- /// The wrapper is invoked on the calling thread after concurrent children
- /// have joined (`run_concurrent_group` folds outcomes serially), so no
-@@ -167,19 +167,6 @@ pub struct ForegroundStep {
-     pub directives: DirectivePassthrough,
- }
- 
--/// Controls how foreground execution responds to command failures.
--///
--/// Only [`execute_pipeline_foreground`] reads this. `post-*` hooks default to
--/// the background pipeline in [`mod@super::run_pipeline`], which takes no
--/// failure strategy. A step that exits non-zero there stops the steps after it.
--#[derive(Clone, Copy)]
--pub enum FailureStrategy {
--    /// Stop on first failure and surface the error to the caller.
--    FailFast,
--    /// Log warnings and continue executing remaining commands.
--    Warn,
--}
--
- #[derive(Clone, Copy, Debug)]
- pub struct CommandContext<'a> {
-     /// The repository, rooted at the worktree this operation acts on.
-@@ -466,9 +453,16 @@ pub fn expand_shell_template(
- /// Resolve the shell string to execute for a prepared command.
- ///
- /// Templates render at execution time against the frozen `context`, so they
--/// see fresh git-config state (`vars.*` set by earlier steps).
--fn resolve_command_str(cmd: &PreparedCommand, repo: &Repository) -> Result<String> {
-+/// see fresh git-config state (`vars.*` set by earlier steps). A template that
-+/// fails to render fails the command, through `error_wrapper`.
-+fn resolve_command_str(
-+    cmd: &PreparedCommand,
-+    repo: &Repository,
-+    error_wrapper: &ErrorWrapper,
-+) -> Result<String> {
-+    let _span = Span::new(format!("template_render:{}", cmd.label));
-     expand_shell_template(&cmd.template, &cmd.context, repo, &cmd.template_name)
-+        .map_err(|err| command_error(err, cmd, error_wrapper))
- }
- 
- /// Render a template for dry-run / preview display.
-@@ -497,7 +491,8 @@ pub fn render_template_preview(
- ///
- /// This is the canonical foreground execution path for both hooks and aliases.
- /// Handles serial/concurrent step execution, per-command announcement,
--/// execution-time template rendering, and policy-driven error handling.
-+/// execution-time template rendering, and error wrapping. The first failure
-+/// stops the pipeline.
- ///
- /// `Single` steps run one at a time; `Concurrent` steps run all their
- /// commands in parallel via the prefixed-line executor.
-@@ -509,7 +504,6 @@ pub fn execute_pipeline_foreground(
-     steps: &[ForegroundStep],
-     repo: &Repository,
-     wt_path: &Path,
--    failure_strategy: FailureStrategy,
- ) -> anyhow::Result<()> {
-     for (index, fg_step) in steps.iter().enumerate() {
-         match &fg_step.step {
-@@ -522,10 +516,10 @@ pub fn execute_pipeline_foreground(
-                     }
-                     stdin => stdin,
-                 };
--                run_one_command(cmd, fg_step, stdin, repo, wt_path, failure_strategy)?;
-+                run_one_command(cmd, fg_step, stdin, repo, wt_path)?;
-             }
-             PreparedStep::Concurrent(cmds) => {
--                run_concurrent_group(cmds, fg_step, repo, wt_path, failure_strategy)?;
-+                run_concurrent_group(cmds, fg_step, repo, wt_path)?;
-             }
+@@ -36,7 +36,15 @@ if ((Get-Command wt -ErrorAction SilentlyContinue) -or $env:WORKTRUNK_BIN) {
+             return
          }
-     }
-@@ -538,31 +532,20 @@ pub fn execute_pipeline_foreground(
- /// expansion reads git config; racing on reads would produce inconsistent
- /// state), announces each command (per the step's `PipelineKind` — hooks
- /// render per-command announcements, aliases only announce the outer group),
--/// skips failed expansions under `Warn` (or aborts before spawning under
--/// `FailFast`), then dispatches to `run_concurrent_commands` which streams each
--/// child's output prefixed by its label and waits for all to complete before
--/// folding outcomes.
-+/// aborts before spawning if one fails to expand, then dispatches to
-+/// `run_concurrent_commands` which streams each child's output prefixed by its
-+/// label and waits for all to complete before folding outcomes.
- fn run_concurrent_group(
-     cmds: &[PreparedCommand],
-     fg_step: &ForegroundStep,
-     repo:
+ 
+-        $cdFile = [System.IO.Path]::GetTempFileName()
++        # A .NET exception doesn't end the function. Stop here rather than run
++        # wt with no cd file, as the POSIX wrappers' `|| return` does.
++        try {
++            $cdFile = [System.IO.Path]::GetTempFileName()
++        } catch {
++            Write-Error -ErrorRecord $_
++            $global:LASTEXITCODE = 1
++            return
++        }
+ 
+         try {
+             # Run wt with the parent-shell cd directive
 ```
 
-**File**: `src/commands/commit.rs` (modified, +0/-2)
+**File**: `templates/powershell.ps1` (modified, +9/-1)
 ```diff
-@@ -8,7 +8,6 @@ use worktrunk::styling::{
- };
+@@ -32,7 +32,15 @@ if ((Get-Command {{ cmd }} -ErrorAction SilentlyContinue) -or $env:WORKTRUNK_BIN
+             return
+         }
  
- use super::command_executor::CommandContext;
--use super::command_executor::FailureStrategy;
- use super::hooks::{HookAnnouncer, execute_hook};
- use super::repository_ext::auto_stage;
- use super::template_vars::TemplateVars;
-@@ -283,7 +282,6 @@ impl CommitOptions<'_> {
-                 self.ctx,
-                 HookType::PreCommit,
-                 &template_vars.as_extra_vars(),
--                FailureStrategy::FailFast,
-             )?
-         {
-             auto_stage(&wt, self.stage_mode)?;
+-        $cdFile = [System.IO.Path]::GetTempFileName()
++        # A .NET exception doesn't end the function. Stop here rather than run
++        # wt with no cd file, as the POSIX wrappers' `|| return` does.
++        try {
++            $cdFile = [System.IO.Path]::GetTempFileName()
++        } catch {
++            Write-Error -ErrorRecord $_
++            $global:LASTEXITCODE = 1
++            return
++        }
+ 
+         try {
+             # Run wt with the parent-shell cd directive
 ```
 
-**File**: `src/commands/hook_commands.rs` (modified, +8/-6)
+**File**: `tests/integration_tests/shell_powershell.rs` (modified, +66/-0)
 ```diff
-@@ -25,11 +25,13 @@ use crate::output::print_json;
- 
- use super::command_approval::approve_hooks_filtered;
- use super::command_executor::{
--    CommandContext, FailureStrategy, PreparedStep, prepare_steps, render_template_preview,
-+    CommandContext, PreparedStep, prepare_steps, render_template_preview,
- };
- use super::context::CommandEnv;
- use super::hook_filter::{ParsedFilter, selected_hook_configs};
--use super::hooks::{HookAnnouncer, prepare_selected, run_hooks_foreground};
-+use super::hooks::{
-+    HookAnnouncer, prepare_selected, run_hooks_foreground, run_post_hooks_foreground,
-+};
- use super::project_config::command_label;
- use super::template_vars::TemplateVars;
- use worktrunk::config::HookSource;
-@@ -342,12 +344,12 @@ pub fn run_hook(
-         return Ok(());
-     }
- 
--    // pre-* hooks block (fail-fast); post-* hooks default to background
--    // (`--foreground` runs them inline with warn-on-failure for debugging).
-+    // pre-* hooks block, stopping at the first failure; post-* hooks default
-+    // to background, and `--foreground` runs the same steps inline.
-     if hook_type.is_pre() {
--        run_hooks_foreground(&ctx, steps, hook_type, FailureStrategy::FailFast).map(drop)
-+        run_hooks_foreground(&ctx, steps, hook_type).map(drop)
-     } else if foreground.unwrap_or(false) {
--        run_hooks_foreground(&ctx, steps, hook_type, FailureStrategy::Warn).map(drop)
-+        run_post_hooks_foreground(&ctx, steps, hook_type)
-     } else {
-         // Each source runs independently, including when names are filtered.
-         let mut announcer = HookAnnouncer::new(ctx.repo, false);
-```
-
-**File**: `src/commands/hook_plan.rs` (modified, +3/-7)
-```diff
-@@ -55,9 +55,7 @@ use worktrunk::config::{
- use worktrunk::git::add_hook_skip_hint;
- 
- use super::command_approval::approve_command_batch;
--use super::command_executor::{
--    CommandContext, FailureStrategy, PipelineKind, execute_pipeline_foreground,
--};
-+use super::command_executor::{CommandContext, PipelineKind, execute_pipeline_foreground};
- use super::hooks::{HookAnnouncer, prepare_selected, sourced_steps_to_foreground};
- use super::project_config::{ApprovableCommand, Phase};
- use worktrunk::config::HookSource;
-@@ -359,8 +357,7 @@ impl ApprovedHookPlan {
- /// Foreground execution of a covered hook from the approved plan.
- ///
- /// Replaces `execute_hook` for `pre-merge` / `pre-remove` / `pre-start`. The
--/// signature carries no config — only the plan, the render context, and the
--/// failure strategy.
-+/// signature carries no config — only the plan and the render context.
- ///
- /// `anchor` is the worktree the hook runs in (usually `ctx.worktree_path`).
- /// It is *not* a config handle — just the lookup key into the frozen plan. The
-@@ -372,7 +369,6 @@ pub fn execute_planned_hook(
-     ctx: &CommandContext<'_>,
-     hook_type: HookType,
-     extra_vars: &[(&str, &str)],
--    failure_strategy: FailureStrategy,
-     display_path: Option<&Path>,
- ) -> anyhow::Result<()> {
-     let sourced = prepare_selected(plan.lookup(hook_type, anchor), ctx, extra_vars, hook_type)?;
-@@ -384,7 +380,7 @@ pub fn execute_planned_hook(
-         display_path: display_path.map(Path::to_path_buf),
-     };
-     let foreground = sourced_steps_to_foreground(sourced, &kind, ctx.stdin);
--    execute_pipeline_foreground(&foreground, ctx.repo, ctx.worktree_path, failure_strategy)
-+    execute_pipeline_foreground(&foreground, ctx.repo, ctx.worktree_path)
-         .map_err(add_hook_skip_hint)
+@@ -236,6 +236,72 @@ exit $LASTEXITCODE
+     assert_eq!(std::fs::read_dir(&temp_path).unwrap().count(), 0);
  }
  
-```
-
-**File**: `src/commands/hooks.rs` (modified, +36/-15)
-```diff
-@@ -76,16 +76,16 @@ use anyhow::Context;
- use color_print::cformat;
- use worktrunk::HookType;
- use worktrunk::config::{CommandConfig, format_hook_variables};
--use worktrunk::git::{Repository, add_hook_skip_hint};
-+use worktrunk::git::{ErrorExt, Repository, WorktrunkError, add_hook_skip_hint};
- use worktrunk::path::format_path_for_display;
- use worktrunk::styling::{
-     eprintln, format_with_gutter, hint_message, info_message, progress_message, verbosity,
-     warning_message,
- };
- 
- use super::command_executor::{
--    CommandContext, FailureStrategy, ForegroundStep, PipelineKind, alias_error_wrapper,
--    execute_pipeline_foreground, hook_error_wrapper, prepare_steps,
-+    CommandContext, ForegroundStep, PipelineKind, alias_error_wrapper, execute_pipeline_foreground,
-+    hook_error_wrapper, prepare_steps,
- };
- use super::hook_announcement::{SourcedStep, format_pipeline_summary};
- use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
-@@ -406,9 +406,9 @@ fn report_dropped_pipelines(dropped: &[PendingPipeline]) {
- 
- /// Group sourced steps into one Vec per source, preserving insertion order.
- ///
--/// Background sources execute independently: a user hook failure must not abort
--/// project hooks. The flat input already lists user steps before project steps,
--/// so contiguous chunks suffice.
-+/// Each source runs as its own pipeline, in the background and in the
-+/// foreground: a user hook failure must not abort project hooks. The flat input
-+/// already lists user steps before project steps, so contiguous chunks suffice.
- fn into_source_groups(flat: Vec<SourcedStep>) -> Vec<Vec<SourcedStep>> {
-     let mut groups: Vec<Vec<SourcedStep>> = Vec::new();
-     for step in flat {
-@@ -562,7 +562,6 @@ pub(crate) fn run_hooks_foreground(
-     ctx: &CommandContext,
-     sourced_steps: Vec<SourcedStep>,
-     hook_type: HookType,
--    failure_strategy: FailureStrategy,
- ) -> anyhow::Result<bool> {
-     if sourced_steps.is_empty() {
-         return Ok(false);
-@@ -575,15 +574,38 @@ pub(crate) fn run_hooks_foreground(
-     };
-     let foreground_steps = sourced_steps_to_foreground(sourced_steps, &kind, ctx.stdin);
- 
--    execute_pipeline_foreground(
--        &foreground_steps,
--        ctx.repo,
--        ctx.worktree_path,
--        failure_strategy,
--    )?;
-+    execute_pipeline_foreground(&foreground_steps, ctx.repo, ctx.worktree_path)?;
-     Ok(true)
- }
- 
-+/// Run `post-*` hooks inline, for `wt hook post-* --foreground`.
-+///
-+/// The same steps run as in the background run, where each source is its own
-+/// pipeline: a failing step stops the rest of its source's pipeline, and the
-+/// other source's steps still run. Each failure prints as it happens, and the
-+/// command fails once every source has finished.
-+pub(crate) fn run_post_hooks_foreground(
-+    ctx: &CommandContext,
-+    sourced_steps: Vec<SourcedStep>,
-+    hook_type: HookType,
-+) -> anyhow::Result<()> {
++/// A cd file that can't be created stops the wrapper before it runs `wt`, as
++/// the bash, zsh and fish wrappers stop on a failed `mktemp`.
++#[test]
++fn test_powershell_wrapper_stops_when_temp_file_fails() {
++    let temp_dir = worktrunk::testing::test_tempdir();
++    // A temp directory beneath a regular file, which nothing can create. A
++    // merely missing directory isn't enough: on Windows the PowerShell process
++    // creates it before the wrapper runs, so GetTempFileName succeeds there.
++    let blocker = temp_dir.path().join("not-a-directory");
++    std::fs::write(&blocker, "").unwrap();
++    let missing_temp = blocker.join("temp");
++    let marker = temp_dir.path().join("wt-ran");
++
++    let mock_bin = temp_dir.path().join("mock-wt.ps1");
++    std::fs::write(
++        &mock_bin,
++        r#"
++if ($env:COMPLETE) { exit 0 }
++[IO.File]::WriteAllText($env:WORKTRUNK_TEST_MARKER, "cd file: $env:WORKTRUNK_DIRECTIVE_CD_FILE")
++exit 0
++"#,
++    )
++    .unwrap();
++
++    let wrapper = ShellInit::with_prefix(Shell::PowerShell, "wt".to_string())
++        .generate()
++        .unwrap();
++    let mock_bin_escaped = mock_bin.display().to_string().replace('\'', "''");
++    let script = format!(
++        r#"
++$env:WORKTRUNK_BIN = '{mock_bin_escaped}'
++{wrapper}
++wt switch feature
++Write-Output "code=$LASTEXITCODE"
++"#
++    );
++
++    // The wrapper also loads in Windows PowerShell, whose .NET Framework
++    // creates temp files through a different API.
++    let mut shells = vec!["pwsh"];
++    if cfg!(windows) {
++        shells.push("powershell");
++    }
 +    let mut failures = Vec::new();
-+    for steps in into_source_groups(sourced_steps) {
-+        if let Err(error) = run_hooks_foreground(ctx, steps, hook_type) {
-+            if error.interrupt_signal().is_some() {
-+                return Err(error);
-+            }
-+            crate::print_command_error(&error);
-+            failures.push(error);
++    for shell in shells {
++        let _ = std::fs::remove_file(&marker);
++        let output = Command::new(shell)
++            .args(["-NoProfile", "-NonInteractive", "-Command", &script])
++            .env("TMP", &missing_temp)
++            .env("TEMP", &missing_temp)
++            .env("TMPDIR", &missing_temp)
++            .env("WORKTRUNK_TEST_MARKER", &marker)
++            .output()
++            .unwrap_or_else(|e| panic!("Failed to run {shell}: {e}"));
++        let stdout = String::from_utf8_lossy(&output.stdout);
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        let ran = std::fs::read_to_string(&marker).ok();
++        if ran.is_some() || !stdout.contains("code=1") {
++            failures.push(format!(
++                "{shell}: wt ran without a cd file or $LASTEXITCODE wasn't 1.\nmarker: {ran:?}\nstdout: {stdout}\nstderr: {stderr}"
++            ));
 +        }
 +    }
-+    if failures.is_empty() {
-+        Ok(())
-+    } else {
-+        Err(WorktrunkError::already_displayed(failures))
-+    }
++    assert!(failures.is_empty(), "{}", failures.join("\n\n"));
 +}
 +
- /// Run a single hook type in the foreground for an operation (merge, switch,
- /// commit, remove, …).
- ///
-@@ -602,7 +624,6 @@ pub(crate) fn execute_hook(
-     ctx: &CommandContext,
-     hook_type: HookType,
-     extra_vars: &[(&str, &str)],
--    failure_strategy: FailureStrategy,
- ) -> anyhow::Result<bool> {
-     let project_config = ctx.repo.load_project_config()?;
-     let user_hooks = ctx.config.hooks(ctx.project_id().as_ref());
-@@ -612,7 +633,7 @@ pub(crate) fn execute_hook(
-         &[],
-     );
-     prepare_selected(&selected, ctx, extra_vars, hook_type)
--        .and_then(|steps| run_hooks_foreground(ctx, steps, hook_type, failure_strategy))
-+        .and_then(|steps| run_hooks_foreground(ctx, steps, hook_type))
-         .map_err(add_hook_skip_hint)
- }
- 
-```
-
-**File**: `src/commands/merge.rs` (modified, +0/-2)
-```diff
-@@ -15,7 +15,6 @@ use worktrunk::styling::{eprintln, info_message};
- use crate::output::print_json;
- 
- use super::command_approval::approve_commit_template_append;
--use super::command_executor::FailureStrategy;
- use super::commit::{CommitOptions, HookGate, PreApprovedGuidance};
- use super::context::CommandEnv;
- use super::flag_pair;
-@@ -488,7 +487,6 @@ fn merge_in(
-                 &ctx,
-                 HookType::PreMerge,
-                 &vars.as_extra_vars(),
--                FailureStrategy::FailFast,
-                 crate::output::pre_hook_display_path(ctx.worktree_path),
-             )?;
-         }
+ /// A directive naming a directory that no longer exists leaves the shell where
+ /// it was, so the wrapper reports failure even though `wt` itself exited 0, as
+ /// the bash, zsh and fish wrappers do.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5104** (2026-12-12): feat(hook): run user and project post-* hooks side by side under --foreground (@max-sixty)
-- **PR #5102** (2026-12-12): fix: refuse on a killed HEAD read, and two smaller release-review fixes (@max-sixty)
-- **PR #5101** (2026-12-12): fix(hook): a failing foreground post-hook step stops its pipeline and fails the command (@max-sixty)
-- **PR #5100** (2026-12-12): docs(changelog): cover #5085's signal handling in 0.85.0 (@max-sixty)
-- **PR #5099** (2026-12-12): fix(exit): leave repository discovery failures unclassified (exit 1) (@worktrunk-bot)
-- **PR #5098** (2026-12-12): ci: drop the runner image's non-Ubuntu apt sources before apt-get update (@worktrunk-bot)
+- **PR #5146** (2026-12-14): test: make the post-start shell tests fail when wt waits for background hooks (@worktrunk-bot)
+- **PR #5145** (2026-12-14): docs(relocate): list the nested-worktree skips in wt step relocate --help (@worktrunk-bot)
+- **PR #5144** (2026-12-14): fix(state): clear the cache directories #4922 stopped using (@worktrunk-bot)
+- **PR #5142** (2026-12-14): chore: bump the flake-inputs group with 2 updates (@dependabot[bot])
+- **PR #5141** (2026-12-14): chore: bump taiki-e/install-action from 2.90.16 to 2.90.19 (@dependabot[bot])
+- **PR #5140** (2026-12-14): chore: bump the docs-site group in /docs with 3 updates (@dependabot[bot])
 
 ---
 
@@ -2778,31 +2819,31 @@ keep-going behavior,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. refuse on a killed HEAD read, and two smaller release-review fixes
+## X. list): record a merge-tree probe's outcome even after wt exits
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/commands/config/state.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b4a7daa`: refuse on a killed HEAD read, and two smaller release-review fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00436cba`: list): record a merge-tree probe's outcome even after wt exits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/config/state.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- While no foreground child runs anywhere in wt, the signal ends wt natively at once, captured children included. A parallel command such as wt step prune can run a hook on one thread while another captures Git output; a Ctrl-C then kills the captured Git while wt keeps running. Code that falls back on a captured child's failure, rather than propagating it, calls check_cancelled() from src/signal_forwarder.rs first.
+//! - Git commands cache (`.git/wt/cache/{merge-tree,is-ancestor,picker-preview,…}/`)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- While no foreground child runs, the signal ends wt natively at once. That covers captured children, such as a Git command whose output wt reads, so code that handles a captured child's failure has no cancellation to check for.
+//! - Git commands cache (`.git/wt/cache/{merge-tree-conflicts,is-ancestor,picker-preview,…}/`)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b4a7daa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00436cba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

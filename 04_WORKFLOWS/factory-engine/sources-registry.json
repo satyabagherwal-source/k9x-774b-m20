@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T19:26:46.448Z",
-    "lastVerified": "2026-12-14T19:26:46.448Z",
+    "lastChecked": "2026-12-14T19:39:19.795Z",
+    "lastVerified": "2026-12-14T19:39:19.795Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -119,22 +119,21 @@
     "lastVerified": "2026-12-14T08:40:21.038Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T18:50:14.787Z",
-    "lastVerified": "2026-12-14T18:50:14.787Z",
+    "lastChecked": "2026-12-14T19:39:14.345Z",
+    "lastVerified": "2026-12-14T19:39:14.345Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "e3ba28348401f15ac0bc771a3bed3748ef6ed2d328bc99f32215c79e7d3ff41e",
+    "contentHash": "f8fa0f922fbbe0f09f5306754cf376b96bdf0c09270f8d744d29417e68627a14",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d8315e0f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -650,14 +649,14 @@
     "officialUrl": "https://github.com/max-sixty/worktrunk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T08:24:23.131Z",
-    "lastVerified": "2026-12-13T08:24:23.131Z",
+    "lastChecked": "2026-12-14T19:39:00.163Z",
+    "lastVerified": "2026-12-14T19:39:00.163Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "2e76d0ca2447251e1ffeacaf438260a88785fa20ca4ddac083e7a7b8924ce2f1",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 1,
+    "contentHash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -972,22 +971,21 @@
     "lastVerified": "2026-12-14T09:24:03.165Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T11:33:04.688Z",
-    "lastVerified": "2026-12-14T11:33:04.688Z",
+    "lastChecked": "2026-12-14T19:39:10.910Z",
+    "lastVerified": "2026-12-14T19:39:10.910Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "1094d492ed9e5d9e6ff499fc77d513286e3d27d198db0957fab79c5598ca6839",
+    "contentHash": "97777af191e262862dbd6a0440e0bbb917ea680acdd41461d76f18eecd00548c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "05e457a4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2610,9 +2608,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-13T15:35:57.243Z",
+    "lastChecked": "2026-12-14T19:39:07.429Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-13T15:35:57.243Z"
+    "lastVerified": "2026-12-14T19:39:07.429Z"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -3187,11 +3185,21 @@
     "lastVerified": "2026-12-13T18:11:36.509Z"
   },
   "dosco-graphjin": {
-    "name": "graphjin",
+    "name": "dosco/deeporg",
     "officialUrl": "https://github.com/dosco/graphjin",
-    "lastChecked": "2026-12-13T18:11:38.964Z",
-    "revisionIdentifier": "988fe3e4",
-    "lastVerified": "2026-12-13T18:11:38.964Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T19:39:09.016Z",
+    "lastVerified": "2026-12-14T19:39:09.016Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
@@ -8140,5 +8148,19 @@
     "lastChecked": "2026-12-14T19:26:36.510Z",
     "revisionIdentifier": "5288b64e",
     "lastVerified": "2026-12-14T19:26:36.510Z"
+  },
+  "serpapi-google-search-results-ruby": {
+    "name": "google-search-results-ruby",
+    "officialUrl": "https://github.com/serpapi/google-search-results-ruby",
+    "lastChecked": "2026-12-14T19:38:57.514Z",
+    "revisionIdentifier": "11326ef3",
+    "lastVerified": "2026-12-14T19:38:57.514Z"
+  },
+  "react-native-maps-react-native-maps": {
+    "name": "react-native-maps",
+    "officialUrl": "https://github.com/react-native-maps/react-native-maps",
+    "lastChecked": "2026-12-14T19:39:00.000Z",
+    "revisionIdentifier": "39c6fd17",
+    "lastVerified": "2026-12-14T19:39:00.000Z"
   }
 }

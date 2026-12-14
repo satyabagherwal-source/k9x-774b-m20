@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "05e457a4",
+  "source_version": "03305a6e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T16:38:23.829Z",
+  "timestamp": "2026-12-14T19:39:13.022Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `05e457a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T16:38:23.829Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `03305a6e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T19:39:13.022Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T16:38:22.375Z  
+> **Harvest Timestamp**: 2026-12-14T19:39:10.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1762,112 +1762,121 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05e457a4` (2026-12-13)
-**Commit Message**: Merge pull request #4900 from aleo-labs-protocol/refactor/primary-resend-token-under-proposal-lock
+### Incident Patch 1: `6e593b26` (2026-12-14)
+**Commit Message**: build(deps): bump the github-actions group with 2 updates
 
-Move the primary's resend guard under the own proposal lock
+Bumps the github-actions group with 2 updates: [dtolnay/rust-toolchain](https://github.com/dtolnay/rust-toolchain) and [taiki-e/install-action](https://github.com/taiki-e/install-action).
 
-**File**: `node/bft/src/primary.rs` (modified, +36/-38)
+
+Updates `dtolnay/rust-toolchain` from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31
+- [Release notes](https://github.com/dtolnay/rust-toolchain/releases)
+- [Commits](https://github.com/dtolnay/rust-toolchain/compare/683b588c487a69d01f6c6ddf40f036ff682cc2c8...d915a31d3cb64096b97269d1c7dd6373c82e7d31)
+
+Updates `taiki-e/install-action` from 2.90.13 to 2.90.19
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/b581dad4aab2de49d9f6c9a8dfadeeef765c8960...b1bff72f9b577aab3eca17ec2d85fb5926c2c457)
+
+---
+updated-dependencies:
+- dependency-name: dtolnay/rust-toolchain
+  dependency-version: d915a31d3cb64096b97269d1c7dd6373c82e7d31
+  dependency-type: direct:production
+  dependency-group: github-actions
+- dependency-name: taiki-e/install-action
+  dependen
+
+**File**: `.github/workflows/benchmarks.yml` (modified, +1/-1)
 ```diff
-@@ -104,7 +104,7 @@ use std::{
-     time::Instant,
- };
- use tokio::{sync::Notify, task::JoinHandle};
--use tokio_util::sync::CancellationToken;
-+use tokio_util::sync::{CancellationToken, DropGuard};
+@@ -19,7 +19,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- /// The state of the primary's batch proposal.
- #[derive(Debug, Default, PartialEq, Eq)]
-@@ -142,6 +142,16 @@ impl<N: Network> ProposedBatchState<N> {
- /// A helper type to keep track of the state of the primary's batch proposal.
- pub type ProposedBatch<N> = RwLock<ProposedBatchState<N>>;
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: "1.96" # Attention - The MSRV is pinned in Cargo.toml, rust-toolchain.toml and .github/workflows/benchmarks.yml; change all of them together.
  
-+/// The primary's latest own proposal, and the resends of its pending proposal.
-+#[derive(Default)]
-+struct OwnProposalState {
-+    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-+    latest_proposal: Option<(u64, i64)>,
-+    /// Cancels the resends launched by the latest recheck of the pending proposal when it is
-+    /// dropped. Replaced on every recheck, so at most one set of resends is in flight.
-+    resend_guard: Option<DropGuard>,
-+}
-+
- /// This callback trait allows listening to changes in the Primary, such as round advancement.
- /// This is implemented by [`BFT`].
- #[async_trait::async_trait]
-@@ -186,18 +196,14 @@ pub struct Primary<N: Network> {
-     #[cfg(feature = "metrics")]
-     batch_propose_start: Arc<Mutex<Option<Instant>>>,
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+```diff
+@@ -136,7 +136,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-deny@0.20.2 }
+       - run: cargo deny --workspace check bans licenses sources
+       # Only scheduled runs, and runs on or into a release branch, check
+@@ -308,7 +308,7 @@ jobs:
+         with: &aleo-resources
+           path: ~/.aleo/resources
+           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-nextest@0.9.114 }
+       # Each line of `runs` is one cargo command, split on whitespace with no
+       # shell parsing, so its arguments can hold neither quotes nor spaces.
+@@ -579,7 +579,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-machete@0.7.0 }
+       - run: cargo machete
  
--    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-+    /// The latest proposal and the resends of the pending proposal.
-     /// TODO(kaimast): avoiding using an async lock here, so this can be merged with the `proposed_batch`,
-     /// to have a unified `primary_state` field.
--    latest_proposal_timestamp: Arc<TRwLock<Option<(u64, i64)>>>,
-+    own_proposal: Arc<TRwLock<OwnProposalState>>,
+@@ -622,7 +622,7 @@ jobs:
+         with: { persist-credentials: false }
+       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
+       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
+-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
++      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+         with: { tool: cargo-hack@0.6.46 }
+       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
  
-     /// The recently-signed batch proposals.
-     signed_proposals: Arc<RwLock<SignedProposals<N>>>,
+```
+
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
+```diff
+@@ -21,7 +21,7 @@ jobs:
+         with: { persist-credentials: false }
  
--    /// Cancels the resends launched by the latest recheck of the pending proposal.
--    /// Replaced (and the old one cancelled) on every recheck, so at most one set of resends is in flight.
--    resend_token: Arc<Mutex<CancellationToken>>,
--
-     /// The batch proposals and batch certificates from peers that could not be validated
-     /// because the ledger is behind, pending their next summary in the log.
-     skipped_while_syncing: Arc<SkippedWhileSyncing>,
-@@ -277,9 +283,8 @@ impl<N: Network> Primary<N> {
-             proposed_batch: Default::default(),
-             #[cfg(feature = "metrics")]
-             batch_propose_start: Default::default(),
--            latest_proposal_timestamp: Default::default(),
-+            own_proposal: Default::default(),
-             signed_proposals: Default::default(),
--            resend_token: Default::default(),
-             skipped_while_syncing: Default::default(),
-             handles: Default::default(),
-             shutdown: Default::default(),
-@@ -301,7 +306,7 @@ impl<N: Network> Primary<N> {
-                     let (latest_certificate_round, proposed_batch, signed_proposals, pending_certificates) =
-                         proposal_cache.into();
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: stable
  
--                    *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
-+                    self.own_proposal.write().await.latest_proposal = Some((latest_certificate_round, now()));
-                     self.proposal_cache_lock.lock().await.0 = latest_certificate_round;
-                     *self.proposed_batch.write() = match proposed_batch {
-                         Some(p) => ProposedBatchState::Certifying(Box::new(p)),
-@@ -505,7 +510,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
-         // `Primary::propose_batch` records the round of each batch. Hazard: this reads the round
-         // after that call released its lock, so it is the round of this batch only as long as
-         // nothing else calls `Primary::propose_batch` at the same time.
--        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
-+        Ok(self.own_proposal.read().await.latest_proposal.map(|(round, _)| round))
-     }
- }
+@@ -65,7 +65,7 @@ jobs:
+         with: { persist-credentials: false }
  
-@@ -523,11 +528,8 @@ impl<N: Network> Primary<N> {
-     /// - `Ok(false)` if the batch was not proposed for a benign reason, e.g., the timestamp is too soon after the previous certificate.
-     /// - `Err(err)` if an unexpected error occured.
-     async fn propose_batch(&self) -> Result<bool> {
--        // Ensure there are not concurrent executions of this function.
--        //
--        // Note, in the current design, this function is only invoked from the batch proposal task, and it is technically
--        // not possible for there to be concurrent invocations of the function, but we keep this lock for now.
--        let mut lock_guard = self.latest_proposal_timestamp.write().await;
-+        // The write guard also ensures there are no concurrent executions of this function.
-+        let mut lock_guard = self.own_proposal.write().await;
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: stable
  
-         // Check if the proposed batch has expired, and clear it if it has expired.
-         if let Err(err
+@@ -116,7 +116,7 @@ jobs:
+         with: { persist-credentials: false }
+ 
+       - name: Install Rust
+-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+           toolchain: stable
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
+- **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
 - **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
 - **PR #4894** (2026-12-11): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4890** (2026-12-10): Bump snarkVM to aleo-labs-protocol/snarkVM@e6917e83e (@aleo-labs-merge-bot[bot])
-- **PR #4889** (2026-12-10): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -1887,63 +1896,31 @@ Move the primary's resend guard under the own proposal lock
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in primary.rs
+## X. build(deps): bump the github-actions group with 2 updates
 
 **RULE**:
-When implementing operations in `node/bft/src/primary.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/benchmarks.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05e457a4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e593b26`: build(deps): bump the github-actions group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/primary.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tokio_util::sync::{CancellationToken, DropGuard};
-/// The primary's latest own proposal, and the resends of its pending proposal.
-#[derive(Default)]
-struct OwnProposalState {
-    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-    latest_proposal: Option<(u64, i64)>,
-    /// Cancels the resends launched by the latest recheck of the pending proposal when it is
-    /// dropped. Replaced on every recheck, so at most one set of resends is in flight.
-    resend_guard: Option<DropGuard>,
-}
-
-    /// The latest proposal and the resends of the pending proposal.
-    own_proposal: Arc<TRwLock<OwnProposalState>>,
-            own_proposal: Default::default(),
-                    self.own_proposal.write().await.latest_proposal = Some((latest_certificate_round, now()));
-        Ok(self.own_proposal.read().await.latest_proposal.map(|(round, _)| round))
-        // The write guard also ensures there are no concurrent executions of this function.
-        let mut lock_guard = self.own_proposal.write().await;
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use tokio_util::sync::CancellationToken;
-    /// Holds the most recent round and timestamp that the primary proposed a batch for.
-    latest_proposal_timestamp: Arc<TRwLock<Option<(u64, i64)>>>,
-    /// Cancels the resends launched by the latest recheck of the pending proposal.
-    /// Replaced (and the old one cancelled) on every recheck, so at most one set of resends is in flight.
-    resend_token: Arc<Mutex<CancellationToken>>,
-
-            latest_proposal_timestamp: Default::default(),
-            resend_token: Default::default(),
-                    *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
-        Ok(self.latest_proposal_timestamp.read().await.map(|(round, _)| round))
-        // Ensure there are not concurrent executions of this function.
-        //
-        // Note, in the current design, this function is only invoked from the batch proposal task, and it is technically
-        // not possible for there to be concurrent invocations of the function, but we keep this lock for now.
-        let mut lock_guard = self.latest_proposal_timestamp.write().await;
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05e457a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e593b26` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
