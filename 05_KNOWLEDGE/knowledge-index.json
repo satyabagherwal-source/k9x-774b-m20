@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T06:46:11.041Z",
+  "last_updated": "2026-12-14T06:58:46.858Z",
   "total_verified_learnings": 9312,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -221974,9 +221974,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "702593d7d3653d4b57953da08337f3a4a450dd007025bf74c0131cf0264e97c4",
+      "content_hash": "cecc5e0a17a2f29228afd9aee37a05ebe029bac70d64db21c80ddea9996f0bd8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:55:16.093Z"
+      "persisted_at": "2026-12-14T06:58:46.510Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221986,9 +221986,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dbf61bd08600f3cc6f9e0d79a51b3f13194665fc3222ec9d87c87a8df07d8ce",
+      "content_hash": "df16490be3d75a11ff0e307b1438a8150649378170bc821304415a15a761cb1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:55:16.503Z"
+      "persisted_at": "2026-12-14T06:58:46.858Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -235175,9 +235175,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1336738d995eb71a01892b438f4b673787ab0d960ee76e530d8a9e7909645be8",
+      "content_hash": "dfae841498bf670a5f45fa26494bd262f4fc74ac935d1dcba511bd2304e75136",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T06:21:14.604Z"
+      "persisted_at": "2026-12-14T06:58:44.549Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235187,9 +235187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "55d65e5fedc8c89a3f4f522d7f8d2fce0cd57e10428b45035f1e895575f19ea9",
+      "content_hash": "eb3e382e48aac6e49bed1fc9bbd6621d261e3359cff259e8eee66a24e9945f54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T06:21:14.949Z"
+      "persisted_at": "2026-12-14T06:58:44.952Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -245662,7 +245662,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "3077e89f6fd0adc9f3e825b463118bba2fc5481cef594008afde31375c9e6801",
+      "content_hash": "218aba4a9204c2547cd883b42e89528f5080f7a89b37e67bdcc2ccfa21b17d17",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md",
       "promoted_rules": [
@@ -245682,7 +245682,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T11:47:43.071Z",
+      "verified_at": "2026-12-14T06:58:30.184Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245699,9 +245699,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "repository": "Cactus-Compute/whistle",
       "source_version": "hf-cactus-compute-whistle",
-      "content_hash": "9fd9e1738fa13f5f061e44e461af43957ef26b020b2c8157273df4cd713c0a4b",
+      "content_hash": "90b881eca042c0e956cf4ba0993a4e8c5dd669d798d9c986a07e824eacc8b52f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T09:50:22.385Z"
+      "persisted_at": "2026-12-14T06:58:31.133Z"
     },
     "learn-github-hashicorp-terraform": {
       "learning_id": "learn-github-hashicorp-terraform",
@@ -245854,9 +245854,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "repository": "hf-cactus-compute-whistle-learnings",
       "source_version": "HEAD",
-      "content_hash": "8df1897afcb726b9f14a3d1e18764cce16f1f358edfcfcc2ec6ee7d0aed52cf6",
+      "content_hash": "ccdf13a9aeb8afb74cc909adeafa1102345f5d49d01023236126b02d41429e93",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T09:50:42.843Z"
+      "persisted_at": "2026-12-14T06:58:42.716Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
@@ -454845,13 +454845,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WN98-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8V86-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "be2d568fd7dac72cef2ced7dd5f4449da59fae6eb8ded6e0935c7debf4b59d0f",
+      "content_hash": "9d4a29514b6f352248f404ae9fc7254f3d620575eec58f9cab35c49f9ba937fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:21:14.301Z"
+      "persisted_at": "2026-12-14T06:58:44.119Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -476445,13 +476445,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z8LG-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8WQ0-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "56e368f10c83b4c45dc0eeb618a09f0d7e225fbbb2e9a980ea6d7283b5de5a2f",
+      "content_hash": "762cf48bfed0a099e7f0538906323211b00728569938738683dffb370c53587a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T05:55:15.653Z"
+      "persisted_at": "2026-12-14T06:58:46.057Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",

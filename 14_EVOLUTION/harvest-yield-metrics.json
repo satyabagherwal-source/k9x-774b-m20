@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T06:46:03.357Z",
-  "total_cycles_completed": 17740,
-  "total_learnings_persisted": 17740,
+  "last_updated": "2026-12-14T06:58:30.683Z",
+  "total_cycles_completed": 17741,
+  "total_learnings_persisted": 17741,
   "total_rules_promoted": 15078,
   "history": [
-    {
-      "timestamp": "2026-12-13T08:42:36.628Z",
-      "repository": "moonshotai/Kimi-K3",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T08:55:18.733Z",
       "repository": "mattermost/mattermost",
@@ -1403,6 +1396,13 @@
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T06:58:30.683Z",
+      "repository": "Cactus-Compute/whistle",
+      "learningId": "learn-huggingface-cactus-compute-whistle",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

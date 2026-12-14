@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-NS45",
-    "timestamp": "2026-12-12T03:23:02.549Z",
-    "repository": "crossplane/crossplane",
-    "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "b1f6e5998257deb0fd38d406047fb9b914e09fa3f1da47f12ad73fad309e832f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-NWWJ",
     "timestamp": "2026-12-12T03:23:08.755Z",
     "repository": "sfu-db/connector-x",
@@ -7492,6 +7477,21 @@
     "contentHash": "3a07edd3f1d09b7d10e824e9183b48fb6c1de4e28d107f14b959eb4f57ddd624",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-8KUK",
+    "timestamp": "2026-12-14T06:58:30.668Z",
+    "repository": "Cactus-Compute/whistle",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "218aba4a9204c2547cd883b42e89528f5080f7a89b37e67bdcc2ccfa21b17d17",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T06:46:10.798Z",
+  "last_updated": "2026-12-14T06:58:46.510Z",
   "total_records": 4037,
   "domains": {
     "A": {
@@ -13428,8 +13428,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "702593d7d3653d4b57953da08337f3a4a450dd007025bf74c0131cf0264e97c4",
-      "created_at": "2026-12-14T05:55:16.093Z"
+      "content_hash": "cecc5e0a17a2f29228afd9aee37a05ebe029bac70d64db21c80ddea9996f0bd8",
+      "created_at": "2026-12-14T06:58:46.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16828,8 +16828,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "1336738d995eb71a01892b438f4b673787ab0d960ee76e530d8a9e7909645be8",
-      "created_at": "2026-12-14T06:21:14.604Z"
+      "content_hash": "dfae841498bf670a5f45fa26494bd262f4fc74ac935d1dcba511bd2304e75136",
+      "created_at": "2026-12-14T06:58:44.549Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19303,8 +19303,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/whistle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-research-knowledge-intelligence-cactus-compute-whistle.md",
       "repository": "Cactus-Compute/whistle",
-      "content_hash": "9fd9e1738fa13f5f061e44e461af43957ef26b020b2c8157273df4cd713c0a4b",
-      "created_at": "2026-12-11T09:50:22.385Z"
+      "content_hash": "90b881eca042c0e956cf4ba0993a4e8c5dd669d798d9c986a07e824eacc8b52f",
+      "created_at": "2026-12-14T06:58:31.133Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-core-invariants",
@@ -19363,8 +19363,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-whistle-learnings-research-knowledge-intelligence-hf-cactus-co.md",
       "repository": "hf-cactus-compute-whistle-learnings",
-      "content_hash": "8df1897afcb726b9f14a3d1e18764cce16f1f358edfcfcc2ec6ee7d0aed52cf6",
-      "created_at": "2026-12-11T09:50:42.843Z"
+      "content_hash": "ccdf13a9aeb8afb74cc909adeafa1102345f5d49d01023236126b02d41429e93",
+      "created_at": "2026-12-14T06:58:42.716Z"
     },
     "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-hashicorp-terraform-learnings-core-invariants",
