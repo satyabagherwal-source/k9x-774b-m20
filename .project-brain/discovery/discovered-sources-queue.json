@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T01:37:46.294Z",
+  "updated_at": "2026-12-14T02:00:51.030Z",
   "stats": {
-    "total_discovered": 18092,
-    "approved_pending_harvest": 17218,
+    "total_discovered": 18097,
+    "approved_pending_harvest": 17223,
     "harvested_count": 0,
     "rejected_count": 874,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17147,
+      "COMMUNITY_AND_EXPERT": 17152,
       "OFFICIAL_DOCUMENTATION": 542,
       "STANDARDS_AND_SPECIFICATIONS": 227,
       "ENGINEERING_BLOGS": 9,
@@ -391936,6 +391936,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
         "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-A45E6A3141B8": {
+      "id": "SRC-A45E6A3141B8",
+      "url": "https://test.invalid/",
+      "title": "https://test.invalid/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T02:00:49.177Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-DA4490DDF652": {
+      "id": "SRC-DA4490DDF652",
+      "url": "https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white",
+      "title": "https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T02:00:49.304Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-235E1467D592": {
+      "id": "SRC-235E1467D592",
+      "url": "https://t.me/openani_dev",
+      "title": "https://t.me/openani_dev",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T02:00:49.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-5CB8D1E66107": {
+      "id": "SRC-5CB8D1E66107",
+      "url": "https://t.me/openanidev",
+      "title": "https://t.me/openanidev",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T02:00:49.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-F79FE60566C9": {
+      "id": "SRC-F79FE60566C9",
+      "url": "https://github.com/GreptimeTeam/greptimedb/compare",
+      "title": "https://github.com/GreptimeTeam/greptimedb/compare",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T02:00:51.030Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
+        "fileName": "greptimeteam-greptimedb-learnings.md"
       }
     }
   }

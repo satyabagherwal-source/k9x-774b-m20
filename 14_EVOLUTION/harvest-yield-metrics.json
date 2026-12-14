@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T01:49:18.131Z",
-  "total_cycles_completed": 17689,
-  "total_learnings_persisted": 17689,
-  "total_rules_promoted": 15055,
+  "last_updated": "2026-12-14T02:00:44.372Z",
+  "total_cycles_completed": 17693,
+  "total_learnings_persisted": 17693,
+  "total_rules_promoted": 15058,
   "history": [
-    {
-      "timestamp": "2026-12-13T01:39:00.537Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T01:51:49.032Z",
-      "repository": "exyte/PopupView",
-      "learningId": "learn-github-exyte-popupview",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T02:05:23.180Z",
-      "repository": "BILGEM-AI/Bilge-9B-base",
-      "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T02:05:35.795Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T02:28:40.757Z",
       "repository": "wrong-nebula/sculta",
@@ -1403,6 +1375,34 @@
       "repository": "FacebookAI/xlm-roberta-base",
       "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:00:26.595Z",
+      "repository": "openai-community/gpt2",
+      "learningId": "learn-huggingface-openai-community-gpt2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:00:34.637Z",
+      "repository": "open-ani/animeko",
+      "learningId": "learn-github-open-ani-animeko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:00:43.079Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T02:00:44.372Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

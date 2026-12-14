@@ -18767,3 +18767,7 @@
 | `CYCLE-20261214-RUIN` | `2026-12-14T01:37:34.271Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`36a27337...`) |
 | `CYCLE-20261214-RVRU` | `2026-12-14T01:37:35.898Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`335abf32...`) |
 | `CYCLE-20261214-6XLQ` | `2026-12-14T01:49:18.110Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`f80cf226...`) |
+| `CYCLE-20261214-L9EF` | `2026-12-14T02:00:26.583Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`332d96e2...`) |
+| `CYCLE-20261214-LFLT` | `2026-12-14T02:00:34.625Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13908` | Yes (`d9e38007...`) |
+| `CYCLE-20261214-LM4B` | `2026-12-14T02:00:43.067Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13909` | Yes (`f17b734c...`) |
+| `CYCLE-20261214-LN48` | `2026-12-14T02:00:44.360Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13910` | Yes (`197509ba...`) |

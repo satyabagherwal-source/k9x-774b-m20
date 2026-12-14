@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "72104504981c1f351ef9ce5982dcfccdeaa09ab6dc0c5b9c7f65d0db5c84440d",
-    "lastHarvestedAt": "2026-12-12T06:07:50.144Z",
+    "contentHash": "332d96e2c5836ab7ad6aeb85be37e07b036185110a37ea4eeae6974c0d76e8f6",
+    "lastHarvestedAt": "2026-12-14T02:00:26.589Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "d22d4074",
+    "sourceVersion": "2e30688d",
     "license": "NOASSERTION",
-    "contentHash": "2c0dcabeddc1b801059219c909e5d09b349f8deaab1f14cee79b74f9058a75f3",
-    "lastHarvestedAt": "2026-12-13T15:36:05.706Z",
+    "contentHash": "197509ba8c3fe5abaa8366f55d4755efa382b449dcb24f0b43f8d2fe1c1263c4",
+    "lastHarvestedAt": "2026-12-14T02:00:44.366Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "5c3238d6",
+    "sourceVersion": "bc2e1c1c",
     "license": "Apache-2.0",
-    "contentHash": "09e8d6881e12e73b92c99e994e4a94dcd6491145de688601ae3155de945716fd",
-    "lastHarvestedAt": "2026-12-12T06:08:05.669Z",
+    "contentHash": "f17b734cba2a2c94cfaa4e7ce6cea94202b2da6c83e00eb75904f515deddc1bd",
+    "lastHarvestedAt": "2026-12-14T02:00:43.073Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -6303,10 +6303,10 @@
     "repository": "open-ani/animeko",
     "platform": "github",
     "sourceUrl": "https://github.com/open-ani/animeko",
-    "sourceVersion": "61d79bcb",
+    "sourceVersion": "240f7aeb",
     "license": "AGPL-3.0",
-    "contentHash": "64cf96978143f9cc1d9f21b762a052fc0209efe8464765fe3ff6d0ca30c90dfe",
-    "lastHarvestedAt": "2026-12-12T05:57:33.824Z",
+    "contentHash": "d9e380074d0605e13814a9dc9f57f365a8da94d4f46d33194d500f90807a1cda",
+    "lastHarvestedAt": "2026-12-14T02:00:34.631Z",
     "learningId": "learn-github-open-ani-animeko"
   },
   "k3s-io-k3s": {

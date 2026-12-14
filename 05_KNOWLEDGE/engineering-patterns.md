@@ -1086113,3 +1086113,271 @@ Enable the legacy validator set in test_ds so it passes when run on its own
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `91e819b7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13908. 修复弹幕直连回退延迟、错集缓存和发送失败处理 (Harvested from open-ani/animeko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "修复弹幕直连回退延迟、错集缓存和发送失败处理",
+  "source": "open-ani/animeko",
+  "source_url": "https://github.com/open-ani/animeko",
+  "source_version": "240f7aeb",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-14T02:00:33.822Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-ani-animeko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [open-ani/animeko](https://github.com/open-ani/animeko) (Revision: `240f7aeb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `240f7aeb`: danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+        if (pool.status == AniDanmakuPoolStatus.PENDING || pool.status == AniDanmakuPoolStatus.UNAVAILABLE) {
+            pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `240f7aeb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13909. drop exemplars whose source cannot be resolved instead of failing the (Harvested from GreptimeTeam/greptimedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "drop exemplars whose source cannot be resolved instead of failing the",
+  "source": "GreptimeTeam/greptimedb",
+  "source_url": "https://github.com/GreptimeTeam/greptimedb",
+  "source_version": "bc2e1c1c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T02:00:42.274Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-greptimeteam-greptimedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `bc2e1c1c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/operator/src/insert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bc2e1c1c`: operator): drop exemplars whose source cannot be resolved instead of failing the batch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/operator/src/insert.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    ///
+    /// Exemplars whose source cannot be resolved, or whose inherited tags the destination
+    /// lacks, are dropped instead of failing the batch. Drops are counted only once the
+    /// write succeeds, so a client retrying a failed request does not count them again. When
+    /// the output carries write completions, as confirmed writes do, the drops are counted
+    /// once those completions are awaited and report no error.
+        mut exemplars: ExemplarBatch,
+            return meter_empty_exemplar_write(&ctx).await;
+        let mut drops = ExemplarDrops {
+            unresolved_source: exemplars
+                .retain(|exemplar| resolved_table_ids.contains_key(exemplar.metric.as_ref())),
+            missing_destination_tag: 0,
+        };
+        if exemplars.is_empty() {
+            return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
+        }
+        let missing_tags = exemplars
+            .distinct_tags()
+            .iter()
+            .filter(|tag| !destination.meta.schema.contains_column(tag.as_str()))
+            .cloned()
+            .collect::<BTreeSet<_>>();
+        if !missing_tags.is_empty() {
+            debug!(
+                "D
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        exemplars: ExemplarBatch,
+            let catalog = ctx.current_catalog();
+            let schema = ctx.current_schema();
+            let metered = InstantAndNormalInsertRequests::default();
+            let write_cost = write_meter!(
+                catalog,
+                schema.clone(),
+                metered,
+                ctx.write_rows_to_admit(catalog, &schema, 0),
+                ctx.channel() as u8
+            )
+            .await
+            .context(WriteRejectedSnafu)?;
+            return Ok(Output::new(
+                OutputData::AffectedRows(0),
+                OutputMeta::new_with_cost(write_cost as _),
+            ));
+        self.execute_exemplar_write(
+            exemplars,
+            resolved_table_ids,
+            destination,
+            !instant_table_ids.is_empty(),
+            ctx,
+        )
+        .await
+                let table = self
+                    .with_context(|| InvalidInsertRequestSnafu {
+                        reason: format!(
+                            "exemplar source {name} must be an existing logical metric-engine table"
+                        ),
+                    })?;
+            ensure!(
+                inf
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bc2e1c1c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13910. stream the JSON Schema error report instead of holding it in memory (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stream the JSON Schema error report instead of holding it in memory",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "2e30688d",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-14T02:00:43.535Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2e30688d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2e30688d`: validate): stream the JSON Schema error report instead of holding it in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2e30688d` are properly handled with clean fallback behavior.

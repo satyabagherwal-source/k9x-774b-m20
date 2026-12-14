@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "dfc6cad6",
+  "source_version": "2e30688d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T03:12:25.356Z",
+  "timestamp": "2026-12-14T02:00:44.709Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `dfc6cad6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T03:12:25.356Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2e30688d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T02:00:44.709Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:12:23.270Z  
+> **Harvest Timestamp**: 2026-12-14T02:00:42.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3999 stars
+- **Stars / Engagement**: 4004 stars
 
 ---
 
@@ -2293,208 +2293,410 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfc6cad6` (2026-12-11)
-**Commit Message**: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]
+### Incident Patch 1: `2e30688d` (2026-12-14)
+**Commit Message**: fix(validate): stream the JSON Schema error report instead of holding it in memory (#5198)
 
-The OOM-fallback, large-file recipe, auto-enable note and hard-limits sections still said
---weight blocks approx quantiles. Since #5189 weighted runs use UDDSketch (and auto-enable
-too). Also documents #5187: approx Date quantiles are rounded to the nearest day.
+* fix(validate): stream the JSON Schema error report instead of holding it in memory
+
+validate collected every error message in a Vec<String> and wrote
+<input>.validation-errors.tsv only after the run, so on an error-heavy
+file memory grew with the file (1M all-invalid rows: ~233 MB of
+messages).
+
+Write each invalid row's errors as it is consumed, into a sibling temp
+that is renamed into place where the report used to be written. The
+temp is opened at the first invalid row, so an all-valid run still
+leaves an earlier report untouched, and a run that aborts drops the temp
+and leaves an earlier report intact instead of a partial one. On unix
+the temp is created 0666 & !umask, the mode File::create gave the
+report before (tempfile's own default is 0600).
+
+The RFC 4180 mode's report is unchanged: it only holds ragged rows.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/STATS_DEFINITIONS.md` (modified, +9/-10)
+* docs(changelog): stream the validate error report (#5198)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(validate): keep a replaced error report's mode
+
+File::create truncated an existing .validation-errors.tsv
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -298,7 +298,7 @@ Requires loading data into memory and sorting. When `--weight <column>` is speci
- - `median` requires `--median` or `--everything` (unless `--quartiles` is specified, in which case `median` is not returned separately as it's the same as `q2_median`)
- - `mad` requires `--mad` or `--everything`
- - Quartile statistics require `--quartiles` or `--everything`
--- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
  
- | Identifier | Level | Summary | Computation |
- |:---|:---:|:---|:---|
-@@ -421,7 +421,7 @@ By default, `stats` produces **exact, deterministic** results. Three opt-in flag
+ - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
++- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+ - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
  
- 1. **Auto-create an index** (when no index exists and input is not stdin) to switch to parallel/indexed processing.
- 2. **Auto-enable approx DataSketches estimators** — flips `--quantile-method` and `--cardinality-method` from `exact` to `approx` where the explicit-validation guards would have accepted them. Specifically:
--   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
-+   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
-    - `--cardinality-method` auto-enables unless `--infer-boolean` is set, or modes are computed (`--mode`/`--everything`) with no `--mode-cardinality-cap`. In that case the exact distinct-value table is kept for the modes anyway, so approx cardinality would save no memory; a `wwarn!` points to `--mode-cardinality-cap` instead, which is what bounds that table.
+ - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
+```
+
+**File**: `src/cmd/validate.rs` (modified, +102/-11)
+```diff
+@@ -2388,7 +2388,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+     let batch_size = util::optimal_batch_size(&rconfig, args.flag_batch, num_jobs);
+     let mut batch = Vec::with_capacity(batch_size);
+     let mut batch_validation_results: Vec<Option<Vec<FieldError>>> = Vec::with_capacity(batch_size);
+-    let mut validation_error_messages: Vec<String> = Vec::with_capacity(50);
++    // opened at the first invalid row, so an all-valid run leaves an earlier report untouched
++    let mut error_report: Option<ErrorReport> = None;
+     let mut sarif_results: Option<Vec<SarifResult>> = args.flag_sarif.as_ref().map(|_| Vec::new());
+     let mut sarif_truncated = false;
+     let sarif_max_results = match args.flag_sarif_max_results {
+@@ -2545,15 +2546,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+             // the row number is always the last appended field, regardless of raggedness
+             // safety: row number was appended via itoa, so it is always valid ASCII
+             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
+-            // there can be multiple validation errors for a single record,
+-            // squash them into one String with linebreaks
+-            validation_error_messages.push(
+-                field_errors
+-                    .iter()
+-                    .map(|fe| format!("{row_number_string}\t{}\t{}", fe.field, fe.message))
+-                    .collect::<Vec<_>>()
+-                    .join("\n"),
+-            );
++            let report = match error_report.as_mut() {
++                Some(report) => report,
++                None => error_report.insert(ErrorReport::create(&output_base)?),
++            };
++            report.write_row(row_number_string, &field_errors)?;
+             if let Some(sarif_results) = sarif_results.as_mut() {
+                 if sarif_results.len() == sarif_max_results {
+                     sarif_truncated = true;
+@@ -2649,7 +2646,9 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
  
- A `wwarn!` is emitted listing each auto-enabled estimator. The original OOM error is only propagated when **neither** fallback engages. The sketch fallback can fire even when an index is already present and the OOM check still trips (e.g., with `--jobs 1` on a pre-indexed file) — that is a behavior change from the previous "error out" path in this narrow case. Users can disable the auto-enable by passing `--quantile-method exact` or `--cardinality-method exact` explicitly; the OOM arm scans `argv` for these flag names (since docopt fills in the default `exact` value either way) and skips the auto-enable when either flag was explicitly provided.
-@@ -1265,7 +1265,7 @@ You only need the recipes in this section when:
- | `stats` streaming | none | O(1) | — |
- | `stats --cardinality` (exact) | distinct-value HashMap per column | per-column cardinality | `--cardinality-method approx` (HLL, ~5 KB/col) or `--mode-cardinality-cap <n>` |
- | `stats --mode` / `--everything` | mode tracker HashMap (one entry per distinct value) | per-column cardinality | `--mode-cardinality-cap <n>` (this is the only knob; mode is **not** sketched even under `--cardinality-method approx`) |
--| `stats --median` / `--quartiles` / `--mad` / `--percentiles` | sort buffer per column | column row count | `--quantile-method approx` (t-digest, 
+         let input_path = output_base;
+ 
+-        write_error_report(&input_path, validation_error_messages)?;
++        if let Some(report) = error_report {
++            report.install()?;
++        }
+ 
+         let valid_suffix = args.flag_valid.unwrap_or_else(|| "valid".to_string());
+         let invalid_suffix = args.flag_invalid.unwrap_or_else(|| "invalid".to_string());
+@@ -3439,6 +3438,98 @@ fn split_invalid_records(
+     Ok(())
+ }
+ 
++/// The `.validation-errors.tsv` report of a JSON Schema run, streamed to a sibling temp as rows
++/// fail and renamed into place by `install` once the run gets that far. Its messages are never
++/// all held in memory, and a run that aborts leaves an earlier report as it was rather than a
++/// partial one: the temp is removed when this is dropped uninstalled.
++struct ErrorReport {
++    wtr:  BufWriter<tempfile::NamedTempFile>,
++    dest: PathBuf,
++}
++
++impl ErrorReport {
++    fn create(output_base: &str) -> CliResult<Self> {
++        let mut dest = PathBuf::from(format!("{output_base}.validation-errors.tsv"));
++        // File::create wrote through a symlinked report; replace its target, not the link
++        if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) {
++            dest = match std::fs::canonicalize(&dest) {
++                Ok(target) => target,
++                // dangling: File::create would have created the target
++                Err(_) => {
++                    let target = std::fs::read_link(&dest)?;
++                    dest.parent().unwrap_or_else(|| Path::new("")).join(target)
++                },
++            };
++        }
++        // File::create refused a report it couldn't write (e.g. read-only); so must we, rather
++        // than rename over it. Opening for write without truncating leaves its contents alone.
++        if let Err(e) = std::fs::OpenOptions::new().write(true).open(&dest)
++            && e.kind() != std::io::ErrorKind::NotFound
++        {
++            return Err(e.into());
++        }
++        let dir = dest
++            .parent()
++            .filter(|p| !p.as_os_str().is_empty())
++            .unwrap_or_else(|| Path::new("."));
++        let mut builder = tempfile::Builder::new();
++        builder.prefix(".qsv-validate-errors-");
++        // Give the report the mode File::create used to: a new one gets 0666 & !umask
++        // (tempfile's own default is 0600), and one being replaced keeps its own mode, which
++        // truncating it in place used to keep. The temp is created at that mode, so the data it
++        // holds is never readable more widely than the report it replaces.
++        #[cfg(unix)]
++        let existing_mode = {
++            use std::os::unix::fs::{MetadataExt, PermissionsExt};
++            let existing_mode = std::fs::metadata(&dest).ok().map(|m| m.mode() & 0o7777);
++            builder.permissions(std::f
+```
+
+**File**: `tests/test_validate.rs` (modified, +184/-0)
+```diff
+@@ -1470,6 +1470,190 @@ fn validate_adur_public_toilets_dataset_with_json_schema() {
+     assert_eq!(adur_errors(), validation_error_output);
+ }
+ 
++const STREAMED_REPORT_SCHEMA: &str = r#"{
++    "$schema": "https://json-schema.org/draft/2020-12/schema",
++    "type": "object",
++    "properties": {
++        "n": {"type": "integer", "maximum": 5},
++        "s": {"type": "string", "maxLength": 2}
++    }
++}"#;
++
++// no temp from the streamed error report may be left beside the CSV
++fn assert_no_error_report_temp(wrk: &Workdir) {
++    let strays: Vec<_> = std::fs::read_dir(wrk.path("."))
++        .unwrap()
++        .filter_map(|e| e.ok())
++        .filter(|e| {
++            e.file_name()
++                .to_string_lossy()
++                .starts_with(".qsv-validate-errors-")
++        })
++        .collect();
++    assert!(strays.is_empty(), "stray temp files: {strays:?}");
++}
++
++// the error report is written as rows fail, across batches (--batch 1 --jobs 2 splits these
++// 10 rows into two batches of 5), in row order, one line per error
++#[test]
++fn validate_error_report_streamed_across_batches() {
++    let wrk = Workdir::new("validate_error_report_streamed_across_batches");
++    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++    wrk.create_from_string(
++        "data.csv",
++        "n,s\n1,a\n9,b\n3,c\n4,dddd\n5,e\n1,f\n8,ggg\n2,h\n3,i\n4,j\n",
++    );
++
++    let mut cmd = wrk.command("validate");
++    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
++    wrk.assert_err(&mut cmd);
++
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(
++        report,
++        "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n4\ts\t\"dddd\" is \
++         longer than 2 characters\n7\tn\t8 is greater than the maximum of 5\n7\ts\t\"ggg\" is \
++         longer than 2 characters\n"
++    );
++    assert_no_error_report_temp(&wrk);
++}
++
++// an all-valid run writes no report, so one left by an earlier run stays as it was
++#[test]
++fn validate_all_valid_run_keeps_earlier_error_report() {
++    let wrk = Workdir::new("validate_all_valid_run_keeps_earlier_error_report");
++    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++    wrk.create_from_string("data.csv", "n,s\n1,a\n2,b\n3,c\n");
++    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
++
++    let mut cmd = wrk.command("validate");
++    cmd.args(["data.csv", "schema.json"]);
++    wrk.assert_success(&mut cmd);
++
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(report, "earlier report\n");
++    assert_no_error_report_temp(&wrk);
++}
++
++// a run that aborts after an invalid row has already been reported (row 2, in the first
++// batch; the ragged row 8 fails the reader in the second) leaves the earlier report intact,
++// not a partial one, and no temp behind
++#[test]
++fn validate_read_error_keeps_earlier_error_report() {
++    let wrk = Workdir::new("validate_read_error_keeps_earlier_error_report");
++    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++    wrk.create_from_string(
++        "data.csv",
++        "n,s\n1,a\n9,b\n3,c\n4,d\n5,e\n1,f\n2,g\n1,h,extra\n3,i\n4,j\n",
++    );
++    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
++
++    let mut cmd = wrk.command("validate");
++    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
++    let stderr = wrk.stderr_on_error(&mut cmd);
++    assert!(stderr.contains("Error reading row"), "stderr: {stderr}");
++
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(report, "earlier report\n");
++    assert_no_error_report_temp(&wrk);
++}
++
++// a report being replaced keeps the mode it had - restricted (0600) or wider than the umask
++// allows a new file (0666) - as it did when it was truncated in place
++#[cfg(unix)]
++#[test]
++fn validate_replaced_error_report_keeps_its_mode() {
++    use std::os::unix::fs::PermissionsExt;
++
++    for mode in [0o600, 0o666] {
++        let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
++        wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++        wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
++        let report_path = wrk.path("data.csv.validation-errors.tsv");
++        wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
++        std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
++
++        let mut cmd = wrk.command("validate");
++        cmd.args(["data.csv", "schema.json"]);
++        wrk.assert_err(&mut cmd);
++
++        let report: String = wrk.from_str(&report_path);
++        assert_eq!(
++            report,
++            "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n"
++        );
++        let got = std::fs::metadata(&report_path)
++            .unwrap()
++            .permissions()
++
 ```
 
 ---
 
-### Incident Patch 2: `3eda72a1` (2026-12-11)
-**Commit Message**: feat(stats): weighted approx quantiles via UDDSketch (#5189)
+### Incident Patch 2: `f73a51f0` (2026-12-14)
+**Commit Message**: fix(validate,datefmt): cap the automatic batch size at 50,000 rows (#5197)
 
-* feat(stats): weighted approx quantiles via UDDSketch (prototype, #5186)
+* fix(validate,datefmt): cap the automatic batch size at 50,000 rows
 
-Rebased onto master after #5187 and #5188 merged, as one commit. The prototype
-already carried its own versions of both (QuantileOffload, snap_approx_date), so
-those take the prototype side; #5188's header-only-file test case is kept.
-Pre-rebase history (12 commits):
+When --batch was left at its default, optimal_batch_size split the
+rows evenly across the jobs, so a batch - which is held in memory
+whole - grew with the file: with --jobs 1 it was the entire file.
 
-- feat(stats): weighted approx quantiles via UDDSketch (prototype, #5186)
-- docs(stats): update approx-quantile doc comments for weighted UDDSketch
-- fix(stats): don't advise exact when OOM fallback auto-enabled weighted approx
-- fix(stats): auto-enable-aware advice in the dropped-weight warning too
-- fix(stats): approx date quantiles could print a day early
-- fix(stats): restore timestamp_ms_to_rfc3339's doc comment
-- feat(stats): sample weights across an indexed file for the UDDSketch scale
-- fix(stats): fit the UDDSketch weight scale to the estimated total, not just the median
-- fix(stats): don't suggest indexing when the range limit dropped tiny weights
-- perf(stats): apply weighted UDDSketch updates off the pipelined consumer thread
-- perf(stats): offload unweighted t-digest upd
+Cap the even split at DEFAULT_BATCH_SIZE. The sizing arithmetic moves
+into a pure batch_size_for_rows so it can be unit-tested without the
+process-wide ROW_COUNT. --batch 0 still loads every row in one batch.
 
-**File**: `.claude/skills/CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+### Changed
-+- **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
-+
- ### Fixed
- - **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
- - **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-```
+Release qsvlite, 1M-row NYC 311 sample (peak RSS, wall):
+  validate -j 1           1241 -> 100 MiB, 1458 -> 1276 ms
+  validate -j 4            436 -> 101 MiB,  898 ->  849 ms
+  validate -j 16           125 -> 104 MiB,  767 ->  768 ms
+  datefmt -j 1 (indexed)  2589 -> 143 MiB, 2593 -> 2287 ms
+  datefmt -j 16 (indexed)  208 -> 170 MiB, 1288 -> 1288 ms
+At the default -j 16, validate on a 4M-row file used 440 MiB vs
+104 MiB with a 50,000-row batch, so memory grew with the file.
 
-**File**: `.claude/skills/qsv/qsv-stats.json` (modified, +1/-1)
-```diff
-@@ -153,7 +153,7 @@
-       {
-         "flag": "--quantile-method",
-         "type": "string",
--        "description": "Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). Restrictions: * --mad is disabled with a warning under approx. * --weight is rejected; the upstream datasketches crate does not expose weighted-update. * Results may differ slightly across runs with different --jobs values. * Requires a little-endian target. Apache DataSketches does not support big-endian platforms (e.g., s390x); on those builds, this choice is rejected.",
-+        "description": "Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). With --weight, UDDSketch (Apache DataSketches) is used instead: bounded relative value error, ~250KB per numeric column, and identical results for any --jobs value on the same file. Weights are scaled to fit the median weight and the estimated total weight of a 10,000-row sample (the first rows, or rows spread over the whole file if it is indexed); weights too small for that scale are ignored with a warning, or fail the run if they are all of a column's weight. Restrictions: * --mad is disabled with a warning under approx. * Unweighted results may differ slightly across runs with different --jobs values. * Requires a little-endian target. Apache DataSketches does not support big-endian platforms (e.g., s390x); on those builds, this choice is rejected.",
-         "default": "exact"
-       },
-       {
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/tests/file-operations.test.ts` (modified, +1/-1)
-```diff
-@@ -730,7 +730,7 @@ describe("path confinement", () => {
-     const NOT_A_PATH = new Set([
-       "--agg", "--align", "--cities-url", "--compression", "--delimiter", "--denominator-key",
-       "--denominator-unit", "--error-format", "--feature-id-key", "--feature-name-key", "--filter",
--      "--group", "--languages", "--quote", "--rnull-values", "--select", "--sentinels-as", "--shard",
-+      "--group", "--languages", "--quantile-method", "--quote", "--rnull-values", "--select", "--sentinels-as", "--shard",
-       "--table-name", "--template",
-       // handled elsewhere: the output_file alias, and luau's inline-or-path scripts
-       "--output", "--begin", "--end",
-```
+* docs(changelog): cap the automatic validate/datefmt batch size (#5197)
+
+Co-Authored-By: Claude Opus 5.5 <[REDA
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
- - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
- - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
-+- `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
+@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Changed
+ ### Fixed
  
++- `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
+ - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
+ 
+ - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `src/util/json_out.rs` (modified, +14/-15)
 ```diff
-@@ -636,7 +636,7 @@ polars = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b97
- # support big-endian targets, so we exclude the crate on big-endian builds.
- # Code paths that use it are guarded by #[cfg(not(target_endian = "big"))].
- [target.'cfg(not(target_endian = "big"))'.dependencies]
--datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest"] }
-+datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest", "uddsketch"] }
+@@ -371,11 +371,7 @@ pub fn csv_to_json_array_writer<W: Write>(
  
- # AVX-512 is an x86_64-only ISA extension; Polars' avx512 kernels are inert on
- # other targets, so gate the feature to x86_64. Cargo unions these features with
+ /// get the optimal batch size
+ /// if CSV is not indexed and `ROW_COUNT` is not set, return `DEFAULT_BATCH_SIZE`
+-/// if `batch_size` is 0, return the number of rows in the CSV, effectively disabling batching
+-/// if `batch_size` is 1, force `batch_size` to be set to "`optimal_size`", even though
+-/// its not recommended (number of rows is too small for parallel processing)
+-/// if `batch_size` is equal to `DEFAULT_BATCH_SIZE`, return the `optimal_size`
+-/// failing everything above, return the requested `batch_size`
++/// otherwise see `batch_size_for_rows`
+ #[inline]
+ pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize) -> usize {
+     if batch_size > 1 && batch_size < DEFAULT_BATCH_SIZE {
+@@ -395,21 +391,24 @@ pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize)
+         },
+     };
+ 
++    batch_size_for_rows(num_rows, batch_size, num_jobs)
++}
++
++/// the batch size for a CSV of `num_rows` rows
++/// if `batch_size` is 0, return `num_rows`, effectively disabling batching
++/// if `batch_size` is 1, or `DEFAULT_BATCH_SIZE` for a CSV with more rows than that,
++/// split the rows evenly across the jobs, but never beyond `DEFAULT_BATCH_SIZE`
++/// failing everything above, return the requested `batch_size`
++#[inline]
++pub fn batch_size_for_rows(num_rows: usize, batch_size: usize, num_jobs: usize) -> usize {
+     if batch_size == 0 {
+-        // disable batching, handle all rows in one batch
+         num_rows
+     } else if (num_rows > DEFAULT_BATCH_SIZE && (batch_size == DEFAULT_BATCH_SIZE))
+         || batch_size == 1
+     {
+-        // the optimal batch size is the number of rows divided by the number of jobs
+-        if num_rows.is_multiple_of(num_jobs) {
+-            // there is no remainder as num_rows is divisible by num_jobs
+-            num_rows / num_jobs
+-        } else {
+-            // there is a remainder, we add 1 to the batch size
+-            // this is to ensure that all rows are processed
+-            (num_rows / num_jobs) + 1
+-        }
++        // A batch is held in memory whole, so an uncapped share grows with the file:
++        // with --jobs 1 it is the entire file. Larger batches don't run any faster.
++        num_rows.div_ceil(num_jobs).min(DEFAULT_BATCH_SIZE)
+     } else {
+         batch_size
+     }
 ```
 
-**File**: `docs/STATS_DEFINITIONS.md` (modified, +2/-2)
+**File**: `src/util/tests.rs` (modified, +34/-0)
 ```diff
-@@ -298,7 +298,7 @@ Requires loading data into memory and sorting. When `--weight <column>` is speci
- - `median` requires `--median` or `--everything` (unless `--quartiles` is specified, in which case `median` is not returned separately as it's the same as `q2_median`)
- - `mad` requires `--mad` or `--everything`
- - Quartile statistics require `--quartiles` or `--everything`
--- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). Under that mode, `--mad` is auto-disabled with a warning, `--weight` is rejected, and results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
- 
- | Identifier | Level | Summary | Computation |
- |:---|:---:|:---|:---|
-@@ -411,7 +411,7 @@ By default, `stats` produces **exact, deterministic** results. Three opt-in flag
- 
- | Flag | Default | Sketch | Memory | Error | Restrictions / Notes |
- |:---|:---|:---|:---|:---|:---|
--| `--quantile-method approx` | `exact` | t-digest (Apache DataSketches port of Dunning's [MergingDigest](https://arxiv.org/abs/1902.04023), ~200 centroids) | O(K) per numeric column | ~1% rank error (more accurate at the tails) | Replaces the sort-based `median`/`q1`/`q2_median`/`q3`/`iqr`/fences/`skewness`/`percentiles` pipeline. `--mad` is auto-disabled with a warning (MAD requires a second pass that t-digest does not support). `--weight` is rejected (the upstream `datasketches` crate does not expose a weighted-update API). Results may differ ~1% across runs with different `--jobs` values (`TDigestMut::merge` is associative but not chunk-count-invariant); pin `--jobs 1` for run-to-run determinism. |
-+| `--quantile-method approx` | `exact` | t-digest (Apache DataSketches port of Dunning's [MergingDigest](https://arxiv.org/abs/1902.04023), ~200 centroids) | O(K) per numeric column | ~1% rank error (more accurate at the tails) | Replaces the sort-based `median`/`q1`/`q2_median`/`q3`/`iqr`/fences/`skewness`/`percentiles` pipeline. `--mad` is auto-disabled with a warning (MAD requires a second pass that t-digest does not support). With `--weight`, a UDDSketch (Apache DataSketches; 4,096 buckets, ~250 KB per numeric column, bounded relative value error) replaces the t-digest, because t-digest has no weighted update. Its result is the same for any `--jobs` value. Unweighted results may differ ~1% across runs with different `--jobs` values (`TDigestMut::merge` is associative but not chunk-count-invariant); pin `--jobs 1` for run-to-run determinism. |
- | `--cardinality-method approx` | `exact` | [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) (Apache DataSketches port, lg_k=12) | ~5KB per column | ~1.5% relative standard error | Replaces exact `cardinality`/`uniqueness_ratio` only where no exact count exists: with modes computed (`--mode`/`--everything`) and no `--mode-cardinality-cap`, the exact tracker's count is reported and no sketch is built; with modes and a cap, only columns whose tracker was dropped use the estimate; without mode tracking, every column does. The estimate is clamped to the row count. Reproducible across *parallel* `--jobs` values (the HLL union used at merge time is associative and order-invariant, so chunk completion order does not affect the final estimate), but `--jobs 1` never reaches that union and so can report a different estimate than any parallel run — see [Recipe: stats on Very Large Files](#recipe-stats-on-very-large-files). `--infer-boolean` forces `exact` (boolean inference needs `cardinality == 2` exactness); a one-time warning is emitted. The `--mode-cardinality-cap` `>=<n>` sentinel is **never** emitted under `approx` — only mode/antimode columns remain gated by the cap. |
- | `--mode-cardinality-cap <n>` | `0` (unbounded) | bounds the mode/ant
-```
-
-**File**: `docs/contributor/STATS_QUICK_REFERENCE.md` (modified, +4/-4)
-```diff
-@@ -10,7 +10,7 @@ The `stats` command in qsv is a high-performance CSV statistics engine that:
- - **Computes up to 48 summary statistics** per column (beyond the `field`/`type` identifiers)
- 
- ## File Location
--`src/cmd/stats.rs` (~7,875 lines)
-+`src/cmd/stats.rs` (~8,210 lines)
- 
- ## Key Entry Points
- 
-@@ -175,7 +175,7 @@ Bob,25,87.2" | ./target/release/qsv stats
- - Full technical guide: `STATS_TECHNICAL_GUIDE.md` (this repo)
- - qsv wiki: https://github.com/dathere/qsv/wiki
- - stats command docs: `/docs/PERFORMANCE.md`
--- Test cases: `tests/test_stats.rs` (~10,383 lines)
-+- Test cases: `tests/test_stats.rs` (~11,909 lines)
- 
- ## Quick Debugging
- 
-@@ -200,11 +200,11 @@ cat file.stats.csv.data.jsonl | jq . | head
- 
- | File | Purpose |
- |------|---------|
--| `src/cmd/stats.rs` | Main implementation (~7,875 lines) |
-+| `src/cmd/stats.rs` | Main implementation (~8,210 lines) |
- | `src/config.rs` | CSV reader configuration |
- | `src/select.rs` | Column selection logic |
- | `src/util.rs` | Utility functions |
--| `tests/test_stats.rs` | Comprehensive test suite (~10,383 lines) |
-+| `tests/test_stats.rs` | Comprehensive test suite (~11,909 lines) |
- | `Cargo.toml` | Dependencies (see `stats` and `csv` crates) |
- 
- ---
-```
-
-**File**: `docs/help/stats.md` (modified, +1/-1)
-```diff
-@@ -256,7 +256,7 @@ qsv stats --help
- | &nbsp;`‑‑quartiles`&nbsp; | flag | Compute the quartiles (using method 3), the IQR, the lower/upper, inner/outer fences and skewness. <https://en.wikipedia.org/wiki/Quartile#Method_3> |  |
- | &nbsp;`‑‑percentiles`&nbsp; | flag | Compute custom percentiles using the nearest rank method. <https://en.wikipedia.org/wiki/Percentile#The_nearest-rank_method> |  |
- | &nbsp;`‑‑percentile‑list`&nbsp; | string | Comma-separated list of percentiles to compute. For example, "5,10,40,60,90,95" will compute percentiles 5th, 10th, 40th, 60th, 90th, and 95th. Multiple percentiles are separated by the QSV_STATS_SEPARATOR environment variable. If not set, the default separator is "\|". It is ignored if --percentiles is not set. Special values "deciles" and "quintiles" are automatically expanded to "10,20,30,40,50,60,70,80,90" and "20,40,60,80" respectively. | `5,10,40,60,90,95` |
--| &nbsp;`‑‑quantile‑method`&nbsp; | string | Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). | `exact` |
-+| &nbsp;`‑‑quantile‑method`&nbsp; | string | Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). With --weight, UDDSketch (Apache DataSketches) is used instead: bounded relative value error, ~250KB per numeric column, and identical results for any --jobs value on the same file. Weights are scaled to fit the median weight and the estimated total weight of a 10,000-row sample (the first rows, or rows spread over the whole file if it is indexed); weights too small for that scale are ignored with a warning, or fail the run if they are all of a column's weight. | `exact` |
- | &nbsp;`‑‑cardinality‑method`&nbsp; | string | Algorithm used to compute the --cardinality column. Choices: exact  - track every unique value in a frequency map (current behavior). O(cardinality) memory per column. Subject to --mode-cardinality-cap, which emits the ">=&lt;n&gt;" sentinel on overflow. approx - use HyperLogLog (Apache DataSketches port, lg_k=12). O(1) memory per column (~5KB), ~1.5% relative standard error. | `exact` |
- | &nbsp;`‑‑mode‑cardinality‑cap`&nbsp; | integer | Bound mode-tracking memory on high-cardinality columns. When > 0, if a column's mode tracker grows past &lt;n&gt; UNIQUE values (true cardinality, for both unweighted and weighted runs), qsv drops it and emits sentinel values instead of exact modes and cardinality. The cap is a direct memory bound on the tracker, which stores one entry per unique value. | `0` |
- | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;decimal_places&gt;. Rounding is done following Midpoint Nearest Even (aka "Bankers Rounding") rule. <https://docs.rs/rust_decimal/latest/rust_decimal/enum.RoundingStrategy.html> If set to the sentinel value 9999, no rounding is done. For dates - range, stddev & IQR are rounded to 1e-5 day precision (sub-second), with trailing zeros trimmed in the displayed output. | `4` |
+@@ -1300,3 +1300,37 @@ fn load_valid_pschema_honors_freshness() {
+     assert!(!super::pschema_is_current(&input, &schema_file));
+     assert!(super::load_valid_pschema(&input).unwrap().is_none());
+ }
++
++// a batch is held in memory whole, so the automatic size must not grow with the file:
++// with --jobs 1 it used to be the entire file
++#[test]
++fn batch_size_for_rows_is_capped() {
++    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
++    assert_eq!(
++        batch_size_for_rows(1_000_000, DEFAULT_BATCH_SIZE, 1),
++        DEFAULT_BATCH_SIZE
++    );
++    assert_eq!(
++        batch_size_for_rows(4_000_000, DEFAULT_BATCH_SIZE, 16),
++        DEFAULT_BATCH_SIZE
++    );
++    // an even split below the cap is kept, rounded up so no row is left over
++    assert_eq!(batch_size_for_rows(100_001, DEFAULT_BATCH_SIZE, 4), 25_001);
++    // --batch 1 forces the split even for a small CSV
++    assert_eq!(batch_size_for_rows(100, 1, 16), 7);
++    assert_eq!(batch_size_for_rows(1_000_000, 1, 1), DEFAULT_BATCH_SIZE);
++}
++
++#[test]
++fn batch_size_for_rows_explicit_sizes() {
++    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
++    // --batch 0 still loads every row in one batch
++    assert_eq!(batch_size_for_rows(1_000_000, 0, 1), 1_000_000);
++    // an explicit size above the default is honoured
++    assert_eq!(batch_size_for_rows(1_000_000, 200_000, 1), 200_000);
++    // the default on a CSV no larger than it is left alone
++    assert_eq!(
++        batch_size_for_rows(50_000, DEFAULT_BATCH_SIZE, 16),
++        DEFAULT_BATCH_SIZE
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
-- **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
-- **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
-- **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
-- **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
-- **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
+- **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
+- **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
+- **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
+- **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
+- **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
+- **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
 
 ---
 
@@ -2514,34 +2716,31 @@ Pre-rebase history (12 commits):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin
+## X. validate): stream the JSON Schema error report instead of holding it in memory
 
 **RULE**:
-When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfc6cad6`: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e30688d`: validate): stream the JSON Schema error report instead of holding it in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is al
+- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
-| `stats --median` / `--quartiles` / `--mad` / `--percentiles` |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfc6cad6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e30688d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

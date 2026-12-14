@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T06:08:42.926Z",
+  "timestamp": "2026-12-14T02:00:51.240Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T06:08:42.926Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T02:00:51.240Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `5c3238d6`  
+> **Source Version**: `bc2e1c1c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T06:08:04.122Z  
+> **Timestamp**: 2026-12-14T02:00:41.493Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T06:08:04.117Z  
+> **Harvest Timestamp**: 2026-12-14T02:00:41.488Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1785,11 +1785,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11137** (2026-12-11): **fix(gc): fail route discovery instead of silently skipping a table**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Found while auditing GC behaviour on main.  ## What's changed and what's your intention?  ### Problem  `BatchGcProcedure::discover_route_for_regions` swallowed a table-route read error (`warn!` + `continue`) and still returned `Ok`. The acquisition could therefore **succeed while omitting live destination regions**: those destinations were never asked for their file references, so `file_refs[source]` lacked files a live region still imports. GC of a **dropped** source region deletes any listed file that no reference protects, with **no age threshold** (`should_delete_file` returns `true` before consulting the object's last-modified time), so it could delete a file another live region still reads.  Reachability: metasrv reads routes through a cached KV backend. `find_related_regions`' batch read can be served warm, any route transaction invalidates that key, and a transient error on the following exact-key read inside discovery is precisely the error that was swallowed. A leaderless destination entry is a second, currently unproven, variant.  ### Change  `discover_route_for_regions` now propagates the route error instead of skipping the table. The caller already uses `?`, so the acquisition fails, `self.data.region_routes` is never assigned, `State::Gcing` is never reached, and no `PackedGcRegions` instruction is ever b
+- **Issue #11167** (2026-12-13): **fix(operator): drop exemplars whose source cannot be resolved instead of failing the batch**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Closes #11138  ## What's changed and what's your intention?  ### Problem  `Inserter::handle_exemplar_inserts` rejects the whole exemplar batch on the first source it cannot resolve, and on the first inherited tag the destination table lacks. Remote write and OTLP commit the samples of the same request first, so the client gets an error for a request whose samples landed, and one stale metric name keeps failing every exemplar sent with it.  ### Change  - `resolve_exemplar_sources` (`src/operator/src/insert.rs`) leaves a source out of the resolved IDs, with a `debug!` log, when it is missing, is not a logical metric-engine table, or needs new tags while automatic DDL is disabled. It used to return an error for each of these. - `handle_exemplar_inserts` keeps only the exemplars whose source resolved. After the destination is created or altered, it drops the exemplars whose series labels name a tag the destination does not have. If nothing is left, it returns a metered 0-row output, the same one an empty batch already gets (now `meter_empty_exemplar_write`). - `ExemplarBatch::retain` (`src/operator/src/insert/exemplar.rs`) filters the batch and rebuilds `sources` and `distinct_tags`, so the destination's request schema and the sparse encoding only see the kept exemplars. - New counter `greptime_table_operator_exemplar_dropped_rows{reason=
 
-- **Issue #11133** (2026-12-11): **fix: skip GC tables whose route can't be read and unstick one-window flow retries**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Found by an internal code survey (bug 43) and in review.  ## What's changed and what's your intention?  ### Problem  - GC: `GcScheduler::aggregate_candidates_by_datanode` returned on the first table whose `get_table_route` failed, so one such table aborted the whole GC tick. A table dropped after its regions last reported stats hits this with `TableRouteNotFound`. - Flow: after a failed query the batching task retries with a budget of one window. When the first dirty range spans several windows, `DirtyTimeWindows::gen_filter_exprs` sees a surplus equal to `window_size`, takes nothing and returns no filter. The task treats that as no new data and keeps the budget at one, so the range is never queried again until new data or a restart changes it.  ### Change  - GC: a table whose route lookup fails is logged and skipped; the other tables in the tick are still collected. `aggregate_candidates_by_datanode` is now infallible. `dropped.rs` already handles route errors this way. - Flow: `gen_filter_exprs` compares the remaining budget with `window_size` and computes the split point as durations instead of whole seconds. A one-window budget takes the first window and leaves the rest queued, and a window that is not a whole number of seconds no longer splits past the budget.  ### Behavior changes  | Case | Before | After | | ---
+- **Issue #11152** (2026-12-12): **docs: tighten the release-note skill and fix stale native PromQL scope docs**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  The v1.4.0-beta.1 release note generated with `greptimedb-release-note` ran to 644 lines: 569 raw PR bullets including CI, test, and chore entries, highlights that described internals without examples or numbers, and a breaking-change list that repeated the upgrade notes. Separately, the docs for `query.experimental_native_promql` say native PromQL applies only to standalone queries over in-process region transport, but the planner places `FusedSeries` below `MergeScan` in distributed mode.  ### Change  - `greptimedb-release-note` skill:   - §3 trims the published list to Features, Bug Fixes, Performance, Security, and Revert, after moving user-visible bullets out of the dropped groups, and ends it with a compare link.   - §4 and §5 run the contributor rebuild and the cross-check before the trim.   - §6 limits the intro to two sentences and has the author confirm highlight picks first. Each highlight needs a snippet, a measured number, or a docs link. Upgrade notes are one or two sentences each and mark incompatible changes `**Breaking:**`, replacing the separate breaking list. Pre-releases get a `Try it` section. Changes with one theme share a subsection with one bullet each, features that were not picked go into `Other new features`, and interfaces used only
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1806,1109 +1806,1098 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9aef3c17` (2026-12-11)
-**Commit Message**: fix(meta-srv): check procedure manager readiness before admitting region migrations (#11080)
+### Incident Patch 1: `bc2e1c1c` (2026-12-13)
+**Commit Message**: fix(operator): drop exemplars whose source cannot be resolved instead of failing the batch (#11167)
 
-* fix(meta-srv): wait for procedure recovery before admitting region migrations
+* test(operator): pin exemplar writes with unresolvable sources
 
-RegionMigrationManager::submit_procedure and submit_region_migration_task
-inserted tracker guards without checking whether the procedure manager had
-finished recovery. A failover or manual migration admitted during recovery
-could take a region's tracker slot before the persisted migration's loader
-ran; the loader then silently dropped the conflicting guard and the
-recovered procedure ran untracked.
+Add a regression test for #11138: a batch with a missing source, a
+non-logical source, a source needing new tags while automatic DDL is
+disabled, and a tag missing from the destination should write the
+exemplars that resolve. It fails on main because the first unresolvable
+source rejects the whole batch.
 
-Reject both entry points with RetryLater until the procedure manager is
-ready, matching DrainDatanodeManager. Internal callers (drain cursor and
-dispatch) run inside procedures that only execute after every loader has
-restored its guards, so they are unchanged.
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
 
-Move the recovery-gating state store from the drain manager tests into the
-shared region migration test utilities and reuse it for the new regression
-test.
+* fix(operator): drop exemplars whose source cannot be resolved
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+Resolve exemplar sources one by one. Exemplars of a missing source, a
+source that is not a logical metric-engine table, or a source that needs
+new tags while automatic DDL is disabled are dropped, logged and counted
+instead of failing the batch. Exemplars whose series labels name a tag
+the destination lacks are dropped the same way after the destination is
+reconciled.
 
-* test(meta-srv): pin region migration admission before tracker reservation
+Closes #11138
 
-Submit an invalid task while recovery is held so the test fails if the
-readiness 
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
 
-**File**: `src/meta-srv/AGENTS.md` (modified, +3/-1)
+* test(operator): count exemplar drops only for successful writes
+
+A failed exemplar write already counted its dropped exemplars, so each
+client retry of the same request counted them
+
+**File**: `src/operator/src/insert.rs` (modified, +522/-54)
 ```diff
-@@ -66,7 +66,9 @@ abstraction, election, key encoding, and the DDL manager live in `common-meta`;
-   A source that keeps refusing the downgrade (`write_fence_unconfirmed`) past its lease deadline
-   is rolled back, never taken over; a source that is unreachable from the start keeps the
-   slow path. `DowngradeLeaderRegion::downgrade_region_with_retry` documents which failed
--  attempts count as a refusal.
-+  attempts count as a refusal. New submissions return `RetryLater` until
-+  procedure recovery finishes, so recovered migrations reclaim their tracker
-+  slots first.
- - **HTTP drain administration**: `service/admin/datanode.rs` checks the same leader
-   predicate as gRPC procedure submission. Drain submissions and restoring scheduling
-   wait for procedure recovery and share admission control in `procedure/drain_datanode/manager.rs`; retain both
-```
-
-**File**: `src/meta-srv/src/procedure.rs` (modified, +16/-1)
-```diff
-@@ -16,7 +16,7 @@ use async_trait::async_trait;
- use common_meta::error::{self, Result};
- use common_meta::leadership_notifier::LeadershipChangeListener;
- use common_procedure::ProcedureManagerRef;
--use snafu::ResultExt;
-+use snafu::{ResultExt, ensure};
+@@ -432,35 +432,34 @@ impl Inserter {
  
- pub mod drain_datanode;
- pub mod region_migration;
-@@ -28,6 +28,21 @@ mod tests;
- pub mod utils;
- pub mod wal_prune;
- 
-+/// Rejects new work with [`RetryLater`](crate::error::Error::RetryLater) until the procedure
-+/// manager is ready. [`is_ready`](common_procedure::ProcedureManager::is_ready) is false while
-+/// recovery is in progress and also while the manager is stopped.
-+pub(crate) fn ensure_procedure_manager_ready(
-+    procedure_manager: &ProcedureManagerRef,
-+) -> crate::error::Result<()> {
-+    ensure!(
-+        procedure_manager.is_ready(),
-+        crate::error::RetryLaterSnafu {
-+            reason: "procedure manager has not completed recovery",
-+        }
-+    );
-+    Ok(())
-+}
-+
- #[derive(Clone)]
- pub struct ProcedureManagerListenerAdapter(pub ProcedureManagerRef);
- 
-```
-
-**File**: `src/meta-srv/src/procedure/drain_datanode/manager.rs` (modified, +12/-92)
-```diff
-@@ -33,6 +33,7 @@ use crate::procedure::drain_datanode::{
-     Context as DrainDatanodeContext, DEFAULT_DRAIN_TIMEOUT, DrainDatanodeProcedure,
-     DrainDatanodeProcedureTask, MAX_PARALLELISM, PersistentContext,
- };
-+use crate::procedure::ensure_procedure_manager_ready;
- use crate::procedure::region_migration::manager::RegionMigrationManagerRef;
- 
- pub type DrainDatanodeManagerRef = Arc<DrainDatanodeManager>;
-@@ -178,7 +179,7 @@ impl DrainDatanodeManager {
-                 err_msg: "the timeout exceeds the supported deadline range",
-             })?;
- 
--        self.ensure_ready()?;
-+        ensure_procedure_manager_ready(&self.procedure_manager)?;
-         let Some(guard) = self.tracker.insert_running_procedure(&task) else {
-             return error::DrainDatanodeRunningSnafu {
-                 node_id: task.node_id,
-@@ -214,7 +215,7 @@ impl DrainDatanodeManager {
-     /// Restores scheduling only when no drain owns the node.
-     pub async fn mark_schedulable(&self, node_id: DatanodeId) -> Result<()> {
-         let _admission = self.admission.lock().await;
--        self.ensure_ready()?;
-+        ensure_procedure_manager_ready(&self.procedure_manager)?;
-         ensure!(
-             !self.tracker.contains(node_id),
-             error::DrainDatanodeRunningSnafu { node_id }
-@@ -225,16 +226,6 @@ impl DrainDatanodeManager {
-         Ok(())
-     }
- 
--    fn ensure_ready(&self) -> Result<()> {
--        ensure!(
--            self.procedure_manager.is_ready(),
--            error::RetryLaterSnafu {
--                reason: "procedure manager has not completed recovery",
--            }
--        );
--        Ok(())
--    }
--
-     /// Registers the loader of [`DrainDatanodeProcedure`].
-     pub(crate) fn try_start(&self) -> Result<()> {
-         let table_metadata_manager = self.table_metadata_manager.clone();
-@@ -283,7 +274,7 @@ mod tests {
-     use common_error::ext::ErrorExt;
-     use common_error::status_code::StatusCode;
-     use common_procedure::store::state_store::StateStore;
--    use common_procedure::{Procedure, ProcedureId, ProcedureManagerRef, Status};
-+    use common_procedure::{Procedure, ProcedureId, ProcedureManagerRef};
-     use tokio::sync::Notify;
- 
-     use crate::error;
-@@ -296,32 +287,7 @@ mod tests {
-         DEFAULT_PARALLELISM, DrainDatanodeProcedure, DrainDatanodeProcedureTask,
-         DrainDatanodeStrategy,
-     };
--
--    struct HoldDrainLock {
--        entered: Arc<Notify>,
--        release: Arc<Notify>,
--    }
--
--    #[async_trait::async_trait]
--    impl Procedure for HoldDrainLock {
--        fn type_name(&self) -> &str {
--            "test-hold-drain-lock"
--        }
--        async fn execute(
--            &mut self,
--            _: &common_procedure::Context,
--        ) -> common_procedure::Result<Status> {
--            self.entered.notify_one();
--            self.release.notified().await;
--            Ok(Status::done())
--        }
--        fn dump(&self) -> common_procedure::Result<String> {
--            Ok(String::new())
--        }
--        fn lock_key(&self) -> common_procedure::LockKey {
--            common_procedure::LockKey::single_exclusive("__drain_datanode/1")
--        }
--    }
-+    use crate::procedure::test_util::hold_lock;
- 
-     fn task() -> DrainDatanodeProcedureTask {
-         DrainDatanodeProcedureTask {
-@@ -334,21 +300,11 @@ mod tests {
-     }
- 
-     async fn hold_drain_lock(procedure_manager: &ProcedureManagerRef) -> Arc<Notify> {
--        let entered = Arc::new(Notify::new());
--        let release = Arc::new(Notify::new());
--        procedure_manager
--            .submit(common_procedure::ProcedureWithId::with_random_id(Box::new(
--                HoldDrainLock {
--                    entered: entered.clone(),
--                    release: release.clone(),
--                },
--            )))
--            .await
--            .unwrap();
--        tokio::time::timeout(Duration::from_secs(5), entered.notified())
--            .await
--            .unwrap();
--        release
-+        hold_lock(
-+            procedure_manager,
-+            common_procedure::LockKey::single_exclusive("__drain_datanode/1"),
-+        )
-+        .await
-     }
- 
-     #[tokio::test]
-@@ -408,42 +364,10 @@ mod tests {
-         env.procedure_manager().stop().await.unwrap();
-     }
- 
--    struct RecoveryGate {
--        store: common_meta::state_store::KvStateStore,
--        entered: tokio::sync::Notify,
--        release: tokio::sync::Notify,
--    }
--
--    #[async_trait::async_trait]
--    impl common_procedure::store::state_store::StateStore for RecoveryGate {
--        async fn put(&self, key: &str, value: Vec<u8>) -> common_procedure::Result<()> {
--            self.store.put(key, value).await
--        }
--
--        async fn walk_top_down(
--            &self,
--            path: &str,
--        ) -> common_procedure::Result<common_procedure::store::state_store::KeyValueStream>
--        {
--            if path == "procedure/" {
--                self.entered.notify_one();
--                self.release.notified(
-```
-
-**File**: `src/meta-srv/src/procedure/region_migration/manager.rs` (modified, +146/-25)
-```diff
-@@ -35,6 +35,7 @@ use table::table_name::TableName;
- 
- use crate::error::{self, Result};
- use crate::metrics::{METRIC_META_REGION_MIGRATION_DATANODES, METRIC_META_REGION_MIGRATION_FAIL};
-+use crate::procedure::ensure_procedure_manager_ready;
- use crate::procedure::region_migration::utils::{
-     self, RegionMigrationAnalysis, RegionMigrationTaskBatch, analyze_region_migration_task,
- };
-@@ -441,6 +442,7 @@ impl RegionMigrationManager {
+     /// Inserts exemplars using sparse bulk ingestion, Flow dirty-window notification, and
+     /// nanosecond auto-create defaults.
++    ///
++    /// Exemplars whose source cannot be resolved, or whose inherited tags the destination
++    /// lacks, are dropped instead of failing the batch. Drops are counted only once the
++    /// write succeeds, so a client retrying a failed request does not count them again. When
++    /// the output carries write completions, as confirmed writes do, the drops are counted
++    /// once those completions are awaited and report no error.
+     pub async fn handle_exemplar_inserts(
          &self,
-         task: RegionMigrationTaskBatch,
-     ) -> Result<SubmitRegionMigrationTaskResult> {
-+        ensure_procedure_manager_ready(&self.procedure_manager)?;
-         let procedure_context = ProcedureContext {
-             actor: None,
-             event_context: Some(PersistentEventContext::new(
-@@ -757,6 +759,7 @@ impl RegionMigrationManager {
-         procedure_context: ProcedureContext,
-         mut task: RegionMigrationProcedureTask,
-     ) -> Result<Option<ProcedureId>> {
-+        ensure_procedure_manager_ready(&self.procedure_manager)?;
-         if let Some(event_context) = procedure_context.event_context.as_ref() {
-             task.trigger_reason =
-                 RegionMigrationTriggerReason::from_trigger_reason(event_context.reason);
-@@ -802,17 +805,21 @@ mod test {
+-        exemplars: ExemplarBatch,
++        mut exemplars: ExemplarBatch,
+         ctx: QueryContextRef,
+         statement_executor: &StatementExecutor,
+         sources: &[TableInfoRef],
+     ) -> Result<Output> {
+         if exemplars.is_empty() {
+-            let catalog = ctx.current_catalog();
+-            let schema = ctx.current_schema();
+-            let metered = InstantAndNormalInsertRequests::default();
+-            let write_cost = write_meter!(
+-                catalog,
+-                schema.clone(),
+-                metered,
+-                ctx.write_rows_to_admit(catalog, &schema, 0),
+-                ctx.channel() as u8
+-            )
+-            .await
+-            .context(WriteRejectedSnafu)?;
+-            return Ok(Output::new(
+-                OutputData::AffectedRows(0),
+-                OutputMeta::new_with_cost(write_cost as _),
+-            ));
++            return meter_empty_exemplar_write(&ctx).await;
+         }
  
-     use common_meta::key::table_route::LogicalTableRouteValue;
-     use common_meta::key::test_utils::new_test_table_info;
-+    use common_meta::lock_key::RegionLock;
-     use common_meta::rpc::router::Region;
-     use common_meta::state_store::KvStateStore;
--    use common_procedure::ProcedureManager;
-     use common_procedure::local::{LocalManager, ManagerConfig, PauseAware};
-+    use common_procedure::store::ProcedureMessage;
-+    use common_procedure::store::state_store::StateStore;
-     use common_procedure::test_util::InMemoryPoisonStore;
-+    use common_procedure::{LockKey, Procedure, ProcedureManager};
-     use tokio::sync::Notify;
+         let resolved_table_ids = self
+             .resolve_exemplar_sources(&exemplars, &ctx, sources, statement_executor)
+             .await?;
++        let mut drops = ExemplarDrops {
++            unresolved_source: exemplars
++                .retain(|exemplar| resolved_table_ids.contains_key(exemplar.metric.as_ref())),
++            missing_destination_tag: 0,
++        };
++        if exemplars.is_empty() {
++            return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
++        }
  
-     use super::*;
-     use crate::procedure::region_migration::test_util::{
-         TestRegionFollowerMigrationProcedureFactory, TestingEnv, new_persistent_context,
-     };
-+    use crate::procedure::test_util::{RecoveryGate, hold_lock};
- 
-     #[tokio::test]
-     async fn test_build_mixed_role_batches() {
-@@ -989,14 +996,12 @@ mod test {
-                 Duration::from_secs(30),
-                 RegionMigrationTriggerReason::Manual,
-             );
--            let result = manager
--                .submit_procedure(ProcedureContext::default(), task.clone())
--                .await;
--            if installed {
--                assert_matches!(result, Err(error::Error::SubmitProcedure { .. }));
--            } else {
--                assert!(result.unwrap().is_none());
--            }
-+            assert_matches!(
-+                manager
-+                    .submit_procedure(ProcedureContext::default(), task.clone())
-+                    .await,
-+                Err(error::Error::RetryLater { .. })
+         let mut schema_requests = RowInsertRequests {
+             inserts: vec![RowInsertRequest {
+@@ -492,17 +491,44 @@ impl Inserter {
+             .context(TableNotFoundSnafu {
+                 table_name: METRICS_EXEMPLARS_TABLE,
+             })?;
++        let missing_tags = exemplars
++            .distinct_tags()
++            .iter()
++            .filter(|tag| !destination.meta.schema.contains_column(tag.as_str()))
++            .cloned()
++            .collect::<BTreeSet<_>>();
++        if !missing_tags.is_empty() {
++            debug!(
++                "Dropping exemplars with tags {missing_tags:?} missing from {}",
++                destination.name
 +            );
-             assert!(!manager.tracker().contains(region_id));
-             env.procedure_manager().start().await.unwrap();
-             let id = manager
-@@ -1106,12 +1111,10 @@ mod test {
-         env.create_physical_table_metadata(new_test_table_info(1024), region_routes)
-             .await;
- 
--        // A stopped manager must reject submission and release all migration guards.
--        // Starting it then allows the same regions to be submitted successfully.
--        for started in [false, true] {
--            if started {
--                procedure_manager.start().await.unwrap();
--            }
-+        // A manager stopped during submission must reject it and release all migration guards.
-+        // Restarting it then allows the same regions to be submitted successfully.
-+        procedure_manager.start().await.unwrap();
-+        for stopped in [true, false] {
-             let submission = async {
-                 if batch {
-                     let result = manager
-@@ -1157,21 +1160,15 @@ mod test {
-             for region_id in &region_ids {
-                 assert!(manager.tracker.contains(*region_id));
-             }
-+            if stopped {
-+                procedure_manager.stop().await.unwrap();
++            drops.missing_destination_tag = exemplars.retain(|exemplar| {
++                exemplar
++                    .series_labels
++                    .keys()
++                    .all(|tag| !missing_tags.contains(tag))
++            });
++            if exemplars.is_empty() {
++                return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
 +            }
++        }
  
-             gate.release.notify_one();
-             let result = tokio::time::timeout(Duration::from_secs(5), &mut submission)
-                 .await
-                 .expect("Submission should return after registration");
--            if started {
--                let procedure_id = result.unwrap().unwrap();
--                assert!(
--                    procedure_manager
--                        .procedure_state(procedure_id)
--                        .await
--                        .unwrap()
--                        .is_some()
--                );
--            } else {
-+            if stopped {
-                 assert_matches!(
-                     result.unwrap_err(),
-                     error::Error::SubmitProcedure {
-@@ -1182,11 +1179,124 @@ mod test {
-                 for region_id in &region_ids {
-    
+-        self.execute_exemplar_write(
+-            exemplars,
+-            resolved_table_ids,
+-            destination,
+-            !instant_table_ids.is_empty(),
+-            ctx,
+-        )
+-        .await
++        let output = self
++            .execute_exemplar_write(
++                exemplars,
++                resolved_table_ids,
++                destination,
++                !instant_table_ids.is_empty(),
++                ctx,
++            )
++            .await?;
++        Ok(drops.record_on_success(output))
+     }
+ 
++    /// Resolves the table ID of every exemplar source that can be written.
++    ///
++    /// Sources that are missing, are not logical metric-engine tables, or need new tags while
++    /// automatic DDL is disabled are left out of the result.
+     async fn resolve_exemplar_sources(
+         &self,
+         exemplars: &ExemplarBatch,
+@@ -529,35 +555,37 @@ impl Inserter {
+ 
+         for name in exemplars.sources() {
+             if !tables.contains_key(name) {
+-                let table = self
++                let Some(table) = self
+                     .get_table(ctx.current_catalog(), &ctx.current_schema(), name)
+                     .await?
+-                    .with_context(|| InvalidInsertRequestSnafu {
+-                        reason: format!(
+-                            "exemplar source {name} must be an existing logical metric-engine table"
+-                        ),
+-                    })?;
++                else {
++                    debug!("Dropping exemplars of missing source {name}");
++                    continue;
++                };
+                 tables.insert(name.clone(), table.table_info());
+             }
+             let info = &tables[name];
+-            ensure!(
+-                inf
 ```
 
-**File**: `src/meta-srv/src/procedure/test_util.rs` (modified, +108/-1)
+**File**: `src/operator/src/insert/exemplar.rs` (modified, +28/-0)
 ```diff
-@@ -15,9 +15,14 @@
- use std::collections::HashMap;
- #[cfg(test)]
- use std::sync::Arc;
-+#[cfg(test)]
-+use std::time::Duration;
+@@ -150,6 +150,34 @@ impl ExemplarBatch {
+         &self.distinct_tags
+     }
  
- #[cfg(test)]
--use common_procedure::{Context, ContextProvider, ProcedureId, ProcedureState};
-+use common_procedure::{
-+    Context, ContextProvider, LockKey, Procedure, ProcedureId, ProcedureManagerRef, ProcedureState,
-+    ProcedureWithId, Status,
-+};
- #[cfg(test)]
- use common_procedure_test::MockContextProvider;
- 
-@@ -32,13 +37,16 @@ use common_meta::key::TableMetadataManagerRef;
- use common_meta::key::table_route::TableRouteValue;
- use common_meta::key::test_utils::new_test_table_info;
- use common_meta::key::topic_name::TopicNameKey;
-+use common_meta::kv_backend::KvBackendRef;
- use common_meta::peer::Peer;
- use common_meta::region_registry::{
-     LeaderRegion, LeaderRegionManifestInfo, LeaderRegionRegistryRef,
- };
- use common_meta::rpc::router::{Region, RegionRoute};
- use common_meta::sequence::Sequence;
-+use common_meta::state_store::KvStateStore;
- use common_meta::wal_provider::RegionWalOptions;
-+use common_procedure::store::state_store::{KeyValueStream, StateStore};
- use common_time::util::current_time_millis;
- use common_wal::options::{KafkaWalOptions, WalOptions};
- use store_api::logstore::EntryId;
-@@ -506,3 +514,102 @@ impl ContextProvider for ProcedureStateReceiverProvider {
-         self.inner.acquire_lock(key).await
++    /// Keeps only the exemplars matching `keep`, and returns how many were dropped.
++    pub(crate) fn retain(&mut self, keep: impl FnMut(&Exemplar) -> bool) -> usize {
++        let before = self.exemplars.len();
++        self.exemplars.retain(keep);
++        let dropped = before - self.exemplars.len();
++        if dropped == 0 {
++            return 0;
++        }
++        self.sources.clear();
++        self.distinct_tags.clear();
++        let mut last_series: Option<&BTreeMap<String, String>> = None;
++        for exemplar in &self.exemplars {
++            if !self.sources.contains(exemplar.metric.as_ref()) {
++                self.sources.insert(exemplar.metric.to_string());
++            }
++            let series: &BTreeMap<String, String> = &exemplar.series_labels;
++            if !last_series.is_some_and(|prev| std::ptr::eq(prev, series)) {
++                for name in series.keys() {
++                    if !self.distinct_tags.contains(name) {
++                        self.distinct_tags.insert(name.clone());
++                    }
++                }
++                last_series = Some(series);
++            }
++        }
++        dropped
++    }
++
+     /// Builds the 0-row request schema used for schema reconciliation on `greptime_metrics_exemplars`.
+     pub(crate) fn request_schema(&self) -> Result<Vec<ColumnSchema>> {
+         let mut schema = Vec::with_capacity(self.distinct_tags.len() + 6);
+```
+
+**File**: `src/operator/src/metrics.rs` (modified, +6/-0)
+```diff
+@@ -52,6 +52,12 @@ lazy_static! {
+         "table operator notification timestamps dropped because the pending timestamp limit was exceeded"
+     )
+     .unwrap();
++    pub static ref EXEMPLAR_DROPPED_ROW_COUNT: IntCounterVec = register_int_counter_vec!(
++        "greptime_table_operator_exemplar_dropped_rows",
++        "table operator exemplars dropped because their source or destination tags cannot be resolved",
++        &["reason"]
++    )
++    .unwrap();
+     pub static ref DIST_DELETE_ROW_COUNT: IntCounterVec = register_int_counter_vec!(
+         "greptime_table_operator_delete_rows",
+         "table operator delete rows",
+```
+
+**File**: `tests-integration/src/tests/instance_test.rs` (modified, +17/-27)
+```diff
+@@ -4885,17 +4885,13 @@ async fn test_exemplar_source_identity_policy() {
+         "CREATE TABLE ordinary_source (ts TIMESTAMP TIME INDEX, val DOUBLE)",
+     )
+     .await;
++    // Exemplars of an unresolvable source are dropped instead of failing the write.
+     for name in ["missing_source", "ordinary_source"] {
+-        let error = frontend
++        let output = frontend
+             .write_exemplars_prepared(request(name), QueryContext::arc())
+             .await
+-            .unwrap_err();
+-        assert!(
+-            error
+-                .output_msg()
+-                .contains("existing logical metric-engine table"),
+-            "{error:?}"
+-        );
++            .unwrap();
++        assert!(matches!(output.data, OutputData::AffectedRows(0)));
+     }
+     assert!(
+         frontend
+@@ -5466,12 +5462,11 @@ async fn test_exemplar_source_tag_reconciliation() {
+     let mut ctx = QueryContext::arc().fork();
+     ctx.set_extension(AUTO_CREATE_TABLE_KEY, "false");
+     let blocked = ExemplarBatch::try_new(vec![exemplar("first", "blocked", "present")]).unwrap();
+-    assert!(
+-        frontend
+-            .write_exemplars_prepared(blocked, Arc::new(ctx))
+-            .await
+-            .is_err()
+-    );
++    let output = frontend
++        .write_exemplars_prepared(blocked, Arc::new(ctx))
++        .await
++        .unwrap();
++    assert!(matches!(output.data, OutputData::AffectedRows(0)));
+     assert!(ExemplarBatch::try_new(vec![exemplar("first", "__table_id", "present")]).is_err());
+     let after = get_table(frontend, "first").await.table_info();
+     assert_eq!(source, after);
+@@ -6260,12 +6255,11 @@ async fn test_exemplar_concurrent_ddl_and_precreated_contract() {
+         .await;
+     let frontend = disabled.fe_instance();
+     create_exemplar_source(frontend, "public", "concurrent").await;
+-    assert!(
+-        frontend
+-            .write_exemplars_prepared(request("tag".into(), 0), QueryContext::arc())
+-            .await
+-            .is_err()
+-    );
++    let output = frontend
++        .write_exemplars_prepared(request("tag".into(), 0), QueryContext::arc())
++        .await
++        .unwrap();
++    assert!(matches!(output.data, OutputData::AffectedRows(0)));
+     assert!(
+         frontend
+             .catalog_manager()
+@@ -6291,15 +6285,11 @@ async fn test_exemplar_concurrent_ddl_and_precreated_contract() {
+             )
+             .await;
+         }
+-        let error = frontend
++        let output = frontend
+             .write_exemplars_prepared(request("host".into(), 0), QueryContext::arc())
+             .await
+-            .unwrap_err();
+-        assert_eq!(error.status_code(), StatusCode::InvalidArguments);
+-        assert!(
+-            error.output_msg().contains("is missing tag host"),
+-            "{error}"
+-        );
++            .unwrap();
++        assert!(matches!(output.data, OutputData::AffectedRows(0)));
      }
  }
-+
-+/// A [`StateStore`] that holds procedure recovery until `release` is notified.
-+pub struct RecoveryGate {
-+    store: KvStateStore,
-+    /// Notified when recovery starts loading procedures.
-+    pub entered: tokio::sync::Notify,
-+    /// Lets the held recovery continue.
-+    pub release: tokio::sync::Notify,
-+}
-+
-+impl RecoveryGate {
-+    /// Wraps `kv_backend` and holds recovery until `release` is notified.
-+    pub fn new(kv_backend: KvBackendRef) -> Self {
-+        Self {
-+            store: KvStateStore::new(kv_backend),
-+            entered: tokio::sync::Notify::new(),
-+            release: tokio::sync::Notify::new(),
-+        }
-+    }
-+}
-+
-+#[async_trait::async_trait]
-+impl StateStore for RecoveryGate {
-+    async fn put(&self, key: &str, value: Vec<u8>) -> common_procedure::Result<()> {
-+        self.store.put(key, value).await
-+    }
-+
-+    async fn walk_top_down(&self, path: &str) -> common_procedure::Result<KeyValueStream> {
-+        if path == "procedure/" {
-+            self.entered.notify_one();
-+            self.release.notified().await;
-+        }
-+        self.store.walk_top_down(path).await
-+    }
-+
-+    async fn batch_delete(&self, keys: &[String]) -> common_procedure::Result<()> {
-+        self.store.batch_delete(keys).await
-+    }
-+
-+    async fn delete(&self, key: &str) -> common_procedure::Result<()> {
-+        self.store.delete(key).await
-+    }
-+}
-+
-+/// A procedure that holds `lock_key` until `release` is notified.
-+#[cfg(test)]
-+struct HoldLock {
-+    lock_key: LockKey,
-+    entered: Arc<tokio::sync::Notify>,
-+    release: Arc<tokio::sync::Notify>,
-+}
-+
-+#[cfg(test)]
-+#[async_trait::async_trait]
-+impl Procedure for HoldLock {
-+    fn type_name(&self) -> &str {
-+        "test-hold-lock"
-+    }
-+
-+    async fn execute(&mut self, _: &Context) -> common_procedure::Result<Status> {
-+        self.entered.notify_one();
-+        self.release.notified().await;
-+        Ok(Status::done())
-+    }
-+
-+    fn dump(&self) -> common_procedure::Result<String> {
-+        Ok(String::new())
-+    }
-+
-+    fn lock_key(&self) -> LockKey {
-+        self.lock_key.clone()
-+    }
-+}
-+
-+/// Submits a procedure that holds `lock_key` and returns once it runs; notifying the
-+/// returned handle releases the lock.
-+#[cfg(test)]
-+pub async fn hold_lock(
-+    procedure_manager: &ProcedureManagerRef,
-+    lock_key: LockKey,
-+) -> Arc<tokio::sync::Notify> {
-+    let entered = Arc::new(tokio::sync::Notify::new());
-+    let release = Arc::new(tokio::sync::Notify::new());
-+    let procedure = HoldLock {
-+        lock_key,
-+        entered: entered.clone(),
-+        release: release.clone(),
-+    };
-+    tokio::time::timeout(Duration::from_secs(5), async {
-+        procedure_manager
-+            .submit(ProcedureWithId::with_random_id(Box::new(procedure)))
-+            .await
-+            .unwrap();
-+        entered.notified().await;
-+    })
-+    .await
-+    .expect("the lock holder should be submitted and start running");
-+    release
-+}
+ 
 ```
 
 ---
 
-### Incident Patch 2: `30c2a43e` (2026-12-11)
-**Commit Message**: fix(operator): reject out-of-range PostgreSQL statement_timeout values (#11079)
+### Incident Patch 2: `f9a81a56` (2026-12-12)
+**Commit Message**: fix(mito2): correct disk cache accounting and fix the recovery race (#11076)
 
-* fix: reject out-of-range PostgreSQL statement_timeout values
+* fix(mito2): correct disk cache weight accounting
 
-A PostgreSQL `SET statement_timeout` value with a unit suffix panicked
-when its numeric part did not fit in u64, and the unit conversion
-multiplied without checking, so large values panicked in debug builds
-and wrapped in release builds. Return the existing "Unsupported timeout
-expr" error for both cases instead.
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+* fix(mito2): isolate staged files from cache recovery
 
-* test: cover hour timeout and assert the overflow error category
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+* Revert "fix(mito2): isolate staged files from cache recovery"
 
-* fix: report out-of-range statement_timeout as an invalid value
+This reverts commit 50403db10e4c35a96aadf7255e68a5c5dac97a1a.
 
-An out-of-range PostgreSQL `SET statement_timeout` value is a valid
-expression with a value that does not fit, so return
-`InvalidConfigValue` (InvalidArguments) instead of `NotSupported`.
-Input that does not match the supported syntax keeps `NotSupported`.
-An unknown unit now falls through to that error instead of panicking.
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+* fix(mito2): skip new files during asynchronous cache recovery
 
-* fix: match only ASCII digits in unit-suffixed statement_timeout
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+(cherry picked from commit b8e155e91ad621727e40cafae8e3f8eb0c06f7d5)
 
-`\d` matches any Unicode digit, so a value such as '１ms' reached the
-u64 parser
+---------
 
-**File**: `src/operator/src/statement/set.rs` (modified, +66/-24)
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+**File**: `src/mito2/src/cache/cache_size.rs` (modified, +46/-0)
 ```diff
-@@ -32,11 +32,11 @@ use crate::error::{InvalidConfigValueSnafu, InvalidSqlSnafu, NotSupportedSnafu,
- 
- lazy_static! {
-     // Regex rules:
--    // The string must start with a number (one or more digits).
-+    // The string must start with a number (one or more ASCII digits).
-     // The number must be followed by one of the valid time units (ms, s, min, h, d).
-     // The string must end immediately after the unit, meaning there can be no extra
-     // characters or spaces after the valid time specification.
--    static ref PG_TIME_INPUT_REGEX: Regex = Regex::new(r"^(\d+)(ms|s|min|h|d)$").unwrap();
-+    static ref PG_TIME_INPUT_REGEX: Regex = Regex::new(r"^([0-9]+)(ms|s|min|h|d)$").unwrap();
+@@ -21,6 +21,25 @@ pub fn parquet_meta_size(meta: &ParquetMetaData) -> usize {
+     meta.memory_size()
  }
  
- /// Sets the session WAL policy for ordinary inserts without changing table options.
-@@ -434,27 +434,33 @@ fn parse_pg_query_timeout_input(input: &str) -> Result<u64> {
-     match input.parse::<u64>() {
-         Ok(timeout) => Ok(timeout),
-         Err(_) => {
--            if let Some(captures) = PG_TIME_INPUT_REGEX.captures(input) {
--                let value = captures[1].parse::<u64>().expect("regex failed");
--                let unit = &captures[2];
--
--                match unit {
--                    "ms" => Ok(value),
--                    "s" => Ok(value * 1000),
--                    "min" => Ok(value * 60 * 1000),
--                    "h" => Ok(value * 60 * 60 * 1000),
--                    "d" => Ok(value * 24 * 60 * 60 * 1000),
--                    _ => unreachable!("regex failed"),
--                }
--            } else {
--                NotSupportedSnafu {
--                    feat: format!(
--                        "Unsupported timeout expr {} in set variable statement",
--                        input
--                    ),
--                }
--                .fail()
--            }
-+            let unsupported = || NotSupportedSnafu {
-+                feat: format!(
-+                    "Unsupported timeout expr {} in set variable statement",
-+                    input
-+                ),
-+            };
-+            let captures = PG_TIME_INPUT_REGEX
-+                .captures(input)
-+                .with_context(unsupported)?;
-+            let unit_millis: u64 = match &captures[2] {
-+                "ms" => 1,
-+                "s" => 1000,
-+                "min" => 60 * 1000,
-+                "h" => 60 * 60 * 1000,
-+                "d" => 24 * 60 * 60 * 1000,
-+                _ => return unsupported().fail(),
-+            };
-+            captures[1]
-+                .parse::<u64>()
-+                .ok()
-+                .and_then(|value| value.checked_mul(unit_millis))
-+                .with_context(|| session::session_config::InvalidConfigValueSnafu {
-+                    name: "statement_timeout",
-+                    value: input,
-+                    hint: format!("Timeout must not exceed {} milliseconds", u64::MAX),
-+                })
-+                .context(InvalidConfigValueSnafu)
++/// Chooses the smallest power-of-two scale that reserves Moka's largest weight.
++pub(crate) fn disk_cache_bytes_per_unit(budget: u64) -> u64 {
++    let mut bytes_per_unit = 1;
++    while budget / bytes_per_unit >= u64::from(u32::MAX) {
++        bytes_per_unit *= 2;
++    }
++    bytes_per_unit
++}
++
++/// Rounds an entry up to a whole weight unit.
++pub(crate) fn disk_cache_weight(bytes: u64, bytes_per_unit: u64) -> u32 {
++    u32::try_from(bytes.div_ceil(bytes_per_unit)).unwrap_or(u32::MAX)
++}
++
++/// Converts exact file sizes at the boundary of the signed byte gauge.
++pub(crate) fn disk_cache_metric_bytes(bytes: u64) -> i64 {
++    i64::try_from(bytes).unwrap_or(i64::MAX)
++}
++
+ #[cfg(test)]
+ mod tests {
+     use std::sync::Arc;
+@@ -31,6 +50,33 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[test]
++    fn disk_cache_weight_scales_budget_down_and_entries_up() {
++        let max = u64::from(u32::MAX);
++        let byte_budget = max - 1;
++        let byte_scale = disk_cache_bytes_per_unit(byte_budget);
++        assert_eq!(byte_scale, 1);
++        assert_eq!(byte_budget / byte_scale, max - 1);
++        assert_eq!(disk_cache_weight(max - 1, byte_scale), u32::MAX - 1);
++        assert_eq!(disk_cache_weight(max + 1, byte_scale), u32::MAX);
++
++        let pair_scale = disk_cache_bytes_per_unit(max);
++        assert_eq!(pair_scale, 2);
++        assert_eq!(max / pair_scale, max / 2);
++        assert_eq!(disk_cache_weight(max, pair_scale), (max / 2 + 1) as u32);
++        assert_eq!(disk_cache_weight(0, pair_scale), 0);
++        assert_eq!(disk_cache_weight(1, pair_scale), 1);
++
++        let largest_scale = disk_cache_bytes_per_unit(u64::MAX);
++        let largest_capacity = u64::MAX / largest_scale;
++        assert_eq!(largest_scale, 1 << 33);
++        assert!(largest_capacity < max);
++        assert_eq!(
++            u64::from(disk_cache_weight(u64::MAX, largest_scale)),
++            largest_capacity + 1
++        );
++    }
++
+     #[test]
+     fn parquet_meta_size_counts_byte_array_column_index_buffers() {
+         let field = Arc::new(
+```
+
+**File**: `src/mito2/src/cache/file_cache.rs` (modified, +250/-129)
+```diff
+@@ -17,7 +17,7 @@
+ use std::fmt;
+ use std::ops::Range;
+ use std::sync::Arc;
+-use std::time::{Duration, Instant};
++use std::time::{Duration, Instant, SystemTime};
+ 
+ use bytes::Bytes;
+ use common_base::readable_size::ReadableSize;
+@@ -35,6 +35,9 @@ use store_api::storage::{FileId, RegionId};
+ use tokio::sync::mpsc::{Sender, UnboundedReceiver};
+ 
+ use crate::access_layer::TempFileCleaner;
++use crate::cache::cache_size::{
++    disk_cache_bytes_per_unit, disk_cache_metric_bytes, disk_cache_weight,
++};
+ use crate::cache::{
+     CachedSstMeta, FILE_TYPE, INDEX_TYPE, SstMetaPreparation, decode_sst_meta, prepare_sst_meta,
+ };
+@@ -77,103 +80,117 @@ struct FileCacheInner {
+     /// Local store to cache files.
+     local_store: ObjectStore,
+     /// Index to track cached Parquet files.
+-    parquet_index: Cache<IndexKey, IndexValue>,
++    parquet_index: FileCacheIndex,
+     /// Index to track cached Puffin files.
+-    puffin_index: Cache<IndexKey, IndexValue>,
++    puffin_index: FileCacheIndex,
++}
++
++#[derive(Debug)]
++struct FileCacheIndex {
++    cache: Cache<IndexKey, IndexValue>,
++    bytes_per_unit: u64,
++}
++
++impl FileCacheIndex {
++    fn can_fit(&self, size: u64, used_weight: u64) -> bool {
++        let capacity = self.cache.policy().max_capacity().unwrap_or(0);
++        capacity != 0
++            && u64::from(disk_cache_weight(size, self.bytes_per_unit))
++                <= capacity.saturating_sub(used_weight)
++    }
++
++    /// Accounts for the file before inserting, since Moka may evict during insertion.
++    async fn insert(&self, key: IndexKey, value: IndexValue, store: &ObjectStore) {
++        CACHE_BYTES
++            .with_label_values(&[key.file_type.metric_label()])
++            .add(disk_cache_metric_bytes(value.file_size));
++        // Moka skips insertion and notification when its capacity is zero.
++        if self.cache.policy().max_capacity() == Some(0) {
++            delete_cached_file(store, key, value).await;
++        } else {
++            self.cache.insert(key, value).await;
++        }
++    }
+ }
+ 
+ impl FileCacheInner {
+     /// Returns the appropriate memory index for the given file type.
+-    fn memory_index(&self, file_type: FileType) -> &Cache<IndexKey, IndexValue> {
++    fn index(&self, file_type: FileType) -> &FileCacheIndex {
+         match file_type {
+             FileType::Parquet | FileType::Samples(_) => &self.parquet_index,
+             FileType::Puffin(_) | FileType::Series(_) => &self.puffin_index,
          }
      }
- }
-@@ -466,6 +472,7 @@ mod test {
-     use sql::ast::{Expr, Value};
  
-     use super::set_skip_wal;
-+    use crate::error::Error;
-     use crate::statement::set::{parse_pg_query_timeout_input, set_experimental_dist_join};
- 
-     #[test]
-@@ -543,7 +550,14 @@ mod test {
-         assert!(parse_pg_query_timeout_input("").is_err());
-         assert!(parse_pg_query_timeout_input(" 50 ms").is_err());
-         assert!(parse_pg_query_timeout_input("5s 1ms").is_err());
--        assert!(parse_pg_query_timeout_input("3a").is_err());
-+        assert!(matches!(
-+            parse_pg_query_timeout_input("3a"),
-+            Err(Error::NotSupported { .. })
-+        ));
-+        assert!(matches!(
-+            parse_pg_query_timeout_input("１ms"),
-+            Err(Error::NotSupported { .. })
-+        ));
-         assert!(parse_pg_query_timeout_input("1.5min").is_err());
-         assert!(parse_pg_query_timeout_input("ms").is_err());
-         assert!(parse_pg_query_timeout_input("a").is_err());
-@@ -553,5 +567,33 @@ mod test {
-         assert_eq!(12, parse_pg_query_timeout_input("12ms").unwrap());
-         assert_eq!(2000, parse_pg_query_timeout_input("2s").unwrap());
-         assert_eq!(60000, parse_pg_query_timeout_input("1min").unwrap());
-+        assert_eq!(3_600_000, parse_pg_query_timeout_input("1h").unwrap());
++    fn memory_index(&self, file_type: FileType) -> &Cache<IndexKey, IndexValue> {
++        &self.index(file_type).cache
 +    }
 +
-+    #[test]
-+    fn test_parse_pg_query_timeout_input_overflow() {
-+        assert!(matches!(
-+            parse_pg_query_timeout_input("99999999999999999999999ms"),
-+            Err(Error::InvalidConfigValue { .. })
-+        ));
-+        assert!(matches!(
-+            parse_pg_query_timeout_input(&format!("{}s", u64::MAX)),
-+            Err(Error::InvalidConfigValue { .. })
-+        ));
-+        assert_eq!(
-+            u64::MAX,
-+            parse_pg_query_timeout_input(&format!("{}ms", u64::MAX)).unwrap()
-+        );
-+
-+        let day_millis = 24 * 60 * 60 * 1000;
-+        let max_days = u64::MAX / day_millis;
-+        assert_eq!(
-+            max_days * day_millis,
-+            parse_pg_
-```
-
----
-
-### Incident Patch 3: `bbad05e8` (2026-12-11)
-**Commit Message**: fix(metric-engine): keep region count gauges in sync with engine state (#11083)
-
-* fix(metric-engine): keep region count gauges in sync with engine state
-
-The physical and logical region count gauges were updated at scattered
-lifecycle call sites that did not pair up:
-
-- Batch open never counted the physical region, but closing or dropping
-  it decremented the gauge, driving it negative.
-- Creating or dropping a logical region did not update the logical
-  region gauge, while closing its physical region subtracted all of its
-  logical regions. Reopening only counted logical regions seen for the
-  first time, so reopened ones were never added back.
-
-Update both gauges where MetricEngineState inserts or removes an entry
-in its physical and logical region maps, so they track the size of
-those maps across create, open, catchup, sync, close, drop and cleanup.
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* refactor(metric-engine): update the logical region gauge once per state change
-
-Recovery now registers logical regions through add_logical_regions, so
-the single-region variant and its duplicated gauge update are gone. Bulk
-inserts and removals apply the change in the logical region map
-
-**File**: `src/metric-engine/src/engine.rs` (modified, +114/-14)
-```diff
-@@ -828,8 +828,10 @@ mod test {
- 
-     use super::*;
-     use crate::maybe_skip_kafka_log_store_integration_test;
-+    use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
-     use crate::test_util::{
--        TestEnv, build_rows, create_logical_region_request, row_schema_with_tags,
-+        TestEnv, build_rows, create_logical_region_request, open_default_physical_region_request,
-+        row_schema_with_tags,
-     };
- 
-     #[tokio::test]
-@@ -1454,19 +1456,7 @@ mod test {
-         env.init_metric_region().await;
-         let engine = env.metric();
-         let physical_region_id = env.default_physical_region_id();
--        let open = || {
--            RegionRequest::Open(RegionOpenRequest {
--                engine: METRIC_ENGINE_NAME.to_string(),
--                table_dir: TestEnv::default_table_dir(),
--                path_type: PathType::Bare,
--                options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
--                    .into_iter()
--                    .collect(),
--                skip_wal_replay: false,
--                checkpoint: None,
--                requirements: Default::default(),
--            })
--        };
-+        let open = || RegionRequest::Open(open_default_physical_region_request());
-         let close = || RegionRequest::Close(RegionCloseRequest::default());
-         // Fills the metadata cache, which outlives the close.
-         engine
-@@ -1907,4 +1897,114 @@ mod test {
-                 .is_none()
-         );
+     /// Returns the cache file path for the key.
+     fn cache_file_path(&self, key: IndexKey) -> String {
+         cache_file_path(FILE_DIR, key)
      }
-+
-+    /// Returns the physical and logical region counts.
-+    ///
-+    /// The gauges are process-global. Nextest runs each test in its own process, so no other test
-+    /// moves them while a test runs.
-+    fn region_counts() -> (i64, i64) {
-+        (PHYSICAL_REGION_COUNT.get(), LOGICAL_REGION_COUNT.get())
-+    }
-+
-+    async fn batch_open_physical_region(engine: &MetricEngine, physical_region_id: RegionId) {
-+        let responses = engine
-+            .handle_batch_open_requests(
-+                1,
-+                vec![(physical_region_id, open_default_physical_region_request())],
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(responses.len(), 1);
-+        let (region_id, response) = responses.into_iter().next().unwrap();
-+        assert_eq!(region_id, physical_region_id);
-+        response.unwrap();
-+    }
-+
-+    #[tokio::test]
-+    async fn test_region_count_gauges_after_batch_open_and_drop() {
-+        let env = TestEnv::new().await;
-+        let engine = env.metric();
-+        let physical_region_id = env.default_physical_region_id();
-+        let (physical, logical) = region_counts();
-+        env.init_metric_region().await;
-+        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical + 1);
-+        engine
-+            .handle_request(
-+                physical_region_id,
-+                RegionRequest::Close(RegionCloseRequest::default()),
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical);
-+
-+        batch_open_physical_region(&engine, physical_region_id).await;
-+        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical + 1);
-+        // Opening an opened region again must not count it twice.
-+        let opened = region_counts();
-+        batch_open_physical_region(&engine, physical_region_id).await;
-+        assert_eq!(region_counts(), opened);
-+
-+        engine
-+            .set_region_role(physical_region_id, RegionRole::Leader)
-+            .unwrap();
-+        engine
-+            .handle_request(
-+                physical_region_id,
-+                RegionRequest::Drop(RegionDropRequest {
-+                    fast_path: false,
-+                    force: true,
-+                    partial_drop: false,
-+                }),
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(region_counts(), (physical, logical));
-+    }
-+
-+    #[tokio::test]
-+    async fn test_logical_region_count_after_create_close_reopen_and_drop() {
-+        let env = TestEnv::new().await;
-+        let engine = env.metric();
-+        let physical_region_id = env.default_physical_region_id();
-+        let (physical, logical) = region_counts();
-+        env.init_metric_region().await;
-+        let dropped_logical_region_id = RegionId::new(4, 2);
-+        env.create_logical_region(physical_region_id, dropped_logical_region_id)
-+            .await;
-+        assert_eq!(region_counts(), (physical + 1, logical + 2));
-+
-+        engine
-+            .handle_request(
-+                physical_region_id,
-+                RegionRequest::Close(RegionCloseRequest::default()),
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(region_counts(), (physical, logical));
-+
-+        engine
-+            .handle_request(
-+                physical_region_id,
-+                RegionRequest::Open(open_default_physical_region_request()),
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(region_c
+ 
+-    /// Puts a file into the cache index.
+-    ///
+-    /// The `WriteCache` should ensure the file is in the correct path.
++    /// Registers a file already written to its final cache path.
+     async fn put(&self, key: IndexKey, value: IndexValue) {
+-        CACHE_BYTES
+-            .with_label_values(&[key.file_type.metric_label()])
+-            .add(value.file_size.into());
+-        let index = self.memory_index(key.file_type);
+-        index.insert(key, value).await;
+-
+-        // Since files are large items, we run the pending tasks immediately.
+-        index.run_pending_tasks().await;
++        let index = self.index(key.file_type);
++        index.insert(key, value, &self.local_store).await;
++        index.cache.run_pending_tasks().await;
+     }
+ 
+     /// Recovers the index from local store.
+-    async fn recover(&self) -> Result<()> {
++    async fn recover(&self, modified_before: Option<SystemTime>) -> Result<()> {
+         let now = Instant::now();
+         let mut lister = self
+             .local_store
+             .lister_with(FILE_DIR)
+             .await
+             .context(OpenDalSnafu)?;
+-        // Use i64 for total_size to reduce the risk of overflow.
+-        // It is possible that the total size of the cache is larger than i32::MAX.
+-        let (mut total_size, mut total_keys) = (0i64, 0);
+-        let (mut parquet_size, mut puffin_size) = (0i64, 0i64);
++        let (mut total_size, mut total_keys) = (0u128, 0);
+         while let Some(entry) = lister.try_next().await.context(OpenDalSnafu)? {
+-            let meta = entry.metadata();
+-            if !meta.is_file() {
++            if !entry.metadata().is_file() {
+                 continue;
+             }
+             let Some(key) = parse_index_key(entry.name()) else {
+                 continue;
+             };
+ 
+-            let meta = self
+-                .local_store
+-                .stat(entry.path())
+-                .await
+-                .context(OpenDalSnafu)?;
+-            let file_size = meta.content_length() as u32;
+-            let index = self.memory_index(key.file_type);
+-            index.insert(key, IndexValue { file_size }).await;
+-            let size = i64::from(file_size);
+-            total
 ```
 
-**File**: `src/metric-engine/src/engine/bulk_insert.rs` (modified, +4/-17)
+**File**: `src/mito2/src/cache/manifest_cache.rs` (modified, +86/-37)
 ```diff
-@@ -245,16 +245,13 @@ mod tests {
-     use mito2::config::MitoConfig;
-     use mito2::sst::parquet::metadata::MetadataLoader;
-     use mito2::sst::parquet::reader::MetadataCacheMetrics;
--    use store_api::metric_engine_consts::{
--        DATA_SCHEMA_TABLE_ID_COLUMN_NAME, METRIC_ENGINE_NAME, PHYSICAL_TABLE_METADATA_KEY,
--        PRIMARY_KEY_ENCODING,
--    };
-+    use store_api::metric_engine_consts::{DATA_SCHEMA_TABLE_ID_COLUMN_NAME, PRIMARY_KEY_ENCODING};
-     use store_api::mito_engine_options::EXPERIMENTAL_SST_FLOAT_FIELD_ENCODING;
-     use store_api::path_utils::table_dir;
-     use store_api::region_engine::RegionEngine;
-     use store_api::region_request::{
--        PathType, RegionBulkInsertsRequest, RegionCloseRequest, RegionFlushRequest,
--        RegionOpenRequest, RegionPutRequest, RegionRequest,
-+        RegionBulkInsertsRequest, RegionCloseRequest, RegionFlushRequest, RegionPutRequest,
-+        RegionRequest,
-     };
-     use store_api::storage::{RegionId, ScanRequest};
+@@ -28,6 +28,9 @@ use object_store::ObjectStore;
+ use object_store::util::join_path;
+ use snafu::ResultExt;
  
-@@ -572,17 +569,7 @@ mod tests {
-         reopened
-             .handle_request(
-                 physical_region_id,
--                RegionRequest::Open(RegionOpenRequest {
--                    engine: METRIC_ENGINE_NAME.to_string(),
--                    table_dir: TestEnv::default_table_dir(),
--                    path_type: PathType::Bare,
--                    options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
--                        .into_iter()
--                        .collect(),
--                    skip_wal_replay: false,
--                    checkpoint: None,
--                    requirements: Default::default(),
--                }),
-+                RegionRequest::Open(test_util::open_default_physical_region_request()),
-             )
++use crate::cache::cache_size::{
++    disk_cache_bytes_per_unit, disk_cache_metric_bytes, disk_cache_weight,
++};
+ use crate::error::{OpenDalSnafu, Result};
+ use crate::metrics::{CACHE_BYTES, CACHE_HIT, CACHE_MISS};
+ 
+@@ -82,15 +85,18 @@ impl ManifestCache {
+         capacity: u64,
+         ttl: Option<Duration>,
+     ) -> Cache<String, IndexValue> {
+-        let cache_store = local_store;
++        let bytes_per_unit = disk_cache_bytes_per_unit(capacity);
+         let mut builder = Cache::builder()
+             .eviction_policy(EvictionPolicy::lru())
+-            .weigher(|key: &String, value: &IndexValue| -> u32 {
+-                key.len() as u32 + value.file_size
++            .weigher(move |key: &String, value: &IndexValue| {
++                disk_cache_weight(
++                    value.file_size.saturating_add(key.len() as u64),
++                    bytes_per_unit,
++                )
+             })
+-            .max_capacity(capacity)
++            .max_capacity(capacity / bytes_per_unit)
+             .async_eviction_listener(move |key: Arc<String>, value: IndexValue, cause| {
+-                let store = cache_store.clone();
++                let store = local_store.clone();
+                 // Stores files under MANIFEST_DIR.
+                 let file_path = join_path(MANIFEST_DIR, &key);
+                 async move {
+@@ -99,20 +105,11 @@ impl ManifestCache {
+                         // file but updates the metrics as the file is already replaced by users.
+                         CACHE_BYTES
+                             .with_label_values(&[MANIFEST_TYPE])
+-                            .sub(value.file_size.into());
++                            .sub(disk_cache_metric_bytes(value.file_size));
+                         return;
+                     }
+ 
+-                    match store.delete(&file_path).await {
+-                        Ok(()) => {
+-                            CACHE_BYTES
+-                                .with_label_values(&[MANIFEST_TYPE])
+-                                .sub(value.file_size.into());
+-                        }
+-                        Err(e) => {
+-                            warn!(e; "Failed to delete cached manifest file {}", file_path);
+-                        }
+-                    }
++                    delete_cached_manifest(&store, &file_path, value.file_size).await;
+                 }
+                 .boxed()
+             });
+@@ -126,15 +123,29 @@ impl ManifestCache {
+     ///
+     /// The caller should ensure the file is in the correct path.
+     pub(crate) async fn put(&self, key: String, value: IndexValue) {
+-        CACHE_BYTES
+-            .with_label_values(&[MANIFEST_TYPE])
+-            .add(value.file_size.into());
+-        self.index.insert(key, value).await;
++        self.insert(key, value).await;
+ 
+         // Since files can be large items, we run the pending tasks immediately.
+         self.index.run_pending_tasks().await;
+     }
+ 
++    async fn insert(&self, key: String, value: IndexValue) {
++        CACHE_BYTES
++            .with_label_values(&[MANIFEST_TYPE])
++            .add(disk_cache_metric_bytes(value.file_size));
++        if self.index.policy().max_capacity() == Some(0) {
++            // A disabled Moka cache does not notify its eviction listener.
++            delete_cached_manifest(
++                &self.local_store,
++                &self.cache_file_path(&key),
++                value.file_size,
++            )
++            .await;
++        } else {
++            self.index.insert(key, value).await;
++        }
++    }
++
+     /// Gets the index value for the key.
+     pub(crate) async fn get(&self, key: &str) -> Option<IndexValue> {
+         self.index.get(key).await
+@@ -175,29 +186,24 @@ impl ManifestCache {
+             .recursive(true)
+             .await
+             .context(OpenDalSnafu)?;
+-        let (mut total_size, mut total_keys) = (0i64, 0);
++        let (mut total_size, mut total_keys) = (0u128, 0);
+         while let Some(entry) = lister.try_next().await.context(OpenDalSnafu)? {
+             let meta = entry.metadata();
+             if !meta.is_file() {
+                 continue;
+             }
+ 
+-            let meta = self
+-                .local_store
+-                .stat(entry.path())
+-                .await
+-                .context(OpenDalSnafu)?;
+-            let file_size = meta.content_length() as u32;
++            let file_size = match self.local_store.stat(entry.path()).await {
++                Ok(meta) => meta.content_length(),
++                Err(error) if error.kind() == object_store::ErrorKind::NotFound => continue,
++                Err(error) => return Err(error).context(OpenDalSnafu),
++            };
+             let key = entry.path().trim_start_matches(MANIFEST_DIR).to_string();
+             common_telemetry::debug!("Manifest cache recover {}, size: {}", key, file_size);
+-            self.index.insert
+```
+
+**File**: `src/mito2/src/cache/write_cache.rs` (modified, +54/-35)
+```diff
+@@ -447,15 +447,14 @@ impl WriteCache {
+         self.file_cache.remove(index_key).await
+     }
+ 
+-    /// Downloads a file in `remote_path` from the remote object store to the local cache
+-    /// (specified by `index_key`).
++    /// Downloads a file into the write cache and reports whether it fit and was downloaded.
+     pub(crate) async fn download(
+         &self,
+         index_key: IndexKey,
+         remote_path: &str,
+         remote_store: &ObjectStore,
+         file_size: u64,
+-    ) -> Result<()> {
++    ) -> Result<bool> {
+         self.file_cache
+             .download(index_key, remote_path, remote_store, file_size)
+             .await
+@@ -575,7 +574,7 @@ impl WriteCache {
+         );
+ 
+         let index_value = IndexValue {
+-            file_size: bytes_written as _,
++            file_size: bytes_written,
+         };
+         // Register to file cache
+         self.file_cache.put(index_key, index_value).await;
+@@ -1122,48 +1121,59 @@ mod tests {
+         }
+     }
+ 
++    #[rstest::rstest]
++    #[case::fits(ReadableSize::mb(10), true)]
++    #[case::oversized(ReadableSize(32), false)]
++    #[case::disabled_capacity(ReadableSize(0), false)]
+     #[tokio::test]
+-    async fn test_upload_uses_wrapped_remote_store() {
++    async fn test_upload_uses_wrapped_remote_store(
++        #[case] capacity: ReadableSize,
++        #[case] retained: bool,
++    ) {
+         let env = TestEnv::new().await;
+-        let local_store = ObjectStore::new(Memory::default()).unwrap();
++        let dir = create_temp_dir("wrapped-upload-cache");
++        let local_store = new_fs_store(dir.path().to_str().unwrap());
+         let original_store = ObjectStore::new(Memory::default()).unwrap();
+         let target_store = ObjectStore::new(Memory::default()).unwrap();
+         let wrapper = Arc::new(RedirectUploadStoreWrapper {
+             target_store: target_store.clone(),
+             last_op_type: Mutex::new(None),
+         });
+-        let write_cache = WriteCache::new(
+-            local_store.clone(),
+-            ReadableSize::mb(10),
+-            None,
+-            None,
+-            false,
+-            env.get_puffin_manager(),
+-            env.get_intermediate_manager(),
+-            None,
+-        )
+-        .await
+-        .unwrap()
+-        .with_upload_store_wrapper(Some(wrapper.clone()));
++        let write_cache = Arc::new(
++            WriteCache::new(
++                local_store.clone(),
++                capacity,
++                None,
++                None,
++                false,
++                env.get_puffin_manager(),
++                env.get_intermediate_manager(),
++                None,
++            )
++            .await
++            .unwrap()
++            .with_upload_store_wrapper(Some(wrapper.clone())),
++        );
+ 
+         let region_id = RegionId::new(1024, 1);
+         let file_id = FileId::random();
+-        let key = IndexKey::new(region_id, file_id, FileType::Parquet);
+-        let cache_path = write_cache.file_cache.cache_file_path(key);
+-        let upload_path = "wrapped-upload.parquet";
++        let key = IndexKey::new(region_id, file_id, FileType::Series(0));
++        let artifact_dir = crate::sst::location::narthex_series_index_dir("region", file_id);
++        let upload_path = format!("{artifact_dir}part-0.series");
++        let staged_path = WriteCache::narthex_stage(&upload_path);
+         let data = Bytes::from_static(b"wrapped upload data");
+-        local_store.write(&cache_path, data.clone()).await.unwrap();
++        local_store.write(&staged_path, data.clone()).await.unwrap();
+ 
+-        write_cache
+-            .upload(
+-                key,
+-                upload_path,
+-                &original_store,
+-                UploadOptions {
+-                    op_type: OperationType::Compact,
+-                    write_buffer_size: DEFAULT_WRITE_BUFFER_SIZE,
+-                },
+-            )
++        let mut upload = NarthexUpload::new(
++            &write_cache,
++            &original_store,
++            artifact_dir,
++            RegionFileId::new(region_id, file_id),
++            OperationType::Compact,
++            None,
++        );
++        upload
++            .upload_closed(&upload_path, FileType::Series(0))
              .await
              .unwrap();
-```
-
-**File**: `src/metric-engine/src/engine/close.rs` (modified, +0/-3)
-```diff
-@@ -22,7 +22,6 @@ use store_api::storage::RegionId;
  
- use crate::engine::MetricEngineInner;
- use crate::error::{CloseMitoRegionSnafu, Result};
--use crate::metrics::PHYSICAL_REGION_COUNT;
- use crate::utils;
- 
- impl MetricEngineInner {
-@@ -102,8 +101,6 @@ impl MetricEngineInner {
-             .await
-             .context(CloseMitoRegionSnafu { region_id })?;
- 
--        PHYSICAL_REGION_COUNT.dec();
--
-         Ok(0)
-     }
- }
-```
-
-**File**: `src/metric-engine/src/engine/create.rs` (modified, +0/-2)
-```diff
-@@ -50,7 +50,6 @@ use crate::error::{
-     MultipleFieldColumnSnafu, NoFieldColumnSnafu, ParseRegionIdSnafu, PhysicalRegionNotFoundSnafu,
-     Result, SerializeColumnMetadataSnafu, UnexpectedRequestSnafu,
- };
--use crate::metrics::PHYSICAL_REGION_COUNT;
- use crate::utils::{
-     self, append_manifest_info, encode_manifest_info_to_extensions, to_data_region_id,
-     to_metadata_region_id,
-@@ -186,7 +185,6 @@ impl MetricEngineInner {
-         info!(
-             "Created physical metric region {region_id}, primary key encoding={primary_key_encoding}, physical_region_options={physical_region_options:?}"
+@@ -1172,9 +1182,18 @@ mod tests {
+             Some(OperationType::Compact)
          );
--        PHYSICAL_REGION_COUNT.inc();
  
-         // remember this table
-         self.state.write().unwrap().add_physical_region(
+-        assert!(original_store.stat(upload_path).await.is_err());
++        assert!(!local_store.exists(&staged_path).await.unwrap());
++        assert_eq!(write_cache.file_cache.contains_key(&key), retained);
++        assert_eq!(
++            local_store
++                .exists(&write_cache.file_cache.cache_file_path(key))
++                .await
++                .unwrap(),
++            retained
++        );
++        assert!(original_store.stat(&upload_path).await.is_err());
+         assert_eq!(
+-            target_store.read(upload_path).await.unwrap().to_vec(),
++            target_store.read(&upload_path).await.unwrap().to_vec(),
+
 ```
 
-**File**: `src/metric-engine/src/engine/drop.rs` (modified, +0/-3)
+**File**: `src/mito2/src/region/opener.rs` (modified, +7/-11)
 ```diff
-@@ -24,7 +24,6 @@ use crate::engine::MetricEngineInner;
- use crate::error::{
-     CloseMitoRegionSnafu, LogicalRegionNotFoundSnafu, PhysicalRegionBusySnafu, Result,
- };
--use crate::metrics::PHYSICAL_REGION_COUNT;
- use crate::utils;
+@@ -1168,9 +1168,6 @@ impl RegionLoadCacheTask {
+                     WRITE_CACHE_INFLIGHT_DOWNLOAD.inc();
+                     let mut downloaded = false;
+                     for (key, path, size) in &inventory {
+-                        if !file_cache.can_retain(*key, *size) {
+-                            continue;
+-                        }
+                         match file_cache
+                             .download_if_absent(*key, path, layer.object_store(), *size)
+                             .await
+@@ -1275,20 +1272,18 @@ impl RegionLoadCacheTask {
  
- impl MetricEngineInner {
-@@ -141,8 +140,6 @@ impl MetricEngineInner {
-             .await
-             .with_context(|_| CloseMitoRegionSnafu { region_id })?;
- 
--        PHYSICAL_REGION_COUNT.dec();
--
-         // Update engine state
-         self.state
-             .write()
-```
-
-**File**: `src/metric-engine/src/engine/open.rs` (modified, +2/-9)
-```diff
-@@ -35,7 +35,6 @@ use crate::error::{
-     BatchOpenMitoRegionSnafu, CleanUpMitoRegionSnafu, InvalidRequestSnafu, MitoReadOperationSnafu,
-     NoOpenRegionResultSnafu, OpenMitoRegionSnafu, PhysicalRegionNotFoundSnafu, Result,
- };
--use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
- use crate::utils;
- 
- impl MetricEngineInner {
-@@ -251,7 +250,6 @@ impl MetricEngineInner {
-                 .write()
-                 .unwrap()
-                 .remove_physical_region(region_id)?;
--            PHYSICAL_REGION_COUNT.dec();
-         }
- 
-         Ok(data_region_response.affected_rows)
-@@ -379,7 +377,6 @@ impl MetricEngineInner {
-             .context(BatchOpenMitoRegionSnafu {})?;
- 
-         info!("Opened physical metric region {region_id}");
--        PHYSICAL_REGION_COUNT.inc();
- 
-         Ok(0)
-     }
-@@ -439,9 +436,7 @@ impl MetricEngineInner {
-                 time_index_unit,
-             );
-             // recover logical regions
--            for logical_region_id in &logical_regions {
--                state.add_logical_region(physical_region_id, *logical_region_id);
--            }
-+            state.add_logical_regions(physical_region_id, logical_regions.iter().copied());
-         }
- 
-         // Covers every registered logical region, not only those with cached columns: a fill for
-@@ -474,7 +469,7 @@ impl MetricEngineInner {
-         }
- 
-         let mut opened_logical_region_ids = Vec::new();
--        // The `recover_states` may be called multiple times, we only count the logical regions
-+        // The `recover_states` may be called multiple times, we only return the logical regions
-         // that are opened for the first time.
-         for logical_region_id in logical_regions {
-             if self
-@@ -486,8 +481,6 @@ impl MetricEngineInner {
+         let mut remaining = files_to_download.into_iter();
+         while let Some((index_key, file_size, _max_timestamp, path, _pin)) = remaining.next() {
+-            let current_size = file_cache.puffin_cache_size();
+-            let capacity = file_cache.puffin_cache_capacity();
+             let region_state = region.state();
+             if !can_load_cache(region_state) {
+                 info!(
+-                    "Stopping index cache by state: {:?}, region: {}, current_size: {}, capacity: {}",
+-                    region_state, region_id, current_size, capacity
++                    "Stopping index cache preload by state: {:?}, region: {}",
++                    region_state, region_id
+                 );
+                 CACHE_FILL_PENDING_FILES.sub((remaining.len() + 1) as i64);
+                 break;
              }
+ 
+             // Checks if adding this file would exceed capacity
+-            if file_size > capacity.saturating_sub(current_size) {
++            if !file_cache.can_preload(index_key, file_size) {
+                 files_skipped_for_capacity += 1;
+                 CACHE_FILL_PENDING_FILES.dec();
+                 continue;
+@@ -1298,23 +1293,23 @@ impl RegionLoadCacheTask {
+                 .download(index_key, &path, object_store, file_size)
+                 .await
+             {
+-                Ok(_) => {
++                Ok(true) => {
+                     debug!(
+                         "Downloaded index file to write cache, region: {}, file_id: {}",
+                         region_id, index_key.file_id
+                     );
+                     files_downloaded += 1;
+                     CACHE_FILL_DOWNLOADED_FILES.inc_by(1);
+-                    CACHE_FILL_PENDING_FILES.dec();
+                 }
++                Ok(false) => files_skipped_for_capacity += 1,
+                 Err(e) => {
+                     warn!(
+                         e; "Failed to download index file to write cache, region: {}, file_id: {}",
+                         region_id, index_key.file_id
+                     );
+-                    CACHE_FILL_PENDING_FILES.dec();
+                 }
+             }
++            CACHE_FILL_PENDING_FILES.dec();
          }
  
--        LOGICAL_REGION_COUNT.add(opened_logical_region_ids.len() as i64);
--
-         Ok(opened_logical_region_ids)
-     }
- }
+         info!(
+@@ -1945,6 +1940,7 @@ mod tests {
+     #[rstest::rstest]
+     #[case::known_size(7, true)]
+     #[case::unknown_size(0, false)]
++    #[case::exceeds_budget(1024 * 1024, false)]
+     #[tokio::test]
+     async fn test_preload_column_only_index(
+         #[case] index_file_size: u64,
 ```
 
-**File**: `src/metric-engine/src/engine/state.rs` (modified, +15/-23)
+**File**: `src/mito2/src/sst/parquet/push_decoder.rs` (modified, +5/-19)
 ```diff
-@@ -27,7 +27,7 @@ use store_api::storage::RegionId;
- use crate::engine::options::PhysicalRegionOptions;
- use crate::engine::region_metadata::LogicalColumns;
- use crate::error::{PhysicalRegionNotFoundSnafu, Result};
--use crate::metrics::LOGICAL_REGION_COUNT;
-+use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
- use crate::utils::to_data_region_id;
- 
- pub struct PhysicalRegionState {
-@@ -122,9 +122,11 @@ impl PhysicalRegionState {
- /// Internal states of metric engine
- #[derive(Default)]
- pub(crate) struct MetricEngineState {
--    /// Physical regions states.
-+    /// States of the opened physical regions, counted by [`PHYSICAL_REGION_COUNT`] as they are
-+    /// added and removed.
-     physical_regions: HashMap<RegionId, PhysicalRegionState>,
--    /// Mapping from logical region id to physical region id.
-+    /// Mapping from opened logical region id to physical region id, counted by
-+    /// [`LOGICAL_REGION_COUNT`] as they are added and removed.
-     logical_regions: HashMap<RegionId, RegionId>,
-     /// Cache for the column metadata of logical regions.
-     /// The column order is the same with the order in the metadata, which is
-@@ -142,7 +144,7 @@ impl MetricEngineState {
-         time_index_unit: TimeUnit,
-     ) {
-         let physical_region_id = to_data_region_id(physical_region_id);
--        self.physical_regions.insert(
-+        let previous = self.physical_regions.insert(
-             physical_region_id,
-             PhysicalRegionState::new(
-                 physical_columns,
-@@ -151,6 +153,9 @@ impl MetricEngineState {
-                 time_index_unit,
-             ),
+@@ -129,15 +129,8 @@ impl SstParquetRangeFetcher {
+                         self.region_file_id.file_id(),
+                         FileType::Parquet,
+                     );
+-                    let files = cache.file_cache();
+-                    if files.get(key).await.is_some() {
+-                        // The write-cache index uses u32 sizes, so stat the actual
+-                        // file instead. Eviction or local I/O failure falls back below.
+-                        if let Ok(meta) =
+-                            files.local_store().stat(&files.cache_file_path(key)).await
+-                        {
+-                            return Ok(meta.content_length());
+-                        }
++                    if let Some(value) = cache.file_cache().get(key).await {
++                        return Ok(value.file_size);
+                     }
+                 }
+                 Ok(self
+@@ -735,14 +728,7 @@ mod tests {
+         file.seek(SeekFrom::Start(offset)).unwrap();
+         file.write_all(b"page").unwrap();
+         drop(file);
+-        files
+-            .put(
+-                key,
+-                IndexValue {
+-                    file_size: size as u32,
+-                },
+-            )
+-            .await;
++        files.put(key, IndexValue { file_size: size }).await;
+         let remote = ObjectStore::new(Memory::default()).unwrap();
+         let strategy = CacheStrategy::EnableAll(Arc::new(
+             CacheManager::builder()
+@@ -765,8 +751,8 @@ mod tests {
+             vec![Bytes::from_static(b"page")]
          );
-+        if previous.is_none() {
-+            PHYSICAL_REGION_COUNT.inc();
-+        }
-     }
  
-     /// # Panic
-@@ -183,11 +188,13 @@ impl MetricEngineState {
-     ) {
-         let physical_region_id = to_data_region_id(physical_region_id);
-         let state = self.physical_regions.get_mut(&physical_region_id).unwrap();
-+        let previous_len = self.logical_regions.len();
-         for logical_region_id in logical_region_ids {
-             state.logical_regions.insert(logical_region_id);
-             self.logical_regions
-                 .insert(logical_region_id, physical_region_id);
-         }
-+        LOGICAL_REGION_COUNT.add((self.logical_regions.len() - previous_len) as i64);
-     }
- 
-     pub fn invalid_logical_regions_cache(
-@@ -199,23 +206,6 @@ impl MetricEngineState {
-         }
-     }
- 
--    /// # Panic
--    /// if the physical region does not exist
--    pub fn add_logical_region(
--        &mut self,
--        physical_region_id: RegionId,
--        logical_region_id: RegionId,
--    ) {
--        let physical_region_id = to_data_region_id(physical_region_id);
--        self.physical_regions
--            .get_mut(&physical_region_id)
--            .unwrap()
--            .logical_regions
--            .insert(logical_region_id);
--        self.logical_regions
--            .insert(logical_region_id, physical_region_id);
--    }
--
-     /// Replace the logical columns of the logical region with given columns.
-     pub fn set_logical_columns(&mut self, logical_region_id: RegionId, columns: LogicalColumns) {
-         self.logical_columns.insert(logical_region_id, columns);
-@@ -271,13 +261,14 @@ impl MetricEngineState {
-             })?
-             .logical_regions;
- 
--        LOGICAL_REGION_COUNT.sub(logical_regions.len() as i64);
--
-+        let previous_len = self.logical_regions.len();
-         for logical_region in logical_regions {
-             self.logical_regions.remove(logical_region);
-             self.logical_columns.remove(logical_region);
-         }
-+        LOGICAL_REGION_COUNT.sub((previous_len - self.logical_regions.len()) as i64);
-         self.physical_regions.remove(&physical_region_id);
-+        PHYSICAL_REGION_COUNT.dec();
-         Ok(())
-     }
- 
-@@ -288,6 +279,7 @@ impl MetricEngineState {
-                 region_id: logical_region_id,
-             },
-         )?;
-+        LOGICAL_REGION_COUNT.dec();
- 
-         self.physical_regions
-             .get_mut(&physical_region_id)
+-        // Keep the stale index entry but remove its file; a fresh fetcher must stat remote.
+-        std::fs::remove_file(&path).unwrap();
++        // Once the entry is evicted, a fresh fetcher gets the size from remote.
++        files.remove(key).await;
+         remote
+             .write("remote.parquet", b"remote".as_slice())
+             .await
 ```
 
-**File**: `src/metric-engine/src/test_util.rs` (modified, +16/-0)
+---
+
+### Incident Patch 3: `9877c5e9` (2026-12-12)
+**Commit Message**: docs: tighten the release-note skill and fix stale native PromQL scope docs (#11152)
+
+* docs: tighten the release-note skill and fix stale native PromQL scope docs
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* docs(skills): group release-note highlights by theme and list other features
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* docs(skills): limit a release-note rewrite to releases published before it
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+**File**: `.agents/skills/greptimedb-release-note/SKILL.md` (modified, +59/-15)
 ```diff
-@@ -360,6 +360,22 @@ pub fn alter_logical_region_add_tag_columns(
-     }
- }
+@@ -37,6 +37,12 @@ tags (e.g. `v1.3.0-alpha.1-3c0e2a8d5-20260928-1790639248`).
+   v1.2 a `.0` tag sits on `release/vX.Y`, not on `main`.
+ Double-check with the user.
  
-+/// Returns a [RegionOpenRequest] that opens the physical region with
-+/// [`TestEnv::default_table_dir`] as its table directory.
-+pub fn open_default_physical_region_request() -> RegionOpenRequest {
-+    RegionOpenRequest {
-+        engine: METRIC_ENGINE_NAME.to_string(),
-+        table_dir: TestEnv::default_table_dir(),
-+        path_type: PathType::Bare,
-+        options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
-+            .into_iter()
-+            .collect(),
-+        skip_wal_replay: false,
-+        checkpoint: None,
-+        requirements: Default::default(),
-+    }
-+}
++When rewriting a published release, consider only releases published before the target
++(`gh release list --json tagName,publishedAt`). This applies to every "previous", "latest",
++and "published" release in §2 and §3: the base tag, the shipped-PR subtraction set, and the
++compare link. Otherwise a later tag becomes the base (`v1.3.0-beta.2..v1.3.0-beta.1` is
++empty), or PRs that later patches backported are subtracted.
 +
- /// Generate a [RegionCreateRequest] for logical region.
- /// Only need to specify tag column's name
- pub fn create_logical_region_request(
+ ## 3. Pick the range and generate
+ 
+ For every release type, use the release tag's commit as `<tip>` when the tag exists.
+@@ -184,6 +190,20 @@ because no parser matches them; move a user-facing `build(deps)` fix to Bug Fixe
+ Miscellaneous Tasks. Keep each bullet list free of blank lines; a blank line turns it into a
+ loose list that renders with different spacing.
+ 
++### Trim the list to what users and operators read
++The published list keeps only `🚀 Features`, `🐛 Bug Fixes`, `⚡ Performance` and `🛡️ Security`
++(plus `◀️ Revert` when a reverted change had shipped). Before deleting the other groups
++(Refactor, Documentation, Styling, Testing, Miscellaneous Tasks), move any of their bullets
++that change user-visible behavior, configuration, or compatibility (often `refactor!:`) into
++Features or Bug Fixes. Inside the kept groups, drop bullets whose scope is `ci`, `test`,
++`bench` or `fuzz`. Do not rewrite PR titles. Leave `### Breaking changes` in place; §6
++resolves it. End the list with a compare link:
++`**Full changelog**: https://github.com/GreptimeTeam/greptimedb/compare/<prev-tag>...vX.Y.Z`,
++where `<prev-tag>` is the previous version from §2; for a first pre-release, use the newest
++published `vX.(Y-1).*` tag. The compare view may list PRs the note subtracted; that is fine.
++Trim after computing the contributor sections (§4) and after the §5 cross-check, so authors
++of trimmed PRs keep their credit.
++
+ ## 4. Rebuild contributor sections after subtracting
+ 
+ `cliff` computes `New Contributors` / `All Contributors` over the full range, so after removing
+@@ -192,7 +212,7 @@ lines, recompute from the **remaining** commit bullets:
+   lines (drop bots like `dependabot[bot]`).
+ - **New Contributors** = drop any entry whose first-contribution PR was removed (their only
+   in-range PR shipped in a patch).
+-Do this in the same script that subtracts the PRs.
++Do this in the same script that subtracts the PRs, before trimming groups (§3).
+ 
+ When the bullets are built by hand (§3 (b), pre-releases), `git cliff` computes no New
+ Contributors, and GitHub's generated notes don't either (they only see the backport PRs). An
+@@ -211,24 +231,42 @@ ships.
+ 
+ ## 5. Verify
+ 
+-Cross-check the result against `git log <base>..<tip>`: no subtracted PR remains, and no
+-genuine new PR was dropped. Optionally drop the mechanical `chore: bump version to vX.Y.Z`
+-line (ask the user; some prefer to keep it).
++Before trimming (§3), cross-check the result against `git log <base>..<tip>`: no
++subtracted PR remains, and no genuine new PR was dropped.
+ 
+ ## 6. Human-curated sections (insert after the `Release date:` line)
+ 
+ Write concise, factual English. Rank changes by their impact and explain what changed,
+ why it matters, and any required action. Verify claims against the release's PRs, code,
+ and documentation; preserve their conditions and limitations.
+ 
+-- **Short intro** — summarize the release in one or two sentences.
+-- **`### 👍 Highlights`** — select the most consequential changes, including new features,
+-  correctness, security, performance, and substantial architectural improvements. Internal changes can
+-  be highlights when their technical significance or benefit is supported by evidence;
+-  change size alone is not a reason to feature them. Explain enough of the mechanism to
+-  make the benefit clear, without turning the note into an implementation walkthrough.
+-  Keep related changes together and distinguish shipped benefits from future possibilities.
+-  Include usage examples only when needed, and verify them against the released version.
++Write for someone deciding whether to upgrade, not for the PR reviewers. Avoid internal
++names (SST, Puffin, flat range, Narthex, manifest, region worker) unless the reader acts on
++them; name the user-visible effect instead. Each fact appears in one curated section only.
++
++- **Short intro** — at most two sentences: what this release is for and the two or three
++  biggest changes. Do not list every highlight. For a pre-release, the second sentence asks
++  readers to try it; the feedback links live in `### Try it`.
++- **Pick highlights with the user first** (minor releases and pre-releases). Group the PRs
++  left after subtraction, before trimming, into clusters by user-facing area and list the
++  candidate clusters (PR count, one-line benefit, whether the feature is enabled, documented,
++  or st
+```
+
+**File**: `AGENTS.md` (modified, +6/-0)
+```diff
+@@ -161,6 +161,12 @@ install it as described in [`.agents/README.md`](.agents/README.md).
+    onto each target branch and opens a backport PR automatically; on conflicts
+    it aborts and files an issue for a manual backport.
+ 
++## Release notes
++
++Generate every release note, and every rewrite of a published one, with the
++`greptimedb-release-note` skill from the latest `main`, not a personal skill of
++the same purpose and not by hand.
++
+ ## More
+ 
+ - Agent skills and resources: [`.agents/`](.agents/) (see [`.agents/README.md`](.agents/README.md))
+```
+
+**File**: `config/config.md` (modified, +1/-1)
+```diff
+@@ -409,7 +409,7 @@
+ | `meta_client.metadata_cache_ttl` | String | `10m` | TTL of the metadata cache. |
+ | `meta_client.metadata_cache_tti` | String | `5m` | -- |
+ | `query` | -- | -- | The query engine options. |
+-| `query.experimental_native_promql` | Bool | `false` | Enable experimental native PromQL execution for compatible standalone queries.<br/>Requires in-process region transport. This is the engine-wide default: a<br/>session SET query.experimental_native_promql = true or a per-request<br/>query.experimental_native_promql option overrides it, in that order.<br/>Default: false |
++| `query.experimental_native_promql` | Bool | `false` | Enable experimental native PromQL execution for compatible queries.<br/>This is the engine-wide default: a session<br/>SET query.experimental_native_promql = true or a per-request<br/>query.experimental_native_promql option overrides it, in that order.<br/>Default: false |
+ | `query.parallelism` | Integer | `0` | Parallelism of the query engine.<br/>Default to 0, which means the number of CPU cores. |
+ | `query.allow_query_fallback` | Bool | `false` | Whether to allow query fallback when push down optimize fails.<br/>Default to false, meaning when push down optimize failed, return error msg |
+ | `query.memory_pool_size` | String | 0 | Memory pool size for query execution operators (aggregation, sorting, join).<br/>Supports absolute size (e.g., "4GB", "8GB") or percentage of system memory (e.g., "30%").<br/>Setting it to 0 disables the limit. Defaults to 0 (unlimited); this example sets it to `50%`.<br/>When this limit is reached, queries will fail with ResourceExhausted error.<br/>This pool applies to operators on this frontend. Datanodes use their own query<br/>pools for local operators and internal series merges during table scans. |
+```
+
+**File**: `config/frontend.example.toml` (modified, +3/-3)
+```diff
+@@ -402,9 +402,9 @@ metadata_cache_tti = "5m"
+ ## The query engine options.
+ [query]
+ 
+-## Enable experimental native PromQL execution for compatible standalone queries.
+-## Requires in-process region transport. This is the engine-wide default: a
+-## session SET query.experimental_native_promql = true or a per-request
++## Enable experimental native PromQL execution for compatible queries.
++## This is the engine-wide default: a session
++## SET query.experimental_native_promql = true or a per-request
+ ## query.experimental_native_promql option overrides it, in that order.
+ ## Default: false
+ #+ experimental_native_promql = false
+```
+
+**File**: `src/promql/AGENTS.md` (modified, +2/-2)
+```diff
+@@ -21,8 +21,8 @@ functions, vector matching and extension operators. Statement planning lives in
+ 
+ ## Native execution boundary
+ 
+-Native PromQL is an experimental, standalone evaluation route alongside the
+-existing DataFusion PromQL path. A region may supply multiple scan partitions.
++Native PromQL is an experimental evaluation route alongside the existing
++DataFusion PromQL path, in standalone and distributed deployments. A region may supply multiple scan partitions.
+ Where a boundary must answer one logical series once, `SeriesRepartitionExec`
+ merges that identity's fragments and recomputes a single close for it. A table
+ partitioned on a non-tag column splits series across regions; the planner reads
+```
+
+**File**: `src/query/src/options.rs` (modified, +1/-2)
+```diff
+@@ -166,8 +166,7 @@ pub struct QueryOptions {
+     /// - `fair`: Fair divides memory available after unspillable reservations
+     ///   evenly among spillable reservations and may trigger earlier spills.
+     pub experimental_memory_pool_policy: QueryMemoryPoolPolicy,
+-    /// Enables the experimental native PromQL execution path for compatible queries. This
+-    /// path currently applies only to standalone queries using in-process region transport.
++    /// Enables the experimental native PromQL execution path for compatible queries.
+     ///
+     /// This is the engine-wide default. A session `SET query.experimental_native_promql = true`
+     /// or a per-request `query.experimental_native_promql` option overrides it, in that order, so
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11167** (2026-12-13): fix(operator): drop exemplars whose source cannot be resolved instead of failing the batch (@dayan02dev)
+- **PR #11152** (2026-12-12): docs: tighten the release-note skill and fix stale native PromQL scope docs (@killme2008)
 - **PR #11137** (2026-12-11): fix(gc): fail route discovery instead of silently skipping a table (@discord9)
 - **PR #11133** (2026-12-11): fix: skip GC tables whose route can't be read and unstick one-window flow retries (@killme2008)
 - **PR #11129** (2026-12-11): feat(meta)!: negotiate admin responses and remove gRPC-port admin routes (@WenyXu)
 - **PR #11126** (2026-12-11): perf: skip unread time index and internal columns in unordered scans (@killme2008)
-- **PR #11125** (2026-12-11): fix(mito2): keep encoded SSTs after ambiguous flush commits (@evenyag)
-- **PR #11124** (closed): perf(mito2): read fewer bytes on cold parquet scans (@killme2008)
 
 ---
 
@@ -2928,33 +2917,87 @@ inserts and removals apply the change in the logical region map
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta-srv): check procedure manager readiness before admitting region migrations
+## X. operator): drop exemplars whose source cannot be resolved instead of failing the
 
 **RULE**:
-When implementing operations in `src/meta-srv/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/operator/src/insert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9aef3c17`: meta-srv): check procedure manager readiness before admitting region migrations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc2e1c1c`: operator): drop exemplars whose source cannot be resolved instead of failing the batch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta-srv/AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/operator/src/insert.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  attempts count as a refusal. New submissions return `RetryLater` until
-  procedure recovery finishes, so recovered migrations reclaim their tracker
-  slots first.
+    ///
+    /// Exemplars whose source cannot be resolved, or whose inherited tags the destination
+    /// lacks, are dropped instead of failing the batch. Drops are counted only once the
+    /// write succeeds, so a client retrying a failed request does not count them again. When
+    /// the output carries write completions, as confirmed writes do, the drops are counted
+    /// once those completions are awaited and report no error.
+        mut exemplars: ExemplarBatch,
+            return meter_empty_exemplar_write(&ctx).await;
+        let mut drops = ExemplarDrops {
+            unresolved_source: exemplars
+                .retain(|exemplar| resolved_table_ids.contains_key(exemplar.metric.as_ref())),
+            missing_destination_tag: 0,
+        };
+        if exemplars.is_empty() {
+            return Ok(drops.record_on_success(meter_empty_exemplar_write(&ctx).await?));
+        }
+        let missing_tags = exemplars
+            .distinct_tags()
+            .iter()
+            .filter(|tag| !destination.meta.schema.contains_column(tag.as_str()))
+            .cloned()
+            .collect::<BTreeSet<_>>();
+        if !missing_tags.is_empty() {
+            debug!(
+                "D
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  attempts count as a refusal.
+        exemplars: ExemplarBatch,
+            let catalog = ctx.current_catalog();
+            let schema = ctx.current_schema();
+            let metered = InstantAndNormalInsertRequests::default();
+            let write_cost = write_meter!(
+                catalog,
+                schema.clone(),
+                metered,
+                ctx.write_rows_to_admit(catalog, &schema, 0),
+                ctx.channel() as u8
+            )
+            .await
+            .context(WriteRejectedSnafu)?;
+            return Ok(Output::new(
+                OutputData::AffectedRows(0),
+                OutputMeta::new_with_cost(write_cost as _),
+            ));
+        self.execute_exemplar_write(
+            exemplars,
+            resolved_table_ids,
+            destination,
+            !instant_table_ids.is_empty(),
+            ctx,
+        )
+        .await
+                let table = self
+                    .with_context(|| InvalidInsertRequestSnafu {
+                        reason: format!(
+                            "exemplar source {name} must be an existing logical metric-engine table"
+                        ),
+                    })?;
+            ensure!(
+                inf
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9aef3c17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc2e1c1c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

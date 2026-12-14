@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T01:49:18.136Z",
+  "last_updated": "2026-12-14T02:00:44.376Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1520,14 +1520,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-community-gpt2",
-      "content_hash": "72104504981c1f351ef9ce5982dcfccdeaa09ab6dc0c5b9c7f65d0db5c84440d",
-      "verified_at": "2026-12-12T06:07:50.152Z",
+      "content_hash": "332d96e2c5836ab7ad6aeb85be37e07b036185110a37ea4eeae6974c0d76e8f6",
+      "verified_at": "2026-12-14T02:00:26.598Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T06:07:50.152Z"
+      "last_updated": "2026-12-14T02:00:26.598Z"
     },
     "Qwen/Qwen3-VL-8B-Instruct": {
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "2c0dcabeddc1b801059219c909e5d09b349f8deaab1f14cee79b74f9058a75f3",
-      "verified_at": "2026-12-13T15:36:05.714Z",
+      "content_hash": "197509ba8c3fe5abaa8366f55d4755efa382b449dcb24f0b43f8d2fe1c1263c4",
+      "verified_at": "2026-12-14T02:00:44.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T15:36:05.714Z"
+      "last_updated": "2026-12-14T02:00:44.375Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "09e8d6881e12e73b92c99e994e4a94dcd6491145de688601ae3155de945716fd",
-      "verified_at": "2026-12-12T06:08:05.677Z",
+      "content_hash": "f17b734cba2a2c94cfaa4e7ce6cea94202b2da6c83e00eb75904f515deddc1bd",
+      "verified_at": "2026-12-14T02:00:43.082Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T06:08:05.677Z"
+      "last_updated": "2026-12-14T02:00:43.082Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -9576,14 +9576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-ani-animeko",
-      "content_hash": "64cf96978143f9cc1d9f21b762a052fc0209efe8464765fe3ff6d0ca30c90dfe",
-      "verified_at": "2026-12-12T05:57:33.831Z",
+      "content_hash": "d9e380074d0605e13814a9dc9f57f365a8da94d4f46d33194d500f90807a1cda",
+      "verified_at": "2026-12-14T02:00:34.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:57:33.831Z"
+      "last_updated": "2026-12-14T02:00:34.640Z"
     },
     "k3s-io/k3s": {
       "repository": "k3s-io/k3s",

@@ -18800,3 +18800,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-14T01:37:34.277Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `6ba07141` | Multi-dimensional audit evidence | 2026-12-14T01:37:35.904Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-14T01:49:18.119Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-14T02:00:26.589Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `240f7aeb` | Multi-dimensional audit evidence | 2026-12-14T02:00:34.631Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bc2e1c1c` | Multi-dimensional audit evidence | 2026-12-14T02:00:43.073Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2e30688d` | Multi-dimensional audit evidence | 2026-12-14T02:00:44.366Z |

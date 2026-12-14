@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "d22d4074",
+  "source_version": "2e30688d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-13T15:36:06.032Z",
+  "timestamp": "2026-12-14T02:00:44.712Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d22d4074`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-13T15:36:06.032Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2e30688d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T02:00:44.712Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `d22d4074`)
+- **Target Repository**: `dathere/qsv` (Commit: `2e30688d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T15:36:04.213Z  
+> **Harvest Timestamp**: 2026-12-14T02:00:42.684Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4003 stars
+- **Stars / Engagement**: 4004 stars
 
 ---
 
@@ -2290,476 +2290,410 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d22d4074` (2026-12-13)
-**Commit Message**: deps: bump jsonschema to 0.66
+### Incident Patch 1: `2e30688d` (2026-12-14)
+**Commit Message**: fix(validate): stream the JSON Schema error report instead of holding it in memory (#5198)
 
-Also pulls in referencing 0.66 and fancy-regex 0.21 (jsonschema's
-`pattern` engine). The 0.66 breaking changes are confined to the
-canonicalization/`covers` API, which qsv does not use.
+* fix(validate): stream the JSON Schema error report instead of holding it in memory
 
-No measurable validate perf change (1M-row NYC 311, 41 required
-columns, 11 enums: within +/-1% across default threads, --jobs 1 and
-the all-invalid error path) - the enum/const speedup only applies to
-array/object members, and CSV cells are always scalars.
+validate collected every error message in a Vec<String> and wrote
+<input>.validation-errors.tsv only after the run, so on an error-heavy
+file memory grew with the file (1M all-invalid rows: ~233 MB of
+messages).
 
-**File**: `Cargo.lock` (modified, +15/-18)
+Write each invalid row's errors as it is consumed, into a sibling temp
+that is renamed into place where the report used to be written. The
+temp is opened at the first invalid row, so an all-valid run still
+leaves an earlier report untouched, and a run that aborts drops the temp
+and leaves an earlier report intact instead of a partial one. On unix
+the temp is created 0666 & !umask, the mode File::create gave the
+report before (tempfile's own default is 0600).
+
+The RFC 4180 mode's report is unchanged: it only holds ragged rows.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): stream the validate error report (#5198)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(validate): keep a replaced error report's mode
+
+File::create truncated an existing .validation-errors.tsv
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -108,9 +108,9 @@ dependencies = [
+@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
  
- [[package]]
- name = "actix-service"
--version = "2.0.3"
-+version = "2.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
-+checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
- dependencies = [
-  "futures-core",
-  "pin-project-lite",
-@@ -2635,9 +2635,9 @@ dependencies = [
+ - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
++- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+ - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
  
- [[package]]
- name = "fancy-regex"
--version = "0.20.2"
-+version = "0.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
-+checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
- dependencies = [
-  "bit-set 0.8.0",
-  "regex-automata",
-@@ -4217,16 +4217,15 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema"
--version = "0.65.0"
-+version = "0.66.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
-+checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
- dependencies = [
-  "ahash",
-  "bytecount",
-  "data-encoding",
-  "email_address",
-- "fancy-regex 0.20.2",
-- "getrandom 0.3.4",
-+ "fancy-regex 0.21.0",
-  "idna",
-  "itoa",
-  "jsonschema-graph",
-@@ -4249,9 +4248,9 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema-graph"
--version = "0.65.0"
-+version = "0.66.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
-+checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
- dependencies = [
-  "ahash",
-  "jsonschema-value",
-@@ -4261,22 +4260,21 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema-regex"
--version = "0.65.0"
-+version = "0.66.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
-+checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
- dependencies = [
-  "regex-syntax",
- ]
- 
- [[package]]
- name = "jsonschema-value"
--version = "0.65.0"
-+version = "0.66.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
-+checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
- dependencies = [
-  "ahash",
-  "bytecount",
-- "getrandom 0.3.4",
-  "memchr",
-  "num-traits",
-  "serde_json",
-@@ -7723,13 +7721,12 @@ dependencies = [
- 
- [[package]]
- name = "referencing"
--version = "0.65.0"
-+version = "0.66.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
-+checksum = "859a03ebaea08f572668950b18f81bfa8e7f1065bf81fb18ade96a3b6c2dd533"
- dependencies = [
-  "ahash",
-  "fluent-uri",
-- "getrandom 0.3.4",
-  "hashbrown 0.17.1",
-  "itoa",
-  "micromap",
+ - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `src/cmd/validate.rs` (modified, +102/-11)
 ```diff
-@@ -267,7 +267,7 @@ jaq-std = "3"
- # not used directly: compiles in jiff's bundled tzdb so minijinja-contrib's datetime filters
- # can fall back to it for zone names missing from the OS database (minijinja#1008)
- jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
--jsonschema = { version = "0.65", features = [
-+jsonschema = { version = "0.66", features = [
-     "idna",
-     "resolve-file",
-     "resolve-http",
+@@ -2388,7 +2388,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+     let batch_size = util::optimal_batch_size(&rconfig, args.flag_batch, num_jobs);
+     let mut batch = Vec::with_capacity(batch_size);
+     let mut batch_validation_results: Vec<Option<Vec<FieldError>>> = Vec::with_capacity(batch_size);
+-    let mut validation_error_messages: Vec<String> = Vec::with_capacity(50);
++    // opened at the first invalid row, so an all-valid run leaves an earlier report untouched
++    let mut error_report: Option<ErrorReport> = None;
+     let mut sarif_results: Option<Vec<SarifResult>> = args.flag_sarif.as_ref().map(|_| Vec::new());
+     let mut sarif_truncated = false;
+     let sarif_max_results = match args.flag_sarif_max_results {
+@@ -2545,15 +2546,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+             // the row number is always the last appended field, regardless of raggedness
+             // safety: row number was appended via itoa, so it is always valid ASCII
+             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
+-            // there can be multiple validation errors for a single record,
+-            // squash them into one String with linebreaks
+-            validation_error_messages.push(
+-                field_errors
+-                    .iter()
+-                    .map(|fe| format!("{row_number_string}\t{}\t{}", fe.field, fe.message))
+-                    .collect::<Vec<_>>()
+-                    .join("\n"),
+-            );
++            let report = match error_report.as_mut() {
++                Some(report) => report,
++                None => error_report.insert(ErrorReport::create(&output_base)?),
++            };
++            report.write_row(row_number_string, &field_errors)?;
+             if let Some(sarif_results) = sarif_results.as_mut() {
+                 if sarif_results.len() == sarif_max_results {
+                     sarif_truncated = true;
+@@ -2649,7 +2646,9 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+ 
+         let input_path = output_base;
+ 
+-        write_error_report(&input_path, validation_error_messages)?;
++        if let Some(report) = error_report {
++            report.install()?;
++        }
+ 
+         let valid_suffix = args.flag_valid.unwrap_or_else(|| "valid".to_string());
+         let invalid_suffix = args.flag_invalid.unwrap_or_else(|| "invalid".to_string());
+@@ -3439,6 +3438,98 @@ fn split_invalid_records(
+     Ok(())
+ }
+ 
++/// The `.validation-errors.tsv` report of a JSON Schema run, streamed to a sibling temp as rows
++/// fail and renamed into place by `install` once the run gets that far. Its messages are never
++/// all held in memory, and a run that aborts leaves an earlier report as it was rather than a
++/// partial one: the temp is removed when this is dropped uninstalled.
++struct ErrorReport {
++    wtr:  BufWriter<tempfile::NamedTempFile>,
++    dest: PathBuf,
++}
++
++impl ErrorReport {
++    fn create(output_base: &str) -> CliResult<Self> {
++        let mut dest = PathBuf::from(format!("{output_base}.validation-errors.tsv"));
++        // File::create wrote through a symlinked report; replace its target, not the link
++        if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) {
++            dest = match std::fs::canonicalize(&dest) {
++                Ok(target) => target,
++                // dangling: File::create would have created the target
++                Err(_) => {
++                    let target = std::fs::read_link(&dest)?;
++                    dest.parent().unwrap_or_else(|| Path::new("")).join(target)
++                },
++            };
++        }
++        // File::create refused a report it couldn't write (e.g. read-only); so must we, rather
++        // than rename over it. Opening for write without truncating leaves its contents alone.
++        if let Err(e) = std::fs::OpenOptions::new().write(true).open(&dest)
++            && e.kind() != std::io::ErrorKind::NotFound
++        {
++            return Err(e.into());
++        }
++        let dir = dest
++            .parent()
++            .filter(|p| !p.as_os_str().is_empty())
++            .unwrap_or_else(|| Path::new("."));
++        let mut builder = tempfile::Builder::new();
++        builder.prefix(".qsv-validate-errors-");
++        // Give the report the mode File::create used to: a new one gets 0666 & !umask
++        // (tempfile's own default is 0600), and one being replaced keeps its own mode, which
++        // truncating it in place used to keep. The temp is created at that mode, so the data it
++        // holds is never readable more widely than the report it replaces.
++        #[cfg(unix)]
++        let existing_mode = {
++            use std::os::unix::fs::{MetadataExt, PermissionsExt};
++            let existing_mode = std::fs::metadata(&dest).ok().map(|m| m.mode() & 0o7777);
++            builder.permissions(std::f
+```
+
+**File**: `tests/test_validate.rs` (modified, +184/-0)
+```diff
+@@ -1470,6 +1470,190 @@ fn validate_adur_public_toilets_dataset_with_json_schema() {
+     assert_eq!(adur_errors(), validation_error_output);
+ }
+ 
++const STREAMED_REPORT_SCHEMA: &str = r#"{
++    "$schema": "https://json-schema.org/draft/2020-12/schema",
++    "type": "object",
++    "properties": {
++        "n": {"type": "integer", "maximum": 5},
++        "s": {"type": "string", "maxLength": 2}
++    }
++}"#;
++
++// no temp from the streamed error report may be left beside the CSV
++fn assert_no_error_report_temp(wrk: &Workdir) {
++    let strays: Vec<_> = std::fs::read_dir(wrk.path("."))
++        .unwrap()
++        .filter_map(|e| e.ok())
++        .filter(|e| {
++            e.file_name()
++                .to_string_lossy()
++                .starts_with(".qsv-validate-errors-")
++        })
++        .collect();
++    assert!(strays.is_empty(), "stray temp files: {strays:?}");
++}
++
++// the error report is written as rows fail, across batches (--batch 1 --jobs 2 splits these
++// 10 rows into two batches of 5), in row order, one line per error
++#[test]
++fn validate_error_report_streamed_across_batches() {
++    let wrk = Workdir::new("validate_error_report_streamed_across_batches");
++    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++    wrk.create_from_string(
++        "data.csv",
++        "n,s\n1,a\n9,b\n3,c\n4,dddd\n5,e\n1,f\n8,ggg\n2,h\n3,i\n4,j\n",
++    );
++
++    let mut cmd = wrk.command("validate");
++    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
++    wrk.assert_err(&mut cmd);
++
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(
++        report,
++        "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n4\ts\t\"dddd\" is \
++         longer than 2 characters\n7\tn\t8 is greater than the maximum of 5\n7\ts\t\"ggg\" is \
++         longer than 2 characters\n"
++    );
++    assert_no_error_report_temp(&wrk);
++}
++
++// an all-valid run writes no report, so one left by an earlier run stays as it was
++#[test]
++fn validate_all_valid_run_keeps_earlier_error_report() {
++    let wrk = Workdir::new("validate_all_valid_run_keeps_earlier_error_report");
++    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++    wrk.create_from_string("data.csv", "n,s\n1,a\n2,b\n3,c\n");
++    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
++
++    let mut cmd = wrk.command("validate");
++    cmd.args(["data.csv", "schema.json"]);
++    wrk.assert_success(&mut cmd);
++
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(report, "earlier report\n");
++    assert_no_error_report_temp(&wrk);
++}
++
++// a run that aborts after an invalid row has already been reported (row 2, in the first
++// batch; the ragged row 8 fails the reader in the second) leaves the earlier report intact,
++// not a partial one, and no temp behind
++#[test]
++fn validate_read_error_keeps_earlier_error_report() {
++    let wrk = Workdir::new("validate_read_error_keeps_earlier_error_report");
++    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++    wrk.create_from_string(
++        "data.csv",
++        "n,s\n1,a\n9,b\n3,c\n4,d\n5,e\n1,f\n2,g\n1,h,extra\n3,i\n4,j\n",
++    );
++    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
++
++    let mut cmd = wrk.command("validate");
++    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
++    let stderr = wrk.stderr_on_error(&mut cmd);
++    assert!(stderr.contains("Error reading row"), "stderr: {stderr}");
++
++    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
++    assert_eq!(report, "earlier report\n");
++    assert_no_error_report_temp(&wrk);
++}
++
++// a report being replaced keeps the mode it had - restricted (0600) or wider than the umask
++// allows a new file (0666) - as it did when it was truncated in place
++#[cfg(unix)]
++#[test]
++fn validate_replaced_error_report_keeps_its_mode() {
++    use std::os::unix::fs::PermissionsExt;
++
++    for mode in [0o600, 0o666] {
++        let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
++        wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
++        wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
++        let report_path = wrk.path("data.csv.validation-errors.tsv");
++        wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
++        std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
++
++        let mut cmd = wrk.command("validate");
++        cmd.args(["data.csv", "schema.json"]);
++        wrk.assert_err(&mut cmd);
++
++        let report: String = wrk.from_str(&report_path);
++        assert_eq!(
++            report,
++            "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n"
++        );
++        let got = std::fs::metadata(&report_path)
++            .unwrap()
++            .permissions()
++
 ```
 
 ---
 
-### Incident Patch 2: `0da5e203` (2026-12-13)
-**Commit Message**: feat(update): --update-all updates every qsv variant from one download (#5196)
+### Incident Patch 2: `f73a51f0` (2026-12-14)
+**Commit Message**: fix(validate,datefmt): cap the automatic batch size at 50,000 rows (#5197)
 
-* feat(update): add --update-all to update all qsv variants from one download
+* fix(validate,datefmt): cap the automatic batch size at 50,000 rows
 
-`--update-all` updates the running binary and the other release-zip
-variants in its directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy3NN) from a
-single download of the release zip, instead of one download per variant.
+When --batch was left at its default, optimal_batch_size split the
+rows evenly across the jobs, so a batch - which is held in memory
+whole - grew with the file: with --jobs 1 it was the entire file.
 
-- Only prebuilt binaries for the same target that are older than the
-  latest release are updated; each sibling's version, target and kind
-  are read by running it with `--version`.
-- Symlinks are left alone; a symlinked invocation resolves to the real
-  binary's directory.
-- Variants missing from the platform's zip are skipped.
-- Asks once before downloading (`-U` skips the prompt; closed stdin = no).
-- The zip's zipsign signature is verified before extraction; the
-  running binary is replaced via self-replace, siblings via Move.
-- Per-binary failures are reported without stopping the rest.
+Cap the even split at DEFAULT_BATCH_SIZE. The sizing arithmetic moves
+into a pure batch_size_for_rows so it can be unit-tested without the
+process-wide ROW_COUNT. --batch 0 still loads every row in one batch.
 
-Adds self-replace as a direct optional dependency of the self_update
-feature.
+Release qsvlite, 1M-row NYC 311 sample (peak RSS, wall):
+  validate -j 1           1241 -> 100 MiB, 1458 -> 1276 ms
+  validate -j 4            436 -> 101 MiB,  898 ->  849 ms
+  validate -j 16           125 -> 104 MiB,  767 ->  768 ms
+  datefmt -j 1 (indexed)  2589 -> 143 MiB, 2593 -> 2287 ms
+  datefmt -j 16 (indexed)  208 -> 170 MiB, 1288 -> 1288 ms
+At the default -j 16, validate on a 4M-row file used 440 MiB vs
+104 MiB with a 50,000-row batch, so memory grew with the file.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(changelog): link --update-all entry to #5196
+* docs(changelog): cap the automatic validate/datefmt batch size (#5197)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED
+Co-Authored-By: Claude Opus 5.5 <[REDA
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
- - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
- - `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
-+- `--update-all` (all variants) updates the binary you ran and the other variants in its directory (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy3NN`) from one download of the release zip, instead of one download per variant. It updates only prebuilt binaries for the same platform that are older than the latest release, reads each one's version by running it with `--version`, and leaves symlinks alone. A symlinked `qsv` resolves to the directory of the real binary. Variants that the platform's zip doesn't include are skipped. It asks once before downloading; add `-U` to skip the prompt. The zip's signature is verified before anything is extracted, and a variant that can't be replaced (e.g. a running `qsvmcp` on Windows) is reported without stopping the rest. Binaries from 30.0.0 or earlier don't have the flag, so when upgrading from them, run `qsv --update` once first, then `qsv --update-all` ([#5196](https://github.com/dathere/qsv/pull/5196)).
+@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Changed
+ ### Fixed
  
++- `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
+ - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
+ 
+ - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
 ```
 
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `src/util/json_out.rs` (modified, +14/-15)
 ```diff
-@@ -7070,6 +7070,7 @@ dependencies = [
-  "rust_decimal",
-  "same-file",
-  "sanitize-filename",
-+ "self-replace",
-  "self_update",
-  "semver",
-  "serde",
-```
-
-**File**: `Cargo.toml` (modified, +2/-1)
-```diff
-@@ -489,6 +489,7 @@ self_update = { version = "1.4", features = [
-     "rustls",
-     "signatures",
- ], default-features = false, optional = true }
-+self-replace = { version = "1.5", optional = true }
- semver = { version = "1", optional = true }
- serde = { version = "1", features = ["derive"] }
- serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
-@@ -837,7 +838,7 @@ datapusher_plus = [
- ui = ["clipboard", "color", "prompt", "lens"]
- jemallocator = ["tikv-jemallocator", "tikv-jemalloc-ctl"]
- mimalloc = ["dep:mimalloc", "dep:libmimalloc-sys"]
--self_update = ["dep:self_update", "semver"]
-+self_update = ["dep:self_update", "dep:self-replace", "semver"]
- # feature_capable backs the always-compiled commands that consume lookup tables
- # (validate/template/describegpt). Pull flate2 + zstd so their remote lookups
- # auto-decompress .gz/.zlib/.zst (alongside the always-available .zip/.sz). #1417.
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -184,7 +184,7 @@ For macOS, ["ad-hoc" signatures](https://users.rust-lang.org/t/distributing-cli-
- sudo xattr -d com.apple.quarantine qsv
- ```
+@@ -371,11 +371,7 @@ pub fn csv_to_json_array_writer<W: Write>(
  
--An additional benefit of using the prebuilt binaries is that they have the `self_update` feature enabled, allowing you to quickly update qsv to the latest version with a simple `qsv --update`. For further security, the `self_update` feature only fetches [releases from this GitHub repo](https://github.com/dathere/qsv/releases) and automatically verifies the signature of the downloaded zip archive before installing the update.
-+An additional benefit of using the prebuilt binaries is that they have the `self_update` feature enabled, allowing you to quickly update qsv to the latest version with a simple `qsv --update`. If you keep several variants (`qsv`, `qsvlite`, `qsvdp`, `qsvmcp`, `qsvpy`) in the same directory, `qsv --update-all` updates them all from one download (in releases after 30.0.0; when coming from 30.0.0 or earlier, run `qsv --update` once first, then `qsv --update-all`). For further security, the `self_update` feature only fetches [releases from this GitHub repo](https://github.com/dathere/qsv/releases) and automatically verifies the signature of the downloaded zip archive before installing the update.
- 
- > [!NOTE]
- > The `luau` feature is not available in `musl` prebuilt binaries[^3].
-```
-
-**File**: `src/main.rs` (modified, +7/-2)
-```diff
-@@ -62,6 +62,9 @@ Options:
-     --capabilities                   Print version, features & installed commands as JSON.
-     -u, --update                     Update qsv to the latest release from GitHub.
-     -U, --updatenow                  Update qsv to the latest release from GitHub w/o confirming.
-+    --update-all                     Update this binary and the other qsv variants in its
-+                                     directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
-+                                     download. Asks first unless combined with -U.
-     --generate-help-md               Generate Markdown help files in docs/help/.
-     --export-tool-definitions <dir>  Write JSON tool definitions, help Markdown and a
-                                      manifest for every installed command to <dir>.
-@@ -90,6 +93,7 @@ struct Args {
-     flag_capabilities:            bool,
-     flag_update:                  bool,
-     flag_updatenow:               bool,
-+    flag_update_all:              bool,
-     flag_generate_help_md:        bool,
-     flag_export_tool_definitions: Option<String>,
-     #[cfg(feature = "mcp")]
-@@ -385,9 +389,10 @@ fn main() -> QsvExitCode {
-             }
-         }
-     }
--    if args.flag_update || args.flag_updatenow {
-+    if args.flag_update || args.flag_updatenow || args.flag_update_all {
-         util::log_end(qsv_args, now);
--        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
-+        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
-+        {
-             eprintln!("{e}");
-             return QsvExitCode::Bad;
-         }
-```
-
-**File**: `src/maindp.rs` (modified, +7/-2)
-```diff
-@@ -77,6 +77,9 @@ Options:
-     --capabilities       Print version, features & installed commands as JSON.
-     -u, --update         Check for the latest qsv release.
-     -U, --updatenow      Update qsv to the latest release from GitHub without confirming.
-+    --update-all         Update this binary and the other qsv variants in its
-+                         directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
-+                         download. Asks first unless combined with -U.
-     -h, --help           Display this message
-     <command> -h         Display the command help message
-     -v, --version        Print version info, mem allocator, features installed, 
-@@ -89,6 +92,7 @@ struct Args {
-     flag_capabilities: bool,
-     flag_update:       bool,
-     flag_updatenow:    bool,
-+    flag_update_all:   bool,
- }
- 
- /// Build the "Installed commands:" listing dynamically so feature-gated commands
-@@ -226,9 +230,10 @@ fn main() -> QsvExitCode {
-         util::log_end(qsv_args, now);
-         return QsvExitCode::Good;
-     }
--    if args.flag_update || args.flag_updatenow {
-+    if args.flag_update || args.flag_updatenow || args.flag_update_all {
-         util::log_end(qsv_args, now);
--        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
-+        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
-+        {
-             eprintln!("{e}");
-             return QsvExitCode::Bad;
-         }
-```
-
-**File**: `src/mainlite.rs` (modified, +7/-2)
-```diff
-@@ -96,6 +96,9 @@ Options:
-     --capabilities       Print version, features & installed commands as JSON.
-     -u, --update         Update qsv to the latest release from GitHub.
-     -U, --updatenow      Update qsv to the latest release from GitHub without confirming.
-+    --update-all         Update this binary and the other qsv variants in its
-+                         directory (qsv, qsvlite, qsvdp, qsvmcp, qsvpy) from one
-+                         download. Asks first unless combined with -U.
-     -h, --help           Display this message
-     <command> -h         Display the command help message
-     -v, --version        Print version info, mem allocator, features installed, 
-@@ -110,6 +113,7 @@ struct Args {
-     flag_capabilities: bool,
-     flag_update:       bool,
-     flag_updatenow:    bool,
-+    flag_update_all:   bool,
- }
- 
- fn main() -> QsvExitCode {
-@@ -157,9 +161,10 @@ fn main() -> QsvExitCode {
-         util::log_end(qsv_args, now);
-         return QsvExitCode::Good;
-     }
--    if args.flag_update || args.flag_updatenow {
-+    if args.flag_update || args.flag_updatenow || args.flag_update_all {
-         util::log_end(qsv_args, now);
--        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow) {
-+        if let Err(e) = util::qsv_check_for_update(false, args.flag_updatenow, args.flag_update_all)
-+        {
-             eprintln!("{e}");
-             return QsvExitCode::Bad;
-         }
-```
-
-**File**: `src/util/update.rs` (modified, +624/-3)
-```diff
-@@ -109,7 +109,11 @@ fn describe_self_update_error(e: &self_update::errors::Error) -> String {
- }
- 
- #[cfg(feature = "self_update")]
--pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool, String> {
-+pub fn qsv_check_for_update(
-+    check_only: bool,
-+    no_confirm: bool,
-+    update_all: bool,
-+) -> Result<bool, String> {
-     use self_update::cargo_crate_version;
- 
-     if get_envvar_flag("QSV_NO_UPDATE") {
-@@ -165,6 +169,31 @@ pub fn qsv_check_for_update(check_only: bool, no_confirm: bool) -> Result<bool,
-         return fail_format!("Can't parse current version: {curr_version}");
+ /// get the optimal batch size
+ /// if CSV is not indexed and `ROW_COUNT` is not set, return `DEFAULT_BATCH_SIZE`
+-/// if `batch_size` is 0, return the number of rows in the CSV, effectively disabling batching
+-/// if `batch_size` is 1, force `batch_size` to be set to "`optimal_size`", even though
+-/// its not recommended (number of rows is too small for parallel processing)
+-/// if `batch_size` is equal to `DEFAULT_BATCH_SIZE`, return the `optimal_size`
+-/// failing everything above, return the requested `batch_size`
++/// otherwise see `batch_size_for_rows`
+ #[inline]
+ pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize) -> usize {
+     if batch_size > 1 && batch_size < DEFAULT_BATCH_SIZE {
+@@ -395,21 +391,24 @@ pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize)
+         },
      };
  
-+    if update_all && !check_only {
-+        if !is_release_zip_variant(&bin_name) {
-+            winfo!(
-+                "--update-all won't update {bin_name}: it only updates binaries named like the \
-+                 release zip's (qsv, qsvlite, qsvdp, qsvmcp, qsvpy3NN) in the same directory."
-+            );
-+        }
-+        let result = update_all_variants(
-+            first_release,
-+            &latest_release_sv,
-+            &curr_version_sv,
-+            no_confirm,
-+        );
-+        if let Ok(status_code) = send_hwsurvey(
-+            &bin_name,
-+            matches!(result, Ok(true)),
-+            latest_release,
-+            curr_version,
-+            false,
-+        ) {
-+            log::info!("HW survey sent. Status code: {status_code}");
-+        }
-+        return result;
-+    }
++    batch_size_for_rows(num_rows, batch_size, num_jobs)
++}
 +
-     if latest_release_sv > curr_version_sv {
-         eprintln!("Update {latest_release} available. Current version is {curr_version}.");
-         eprintln!("Release notes: https://github.com/dathere/qsv/releases/tag/{latest_release}\n");
-@@ -228,8 +257,358 @@ Self-update only works with prebuilt binaries released on GitHub https://github.
-     Ok(updated)
++/// the batch size for a CSV of `num_rows` rows
++/// if `batch_size` is 0, return `num_rows`, effectively disabling batching
++/// if `batch_size` is 1, or `DEFAULT_BATCH_SIZE` for a CSV with more rows than that,
++/// split the rows evenly across the jobs, but never beyond `DEFAULT_BATCH_SIZE`
++/// failing everything above, return the requested `batch_size`
++#[inline]
++pub fn batch_size_for_rows(num_rows: usize, batch_size: usize, num_jobs: usize) -> usize {
+     if batch_size == 0 {
+-        // disable batching, handle all rows in one batch
+         num_rows
+     } else if (num_rows > DEFAULT_BATCH_SIZE && (batch_size == DEFAULT_BATCH_SIZE))
+         || batch_size == 1
+     {
+-        // the optimal batch size is the number of rows divided by the number of jobs
+-        if num_rows.is_multiple_of(num_jobs) {
+-            // there is no remainder as num_rows is divisible by num_jobs
+-            num_rows / num_jobs
+-        } else {
+-            // there is a remainder, we add 1 to the batch size
+-            // this is to ensure that all rows are processed
+-            (num_rows / num_jobs) + 1
+-        }
++        // A batch is held in memory whole, so an uncapped share grows with the file:
++        // with --jobs 1 it is the entire file. Larger batches don't run any faster.
++        num_rows.div_ceil(num_jobs).min(DEFAULT_BATCH_SIZE)
+     } else {
+         batch_size
+     }
+```
+
+**File**: `src/util/tests.rs` (modified, +34/-0)
+```diff
+@@ -1300,3 +1300,37 @@ fn load_valid_pschema_honors_freshness() {
+     assert!(!super::pschema_is_current(&input, &schema_file));
+     assert!(super::load_valid_pschema(&input).unwrap().is_none());
  }
- 
-+/// Whether a binary's file stem names a variant shipped in the release zip: qsv, qsvlite,
-+/// qsvdp, qsvmcp, or a qsvpy build such as qsvpy313. Which ones a zip holds varies by
-+/// target, so installs also check the downloaded zip.
-+#[cfg(feature = "self_update")]
-+fn is_release_zip_variant(stem: &str) -> bool {
-+    match stem.strip_prefix("qsv") {
-+        Some("" | "lite" | "dp" | "mcp") => true,
-+        Some(rest) => rest
-+            .strip_prefix("py")
-+            .is_some_and(|v| !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit())),
-+        None => false,
-+    }
++
++// a batch is held in memory whole, so the automatic size must not grow with the file:
++// with --jobs 1 it used to be the entire file
++#[test]
++fn batch_size_for_rows_is_capped() {
++    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
++    assert_eq!(
++        batch_size_for_rows(1_000_000, DEFAULT_BATCH_SIZE, 1),
++        DEFAULT_BATCH_SIZE
++    );
++    assert_eq!(
++        batch_size_for_rows(4_000_000, DEFAULT_BATCH_SIZE, 16),
++        DEFAULT_BATCH_SIZE
++    );
++    // an even split below the cap is kept, rounded up so no row is left over
++    assert_eq!(batch_size_for_rows(100_001, DEFAULT_BATCH_SIZE, 4), 25_001);
++    // --batch 1 forces the split even for a small CSV
++    assert_eq!(batch_size_for_rows(100, 1, 16), 7);
++    assert_eq!(batch_size_for_rows(1_000_000, 1, 1), DEFAULT_BATCH_SIZE);
 +}
 +
-+/// What a qsv binary reports about itself in its `--version` line.
-+#[cfg(feature = "self_update")]
-+#[derive(Debug, PartialEq)]
-+struct VariantInfo {
-+    version: semver::Version,
-+    target:  String,
-+    kind:    String,
++#[test]
++fn batch_size_for_rows_explicit_sizes() {
++    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
++    // --batch 0 still loads every row in one batch
++    assert_eq!(batch_size_for_rows(1_000_000, 0, 1), 1_000_000);
++    // an explicit size above the default is honoured
++    assert_eq!(batch_size_for_rows(1_000_000, 200_000, 1), 200_000);
++    // the default on a CSV no larger than it is left alone
++    assert_eq!(
++        batch_size_for_rows(50_000, DEFAULT_BATCH_SIZE, 16),
++        DEFAULT_BATCH_SIZE
++    );
 +}
-+
-+/// Parse the version, target and `QSV_KIND` out of a `--version` line, e.g.
-+/// `qsvlite 30.0.0-mimalloc-...-16;... (x86_64-unknown-linux-gnu compiled with Rust 1.100;...)
-+/// prebuilt`. Feature tokens and the CPU brand can contain spaces and parentheses, so the
-+/// target is anchored on " compiled with Rust " and the kind on the last ')'.
-+#[cfg(feature = "self_update")]
-+fn parse_version_line(line: &str) -> Option<VariantInfo> {
-+    let line = line.trim();
-+    let mut tokens = line.split_whitespace();
-+    tokens.next()?; // binary name
-+    let version = semver::Version::parse(tokens.next()?.split('-').next()?).ok()?;
-+    let (before_compiled, _) = line.split_once(" compiled with Rust ")?;
-+    let target = before_compiled
-+        .rsplit(char::is_whitespace)
-+        .next()?
-+        .trim_start_matches('(');
-+    let (_, kind) = line.rsplit_once(')')?;
-+    let kind = kind.trim();
-+    if target.is_empty() || kind.is_empty() {
-+        return None;
-+    }
-+    Some(VariantInfo {
-+        version,
-+        target: target.to_string(),
-+        kind: kind.to_string(),
-+    })
-+}
-+
-+#[cfg(feature = "self_update")]
-+fn probe_variant(path: &std::path::Path) -> Option<VariantInfo> {
-+    let output = std::process::Command::new(path)
-+        .arg("--version")
-+        .env("QSV_NO_UPDATE", "1")
-+        .stdin(std::process::Stdio::null())
-+        .output()
-+        .ok()?;
-+    if !output.status.success() {
-+        return None;
-+    }
-+    parse_version_line(String::from_utf8_lossy(&output.stdout).lines().next()?)
-+}
-+
-+#[cfg(feature = "self_update")]
-+fn same_file(a: &std::path::Path, b: &std::path::Path) -> bool {
-+    match (fs::canonicalize(a), fs::canonicalize(b)) {
-+        (Ok(ca), Ok(cb)) => ca == cb,
-+        _ => a == b,
-+    }
-+}
-+
-+/// A binary in the install directory that --update-all will replace.
-+#[cfg(feature = "self_update")]
-+#[derive(Debug)]
-+struct StaleVariant {
-+    path:      std::path::PathBuf,
-+    file_name: String,
-+    is_self:   bool,
-+    version:   semver::Version,
-+}
-+
-+/// Find the release-zip variants in `dir` that are prebuilt for `target` and older than
-+/// `latest`. The running binary is described by `self_info` instead of being probed.
-+/// Returns the binaries to update and a note for each one skipped.
-+#[cfg(feature = "self_update")]
-+fn find_stale_variants(
-+    dir: &std
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
+- **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
 - **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
 - **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
 - **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
 - **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
-- **PR #5192** (2026-12-11): deps: bump polars to a7162da (22 commits past 082aa0a) (@jqnatividad)
-- **PR #5191** (2026-12-11): fix(sort): stop numeric comparison deleting distinct rows and merging NaN with every number (@Mohith-Kumar28)
 
 ---
 
@@ -2779,62 +2713,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump jsonschema to 0.66
+## X. validate): stream the JSON Schema error report instead of holding it in memory
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d22d4074`: deps: bump jsonschema to 0.66. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e30688d`: validate): stream the JSON Schema error report instead of holding it in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "2.1.0"
-checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
-version = "0.21.0"
-checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
-version = "0.66.0"
-checksum = "1b57785680d0f569e72def6e0580e49621fa807274aaf2286e251704c882d5b3"
- "fancy-regex 0.21.0",
-version = "0.66.0"
-checksum = "ed747ab4744d881ecbcdcca192ec788eab249e8a2fadce2aa7c1aaef7e9cc712"
-version = "0.66.0"
-checksum = "04286cb54546e126e4faada8d582643c2e77e7ca201f8f9c058629c3edecadbc"
-version = "0.66.0"
-checksum = "192e8a8cf9df479487b77fb470128c7191403130d5eee90981e96181d86e46d6"
-version = "0.66.0"
-checksum = "859a03ebaea08f572668950b18f81bfa8e7f1065bf81fb18ade96a3b6c2dd533"
+- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "2.0.3"
-checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
-version = "0.20.2"
-checksum = "0a2e16b9a584b602f1e0e5e22c30ca0906786088c27500653e432d086def8b53"
-version = "0.65.0"
-checksum = "d9bcaf4377b58ea1100d926fb8eb86426bd6ec2e2dba8fe6fd2ffcbebdbf4049"
- "fancy-regex 0.20.2",
- "getrandom 0.3.4",
-version = "0.65.0"
-checksum = "1b933a381d46fa64864c0f9ed8655bb9d57def0cd41345002e03364fca17f731"
-version = "0.65.0"
-checksum = "723d58cb08051f479662f756ae2ed535afd0314bcc0381631f5a863c7d4268ed"
-version = "0.65.0"
-checksum = "3bf0874ee12e88106e6ff7e09563af209e45a16deca387eac7cd54e30345cbe5"
- "getrandom 0.3.4",
-version = "0.65.0"
-checksum = "78ac21c72f1472ef75c8e9dda4102edc47b74103543e22244bacd186f1e117a2"
- "getrandom 0.3.4",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d22d4074` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e30688d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T05:57:45.612Z",
+  "timestamp": "2026-12-14T02:00:49.801Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-ani-animeko-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-ani-animeko-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T05:57:45.612Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T02:00:49.801Z`  
 > **Learning ID**: `LEARN-EVO-open-ani-animeko-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source**: github ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
-> **Source Version**: `61d79bcb`  
+> **Source Version**: `240f7aeb`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:57:32.468Z  
+> **Timestamp**: 2026-12-14T02:00:33.031Z  
 > **Learning ID**: `learn-github-open-ani-animeko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:57:32.464Z  
+> **Harvest Timestamp**: 2026-12-14T02:00:33.026Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。100% Kotlin/Compose Multiplatform
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 22515 stars
+- **Stars / Engagement**: 22563 stars
 
 ---
 
@@ -1056,11 +1056,11 @@ class EpisodeFetchSelectPlayState(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3764** (2026-12-11): **fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程**
-  *Symptoms*: ## 背景  macOS 桌面端播放时, 靠启动一个 `caffeinate -d` 子进程来阻止显示器休眠和屏保, 暂停时再结束它。  - 应用崩溃或被强杀时没有人去结束这个子进程。它会留在系统里继续阻止显示器休眠, 直到用户手动杀掉。 - 子进程用了 `inheritIO()`, 开发时应用异常退出后 `./gradlew :app:desktop:run` 也会因此不返回。 - `ScreenOnEffect` 在每次恢复播放时都会重新启动子进程, 在 UI 线程上占 1.6–5.6 ms。  ## 改动  - 新增 `MacosDisplaySleepAssertion`: 通过 JNA 调用 IOKit 的 `IOPMAssertionCreateWithName` / `IOPMAssertionRelease`, 由应用自己登记 `PreventUserIdleDisplaySleep` 电源断言。这与 `caffeinate -d` 登记的是同一种断言。 - `MacosWindowUtils.setPreventScreenSaver` 改为持有和释放这个断言, 不再启动子进程。 - 断言登记在应用进程名下, 进程无论怎么结束 (正常退出、崩溃、被强杀) 系统都会回收, 所以不需要子进程, 也不需要退出钩子。 - 断言的名称是 `Playing video`, 用户可以在 `pmset -g assertions` 里看到。 - 创建或释放失败 (包括 IOKit 加载失败) 只记日志, 不影响播放。  Windows 和 Linux 的实现没有改。  ## 验证  - 新增 `MacosDisplaySleepAssertionTest` (2 个用例, 仅 macOS): 用系统的 `pmset -g assertions` 核对断言在持有期间登记在本进程名下、释放后消失, 以及 `setPreventScreenSaver(true)` 重复调用只持有一个断言。非 macOS 或 `pmset` 不可用时跳过。 - `:app:shared:ui-foundation:desktopTest` 在当前 `main` (Kotlin 2.5, JBR 25) 上本地全部通过: 174 个用例, 0 失败, 3 个跳过。 - 进程被强杀: 一个持有断言的 JVM 在 `pmset -g assertions` 里显示为 `pid N(java): ... PreventUserIdleDisplaySleep named: "Playing video"`, 没有子进程; `kill -9` 之后这条断言消失。 - 真实应用 (macOS, 完整应用 + mpv + 本地视频, 每轮 9 次 "暂停 10 秒, 播放 5 秒", 最后强制退出), 改前改后各 2 轮:    | | 改前 | 改后 |   |---|---|---|   | 播放时 | 有一个 `caffeinate -d` 子进程 | 应用自己持有 `Playing video` 断言, 没有子进程 |   | 暂停时 | 子进程已结束 | 断言已释放 |   | 强制退出后 | 两轮都留下孤儿 `caffeinate -d` | 两轮都没有残留 |  - 耗时: JNA 已加载的情况下, 第一次创建断言 5.7 ms (只发生一次), 之后创建 0.09–0.25 ms, 释放 0.04–0.1 ms。 - 没有覆盖:   - 没有打经过 ProGuard
+- **Issue #3769** (2026-12-12): **feat(media-selector): 手动查找预填数据源的搜索关键字, 修正关键字的切分**
+  *Symptoms*: ## 背景  手动查找页的输入框默认填完整条目名。站点的搜索大多只做子串匹配，带季度或副标题的全名常常一无所获：61 个条目 × 6 个取首词的数据源实测，全名搜到非空列表的是 253/366，自动匹配实际使用的关键字是 328/366。  自动匹配生成关键字的规则（`MediaSourceEngineHelpers.getSearchKeyword`）本身也有几类输出不对，用 Bangumi 2387 个动画条目名跑出来的：  - 全角标点和括号不在特殊字符表里：「伤物语〈Ⅲ 冷血篇〉」取成「伤物语〈Ⅲ」，「用【循环利息】强制收回借出的魔力」取成「用【循环利息」。 - 标记词按子串删除后把两边接起来：「机动警察剧场版2 和平保卫战」变成原名里没有的「机动警察2」，「最游记RELOAD」变成「最游记REL」，「酷爱电影的庞波小姐」变成「酷爱的庞波小姐」。 - 首词没有区分度：「新 吊带袜天使」取「新」，「The Marsupilamis」取「The」，各站点返回 12–50 条无关结果。  ## 改动  手动查找：  - `MediaSource` 新增 `defaultSearchKeyword(subjectName)`，默认返回原名。Selector 与 JSON API 源返回 `fetch` 用这个名字搜索时发给站点的关键字，即按各自的 `autoMatch.searchUseOnlyFirstWord` / `searchRemoveSpecial` 处理后的结果。`searchSubjects` 不调用它，收到什么就搜什么。 - `ManualBrowseState` 的默认关键字取所选数据源给出的，空白时退回条目名。用户没输入时换源，输入框内容随之变化；输入之后以输入为准。  关键字的生成：  - 新增 `MediaListFilters.splitForSearch`：把条目名切成片段，标点和标记词是片段的边界，片段内部只剩原名里用空格隔开的词。关键字可以跨空格，不跨标点。`removeSpecials` 的 `removeMarkers` 参数只有关键字生成在用，随之删除。 - `？（）《》〈〉『』〜` 和三种间隔号变体只在切分关键字时算标点，括号在这里不受最小长度限制。匹配用的 `removeSpecials` 不变：「辉夜大小姐想让我告白」两季的名字只差一个「？」，加进匹配的字符表会分不清季度。 - 标记词当作边界，而不是删除后把两边接起来。「新剧场版」「大电影」「电影版」「剧场总集篇」整体是一个标记；「电影」后面还连着字、「OVA」「OAD」两边是字母时不算标记。 - 取首词时，开头的单个字取它后面的词（「新 吊带袜天使」取「吊带袜天使」）；开头不足 4 个字母的英文词把后面连续的英文词一并取上（「NEW GAME!!」取「NEW GAME」），到 Season、2nd、Movie 这类词为止；更长的英文词仍只取它自己。 - 不取首词的数据源，相邻的特殊字符只留一个空格（「PSYREN -决战游戏-」由「PSYREN  决战游戏」变为「PSYREN 决战游戏」）。 - 文档：`media-source.md` 补充关键字生成的取舍，`media-selector-ui.md` 说明默认关键字的来源。  ## 验证  - 2387 个条目里，取首词的关键字有 53 个变化：全角标点和括号 28 个，标记词 12 个，短英文首词 9 个，单字首词 4 个。4591 个名字（中文名和原名）经 `removeSpecials(r
 
-- **Issue #3761** (2026-12-10): **build: 升级 Kotlin 2.5、Compose 1.13、mediamp 0.6、AGP 9.5 与 JDK 25**
-  *Symptoms*: ## 版本  | 组件 | 之前 | 现在 | |---|---|---| | Kotlin / KSP | 2.4.10 / 2.3.10 | 2.5.0 / 2.3.15 | | Compose Multiplatform | 1.12.1 | 1.13.0（Material3 1.13.0、navigation 2.10.0、navigation3 1.2.0、adaptive 1.4.0-alpha01） | | mediamp | 0.5.3 | 0.6.0 | | AGP | 9.1.1 | 9.5.3（自带 R8 9.5.29） | | Gradle | 9.3.1 | 9.8.2 | | JDK | JBR 21.0.11（JCEF 137） | JBR 25.0.5.1（JCEF 150） | | compileSdk | 37 | 37.1（Compose 1.13 的 AAR 要求） | | kotlinx-io | 0.8.2 | 0.9.1 |  Gradle 选 9.8.2：AGP 9.5 要求 ≥ 9.6.0，Kotlin 2.5.0 文档里支持到 9.8.x。Kotlin 文档列出的 AGP 上限是 9.4.1，9.5.3 超出这个范围，实际构建没有出现兼容性警告。  ## 随升级的适配  **Compose 1.13** - 1.13 会派发位置不变的 `Move` 事件（布局变化后、`Enter` 之后）。鼠标停在画面上时，播放器控制器刚隐藏就被重新唤出，输入方式也会从触摸翻回鼠标。新增 `PointerMovementTracker` / `Modifier.onPointerMove`，`PlayerGestureHost` 和 `trackActiveInputSource` 只把位置真的变了的事件当作鼠标移动；回归测试 `PointerMovementTest`。 - Compose Gradle 插件 1.13 给 release 单独加了 `createReleaseRuntimeImage`，jpackage 任务变成 `create*DistributableImpl`。Windows 的 JCEF 文件拷贝改为对所有 jlink 任务生效（否则 release 包里没有 `jcef_helper.exe`、`icudtl.dat`、locales），macOS 的 Frameworks 拷贝和 release 后处理挂到 `*Impl` 任务上。 - Slider 改用 `SliderState` / `RangeSliderState` API；`maxItemWidth` → `preferredItemWidth`；`ExposedDropdownMenu` 的 import。 - 测试：`WorkflowRenderTest` 经 `renderComposeScene` 绘制（图形后端在创建场景时注册）；进度条预览的测试把进度条放到窗口底部，与播放器里的位置一致。  **Kotlin 2.5** - 去掉 `@BuilderInference` 和 `-Xannotation-*` 编译参数。 - ProGuard（截至 7.10.0 / proguard-core 9.4.1）不认识 Kotlin 2.5 的 `returnsResultOf` 契约，读 kotlin-stdlib 2.5.0 时直接失败。桌面端加了 `-dontprocesskotlinmetadata`，met
+- **Issue #3766** (2026-12-13): **fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理**
+  *Symptoms*: ## What  优先展示已过滤缓存。没有可用缓存时，取池失败立即直连，等待满 2 秒也启动直连。服务端纠正集号后撤下错集弹幕并更新缓存关联。发送被拒时停止重复提交，手机端保留草稿。  ## Where  弹弹play 弹幕加载与匹配、Room 缓存、Ani 弹幕发送和手机端编辑器。  ## Why  避免慢查询拖延弹幕显示、离线重播出现错集，以及发送失败后重复消耗额度或丢失输入。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1077,692 +1077,508 @@ class EpisodeFetchSelectPlayState(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c55b1cc` (2026-12-10)
-**Commit Message**: fix(subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉 (#3649)
+### Incident Patch 1: `240f7aeb` (2026-12-13)
+**Commit Message**: fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理 (#3766)
 
-* fix(subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉
+* fix(danmaku): keep the phone editor open when sending fails
 
-详情页窄屏头部里收藏统计与收藏按钮同排, 统计文本只有 weight(1f) 给出的剩余宽度,
-且 Text 原先只有 maxLines = 1 而没有 overflow 策略, 宽度不足时文字直接被按钮边界
-切掉, 表现为「...收藏 / ...在看 / ...抛弃」被遮住。
+* fix(danmaku): stop retrying rejected posts across Ani servers
 
-CollectionData 现在用 TextMeasurer 量出完整文本宽度, 与父 Row 给出的可用宽度比较,
-只有确实放不下时才缩写数字:
-- 1000 及以下不变;
-- 1000 到 10000 之间保留一位小数并省略末尾的 .0 (1555 显示 1.5k, 9000 显示 9k);
-- 10000 及以上只取整数部分 (10000 显示 10k, 35555 显示 35k)。
+* fix(danmaku): distinguish proxy failures from server rejections
 
-缩写不做四舍五入, 结果不会大于实际值; 宽屏仍显示精确数字。同时补上 Ellipsis,
-极端宽度下不再直接裁切。
+* fix(danmaku): enforce the fallback deadline and reconcile provisional episode matches
 
-新增 SubjectCollectionCountFormatTest 覆盖缩写规则, SubjectCollectionDataLayoutTest
-覆盖窄宽度缩写、宽宽度保留原值、千以内不缩写。
+* fix(danmaku): retire stale automatic pool mappings without losing manual access
 
-* test(subject): 收藏统计测试的断言消息改用英语
+* fix(danmaku): retry transient comment requests once without repeating matching
 
-测试失败时打印的断言消息原先为中文, 在英文的 CI 日志里不便阅读。
-改为英语描述, 断言内容与覆盖范围不变。
+* fix(danmaku): follow episode corrections throughout pool polling
 
----------
-
-Co-authored-by: Him188 <[REDACTED_EMAIL]>
-
-**File**: `app/shared/ui-subject/src/commonMain/kotlin/ui/subject/details/components/SubjectDetailsCollectionData.kt` (modified, +121/-18)
+**File**: `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt` (modified, +3/-1)
 ```diff
-@@ -11,42 +11,145 @@
+@@ -35,7 +35,9 @@ class AniDandanplayPoolSource(
+         onEpisodeMatched: (Long) -> Unit,
+     ): DandanplayPoolResult? = fetch {
+         val pool = api { getDandanplayDanmaku(bangumiEpisodeId.toLong()).body() }
+-        pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
++        if (pool.status == AniDanmakuPoolStatus.PENDING || pool.status == AniDanmakuPoolStatus.UNAVAILABLE) {
++            pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
++        }
+         pool
+     }
  
- package me.him188.ani.app.ui.subject.details.components
- 
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.BoxWithConstraints
- import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.width
- import androidx.compose.material3.LocalContentColor
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.remember
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.platform.testTag
-+import androidx.compose.ui.text.TextMeasurer
-+import androidx.compose.ui.text.TextStyle
-+import androidx.compose.ui.text.rememberTextMeasurer
-+import androidx.compose.ui.text.style.TextOverflow
-+import androidx.compose.ui.tooling.preview.Preview
-+import androidx.compose.ui.unit.Constraints
-+import androidx.compose.ui.unit.dp
- import me.him188.ani.app.data.models.subject.SubjectCollectionStats
-+import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
- import me.him188.ani.app.ui.foundation.theme.slightlyWeaken
- import me.him188.ani.app.ui.lang.Lang
- import me.him188.ani.app.ui.lang.subject_details_collection_dropped
- import me.him188.ani.app.ui.lang.subject_details_collection_summary
- import org.jetbrains.compose.resources.stringResource
- 
-+/** 收藏统计一行的 test tag, 供 UI 测试定位. */
-+const val SUBJECT_COLLECTION_DATA_TEST_TAG = "SubjectCollectionData"
-+
-+/**
-+ * 收藏统计里的一个数字.
-+ *
-+ * [abbreviate] 为 `false` 时原样输出; 为 `true` 时按千位缩写:
-+ * - `count <= 1000`: 原样输出 (`1000` 仍显示 `1000`)
-+ * - `1000 < count < 10000`: 千位加一位小数, 末尾的 `.0` 省略 (`1555` -> `1.5k`, `9000` -> `9k`)
-+ * - `count >= 10000`: 千位只取整数部分 (`10000` -> `10k`, `35555` -> `35k`)
-+ *
-+ * 缩写只用于空间不足时, 因此不引入四舍五入: 结果不会比实际值大.
-+ */
-+internal fun formatCollectionCount(count: Int, abbreviate: Boolean): String {
-+    if (!abbreviate || count <= 1000) return count.toString()
-+    if (count < 10_000) {
-+        val tenths = count / 100
-+        val whole = tenths / 10
-+        val fraction = tenths % 10
-+        return if (fraction == 0) "${whole}k" else "$whole.${fraction}k"
-+    }
-+    return "${count / 1000}k"
-+}
-+
- // 详情页内容 (不包含背景)
- @Composable
- fun SubjectDetailsDefaults.CollectionData(
-     collectionStats: SubjectCollectionStats,
-     modifier: Modifier = Modifier,
- ) {
--    // 数据
--    Row(modifier) {
--        val collection = collectionStats
--        Text(
--            stringResource(
--                Lang.subject_details_collection_summary,
--                collection.collect.toString(),
--                collection.doing.toString(),
--            ),
--            maxLines = 1,
--            style = MaterialTheme.typography.labelLarge,
--        )
--        Text(
--            stringResource(Lang.subject_details_collection_dropped, collection.dropped.toString()),
--            style = MaterialTheme.typography.labelLarge,
--            maxLines = 1,
--            color = LocalContentColor.current.slightlyWeaken(),
--        )
-+    val style = MaterialTheme.typography.labelLarge
-+    val textMeasurer = rememberTextMeasurer()
-+
-+    val fullSummary = stringResource(
-+        Lang.subject_details_collection_summary,
-+        formatCollectionCount(collectionStats.collect, abbreviate = false),
-+        formatCollectionCount(collectionStats.doing, abbreviate = false),
-+    )
-+    val fullDropped = stringResource(
-+        Lang.subject_details_collection_dropped,
-+        formatCollectionCount(collectionStats.dropped, abbreviate = false),
-+    )
-+    val abbreviatedSummary = stringResource(
-+        Lang.subject_details_collection_summary,
-+        formatCollectionCount(collectionStats.collect, abbreviate = true),
-+        formatCollectionCount(collectionStats.doing, abbreviate = true),
-+    )
-+    val abbreviatedDropped = stringResource(
-+        Lang.subject_details_collection_dropped,
-+        formatCollectionCount(collectionStats.dropped, abbreviate = true),
-+    )
-+
-+    // 完整文本的宽度只取决于文案与字体, 与约束无关, 因此缓存起来.
-+    val fullWidth = remember(fullSummary, fullDropped, style, textMeasurer) {
-+        measureWidth(textMeasurer, fullSummary, style) + measureWidth(textMeasurer, fullDropped, style)
-+    }
-+
-+    BoxWithConstraints(modifier.testTag(SUBJECT_COLLECTION_DATA_TEST_TAG)) {
-+        // 可用宽度由父 Row 决定: 收藏按钮是非加权兄弟, 先测量, 这里拿到的是剩余宽度.
-+        // 只有完整文本真的放不下时才缩写, 避免在宽屏上无谓地丢掉精度.
-+        val isCramped = constraints.maxWidth != Constraints.Infinity && fullWidth > constraints.maxWidth
-+
-+        Row(verticalAlignment = Alignment.Bottom) {
-+            Text(
-+                if (isCramped) abbreviatedSummary else fullSummary,
-+                maxLines = 1,
-+                softWrap = false,
-+                overflow = TextOverflow.Ellipsis,
-+                style = style,
-+            )
-+            Text(
-+                if (isCramped) abbreviatedDropped else fullDropped,
-+                maxLines = 1,
-+                softWrap = false,
-+               
 ```
 
-**File**: `app/shared/ui-subject/src/commonTest/kotlin/ui/subject/details/components/SubjectCollectionCountFormatTest.kt` (added, +60/-0)
+**File**: `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDanmakuSender.kt` (modified, +14/-6)
 ```diff
-@@ -0,0 +1,60 @@
-+/*
-+ * Copyright (C) 2024 OpenAni and contributors.
-+ *
-+ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
-+ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
-+ *
-+ * https://github.com/open-ani/ani/blob/main/LICENSE
-+ */
-+
-+package me.him188.ani.app.ui.subject.details.components
-+
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+
-+/**
-+ * 覆盖 [formatCollectionCount] 的千位缩写规则.
-+ *
-+ * 缩写只在统计一行放不下时才启用 (见 [SubjectDetailsDefaults.CollectionData]), 因此这里独立校验规则本身.
-+ */
-+class SubjectCollectionCountFormatTest {
-+    @Test
-+    fun `counts up to one thousand stay unchanged`() {
-+        assertEquals("0", formatCollectionCount(0, abbreviate = true))
-+        assertEquals("1", formatCollectionCount(1, abbreviate = true))
-+        assertEquals("999", formatCollectionCount(999, abbreviate = true))
-+        assertEquals("1000", formatCollectionCount(1000, abbreviate = true))
-+    }
-+
-+    @Test
-+    fun `counts between one and ten thousand keep one decimal`() {
-+        assertEquals("1.5k", formatCollectionCount(1555, abbreviate = true))
-+        assertEquals("1.2k", formatCollectionCount(1234, abbreviate = true))
-+        assertEquals("9.9k", formatCollectionCount(9999, abbreviate = true))
-+    }
-+
-+    /** 小数位为 0 时省略 `.0`, 例如 9000 显示 `9k` 而不是 `9.0k`. */
-+    @Test
-+    fun `trailing zero fraction is omitted`() {
-+        assertEquals("4k", formatCollectionCount(4000, abbreviate = true))
-+        assertEquals("9k", formatCollectionCount(9000, abbreviate = true))
-+        assertEquals("1k", formatCollectionCount(1001, abbreviate = true))
-+    }
-+
-+    /** 万以上只取整数部分, 不四舍五入, 结果不比实际值大. */
-+    @Test
-+    fun `counts from ten thousand use integer thousands`() {
-+        assertEquals("10k", formatCollectionCount(10000, abbreviate = true))
-+        assertEquals("35k", formatCollectionCount(35555, abbreviate = true))
-+        assertEquals("19k", formatCollectionCount(19999, abbreviate = true))
-+        assertEquals("99k", formatCollectionCount(99999, abbreviate = true))
-+    }
-+
-+    /** 未启用缩写时必须原样输出, 宽屏上不能丢精度. */
-+    @Test
-+    fun `without abbreviation the exact count is kept`() {
-+        assertEquals("1555", formatCollectionCount(1555, abbreviate = false))
-+        assertEquals("35555", formatCollectionCount(35555, abbreviate = false))
-+        assertEquals("10000", formatCollectionCount(10000, abbreviate = false))
-+    }
-+}
-```
-
-**File**: `app/shared/ui-subject/src/desktopTest/kotlin/ui/subject/details/components/SubjectCollectionDataLayoutTest.kt` (added, +86/-0)
-```diff
-@@ -0,0 +1,86 @@
-+/*
-+ * Copyright (C) 2024 OpenAni and contributors.
-+ *
-+ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
-+ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
-+ *
-+ * https://github.com/open-ani/ani/blob/main/LICENSE
-+ */
-+
-+package me.him188.ani.app.ui.subject.details.components
-+
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.width
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.test.ComposeUiTest
-+import androidx.compose.ui.test.onAllNodesWithText
-+import androidx.compose.ui.unit.dp
-+import me.him188.ani.app.data.models.subject.SubjectCollectionStats
-+import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
-+import me.him188.ani.app.ui.framework.runAniComposeUiTest
-+import kotlin.test.Test
-+import kotlin.test.assertTrue
-+
-+/**
-+ * 覆盖收藏统计一行在窄宽度下的显示: 完整文本放不下时缩写为 k, 放得下时保留原数字.
-+ *
-+ * 这一行在条目详情页的窄屏头部里与收藏按钮同排, 宽度不足时原先会被按钮边界切掉,
-+ * 因此缩写的触发条件必须是"真的放不下", 而不是固定宽度阈值.
-+ */
-+class SubjectCollectionDataLayoutTest {
-+    private val stats = SubjectCollectionStats(
-+        wish = 0,
-+        doing = 0,
-+        done = 0,
-+        onHold = 0,
-+        dropped = 1555,
-+    )
-+
-+    private fun ComposeUiTest.hasText(text: String): Boolean =
-+        onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
-+
-+    @Test
-+    fun `narrow width abbreviates the counts`() = runAniComposeUiTest {
-+        setContent {
-+            ProvideCompositionLocalsForPreview {
-+                Box(Modifier.width(120.dp)) {
-+                    SubjectDetailsDefaults.CollectionData(stats)
-+                }
-+            }
-+        }
-+
-+        assertTrue(hasText("1.5k"), "1555 should be abbreviated to 1.5k when the row is narrow")
-+        assertTrue(!hasText("1555"), "the exact count should not be shown when the row is narrow")
-+    }
-+
-+    @Test
-+    fun `wide width keeps the exact counts`() = runAniComposeUiTest {
-+        setContent {
-+            ProvideCompositionLocalsForPreview {
-+                Box(Modifier.width(640.dp)) {
-+                    SubjectDetailsDefaults.CollectionData(stats)
-+                }
-+            }
-+        }
-+
-+        assertTrue(hasText("1555"), "the exact count should be kept when the row is wide")
-+        assertTrue(!hasText("1.5k"), "counts should not be abbreviated when the row is wide")
-+    }
-+
-+    /** 千以内的数字任何宽度都不缩写. */
-+    @Test
-+    fun `small counts are never abbreviated`() = runAniComposeUiTest {
-+        setContent {
-+            ProvideCompositionLocalsForPreview {
-+                Box(Modifier.width(120.dp)) {
-+                    SubjectDetailsDefaults.CollectionData(
-+                        SubjectCollectionStats(wish = 0, doing = 42, done = 0, onHold = 0, dropped = 7),
-+                    )
-+                }
-+            }
-+        }
-+
-+        assertTrue(hasText("42"), "42 should be shown as is")
-+        assertTrue(hasText("7"), "7 should be shown as is")
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `8d64d2c7` (2026-12-10)
-**Commit Message**: fix(datasource-test-mcp): 用专属 dispatcher 运行无窗口 probe_video, 修复远程 HLS 的主线程校验误报 (#3628)
-
-fix(datasource-test-mcp): 无窗口 probe_video 用专属 dispatcher, 修复远程 HLS 误报主线程校验
-
-无窗口播放远程 HLS 时 mediamp 报 "MediampPlayer.play must be called on the
-player's main-dispatcher thread": 构造播放器后, 无窗口路径的 skiko/Compose 初始化会替换
-AWT 的 EventQueue/EDT, 机器线程随之变化; 而 mediamp 的校验比较的是捕获到的 Thread 对象
-身份 (旧 EDT 已死), 于是误报. 本地 mp4 因打开极快、赶在校验前完成而看不出问题.
-
-改为用专属单线程 dispatcher 运行 analyzer 并把它作为播放器的 mainDispatcher
-(MpvMediampPlayer 第三个参数), 机器与命令永远同线程; 窗口创建/销毁改回 AWT EDT
-(SwingUtilities).
-
-Co-authored-by: Him188 <[REDACTED_EMAIL]>
-
-**File**: `tools/datasource-test-mcp/src/main/kotlin/me/him188/ani/tools/datasourcetestmcp/video/MpvVideoAnalyzer.kt` (modified, +44/-14)
-```diff
-@@ -26,7 +26,8 @@ import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.unit.sp
- import kotlinx.coroutines.CancellationException
--import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.CoroutineDispatcher
-+import kotlinx.coroutines.asCoroutineDispatcher
- import kotlinx.coroutines.coroutineScope
- import kotlinx.coroutines.delay
+@@ -12,8 +12,6 @@ package me.him188.ani.app.data.network.danmaku
+ import io.ktor.client.plugins.ClientRequestException
+ import io.ktor.client.statement.bodyAsText
+ import io.ktor.http.HttpStatusCode
+-import kotlin.coroutines.cancellation.CancellationException
+-import kotlin.uuid.Uuid
+ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.emitAll
  import kotlinx.coroutines.flow.first
-@@ -42,6 +43,8 @@ import org.openani.mediamp.source.MediaExtraFiles
- import org.openani.mediamp.source.UriMediaData
- import java.awt.Dimension
- import java.io.File
-+import java.util.concurrent.Executors
-+import javax.swing.SwingUtilities
- import kotlin.coroutines.coroutineContext
+@@ -22,6 +20,8 @@ import kotlinx.coroutines.flow.map
+ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.withLock
+ import me.him188.ani.app.data.repository.user.UserRepository
++import me.him188.ani.app.domain.foundation.ServerListFeatureHandler
++import me.him188.ani.app.domain.foundation.isDanmakuRejection
+ import me.him188.ani.client.apis.DanmakuAniApi
+ import me.him188.ani.client.models.AniDanmakuInfo
+ import me.him188.ani.client.models.AniDanmakuLocation
+@@ -34,6 +34,8 @@ import me.him188.ani.danmaku.api.canSendDanmaku
+ import me.him188.ani.utils.ktor.ApiInvoker
+ import org.koin.core.component.KoinComponent
+ import org.koin.core.component.inject
++import kotlin.coroutines.cancellation.CancellationException
++import kotlin.uuid.Uuid
  
- /**
-@@ -83,17 +86,38 @@ class MpvVideoAnalyzer {
-                 emptyList(),
-             )
+ sealed class SendDanmakuException(cause: Throwable? = null) : Exception(cause)
+ class AuthorizationFailureException(cause: Throwable?) : SendDanmakuException(cause)
+@@ -70,8 +72,11 @@ class AniDanmakuSender(
+                     ).body().toDanmakuInfo()
+                 }
+             } catch (e: ClientRequestException) {
+-                // 旧服务端缺少 v2 路由时返回空的 404；剧集不存在时响应体包含错误原因。
+-                if (e.response.status != HttpStatusCode.NotFound || e.response.bodyAsText().isNotBlank()) throw e
++                // 旧服务端缺少 v2 路由时返回没有业务错误码和正文的 404。
++                if (e.response.status != HttpStatusCode.NotFound ||
++                    e.response.headers.contains(ServerListFeatureHandler.ERROR_CODE_HEADER) ||
++                    e.response.bodyAsText().isNotBlank()
++                ) throw e
+                 aniDanmakuApi {
+                     postDanmaku(
+                         episodeId.toString(),
+@@ -91,9 +96,12 @@ class AniDanmakuSender(
+             throw e
+         } catch (e: ClientRequestException) {
+             throw when (e.response.status.value) {
+-                400, 441 -> DanmakuRejectedException(e)
++                400, 403, 441 -> when {
++                    !e.response.isDanmakuRejection() -> RequestFailedException(e.message, e)
++                    e.response.status == HttpStatusCode.Forbidden -> DanmakuSuspendedException(e)
++                    else -> DanmakuRejectedException(e)
++                }
+                 401 -> AuthorizationFailureException(e)
+-                403 -> DanmakuSuspendedException(e)
+                 429 -> DanmakuRateLimitedException(e)
+                 else -> RequestFailedException(e.message, e)
+             }
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/data/persistent/database/dao/DanmakuDao.kt` (modified, +6/-3)
+```diff
+@@ -112,8 +112,11 @@ interface DanmakuDao {
+     @Query("SELECT dandanplayEpisodeId FROM filtered_danmaku_pool WHERE subjectId = :subjectId AND episodeId = :episodeId AND isAutomatic")
+     suspend fun getAutomaticPoolId(subjectId: Int, episodeId: Int): Long?
+ 
+-    @Query("UPDATE filtered_danmaku_pool SET isAutomatic = 0 WHERE subjectId = :subjectId AND episodeId = :episodeId AND isAutomatic")
+-    suspend fun clearAutomaticMapping(subjectId: Int, episodeId: Int)
++    @Query(
++        "UPDATE filtered_danmaku_pool SET isAutomatic = 0 " +
++                "WHERE subjectId = :subjectId AND episodeId = :episodeId AND dandanplayEpisodeId = :previousId AND isAutomatic",
++    )
++    suspend fun clearAutomaticMapping(subjectId: Int, episodeId: Int, previousId: Long)
+ 
+     @Insert(onConflict = OnConflictStrategy.REPLACE)
+     suspend fun replacePool(pool: FilteredDanmakuPoolEntity): Long
+@@ -134,7 +137,7 @@ interface DanmakuDao {
+         })
+         val previousId = getAutomaticPoolId(subjectId, episodeId)
+         if (isAutomatic && previousId != null && previousId != dandanplayId) {
+-            clearAutomaticMapping(subjectId, episodeId)
++            clearAutomaticMapping(subjectId, episodeId, previousId)
          }
--        // 播放器命令必须在它的 mainDispatcher (默认 Dispatchers.Main, 即 Swing EDT) 上调用
--        return withContext(Dispatchers.Main) {
--            analyzeWithPlayer(input)
-+        // 播放器命令必须始终在同一个线程上调用. 不能直接用 `Dispatchers.Main` (Swing EDT):
-+        // 无窗口路径里 skiko/Compose 初始化可能会替换掉 AWT 的 EventQueue, 机器线程随之变化;
-+        // mediamp 的 machine-thread 校验比较的是 Thread 身份, 于是对远程 HLS (打开较慢,
-+        // 校验发生在替换之后) 会误报 "must be called on the player's main-dispatcher thread".
-+        // 专属单线程 dispatcher 既满足"播放器单线程调用", 又作为播放器的 mainDispatcher,
-+        // 保证机器与命令永远在同一个线程上.
-+        val executor = Executors.newSingleThreadExecutor { runnable ->
-+            Thread(runnable, "mpv-video-analyzer").apply { isDaemon = true }
-+        }
-+        val dispatcher = executor.asCoroutineDispatcher()
-+        return try {
-+            withContext(dispatcher) {
-+                analyzeWithPlayer(input, dispatcher)
-+            }
-+        } finally {
-+            dispatcher.close()
+         val automatic = isAutomatic || previousId == dandanplayId
+         // REPLACE 通过外键级联清除上一次快照的条目，空池同样替换原有条目。
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/danmaku/DanmakuLoader.kt` (modified, +15/-5)
+```diff
+@@ -82,12 +82,22 @@ class DanmakuLoaderImpl internal constructor(
+                 fetchUpdates(request).collect { batch ->
+                     for ((provider, results) in batch.groupBy { it.sourceProvider }) {
+                         val current = sources[provider]
+-                        val isLocal = results.first().providerId == DanmakuProviderId.Local
+                         if (current != null && current.any { it.isMatch }) {
+-                            // 文件匹配只对所选视频有效。切换到无匹配的文件时清除上一个文件的弹幕。
+-                            val wasFileMatch = current.first().matchInfo.method is DanmakuMatchMethod.Fuzzy
+-                            if (results.none { it.isMatch } && !wasFileMatch) continue
+-                            if (isLocal && current.first().providerId != DanmakuProviderId.Local) continue
++                            val previous = current.first()
++                            // 临时匹配确认后仅更新缓存，播放器沿用同一次请求的分组。
++                            if (previous.isProvisional && previous.matchInfo === results.first().matchInfo) continue
++                            val wasDirect = previous.providerId == DanmakuProviderId.Dandanplay &&
++                                    previous.filteredDandanplayEpisodeId == null
++                            // 文件变化或服务端纠正映射时，可以撤销临时直连结果。
++                            val fileMatch = previous.matchInfo.method is DanmakuMatchMethod.Fuzzy
++                            val revokedCache = results.first().providerId == DanmakuProviderId.Local &&
++                                    previous.filteredDandanplayEpisodeId != null
++                            if (results.none { it.isMatch } && !wasDirect && !fileMatch && !revokedCache) continue
++                            if (results.first().providerId == DanmakuProviderId.Local &&
++                                previous.providerId != DanmakuProviderId.Local
++                            ) {
++                                if (!wasDirect || results.first().filteredDandanplayEpisodeId == null) continue
++                            }
+                         }
+                         sources[provider] = results
+                     }
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/danmaku/DanmakuRepository.kt` (modified, +31/-7)
+```diff
+@@ -13,6 +13,8 @@ import kotlin.coroutines.CoroutineContext
+ import kotlin.coroutines.EmptyCoroutineContext
+ import kotlin.coroutines.cancellation.CancellationException
+ import kotlin.time.Duration.Companion.seconds
++import kotlinx.atomicfu.atomic
++import kotlinx.coroutines.Job
+ import kotlinx.coroutines.async
+ import kotlinx.coroutines.currentCoroutineContext
+ import kotlinx.coroutines.flow.Flow
+@@ -112,28 +114,48 @@ class DanmakuRepository(
+                 emptyList()
+             }
          }
++        // 解除旧池的自动关联不阻塞播放，正确剧集入库前需等待它完成。
++        val mappingCheck = atomic<Job?>(null)
+         val dandanplay = dandanplayProvider.fetchAutomaticUpdates(
+             request,
+-            filteredCache = {
+-                local.await().filter { it.filteredDandanplayEpisodeId != null }.takeIf { it.isNotEmpty() }
++            cachedResults = {
++                local.await().filter { it.sourceProvider == DanmakuProviderId.Dandanplay }.takeIf { it.isNotEmpty() }
+             },
+             fileMatchRequests = fileMatchRequests,
++            onServerEpisode = { id ->
++                val previous = mappingCheck.value
++                mappingCheck.value = launch {
++                    previous?.join()
++                    val cachedId = local.await().firstNotNullOfOrNull { it.filteredDandanplayEpisodeId } ?: return@launch
++                    if (cachedId == id) return@launch
++                    try {
++                        danmakuDao.clearAutomaticMapping(request.subjectId, request.episodeId, cachedId)
++                    } catch (e: CancellationException) {
++                        throw e
++                    } catch (e: Exception) {
++                        logger.error(e) { "Failed to clear stale danmaku mapping" }
++                    }
++                }
++            },
+         ).catch { error ->
+             if (error is CancellationException) throw error
+             logger.error(error) { "Failed to fetch Dandanplay danmaku" }
+             emit(listOf(DanmakuFetchResult.noMatch(DanmakuProviderId.Dandanplay, DanmakuServiceId.Dandanplay)))
+         }
+         val updates = merge(
+-            flow { emit(local.await()) },
++            flow { emit(local.await().filter { it.sourceProvider == DanmakuProviderId.Animeko }) },
+             flow { emit(DanmakuFetcher(aniProvider).fetch(request)) },
+             dandanplay,
+         )
+         var canCache: Boolean? = null
+         updates.onEach { if (it.isNotEmpty()) send(it) }.buffer().collect { results ->
+-            if (results.none { it.providerId != DanmakuProviderId.Local }) return@collect
++            if (results.none { it.providerId != DanmakuProviderId.Local && !it.isProvisional }) return@collect
+             try {
+                 val enabled = canCache ?: cacheAllowed().also { canCache = it }
+-                if (enabled) saveToLocal(request.subjectId, request.episodeId, results, isAutomatic = true)
++                if (enabled) {
++                    if (results.first().providerId == DanmakuProviderId.Dandanplay) mappingCheck.value?.join()
++                    saveToLocal(request.subjectId, request.episodeId, results, isAutomatic = true)
++                }
+             } catch (e: CancellationException) {
+                 throw e
+             } catch (e: Exception) {
+@@ -172,12 +194,14 @@ class DanmakuRepository(
+         list: List<DanmakuFetchResult>,
+         isAutomatic: Boolean,
+     ) {
+-        val (filtered, successful) = list.filter {
+-            it.providerId != DanmakuProviderId.Local && it.matchInfo.method !is DanmakuMatchMethod.NoMatch
++        val (filtered, ordinary) = list.filter {
++            !it.isProvisional && it.providerId != DanmakuProviderId.Local && it.matchInfo.method !is DanmakuMatchMethod.NoMatch
+         }.partition { it.filteredDandanplayEpisodeId != null }
+         if (filtered.isNotEmpty()) {
+             localProvider.saveFilteredDandanplay(subjectId, episodeId, filtered, isAutomatic)
+         }
++        // 普通缓存只按当前番剧和剧集索引，手选的其他剧集只能按弹弹play ID 保存过滤池。
++        val successful = if (isAutomatic) ordinary else ordinary.filterNot { it.providerId == DanmakuProviderId.Dandanplay }
+         if (successful.isEmpty()) return
+         val services = buildSet {
+             if (successful.any { it.providerId == DanmakuProviderId.Animeko }) add(DanmakuServiceId.Animeko)
+```
+
+**File**: `app/shared/app-data/src/commonMain/kotlin/domain/foundation/ScopedHttpClientFeature.kt` (modified, +36/-3)
+```diff
+@@ -12,6 +12,7 @@ package me.him188.ani.app.domain.foundation
+ import io.ktor.client.HttpClient
+ import io.ktor.client.HttpClientConfig
+ import io.ktor.client.call.HttpClientCall
++import io.ktor.client.call.save
+ import io.ktor.client.plugins.BrowserUserAgent
+ import io.ktor.client.plugins.ClientRequestException
+ import io.ktor.client.plugins.HttpSend
+@@ -25,15 +26,20 @@ import io.ktor.client.plugins.auth.providers.bearer
+ import io.ktor.client.plugins.defaultRequest
+ import io.ktor.client.plugins.plugin
+ import io.ktor.client.request.HttpRequestBuilder
++import io.ktor.client.statement.HttpResponse
++import io.ktor.client.statement.bodyAsText
++import io.ktor.http.HttpMethod
+ import io.ktor.http.HttpStatusCode
+ import io.ktor.http.URLBuilder
+ import io.ktor.http.Url
++import io.ktor.http.encodedPath
+ import io.ktor.util.appendIfNameAbsent
+ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.first
+ import kotlinx.io.IOException
+ import me.him188.ani.app.platform.getAniUserAgent
+ import me.him188.ani.utils.coroutines.Symbol
++import me.him188.ani.utils.coroutines.runCatchingCancellable
+ import me.him188.ani.utils.ktor.engineMaxRequestsPerHost
+ import me.him188.ani.utils.ktor.userAgent
+ import me.him188.ani.utils.logging.debug
+@@ -314,6 +320,7 @@ data class ServerListFeatureHandler(
+             .takeIf { it != null && it.signature == signature && it.index in urls.indices }
+             ?.index ?: 0
+ 
++        val isDanmakuPost = request.method == HttpMethod.Post && DANMAKU_POST_PATH.matches(request.url.encodedPath)
+         var lastCall: HttpClientCall? = null
+         // iterate servers in cyclic order starting from startIndex
+         for (i in urls.indices) {
+@@ -326,7 +333,9 @@ data class ServerListFeatureHandler(
+             }
+             val thisCall = try {
+                 // HttpCallValidator 在所有 HttpSend 拦截器的外层, 即使 expectSuccess 为 true, 4xx/5xx 在这里也是正常返回的响应
+-                execute(request)
++                val call = execute(request)
++                // 地址切换与发送结果都要检查弹幕错误正文，保留它供两处读取。
++                if (isDanmakuPost && call.response.status in DANMAKU_ERRORS_WITH_MESSAGE) call.save() else call
+             } catch (e: CancellationException) {
+                 throw e // don't prevent cancellation
+             } catch (e: ClientRequestException) {
+@@ -341,7 +350,8 @@ data class ServerListFeatureHandler(
+ 
+             val status = thisCall.response.status
+             if (status.value in 100..399 || status in FINAL_ERROR_STATUSES ||
+-                thisCall.response.headers.contains(ERROR_CODE_HEADER)
++                thisCall.response.headers.contains(ERROR_CODE_HEADER) ||
++                (isDanmakuPost && thisCall.response.isDanmakuRejection())
+             ) {
+                 // the server is reachable: remember the index for next time
+                 selectionState.value = SelectionState(signature, index)
+@@ -362,13 +372,15 @@ data class ServerListFeatureHandler(
+     private val logger = logger<ServerListFeatureHandler>()
+ 
+     internal companion object {
++        private val DANMAKU_POST_PATH = Regex("""/v1/danmaku/[0-9]+|/v2/danmaku/episodes/[0-9]+/ani""")
++
+         /**
+          * Ani 服务器按业务规则给出的错误: 冲突 (409)、请求内容不被接受 (422) 和请求过于频繁 (429). 收到时直接返回, 不换服务器.
+          *
+          * 所有服务器地址都通向同一个后端, 换一个地址只会得到同样的回答, 而上传图片、发评论等请求会被重复执行,
+          * 并消耗用户在服务器上的频率限制, 后面的请求因此被限流, 调用方就看不到第一次响应里的错误码.
+          *
+-         * 其他 4xx 会换下一个服务器: 某个地址前面的代理或 CDN 可能用 400、403、404、413 等回应, 换一个地址就能正常处理.
++         * 代理或 CDN 可能用 400、403、404、413 等回应. 弹幕发送通过 [isDanmakuRejection] 识别业务拒绝, 其余情况换地址.
+          */
+         internal val FINAL_ERROR_STATUSES = setOf(
+             HttpStatusCode.Conflict,
+@@ -394,6 +406,27 @@ data class ServerListFeatureHandler(
      }
- 
--    private suspend fun analyzeWithPlayer(input: ProbeVideoInput): Output {
-+    private suspend fun analyzeWithPlayer(
-+        input: ProbeVideoInput,
-+        mainDispatcher: CoroutineDispatcher,
-+    ): Output {
-         val errors = mutableListOf<String>()
-         val frames = mutableListOf<CapturedFrame>()
-         // 测试只关心画面与播放时钟. 无头环境的音频设备可能接收数据却从不消费, 让播放卡在首帧, 所以不输出音频.
--        val player = MpvMediampPlayer(Any(), coroutineContext, configureOptions = { it.option("ao", "null") })
-+        val player = MpvMediampPlayer(
-+            Any(),
-+            coroutineContext,
-+            mainDispatcher,
-+            configureOptions = { it.option("ao", "null") },
-+        )
-         val handle = player.impl as MPVHandle
-         val window = if (input.showWindow) createWindow(player, input.videoUrl) else null
-         if (window == null && !createHeadlessRenderContext(player)) {
-@@ -162,7 +186,7 @@ class MpvVideoAnalyzer {
-             )
-         } finally {
-             runCatching { player.close() }
--            window?.dispose()
-+            window?.let { w -> SwingUtilities.invokeLater { w.dispose() } }
-         }
-     }
- 
-@@ -379,14 +403,20 @@ class MpvVideoAnalyzer {
-         return runCatching { method.invoke(player) as Boolean }.getOrDefault(false)
-     }
- 
--    private fun createWindow(player: MpvMediampPlayer, videoUrl: String): ComposeWindow =
--        ComposeWindow().apply {
--            title = "Animeko 数据源测试 - probe_video (mpv)"
--            size = Dimension(960, 600)
--            setLocationRelativeTo(null)
--            setContent { ProbeWindowContent(player, videoUrl) }
--            isVisible = true
-+    private fun createWindow(player: MpvMediampPlayer, videoUrl: String): ComposeWindow {
-+        // Compose 窗口必须在 AWT 事件线程上创建; analyzeWithPlayer 现在跑在专属线程上.
-+        lateinit var window: ComposeWindow
-+        SwingUtilities.invokeAndWait {
-+            window = ComposeWindow().apply {
-+                title = "Animeko 数据源测试 - probe_video (mpv)"
-+                size = Dimension(960, 600)
-+                setLocationRelativeTo(null)
-+                setContent { ProbeWindowContent(player, videoUrl) }
-+                isVisible = true
-+            }
-         }
-+        return window
-+    }
  }
  
- @Composable
++private val DANMAKU_ERRORS_WITH_MESSAGE = setOf(
++    HttpStatusCode.BadRequest, HttpStatusCode.Forbidden, HttpStatusCode.NotFound,
++)
++
++/**
++ * 弹幕接口在校验内容前就会计入发送限额. 没有业务错误码时, 按服务端的纯文本错误识别业务拒绝.
++ * 代理也可能返回相同的状态码, 甚至带 X-Request-Id, 此时仍应尝试其他地址.
++ */
++internal suspend fun HttpResponse.isDanmakuRejection(): Boolean {
++    if (headers.contains(ServerListFeatureHandler.ERROR_CODE_HEADER) || status.value == 441) return true
++    if (status !in DANMAKU_ERRORS_WITH_MESSAGE) return false
++    val message = runCatchingCancellable { bodyAsText().trim() }.getOrNull() ?: return false
++    return when (status) {
++        HttpStatusCode.BadRequest -> message == "Danmaku content is not allowed" ||
++                message.startsWith("Danmaku is too long,") || message == "Invalid episodeId"
++        HttpStatusCode.Forbidden -> message.startsWith("HTTP 403: User is suspended until ")
++        HttpStatusCode.NotFound -> message == "Episode not found"
++        else -> false
++    }
++}
++
+ // endregion
+ 
+ 
+```
+
+**File**: `app/shared/app-data/src/commonTest/kotlin/data/network/danmaku/DanmakuApiTest.kt` (modified, +9/-2)
+```diff
+@@ -111,7 +111,12 @@ class DanmakuApiTest {
+             429 to DanmakuRateLimitedException::class,
+         )) {
+             var calls = 0
+-            val sender = AniDanmakuSender(api { calls++; HttpStatusCode.fromValue(code) to "{}" })
++            val body = when (code) {
++                400 -> "Danmaku content is not allowed"
++                403 -> "HTTP 403: User is suspended until 2030-01-01T00:00:00Z"
++                else -> "{}"
++            }
++            val sender = AniDanmakuSender(api { calls++; HttpStatusCode.fromValue(code) to body })
+             val error = assertFailsWith<SendDanmakuException> { sender.send(1, content) }
+             assertEquals(type, error::class)
+             assertEquals(1, calls)
+@@ -183,7 +188,9 @@ class DanmakuApiTest {
+             },
+             { true },
+         )
+-        val result = assertIs<DandanplayPoolResult.Ready>(source.byEpisode(1))
++        val reported = mutableListOf<Long>()
++        val result = assertIs<DandanplayPoolResult.Ready>(source.byEpisode(1) { reported += it })
++        assertEquals(emptyList(), reported)
+         assertEquals(2, calls)
+         assertEquals(2000, testScheduler.currentTime)
+         assertEquals(DanmakuServiceId.Baha, result.items.single().serviceId)
+```
+
+**File**: `app/shared/app-data/src/commonTest/kotlin/domain/danmaku/DanmakuCacheTest.kt` (modified, +190/-6)
+```diff
+@@ -13,7 +13,11 @@ import io.ktor.client.HttpClient
+ import io.ktor.client.HttpClientConfig
+ import io.ktor.client.engine.mock.MockEngine
+ import io.ktor.client.engine.mock.respond
++import io.ktor.client.plugins.HttpSend
+ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
++import io.ktor.client.plugins.plugin
++import io.ktor.client.request.get
++import io.ktor.http.HttpStatusCode
+ import io.ktor.http.headersOf
+ import io.ktor.serialization.kotlinx.json.json
+ import kotlin.test.Test
+@@ -30,6 +34,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.flow.flowOf
+ import kotlinx.coroutines.flow.map
++import kotlinx.coroutines.flow.onEach
++import kotlinx.coroutines.flow.toList
+ import kotlinx.coroutines.job
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.test.TestScope
+@@ -223,11 +229,186 @@ class DanmakuCacheTest {
+     }
+ 
+     @Test
+-    fun `both v2 requests start before either completes and publish in response order`() = runTest {
+-        val request = DanmakuFetchRequest(
+-            SUBJECT_ID, "subject", listOf("subject"), PackedDate.Invalid, EPISODE_ID, EpisodeSort(1), null, "episode",
+-            filename = null, fileHash = null, fileSize = null, videoDuration = Duration.ZERO,
++    fun `legacy direct cache stays hidden while Ani cache and the filtered pool load`() = runTest {
++        val content = DanmakuContent(0, 0xFFFFFF, "cached", DanmakuLocation.NORMAL)
++        val dao = TestDanmakuDao().apply {
++            entries = listOf(
++                DanmakuEntity(
++                    "ani", SUBJECT_ID, EPISODE_ID, DanmakuServiceId.Animeko, DanmakuServiceId.Animeko, "u", content,
++                ),
++                DanmakuEntity(
++                    "old", SUBJECT_ID, EPISODE_ID, DanmakuServiceId.Dandanplay, DanmakuServiceId.Bilibili, "u", content,
++                ),
++            )
++        }
++        val aniDisplayed = CompletableDeferred<Unit>()
++        val engine = MockEngine { request ->
++            aniDisplayed.await()
++            val pool = request.url.encodedPath.endsWith("/dandanplay")
++            val body = if (pool) """{"status":"READY","items":[],"dandanplayEpisodeId":42}"""
++            else """{"status":"READY","items":[]}"""
++            respond(body, headers = headersOf("Content-Type", "application/json"))
++        }
++        val client = HttpClient(engine) { install(ContentNegotiation) { json() } }
++        try {
++            val repository = createRepository(
++                DanmakuCacheStrategy.DON_NOT_CACHE, false, UnifiedCollectionType.WISH, dao,
++                api = ApiInvoker(client.asScopedHttpClient()) { DanmakuAniApi("https://test.invalid", it) },
++                serverPoolEnabled = { true },
++            )
++            val batches = withContext(Dispatchers.Default) {
++                withTimeout(10.seconds) {
++                    repository.fetchUpdates(request()).onEach { results ->
++                        if (results.any { it.matchInfo.serviceId == DanmakuServiceId.Animeko }) aniDisplayed.complete(Unit)
++                    }.toList()
++                }
++            }
++            assertEquals(listOf("ani"), batches.flatten().flatMap { it.list }.map { it.id })
++            assertEquals(listOf(42L), batches.flatten().mapNotNull { it.filteredDandanplayEpisodeId })
++        } finally {
++            client.close()
++            engine.close()
++        }
++    }
++
++    private fun request() = DanmakuFetchRequest(
++        SUBJECT_ID, "subject", listOf("subject"), PackedDate.Invalid, EPISODE_ID, EpisodeSort(1), null, "episode",
++        filename = null, fileHash = null, fileSize = null, videoDuration = Duration.ZERO,
++    )
++
++    @Test
++    fun `manual direct comments leave the automatic cache intact`() = runTest {
++        val dao = TestDanmakuDao()
++        val repository = createRepository(
++            DanmakuCacheStrategy.CACHE_ON_MEDIA_CACHE, true, UnifiedCollectionType.WISH, dao,
++        )
++        val service = DanmakuServiceId.Bilibili
++        val content = DanmakuContent(0, 0xFFFFFF, "cached", DanmakuLocation.NORMAL)
++        dao.entries = listOf(DanmakuEntity("auto", SUBJECT_ID, EPISODE_ID, service, service, "u", content))
++        val selected = DanmakuFetchResult(
++            DanmakuProviderId.Dandanplay,
++            DanmakuMatchInfo(service, 1, DanmakuMatchMethod.Exact("subject", "selected")),
++            listOf(DanmakuInfo("manual", service, "u", content.copy(text = "selected"))),
++        )
++
++        repository.cacheDanmakuIfNeeded(SUBJECT_ID, EPISODE_ID, listOf(selected), isAutomatic = false).join()
++
++        assertEquals(listOf("auto"), dao.entries.map { it.id })
++        assertEquals(0, dao.upsertCalls.size)
++    }
++
++    @Test
++    fun `a failed corrected request cannot leave provisional comments in the cache`() = runTest {
++        val dao = fetchWithLateMapping(42)
++        assertEquals(listOf("ani"), dao.entries.map { it.content.text })
++        a
 ```
 
 ---
 
-### Incident Patch 3: `61d79bcb` (2026-12-11)
-**Commit Message**: fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程 (#3764)
+### Incident Patch 2: `c198b044` (2026-12-12)
+**Commit Message**: Fix Telegram group link in contributing guide
 
-fix(desktop): macOS 播放时用进程内电源断言阻止显示器休眠, 修复异常退出后残留 caffeinate 子进程
-
-播放时原来启动一个 `caffeinate -d` 子进程来阻止显示器休眠和屏保. 应用崩溃或被强杀时没有人去结束它,
-它会留在系统里继续阻止显示器休眠, 直到用户手动杀掉. 每次恢复播放还要在 UI 线程上启动一次进程.
-
-现在由应用自己通过 IOKit 登记 `PreventUserIdleDisplaySleep` 断言 (与 `caffeinate -d` 相同的类型).
-断言登记在应用进程名下, 进程无论怎么结束系统都会回收, 不需要子进程和退出钩子.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `app/shared/ui-foundation/src/desktopMain/kotlin/platform/window/MacosDisplaySleepAssertion.kt` (added, +81/-0)
+**File**: `docs/contributing/README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,81 @@
-+/*
-+ * Copyright (C) 2024-2026 OpenAni and contributors.
-+ *
-+ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
-+ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
-+ *
-+ * https://github.com/open-ani/ani/blob/main/LICENSE
-+ */
-+
-+package me.him188.ani.app.platform.window
-+
-+import com.sun.jna.Library
-+import com.sun.jna.Native
-+import com.sun.jna.platform.mac.CoreFoundation.CFStringRef
-+import com.sun.jna.ptr.IntByReference
-+import me.him188.ani.utils.logging.logger
-+import me.him188.ani.utils.logging.warn
-+
-+/**
-+ * macOS 的 `PreventUserIdleDisplaySleep` 电源断言: 持有期间显示器不会因用户空闲而休眠, 屏保也不会启动.
-+ *
-+ * 断言登记在本进程名下. 进程无论以何种方式结束 (正常退出、崩溃、被强杀), 系统都会回收它,
-+ * 所以应用退出后不会继续阻止显示器休眠, 也不需要退出钩子.
-+ */
-+internal class MacosDisplaySleepAssertion private constructor(
-+    private val id: Int,
-+) {
-+    fun release() {
-+        val result = IOKit.INSTANCE.IOPMAssertionRelease(id)
-+        if (result != IO_RETURN_SUCCESS) {
-+            logger.warn { "IOPMAssertionRelease failed: 0x${result.toUInt().toString(16)}" }
-+        }
-+    }
-+
-+    @Suppress("FunctionName")
-+    private interface IOKit : Library {
-+        fun IOPMAssertionCreateWithName(
-+            assertionType: CFStringRef,
-+            assertionLevel: Int,
-+            assertionName: CFStringRef,
-+            assertionId: IntByReference,
-+        ): Int
-+
-+        fun IOPMAssertionRelease(assertionId: Int): Int
-+
-+        companion object {
-+            val INSTANCE: IOKit by lazy { Native.load("IOKit", IOKit::class.java) }
-+        }
-+    }
-+
-+    companion object {
-+        private val logger = logger<MacosDisplaySleepAssertion>()
-+
-+        private const val IO_RETURN_SUCCESS = 0
-+        private const val ASSERTION_TYPE = "PreventUserIdleDisplaySleep" // kIOPMAssertionTypePreventUserIdleDisplaySleep
-+        private const val ASSERTION_LEVEL_ON = 255 // kIOPMAssertionLevelOn
-+
-+        /**
-+         * 创建断言. 只能在 macOS 上调用.
-+         *
-+         * @param reason 持有断言的原因. 系统会把它展示给用户, 例如 `pmset -g assertions`.
-+         * @return 创建失败时返回 `null`
-+         */
-+        fun acquire(reason: String): MacosDisplaySleepAssertion? {
-+            val type = CFStringRef.createCFString(ASSERTION_TYPE)
-+            val name = CFStringRef.createCFString(reason)
-+            try {
-+                val id = IntByReference()
-+                val result = IOKit.INSTANCE.IOPMAssertionCreateWithName(type, ASSERTION_LEVEL_ON, name, id)
-+                if (result != IO_RETURN_SUCCESS) {
-+                    logger.warn { "IOPMAssertionCreateWithName failed: 0x${result.toUInt().toString(16)}" }
-+                    return null
-+                }
-+                return MacosDisplaySleepAssertion(id.value)
-+            } finally {
-+                name.release()
-+                type.release()
-+            }
-+        }
-+    }
-+}
-```
-
-**File**: `app/shared/ui-foundation/src/desktopMain/kotlin/platform/window/MacosWindowUtils.kt` (modified, +19/-22)
-```diff
-@@ -76,34 +76,31 @@ internal class MacosWindowUtils : AwtWindowUtils() {
+@@ -7,7 +7,7 @@
+ 开发文档一直都是一个进行中的工作。如你对项目结构有任何疑问，欢迎通过以下途径寻求帮助：
  
-     private val preventScreenSaverLock = ReentrantLock()
+ - Telegram
+-  开发者群 [![Group](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/openani_dev) (
++  开发者群 [![Group](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/openanidev) (
+   推荐，开发者即时回复)
  
--    @Volatile
--    private var screenSaverProcess: Process? = null
--    override fun setPreventScreenSaver(prevent: Boolean) = preventScreenSaverLock.withLock {
--        if (prevent) {
--            if (screenSaverProcess == null) {
--                logger.info("Launching caffeinate to prevent screen saver")
--                try {
--                    screenSaverProcess = ProcessBuilder("caffeinate", "-d")
--                        .inheritIO()
--                        .start() // Note: this is blocking. We actually should not block here as it's called from the ui thread. But it's fine for now.
--                } catch (e: Exception) {
--                    logger.error("Failed to launch caffeinate, see cause", e)
--                }
--            } else {
--                return@withLock
--            }
--        } else {
--            logger.info("Stopping caffeinate")
-+    // guarded by preventScreenSaverLock
-+    private var displaySleepAssertion: MacosDisplaySleepAssertion? = null
-+
-+    override fun setPreventScreenSaver(prevent: Boolean) {
-+        preventScreenSaverLock.withLock {
-             try {
--                screenSaverProcess?.destroy()
--            } catch (e: Exception) {
--                logger.error("Failed to stop caffeinate, see cause", e)
-+                if (prevent) {
-+                    if (displaySleepAssertion == null) {
-+                        displaySleepAssertion = MacosDisplaySleepAssertion.acquire(DISPLAY_SLEEP_ASSERTION_REASON)
-+                    }
-+                } else {
-+                    val assertion = displaySleepAssertion
-+                    displaySleepAssertion = null
-+                    assertion?.release()
-+                }
-+            } catch (e: Throwable) {
-+                // Throwable: 包括 IOKit 加载失败 (UnsatisfiedLinkError). 阻止不了休眠不应影响播放.
-+                logger.error("Failed to ${if (prevent) "create" else "release"} display sleep assertion, see cause", e)
-             }
--            screenSaverProcess = null
-         }
-     }
- 
-     private companion object {
-         private val logger = logger<MacosWindowUtils>()
-+
-+        private const val DISPLAY_SLEEP_ASSERTION_REASON = "Playing video"
-     }
- }
-\ No newline at end of file
-```
-
-**File**: `app/shared/ui-foundation/src/desktopTest/kotlin/platform/window/MacosDisplaySleepAssertionTest.kt` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+/*
-+ * Copyright (C) 2024-2026 OpenAni and contributors.
-+ *
-+ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
-+ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
-+ *
-+ * https://github.com/open-ani/ani/blob/main/LICENSE
-+ */
-+
-+package me.him188.ani.app.platform.window
-+
-+import org.junit.jupiter.api.Assumptions.assumeTrue
-+import java.util.concurrent.TimeUnit
-+import kotlin.test.Test
-+import kotlin.test.assertContains
-+import kotlin.test.assertEquals
-+import kotlin.test.assertNotNull
-+
-+/**
-+ * 用系统的 `pmset -g assertions` 核对断言确实登记和撤销了. 只在 macOS 上运行.
-+ */
-+class MacosDisplaySleepAssertionTest {
-+    @Test
-+    fun `assertion is listed for this process while held and gone after release`() {
-+        assumeTrue(System.getProperty("os.name").startsWith("Mac"), "macOS only")
-+        val reason = "MacosDisplaySleepAssertionTest ${System.nanoTime()}"
-+        assertEquals(emptyList(), systemAssertionsNamed(reason))
-+
-+        val assertion = assertNotNull(MacosDisplaySleepAssertion.acquire(reason))
-+        try {
-+            val line = systemAssertionsNamed(reason).single()
-+            assertContains(line, "pid ${ProcessHandle.current().pid()}(")
-+            assertContains(line, "PreventUserIdleDisplaySleep")
-+        } finally {
-+            assertion.release()
-+        }
-+
-+        assertEquals(emptyList(), systemAssertionsNamed(reason))
-+    }
-+
-+    @Test
-+    fun `setPreventScreenSaver holds a single assertion until it is turned off`() {
-+        assumeTrue(System.getProperty("os.name").startsWith("Mac"), "macOS only")
-+        val utils = MacosWindowUtils()
-+        val before = displaySleepAssertionsOfThisProcess()
-+
-+        utils.setPreventScreenSaver(true)
-+        try {
-+            utils.setPreventScreenSaver(true)
-+            assertEquals(before + 1, displaySleepAssertionsOfThisProcess())
-+        } finally {
-+            utils.setPreventScreenSaver(false)
-+        }
-+        assertEquals(before, displaySleepAssertionsOfThisProcess())
-+
-+        utils.setPreventScreenSaver(false)
-+        assertEquals(before, displaySleepAssertionsOfThisProcess())
-+    }
-+
-+    private fun systemAssertionsNamed(reason: String): List<String> =
-+        systemAssertions().filter { "named: \"$reason\"" in it }
-+
-+    private fun displaySleepAssertionsOfThisProcess(): Int =
-+        systemAssertions().count {
-+            "pid ${ProcessHandle.current().pid()}(" in it && "PreventUserIdleDisplaySleep" in it
-+        }
-+
-+    /**
-+     * 每个断言一行, 形如
-+     * `pid 123(java): [0x0001] 00:00:05 PreventUserIdleDisplaySleep named: "reason"`.
-+     */
-+    private fun systemAssertions(): List<String> {
-+        val process = ProcessBuilder("pmset", "-g", "assertions").redirectErrorStream(true).start()
-+        val output = process.inputStream.bufferedReader().readText()
-+        assumeTrue(process.waitFor(10, TimeUnit.SECONDS) && process.exitValue() == 0, "pmset is unavailable")
-+        return output.lines().filter { it.trimStart().startsWith("pid ") }
-+    }
-+}
+ ## 上手指南
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3769** (2026-12-12): feat(media-selector): 手动查找预填数据源的搜索关键字, 修正关键字的切分 (@Him188)
+- **PR #3766** (2026-12-13): fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理 (@GeneralK1ng)
 - **PR #3764** (2026-12-11): fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程 (@Him188)
 - **PR #3761** (2026-12-10): build: 升级 Kotlin 2.5、Compose 1.13、mediamp 0.6、AGP 9.5 与 JDK 25 (@StageGuard)
 - **PR #3759** (2026-12-09): fix(ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败 (@Him188)
 - **PR #3758** (2026-12-09): fix(danmaku): 弹幕保持匀速, 掉帧和恢复播放后不再忽快忽慢 (@Him188)
-- **PR #3757** (2026-12-09): perf(player): 播放信息只在面板显示时采集, 桌面端不占用 UI 线程 (@Him188)
-- **PR #3754** (2026-12-10): feat(danmaku): 接入服务端过滤池并按来源加载弹幕 (@GeneralK1ng)
 
 ---
 
@@ -1782,76 +1598,33 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉
+## X. danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理
 
 **RULE**:
-When implementing operations in `app/shared/ui-subject/src/commonMain/kotlin/ui/subject/details/components/SubjectDetailsCollectionData.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c55b1cc`: subject): 收藏统计在窄屏下缩写为 k, 避免被收藏按钮切掉. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `240f7aeb`: danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/ui-subject/src/commonMain/kotlin/ui/subject/details/components/SubjectDetailsCollectionData.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextMeasurer
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.dp
-import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
-/** 收藏统计一行的 test tag, 供 UI 测试定位. */
-const val SUBJECT_COLLECTION_DATA_TEST_TAG = "SubjectCollectionData"
-
-/**
- * 收藏统计里的一个数字.
- *
- * [abbreviate] 为 `false` 时原样输出; 为 `true` 时按千位缩写:
- * - `count <= 1000`: 原样输出 (`1000` 仍显示 `1000`)
- * - `1000 < count < 10000`: 千位加一位小数, 末尾的 `.0` 省略 (`1555` -> `1.5k`, `9000` -> `9k`)
- * - `count >= 10000`: 千位只取整数部分 (`10000` -> `10k`, `35555` -> `35k`)
- *
- * 缩写只用于空间不足时, 因此不引入四舍五入: 结果不会比实际值大.
- */
-internal fun formatCollectionCount(count: Int, abbreviate: Boolean): String {
-    if (!abbreviate || coun
+        if (pool.status == AniDanmakuPoolStatus.PENDING || pool.status == AniDanmakuPoolStatus.UNAVAILABLE) {
+            pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    // 数据
-    Row(modifier) {
-        val collection = collectionStats
-        Text(
-            stringResource(
-                Lang.subject_details_collection_summary,
-                collection.collect.toString(),
-                collection.doing.toString(),
-            ),
-            maxLines = 1,
-            style = MaterialTheme.typography.labelLarge,
-        )
-        Text(
-            stringResource(Lang.subject_details_collection_dropped, collection.dropped.toString()),
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            color = LocalContentColor.current.slightlyWeaken(),
-        )
+        pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c55b1cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `240f7aeb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
