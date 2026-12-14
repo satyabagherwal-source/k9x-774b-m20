@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "8922b9ccdfabbd51fae5d28695d16c42801a6c4cf3a4bf2543df6c1cbe89f4be",
-    "lastHarvestedAt": "2026-12-12T18:52:18.047Z",
+    "contentHash": "6a113fcf9b23263d1f7325918231de2c160acce590234db9e4f9170f70b0cc5b",
+    "lastHarvestedAt": "2026-12-14T16:05:30.273Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "cff52792",
+    "sourceVersion": "4285e665",
     "license": "Apache-2.0",
-    "contentHash": "bdade2931ed3ca2907fb67dcb6f6870383194a85f71cb28d232c647283f7a26e",
-    "lastHarvestedAt": "2026-12-12T19:54:12.712Z",
+    "contentHash": "7f9cb894f62a96d01b1f6c5d445b0873484a7b227437cfbd9ca4fa2ae98316a6",
+    "lastHarvestedAt": "2026-12-14T16:05:37.237Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

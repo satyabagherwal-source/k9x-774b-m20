@@ -18967,3 +18967,5 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `3b2beca9` | Multi-dimensional audit evidence | 2026-12-14T15:49:27.120Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `1215655e` | Multi-dimensional audit evidence | 2026-12-14T15:49:31.188Z |
 | `learn-dom-k-5f7f04b9` | `project://kgateway-dev-kgateway` | `15b0f8b5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-14T15:50:23.357Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-14T16:05:30.273Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `4285e665` | Multi-dimensional audit evidence | 2026-12-14T16:05:37.237Z |

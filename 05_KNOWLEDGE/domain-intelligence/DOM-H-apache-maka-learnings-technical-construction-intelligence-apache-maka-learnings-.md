@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T19:54:23.780Z",
+  "timestamp": "2026-12-14T16:05:42.070Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-maka-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-maka-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T19:54:23.780Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T16:05:42.070Z`  
 > **Learning ID**: `LEARN-EVO-apache-maka-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-maka-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `cff52792`  
+> **Source Version**: `4285e665`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T19:54:10.739Z  
+> **Timestamp**: 2026-12-14T16:05:35.604Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:54:10.561Z  
+> **Harvest Timestamp**: 2026-12-14T16:05:35.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6033 stars
+- **Stars / Engagement**: 6037 stars
 
 ---
 
@@ -2899,8 +2899,8 @@ impl Lifecycle {
 - **Issue #7120** (2026-11-21): **bug(computer-use): the Maka cursor stays on screen when nothing is acting**
   *Symptoms*: ### What happened  After a turn that uses Computer Use on macOS, the Maka cursor (the pointer with the "Maka" label) stays on screen. It sits where the last action happened, above the app that was operated, and the user has no way to dismiss it: it takes no clicks and nothing in the UI removes it. It goes away only when the conversation is deleted, the model calls `cua.cursor.configure({enabled: false})`, or the Host stops.  On my machine a cursor from a finished turn was still drawn 1 h 26 min later, with `maka __maka-cua-cursor` running the whole time.  This is the documented behaviour ("Idle cursors remain until disabled or cleaned up", `idle_hide_ms: 0.0` with the comment "Visibility belongs to the Session, not to an individual action"), so this is a request to change it, not a regression report.  ### Why change it  The cursor tells the user where the agent is acting. Once the turn has ended nothing is acting, and a pointer that cannot be clicked or closed reads as a stuck overlay. A user who does not know what it is has no hint how to get rid of it.  ### How to reproduce  1. In a conversation, ask the model to click a button in Calculator with `cua_repl`. 2. Let the turn finish. 3. Bring Calculator to the front: the Maka cursor is still on the button.  ### Proposal  Keep the cursor as the Session's, but take it off the screen when nothing is acting: remove it when its turn ends, and let the next input action draw it again. Nothing changes within a turn. PR: #7121.  Hidin
 
-- **Issue #7084** (2026-12-09): **bug(runtime-host): terminal close delivered to waiting iterator does not mark subscription done**
-  *Symptoms*: ### What happened  I found a client-side lifecycle bug in `ClientSessionSubscription`.  When an async iterator is already waiting for its next frame, receiving a terminal `subscription.closed` frame does not immediately mark the subscription as fully completed.  As a result, `loadTranscriptPage()` can still initiate a transcript-page request after the terminal close frame has been delivered.  ### Actual behavior  I reproduced this on the current `main` branch using a regression test.  After delivering a `subscription.closed` frame with reason `access_revoked`, I called `loadTranscriptPage()`.  The transcript callback was unexpectedly invoked:  ```text readCalls: 1 readError: 'undefined' ```  The Runtime Host build passed, but the new regression test failed because the expected terminal error was not thrown.  ### Expected behavior  Once a terminal `subscription.closed` frame has been delivered and no frames remain queued, the subscription should be considered fully completed.  Any subsequent transcript-page read should be rejected locally without sending another request through the closed subscription.  The original closure reason should remain available through `deathCause`.  This appears to be a client-side subscription lifecycle issue. I have not demonstrated a server-side authorization bypass or data exposure.  ### How to reproduce  1. Check out the current `main` branch of Apache Maka.  2. Build the Runtime Host:     ```bash    npm --workspace @maka/runtime-host run build
+- **Issue #7103** (2026-12-13): **bug(runtime): Edit tool corrupts CRLF line endings during replacement**
+  *Symptoms*: ### What happened  The Edit tool can corrupt line endings when modifying files that use Windows-style CRLF (\r\n) line endings.  When an edit matches using the line-trimmed matching strategy, the replacement can consume the carriage return (\r) at the end of the matched line. The replacement text is then inserted without adapting its line endings to the existing file.  As a result, a file that originally contains only CRLF line endings can end up with a mixture of CRLF and LF (\n) line endings, even though the Edit tool reports that the operation succeeded.  Expected behaviour: Editing a CRLF file should preserve its existing line-ending convention. The replacement should not remove carriage returns from surrounding lines or introduce bare LF characters into an otherwise consistently CRLF file.  Actual behaviour: The edit can remove \r characters and introduce bare LF characters, leaving the file with mixed line endings.  ### How to reproduce  1. Create a file named crlf-repro.js with the following content, ensuring that every line ending is CRLF (\r\n):     ```js    function a() {      return 1;    }     function b() {      return 2;    }    ```  2. Confirm that the file contains 7 CRLF line endings and 0 bare LF line endings.  3. Use Maka's Edit tool with:     old_string:    ```js    function a() {      return 1;    }    ```     new_string:    ```js    function a() {      return 10;    }    ```  4. The edit succeeds and reports matchedVia: line-trimmed.  5. Inspect the file
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2917,1308 +2917,2360 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf2f6df7` (2026-12-12)
-**Commit Message**: fix(ios): resume interrupted Agent watches on foreground activation (#7935)
+### Incident Patch 1: `fc8579b3` (2026-12-14)
+**Commit Message**: feat(quick-qa): auto-submit conversation selection lookups immediately (#8095)
 
-* fix(ios): resume interrupted Agent watches on foreground activation
+* feat(quick-qa): auto-submit conversation selection lookup
 
-Generated-by: Maka
+Auto-submit conversation text selections directly when opening Quick Q&A from MessageRow, BotReply, or RoomMessageRow without staging a pending quote banner:
 
-* fix(ios): recover late watch interruptions and abrupt WebSocket drops
+- Issue and consume monotonic one-shot selection requests only after the Quick Q&A panel commits and mounts, preventing duplicate submits on re-render/effect re-runs while leaving active runs intact if openPanel is rejected.
+- Extract the quick question streaming state machine into questionCore.ts with per-run isolation so mid-stream selection retriggers cleanly reset to a fresh thread, abort the superseded stream, and block late chunks/errors.
+- Present the selected text cleanly in the user bubble without template prefixes, use a dedicated concise selection-lookup system prompt following the current UI locale (with graceful fallback), and switch back to the default prompt for manual questions and follow-up turns.
+- Add unit tests and update workbench E2E UI tests for auto-submit, locale prompt selection, mid-stream abort, one-shot consumption, truncation/blank guards, and follow-ups.
 
-Allow one reopen per eligible wake even when the old stream ends after activation. Cancel deferred recovery on hide, disconnect or stop. Preserve typed setup interruptions and distinguish wrapped WebSocket loss from protocol errors.
+G
 
-Generated-by: Maka
-
-* fix(ios): skip unchanged interaction replays and preserve watch endpoints
-
-Compare the session revision and ordered request IDs across reopens before forcing a Host-wide Pending read. Reconcile missing chat details locally. Keep watch cleanup callable and reuse the selected endpoint for every open.
-
-Generated-by: Maka
-
-**File**: `products/maka/ios-shell/Cargo.toml` (modified, +1/-1)
+**File**: `plugins/application/quick-qa/ui/index.tsx` (modified, +50/-47)
 ```diff
-@@ -44,6 +44,7 @@ sha2.workspace = true
- tempfile.workspace = true
- tokio = { workspace = true, features = ["rt-multi-thread", "sync", "time"] }
+@@ -40,15 +40,15 @@ import {
+ } from '../../../../products/maka/workbench/app/quickQaSelection';
+ import { afterKeyword, matchOf } from '../../../shared/quick-search';
+ import { QuickQuestionPanel } from './panel';
++import {
++  createSelectionAutoSubmitRequest,
++  filterQuickQaHistoryItems,
++  triggerSelectionAutoSubmit,
++  type QuickQaPanelParams,
++} from './questionCore';
+ import { QuickQaSettings, quickQaSettingsSearch } from './settings';
+ import { createQuickQaStore, type QuickQaStore } from './store';
  
-+tokio-tungstenite.workspace = true
- tokio-util.workspace = true
- uuid.workspace = true
+-interface PanelParams {
+-  readonly fromHistory?: boolean;
+-  readonly fromSelection?: boolean;
+-  readonly quote?: QuickQaQuote;
+-}
+-
+ const keywords = () =>
+   localizedKeywords(
+     ['qa', 'history', 'library', 'quick question history'],
+@@ -72,7 +72,10 @@ function QuickQaTool(props: {
  
-@@ -93,4 +94,3 @@ maka-web-api.workspace = true
- maka-remote-transport = { workspace = true, features = ["host", "relay-server"] }
- maka-remote-pairing.workspace = true
- futures-util.workspace = true
--tokio-tungstenite.workspace = true
-```
-
-**File**: `products/maka/ios-shell/app/App.tsx` (modified, +1/-0)
-```diff
-@@ -711,6 +711,7 @@ function MainTabShell() {
-             if (route.name === 'review') {
-               return (
-                 <ReviewDetailScreen
-+                  active={() => activeTab() === 1 && inboxNav.routes().at(-1) === route}
-                   item={route.item}
-                   onBack={() => inboxNav.remove(route)}
-                   onOpenConversation={(rootId, sessionId, hostName) =>
-```
-
-**File**: `products/maka/ios-shell/app/bridge.ts` (modified, +87/-36)
-```diff
-@@ -23,7 +23,7 @@ import type {
-   HistoryOrder,
-   HistoryRowAddress,
- } from '../../../../packages/plugin-sdk/src/index.js';
--import { host, signal, untracked } from 'nsh';
-+import { effect, host, lifecycle, network, signal, untracked } from 'nsh';
- import { tr } from './locale';
- 
- export type HostPlatform = 'macOS' | 'Windows' | 'Linux';
-@@ -113,6 +113,8 @@ interface SubscriptionHandle {
-   generation: number;
- }
- 
-+type SubscriptionSetup = SubscriptionHandle | { interrupted: string };
-+
- interface SubscriptionItemPayload {
-   rootId: string;
-   subscriptionId: string;
-@@ -124,7 +126,8 @@ interface SubscriptionEndedPayload {
-   rootId: string;
-   subscriptionId: string;
-   generation: number;
--  error?: string;
-+  interrupted: boolean;
-+  error: string | null;
- }
- 
- import type {
-@@ -437,7 +440,7 @@ function subscribe(
-   input: Record<string, unknown>,
-   rootId: string,
-   connectionGeneration: number,
--): Promise<SubscriptionHandle> {
-+): Promise<SubscriptionSetup> {
-   // The native handshake has its own deadline. Keep the reply alive so a
-   // stopped watch can still unsubscribe if setup succeeds after it stops.
-   return host.call(
-@@ -451,7 +454,7 @@ function subscribe(
-       input,
+   const openFromSelection = (quote: QuickQaQuote): boolean => {
+     const opened = input.openPanel('question', {
+-      params: { fromSelection: true, quote } satisfies PanelParams,
++      params: {
++        fromSelection: true,
++        selectionRequest: createSelectionAutoSubmitRequest(quote),
++      } satisfies QuickQaPanelParams,
+     });
+     return opened !== false;
+   };
+@@ -99,7 +102,9 @@ function QuickQaTool(props: {
+       if (!store.syncQuestions()) {
+         if (store.question.running()) return;
+         const pending = store.question.ask(text, null);
+-        input.openPanel('question', { params: { fromHistory: false } satisfies PanelParams });
++        input.openPanel('question', {
++          params: { fromHistory: false } satisfies QuickQaPanelParams,
++        });
+         await pending;
+         return;
+       }
+@@ -136,41 +141,39 @@ function QuickQaTool(props: {
+     emptyMessage: () => (inHistory() ? store.libraryStatus() : ''),
+     items(): readonly QuickItem[] {
+       if (!inHistory()) return [];
+-      const text = (afterKeyword(input.query(), keywords()) ?? '').trim();
+-      return store.library().flatMap((item) => {
+-        const match = text ? matchOf([item.title], text) : 0;
+-        if (match === null) return [];
+-        return [
+-          {
+-            id: 'history/' + item.id,
+-            title: item.title,
+-            ...(item.local?.turns[0]?.quote
+-              ? {
+-                  detail: previewQuickQaQuote(
+-                    item.local.turns[0].quote.text,
+-                    QUICK_QA_HISTORY_DETAIL_CHARS,
+-                  ),
+-                }
+-              : {}),
+-            icon: 'note' as const,
+-            source: tr('Quick Q&A'),
+-            action: tr('Open'),
+-            match,
+-            run: () => {
+-              if (!item.local) {
+-                void openHistorySession(item.id);
+-                return;
+-              }
+-              if (store.question.running() && store.question.thread()?.id !== item.id) return;
+-              if (!store.question.running()) {
+-                store.question.thread.set(item.local);
+-                store.question.error.set('');
+-              }
+-              input.openPanel('question', { params: { fromHistory: true } satisfies PanelParams });
+-            },
+-          },
+-        ];
+-      });
++      const text = afterKeyword(input.query(), keywords()) ?? '';
++      return filterQuickQaHistoryItems(store.library(), text, matchOf, (title) =>
++        previewQuickQaQuote(title, QUICK_QA_HISTORY_DETAIL_CHARS),
++      ).map(({ item, displayTitle, match }) => ({
++        id: 'history/' + item.id,
++        title: displayTitle,
++        ...(item.local?.turns[0]?.quote
++          ? {
++              detail: previewQuickQaQuote(
++                item.local.turns[0].quote.text,
++                QUICK_QA_HISTORY_DETAIL_CHARS,
++              ),
++            }
++          : {}),
++        icon: 'note' as const,
++        source: tr('Quick Q&A'),
++        action: tr('Open'),
++        match,
++        run: () => {
++          if (!item.local) {
++            void openHistorySession(item.id);
++            return;
++          }
++          if (store.question.running() && store.question.thread()?.id !== item.id) return;
++          if (!store.question.running()) {
++            store.question.thread.set(item.local);
++            store.question.error.set('');
++          }
++          input.openPanel('question', {
++            params: { fromHistory: true } satisfies QuickQaPanelParams,
++          });
++        },
++      }));
      },
-     { timeout: 0 },
--  ) as Promise<SubscriptionHandle>;
-+  ) as Promise<SubscriptionSetup>;
- }
+   });
+   return null;
+@@ -182,11 +185,12 @@ function QuickQaPanelView(props: {
+   host: ReturnType<typeof createHost>;
+   panelOpen: Signal<boolean>;
+ }) {
+-  const params = props.input.params as PanelParams | undefined;
++  const params = props.input.params as QuickQaPanelParams | undefined;
+   const fromHistory = params?.fromHistory === true;
+   const fromSelection = params?.fromSelection === true;
+-  // Reset only once the panel actually commits and mounts so a rejected openPanel leaves active runs intact.
+-  if (fromSelection) props.store.question.reset();
++  // Consume on the request object itself once
+```
+
+**File**: `plugins/application/quick-qa/ui/panel.tsx` (modified, +6/-82)
+```diff
+@@ -17,28 +17,15 @@
+  * under the License.
+  */
  
- function unsubscribe(handle: SubscriptionHandle): Promise<{ cancelled: boolean }> {
-@@ -501,8 +504,21 @@ const dispatchSubscription = (payload: unknown) => {
- host.on('ios.subscriptionItem', dispatchSubscription);
- host.on('ios.subscriptionEnded', dispatchSubscription);
- 
--// IDs are unique per watch attempt. The native reply precedes stream startup,
--// but the event and promise can reach JS in different turns.
-+export interface HostWatch {
-+  (): void;
-+  retry(): void;
-+  setAvailable(available: boolean): void;
-+}
-+
-+export function onWatchAvailability(sync: (available: boolean) => void, active?: () => boolean) {
-+  effect(() => {
-+    const available = lifecycle() === 'active' && network().online && (!active || active());
-+    untracked(() => sync(available));
-+  });
-+}
-+
-+// One ID per owner. Each open has a distinct native generation; its events
-+// and the promise resolving the handle can reach JS in different turns.
- export function watchHost<T>(
-   rootId: string,
-   connectionGeneration: number,
-@@ -512,54 +528,89 @@ export function watchHost<T>(
-   onItem: (item: T) => void,
-   onError: (cause: unknown) => void,
-   onOpen?: () => void,
--): () => void {
--  let handle: SubscriptionHandle | undefined;
--  let stopped = false;
-+  endpoint: 'agent' | 'computer' = 'agent',
-+): HostWatch {
-+  let state: 'opening' | 'interrupted' | 'ended' | 'stopped' | SubscriptionHandle = 'opening';
-+  // A wake and the old stream's EOF can arrive in either order. Spend at
-+  // most one reopen per wake, even when each new stream immediately ends.
-+  let recovery: 'armed' | ReturnType<typeof setTimeout> | undefined;
-+  const disarm = () => {
-+    if (recovery !== undefined && recovery !== 'armed') clearTimeout(recovery);
-+    recovery = undefined;
-+  };
-   const early: SubscriptionEvent[] = [];
--  const current = () => !stopped && connection(rootId)?.generation === connectionGeneration;
--  const detach = () => {
--    stopped = true;
-+  const current = () => connection(rootId)?.generation === connectionGeneration;
-+  const detach = (reason: 'interrupted' | 'ended' | 'stopped') => {
-+    state = reason;
-+    if (reason !== 'interrupted') disarm();
-+    else if (recovery === 'armed') {
-+      recovery = setTimeout(() => {
-+        recovery = undefined;
-+        if (current() && state === 'interrupted') open();
-+      }, 1000);
-+    }
-     early.length = 0;
-     subscriptionRoutes.delete(subscriptionId);
-   };
-   const receive = (event: SubscriptionEvent) => {
-     if (!current() || event.rootId !== rootId || event.subscriptionId !== subscriptionId) return;
--    if (!handle) {
-+    if (state === 'opening') {
-       early.push(event);
-       return;
-     }
--    if (event.generation !== handle.generation) return;
-+    if (typeof state === 'string' || event.generation !== state.generation) return;
-     if ('item' in event) onItem(event.item as T);
-     else {
--      detach();
-+      detach(event.interrupted ? 'interrupted' : 'ended');
-       onError(event.error ?? 'Host subscription ended');
-     }
-   };
--  subscriptionRoutes.set(subscriptionId, receive);
-   const cancel = (opened: SubscriptionHandle) =>
-     void unsubscribe(opened).catch((cause) => console.warn('Could not stop Host watch', cause));
--  void subscribe(subscriptionId, 'agent', method, input, rootId, connectionGeneration).then(
--    (opened) => {
--      if (!current()) {
--        detach();
--        cancel(opened);
--        return;
--      }
--      handle = opened;
--      onOpen?.();
--      for (const event of early.splice(0)) receive(event);
-+  const open = () => {
-+    disarm();
-+    state = 'opening';
-+    subscriptionRoutes.set(subscriptionId, receive);
-+    void
-```
-
-**File**: `products/maka/ios-shell/app/screens/chats/ChatScreen.tsx` (modified, +2/-1)
-```diff
-@@ -1116,7 +1116,8 @@ export function ChatScreen(
-     inputRef?.blur();
-     return true;
-   };
--  const sideCatalog = pending?.request.catalog ?? watchSideQuestions(props.item, canBranch);
-+  const sideCatalog =
-+    pending?.request.catalog ?? watchSideQuestions(props.item, canBranch, props.active);
-   const traySource = { kind: 'tray' } as const;
-   const canAskFromTray = computed(() => canBranch() && !!sideDraftAnchor(traySource, quotes()));
-   const askSide = (source: SideDraftSource, selected?: DraftQuote) => {
-```
-
-**File**: `products/maka/ios-shell/app/screens/inbox/InboxScreen.tsx` (modified, +1/-1)
-```diff
-@@ -170,7 +170,7 @@ export function InboxScreen(props: { onOpenItem: (item: InboxItem) => void }) {
-             hosts={savedHosts()}
-             sync={hostInboxSync}
-             syncErrorTitle={tr('Could not sync Pending')}
--            onRetry={refreshHostInbox}
-+            onRetry={(rootId) => refreshHostInbox(rootId, true)}
-             showSyncProgress={
-               !pullRefreshing() && (allInboxItems().length > 0 || savedHosts().length > 1)
-             }
-```
-
-**File**: `products/maka/ios-shell/app/screens/inbox/ReviewDetailScreen.tsx` (modified, +17/-13)
-```diff
-@@ -42,6 +42,7 @@ import {
+-import {
+-  cleanup,
+-  keymap,
+-  List,
+-  openUrl,
+-  signal,
+-  Text,
+-  View,
+-  type InputRef,
+-  type ListRef,
+-} from 'nsh';
++import { cleanup, keymap, List, openUrl, signal, Text, View, type ListRef } from 'nsh';
+ import { Menu, MenuItem } from 'nsh/base';
+ import { BotWorking } from '../../../../products/maka/workbench/app/BotWorking';
+ import { InlineCallout } from '../../../../products/maka/workbench/app/Feedback';
+ import type { Row } from '../../../../products/maka/workbench/app/history';
+ import { Icon } from '../../../../products/maka/workbench/app/Icon';
+ import { tr } from '../../../../products/maka/workbench/app/locale';
+ import { MessageRow } from '../../../../products/maka/workbench/app/MessageRow';
+-import {
+-  previewQuickQaQuote,
+-  type QuickQaQuote,
+-} from '../../../../products/maka/workbench/app/quickQaSelection';
++import { previewQuickQaQuote } from '../../../../products/maka/workbench/app/quickQaSelection';
  import {
-   hostQuery,
-   watchHost,
-+  onWatchAvailability,
-   type AgentDeliveryPage,
-   type AgentInteractionRecord,
- } from '../../bridge';
-@@ -69,6 +70,7 @@ let reviewSequence = 0;
+   CompactInputBar,
+   compactTranscriptSize,
+@@ -55,14 +42,12 @@ import {
+   menuRowHoverStyle,
+   menuRowStyle,
+   quietFocusStyle,
+-  radius,
+   selectedRowStyle,
+ } from '../../../../products/maka/workbench/app/ui';
+ import type { createQuickQuestion } from './store';
  
- export function ReviewDetailScreen(props: {
-   item: InboxItem;
-+  active: () => boolean;
-   onBack: () => void;
-   onOpenConversation: (
-     rootId: string,
-@@ -112,20 +114,22 @@ export function ReviewDetailScreen(props: {
-     const generation = connectionGeneration();
-     if (generation === undefined) return;
-     untracked(() => void refreshAuthoritativeRecord());
--    cleanup(
--      watchHost<AgentDeliveryPage>(
--        rootId,
--        generation,
--        'review:' + ++reviewSequence,
--        'watch',
--        { sessionId, after: 0 },
--        (page) => {
--          if (page.kind === 'interactions' && !liveRecord()?.outcome)
--            void refreshAuthoritativeRecord();
--        },
--        (cause) => console.warn('Could not watch review', cause),
--      ),
-+    const input = { sessionId, after: 0 };
-+    const stop = watchHost<AgentDeliveryPage>(
-+      rootId,
-+      generation,
-+      'review:' + ++reviewSequence,
-+      'watch',
-+      input,
-+      (page) => {
-+        if (page.kind === 'events') input.after = page.nextAfter;
-+        if (page.kind === 'interactions' && !liveRecord()?.outcome)
-+          void refreshAuthoritativeRecord();
-+      },
-+      (cause) => console.warn('Could not watch review', cause),
-     );
-+    onWatchAvailability(stop.setAvailable, props.active);
-+    cleanup(stop);
-   });
-   cleanup(() => {
-     disposed = true;
+ export function QuickQuestionPanel(props: {
+   question: ReturnType<typeof createQuickQuestion>;
+-  initialQuote?: QuickQaQuote | null;
+   closeOnBack?: boolean;
+   promoting(): boolean;
+   promote(): void;
+@@ -71,9 +56,6 @@ export function QuickQuestionPanel(props: {
+   const { question } = props;
+   const draft = signal('');
+   const menu = signal(false);
+-  const pendingQuote = signal<QuickQaQuote | null>(props.initialQuote ?? null);
+-  let inputRef: InputRef | undefined;
+-  const activeQuote = () => pendingQuote();
+   const busy = () => question.running() || props.promoting();
+   const back = () => {
+     if (menu()) menu.set(false);
+@@ -84,13 +66,11 @@ export function QuickQuestionPanel(props: {
+   cleanup(keymap.bind('mod+k', () => menu.set(!menu()), { when: 'always' }));
+   const submit = () => {
+     if (busy()) return;
+-    const quote = activeQuote();
+-    const text = draft().trim() || (quote ? tr('Explain the selected text') : '');
++    const text = draft().trim();
+     if (!text) return;
+     draft.set('');
+-    if (quote) pendingQuote.set(null);
+     list?.scrollToEnd({ animated: false });
+-    void question.ask(text, question.thread(), quote);
++    void question.ask(text, question.thread());
+   };
+   let list: ListRef | undefined;
+   const transcriptSize = compactTranscriptSize();
+@@ -142,23 +122,12 @@ export function QuickQuestionPanel(props: {
+     const current = rows();
+     return transcriptSize.height(current.length, (index) => current[index]!.key);
+   };
+-  const placeholder = () => {
+-    if (activeQuote()) return tr('Ask about the selected text…');
+-    return question.thread()?.turns.length ? tr('Ask a follow-up') : tr('Quick question');
+-  };
+-  const quotePreview = () => {
+-    const quote = activeQuote();
+-    if (!quote) return '';
+-    const text = previewQuickQaQuote(quote.text, 240);
+-    return quote.truncated && !text.endsWith('…') ? text + '…' : text;
+-  };
++  const placeholder = () =>
++    question.thread()?.turns.length ? tr('Ask a follow-up') : tr('Quick question');
+   const hasTranscript = () => rows().length > 0 || question.running() || !!question.error();
+   return (
+     <View style={{ flexShrink: 1, minHeight: 0 }}>
+       <CompactInputBar
+-        attach={(node) => {
+-          inputRef = node;
+-        }}
+         label={tr('Quick question')}
+         placeholder={placeholder()}
+         value={draft()}
+@@ -228,51 +197,6 @@ export function QuickQuestionPanel(props: {
+           </>
+         }
+       />
+-      <If when={activeQuote() !== null}>
+-        <View style={{ paddingHorizontal: 16, paddingBottom: 10 }}>
+-          <View
+-            style={{
+-              flexDirection: 'row',
+-              alignItems: 'center',
+-              gap: 8,
+-              paddingVertical: 6,
+-              paddingLeft: 10,
+-              paddingRight: 6,
+-              borderRadius: radius(8),
+-              backgroundColor: C.card,
+-              borderWidth: lineWidth(),
+-              borderColor: C.lineSoft,
+-            }}
+-          >
+-            <View
+-              style={{
+-                width: 2,
+-                alignSelf: 'stretch',
+-                borderRadius: 1,
+-                backgroundColor: C.accent,
+-                flexShrink: 0,
+-              }}
+-            />
+-            <Text
+-              style={[
+-                { ...captionTextStyle, color: C.secondary, flex: 1, minWidth: 0 },
+-                { numberOfLines: 2, textOverflow: 'ellipsis' },
+-              ]}
+-            >
+-              {quotePreview()}
+-            </Text>
+-            <IconButton
+-              compact
+-              label={tr('Remove quote')}
+-              icon="close"
+-              onPress={() => {
+-    
 ```
 
-**File**: `products/maka/ios-shell/app/state/chat.ts` (modified, +36/-14)
+**File**: `plugins/application/quick-qa/ui/questionCore.ts` (added, +540/-0)
 ```diff
-@@ -27,6 +27,8 @@ import {
-   MutationRejected,
-   onRecoveredSend,
-   watchHost,
-+  onWatchAvailability,
-+  type HostWatch,
-   type AgentBackendPreference,
-   type AgentDeliveryPage,
-   type AgentFork,
-@@ -36,7 +38,6 @@ import {
-   type AgentHistoryPage,
-   type AgentInteractionRecord,
-   type AgentInteractionResult,
--  type AgentInteractionSummary,
-   type AgentModelChoice,
-   type AgentMetadataResult,
-   type AgentQueueAction,
-@@ -1208,7 +1209,8 @@ export function createConversationController(
-     pageEpoch++;
-     if (untracked(loadingEarlier)) earlierState.set(null);
-   });
--  let stopSubscription: (() => void) | undefined;
-+  let stopSubscription: HostWatch | undefined;
-+  onWatchAvailability((available) => stopSubscription?.setAvailable(available), active);
-   let activeGeneration = -1;
+@@ -0,0 +1,540 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import { normalizeLocaleTag } from '../../../../packages/plugin-sdk/src/i18n.ts';
++import type {
++  AgentHistoryChunk,
++  OperationReply,
++  UiMutation,
++} from '../../../../packages/plugin-sdk/src/index.js';
++
++export const QUICK_HISTORY_PREFIX = 'maka.quick-history.';
++export const QUICK_QA_DEFAULT_SYSTEM_PROMPT =
++  "Answer the user's question directly and concisely in their language.";
++
++const ELLIPSIS = '…';
++
++export function describeQuickQaResponseLanguage(uiLocale?: string | null): string | null {
++  if (typeof uiLocale !== 'string') return null;
++  const normalized = normalizeLocaleTag(uiLocale);
++  if (!normalized) return null;
++  const parts = normalized.toLowerCase().split('-');
++  const lang = parts[0]!;
++  const subtags: string[] = [];
++  for (let i = 1; i < parts.length; i += 1) {
++    const part = parts[i]!;
++    if (part.length === 1) break;
++    subtags.push(part);
++  }
++  switch (lang) {
++    case 'zh': {
++      if (subtags.includes('hk') || subtags.includes('mo')) {
++        return 'Traditional Chinese (zh-HK)';
++      }
++      if (subtags.includes('tw') || subtags.includes('hant')) {
++        return 'Traditional Chinese (zh-TW)';
++      }
++      return 'Simplified Chinese (zh-CN)';
++    }
++    case 'en':
++      return normalized === 'en' ? 'English' : `English (${normalized})`;
++    case 'ja':
++      return `Japanese (${normalized})`;
++    case 'ko':
++      return `Korean (${normalized})`;
++    case 'es':
++      return `Spanish (${normalized})`;
++    case 'fr':
++      return `French (${normalized})`;
++    case 'de':
++      return `German (${normalized})`;
++    case 'pt':
++      return subtags.includes('br')
++        ? `Brazilian Portuguese (${normalized})`
++        : `Portuguese (${normalized})`;
++    case 'ru':
++      return `Russian (${normalized})`;
++    case 'it':
++      return `Italian (${normalized})`;
++    default:
++      return `the language for locale "${normalized}"`;
++  }
++}
++
++export function buildQuickQaSelectionSystemPrompt(uiLocale?: string | null): string {
++  const language = describeQuickQaResponseLanguage(uiLocale);
++  const languageInstruction = language
++    ? `Respond in ${language}.`
++    : "Respond in the user's language.";
++  return (
++    'The user selected this text for a quick lookup without typing a separate question. ' +
++    'If it is a term, concept, code snippet, error message, or statement, concisely explain its meaning, context, and usage. ' +
++    'If the selected text is itself a question, answer it directly and concisely. ' +
++    languageInstruction
++  );
++}
++
++export function buildQuickQaSystemPrompt(options?: {
++  readonly selectionOnly?: boolean | undefined;
++  readonly uiLocale?: string | null | undefined;
++}): string {
++  if (options?.selectionOnly) {
++    return buildQuickQaSelectionSystemPrompt(options.uiLocale);
++  }
++  return QUICK_QA_DEFAULT_SYSTEM_PROMPT;
++}
++
++export interface QuickThreadQuote {
++  text: string;
++  truncated?: boolean;
++}
++
++export interface SelectionAutoSubmitRequest {
++  readonly quote: QuickThreadQuote;
++  consumed: boolean;
++}
++
++export interface QuickQaPanelParams {
++  readonly fromHistory?: boolean;
++  readonly fromSelection?: boolean;
++  readonly selectionRequest?: SelectionAutoSubmitRequest;
++}
++
++export function createSelectionAutoSubmitRequest(
++  quote: QuickThreadQuote,
++): SelectionAutoSubmitRequest {
++  return { quote, consumed: false };
++}
++
++/**
++ * Consumes a selection request on the request object itself so hot-reloads / re-activations
++ * that remount QuickQaPanelView with preserved panel.params never re-submit an already-handled selection.
++ */
++export function consumeSelectionAutoSubmitRequest(
++  params: QuickQaPanelParams | undefined,
++): QuickThreadQuote | null {
++  if (params?.fromSelection !== true) return null;
++  const request = params.selectionRequest;
++  if (!request || request.consumed) return null;
++  request.consumed = true;
++  return request.quote;
++}
++
++export function triggerSelectionAutoSubmit(
++  params: QuickQaPanelParams | undefined,
++  askSelection: (quote: QuickThreadQuote) => Promise<void> | void,
++): boolean {
++  const quote = consumeSelection
+```
+
+**File**: `plugins/application/quick-qa/ui/store.ts` (modified, +45/-249)
+```diff
+@@ -21,67 +21,33 @@ import { randomUUID } from 'crypto';
+ import { cleanup, signal, Storage } from 'nsh';
+ import type {
+   AgentCreated,
+-  AgentHistoryChunk,
+   AgentSession,
+   AgentSessionPosition,
+-  OperationReply,
+   UiMutation,
+   UiService,
+ } from '../../../../packages/plugin-sdk/src/index.js';
+ import type { Output } from '../../../../products/maka/workbench/app/host';
+-import { tr } from '../../../../products/maka/workbench/app/locale';
++import { currentLocale, tr } from '../../../../products/maka/workbench/app/locale';
+ import {
+   formatQuickQaPrompt,
+-  type QuickQaQuote,
++  normalizeQuickQaQuote,
+ } from '../../../../products/maka/workbench/app/quickQaSelection';
+ import {
+   notifyQuickToolsLocalChange,
+   subscribeQuickToolsExternalApply,
+ } from '../../../../products/maka/workbench/app/quickToolsSettingsBus';
+ import { roomResult } from '../../../../products/maka/workbench/app/roomMessage';
++import {
++  createQuickQuestionController,
++  promoteQuickThread,
++  type PromotedThreadRef,
++  type QuickThread,
++  type QuickThreadQuote,
++} from './questionCore';
  
-   const stopWatch = () => {
-@@ -1218,10 +1220,12 @@ export function createConversationController(
+-const SYNC_QUESTIONS_KEY = 'maka.quick-launcher.sync-questions';
+-const QUICK_HISTORY_PREFIX = 'maka.quick-history.';
+-
+-interface SampleResult {
+-  modelId: string;
+-  text: string;
+-  usage: NonNullable<AgentHistoryChunk['replyInfo']>['usage'];
+-  durationMs: number;
+-}
+-
+-function returnedSample(reply: OperationReply): SampleResult {
+-  const receipt = reply.receipt;
+-  const outcome = receipt.kind === 'recorded' ? receipt.outcome : receipt;
+-  const failure = outcome.kind === 'returned' ? outcome.result : outcome;
+-  if (failure.kind === 'success') return failure.value as SampleResult;
+-  if ('diagnostic' in failure) {
+-    throw Error(
+-      failure.diagnostic === 'agent_sample_model_unavailable'
+-        ? tr('Select a model for Maka Bot first.')
+-        : failure.diagnostic,
+-    );
+-  }
+-  throw Error(tr('Quick question failed.'));
+-}
+-
+-export interface QuickThreadQuote {
+-  text: string;
+-  truncated?: boolean;
+-}
++export type { QuickThread, QuickThreadQuote };
  
-   const loadInteractions = async () => {
-     try {
--      const res = await hostQuery<{
--        revision: number;
--        entries: AgentInteractionSummary[];
--      }>('agent', 'pendingInteractions', { sessionId }, rootId);
-+      const res = await hostQuery<AgentOutput<'pendingInteractions'>>(
-+        'agent',
-+        'pendingInteractions',
-+        { sessionId },
-+        rootId,
-+      );
-       if (disposed) return;
-       const records: AgentInteractionRecord[] = [];
-       for (const entry of res?.entries ?? []) {
-@@ -1568,13 +1572,33 @@ export function createConversationController(
-     stopWatch();
-     const fence = historyFence();
-     const subId = 'watch:' + rootId + ':' + sessionId + ':' + String(++watchSeq);
-+    const input = { sessionId, after: fence?.generation === gen ? (fence.through ?? 0) : 0 };
-+    let deliveredPending: AgentOutput<'pendingInteractions'> | undefined;
-     stopSubscription = watchHost<AgentDeliveryPage>(
-       rootId,
-       gen,
-       subId,
-       'watch',
--      { sessionId, after: fence?.generation === gen ? (fence.through ?? 0) : 0 },
--      (page) => applyWatchItem(page, gen),
-+      input,
-+      (page) => {
-+        if (page.kind === 'interactions') {
-+          const { revision, entries } = page.pending;
-+          // A terminal run can leave the pending set without advancing the interaction head.
-+          const matches = (rows: { requestId: string }[]) =>
-+            rows.length === entries.length &&
-+            entries.every(({ requestId }, i) => rows[i].requestId === requestId);
-+          const replay =
-+            deliveredPending?.revision === revision && matches(deliveredPending.entries);
-+          deliveredPending = page.pending;
-+          if (!replay) refreshHostInbox(rootId);
-+          if (!replay || !matches(pendingInteractions())) void loadInteractions();
-+          return;
-+        }
-+        applyWatchItem(page, gen);
-+        // through can be ahead of the last delivered page during catch-up.
-+        if (page.kind === 'events') input.after = page.nextAfter;
-+        if (page.kind === 'room') input.after = page.through;
-+      },
-       (cause) => console.warn('Could not watch conversation', cause),
-     );
-   };
-@@ -2613,11 +2637,6 @@ export function createConversationController(
-       applyQueue(page.queue, generation);
-       return;
-     }
--    if (page.kind === 'interactions') {
--      void loadInteractions();
--      refreshHostInbox(rootId);
+-export interface QuickThread {
+-  id: string;
+-  turns: {
+-    question: string;
+-    answer: string;
+-    askedAt?: number;
+-    answeredAt?: number;
+-    replyInfo?: AgentHistoryChunk['replyInfo'];
+-    quote?: QuickThreadQuote;
+-  }[];
+-  updatedAt: number;
+-}
++const SYNC_QUESTIONS_KEY = 'maka.quick-launcher.sync-questions';
+ 
+ export interface QuickHistoryItem {
+   id: string;
+@@ -94,180 +60,21 @@ export function createQuickQuestion(
+   openBot: () => Promise<string>,
+   beginSample?: (input: unknown) => Promise<UiMutation>,
+   isPromoted?: (threadId: string) => boolean,
++  getUiLocale: () => string | null | undefined = () => currentLocale(),
+ ) {
+-  const thread = signal<QuickThread | null>(null);
+-  const running = signal(false);
+-  const error = signal('');
+-  let runId = 0;
+-  let active: UiMutation | undefined;
+-  let stopped = false;
+-  const prefix = async () => QUICK_HISTORY_PREFIX + (await openBot()) + '.';
+-  const save = (runScope: string, value: QuickThread) =>
+-    Storage.setItem(runScope + value.id, JSON.stringify(value));
+-  const list = async (): Promise<QuickThread[]> => {
+-    const root = await prefix();
+-    const keys = (await Storage.keys()).filter((key) => key.startsWith(root));
+-    const values = await Promise.all(keys.map((key) => Storage.getItem(key)));
+-    return values.flatMap((value) => (value ? [JSON.parse(value) as QuickThread] : []));
+-  };
+-  const stop = () => {
+-    stopped = true;
+-    active?.cancel();
+-  };
+-  const reset = () => {
+-    runId += 1;
+-    stopped = true;
+-    const previous = active;
+-    active = undefined;
+-    previous?.cancel();
+-    running.set(false);
+-    thread.set(null);
+-    error.set('');
+-  };
+-  cleanup(stop);
+-  const ask = async (
+-    text: string,
+-    existing: QuickThread | null,
+-    quote?: QuickQaQuote | QuickThreadQuote | null,
+-  ) => {
+-    const question = text.trim();
+-    if (!question || running()) return;
+-    if (existing && isPromoted?.(existing.id)) {
+-      error.set(tr('Continue in the main window to keep chatting.'));
 -      return;
 -    }
-     if (page.kind === 'room') {
-       if (typeof page.through === 'number') lastThrough = Math.max(lastThrough ?? 0, page.through);
-       void loadHistory();
-@@ -2879,7 +2898,10 @@ export function createConversationController(
-     models,
-     busyInteractionIds,
-     livePreview,
--    refreshAll,
-+    refreshAll: () => {
-+      stopSubscription?.retry();
-+      return refreshAll();
-+    },
-     loadEarlier,
-     historyFence,
-     readHistoryDetail,
+-    const previous = existing?.turns ?? [];
+-    if (previous.length >= 32) {
+-      error.set(tr('Continue in the main window to keep chatting.'));
+-      return;
+-    }
+-    const turnQuote: QuickThreadQuote | undefined = quote
+-      ? { text: quote.text, ...(quote.truncated ? { truncated: true } : {}) }
+-      : undefined;
+-    const run = ++runId;
+-    const isCurrent = () => run === runId;
+-    let runScope = '';
+-    error.set('');
+-    running.set(true);
+-    stopped = false;
+-    const askedAt = Date.now();
+-    let value: QuickThread = {
+-      id: existing?.id ?? randomUUID(),
+-      updatedAt: askedAt,
+-      turns: [
+-        ...previous,
+-        { question, askedAt, answer: '', ...(turnQuote ? { quote: turnQuote } : {}) },
+-      ],
+-    };
+-    thread.set(value);
+-    try {
+-      const sessionId = await openBot();
+- 
 ```
 
-**File**: `products/maka/ios-shell/app/state/inbox.ts` (modified, +11/-9)
+**File**: `products/maka/workbench/app/quickQaSelection.ts` (modified, +10/-44)
 ```diff
-@@ -25,6 +25,8 @@ import {
-   hostMutate,
-   hostQuery,
-   watchHost,
-+  onWatchAvailability,
-+  type HostWatch,
-   type AgentInteractionRecord,
-   type AgentInteractionSummary,
-   type AgentSessionPage,
-@@ -99,7 +101,7 @@ interface InboxHost {
-   rootId: string;
-   hostName: string;
-   connectionGeneration: number;
--  stopWatch?: () => void;
-+  stopWatch?: HostWatch;
-   queued?: string | null;
-   flight?: { hint: string | null; revision?: string; dismissed: Set<string> };
-   drain?: Promise<void>;
-@@ -121,18 +123,14 @@ function setStatus(host: InboxHost, patch: Partial<InboxStatus>) {
- }
+@@ -19,7 +19,7 @@
  
- function startWatch(host: InboxHost) {
--  if (host.stopWatch || !current(host)) return;
-   host.stopWatch = watchHost<AgentSessionPage>(
-     host.rootId,
-     host.connectionGeneration,
-     'pending:' + host.rootId + ':' + ++inboxSequence,
-     'catalog',
-     catalogInput('needs_you'),
-     ({ revision }) => enqueueInbox(host, revision),
--    (cause) => {
--      host.stopWatch = undefined;
--      setStatus(host, { watchError: message(cause) });
--    },
-+    (cause) => setStatus(host, { watchError: message(cause) }),
-     () => setStatus(host, { watchError: undefined }),
-   );
- }
-@@ -162,18 +160,18 @@ function enqueueInbox(host: InboxHost, hint: string | null): Promise<void> | und
-   return host.drain;
- }
- 
--export function refreshHostInbox(rootId: string) {
-+export function refreshHostInbox(rootId: string, retry = false) {
-   const host = inboxHosts.get(rootId);
-   if (!host) return;
--  startWatch(host);
-+  if (retry) host.stopWatch?.retry();
-   void enqueueInbox(host, null);
- }
- 
- export async function refreshAllInboxes() {
-   retryDisconnectedHosts();
-   const tasks: Promise<void>[] = [];
-   for (const host of inboxHosts.values()) {
--    startWatch(host);
-+    host.stopWatch?.retry();
-     const task = enqueueInbox(host, null);
-     if (task) tasks.push(task);
+ // Matches ImportChange::QuickQuestion's 16,000-byte UTF-8 question limit in imports.rs.
+ export const MAX_QUICK_QA_IMPORT_BYTES = 16000;
+-// Reserves half the import byte budget for the formatted blockquote so user questions still fit.
++// Caps direct selection lookups and quoted selections to 8,000 plain UTF-8 bytes.
+ export const MAX_QUICK_QA_QUOTE_BYTES = 8000;
+ export const QUICK_QA_QUOTE_PREVIEW_CHARS = 180;
+ export const QUICK_QA_HISTORY_DETAIL_CHARS = 80;
+@@ -135,50 +135,16 @@ export function normalizeQuickQaQuote(
+   raw: string,
+   maxBytes = MAX_QUICK_QA_QUOTE_BYTES,
+ ): QuickQaQuote | null {
+-  const trimmed = raw.trim();
+-  if (!trimmed) return null;
+-  const limit = Math.max(8, Math.floor(maxBytes));
+-
+-  let text = '';
+-  // Track blockquote-formatted UTF-8 bytes so formatted quotes never exceed maxBytes.
+-  let formattedBytes = 0;
+-  let atLineStart = true;
+-  let truncated = false;
+-  let i = 0;
+-  // Reserve 3 bytes for the trailing ellipsis emitted when truncated.
+-  const bodyBudget = limit - ELLIPSIS_BYTES;
+-
+-  while (i < trimmed.length) {
+-    const code = trimmed.codePointAt(i)!;
+-    if (code === 0x0d || code === 0x0a) {
+-      const step = code === 0x0d && trimmed.charCodeAt(i + 1) === 0x0a ? 2 : 1;
+-      const needed = (atLineStart ? 1 : 0) + 1;
+-      if (formattedBytes + needed > bodyBudget) {
+-        truncated = true;
+-        break;
+-      }
+-      text += '\n';
+-      formattedBytes += needed;
+-      atLineStart = true;
+-      i += step;
+-      continue;
+-    }
+-    const width = code > 0xffff ? 2 : 1;
+-    const prefixBytes = atLineStart ? 2 : 0;
+-    const cpBytes = utf8CodePointBytes(code);
+-    if (formattedBytes + prefixBytes + cpBytes > bodyBudget) {
+-      truncated = true;
+-      break;
+-    }
+-    text += trimmed.slice(i, i + width);
+-    formattedBytes += prefixBytes + cpBytes;
+-    atLineStart = false;
+-    i += width;
++  const normalized = raw.replace(/\r\n?/g, '\n').trim();
++  if (!normalized) return null;
++  const limit = Math.max(ELLIPSIS_BYTES + 1, Math.floor(maxBytes));
++  if (utf8ByteLength(normalized) <= limit) {
++    return { text: normalized, truncated: false };
    }
-@@ -326,6 +324,10 @@ export function startInboxStore() {
-   if (initialized) return;
-   initialized = true;
+-
+-  const finalText = truncated ? text.trimEnd() : text;
+-  if (!finalText) return null;
+-  return { text: finalText, truncated };
++  // Reserve 3 bytes for the trailing ellipsis emitted when truncated.
++  const clipped = truncateUtf8ByCodePoints(normalized, limit - ELLIPSIS_BYTES);
++  if (!clipped.text) return null;
++  return { text: clipped.text, truncated: true };
+ }
  
-+  onWatchAvailability((available) => {
-+    for (const host of inboxHosts.values()) host.stopWatch?.setAvailable(available);
-+  });
-+
-   effect(() => {
-     const hosts = connectedHosts().filter((entry) => hasAgentEndpoint(entry.connection));
-     const roots = new Map(
+ export function previewQuickQaQuote(
+```
+
+**File**: `products/maka/workbench/locales/de.json` (modified, +0/-2)
+```diff
+@@ -250,7 +250,6 @@
+   "Ask a follow-up": "Nachfrage stellen",
+   "Ask a question": "Frage stellen",
+   "Ask a side question": "Eine Nebenfrage stellen",
+-  "Ask about the selected text…": "Zur ausgewählten Textstelle fragen…",
+   "Ask about the selection beside": "Nebenbei zur Auswahl fragen",
+   "Ask about this": "Dazu fragen",
+   "Ask about this reply": "Zu dieser Antwort fragen",
+@@ -1348,7 +1347,6 @@
+   "Expires on": "Läuft ab am",
+   "Expiry time must be in the future": "Das Ablaufdatum muss in der Zukunft liegen.",
+   "Explain that more simply.": "Erkläre das einfacher.",
+-  "Explain the selected text": "Ausgewählten Text erklären",
+   "Export HTML / PDF": "Als HTML / PDF exportieren",
+   "Export as HTML": "Als HTML exportieren",
+   "Export as PDF": "Als PDF exportieren",
+```
+
+**File**: `products/maka/workbench/locales/en.json` (modified, +0/-2)
+```diff
+@@ -250,7 +250,6 @@
+   "Ask a follow-up": "Ask a follow-up",
+   "Ask a question": "Ask a question",
+   "Ask a side question": "Ask a side question",
+-  "Ask about the selected text…": "Ask about the selected text…",
+   "Ask about the selection beside": "Ask about the selection beside",
+   "Ask about this": "Ask about this",
+   "Ask about this reply": "Ask about this reply",
+@@ -1348,7 +1347,6 @@
+   "Expires on": "Expires on",
+   "Expiry time must be in the future": "Expiry time must be in the future.",
+   "Explain that more simply.": "Explain that more simply.",
+-  "Explain the selected text": "Explain the selected text",
+   "Export HTML / PDF": "Export HTML / PDF",
+   "Export as HTML": "Export as HTML",
+   "Export as PDF": "Export as PDF",
+```
+
+**File**: `products/maka/workbench/locales/es.json` (modified, +0/-2)
+```diff
+@@ -250,7 +250,6 @@
+   "Ask a follow-up": "Hacer una pregunta de seguimiento",
+   "Ask a question": "Haz una pregunta",
+   "Ask a side question": "Hacer una pregunta al margen",
+-  "Ask about the selected text…": "Preguntar sobre el texto seleccionado…",
+   "Ask about the selection beside": "Preguntar al margen sobre la selección",
+   "Ask about this": "Preguntar sobre esto",
+   "Ask about this reply": "Preguntar sobre esta respuesta",
+@@ -1348,7 +1347,6 @@
+   "Expires on": "Expira el",
+   "Expiry time must be in the future": "La fecha de expiración debe ser futura.",
+   "Explain that more simply.": "Explícalo de forma más simple.",
+-  "Explain the selected text": "Explicar el texto seleccionado",
+   "Export HTML / PDF": "Exportar a HTML / PDF",
+   "Export as HTML": "Exportar como HTML",
+   "Export as PDF": "Exportar como PDF",
 ```
 
 ---
 
-### Incident Patch 2: `55cd3a4e` (2026-12-12)
-**Commit Message**: fix(windows): allow transparent storage/sync reparse tags instead of rejecting all reparse points (#7924)
+### Incident Patch 2: `e7ee4bd3` (2026-12-14)
+**Commit Message**: feat(notes): add frontmatter metadata filters, quick status switching, and send-to-session actions (#8067)
 
-* fix(windows): allow transparent storage/sync reparse tags instead of rejecting all reparse points
+* feat(notes): implement IdeaPool Phase 1 filtering, status picker, and session handoff
 
-Several Windows filesystem, process, sandbox, and event-log boundaries
-rejected any handle or entry with `FILE_ATTRIBUTE_REPARSE_POINT != 0`
-without inspecting the reparse tag. On Windows 10/11, OneDrive (including
-default Known Folder Move for Desktop/Documents), iCloud Drive, other
-Cloud Files sync folders (`IO_REPARSE_TAG_CLOUD*`), CompactOS (`WOF`),
-NTFS deduplication (`DEDUP`), and ProjFS (`PROJFS`) set
-`FILE_ATTRIBUTE_REPARSE_POINT` with non-surrogate Microsoft filter tags
-that do not redirect path resolution.
+- Extract pure filter/sort/facet and session-prompt logic into noteFilters.ts with unit tests
+- Preserve status/priority metadata in PersonalNote store and lossless body bytes on frontmatter-only saves
+- Harden updateFrontmatterStatus/extractFrontmatterStatus for CRLF, BOM, comments, multiline YAML, and special chars
+- Add compact collapsible status/priority/tag filters, sort controls, and lightweight row metadata to NotesSidebar
+- Add workflow status picker (with conflict/failure feedback) and Send-to-conversation / Start-task actions via stage.prompt in NotesStageView
+- Append localized strings across workbench locale catalogs without reordering existing keys
 
-- Add `ReparsePointKind`, `is_transparent_reparse_tag`,
-  `inspect_reparse_point`, and `is_disallowed_reparse_point` in
-  `maka_sandbox::windows` using `GetFileInformationByHandleEx`
-  (`FileAttributeTagInfo`) directly on held handles with a strict
-  fail-closed allowlist (`CLOUD*`, `WOF`, `DEDUP`, `PROJFS`), still
-  rejecting symlinks, junctions, mount points, `AppExecLink`, DFS,
-  WSL special files, and unknown/third-party reparse tags.
-- Adopt the tag-aware chec
+Generated-by: Maka
 
-**File**: `Cargo.lock` (modified, +1/-0)
+* fix(notes): address IdeaPool Phase 1 review findings (YAML safety, hydration, BOM, save feedback)
+
+- Support YAML `...` frontmatter closing delimiter across split/parse/update helpers without swallowing body horizontal rules
+- Handle YAML 1.2 block indicators (`|2-`, `>2+`), multiline quoted/plain scalars, un
+
+**File**: `plugins/application/notes/native/src/ax.rs` (modified, +86/-7)
 ```diff
-@@ -6790,6 +6790,7 @@ dependencies = [
-  "maka-capabilities",
-  "maka-host-runtime",
-  "maka-plugin-core",
-+ "maka-sandbox",
-  "maka-settings-native",
-  "serde",
-  "serde_json",
-```
-
-**File**: `platform/event-log/src/root/lock.rs` (modified, +61/-13)
-```diff
-@@ -132,24 +132,44 @@ pub(super) fn open_regular(path: &Path, create: bool) -> io::Result<File> {
+@@ -84,7 +84,8 @@ fn hex_val(b: u8) -> Option<u8> {
  }
  
- fn open_regular_with(path: &Path, create: bool, write: bool) -> io::Result<File> {
--    let mut options = OpenOptions::new();
--    options.read(true).write(write).create(create);
--    #[cfg(unix)]
--    {
--        use std::os::unix::fs::OpenOptionsExt;
--        options
--            .mode(0o600)
--            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
--    }
-     #[cfg(windows)]
--    {
-+    let file = if !create {
-+        super::windows::open_nofollow(path, write)?
-+    } else {
-         use std::os::windows::fs::OpenOptionsExt;
-         use windows_sys::Win32::Storage::FileSystem::{
-             FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
-         };
--        options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS);
--    }
--    let file = options.open(path)?;
-+        let file = OpenOptions::new()
-+            .read(true)
-+            .write(write)
-+            .create(true)
-+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS)
-+            .open(path)?;
-+        let kind = super::windows::reject_reparse(&file)?;
-+        if matches!(
-+            kind,
-+            maka_sandbox::windows::ReparsePointKind::Transparent(_)
-+        ) && !file.metadata()?.is_dir()
-+        {
-+            super::windows::reopen_regular_without_reparse_flag(path, write, &file)?
-+        } else {
-+            file
-+        }
-+    };
-+    #[cfg(not(windows))]
-+    let file = {
-+        let mut options = OpenOptions::new();
-+        options.read(true).write(write).create(create);
-+        #[cfg(unix)]
-+        {
-+            use std::os::unix::fs::OpenOptionsExt;
-+            options
-+                .mode(0o600)
-+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
-+        }
-+        options.open(path)?
-+    };
-     stable(&file, path)?;
-     Ok(file)
+ pub(crate) fn parse_markdown_outline(content: &str) -> Vec<NoteOutlineHeading> {
+-    let lines: Vec<&str> = content.lines().collect();
++    let normalized = content.strip_prefix('﻿').unwrap_or(content);
++    let lines: Vec<&str> = normalized.lines().collect();
+     let total = lines.len();
+     if total == 0 {
+         return Vec::new();
+@@ -93,7 +94,8 @@ pub(crate) fn parse_markdown_outline(content: &str) -> Vec<NoteOutlineHeading> {
+     let mut idx = 0usize;
+     if lines[0].trim() == "---" {
+         for (i, line) in lines.iter().enumerate().skip(1) {
+-            if line.trim() == "---" {
++            let trimmed = line.trim();
++            if trimmed == "---" || trimmed == "..." {
+                 idx = i + 1;
+                 break;
+             }
+@@ -180,12 +182,14 @@ fn parse_atx_heading(trimmed: &str) -> Option<(u8, String)> {
  }
-@@ -294,3 +314,31 @@ pub fn private_directory(path: &Path) -> io::Result<()> {
-         super::windows::private_directory(path)
+ 
+ fn frontmatter_block(content: &str) -> String {
+-    let lines: Vec<&str> = content.lines().collect();
++    let normalized = content.strip_prefix('﻿').unwrap_or(content);
++    let lines: Vec<&str> = normalized.lines().collect();
+     if lines.first().map(|l| l.trim()) != Some("---") {
+         return String::new();
      }
- }
-+
-+#[cfg(all(test, windows))]
-+mod windows_tests {
-+    use super::*;
-+    use std::io::Read;
-+
-+    #[test]
-+    fn open_regular_reads_wof_compressed_marker_file() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let marker = dir.path().join(".maka-storage-root.json");
-+        let payload = format!(r#"{{"padding":"{}"}}"#, "x".repeat(8192));
-+        std::fs::write(&marker, &payload).unwrap();
-+
-+        let compact = std::process::Command::new("compact.exe")
-+            .args(["/c", "/f", "/exe:xpress4k"])
-+            .arg(&marker)
-+            .output()
-+            .unwrap();
-+        assert!(compact.status.success(), "{compact:?}");
-+
-+        for create in [false, true] {
-+            let mut file = open_regular(&marker, create).unwrap();
-+            let mut actual = String::new();
-+            file.read_to_string(&mut actual).unwrap();
-+            assert_eq!(actual, payload);
-+        }
-+    }
-+}
-```
-
-**File**: `platform/event-log/src/root/windows.rs` (modified, +1/-0)
-```diff
-@@ -29,6 +29,7 @@ pub use filesystem::{
-     FileIdentity, create_private_directory, create_private_file, file_identity, open_nofollow,
-     private_directory,
- };
-+pub(super) use filesystem::{reject_reparse, reopen_regular_without_reparse_flag};
- pub use security::{PrivateSecurity, validate_private, validate_protected_private};
- 
- use std::{ffi::c_void, io, os::windows::ffi::OsStrExt};
-```
-
-**File**: `platform/event-log/src/root/windows/filesystem.rs` (modified, +101/-9)
-```diff
-@@ -22,17 +22,17 @@ use std::{
-     fs::{self, File, OpenOptions},
-     io,
-     os::windows::{
--        fs::{MetadataExt, OpenOptionsExt},
-+        fs::OpenOptionsExt,
-         io::{AsRawHandle, FromRawHandle},
-     },
-     path::Path,
- };
- use windows_sys::Win32::Foundation::{GENERIC_READ, GENERIC_WRITE, INVALID_HANDLE_VALUE};
- use windows_sys::Win32::Storage::FileSystem::{
-     BY_HANDLE_FILE_INFORMATION, CREATE_NEW, CreateDirectoryW, CreateFileW, FILE_ATTRIBUTE_NORMAL,
--    FILE_ATTRIBUTE_REPARSE_POINT, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
--    FILE_READ_ATTRIBUTES, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
--    GetFileInformationByHandle, MOVEFILE_WRITE_THROUGH, MoveFileExW, READ_CONTROL, WRITE_DAC,
-+    FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_READ_ATTRIBUTES,
-+    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, GetFileInformationByHandle,
-+    MOVEFILE_WRITE_THROUGH, MoveFileExW, READ_CONTROL, WRITE_DAC,
- };
- 
- /// Exclusive creation with an explicit account owner, including under elevated
-@@ -88,25 +88,52 @@ pub fn file_identity(file: &File) -> io::Result<FileIdentity> {
-     })
- }
- 
--fn reject_reparse(file: &File) -> io::Result<()> {
--    if file.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-+pub(in crate::root) fn reject_reparse(
-+    file: &File,
-+) -> io::Result<maka_sandbox::windows::ReparsePointKind> {
-+    let kind = maka_sandbox::windows::inspect_reparse_point(file)?;
-+    if matches!(kind, maka_sandbox::windows::ReparsePointKind::Disallowed(_)) {
-         Err(io::Error::new(
-             io::ErrorKind::PermissionDenied,
-             "reparse points are not authority objects",
-         ))
-     } else {
--        Ok(())
-+        Ok(kind)
-     }
- }
- 
--/// Opens the named entry itself, including directories, refusing reparse points.
-+/// Reopens a regular file without `FILE_FLAG_OPEN_REPARSE_POINT` so transparent
-+/// storage/sync filters attach for data I/O, failing closed if the object changed.
-+pub(in crate::root) fn reopen_regular_without_reparse_flag(
-+    path: &Path,
-+    write: bool,
-+    initial: &File,
-+) -> io::Result<File> {
-+    let reopened = OpenOptions::new().read(true).write(write).open(path)?;
-+    if file_identity(&reopened)? != file_identity(initial)? {
-+        return Err(io::Error::new(
-+            io::ErrorKind::PermissionDenied,
-+            "authority object changed while reopening transparent reparse point",
-+        ));
-+    }
-+    Ok(reopened)
-+}
-+
-+/// Opens the named entry itself, including directories, refusing non-transparent reparse points.
- pub fn open_nofollow(path: &Path, write: bool) -> io::Result<File> {
-     let file = OpenOptions::new()
-         .read(true)
-         .write(write)
-         .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS)
-         .open(path)?;
--    reject_reparse(&file)?;
-+    let kind = reject_reparse(&file)?;
-+    if matches!(
-+        kind,
-+        maka_sandbox::windows::ReparsePointKind::Transparent(_)
-+    ) && !file.metadata()?.is_dir()
-+    {
-+        return reopen_regular_without_reparse_flag(path, write, &file);
-+    }
-     Ok(file)
- }
- 
-@@ -158,3 +185,68 @@ fn open_directory(path: &Path) -> io::Result<File> {
-     }
-     Ok(file)
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::io::Read;
-+
-+    #[test]
-+    fn reopen_regular_without_reparse_flag_reads_content_and_rejects_swap() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let first = dir.path().join("first.txt");
-+        let second = dir.path().join("second.txt");
-+        let payload = "alpha-beta-gamma\n".repeat(512);
-+        fs::write(&first, &payload).unwrap();
-+        fs::write(&second, "different").unwrap();
-+
-+        let initial = OpenOptions::new()
-+            .read(true)
-+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
-+            .open(&first)
-+            .unwrap();
-+
-+        let mut reopened = reopen_regular_without_reparse_flag(&first, false, &initial).unwrap();
-+        let mut actual = String::new();
-+        reopened.read_to_string(&mut actual).unwrap();
-+        assert_eq!(actual, payload);
-+
-+        let error = reopen_regular_without_reparse_flag(&second, false, &initial).unwrap_err();
-+        assert_eq!(error.kind(), io::ErrorKind::PermissionDenied);
-+    }
-+
-+    #[test]
-+    fn open_nofollow_reads_wof_compressed_file_and_rejects_junction() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let file_path = dir.path().join("wof.txt");
-+        let payload = "wof-compressed-payload-line\n".repeat(512);
-+        fs::write(&file_path, &payload).unwrap();
-+
-+        let compact = std::process::Command::new("compact.exe")
-+            .args(["/c", "/f", "/exe:xpress4k"])
-+            .arg(&file_path)
-+            .output()
-+            .unwrap();
-+        assert!(compact.status.success(), "{compact:?}");
-+
-+        let mut opened = open_nofollow(&file_path, false).unwrap();
-+        let mut actual = Stri
-```
-
-**File**: `platform/host-runtime/src/logs/filesystem.rs` (modified, +96/-6)
-```diff
-@@ -202,15 +202,14 @@ fn open(path: &Path, create: bool) -> io::Result<Option<File>> {
- fn append(path: &Path) -> io::Result<File> {
-     use maka_event_log::root::windows::PrivateSecurity;
-     use std::{
--        os::windows::{ffi::OsStrExt, fs::MetadataExt, io::FromRawHandle},
-+        os::windows::{ffi::OsStrExt, io::FromRawHandle},
-         ptr,
-     };
-     use windows_sys::Win32::{
-         Foundation::{GENERIC_READ, INVALID_HANDLE_VALUE},
-         Storage::FileSystem::{
--            CreateFileW, FILE_APPEND_DATA, FILE_ATTRIBUTE_REPARSE_POINT,
--            FILE_FLAG_OPEN_REPARSE_POINT, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
--            OPEN_ALWAYS,
-+            CreateFileW, FILE_APPEND_DATA, FILE_FLAG_OPEN_REPARSE_POINT, FILE_SHARE_DELETE,
-+            FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_ALWAYS,
-         },
-     };
-     let name: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
-@@ -233,8 +232,99 @@ fn append(path: &Path) -> io::Result<File> {
-     }
-     // SAFETY: successful CreateFileW transfers one owned handle.
-     let file = unsafe { File::from_raw_handle(handle) };
--    if file.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-+    match maka_sandbox::windows::inspect_reparse_point(&file)? {
-+        maka_sandbox::windows::ReparsePointKind::None => Ok(file),
-+        maka_sandbox::windows::ReparsePointKind::Disallowed(_) => Err(denied()),
-+        maka_sandbox::windows::ReparsePointKind::Transparent(_) => {
-+            reopen_append_without_reparse_flag(&name, &file)
-+        }
-+    }
-+}
-+
-+#[cfg(windows)]
-+fn reopen_append_without_reparse_flag(name: &[u16], initial: &File) -> io::Result<File> {
-+    use std::{os::windows::io::FromRawHandle, ptr};
-+    use windows_sys::Win32::{
-+        Foundation::{GENERIC_READ, INVALID_HANDLE_VALUE},
-+        Storage::FileSystem::{
-+            CreateFileW, FILE_APPEND_DATA, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE,
-+            OPEN_EXISTING,
-+        },
-+    };
-+    // SAFETY: NUL-terminated pathname remains live for CreateFileW.
-+    let reopened_handle = unsafe {
-+        CreateFileW(
-+            name.as_ptr(),
-+            GENERIC_READ | FILE_APPEND_DATA,
-+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-+            ptr::null(),
-+            OPEN_EXISTING,
-+            0,
-+            ptr::null_mut(),
-+        )
-+    };
-+    if reopened_handle == INVALID_HANDLE_VALUE {
-+        return Err(io::Error::last_os_error());
-+    }
-+    // SAFETY: successful CreateFileW transfers one owned handle.
-+    let reopened = unsafe { File::from_raw_handle(reopened_handle) };
-+    if maka_event_log::root::windows::file_identity(&reopened)?
-+        != maka_event_log::root::windows::file_identity(initial)?
-+    {
-         return Err(denied());
-     }
--    Ok(file)
-+    Ok(reopened)
-+}
-+
-+#[cfg(all(test, windows))]
-+mod windows_tests {
-+    use super::*;
-+    use std::{
-+        io::{Read, Write},
-+        os::windows::ffi::OsStrExt,
-+    };
-+
-+    #[test]
-+    fn wof_compressed_log_appends_and_reopen_checks_identity() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let private = dir.path().join("private");
-+        maka_event_log::root::private_directory(&private).unwrap();
-+        let log_path = private.join("host.stderr.log");
-+        let initial_payload = "initial-host-log-line\n".repeat(512);
-+        {
-+            let mut file = capture(&log_path).unwrap();
-+            file.write_all(initial_payload.as_bytes()).unwrap();
-+        }
-+
-+        let compact = std::process::Command::new("compact.exe")
-+            .args(["/c", "/f", "/exe:xpress4k"])
-+            .arg(&log_path)
-+            .output()
-+            .unwrap();
-+        assert!(compact.status.success(), "{compact:?}");
-+
-+        {
-+            let mut file = capture(&log_path).unwrap();
-+            file.write_all(b"appended-tail\n").unwrap();
-+        }
-+        let mut reader = read(&log_path).unwrap().unwrap();
-+        let mut content = String::new();
-+        reader.read_to_string(&mut content).unwrap();
-+        assert_eq!(content, format!("{initial_payload}appended-tail\n"));
-+
-+        let other = private.join("other.log");
-+        std::fs::write(&other, b"other").unwrap();
-+        let initial = append(&log_path).unwrap();
-+        let log_wide: Vec<u16> = log_path.as_os_str().encode_wide().chain(Some(0)).collect();
-+        let other_wide: Vec<u16> = other.as_os_str().encode_wide().chain(Some(0)).collect();
-+
-+        let mut reopened = reopen_append_without_reparse_flag(&log_wide, &initial).unwrap();
-+        reopened.write_all(b"reopened-tail\n").unwrap();
-+        assert_eq!(
-+            reopen_append_without_reparse_flag(&other_wide, &initial)
-+                .unwrap_err()
-+                .kind(),
-+            io::ErrorKind::PermissionDenied
-+        );
-+    }
- }
-```
-
-**File**: `platform/host-runtime/src/sandbox/windows/guards.rs` (modified, +11/-11)
-```diff
-@@ -38,7 +38,6 @@ use std::{
-     mem::{offset_of, size_of, size_of_val},
-     os::windows::{
-         ffi::OsStrExt,
--        fs::MetadataExt,
-         io::{AsRawHandle, FromRawHandle},
-     },
-     path::{Path, PathBuf},
-@@ -53,11 +52,10 @@ use windows_sys::{
-             STATUS_NO_MORE_FILES, UNICODE_STRING,
-         },
-         Storage::FileSystem::{
--            DELETE, FILE_ATTRIBUTE_NORMAL, FILE_ATTRIBUTE_REPARSE_POINT,
--            FILE_DISPOSITION_FLAG_DELETE, FILE_DISPOSITION_FLAG_POSIX_SEMANTICS,
--            FILE_DISPOSITION_INFO, FILE_DISPOSITION_INFO_EX, FILE_LIST_DIRECTORY,
--            FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FileDispositionInfo, FileDispositionInfoEx,
--            READ_CONTROL, SYNCHRONIZE, SetFileInformationByHandle,
-+            DELETE, FILE_ATTRIBUTE_NORMAL, FILE_DISPOSITION_FLAG_DELETE,
-+            FILE_DISPOSITION_FLAG_POSIX_SEMANTICS, FILE_DISPOSITION_INFO, FILE_DISPOSITION_INFO_EX,
-+            FILE_LIST_DIRECTORY, FILE_READ_ATTRIBUTES, FILE_SHARE_READ, FileDispositionInfo,
-+            FileDispositionInfoEx, READ_CONTROL, SYNCHRONIZE, SetFileInformationByHandle,
-         },
-         System::IO::IO_STATUS_BLOCK,
-     },
-@@ -445,7 +443,7 @@ fn create_staging_entry(parent: &File, name: &OsStr, directory: bool) -> io::Res
-         Some(&security),
-         0,
-     )?;
--    if file.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-+    if maka_sandbox::windows::is_disallowed_reparse_point(&file)? {
-         return Err(io::Error::new(
-             io::ErrorKind::PermissionDenied,
-             "reparse point in guard staging",
-@@ -801,10 +799,12 @@ fn collect_pending_staging(
-         Err(error) if is_device_offline(&error) => return Ok(Removal::VolumeOffline),
-         Err(_) => false,
-     };
--    if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
--        || metadata.is_dir() != pending.directory
--        || !private
--    {
-+    let disallowed_reparse = match maka_sandbox::windows::is_disallowed_reparse_point(&file) {
-+        Ok(disallowed) => disallowed,
-+        Err(error) if is_device_offline(&error) => return Ok(Removal::VolumeOffline),
-+        Err(error) => return Err(error),
-+    };
-+    if disallowed_reparse || metadata.is_dir() != pending.directory || !private {
-         return if in_registry {
-             Err(io::Error::new(
-                 io::ErrorKind::PermissionDenied,
-```
-
-**File**: `platform/host-runtime/src/sandbox/windows/policy.rs` (modified, +18/-4)
-```diff
-@@ -28,7 +28,7 @@ use std::{
- };
- use windows_sys::Win32::Storage::FileSystem::{
-     FILE_ATTRIBUTE_REPARSE_POINT, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
--    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, READ_CONTROL,
-+    FILE_READ_ATTRIBUTES, FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, READ_CONTROL,
- };
- 
- // Native targets include deny descendants, not just caller-supplied rules.
-@@ -130,8 +130,11 @@ impl Plan {
-                         Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
-                         Err(error) => return Err(error),
-                     };
--                    if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
--                        continue;
-+                    match is_disallowed_reparse_entry(&path, &metadata) {
-+                        Ok(true) => continue,
-+                        Ok(false) => {}
-+                        Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
-+                        Err(error) => return Err(error),
-                     }
-                     if !publicly_readable(&path)? {
-                         continue;
-@@ -174,7 +177,7 @@ impl Plan {
-                     continue;
-                 }
-                 let metadata = entry.metadata()?;
--                if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-+                if is_disallowed_reparse_entry(&path, &metadata)? {
-                     return Err(unsupported(
-                         "Windows denied subtree contains a reparse point",
-                     ));
-@@ -283,6 +286,17 @@ impl Plan {
-         })
-     }
- }
-+fn is_disallowed_reparse_entry(path: &Path, metadata: &std::fs::Metadata) -> io::Result<bool> {
-+    if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT == 0 {
-+        return Ok(false);
-+    }
-+    let file = OpenOptions::new()
-+        .access_mode(FILE_READ_ATTRIBUTES)
-+        .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE)
-+        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
-+        .open(path)?;
-+    maka_sandbox::windows::is_disallowed_reparse_point(&file)
-+}
- fn publicly_readable(path: &Path) -> io::Result<bool> {
-     let file = match OpenOptions::new()
-         .access_mode(READ_CONTROL)
-```
-
-**File**: `platform/process/src/directory.rs` (modified, +45/-5)
-```diff
-@@ -39,10 +39,7 @@ impl Directory {
+     for (i, line) in lines.iter().enumerate().skip(1) {
+-        if line.trim() == "---" {
++        let trimmed = line.trim();
++        if trimmed == "---" || trimmed == "..." {
+             return lines[..=i].join("\n");
          }
-         #[cfg(windows)]
-         {
--            use std::{
--                fs::OpenOptions,
--                os::windows::fs::{MetadataExt, OpenOptionsExt},
--            };
-+            use std::{fs::OpenOptions, os::windows::fs::OpenOptionsExt};
-             use windows_sys::Win32::Storage::FileSystem::*;
-             let mut ancestors = Vec::new();
-             // Pin parents first. Denying delete sharing prevents both rename
-@@ -53,7 +50,7 @@ impl Directory {
-                     .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
-                     .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
-                     .open(ancestor)?;
--                if pin.metadata()?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-+                if maka_sandbox::windows::is_disallowed_reparse_point(&pin)? {
-                     return Err(io::Error::other("captured cwd contains a reparse point"));
-                 }
-                 ancestors.push(pin);
-@@ -82,3 +79,46 @@ fn identity(file: &File) -> io::Result<(u32, u32, u32)> {
-         info.nFileIndexLow,
-     ))
- }
-+
-+#[cfg(all(test, windows))]
-+mod tests {
-+    use super::*;
-+    use std::{fs::OpenOptions, os::windows::fs::OpenOptionsExt};
-+    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
-+
-+    fn open_dir(path: &Path) -> File {
-+        OpenOptions::new()
-+            .read(true)
-+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
-+            .open(path)
-+            .unwrap()
-+    }
-+
-+    #[test]
-+    fn capture_rejects_junction_ancestor_and_accepts_ordinary_directory() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let target = dir.path().join("real");
-+        let child = target.join("sub");
-+        let junction = dir.path().join("junc");
-+        std::fs::create_dir_all(&child).unwrap();
-+
-+        let status = std::process::Command::new("cmd.exe")
-+            .args(["/d", "/c", "mklink", "/J"])
-+            .arg(&junction)
-+            .arg(&target)
-+            .status()
-+            .unwrap();
-+        assert!(status.success());
-+
-+        Directory::capture(&child, open_dir(&child)).unwrap();
-+
-+        let via_junction = junction.join("sub");
-+        let err = Directory::capture(&via_junction, open_dir(&via_junction))
-+            .err()
-+            .expect("junction ancestor must be rejected");
-+        assert!(
-+            err.to_string().contains("reparse point"),
-+            "unexpected error: {err}"
-+        );
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `aa63f153` (2026-12-12)
-**Commit Message**: fix(network,model): enable HTTP/2 keepalive pings and classify h2 transport failures as retryable (#7919)
-
-* fix(network,model): enable HTTP/2 keepalive pings and classify h2 transport failures as retryable
-
-- Enable reqwest's http2 feature in workspace dependencies (using the already-resolved h2 crate) so HTTPS requests such as Responses Summary/CodexCompaction, HTTP fallback, Anthropic, and ChatCompletions negotiate HTTP/2 with compatible servers.
-- Configure Policy::client_builder() with 30s HTTP/2 keepalive PING intervals and 15s timeouts (active requests/streams only, keeping http2_keep_alive_while_idle disabled) so half-open connections behind local TUN/proxies recover promptly instead of stalling until the 300s idle timeout.
-- Inspect h2::Error inner I/O and transient peer reset/GOAWAY causes (since h2::Error does not implement Error::source()) plus hyper::Error::is_timeout() in maka-model's transport_cause() so HTTP/2 keepalive timeouts and stream breaks map to retryable ProviderFailureReason::Network / http::Error::Failed instead of non-retryable adapter errors.
-- Add loopback HTTP/2 tests covering silent-peer keepalive timeout classification and slow-stream PING ACK liven
-
-**File**: `Cargo.lock` (modified, +2/-0)
-```diff
-@@ -7875,6 +7875,7 @@ dependencies = [
-  "base64 0.23.1",
-  "bytes",
-  "futures-util",
-+ "h2",
-  "hyper",
-  "imagesize",
-  "jiff 1.0.3",
-@@ -12904,6 +12905,7 @@ dependencies = [
-  "bytes",
-  "futures-core",
-  "futures-util",
-+ "h2",
-  "http",
-  "http-body",
-  "http-body-util",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -216,7 +216,7 @@ maka-workbench = { path = "products/maka/workbench" }
- maka-wsl-bridge = { path = "products/maka/wsl-bridge" }
- ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
- regex = "1"
--reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip", "brotli", "deflate", "socks"] }
-+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "gzip", "brotli", "deflate", "socks"] }
- rusqlite = { version = "0.43.0", features = ["bundled"] }
- schemars = "1.2.3"
- semver = "1.0.28"
-```
-
-**File**: `platform/network/src/connection_tasks.rs` (modified, +16/-11)
-```diff
-@@ -39,17 +39,22 @@ impl ConnectionTasks {
-     pub fn client_builder(&self, builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
-         let state = self.state.clone();
-         let tracker = self.tracker.clone();
--        builder.connection_executor(move |future| {
--            let mut state = state.lock().unwrap();
--            if state.sealed {
--                // Even recursively spawned tasks are rejected after sealing.
--                drop(state);
--                drop(future);
--                return;
--            }
--            state.tasks.retain(|task| !task.is_finished());
--            state.tasks.push(tracker.spawn(future).abort_handle());
--        })
-+        // Dedicated single-request clients drop before the response body finishes
-+        // streaming, leaving hyper's ping recorder at strong_count == 2 (which
-+        // hyper treats as idle unless while_idle is enabled).
-+        builder
-+            .http2_keep_alive_while_idle(true)
-+            .connection_executor(move |future| {
-+                let mut state = state.lock().unwrap();
-+                if state.sealed {
-+                    // Even recursively spawned tasks are rejected after sealing.
-+                    drop(state);
-+                    drop(future);
-+                    return;
-+                }
-+                state.tasks.retain(|task| !task.is_finished());
-+                state.tasks.push(tracker.spawn(future).abort_handle());
-+            })
      }
-     fn abort(&self) {
-         let mut state = self.state.lock().unwrap();
+@@ -320,9 +324,8 @@ pub(crate) fn search_notes_sync(
+     let status = input
+         .status
+         .as_deref()
+-        .map(str::trim)
+-        .filter(|s| !s.is_empty())
+-        .map(str::to_lowercase);
++        .map(|s| crate::normalize_frontmatter_status(s, true))
++        .filter(|s| !s.is_empty());
+     let limit = input
+         .limit
+         .unwrap_or(DEFAULT_SEARCH_LIMIT)
+@@ -1047,6 +1050,82 @@ mod tests {
+         assert_eq!(page2.notes.len(), 1);
+         assert!(!page2.truncated);
+         assert_ne!(page1.notes[0].summary.id, page2.notes[0].summary.id);
++
++        // IdeaPool workflow statuses (idea / active) and ... delimiter are searchable directly.
++        write_note_sync(
++            dir.path(),
++            "ideas/spark",
++            "---\nstatus: idea\ntags: [pool]\n...\n# Spark\n",
++        )
++        .unwrap();
++        write_note_sync(
++            dir.path(),
++            "ideas/plain",
++            "# Plain note with no frontmatter\n",
++        )
++        .unwrap();
++        let idea_hits = search_notes_sync(
++            dir.path(),
++            &cache,
++            &SearchInput {
++                status: Some("IDEA".into()),
++                ..Default::default()
++            },
++        )
++        .unwrap();
++        assert_eq!(idea_hits.total_matches, 1);
++        assert_eq!(idea_hits.notes[0].summary.id, "ideas/spark");
++        assert_eq!(idea_hits.notes[0].summary.status, "idea");
++
++        let plain_hits = search_notes_sync(
++            dir.path(),
++            &cache,
++            &SearchInput {
++                query: Some("Plain note".into()),
++                ..Default::default()
++            },
++        )
++        .unwrap();
++        assert_eq!(plain_hits.notes[0].summary.status, "");
++
++        // Typed JSON status: "null" must NOT degrade to unfiltered search.
++        let null_hits_empty = search_notes_sync(
++            dir.path(),
++            &cache,
++            &SearchInput {
++                status: Some("null".into()),
++                ..Default::default()
++            },
++        )
++        .unwrap();
++        assert_eq!(null_hits_empty.total_matches, 0);
++
++        write_note_sync(
++            dir.path(),
++            "ideas/literal-null",
++            "---\nstatus: \"null\"\n---\n# Literal null status\n",
++        )
++        .unwrap();
++        let null_hits = search_notes_sync(
++            dir.path(),
++            &cache,
++            &SearchInput {
++                status: Some("null".into()),
++                ..Default::default()
++            },
++        )
++        .unwrap();
++        assert_eq!(null_hits.total_matches, 1);
++        assert_eq!(null_hits.notes[0].summary.id, "ideas/literal-null");
++
++        // Outline skips BOM + `...` frontmatter without skipping headings before a body `---` HR.
++        let outline_doc = "﻿---\ntitle: Doc\n...\n# Intro\nText\n---\n## Details\n";
++        let outline = parse_markdown_outline(outline_doc);
++        assert_eq!(outline.len(), 2);
++        assert_eq!(outline[0].text, "Intro");
++        assert_eq!(outline[0].start_line, 4);
++        assert_eq!(outline[1].text, "Details");
++        assert_eq!(outline[1].start_line, 7);
+     }
+ 
+     #[test]
 ```
 
-**File**: `platform/network/src/policy.rs` (modified, +2/-0)
+**File**: `plugins/application/notes/native/src/lib.rs` (modified, +428/-23)
 ```diff
-@@ -207,6 +207,8 @@ impl Policy {
-             .no_proxy()
-             .retry(reqwest::retry::never())
-             .connect_timeout(Duration::from_secs(15))
-+            .http2_keep_alive_interval(Duration::from_secs(30))
-+            .http2_keep_alive_timeout(Duration::from_secs(15))
-             .redirect(reqwest::redirect::Policy::custom(
-                 |attempt| match redirect_allowed(
-                     attempt.previous().first().unwrap_or(attempt.url()),
-```
-
-**File**: `platform/remote-transport/src/maka_server/client.rs` (modified, +2/-0)
-```diff
-@@ -156,7 +156,9 @@ impl MakaServerClient {
-         local_override: Option<std::net::SocketAddr>,
-     ) -> Result<Self> {
-         let origin = origin_with_policy(server_url, allow_insecure_http)?;
-+        // web_host_upgrade() uses HTTP/1.1 Connection/Upgrade headers, which HTTP/2 strips.
-         let mut builder = Client::builder()
-+            .http1_only()
-             .redirect(Policy::none())
-             .no_proxy()
-             .timeout(Duration::from_secs(5));
-```
-
-**File**: `plugins/agent/model/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -30,6 +30,7 @@ maka-agent-ports.workspace = true
- maka-capabilities.workspace = true
- maka-providers.workspace = true
- uuid.workspace = true
-+h2 = "0.4.20"
- hyper = { version = "1.13.0", default-features = false }
- futures-util.workspace = true
- tokio-tungstenite.workspace = true
-```
-
-**File**: `plugins/agent/model/src/network.rs` (modified, +308/-1)
-```diff
-@@ -394,11 +394,37 @@ fn transient_io(kind: std::io::ErrorKind) -> bool {
-     )
+@@ -2427,7 +2427,7 @@ fn split_frontmatter(raw: &str) -> (Option<&str>, &str) {
+     let mut offset = 0usize;
+     for line in rest.split_inclusive('\n') {
+         let trimmed = line.trim_end_matches(['\r', '\n']);
+-        if trimmed == "---" {
++        if trimmed == "---" || trimmed == "..." {
+             let fm = &rest[..offset];
+             let body = &rest[offset + line.len()..];
+             return (Some(fm), body);
+@@ -2437,52 +2437,390 @@ fn split_frontmatter(raw: &str) -> (Option<&str>, &str) {
+     (None, normalized)
  }
  
-+fn transient_h2(error: &h2::Error) -> bool {
-+    if let Some(io) = error.get_io() {
-+        return transient_io(io.kind());
-+    }
-+    error.is_remote()
-+        && matches!(
-+            error.reason(),
-+            Some(
-+                h2::Reason::NO_ERROR
-+                    | h2::Reason::INTERNAL_ERROR
-+                    | h2::Reason::REFUSED_STREAM
-+                    | h2::Reason::CANCEL
-+                    | h2::Reason::ENHANCE_YOUR_CALM
-+            )
++fn is_quote_token_boundary(bytes: &[u8], idx: usize) -> bool {
++    idx == 0
++        || matches!(
++            bytes[idx - 1],
++            b' ' | b'\t' | b',' | b'[' | b']' | b'{' | b'}' | b':'
 +        )
 +}
 +
- fn transport_cause(mut error: &(dyn std::error::Error + 'static)) -> (bool, String) {
-     let mut transient = false;
-     loop {
-         if let Some(error) = error.downcast_ref::<hyper::Error>() {
--            transient |= error.is_closed() || error.is_incomplete_message();
-+            transient |= error.is_closed() || error.is_incomplete_message() || error.is_timeout();
++fn strip_yaml_inline_comment(raw: &str) -> &str {
++    let bytes = raw.as_bytes();
++    let mut in_single = false;
++    let mut in_double = false;
++    let mut i = 0usize;
++    while i < bytes.len() {
++        let b = bytes[i];
++        if in_single {
++            if b == b'\'' {
++                if bytes.get(i + 1) == Some(&b'\'') {
++                    i += 2;
++                    continue;
++                }
++                in_single = false;
++            }
++            i += 1;
++            continue;
 +        }
-+        // h2::Error does not implement Error::source(), so inspect its inner I/O
-+        // and peer reset/GOAWAY causes directly before the chain terminates.
-+        if let Some(h2_error) = error.downcast_ref::<h2::Error>() {
-+            transient |= transient_h2(h2_error);
-+            if let Some(inner) = h2_error.get_io().and_then(std::io::Error::get_ref) {
-+                error = inner;
++        if in_double {
++            if b == b'\\' {
++                i += 2;
 +                continue;
 +            }
-         }
-         let next = if let Some(io) = error.downcast_ref::<std::io::Error>() {
-             transient |= transient_io(io.kind());
-@@ -458,3 +484,284 @@ pub(super) fn failure(error: reqwest::Error) -> Error {
-         Error::Adapter(format!("model HTTP request failed: {detail}"))
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::{
-+        sync::atomic::{AtomicUsize, Ordering},
-+        time::Duration,
-+    };
-+    use tokio::{
-+        io::{AsyncReadExt, AsyncWriteExt},
-+        net::{TcpListener, TcpStream},
-+    };
-+
-+    const H2_PREFACE: &[u8; 24] = b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n";
-+    const FRAME_DATA: u8 = 0x00;
-+    const FRAME_HEADERS: u8 = 0x01;
-+    const FRAME_RST_STREAM: u8 = 0x03;
-+    const FRAME_SETTINGS: u8 = 0x04;
-+    const FRAME_PING: u8 = 0x06;
-+    const FLAG_END_STREAM: u8 = 0x01;
-+    const FLAG_ACK: u8 = 0x01;
-+    const FLAG_END_HEADERS: u8 = 0x04;
-+
-+    async fn read_h2_frame(stream: &mut TcpStream) -> Option<(u8, u8, u32, Vec<u8>)> {
-+        let mut header = [0u8; 9];
-+        if stream.read_exact(&mut header).await.is_err() {
-+            return None;
++            if b == b'"' {
++                in_double = false;
++            }
++            i += 1;
++            continue;
 +        }
-+        let len = ((header[0] as usize) << 16) | ((header[1] as usize) << 8) | (header[2] as usize);
-+        let kind = header[3];
-+        let flags = header[4];
-+        let stream_id = u32::from_be_bytes([header[5] & 0x7f, header[6], header[7], header[8]]);
-+        let mut payload = vec![0u8; len];
-+        if len > 0 && stream.read_exact(&mut payload).await.is_err() {
-+            return None;
++        if b == b'\'' && is_quote_token_boundary(bytes, i) {
++            in_single = true;
++            i += 1;
++            continue;
 +        }
-+        Some((kind, flags, stream_id, payload))
++        if b == b'"' && is_quote_token_boundary(bytes, i) {
++            in_double = true;
++            i += 1;
++            continue;
++        }
++        if b == b'#' && (i == 0 || matches!(bytes[i - 1], b' ' | b'\t')) {
++            return raw[..i].trim_end();
++        }
++        i += 1;
 +    }
++    raw.trim_end()
++}
 +
-+    async fn write_h2_frame(
-+        stream: &mut TcpStream,
-+        kind: u8,
-+        flags: u8,
-+        stream_id: u32,
-+        payload: &[u8],
-+    ) {
-+        let len = payload.len();
-+        let mut header = [0u8; 9];
-+        header[0] = ((len >> 16) & 0xff) as u8;
-+        header[1] = ((len >> 8) & 0xff) as u8;
-+        header[2] = (len & 0xff) as u8;
-+        header[3] = kind;
-+        header[4] = flags;
-+        header[5..9].copy_from_slice(&(stream_id & 0x7fff_ffff).to_be_bytes());
-+        stream.write_all(&header).await.unwrap();
-+        if !payload.is_empty() {
-+            stream.write_all(payload).await.unwrap();
++fn split_yaml_flow_list(inner: &str) -> Vec<&str> {
++    let bytes = inner.as_bytes();
++    let mut items = Vec::new();
++    let mut start = 0usize;
++    let mut in_single = false;
++    let mut in_double = false;
++    let mut i = 0usize;
++    while i < bytes.len() {
++        let b = bytes[i];
++        if in_single {
++            if b == b'\'' {
++                if bytes.get(i + 1) == Some(&b'\'') {
++                    i += 2;
++                    continue;
++                }
++                in_single = false;
++            }
++            i += 1;
++            continue;
 +        }
++        if in_double {
++            if b == b'\\' {
++                i += 2;
++                continue;
++            }
++            if b == b'"' {
++                in_double = false;
++            }
++            i += 1;
++            continue;
++        }
++        if b == b'\'' && is_quote_token_boundary(bytes, i) {
++            in_single = true;
++            i += 1;
++            continue;
++        }
++        if b == b'"' && is_quote_token_boundary(bytes, i) {
++            in_double = true;
++            i += 1;
++            continue;
++        }
++        if b == b',' {
++            items.push(&inner[start..i]);
++            start = i + 1;
++        }
++        i += 1;
 +    }
++    items.push(&inner[start..]);
++    items
++}
 +
-+    async fn accept_h2_stream_and_open_200(stream: &mut TcpStream) -> u32 {
-+        let mut preface = [0u8; 24];
-+        stream.read_exact(&mut preface).await.unwrap();
-+        assert_eq!(&preface, H2_PREFACE);
-+        write_h2_frame(stream, FRAME_SETTINGS, 0, 0, &[]).await;
-+        loop {
-+            let (kind, flags, stream_id, _payload) = read_h2_frame(stream).await.unwrap();
-+            match kind {
-+                FRAME_SETTINGS if flags & FLAG_ACK == 0 => {
-+                    write_h2_frame(stream, FRAME_SETTINGS, FLAG_ACK, 0, &[]).await;
++fn find_closing_quote_byte(raw: &str, quote: u8, start: usize) -> Option<usize> {
++    let bytes = raw.as_bytes();
++    let mut i = start;
++    while i < bytes.len() {
++        let b = bytes[i];
++        if quote == b'"' {
++            if b == b'\\' {
++                i += 2;
++                continue;
++            }
++            if b == b'"' {
++                return Some(i);
++            }
++        } else if b == b'\'' {
++            if bytes.get(i + 1) == Some(&b'\'') {
++                i += 2;
++                continue;
++            }
++            return Some(i);
++        }
++        i += 1;
++    }
++    None
++}
++
++fn unquote_yaml_scalar(raw: &str) -> (String, bool) {
++    let trimmed = raw.trim();
++    if trimmed.len() >= 2 && trimmed.starts_with('"') && trimmed.ends_with('"') {
++        let inner = &trimmed[1..trimmed.len() - 1];
++        let mut out = String::with_capacity(inner.len());
++        let mut chars = inner.chars();
++        while let Some(ch) = chars.next() {
++            if ch == '\\'
++                && let Some(next) = chars.next()
++            {
++                match next {
++                    'n' => out.push('\n'),
++                    'r' => out.push('\r'),
++                    't' => out.push('\t'),
++                    other => out.push(other),
 +                }
-+                FRAME_HEADERS => {
-+                    // HPACK static indexed header :status: 200 (0x88); leave stream open.
-+                    write_h2_frame(stream, FRAME_HEADERS, FLAG_END_HEADERS, stream_id, &[0x88])
-+                        .await;
-+                    return stream_id;
-+                }
-+                _ => {}
++            } else {
++                out.push(ch);
 +            }
 +        }
++        return (out, true);
 +    }
++    if trimmed.len() >= 2 && trimmed.starts_with('\'') && trimmed.ends_with('\'') {
++        let inner = &trimmed[1..trimmed.len() - 1];
++        return (inner.replace("''", "'"), true);
++    }
++    (trimmed.to_owned(), false)
++}
 +
-+    #[tokio::test]
-+    async fn http2_keepalive_detects_silent_peer_after_client_drop_and_maps_to_network_failure() {
-+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let addr = listener.local_addr().unwrap();
-+        let server = tokio::spawn(async move {
-+            let (mut stream, _) = listener.accept().awa
++fn is_yaml_block_head
+```
+
+**File**: `plugins/application/notes/noteFilters.test.mjs` (added, +674/-0)
+```diff
+@@ -0,0 +1,674 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import test from 'node:test';
++import assert from 'node:assert/strict';
++
++import {
++  extractFrontmatterStatus,
++  parseFrontmatterMeta,
++  splitFrontmatter,
++  updateFrontmatterPriority,
++  updateFrontmatterStatus,
++  updateFrontmatterTags,
++} from './ui/markdownCodec.ts';
++import {
++  buildNoteSessionPrompt,
++  clearNoteFilters,
++  countActiveNoteFilters,
++  createWorkspaceMarkdownCache,
++  DEFAULT_NOTE_FILTER_STATE,
++  extractNoteFilterFacets,
++  filterAndSortNotes,
++  formatPriorityBadge,
++  hasActiveMetadataFilter,
++  normalizeNotePriority,
++  normalizeNoteStatus,
++  normalizeNoteTag,
++  prioritySortRank,
++  truncateCodePoints,
++  upsertWorkspaceMarkdownEntry,
++} from './ui/noteFilters.ts';
++
++test('normalization helpers canonicalize statuses, priorities, and tags cleanly', () => {
++  assert.equal(normalizeNoteStatus('  IDEA  '), 'idea');
++  assert.equal(normalizeNoteStatus('"In Progress"'), 'in-progress');
++  assert.equal(normalizeNoteStatus('in_progress'), 'in-progress');
++  assert.equal(normalizeNoteStatus('completed'), 'done');
++  assert.equal(normalizeNoteStatus('Archive'), 'archived');
++  assert.equal(normalizeNoteStatus('Active'), 'active');
++  assert.equal(normalizeNoteStatus('Draft'), 'draft');
++  assert.equal(normalizeNoteStatus('To Do'), 'todo');
++  assert.equal(normalizeNoteStatus('needs-review'), 'needs-review');
++  assert.equal(normalizeNoteStatus('   '), null);
++  assert.equal(normalizeNoteStatus(undefined), null);
++
++  assert.equal(normalizeNotePriority('P0'), 'p0');
++  assert.equal(normalizeNotePriority('High'), 'high');
++  assert.equal(normalizeNotePriority('med'), 'medium');
++  assert.equal(normalizeNotePriority('  '), null);
++  assert.equal(formatPriorityBadge('p0'), 'P0');
++  assert.equal(formatPriorityBadge('high'), 'high');
++  assert.ok(prioritySortRank('p0') < prioritySortRank('high'));
++  assert.ok(prioritySortRank('high') < prioritySortRank('medium'));
++  assert.ok(prioritySortRank('medium') < prioritySortRank('low'));
++  assert.ok(prioritySortRank('low') < prioritySortRank(null));
++
++  assert.equal(normalizeNoteTag('  #roadmap '), 'roadmap');
++  assert.equal(normalizeNoteTag('"agent-ux"'), 'agent-ux');
++  assert.equal(normalizeNoteTag('###'), null);
++});
++
++test('extractNoteFilterFacets hides filter bars when notes have no explicit metadata', () => {
++  const plainNotes = [
++    { id: 'n1', title: 'Plain A', status: '', tags: [], updatedAt: 100 },
++    { id: 'n2', title: 'Plain B', status: null, tags: [], priority: null, updatedAt: 200 },
++    { id: 'n3', title: 'Plain C', status: undefined, tags: [], updatedAt: 300 },
++  ];
++  const facets = extractNoteFilterFacets(plainNotes);
++  assert.equal(facets.hasAnyMetadata, false);
++  assert.deepEqual(facets.statuses, []);
++  assert.deepEqual(facets.priorities, []);
++  assert.deepEqual(facets.tags, []);
++});
++
++test('extractNoteFilterFacets dynamically extracts and orders workflow statuses, priorities, and tags', () => {
++  const notes = [
++    {
++      id: '1',
++      title: 'A',
++      status: 'archived',
++      priority: 'low',
++      tags: ['ux', 'UX', 'idea-pool'],
++      updatedAt: 10,
++    },
++    { id: '2', title: 'B', status: 'idea', priority: 'P0', tags: ['roadmap', 'ux'], updatedAt: 20 },
++    { id: '3', title: 'C', status: 'active', priority: 'high', tags: ['roadmap'], updatedAt: 30 },
++    { id: '4', title: 'D', status: 'draft', priority: 'medium', tags: [], updatedAt: 40 },
++    { id: '5', title: 'E', status: 'done', priority: undefined, tags: ['ux'], updatedAt: 50 },
++    { id: '6', title: 'F', status: 'blocked', priority: 'p2', tags: [], updatedAt: 60 },
++    { id: '7', title: 'G', status: 'todo', tags: [], updatedAt: 70 },
++    { id: '8', title: 'H (plain)', status: '', tags: [], updatedAt: 80 },
++  ];
++
++  const facets = extractNoteFilterFacets(notes);
++  assert.equal(facets.hasAnyMetadata, true);
++  assert.deepEqual(
++    facets.statuses.map((s) => [s.value, s.count]),
++    [
++      ['idea', 1],
++      ['draft', 1],
++      ['todo', 1],
++      ['active', 1],
++      ['done', 1],
++      ['archived', 1],
++      ['blocked', 1],
++    ],
++  );
++  assert.deepEqual(
++    facets.priorities.
+```
+
+**File**: `plugins/application/notes/noteSession.test.mjs` (modified, +251/-0)
+```diff
+@@ -993,3 +993,254 @@ test('reopening a note while a disposed session is finishing its follow-up save
+   assert.equal(s2.session.current?.save.kind, 'clean');
+   s2.session.dispose();
+ });
++
++test('applyFrontmatterMarkdown preserves untouched body bytes verbatim and reports conflict or save error', async () => {
++  const untouchedBody = '* custom bullet\r\n<!-- keep comment -->\r\n';
++  const original = `---\r\n# header comment\r\nstatus: idea\r\n---\r\n${untouchedBody}`;
++  const personal = new Map([['a', { id: 'a', content: original, revision: 'r1' }]]);
++
++  // Simulate an editor whose serializeBody() would reformat "* " into "- " if mistakenly called.
++  const editor = makeFakeEditor();
++  editor.serializeBody = () => '- reformatted bullet\n';
++
++  const h = makeHarness({ editor, personal });
++  await h.session.openPersonal('a');
++
++  const updated = `---\r\n# header comment\r\nstatus: active\r\n---\r\n${untouchedBody}`;
++  const outcome = await h.session.applyFrontmatterMarkdown(updated);
++  assert.equal(outcome, 'saved');
++  assert.equal(h.personal.get('a')?.content, updated);
++  assert.equal(h.session.current?.save.kind, 'clean');
++
++  // Concurrent revision change on Host causes applyFrontmatterMarkdown to return 'conflict'.
++  h.personal.set('a', {
++    id: 'a',
++    content: `---\r\n# header comment\r\nstatus: done\r\n---\r\n${untouchedBody}`,
++    revision: 'rExternal',
++  });
++  const conflictRes = await h.session.applyFrontmatterMarkdown(
++    `---\r\n# header comment\r\nstatus: archived\r\n---\r\n${untouchedBody}`,
++  );
++  assert.equal(conflictRes, 'conflict');
++  assert.equal(h.session.current?.save.kind, 'conflict');
++  assert.equal(h.session.current?.save.externalVersion, 'rExternal');
++  h.session.dispose();
++});
++
++test('applyFrontmatterMarkdown returns queued (not failed) when user keeps editing while status save is in flight', async () => {
++  const saveGate = deferred();
++  let calls = 0;
++  const h = makeHarness({
++    personal: [['a', { id: 'a', content: '---\nstatus: idea\n---\n# Body', revision: 'r1' }]],
++    savePersonal: async (id, content, expectedRevision) => {
++      calls += 1;
++      if (calls === 1) await saveGate.promise;
++      const cur = h.personal.get(id);
++      if (!cur) return { kind: 'not_found' };
++      if (cur.revision !== expectedRevision) {
++        return { kind: 'conflict', externalText: cur.content, externalVersion: cur.revision };
++      }
++      const nextRev = `${cur.revision}+1`;
++      h.personal.set(id, { id, content, revision: nextRev });
++      return { kind: 'saved', version: nextRev, diskText: content };
++    },
++  });
++
++  await h.session.openPersonal('a');
++  const statusSave = h.session.applyFrontmatterMarkdown('---\nstatus: active\n---\n# Body');
++  await new Promise((r) => setTimeout(r, 0));
++
++  // User types new body content while the status save RPC is still in flight.
++  h.editor.setBody('# Body updated while saving');
++  h.session.markEditorUpdated(h.editor.getDocJson());
++
++  saveGate.resolve();
++  const res = await statusSave;
++  assert.equal(res, 'queued');
++  assert.equal(h.session.current?.error, null);
++  assert.equal(h.session.current?.save.kind, 'dirty');
++
++  // Follow-up flush persists both the updated status and the new body cleanly.
++  assert.equal(await h.session.flushSave(), true);
++  assert.equal(
++    h.personal.get('a')?.content,
++    '---\nstatus: active\n---\n# Body updated while saving',
++  );
++  h.session.dispose();
++});
++
++test('applyFrontmatterMarkdown preserves UTF-8 BOM and newly inserted frontmatter blank-line separator without doubling', async () => {
++  const bomPlain = '\uFEFF# Heading\nBody line';
++  const h = makeHarness({
++    personal: [['a', { id: 'a', content: bomPlain, revision: 'r1' }]],
++  });
++  await h.session.openPersonal('a');
++
++  // First frontmatter insertion adds blank-line separator and preserves UTF-8 BOM.
++  const firstMd = '\uFEFF---\nstatus: idea\n---\n\n# Heading\nBody line';
++  assert.equal(await h.session.applyFrontmatterMarkdown(firstMd), 'saved');
++  assert.equal(h.personal.get('a')?.content, firstMd);
++
++  // Subsequent status update preserves BOM and single blank line (never doubles gap).
++  const secondMd = '\uFEFF---\nstatus: done\n---\n\n# Heading\nBody line';
++  assert.equal(await h.session.applyFrontmatterMarkdown(secondMd), 'saved');
++  assert.equal(h.personal.get('a')?.content, secondMd);
++  h.session.dispose();
++});
++
++test('watch echo for in-flight save does not resurrect undone body via diskText fast path', async () => {
++  const save1Gate = deferred();
++  let calls = 0;
++  const h = makeHarness({
++    personal: [['a', { id: 'a', content: '# Body A', revision: 'r1' }]],
++    savePersonal: async (id, content, expectedRevision) => {
++      calls += 1;
++      if (calls === 1) await save1Gate.promise;
++      const cur = h.personal.get(id);
++      if (!cur) return { kind: 'not_found' };
++      if (cur.revision !== expectedRevision) {
++        return { kind: 'conflict', exte
+```
+
+**File**: `plugins/application/notes/ui/NotesSidebar.tsx` (modified, +580/-68)
+```diff
+@@ -36,8 +36,25 @@ import {
+   menuRowStyle,
+   radius,
+   stateLayer,
++  textTooltip,
+ } from '../../../../products/maka/workbench/app/ui';
+ import type { OutlineHeading } from './markdownCodec';
++import {
++  clearNoteFilters,
++  countActiveNoteFilters,
++  DEFAULT_NOTE_FILTER_STATE,
++  extractNoteFilterFacets,
++  filterAndSortNotes,
++  formatPriorityBadge,
++  hasActiveMetadataFilter,
++  matchesNoteMetadataFilters,
++  normalizeNoteStatus,
++  normalizeNoteTag,
++  prioritySortRank,
++  type FilterableNote,
++  type NoteFilterState,
++  type NoteSortBy,
++} from './noteFilters.ts';
+ import type { CollectionDocSummary, PersonalNote, WorkspaceMarkdownFile } from './store';
+ 
+ export interface NotesDocListProps {
+@@ -105,30 +122,60 @@ function addAncestors(set: Set<string>, folder: string) {
+   }
+ }
+ 
++export function formatNoteStatusLabel(status: string): string {
++  switch (status) {
++    case 'idea':
++      return tr('Idea');
++    case 'draft':
++      return tr('Draft');
++    case 'todo':
++      return tr('To Do');
++    case 'active':
++      return tr('Active');
++    case 'in-progress':
++      return tr('In Progress');
++    case 'done':
++      return tr('Done');
++    case 'archived':
++      return tr('Archived');
++    default:
++      return status;
++  }
++}
++
++function formatPriorityLabel(priority: string): string {
++  const lower = priority.toLowerCase();
++  if (lower === 'low') return tr('Low');
++  if (lower === 'medium') return tr('Medium');
++  if (lower === 'high') return tr('High');
++  return formatPriorityBadge(priority) ?? priority;
++}
++
++function formatSortLabel(sortBy: NoteSortBy): string {
++  if (sortBy === 'priority') return tr('Priority');
++  if (sortBy === 'title') return tr('Title');
++  return tr('Updated');
++}
++
+ function buildPersonalRows(
+   notes: readonly PersonalNote[],
+   folders: readonly string[],
+   collapsed: ReadonlySet<string>,
+-  query: string,
++  filterState: NoteFilterState,
+ ): PersonalRow[] {
+-  const q = query.trim().toLowerCase();
+-  const filteredNotes = q
+-    ? notes.filter(
+-        (n) =>
+-          n.title.toLowerCase().includes(q) ||
+-          n.id.toLowerCase().includes(q) ||
+-          n.tags.some((t) => t.toLowerCase().includes(q)),
+-      )
+-    : notes;
++  const q = filterState.query.trim().toLowerCase();
++  const hasMeta = hasActiveMetadataFilter(filterState);
++  const isFiltered = Boolean(q || hasMeta);
++  const filteredNotes = filterAndSortNotes(notes, filterState);
+ 
+   const folderSet = new Set<string>();
+-  if (!q) {
++  if (!isFiltered) {
+     for (const f of folders) addAncestors(folderSet, f);
+   }
+   for (const n of filteredNotes) {
+     addAncestors(folderSet, folderOf(n.id));
+   }
+-  if (q) {
++  if (q && !hasMeta) {
+     for (const f of folders) {
+       if (f.toLowerCase().includes(q)) addAncestors(folderSet, f);
+     }
+@@ -142,7 +189,7 @@ function buildPersonalRows(
+     else notesByFolder.set(dir, [n]);
+   }
+ 
+-  const allNotesByFolderPrefix = new Map<string, number>();
++  const folderCounts = new Map<string, number>();
+   const childFoldersByParent = new Map<string, string[]>();
+   for (const f of folderSet) {
+     const parent = folderOf(f);
+@@ -152,10 +199,11 @@ function buildPersonalRows(
+   }
+   for (const list of childFoldersByParent.values()) list.sort();
+ 
+-  for (const n of notes) {
++  const countSource = isFiltered ? filteredNotes : notes;
++  for (const n of countSource) {
+     let dir = folderOf(n.id);
+     while (dir) {
+-      allNotesByFolderPrefix.set(dir, (allNotesByFolderPrefix.get(dir) ?? 0) + 1);
++      folderCounts.set(dir, (folderCounts.get(dir) ?? 0) + 1);
+       dir = folderOf(dir);
+     }
+   }
+@@ -164,8 +212,8 @@ function buildPersonalRows(
+   const emitDir = (dir: string, depth: number) => {
+     const subFolders = childFoldersByParent.get(dir) ?? [];
+     for (const sub of subFolders) {
+-      const isCollapsed = !q && collapsed.has(sub);
+-      const count = allNotesByFolderPrefix.get(sub) ?? 0;
++      const isCollapsed = !isFiltered && collapsed.has(sub);
++      const count = folderCounts.get(sub) ?? 0;
+       const hasSubFolders = (childFoldersByParent.get(sub)?.length ?? 0) > 0;
+       rows.push({
+         kind: 'folder',
+@@ -175,7 +223,7 @@ function buildPersonalRows(
+         depth,
+         collapsed: isCollapsed,
+         noteCount: count,
+-        empty: count === 0 && !hasSubFolders,
++        empty: !isFiltered && count === 0 && !hasSubFolders,
+       });
+       if (!isCollapsed) emitDir(sub, depth + 1);
+     }
+@@ -197,12 +245,32 @@ function buildWorkspaceRows(
+   files: readonly WorkspaceMarkdownFile[],
+   toggledFolders: ReadonlySet<string>,
+   defaultCollapsed: boolean,
+-  query: string,
++  filterState: NoteFilterState,
+ ): WorkspaceRow[] {
+-  const q = query.trim().toLowerCase();
+-  const filtered = q
+-    ? files.filter((f) => f.title.toLowerCase().includes(q) || f.label.toLowerCase().includes(q))
+-    : files;
++  const q = filterState.query.trim().toLowerCase();
++  const hasMeta = hasActiveMetadataFilter(filterStat
+```
+
+**File**: `plugins/application/notes/ui/NotesStageView.tsx` (modified, +345/-40)
+```diff
+@@ -84,6 +84,7 @@ import {
+   computeIncomingDiffHighlights,
+   countDocumentStats,
+   extractDocumentTitle,
++  extractFrontmatterStatus,
+   extractOutline,
+   extractWikiLinks,
+   findTextRangesInDoc,
+@@ -98,15 +99,20 @@ import {
+   updateFrontmatterTags,
+   type DiffSummary,
+   type DocumentStats,
+-  type NoteStatus,
+   type OutlineHeading,
+   type RichDocNode,
+   type TextMatchRange,
+ } from './markdownCodec';
++import {
++  buildNoteSessionPrompt,
++  normalizeNoteStatus,
++  truncateCodePoints,
++  WORKFLOW_STATUSES,
++} from './noteFilters.ts';
+ import { toast } from '../../../../products/maka/workbench/app/toastStore';
+ import { loadDiagramSvg } from '../../../../products/maka/workbench/app/MermaidView';
+ import { buildNoteExportHtml, extractExportImageAssetUris } from './noteExport';
+-import { NotesDocList, NotesFullscreenSidebar } from './NotesSidebar';
++import { formatNoteStatusLabel, NotesDocList, NotesFullscreenSidebar } from './NotesSidebar';
+ import {
+   createNotesDocSession,
+   type LoadedDoc,
+@@ -115,9 +121,10 @@ import {
+ } from './noteSession.ts';
+ import {
+   formatNoteUri,
+-  invalidateWorkspaceMarkdownCache,
+   listWorkspaceMarkdownFiles,
+   parseNoteUri,
++  updateWorkspaceMarkdownCacheEntry,
++  upsertWorkspaceMarkdownEntry,
+   VIDEO_ASSET_EXT_RE,
+   type CollectionDocSummary,
+   type PersonalNotesStore,
+@@ -190,6 +197,10 @@ export function NotesStageView(props: {
+   const switcherOpen = signal(false);
+   const linksPopoverOpen = signal(false);
+   const exportMenuOpen = signal(false);
++  const sendMenuOpen = signal(false);
++  const sendingToSession = signal(false);
++  const statusMenuOpen = signal(false);
++  const statusSaving = signal(false);
+   const exporting = signal(false);
+   const inTable = signal(false);
+   const docStats = signal<DocumentStats>({ words: 0, chars: 0 });
+@@ -229,9 +240,18 @@ export function NotesStageView(props: {
+   const docMeta = computed(() => {
+     const fm = frontmatter();
+     const parsed = parseFrontmatterMeta(fm ?? '');
+-    const hasExplicitStatus = Boolean(fm && /^status:\s*\S/im.test(fm));
++    const rawStatus = extractFrontmatterStatus(fm ?? '');
++    const status = normalizeNoteStatus(rawStatus);
++    const hasExplicitStatus = status !== null;
+     const hasAnyProp = hasExplicitStatus || Boolean(parsed.priority) || parsed.tags.length > 0;
+-    return { ...parsed, hasExplicitStatus, hasAnyProp };
++    return { ...parsed, status, rawStatus, hasExplicitStatus, hasAnyProp };
++  });
++
++  const statusPickerOptions = computed<readonly string[]>(() => {
++    const cur = docMeta().status;
++    const options: string[] = [...WORKFLOW_STATUSES];
++    if (cur && !options.includes(cur)) options.push(cur);
++    return options;
+   });
+ 
+   // Maps runtime display/playback URLs (data:image/..., blob:..., or local file://...)
+@@ -751,7 +771,15 @@ export function NotesStageView(props: {
+         );
+         const result = settingsValue(reply) as Output<'agent', 'saveFile'>;
+         if (result.kind === 'saved') {
+-          invalidateWorkspaceMarkdownCache(target.sessionId);
++          const updated = updateWorkspaceMarkdownCacheEntry(
++            target.sessionId,
++            target.path,
++            target.title,
++            content,
++          );
++          if (alive && sessionId === target.sessionId) {
++            workspaceDocs.set(upsertWorkspaceMarkdownEntry(workspaceDocs(), updated));
++          }
+           return { kind: 'saved', version: result.version, diskText: content };
+         }
+         if (result.kind === 'conflict') {
+@@ -1400,6 +1428,136 @@ export function NotesStageView(props: {
+     quoteToSession(quote, 'insert');
+   };
+ 
++  const applyNoteStatus = async (nextStatus: string | null) => {
++    statusMenuOpen.set(false);
++    if (statusSaving() || !docSession.current) return;
++    if (incomingReview() !== null) {
++      toast.show({
++        tone: 'warning',
++        message: tr('Resolve the conflict before updating status'),
++      });
++      return;
++    }
++    const currentMd = docSession.serializeCurrentMarkdown();
++    const updatedMd = updateFrontmatterStatus(currentMd, nextStatus);
++    if (updatedMd === currentMd) return;
++    statusSaving.set(true);
++    try {
++      const outcome = await docSession.applyFrontmatterMarkdown(updatedMd);
++      if (!alive) return;
++      if (
++        sourceMode() &&
++        docSession.current?.rawDraft !== null &&
++        docSession.current?.rawDraft !== undefined
++      ) {
++        sourceDraft.set(docSession.current.rawDraft);
++      }
++      if (outcome === 'conflict') {
++        toast.show({
++          tone: 'warning',
++          message: tr('Note changed externally — review conflict before saving'),
++        });
++      } else if (outcome === 'failed') {
++        toast.show({
++          tone: 'danger',
++          message: saveError() ?? tr('Unable to save note.'),
++        });
++      }
++    } finally {
++      if (alive) statusSaving.set(false);
++    }
++  };
++
++  const sendCurrentNoteToSession = asyn
+```
+
+**File**: `plugins/application/notes/ui/markdownCodec.ts` (modified, +712/-119)
+```diff
+@@ -106,25 +106,34 @@ export interface DiffSummary {
+   highlights: DiffHighlightRange[];
+ }
+ 
+-const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
+-const EMPTY_FRONTMATTER_RE = /^---\r?\n---(?:\r?\n|$)/;
++const EMPTY_FRONTMATTER_RE = /^---\r?\n(?:---|\.\.\.)(?:\r?\n|$)/;
+ 
+-/** Separate leading YAML frontmatter so ProseMirror never mangles metadata. */
++/**
++ * Separate leading YAML frontmatter (closed by top-level `---` or `...`) so ProseMirror
++ * never mangles metadata and body horizontal rules are never mistaken for frontmatter boundaries.
++ */
+ export function splitFrontmatter(markdown: string): SplitFrontmatterResult {
+   const normalized = markdown.replace(/^\uFEFF/, '');
+-  const emptyMatch = EMPTY_FRONTMATTER_RE.exec(normalized);
+-  if (emptyMatch) {
+-    return {
+-      frontmatter: emptyMatch[0],
+-      body: normalized.slice(emptyMatch[0].length),
+-    };
++  const openMatch = /^---(\r?\n)/.exec(normalized);
++  if (!openMatch) return { frontmatter: '', body: normalized };
++
++  let pos = openMatch[0].length;
++  while (pos <= normalized.length) {
++    const nl = normalized.indexOf('\n', pos);
++    const lineEnd = nl === -1 ? normalized.length : nl;
++    const rawLine = normalized.slice(pos, lineEnd);
++    const cleanLine = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine;
++    const nextPos = nl === -1 ? normalized.length : nl + 1;
++    if (cleanLine === '---' || cleanLine === '...') {
++      return {
++        frontmatter: normalized.slice(0, nextPos),
++        body: normalized.slice(nextPos),
++      };
++    }
++    if (nl === -1) break;
++    pos = nextPos;
+   }
+-  const match = FRONTMATTER_RE.exec(normalized);
+-  if (!match) return { frontmatter: '', body: normalized };
+-  return {
+-    frontmatter: match[0],
+-    body: normalized.slice(match[0].length),
+-  };
++  return { frontmatter: '', body: normalized };
+ }
+ 
+ export function joinFrontmatter(frontmatter: string, body: string): string {
+@@ -133,134 +142,718 @@ export function joinFrontmatter(frontmatter: string, body: string): string {
+   return `${fm}${body}`;
+ }
+ 
+-/** Parse status, tags (both inline `[a, b]` and multi-line YAML lists), and priority from YAML frontmatter. */
+-export function parseFrontmatterMeta(markdown: string): NoteFrontmatterMeta {
+-  const { frontmatter } = splitFrontmatter(markdown);
+-  const meta: NoteFrontmatterMeta = { status: 'todo', tags: [] };
+-  if (!frontmatter) return meta;
+-  const inner = frontmatter.replace(/^---\r?\n/, '').replace(/\r?\n?---\r?\n?$/, '');
+-
+-  const lines = inner.split(/\r?\n/);
+-  let inTagsList = false;
+-  for (const rawLine of lines) {
+-    const trimmed = rawLine.trim();
+-    if (inTagsList) {
+-      if (trimmed.startsWith('- ')) {
+-        const clean = trimmed
+-          .slice(2)
+-          .trim()
+-          .replace(/^["']|["']$/g, '');
+-        if (clean) meta.tags.push(clean);
++function isQuoteTokenBoundary(text: string, idx: number): boolean {
++  if (idx === 0) return true;
++  const prev = text[idx - 1]!;
++  return (
++    prev === ' ' ||
++    prev === '\t' ||
++    prev === ',' ||
++    prev === '[' ||
++    prev === ']' ||
++    prev === '{' ||
++    prev === '}' ||
++    prev === ':'
++  );
++}
++
++function splitYamlInlineComment(valuePart: string): { value: string; comment: string } {
++  let inSingle = false;
++  let inDouble = false;
++  for (let i = 0; i < valuePart.length; i += 1) {
++    const ch = valuePart[i]!;
++    if (inSingle) {
++      if (ch === "'") {
++        if (valuePart[i + 1] === "'") i += 1;
++        else inSingle = false;
++      }
++      continue;
++    }
++    if (inDouble) {
++      if (ch === '\\') {
++        i += 1;
+         continue;
+       }
+-      if (trimmed !== '') inTagsList = false;
+-    }
+-    const colon = trimmed.indexOf(':');
+-    if (colon <= 0) continue;
+-    const key = trimmed.slice(0, colon).trim().toLowerCase();
+-    const val = trimmed.slice(colon + 1).trim();
+-    if (key === 'title') {
+-      const clean = val.replace(/^["']|["']$/g, '').trim();
+-      if (clean) meta.title = clean;
+-    } else if (key === 'status') {
+-      const lower = val
+-        .replace(/^["']|["']$/g, '')
+-        .trim()
+-        .toLowerCase();
+-      if (lower === 'done' || lower === 'completed' || lower === 'complete') meta.status = 'done';
+-      else if (
+-        lower === 'in-progress' ||
+-        lower === 'in_progress' ||
+-        lower === 'in progress' ||
+-        lower === 'doing' ||
+-        lower === 'active'
+-      ) {
+-        meta.status = 'in-progress';
+-      } else {
+-        meta.status = 'todo';
++      if (ch === '"') inDouble = false;
++      continue;
++    }
++    if (ch === "'" && isQuoteTokenBoundary(valuePart, i)) {
++      inSingle = true;
++      continue;
++    }
++    if (ch === '"' && isQuoteTokenBoundary(valuePart, i)) {
++      inDouble = true;
++      continue;
++    }
++    if (ch === '#' && (i === 0 || valuePart[i - 1] === ' ' || valuePart[i - 1] === '\t')) {
++      let start = i;
++      while (start > 0 && (valuePart[start - 1
+```
+
+**File**: `plugins/application/notes/ui/noteFilters.ts` (added, +484/-0)
+```diff
+@@ -0,0 +1,484 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import { buildStructuredQuoteLabel } from './noteDiff.ts';
++
++/**
++ * Canonical workflow status order for IdeaPool filtering and quick-status actions.
++ * Custom statuses present in user notes are also preserved and sorted after these.
++ */
++export const WORKFLOW_STATUSES = [
++  'idea',
++  'draft',
++  'todo',
++  'active',
++  'in-progress',
++  'done',
++  'archived',
++] as const;
++
++export type WorkflowStatus = (typeof WORKFLOW_STATUSES)[number];
++
++export type NoteSortBy = 'updated' | 'priority' | 'title';
++
++export interface FilterableNote {
++  readonly id: string;
++  readonly title: string;
++  readonly uri?: string;
++  /** Normalized explicit status from NoteSummary / frontmatter; empty or absent means no status. */
++  readonly status?: string | null;
++  readonly tags: readonly string[];
++  readonly priority?: string | null;
++  readonly updatedAt: number;
++  readonly content?: string;
++}
++
++export interface NoteFilterFacetOption {
++  readonly value: string;
++  readonly count: number;
++}
++
++export interface NoteFilterFacets {
++  readonly statuses: readonly NoteFilterFacetOption[];
++  readonly priorities: readonly NoteFilterFacetOption[];
++  readonly tags: readonly NoteFilterFacetOption[];
++  readonly hasAnyMetadata: boolean;
++}
++
++export interface NoteFilterState {
++  readonly query: string;
++  readonly status: string | null;
++  readonly priority: string | null;
++  readonly tag: string | null;
++  readonly sortBy: NoteSortBy;
++}
++
++export const DEFAULT_NOTE_FILTER_STATE: NoteFilterState = {
++  query: '',
++  status: null,
++  priority: null,
++  tag: null,
++  sortBy: 'updated',
++};
++
++const WORKFLOW_STATUS_INDEX = new Map<string, number>(
++  WORKFLOW_STATUSES.map((status, idx) => [status, idx]),
++);
++
++const STATUS_ALIASES: Record<string, WorkflowStatus> = {
++  idea: 'idea',
++  ideas: 'idea',
++  draft: 'draft',
++  todo: 'todo',
++  'to-do': 'todo',
++  'to do': 'todo',
++  to_do: 'todo',
++  active: 'active',
++  'in-progress': 'in-progress',
++  'in progress': 'in-progress',
++  in_progress: 'in-progress',
++  doing: 'in-progress',
++  done: 'done',
++  complete: 'done',
++  completed: 'done',
++  archive: 'archived',
++  archived: 'archived',
++};
++
++/** Normalize a note status string into a canonical lowercase token (or `null` when empty). */
++export function normalizeNoteStatus(raw: string | null | undefined): string | null {
++  if (typeof raw !== 'string') return null;
++  const cleaned = raw
++    .trim()
++    .replace(/^["']|["']$/g, '')
++    .trim()
++    .replace(/\s+/g, ' ');
++  if (!cleaned) return null;
++  const lower = cleaned.toLowerCase();
++  return STATUS_ALIASES[lower] ?? lower;
++}
++
++const PRIORITY_ALIASES: Record<string, string> = {
++  p0: 'p0',
++  urgent: 'urgent',
++  critical: 'critical',
++  p1: 'p1',
++  high: 'high',
++  p2: 'p2',
++  medium: 'medium',
++  med: 'medium',
++  normal: 'medium',
++  p3: 'p3',
++  low: 'low',
++};
++
++const PRIORITY_RANK: Record<string, number> = {
++  p0: 0,
++  urgent: 1,
++  critical: 1,
++  p1: 2,
++  high: 2,
++  p2: 3,
++  medium: 3,
++  p3: 4,
++  low: 4,
++};
++
++/** Normalize a priority string into a canonical lowercase token (or `null` when empty). */
++export function normalizeNotePriority(raw: string | null | undefined): string | null {
++  if (typeof raw !== 'string') return null;
++  const cleaned = raw
++    .trim()
++    .replace(/^["']|["']$/g, '')
++    .trim();
++  if (!cleaned) return null;
++  const lower = cleaned.toLowerCase();
++  return PRIORITY_ALIASES[lower] ?? lower;
++}
++
++/** Lower number = higher priority; unset priorities sort last. */
++export function prioritySortRank(raw: string | null | undefined): number {
++  const norm = normalizeNotePriority(raw);
++  if (!norm) return 99;
++  return PRIORITY_RANK[norm] ?? 50;
++}
++
++/** Format a priority value concisely for UI badges (e.g. `p0` -> `P0`). */
++export function formatPriorityBadge(raw: string | null | undefined): string | null {
++  const norm = normalizeNotePriority(raw);
++  if (!norm) return null;
++  if (/^p\d+$/i.test(norm)) return norm.toUpperCase();
++  return norm;
++}
++
++/** Normalize a tag string by trimming whitespace, quotes, and optional leading `#`. */
++export function normalizeNote
+```
+
+---
+
+### Incident Patch 3: `adc4a8e4` (2026-12-14)
+**Commit Message**: fix(ios): show saved Maka Server membership and directory recovery (#7973)
+
+* fix(ios): show saved Maka Server membership and directory recovery
+
+Publish the joined origin before refreshing computers, fence replacement by membership generation and distinguish rejected access from transient sync failures.
+
+Generated-by: Maka
+
+* fix(ios): retire server access on device denial without dropping independent pairings
+
+Fence mirror reads across denial and recovery. Track connection authority through admission and let a later refresh retire a slow dial. Exercise cold reattach, authorization changes and paired traffic with loopback peers.
+
+Generated-by: Maka
+
+* fix(ios): keep live chats and offer only available server actions
+
+Generated-by: Maka
+
+* fix(ios): serialize directory refreshes per membership without blocking replacement
+
+Generated-by: Maka
+
+**File**: `products/maka/ios-shell/app/App.tsx` (modified, +31/-3)
+```diff
+@@ -46,7 +46,11 @@ import { isAvailable, TabBar, type TabBarItem } from 'nsh/mobile';
+ import { formatCount, tr } from './locale';
+ import { ChatListScreen } from './screens/chats/ChatListScreen';
+ import { ChatScreen } from './screens/chats/ChatScreen';
+-import { ServerEnrollmentScreen, ServerMirror } from './screens/ServerScreens';
++import {
++  ServerEnrollmentScreen,
++  ServerMirror,
++  ServerSettingsScreen,
++} from './screens/ServerScreens';
+ import type { ServerInvite, SessionRef } from '../../../../plugins/shared/makaServer';
+ import { DiffScreen } from './screens/chats/DiffScreen';
+ import { ProjectFilesScreen } from './screens/chats/ProjectFilesScreen';
+@@ -102,6 +106,7 @@ import {
+   currentToastMessage,
+   dismissToast,
+   hasPairedHosts,
++  joinedServer,
+   hostBootstrapError,
+   isBootstrapped,
+   isPairingBusy,
+@@ -140,6 +145,7 @@ type ChatsRoute =
+   | { name: 'diff'; item: ScopedSession; file: ParsedDiffFile };
+ type InboxRoute = { name: 'list' } | { name: 'review'; item: InboxItem };
+ type SettingsRoute =
++  | { name: 'serverSettings' }
+   | { name: 'server'; invitation?: ServerInvite }
+   | { name: 'scan'; purpose: 'server' }
+   | { name: 'role'; rootId: string; target: RoleTarget }
+@@ -281,6 +287,19 @@ function MainTabShell() {
+   const modelSettingsChanged = () => modelSettingsRevision.update((value) => value + 1);
+   const settingsNav = createNavStack<SettingsRoute>([{ name: 'root' }]);
+ 
++  let mirrorGeneration = joinedServer()?.generation;
++  effect(() => {
++    const server = joinedServer();
++    const generation = server?.sync === 'accessDenied' ? undefined : server?.generation;
++    if (mirrorGeneration === generation) return;
++    mirrorGeneration = generation;
++    const routes = untracked(() => chatsNav.routes());
++    const remaining = routes.filter(
++      (route) => route.name !== 'mirror' && route.name !== 'mirrorDetail',
++    );
++    if (remaining.length !== routes.length) chatsNav.setRoutes(remaining);
++  });
++
+   const tabItems = (): TabBarItem[] => {
+     const pending = totalPendingCount();
+     return [
+@@ -761,12 +780,19 @@ function MainTabShell() {
+                   }
+                 />
+               );
++            if (route.name === 'serverSettings')
++              return (
++                <ServerSettingsScreen
++                  back={() => settingsNav.pop()}
++                  replace={() => settingsNav.push({ name: 'server' })}
++                />
++              );
+             if (route.name === 'server')
+               return (
+                 <ServerEnrollmentScreen
+                   invitation={route.invitation}
+                   scan={() => settingsNav.push({ name: 'scan', purpose: 'server' })}
+-                  backLabel={tr('Settings')}
++                  backLabel={joinedServer() ? tr('Maka Server') : tr('Settings')}
+                   close={() => settingsNav.remove(route)}
+                 />
+               );
+@@ -1005,7 +1031,9 @@ function MainTabShell() {
+             return (
+               <SettingsRootScreen
+                 modelSettingsRevision={modelSettingsRevision()}
+-                onOpenServer={() => settingsNav.push({ name: 'server' })}
++                onOpenServer={() =>
++                  settingsNav.push(joinedServer() ? { name: 'serverSettings' } : { name: 'server' })
++                }
+                 onOpenComputer={(rootId) => settingsNav.push({ name: 'computer', rootId })}
+                 onOpenDevice={(rootId) => settingsNav.push({ name: 'device', rootId })}
+                 onOpenHostSetting={(domain, rootId) =>
+```
+
+**File**: `products/maka/ios-shell/app/bridge.ts` (modified, +13/-6)
+```diff
+@@ -80,7 +80,11 @@ export type HostConnectionState =
+ export interface HostStateSnapshot {
+   revision: number;
+   devicePeerId: string;
+-  serverConfigured?: boolean;
++  server: {
++    origin: string;
++    generation: number;
++    sync: 'loading' | 'ready' | 'unavailable' | 'accessDenied';
++  } | null;
+   hosts: SavedHostItem[];
+   connections: Record<string, HostConnectionState>;
+   pendingPairUri?: string;
+@@ -660,10 +664,13 @@ export const goalHost = {
+ 
+ export const enrollServer = (
+   input: import('../../../../plugins/shared/makaServer').ServerEnrollment,
+-) => host.call('ios.enrollServer', input);
+-export const refreshServer = () =>
+-  host.call('ios.refreshServer', {}, { timeout: 0 }) as Promise<HostStateSnapshot>;
+-export const readMirror = (input: import('../../../../plugins/shared/makaServer').MirrorRequest) =>
+-  host.call('ios.readMirror', input, { timeout: 0 }) as Promise<
++) => host.call('ios.enrollServer', input, { timeout: 0 }) as Promise<HostStateSnapshot>;
++export const refreshServer = (generation: number) =>
++  host.call('ios.refreshServer', { generation }, { timeout: 0 }) as Promise<HostStateSnapshot>;
++export const readMirror = (
++  generation: number,
++  request: import('../../../../plugins/shared/makaServer').MirrorRequest,
++) =>
++  host.call('ios.readMirror', { generation, request }, { timeout: 0 }) as Promise<
+     import('../../../../plugins/shared/makaServer').MirrorReply
+   >;
+```
+
+**File**: `products/maka/ios-shell/app/screens/ServerScreens.tsx` (modified, +45/-3)
+```diff
+@@ -36,11 +36,13 @@ import { tr } from '../locale';
+ import {
+   configureServer,
+   connectSavedHost,
++  directoryStatus,
++  joinedServer,
+   hostById,
+   manualHostConnection,
+ } from '../state/hostPool';
+ import { spacing, type } from '../theme/tokens';
+-import { ActionButton, Icon, ScreenHeader } from '../ui';
++import { ActionButton, GroupRow, Icon, InsetGroup, ScreenHeader } from '../ui';
+ 
+ function iosServerTheme(surface: 'grouped' | 'canvas' = 'grouped'): ServerUiTheme<JSX.Element> {
+   return {
+@@ -80,6 +82,45 @@ function iosServerTheme(surface: 'grouped' | 'canvas' = 'grouped'): ServerUiThem
+   };
+ }
+ 
++export function ServerSettingsScreen(props: { back(): void; replace(): void }) {
++  const insets = safeAreaInsets();
++  return (
++    <NavPage
++      style={{ flex: 1 }}
++      title={tr('Maka Server')}
++      hidesBottomBarWhenPushed
++      headerShadowVisible={false}
++      header={
++        <ScreenHeader title={tr('Maka Server')} backLabel={tr('Settings')} onBack={props.back} />
++      }
++    >
++      <Scroll
++        style={{ flex: 1, backgroundColor: token('grouped-bg') }}
++        contentStyle={{
++          paddingTop: 16,
++          paddingBottom: Math.max(insets().bottom, 16) + 16,
++          paddingLeft: insets().left,
++          paddingRight: insets().right,
++        }}
++      >
++        <InsetGroup header={tr('Joined server')}>
++          <View style={{ paddingHorizontal: 16, paddingVertical: 12, gap: 4 }}>
++            <Text style={{ ...type.body, color: token('foreground'), userSelect: 'text' }}>
++              {joinedServer()!.origin}
++            </Text>
++            <Text style={{ ...type.footnote, color: token('muted-foreground') }}>
++              {directoryStatus() ?? tr('Computers up to date')}
++            </Text>
++          </View>
++        </InsetGroup>
++        <InsetGroup>
++          <GroupRow title={tr('Use a new invitation')} chevron onPress={props.replace} />
++        </InsetGroup>
++      </Scroll>
++    </NavPage>
++  );
++}
++
+ export function ServerEnrollmentScreen(props: {
+   invitation?: ServerInvite;
+   scan?(): void;
+@@ -133,7 +174,7 @@ export function ServerEnrollmentScreen(props: {
+             invite: tr('Server invite token'),
+             pin: tr('Certificate SHA-256 (optional)'),
+             fingerprint: tr('Certificate fingerprint'),
+-            join: tr('Join Maka Server'),
++            join: joinedServer() ? tr('Replace Maka Server') : tr('Join Maka Server'),
+             joining: tr('Connecting…'),
+             joinFailed: tr('Could not join Maka Server.'),
+           })}
+@@ -416,6 +457,7 @@ export function ServerMirror(props: {
+   open(ref: SessionRef): void;
+   onTitle?(title: string): void;
+ }) {
++  const generation = joinedServer()!.generation;
+   const needsConnect = () => {
+     const id = props.session()?.rootId ?? props.rootId;
+     return id && manualHostConnection(id);
+@@ -432,7 +474,7 @@ export function ServerMirror(props: {
+       }}
+     >
+       <MirrorBrowser
+-        read={readMirror}
++        read={(request) => readMirror(generation, request)}
+         session={props.session}
+         rootId={props.rootId}
+         open={props.open}
+```
+
+**File**: `products/maka/ios-shell/app/screens/chats/ChatListScreen.tsx` (modified, +21/-1)
+```diff
+@@ -41,12 +41,14 @@ import { currentLocale, formatCount, tr } from '../../locale';
+ import {
+   activeHostInfo,
+   connectedHosts,
++  directoryStatus,
+   dismissRecoveryNotice,
+   hostListStatus,
+   hostRecoveryNotice,
+   hostStatusKind,
+   hostStatusText,
+   isHostConnected,
++  joinedServer,
+   openAddComputerFlow,
+   savedHosts,
+   scopedHosts,
+@@ -652,6 +654,7 @@ export function ChatListScreen(props: {
+ 
+   const pullRefreshing = signal(false);
+   const pullKeepEmpty = signal(false);
++  const serverEmpty = () => (scopedHosts().length === 0 ? directoryStatus() : undefined);
+   const showEmpty = () =>
+     !hasAnySessions() &&
+     (!scopedSessionLoad().failed || scopedSessionLoad().hasItems) &&
+@@ -977,6 +980,7 @@ export function ChatListScreen(props: {
+               <GroupRow
+                 leading={<Icon name="search" color={token('primary')} size={17} />}
+                 title={tr('Search across computers')}
++                disabled={joinedServer()?.sync === 'accessDenied'}
+                 chevron
+                 divider={offlineMirroredHosts().length > 0}
+                 onPress={() => props.onOpenMirror()}
+@@ -1092,7 +1096,23 @@ export function ChatListScreen(props: {
+               {tr('Loading…')}
+             </Text>
+           </If>
+-          <If when={showEmpty()}>
++          <If when={showEmpty() ? serverEmpty() : undefined}>
++            {(status) => (
++              <View style={{ flex: 1, justifyContent: 'center', paddingBottom: 40 }}>
++                <EmptyState
++                  icon="laptop"
++                  tint="muted"
++                  title={status()}
++                  subtitle={
++                    joinedServer()?.sync === 'accessDenied'
++                      ? tr('Check your access with the server administrator.')
++                      : undefined
++                  }
++                />
++              </View>
++            )}
++          </If>
++          <If when={showEmpty() && !serverEmpty()}>
+             <View style={{ flex: 1, justifyContent: 'center', paddingBottom: 40 }}>
+               <EmptyState
+                 icon="chat"
+```
+
+**File**: `products/maka/ios-shell/app/screens/chats/ChatScreen.tsx` (modified, +3/-2)
+```diff
+@@ -810,7 +810,8 @@ export function ChatScreen(
+   );
+   const isRunning = () => ctrl.runTarget() !== null;
+   const hostOnline = () => isHostConnected(rootId);
+-  const canReconnect = () => !hostOnline() && !hostConnectionProgress(rootId);
++  const canReconnect = () =>
++    !hostOnline() && !!hostById(rootId) && !hostConnectionProgress(rootId);
+   const draft = () => getDraft(rootId, sessionId);
+   const quotes = () => (sideDraft ? sideDraft.quotes() : draft().quotes);
+   const links = () => (sideDraft ? [] : draft().links);
+@@ -2221,7 +2222,7 @@ export function ChatScreen(
+     );
+ 
+     const primaryAction = computed(() => {
+-      if (manualHostConnection(rootId)) return { kind: 'reconnect' } as const;
++      if (canReconnect() && manualHostConnection(rootId)) return { kind: 'reconnect' } as const;
+       const run = ctrl.runTarget();
+       if (dictation.active())
+         return { kind: 'finish', enabled: dictation.recording()?.phase === 'listening' } as const;
+```
+
+**File**: `products/maka/ios-shell/app/state/hostPool.ts` (modified, +22/-8)
+```diff
+@@ -106,7 +106,16 @@ export const isBootstrapped = () => bootstrapped();
+ export const hostBootstrapError = () => bootstrapError();
+ export const savedHosts = computed<SavedHostItem[]>(() => snapshot()?.hosts ?? []);
+ export const devicePeerId = computed<string>(() => snapshot()?.devicePeerId ?? '');
+-export const serverConfigured = () => snapshot()?.serverConfigured === true;
++export const joinedServer = () => snapshot()?.server;
++export const serverConfigured = () => joinedServer() != null;
++export function directoryStatus() {
++  const status = joinedServer()?.sync;
++  if (!status) return undefined;
++  if (status === 'accessDenied') return tr('Maka Server denied access');
++  if (status === 'unavailable' || !network().online) return tr('Can’t reach Maka Server');
++  if (status === 'loading') return tr('Syncing computers…');
++  return undefined;
++}
+ export const hasPairedHosts = computed<boolean>(
+   () => savedHosts().length > 0 || serverConfigured(),
+ );
+@@ -665,19 +674,24 @@ function syncHostReconnect(rootId: string, immediate = false) {
+   setReconnect(rootId, scheduled);
+ }
+ 
+-let directoryFlight: Promise<void> | undefined;
++let directoryFlight: { generation: number; done: Promise<void> } | undefined;
+ 
+-export function discoverServer() {
+-  return (directoryFlight ??= refreshServer()
++function discoverServer() {
++  const { generation } = joinedServer()!;
++  if (directoryFlight?.generation === generation) return directoryFlight.done;
++  const done = refreshServer(generation)
+     .then(applySnapshot)
+     .finally(() => {
+-      directoryFlight = undefined;
+-    }));
++      if (directoryFlight?.done === done) directoryFlight = undefined;
++    });
++  directoryFlight = { generation, done };
++  return done;
+ }
+ 
+ export async function configureServer(input: Parameters<typeof enrollServer>[0]) {
+-  await enrollServer(input);
+-  await discoverServer();
++  const joined = await enrollServer(input);
++  applySnapshot(joined);
++  if (joined.server?.generation === joinedServer()?.generation) refreshDirectory();
+ }
+ 
+ function syncReconnect(immediate = false) {
+```
+
+**File**: `products/maka/ios-shell/locales/de.json` (modified, +8/-0)
+```diff
+@@ -761,6 +761,14 @@
+   "{size} MiB": "{size} MiB",
+   "Waiting to upload": "Wartet auf Upload",
+   "Maka Server": "Maka Server",
++  "Joined server": "Beigetretener Server",
++  "Syncing computers…": "Computer werden synchronisiert…",
++  "Computers up to date": "Computerliste ist aktuell",
++  "Can’t reach Maka Server": "Maka Server nicht erreichbar",
++  "Maka Server denied access": "Maka Server hat den Zugriff verweigert",
++  "Use a new invitation": "Neue Einladung verwenden",
++  "Replace Maka Server": "Maka Server wechseln",
++  "Check your access with the server administrator.": "Kläre deine Zugriffsrechte mit dem Serveradministrator.",
+   "Maka Server URL": "Maka-Server-URL",
+   "Server invite token": "Server-Einladungstoken",
+   "Certificate SHA-256 (optional)": "Zertifikat-SHA-256 (optional)",
+```
+
+**File**: `products/maka/ios-shell/locales/en.json` (modified, +8/-0)
+```diff
+@@ -761,6 +761,14 @@
+   "{size} MiB": "{size} MiB",
+   "Waiting to upload": "Waiting to upload",
+   "Maka Server": "Maka Server",
++  "Joined server": "Joined server",
++  "Syncing computers…": "Syncing computers…",
++  "Computers up to date": "Computers up to date",
++  "Can’t reach Maka Server": "Can’t reach Maka Server",
++  "Maka Server denied access": "Maka Server denied access",
++  "Use a new invitation": "Use a new invitation",
++  "Replace Maka Server": "Replace Maka Server",
++  "Check your access with the server administrator.": "Check your access with the server administrator.",
+   "Maka Server URL": "Maka Server URL",
+   "Server invite token": "Server invite token",
+   "Certificate SHA-256 (optional)": "Certificate SHA-256 (optional)",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7972** (2026-12-12): fix(ios): prevent a white flash when handing off the launch screen to NSH (@me2seeks)
-- **PR #7966** (2026-12-12): fix(workbench): restore mirror project context and user labels (@me2seeks)
-- **PR #7965** (2026-12-12): fix(ios): retry an empty Server directory on pull to refresh (@me2seeks)
-- **PR #7960** (2026-12-12): feat(ios): keep chat drafts in place across dictation and reconnects (@me2seeks)
-- **PR #7957** (2026-12-12): feat(ios): open configured Feishu and Lark bot chats from Channels (@me2seeks)
-- **PR #7953** (2026-12-12): feat(ios): add original reply images to the current draft for editing (@me2seeks)
+- **PR #8095** (2026-12-14): feat(quick-qa): auto-submit conversation selection lookups immediately (@ARE404)
+- **PR #8093** (2026-12-14): feat(agent,workbench): add non-blocking inline choice cards for MakaBot with IM channel fallback (@ARE404)
+- **PR #8092** (2026-12-14): feat(ios): match the chats overflow menus across native navigation transitions (@me2seeks)
+- **PR #8086** (2026-12-14): feat(ios): fold chat context during direct transcript drags (@me2seeks)
+- **PR #8084** (2026-12-14): feat(ios): share one glass surface across pinned chat tabs (@me2seeks)
+- **PR #8083** (2026-12-14): feat(ios): open a native project menu from Chats (@me2seeks)
 
 ---
 
@@ -4238,31 +5290,98 @@ that do not redirect path resolution.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): resume interrupted Agent watches on foreground activation
+## X. quick-qa): auto-submit conversation selection lookups immediately
 
 **RULE**:
-When implementing operations in `products/maka/ios-shell/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/application/quick-qa/ui/index.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf2f6df7`: ios): resume interrupted Agent watches on foreground activation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc8579b3`: quick-qa): auto-submit conversation selection lookups immediately. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `products/maka/ios-shell/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/application/quick-qa/ui/index.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tokio-tungstenite.workspace = true
+import {
+  createSelectionAutoSubmitRequest,
+  filterQuickQaHistoryItems,
+  triggerSelectionAutoSubmit,
+  type QuickQaPanelParams,
+} from './questionCore';
+      params: {
+        fromSelection: true,
+        selectionRequest: createSelectionAutoSubmitRequest(quote),
+      } satisfies QuickQaPanelParams,
+        input.openPanel('question', {
+          params: { fromHistory: false } satisfies QuickQaPanelParams,
+        });
+      const text = afterKeyword(input.query(), keywords()) ?? '';
+      return filterQuickQaHistoryItems(store.library(), text, matchOf, (title) =>
+        previewQuickQaQuote(title, QUICK_QA_HISTORY_DETAIL_CHARS),
+      ).map(({ item, displayTitle, match }) => ({
+        id: 'history/' + item.id,
+        title: displayTitle,
+        ...(item.local?.turns[0]?.quote
+          ? {
+              detail: previewQuickQaQuote(
+                item.local.turns[0].quote.text,
+                QUICK_QA_HISTORY_DETAIL_CHARS,
+              ),
+            }
+          : {}),
+        icon: 'note' as const,
+        source: tr('Quick Q&A'),
+        action: tr('Open'),
+        match,
+        run: () => {
+          if (!item.local) {
+            void openHistorySession(item.id);
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-tokio-tungstenite.workspace = true
+interface PanelParams {
+  readonly fromHistory?: boolean;
+  readonly fromSelection?: boolean;
+  readonly quote?: QuickQaQuote;
+}
+
+      params: { fromSelection: true, quote } satisfies PanelParams,
+        input.openPanel('question', { params: { fromHistory: false } satisfies PanelParams });
+      const text = (afterKeyword(input.query(), keywords()) ?? '').trim();
+      return store.library().flatMap((item) => {
+        const match = text ? matchOf([item.title], text) : 0;
+        if (match === null) return [];
+        return [
+          {
+            id: 'history/' + item.id,
+            title: item.title,
+            ...(item.local?.turns[0]?.quote
+              ? {
+                  detail: previewQuickQaQuote(
+                    item.local.turns[0].quote.text,
+                    QUICK_QA_HISTORY_DETAIL_CHARS,
+                  ),
+                }
+              : {}),
+            icon: 'note' as const,
+            source: tr('Quick Q&A'),
+            action: tr('Open'),
+            match,
+            run: () => {
+              if (!item.local) {
+                void openHistorySession(item.id);
+                return;
+              }
+              if (store.question.running(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf2f6df7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc8579b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

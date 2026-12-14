@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T15:50:24.678Z",
+  "last_updated": "2026-12-14T16:05:44.622Z",
   "total_records": 4084,
   "domains": {
     "A": {
@@ -9899,8 +9899,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c94482414a5cf0bd206400abb418d01da226334ecff7935817d3c18219c22d3b",
-      "created_at": "2026-12-14T13:17:05.362Z"
+      "content_hash": "08573407499e2dacb5fe694b6dc9b206898b624d7ae6ed9835732f552d5dfb24",
+      "created_at": "2026-12-14T16:05:44.622Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -21835,8 +21835,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "cc0fef04455cfd238de33ca2e6eaa49268669b298f6077410ff554bc76a1f4c6",
-      "created_at": "2026-12-12T18:52:18.427Z"
+      "content_hash": "3db49e5bb9d0c4794685da898602a067050cab6678ef9c198f79981480a3f53b",
+      "created_at": "2026-12-14T16:05:30.613Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -21895,8 +21895,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "79fb4fd67617fa6f5af704a40507e0e76d4e4c96c8da4f392e3d11c997dc3d97",
-      "created_at": "2026-12-12T18:52:40.369Z"
+      "content_hash": "66de3e02516adb85b32993c270ee03df18f6ac108e96248a78edc22f035b57c3",
+      "created_at": "2026-12-14T16:05:43.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -41125,8 +41125,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "b9f34fbda866b18bdfeec3675ed049c561978c85183b3b41b4c991cecf3c944a",
-      "created_at": "2026-12-12T19:54:13.654Z"
+      "content_hash": "2412b4a596a44ea1d322824c597905eaa838829c2ec812564f4748ad3fd45407",
+      "created_at": "2026-12-14T16:05:37.871Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41134,8 +41134,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "9db1229afc6836930b6dacfbafe1114a22ae7f65e247a860581d5b3b532b5b6e",
-      "created_at": "2026-12-12T19:54:24.362Z"
+      "content_hash": "40a8cb957edeb6fdc3296f7cac8d598b44984c627b0e119abd811ebb5644decf",
+      "created_at": "2026-12-14T16:05:42.537Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
