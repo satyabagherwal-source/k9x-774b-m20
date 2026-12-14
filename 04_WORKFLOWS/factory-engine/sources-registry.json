@@ -21,14 +21,14 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-14T21:25:45.096Z",
-    "lastVerified": "2026-12-14T21:25:45.096Z",
+    "lastChecked": "2026-12-14T22:17:27.559Z",
+    "lastVerified": "2026-12-14T22:17:27.559Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
+    "contentHash": "cce258dbce2a1c6e602193282a3806e3ff7ab910dc77f70c935bfc7b6bf4f0b7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T22:03:28.089Z",
-    "lastVerified": "2026-12-14T22:03:28.089Z",
+    "lastChecked": "2026-12-14T22:17:33.836Z",
+    "lastVerified": "2026-12-14T22:17:33.836Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1484,9 +1484,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-13T11:22:51.046Z",
+    "lastChecked": "2026-12-14T22:17:08.102Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-13T11:22:51.046Z"
+    "lastVerified": "2026-12-14T22:17:08.102Z"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -1839,22 +1839,21 @@
     "lastVerified": "2026-12-14T12:41:47.869Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflehog",
+    "name": "trufflesecurity/trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T15:04:01.091Z",
-    "lastVerified": "2026-12-14T15:04:01.091Z",
+    "lastChecked": "2026-12-14T22:17:22.016Z",
+    "lastVerified": "2026-12-14T22:17:22.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "069b5366af64e10c14eeb0736cba18cb87cb866b59136494b88eb44e2499adf0",
+    "contentHash": "4bb8fe1236fb9f67e7f2692fe1e0d25f5a0c84601ccb56106c5bcea2f15a8412",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a8c32a78"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3247,11 +3246,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "seekstorm-seekstorm": {
-    "name": "SeekStorm",
+    "name": "SeekStorm/SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-12-13T18:11:43.776Z",
-    "revisionIdentifier": "65519316",
-    "lastVerified": "2026-12-13T18:11:43.776Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T22:17:24.286Z",
+    "lastVerified": "2026-12-14T22:17:24.286Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-seekstorm-seekstorm",
+    "contentHash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -3827,9 +3836,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-13T20:32:15.378Z",
+    "lastChecked": "2026-12-14T22:17:15.617Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-13T20:32:15.378Z"
+    "lastVerified": "2026-12-14T22:17:15.617Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -8387,5 +8396,19 @@
     "lastChecked": "2026-12-14T22:03:09.641Z",
     "revisionIdentifier": "b6cfb6d0",
     "lastVerified": "2026-12-14T22:03:09.641Z"
+  },
+  "iaincollins-structured-data-testing-tool": {
+    "name": "structured-data-testing-tool",
+    "officialUrl": "https://github.com/iaincollins/structured-data-testing-tool",
+    "lastChecked": "2026-12-14T22:17:10.640Z",
+    "revisionIdentifier": "8300079044",
+    "lastVerified": "2026-12-14T22:17:10.640Z"
+  },
+  "jinxiansen-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/Jinxiansen/SwiftUI",
+    "lastChecked": "2026-12-14T22:17:13.092Z",
+    "revisionIdentifier": "d8192c12",
+    "lastVerified": "2026-12-14T22:17:13.092Z"
   }
 }

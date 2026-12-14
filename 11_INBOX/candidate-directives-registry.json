@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T22:03:32.121Z",
+  "last_updated": "2026-12-14T22:17:42.841Z",
   "directives": [
     {
       "id": "CD-001",
@@ -148266,6 +148266,68 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DD4C8F-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-2K54",
+      "directive_title": "Verify SauceLabs credentials against every region",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2K54-verify-saucelabs-credentials-against-every-region.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2M6B",
+      "directive_title": "improved query and indexing speed",
+      "source_repo": "seekstorm-seekstorm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2M6B-improved-query-and-indexing-speed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2ENW",
+      "directive_title": "bump the build-tooling group with 2 updates",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "3967875c",
+      "staged_file": "11_INBOX/candidate-directives/CD-2ENW-bump-the-build-tooling-group-with-2-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-00AD98",
+      "directive_title": "Verify SauceLabs credentials against every region",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-00AD98-verify-saucelabs-credentials-against-eve.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-BC5D5F",
+      "directive_title": "improved query and indexing speed",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "seekstorm-seekstorm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BC5D5F-improved-query-and-indexing-speed.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-2OJC",
+      "directive_title": "deps-dev): bump the build-tooling group with 2 updates",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2OJC-deps-dev-bump-the-build-tooling-group-with-2-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
     }
   ]
 }

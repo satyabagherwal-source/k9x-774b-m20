@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-96SM",
-    "timestamp": "2026-12-12T14:51:32.134Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "b99f93212a2a3da3c4f33eaa6849f05baf930a5fa9ad4b619500a9f60cb8507b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TC9L",
-    "timestamp": "2026-12-12T15:07:12.345Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-    "contentHash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TF84",
-    "timestamp": "2026-12-12T15:07:16.180Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-6BPT",
     "timestamp": "2026-12-12T15:17:18.161Z",
     "repository": "autotrust/AutoTrust-Decider-Pro-35B",
@@ -7490,6 +7445,51 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2AAR",
+    "timestamp": "2026-12-14T22:17:24.387Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "4bb8fe1236fb9f67e7f2692fe1e0d25f5a0c84601ccb56106c5bcea2f15a8412",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2BWS",
+    "timestamp": "2026-12-14T22:17:26.476Z",
+    "repository": "SeekStorm/SeekStorm",
+    "learningId": "learn-github-seekstorm-seekstorm",
+    "contentHash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-2ECD",
+    "timestamp": "2026-12-14T22:17:29.629Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "cce258dbce2a1c6e602193282a3806e3ff7ab910dc77f70c935bfc7b6bf4f0b7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

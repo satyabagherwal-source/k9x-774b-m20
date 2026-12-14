@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "e8c0ddeb",
+    "sourceVersion": "3967875c",
     "license": "MIT",
-    "contentHash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
-    "lastHarvestedAt": "2026-12-14T21:25:47.308Z",
+    "contentHash": "cce258dbce2a1c6e602193282a3806e3ff7ab910dc77f70c935bfc7b6bf4f0b7",
+    "lastHarvestedAt": "2026-12-14T22:17:29.635Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3353,10 +3353,10 @@
     "repository": "SeekStorm/SeekStorm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeekStorm/SeekStorm",
-    "sourceVersion": "65519316",
+    "sourceVersion": "96981a3b",
     "license": "Apache-2.0",
-    "contentHash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
-    "lastHarvestedAt": "2026-12-09T20:14:49.248Z",
+    "contentHash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
+    "lastHarvestedAt": "2026-12-14T22:17:26.483Z",
     "learningId": "learn-github-seekstorm-seekstorm"
   },
   "serafimcloud-21st": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "a8c32a78",
+    "sourceVersion": "9a53ef55",
     "license": "AGPL-3.0",
-    "contentHash": "069b5366af64e10c14eeb0736cba18cb87cb866b59136494b88eb44e2499adf0",
-    "lastHarvestedAt": "2026-12-14T06:34:46.353Z",
+    "contentHash": "4bb8fe1236fb9f67e7f2692fe1e0d25f5a0c84601ccb56106c5bcea2f15a8412",
+    "lastHarvestedAt": "2026-12-14T22:17:24.394Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T22:03:23.777Z",
+  "last_updated": "2026-12-14T22:17:29.648Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
-      "verified_at": "2026-12-14T21:25:47.320Z",
+      "content_hash": "cce258dbce2a1c6e602193282a3806e3ff7ab910dc77f70c935bfc7b6bf4f0b7",
+      "verified_at": "2026-12-14T22:17:29.647Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T21:25:47.320Z"
+      "last_updated": "2026-12-14T22:17:29.647Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -5151,14 +5151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seekstorm-seekstorm",
-      "content_hash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
-      "verified_at": "2026-12-09T20:14:49.255Z",
+      "content_hash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
+      "verified_at": "2026-12-14T22:17:26.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:14:49.255Z"
+      "last_updated": "2026-12-14T22:17:26.494Z"
     },
     "serafimcloud/21st": {
       "repository": "serafimcloud/21st",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "069b5366af64e10c14eeb0736cba18cb87cb866b59136494b88eb44e2499adf0",
-      "verified_at": "2026-12-14T06:34:46.362Z",
+      "content_hash": "4bb8fe1236fb9f67e7f2692fe1e0d25f5a0c84601ccb56106c5bcea2f15a8412",
+      "verified_at": "2026-12-14T22:17:24.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:34:46.362Z"
+      "last_updated": "2026-12-14T22:17:24.411Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",

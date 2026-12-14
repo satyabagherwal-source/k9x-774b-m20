@@ -18985,3 +18985,6 @@
 | `CYCLE-20261214-3NSI` | `2026-12-14T21:50:28.914Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14050` | Yes (`5f9bc98d...`) |
 | `CYCLE-20261214-K4IG` | `2026-12-14T22:03:17.080Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14051` | Yes (`e538552d...`) |
 | `CYCLE-20261214-K9O0` | `2026-12-14T22:03:23.760Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14052` | Yes (`11c0b364...`) |
+| `CYCLE-20261214-2AAR` | `2026-12-14T22:17:24.387Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14053` | Yes (`4bb8fe12...`) |
+| `CYCLE-20261214-2BWS` | `2026-12-14T22:17:26.476Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14054` | Yes (`5d705e0d...`) |
+| `CYCLE-20261214-2ECD` | `2026-12-14T22:17:29.629Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14055` | Yes (`cce258db...`) |

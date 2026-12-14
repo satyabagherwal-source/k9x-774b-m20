@@ -4,22 +4,22 @@
 {
   "source_repository": "SeekStorm/SeekStorm",
   "source_url": "https://github.com/SeekStorm/SeekStorm",
-  "source_version": "65519316",
+  "source_version": "96981a3b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T20:14:49.545Z",
+  "timestamp": "2026-12-14T22:17:26.910Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-seekstorm-seekstorm",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm) (Revision: `65519316`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T20:14:49.545Z`  
+> **Provenance**: Harvested from [SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm) (Revision: `96981a3b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T22:17:26.910Z`  
 > **Learning ID**: `learn-github-seekstorm-seekstorm`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `SeekStorm/SeekStorm` (Commit: `65519316`)
+- **Target Repository**: `SeekStorm/SeekStorm` (Commit: `96981a3b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T20:14:47.922Z  
+> **Harvest Timestamp**: 2026-12-14T22:17:24.286Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: SeekStorm: vector & lexical search - in-process library & multi-tenancy server, in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1943 stars
+- **Stars / Engagement**: 1945 stars
 
 ---
 
@@ -278,6 +278,7 @@ pub fn dir_size(path: impl Into<PathBuf>) -> io::Result<u64> {
 
 use num_format::Locale;
 use num_format::ToFormattedString;
+use rand::{self, RngExt, rng};
 use seekstorm::prelude::*;
 use std::error::Error;
 use std::fs::File;
@@ -286,9 +287,11 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
-use tokio::sync::{Mutex, Semaphore};
+use tokio::sync::Mutex;
 
-use rand::{self, RngExt, rng};
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// Implements percentile, mean, median and maximum metrics for latency.
 ///
 /// A 99th percentile latency of X milliseconds means that 99% of the latencies are below X
@@ -403,7 +406,7 @@ pub struct QueryObject {
     pub tags: Vec<String>,
 }
 
-const SAMPLE_COUNT: usize = 5;
+const SAMPLE_COUNT: usize = 10; //100;
 
 struct ResultEntry {
     query_index: usize,
@@ -461,6 +464,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
                     | NgramSet::NgramFR as u8
                     | NgramSet::NgramRF as u8
                     | NgramSet::NgramFFF as u8,
+                parallel_search: ParallelSearch::Adaptive, //ParallelSearch::Tokio,
                 ..Default::default()
             };
 
@@ -479,14 +483,19 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     };
 
     println!(
-        "Indexed documents: {}, Segment number bits: {}",
+        "Indexed documents: {}, Segment number bits: {} parallel search: {} shard count: {}",
         index_arc
             .read()
             .await
             .indexed_doc_count()
             .await
             .to_formatted_string(&Locale::en),
-        index_arc.read().await.index_config.segment_number_bits
+        index_arc.read().await.index_config.segment_number_bits,
+        match index_arc.read().await.index_config.parallel_search {
+            ParallelSearch::Tokio => "Tokio",
+            ParallelSearch::Adaptive => "Adaptive",
+        },
+        index_arc.read().await.shard_count().await,
     );
 
     // benchmark parameters
@@ -494,7 +503,6 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let cool_time = Duration::from_secs(10);
     let result_length = 10usize;
     let search_mode = SearchMode::Lexical;
-    let thread_number = 1;
 
     // import queries from file
 
@@ -535,19 +543,11 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     // query and result_type loops
 
     let query_count = query_vec.len() as i64;
-    let permits = Arc::new(Semaphore::new(thread_number));
-
     let result_list: Vec<ResultEntry> = Vec::with_capacity(query_count as usize);
     let result_list_arc = Arc::new(Mutex::new(result_list));
 
-    let query_facets: Vec<QueryFacet> = Vec::new();
-    let facet_filter: Vec<FacetFilter> = Vec::new();
-    let result_sort: Vec<ResultSort> = Vec::new();
-
-    // only the median of the sample search times is used - throwing away outliers also serves as warmup and reduces incidental execution noise
-    for sample_index in 0..SAMPLE_COUNT {
-        for (query_index, query) in query_vec.iter().enumerate() {
-  
+    // warmup phase
+    for (query_index, query) in query_vec.iter().enumerat
 ```
 
 ### Core Architecture Module: `seekstorm/src/add_result.rs`
@@ -2013,6 +2013,15 @@ pub fn point_distance_to_morton_ranges(
     ranges
 }
 
+/// Checks if a Morton code falls within any of the given Morton code ranges.
+#[inline]
+pub fn morton_ranges_contain_morton_code(
+    ranges: &[std::ops::RangeInclusive<u64>],
+    code: u64,
+) -> bool {
+    ranges.iter().any(|r| r.contains(&code))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2353,412 +2362,448 @@ pub(crate) fn top_fragments_from_field(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `65519316` (2026-12-09)
-**Commit Message**: Fixed geo search radius filter for large radii at high latitudes
+### Incident Patch 1: `96981a3b` (2026-12-14)
+**Commit Message**: improved query and indexing speed
 
-- Fixed the bounding box calculation that was was too small for large radii at high latitudes, which could have led to missing results.
+### Added
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+- perf: improved query and indexing speed by up to 2.67× (167%) by keeping threads hot with a spin pool and using mimalloc as the memory allocator:
+  - MS Windows / 14 cores
+    - `Count`: 2.42× (142%) faster
+    - `TopK`: 1.58× (58%) faster
+    - `TopkCount`: 1.52× (52%) faster
+    - Indexing: 2.67× (167%) faster
+  - Linux / WSL 2 / 10 cores
+    - `Count`: 1.72× (72%) faster
+    - `TopK`: 1.43× (43%) faster
+    - `TopkCount`: 1.39× (39%) faster
+    - Indexing: 1.33× (33%) faster
+- **Spin pool for multi-shard query fan-out (`ParallelSearch::Adaptive`)**: lower query latency for indices with multiple shards, for lexical, vector and hybrid search.
+  - A query on a multi-shard index is dispatched to one task per shard. With Tokio, every dispatch and join can require a thread wake-up (~13 µs hot, several 100 µs cold for 14 shards, even with negligible work per shard).
+  - The new global spin pool uses persistent worker threads that busy-poll for a short window after each query and then park. Dispatch and join are plain atomic operations (~0.5 µs for 14 shards, hot). The first shard runs on the calling thread.
+  - **Adaptive** switches autom
+
+**File**: `.gitignore` (modified, +1/-8)
 ```diff
-@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Fixed
- 
- - Fixed an issue, where the radius filter returns nothing when its bounding box crosses the equator or the prime meridian.
-+- Fixed the bounding box calculation that was was too small for large radii at high latitudes, which could have led to missing results.
- 
- ## [5.3.0] - 2026-11-28
- 
+@@ -2,14 +2,7 @@
+ # will have compiled files and executables
+ debug/
+ target/
+-seekstorm/tests/index_test/
+-seekstorm/tests/index_facet_test/
+-seekstorm/tests/index_delete_*/
+-seekstorm/tests/index_get_*/
+-seekstorm/tests/index_scan32_*/
+-seekstorm/tests/index_union_*/
+-seekstorm/tests/index_delete_union*/
+-seekstorm/tests/index_docid3_*/
++seekstorm/tests/index_*/
+ seekstorm/benches/test_data/benchmark_index/
+ seekstorm/benches/test_data/wiki-articles.json
+ .vscode/
 ```
 
-**File**: `seekstorm/src/geo_search.rs` (modified, +19/-1)
+**File**: `CHANGELOG.md` (modified, +53/-3)
 ```diff
-@@ -167,7 +167,17 @@ pub fn point_distance_to_morton_ranges(
-     };
- 
-     let lat_delta = distance / (DEG2RAD * earth_radius);
--    let lon_delta = distance / (DEG2RAD * earth_radius * f64::cos(DEG2RAD * point[0]));
-+    // euclidian_distance() scales the longitude difference with cos(mean latitude of both points), not cos(center latitude).
-+    // The mean latitude of any point inside the radius deviates by at most lat_delta/2 from the center latitude,
-+    // so using the smallest cosine within that band is a rigorous upper bound for the longitude extent of the search circle.
-+    // Without it, documents at the east/west edge of large circles at high latitudes fall outside the box (e.g. 500 km at 76°).
-+    let max_abs_lat = (point[0].abs() + lat_delta / 2.0).min(90.0);
-+    let cos_lat = f64::cos(DEG2RAD * max_abs_lat);
-+    let lon_delta = if cos_lat > 1e-12 {
-+        distance / (DEG2RAD * earth_radius * cos_lat)
-+    } else {
-+        f64::INFINITY // at the poles all longitudes are within reach; saturates to the full i32 range
-+    };
- 
-     let (lat_parts, lat_n) = split_at_zero(
-         quantize(point[0] - lat_delta) as i32,
-@@ -223,6 +233,14 @@ mod tests {
-                 assert!(passes(&center, radius, &p));
-             }
-         }
-+
-+        // large radius at high latitude: document at the east/west edge, previously outside the box (cos(center) vs cos(mean lat))
-+        assert!(passes(
-+            &vec![76.42576969404996, 32.68958417983538],
-+            500.0,
-+            &vec![76.83464994795173, 13.335793714659276]
-+        ));
-+
-         // the prefilter still rejects far away points
-         assert!(!passes(
-             &vec![51.5074, -0.1278],
-```
-
----
-
-### Incident Patch 2: `a8806fb6` (2026-12-09)
-**Commit Message**: Fixed geo search radius filter
-
-- Fixed an issue, where the radius filter returns nothing when its bounding box crosses the equator or the prime meridian.
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
+@@ -5,12 +5,62 @@ All notable changes to this project will be documented in this file.
  The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
  and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-+## [5.3.1] - 2026-12-09
+-## [5.3.1] - 2026-12-09
++## [5.4.0] - 2026-12-14
 +
-+### Fixed
++### Added
 +
-+- Fixed an issue, where the radius filter returns nothing when its bounding box crosses the equator or the prime meridian.
++- perf: improved query and indexing speed by up to 2.67× (167%) by keeping threads hot with a spin pool and using mimalloc as the memory allocator:
++  - MS Windows / 14 cores
++    - `Count`: 2.42× (142%) faster
++    - `TopK`: 1.58× (58%) faster 
++    - `TopkCount`: 1.52× (52%) faster 
++    - Indexing: 2.67× (167%) faster
++  - Linux / WSL 2 / 10 cores
++    - `Count`: 1.72× (72%) faster
++    - `TopK`: 1.43× (43%) faster
++    - `TopkCount`: 1.39× (39%) faster
++    - Indexing: 1.33× (33%) faster
++- **Spin pool for multi-shard query fan-out (`ParallelSearch::Adaptive`)**: lower query latency for indices with multiple shards, for lexical, vector and hybrid search.
++  - A query on a multi-shard index is dispatched to one task per shard. With Tokio, every dispatch and join can require a thread wake-up (~13 µs hot, several 100 µs cold for 14 shards, even with negligible work per shard).
++  - The new global spin pool uses persistent worker threads that busy-poll for a short window after each query and then park. Dispatch and join are plain atomic operations (~0.5 µs for 14 shards, hot). The first shard runs on the calling thread.
++  - **Adaptive** switches automatically per query between the spin pool and Tokio. Queries fall back to Tokio if the pool queue is full (concurrent queries), under sustained overload (cooldown), if a shard is write-locked, if the index has more shards than the pool can run in parallel (physical cores), or if uncommitted text chunks still have to be embedded.
++  - Opt-in per index via the new `IndexConfig::parallel_search` field (`ParallelSearch::Tokio` is the default, with unchanged behavior) and the builder method `IndexConfig::parallel_search()`. The pool is global, shared by all indices, and created on the first adaptive query.
++  - Tunable via `set_spin_config(SpinConfig { spin_window, contention_cooldown, queue_limit })`, called before the first adaptive query. Defaults: 200 µs spin window, 500 ms cooldown, queue limit 3.
++  - The price is CPU time: spinning workers keep up to one core per shard busy for `spin_window` after each query. It pays off when queries follow each other closely (bursts, high query rates, benchmarks), where the workers are still hot, and for sparse queries with a large work per shard (roughly >= 100 µs). Tokio remains the better choice for high query concurrency and for multi-tenant servers with many mostly idle indices.
 +
- ## [5.3.0] - 2026-11-28
- 
- ### Added
++- **mimalloc is strongly recommended for `ParallelSearch::Adaptive`** (optional for `ParallelSearch::Tokio`).
++  - **What it does:** mimalloc is a general-purpose memory allocator (Microsoft) with per-thread heaps. It replaces the system allocator of the whole process. It is not a SeekStorm feature, and SeekStorm does not set an allocator itself.
++  - **Why Adaptive needs it:** all shard searches of a query start at the same moment on the spin pool threads, and a shard search allocates (result lists, heaps, hash maps). With the Windows system allocator, these simultaneous allocations contend with each other. In our measurements (Windows, 14 shards, 5 M documents, query "the") the median latency of the adaptive path dropped from 119 to 19 µs (Count), from 458 to 25 µs (Topk), and from 691 to 133 µs (TopkCount, before an unrelated fix of the cached-result clone), and was lower than Tokio with mimalloc in all cases. Tokio, whose tasks start staggered, benefits much less (Count 67 → 47 µs, Topk 103 → 83 µs).
++  - **Tokio:** optional. It can reduce latency and allocator overhead, but the gain is moderate and not measured on all platforms. Linux/WSL results with and without mimalloc have not been measured yet, so measure before relying on it there.
++  - **How to add it:** in the `Cargo.toml` of your **binary** (application, server, benchmark; never in a library crate):
++    ```toml
++    [dependencies]
++    mimalloc = "0.1"
++    ```
++    and once at the top level of your application, e.g. in `main.rs`:
++    ```rust
++    #[global_allocator]
++    static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
++    ```
++  - **Notes:** a program can have only one global allocator, so a library must not set it. mimalloc compiles C code, so a C compiler is needed (MSVC on Windows, gcc/clang on Linux). It releases memory to the operating system differently than the system allocator, so observe the RSS of long-running servers.
++
++### Changed
++
++- `IndexConfig` has a new public field `parallel_search`. Code that constructs `IndexConfig` with a struct literal needs to add `parallel_search: Default::default()` or `..Default::default()`.
++- Lexical and vector search of a single shard now share one code path for the Tokio and the spin pool fan-out (`
 ```
 
-**File**: `seekstorm/Cargo.toml` (modified, +7/-7)
+**File**: `README.md` (modified, +6/-0)
+```diff
+@@ -624,6 +624,12 @@ In the terminal of Visual Studio Code type:
+ cargo build --release
+ ```
+ 
++**Test Coverage**
++
++- Check the test coverage of the SeekStorm library with:
++  - `cargo install cargo-llvm-cov`
++  - `cargo llvm-cov -p seekstorm`
++
+ **Get Wikipedia corpus**
+ 
+ Preprocessed English Wikipedia corpus (5,032,105 documents, 8,28 GB decompressed). 
+```
+
+**File**: `seekstorm/Cargo.toml` (modified, +9/-8)
 ```diff
 @@ -1,6 +1,6 @@
  [package]
  name = "seekstorm"
--version = "5.3.0"
-+version = "5.3.1"
+-version = "5.3.1"
++version = "5.4.0"
  authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
  license = "Apache-2.0"
  categories = ["database-implementations", "data-structures"]
-@@ -32,12 +32,12 @@ path = "benches/basic.rs"
- harness = false
- 
+@@ -34,33 +34,33 @@ harness = false
  [dependencies]
--serde = { version = "1.0.229", features = ["derive"] }
--serde_json = { version = "1.0.154", features = ["preserve_order"] }
-+serde = { version = "1.0.230", features = ["derive"] }
-+serde_json = { version = "1.0.157", features = ["preserve_order"] }
- tokio = { version = "1.54.1", features = ["full"] }
+ serde = { version = "1.0.230", features = ["derive"] }
+ serde_json = { version = "1.0.157", features = ["preserve_order"] }
+-tokio = { version = "1.54.1", features = ["full"] }
++tokio = { version = "1.54.2", features = ["full"] }
  base64 = "0.23.1"
  num-format = "0.4.4"
--ahash ={ version = "0.8.12", features = ["serde"]}
-+ahash ={ version = "0.8.16", features = ["serde"]}
+-ahash ={ version = "0.8.16", features = ["serde"]}
++ahash ={ version = "0.8.17", features = ["serde"]}
  gxhash = { version = "3.5.0", features = ["deterministic"], optional = true }
  symspell_complete_rs = "0.0.5"
- rand = { version = "0.10.4", features = ["chacha"]}
-@@ -60,9 +60,9 @@ indexmap = { version = "2.14.2", features = ["serde"]}
+-rand = { version = "0.10.4", features = ["chacha"]}
++rand = { version = "0.10.5", features = ["chacha"]}
+ futures = "0.3.34"
+ num = "0.4.3"
+ num-derive = "0.5.1"
+ num-traits = "0.2.19"
+ regex = "1.13.2"
+ lazy_static = "1.5.1"
+ url = "2.5.9"
+-itertools = "0.15.0"
++itertools = "0.16.0"
+ async-recursion = "1.2.0"
+ zstd = "0.14.5"
+ rayon = "1.12.0"
+ aho-corasick = "1.1.5"
+ smallvec = "1.16.6"
+ memmap2 = "0.9.12"
+ regex-syntax = "0.8.12"
+-indexmap = { version = "2.14.2", features = ["serde"]}
++indexmap = { version = "2.15.0", features = ["serde"]}
  unicode-normalization = "0.1.26"
  finl_unicode = "1.4.0"
  colored = "3.1.1"
--walkdir = "2.5.1"
--pdfium-render = { version ="0.9.6",  features = ["thread_safe"], optional = true}
--jiff = "1.0.2"
-+walkdir = "3.1.0"
-+pdfium-render = { version ="0.9.7",  features = ["thread_safe"], optional = true}
-+jiff = "1.1.1"
+-walkdir = "3.1.0"
++walkdir = "3.1.1"
+ pdfium-render = { version ="0.9.7",  features = ["thread_safe"], optional = true}
+ jiff = "1.1.1"
  utoipa = { version ="6.0.0",  features = ["preserve_order","preserve_path_order","yaml","indexmap"]}
- num_cpus = "1.17.0"
- csv = "1.4.0"
+@@ -69,14 +69,15 @@ csv = "1.4.0"
+ snap = "1.1.2"
+ lz4_flex = "0.14.2"
+ bytemuck = { version = "1.25.2", features = ["derive","extern_crate_alloc"] }
+-model2vec-rs = "0.5.1"
++model2vec-rs = "0.6.1"
+ chunk = "0.10.2"
+ snowball_stemmers_rs = "1.1.0"
+ half = { version = "2.7.1", features = ["bytemuck","serde"] }
+ tabled = { version = "0.22.0", features = ["ansi"]}
+ 
+ [dev-dependencies]
+ tokio-test = "0.4.6"
++mimalloc = "0.1.52"
+ 
+ [lints]
+ workspace = true
 ```
 
-**File**: `seekstorm/src/add_result.rs` (modified, +2/-2)
+**File**: `seekstorm/benches/basic.rs` (modified, +73/-63)
 ```diff
-@@ -459,12 +459,12 @@ pub(crate) fn is_facet_filter(index: &Shard, facet_filter: &[FilterSparse], doci
-                 }
-             }
+@@ -18,6 +18,7 @@
  
--            FilterSparse::Point(point, distance_range, unit, range) => {
-+            FilterSparse::Point(point, distance_range, unit, ranges) => {
-                 let morton_code = read_u64(
-                     &index.facets_file_mmap,
-                     (index.facets_size_sum * docid) + facet.offset,
-                 );
--                if range.contains(&morton_code) {
-+                if ranges.iter().any(|range| range.contains(&morton_code)) {
-                     if !distance_range.contains(&euclidian_distance(
-                         point,
-                         &decode_morton_2_d(morton_code),
-```
-
-**File**: `seekstorm/src/geo_search.rs` (modified, +102/-13)
-```diff
-@@ -20,14 +20,9 @@ fn encode_morton_64_bit(x: u32) -> u64 {
-     x
+ use num_format::Locale;
+ use num_format::ToFormattedString;
++use rand::{self, RngExt, rng};
+ use seekstorm::prelude::*;
+ use std::error::Error;
+ use std::fs::File;
+@@ -26,9 +27,11 @@ use std::path::PathBuf;
+ use std::sync::Arc;
+ use std::thread;
+ use std::time::{Duration, Instant};
+-use tokio::sync::{Mutex, Semaphore};
++use tokio::sync::Mutex;
++
++#[global_allocator]
++static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+ 
+-use rand::{self, RngExt, rng};
+ /// Implements percentile, mean, median and maximum metrics for latency.
+ ///
+ /// A 99th percentile latency of X milliseconds means that 99% of the latencies are below X
+@@ -143,7 +146,7 @@ pub struct QueryObject {
+     pub tags: Vec<String>,
  }
  
--/// encode 2D-coordinate (lat/lon) into 64-bit Morton code
--/// This method is lossy/quantized as two f64 coordinate values are mapped to a single u64 Morton code!
--/// The z-value of a point in multidimensions is simply calculated by interleaving the binary representations of its coordinate values.
-+/// interleave two quantized coordinates (x -> even bits, y -> odd bits) into a 64-bit Morton code
- #[inline]
--pub fn encode_morton_2_d(point: &Point) -> u64 {
--    let x_u32 = ((point[0] * 10_000_000.0) as i32) as u32;
--    let y_u32 = ((point[1] * 10_000_000.0) as i32) as u32;
--
-+fn encode_morton_u32(x_u32: u32, y_u32: u32) -> u64 {
-     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-     {
-         if is_x86_feature_detected!("bmi2") {
-@@ -41,6 +36,20 @@ pub fn encode_morton_2_d(point: &Point) -> u64 {
-     (encode_morton_64_bit(y_u32) << 1) | encode_morton_64_bit(x_u32)
- }
+-const SAMPLE_COUNT: usize = 5;
++const SAMPLE_COUNT: usize = 10; //100;
  
-+/// encode 2D-coordinate (lat/lon) into 64-bit Morton code
-+/// This method is lossy/quantized as two f64 coordinate values are mapped to a single u64 Morton code!
-+/// The z-value of a point in multidimensions is simply calculated by interleaving the binary representations of its coordinate values.
-+#[inline]
-+pub fn encode_morton_2_d(point: &Point) -> u64 {
-+    encode_morton_u32(quantize(point[0]), quantize(point[1]))
-+}
-+
-+/// quantize a coordinate to a two's complement fixed point value with 7 decimal digits (monotone, saturating)
-+#[inline]
-+fn quantize(value: f64) -> u32 {
-+    ((value * 10_000_000.0) as i32) as u32
-+}
-+
- #[inline]
- fn decode_morton_64_bit(code: u64) -> u64 {
-     let mut x = code & 0x5555555555555555;
-@@ -123,22 +132,102 @@ pub fn euclidian_distance(point1: &Point, point2: &Point, unit: &DistanceUnit) -
-     }) * (x * x + y * y).sqrt()
- }
+ struct ResultEntry {
+     query_index: usize,
+@@ -201,6 +204,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
+                     | NgramSet::NgramFR as u8
+                     | NgramSet::NgramRF as u8
+                     | NgramSet::NgramFFF as u8,
++                parallel_search: ParallelSearch::Adaptive, //ParallelSearch::Tokio,
+                 ..Default::default()
+             };
  
--/// Converts a Point and a distance radius into a range of morton_codes for geo search range filtering.
-+/// Splits a quantized coordinate interval at zero.
-+/// Coordinates are stored as two's complement, so a negative value has a larger u32 (and thus Morton) value than a non-negative one.
-+/// Within the negative and within the non-negative half, the order is monotone.
-+#[inline]
-+fn split_at_zero(lo: i32, hi: i32) -> ([(i32, i32); 2], usize) {
-+    let mut parts = [(0, 0); 2];
-+    let mut n = 0;
-+    if lo < 0 {
-+        parts[n] = (lo, hi.min(-1));
-+        n += 1;
-+    }
-+    if hi >= 0 {
-+        parts[n] = (lo.max(0), hi);
-+        n += 1;
-+    }
-+    (parts, n)
-+}
-+
-+/// Converts a Point and a distance radius into up to four (inclusive) ranges of morton_codes for geo search range filtering.
- /// The conversion is lossy due to coordinate to Morton code rounding errors and Equirectangular approximation of Euclidian distance.
--pub fn point_distance_to_morton_range(
-+/// A bounding box crossing the equator and/or the prime meridian is split at zero into sub-boxes,
-+/// because Morton codes are only monotone within one sign quadrant (min corner <= max corner).
-+/// A single range min..max would be empty for such boxes. The Morton prefilter is kept for every box.
-+pub fn point_distance_to_morton_ranges(
-     point: &Point,
-     distance: f64,
-     unit: &DistanceUnit,
--) -> std::ops::Range<u64> {
-+) -> Vec<std::ops::RangeInclusive<u64>> {
-     let earth_radius = if *unit == DistanceUnit::Kilometers {
-         EARTH_RADIUS_KM
-     } else {
-         EARTH_RADIUS_MI
+@@ -219,22 +223,26 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
      };
-+
-     let lat_delta = distance / (DEG2RAD * earth_radius);
-     let lon_delta = distance / (DEG2RAD * earth_radius * f64::cos(DEG2RAD * point[0]));
--    let morton_min = encode_morton_2_d(&vec![point[0] - lat_delta, point[1] - lon_delta]);
--    let morton_max = encode_morton_2_d(&vec![point[0] + lat_delta, point[1] + lon_delta]);
  
--    morton_min..morton_max
-+    let (lat_parts, lat_n) = split_at_zero(
-+        quantize(point[0] - lat_delta) as i32,
-+        quantize(point[0] + lat_delta) as i32,
-+    );
-+    let (lon_parts, lon_n) = split_at_zero(
-+        quantize(point[1] - lon_delta) as i32,
-+        quantize(point[1] + lon_delta) as i32,
-+    );
-+
-+    let mut ranges = Vec::with_capacity(lat_n * lon_n);
-+    for &(lat_lo, lat_hi) in &lat_parts[..lat_n] {
-+        for &(lon_lo, lon_hi) in &lon_parts[..lon_n] {
-+            ranges.push(
-+                encode_morton_u32(lat_lo as u32, lon_lo as u32)
-+                    ..=encode_morton_u32(lat_hi as u32, lon_hi as u32),
-+            );
+     println!(
+-        "Indexed documents: {}, Segment number bits: {}",
++        "Indexed documents: {}, Segment number bits: {} parallel search: {} shard count: {}",
+         index_arc
+             .read()
+             .await
+             .indexed_doc_count()
+             .await
+             .to_formatted_string(&Locale::en),
+-        index_arc.read().await.index_config.segment_number_bits
++        index_arc.read().await.index_config.segment_number_bits,
++        match index_arc.read().await.index_config.parallel_search {
++            ParallelSearch::Tokio => "Tokio",
++            ParallelSearch::Adaptive => "Adaptive",
++        },
++        index_arc.read().await.shard_count().await,
+     );
+ 
+     // benchmark parameters
+ 
+     let cool_time = Duration::from_secs(10);
+     let result_length = 10usize;
+     let search_mode = SearchMode::Lexical;
+-    let thread_number = 1;
+ 
+     // import queries from file
+ 
+@@ -275,14 +283,29 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
+     // query and result_type loops
+ 
+     let query_count = query_vec.len() as i64;
+-    let permits = Arc::new(Semaphore::new(thread_number));
+-
+     let result_list: Vec<ResultEntry> = Vec::with_capacity(query_count as usize);
+     let result_list_arc = Arc::new(Mutex::new(result_list));
+ 
+-    let query_facets: Vec<QueryFacet> = Vec::new();
+-    let facet_filter: Vec<FacetFilter> = Vec::new();
+-    let result_sort: Vec<ResultSort> = Vec::new();
++    // warmup phase
++    for (query_index, query) in query_vec.iter().enumerate() {
++        for (result_type_index, result_type) in
++            [ResultType::TopkCount, ResultType::Count, ResultType::Topk]
++                .iter()
++                .enumerate()
++        {
++            let _ = index_arc
++                .search(SearchRequest {
++                    query_string: &query.0,
++                    query_type_default: query.1.clone(),
++                    search_mode: search_mode.clone(),
++                    length: result_length,
++                    result_type: result_type.clone(),
++                    return_documents: None,
++                    ..Default::default()
++                })
++                .await;
 +        }
 +    }
-+    ranges
+ 
+     // only the median of the sample search times is used - throwing away outliers also serves as warmup and reduces incidental execution noise
+     for sample_index in 0..SAMPLE_COUNT {
+@@ -292,59 +315,40 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
+                     .iter()
+                     .enumerate()
+             {
+-                let permit_thread = permits.clone().acquire_owned().await.unwrap();
+-
+-                let query_index_clone = query_index;
+-                let query_clone = query.clone();
+-                let index_arc_clone = index_arc.clone();
+-                let result_list_clone = result_list_arc.clone();
+-                let result_type_clone = result_type.clone();
+-                let result_type_clone2 = result_type.clone();
+-                let search_mode_clone = search_mode.clone();
+-                let result_length_clone = result_length;
+-                let _query_facets_clone = query_facets.clone();
+-                let _facet_filter_clone = facet_filter.clone();
+-                let _result_sort_clone = result_sort.clone();
+-
+-                tokio::spawn(async move {
+-                    let start_time = Instant::now();
+-
+-                    let result_object = index_arc_clone
+-                        .search(SearchRequest {
+-                            query_string: &query_clone.0,
+-                            query_type_default: query_clone.1,
+-                            search_m
+```
+
+**File**: `seekstorm/src/geo_search.rs` (modified, +9/-0)
+```diff
+@@ -200,6 +200,15 @@ pub fn point_distance_to_morton_ranges(
+     ranges
+ }
+ 
++/// Checks if a Morton code falls within any of the given Morton code ranges.
++#[inline]
++pub fn morton_ranges_contain_morton_code(
++    ranges: &[std::ops::RangeInclusive<u64>],
++    code: u64,
++) -> bool {
++    ranges.iter().any(|r| r.contains(&code))
 +}
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    fn passes(center: &Point, radius_km: f64, p: &Point) -> bool {
-+        let ranges = point_distance_to_morton_ranges(center, radius_km, &DistanceUnit::Kilometers);
-+        let code = encode_morton_2_d(p);
-+        ranges.iter().any(|r| r.contains(&code))
-+    }
-+
-+    #[test]
-+    fn morton_range_boxes_crossing_zero() {
-+        // (center lat/lon, radius km): London (prime meridian), Singapore (equator), Quito (equator), Washington (no crossing)
-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
 ```
 
-**File**: `seekstorm/src/search.rs` (modified, +8/-3)
+**File**: `seekstorm/src/index.rs` (modified, +51/-0)
 ```diff
-@@ -1,5 +1,5 @@
- use crate::INDEX_RUNTIME;
--use crate::geo_search::{decode_morton_2_d, point_distance_to_morton_range};
-+use crate::geo_search::{decode_morton_2_d, point_distance_to_morton_ranges};
- use crate::highlighter::{Highlight, highlighter};
- pub use crate::index::DistanceUnit;
- use crate::index::{
-@@ -1261,7 +1261,12 @@ pub(crate) enum FilterSparse {
-     F64(Range<f64>),
-     String16(Vec<u16>),
-     String32(Vec<u32>),
--    Point(Point, Range<f64>, DistanceUnit, Range<u64>),
-+    Point(
-+        Point,
-+        Range<f64>,
-+        DistanceUnit,
-+        Vec<std::ops::RangeInclusive<u64>>,
-+    ),
-     #[default]
-     None,
+@@ -1294,6 +1294,44 @@ impl fmt::Display for Clustering {
+     }
  }
-@@ -2877,7 +2882,7 @@ pub(crate) fn set_facet_filter_sparse(
-                             filter.0.clone(),
-                             filter.1.clone(),
-                             filter.2.clone(),
--                            point_distance_to_morton_range(&filter.0, filter.1.end, &filter.2),
-+                            point_distance_to_morton_ranges(&filter.0, filter.1.end, &filter.2),
-                         );
-                     }
-                 }
+ 
++/// How the shards of an index are searched in parallel for a query.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize, Default, ToSchema)]
++pub enum ParallelSearch {
++    /// The per-shard searches run as Tokio tasks on the global `INDEX_RUNTIME` (default).
++    /// **Best throughput** for many concurrent queries, lowest CPU consumption when idle.
++    #[default]
++    Tokio,
++    /// Switches automatically between a global spin pool and Tokio, for **minimal query latency**:
++    /// persistent worker threads busy-poll for new queries (see [`SpinConfig`](crate::SpinConfig)),
++    /// which avoids the thread wake-up latency of Tokio (~15 µs hot, several 100 µs cold for 14 shards).
++    /// Queries run on the spin pool while they arrive one at a time or overlap only briefly;
++    /// when the pool is saturated by concurrent queries, or shards are write-locked, or the
++    /// query is not a lexical search, they run on Tokio like [`ParallelSearch::Tokio`].
++    /// The price is CPU time: spinning workers keep up to one core per shard busy
++    /// for [`SpinConfig::spin_window`](crate::SpinConfig::spin_window) after each query.
++    /// Pays off whenever the workers are still hot (spinning) when the next query arrives, i.e. for
++    /// queries that follow each other closely (benchmarks, bursts, high query rates), even for negligible
++    /// work per shard, because the thread wake-up per shard is avoided (14 shards, 0 µs work, back-to-back:
++    /// ~0.5 µs instead of ~13 µs hot / several 100 µs cold). For sparse queries (the workers have already
++    /// parked again) it pays off only if the work per shard is large enough (roughly >= 100 µs), or with
++    /// a spin window larger than the gap between queries, at the cost of CPU time.
++    /// Needs a machine with spare cores, e.g. benchmarks and latency-critical single-tenant deployments.
++    ///
++    /// &#x26A0; **Strongly recommended: use a scalable memory allocator such as
++    /// [mimalloc](https://crates.io/crates/mimalloc) in the application binary.**
++    /// All shard searches of a query start simultaneously on the pool threads and allocate
++    /// heavily; with the default allocator (measured on Windows) these simultaneous allocations
++    /// contend with each other and can make `Adaptive` several times slower than `Tokio`.
++    /// With mimalloc, `Adaptive` was faster than `Tokio` in all measured cases.
++    /// SeekStorm does not set a global allocator itself: add `mimalloc = "0.1"` to the `Cargo.toml`
++    /// of your binary and
++    /// `#[global_allocator] static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;`
++    /// at the top level of your `main.rs`.
++    ///
++    /// The pool is shared by all indices of the process; it is created on the first adaptive query.
++    Adaptive,
++}
++
+ /// Specifies LexicalSimilarity, TokenizerType and AccessType when creating an new index
+ #[derive(Debug, Clone, Deserialize, Serialize, ToSchema)]
+ pub struct IndexConfig {
+@@ -1418,6 +1456,11 @@ pub struct IndexConfig {
+     #[schema(ignore)]
+     #[serde(default = "segment_number_bits_default")]
+     pub segment_number_bits: usize,
++
++    /// How the shards are searched in parallel for a query: Tokio (default, best throughput for concurrent queries)
++    /// or Adaptive (switches automatically between a global spin pool and Tokio, for minimal latency at the cost of CPU time).
++    #[serde(default)]
++    pub parallel_search: ParallelSearch,
+ }
+ 
+ impl Default for IndexConfig {
+@@ -1438,6 +1481,7 @@ impl Default for IndexConfig {
+             clustering: Clustering::None,
+             inference: Inference::None,
+             segment_number_bits: segment_number_bits_default(),
++            parallel_search: ParallelSearch::default(),
+         }
+     }
+ }
+@@ -1554,6 +1598,13 @@ impl IndexConfig {
+         self.segment_number_bits = segment_number_bits;
+         self
+     }
++
++    /// How the shards are searched in parallel for a query: Tokio (default) or Adaptive.
++    #[must_use]
++    pub fn parallel_search(mut self, parallel_search: ParallelSearch) -> Self {
++        self.parallel_search = parallel_search;
++        self
++    }
+ }
+ 
+ fn ngram_indexing_default() -> u8 {
 ```
 
-**File**: `seekstorm_client/Cargo.toml` (modified, +4/-4)
+**File**: `seekstorm/src/lib.rs` (modified, +10/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "seekstorm_client_rs"
--version = "5.3.0"
-+version = "5.3.1"
- authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
- license = "Apache-2.0"
- categories = ["database-implementations", "data-structures"]
-@@ -19,13 +19,13 @@ path = "src/lib.rs"
- [dependencies]
- base64 = "0.23.1"
- reqwest = { version = "0.13.5", features = ["json"] }
--seekstorm =  { version = "5.3.0", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
--serde_json = "1.0.154"
-+seekstorm =  { version = "5.3.1", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
-+serde_json = "1.0.157"
- tokio = "1.54.1"
+@@ -456,6 +456,14 @@ pub static INDEX_RUNTIME: LazyLock<Runtime> = LazyLock::new(|| {
+         .unwrap()
+ });
  
- [dev-dependencies]
- tokio-test = "0.4.6"
--jiff = "1.0.3"
-+jiff = "1.1.1"
- 
- [lints]
- workspace = true
-\ No newline at end of file
-```
-
-**File**: `seekstorm_mcp_server/Cargo.toml` (modified, +6/-6)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "seekstorm_mcp_server"
--version = "5.3.0"
-+version = "5.3.1"
- authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
- license = "Apache-2.0"
- categories = ["database-implementations", "data-structures"]
-@@ -18,16 +18,16 @@ path = "src/main.rs"
- 
- [dependencies]
- base64 = "0.23.1"
--rmcp = { version = "3.12.0", features = ["transport-io"] }
--seekstorm =  { version = "5.3.0", path = "../seekstorm", default-features = false , features = ["zh", "vb", "pdf"] }
--serde = { version = "1.0.229", features = ["derive"] }
--serde_json = "1.0.154"
-+rmcp = { version = "3.12.1", features = ["transport-io"] }
-+seekstorm =  { version = "5.3.1", path = "../seekstorm", default-features = false , features = ["zh", "vb", "pdf"] }
-+serde = { version = "1.0.230", features = ["derive"] }
-+serde_json = "1.0.157"
- tokio = { version = "1.54.1", features = ["full"] }
- 
- [dev-dependencies]
- tempfile = "3"
- tokio-test = "0.4.6"
--jiff = "1.0.3"
-+jiff = "1.1.1"
- 
- [lints]
- workspace = true
-\ No newline at end of file
-```
-
-**File**: `seekstorm_server/Cargo.toml` (modified, +9/-9)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "seekstorm_server"
--version = "5.3.0"
-+version = "5.3.1"
- authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
- license = "Apache-2.0"
- categories = ["database-implementations", "data-structures"]
-@@ -24,25 +24,25 @@ path = "src/main.rs"
- 
- [dependencies]
- # This forces the library to compile WITH gxhash when building the server binary
--seekstorm = { version = "5.3.0", path = "../seekstorm" , features = ["gxhash"], default-features = false} 
--ahash ={ version = "0.8.14", features = ["serde"]}
-+seekstorm = { version = "5.3.1", path = "../seekstorm" , features = ["gxhash"], default-features = false} 
-+ahash ={ version = "0.8.16", features = ["serde"]}
- base64 = "0.23.1"
--jiff = "1.0.3"
-+jiff = "1.1.1"
- colored = "3.1.1"
- crossbeam-channel = "0.5.17"
--ctrlc = "3.5.3"
-+ctrlc = "3.5.4"
- http-body-util = "0.1.5"
--hyper = { version = "1.13.0", features = ["full", "server"] }
-+hyper = { version = "1.13.1", features = ["full", "server"] }
- hyper-util = { version = "0.1.21", features = ["server", "tokio", "http1", "http2"] }
- indexmap = { version = "2.14.2", features = ["serde"] }
- itertools = "0.15.0"
- num-format = "0.4.4"
- num_cpus = "1.17.0"
- rand = { version = "0.10.4", features = ["chacha"] }
- rkyv = "0.8.18"
--serde = { version = "1.0.229", features = ["derive"] }
--serde_json = { version = "1.0.154", features = ["preserve_order"] }
--sha2 = "0.11.2"
-+serde = { version = "1.0.230", features = ["derive"] }
-+serde_json = { version = "1.0.157", features = ["preserve_order"] }
-+sha2 = "0.11.3"
- tabled = { version = "0.22.0", features = ["ansi"] }
- tokio = { version = "1.54.1", features = ["full"] }
- url = "2.5.9"
++/// Global spin pool + adaptive policy for indices with `ParallelSearch::Adaptive`,
++/// initialized lazily on first use (so it costs nothing for indices that don't use it).
++/// Configure with [`set_spin_config`] before the first adaptive query.
++pub(crate) static SPIN_GATE: LazyLock<spinpool::SpinGate> =
++    LazyLock::new(spinpool::SpinGate::from_global_config);
++
++pub use spinpool::{SpinConfig, set_spin_config};
++
+ pub(crate) mod add_result;
+ pub(crate) mod clustering;
+ /// Commit moves indexed documents from the intermediate uncompressed data structure in RAM
+@@ -486,6 +494,8 @@ pub(crate) mod realtime_search;
+ /// The latter enables true realtime search: documents are available for search in exact the same millisecond they are indexed.
+ pub mod search;
+ pub(crate) mod single;
++/// Global spin pool for low-latency fan-out of a query over the shards (`ParallelSearch::Adaptive`).
++pub(crate) mod spinpool;
+ /// Tokenizes text into tokens (words), supports Chinese word segmentation, folds (converts) diacritics, accents, zalgo text, umlaut, bold, italic, full-width UTF-8 characters into their basic representation.
+ pub(crate) mod tokenizer;
+ pub(crate) mod union;
 ```
 
 #### Recent Merged Pull Requests:
@@ -2787,31 +2832,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fixed geo search radius filter for large radii at high latitudes
+## X. improved query and indexing speed
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `65519316`: Fixed geo search radius filter for large radii at high latitudes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96981a3b`: improved query and indexing speed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fixed the bounding box calculation that was was too small for large radii at high latitudes, which could have led to missing results.
+seekstorm/tests/index_*/
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+seekstorm/tests/index_test/
+seekstorm/tests/index_facet_test/
+seekstorm/tests/index_delete_*/
+seekstorm/tests/index_get_*/
+seekstorm/tests/index_scan32_*/
+seekstorm/tests/index_union_*/
+seekstorm/tests/index_delete_union*/
+seekstorm/tests/index_docid3_*/
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `65519316` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96981a3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

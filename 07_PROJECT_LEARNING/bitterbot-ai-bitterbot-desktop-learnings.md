@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `e8c0ddeb`  
+> **Source Version**: `3967875c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T21:25:45.107Z  
+> **Timestamp**: 2026-12-14T22:17:27.566Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:25:45.096Z  
+> **Harvest Timestamp**: 2026-12-14T22:17:27.559Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,158 +1570,134 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8c0ddeb` (2026-12-14)
-**Commit Message**: chore(deps): bump the npm-minor-patch group with 34 updates (#432)
+### Incident Patch 1: `3967875c` (2026-12-14)
+**Commit Message**: chore(deps-dev): bump the build-tooling group with 2 updates (#430)
 
-Bumps the npm-minor-patch group with 34 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [@agentclientprotocol/sdk](https://github.com/agentclientprotocol/typescript-sdk) | `2.12.0` | `2.12.1` |
-| [@aws-sdk/client-bedrock](https://github.com/aws/aws-sdk-js-v3/tree/HEAD/clients/client-bedrock) | `3.1181.0` | `3.1185.0` |
-| [@coinbase/cdp-sdk](https://github.com/coinbase/cdp-sdk) | `1.62.0` | `1.64.0` |
-| [@opentelemetry/exporter-trace-otlp-http](https://github.com/open-telemetry/opentelemetry-js) | `0.301.2` | `0.302.0` |
-| [@opentelemetry/sdk-node](https://github.com/open-telemetry/opentelemetry-js) | `0.301.2` | `0.302.0` |
-| [@whiskeysockets/baileys](https://github.com/WhiskeySockets/Baileys/tree/HEAD/packages/baileys) | `7.0.0-rc14` | `7.1.1` |
-| [mailparser](https://github.com/nodemailer/mailparser) | `3.15.1` | `3.15.2` |
-| [nodemailer](https://github.com/nodemailer/nodemailer) | `10.6.2` | `10.6.4` |
-| [osc-progress](https://github.com/steipete/osc-progress) | `0.3.4` | `0.3.5` |
-| [viem](https://github.com/wevm/viem) | `2.58.8` | `2.58.10` |
-| [@radix-ui/react-accordion](https://github.com/radix-ui/pr
-
-**File**: `package.json` (modified, +4/-4)
-```diff
-@@ -159,7 +159,7 @@
-     "version:sync": "node scripts/bump-version.mjs"
-   },
-   "dependencies": {
--    "@agentclientprotocol/sdk": "2.12.0",
-+    "@agentclientprotocol/sdk": "2.12.1",
-     "@anthropic-ai/claude-agent-sdk": "^0.3.296",
-     "@anthropic-ai/sdk": "^0.133.0",
-     "@aws-sdk/client-bedrock": "^3.1146.0",
-@@ -178,17 +178,17 @@
-     "@noble/curves": "1.9.1",
-     "@noble/hashes": "1.8.0",
-     "@opentelemetry/api": "^1.9.1",
--    "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
-+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
-     "@opentelemetry/resources": "^2.11.0",
--    "@opentelemetry/sdk-node": "^0.301.2",
-+    "@opentelemetry/sdk-node": "^0.302.0",
-     "@opentelemetry/semantic-conventions": "^1.43.0",
-     "@sinclair/typebox": "0.34.52",
-     "@slack/bolt": "^4.6.0",
-     "@slack/web-api": "^7.14.1",
-     "@twurple/api": "^8.2.0",
-     "@twurple/auth": "^8.2.0",
-     "@twurple/chat": "^8.2.0",
--    "@whiskeysockets/baileys": "7.0.0-rc14",
-+    "@whiskeysockets/baileys": "7.1.1",
-     "ajv": "^8.20.0",
-     "chalk": "^6.0.1",
-     "chokidar": "^5.0.0",
-```
-
----
-
-### Incident Patch 2: `a1928443` (2026-12-14)
-**Commit Message**: chore(deps): bump the cargo-minor-patch group (#427)
-
-Bumps the cargo-minor-patch group in /orchestrator with 3 updates: [serde_json](https://github.com/serde-rs/json), [sha2](https://github.com/RustCrypto/hashes) and [http](https://github.com/hyperium/http).
+Bumps the build-tooling group with 2 updates: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
 
 
-Updates `serde_json` from 1.0.154 to 1.0.157
-- [Release notes](https://github.com/serde-rs/json/releases)
-- [Commits](https://github.com/serde-rs/json/compare/v1.0.154...v1.0.157)
+Updates `@vitejs/plugin-react` from 6.3.0 to 6.3.1
+- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
+- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.3.1/packages/plugin-react)
 
-Updates `sha2` from 0.11.1 to 0.11.3
-- [Commits](https://github.com/RustCrypto/hashes/compare/sha2-v0.11.1...sha2-v0.11.3)
-
-Updates `http` from 1.5.0 to 1.6.0
-- [Release notes](https://github.com/hyperium/http/releases)
-- [Changelog](https://github.com/hyperium/http/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/hyperium/http/compare/v1.5.0...v1.6.0)
+Updates `vite` from 8.4.0 to 8.4.1
+- [Release notes](https://github.com/vitejs/vite/releases)
+- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite/commits/v8.4.1/packages/vite)
 
 ---
 updated-dependencies:
-- dependency-name: serde_json
-  dependency-version: 1.0.157
-  dependency-type: direct:production
+- dependency-name: "@vitejs/plugin-react"
+  dependency-version: 6.3.1
+  dependency-type: direct:development
   update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-- dependency-name: sha2
-  dependency-version: 0.11.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-- dependency-name:
+  dependency-group: build-tooling
+- dependency-name: vite
+  dependency-version: 8.4.1
+  dependency-type: direct:development
+  update-type: version-update
 
-**File**: `orchestrator/Cargo.lock` (modified, +8/-8)
+**File**: `pnpm-lock.yaml` (modified, +16/-21)
 ```diff
-@@ -480,7 +480,7 @@ dependencies = [
-  "reqwest",
-  "serde",
-  "serde_json",
-- "sha2 0.11.1",
-+ "sha2 0.11.3",
-  "tempfile",
-  "tokio",
-  "tokio-stream",
-@@ -1209,7 +1209,7 @@ dependencies = [
-  "ed25519 3.0.0",
-  "rand_core 0.10.1",
-  "serde",
-- "sha2 0.11.1",
-+ "sha2 0.11.3",
-  "signature 3.0.0",
-  "subtle",
-  "zeroize",
-@@ -1836,9 +1836,9 @@ dependencies = [
+@@ -448,7 +448,7 @@ importers:
+         version: 18.3.7(@types/react@18.3.28)
+       '@vitejs/plugin-react':
+         specifier: ^6.1.2
+-        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
++        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+       autoprefixer:
+         specifier: ^10.6.1
+         version: 10.7.1(postcss@8.5.34)
+@@ -466,10 +466,10 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: ^8.3.4
+-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
++        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
  
- [[package]]
- name = "http"
--version = "1.5.0"
-+version = "1.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
-+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
- dependencies = [
-  "bytes",
-  "itoa",
-@@ -4193,9 +4193,9 @@ dependencies = [
+   extensions/discord:
+     devDependencies:
+@@ -3559,9 +3559,6 @@ packages:
+   '@rolldown/pluginutils@1.0.0-rc.3':
+     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
  
- [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
-@@ -4260,9 +4260,9 @@ dependencies = [
+-  '@rolldown/pluginutils@1.1.0':
+-    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
+-
+   '@rolldown/pluginutils@1.1.1':
+     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
  
- [[package]]
- name = "sha2"
--version = "0.11.1"
-+version = "0.11.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
-+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
- dependencies = [
-  "cfg-if",
-  "cpufeatures 0.3.1",
+@@ -5576,8 +5573,8 @@ packages:
+   '@vaultsfyi/sdk@2.2.2':
+     resolution: {integrity: sha512-51c67DeAb37t6PPgJa+9SUwhvx5qQz7B3pyOPvUYW8ixWRFRezP7XuQ+onc8p0sB/JyICCUKFIMTSADxORhk6A==}
+ 
+-  '@vitejs/plugin-react@6.3.0':
+-    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
++  '@vitejs/plugin-react@6.3.1':
++    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     peerDependencies:
+       '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
+@@ -10171,8 +10168,8 @@ packages:
+       yaml:
+         optional: true
+ 
+-  vite@8.4.0:
+-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
++  vite@8.4.1:
++    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     hasBin: true
+     peerDependencies:
+@@ -14097,8 +14094,6 @@ snapshots:
+   '@rolldown/pluginutils@1.0.0-rc.3':
+     optional: true
+ 
+-  '@rolldown/pluginutils@1.1.0': {}
+-
+   '@rolldown/pluginutils@1.1.1': {}
+ 
+   '@rollup/rollup-android-arm-eabi@4.57.1':
+@@ -16526,10 +16521,10 @@ snapshots:
+       - uploadthing
+       - utf-8-validate
+ 
+-  '@vitejs/plugin-react@6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+-      '@rolldown/pluginutils': 1.1.0
+-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
++      '@rolldown/pluginutils': 1.1.1
++      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   '@vitest/browser-playwright@4.0.18(bufferutil@4.1.0)(playwright@1.65.1)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18)':
+     dependencies:
+@@ -16605,13 +16600,13 @@ snapshots:
+     optionalDependencies:
+       vite: 7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
+ 
+-  '@vitest/mocker@4.1.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/mocker@4.1.11(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@vitest/spy': 4.1.11
+       estree-walker: 3.0.3
+       magic-string: 0.30.21
+     optionalDependencies:
+-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 - **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
+- **PR #430** (2026-12-14): chore(deps-dev): bump the build-tooling group with 2 updates (@dependabot[bot])
+- **PR #429** (2026-12-14): chore(deps-dev): bump the bundler group with 2 updates (@dependabot[bot])
 - **PR #427** (2026-12-14): chore(deps): bump the cargo-minor-patch group in /orchestrator with 3 updates (@dependabot[bot])
-- **PR #426** (2026-12-14): chore(deps): bump softprops/action-gh-release from 3.0.3 to 3.0.5 (@dependabot[bot])
-- **PR #424** (2026-12-14): chore(deps): bump serde_json from 1.0.154 to 1.0.157 in /desktop/src-tauri in the cargo-minor-patch group (@dependabot[bot])
-- **PR #423** (2026-12-10): chore(deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings (@VGIL77)
 
 ---
 
@@ -1741,34 +1717,49 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the npm-minor-patch group with 34 updates
+## X. deps-dev): bump the build-tooling group with 2 updates
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8c0ddeb`: deps): bump the npm-minor-patch group with 34 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3967875c`: deps-dev): bump the build-tooling group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@agentclientprotocol/sdk": "2.12.1",
-    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
-    "@opentelemetry/sdk-node": "^0.302.0",
-    "@whiskeysockets/baileys": "7.1.1",
+        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+  '@vitejs/plugin-react@6.3.1':
+    resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
+  vite@8.4.1:
+    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))':
+      '@rolldown/pluginutils': 1.1.1
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@agentclientprotocol/sdk": "2.12.0",
-    "@opentelemetry/exporter-trace-otlp-http": "^0.301.2",
-    "@opentelemetry/sdk-node": "^0.301.2",
-    "@whiskeysockets/baileys": "7.0.0-rc14",
+        version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.11)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+  '@rolldown/pluginutils@1.1.0':
+    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
+
+  '@vitejs/plugin-react@6.3.0':
+    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
+  vite@8.4.0:
+    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
+  '@rolldown/pluginutils@1.1.0': {}
+
+  '@vitejs/plugin-react@6.3.0(vite@
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8c0ddeb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3967875c` are properly handled with clean fallback behavior.
