@@ -18807,3 +18807,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-14T02:13:53.418Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `d1f2ce9d` | Multi-dimensional audit evidence | 2026-12-14T02:14:09.935Z |
 | `learn-dom-d-06669e68` | `project://ydb-platform-ydb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md` | 2026-12-14T02:14:51.311Z |
+| `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-14T02:25:55.513Z |

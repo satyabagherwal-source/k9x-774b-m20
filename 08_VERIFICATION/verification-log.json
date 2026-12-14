@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-HBEI",
-    "timestamp": "2026-12-11T23:34:04.026Z",
-    "repository": "margelo/react-native-mmkv",
-    "learningId": "learn-github-margelo-react-native-mmkv",
-    "contentHash": "8cee938d1d2a1858913be4b1b0151a91fd4ace540720a862a37254399c8a0a6b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-HDS2",
     "timestamp": "2026-12-11T23:34:07.106Z",
     "repository": "krakend/krakend-ce",
@@ -7490,6 +7475,21 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "20b896f540441d092ab53792d6cbfd960f81652a7827a8130b54af118c357d0d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-I14J",
+    "timestamp": "2026-12-14T02:25:55.507Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "29e0d173eecc86c65bf2bdb21aa825e0a8caa34b6a666252895f959f85f1d04b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
