@@ -21,13 +21,13 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-14T23:09:29.148Z",
-    "lastVerified": "2026-12-14T23:09:29.148Z",
+    "lastChecked": "2026-12-14T23:57:50.948Z",
+    "lastVerified": "2026-12-14T23:57:50.948Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "444ea1707a70f1b0bc004154f70e6b88ed9bc872ae3419614cbb8e48be36111f",
-    "promotedRulesCount": 1,
+    "contentHash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T23:44:30.294Z",
-    "lastVerified": "2026-12-14T23:44:30.294Z",
+    "lastChecked": "2026-12-14T23:57:55.839Z",
+    "lastVerified": "2026-12-14T23:57:55.839Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -416,11 +416,21 @@
     "lastVerified": "2026-12-14T07:09:23.485Z"
   },
   "smallstep-cli": {
-    "name": "cli",
+    "name": "smallstep/cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-14T17:27:49.662Z",
-    "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-14T17:27:49.662Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T23:57:46.189Z",
+    "lastVerified": "2026-12-14T23:57:46.189Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2027,11 +2037,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuddev-pebrel": {
-    "name": "pebrel",
+    "name": "Kuddev/pebrel",
     "officialUrl": "https://github.com/Kuddev/pebrel",
-    "lastChecked": "2026-12-13T13:06:36.900Z",
-    "revisionIdentifier": "81a9745a",
-    "lastVerified": "2026-12-13T13:06:36.900Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T23:57:36.033Z",
+    "lastVerified": "2026-12-14T23:57:36.033Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -3698,9 +3718,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-13T19:53:57.727Z",
+    "lastChecked": "2026-12-14T23:57:43.755Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-13T19:53:57.727Z"
+    "lastVerified": "2026-12-14T23:57:43.755Z"
   },
   "mtkennerly-ludusavi": {
     "name": "mtkennerly/ludusavi",
@@ -4314,11 +4334,21 @@
     "lastVerified": "2026-12-13T22:13:14.531Z"
   },
   "aquasecurity-trivy": {
-    "name": "trivy",
+    "name": "aquasecurity/trivy",
     "officialUrl": "https://github.com/aquasecurity/trivy",
-    "lastChecked": "2026-12-13T22:13:17.054Z",
-    "revisionIdentifier": "775a5e4b",
-    "lastVerified": "2026-12-13T22:13:17.054Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T23:57:43.162Z",
+    "lastVerified": "2026-12-14T23:57:43.162Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "ab2a2aaa99e5e382aa4946f5f168169f1dc8103ce164cfc0481e8c947a8b5f10",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "amrdeveloper-gql": {
     "name": "GQL",
@@ -8595,5 +8625,19 @@
     "lastChecked": "2026-12-14T23:44:09.383Z",
     "revisionIdentifier": "1b4b1dda",
     "lastVerified": "2026-12-14T23:44:09.383Z"
+  },
+  "logiover-website-seo-audit-crawler": {
+    "name": "website-seo-audit-crawler",
+    "officialUrl": "https://github.com/logiover/website-seo-audit-crawler",
+    "lastChecked": "2026-12-14T23:57:33.774Z",
+    "revisionIdentifier": "9b22241e56",
+    "lastVerified": "2026-12-14T23:57:33.774Z"
+  },
+  "swiftwebui-swiftwebui": {
+    "name": "SwiftWebUI",
+    "officialUrl": "https://github.com/SwiftWebUI/SwiftWebUI",
+    "lastChecked": "2026-12-14T23:57:36.284Z",
+    "revisionIdentifier": "b0b6be06",
+    "lastVerified": "2026-12-14T23:57:36.284Z"
   }
 }

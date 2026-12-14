@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-8SEN",
-    "timestamp": "2026-12-12T16:15:12.335Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TESS",
-    "timestamp": "2026-12-12T16:31:14.476Z",
-    "repository": "fishaudio/drama-3",
-    "learningId": "learn-huggingface-fishaudio-drama-3",
-    "contentHash": "d963b771193586ac4b65fddb3c15718a2b207f4dc84723f358517cc98f5a7bcd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TGXH",
-    "timestamp": "2026-12-12T16:31:17.237Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "bb6e4f0eaa2802b46960d5b486e346f6385471a937f4e45fb50332652209e669",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-TRL0",
-    "timestamp": "2026-12-12T16:31:31.044Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "675b13df50193cd16710086600a076f7ba91a2aa2dc2bf7629356c9de0a1c5c5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-7SS5",
     "timestamp": "2026-12-12T16:42:25.781Z",
     "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -7492,6 +7432,66 @@
     "contentHash": "5c2fcd997a0aa30c3744c70e37f66f1b7745f778e378805d32a7cd26663e3453",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-N6FM",
+    "timestamp": "2026-12-14T23:57:38.002Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NBRY",
+    "timestamp": "2026-12-14T23:57:44.926Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "ab2a2aaa99e5e382aa4946f5f168169f1dc8103ce164cfc0481e8c947a8b5f10",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NDQI",
+    "timestamp": "2026-12-14T23:57:47.466Z",
+    "repository": "smallstep/cli",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-NH3D",
+    "timestamp": "2026-12-14T23:57:51.817Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

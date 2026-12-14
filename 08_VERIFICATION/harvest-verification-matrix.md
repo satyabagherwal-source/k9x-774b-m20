@@ -19008,3 +19008,7 @@
 | `CYCLE-20261214-SZ93` | `2026-12-14T23:34:09.015Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14068` | Yes (`be69c289...`) |
 | `CYCLE-20261214-67Q7` | `2026-12-14T23:44:26.527Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14069` | Yes (`5c2fcd99...`) |
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T23:44:58.058Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-80E49DAD` [Domain K] | Yes (`5d056a68...`) |
+| `CYCLE-20261214-N6FM` | `2026-12-14T23:57:38.002Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14070` | Yes (`0516a576...`) |
+| `CYCLE-20261214-NBRY` | `2026-12-14T23:57:44.926Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14071` | Yes (`ab2a2aaa...`) |
+| `CYCLE-20261214-NDQI` | `2026-12-14T23:57:47.466Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`7d7c9a4f...`) |
+| `CYCLE-20261214-NH3D` | `2026-12-14T23:57:51.817Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`d981da07...`) |

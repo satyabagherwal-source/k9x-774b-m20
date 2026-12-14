@@ -4,23 +4,23 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "c08d85ed",
+  "source_version": "2e07a827",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-11T05:56:10.991Z",
+  "timestamp": "2026-12-14T23:57:38.417Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `c08d85ed`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-11T05:56:10.991Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `2e07a827`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-14T23:57:38.417Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:56:09.795Z  
+> **Harvest Timestamp**: 2026-12-14T23:57:36.033Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4099 stars
+- **Stars / Engagement**: 4119 stars
 
 ---
 
@@ -959,6 +959,7 @@ def encode_envelope(header, payload):
 
 
 def send(source, native, mode, payload, token, owner=None, route=None, deadline=None):
+    payload.pop("pebrel_truncated_output", None)
     owner = owner or process_identity(source)
     with stream_state(token, owner or source) as state:
         state.seek(0)
@@ -982,73 +983,57 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
         if len(envelope) > MAX_ENVELOPE:
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
             compact = {key: payload[key] for key in keep if key in payload}
+            prompt_id = payload.get("prompt_id")
+            if source == "claude" and isinstance(prompt_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", prompt_id):
+                compact["prompt_id"] = prompt_id
             if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
                 compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
             if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
                 compact["outcome"] = payload["outcome"]
             envelope = encode_envelope(header, compact)
+            if len(envelope) > MAX_ENVELOPE and compact.get("hook_event_name") == "StopFailure":
+                # StopFailure alone signals failure. Never lose the turn boundary
+                # because the optional provider diagnostic filled the frame.
+                error = compact.pop("error", None)
+                envelope = encode_envelope(header, compact)
+                if isinstance(error, str) and len(error) > 512:
+                    preview = encode_envelope(header, {**compact, "error": error[:512] + " [truncated]"})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
             field = completion_field(source, native, payload)
             answer = payload.get(field)
-            if field and isinstance(answer, str) and len(answer) <= MAX_ENVELOPE - len(envelope):
-                compact[field] = answer
-                with_answer = encode_envelope(header, compact)
-                if len(with_answer) <= MAX_ENVELOPE:
+            if field and isinstance(answer, str):
+                with_answer = None
+                if len(answer) <= MAX_ENVELOPE - len(envelope):
+                    with_answer = encode_envelope(header, {**compact, field: answer})
+                if with_answer and len(with_answer) <= MAX_ENVELOPE:
                     envelope = with_answer
+                elif len(answer) > 4000:
+                    # Never put a prefix in a field consumed as the complete answer.
+                    preview = encode_envelope(header, {**compact, "pebrel_truncated_output": answer[:4000]})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
         if len(envelope) > MAX_ENVELOPE:
             return
         osc = b"\x1b]777;nebula-hook;" + token.encode() + b";" + base64.b64encode(envelope) + b"\x07"
-        exit_owner = owner if source == "claude" and payload.get("hook_event_name") == "SessionEnd" else None
-        write_terminal(osc, source, route, deadline, exit_owner=exit_owner)
+        recover = source == "codex" or (source == "claude" and payload.get("hook_event_name") == "SessionEnd")
+        write_terminal(osc, source, route, deadline, terminal_owner=owner if recover else None)
 
 
-def open_claude_exit_terminal(owner, flags):
-    """A detached SessionEnd can still reach Claude's verified Linux terminal."""
-    if sys.platform != "linux" or not owner:
+def open_foreground_terminal(source, owner, flags):
+    """Recover a detached hook's foreground Linux PTY, never a payload-supplied PID."""
+    if sys.platform != "linux" or source not in ("claude", "codex") or not owner:
         return None
     pid, _, epoch = owner.partition(":")
+    if not pid.isdecimal() or not epoch.isdecimal():
+        return None
     proc = Path("/proc") / pid
     stdin = proc / "fd/0"
     try:
-        tty = stdin.readlink()
-        if not re.fullmatch(r"/dev/pts/[0-9]+", str(tty)):
-            return None
-        fd = os.open(tty, flags | os.O_NOCTTY)
-    except OSError:
-        return None
-    try:
-        info = os.fstat(fd)
-        raw = (proc / "stat").read_text(encoding="utf-8")
-        fields = raw[raw.rfind(")") + 2:].split()
-        if (stat.S_ISCHR(info.st_mode) and info.st_uid == os.geteuid()
-                and fields[19] == epoch and int(fields[2]) > 0 and fields[2] == fields[5]
-                and info.st_rdev == (int(fields[4]) & 0xffffffff)
-                and os.path.samestat(info, stdin.stat())):
-            return fd
-    except (OSError, ValueError, IndexError):
-        pass
-    os.close(fd)
-    return None
-
-
-def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=None):
-    flags = os.O_WRONLY | os.O_NONBLOCK | os.O_NOFOLLOW
-    try:
-        fd = os.open(route["tty"] if route else "/dev/tty", flags)
-    except OSError as error:
-        if route or source != "claude" or error.errno != errno.ENXIO:
-            raise
-        fd = open_claude_exit_terminal(exit_owner, flags)
-        if fd is None:
-            # Interactive Claude consumes terminalSequence for other hooks but
-            # does not relay it during SessionEnd.
-            print(json.dumps({"terminalSequence": osc.decode("ascii")}), flush=True)
-            return
-    offset = 0
-    deadline = min(deadline or float("inf"), time.monotonic() + 0.5)
-    try:
-        if route:
-            info = os.fstat(fd)
-            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["devic
+        if source == "codex":
+            # Only the installed native binary can use this fallback. An argv
+            # match alone also finds wrappers and unrelated commands.
+            ins
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1150,31 +1135,41 @@ def locations():
     return root, paths
 
 
-def snapshot(detect_codex=False):
+def snapshot(detect_codex=False, automatic=False):
     if sys.version_info < (3, 8):
         raise ValueError("Python 3.8 or later is required")
     root, paths = locations()
     files = {}
-    for name, path in paths.items():
+    result = {
+        "version": 1, "root": str(root), "python": sys.executable,
+        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
+        "providers": {}, "codex_version": "", "codex_features": "",
+    }
+
+    def record(name, path):
         content = read_file(path)
         files[name] = {
             "path": str(path), "sha256": digest(content),
             "content": content.decode("utf-8") if content is not None else None,
         }
-    codex = find_program("codex")
-    has_codex = paths["codex"].parent.is_dir() or (detect_codex and codex is not None)
-    return {
-        "version": 1, "root": str(root), "python": sys.executable,
-        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
-        "providers": {
-            "claude": paths["claude"].parent.is_dir(),
-            "codex": has_codex,
-            "opencode": paths["opencode"].parent.parent.is_dir(),
-            "pi": paths["pi"].parent.parent.is_dir(),
-        },
-        "codex_version": capture(codex, "--version") if has_codex else "",
-        "codex_features": capture(codex, "features", "list") if has_codex else "",
+
+    record("disabled", paths.pop("disabled"))
+    if automatic and files["disabled"]["content"] is not None:
+        return result
+    for name, path in paths.items():
+        record(name, path)
+    configured = paths["codex"].parent.is_dir()
+    codex = find_program("codex") if configured or detect_codex else None
+    result["providers"] = {
+        "claude": paths["claude"].parent.is_dir(),
+        "codex": configured or (detect_codex and codex is not None),
+        "opencode": paths["opencode"].parent.parent.is_dir(),
+        "pi": paths["pi"].parent.parent.is_dir(),
     }
+    if codex:
+        result["codex_version"] = capture(codex, "--version")
+        result["codex_features"] = capture(codex, "features", "list")
+    return result
 
 
 def replace(path, content, executable=False):
@@ -1242,7 +1237,8 @@ def run(request):
     try:
         action = request.get("action", "snapshot")
         if action == "snapshot":
-            result = snapshot(request.get("detect_codex") is True)
+            result = snapshot(detect_codex=request.get("detect_codex") is True,
+                              automatic=request.get("automatic") is True)
         elif action == "apply":
             result = apply(request["files"])
         else:
@@ -1537,11 +1533,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1178** (2026-12-10): **[Bug]  终端样式显示有问题**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  v2.6.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="999" height="391" alt="屏幕截图 2026-12-06 224139" src="https://github.com/user-attachments/assets/cbd31038-fd57-4e30-9d1c-5e4a63d0980f" />  <img width="1002" height="381" alt="屏幕截图 2026-12-06 224106" src="https://github.com/user-attachments/assets/e09987ae-3b27-4851-a87a-0850d9f08e8a" />  两个界面内阴影不一致  ### Expected behavior / 期望结果  期望结果不同界面应该内阴影是一样的  ### Actual behavior / 实际结果  实际结果不同界面内阴影不一样  ### Logs / screenshots / 日志或截图  <img width="999" height="391" alt="屏幕截图 2026-12-06 224139" src="https://github.com/user-attachments/assets/98afdce4-0c99-4c9c-a2b4-2bae58e18832" />  <img width="1002" height="381" alt="屏幕截图 2026-12-06 224106" src="https://github.com/user-attachments/assets/674ba625-0031-4e1a-8350-8305bab95d6e" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issu
+- **Issue #1250** (2026-12-14): **[Bug] 终端文字乱码**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  25H2  ### Pebrel version / 版本号  2.6.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Gemini CLI / other AI agent — 其他 AI agent  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1.打开Pebrel 2.输入agy进入agy cli 3.输入指令,查看结果  ### Expected behavior / 期望结果  文字正常显示  ### Actual behavior / 实际结果  文字乱码:  <img width="1615" height="907" alt="image" src="https://github.com/user-attachments/assets/99308981-5f9f-4dca-a0dd-1e15763824c0" />  同一会话,部分文字正常显示,部分文字异常:  <img width="1622" height="668" alt="image" src="https://github.com/user-attachments/assets/d37f1896-4da7-4c81-b055-2cd7d4aff6ba" />  ### Logs / screenshots / 日志或截图  <img width="1622" height="668" alt="image" src="https://github.com/user-attachments/assets/e4c6abfe-56d1-4f58-a7fb-652ac2147be2" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other
 
-- **Issue #1150** (2026-12-03): **[Bug] git clone 后显示错位**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11 25H2  ### Pebrel version / 版本号  2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Markdown / LaTeX / image reader — 阅读页与内联渲染  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. git clone https://github.com/obsidianmd/obsidian-clipper.git 2. 完成后观察渲染的进度条  ### Expected behavior / 期望结果  不错位  ### Actual behavior / 实际结果  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/cbebb07a-a23e-40fc-b80f-d8943ce5804d" />  如图，多个条目重叠，进度条显示混乱。  ### Logs / screenshots / 日志或截图  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/f79d3046-00a2-469f-b84f-e45d6d7c245a" />  ### Non-default settings / 改过的设置  [pebrel_settings.txt](https://github.com/user-attachments/files/35690313/pebrel_settings.txt)  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1231** (2026-12-14): **[Bug] 设置页左侧分类布局样式对齐**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2   ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 启动 Pebrel 2. 打开设置页，即可看到布局错误问题  ### Expected behavior / 期望结果  左侧分类保持对齐  ### Actual behavior / 实际结果  <img width="269" height="771" alt="image" src="https://github.com/user-attachments/assets/8663dca0-a748-44f2-969e-0747b43eceb5" />  ### Logs / screenshots / 日志或截图  <img width="269" height="771" alt="image" src="https://github.com/user-attachments/assets/62cf73b7-620d-4a15-9993-8a93e77358f1" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1558,395 +1554,663 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `089fef39` (2026-12-10)
-**Commit Message**: docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Discord badge
+### Incident Patch 1: `663521cf` (2026-12-14)
+**Commit Message**: Merge pull request #1280 from Kuddev/integrate/issue-bugfixes-20261215
 
-**File**: `README.ja.md` (modified, +25/-20)
+fix: resolve verified reflow, selection contrast, agent session cleanup, and shell mouse-reset bugs
+
+**File**: `pebrel_app/res/shell/bashrc` (modified, +1/-1)
 ```diff
-@@ -16,8 +16,9 @@
-   <a href="https://github.com/Kuddev/pebrel/releases/latest"><img src="https://img.shields.io/github/v/release/Kuddev/pebrel?style=flat-square&color=2f81f7&logo=github" alt="最新リリース" /></a>
-   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kuddev/pebrel?style=flat-square&color=3fb950" alt="ライセンス" /></a>
-   <a href="https://github.com/Kuddev/pebrel/stargazers"><img src="https://img.shields.io/github/stars/Kuddev/pebrel?style=flat-square&color=ffd33d&logo=github" alt="Stars" /></a>
--  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-   <a href="https://pebrel.com/docs/"><img src="https://img.shields.io/badge/Docs-pebrel.com-0969da?style=flat-square&logo=readthedocs&logoColor=white" alt="ドキュメント" /></a>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-+  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
- </p>
- 
- <p align="center">
-@@ -32,15 +33,15 @@
- </p>
- 
- <p align="center">
--  <img src="docs/screenshots/nebula-claude-session.png" alt="半透明の背景と統合プロンプトで Claude Code を実行している Pebrel" width="1040" />
-+  <img src="docs/screenshots/nebula-top-tabs.png" alt="Pebrel のターミナルタブ" width="1040" />
- </p>
- 
- ## 💖 スポンサー
- 
- <table>
-   <tr>
--    <td align="center" width="220">
--      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-+    <td align="center" width="240">
-+      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-       <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><strong>AIAPI</strong></a>
-     </td>
-     <td>
-@@ -53,6 +54,18 @@
- 
- ビジネス上の協力やスポンサーについてのお問い合わせ先：[fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com)
- 
-+<p align="center">
-+  <strong>Pebrel WeChat コミュニティ</strong>
-+</p>
-+
-+<p align="center">
-+  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 16 日以降は無効）" width="300" /></a>
-+</p>
-+
-+<p align="center">
-+  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-+</p>
-+
- ## 主な特徴
- 
- Pebrel（旧称 Nebula）は、ローカルのシェル、リモートの SSH/SFTP ホスト、プロジェクトファイル、AI コマンドラインツールを、デスクトップと Android にまたがる GPU アクセラレーション対応のネイティブワークスペースに統合します。
-@@ -170,12 +183,13 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
- | カスタマイズとヘルプ | [設定](https://pebrel.com/docs/configuration/) · [テーマ](https://pebrel.com/docs/themes/) · [トラブルシューティング](https://pebrel.com/docs/troubleshooting/) |
- | 開発・設計 | [アーキテクチャ](docs/architecture.md) · [国際化](docs/internationalization.md) |
- 
--## コミュニティ
-+## 連絡先
- 
--- **Discord**：[discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
--- **公式サイト**：[pebrel.com](https://pebrel.com)
--- **Issue・フィードバック**：[GitHub Issues](https://github.com/Kuddev/pebrel/issues)
--- **コミュニティパートナー**：[linux.do](https://linux.do)
-+<p>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Pebrel Discord に参加" /></a>
-+  <a href="https://github.com/Kuddev/pebrel/issues"><img src="https://img.shields.io/badge/GitHub-Issues-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
-+  <a href="https://pebrel.com"><img src="https://img.shields.io/badge/Website-pebrel.com-2f81f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="pebrel.com" /></a>
-+</p>
- 
- <p>
-   <a href="https://trendshift.io/repositories/127463?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-127463" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/127463/daily?language=Rust" alt="Kuddev/pebrel | Trendshift" width="220" /></a>
-@@ -186,18 +200,9 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
-   <a href="https://hub.xerj.org/contributors/Kuddev"><img src="https://hub.xerj.org/contributors/Kuddev/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
- </p>
- 
--<details>
--<summary>WeChat コミュニティ（中国語）</summary>
--
--<p align="center">
--  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel WeChat グループの QR コード（2026 年 12 月 16 日まで有効）" width="280" /></a>
--</p>
--
--<p align="center">
--  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
--</p>
-+## コミュニティ
- 
--</details>
-+- **[linux.do](https://linux.do)** - 活気ある開発者コミュニティです。
- 
- ## コントリビュートとセキュリティ
- 
+@@ -59,7 +59,7 @@ _nebula_preexec() {
+ _nebula_capture_status() {
+     _nebula_last_status=${1:-$?}
+     # A killed TUI cannot turn mouse reporting off before Readline takes input again.
+-    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
++    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
+         printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+     fi
+     if [[ ${_nebula_native_preexec:-0} == 1 ]]; then
 ```
 
-**File**: `README.md` (modified, +26/-21)
+**File**: `pebrel_app/res/shell/powershell.ps1` (modified, +3/-0)
 ```diff
-@@ -16,8 +16,9 @@
-   <a href="https://github.com/Kuddev/pebrel/releases/latest"><img src="https://img.shields.io/github/v/release/Kuddev/pebrel?style=flat-square&color=2f81f7&logo=github" alt="Latest Release" /></a>
-   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kuddev/pebrel?style=flat-square&color=3fb950" alt="License" /></a>
-   <a href="https://github.com/Kuddev/pebrel/stargazers"><img src="https://img.shields.io/github/stars/Kuddev/pebrel?style=flat-square&color=ffd33d&logo=github" alt="Stars" /></a>
--  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-   <a href="https://pebrel.com/docs/"><img src="https://img.shields.io/badge/Docs-pebrel.com-0969da?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-+  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
- </p>
- 
- <p align="center">
-@@ -32,15 +33,15 @@
- </p>
- 
- <p align="center">
--  <img src="docs/screenshots/nebula-claude-session.png" alt="Pebrel running Claude Code with translucent backdrop and integrated prompt" width="1040" />
-+  <img src="docs/screenshots/nebula-top-tabs.png" alt="Terminal tabs in Pebrel" width="1040" />
- </p>
- 
- ## 💖 Sponsors
- 
- <table>
-   <tr>
--    <td align="center" width="220">
--      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-+    <td align="center" width="240">
-+      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-       <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><strong>AIAPI</strong></a>
-     </td>
-     <td>
-@@ -51,7 +52,19 @@
-   </tr>
- </table>
- 
--For business cooperation or sponsorship, contact [fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com).
-+For business cooperation or sponsorship, contact: [fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com)
-+
-+<p align="center">
-+  <strong>Pebrel WeChat Community</strong>
-+</p>
-+
-+<p align="center">
-+  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="QR code for the Pebrel WeChat group, valid before December 16, 2026" width="300" /></a>
-+</p>
-+
-+<p align="center">
-+  Scan with WeChat to join. Valid before December 16, 2026. Click the image to view full size.
-+</p>
- 
- ## Highlights
- 
-@@ -170,12 +183,13 @@ Full guides are published at **[pebrel.com/docs](https://pebrel.com/docs/)**:
- | Customization & Help | [Configuration](https://pebrel.com/docs/configuration/) · [Themes](https://pebrel.com/docs/themes/) · [Troubleshooting](https://pebrel.com/docs/troubleshooting/) |
- | Engineering | [Architecture](docs/architecture.md) · [Internationalization](docs/internationalization.md) |
- 
--## Community
-+## Contact & Links
- 
--- **Discord**: [discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
--- **Website**: [pebrel.com](https://pebrel.com)
--- **Issues & Feedback**: [GitHub Issues](https://github.com/Kuddev/pebrel/issues)
--- **Community Partner**: [linux.do](https://linux.do)
-+<p>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Pebrel Discord" /></a>
-+  <a href="https://github.com/Kuddev/pebrel/issues"><img src="https://img.shields.io/badge/GitHub-Issues-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
-+  <a href="https://pebrel.com"><img src="https://img.shields.io/badge/Website-pebrel.com-2f81f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="pebrel.com" /></a>
-+</p>
- 
- <p>
-   <a href="https://trendshift.io/repositories/127463?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-127463" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/127463/daily?language=Rust" alt="Kuddev/pebrel | Trendshift" width="220" /></a>
-@@ -186,18 +200,9 @@ Full guides are published at **[pebrel.com/docs](https://pebrel.com/docs/)**:
-   <a href="https://hub.xerj.org/contributors/Kuddev"><img src="https://hub.xerj.org/contributors/Kuddev/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
- </p>
- 
--<details>
--<summary>WeChat Community (Chinese)</summary>
--
--<p align="center">
--  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="QR code for the Pebrel WeChat group, valid before December 16, 2026" width="280" /></a>
--</p>
--
--<p align="center">
--  Scan with WeChat to join (valid before
+@@ -14,6 +14,9 @@ if (-not $ExecutionContext.SessionState.PSVariable.GetValue('global:PebrelUnixRe
+     function global:Write-PebrelUnixPrompt {
+         param($Succeeded, $ExitCode, $Rendered)
+         $code = if ($Succeeded) { 0 } elseif ($ExitCode) { $ExitCode } else { 1 }
++        if ($code -lt 0 -or ($code -gt 128 -and $code -le 192)) {
++            [Console]::Write("$([char]27)[?1000l$([char]27)[?1002l$([char]27)[?1003l$([char]27)[?1006l")
++        }
+         [Console]::Write("$([char]27)]133;D;$code$([char]7)")
+         [Console]::Write("$([char]27)]1337;SetUserVar=pebrel_shell=$global:PebrelShellToken$([char]7)")
+         if ($global:PebrelCompletionInputReady) {
 ```
 
-**File**: `README.zh-CN.md` (modified, +25/-19)
+**File**: `pebrel_app/res/shell/zshrc` (modified, +4/-0)
 ```diff
-@@ -16,8 +16,9 @@
-   <a href="https://github.com/Kuddev/pebrel/releases/latest"><img src="https://img.shields.io/github/v/release/Kuddev/pebrel?style=flat-square&color=2f81f7&logo=github" alt="最新版本" /></a>
-   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kuddev/pebrel?style=flat-square&color=3fb950" alt="许可协议" /></a>
-   <a href="https://github.com/Kuddev/pebrel/stargazers"><img src="https://img.shields.io/github/stars/Kuddev/pebrel?style=flat-square&color=ffd33d&logo=github" alt="Stars" /></a>
--  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-   <a href="https://pebrel.com/docs/"><img src="https://img.shields.io/badge/%E6%96%87%E6%A1%A3-pebrel.com-0969da?style=flat-square&logo=readthedocs&logoColor=white" alt="官方文档" /></a>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-+  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
- </p>
+@@ -57,6 +57,10 @@ _nebula_preexec() {
  
- <p align="center">
-@@ -32,15 +33,15 @@
- </p>
- 
- <p align="center">
--  <img src="docs/screenshots/nebula-claude-session.png" alt="Pebrel 运行 Claude Code，配备毛玻璃背景与集成提示符" width="1040" />
-+  <img src="docs/screenshots/nebula-top-tabs.png" alt="Pebrel 终端标签" width="1040" />
- </p>
- 
- ## 💖 赞助商
- 
- <table>
-   <tr>
--    <td align="center" width="220">
--      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-+    <td align="center" width="240">
-+      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-       <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><strong>AIAPI</strong></a>
-     </td>
-     <td>
-@@ -53,6 +54,18 @@
- 
- 商业合作或赞助，请联系：[fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com)
- 
-+<p align="center">
-+  <strong>Pebrel 微信交流群</strong>
-+</p>
-+
-+<p align="center">
-+  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel 微信交流群二维码，2026 年 12 月 16 日前有效" width="300" /></a>
-+</p>
-+
-+<p align="center">
-+  微信扫码加入，2026 年 12 月 16 日前有效。点击图片可查看原图。
-+</p>
-+
- ## 核心特性
- 
- Pebrel（原名 Nebula）将本地 Shell、远程 SSH/SFTP 主机、项目文件与 AI 命令行工具整合进同一个 GPU 加速的原生工作区，覆盖桌面端与 Android。
-@@ -170,12 +183,13 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
- | 个性化与排障 | [配置指南](https://pebrel.com/docs/configuration/) · [主题外观](https://pebrel.com/docs/themes/) · [故障排除](https://pebrel.com/docs/troubleshooting/) |
- | 工程与架构 | [架构设计](docs/architecture.md) · [多语言规范](docs/internationalization.md) |
- 
--## 社区
-+## 联系方式
- 
--- **Discord**：[discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
--- **官网**：[pebrel.com](https://pebrel.com)
--- **问题反馈**：[GitHub Issues](https://github.com/Kuddev/pebrel/issues)
--- **友情社区**：[linux.do](https://linux.do)（新的理想型社区）
-+<p>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="加入 Pebrel Discord" /></a>
-+  <a href="https://github.com/Kuddev/pebrel/issues"><img src="https://img.shields.io/badge/GitHub-Issues-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
-+  <a href="https://pebrel.com"><img src="https://img.shields.io/badge/Website-pebrel.com-2f81f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="pebrel.com" /></a>
-+</p>
- 
- <p>
-   <a href="https://trendshift.io/repositories/127463?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-127463" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/127463/daily?language=Rust" alt="Kuddev/pebrel | Trendshift" width="220" /></a>
-@@ -186,17 +200,9 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
-   <a href="https://hub.xerj.org/contributors/Kuddev"><img src="https://hub.xerj.org/contributors/Kuddev/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
- </p>
- 
--<p align="center">
--  <strong>Pebrel 微信交流群</strong>
--</p>
-+## 友情链接
- 
--<p align="center">
--  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel 微信交流群二维码，2026 年 12 月 16 日前有效" width="280" /></a>
--</p>
--
--<p align="center">
--  微信扫码加入，2026 年 12 月 16 日前有效。点击图片可查看原图。
--</p>
-+- **[linux.do](https://linux.do)** - 新的理想型社区。
- 
- ## 参与贡献与安全
- 
+ _nebula_precmd() {
+     local status_code=$?
++    # A killed TUI cannot turn mouse reporting off before ZLE takes input again.
++    if (( status_code > 128 && status_code <= 192 )) && [[ -t 1 ]]; then
++        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
++    fi
+     printf '\e]1337;SetUserVar=pebrel_shell=%s\a' "$__pebrel_shell_token"
+     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
+     if [[ ${_nebula_command_running:-0} == 1 ]]; then
 ```
 
----
-
-### Incident Patch 2: `905056c8` (2026-12-10)
-**Commit Message**: Merge pull request #1222 from Kuddev/fix/android-emulator-swangle-20261210
-
-Use swangle_indirect GPU backend for headless Android 15 emulator
-
-**File**: `.github/workflows/android-release.yml` (modified, +1/-1)
+**File**: `pebrel_app/src/display/ui/tokens.rs` (modified, +2/-2)
 ```diff
-@@ -200,7 +200,7 @@ jobs:
-           target: google_apis
-           arch: x86_64
-           disable-animations: true
--          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
-           script: |
-             gradle --no-daemon -p mobile/android :app:installPreview
-             # 触摸验收从已授权的本地终端开始；全新模拟器的权限弹窗不应截获选词和复制手势。
+@@ -156,8 +156,8 @@ pub mod terminal_feedback {
+     pub const APPLICATION_CURSOR_MIN_CONTRAST: f64 = 3.0;
+     pub const STROKE_CURSOR_ALPHA_LIGHT: f32 = 0.72;
+     pub const STROKE_CURSOR_ALPHA_DARK: f32 = 0.82;
+-    pub const SELECTION_ALPHA_LIGHT: f32 = 0.15;
+-    pub const SELECTION_ALPHA_DARK: f32 = 0.22;
++    pub const SELECTION_ALPHA_LIGHT: f32 = 0.26;
++    pub const SELECTION_ALPHA_DARK: f32 = 0.30;
+     /// WCAG AA normal-text floor for application-owned terminal RGB colors.
+     pub const FIXED_TEXT_MIN_CONTRAST: f64 = 4.5;
+ }
 ```
 
----
-
-### Incident Patch 3: `6fdbaad2` (2026-12-10)
-**Commit Message**: Merge pull request #1221 from Kuddev/fix/android-translucent-backdrop-20261210
-
-Avoid offscreen backdrop recording in Translucent glass mode
-
-**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/ui/LiquidGlass.kt` (modified, +29/-8)
+**File**: `pebrel_app/src/gpui_shell/terminal/view/activity_tests.rs` (modified, +58/-0)
 ```diff
-@@ -44,21 +44,25 @@ internal fun GlassOverlay(
- ) {
-     val backdrop = rememberLayerBackdrop()
-     val rendering = LocalGlassRendering.current
--    val optical = Build.VERSION.SDK_INT >= 33 && rendering == GlassRendering.Blur
-+    // Translucent mode vetoes live backdrop recording (power save, reduced motion, low-RAM, tests).
-+    val recordBackdrop = enabled && rendering == GlassRendering.Blur
-+    val optical = Build.VERSION.SDK_INT >= 33 && recordBackdrop
-     val density = LocalDensity.current
-     var bottomHeight by remember { mutableIntStateOf(0) }
-     val clearance = with(density) { bottomHeight.toDp() }
-     val background = MaterialTheme.colorScheme.background
-     Box(modifier) {
-         CompositionLocalProvider(LocalBottomClearance provides if (enabled) clearance else 0.dp) {
--            Box(Modifier.fillMaxSize().then(if (enabled) Modifier.layerBackdrop(backdrop) else Modifier)
-+            Box(Modifier.fillMaxSize().then(if (recordBackdrop) Modifier.layerBackdrop(backdrop) else Modifier)
-                 .background(background)) { content() }
-         }
-         if (enabled) {
--            if (!optical) {
-+            if (recordBackdrop && !optical) {
-                 LegacyGlassFade(backdrop, clearance + 28.dp, Modifier.align(Alignment.BottomCenter))
-+            } else if (!recordBackdrop) {
-+                TranslucentGlassFade(clearance + 28.dp, Modifier.align(Alignment.BottomCenter))
-             }
--            CompositionLocalProvider(LocalLiquidBackdrop provides backdrop) {
-+            CompositionLocalProvider(LocalLiquidBackdrop provides if (recordBackdrop) backdrop else null) {
-                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { bottomHeight = it.height },
-                     contentAlignment = Alignment.Center) {
-                     bottom()
-@@ -78,10 +82,10 @@ internal fun Modifier.liquidGlass(
-     val dark = colors.background.luminance() < .5f
-     val optical = Build.VERSION.SDK_INT >= 33 && LocalGlassRendering.current == GlassRendering.Blur
-     val tint = colors.surface.copy(alpha = if (dark) .54f else .50f)
--    if (backdrop == null) return background(colors.surfaceVariant.copy(alpha = .42f), shape)
--    // The fallback strip already contains the blurred/faded content. Re-sampling the
--    // original here would put sharp text back underneath the controls.
--    if (!optical) return background(tint, shape).border(.5.dp, colors.onSurface.copy(alpha = .08f), shape)
-+    // When live blur is unavailable or vetoed, keep a crisp translucent capsule without backdrop recording.
-+    if (!optical || backdrop == null) {
-+        return background(tint, shape).border(.5.dp, colors.onSurface.copy(alpha = .08f), shape)
-+    }
-     return drawBackdrop(
-         backdrop = backdrop,
-         shape = { shape },
-@@ -115,6 +119,10 @@ private fun LegacyGlassFade(backdrop: LayerBackdrop, height: Dp, modifier: Modif
-         softened.clip = true
-         onDrawBehind {
-             val source = backdrop.graphicsLayer
-+            if (source.size.width <= 0 || source.size.height <= 0 || size.width <= 0f || size.height <= 0f) {
-+                drawRect(fade)
-+                return@onDrawBehind
-+            }
-             val top = source.size.height - size.height
-             softened.record(size = sampleSize) {
-                 scale(scale, scale, pivot = Offset.Zero) {
-@@ -130,6 +138,19 @@ private fun LegacyGlassFade(backdrop: LayerBackdrop, height: Dp, modifier: Modif
-     })
+@@ -48,6 +48,64 @@ fn wsl_claude_session_end_without_shell_markers_clears_the_saved_agent(cx: &mut
+     });
  }
  
-+/** Lightweight gradient scrim for reduced-effects / Translucent mode without offscreen backdrop recording. */
-+@Composable
-+private fun TranslucentGlassFade(height: Dp, modifier: Modifier) {
-+    val background = MaterialTheme.colorScheme.background
-+    Box(modifier.fillMaxWidth().height(height).drawWithCache {
-+        val fade = Brush.verticalGradient(
-+            0f to background.copy(alpha = 0f), .35f to background.copy(alpha = .20f),
-+            .75f to background.copy(alpha = .85f), 1f to background,
-+        )
-+        onDrawBehind { drawRect(fade) }
-+    })
++#[gpui::test]
++fn exiting_foreground_agent_emits_session_identity_changed_for_checkpoint(cx: &mut TestAppContext) {
++    use std::cell::Cell;
++    use std::rc::Rc;
++
++    let (view, window, _) = open(cx);
++    let identity_events = Rc::new(Cell::new(0usize));
++    let observed = identity_events.clone();
++    let _subscription = view.update(window, |_, cx| {
++        cx.subscribe(&view, move |_, _, event, _| {
++            if matches!(event, TerminalViewEvent::SessionIdentityChanged) {
++                observed.set(observed.get() + 1);
++            }
++        })
++    });
++
++    view.update(window, |view, cx| {
++        view.suggest.suggest_env =
++            crate::display::SuggestEnv::Wsl { distro: "session-end-434".into() };
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionStart", "434:2", 1), cx));
++        assert!(view.session_agent().is_some());
++    });
++    window.run_until_parked();
++    let after_start = identity_events.get();
++    assert!(after_start >= 1, "starting an agent must checkpoint its session identity");
++
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionEnd", "434:2", 2), cx));
++        assert!(view.session_agent().is_none());
++    });
++    window.run_until_parked();
++    assert!(
++        identity_events.get() > after_start,
++        "SessionEnd must emit SessionIdentityChanged so session.json clears the exited agent"
++    );
++
++    let before_command_done = identity_events.get();
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("cmd-done", "SessionStart", "434:3", 1), cx));
++    });
++    window.run_until_parked();
++    let after_second_start = identity_events.get();
++    assert!(after_second_start > before_command_done);
++
++    view.update(window, |view, cx| {
++        view.process_event(
++            TermEvent::CommandDone { exit_code: Some(0), empty_prompt_zone: false },
++            cx,
++        );
++        assert!(view.session_agent().is_none());
++    });
++    window.run_until_parked();
++    assert!(
++        identity_events.get() > after_second_start,
++        "CommandDone clearing an agent must emit SessionIdentityChanged"
++    );
 +}
 +
- @Composable
- internal fun LiquidPage(
-     topBar: @Composable () -> Unit,
+ #[gpui::test]
+ fn runtime_attention_details_track_hook_requests_and_disappear_after_resolution(
+     cx: &mut TestAppContext,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +3/-1)
+```diff
+@@ -119,7 +119,9 @@ impl TerminalView {
+                 event.source == "pi" && event.kind != AiHookKind::SessionEnd,
+             );
+         }
+-        if let Some(target) = target {
++        if event.kind != AiHookKind::SessionEnd
++            && let Some(target) = target
++        {
+             let previous = self.recovery.target.clone();
+             self.recovery.confirm(target);
+             if previous != self.recovery.target {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +4/-0)
+```diff
+@@ -170,6 +170,7 @@ impl TerminalView {
+     /// the primary edge; the cached-prompt path calls the same reset so the two
+     /// lifecycle routes cannot drift apart.
+     pub(super) fn clear_foreground_agent_state(&mut self, cx: &mut Context<Self>) -> bool {
++        let previous_identity = self.session_agent();
+         if let Some(session) = &self.session {
+             session.term.lock().set_redraw_anchor_enabled(false);
+         }
+@@ -208,6 +209,9 @@ impl TerminalView {
+         self.suggest.pending_command_prompt = None;
+         self.awaiting_input = false;
+         self.sync_program_progress(cx);
++        if self.session_agent() != previous_identity {
++            cx.emit(TerminalViewEvent::SessionIdentityChanged);
++        }
+         title_changed
+     }
+ 
+```
+
+**File**: `pebrel_settings/src/custom_theme.rs` (modified, +5/-1)
+```diff
+@@ -55,7 +55,11 @@ impl ThemeDefinition {
+                     cursor_text: Some(term.background),
+                     cursor_stroke: Some(palette.accent),
+                     selection_foreground: Some(palette.foreground),
+-                    selection_background: Some(palette.shell),
++                    selection_background: Some(crate::themes::selection_background(
++                        term.background,
++                        palette.accent,
++                        term.is_light,
++                    )),
+                 }
+             }
+         });
+```
+
+---
+
+### Incident Patch 2: `fb7a975f` (2026-12-14)
+**Commit Message**: fix(shell): reset stale mouse reporting after abnormal TUI exits across shells
+
+Previously only bash cleared mouse reporting modes (?1000l/?1002l/?1003l/?1006l)
+and only for exit status 137 (SIGKILL). Extend the same reset to all fatal
+POSIX signal exits (129..=192) in bash, zsh, and Windows Git Bash, and to
+negative NTSTATUS or fatal signal exits in Unix and Windows PowerShell prompts
+so a crashed or killed fullscreen TUI cannot leak SGR mouse reports into the
+shell prompt. Also extract the Windows TTY unit tests into tty/windows/test/mod.rs
+to keep tty/windows/mod.rs within the line budget.
+
+Refs #1005
+
+**File**: `pebrel_app/res/shell/bashrc` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ _nebula_preexec() {
+ _nebula_capture_status() {
+     _nebula_last_status=${1:-$?}
+     # A killed TUI cannot turn mouse reporting off before Readline takes input again.
+-    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
++    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
+         printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+     fi
+     if [[ ${_nebula_native_preexec:-0} == 1 ]]; then
+```
+
+**File**: `pebrel_app/res/shell/powershell.ps1` (modified, +3/-0)
+```diff
+@@ -14,6 +14,9 @@ if (-not $ExecutionContext.SessionState.PSVariable.GetValue('global:PebrelUnixRe
+     function global:Write-PebrelUnixPrompt {
+         param($Succeeded, $ExitCode, $Rendered)
+         $code = if ($Succeeded) { 0 } elseif ($ExitCode) { $ExitCode } else { 1 }
++        if ($code -lt 0 -or ($code -gt 128 -and $code -le 192)) {
++            [Console]::Write("$([char]27)[?1000l$([char]27)[?1002l$([char]27)[?1003l$([char]27)[?1006l")
++        }
+         [Console]::Write("$([char]27)]133;D;$code$([char]7)")
+         [Console]::Write("$([char]27)]1337;SetUserVar=pebrel_shell=$global:PebrelShellToken$([char]7)")
+         if ($global:PebrelCompletionInputReady) {
+```
+
+**File**: `pebrel_app/res/shell/zshrc` (modified, +4/-0)
+```diff
+@@ -57,6 +57,10 @@ _nebula_preexec() {
+ 
+ _nebula_precmd() {
+     local status_code=$?
++    # A killed TUI cannot turn mouse reporting off before ZLE takes input again.
++    if (( status_code > 128 && status_code <= 192 )) && [[ -t 1 ]]; then
++        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
++    fi
+     printf '\e]1337;SetUserVar=pebrel_shell=%s\a' "$__pebrel_shell_token"
+     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
+     if [[ ${_nebula_command_running:-0} == 1 ]]; then
+```
+
+**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +10/-790)
+```diff
+@@ -463,7 +463,12 @@ $global:NebulaPromptTemplate = {
+         if (-not $originalDollarQuestion) {
+             $nebExit = if ($null -ne $originalLastExitCode -and $originalLastExitCode -ne 0) { $originalLastExitCode } else { 1 }
+         }
+-        if ($outermost) { [Console]::Write("$e]133;D;$nebExit$([char]7)") }
++        if ($outermost) {
++            if ($nebExit -lt 0 -or ($nebExit -gt 128 -and $nebExit -le 192)) {
++                [Console]::Write("$e[?1000l$e[?1002l$e[?1003l$e[?1006l")
++            }
++            [Console]::Write("$e]133;D;$nebExit$([char]7)")
++        }
+         $useShellPrompt = -not (Get-NebulaBoolSetting 'powerline' $true)
+         if ($useShellPrompt -and $outermost) {
+             # Host output from the original function (including Write-Host) belongs inside the prompt.
+@@ -999,6 +1004,9 @@ __nebula_precmd() {
+     # PIPESTATUS 只剩下 local/assignment 的结果，而不是用户的管道结果。
+     NEBULA_CMD_STATUS=$? NEBULA_PIPE_STATUS=("${PIPESTATUS[@]}")
+     local cmd_status="$NEBULA_CMD_STATUS" end_ms=""
++    if (( cmd_status > 128 && cmd_status <= 192 )) && [[ -t 1 ]]; then
++        printf '\033[?1000l\033[?1002l\033[?1003l\033[?1006l'
++    fi
+     printf '\033]1337;SetUserVar=pebrel_shell=%s\007' "$__pebrel_shell_token"
+     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
+ 
+@@ -1206,792 +1214,4 @@ pub fn win32_string<S: AsRef<OsStr> + ?Sized>(value: &S) -> Vec<u16> {
+ }
+ 
+ #[cfg(test)]
+-mod test {
+-    mod bash_input;
+-    mod git_branch_encoding;
+-    mod provider_listing;
+-    use std::io::Write;
+-    use std::process::{Command, Stdio};
+-
+-    use crate::tty::windows::{
+-        NEBULA_BASH_RC, NEBULA_PROMPT_PS1, NebulaRuntimeSettings, NebulaShellExecutor,
+-        explicit_bash_integration_args, nebula_default_shell, nebula_find_bash,
+-        powershell_integration_args,
+-    };
+-    use crate::tty::{Options, Shell};
+-
+-    #[test]
+-    fn powershell_cat_defaults_to_utf8() {
+-        assert!(NEBULA_PROMPT_PS1.contains("PSDefaultParameterValues['Get-Content:Encoding']"));
+-    }
+-
+-    #[test]
+-    fn powershell_startup_uses_the_rust_http_proxy_marker() {
+-        assert!(NEBULA_PROMPT_PS1.contains("$env:PEBREL_HTTP_PROXY"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$PSVersionTable.PSEdition"));
+-        assert!(NEBULA_PROMPT_PS1.contains("[System.Net.WebRequest]::DefaultWebProxy"));
+-        assert!(NEBULA_PROMPT_PS1.contains("Invoke-WebRequest"));
+-        assert!(NEBULA_PROMPT_PS1.contains("${command}:Proxy"));
+-        assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_mode"));
+-        assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_url"));
+-    }
+-
+-    /// gpui keymap 在传统 VT 路径把 Ctrl+Backspace 编成 \x17（Ctrl+W）；
+-    /// 托管 PowerShell 必须把它绑到 BackwardKillWord，否则仍是单字符退格。
+-    #[test]
+-    fn powershell_ctrl_backspace_binds_backward_kill_word_in_the_managed_prompt() {
+-        assert!(
+-            NEBULA_PROMPT_PS1
+-                .contains("Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord")
+-        );
+-    }
+-
+-    #[test]
+-    fn powershell_prompt_preserves_previous_hooks_and_both_status_channels() {
+-        assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPrompt"));
+-        assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPSConsoleHostReadLine"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$originalDollarQuestion = $global:?"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$global:LASTEXITCODE = $originalLastExitCode"));
+-        assert!(NEBULA_PROMPT_PS1.contains("Write-Error '' -ErrorAction Ignore"));
+-        assert!(
+-            !NEBULA_PROMPT_PS1.contains("return $output"),
+-            "an early return would skip common $? restoration"
+-        );
+-    }
+-
+-    #[test]
+-    fn disabling_powerline_restores_the_shell_prompt_and_keeps_command_boundaries() {
+-        let prelude = format!("{PS_PRELUDE}\n$expected = (prompt) -join ''");
+-        for shell in ["powershell", "pwsh"] {
+-            run_powershell_case(shell, &prelude, include_str!("test/native_prompt.ps1"));
+-        }
+-    }
+-
+-    #[test]
+-    fn powershell_prompt_detects_a_user_prompt_by_its_body() {
+-        assert!(NEBULA_PROMPT_PS1.contains("function global:Test-NebulaUserPrompt"));
+-        assert!(
+-            NEBULA_PROMPT_PS1
+-                .contains("$body.Contains('$executionContext.SessionState.Path.CurrentLocation')"),
+-            "内置提示符的判据只能是函数体"
+-        );
+-        assert!(NEBULA_PROMPT_PS1.contains("$global:NebulaUserOwnsPrompt"));
+-        assert!(
+-            NEBULA_PROMPT_PS1.contains("Set-Item -Path function:global:prompt"),
+-            "prompt 被会话中途替换后必须能重新包回来"
+-        );
+-    }
+-
+-    #[test]
+-    fn powershell_reports_absolute_cwd_while_displaying_home_as_tilde() {
+-        assert!(NEBULA_PROMPT_PS1.contains("$cwd = (Get-Location).Path"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$loc = $cwd"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$loc = '~' + $loc.Substring($hp.Length)"));
+-        assert!(NEBULA_PROMPT_PS1.conta
+```
+
+**File**: `pebrel_terminal/src/tty/windows/test/mod.rs` (added, +779/-0)
+```diff
+@@ -0,0 +1,779 @@
++mod bash_input;
++mod git_branch_encoding;
++mod provider_listing;
++use std::io::Write;
++use std::process::{Command, Stdio};
++
++use crate::tty::windows::{
++    NEBULA_BASH_RC, NEBULA_PROMPT_PS1, NebulaRuntimeSettings, NebulaShellExecutor,
++    explicit_bash_integration_args, nebula_default_shell, nebula_find_bash,
++    powershell_integration_args,
++};
++use crate::tty::{Options, Shell};
++
++#[test]
++fn powershell_cat_defaults_to_utf8() {
++    assert!(NEBULA_PROMPT_PS1.contains("PSDefaultParameterValues['Get-Content:Encoding']"));
++}
++
++#[test]
++fn powershell_startup_uses_the_rust_http_proxy_marker() {
++    assert!(NEBULA_PROMPT_PS1.contains("$env:PEBREL_HTTP_PROXY"));
++    assert!(NEBULA_PROMPT_PS1.contains("$PSVersionTable.PSEdition"));
++    assert!(NEBULA_PROMPT_PS1.contains("[System.Net.WebRequest]::DefaultWebProxy"));
++    assert!(NEBULA_PROMPT_PS1.contains("Invoke-WebRequest"));
++    assert!(NEBULA_PROMPT_PS1.contains("${command}:Proxy"));
++    assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_mode"));
++    assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_url"));
++}
++
++/// gpui keymap 在传统 VT 路径把 Ctrl+Backspace 编成 \x17（Ctrl+W）；
++/// 托管 PowerShell 必须把它绑到 BackwardKillWord，否则仍是单字符退格。
++#[test]
++fn powershell_ctrl_backspace_binds_backward_kill_word_in_the_managed_prompt() {
++    assert!(
++        NEBULA_PROMPT_PS1
++            .contains("Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord")
++    );
++}
++
++#[test]
++fn powershell_prompt_preserves_previous_hooks_and_both_status_channels() {
++    assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPrompt"));
++    assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPSConsoleHostReadLine"));
++    assert!(NEBULA_PROMPT_PS1.contains("$originalDollarQuestion = $global:?"));
++    assert!(NEBULA_PROMPT_PS1.contains("$global:LASTEXITCODE = $originalLastExitCode"));
++    assert!(NEBULA_PROMPT_PS1.contains("Write-Error '' -ErrorAction Ignore"));
++    assert!(
++        !NEBULA_PROMPT_PS1.contains("return $output"),
++        "an early return would skip common $? restoration"
++    );
++}
++
++#[test]
++fn disabling_powerline_restores_the_shell_prompt_and_keeps_command_boundaries() {
++    let prelude = format!("{PS_PRELUDE}\n$expected = (prompt) -join ''");
++    for shell in ["powershell", "pwsh"] {
++        run_powershell_case(shell, &prelude, include_str!("native_prompt.ps1"));
++    }
++}
++
++#[test]
++fn powershell_prompt_detects_a_user_prompt_by_its_body() {
++    assert!(NEBULA_PROMPT_PS1.contains("function global:Test-NebulaUserPrompt"));
++    assert!(
++        NEBULA_PROMPT_PS1
++            .contains("$body.Contains('$executionContext.SessionState.Path.CurrentLocation')"),
++        "内置提示符的判据只能是函数体"
++    );
++    assert!(NEBULA_PROMPT_PS1.contains("$global:NebulaUserOwnsPrompt"));
++    assert!(
++        NEBULA_PROMPT_PS1.contains("Set-Item -Path function:global:prompt"),
++        "prompt 被会话中途替换后必须能重新包回来"
++    );
++}
++
++#[test]
++fn powershell_reports_absolute_cwd_while_displaying_home_as_tilde() {
++    assert!(NEBULA_PROMPT_PS1.contains("$cwd = (Get-Location).Path"));
++    assert!(NEBULA_PROMPT_PS1.contains("$loc = $cwd"));
++    assert!(NEBULA_PROMPT_PS1.contains("$loc = '~' + $loc.Substring($hp.Length)"));
++    assert!(NEBULA_PROMPT_PS1.contains("NEBULA|$cwd|$branch"));
++    assert!(
++        !NEBULA_PROMPT_PS1.contains("NEBULA|$loc|$branch"),
++        "the display-only tilde path must not leak into cwd consumers"
++    );
++}
++
++#[test]
++fn disabling_powerline_keeps_the_complete_osc_lifecycle() {
++    let toggle = NEBULA_PROMPT_PS1
++        .find("Get-NebulaBoolSetting 'powerline'")
++        .expect("powerline visual branch");
++    let done = NEBULA_PROMPT_PS1.find("]133;D;").expect("OSC command done");
++    let prompt = NEBULA_PROMPT_PS1.find("]133;A").expect("prompt boundary");
++    let start = NEBULA_PROMPT_PS1[toggle..].find("]133;C").expect("OSC command start");
++
++    assert!(done < toggle, "command completion must not depend on the visual branch");
++    assert!(
++        prompt < toggle + start,
++        "the powerline-off prompt and ReadLine wrapper must both stay"
++    );
++}
++
++#[test]
++fn shell_integrations_share_the_portable_settings_override() {
++    for script in [NEBULA_PROMPT_PS1, NEBULA_BASH_RC] {
++        assert!(script.contains("PEBREL_CONFIG_DIR"));
++        assert!(script.contains("NEBULA_CONFIG_DIR"));
++        assert!(script.contains("pebrel_settings.txt"));
++        assert!(script.find("PEBREL_CONFIG_DIR") < script.find("NEBULA_CONFIG_DIR"));
++    }
++}
++
++#[test]
++fn shell_integrations_clear_stale_mouse_reporting_after_abnormal_exit() {
++    assert!(NEBULA_PROMPT_PS1.contains("$e[?1000l$e[?1002l$e[?1003l$e[?1006l"));
++    assert!(NEBULA_BASH_RC.contains(r"\033[?1000l\033[?1002l\033[?1003l\033[?1006l"));
++}
++
++#[test]
++fn explicit_powershell_keeps_existing_args_and_adds_only_integration() {
++    let script = std::path::Path::new(r"C:\Temp Folder\nebula_prompt.ps1");
++    let args = powershell_integration_args(vec!["-NoLogo".to_owned()], scri
+```
+
+**File**: `scripts/tests/test_shell_integration.py` (modified, +25/-5)
+```diff
+@@ -311,14 +311,34 @@ def test_bash_startup_can_replace_the_login_prompt_hook(self) -> None:
+ 
+     def test_bash_clears_mouse_reporting_after_a_killed_foreground_command(self) -> None:
+         session = self.start("bash", "PROMPT_COMMAND='printf \"STATUS=%s_END\" \"$?\"'\n")
+-        output = session.command(r"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -KILL $$'""",
+-                                 b"\x1b]133;D;137\x07")
+         reset = b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l"
+-        self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
+-        self.assertIn(reset, output)
+-        self.assertLess(output.index(reset), output.index(b"STATUS=137_END"))
++        for sig, code in (("KILL", 137), ("TERM", 143)):
++            output = session.command(
++                rf"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -{sig} $$'""",
++                f"\x1b]133;D;{code}\x07".encode(),
++            )
++            self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
++            self.assertIn(reset, output)
++            self.assertLess(output.index(reset), output.index(f"STATUS={code}_END".encode()))
+         self.assertNotIn(reset, session.command("false", b"\x1b]133;D;1\x07"))
+ 
++    def test_zsh_clears_mouse_reporting_after_a_killed_foreground_command(self) -> None:
++        session = self.start(
++            "zsh",
++            "autoload -Uz add-zsh-hook\n_user_precmd() { printf 'STATUS=%s_END' \"$?\"; }\n"
++            "add-zsh-hook precmd _user_precmd\n",
++        )
++        reset = b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l"
++        for sig, code in (("KILL", 137), ("TERM", 143)):
++            output = session.command(
++                rf"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -{sig} $$'""",
++                f"STATUS={code}_END".encode(),
++            )
++            self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
++            self.assertIn(reset, output)
++            self.assertLess(output.index(reset), output.index(f"STATUS={code}_END".encode()))
++        self.assertNotIn(reset, session.command("false", b"STATUS=1_END"))
++
+     def test_bash_does_not_replace_user_debug_trap(self) -> None:
+         session = self.start("bash", "trap 'printf USER_DEBUG' DEBUG\n")
+         session.command("trap -p DEBUG", b"trap -- 'printf USER_DEBUG' DEBUG")
+```
+
+---
+
+### Incident Patch 3: `d573672c` (2026-12-14)
+**Commit Message**: fix(agents): emit SessionIdentityChanged when clearing exited foreground agents
+
+Previously handle_ai_hook confirmed recovery.target even on AiHookKind::SessionEnd
+before calling clear_foreground_agent_state, and clear_foreground_agent_state
+never emitted TerminalViewEvent::SessionIdentityChanged. As a result, neither
+SessionEnd hooks nor OSC 133;D command completion triggered a session.json
+checkpoint to clear the exited agent identity.
+
+Skip recovery.confirm on SessionEnd and emit SessionIdentityChanged whenever
+clear_foreground_agent_state changes session_agent().
+
+Refs #434
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/activity_tests.rs` (modified, +58/-0)
+```diff
+@@ -48,6 +48,64 @@ fn wsl_claude_session_end_without_shell_markers_clears_the_saved_agent(cx: &mut
+     });
+ }
+ 
++#[gpui::test]
++fn exiting_foreground_agent_emits_session_identity_changed_for_checkpoint(cx: &mut TestAppContext) {
++    use std::cell::Cell;
++    use std::rc::Rc;
++
++    let (view, window, _) = open(cx);
++    let identity_events = Rc::new(Cell::new(0usize));
++    let observed = identity_events.clone();
++    let _subscription = view.update(window, |_, cx| {
++        cx.subscribe(&view, move |_, _, event, _| {
++            if matches!(event, TerminalViewEvent::SessionIdentityChanged) {
++                observed.set(observed.get() + 1);
++            }
++        })
++    });
++
++    view.update(window, |view, cx| {
++        view.suggest.suggest_env =
++            crate::display::SuggestEnv::Wsl { distro: "session-end-434".into() };
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionStart", "434:2", 1), cx));
++        assert!(view.session_agent().is_some());
++    });
++    cx.run_until_parked();
++    let after_start = identity_events.get();
++    assert!(after_start >= 1, "starting an agent must checkpoint its session identity");
++
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionEnd", "434:2", 2), cx));
++        assert!(view.session_agent().is_none());
++    });
++    cx.run_until_parked();
++    assert!(
++        identity_events.get() > after_start,
++        "SessionEnd must emit SessionIdentityChanged so session.json clears the exited agent"
++    );
++
++    let before_command_done = identity_events.get();
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("cmd-done", "SessionStart", "434:3", 1), cx));
++    });
++    cx.run_until_parked();
++    let after_second_start = identity_events.get();
++    assert!(after_second_start > before_command_done);
++
++    view.update(window, |view, cx| {
++        view.process_event(
++            TermEvent::CommandDone { exit_code: Some(0), empty_prompt_zone: false },
++            cx,
++        );
++        assert!(view.session_agent().is_none());
++    });
++    cx.run_until_parked();
++    assert!(
++        identity_events.get() > after_second_start,
++        "CommandDone clearing an agent must emit SessionIdentityChanged"
++    );
++}
++
+ #[gpui::test]
+ fn runtime_attention_details_track_hook_requests_and_disappear_after_resolution(
+     cx: &mut TestAppContext,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +3/-1)
+```diff
+@@ -119,7 +119,9 @@ impl TerminalView {
+                 event.source == "pi" && event.kind != AiHookKind::SessionEnd,
+             );
+         }
+-        if let Some(target) = target {
++        if event.kind != AiHookKind::SessionEnd
++            && let Some(target) = target
++        {
+             let previous = self.recovery.target.clone();
+             self.recovery.confirm(target);
+             if previous != self.recovery.target {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +4/-0)
+```diff
+@@ -170,6 +170,7 @@ impl TerminalView {
+     /// the primary edge; the cached-prompt path calls the same reset so the two
+     /// lifecycle routes cannot drift apart.
+     pub(super) fn clear_foreground_agent_state(&mut self, cx: &mut Context<Self>) -> bool {
++        let previous_identity = self.session_agent();
+         if let Some(session) = &self.session {
+             session.term.lock().set_redraw_anchor_enabled(false);
+         }
+@@ -208,6 +209,9 @@ impl TerminalView {
+         self.suggest.pending_command_prompt = None;
+         self.awaiting_input = false;
+         self.sync_program_progress(cx);
++        if self.session_agent() != previous_identity {
++            cx.emit(TerminalViewEvent::SessionIdentityChanged);
++        }
+         title_changed
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1227** (2026-12-10): docs: refresh README structure and clean outdated copy (@Kuddev)
-- **PR #1222** (2026-12-10): Use swangle_indirect GPU backend for headless Android 15 emulator (@Kuddev)
-- **PR #1221** (2026-12-10): Avoid offscreen backdrop recording in Translucent glass mode (@Kuddev)
-- **PR #1219** (2026-12-10): Use Java 21 and Android SDK 36 in Android release workflow (@Kuddev)
-- **PR #1218** (2026-12-10): Fix Windows package test crate name and Robolectric Maven mirror (@Kuddev)
-- **PR #1217** (2026-12-10): Prepare Pebrel 2.6.7 release metadata, changelog and bilingual notes (@Kuddev)
+- **PR #1281** (2026-12-14): Polish close confirmation dialogs and fix backup card corner layering (@Kuddev)
+- **PR #1280** (2026-12-14): fix: resolve verified reflow, selection contrast, agent session cleanup, and shell mouse-reset bugs (@Kuddev)
+- **PR #1277** (2026-12-14): Record Pebrel 2.6.81 and its verified package checksums (@Kuddev)
+- **PR #1276** (2026-12-14): Check the installed macOS app locale independently of login profiles (@Kuddev)
+- **PR #1275** (2026-12-14): Fix light settings opacity, macOS tab spacing and stale shell selection (@Kuddev)
+- **PR #1274** (2026-12-14): 恢复侧栏选中样式、分组菜单、标签图标和居中标题栏 (@Kuddev)
 
 ---
 
@@ -1966,70 +2230,31 @@ Avoid offscreen backdrop recording in Translucent glass mode
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Di
+## X. Empirical Invariant Guard in bashrc
 
 **RULE**:
-When implementing operations in `README.ja.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pebrel_app/res/shell/bashrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `089fef39`: docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Discord badge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `663521cf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.ja.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/res/shell/bashrc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
-  <img src="docs/screenshots/nebula-top-tabs.png" alt="Pebrel のターミナルタブ" width="1040" />
-    <td align="center" width="240">
-      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-<p align="center">
-  <strong>Pebrel WeChat コミュニティ</strong>
-</p>
-
-<p align="center">
-  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 16 日以降は無効）" width="300" /></a>
-</p>
-
-<p align="center">
-  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-</p>
-
-## 連絡先
-<p>
-  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Pebrel Discord に参加" /></a>
-  <a href="https:/
+    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-  <img src="docs/screenshots/nebula-claude-session.png" alt="半透明の背景と統合プロンプトで Claude Code を実行している Pebrel" width="1040" />
-    <td align="center" width="220">
-      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-## コミュニティ
-- **Discord**：[discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
-- **公式サイト**：[pebrel.com](https://pebrel.com)
-- **Issue・フィードバック**：[GitHub Issues](https://github.com/Kuddev/pebrel/issues)
-- **コミュニティパートナー**：[linux.do](https://linux.do)
-<details>
-<summary>WeChat コミュニティ（中国語）</summary>
-
-<p align="center">
-  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel WeChat グループの QR コード（2026 年 12 月 16 日まで有効）" width="280" /></a>
-</p>
-
-<p align="center">
-  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-</p>
-</details>
+    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `089fef39` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `663521cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

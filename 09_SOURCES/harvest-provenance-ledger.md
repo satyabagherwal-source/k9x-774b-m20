@@ -19041,3 +19041,7 @@ Every entry in this ledger must capture:
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `20fcdf8e` | Multi-dimensional audit evidence | 2026-12-14T23:34:09.021Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `753962f5` | Multi-dimensional audit evidence | 2026-12-14T23:44:26.533Z |
 | `learn-dom-k-80e49dad` | `project://risingwavelabs-risingwave` | `753962f5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md` | 2026-12-14T23:44:58.058Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `2e07a827` | Multi-dimensional audit evidence | 2026-12-14T23:57:38.008Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `c022cf95` | Multi-dimensional audit evidence | 2026-12-14T23:57:44.931Z |
+| `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `fa2a3b4a` | Multi-dimensional audit evidence | 2026-12-14T23:57:47.472Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `5f5ca35d` | Multi-dimensional audit evidence | 2026-12-14T23:57:51.822Z |

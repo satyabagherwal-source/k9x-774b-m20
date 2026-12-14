@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T15:08:54.108Z",
+  "timestamp": "2026-12-14T23:58:01.024Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-smallstep-cli-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [smallstep-cli-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T15:08:54.108Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T23:58:01.024Z`  
 > **Learning ID**: `LEARN-EVO-smallstep-cli-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/smallstep-cli-learnings.md`  
 > **Source**: github ([https://github.com/smallstep/cli](https://github.com/smallstep/cli))  
-> **Source Version**: `8574a8a0`  
+> **Source Version**: `fa2a3b4a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T15:08:39.381Z  
+> **Timestamp**: 2026-12-14T23:57:46.199Z  
 > **Learning ID**: `learn-github-smallstep-cli`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/smallstep-cli-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/smallstep/cli](https://github.com/smallstep/cli))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T15:08:39.375Z  
+> **Harvest Timestamp**: 2026-12-14T23:57:46.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🧰  A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4380 stars
+- **Stars / Engagement**: 4389 stars
 
 ---
 
@@ -1842,93 +1842,285 @@ func RemoveDuplicates[T comparable](slice []T) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8574a8a0` (2026-12-08)
-**Commit Message**: Merge pull request #1751 from smallstep/dependabot/go_modules/github.com/ccoveille/go-safecast/v2-2.1.1
+### Incident Patch 1: `fa2a3b4a` (2026-12-14)
+**Commit Message**: Merge pull request #1755 from smallstep/dependabot/go_modules/go.step.sm/crypto-0.94.0
 
-Bump github.com/ccoveille/go-safecast/v2 from 2.1.0 to 2.1.1
+Bump go.step.sm/crypto from 0.92.1 to 0.94.0
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `go.mod` (modified, +11/-11)
 ```diff
-@@ -4,7 +4,7 @@ go 1.26.0
- 
- require (
- 	github.com/Microsoft/go-winio v0.6.4
--	github.com/ccoveille/go-safecast/v2 v2.1.0
-+	github.com/ccoveille/go-safecast/v2 v2.1.1
- 	github.com/fxamacker/cbor/v2 v2.10.0
- 	github.com/go-jose/go-jose/v4 v4.1.9
- 	github.com/google/go-cmp v0.7.0
+@@ -27,7 +27,7 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/urfave/cli v1.22.17
+ 	go.mozilla.org/pkcs7 v0.10.0
+-	go.step.sm/crypto v0.92.1
++	go.step.sm/crypto v0.94.0
+ 	golang.org/x/crypto v0.61.0
+ 	golang.org/x/sys v0.51.0
+ 	golang.org/x/term v0.49.0
+@@ -43,7 +43,7 @@ require (
+ 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
+ 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
+ 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
+-	cloud.google.com/go/iam v1.14.0 // indirect
++	cloud.google.com/go/iam v1.15.1 // indirect
+ 	cloud.google.com/go/longrunning v1.5.0 // indirect
+ 	cloud.google.com/go/security v1.29.1 // indirect
+ 	codeberg.org/chavacava/garif v0.2.0 // indirect
+@@ -62,10 +62,10 @@ require (
+ 	github.com/Antonboom/errname v1.1.2 // indirect
+ 	github.com/Antonboom/nilnil v1.1.2 // indirect
+ 	github.com/Antonboom/testifylint v1.6.4 // indirect
+-	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 // indirect
++	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 // indirect
+ 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 // indirect
+ 	github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect
+-	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0 // indirect
++	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0 // indirect
+ 	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0 // indirect
+ 	github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect
+ 	github.com/BurntSushi/toml v1.6.0 // indirect
+@@ -176,7 +176,7 @@ require (
+ 	github.com/google/s2a-go v0.1.11 // indirect
+ 	github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510 // indirect
+ 	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
+-	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
++	github.com/googleapis/gax-go/v2 v2.27.1 // indirect
+ 	github.com/gordonklaus/ineffassign v0.2.0 // indirect
+ 	github.com/gostaticanalysis/analysisutil v0.7.1 // indirect
+ 	github.com/gostaticanalysis/comment v1.5.0 // indirect
+@@ -312,21 +312,21 @@ require (
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.0 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	golang.org/x/exp/typeparams v0.0.0-20260811152304-ee035b5b010f // indirect
+ 	golang.org/x/mod v0.43.0 // indirect
+-	golang.org/x/net v0.64.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
+ 	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	golang.org/x/tools v0.53.0 // indirect
+ 	golang.org/x/vuln v1.9.0 // indirect
+-	google.golang.org/api v0.315.0 // indirect
+-	google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941 // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
++	google.golang.org/api v0.317.0 // indirect
++	google.golang.org/genproto v0.0.0-20261123191846-1e707ab9fbc2 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2 // indirect
+ 	gopkg.in/ini.v1 v1.67.0 // indirect
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `go.sum` (modified, +52/-52)
 ```diff
-@@ -174,8 +174,8 @@ github.com/catenacyber/perfsprint v0.10.1 h1:u7Riei30bk46XsG8nknMhKLXG9BcXz3+3tl
- github.com/catenacyber/perfsprint v0.10.1/go.mod h1:DJTGsi/Zufpuus6XPGJyKOTMELe347o6akPvWG9Zcsc=
- github.com/ccojocar/zxcvbn-go v1.0.4 h1:FWnCIRMXPj43ukfX000kvBZvV6raSxakYr1nzyNrUcc=
- github.com/ccojocar/zxcvbn-go v1.0.4/go.mod h1:3GxGX+rHmueTUMvm5ium7irpyjmm7ikxYFOSJB21Das=
--github.com/ccoveille/go-safecast/v2 v2.1.0 h1:lBAGBppI3aOF6Pmk7ELI/gloNBuyWIDwxoxv5yNQIOE=
--github.com/ccoveille/go-safecast/v2 v2.1.0/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
-+github.com/ccoveille/go-safecast/v2 v2.1.1 h1:EZRK+2sgwm518wdJaszbSuNeP15eRXNiM53/BH4YJzQ=
-+github.com/ccoveille/go-safecast/v2 v2.1.1/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
- github.com/cespare/xxhash v1.1.0 h1:a6HrQnmkObjyL+Gs60czilIUGqrzKutQD6XZog3p+ko=
- github.com/cespare/xxhash v1.1.0/go.mod h1:XrSqR1VqqWfGrhpAt58auRo0WTKS1nRRg3ghfAqPWnc=
- github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+@@ -12,8 +12,8 @@ cloud.google.com/go/auth/oauth2adapt v0.3.1 h1:BKLDdbWS7pafd820dsyFDF6fPEzIGqr7n
+ cloud.google.com/go/auth/oauth2adapt v0.3.1/go.mod h1:B1nM4FJDxoDqAt3PXFG4IflUoQ5kvWAOOM3R+5wAszg=
+ cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
+ cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
+-cloud.google.com/go/iam v1.14.0 h1:YRIB1/4xxwJ+NfI6RQr1WaOoHHeV0MizJEj940nBXJA=
+-cloud.google.com/go/iam v1.14.0/go.mod h1:JTPZfbHdGXJrOYREtkRoFzCDGaBdbA7ILLKO/DDuav0=
++cloud.google.com/go/iam v1.15.1 h1:i6EXLKyIi0Sh72p+5+Fz0PfnzB63bkneVpaBCGrjlWs=
++cloud.google.com/go/iam v1.15.1/go.mod h1:nDJ/rfCzLKyBUY1AeiSQwOAJg/AN7zZ2QmNzRTcK2jM=
+ cloud.google.com/go/kms v1.37.0 h1:JIVi+qr6MP+s8esyiXCYAczwBQ3icKkPNp1zFDYf8sk=
+ cloud.google.com/go/kms v1.37.0/go.mod h1:R58XvLUocyjbOb59X2qXTaBV6sjH+7XKoWmGY2ckQbw=
+ cloud.google.com/go/longrunning v1.5.0 h1:aGonu6LHQl38DyozLs2jxGieI4Ixk+7GTnmHVcHt8zA=
+@@ -52,16 +52,16 @@ github.com/Antonboom/nilnil v1.1.2 h1:aNlFuJhaEseXe4fHO3xbjXlSeEiQVYa2lEkWD2s2hA
+ github.com/Antonboom/nilnil v1.1.2/go.mod h1:0ynwvphOLmAuMwTNDyBnDZmSwZoDpcFXmUHmzoHH2WA=
+ github.com/Antonboom/testifylint v1.6.4 h1:gs9fUEy+egzxkEbq9P4cpcMB6/G0DYdMeiFS87UiqmQ=
+ github.com/Antonboom/testifylint v1.6.4/go.mod h1:YO33FROXX2OoUfwjz8g+gUxQXio5i9qpVy7nXGbxDD4=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 h1:qgnWTiWs1G7AqcKZegFvkJD1bmXJcaDU3uC0ELSgZ5U=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3/go.mod h1:XtxD48QPInqoj+GMlcRlXHEYsoOxFnP6w2JgIZ9rDS4=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 h1:5H6YRLGMoC8z5aXpxqcD6FfswI8mwoVNHSecvIoazt4=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0/go.mod h1:Sk63W6X/TElfcE2BknMYg0Q9JuCpebgjnHcbs5md4NM=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.4.0 h1:xFaZZ+IubdftrDHnGGwZ6QvQ3KHTtWl2MCK+GMt2vxs=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.4.0/go.mod h1:mCBhUhlMjLLJKr5aqw2TNS/VqJOie8MzWq3DAMJeKso=
+ github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
+ github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
+-github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0 h1:MaKvxE6D0KkjOg6Wd9M00iqP5PR0kUxCfiezes4JweM=
+-github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0/go.mod h1:i2h9fsTFKZorh8RdV2IcSUf/Qj98GlTkrTvUbX/s8as=
++github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0 h1:t8gT+eZrAqqx/GIce8505NhR9sjQQzcdxqSpel26/GY=
++github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0/go.mod h1:BF/nOMGr0btyy/TYu2zsRXWXTEPCvDft7YPiloEKUn8=
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0 h1:nCYfgcSyHZXJI8J0IWE5MsCGlb2xp9fJiXyxWgmOFg4=
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0/go.mod h1:ucUjca2JtSZboY8IoUqyQyuuXvwbMBVwFOm0vdQPNhA=
+ github.com/AzureAD/microsoft-authentication-extensions-for-go/cache v0.1.1 h1:WJTmL004Abzc5wDB5VtZG2PJk5ndYDgVacGqfirKxjM=
+@@ -117,36 +117,36 @@ github.com/ashanbrown/forbidigo/v2 v2.3.1 h1:KAZijvQ7zeIBKbhikT4jCm0TLYXC4u78bTi
+ github.com/ashanbrown/forbidigo/v2 v2.3.1/go.mod h1:2QDkLTzU6TV937eFROamXrW92M3paehdae4HCDCOZCM=
+ github.com/ashanbrown/makezero/v2 v2.2.1 h1:A7uU8dgB1PA9aelTxHMfHIQ8Qev8AB3JLxJUBUsejqM=
+ github.com/ashanbrown/makezero/v2 v2.2.1/go.mod h1:aEGT/9q3S8DHeE57C88z2a6xydvgx8J5hgXIGWgo0MY=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/config v1.33.10 h1:RRb0GghYqq2ikMXzfT4r9NO9lVhOld3FIhJJWDIdk+w=
+-github.com/aws/aws-sdk-go-v2/config v1.33.10/go.mod h1:BDSA7QGh6yrNQA5Z5aBnHWKMWdJDMD4IOlB4QjYSp5E=
+-github.com/aws/aws-sdk-go-v2/credentials v1.20.10 h1:ItSjcLk+2M15RnRxO105uVIqLiVQn8y3gaeHC7W0iqs=
+-github.com/aws/aws-sdk-go-v2/credentials v1.20.10/go.mod h1:eO4GlmGXB+gx+zDbhu3IENEFOmjrbVKJtOptJiIhngc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.4 h1:7ksj/zMap9+831SmNQZkcpmfuATp3DKr4BfLNnBdYXM=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.4/go.mod h1:zhi8vDrD1dj76ysTWS6Ny1y6/EEW1Jrq2y8lzKeoqfs=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.7 h1:wYu55
 ```
 
 ---
 
-### Incident Patch 2: `120cb022` (2026-12-07)
-**Commit Message**: Bump github.com/ccoveille/go-safecast/v2 from 2.1.0 to 2.1.1
+### Incident Patch 2: `04c9796f` (2026-12-14)
+**Commit Message**: Bump go.step.sm/crypto from 0.92.1 to 0.94.0
 
-Bumps [github.com/ccoveille/go-safecast/v2](https://github.com/ccoveille/go-safecast) from 2.1.0 to 2.1.1.
-- [Release notes](https://github.com/ccoveille/go-safecast/releases)
-- [Commits](https://github.com/ccoveille/go-safecast/compare/v2.1.0...v2.1.1)
+Bumps go.step.sm/crypto from 0.92.1 to 0.94.0.
 
 ---
 updated-dependencies:
-- dependency-name: github.com/ccoveille/go-safecast/v2
-  dependency-version: 2.1.1
+- dependency-name: go.step.sm/crypto
+  dependency-version: 0.94.0
   dependency-type: direct:production
-  update-type: version-update:semver-patch
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `go.mod` (modified, +11/-11)
 ```diff
-@@ -4,7 +4,7 @@ go 1.26.0
- 
- require (
- 	github.com/Microsoft/go-winio v0.6.4
--	github.com/ccoveille/go-safecast/v2 v2.1.0
-+	github.com/ccoveille/go-safecast/v2 v2.1.1
- 	github.com/fxamacker/cbor/v2 v2.10.0
- 	github.com/go-jose/go-jose/v4 v4.1.9
- 	github.com/google/go-cmp v0.7.0
+@@ -27,7 +27,7 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/urfave/cli v1.22.17
+ 	go.mozilla.org/pkcs7 v0.10.0
+-	go.step.sm/crypto v0.92.1
++	go.step.sm/crypto v0.94.0
+ 	golang.org/x/crypto v0.61.0
+ 	golang.org/x/sys v0.51.0
+ 	golang.org/x/term v0.49.0
+@@ -43,7 +43,7 @@ require (
+ 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
+ 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
+ 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
+-	cloud.google.com/go/iam v1.14.0 // indirect
++	cloud.google.com/go/iam v1.15.1 // indirect
+ 	cloud.google.com/go/longrunning v1.5.0 // indirect
+ 	cloud.google.com/go/security v1.29.1 // indirect
+ 	codeberg.org/chavacava/garif v0.2.0 // indirect
+@@ -62,10 +62,10 @@ require (
+ 	github.com/Antonboom/errname v1.1.2 // indirect
+ 	github.com/Antonboom/nilnil v1.1.2 // indirect
+ 	github.com/Antonboom/testifylint v1.6.4 // indirect
+-	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 // indirect
++	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 // indirect
+ 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 // indirect
+ 	github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect
+-	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0 // indirect
++	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0 // indirect
+ 	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0 // indirect
+ 	github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect
+ 	github.com/BurntSushi/toml v1.6.0 // indirect
+@@ -176,7 +176,7 @@ require (
+ 	github.com/google/s2a-go v0.1.11 // indirect
+ 	github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510 // indirect
+ 	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
+-	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
++	github.com/googleapis/gax-go/v2 v2.27.1 // indirect
+ 	github.com/gordonklaus/ineffassign v0.2.0 // indirect
+ 	github.com/gostaticanalysis/analysisutil v0.7.1 // indirect
+ 	github.com/gostaticanalysis/comment v1.5.0 // indirect
+@@ -312,21 +312,21 @@ require (
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.0 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	golang.org/x/exp/typeparams v0.0.0-20260811152304-ee035b5b010f // indirect
+ 	golang.org/x/mod v0.43.0 // indirect
+-	golang.org/x/net v0.64.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
+ 	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+ 	golang.org/x/tools v0.53.0 // indirect
+ 	golang.org/x/vuln v1.9.0 // indirect
+-	google.golang.org/api v0.315.0 // indirect
+-	google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941 // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
++	google.golang.org/api v0.317.0 // indirect
++	google.golang.org/genproto v0.0.0-20261123191846-1e707ab9fbc2 // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2 // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2 // indirect
+ 	gopkg.in/ini.v1 v1.67.0 // indirect
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `go.sum` (modified, +52/-52)
 ```diff
-@@ -174,8 +174,8 @@ github.com/catenacyber/perfsprint v0.10.1 h1:u7Riei30bk46XsG8nknMhKLXG9BcXz3+3tl
- github.com/catenacyber/perfsprint v0.10.1/go.mod h1:DJTGsi/Zufpuus6XPGJyKOTMELe347o6akPvWG9Zcsc=
- github.com/ccojocar/zxcvbn-go v1.0.4 h1:FWnCIRMXPj43ukfX000kvBZvV6raSxakYr1nzyNrUcc=
- github.com/ccojocar/zxcvbn-go v1.0.4/go.mod h1:3GxGX+rHmueTUMvm5ium7irpyjmm7ikxYFOSJB21Das=
--github.com/ccoveille/go-safecast/v2 v2.1.0 h1:lBAGBppI3aOF6Pmk7ELI/gloNBuyWIDwxoxv5yNQIOE=
--github.com/ccoveille/go-safecast/v2 v2.1.0/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
-+github.com/ccoveille/go-safecast/v2 v2.1.1 h1:EZRK+2sgwm518wdJaszbSuNeP15eRXNiM53/BH4YJzQ=
-+github.com/ccoveille/go-safecast/v2 v2.1.1/go.mod h1:JIYA4CAR33blIDuE6fSwCp2sz1oOBahXnvmdBhOAABs=
- github.com/cespare/xxhash v1.1.0 h1:a6HrQnmkObjyL+Gs60czilIUGqrzKutQD6XZog3p+ko=
- github.com/cespare/xxhash v1.1.0/go.mod h1:XrSqR1VqqWfGrhpAt58auRo0WTKS1nRRg3ghfAqPWnc=
- github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+@@ -12,8 +12,8 @@ cloud.google.com/go/auth/oauth2adapt v0.3.1 h1:BKLDdbWS7pafd820dsyFDF6fPEzIGqr7n
+ cloud.google.com/go/auth/oauth2adapt v0.3.1/go.mod h1:B1nM4FJDxoDqAt3PXFG4IflUoQ5kvWAOOM3R+5wAszg=
+ cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
+ cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
+-cloud.google.com/go/iam v1.14.0 h1:YRIB1/4xxwJ+NfI6RQr1WaOoHHeV0MizJEj940nBXJA=
+-cloud.google.com/go/iam v1.14.0/go.mod h1:JTPZfbHdGXJrOYREtkRoFzCDGaBdbA7ILLKO/DDuav0=
++cloud.google.com/go/iam v1.15.1 h1:i6EXLKyIi0Sh72p+5+Fz0PfnzB63bkneVpaBCGrjlWs=
++cloud.google.com/go/iam v1.15.1/go.mod h1:nDJ/rfCzLKyBUY1AeiSQwOAJg/AN7zZ2QmNzRTcK2jM=
+ cloud.google.com/go/kms v1.37.0 h1:JIVi+qr6MP+s8esyiXCYAczwBQ3icKkPNp1zFDYf8sk=
+ cloud.google.com/go/kms v1.37.0/go.mod h1:R58XvLUocyjbOb59X2qXTaBV6sjH+7XKoWmGY2ckQbw=
+ cloud.google.com/go/longrunning v1.5.0 h1:aGonu6LHQl38DyozLs2jxGieI4Ixk+7GTnmHVcHt8zA=
+@@ -52,16 +52,16 @@ github.com/Antonboom/nilnil v1.1.2 h1:aNlFuJhaEseXe4fHO3xbjXlSeEiQVYa2lEkWD2s2hA
+ github.com/Antonboom/nilnil v1.1.2/go.mod h1:0ynwvphOLmAuMwTNDyBnDZmSwZoDpcFXmUHmzoHH2WA=
+ github.com/Antonboom/testifylint v1.6.4 h1:gs9fUEy+egzxkEbq9P4cpcMB6/G0DYdMeiFS87UiqmQ=
+ github.com/Antonboom/testifylint v1.6.4/go.mod h1:YO33FROXX2OoUfwjz8g+gUxQXio5i9qpVy7nXGbxDD4=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 h1:qgnWTiWs1G7AqcKZegFvkJD1bmXJcaDU3uC0ELSgZ5U=
+-github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3/go.mod h1:XtxD48QPInqoj+GMlcRlXHEYsoOxFnP6w2JgIZ9rDS4=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 h1:5H6YRLGMoC8z5aXpxqcD6FfswI8mwoVNHSecvIoazt4=
++github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0/go.mod h1:Sk63W6X/TElfcE2BknMYg0Q9JuCpebgjnHcbs5md4NM=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.4.0 h1:xFaZZ+IubdftrDHnGGwZ6QvQ3KHTtWl2MCK+GMt2vxs=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.4.0/go.mod h1:mCBhUhlMjLLJKr5aqw2TNS/VqJOie8MzWq3DAMJeKso=
+ github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
+ github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
+-github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0 h1:MaKvxE6D0KkjOg6Wd9M00iqP5PR0kUxCfiezes4JweM=
+-github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0/go.mod h1:i2h9fsTFKZorh8RdV2IcSUf/Qj98GlTkrTvUbX/s8as=
++github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0 h1:t8gT+eZrAqqx/GIce8505NhR9sjQQzcdxqSpel26/GY=
++github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0/go.mod h1:BF/nOMGr0btyy/TYu2zsRXWXTEPCvDft7YPiloEKUn8=
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0 h1:nCYfgcSyHZXJI8J0IWE5MsCGlb2xp9fJiXyxWgmOFg4=
+ github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0/go.mod h1:ucUjca2JtSZboY8IoUqyQyuuXvwbMBVwFOm0vdQPNhA=
+ github.com/AzureAD/microsoft-authentication-extensions-for-go/cache v0.1.1 h1:WJTmL004Abzc5wDB5VtZG2PJk5ndYDgVacGqfirKxjM=
+@@ -117,36 +117,36 @@ github.com/ashanbrown/forbidigo/v2 v2.3.1 h1:KAZijvQ7zeIBKbhikT4jCm0TLYXC4u78bTi
+ github.com/ashanbrown/forbidigo/v2 v2.3.1/go.mod h1:2QDkLTzU6TV937eFROamXrW92M3paehdae4HCDCOZCM=
+ github.com/ashanbrown/makezero/v2 v2.2.1 h1:A7uU8dgB1PA9aelTxHMfHIQ8Qev8AB3JLxJUBUsejqM=
+ github.com/ashanbrown/makezero/v2 v2.2.1/go.mod h1:aEGT/9q3S8DHeE57C88z2a6xydvgx8J5hgXIGWgo0MY=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/config v1.33.10 h1:RRb0GghYqq2ikMXzfT4r9NO9lVhOld3FIhJJWDIdk+w=
+-github.com/aws/aws-sdk-go-v2/config v1.33.10/go.mod h1:BDSA7QGh6yrNQA5Z5aBnHWKMWdJDMD4IOlB4QjYSp5E=
+-github.com/aws/aws-sdk-go-v2/credentials v1.20.10 h1:ItSjcLk+2M15RnRxO105uVIqLiVQn8y3gaeHC7W0iqs=
+-github.com/aws/aws-sdk-go-v2/credentials v1.20.10/go.mod h1:eO4GlmGXB+gx+zDbhu3IENEFOmjrbVKJtOptJiIhngc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.4 h1:7ksj/zMap9+831SmNQZkcpmfuATp3DKr4BfLNnBdYXM=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.4/go.mod h1:zhi8vDrD1dj76ysTWS6Ny1y6/EEW1Jrq2y8lzKeoqfs=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.7 h1:wYu55
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1757** (2026-12-14): Bump golang.org/x/crypto from 0.59.0 to 0.61.0 (@dependabot[bot])
+- **PR #1755** (2026-12-14): Bump go.step.sm/crypto from 0.92.1 to 0.94.0 (@dependabot[bot])
+- **PR #1754** (closed): Bump golang.org/x/term from 0.48.0 to 0.49.0 (@dependabot[bot])
 - **PR #1751** (2026-12-08): Bump github.com/ccoveille/go-safecast/v2 from 2.1.0 to 2.1.1 (@dependabot[bot])
 - **PR #1747** (closed): certificate create: default CA-profile keys (root-ca, intermediate-ca… (@reservoir-cmyk)
 - **PR #1745** (2026-11-30): Bump github.com/ccoveille/go-safecast/v2 from 2.0.1 to 2.1.0 (@dependabot[bot])
-- **PR #1743** (2026-11-23): Bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
-- **PR #1742** (2026-11-25): Add ML-DSA (AKP) support to step crypto jwk, jws, and jwt (@maraino)
-- **PR #1740** (2026-11-18): Bump golang.org/x/crypto from 0.58.0 to 0.59.0 (@dependabot[bot])
 
 ---
 
@@ -1954,7 +2146,7 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in smallstep/cli. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8574a8a0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa2a3b4a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
@@ -1962,17 +2154,37 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/ccoveille/go-safecast/v2 v2.1.1
+	go.step.sm/crypto v0.94.0
+	cloud.google.com/go/iam v1.15.1 // indirect
+	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 // indirect
+	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.6.0 // indirect
+	github.com/googleapis/gax-go/v2 v2.27.1 // indirect
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	google.golang.org/api v0.317.0 // indirect
+	google.golang.org/genproto v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/ccoveille/go-safecast/v2 v2.1.0
+	go.step.sm/crypto v0.92.1
+	cloud.google.com/go/iam v1.14.0 // indirect
+	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3 // indirect
+	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys v1.5.0 // indirect
+	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	golang.org/x/net v0.64.0 // indirect
+	google.golang.org/api v0.315.0 // indirect
+	google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8574a8a0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa2a3b4a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T23:45:04.419Z",
+  "last_updated": "2026-12-14T23:58:01.892Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35733,
+  "total_items": 35738,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221630,8 +221630,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "d5562b1a",
-      "content_hash": "444ea1707a70f1b0bc004154f70e6b88ed9bc872ae3419614cbb8e48be36111f",
+      "source_version": "5f5ca35d",
+      "content_hash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -221741,7 +221741,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:09:30.489Z",
+      "verified_at": "2026-12-14T23:57:51.462Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221795,10 +221795,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "d5562b1a",
-      "content_hash": "51f6f115670c0b339f1b42bfe76cc3c87c568c8fe36d64dbd1afbef7123c2df8",
+      "source_version": "5f5ca35d",
+      "content_hash": "24c8813a869adcfc02f6d99d60fee9340cbcf64eb61e9c668461afd6487d44f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:09:32.184Z"
+      "persisted_at": "2026-12-14T23:57:53.028Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -246442,8 +246442,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "775a5e4b",
-      "content_hash": "3ddeac96ceb4ea55ae85241bfa4a4969184757027b5c943e3b0671db81f37b95",
+      "source_version": "c022cf95",
+      "content_hash": "ab2a2aaa99e5e382aa4946f5f168169f1dc8103ce164cfc0481e8c947a8b5f10",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -246551,6 +246551,11 @@
           "number": 13583,
           "title": "resolve uv dependencies by version when a package is locked in several",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14071,
+          "title": "test(os): check that installed files of third-party RPMs aren't collected",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246558,7 +246563,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T02:11:47.650Z",
+      "verified_at": "2026-12-14T23:57:44.482Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246600,10 +246605,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "775a5e4b",
-      "content_hash": "994cc9fb2e9ea2063515d5191b8e26a289f74cbc780f1e5a4d0a1e2045aa917b",
+      "source_version": "c022cf95",
+      "content_hash": "f4cc683db854ea914ff30611f06bace50376435825452dc15966b9290c92f7ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:11:48.586Z"
+      "persisted_at": "2026-12-14T23:57:45.691Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -246612,10 +246617,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "775a5e4b",
-      "content_hash": "ea218a8b7abc44c19e573957332b9eae2d9b0ee2bb0a02ea297b9d58511ff3f7",
+      "source_version": "c022cf95",
+      "content_hash": "916280f5cfb5195761135a3f7fafff60a0721ce31e814c1939be019a6031d50b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:11:48.844Z"
+      "persisted_at": "2026-12-14T23:57:46.084Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -246711,9 +246716,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "7551ca6fc70199ccccb724378b8f596ace35a9b89a496e1e50c7be7ced3bc7ac",
+      "content_hash": "9545e575c17d22cb07d5e93d4beca421ecd6f8dcb3c6e7d0f89a4aad4893fba5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:11:54.364Z"
+      "persisted_at": "2026-12-14T23:57:59.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -246723,9 +246728,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "45a4571f5fbf02a0cceacbc1509fed71b1270a5f326e79ad7e6bb7771e07e7e3",
+      "content_hash": "80f5afa56bf1a944a0e0169abd22938a3a1d1325e640bce6567edfbd964fb06e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:11:54.626Z"
+      "persisted_at": "2026-12-14T23:57:59.991Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -251197,10 +251202,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "d5562b1a",
-      "content_hash": "0f81c58cdc0685a5be246ec06532972308b303ed3d5b2a2aa862cac7eec2204a",
+      "source_version": "5f5ca35d",
+      "content_hash": "ec010a3ee4dcc2d30ccb3bd119cb484c549f2462748824cc470b207eb6a5c91b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T23:09:31.788Z"
+      "persisted_at": "2026-12-14T23:57:52.646Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -255914,8 +255919,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "81a9745a",
-      "content_hash": "e629859a6b598e4b281578fbff33fd7c52d40e3fc0b8f56c329bab574ea34f75",
+      "source_version": "2e07a827",
+      "content_hash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -255988,6 +255993,11 @@
           "number": 13535,
           "title": "address review findings and prevent duplicate dashboard error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14070,
+          "title": "Empirical Invariant Guard in bashrc",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255995,7 +256005,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T02:52:05.306Z",
+      "verified_at": "2026-12-14T23:57:37.568Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256035,10 +256045,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "81a9745a",
-      "content_hash": "e312e32525e438221125107c03597bd3a3dc40e795691c2f2c18c5fb7b033397",
+      "source_version": "2e07a827",
+      "content_hash": "d117d92211aa1a9e8cb492b112246ea710b2d5fc3e70f0d83758f2490ecde70e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T02:52:06.744Z"
+      "persisted_at": "2026-12-14T23:57:39.170Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -256060,9 +256070,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "17477c5840a991f0389fc22a85b5aa66b3efbb1cd31b4b2a7ccf1086889d2f40",
+      "content_hash": "f0eba16453327e2e57156816e52527958e61226b57f08f21dcf7b66a142eb409",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T02:52:22.576Z"
+      "persisted_at": "2026-12-14T23:57:58.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -285522,26 +285532,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "d03eb880",
+      "source_url": "https://github.com/smallstep/cli",
+      "source_version": "fa2a3b4a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T21:08:32.876Z"
+      "verified_at": "2026-12-14T23:57:47.099Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M0T9-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NOBT-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "krakend-krakend-ce-learnings",
+      "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "488190e1e3d25e32d1c7bbeaad51b5404cef52070b22758ca7eab458ca41edfe",
+      "content_hash": "d3fda4766e2823bf2f94047eed8046aab7de47ae2fee719036bc1972bbc4cd4b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T21:08:46.366Z"
+      "persisted_at": "2026-12-14T23:58:01.193Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -308974,8 +308984,8 @@
       "slug": "smallstep-cli",
       "platform": "github",
       "source_url": "https://github.com/smallstep/cli",
-      "source_version": "8574a8a0",
-      "content_hash": "b158fba8fa8d4cc54b299ea76ed34920c21a60e8cf1b7ae640452f34cfc3ada1",
+      "source_version": "fa2a3b4a",
+      "content_hash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
       "dossier_path": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "promoted_rules": [
@@ -309000,7 +309010,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:08:40.142Z",
+      "verified_at": "2026-12-14T23:57:47.099Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309016,10 +309026,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "repository": "smallstep/cli",
-      "source_version": "8574a8a0",
-      "content_hash": "e8d33da9b258da7c05edd3f255e494ad1716ec60c6210372d034c4bdd44fd27a",
+      "source_version": "fa2a3b4a",
+      "content_hash": "8d8af081b1669430f349657fa7cefb6f6cb21f260455e85e4b25925f05c3bad6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T15:08:41.020Z"
+      "persisted_at": "2026-12-14T23:57:48.198Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli",
@@ -309028,10 +309038,10 @@
       "relative_path": "08_VERIFICATION/smallstep-cli-verification-protocol-empirical-defect-shield-for-smallstep-cli.md",
       "title": "Verification Protocol: Empirical Defect Shield for smallstep/cli",
       "repository": "smallstep/cli",
-      "source_version": "8574a8a0",
-      "content_hash": "06261f527ce9b24fe46321dc61796cac1b85198befed3e23093420d7f1d7d21f",
+      "source_version": "fa2a3b4a",
+      "content_hash": "476caafc5578c3f5b8582f6280c61b9e11471f925170f6ea6ee12836718f20b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:08:41.261Z"
+      "persisted_at": "2026-12-14T23:57:48.499Z"
     },
     "rule-9246": {
       "learning_id": "rule-9246",
@@ -309067,9 +309077,9 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3c9779d413f1b34b35db95b23b4944fa45739374c49fb86d7e358b0984463f2",
+      "content_hash": "9069ef5bcb376304d4f825188f79ad24ced2832b42d4c17ea014ecdda92e2630",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T15:08:54.512Z"
+      "persisted_at": "2026-12-14T23:58:01.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings",
@@ -309079,9 +309089,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for smallstep-cli-learnings",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc04703d328301e72b9b08c2d46957e6157c6e88eac5b6365fb2e11a2a0d4079",
+      "content_hash": "39d5292365c389dc1e2774588acd5413027fcdfedaeb65bfc761e9497f71c764",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:08:54.765Z"
+      "persisted_at": "2026-12-14T23:58:01.892Z"
     },
     "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes": {
       "item_id": "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes",
@@ -320180,10 +320190,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "c08d85ed",
-      "content_hash": "7ed503a1bded9d28e05285bbd3bf89e5ce30d89f90dba43014fd3b393dafbe90",
+      "source_version": "2e07a827",
+      "content_hash": "38d777a64d3ea6a3dd4baade10e7c3c3be015887daefb740e1bc33fa2ab0f6f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T05:56:11.289Z"
+      "persisted_at": "2026-12-14T23:57:38.763Z"
     },
     "rule-9494": {
       "learning_id": "rule-9494",
@@ -320245,9 +320255,9 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9632c76a14242bcdc61ad38903e1ee0ffbcc266a2414cc56ba4d9b99dc5f2cb",
+      "content_hash": "ada376993fd356d0649c3efba9dc1337a24eebd2c7751712e7b2a2e82d5ea3f2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T05:56:29.749Z"
+      "persisted_at": "2026-12-14T23:57:57.759Z"
     },
     "candidate_directive-image-export-by-full-image-id-with-the-containerd-image-store": {
       "item_id": "candidate_directive-image-export-by-full-image-id-with-the-containerd-image-store",
@@ -499738,6 +499748,70 @@
       "content_hash": "bb6ff352be2f7d7ba2f952c8ba119a98f0f053e723f7d551e919ef3e455756d5",
       "domain_letter": "K",
       "persisted_at": "2026-12-14T23:44:58.981Z"
+    },
+    "rule-14070": {
+      "learning_id": "rule-14070",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14070,
+      "title": "Empirical Invariant Guard in bashrc",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "2e07a827",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T23:57:37.568Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-bashrc": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-bashrc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NLEH-empirical-invariant-guard-in-bashrc.md",
+      "title": "Empirical Invariant Guard in bashrc",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e08d57f3a961bd152780d197e2a25621d1ecb7ecf31dd0fc377e7e3591085a4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T23:57:57.405Z"
+    },
+    "rule-14071": {
+      "learning_id": "rule-14071",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14071,
+      "title": "test(os): check that installed files of third-party RPMs aren't collected",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "c022cf95",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T23:57:44.482Z"
+    },
+    "candidate_directive-test-os-check-that-installed-files-of-third-party-rpms-aren-t-collected": {
+      "item_id": "candidate_directive-test-os-check-that-installed-files-of-third-party-rpms-aren-t-collected",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NMU4-test-os-check-that-installed-files-of-third-party-rpms-aren-t-collected.md",
+      "title": "test(os): check that installed files of third-party RPMs aren't collected",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2516a3610dae56af3430bc0553af277a1e3fc9e575f33f6afdbc66250746ee5f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T23:57:59.261Z"
+    },
+    "candidate_directive-release-1-16-0": {
+      "item_id": "candidate_directive-release-1-16-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NHHH-release-1-16-0.md",
+      "title": "release 1.16.0",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "5f5ca35d",
+      "content_hash": "aefa9c66d161b417ddf307deee0ecd8992fea6de214431cbb5f06ad44f8327bd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T23:57:52.327Z"
     }
   },
   "ai-builder-brain": {

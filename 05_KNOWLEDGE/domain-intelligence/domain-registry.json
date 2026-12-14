@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T23:45:04.135Z",
+  "last_updated": "2026-12-14T23:58:01.586Z",
   "total_records": 4100,
   "domains": {
     "A": {
@@ -19462,8 +19462,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "994cc9fb2e9ea2063515d5191b8e26a289f74cbc780f1e5a4d0a1e2045aa917b",
-      "created_at": "2026-12-12T02:11:48.586Z"
+      "content_hash": "f4cc683db854ea914ff30611f06bace50376435825452dc15966b9290c92f7ef",
+      "created_at": "2026-12-14T23:57:45.691Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19489,8 +19489,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "7551ca6fc70199ccccb724378b8f596ace35a9b89a496e1e50c7be7ced3bc7ac",
-      "created_at": "2026-12-12T02:11:54.364Z"
+      "content_hash": "9545e575c17d22cb07d5e93d4beca421ecd6f8dcb3c6e7d0f89a4aad4893fba5",
+      "created_at": "2026-12-14T23:57:59.685Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -20378,8 +20378,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "0f81c58cdc0685a5be246ec06532972308b303ed3d5b2a2aa862cac7eec2204a",
-      "created_at": "2026-12-14T23:09:31.788Z"
+      "content_hash": "ec010a3ee4dcc2d30ccb3bd119cb484c549f2462748824cc470b207eb6a5c91b",
+      "created_at": "2026-12-14T23:57:52.646Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -33421,8 +33421,8 @@
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "repository": "smallstep/cli",
-      "content_hash": "e8d33da9b258da7c05edd3f255e494ad1716ec60c6210372d034c4bdd44fd27a",
-      "created_at": "2026-12-08T15:08:41.020Z"
+      "content_hash": "8d8af081b1669430f349657fa7cefb6f6cb21f260455e85e4b25925f05c3bad6",
+      "created_at": "2026-12-14T23:57:48.198Z"
     },
     "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants",
@@ -33430,8 +33430,8 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-learnings-technical-construction-intelligence-smallstep-cli-learni.md",
       "repository": "smallstep-cli-learnings",
-      "content_hash": "c3c9779d413f1b34b35db95b23b4944fa45739374c49fb86d7e358b0984463f2",
-      "created_at": "2026-12-08T15:08:54.512Z"
+      "content_hash": "9069ef5bcb376304d4f825188f79ad24ced2832b42d4c17ea014ecdda92e2630",
+      "created_at": "2026-12-14T23:58:01.586Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants",
@@ -36642,8 +36642,8 @@
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "7ed503a1bded9d28e05285bbd3bf89e5ce30d89f90dba43014fd3b393dafbe90",
-      "created_at": "2026-12-11T05:56:11.289Z"
+      "content_hash": "38d777a64d3ea6a3dd4baade10e7c3c3be015887daefb740e1bc33fa2ab0f6f9",
+      "created_at": "2026-12-14T23:57:38.763Z"
     },
     "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -36651,8 +36651,8 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-learnings-technical-construction-intelligence-kuddev-pebrel-learni.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "b9632c76a14242bcdc61ad38903e1ee0ffbcc266a2414cc56ba4d9b99dc5f2cb",
-      "created_at": "2026-12-11T05:56:29.749Z"
+      "content_hash": "ada376993fd356d0649c3efba9dc1337a24eebd2c7751712e7b2a2e82d5ea3f2",
+      "created_at": "2026-12-14T23:57:57.759Z"
     },
     "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants",

@@ -2283,10 +2283,10 @@
     "repository": "smallstep/cli",
     "platform": "github",
     "sourceUrl": "https://github.com/smallstep/cli",
-    "sourceVersion": "8574a8a0",
+    "sourceVersion": "fa2a3b4a",
     "license": "Apache-2.0",
-    "contentHash": "b158fba8fa8d4cc54b299ea76ed34920c21a60e8cf1b7ae640452f34cfc3ada1",
-    "lastHarvestedAt": "2026-12-08T15:08:40.454Z",
+    "contentHash": "7d7c9a4f77604cb86453fa6f37ba70fbffa5927068468e27a517f36a2c50d196",
+    "lastHarvestedAt": "2026-12-14T23:57:47.472Z",
     "learningId": "learn-github-smallstep-cli"
   },
   "ontos-ai-knowhere": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "d5562b1a",
+    "sourceVersion": "5f5ca35d",
     "license": "MIT",
-    "contentHash": "444ea1707a70f1b0bc004154f70e6b88ed9bc872ae3419614cbb8e48be36111f",
-    "lastHarvestedAt": "2026-12-14T23:09:30.954Z",
+    "contentHash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
+    "lastHarvestedAt": "2026-12-14T23:57:51.822Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "81a9745a",
+    "sourceVersion": "2e07a827",
     "license": "GPL-3.0",
-    "contentHash": "e629859a6b598e4b281578fbff33fd7c52d40e3fc0b8f56c329bab574ea34f75",
-    "lastHarvestedAt": "2026-12-13T02:52:05.670Z",
+    "contentHash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
+    "lastHarvestedAt": "2026-12-14T23:57:38.008Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "775a5e4b",
+    "sourceVersion": "c022cf95",
     "license": "Apache-2.0",
-    "contentHash": "3ddeac96ceb4ea55ae85241bfa4a4969184757027b5c943e3b0671db81f37b95",
-    "lastHarvestedAt": "2026-12-12T02:11:47.986Z",
+    "contentHash": "ab2a2aaa99e5e382aa4946f5f168169f1dc8103ce164cfc0481e8c947a8b5f10",
+    "lastHarvestedAt": "2026-12-14T23:57:44.931Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

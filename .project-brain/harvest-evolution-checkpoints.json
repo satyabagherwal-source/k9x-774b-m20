@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T23:45:04.674Z",
+  "last_updated": "2026-12-14T23:58:02.164Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -488,7 +488,7 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-13T02:52:21.372Z",
+      "processed_at": "2026-12-14T23:57:56.078Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -988,7 +988,7 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-12T02:11:52.506Z",
+      "processed_at": "2026-12-14T23:57:58.375Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3438,7 +3438,7 @@
       "staged_for_review": 1
     },
     "smallstep-cli-learnings.md": {
-      "processed_at": "2026-12-08T15:08:53.416Z",
+      "processed_at": "2026-12-14T23:58:00.313Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4888,7 +4888,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10863,
+  "total_dossiers_evaluated": 10866,
   "total_canonical_promoted": 970,
-  "total_staged_for_review": 8051
+  "total_staged_for_review": 8054
 }

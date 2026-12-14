@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T02:52:21.818Z",
+  "timestamp": "2026-12-14T23:57:57.227Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T02:52:21.818Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T23:57:57.227Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `81a9745a`  
+> **Source Version**: `2e07a827`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T02:52:04.856Z  
+> **Timestamp**: 2026-12-14T23:57:36.206Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:52:04.759Z  
+> **Harvest Timestamp**: 2026-12-14T23:57:36.033Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4112 stars
+- **Stars / Engagement**: 4119 stars
 
 ---
 
@@ -1544,11 +1544,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1230** (2026-12-11): **[Bug] 备份失败**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 22H2  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Claude Code  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="1667" height="1331" alt="image" src="https://github.com/user-attachments/assets/f98a45de-f2ea-4abd-a7d1-68b71f5c633c" />  点击备份，备份失败  ### Expected behavior / 期望结果  备份成功  ### Actual behavior / 实际结果  备份失败  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: windows x86_64 Build: release  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1250** (2026-12-14): **[Bug] 终端文字乱码**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  25H2  ### Pebrel version / 版本号  2.6.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Gemini CLI / other AI agent — 其他 AI agent  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1.打开Pebrel 2.输入agy进入agy cli 3.输入指令,查看结果  ### Expected behavior / 期望结果  文字正常显示  ### Actual behavior / 实际结果  文字乱码:  <img width="1615" height="907" alt="image" src="https://github.com/user-attachments/assets/99308981-5f9f-4dca-a0dd-1e15763824c0" />  同一会话,部分文字正常显示,部分文字异常:  <img width="1622" height="668" alt="image" src="https://github.com/user-attachments/assets/d37f1896-4da7-4c81-b055-2cd7d4aff6ba" />  ### Logs / screenshots / 日志或截图  <img width="1622" height="668" alt="image" src="https://github.com/user-attachments/assets/e4c6abfe-56d1-4f58-a7fb-652ac2147be2" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other
 
-- **Issue #1229** (2026-12-12): **[Bug] 命令页变成了纯透明的**
-  *Symptoms*: ### Operating system / 操作系统  macOS  ### OS version and display / 系统版本与显示  macos27  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  zsh  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Other / 其他  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1、安装带有图片的主题 2、移除图片 3、命令页变为透明的了  ### Expected behavior / 期望结果  1、能恢复改为不透明的选项 2、能删除主题   ### Actual behavior / 实际结果  使用不了一点，纯透明了  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: macos aarch64 Build: release  ### Non-default settings / 改过的设置  <img width="1314" height="630" alt="image" src="https://github.com/user-attachments/assets/4c08b503-448a-4aab-bba2-a0eab89efc26" />  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1231** (2026-12-14): **[Bug] 设置页左侧分类布局样式对齐**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2   ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 启动 Pebrel 2. 打开设置页，即可看到布局错误问题  ### Expected behavior / 期望结果  左侧分类保持对齐  ### Actual behavior / 实际结果  <img width="269" height="771" alt="image" src="https://github.com/user-attachments/assets/8663dca0-a748-44f2-969e-0747b43eceb5" />  ### Logs / screenshots / 日志或截图  <img width="269" height="771" alt="image" src="https://github.com/user-attachments/assets/62cf73b7-620d-4a15-9993-8a93e77358f1" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1565,656 +1565,663 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0dfa539f` (2026-12-12)
-**Commit Message**: fix(terminal): retry transient lock contention during hidden scrollback compaction
+### Incident Patch 1: `663521cf` (2026-12-14)
+**Commit Message**: Merge pull request #1280 from Kuddev/integrate/issue-bugfixes-20261215
 
-**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md` (added, +49/-0)
+fix: resolve verified reflow, selection contrast, agent session cleanup, and shell mouse-reset bugs
+
+**File**: `pebrel_app/res/shell/bashrc` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,49 @@
-+# Retry transient contention during hidden history compaction
-+
-+## Status
-+
-+Accepted.
-+
-+## Context
-+
-+A hidden terminal schedules one background pass after the configured sleep
-+interval. The worker uses a weak reference and never waits for the PTY lock.
-+
-+## Evidence
-+
-+If another task owned the lock at the deadline, the pass ended before
-+compacting any row. A wakeup during the pass could not schedule another one,
-+and a quiet terminal might never receive a subsequent wakeup.
-+
-+## Decision
-+
-+The [scheduler](../../../../../../pebrel_app/src/gpui_shell/terminal/view.rs)
-+allows three extra nonblocking attempts per pass. A miss leaves the row
-+offset unchanged and reuses the two-millisecond delay between batches.
-+Never keep a terminal reference or a guard across that delay.
-+
-+## Rejected alternatives
-+
-+Waiting on the mutex could interfere with input or outlive the pane. Resetting
-+the retry budget after every batch would multiply retries by history size.
-+
-+## Consequences
-+
-+Each pass can schedule at most three extra timers, independent of scrollback
-+size. Persistent contention still yields to the busy terminal. Visibility
-+changes and cancellation use the existing task owner.
-+
-+## Validation
-+
-+The [simulated-clock tests](../../../../../../pebrel_app/src/gpui_shell/terminal/view/output_tests.rs)
-+exercise a single lock miss followed by two batches, continuous contention,
-+visibility cancellation and reuse of the live session.
-+
-+## Supersedes
-+
-+Only the first-miss exit decision in
-+[cold scrollback](../../../../pebrel_terminal/grid/2026-12-12-cold-scrollback.md).
-+
-+## Revisit when
-+
-+Measurements show repeated abandoned passes on otherwise idle panes.
+@@ -59,7 +59,7 @@ _nebula_preexec() {
+ _nebula_capture_status() {
+     _nebula_last_status=${1:-$?}
+     # A killed TUI cannot turn mouse reporting off before Readline takes input again.
+-    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
++    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
+         printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+     fi
+     if [[ ${_nebula_native_preexec:-0} == 1 ]]; then
 ```
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +13/-5)
+**File**: `pebrel_app/res/shell/powershell.ps1` (modified, +3/-0)
 ```diff
-@@ -658,14 +658,22 @@ impl TerminalView {
-             executor
-                 .spawn(async move {
-                     let mut offset = 0;
-+                    // A brief lock collision may be the last activity of an idle pane.
-+                    // Bound retries across the entire pass, not per batch.
-+                    let mut retries = 3;
-                     loop {
--                        // A busy PTY takes precedence. Neither the lock nor the session
--                        // is retained across the cancellation point between batches.
-                         {
-                             let Some(term) = terminal.upgrade() else { break };
--                            let Some(mut term) = term.try_lock_unfair() else { break };
--                            let Some(next) = term.compact_scrollback_batch(offset) else { break };
--                            offset = next;
-+                            if let Some(mut term) = term.try_lock_unfair() {
-+                                let Some(next) = term.compact_scrollback_batch(offset) else {
-+                                    break;
-+                                };
-+                                offset = next;
-+                            } else if retries > 0 {
-+                                retries -= 1;
-+                            } else {
-+                                break;
-+                            }
-                         }
-                         clock.timer(std::time::Duration::from_millis(2)).await;
-                     }
+@@ -14,6 +14,9 @@ if (-not $ExecutionContext.SessionState.PSVariable.GetValue('global:PebrelUnixRe
+     function global:Write-PebrelUnixPrompt {
+         param($Succeeded, $ExitCode, $Rendered)
+         $code = if ($Succeeded) { 0 } elseif ($ExitCode) { $ExitCode } else { 1 }
++        if ($code -lt 0 -or ($code -gt 128 -and $code -le 192)) {
++            [Console]::Write("$([char]27)[?1000l$([char]27)[?1002l$([char]27)[?1003l$([char]27)[?1006l")
++        }
+         [Console]::Write("$([char]27)]133;D;$code$([char]7)")
+         [Console]::Write("$([char]27)]1337;SetUserVar=pebrel_shell=$global:PebrelShellToken$([char]7)")
+         if ($global:PebrelCompletionInputReady) {
 ```
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view/output_tests.rs` (modified, +35/-0)
+**File**: `pebrel_app/res/shell/zshrc` (modified, +4/-0)
 ```diff
-@@ -161,6 +161,41 @@ fn hidden_history_compaction_is_opt_in_cancelable_and_keeps_the_session(cx: &mut
+@@ -57,6 +57,10 @@ _nebula_preexec() {
+ 
+ _nebula_precmd() {
+     local status_code=$?
++    # A killed TUI cannot turn mouse reporting off before ZLE takes input again.
++    if (( status_code > 128 && status_code <= 192 )) && [[ -t 1 ]]; then
++        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
++    fi
+     printf '\e]1337;SetUserVar=pebrel_shell=%s\a' "$__pebrel_shell_token"
+     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
+     if [[ ${_nebula_command_running:-0} == 1 ]]; then
+```
+
+**File**: `pebrel_app/src/display/ui/tokens.rs` (modified, +2/-2)
+```diff
+@@ -156,8 +156,8 @@ pub mod terminal_feedback {
+     pub const APPLICATION_CURSOR_MIN_CONTRAST: f64 = 3.0;
+     pub const STROKE_CURSOR_ALPHA_LIGHT: f32 = 0.72;
+     pub const STROKE_CURSOR_ALPHA_DARK: f32 = 0.82;
+-    pub const SELECTION_ALPHA_LIGHT: f32 = 0.15;
+-    pub const SELECTION_ALPHA_DARK: f32 = 0.22;
++    pub const SELECTION_ALPHA_LIGHT: f32 = 0.26;
++    pub const SELECTION_ALPHA_DARK: f32 = 0.30;
+     /// WCAG AA normal-text floor for application-owned terminal RGB colors.
+     pub const FIXED_TEXT_MIN_CONTRAST: f64 = 4.5;
+ }
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/activity_tests.rs` (modified, +58/-0)
+```diff
+@@ -48,6 +48,64 @@ fn wsl_claude_session_end_without_shell_markers_clears_the_saved_agent(cx: &mut
      });
  }
  
 +#[gpui::test]
-+fn hidden_compaction_retries_a_busy_terminal_without_polling_indefinitely(cx: &mut TestAppContext) {
-+    use std::time::Duration;
-+    let (view, window, _receiver) = open(cx);
-+    let terminal = view.update(window, |view, cx| {
-+        cx.global_mut::<Settings>().tab_sleep = pebrel_settings::TabSleep::FiveMinutes;
-+        // Two batches at 80 columns, with no more output to reschedule a missed pass.
-+        feed(view, &b"scrollback\r\n".repeat(80));
-+        view.session.as_ref().unwrap().term.clone()
++fn exiting_foreground_agent_emits_session_identity_changed_for_checkpoint(cx: &mut TestAppContext) {
++    use std::cell::Cell;
++    use std::rc::Rc;
++
++    let (view, window, _) = open(cx);
++    let identity_events = Rc::new(Cell::new(0usize));
++    let observed = identity_events.clone();
++    let _subscription = view.update(window, |_, cx| {
++        cx.subscribe(&view, move |_, _, event, _| {
++            if matches!(event, TerminalViewEvent::SessionIdentityChanged) {
++                observed.set(observed.get() + 1);
++            }
++        })
 +    });
-+    let pending =
-+        |view: &mut TerminalView, _: &mut Context<TerminalView>| view.history_compaction.is_some();
-+    for hold_lock in [false, true] {
-+        view.update(window, |view, cx| view.set_output_visible(false, cx));
-+        window.run_until_parked();
-+        window.executor().advance_clock(Duration::from_secs(299));
-+        window.run_until_parked();
-+        let mut guard = Some(terminal.lock());
-+        window.executor().advance_clock(Duration::from_secs(1));
-+        window.run_until_parked();
-+        assert!(view.update(window, pending), "one missed lock must not abandon the pass");
-+        if !hold_lock {
-+            drop(guard.take());
-+        }
-+        for retry in 1..=3 {
-+            window.executor().advance_clock(Duration::from_millis(2));
-+            window.run_until_parked();
-+            let finished_at = if hold_lock { 3 } else { 2 };
-+            assert_eq!(view.update(window, pending), retry < finished_at);
-+        }
-+        drop(guard);
-+        view.update(window, |view, cx| view.set_output_visible(true, cx));
-+    }
++
++    view.update(window, |view, cx| {
++        view.suggest.suggest_env =
++            crate::display::SuggestEnv::Wsl { distro: "session-end-434".into() };
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionStart", "434:2", 1), cx));
++        assert!(view.session_agent().is_some());
++    });
++    window.run_until_parked();
++    let after_start = identity_events.get();
++    assert!(after_start >= 1, "starting an agent must checkpoint its session identity");
++
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionEnd", "434:2", 2), cx));
++        assert!(view.session_agent().is_none());
++    });
++    window.run_until_parked();
++    assert!(
++        identity_events.get() > after_start,
++        "SessionEnd must emit SessionIdentityChanged so session.json clears the exited agent"
++    );
++
++    let before_command_done = identity_events.get();
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("cmd-done", "SessionStart", "434:3", 1), cx));
++    });
++    window.run_until_parked();
++    let after_second_start = identity_events.get();
++    assert!(after_second_start > before_command_done);
++
++    view.update(window, |view, cx| {
++        view.process_event(
++            TermEvent::CommandDone { exit_code: Some(0), empty_prompt_zone: false },
++            cx,
++        );
++        assert!(view.session_agent().is_none());
++    });
++    window.run_until_parked();
++    assert!(
++        identity_events.get() > after_second_start,
++        "CommandDone clearing an agent must emit SessionIdentityChanged"
++    );
 +}
 +
  #[gpui::test]
- fn hidden_output_keeps_the_latest_grid_without_notifying_observers(cx: &mut TestAppContext) {
-     let (view, window, _) = open(cx);
+ fn runtime_attention_details_track_hook_requests_and_disappear_after_resolution(
+     cx: &mut TestAppContext,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +3/-1)
+```diff
+@@ -119,7 +119,9 @@ impl TerminalView {
+                 event.source == "pi" && event.kind != AiHookKind::SessionEnd,
+             );
+         }
+-        if let Some(target) = target {
++        if event.kind != AiHookKind::SessionEnd
++            && let Some(target) = target
++        {
+             let previous = self.recovery.target.clone();
+             self.recovery.confirm(target);
+             if previous != self.recovery.target {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +4/-0)
+```diff
+@@ -170,6 +170,7 @@ impl TerminalView {
+     /// the primary edge; the cached-prompt path calls the same reset so the two
+     /// lifecycle routes cannot drift apart.
+     pub(super) fn clear_foreground_agent_state(&mut self, cx: &mut Context<Self>) -> bool {
++        let previous_identity = self.session_agent();
+         if let Some(session) = &self.session {
+             session.term.lock().set_redraw_anchor_enabled(false);
+         }
+@@ -208,6 +209,9 @@ impl TerminalView {
+         self.suggest.pending_command_prompt = None;
+         self.awaiting_input = false;
+         self.sync_program_progress(cx);
++        if self.session_agent() != previous_identity {
++            cx.emit(TerminalViewEvent::SessionIdentityChanged);
++        }
+         title_changed
+     }
+ 
+```
+
+**File**: `pebrel_settings/src/custom_theme.rs` (modified, +5/-1)
+```diff
+@@ -55,7 +55,11 @@ impl ThemeDefinition {
+                     cursor_text: Some(term.background),
+                     cursor_stroke: Some(palette.accent),
+                     selection_foreground: Some(palette.foreground),
+-                    selection_background: Some(palette.shell),
++                    selection_background: Some(crate::themes::selection_background(
++                        term.background,
++                        palette.accent,
++                        term.is_light,
++                    )),
+                 }
+             }
+         });
 ```
 
 ---
 
-### Incident Patch 2: `ce49708e` (2026-12-12)
-**Commit Message**: Merge pull request #1262 from Kuddev/fix/sync-settings-timestamp-20261212
+### Incident Patch 2: `fb7a975f` (2026-12-14)
+**Commit Message**: fix(shell): reset stale mouse reporting after abnormal TUI exits across shells
 
-fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记录
+Previously only bash cleared mouse reporting modes (?1000l/?1002l/?1003l/?1006l)
+and only for exit status 137 (SIGKILL). Extend the same reset to all fatal
+POSIX signal exits (129..=192) in bash, zsh, and Windows Git Bash, and to
+negative NTSTATUS or fatal signal exits in Unix and Windows PowerShell prompts
+so a crashed or killed fullscreen TUI cannot leak SGR mouse reports into the
+shell prompt. Also extract the Windows TTY unit tests into tty/windows/test/mod.rs
+to keep tty/windows/mod.rs within the line budget.
 
-**File**: `architecture/notes/pebrel_app/sync/2026-12-12-history-window-eligibility.md` (added, +54/-0)
+Refs #1005
+
+**File**: `pebrel_app/res/shell/bashrc` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,54 @@
-+# Check record eligibility before selecting the history window
-+
-+## Status
-+Accepted.
-+
-+## Context
-+The history loader rejects entries filed under the wrong category. Sync
-+previously flattened all local files before validation, losing that check.
-+On merge, rows unreadable by the loader could occupy the bounded transfer
-+window before the write path rejected them.
-+
-+## Evidence
-+With one valid and one misplaced row in each of two files, the outgoing
-+tail had four rows instead of two. In a separate offline merge, 2,000
-+malformed rows with later timestamps evicted the only valid command.
-+
-+InstaBox x86_64 Linux, Rust 1.97.1 release: selecting 2,000 of 50,000
-+synthetic local entries with 1,250 distinct out-of-order timestamps used
-+402,017 allocation or growth calls before and 202,011 after. Cumulative
-+requested bytes fell from 67,784,426 to 32,629,392. Live allocation growth
-+was 109,558 bytes in both runs. Each version was measured once, excluding
-+file I/O, input construction and the reference sort.
-+
-+## Decision
-+The [loader](../../../../pebrel_app/src/nebula_history.rs) and transfer
-+selection share command and scope validation. An outbound local row must
-+also agree with its source file. An incoming record must fit on one physical
-+JSONL line; escaped newlines in a command remain valid.
-+
-+Reuse the bounded ranking heap for the newest eligible rows, ordering by
-+timestamp and then input position. Reverse its result to emit oldest first.
-+[Merge](../../../../pebrel_app/src/sync.rs) still deduplicates exact lines
-+before selecting the tail. Local reads retain repeated submissions.
-+
-+## Rejected alternatives
-+Filtering after truncation leaves gaps that cannot be filled without another
-+pass. Reclassifying misplaced local rows would upload commands that do not
-+participate in local history.
-+
-+## Consequences
-+Selection parses each candidate once and retains at most 2,000 ranked
-+references. File buffers, the exact-line merge set and writeback ordering
-+have separate costs. The on-disk format and transfer limit do not change.
-+
-+## Validation
-+The sync regressions compare against a stable full sort across files and
-+exercise malformed, misplaced, repeated and multiline inputs. The VM
-+comparison also matched the reference sort for all 2,000 returned lines.
-+
-+## Supersedes
-+None. Extends [local retention](2026-12-12-history-retention.md).
-+
-+## Revisit when
-+Record identity, tie ordering or per-file retention policies change.
+@@ -59,7 +59,7 @@ _nebula_preexec() {
+ _nebula_capture_status() {
+     _nebula_last_status=${1:-$?}
+     # A killed TUI cannot turn mouse reporting off before Readline takes input again.
+-    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
++    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
+         printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+     fi
+     if [[ ${_nebula_native_preexec:-0} == 1 ]]; then
 ```
 
-**File**: `architecture/notes/pebrel_app/sync/2026-12-12-settings-snapshot-time.md` (added, +47/-0)
+**File**: `pebrel_app/res/shell/powershell.ps1` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,47 @@
-+# Use the settings file time when comparing local and remote preferences
-+
-+## Status
-+Accepted.
-+
-+## Context
-+The [sync client](../../../../pebrel_app/src/sync.rs) compares two snapshot
-+timestamps. Newer scalar and key binding values win. Previously, building
-+the local payload during a pull stamped it with the time of the read. Any
-+remote update from an earlier second lost even if local preferences had
-+not changed for days.
-+
-+## Evidence
-+An isolated Linux fixture set the remote timestamp to 1,700,000,000 and
-+varied the local file modification time by -60, 0 and +60 seconds relative
-+to it. Both snapshots set the same scalar and key combination to different
-+values. The old code chose the local values all three times. The existing
-+merge ordering calls for remote, remote and local respectively.
-+
-+## Decision
-+Read the modification time and text from the same open file. Use whole
-+Unix seconds to match the wire format. A missing file is empty at time
-+zero. Fail the read on a metadata or text error. Retain the remote tie
-+break, the timestamp assigned at upload and the retry rule for a
-+precondition failure.
-+
-+## Rejected alternatives
-+Always accepting the remote snapshot on pull would discard newer local
-+edits. A per-setting clock requires tracking deletions and new persistent
-+state across all writers.
-+
-+## Consequences
-+This is still a file-level comparison. A change to a machine-specific
-+preference also advances the file time. Clock skew between devices and
-+edits within one second cannot be distinguished by this format.
-+
-+## Validation
-+The timestamp regression passed all three orderings with real temporary
-+files. An offline fixture with no history also verified the local snapshot,
-+merged settings text, missing file and invalid UTF-8 handling.
-+
-+## Supersedes
-+None. See also [snapshot consistency](2026-12-12-local-input-consistency.md).
-+
-+## Revisit when
-+The payload tracks individual revisions or file changes independently
-+of the local filesystem clock.
+@@ -14,6 +14,9 @@ if (-not $ExecutionContext.SessionState.PSVariable.GetValue('global:PebrelUnixRe
+     function global:Write-PebrelUnixPrompt {
+         param($Succeeded, $ExitCode, $Rendered)
+         $code = if ($Succeeded) { 0 } elseif ($ExitCode) { $ExitCode } else { 1 }
++        if ($code -lt 0 -or ($code -gt 128 -and $code -le 192)) {
++            [Console]::Write("$([char]27)[?1000l$([char]27)[?1002l$([char]27)[?1003l$([char]27)[?1006l")
++        }
+         [Console]::Write("$([char]27)]133;D;$code$([char]7)")
+         [Console]::Write("$([char]27)]1337;SetUserVar=pebrel_shell=$global:PebrelShellToken$([char]7)")
+         if ($global:PebrelCompletionInputReady) {
 ```
 
-**File**: `pebrel_app/src/nebula_history.rs` (modified, +47/-29)
+**File**: `pebrel_app/res/shell/zshrc` (modified, +4/-0)
 ```diff
-@@ -76,10 +76,10 @@ struct HistoryRank {
-     position: u64,
- }
+@@ -57,6 +57,10 @@ _nebula_preexec() {
  
--fn ranked_commands<'a>(
--    candidates: impl Iterator<Item = (HistoryRank, &'a str)>,
-+fn ranked_commands<'a, Rank: Ord>(
-+    candidates: impl Iterator<Item = (Rank, &'a str)>,
-     limit: usize,
--) -> impl Iterator<Item = &'a str> {
-+) -> impl DoubleEndedIterator<Item = &'a str> {
-     let mut best = BinaryHeap::new();
-     for candidate in candidates {
-         if best.len() < limit {
-@@ -354,50 +354,68 @@ fn append(directory: &Path, scope: &HistoryScope, cmd: &str, cwd: &str) {
+ _nebula_precmd() {
+     local status_code=$?
++    # A killed TUI cannot turn mouse reporting off before ZLE takes input again.
++    if (( status_code > 128 && status_code <= 192 )) && [[ -t 1 ]]; then
++        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
++    fi
+     printf '\e]1337;SetUserVar=pebrel_shell=%s\a' "$__pebrel_shell_token"
+     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
+     if [[ ${_nebula_command_running:-0} == 1 ]]; then
+```
+
+**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +10/-790)
+```diff
+@@ -463,7 +463,12 @@ $global:NebulaPromptTemplate = {
+         if (-not $originalDollarQuestion) {
+             $nebExit = if ($null -ne $originalLastExitCode -and $originalLastExitCode -ne 0) { $originalLastExitCode } else { 1 }
+         }
+-        if ($outermost) { [Console]::Write("$e]133;D;$nebExit$([char]7)") }
++        if ($outermost) {
++            if ($nebExit -lt 0 -or ($nebExit -gt 128 -and $nebExit -le 192)) {
++                [Console]::Write("$e[?1000l$e[?1002l$e[?1003l$e[?1006l")
++            }
++            [Console]::Write("$e]133;D;$nebExit$([char]7)")
++        }
+         $useShellPrompt = -not (Get-NebulaBoolSetting 'powerline' $true)
+         if ($useShellPrompt -and $outermost) {
+             # Host output from the original function (including Write-Host) belongs inside the prompt.
+@@ -999,6 +1004,9 @@ __nebula_precmd() {
+     # PIPESTATUS 只剩下 local/assignment 的结果，而不是用户的管道结果。
+     NEBULA_CMD_STATUS=$? NEBULA_PIPE_STATUS=("${PIPESTATUS[@]}")
+     local cmd_status="$NEBULA_CMD_STATUS" end_ms=""
++    if (( cmd_status > 128 && cmd_status <= 192 )) && [[ -t 1 ]]; then
++        printf '\033[?1000l\033[?1002l\033[?1003l\033[?1006l'
++    fi
+     printf '\033]1337;SetUserVar=pebrel_shell=%s\007' "$__pebrel_shell_token"
+     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
  
- fn parse_record(category: &HistoryScope, line: &str) -> Option<(HistoryScope, String)> {
-     let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
--    let cmd = value.get("cmd")?.as_str()?.trim();
--    if cmd.is_empty() {
-+    let (file, cmd) = record_fields(&value)?;
-+    if file != category.file_name() {
-         return None;
-     }
--    // Only a missing scope denotes a legacy local record. A malformed scope
--    // must not turn a rejected remote entry into a local suggestion.
--    let record_scope = match value.get("scope") {
--        Some(scope) => Some(scope.as_str()?),
--        None => None,
--    };
--    let target = value.get("target").and_then(serde_json::Value::as_str).unwrap_or_default();
-     let scope = match category {
--        HistoryScope::Local if record_scope.is_none() => HistoryScope::Local,
--        HistoryScope::Wsl(_) if record_scope == Some("wsl") && !target.trim().is_empty() => {
--            HistoryScope::Wsl(target.to_owned())
-+        HistoryScope::Local => HistoryScope::Local,
-+        HistoryScope::Wsl(_) => HistoryScope::Wsl(normalize_identity(value["target"].as_str()?)),
-+        HistoryScope::Ssh(_) => {
-+            HistoryScope::Ssh(normalize_ssh_identity(value["target"].as_str()?))
-         },
--        HistoryScope::Ssh(_) if record_scope == Some("ssh") && !target.trim().is_empty() => {
--            HistoryScope::Ssh(target.to_owned())
--        },
--        _ => return None,
--    }
--    .normalized();
-+    };
-     Some((scope, cmd.to_owned()))
- }
- 
--pub(crate) fn record_category_file(line: &str) -> Option<&'static str> {
--    let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
--    if value.get("cmd")?.as_str()?.trim().is_empty() {
-+fn record_fields(value: &serde_json::Value) -> Option<(&'static str, &str)> {
-+    let cmd = value.get("cmd")?.as_str()?.trim();
-+    if cmd.is_empty() {
-         return None;
-     }
--    match value.get("scope") {
--        None => Some(LOCAL_HISTORY_FILE),
-+    // Only a missing scope denotes a legacy local record.
-+    let file = match value.get("scope") {
-+        None => LOCAL_HISTORY_FILE,
-         Some(scope) => {
-             let target = value.get("target")?.as_str()?.trim();
-             if target.is_empty() {
-                 return None;
-             }
-             match scope.as_str()? {
--                "wsl" => Some(WSL_HISTORY_FILE),
--                "ssh" => Some(SSH_HISTORY_FILE),
--                _ => None,
-+                "wsl" => WSL_HISTORY_FILE,
-+                "ssh" => SSH_HISTORY_FILE,
-+                _ => return None,
-             }
-         },
-+    };
-+    Some((file, cmd))
-+}
-+
-+fn sync_record(line: &str) -> Option<(&'static str, u64)> {
-+    // An imported record must survive a single JSONL append and reload.
-+    if line.contains('\n') {
-+        return None;
-     }
-+    let value = serde_json::from_str::<serde_json::Value>(line).ok()?;
-+    let (file, _) = record_fields(&value)?;
-+    Some((file, value["ts"].as_u64().unwrap_or(0)))
-+}
-+
-+pub(crate) fn record_category_file(line: &str) -> Option<&'static str> {
-+    sync_record(line).map(|(file, _)| file)
-+}
-+
-+/// Local rows must match their file. Merged packets have no source file.
-+pub(crate) fn newest_sync_records<'a>(
-+    lines: impl Iterator<Item = (Option<&'a str>, &'a str)>,
-+    limit: usize,
-+) -> Vec<String> {
-+    let candidates = lines.enumerate().filter_map(|(position, (source, line))| {
-+        let (file, timestamp) = sync_record(line)?;
-+        // A later submission wins ties, exactly as in a stable sort followed by a tail.
-+        source.is_none_or(|name| name == file).then_some(((timestamp, position), line))
-+    });
-+    ranked_commands(candidates, limit).rev().map(str::to_owned).collect()
+@@ -1206,792 +1214,4 @@ pub fn win32_string<S: AsRef<OsStr> + ?Sized>(value: &S) -> Vec<u16> {
  }
  
  #[cfg(test)]
+-mod test {
+-    mod bash_input;
+-    mod git_branch_encoding;
+-    mod provider_listing;
+-    use std::io::Write;
+-    use std::process::{Command, Stdio};
+-
+-    use crate::tty::windows::{
+-        NEBULA_BASH_RC, NEBULA_PROMPT_PS1, NebulaRuntimeSettings, NebulaShellExecutor,
+-        explicit_bash_integration_args, nebula_default_shell, nebula_find_bash,
+-        powershell_integration_args,
+-    };
+-    use crate::tty::{Options, Shell};
+-
+-    #[test]
+-    fn powershell_cat_defaults_to_utf8() {
+-        assert!(NEBULA_PROMPT_PS1.contains("PSDefaultParameterValues['Get-Content:Encoding']"));
+-    }
+-
+-    #[test]
+-    fn powershell_startup_uses_the_rust_http_proxy_marker() {
+-        assert!(NEBULA_PROMPT_PS1.contains("$env:PEBREL_HTTP_PROXY"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$PSVersionTable.PSEdition"));
+-        assert!(NEBULA_PROMPT_PS1.contains("[System.Net.WebRequest]::DefaultWebProxy"));
+-        assert!(NEBULA_PROMPT_PS1.contains("Invoke-WebRequest"));
+-        assert!(NEBULA_PROMPT_PS1.contains("${command}:Proxy"));
+-        assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_mode"));
+-        assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_url"));
+-    }
+-
+-    /// gpui keymap 在传统 VT 路径把 Ctrl+Backspace 编成 \x17（Ctrl+W）；
+-    /// 托管 PowerShell 必须把它绑到 BackwardKillWord，否则仍是单字符退格。
+-    #[test]
+-    fn powershell_ctrl_backspace_binds_backward_kill_word_in_the_managed_prompt() {
+-        assert!(
+-            NEBULA_PROMPT_PS1
+-                .contains("Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord")
+-        );
+-    }
+-
+-    #[test]
+-    fn powershell_prompt_preserves_previous_hooks_and_both_status_channels() {
+-        assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPrompt"));
+-        assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPSConsoleHostReadLine"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$originalDollarQuestion = $global:?"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$global:LASTEXITCODE = $originalLastExitCode"));
+-        assert!(NEBULA_PROMPT_PS1.contains("Write-Error '' -ErrorAction Ignore"));
+-        assert!(
+-            !NEBULA_PROMPT_PS1.contains("return $output"),
+-            "an early return would skip common $? restoration"
+-        );
+-    }
+-
+-    #[test]
+-    fn disabling_powerline_restores_the_shell_prompt_and_keeps_command_boundaries() {
+-        let prelude = format!("{PS_PRELUDE}\n$expected = (prompt) -join ''");
+-        for shell in ["powershell", "pwsh"] {
+-            run_powershell_case(shell, &prelude, include_str!("test/native_prompt.ps1"));
+-        }
+-    }
+-
+-    #[test]
+-    fn powershell_prompt_detects_a_user_prompt_by_its_body() {
+-        assert!(NEBULA_PROMPT_PS1.contains("function global:Test-NebulaUserPrompt"));
+-        assert!(
+-            NEBULA_PROMPT_PS1
+-                .contains("$body.Contains('$executionContext.SessionState.Path.CurrentLocation')"),
+-            "内置提示符的判据只能是函数体"
+-        );
+-        assert!(NEBULA_PROMPT_PS1.contains("$global:NebulaUserOwnsPrompt"));
+-        assert!(
+-            NEBULA_PROMPT_PS1.contains("Set-Item -Path function:global:prompt"),
+-            "prompt 被会话中途替换后必须能重新包回来"
+-        );
+-    }
+-
+-    #[test]
+-    fn powershell_reports_absolute_cwd_while_displaying_home_as_tilde() {
+-        assert!(NEBULA_PROMPT_PS1.contains("$cwd = (Get-Location).Path"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$loc = $cwd"));
+-        assert!(NEBULA_PROMPT_PS1.contains("$loc = '~' + $loc.Substring($hp.Length)"));
+-        assert!(NEBULA_PROMPT_PS1.conta
 ```
 
-**File**: `pebrel_app/src/sync.rs` (modified, +166/-65)
+**File**: `pebrel_terminal/src/tty/windows/test/mod.rs` (added, +779/-0)
 ```diff
-@@ -367,21 +367,25 @@ fn now_unix() -> u64 {
- }
+@@ -0,0 +1,779 @@
++mod bash_input;
++mod git_branch_encoding;
++mod provider_listing;
++use std::io::Write;
++use std::process::{Command, Stdio};
++
++use crate::tty::windows::{
++    NEBULA_BASH_RC, NEBULA_PROMPT_PS1, NebulaRuntimeSettings, NebulaShellExecutor,
++    explicit_bash_integration_args, nebula_default_shell, nebula_find_bash,
++    powershell_integration_args,
++};
++use crate::tty::{Options, Shell};
++
++#[test]
++fn powershell_cat_defaults_to_utf8() {
++    assert!(NEBULA_PROMPT_PS1.contains("PSDefaultParameterValues['Get-Content:Encoding']"));
++}
++
++#[test]
++fn powershell_startup_uses_the_rust_http_proxy_marker() {
++    assert!(NEBULA_PROMPT_PS1.contains("$env:PEBREL_HTTP_PROXY"));
++    assert!(NEBULA_PROMPT_PS1.contains("$PSVersionTable.PSEdition"));
++    assert!(NEBULA_PROMPT_PS1.contains("[System.Net.WebRequest]::DefaultWebProxy"));
++    assert!(NEBULA_PROMPT_PS1.contains("Invoke-WebRequest"));
++    assert!(NEBULA_PROMPT_PS1.contains("${command}:Proxy"));
++    assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_mode"));
++    assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_url"));
++}
++
++/// gpui keymap 在传统 VT 路径把 Ctrl+Backspace 编成 \x17（Ctrl+W）；
++/// 托管 PowerShell 必须把它绑到 BackwardKillWord，否则仍是单字符退格。
++#[test]
++fn powershell_ctrl_backspace_binds_backward_kill_word_in_the_managed_prompt() {
++    assert!(
++        NEBULA_PROMPT_PS1
++            .contains("Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord")
++    );
++}
++
++#[test]
++fn powershell_prompt_preserves_previous_hooks_and_both_status_channels() {
++    assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPrompt"));
++    assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPSConsoleHostReadLine"));
++    assert!(NEBULA_PROMPT_PS1.contains("$originalDollarQuestion = $global:?"));
++    assert!(NEBULA_PROMPT_PS1.contains("$global:LASTEXITCODE = $originalLastExitCode"));
++    assert!(NEBULA_PROMPT_PS1.contains("Write-Error '' -ErrorAction Ignore"));
++    assert!(
++        !NEBULA_PROMPT_PS1.contains("return $output"),
++        "an early return would skip common $? restoration"
++    );
++}
++
++#[test]
++fn disabling_powerline_restores_the_shell_prompt_and_keeps_command_boundaries() {
++    let prelude = format!("{PS_PRELUDE}\n$expected = (prompt) -join ''");
++    for shell in ["powershell", "pwsh"] {
++        run_powershell_case(shell, &prelude, include_str!("native_prompt.ps1"));
++    }
++}
++
++#[test]
++fn powershell_prompt_detects_a_user_prompt_by_its_body() {
++    assert!(NEBULA_PROMPT_PS1.contains("function global:Test-NebulaUserPrompt"));
++    assert!(
++        NEBULA_PROMPT_PS1
++            .contains("$body.Contains('$executionContext.SessionState.Path.CurrentLocation')"),
++        "内置提示符的判据只能是函数体"
++    );
++    assert!(NEBULA_PROMPT_PS1.contains("$global:NebulaUserOwnsPrompt"));
++    assert!(
++        NEBULA_PROMPT_PS1.contains("Set-Item -Path function:global:prompt"),
++        "prompt 被会话中途替换后必须能重新包回来"
++    );
++}
++
++#[test]
++fn powershell_reports_absolute_cwd_while_displaying_home_as_tilde() {
++    assert!(NEBULA_PROMPT_PS1.contains("$cwd = (Get-Location).Path"));
++    assert!(NEBULA_PROMPT_PS1.contains("$loc = $cwd"));
++    assert!(NEBULA_PROMPT_PS1.contains("$loc = '~' + $loc.Substring($hp.Length)"));
++    assert!(NEBULA_PROMPT_PS1.contains("NEBULA|$cwd|$branch"));
++    assert!(
++        !NEBULA_PROMPT_PS1.contains("NEBULA|$loc|$branch"),
++        "the display-only tilde path must not leak into cwd consumers"
++    );
++}
++
++#[test]
++fn disabling_powerline_keeps_the_complete_osc_lifecycle() {
++    let toggle = NEBULA_PROMPT_PS1
++        .find("Get-NebulaBoolSetting 'powerline'")
++        .expect("powerline visual branch");
++    let done = NEBULA_PROMPT_PS1.find("]133;D;").expect("OSC command done");
++    let prompt = NEBULA_PROMPT_PS1.find("]133;A").expect("prompt boundary");
++    let start = NEBULA_PROMPT_PS1[toggle..].find("]133;C").expect("OSC command start");
++
++    assert!(done < toggle, "command completion must not depend on the visual branch");
++    assert!(
++        prompt < toggle + start,
++        "the powerline-off prompt and ReadLine wrapper must both stay"
++    );
++}
++
++#[test]
++fn shell_integrations_share_the_portable_settings_override() {
++    for script in [NEBULA_PROMPT_PS1, NEBULA_BASH_RC] {
++        assert!(script.contains("PEBREL_CONFIG_DIR"));
++        assert!(script.contains("NEBULA_CONFIG_DIR"));
++        assert!(script.contains("pebrel_settings.txt"));
++        assert!(script.find("PEBREL_CONFIG_DIR") < script.find("NEBULA_CONFIG_DIR"));
++    }
++}
++
++#[test]
++fn shell_integrations_clear_stale_mouse_reporting_after_abnormal_exit() {
++    assert!(NEBULA_PROMPT_PS1.contains("$e[?1000l$e[?1002l$e[?1003l$e[?1006l"));
++    assert!(NEBULA_BASH_RC.contains(r"\033[?1000l\033[?1002l\033[?1003l\033[?1006l"));
++}
++
++#[test]
++fn explicit_powershell_keeps_existing_args_and_adds_only_integration() {
++    let script = std::path::Path::new(r"C:\Temp Folder\nebula_prompt.ps1");
++    let args = powershell_integration_args(vec!["-NoLogo".to_owned()], scri
+```
+
+**File**: `scripts/tests/test_shell_integration.py` (modified, +25/-5)
+```diff
+@@ -311,14 +311,34 @@ def test_bash_startup_can_replace_the_login_prompt_hook(self) -> None:
  
- /// 从 `nebula_settings.txt` 原文筛出同步集（历史另行读取）。
--pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPayload {
--    let mut settings = Vec::new();
--    let mut keybinds = Vec::new();
-+fn payload_from_settings_text(text: &str, modified: u64, history: Vec<String>) -> SyncPayload {
-+    // Match RawSettings' last entry, including an explicit empty value.
-+    let mut values = HashMap::new();
-     for line in text.lines() {
-         let Some((key, value)) = line.split_once('=') else { continue };
-         let key = key.trim();
--        if key == "keybind" {
--            if let Some((combo, action)) = value.split_once(':') {
--                keybinds.push((combo.trim().to_lowercase(), action.trim().to_owned()));
--            }
--        } else if SYNC_KEYS.contains(&key) {
--            settings.push((key.to_owned(), value.trim().to_owned()));
-+        if let Some(&name) = SYNC_KEYS.iter().find(|name| name.eq_ignore_ascii_case(key)) {
-+            values.insert(name, value.trim());
-         }
-     }
--    SyncPayload { modified: now_unix(), device: device_name(), settings, keybinds, history }
-+    let settings = SYNC_KEYS
-+        .iter()
-+        .filter_map(|&key| values.get(key).map(|&value| (key.to_owned(), value.to_owned())))
-+        .collect();
-+    let keybinds = pebrel_settings::keybind_pairs_from_text(text)
-+        .into_iter()
-+        .map(|(combo, action)| (combo.to_lowercase(), action))
-+        .collect();
-+    SyncPayload { modified, device: device_name(), settings, keybinds, history }
- }
+     def test_bash_clears_mouse_reporting_after_a_killed_foreground_command(self) -> None:
+         session = self.start("bash", "PROMPT_COMMAND='printf \"STATUS=%s_END\" \"$?\"'\n")
+-        output = session.command(r"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -KILL $$'""",
+-                                 b"\x1b]133;D;137\x07")
+         reset = b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l"
+-        self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
+-        self.assertIn(reset, output)
+-        self.assertLess(output.index(reset), output.index(b"STATUS=137_END"))
++        for sig, code in (("KILL", 137), ("TERM", 143)):
++            output = session.command(
++                rf"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -{sig} $$'""",
++                f"\x1b]133;D;{code}\x07".encode(),
++            )
++            self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
++            self.assertIn(reset, output)
++            self.assertLess(output.index(reset), output.index(f"STATUS={code}_END".encode()))
+         self.assertNotIn(reset, session.command("false", b"\x1b]133;D;1\x07"))
  
- fn payload_to_json(payload: &SyncPayload) -> Vec<u8> {
-@@ -412,18 +416,24 @@ fn payload_from_json(bytes: &[u8]) -> Result<SyncPayload, String> {
-         for (key, val) in map {
-             // 白名单在读取侧再过滤一次：远端旧版本或恶意包都不能借同步
-             // 写进机器相关键（shell=evil.exe 这类）。
--            if SYNC_KEYS.contains(&key.as_str()) {
--                if let Some(text) = val.as_str() {
--                    settings.push((key.clone(), text.to_owned()));
--                }
-+            if SYNC_KEYS.contains(&key.as_str())
-+                && let Some(text) = val.as_str()
-+                && !text.contains(['\r', '\n'])
-+            {
-+                settings.push((key.clone(), text.to_owned()));
-             }
-         }
-     }
-     let mut keybinds = Vec::new();
-     if let Some(list) = value["keybinds"].as_array() {
-         for entry in list {
--            if let (Some(combo), Some(action)) = (entry[0].as_str(), entry[1].as_str()) {
--                keybinds.push((combo.to_lowercase(), action.to_owned()));
-+            if let (Some(combo), Some(action)) = (entry[0].as_str(), entry[1].as_str())
-+                && !combo.contains(['\r', '\n', ':'])
-+                && !action.contains(['\r', '\n'])
-+                && !combo.trim().is_empty()
-+                && !action.trim().is_empty()
-+            {
-+                keybinds.push((combo.trim().to_lowercase(), action.trim().to_owned()));
-             }
-         }
-     }
-@@ -456,15 +466,9 @@ fn history_timestamp(line: &str) -> u64 {
- /// 历史整行去重并集，按 ts 升序（保 load 的 newest-last 语义），cap 取最新。
- fn merge_history(a: &[String], b: &[String]) -> Vec<String> {
-     let mut seen = HashSet::new();
--    let mut merged: Vec<(u64, String)> = Vec::new();
--    for line in a.iter().chain(b.iter()) {
--        if seen.insert(line) {
--            merged.push((history_timestamp(line), line.clone()));
--        }
--    }
--    merged.sort_by_key(|(ts, _)| *ts);
--    let start = merged.len().saturating_sub(HISTORY_SYNC_CAP);
--    merged[start..].iter().map(|(_, line)| line.clone()).collect()
-+    let unique =
-+        a.iter().chain(b).filter(|&line| seen.insert(line)).map(|line| (None, line.as_str()));
-+    crate::nebula_history::newest_sync_records(unique, HISTORY_SYNC_CAP)
- }
- 
- /// 类型感知合并（spec 003）。
-@@ -497,34 +501,10 @@ pub fn merge(local: &SyncPayload, remote: &SyncPayload) -> SyncPayload {
- /// 把合并结果写回 `nebula_settings.txt` 原文：白名单键行替换、`keybind=`
- /// 行整体重写，其余（shell、目录、字体……）原样保留。
- pub fn apply_to_settings_text(payload: &SyncPayload, current: &str) -> String {
--    let values: HashMap<&str, &str> =
--        payload.settings.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
--    let mut out = String::new();
--    for line in current.lines() {
--        match line.split_once('=') {
--            Some(("keybind", _)) => continue,
--            Some((key, _)) if values.contains_key(key.trim()) => {
--                out.push_str(&format!("{}={}\n", key.trim(), values[key.trim()]));
--            },
--            _ if line.trim().is_empty() => continue,
--            _ => {
--                out.push_str(line);
--                out.push('\n');
--            },
--        }
--    }
--    // 本地文件缺的白名单键（远端新增设置）追加到尾部。
--    let existing: Vec<&str> =
--        current.lines().filter_map(|l| l.split_once('=').map(|(k, _)| k.trim())).collect();
--    for (key, value) in &payload.settings {
--        if !existing.contains(&key.as_str()) {
--            o
++    def test_zsh_clears_mouse_reporting_after_a_killed_foreground_command(self) -> None:
++        session = self.start(
++            "zsh",
++            "autoload -Uz add-zsh-hook\n_user_precmd() { printf 'STATUS=%s_END' \"$?\"; }\n"
++            "add-zsh-hook precmd _user_precmd\n",
++        )
++        reset = b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l"
++        for sig, code in (("KILL", 137), ("TERM", 143)):
++            output = session.command(
++                rf"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -{sig} $$'""",
++                f"STATUS={code}_END".encode(),
++            )
++            self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
++            self.assertIn(reset, output)
++            self.assertLess(output.index(reset), output.index(f"STATUS={code}_END".encode()))
++        self.assertNotIn(reset, session.command("false", b"STATUS=1_END"))
++
+     def test_bash_does_not_replace_user_debug_trap(self) -> None:
+         session = self.start("bash", "trap 'printf USER_DEBUG' DEBUG\n")
+         session.command("trap -p DEBUG", b"trap -- 'printf USER_DEBUG' DEBUG")
 ```
 
 ---
 
-### Incident Patch 3: `c6a55f7c` (2026-12-12)
-**Commit Message**: fix(sync): compare local preference edits by file time instead of read time
+### Incident Patch 3: `d573672c` (2026-12-14)
+**Commit Message**: fix(agents): emit SessionIdentityChanged when clearing exited foreground agents
 
-**File**: `architecture/notes/pebrel_app/sync/2026-12-12-settings-snapshot-time.md` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+# Use the settings file time when comparing local and remote preferences
-+
-+## Status
-+Accepted.
-+
-+## Context
-+The [sync client](../../../../pebrel_app/src/sync.rs) compares two snapshot
-+timestamps. Newer scalar and key binding values win. Previously, building
-+the local payload during a pull stamped it with the time of the read. Any
-+remote update from an earlier second lost even if local preferences had
-+not changed for days.
-+
-+## Evidence
-+An isolated Linux fixture set the remote timestamp to 1,700,000,000 and
-+varied the local file modification time by -60, 0 and +60 seconds relative
-+to it. Both snapshots set the same scalar and key combination to different
-+values. The old code chose the local values all three times. The existing
-+merge ordering calls for remote, remote and local respectively.
-+
-+## Decision
-+Read the modification time and text from the same open file. Use whole
-+Unix seconds to match the wire format. A missing file is empty at time
-+zero. Fail the read on a metadata or text error. Retain the remote tie
-+break, the timestamp assigned at upload and the retry rule for a
-+precondition failure.
-+
-+## Rejected alternatives
-+Always accepting the remote snapshot on pull would discard newer local
-+edits. A per-setting clock requires tracking deletions and new persistent
-+state across all writers.
-+
-+## Consequences
-+This is still a file-level comparison. A change to a machine-specific
-+preference also advances the file time. Clock skew between devices and
-+edits within one second cannot be distinguished by this format.
-+
-+## Validation
-+The timestamp regression passed all three orderings with real temporary
-+files. An offline fixture with no history also verified the local snapshot,
-+merged settings text, missing file and invalid UTF-8 handling.
-+
-+## Supersedes
-+None. See also [snapshot consistency](2026-12-12-local-input-consistency.md).
-+
-+## Revisit when
-+The payload tracks individual revisions or file changes independently
-+of the local filesystem clock.
-```
+Previously handle_ai_hook confirmed recovery.target even on AiHookKind::SessionEnd
+before calling clear_foreground_agent_state, and clear_foreground_agent_state
+never emitted TerminalViewEvent::SessionIdentityChanged. As a result, neither
+SessionEnd hooks nor OSC 133;D command completion triggered a session.json
+checkpoint to clear the exited agent identity.
 
-**File**: `pebrel_app/src/sync.rs` (modified, +45/-8)
+Skip recovery.confirm on SessionEnd and emit SessionIdentityChanged whenever
+clear_foreground_agent_state changes session_agent().
+
+Refs #434
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/activity_tests.rs` (modified, +58/-0)
 ```diff
-@@ -367,7 +367,7 @@ fn now_unix() -> u64 {
+@@ -48,6 +48,64 @@ fn wsl_claude_session_end_without_shell_markers_clears_the_saved_agent(cx: &mut
+     });
  }
  
- /// 从 `nebula_settings.txt` 原文筛出同步集（历史另行读取）。
--pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPayload {
-+fn payload_from_settings_text(text: &str, modified: u64, history: Vec<String>) -> SyncPayload {
-     // Match RawSettings' last entry, including an explicit empty value.
-     let mut values = HashMap::new();
-     for line in text.lines() {
-@@ -385,7 +385,7 @@ pub fn payload_from_settings_text(text: &str, history: Vec<String>) -> SyncPaylo
-         .into_iter()
-         .map(|(combo, action)| (combo.to_lowercase(), action))
-         .collect();
--    SyncPayload { modified: now_unix(), device: device_name(), settings, keybinds, history }
-+    SyncPayload { modified, device: device_name(), settings, keybinds, history }
- }
- 
- fn payload_to_json(payload: &SyncPayload) -> Vec<u8> {
-@@ -525,6 +525,20 @@ fn read_local_text(path: &std::path::Path) -> Result<String, String> {
-     }
- }
- 
-+/// Reading preferences is not a local edit. Use the same open file for the
-+/// timestamp and the text, even if the path is replaced during the read.
-+fn read_settings_snapshot(path: &std::path::Path) -> Result<(String, u64), String> {
-+    let error = |err: std::io::Error| format!("读取同步文件失败：{}：{err}", path.display());
-+    let file = match std::fs::File::open(path) {
-+        Ok(file) => file,
-+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok((String::new(), 0)),
-+        Err(err) => return Err(error(err)),
-+    };
-+    let modified = file.metadata().and_then(|meta| meta.modified()).map_err(error)?;
-+    let text = std::io::read_to_string(file).map_err(error)?;
-+    Ok((text, modified.duration_since(UNIX_EPOCH).unwrap_or_default().as_secs()))
++#[gpui::test]
++fn exiting_foreground_agent_emits_session_identity_changed_for_checkpoint(cx: &mut TestAppContext) {
++    use std::cell::Cell;
++    use std::rc::Rc;
++
++    let (view, window, _) = open(cx);
++    let identity_events = Rc::new(Cell::new(0usize));
++    let observed = identity_events.clone();
++    let _subscription = view.update(window, |_, cx| {
++        cx.subscribe(&view, move |_, _, event, _| {
++            if matches!(event, TerminalViewEvent::SessionIdentityChanged) {
++                observed.set(observed.get() + 1);
++            }
++        })
++    });
++
++    view.update(window, |view, cx| {
++        view.suggest.suggest_env =
++            crate::display::SuggestEnv::Wsl { distro: "session-end-434".into() };
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionStart", "434:2", 1), cx));
++        assert!(view.session_agent().is_some());
++    });
++    cx.run_until_parked();
++    let after_start = identity_events.get();
++    assert!(after_start >= 1, "starting an agent must checkpoint its session identity");
++
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionEnd", "434:2", 2), cx));
++        assert!(view.session_agent().is_none());
++    });
++    cx.run_until_parked();
++    assert!(
++        identity_events.get() > after_start,
++        "SessionEnd must emit SessionIdentityChanged so session.json clears the exited agent"
++    );
++
++    let before_command_done = identity_events.get();
++    view.update(window, |view, cx| {
++        assert!(view.handle_ai_hook(&remote_hook("cmd-done", "SessionStart", "434:3", 1), cx));
++    });
++    cx.run_until_parked();
++    let after_second_start = identity_events.get();
++    assert!(after_second_start > before_command_done);
++
++    view.update(window, |view, cx| {
++        view.process_event(
++            TermEvent::CommandDone { exit_code: Some(0), empty_prompt_zone: false },
++            cx,
++        );
++        assert!(view.session_agent().is_none());
++    });
++    cx.run_until_parked();
++    assert!(
++        identity_events.get() > after_second_start,
++        "CommandDone clearing an agent must emit SessionIdentityChanged"
++    );
 +}
 +
- fn read_history_files() -> Result<Vec<(&'static str, String)>, String> {
-     crate::nebula_history::history_file_names()
-         .into_iter()
-@@ -668,8 +682,8 @@ pub struct SyncOutcome {
- }
- 
- fn local_payload() -> Result<(SyncPayload, String), String> {
--    let text = read_local_text(&settings_file_path())?;
--    let payload = payload_from_settings_text(&text, history_tail(&read_history_files()?));
-+    let (text, modified) = read_settings_snapshot(&settings_file_path())?;
-+    let payload = payload_from_settings_text(&text, modified, history_tail(&read_history_files()?));
-     Ok((payload, text))
- }
- 
-@@ -808,7 +822,7 @@ mod tests {
-     #[test]
-     fn payload_respects_whitelist() {
-         let text = "theme=nebula-dark\nshell=pwsh\nstartup_directory=C:\\x\nfont_family=Maple\nsaved_hosts=root@10.0.0.1\nkeybind=ctrl+shift+t:CreateNewTab\nopacity=0.95\n";
--        let payload = payload_from_settings_text(text, Vec::new());
-+        let payload = payload_from_settings_text(text, 1, Vec::new());
-         let keys: Vec<&str> = payload.settings.iter().map(|(k, _)| k.as_str()).collect();
-         assert!(keys.contains(&"theme"));
-         assert!(keys.contains(&"opacity"));
-@@ -825,8 +839,7 @@ mod tests {
-     fn sync_uses_the_effective_scalar_and_replaces_all_keybind_spellings_once() {
-         let current = "# keep\nshell=pwsh\n\ntheme=old\n THEME = recent\nopacity=1\nOpacity=\n\
-                        keybind = F1:First\n KEYBIND = F2:Second\nkeybind=:invalid\n";
--        let mut local = payload_from_settings_text(current, Vec::new());
--        local.modified = 1;
-+        let local = payload_from_settings_text(current, 1, Vec::new());
-         let exported = payload_from_json(&payload_to_json(&local)).unwrap();
-         let effective = pebrel_settings::RawSettings::from_text(current);
-         assert_eq!(exported.settings.len(), 2);
-@@ -941,6 +954,30 @@ mod tests {
-         );
+ #[gpui::test]
+ fn runtime_attention_details_track_hook_requests_and_disappear_after_resolution(
+     cx: &mut TestAppContext,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +3/-1)
+```diff
+@@ -119,7 +119,9 @@ impl TerminalView {
+                 event.source == "pi" && event.kind != AiHookKind::SessionEnd,
+             );
+         }
+-        if let Some(target) = target {
++        if event.kind != AiHookKind::SessionEnd
++            && let Some(target) = target
++        {
+             let previous = self.recovery.target.clone();
+             self.recovery.confirm(target);
+             if previous != self.recovery.target {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +4/-0)
+```diff
+@@ -170,6 +170,7 @@ impl TerminalView {
+     /// the primary edge; the cached-prompt path calls the same reset so the two
+     /// lifecycle routes cannot drift apart.
+     pub(super) fn clear_foreground_agent_state(&mut self, cx: &mut Context<Self>) -> bool {
++        let previous_identity = self.session_agent();
+         if let Some(session) = &self.session {
+             session.term.lock().set_redraw_anchor_enabled(false);
+         }
+@@ -208,6 +209,9 @@ impl TerminalView {
+         self.suggest.pending_command_prompt = None;
+         self.awaiting_input = false;
+         self.sync_program_progress(cx);
++        if self.session_agent() != previous_identity {
++            cx.emit(TerminalViewEvent::SessionIdentityChanged);
++        }
+         title_changed
      }
  
-+    #[test]
-+    fn reading_settings_does_not_make_older_preferences_win_a_merge() {
-+        let directory = tempfile::tempdir().unwrap();
-+        let path = directory.path().join("settings.txt");
-+        assert_eq!(read_settings_snapshot(&path).unwrap(), (String::new(), 0));
-+        let at = 1_700_000_000;
-+        let remote = payload_from_settings_text("theme=remote\nkeybind=F1:remote\n", at, vec![]);
-+        for (modified, expected) in [(at - 60, "remote"), (at, "remote"), (at + 60, "local")] {
-+            std::fs::write(&path, "theme=local\nkeybind=F1:local\n").unwrap();
-+            std::fs::File::options()
-+                .write(true)
-+                .open(&path)
-+                .unwrap()
-+                .set_modified(UNIX_EPOCH + Duration::from_secs(modified))
-+                .unwrap();
-+            let (text, timestamp) = read_settings_snapshot(&path).unwrap();
-+            assert_eq!(timestamp, modified);
-+            let local = payload_from_settings_text(&text, timestamp, vec![]);
-+            let merged = merge(&local, &remote);
-+            assert_eq!(merged.settings[0].1, expected);
-+            assert_eq!(merged.keybinds[0].1, expected);
-+        }
-+    }
-+
-     #[test]
-     fn sync_rejects_unreadable_inputs_and_changed_settings_before_writing() {
-         const CHILD:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1264** (2026-12-12): perf(completion): 按需加载命令历史并减少索引和评分分配 (@Kuddev)
-- **PR #1262** (2026-12-12): fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记录 (@Kuddev)
-- **PR #1261** (2026-12-12): perf(terminal): 保留历史压缩状态并减少 Agent 状态采样分配 (@Kuddev)
-- **PR #1260** (2026-12-12): perf(startup): 复用启动设置并固定同一交接请求的窗口策略 (@Kuddev)
-- **PR #1259** (2026-12-12): perf(terminal): 合并重复光标通知并取消隐藏标签的定时任务 (@Kuddev)
-- **PR #1258** (2026-12-12): perf(terminal): 减少调整列宽与重绘定位时的历史遍历分配 (@Kuddev)
+- **PR #1281** (2026-12-14): Polish close confirmation dialogs and fix backup card corner layering (@Kuddev)
+- **PR #1280** (2026-12-14): fix: resolve verified reflow, selection contrast, agent session cleanup, and shell mouse-reset bugs (@Kuddev)
+- **PR #1277** (2026-12-14): Record Pebrel 2.6.81 and its verified package checksums (@Kuddev)
+- **PR #1276** (2026-12-14): Check the installed macOS app locale independently of login profiles (@Kuddev)
+- **PR #1275** (2026-12-14): Fix light settings opacity, macOS tab spacing and stale shell selection (@Kuddev)
+- **PR #1274** (2026-12-14): 恢复侧栏选中样式、分组菜单、标签图标和居中标题栏 (@Kuddev)
 
 ---
 
@@ -2234,68 +2241,31 @@ fix(sync): 按有效设置与修改时间合并，先校验历史再取最新记
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. terminal): retry transient lock contention during hidden scrollback compaction
+## X. Empirical Invariant Guard in bashrc
 
 **RULE**:
-When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pebrel_app/res/shell/bashrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0dfa539f`: terminal): retry transient lock contention during hidden scrollback compaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `663521cf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-12-hidden-history-contention.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/res/shell/bashrc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Retry transient contention during hidden history compaction
-
-## Status
-
-Accepted.
-
-## Context
-
-A hidden terminal schedules one background pass after the configured sleep
-interval. The worker uses a weak reference and never waits for the PTY lock.
-
-## Evidence
-
-If another task owned the lock at the deadline, the pass ended before
-compacting any row. A wakeup during the pass could not schedule another one,
-and a quiet terminal might never receive a subsequent wakeup.
-
-## Decision
-
-The [scheduler](../../../../../../pebrel_app/src/gpui_shell/terminal/view.rs)
-allows three extra nonblocking attempts per pass. A miss leaves the row
-offset unchanged and reuses the two-millisecond delay between batches.
-Never keep a terminal reference or a guard across that delay.
-
-## Rejected alternatives
-
-Waiting on the mutex could interfere with input or outlive the pane. Resetting
-the retry budget after every batch would multiply retries by history size.
-
-## Consequences
-
-Each pass can schedule at most three extra timers, independent of scrollback
-size. Persistent contention still yields to the busy terminal. Visibility
-changes and cancellation use the existing task owner.
-
-## Validation
-
-The [simula
+    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0dfa539f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `663521cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
