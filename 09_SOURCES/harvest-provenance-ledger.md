@@ -18931,3 +18931,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-14T12:41:43.831Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `63897bf6` | Multi-dimensional audit evidence | 2026-12-14T12:41:50.896Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6a4b92dd` | Multi-dimensional audit evidence | 2026-12-14T12:42:00.364Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-14T12:59:02.293Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-14T12:59:05.101Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `5c6a5c87` | Multi-dimensional audit evidence | 2026-12-14T12:59:15.481Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `9b33dd79` | Multi-dimensional audit evidence | 2026-12-14T12:59:20.550Z |
+| `learn-dom-d-14af18d0` | `project://hf-deepseek-ai-deepseek-v4.1-flash-1214` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md` | 2026-12-14T13:00:02.545Z |

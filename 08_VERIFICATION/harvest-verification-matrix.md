@@ -18898,3 +18898,8 @@
 | `CYCLE-20261214-HYMP` | `2026-12-14T12:41:43.825Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`45b3171f...`) |
 | `CYCLE-20261214-I42Y` | `2026-12-14T12:41:50.890Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13991` | Yes (`6078543d...`) |
 | `CYCLE-20261214-IBDY` | `2026-12-14T12:42:00.358Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13992` | Yes (`ecc446f4...`) |
+| `CYCLE-20261214-47WV` | `2026-12-14T12:59:02.287Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md` | Yes (`e446c9b1...`) |
+| `CYCLE-20261214-4A2V` | `2026-12-14T12:59:05.095Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`c7f6008f...`) |
+| `CYCLE-20261214-4I37` | `2026-12-14T12:59:15.475Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13993` | Yes (`c9a83421...`) |
+| `CYCLE-20261214-4M01` | `2026-12-14T12:59:20.545Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13994` | Yes (`fd7e97d4...`) |
+| `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T13:00:02.545Z` | `hf-deepseek-ai-deepseek-v4.1-flash-1214` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-14AF18D0` [Domain D] | Yes (`3e6f58cb...`) |

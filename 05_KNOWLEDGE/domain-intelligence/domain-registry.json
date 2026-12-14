@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T12:42:08.145Z",
-  "total_records": 4073,
+  "last_updated": "2026-12-14T13:00:08.295Z",
+  "total_records": 4076,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1362,
+      "total": 1365,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1477,7 +1477,10 @@
         "DOM-D-72D0B4C0",
         "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
         "DOM-D-A093821F",
-        "DOM-D-8BD893A5"
+        "DOM-D-8BD893A5",
+        "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari",
+        "DOM-D-14AF18D0",
+        "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning"
       ]
     },
     "E": {
@@ -10282,10 +10285,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "c5b4b089c6440d9e075c7f60bf6a4b4126f9ed7aa9a3d3867da92e5cb8201299",
-      "created_at": "2026-12-14T05:40:45.381Z"
+      "content_hash": "5610b3503e1756540d3b03d6ccfe587f6e6b733209f9f0f5848cf634da3a93e5",
+      "created_at": "2026-12-14T12:59:21.395Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -21098,8 +21101,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-learnings-research-knowledge-int.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
-      "content_hash": "467f01fd040f4d2bc98dc3c5a871220b97a497a4884f6eb414cf44e3540afdb0",
-      "created_at": "2026-12-12T16:42:47.637Z"
+      "content_hash": "23cf00f37c7a1fe53e307e52842d8b95148f2466225ba7183f21a3a1544ff109",
+      "created_at": "2026-12-14T13:00:05.856Z"
     },
     "DOM-D-F32FC521": {
       "record_id": "DOM-D-F32FC521",
@@ -26895,8 +26898,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "6d3fce314df1c72e68c05e8bad60496a966457f1f1612e7a5862715534713ed4",
-      "created_at": "2026-12-13T12:38:44.449Z"
+      "content_hash": "1576c0cbbc32dfa414cf032ba04e93f7b41def2c17c9f3d01631b901877e1c78",
+      "created_at": "2026-12-14T12:59:16.360Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -26913,8 +26916,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "c848f7412057083b9435d83e0f069d31d1aa749ec6345584191a5a5c009fbb05",
-      "created_at": "2026-12-13T12:38:53.819Z"
+      "content_hash": "b744698ac916f65bcea16f5d0d293c2d267b8c9c26f26ef872d03278eabb0d19",
+      "created_at": "2026-12-14T13:00:08.295Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -35467,8 +35470,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-research-knowledge-intelligence-.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "content_hash": "2655b3ebacc0cb9a3f449d8e6321ab81900d0579610316d9fe161261ef3b4711",
-      "created_at": "2026-12-12T16:42:26.124Z"
+      "content_hash": "4434b1e35cda155a6c7387cc0af86166ecfa71279bbc9d18bd47dad306734488",
+      "created_at": "2026-12-14T12:59:05.560Z"
     },
     "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants",
@@ -72316,6 +72319,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-14T12:25:04.723Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1214 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1214-research-knowledge-intelligence-deepseek.md",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "content_hash": "de3e4663639268380736ca7f2b502198968655e93df6063b7578891f5fe92c30",
+      "created_at": "2026-12-14T12:59:02.792Z"
+    },
+    "DOM-D-14AF18D0": {
+      "record_id": "DOM-D-14AF18D0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214))  \n> **Source Version**: `hf-deepseek-",
+      "content_hash": "3e6f58cbc18be8e40d52359ab76c8a3a4608acac368d242fe2c72d1be22316d4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md`  \n> **Source**: huggingface ([",
+      "provenance": {
+        "source_uri": "project://hf-deepseek-ai-deepseek-v4.1-flash-1214/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-14T12:59:24.930Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-deepseek-ai-deepseek-v4.1-flash-1214)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-deepseek-ai-deepseek-v4.1-flash-1214"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-14T13:00:02.460Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1214-learnings-research-knowledge-intelligenc.md",
+      "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings",
+      "content_hash": "23ec3c813cd9ad1c8223d0bdc4ea5869a0549aa2d48ce0addba3af864dc6ff20",
+      "created_at": "2026-12-14T13:00:03.286Z"
     }
   }
 }

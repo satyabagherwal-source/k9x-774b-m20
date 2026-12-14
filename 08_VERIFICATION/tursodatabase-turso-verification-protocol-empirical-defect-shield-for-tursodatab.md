@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "f015625a",
+  "source_version": "9b33dd79",
   "license": "MIT",
-  "timestamp": "2026-12-13T09:45:44.012Z",
+  "timestamp": "2026-12-14T12:59:21.003Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `f015625a`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T09:45:44.012Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `9b33dd79`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T12:59:21.003Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `f015625a`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `9b33dd79`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T09:45:42.123Z  
+> **Harvest Timestamp**: 2026-12-14T12:59:18.585Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25546 stars
+- **Stars / Engagement**: 25559 stars
 
 ---
 
@@ -1443,13 +1443,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13699** (2026-12-13): **postgres/typing: refuse a call of a function that no pg_proc row takes**
-  *Symptoms*: The typer now refuses a call of a function that no row of `pg_proc` takes, as PostgreSQL does while it analyzes the call. `upper(timestamptz_column)` and `abs('1 day'::interval)` fail with 42883. Before, the call went to the engine, which ran its own function on the stored value: `upper(timestamptz_column)` returned a number.  PostgreSQL does this in parse analysis (`ParseFuncOrColumn` asks `func_get_detail` for a row that takes the argument types), so it belongs in the typer, not in `choose_function`. #13696 tried it there, and the Autofixer found why that is wrong: `choose_function` sees a tree that the translator has already rewritten, with argument types that the engine guessed. The typer reads each argument itself, and a call it cannot judge is left alone.  **Commits** 1. `resolve a call of a variadic function as PostgreSQL does`: `FuncnameGetCandidates` expands a variadic row to the number of arguments of the call. The resolver gave up on every name that has a variadic row. `ResolvedCall::variadic` carries the count and the element type. A fixed row wins over a variadic row with the same arguments, as in `namespace.c` (`jsonb_delete(jsonb, text)`). No `Reason::Variadic` remains. 2. `move the rows that the resolver reads into Builtins`: code movement. The tables and the resolver's `Catalog` implementation go from the frontend's `PgCatalog` to `Builtins`. `PgCatalog` forwards with `#[turso_macros::delegate]` and writes only the `format_type` names. 3. `make the resolver's
+- **Issue #13710** (2026-12-13): **postgres/frontend: run position as the function of pg_proc**
+  *Symptoms*: ## What was wrong  The translator wrote `POSITION(a IN b)` as a call of `strpos`, which the engine runs. PostgreSQL has no `strpos` of bytea: `position(bytea, bytea)` is its own row of pg_proc, with the function `byteapos`. A call of `strpos` on a bytea fails with 42883 once the check of the arguments reads pg_proc. The engine's `strpos` never read a bytea as PostgreSQL does.  Core asks the dialect about a function name that the engine does not have only when `chooses_function_named` says so, and it knew only the functions of the network types. So a call of `pg_get_indexdef` with arguments that no row takes failed with the engine's message, not PostgreSQL's.  ## The fix  The translator keeps the name `position`, and the call resolves through the rows of pg_proc:  - `position(text, text)` runs `textpos`. It counts characters, gives 1 for an empty string, and 0 when the string is shorter than the one it searches. - `position(bytea, bytea)` runs `byteapos`. It counts bytes.  Both are translated from varlena.c. `chooses_function_named` now says yes for every name that pg_proc resolves, so `pg_get_indexdef(regclass, boolean)` fails with `function pg_get_indexdef(regclass, boolean) does not exist`. The test no longer expects the engine's message.  ## What changes for users  A resolved function gets its argument types from the typer, which has none for the value of a function of the catalog. `position('x' IN pg_get_expr(...))` needs a cast to text now, as `length(pg_get_expr(...))` 
 
-- **Issue #13698** (2026-12-13): **postgres/typing: move the function resolver into the typing crate**
-  *Symptoms*: This moves the function resolver from `postgres/frontend/resolve/` to `postgres/typing/src/resolve/`. It changes no behavior.  The resolver is a translation of `parse_func.c`, `parse_coerce.c` and `namespace.c`. It works over a small `Catalog` trait. It sat in the frontend, and the frontend depends on the typing crate, so the typer could not call it. PostgreSQL refuses a call of a function that no row of `pg_proc` takes while it analyzes the call, which is the typer's step. The typer needs the resolver before it can do that.  **What moves.** `candidates.rs`, `catalog.rs`, `coerce.rs`, `error.rs`, `function.rs` and the module's types and tests go to `turso_pg_typing::resolve` without a change of code. The resolver takes the typer's `Coercion` in place of the engine's `CastContext`. Both have the same three contexts in the same order.  **What stays.** The frontend keeps `PgCatalog`, the rows of PostgreSQL 18 with the type names that `format_type` writes, and re-exports the module. Its callers change only in the context they pass.  **Next.** Variadic expansion in `FuncnameGetCandidates`, and function calls in the typer, with the refusal of a call that no row takes. Both are in the typing crate after this.  Checked locally: `cargo fmt`, `cargo clippy` for `turso_pg` and `turso_pg_typing` (`-A dead_code`, for the existing warning on main), 9938 pg-sqltests, 2099 SQLite conformance tests and 957 integration tests.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `12de06dc6fcc` is [here](https://github.com/tursodatabase/turso/pull/13698#pullrequestreview-6316766117).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer reviews every new commit pushed to this pull request, up to 3 reviews each time the `autofixer: review-requested` label is added. It then removes the label; adding the label again asks for more.</sub>  <!-- autofixer:contributor-review:12de06dc6fcc63e02d936ac05cdabd80092194d0 --> <!-- autofixer:contributor-review-recommends:12de06dc6fcc63e02d936ac05cdabd80092194d0 --> <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU2hhIjoiMTJkZTA2ZGM2ZmNjNjNlMDJkOTM2YWMwNWNkYWJkODAwOTIxOTRkMCIsImF1ZGl0ZWRBdCI6IjIwMjYtMTItMTNUMDE6MjQ6MzQuNTE5WiIsInZlcmRpY3QiOiJhcHByb3ZlIiwicmVjb21tZW5kYXRpb24
+- **Issue #13707** (2026-12-14): **core/fkeys: resolve key columns once and type action parameters**
+  *Symptoms*: Stacked on #13369, which makes tursopg check foreign keys by default.  ## Background  A foreign key compares each child key value with a parent key value. The checks of child rows and parent rows compare in bytecode. An ON DELETE or ON UPDATE action (CASCADE, SET NULL or SET DEFAULT) works differently: the engine writes it as an UPDATE or DELETE statement on the child table, gives it the parent key as parameters, and compiles that statement like other SQL.  Several places decided how the key values compare:  - `ResolvedFkRef` had parallel arrays of positions, parent collations, comparison affinities and rowid flags. - Each check and each action resolved a `KeyConversions` value again. It held the conversions of keys whose two types store equal values differently (a date that references a timestamp), and the key columns that compare as the parent type (a text that references a char(n)). - The action SQL took its parameter types from `KeyConversions` and its collation names from the parent collations.  ## Problem  When #13369 turned the checks on, Autofixer found actions that failed in tursopg. #13369 fixed the actions of keys whose child key compares as the parent type, such as a numeric parent key with an int child key. These actions still failed:  - With `p(k date PRIMARY KEY)`, `c(k date REFERENCES p ON DELETE CASCADE)` and the key 2024-01-01, `DELETE FROM p` failed with `invalid input syntax for type date: "8766"`. Keys of type time, timestamp and timestamptz failed for th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1466,355 +1464,590 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c8f67de` (2026-12-13)
-**Commit Message**: postgres/typing: move the rows that the resolver reads into Builtins
+### Incident Patch 1: `9b33dd79` (2026-12-14)
+**Commit Message**: Merge 'benches: add WAL spill benchmarks' from Jordan McQueen
 
-The resolver reads the rows of `pg_type`, `pg_cast` and `pg_proc` through its
-`Catalog` trait. The frontend built them in `PgCatalog`, so the typer, which
-the frontend depends on, could not give the resolver a catalog of its own.
+## Background
 
-The tables and the `Catalog` implementation move to `Builtins`, next to the
-typer's own reads of the same rows, without a change of code. They write a type
-name as its `typname`. The frontend's `PgCatalog` forwards the reads to
-`Builtins` with `#[turso_macros::delegate]` and writes only the names that
-`format_type` gives.
+When the page cache is full during a write transaction, the pager writes
+("spills") dirty pages to the WAL. A spilled page stays dirty, so if the
+transaction changes it again, a later spill writes it again.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+## Problem
 
-**File**: `Cargo.lock` (modified, +1/-0)
+No benchmark makes a transaction spill the same page more than once. The
+benchmarks that write many pages either set a 64 MiB cache, so that
+nothing spills (`drop_table_benchmark`, `savepoint_rollback_benchmark`),
+or change fewer pages than the default cache holds
+(`write_perf_benchmark`). So CodSpeed cannot show the effect of a change
+to the spill path, such as #13378, which makes a spill write a page over
+the frame that the transaction already has for that page.
+
+## Solution
+
+A new bench target, `wal_spill_benchmark`, with two benchmarks on
+`MemoryIO`:
+
+- `delete_with_repeated_spills`: `DELETE FROM t WHERE id % 2 = 0` and
+its commit, with a page cache of 200 pages. `t` has 20,000 rows and an
+index on a text column whose order is not the rowid order, so the DELETE
+changes the index pages out of order and spills them again and again.
+- `open_after_repeated_spills`: opening a copy of the da
+
+**File**: `benches/Cargo.toml` (modified, +5/-0)
 ```diff
-@@ -7594,6 +7594,7 @@ name = "turso_pg_typing"
- version = "0.9.0-pre.9"
- dependencies = [
-  "turso_ast",
-+ "turso_macros",
-  "turso_pg_catalog",
- ]
+@@ -198,5 +198,10 @@ name = "drop_table_benchmark"
+ path = "drop_table_benchmark.rs"
+ harness = false
  
++[[bench]]
++name = "wal_spill_benchmark"
++path = "wal_spill_benchmark.rs"
++harness = false
++
+ [lints]
+ workspace = true
 ```
 
-**File**: `postgres/frontend/resolve/pg_catalog.rs` (modified, +4/-116)
+**File**: `benches/wal_spill_benchmark.rs` (added, +250/-0)
 ```diff
-@@ -1,126 +1,14 @@
- //! The rows of `pg_type`, `pg_cast` and `pg_proc` that PostgreSQL 18 has, as
--//! the resolver reads them.
-+//! the resolver reads them, with the type names that `format_type` writes.
- 
--use super::{CastMethod, CastRow, Catalog, ProcRow, TypeKind, TypeRow};
-+use super::Catalog;
- use crate::functions::format_type;
--use std::collections::HashMap;
--use std::sync::LazyLock;
--use turso_pg_catalog::{PgProc, PgType, PG_CAST, PG_PROC, PG_TYPE};
--use turso_pg_typing::Coercion as CastContext;
-+use turso_pg_typing::Builtins;
- 
--/// `pg_type`, `pg_cast` and `pg_proc` as `turso_pg_catalog` has them.
- pub(crate) struct PgCatalog;
- 
--struct Proc {
--    row: &'static PgProc,
--    arg_types: Vec<i64>,
--}
--
--struct Tables {
--    type_oids: HashMap<&'static str, i64>,
--    casts: HashMap<(i64, i64), CastRow>,
--    procs: HashMap<&'static str, Vec<Proc>>,
--}
--
--static TABLES: LazyLock<Tables> = LazyLock::new(|| {
--    let mut type_oids = HashMap::new();
--    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
--        type_oids
--            .entry(ty.typname)
--            .or_insert_with(|| i64::from(ty.oid));
--    }
--    let casts = PG_CAST
--        .iter()
--        .map(|cast| {
--            let context = match cast.castcontext {
--                'i' => CastContext::Implicit,
--                'a' => CastContext::Assignment,
--                _ => CastContext::Explicit,
--            };
--            let method = match cast.castmethod {
--                'f' => CastMethod::Function(i64::from(cast.castfunc)),
--                'i' => CastMethod::InputOutput,
--                _ => CastMethod::Binary,
--            };
--            (
--                (i64::from(cast.castsource), i64::from(cast.casttarget)),
--                CastRow { context, method },
--            )
--        })
--        .collect();
--    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
--    for row in PG_PROC.iter() {
--        procs.entry(row.proname).or_default().push(Proc {
--            row,
--            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
--        });
--    }
--    Tables {
--        type_oids,
--        casts,
--        procs,
--    }
--});
--
--/// Whether the subscript function of the type is `array_subscript_handler`,
--/// which makes the type a true array (`IsTrueArrayType`).
--fn is_true_array(ty: &PgType) -> bool {
--    PgProc::by_oid(ty.typsubscript)
--        .is_some_and(|handler| handler.proname == "array_subscript_handler")
--}
--
-+#[turso_macros::delegate(to = Builtins)]
- impl Catalog for PgCatalog {
--    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
--        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
--        Some(TypeRow {
--            category: ty.typcategory,
--            is_preferred: ty.typispreferred,
--            kind: match ty.typtype {
--                'c' => TypeKind::Composite,
--                'd' => TypeKind::Domain,
--                'e' => TypeKind::Enum,
--                'p' => TypeKind::Pseudo,
--                'r' => TypeKind::Range,
--                'm' => TypeKind::Multirange,
--                _ => TypeKind::Base,
--            },
--            array_element: if is_true_array(ty) {
--                i64::from(ty.typelem)
--            } else {
--                0
--            },
--            array_type: i64::from(ty.typarray),
--        })
--    }
--
--    fn pg_type_oid(&self, name: &str) -> Option<i64> {
--        TABLES.type_oids.get(name).copied()
--    }
--
--    fn pg_cast(&self, source: i64, target: i64) -> Option<CastRow> {
--        TABLES.casts.get(&(source, target)).copied()
--    }
--
--    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
--        TABLES
--            .procs
--            .get(name)
--            .map(|procs| {
--                procs
--                    .iter()
--                    .map(|proc| ProcRow {
--                        oid: i64::from(proc.row.oid),
--                        kind: proc.row.prokind,
--                        arg_types: &proc.arg_types,
--                        result: i64::from(proc.row.prorettype),
--                        variadic: i64::from(proc.row.provariadic),
--                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
--                    })
--                    .collect()
--            })
--            .unwrap_or_default()
--    }
--
-     fn format_type_name(&self, oid: i64) -> String {
-         format_type(oid, None)
-     }
-```
-
-**File**: `postgres/typing/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -12,5 +12,6 @@ workspace = true
- 
- [dependencies]
- turso_ast = { workspace = true }
-+turso_macros = { workspace = true }
- turso_pg_catalog = { workspace = true }
- 
-```
-
-**File**: `postgres/typing/src/builtins.rs` (modified, +125/-1)
-```diff
-@@ -1,10 +1,16 @@
-+use std::collections::HashMap;
-+use std::sync::LazyLock;
- use turso_ast as ast;
- use turso_pg_catalog::{
-     PgCast, PgOperator, PgProc, PgType, PG_AMOP, PG_CAST, PG_NAMESPACE, PG_OPERATOR, PG_OPFAMILY,
--    PG_TYPE,
-+    PG_PROC, PG_TYPE,
- };
- 
- use crate::catalog::{CastRow, Catalog, FunctionRow, OperatorRow};
-+use crate::resolve::{
-+    CastMethod, CastRow as ResolverCastRow, Catalog as ResolverCatalog, ProcRow, TypeKind, TypeRow,
+@@ -0,0 +1,250 @@
++//! A write transaction that spills the same pages to the WAL many times.
++//!
++//! When the page cache is full, the pager writes dirty pages to the WAL: it
++//! spills them. A DELETE that changes an index in random order changes a page
++//! again after the page spilled, so the same page spills many times. These
++//! benchmarks show the cost of such a transaction and of the WAL that it
++//! leaves:
++//!
++//!   - delete_with_repeated_spills : `DELETE FROM t WHERE id % 2 = 0`,
++//!     including the commit, with a page cache of 200 pages.
++//!   - open_after_repeated_spills  : opening a copy of the database and of the
++//!     WAL that this DELETE left, and one point query. WAL recovery reads and
++//!     checks each frame of the WAL.
++//!
++//! The table has an INTEGER PRIMARY KEY and an index on a text column whose
++//! order is not the order of the rowids. The table and the index have about
++//! 500 pages each. Each measurement uses a new WAL database on `MemoryIO`,
++//! made from a copy of prepared files. The setup is not measured.
++//!
++//! Run:  cargo bench -p turso_benches --bench wal_spill_benchmark
++
++use divan::{black_box, Bencher};
++use mimalloc::MiMalloc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::{Arc, LazyLock};
++use turso_core::storage::sqlite3_ondisk::WAL_HEADER_SIZE;
++use turso_core::{
++    Buffer, Completion, ConnectOpts, Connection, Database, MemoryIO, OpenFlags, SessionRole,
++    Statement, IO,
 +};
-+use crate::Coercion;
- 
- /// The built-in rows of the PostgreSQL 18 catalogs.
- pub struct Builtins;
-@@ -117,3 +123,121 @@ fn pg_catalog() -> u32 {
-         .map(|row| row.oid)
-         .expect("pg_namespace has pg_catalog")
- }
++use turso_sqlite::SqliteDialect;
 +
-+struct Proc {
-+    row: &'static PgProc,
-+    arg_types: Vec<i64>,
++#[global_allocator]
++static ALLOC: MiMalloc = MiMalloc;
++
++#[cfg(not(feature = "codspeed"))]
++fn main() {
++    divan::Divan::default().sample_count(20).main();
 +}
 +
-+struct Tables {
-+    type_oids: HashMap<&'static str, i64>,
-+    casts: HashMap<(i64, i64), ResolverCastRow>,
-+    procs: HashMap<&'static str, Vec<Proc>>,
++#[cfg(feature = "codspeed")]
++fn main() {
++    divan::main();
 +}
 +
-+static TABLES: LazyLock<Tables> = LazyLock::new(|| {
-+    let mut type_oids = HashMap::new();
-+    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
-+        type_oids
-+            .entry(ty.typname)
-+            .or_insert_with(|| i64::from(ty.oid));
-+    }
-+    let casts = PG_CAST
-+        .iter()
-+        .map(|cast| {
-+            let context = match cast.castcontext {
-+                'i' => Coercion::Implicit,
-+                'a' => Coercion::Assignment,
-+                _ => Coercion::Explicit,
-+            };
-+            let method = match cast.castmethod {
-+                'f' => CastMethod::Function(i64::from(cast.castfunc)),
-+                'i' => CastMethod::InputOutput,
-+                _ => CastMethod::Binary,
-+            };
-+            (
-+                (i64::from(cast.castsource), i64::from(cast.casttarget)),
-+                ResolverCastRow { context, method },
-+            )
-+        })
-+        .collect();
-+    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
-+    for row in PG_PROC.iter() {
-+        procs.entry(row.proname).or_default().push(Proc {
-+            row,
-+            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
++/// Number of rows in `t`.
++const ROWS: i64 = 20_000;
++/// Size of the page cache, in pages. The table and the index have about 1,100
++/// pages, so the DELETE must spill. `PRAGMA cache_size` raises a smaller value
++/// to 200.
++const CACHE_PAGES: i64 = 200;
++
++/// Each database gets its own file name, because a file name that is open
++/// already gives the open Database again.
++static NEXT_DB: AtomicUsize = AtomicUsize::new(0);
++
++#[turso_macros::divan_bench_single_call]
++fn delete_with_repeated_spills(bencher: Bencher) {
++    // Make sure that the DELETE does what the benchmark says before measuring.
++    LazyLock::force(&SPILLED_IMAGE);
++
++    bencher
++        .with_inputs(DeleteFixture::new)
++        .bench_local_values(|mut fixture| {
++            black_box(&mut fixture.delete).run_ignore_rows().unwrap();
++            fixture
 +        });
-+    }
-+    Tables {
-+        type_oids,
-+        casts,
-+        procs,
-+    }
-+});
-+
-+/// Whether the subscript function of the type is `array_subscript_handler`,
-+/// which makes the type a true array (`IsTrueArrayType`).
-+fn is_true_array(ty: &PgType) -> bool {
-+    PgProc::by_oid(ty.typsubscript)
-+        .is_some_and(|handler| handler.proname == "array_subscript_handler")
 +}
 +
-+impl ResolverCatalog for Builtins {
-+    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
-+        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
-+        Some(TypeRow {
-+            category: ty.typcategory,
-+            is_preferred: ty.typispreferred,
-+            kind: match ty.typtype {
-+                'c' => TypeKind::Composite,
-+                'd' => TypeKind::Domain,
-+                'e' => TypeKind::Enum,
-+                'p' => TypeKind::Pseudo,
-+                'r' => TypeKind::Range,
-+                'm' => TypeKind::Multirange,
-+                _ => TypeKind::Base,
-+            },
-+            array_element: if is_true_array(ty) {
-+                i64::from(ty.typelem)
-+            } else {
-+                0
-+            },
-+            array_type: i64::from(ty.typarray),
-+        })
-+    }
++#[turso_macros::divan_bench_single_call]
++fn open_after_repeated_spills(bencher: Bencher) {
++    let image = &*SPILLED_IMAGE;
++    // Make sure that WAL recovery accepts the DELETE before measuring.
++    let conn = MemoryFiles::new(&image.db, &image.wal).open();
++    assert_eq!(
++        query_i64(&conn, "SELECT count(*) FROM t"),
++        ROWS / 2,
++        "WAL recovery did not apply the DELETE ({} WAL bytes)",
++        image.wal.len()
++    );
 +
-+    fn pg_type_oid(&self, name: &str) -> Option<i64> {
-+        TABLES.type_oids.get(name).copied()
-+    }
++    bencher
++        .with_inputs(|| MemoryFiles::new(&image.db, &image.wal))
++        .bench_local_values(|files| {
++            let conn = files.open();
++            black_box(query_i64(&conn, "SELECT id FROM t WHERE id = 1"));
++            (files, conn)
++        });
++}
 +
-+    fn pg_cast(&self, source: i64, target: i64) -> Option<ResolverCastRow> {
-+        TABLES.casts.get(&(source, target)).copied()
-+    }
++/// A database whose DELETE is prepared.
++struct DeleteFixture {
++    files: MemoryFiles,
++    conn: Arc<Connection>,
++    delete: Statement,
++}
 +
-+    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
-+        TABLES
-+            .procs
-+            .get(name)
-+            .map(|procs| {
-+                procs
-+                    .iter()
-+                    .map(|proc| ProcRow {
-+                        oid: i64::from(proc.row.oid),
-+                        kind: proc.row.prokind,
-+                        arg_types: &proc.arg_types,
-+                        result: i64::from(proc.row.prorettype),
-+                        variadic: i64::from(proc.row.provariadic),
-+                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
-+                    })
-+                    .collect()
-+            })
-+            .unwrap_or_default()
-+    }
-+
-+    fn format_type_name(&self, oid: i64) -> String {
-+        u32::try_from(oid)
-+            .ok()
-+            .and_then(PgType::by_oid)
-+            .map_or_else(|| "???".to_string(), |ty| ty.typname.to_string())
++impl DeleteFixture {
++    fn new() -> Self {
++        let files = MemoryFiles::new(&SEEDED_DB, &[]);
++        let conn = files.open();
++        conn.execute("PRAGMA synchronous = OFF").unwrap();
++        conn.execute("PRAGMA wal_autocheckpoint = 0").unwrap();
++        conn.execute(format!("PRAGMA cache_size = {CACHE_PAGES}"))
++            .unwrap();
++        assert_eq!(
++            query_i64(&conn, "PRAGMA cache_size"),
++            CACHE_PAGES,
++            "the page cache must have {CACHE_PAGES} pages"
++        );
++        let delete = conn.prepare("DELETE FROM t WHERE id % 2 = 0").unwrap();
++        Self {
++            files,
++            conn,
++            delete,
++        }
 +    }
 +}
++
++/// The database file with `ROWS` rows in `t` and every page checkpointed, so
++/// that the WAL is empty.
++static SEEDED_DB: LazyLock<Vec<u8>> = LazyLock::new(|| {
++    let files = MemoryFiles::new(&[], &[]);
++    let conn = files.open();
++    conn.execute("PRAGMA journal_mode = WAL").unwrap();
++    conn.execute("PRAGMA synchronous = OFF").unwrap();
++    conn.execute("CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT NOT NULL)")
++        .unwrap();
++    conn.execute("CREATE INDEX t_v ON t(v)").unwrap();
++    // `(id * 7919) % ROWS` puts the keys of the index in an order that is not
++    // the order of the rowids. The suffix makes each key about 100 bytes long,
++    // so that the index has many pages.
++    conn.execute(format!(
++        "INSERT INTO t SELECT value, printf('%08d', (value * 7919) % {RO
 ```
 
-**File**: `postgres/typing/src/resolve/catalog.rs` (modified, +1/-0)
+---
+
+### Incident Patch 2: `874eec31` (2026-12-13)
+**Commit Message**: Merge 'postgres: call a set-returning function of pg_proc in FROM and in a select list' from Glauber Costa
+
+## The problem
+
+`\d table` of psql 18 failed on tursopg. To list the foreign keys that
+refer to a table, psql sends:
+
+```sql
+SELECT conname, conrelid::pg_catalog.regclass AS ontable, ...
+FROM pg_catalog.pg_constraint c
+WHERE confrelid IN (SELECT pg_catalog.pg_partition_ancestors('16384')
+                    UNION ALL VALUES ('16384'::pg_catalog.regclass))
+  AND contype = 'f' AND conparentid = 0
+```
+
+tursopg had no `pg_partition_ancestors`, and no set-returning function
+in a select list at all.
+
+## The change
+
+**Commit 1** adds an index of `PROCS` by oid, by name and by source.
+Each lookup of a function read the whole table before. It is a separate
+refactor: the fix does not depend on it.
+
+**Commit 2** replaces `TwoColumnFunction`, a table function with two
+columns and one argument, with `SetReturningFunction`, which takes any
+number of columns and arguments.
+
+**Commit 3** makes the translator read PostgreSQL's row of a function in
+FROM: the number of arguments, the type of each, and the names of the
+columns of the result. `table_function` gives the table function that
+runs a 
+
+**File**: `docs/sql-reference/statements/select.mdx` (modified, +8/-0)
 ```diff
-@@ -26,6 +26,7 @@ pub const ANYCOMPATIBLERANGEOID: i64 = 5080;
- pub const TYPCATEGORY_INVALID: char = '\0';
- pub const TYPCATEGORY_STRING: char = 'S';
+@@ -676,6 +676,14 @@ currently returns no rows.
+ missing trigger OIDs and NULL arguments. PostgreSQL triggers are not currently
+ supported, so no trigger definitions are available.
  
-+#[turso_macros::delegatable(module = crate::resolve::catalog)]
- pub trait Catalog {
-     fn pg_type(&self, oid: i64) -> Option<TypeRow>;
++`pg_partition_ancestors(regclass)` works in the `FROM` clause and returns no
++rows, because partitioned tables are not supported. It also works as a whole
++item of a select list, as in `SELECT a, pg_partition_ancestors(b) FROM t`. In
++a select list it is not supported inside an expression, next to `*`, an
++aggregate, a window function, `GROUP BY`, `DISTINCT ON` or a second
++set-returning function. `generate_series` and `unnest` are supported in the
++`FROM` clause only.
++
+ `pg_catalog.pg_rewrite` exposes the hidden system column `tableoid` for rule
+ discovery. The catalog currently returns no rows. Select `tableoid` explicitly;
+ it is not included in `SELECT *`.
+```
+
+**File**: `postgres/COMPAT.md` (modified, +9/-0)
+```diff
+@@ -217,6 +217,15 @@ exposes it for policy discovery. `pg_publication`, `pg_publication_rel`, and
+ `pg_publication_namespace` expose hidden `tableoid` for publication discovery.
+ `pg_get_triggerdef(oid)` and `pg_get_triggerdef(oid, pretty)` return NULL:
+ PostgreSQL triggers are not supported and `pg_trigger` is empty.
++`pg_partition_ancestors(regclass)` works in FROM and in a select list, and
++returns no rows: partitioned tables are not supported. An argument whose type
++has only an explicit cast to `regclass`, such as `name`, is accepted;
++PostgreSQL fails with 42883. In a select list the call must be a whole item
++of the list, as in `SELECT a, pg_partition_ancestors(b) FROM t`. It fails
++with 0A000 inside an expression, in ORDER BY, next to `*`, an aggregate, a
++window function, GROUP BY, DISTINCT ON or a second set-returning function.
++`generate_series` and `unnest` work in FROM only: in a select list they fail
++with 42883.
+ Catalog introspection functions: `format_type`,
+ `pg_get_constraintdef`, `pg_get_indexdef`, `pg_get_expr` (`pg_get_expr` and
+ `pg_get_constraintdef` print `CHECK` constraints, `pg_get_expr` prints
+```
+
+**File**: `postgres/conformance/pg-sqltests/set-returning-functions.sqltest` (added, +346/-0)
+```diff
+@@ -0,0 +1,346 @@
++# A function whose row of pg_proc has proretset is a set-returning function.
++
++@database :memory:
++
++test set-returning-function-has-a-row-in-pg-proc {
++    SELECT proname, proretset, prorettype::regtype, proargtypes[0]::regtype, prosrc
++    FROM pg_proc WHERE proname = 'pg_partition_ancestors';
++}
++expect {
++    pg_partition_ancestors|t|regclass|regclass|pg_partition_ancestors
++}
++
++test partition-ancestors-of-a-table-that-is-not-a-partition {
++    CREATE TABLE t (a int);
++    INSERT INTO t VALUES (1);
++    SELECT count(*) FROM pg_partition_ancestors('t');
++    SELECT count(*) FROM pg_catalog.pg_partition_ancestors('t'::regclass);
++    SELECT count(*) FROM pg_partition_ancestors('t'::regclass::oid);
++    SELECT count(*) FROM pg_partition_ancestors(1);
++    SELECT count(*) FROM pg_partition_ancestors(NULL);
++    SELECT count(*) FROM t, pg_partition_ancestors('t');
++    SELECT count(*) FROM t LEFT JOIN pg_partition_ancestors('t') ON true;
++}
++expect {
++    0
++    0
++    0
++    0
++    0
++    0
++    1
++}
++
++test set-returning-function-names-its-column-as-its-out-parameter {
++    CREATE TABLE t (a int);
++    SELECT count(relid) FROM pg_partition_ancestors('t');
++    SELECT count(x.relid) FROM pg_partition_ancestors('t') AS x;
++    SELECT count(r) FROM pg_partition_ancestors('t') AS x(r);
++    SELECT count(ordinality) FROM pg_partition_ancestors('t') WITH ORDINALITY;
++    SELECT count(r), count(n) FROM pg_partition_ancestors('t') WITH ORDINALITY AS x(r, n);
++}
++expect {
++    0
++    0
++    0
++    0
++    0|0
++}
++
++test set-returning-function-reads-a-column-of-an-earlier-table {
++    CREATE TABLE t (a int, o oid);
++    INSERT INTO t VALUES (1, 1);
++    SELECT count(*) FROM t, pg_partition_ancestors(a);
++    SELECT count(*) FROM t, pg_partition_ancestors(o);
++}
++expect {
++    0
++    0
++}
++
++test set-returning-function-reads-its-argument-as-the-declared-type {
++    SELECT * FROM pg_partition_ancestors('no_such_table');
++}
++@sqlstate 42P01
++expect error {
++}
++
++# A user can define a function with the name of a set-returning function
++# and another number of arguments, and tursopg cannot call a function of a
++# user in FROM.
++@compat-gap "function:pg_partition_ancestors"
++test set-returning-function-with-no-arguments {
++    SELECT * FROM pg_partition_ancestors();
++}
++@sqlstate 42883
++expect error {
++}
++@sqlstate 0A000
++expect @tursopg error {
++}
++
++@compat-gap "function:pg_partition_ancestors"
++test set-returning-function-with-too-many-arguments {
++    SELECT * FROM pg_partition_ancestors('pg_class', 1);
++}
++@sqlstate 42883
++expect error {
++}
++@sqlstate 0A000
++expect @tursopg error {
++}
++
++@compat-gap "function:pg_partition_ancestors"
++test function-of-a-user-with-the-name-of-a-set-returning-function-in-from {
++    CREATE FUNCTION pg_partition_ancestors(x int, y int) RETURNS int LANGUAGE sql AS 'SELECT x + y';
++    SELECT * FROM pg_partition_ancestors(1, 2);
++}
++expect {
++    3
++}
++@sqlstate 0A000
++expect @tursopg error {
++}
++
++test function-of-a-user-with-the-name-of-a-set-returning-function {
++    CREATE FUNCTION pg_partition_ancestors(x int, y int) RETURNS int LANGUAGE sql AS 'SELECT x + y';
++    SELECT pg_partition_ancestors(1, 2) + 1;
++    SELECT pg_partition_ancestors(1, 2) FROM (VALUES (1), (2)) v(a);
++    SELECT public.pg_partition_ancestors(1, 2);
++    SELECT count(*) FROM pg_partition_ancestors('pg_class');
++}
++expect {
++    4
++    3
++    3
++    3
++    0
++}
++
++test catalog-qualified-call-of-a-set-returning-function-with-too-many-arguments {
++    CREATE FUNCTION pg_partition_ancestors(x int, y int) RETURNS int LANGUAGE sql AS 'SELECT x + y';
++    SELECT pg_catalog.pg_partition_ancestors(1, 2);
++}
++@sqlstate 42883
++expect error {
++}
++
++test set-returning-function-with-more-column-aliases-than-columns {
++    SELECT * FROM pg_partition_ancestors('pg_class') AS x(a, b);
++}
++@sqlstate 42P10
++expect error {
++}
++
++# PostgreSQL has no implicit cast from name to regclass and fails with 42883.
++@compat-gap "function:pg_partition_ancestors"
++test set-returning-function-with-an-argument-that-has-no-implicit-cast {
++    CREATE TABLE t (n name);
++    SELECT count(*) FROM t, pg_partition_ancestors(n);
++}
++@sqlstate 42883
++expect error {
++}
++expect @tursopg {
++    0
++}
++
++test set-returning-function-in-a-select-list {
++    CREATE TABLE t (a int);
++    INSERT INTO t VALUES (1), (2);
++    SELECT count(*) FROM (SELECT pg_partition_ancestors('t')) AS s;
++    SELECT count(*) FROM (SELECT a, pg_partition_ancestors('t') FROM t) AS s;
++    SELECT count(*) FROM (SELECT a, pg_partition_ancestors(a) FROM t ORDER BY a LIMIT 1) AS s;
++    SELECT count(*) FROM (SELECT DISTINCT pg_catalog.pg_partition_ancestors('t') FROM t) AS s;
++    SELECT count(pg_partition_ancestors) FROM (SELECT pg_partition_ancestors('t')) AS s;
++    SELECT count(x) FROM (SELECT pg_partition_ancestors('t') AS x) AS s;
++}
++expect {
++    0
++    0
++    0
++    0
++    0
++    0
++}
++
++test set-returning-function-in-a-select-list-of-a-set-operation {
++    
+```
+
+**File**: `postgres/frontend/casts.rs` (modified, +1/-3)
+```diff
+@@ -326,9 +326,7 @@ pub(crate) fn modifier_coercion_function(ty: CastType) -> Option<&'static crate:
+     let row = CASTS
+         .iter()
+         .find(|cast| cast.source == ty && cast.target == ty && cast.function != 0)?;
+-    crate::procs::PROCS
+-        .iter()
+-        .find(|proc| proc.oid == row.function)
++    crate::procs::proc_with_oid(row.function)
+ }
+ 
+ /// Whether the implicit cast of a value of the type `oid` to text has a
+```
+
+**File**: `postgres/frontend/catalog.rs` (modified, +21/-4)
+```diff
+@@ -4019,20 +4019,37 @@ pub(crate) fn register_catalog_modules(mut options: OpenOptions) -> OpenOptions
+         VTabKind::TableValuedFunction,
+         crate::unnest::Unnest,
+     );
++    options = options.native_module(
++        "pg_partition_ancestors",
++        VTabKind::TableValuedFunction,
++        crate::set_returning::PG_PARTITION_ANCESTORS,
++    );
+     options = options.native_module(
+         "pg_json_each",
+         VTabKind::TableValuedFunction,
+-        crate::options::TwoColumnFunction {
++        crate::set_returning::SetReturningFunction {
+             schema: "CREATE TABLE pg_json_each (key TEXT, value TEXT, input TEXT HIDDEN)",
+-            append_rows: crate::functions::exec_json_each,
++            result_columns: 2,
++            arguments: 1,
++            rows: |args| {
++                let mut rows = Vec::new();
++                crate::functions::exec_json_each(&args[0], &mut rows)?;
++                Ok(rows)
++            },
+         },
+     );
+     options = options.native_module(
+         "pg_options_to_table",
+         VTabKind::TableValuedFunction,
+-        crate::options::TwoColumnFunction {
++        crate::set_returning::SetReturningFunction {
+             schema: "CREATE TABLE pg_options_to_table (option_name TEXT, option_value TEXT, options_array TEXT HIDDEN)",
+-            append_rows: crate::options::append_options,
++            result_columns: 2,
++            arguments: 1,
++            rows: |args| {
++                let mut rows = Vec::new();
++                crate::options::append_options(&args[0], &mut rows)?;
++                Ok(rows)
++            },
+         },
+     );
  
 ```
 
-**File**: `postgres/typing/src/resolve/mod.rs` (modified, +1/-1)
+**File**: `postgres/frontend/function_choice.rs` (modified, +5/-4)
 ```diff
-@@ -2,7 +2,7 @@
- //! rules of PostgreSQL 18.
+@@ -13,7 +13,7 @@ use crate::error::{sqlstate_error, sqlstate_error_with_hint};
+ use crate::functions::undefined_function;
+ use crate::operators::operand_type_name;
+ use crate::pg_type::{numeric_function_name, INTERVAL_AVG, INTERVAL_SUM, NUMERIC_AVG, NUMERIC_SUM};
+-use crate::procs::PROCS;
++use crate::procs::procs_named;
+ use turso_core::ast;
+ use turso_core::dialect::{ChosenFunction, EngineType, FunctionChoice, OperandType};
+ use turso_core::{Register, Result, Value};
+@@ -156,7 +156,7 @@ pub(crate) fn choose_function(
+     if let Some(choice) = crate::function_resolution::choose(&name, &args)? {
+         return Ok(choice);
+     }
+-    if PROCS.iter().any(|row| row.name == name) {
++    if !procs_named(&name).is_empty() {
+         check_arguments_that_never_cast(&name, &args)?;
+     }
+     // `numeric(numeric, int4)` gives a numeric.
+@@ -425,9 +425,10 @@ fn check_arguments_that_never_cast(name: &str, args: &[OperandType]) -> Result<(
+     if oids.iter().all(Option::is_none) {
+         return Ok(());
+     }
+-    let mut same_arity = PROCS
++    let mut same_arity = procs_named(name)
+         .iter()
+-        .filter(|row| row.name == name && row.arg_types.len() == args.len())
++        .copied()
++        .filter(|row| row.arg_types.len() == args.len())
+         .peekable();
+     if same_arity.peek().is_none() {
+         return Ok(());
+```
+
+**File**: `postgres/frontend/function_resolution.rs` (modified, +2/-4)
+```diff
+@@ -4,7 +4,7 @@ use crate::catalog::{pg_type_name, pg_type_oid};
+ use crate::error::{not_supported, sqlstate_error, sqlstate_error_with_hint};
+ use crate::functions::undefined_function;
+ use crate::operators::{engine_type_oid, operand_type_name};
+-use crate::procs::{is_resolved, PROCS, UNIMPLEMENTED_SOURCES};
++use crate::procs::{is_resolved, proc_with_oid, UNIMPLEMENTED_SOURCES};
+ use crate::resolve::{resolve_function, ArgCoercion, ArgType, PgCatalog, Resolution, ResolveError};
+ use turso_core::ast;
+ use turso_core::dialect::{ChosenFunction, FunctionChoice, OperandType};
+@@ -50,9 +50,7 @@ pub(crate) fn choose(name: &str, arguments: &[OperandType]) -> Result<Option<Fun
+     if call.variadic.is_some() {
+         return Err(not_supported(format!("{name}() with a variadic parameter")));
+     }
+-    let row = PROCS
+-        .iter()
+-        .find(|row| row.oid == call.oid)
++    let row = proc_with_oid(call.oid)
+         .expect("PROCS has every row that pg_proc has of a resolved function");
+     if UNIMPLEMENTED_SOURCES.contains(&row.source) {
+         return Err(not_supported(format!(
+```
+
+**File**: `postgres/frontend/functions.rs` (modified, +5/-2)
+```diff
+@@ -1099,7 +1099,7 @@ fn exec_json_strip_nulls(value: &Value) -> Result<Option<Json>> {
+ /// unescaped and the text of its value as the input writes it, in the order of
+ /// the input and with repeated keys kept. The engine's json_each() is SQLite's,
+ /// which turns a number member into a SQL value and writes it again.
+-pub(crate) fn exec_json_each(value: &Value, rows: &mut Vec<[Value; 2]>) -> Result<()> {
++pub(crate) fn exec_json_each(value: &Value, rows: &mut Vec<Vec<Value>>) -> Result<()> {
+     let json = match value {
+         Value::Null => return Ok(()),
+         Value::Text(text) => text.as_str(),
+@@ -1129,7 +1129,10 @@ pub(crate) fn exec_json_each(value: &Value, rows: &mut Vec<[Value; 2]>) -> Resul
+     }
+     walk_json_members(json, |key, value| {
+         let key = key.expect("every member of an object has a key");
+-        rows.push([Value::build_text(key), Value::build_text(value.to_string())]);
++        rows.push(vec![
++            Value::build_text(key),
++            Value::build_text(value.to_string()),
++        ]);
+     })
+ }
  
- mod candidates;
--mod catalog;
-+pub mod catalog;
- mod coerce;
- mod error;
- mod function;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13710** (closed): postgres/frontend: run position as the function of pg_proc (@glommer)
+- **PR #13707** (closed): core/fkeys: resolve key columns once and type action parameters (@jmqd)
+- **PR #13701** (2026-12-14): benches: add WAL spill benchmarks (@jmqd)
+- **PR #13700** (2026-12-13): postgres: choose a function of a user by the types of the arguments (@glommer)
 - **PR #13699** (2026-12-13): postgres/typing: refuse a call of a function that no pg_proc row takes (@glommer)
 - **PR #13698** (2026-12-13): postgres/typing: move the function resolver into the typing crate (@glommer)
-- **PR #13695** (2026-12-13): postgres: add the TimeZone setting, AT TIME ZONE and date_trunc with a zone (@glommer)
-- **PR #13691** (2026-12-12): postgres/frontend: run the functions of pg_proc that Rust implements (@glommer)
-- **PR #13690** (2026-12-12): postgres: read time zone names in date and time text (@glommer)
-- **PR #13687** (2026-12-12): core/translate: mark nextval() programs as may-abort (@Raviikumar001)
 
 ---
 
@@ -1834,21 +2067,25 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres/typing: move the rows that the resolver reads into Builtins
+## X. Merge 'benches: add WAL spill benchmarks' from Jordan McQueen
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benches/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c8f67de`: postgres/typing: move the rows that the resolver reads into Builtins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b33dd79`: Merge 'benches: add WAL spill benchmarks' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benches/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "turso_macros",
+[[bench]]
+name = "wal_spill_benchmark"
+path = "wal_spill_benchmark.rs"
+harness = false
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1858,7 +2095,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c8f67de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b33dd79` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

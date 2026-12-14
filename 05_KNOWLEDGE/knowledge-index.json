@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T12:42:08.425Z",
-  "total_verified_learnings": 9314,
+  "last_updated": "2026-12-14T13:00:08.680Z",
+  "total_verified_learnings": 9315,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35510,
+  "total_items": 35517,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
       "source_version": "9b33dd79",
-      "content_hash": "c5b4b089c6440d9e075c7f60bf6a4b4126f9ed7aa9a3d3867da92e5cb8201299",
+      "content_hash": "5610b3503e1756540d3b03d6ccfe587f6e6b733209f9f0f5848cf634da3a93e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:40:45.381Z"
+      "persisted_at": "2026-12-14T12:59:21.395Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
       "source_version": "9b33dd79",
-      "content_hash": "d9558f0f61525681f74c77ac59930825e7ccbd9627d5b343e7c403b8b0164123",
+      "content_hash": "6a9ea0505cbf3c30571a7bae7756572294981581b235987c4376bae6715ffc85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:40:45.793Z"
+      "persisted_at": "2026-12-14T12:59:21.841Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214347,13 +214347,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_url": "https://github.com/tursodatabase/turso",
       "source_version": "9b33dd79",
-      "content_hash": "c311e0ccb367708238b152dab1727202896e72ea7b4caa425356d691461b92c7",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "content_hash": "fd7e97d422479feb1258da92621e7b746f02bef76d4b79650834937822a78f16",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214549,6 +214549,11 @@
           "number": 13837,
           "title": "postgres/typing: move the rows that the resolver reads into Builtins",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13994,
+          "title": "Merge 'benches: add WAL spill benchmarks' from Jordan McQueen",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214556,7 +214561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T05:40:44.020Z",
+      "verified_at": "2026-12-14T12:59:20.119Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253857,7 +253862,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "source_version": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
-      "content_hash": "f5bdebadaa2e98e9f10c0807d42dc8e9f3d188fb9577a205e67b5fb8cd6cb8f2",
+      "content_hash": "c7f6008f655ff75d54e94600593726ee2514852c5fc95609d141dd01d3078065",
       "dossier_path": "07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md",
       "promoted_rules": [],
@@ -253866,7 +253871,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:42:25.441Z",
+      "verified_at": "2026-12-14T12:59:04.677Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253943,9 +253948,9 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
       "source_version": "HEAD",
-      "content_hash": "467f01fd040f4d2bc98dc3c5a871220b97a497a4884f6eb414cf44e3540afdb0",
+      "content_hash": "23cf00f37c7a1fe53e307e52842d8b95148f2466225ba7183f21a3a1544ff109",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:42:47.637Z"
+      "persisted_at": "2026-12-14T13:00:05.856Z"
     },
     "learn-huggingface-vllm-sr-d3": {
       "learning_id": "learn-huggingface-vllm-sr-d3",
@@ -279459,8 +279464,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "7cd8c452",
-      "content_hash": "73243a90dd7747afa31b18c304d10f12d41bf81ae2bba5bd6909b13c9754c173",
+      "source_version": "5c6a5c87",
+      "content_hash": "c9a83421e44396ac5ba692a744f42b1a196887e79831bb664d39a6a49eebdc78",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -279548,6 +279553,11 @@
           "number": 13862,
           "title": "make the toda startup timeout configurable",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13993,
+          "title": "support DNSChaos injection on distroless containers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279555,7 +279565,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T12:38:43.101Z",
+      "verified_at": "2026-12-14T12:59:14.957Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279597,10 +279607,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "7cd8c452",
-      "content_hash": "6d3fce314df1c72e68c05e8bad60496a966457f1f1612e7a5862715534713ed4",
+      "source_version": "5c6a5c87",
+      "content_hash": "1576c0cbbc32dfa414cf032ba04e93f7b41def2c17c9f3d01631b901877e1c78",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T12:38:44.449Z"
+      "persisted_at": "2026-12-14T12:59:16.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh",
@@ -279609,10 +279619,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "f30e5570",
-      "content_hash": "b67559416ad52efef8a9cff46db82efc704817b596b3a444cb747592dd0380ee",
+      "source_version": "5c6a5c87",
+      "content_hash": "900dad2284307b71d21957ac79fb9a42340161702bb50589c0f00d40104f0917",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:37:41.127Z"
+      "persisted_at": "2026-12-14T12:59:16.725Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -279696,9 +279706,9 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "c848f7412057083b9435d83e0f069d31d1aa749ec6345584191a5a5c009fbb05",
+      "content_hash": "b744698ac916f65bcea16f5d0d293c2d267b8c9c26f26ef872d03278eabb0d19",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T12:38:53.819Z"
+      "persisted_at": "2026-12-14T13:00:08.295Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning",
@@ -279708,9 +279718,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "98b8d9407af55e40013878e38f8f8f1eb997676389be5e010c108c4547a920dd",
+      "content_hash": "16f4314c135e4e9060845e5992675cdfbcc73f01b4a6a7b9ae89269678fa8bbb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T12:38:54.175Z"
+      "persisted_at": "2026-12-14T13:00:08.680Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -315996,9 +316006,9 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "source_version": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
-      "content_hash": "2655b3ebacc0cb9a3f449d8e6321ab81900d0579610316d9fe161261ef3b4711",
+      "content_hash": "4434b1e35cda155a6c7387cc0af86166ecfa71279bbc9d18bd47dad306734488",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:42:26.124Z"
+      "persisted_at": "2026-12-14T12:59:05.560Z"
     },
     "rule-9401": {
       "learning_id": "rule-9401",
@@ -496433,6 +496443,109 @@
       "content_hash": "68d06ae528d506d5ca4fdc1c33cf88e2d6beb9254dde19ebdb5ee57fef9255bd",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T12:42:07.819Z"
+    },
+    "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214": {
+      "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "slug": "hf-deepseek-ai-deepseek-v4.1-flash-1214",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1214",
+      "content_hash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
+      "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-14T12:59:01.860Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1214-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1214-research-knowledge-intelligence-deepseek.md",
+      "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1214 Core Invariants",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1214",
+      "content_hash": "de3e4663639268380736ca7f2b502198968655e93df6063b7578891f5fe92c30",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T12:59:02.792Z"
+    },
+    "rule-13993": {
+      "learning_id": "rule-13993",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13993,
+      "title": "support DNSChaos injection on distroless containers",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "5c6a5c87",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:59:14.957Z"
+    },
+    "candidate_directive-support-dnschaos-injection-on-distroless-containers": {
+      "item_id": "candidate_directive-support-dnschaos-injection-on-distroless-containers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5MIX-support-dnschaos-injection-on-distroless-containers.md",
+      "title": "support DNSChaos injection on distroless containers",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48a3b80c26b9a646cf046ab76b9a795a8d0609cfd52718bdfb150810fbbc2fa3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-14T13:00:07.882Z"
+    },
+    "rule-13994": {
+      "learning_id": "rule-13994",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13994,
+      "title": "Merge 'benches: add WAL spill benchmarks' from Jordan McQueen",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "9b33dd79",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T12:59:20.119Z"
+    },
+    "candidate_directive-merge-benches-add-wal-spill-benchmarks-from-jordan-mcqueen": {
+      "item_id": "candidate_directive-merge-benches-add-wal-spill-benchmarks-from-jordan-mcqueen",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4MCQ-merge-benches-add-wal-spill-benchmarks-from-jordan-mcqueen.md",
+      "title": "Merge 'benches: add WAL spill benchmarks' from Jordan McQueen",
+      "repository": "tursodatabase/turso",
+      "source_version": "9b33dd79",
+      "content_hash": "0d26084312da2ec7904f8700d886a239d32828b0ebba70919ebfbe783cba2ab4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T12:59:21.003Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1214-learning",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1214-learnings-research-knowledge-intelligenc.md",
+      "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings Core Invariants",
+      "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23ec3c813cd9ad1c8223d0bdc4ea5869a0549aa2d48ce0addba3af864dc6ff20",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T13:00:03.286Z"
     }
   },
   "ai-builder-brain": {

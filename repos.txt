@@ -5952,3 +5952,7 @@ https://github.com/KaijuEngine/kaiju
 # --- Automatically Discovered by AI Scout Engine [2026-12-14T07:30:29.143Z] ---
 # [HUGGINGFACE-AI-MODELS] nokeepai/Qwen4-35B-A3B-Unbound-GGUF (7080 score) - Verified Hugging Face Model: nokeepai/Qwen4-35B-A3B-Unbound-GGUF (508 likes, 104
 https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-14T12:58:55.030Z] ---
+# [HUGGINGFACE-AI-MODELS] deepseek-ai/DeepSeek-V4.1-Flash-1214 (5240 score) - Verified Hugging Face Model: deepseek-ai/DeepSeek-V4.1-Flash-1214 (524 likes, 0 
+https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
