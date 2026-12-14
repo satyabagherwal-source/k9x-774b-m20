@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T06:58:41.957Z",
-    "lastVerified": "2026-12-14T06:58:41.957Z",
+    "lastChecked": "2026-12-14T07:09:30.922Z",
+    "lastVerified": "2026-12-14T07:09:30.922Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T06:21:10.820Z",
+    "lastChecked": "2026-12-14T07:09:30.914Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T06:21:10.820Z"
+    "lastVerified": "2026-12-14T07:09:30.914Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -350,9 +350,9 @@
   "kubernetes-sigs-aws-load-balancer-controller": {
     "name": "aws-load-balancer-controller",
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "lastChecked": "2026-12-13T07:33:20.077Z",
+    "lastChecked": "2026-12-14T07:09:23.485Z",
     "revisionIdentifier": "2899b71c",
-    "lastVerified": "2026-12-13T07:33:20.077Z"
+    "lastVerified": "2026-12-14T07:09:23.485Z"
   },
   "smallstep-cli": {
     "name": "cli",
@@ -1805,8 +1805,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T01:24:38.689Z",
-    "lastVerified": "2026-12-14T01:24:38.689Z",
+    "lastChecked": "2026-12-14T07:09:26.047Z",
+    "lastVerified": "2026-12-14T07:09:26.047Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -6218,5 +6218,43 @@
     "lastChecked": "2026-12-14T06:58:39.443Z",
     "revisionIdentifier": "72d4da36",
     "lastVerified": "2026-12-14T06:58:39.443Z"
+  },
+  "bahdotsh-wrkflw": {
+    "name": "wrkflw",
+    "officialUrl": "https://github.com/bahdotsh/wrkflw",
+    "lastChecked": "2026-12-14T07:09:15.967Z",
+    "revisionIdentifier": "7234f173",
+    "lastVerified": "2026-12-14T07:09:15.967Z"
+  },
+  "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
+    "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T07:09:18.629Z",
+    "lastVerified": "2026-12-14T07:09:18.629Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "b0a0b3760484fc6a1c525d5b1694e9f9dc99bcf7e22193f921fcf3d68c15c958",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "arkivanov-decompose": {
+    "name": "Decompose",
+    "officialUrl": "https://github.com/arkivanov/Decompose",
+    "lastChecked": "2026-12-14T07:09:21.123Z",
+    "revisionIdentifier": "db3606bb",
+    "lastVerified": "2026-12-14T07:09:21.123Z"
+  },
+  "kividbio-kividb": {
+    "name": "kividb",
+    "officialUrl": "https://github.com/kividbio/kividb",
+    "lastChecked": "2026-12-14T07:09:28.533Z",
+    "revisionIdentifier": "957b0f11",
+    "lastVerified": "2026-12-14T07:09:28.533Z"
   }
 }

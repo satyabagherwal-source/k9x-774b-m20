@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T06:58:30.683Z",
-  "total_cycles_completed": 17741,
-  "total_learnings_persisted": 17741,
+  "last_updated": "2026-12-14T07:09:19.704Z",
+  "total_cycles_completed": 17742,
+  "total_learnings_persisted": 17742,
   "total_rules_promoted": 15078,
   "history": [
-    {
-      "timestamp": "2026-12-13T08:55:18.733Z",
-      "repository": "mattermost/mattermost",
-      "learningId": "learn-github-mattermost-mattermost",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T08:55:25.409Z",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T06:58:30.683Z",
       "repository": "Cactus-Compute/whistle",
       "learningId": "learn-huggingface-cactus-compute-whistle",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T07:09:19.704Z",
+      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

@@ -18855,3 +18855,4 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `5f7ea815` | Multi-dimensional audit evidence | 2026-12-14T06:45:49.956Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `dcfe4dba` | Multi-dimensional audit evidence | 2026-12-14T06:46:03.351Z |
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-14T06:58:30.674Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-14T07:09:19.697Z |

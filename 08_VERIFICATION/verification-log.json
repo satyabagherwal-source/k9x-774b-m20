@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-NWWJ",
-    "timestamp": "2026-12-12T03:23:08.755Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "ae0b57164495880e9a46541e7256f9e153a12dffac6f12d8c8afe58ee84f28ec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-3WRH",
     "timestamp": "2026-12-12T03:35:35.069Z",
     "repository": "baidu/Unlimited-OCR",
@@ -7490,6 +7475,21 @@
     "repository": "Cactus-Compute/whistle",
     "learningId": "learn-huggingface-cactus-compute-whistle",
     "contentHash": "218aba4a9204c2547cd883b42e89528f5080f7a89b37e67bdcc2ccfa21b17d17",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-MHMY",
+    "timestamp": "2026-12-14T07:09:19.690Z",
+    "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "b0a0b3760484fc6a1c525d5b1694e9f9dc99bcf7e22193f921fcf3d68c15c958",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
