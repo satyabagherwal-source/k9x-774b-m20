@@ -4,22 +4,22 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "57846864",
+  "source_version": "84a2d464",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T14:17:34.847Z",
+  "timestamp": "2026-12-14T18:34:12.650Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `57846864`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T14:17:34.847Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `84a2d464`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:34:12.650Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Ontos-AI/knowhere` (Commit: `57846864`)
+- **Target Repository**: `Ontos-AI/knowhere` (Commit: `84a2d464`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T14:17:32.966Z  
+> **Harvest Timestamp**: 2026-12-14T18:34:10.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4321 stars
+- **Stars / Engagement**: 4334 stars
 
 ---
 
@@ -1013,667 +1013,509 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b0022db` (2026-12-13)
-**Commit Message**: Potential fix for pull request finding 'CodeQL / Unused global variable'
+### Incident Patch 1: `84a2d464` (2026-12-14)
+**Commit Message**: Fuse retrieval channels by equal-weight reciprocal rank (#628)
 
-Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
+Knowhere merged its retrieval lists with 1 / (60 + rank) and unequal
+weights (path 1, content 2, page image 1.5), and the lexical channel's
+weight 3 reused the path and content weights a second time. A page found
+only by its image scored below the twelfth lexical hit, so it never
+reached Hipo whenever the lexical channel filled its slots.
 
-**File**: `deploy/progressive-e2e/replay-result-archive.py` (modified, +1/-1)
+All three merges now add 1 / rank (rank counted from 1) with every list
+weighted equally, as Memento and Hipo already do: path and content in
+the PostgreSQL map-unit scorer, the same pair in the native lexical
+backend, and the lexical and page-image channels. The constants and the
+NAV_MAP_* / NAV_DISCOVERY_* overrides they fed are removed.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +38/-0)
 ```diff
-@@ -146,4 +146,4 @@ def observe() -> None:
- if __name__ == "__main__":
-     parser = argparse.ArgumentParser()
-     parser.add_argument("--size-mib", type=int, default=96, choices=(96, 1612))
--    arguments = parser.parse_args()
-+    _unused_arguments = parser.parse_args()
-```
-
----
-
-### Incident Patch 2: `57846864` (2026-12-13)
-**Commit Message**: Merge pull request #625 from Ontos-AI/fix/wangbinqi/expired-parse-refund
-
-Protect worker leases, stream result archives and refund expired jobs
-
-**File**: `.github/workflows/pr-ci.yml` (modified, +3/-0)
-```diff
-@@ -119,5 +119,8 @@ jobs:
-       - name: Run API tests
-         run: uv run pytest apps/api/tests -q
+@@ -91,6 +91,44 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
+     assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
  
-+      - name: Check parser diagnostics and publication scheduling
-+        run: uv run pytest apps/worker/tests/unit/test_processing_metadata_persist.py packages/shared-python/shared/tests/test_publication_scheduling.py -q
+ 
++@pytest.mark.asyncio
++async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
++    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
++    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
 +
-       - name: Run worker contract tests
-         run: uv run pytest apps/worker/tests/contract -q
-```
-
-**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +6/-4)
-```diff
-@@ -102,8 +102,9 @@ class RetrievalQueryRequest(BaseModel):
-     include_images: bool = Field(
-         True,
-         description=(
--            "Whether evidence carries image bytes. true (default): each image "
--            "and page image is an image part. false: each keeps its place as "
-+            "Whether evidence carries image bytes. true (default): images are "
-+            "inlined up to 24 MiB of Base64 per result set, with references for "
-+            "remaining images. false: each keeps its place as "
-             "a reference line, [Image: ...] or [Page image: ...], and no image "
-             "is downloaded, for callers that open images on demand."
-         ),
-@@ -148,8 +149,9 @@ class RetrievalQueryResponse(BaseModel):
-         description=(
-             "Grouped evidence blocks. Each group starts with "
-             "[E1] [§ source_file_name / parent_path]. Text and table HTML "
--            "stay as text parts; images stay as image parts at their "
--            "placeholder positions."
-+            "stay as text parts. Images retain their positions as image parts "
-+            "or text references when include_images is false or the response "
-+            "reaches the 24 MiB Base64 budget."
-         ),
-     )
-     evidence_text: str = Field(
-```
-
-**File**: `apps/worker/app/core/tasks/base_task.py` (modified, +3/-1)
-```diff
-@@ -10,6 +10,8 @@
- 
- from shared.core.exceptions.domain_exceptions import (
-     InvalidByokConfigException,
-+    TextParsingException,
-+    ImageParsingException,
-     UnknownException,
- )
- from shared.core.exceptions.knowhere_exception import KnowhereException
-@@ -20,7 +22,7 @@ class DocumentIngestionBaseTask(Task):
-     """Base task class for worker-side Document Ingestion error handling."""
- 
-     finalize_job_on_failure: bool = True
--    throws: tuple[type[Exception], ...] = (InvalidByokConfigException,)
-+    throws: tuple[type[Exception], ...] = (InvalidByokConfigException, TextParsingException, ImageParsingException)
- 
-     def on_success(self, retval, task_id, args, kwargs):
-         """Task success callback."""
-```
-
-**File**: `apps/worker/app/core/tasks/stale_job_sweeper.py` (modified, +39/-13)
-```diff
-@@ -11,7 +11,7 @@
-     sweep_guarded_uploads,
- )
- from loguru import logger
--from sqlalchemy import and_, or_
-+from sqlalchemy import and_, func, or_
- from sqlalchemy import select as sa_select
- 
- from shared.core.celery_app import get_celery_app
-@@ -23,6 +23,8 @@
-     JobStatus,
- )
- from shared.models.database.job import Job
-+from shared.services.jobs.lifecycle.failure_finalizer import SyncJobFailureFinalizer
-+from shared.services.jobs.lifecycle.post_commit_effects import PostCommitEffectPlan, SyncJobPostCommitEffectRunner
- from shared.services.jobs.upload_parse_dispatch import within_upload_parse_dispatch_window
- from shared.services.redis.periodic_task_lock import periodic_task_lock
- from shared.services.retrieval.lexical.settlement import IndexingSettlement
-@@ -75,6 +77,15 @@ def expire_stale_jobs() -> dict:
-             expired_count += guarded_expired
-             skipped_count += guarded_skipped
- 
-+            with get_sync_db_context() as session:
-+                outstanding = session.scalar(sa_select(func.count()).select_from(Job).where(
-+                    Job.status == JobStatus.FAILED.value, Job.billing_status == "charged",
-+                    Job.credits_charged > 0, Job.updated_at >= now - timedelta(hours=1),
-+                ))
-+                if outstanding:
-+                    logger.bind(failed_charged_jobs=outstanding).error(
-+                        "Failed jobs still charged in the last hour"
-+                    )
-             if expired_count > 0:
-                 logger.info(
-                     f"Stale job sweeper completed: expired={expired_count}, "
-@@ -121,18 +132,33 @@ def _expire_other_stale_jobs(
-             .with_for_update(skip_locked=True)
-         ).all()
- 
-+        finalizer = SyncJobFailureFinalizer(state_machine=state_machine)
-+        settled: list[PostCommitEffectPlan] = []
-+        refunded_count = 0
-         for job in expired_jobs:
--            outcome = state_machine.mark_failed_outcome(
--                db,
--                job.job_id,
--                error_message=JOB_EXPIRED_ERROR_MESSAGE,
--                error_code=JOB_EXPIRED_ERROR_CODE,
--                metadata={"sweeper": True, "stale_status": job.status},
--            )
--            if outcome.succeeded:
--                expired_count += 1
--                logger.info(f"Expired stale job {job.job_id} (was {job.status})")
--            else:
-+            job_id = job.job_id
-+            was_charged = job.billing_status == "charged"
-+            try:
-+                # The locked query rechecks eligibility. Isolate failures so one
-+                # broken account cannot prevent unrelated jobs from settling.
-+                with db.begin_nested():
-+                    outcome = finalizer.finalize_expired(
-+                        db, locked_job=job, error_message=JOB_EXPIRED_ERROR_MESSAGE,
-+                        error_code=JOB_EXPIRED_ERROR_CODE,
-+                    )
-+                    if not outcome.succeeded:
-+                        raise RuntimeError("Expiration transition rejected")
-+            except Exception:
-                 skipped_count += 1
--                logger.debug(f"Job {job.job_id} was not expired: reason={outcome.reason}")
-+                logger.exception("Stale job settlement rolled back for {}", job_id)
-+                continue
-+            refunded_count += int(was_charged and job.billing_status == "refunded")
-+            settled.append(outcome.post_commit_effects)
-+            expired_count += 1
++    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
++            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
++            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
++        ]}, latency_ms=1)
 +
-+    runner = SyncJobPostCommitEffectRunner()
-+    for effects in settled:
-+        runner.run(effects)
-+    logger.bind(expired_count=expired_count, refunded_count=refunded_count,
-+                settlement_failures=skipped_count).info("Stale job settlement committed")
-     return expired_count, skipped_count
-```
-
-**File**: `apps/worker/app/services/document_ingestion/chunk_enrichment_service.py` (modified, +35/-40)
-```diff
-@@ -105,9 +105,9 @@
- from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
- from shared.services.retrieval.publication_service import RetrievalPublicationService
- from shared.services.storage.job_file_storage import JobFileStorage
--from shared.services.storage.result_storage import ResultStorage, get_result_storage
-+from shared.services.storage.result_storage import stage_result_uploads, ResultStorage, get_result_storage
- from shared.utils.utc_now import utc_now_naive
--from shared.services.storage.zip_result_service import ZipResultService
-+from app.services.document_ingestion.parse_result_package import generate_package
- 
- 
- @dataclass(frozen=True)
-@@ -219,24 +219,25 @@ def execute_chunk_final_enrichment(
-         is_native: bool = settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
-         if not is_native:
-             publish_final()
--        snapshot, zip_size = _upload_final_package(
--            job_result_id=job_result_id,
--            target=target,
--            chunks=chunks,
--            add_dir=add_dir,
--            workspace_dir=workspace_dir,
--            storage=storage,
--        )
--        if is_native:
--            publish_final(complete=partial(
--                _complete_final_snapshot, target=target, snapshot=snapshot,
--                zip_size=zip_size, claim_token=claim_token,
--            ))
--        else:
--            _commit_final_snapshot(
--                job_result_id=job_result_id, target=target, snapshot=snapshot,
--                zip_size=zip_size, claim_token=claim_token,
-+        with stage_result_uploads(storage, target.job_id) as attempt:
-+            snapshot, zip_size = _upload_final_package(
-+                job_result_id=job_result_id,
-+                target=target,
-+                chunks=chunks,
-+                add_dir=add_dir,
-+                workspace_dir=workspace_dir,
-+                storage=attempt.storage,
-             )
-+            if is_native:
-+                publish_final(complete=partial(
-+                    _complete_final_snapshot, target=target, snapshot=snapshot,
-+                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
-+                ))
-+            else:
-+                _commit_final_snapshot(
-+                    job_result_id=job_result_id, target=target, snapshot=snapshot,
-+                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
-+                )
-         return {
-             "status": "success",
-             "job_result_id": job_result_id,
-@@ -694,37 +695,25 @@ def _upload_final_package(
-     artifact_refs = collect_referenced_artifact_refs(chunks)
-     if add_dir and os.path.isfile(os.path.join(add_dir, "source.pdf")):
-         artifact_refs.add("source.pdf")
--    zip_path, checksum, _statistics, zip_size = ZipResultService().generate_zip_package(
--        job_id=target.job_id,
--        chunks=chunks,
--        add_dir=add_dir,
-+    snapshot_id = f"snapshot_{uuid4().hex}"
-+    package = generate_package(
-+        storage=storage, storage_id=target.job_id, snapshot_id=snapshot_id,
-+        job_id=target.job_id, chunks=chunks, add_dir=add_dir,
-         source_file_name=target.source_file_name,
-         data_id=JobMetadataHelper.get_data_id(target.job_metadata),
--        job_metadata=target.job_metadata,
--        temp_dir=workspace_dir,
--    )
--    snapshot_id = f"snapshot_{uuid4().hex}"
--    bundle = storage.upload(
--        job_id=target.job_id,
--        result_dir=add_dir,
--        zip_file_path=zip_path,
--        artifact_refs=artifact_refs,
--        snapshot_id=snapshot_id,
--    )
--    checksum_value = (
--        str(checksum.get("value") or "")
--        if isinstance(checksum, dict)
--        else str(checksum or "")
-+        job_metadata=target.job_metadata, temp_dir=workspace_dir,
-     )
-+    bundle = package.upload(storage, job_id=target.job_id, result_dir=add_dir,
-+                            artifact_refs=artifact_refs, snapshot_id=snapshot_id)
-     return StoredSnapshot(
-         snapshot_id=snapshot_id,
-         stage="final",
-         job_id=target.job_id,
-         job_result_id=job_result_id,
-         document_id=target.document_id,
--        checksum=checksum_value,
-+        checksum=package.checksum_value,
-         archive_key=bundle.zip_key,
--    ), zip_size
-+    ), package.zip_size
- 
- 
- def _commit_final_snapshot(
-@@ -734,6 +723,7 @@ def _commit_final_snapshot(
-     snapshot: StoredSnapshot,
-     zip_size: int,
-     claim_token: str,
-+    on_commit_start: Callable[[], None] | None = None,
- ) -> None:
-     with get_sync_db_context() as db:
-         document = db.execute(
-@@ -756,6 +746,7 @@ def _commit_final_snapshot(
-             raise ValueError("Final commit lost the claimed revision")
-         event = _complete_final_snapshot(
-             db, result, target=target, snapshot=snapshot, zip_size=zip_size, claim_token=claim_token,
-+            on_commit_start=on_commit_start,
-         )
-     SyncJobWebho
-```
-
-**File**: `apps/worker/app/services/document_ingestion/parse_result_package.py` (modified, +36/-1)
-```diff
-@@ -9,6 +9,9 @@
- 
- from shared.core.exceptions.domain_exceptions import WorkerHandlingException
- from shared.services.chunks.dataframe_chunk_converter import dataframe_to_chunks
-+from shared.services.storage.result_storage import JobResultStorage, ResultStorage, UploadedResultBundle
-+from shared.services.storage.streaming_archive import StreamedArchive
-+from shared.services.storage.zip_result_service import ZipResultService
- 
- 
- @dataclass(frozen=True)
-@@ -29,10 +32,42 @@ class ParseResultPackage:
- 
- @dataclass(frozen=True)
- class GeneratedResultPackage:
--    zip_file_path: str
-+    zip_file_path: str | None
-     checksum_value: str
-     statistics: dict[str, Any]
-     zip_size: int
-+    streamed: StreamedArchive | None = None
++    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
++        return True
 +
-+    def upload(self, storage: ResultStorage, *, job_id: str, result_dir: str,
-+               artifact_refs: set[str], snapshot_id: str | None) -> UploadedResultBundle:
-+        if self.streamed is not None and isinstance(storage, JobResultStorage):
-+            return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.streamed,
-+                                  artifact_refs=artifact_refs, snapshot_id=snapshot_id)
-+        if self.zip_file_path is None:
-+            raise ValueError("Missing local result archive")
-+        options = {"snapshot_id": snapshot_id} if snapshot_id else {}
-+        return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.zip_file_path,
-+                              artifact_refs=artifact_refs, **options)
++    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.61},
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.55},
++        ]}, latency_ms=1)
 +
-+
-+def generate_package(
-+    *, storage: ResultStorage, storage_id: str, snapshot_id: str | None,
-+    job_id: str, chunks: list[dict[str, Any]], add_dir: str, source_file_name: str,
-+    data_id: str | None, job_metadata: dict[str, Any], temp_dir: str,
-+) -> GeneratedResultPackage:
-+    service = ZipResultService()
-+    if isinstance(storage, JobResultStorage) and storage.can_stream_archive():
-+        request, statistics = service.prepare(
-+            job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
-+            data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
-+        )
-+        identity = f"{job_id}/snapshots/{snapshot_id}" if snapshot_id else storage_id
-+        archive = storage.stream_archive(request, storage_id=identity)
-+        return GeneratedResultPackage(None, archive.digest, statistics, archive.size, archive)
-+    return build_generated_result_package(*service.generate_zip_package(
-+        job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
-+        data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
-+    ))
- 
- 
- def build_parse_result_package(
-```
-
-**File**: `apps/worker/app/services/document_ingestion/processing_run.py` (modified, +27/-14)
-```diff
-@@ -54,6 +54,7 @@
- from shared.services.ai.token_tracking import cleanup_token_tracker, init_token_tracker
- from shared.services.jobs.lifecycle.service import get_sync_job_lifecycle_service
- from shared.services.jobs.parsing import ParsingOwnership
-+from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
- from shared.services.jobs.parsing_error import ParsingOwnerError
- from shared.services.redis.distributed_lock import RedisJobLock
- from shared.services.redis.redis_sync_service import (
-@@ -92,13 +93,14 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
-         try:
-             ownerToken: str = uuid4().hex
-             with RedisJobLock(job_context.redis_service, job_id, ownerToken=ownerToken,
--                             onRenew=lambda: ownership.renew(job_id, ownerToken)):
-+                             onRenew=lambda: ownership.renew(job_id, ownerToken)) as lock:
-                 if not ownership.claim(job_id, ownerToken):
-                     return {"status": "skipped", "job_id": job_id,
-                         "reason": "parsing_already_completed" if ownership.getDisposition(job_id) != "parse" else "job_already_processing"}
-                 job_context = replace(job_context, parsingOwnerToken=ownerToken)
-                 if onParsingClaim is not None:
-                     onParsingClaim(ownerToken)
-+                token = lost_parse_ownership.set(getattr(lock, "ownership_lost", None))
-                 task_workspace: TemporaryParseWorkspace | None = None
-                 try:
-                     task_workspace = TemporaryParseWorkspace.create(job_id)
-@@ -109,6 +111,7 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
-                         task_workspace=task_workspace,
-                     )
-                 finally:
-+                    lost_parse_ownership.reset(token)
-                     if task_workspace is not None:
-                         task_workspace.cleanup()
-                     try:
-@@ -155,8 +158,8 @@ def _run_parse_job(
-     if llm_config is not None:
-         validate_byok_config(llm_config)
-     lifecycle_service.update_progress(job_id, progress=10, message="Parsing document...")
--    token_usage_dict = init_token_tracker()
--    stage_timing_dict = init_stage_tracker()
-+    token_usage = init_token_tracker()
-+    stage_timing = init_stage_tracker()
-     init_llm_overrides(llm_config)
- 
-     try:
-@@ -166,6 +169,7 @@ def _run_parse_job(
-             input_dir=task_workspace.input_dir,
-         )
- 
-+        check_parse_ownership()
-         workload_estimate = PageEstimator.estimate_workload(prepared_source.local_file_path)
-         page_count = workload_estimate.page_count
-         logger.info(
-@@ -234,6 +238,7 @@ def _run_parse_job(
-             progress=30,
-             message="Parse completed, preparing chunks...",
-         )
-+        check_parse_ownership()
-         result_package = build_parse_result_package(
-             job_id=job_id,
-             filename=prepared_source.source_file_name,
-@@ -249,6 +254,7 @@ def _run_parse_job(
-             f"Chunks prepared: job_id={job_id}, count={len(result_package.chunks)}"
-         )
- 
-+        check_parse_ownership()
-         return finalize_parse_success(
-             result_package=result_package,
-             job_context=job_context,
-@@ -258,22 +264,29 @@ def _run_parse_job(
-             task_workspace_dir=task_workspace.root_dir,
-             result_storage_factory=get_result_storage,
-         )
--    finally:
--        stages = {
--            "timing_ms": dict(stage_timing_dict),
--            "token_usage": dict(token_usage_dict),
--        }
--        job_context.job_metadata["stages"] = stages
-+    except ParsingOwnerError:
-+        raise
-+    except Exception:
-+        # A failed parse may never reach packaging. Keep its diagnostics, but
-+        # never replace the original failure with a telemetry or lease error.
-         try:
-+            check_parse_ownership()
-+            previous_stages = job_context.job_metadata.get("stages")
-             persist_job_metadata_updates(
-                 job_id=job_id,
-                 job_context=job_context,
--                metadata_updates={"stages": stages},
--            )
--        except Exception as exc:
--            logger.warning(
--                f"Failed to persist processing stages: job_id={job_id}, error={exc}"
-+                metadata_updates={"stages": {
-+                    **(previous_stages if isinstance(previous_stages, dict) else {}),
-+                    "timing_ms": dict(stage_timing),
-+                    "token_usage": dict(token_usage),
-+                }},
-             )
-+        except ParsingOwnerError:
-+            pass
-+        except Exception as error:
-+            logger.warning("Failed to record parse diagnostics for {} ({})", job_id, type(error).__name__)
-+        raise
++    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
++    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
++    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
++    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
++    try:
++        async with AsyncSession(engine) as session:
++            result = await visual_discovery.hybrid_discovery(session, user_id="user",
++                namespace="equal-channels", query="a chart", top_k=3)
 +    finally:
-         cleanup_llm_overrides()
-         cleanup_token_tracker()
-
++        await engine.dispose()
++
++    rows = result.payload["fused_rows"]
++    assert [row["chunk_id"] for row in rows] == ["both", "page-only", "words-second"]
++    assert [row["score"] for row in rows] == pytest.approx([1.5, 1.0, 0.5])
++
++
+ @pytest.mark.asyncio
+ async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
+     from shared.services.ai.embedding import resolve_embedding_model
 ```
 
-**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +74/-83)
+**File**: `packages/shared-python/shared/services/retrieval/lexical/searchplan.py` (modified, +3/-2)
 ```diff
-@@ -60,8 +60,8 @@
- from shared.services.retrieval.lexical.progressivepublication import ProgressivePublication
- from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
- from shared.services.retrieval.publication_models import DocumentPublicationScope
--from shared.services.storage.result_storage import ResultStorage
--from shared.services.storage.zip_result_service import ZipResultService
-+from shared.services.storage.result_storage import stage_result_uploads, ResultStorage
-+from app.services.document_ingestion.parse_result_package import generate_package
- from shared.utils.utc_now import utc_now_naive
+@@ -111,8 +111,9 @@ def fuseChannels(bodies: tuple[object, object], *, buildIds: tuple[str, ...] | N
+                         native.source.model_dump(exclude={"buildId"})
+                     ),
+                     buildId=native.source.buildId,
+-                    score=(previous.score if previous else 0)
+-                    + (1 if channelNumber == 0 else 2) / (60 + rank + 1),
++                    # Reciprocal rank fusion: 1 / rank (rank counted from 1),
++                    # path and content channels weighted equally.
++                    score=(previous.score if previous else 0) + 1 / (rank + 1),
+                     pathRank=rank
+                     if channelNumber == 0
+                     else previous.pathRank
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/scoring/knowhere_hybrid.py` (modified, +5/-39)
+```diff
+@@ -9,17 +9,12 @@
+ from __future__ import annotations
+ 
+ import math
+-import os
+ from dataclasses import dataclass
+ from collections.abc import Callable, Generator
+-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
++from typing import Dict, List, Mapping, Optional, Sequence
+ 
+ from shared.services.retrieval.publication_preparation_cache import PublicationPreparationCache
+ 
+-RRF_K = 60
+-CHANNEL_WEIGHT_PATH = 1.0
+-CHANNEL_WEIGHT_CONTENT = 2.0
+-CHANNEL_WEIGHT_VISUAL = 1.5
+ # Persisted map-unit token format. Bump when tokenizer semantics change.
+ # v1: character-level CJK regex. v2: word-level jieba (text_utils).
+ MAP_UNIT_INDEX_FORMAT_VERSION = 2
+@@ -87,29 +82,6 @@ def build_term_search_text(content: str, *, path_text: Optional[str] = None) ->
+     return combined
  
  
-@@ -453,72 +453,75 @@ def finalize_all_scopes_refined(
-     if state is not None and token is None:
-         return
-     try:
--        snapshot, zip_size = regenerate_and_upload_full_package(
--            job_result_id=job_result_id,
--            target=target,
--            storage=storage,
--            workspace_dir=workspace_dir,
--            snapshot_id=f"snapshot_{uuid4().hex}",
--            package_refs=package_refs,
+-def map_channel_weights() -> Tuple[float, float]:
+-    """Path and content weights for persisted map scoring."""
+-    path_w = float(
+-        os.environ.get(
+-            "NAV_MAP_CHANNEL_WEIGHT_PATH",
+-            os.environ.get(
+-                "NAV_DISCOVERY_CHANNEL_WEIGHT_PATH", str(CHANNEL_WEIGHT_PATH)
+-            ),
+-        ).strip()
+-        or CHANNEL_WEIGHT_PATH
+-    )
+-    content_w = float(
+-        os.environ.get(
+-            "NAV_MAP_CHANNEL_WEIGHT_CONTENT",
+-            os.environ.get(
+-                "NAV_DISCOVERY_CHANNEL_WEIGHT_CONTENT", str(CHANNEL_WEIGHT_CONTENT)
+-            ),
+-        ).strip()
+-        or CHANNEL_WEIGHT_CONTENT
+-    )
+-    return path_w, content_w
+-
+-
+ def _score_streaming_units(
+     units: Sequence["_StreamingManyUnit"],
+     *,
+@@ -138,19 +110,13 @@ def _score_streaming_units(
+     ]
+     path_rows.sort(key=lambda item: (-item[0], item[1]))
+     content_rows.sort(key=lambda item: (-item[0], item[1]))
+-    path_weight, content_weight = map_channel_weights()
+-    rrf_k = int(
+-        os.environ.get(
+-            "NAV_MAP_RRF_K",
+-            os.environ.get("NAV_DISCOVERY_RRF_K", str(RRF_K)),
+-        ).strip()
+-        or RRF_K
+-    )
++    # Reciprocal rank fusion: each list adds 1 / rank (rank counted from 1),
++    # both lists weighted equally.
+     fused: Dict[str, float] = {unit_id: 0.0 for unit_id in unit_ids}
+     for rank, (_score, unit_id) in enumerate(path_rows):
+-        fused[unit_id] = fused.get(unit_id, 0.0) + path_weight / (rrf_k + rank + 1)
++        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
+     for rank, (_score, unit_id) in enumerate(content_rows):
+-        fused[unit_id] = fused.get(unit_id, 0.0) + content_weight / (rrf_k + rank + 1)
++        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
+     return {unit_id: round(score, 6) for unit_id, score in fused.items()}
+ 
+ 
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +4/-13)
+```diff
+@@ -28,12 +28,6 @@
+     normalize_chunk_type,
+ )
+ from shared.services.retrieval.lexical.scope import LexicalScope
+-from shared.services.retrieval.scoring.knowhere_hybrid import (
+-    CHANNEL_WEIGHT_CONTENT,
+-    CHANNEL_WEIGHT_PATH,
+-    CHANNEL_WEIGHT_VISUAL,
+-    RRF_K,
+-)
+ from shared.services.retrieval.search.map_unit_discovery import (
+     DiscoveryResult,
+     _as_metadata_dict,
+@@ -738,16 +732,15 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
+         visual_result.has_unhydrated_hits = lexical_result.has_unhydrated_hits
+         return visual_result
+ 
+-    lexical_weight = CHANNEL_WEIGHT_PATH + CHANNEL_WEIGHT_CONTENT
++    # Reciprocal rank fusion: each channel adds 1 / rank (rank counted from 1),
++    # the lexical and visual channels weighted equally.
+     rrf_scores: dict[tuple[str, str], float] = {}
+     rows_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+ 
+     for rank, row in enumerate(lexical_rows):
+         key = _stored_chunk_key(row)
+         rows_by_key[key] = dict(row)
+-        rrf_scores[key] = rrf_scores.get(key, 0.0) + lexical_weight / (
+-            RRF_K + rank + 1
 -        )
--        if snapshot is None:
--            raise ValueError("Final document package contains no chunks")
--        with get_sync_db_context() as db:
--            document = db.execute(
--                select(Document)
--                .where(Document.document_id == target.document_id)
--                .with_for_update()
--            ).scalar_one_or_none()
--            result = db.execute(
--                select(JobResult)
--                .options(noload("*"))
--                .where(JobResult.id == job_result_id)
--                .with_for_update(of=JobResult)
--            ).scalar_one_or_none()
--            if (
--                document is None
--                or result is None
--                or document.status != "active"
--                or document.current_job_result_id != job_result_id
--            ):
--                return
--            if state is not None:
--                current = read_progressive_state(result.document_metadata)
--                if current is None:
--                    return
--                stages: dict[str, EnhancementStage] = dict(current.stages)
--                stage: EnhancementStage = {**stages.get("finalization", {})}
-+        with stage_result_uploads(storage, target.job_id) as attempt:
-+            snapshot, zip_size = regenerate_and_upload_full_package(
-+                job_result_id=job_result_id,
-+                target=target,
-+                storage=attempt.storage,
-+                workspace_dir=workspace_dir,
-+                snapshot_id=f"snapshot_{uuid4().hex}",
-+                package_refs=package_refs,
-+            )
-+            if snapshot is None:
-+                raise ValueError("Final document package contains no chunks")
-+            with get_sync_db_context() as db:
-+                document = db.execute(
-+                    select(Document)
-+                    .where(Document.document_id == target.document_id)
-+                    .with_for_update()
-+                ).scalar_one_or_none()
-+                result = db.execute(
-+                    select(JobResult)
-+                    .options(noload("*"))
-+                    .where(JobResult.id == job_result_id)
-+                    .with_for_update(of=JobResult)
-+                ).scalar_one_or_none()
-                 if (
--                    stage.get("claim_generation") != token
--                    or stage.get("status") != "running"
--                    or current.enhancement.status == "failed"
-+                    document is None
-+                    or result is None
-+                    or document.status != "active"
-+                    or document.current_job_result_id != job_result_id
-                 ):
-                     return
--                stage["status"] = "complete"
--                stages["finalization"] = stage
--                current.stages = stages
--                result.document_metadata = write_progressive_state(
--                    result.document_metadata, current
--                )
--                event = commit_final_completion(
--                    db, job_id=target.job_id, job_result=result, snapshot=snapshot
--                )
--            else:
--                result.result_s3_key = snapshot.archive_key
--                result.inline_payload = {"checksum": snapshot.checksum}
--                result.document_metadata = {
--                    **dict(result.document_metadata or {}),
-+                if state is not None:
-+                    current = read_progressive_state(result.document_metadata)
-+                    if current is None:
-+                        return
-+                    stages: dict[str, EnhancementStage] = dict(current.stages)
-+                    stage: EnhancementStage = {**stages.get("finalization", {})}
-+                    if (
-+                        stage.get("claim_generation") != token
-+                        or stage.get("status") != "running"
++        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
+ 
+     for rank, row in enumerate(visual_rows):
+         key = _stored_chunk_key(row)
+@@ -757,9 +750,7 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
+             _copy_matched_page_nums(rows_by_key[key], row)
+             if "page_similarity" in row:
+                 rows_by_key[key]["page_similarity"] = row["page_similarity"]
+-        rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
+-            RRF_K + rank + 1
+-        )
++        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
+ 
+     ranked_keys = sorted(
+         rrf_scores,
+```
+
+**File**: `packages/shared-python/shared/tests/test_opensearch_lexical_index.py` (modified, +2/-1)
+```diff
+@@ -55,7 +55,8 @@ def test_written_build_is_search_visible_without_a_manual_refresh() -> None:
+         assert hits[0].unit.unitId == "unit-first"
+         assert hits[0].unit.revisionId == "revision-first"
+         assert hits[0].buildId == "build-first"
+-        assert hits[0].score == pytest.approx(3 / 61)
++        # First in both the path and content channels: 1 / 1 + 1 / 1.
++        assert hits[0].score == pytest.approx(2.0)
+     finally:
+         response: httpx.Response = httpx.delete(
+             f"{endpoint}/{index.indexName}", timeout=15, trust_env=False
+```
+
+**File**: `packages/shared-python/shared/tests/test_retrieval_rank_fusion.py` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++"""Path and content rankings fuse by equal-weight reciprocal rank (1 / rank)."""
++
++from __future__ import annotations
++
++import pytest
++
++from shared.services.retrieval.lexical.searchplan import NativeSearchPlan
++from shared.services.retrieval.scoring.knowhere_hybrid import (
++    PersistedBm25Stats,
++    PersistedScoreCorpus,
++    PersistedScoreUnit,
++    score_persisted_corpus_many,
++)
++
++
++def _unit(unit_id: str, *, path: int, content: int) -> PersistedScoreUnit:
++    return PersistedScoreUnit(
++        unit_id=unit_id,
++        path_length=4,
++        content_length=4,
++        path_frequencies={"chart": path} if path else {},
++        content_frequencies={"chart": content} if content else {},
++    )
++
++
++def _stats(document_frequency: int) -> PersistedBm25Stats:
++    return PersistedBm25Stats(
++        document_count=5,
++        total_length=20,
++        document_frequency={"chart": document_frequency},
++        average_idf=1.0,
++    )
++
++
++def test_persisted_scorer_weights_path_and_content_equally() -> None:
++    corpus = PersistedScoreCorpus(
++        units=[
++            _unit("both", path=2, content=2),
++            _unit("path-only", path=1, content=0),
++            _unit("content-only", path=0, content=1),
++            _unit("neither", path=0, content=0),
++        ],
++        path_stats=_stats(2),
++        content_stats=_stats(2),
++    )
++
++    scores = score_persisted_corpus_many(corpus, ["chart"])["chart"]
++
++    assert scores == {"both": 2.0, "path-only": 0.5, "content-only": 0.5, "neither": 0.0}
++
++
++def _channel(*unit_ids: str) -> dict[str, object]:
++    return {
++        "timed_out": False,
++        "_shards": {"failed": 0},
++        "hits": {"hits": [
++            {
++                "_id": unit_id,
++                "_score": 1.0,
++                "_source": {
++                    "documentId": "doc",
++                    "revisionId": "revision",
++                    "unitId": unit_id,
++                    "sectionId": f"section-{unit_id}",
++                    "buildId": "build",
++                },
++            }
++            for unit_id in unit_ids
++        ]},
++    }
++
++
++def test_native_channels_weight_path_and_content_equally() -> None:
++    hits = NativeSearchPlan.fuseChannels(
++        (_channel("both", "path-only"), _channel("both", "content-only")),
++        buildIds=("build",),
++        limit=10,
++    )
++
++    scores = {hit.unit.unitId: hit.score for hit in hits}
++    assert scores == pytest.approx({"both": 2.0, "path-only": 0.5, "content-only": 0.5})
++    assert hits[0].unit.unitId == "both"
 ```
 
 ---
 
-### Incident Patch 3: `08fe8f57` (2026-12-12)
-**Commit Message**: Resolve ownership context after the worker contract fixture resets modules
+### Incident Patch 2: `d732bafb` (2026-12-13)
+**Commit Message**: Return the page-image similarity with each visual hit (#627)
 
-**File**: `apps/worker/tests/contract/test_page_asset_scheduling.py` (modified, +17/-10)
+Retrieval already computed the cosine similarity of the query with each
+page image, but only a rank-based score that is rescaled within one call
+left the service. Keep the similarity of a chunk's best page as
+page_similarity through fusion, ranking and assembly, return it on each
+result, and name the embedding model that produced it once in the
+response as page_embedding_model. Results without a page-image score do
+not carry either field.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +13/-1)
 ```diff
-@@ -6,23 +6,23 @@
- from gevent.event import Event
- from PIL import Image
- 
--from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
--from app.services.page_memory.page_assets import extract_page_assets_from_renders
--from app.services.page_memory.page_renderer import PageRenderResult
--from app.services.page_memory.phase_a import build_coarse_text_dataframe
--from shared.services.ai.llm_mock import build_mock_chat_completion_response
--from shared.services.jobs.parse_checkpoint import lost_parse_ownership
--from shared.services.jobs.parsing_error import ParsingOwnerError
--
- 
- def test_offline_pdf_profile_has_a_valid_route() -> None:
-+    from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
-+    from shared.services.ai.llm_mock import build_mock_chat_completion_response
-+
-     response = build_mock_chat_completion_response(
-         [{"role": "user", "content": COARSE_PROFILE_INSTRUCTIONS}], "offline"
+@@ -179,7 +179,12 @@ class RetrievalQueryResponse(BaseModel):
      )
-     assert json.loads(response)["routing_category"] == "generic"
+     results: list[dict] = Field(
+         default_factory=list,
+-        description="Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence.",
++        description=(
++            "Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence. "
++            "A chunk found by page-image search carries page_similarity: the cosine similarity of "
++            "the query with its best page image, comparable across calls with the same "
++            "page_embedding_model. score is rescaled within one call and is not."
++        ),
+     )
+     stop_reason: str | None = None
+     failure_reason: str | None = None
+@@ -198,6 +203,13 @@ class RetrievalQueryResponse(BaseModel):
+             "tokens_used."
+         ),
+     )
++    page_embedding_model: str | None = Field(
++        default=None,
++        description=(
++            "Present when a result carries page_similarity: the embedding "
++            "model that compared the query with the page images."
++        ),
++    )
  
  
- def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> None:
-+    from app.services.page_memory.page_assets import extract_page_assets_from_renders
-+    from app.services.page_memory.page_renderer import PageRenderResult
-+    from shared.services.jobs.parse_checkpoint import lost_parse_ownership
-+    from shared.services.jobs.parsing_error import ParsingOwnerError
-+
-     pages = [
-         PageRenderResult(i, str(tmp_path / f"{i}.png"), "", 800, 1200, False)
-         for i in range(1, 142)
-@@ -47,20 +47,24 @@ def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> No
- def test_lease_loss_during_page_copy_stops_publication(
-     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-+    # The contract runtime reloads app and shared.services.jobs between tests.
-     from app.services.page_memory import asset_copy
--    from shared.services.jobs.parse_checkpoint import check_parse_ownership
-+    from app.services.page_memory.phase_a import build_coarse_text_dataframe
-+    from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
-+    from shared.services.jobs.parsing_error import ParsingOwnerError
- 
-     source = tmp_path / "render.png"
-     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
-     lost = Event()
-     token = lost_parse_ownership.set(lost)
-     target = tmp_path / "page_citation_assets"
-+    observed_sizes: list[int] = []
- 
-     def expire_after_first_block() -> None:
-         # Inject on the owning greenlet, once a partial file exists on disk.
-         for partial in target.glob("*.part"):
-             if partial.stat().st_size:
--                assert partial.stat().st_size < source.stat().st_size
-+                observed_sizes.append(partial.stat().st_size)
-                 lost.set()
-         check_parse_ownership()
- 
-@@ -72,12 +76,15 @@ def expire_after_first_block() -> None:
-                 image_path_by_page={1: str(source)}, output_dir=str(tmp_path),
-             )
-         assert lost.is_set()
-+        assert len(observed_sizes) == 1 and 0 < observed_sizes[0] < source.stat().st_size
-         assert not list(target.iterdir())
+ async def execute_retrieval_query(
+```
+
+**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +69/-0)
+```diff
+@@ -38,3 +38,72 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
+             assert [row["chunk_id"] for row in result.payload["fused_rows"]] == ["matching-page"]
      finally:
-         lost_parse_ownership.reset(token)
- 
- 
- def test_page_copy_yields_and_keeps_the_original_bytes(tmp_path: Path) -> None:
-+    from app.services.page_memory.phase_a import build_coarse_text_dataframe
+         await engine.dispose()
 +
-     source = tmp_path / "render.png"
-     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
-     heartbeat = gevent.spawn(lambda: True)
++
++class _VisualRow:
++    def __init__(self, **mapping: object) -> None:
++        self._mapping = mapping
++
++
++def test_visual_hit_keeps_its_best_page_similarity() -> None:
++    rows = visual_discovery._aggregate_visual_page_hits([
++        _VisualRow(document_id="doc", chunk_id="scan", page_num=3, similarity=0.71),
++        _VisualRow(document_id="doc", chunk_id="scan", page_num=4, similarity=0.52),
++    ])
++
++    assert len(rows) == 1
++    assert rows[0]["page_similarity"] == 0.71
++    assert rows[0]["matched_page_nums"] == [3, 4]
++
++
++@pytest.mark.asyncio
++async def test_fusion_keeps_page_similarity_only_on_visual_hits(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
++    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
++
++    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
++            {"document_id": "doc", "chunk_id": "words-only", "chunk_type": "text"},
++        ]}, latency_ms=1)
++
++    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
++        return True
++
++    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.64},
++            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.58},
++        ]}, latency_ms=1)
++
++    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
++    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
++    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
++    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
++    try:
++        async with AsyncSession(engine) as session:
++            result = await visual_discovery.hybrid_discovery(session, user_id="user",
++                namespace="similarity", query="a chart", top_k=5)
++    finally:
++        await engine.dispose()
++
++    similarity = {row["chunk_id"]: row.get("page_similarity") for row in result.payload["fused_rows"]}
++    assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
++
++
++@pytest.mark.asyncio
++async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
++    from shared.services.ai.embedding import resolve_embedding_model
++    from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
++
++    scored = await project_public_retrieval_response({"results": [
++        {"chunk_id": "page", "chunk_type": "text", "content": "x", "page_similarity": 0.6},
++        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
++    ]})
++    unscored = await project_public_retrieval_response({"results": [
++        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
++    ]})
++
++    assert [row.get("page_similarity") for row in scored["results"]] == [0.6, None]
++    assert scored["page_embedding_model"] == resolve_embedding_model()
++    assert "page_embedding_model" not in unscored
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/execution/response_projection.py` (modified, +4/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ from typing import Any
+ 
++from shared.services.ai.embedding import resolve_embedding_model
+ from shared.services.retrieval.hydration.assets import enrich_rows_with_retrieval_asset_url
+ from shared.services.retrieval.hydration.row_utils import (
+     PUBLIC_RESULT_FIELDS,
+@@ -60,4 +61,7 @@ async def project_public_retrieval_response(response: dict[str, Any]) -> dict[st
+         public_results.append(public_row)
+ 
+     public_response['results'] = public_results
++    if any('page_similarity' in row for row in public_results):
++        # Names the embedding model that produced every ``page_similarity``.
++        public_response['page_embedding_model'] = resolve_embedding_model()
+     return public_response
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/hydration/row_utils.py` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@
+     'content',
+     'content_source',
+     'score',
++    'page_similarity',
+     'importance',
+     'asset_url',
+     'source_chunk_path',
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +7/-0)
+```diff
+@@ -145,6 +145,10 @@ def _aggregate_visual_page_hits(raw_rows: Sequence[Any]) -> list[dict[str, Any]]
+         if existing is None:
+             row["chunk_metadata"] = _as_metadata_dict(row.get("chunk_metadata"))
+             row["score"] = similarity
++            # Rows arrive nearest first, so the first page of a chunk is its best.
++            # ``score`` is later rescaled within this call; this keeps the cosine
++            # similarity itself so callers can compare it across calls.
++            row["page_similarity"] = similarity
+             row["matched_page_nums"] = list(page_nums)
+             groups[key] = row
+             primaries.append(row)
+@@ -529,6 +533,7 @@ async def visual_page_discovery(
+                 seen_ids.add(key)
+                 item = dict(target)
+                 item["score"] = score
++                item["page_similarity"] = primary["page_similarity"]
+                 if scope.has_inline_build_pins:
+                     item["visual_build_id"] = primary["build_id"]
+                     item["uses_inline_build"] = True
+@@ -750,6 +755,8 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
+             rows_by_key[key] = dict(row)
+         else:
+             _copy_matched_page_nums(rows_by_key[key], row)
++            if "page_similarity" in row:
++                rows_by_key[key]["page_similarity"] = row["page_similarity"]
+         rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
+             RRF_K + rank + 1
+         )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #629** (2026-12-14): chore: promote main to staging (equal-weight rank fusion, page-first visual ranking) (@EricNGOntos)
+- **PR #628** (2026-12-14): Fuse retrieval channels by equal-weight reciprocal rank (@EricNGOntos)
+- **PR #627** (2026-12-13): Return the page-image similarity with each visual hit (@EricNGOntos)
+- **PR #626** (2026-12-13): Rank page embeddings before reading chunk bodies (@EricNGOntos)
 - **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
 - **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
-- **PR #623** (2026-12-11): Bound document worker subprocesses and unblock publication (@suguanYang)
-- **PR #622** (2026-12-10): Batch PDF body text scanning under a shared deadline (@suguanYang)
-- **PR #621** (2026-12-10): Batch PDF text probing under a shared deadline (@suguanYang)
-- **PR #619** (2026-12-10): Recover PDF TOC when extraction rejects the confirmed start (@suguanYang)
 
 ---
 
@@ -1693,31 +1535,49 @@ Protect worker leases, stream result archives and refund expired jobs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Potential fix for pull request finding 'CodeQL / Unused global variable'
+## X. Fuse retrieval channels by equal-weight reciprocal rank
 
 **RULE**:
-When implementing operations in `deploy/progressive-e2e/replay-result-archive.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/tests/unit/test_additive_visual_discovery.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b0022db`: Potential fix for pull request finding 'CodeQL / Unused global variable'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84a2d464`: Fuse retrieval channels by equal-weight reciprocal rank. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/progressive-e2e/replay-result-archive.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/unit/test_additive_visual_discovery.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    _unused_arguments = parser.parse_args()
+@pytest.mark.asyncio
+async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
+
+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
+            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
+            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
+        ]}, latency_ms=1)
+
+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
+        return True
+
+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
+            {"document_id": "doc", "chunk_id": "page-onl
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    arguments = parser.parse_args()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b0022db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84a2d464` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

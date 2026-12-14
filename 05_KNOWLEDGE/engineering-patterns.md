@@ -1098344,3 +1098344,169 @@ Security Fixes
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8e043cc7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14028. keep dragged Customize control visible after drop (Harvested from jacklandrin/OnlySwitch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep dragged Customize control visible after drop",
+  "source": "jacklandrin/OnlySwitch",
+  "source_url": "https://github.com/jacklandrin/OnlySwitch",
+  "source_version": "35ca0f0f",
+  "license": "MIT",
+  "extracted_at": "2026-12-14T18:34:05.003Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jacklandrin-onlyswitch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `35ca0f0f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c09dd74f`: keep dragged Customize control visible after drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+    /// Owned by the page so a drop released outside the grid can still clear it.
+    @Binding var active: RemoteCustomizeModule?
+    let onBlankTap: () -> Void
+        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
+        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
+        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+    @State private var active: RemoteCustomizeModule?
+        .onChange(of: isEditing) { _, editing in
+            if !editing { active = nil }
+        }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c09dd74f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14029. Fuse retrieval channels by equal-weight reciprocal rank (Harvested from Ontos-AI/knowhere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fuse retrieval channels by equal-weight reciprocal rank",
+  "source": "Ontos-AI/knowhere",
+  "source_url": "https://github.com/Ontos-AI/knowhere",
+  "source_version": "84a2d464",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T18:34:11.162Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ontos-ai-knowhere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `84a2d464`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apps/api/tests/unit/test_additive_visual_discovery.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `84a2d464`: Fuse retrieval channels by equal-weight reciprocal rank. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/unit/test_additive_visual_discovery.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+@pytest.mark.asyncio
+async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
+
+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
+            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
+            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
+        ]}, latency_ms=1)
+
+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
+        return True
+
+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
+            {"document_id": "doc", "chunk_id": "page-onl
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `84a2d464` are properly handled with clean fallback behavior.

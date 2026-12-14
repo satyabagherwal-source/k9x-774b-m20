@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "57846864",
+    "sourceVersion": "84a2d464",
     "license": "Apache-2.0",
-    "contentHash": "541b9bdbd6d35522f350ebfb8a29920ccca0cf3ca42ee3c31c47937510095a29",
-    "lastHarvestedAt": "2026-12-13T14:17:34.513Z",
+    "contentHash": "8118ae9f736b2c9674361f224df97f776fe24e650b40e0d010487548c2e1bbc2",
+    "lastHarvestedAt": "2026-12-14T18:34:12.207Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "db7547e3",
+    "sourceVersion": "35ca0f0f",
     "license": "MIT",
-    "contentHash": "92d2949ffd355399440257e15bcef5fc8b1d378b7a2d857539e32db44f2f54b1",
-    "lastHarvestedAt": "2026-12-12T20:22:49.516Z",
+    "contentHash": "ddbfe17c231b7dcac10c8b8e0b9744a93da67a5af4adadc4979a3a8bef67d482",
+    "lastHarvestedAt": "2026-12-14T18:34:06.149Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {

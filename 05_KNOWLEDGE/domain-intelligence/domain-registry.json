@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T18:16:17.564Z",
+  "last_updated": "2026-12-14T18:34:21.409Z",
   "total_records": 4088,
   "domains": {
     "A": {
@@ -13479,8 +13479,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "823acbbc1766e5d4594c451aedbd8c78bea8a3e56f99c2ad7b3fd11b42f8bd97",
-      "created_at": "2026-12-14T17:27:55.944Z"
+      "content_hash": "9f8843fb1b81344157aec27c3ef66edc0f3bca9269408fef5d4e4be31214c6c5",
+      "created_at": "2026-12-14T18:34:21.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -40853,8 +40853,8 @@
       "title": "Technical Construction Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-technical-construction-intelligence-ontos-ai-knowhere-core-inv.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "986ae8dd3955f6f0833625806b1bd00dbc69ece299280806f140ca5ce1e82fdb",
-      "created_at": "2026-12-12T20:09:10.729Z"
+      "content_hash": "c01789ff04e70b9dc6e9db4bdac65f21b8e68456f78a21a7ee34bf0c6d16a166",
+      "created_at": "2026-12-14T18:34:13.040Z"
     },
     "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -40862,8 +40862,8 @@
       "title": "Technical Construction Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-learnings-technical-construction-intelligence-ontos-ai-knowher.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "2445ce49fb4ee3c317116a33f21e71fbcb699b6049f8b4f072ed5e22a9a85084",
-      "created_at": "2026-12-12T20:09:58.248Z"
+      "content_hash": "28652f9d32949f0eadf525b1ccb9c1183b04bba47ce9db0f27448088ff77a283",
+      "created_at": "2026-12-14T18:34:19.433Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants",
@@ -66773,8 +66773,8 @@
       "title": "Architecture Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-architecture-intelligence-jacklandrin-onlyswitch-core-inv.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "9b551146bf08401ddd56139bc0dfbb7ab6b95e0b074622edecb6f96a5ceb6e49",
-      "created_at": "2026-12-12T20:22:50.511Z"
+      "content_hash": "ac8c848c9b320aa00e8a11cf1add0cdb604df06c279341b5e54f953f61ca71f3",
+      "created_at": "2026-12-14T18:34:07.017Z"
     },
     "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jacklandrin-onlyswitch-learnings-core-invariants",
@@ -66782,8 +66782,8 @@
       "title": "Architecture Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jacklandrin-onlyswitch-learnings-architecture-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "748e4c713c2e2e10dda00d088a62c6f7ce3f0dfc5df21ab2c7eac18a1fc48653",
-      "created_at": "2026-12-12T20:23:00.147Z"
+      "content_hash": "756bb7f468ad763b22844f32bc37954b6cb98c556e8568385c401a86078a4ad6",
+      "created_at": "2026-12-14T18:34:17.766Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T18:16:08.493Z",
-  "total_cycles_completed": 17854,
-  "total_learnings_persisted": 17854,
-  "total_rules_promoted": 15184,
+  "last_updated": "2026-12-14T18:34:12.215Z",
+  "total_cycles_completed": 17856,
+  "total_learnings_persisted": 17856,
+  "total_rules_promoted": 15186,
   "history": [
-    {
-      "timestamp": "2026-12-13T22:36:19.987Z",
-      "repository": "salvo-rs/salvo",
-      "learningId": "learn-github-salvo-rs-salvo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-13T22:46:07.911Z",
-      "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T22:46:15.032Z",
       "repository": "react/metro",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-14T18:16:08.493Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T18:34:06.157Z",
+      "repository": "jacklandrin/OnlySwitch",
+      "learningId": "learn-github-jacklandrin-onlyswitch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T18:34:12.215Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

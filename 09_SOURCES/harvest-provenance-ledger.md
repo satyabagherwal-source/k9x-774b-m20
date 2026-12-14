@@ -18988,3 +18988,5 @@ Every entry in this ledger must capture:
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `bc6eb026` | Multi-dimensional audit evidence | 2026-12-14T18:16:05.162Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `d042184f` | Multi-dimensional audit evidence | 2026-12-14T18:16:07.110Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `8e043cc7` | Multi-dimensional audit evidence | 2026-12-14T18:16:08.487Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `35ca0f0f` | Multi-dimensional audit evidence | 2026-12-14T18:34:06.149Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `84a2d464` | Multi-dimensional audit evidence | 2026-12-14T18:34:12.207Z |

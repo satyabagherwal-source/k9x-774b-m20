@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-OSZI",
-    "timestamp": "2026-12-12T11:47:43.422Z",
-    "repository": "Cactus-Compute/whistle",
-    "learningId": "learn-huggingface-cactus-compute-whistle",
-    "contentHash": "3077e89f6fd0adc9f3e825b463118bba2fc5481cef594008afde31375c9e6801",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-9546",
-    "timestamp": "2026-12-12T12:03:32.262Z",
-    "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-    "contentHash": "c44af7a1518da65ab00b591ee911e5a89727e0874c4531fa9eb1b808b1d49fff",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-9BNU",
     "timestamp": "2026-12-12T12:03:40.746Z",
     "repository": "tw93/Mole",
@@ -7490,6 +7460,36 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-345A",
+    "timestamp": "2026-12-14T18:34:06.142Z",
+    "repository": "jacklandrin/OnlySwitch",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "ddbfe17c231b7dcac10c8b8e0b9744a93da67a5af4adadc4979a3a8bef67d482",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-38TL",
+    "timestamp": "2026-12-14T18:34:12.201Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "8118ae9f736b2c9674361f224df97f776fe24e650b40e0d010487548c2e1bbc2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

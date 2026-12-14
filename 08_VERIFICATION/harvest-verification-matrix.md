@@ -18955,3 +18955,5 @@
 | `CYCLE-20261214-FY1Y` | `2026-12-14T18:16:05.158Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14026` | Yes (`7ccfdfe3...`) |
 | `CYCLE-20261214-FZK1` | `2026-12-14T18:16:07.105Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`a417a54f...`) |
 | `CYCLE-20261214-G0MB` | `2026-12-14T18:16:08.483Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14027` | Yes (`f68c0348...`) |
+| `CYCLE-20261214-345A` | `2026-12-14T18:34:06.142Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14028` | Yes (`ddbfe17c...`) |
+| `CYCLE-20261214-38TL` | `2026-12-14T18:34:12.201Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14029` | Yes (`8118ae9f...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T18:16:17.313Z",
+  "last_updated": "2026-12-14T18:34:20.990Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-Q0G7",
+      "id": "CD-3FLP",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Q0G7-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3FLP-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -147507,6 +147507,55 @@
       "source_repo": "defguard-defguard",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EEAB54-empirical-invariant-guard-in-readme-md.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-3CTE",
+      "directive_title": "keep dragged Customize control visible after drop",
+      "source_repo": "jacklandrin-onlyswitch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3CTE-keep-dragged-customize-control-visible-after-drop.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3E2Q",
+      "directive_title": "Fuse retrieval channels by equal-weight reciprocal rank",
+      "source_repo": "ontos-ai-knowhere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3E2Q-fuse-retrieval-channels-by-equal-weight-reciprocal-rank.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F6BACF",
+      "directive_title": "keep dragged Customize control visible after drop",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jacklandrin-onlyswitch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F6BACF-keep-dragged-customize-control-visible-a.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-9F894D",
+      "directive_title": "Fuse retrieval channels by equal-weight reciprocal rank",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ontos-ai-knowhere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9F894D-fuse-retrieval-channels-by-equal-weight-.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-B96BAF",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B96BAF-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-14"
     }
   ]

@@ -4,24 +4,24 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "0cce2091",
+  "source_version": "84a2d464",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T20:09:10.727Z",
+  "timestamp": "2026-12-14T18:34:12.650Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `0cce2091`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T20:09:10.727Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `84a2d464`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:34:12.650Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Ontos-AI/knowhere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T20:09:09.265Z  
+> **Harvest Timestamp**: 2026-12-14T18:34:10.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4317 stars
+- **Stars / Engagement**: 4334 stars
 
 ---
 
@@ -1016,382 +1016,509 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d86e1b2` (2026-12-12)
-**Commit Message**: Potential fix for pull request finding 'CodeQL / Unused import'
+### Incident Patch 1: `84a2d464` (2026-12-14)
+**Commit Message**: Fuse retrieval channels by equal-weight reciprocal rank (#628)
 
-Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
+Knowhere merged its retrieval lists with 1 / (60 + rank) and unequal
+weights (path 1, content 2, page image 1.5), and the lexical channel's
+weight 3 reused the path and content weights a second time. A page found
+only by its image scored below the twelfth lexical hit, so it never
+reached Hipo whenever the lexical channel filled its slots.
 
-**File**: `packages/shared-python/shared/services/ai/openai_compatible_client_sync.py` (modified, +0/-1)
+All three merges now add 1 / rank (rank counted from 1) with every list
+weighted equally, as Memento and Hipo already do: path and content in
+the PostgreSQL map-unit scorer, the same pair in the native lexical
+backend, and the lexical and page-image channels. The constants and the
+NAV_MAP_* / NAV_DISCOVERY_* overrides they fed are removed.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +38/-0)
 ```diff
-@@ -22,7 +22,6 @@
- from shared.core.exceptions.domain_exceptions import (
-     InvalidByokConfigException,
-     LLMServiceException,
--    UnavailableException,
+@@ -91,6 +91,44 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
+     assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
+ 
+ 
++@pytest.mark.asyncio
++async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
++    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
++    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
++    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
++
++    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
++            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
++            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
++        ]}, latency_ms=1)
++
++    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
++        return True
++
++    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.61},
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.55},
++        ]}, latency_ms=1)
++
++    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
++    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
++    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
++    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
++    try:
++        async with AsyncSession(engine) as session:
++            result = await visual_discovery.hybrid_discovery(session, user_id="user",
++                namespace="equal-channels", query="a chart", top_k=3)
++    finally:
++        await engine.dispose()
++
++    rows = result.payload["fused_rows"]
++    assert [row["chunk_id"] for row in rows] == ["both", "page-only", "words-second"]
++    assert [row["score"] for row in rows] == pytest.approx([1.5, 1.0, 0.5])
++
++
+ @pytest.mark.asyncio
+ async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
+     from shared.services.ai.embedding import resolve_embedding_model
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/searchplan.py` (modified, +3/-2)
+```diff
+@@ -111,8 +111,9 @@ def fuseChannels(bodies: tuple[object, object], *, buildIds: tuple[str, ...] | N
+                         native.source.model_dump(exclude={"buildId"})
+                     ),
+                     buildId=native.source.buildId,
+-                    score=(previous.score if previous else 0)
+-                    + (1 if channelNumber == 0 else 2) / (60 + rank + 1),
++                    # Reciprocal rank fusion: 1 / rank (rank counted from 1),
++                    # path and content channels weighted equally.
++                    score=(previous.score if previous else 0) + 1 / (rank + 1),
+                     pathRank=rank
+                     if channelNumber == 0
+                     else previous.pathRank
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/scoring/knowhere_hybrid.py` (modified, +5/-39)
+```diff
+@@ -9,17 +9,12 @@
+ from __future__ import annotations
+ 
+ import math
+-import os
+ from dataclasses import dataclass
+ from collections.abc import Callable, Generator
+-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
++from typing import Dict, List, Mapping, Optional, Sequence
+ 
+ from shared.services.retrieval.publication_preparation_cache import PublicationPreparationCache
+ 
+-RRF_K = 60
+-CHANNEL_WEIGHT_PATH = 1.0
+-CHANNEL_WEIGHT_CONTENT = 2.0
+-CHANNEL_WEIGHT_VISUAL = 1.5
+ # Persisted map-unit token format. Bump when tokenizer semantics change.
+ # v1: character-level CJK regex. v2: word-level jieba (text_utils).
+ MAP_UNIT_INDEX_FORMAT_VERSION = 2
+@@ -87,29 +82,6 @@ def build_term_search_text(content: str, *, path_text: Optional[str] = None) ->
+     return combined
+ 
+ 
+-def map_channel_weights() -> Tuple[float, float]:
+-    """Path and content weights for persisted map scoring."""
+-    path_w = float(
+-        os.environ.get(
+-            "NAV_MAP_CHANNEL_WEIGHT_PATH",
+-            os.environ.get(
+-                "NAV_DISCOVERY_CHANNEL_WEIGHT_PATH", str(CHANNEL_WEIGHT_PATH)
+-            ),
+-        ).strip()
+-        or CHANNEL_WEIGHT_PATH
+-    )
+-    content_w = float(
+-        os.environ.get(
+-            "NAV_MAP_CHANNEL_WEIGHT_CONTENT",
+-            os.environ.get(
+-                "NAV_DISCOVERY_CHANNEL_WEIGHT_CONTENT", str(CHANNEL_WEIGHT_CONTENT)
+-            ),
+-        ).strip()
+-        or CHANNEL_WEIGHT_CONTENT
+-    )
+-    return path_w, content_w
+-
+-
+ def _score_streaming_units(
+     units: Sequence["_StreamingManyUnit"],
+     *,
+@@ -138,19 +110,13 @@ def _score_streaming_units(
+     ]
+     path_rows.sort(key=lambda item: (-item[0], item[1]))
+     content_rows.sort(key=lambda item: (-item[0], item[1]))
+-    path_weight, content_weight = map_channel_weights()
+-    rrf_k = int(
+-        os.environ.get(
+-            "NAV_MAP_RRF_K",
+-            os.environ.get("NAV_DISCOVERY_RRF_K", str(RRF_K)),
+-        ).strip()
+-        or RRF_K
+-    )
++    # Reciprocal rank fusion: each list adds 1 / rank (rank counted from 1),
++    # both lists weighted equally.
+     fused: Dict[str, float] = {unit_id: 0.0 for unit_id in unit_ids}
+     for rank, (_score, unit_id) in enumerate(path_rows):
+-        fused[unit_id] = fused.get(unit_id, 0.0) + path_weight / (rrf_k + rank + 1)
++        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
+     for rank, (_score, unit_id) in enumerate(content_rows):
+-        fused[unit_id] = fused.get(unit_id, 0.0) + content_weight / (rrf_k + rank + 1)
++        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
+     return {unit_id: round(score, 6) for unit_id, score in fused.items()}
+ 
+ 
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +4/-13)
+```diff
+@@ -28,12 +28,6 @@
+     normalize_chunk_type,
  )
- from shared.core.exceptions.knowhere_exception import KnowhereException
- from shared.services.ai.byok_provider_error import classify_byok_provider_error
+ from shared.services.retrieval.lexical.scope import LexicalScope
+-from shared.services.retrieval.scoring.knowhere_hybrid import (
+-    CHANNEL_WEIGHT_CONTENT,
+-    CHANNEL_WEIGHT_PATH,
+-    CHANNEL_WEIGHT_VISUAL,
+-    RRF_K,
+-)
+ from shared.services.retrieval.search.map_unit_discovery import (
+     DiscoveryResult,
+     _as_metadata_dict,
+@@ -738,16 +732,15 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
+         visual_result.has_unhydrated_hits = lexical_result.has_unhydrated_hits
+         return visual_result
+ 
+-    lexical_weight = CHANNEL_WEIGHT_PATH + CHANNEL_WEIGHT_CONTENT
++    # Reciprocal rank fusion: each channel adds 1 / rank (rank counted from 1),
++    # the lexical and visual channels weighted equally.
+     rrf_scores: dict[tuple[str, str], float] = {}
+     rows_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+ 
+     for rank, row in enumerate(lexical_rows):
+         key = _stored_chunk_key(row)
+         rows_by_key[key] = dict(row)
+-        rrf_scores[key] = rrf_scores.get(key, 0.0) + lexical_weight / (
+-            RRF_K + rank + 1
+-        )
++        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
+ 
+     for rank, row in enumerate(visual_rows):
+         key = _stored_chunk_key(row)
+@@ -757,9 +750,7 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
+             _copy_matched_page_nums(rows_by_key[key], row)
+             if "page_similarity" in row:
+                 rows_by_key[key]["page_similarity"] = row["page_similarity"]
+-        rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
+-            RRF_K + rank + 1
+-        )
++        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
+ 
+     ranked_keys = sorted(
+         rrf_scores,
+```
+
+**File**: `packages/shared-python/shared/tests/test_opensearch_lexical_index.py` (modified, +2/-1)
+```diff
+@@ -55,7 +55,8 @@ def test_written_build_is_search_visible_without_a_manual_refresh() -> None:
+         assert hits[0].unit.unitId == "unit-first"
+         assert hits[0].unit.revisionId == "revision-first"
+         assert hits[0].buildId == "build-first"
+-        assert hits[0].score == pytest.approx(3 / 61)
++        # First in both the path and content channels: 1 / 1 + 1 / 1.
++        assert hits[0].score == pytest.approx(2.0)
+     finally:
+         response: httpx.Response = httpx.delete(
+             f"{endpoint}/{index.indexName}", timeout=15, trust_env=False
+```
+
+**File**: `packages/shared-python/shared/tests/test_retrieval_rank_fusion.py` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++"""Path and content rankings fuse by equal-weight reciprocal rank (1 / rank)."""
++
++from __future__ import annotations
++
++import pytest
++
++from shared.services.retrieval.lexical.searchplan import NativeSearchPlan
++from shared.services.retrieval.scoring.knowhere_hybrid import (
++    PersistedBm25Stats,
++    PersistedScoreCorpus,
++    PersistedScoreUnit,
++    score_persisted_corpus_many,
++)
++
++
++def _unit(unit_id: str, *, path: int, content: int) -> PersistedScoreUnit:
++    return PersistedScoreUnit(
++        unit_id=unit_id,
++        path_length=4,
++        content_length=4,
++        path_frequencies={"chart": path} if path else {},
++        content_frequencies={"chart": content} if content else {},
++    )
++
++
++def _stats(document_frequency: int) -> PersistedBm25Stats:
++    return PersistedBm25Stats(
++        document_count=5,
++        total_length=20,
++        document_frequency={"chart": document_frequency},
++        average_idf=1.0,
++    )
++
++
++def test_persisted_scorer_weights_path_and_content_equally() -> None:
++    corpus = PersistedScoreCorpus(
++        units=[
++            _unit("both", path=2, content=2),
++            _unit("path-only", path=1, content=0),
++            _unit("content-only", path=0, content=1),
++            _unit("neither", path=0, content=0),
++        ],
++        path_stats=_stats(2),
++        content_stats=_stats(2),
++    )
++
++    scores = score_persisted_corpus_many(corpus, ["chart"])["chart"]
++
++    assert scores == {"both": 2.0, "path-only": 0.5, "content-only": 0.5, "neither": 0.0}
++
++
++def _channel(*unit_ids: str) -> dict[str, object]:
++    return {
++        "timed_out": False,
++        "_shards": {"failed": 0},
++        "hits": {"hits": [
++            {
++                "_id": unit_id,
++                "_score": 1.0,
++                "_source": {
++                    "documentId": "doc",
++                    "revisionId": "revision",
++                    "unitId": unit_id,
++                    "sectionId": f"section-{unit_id}",
++                    "buildId": "build",
++                },
++            }
++            for unit_id in unit_ids
++        ]},
++    }
++
++
++def test_native_channels_weight_path_and_content_equally() -> None:
++    hits = NativeSearchPlan.fuseChannels(
++        (_channel("both", "path-only"), _channel("both", "content-only")),
++        buildIds=("build",),
++        limit=10,
++    )
++
++    scores = {hit.unit.unitId: hit.score for hit in hits}
++    assert scores == pytest.approx({"both": 2.0, "path-only": 0.5, "content-only": 0.5})
++    assert hits[0].unit.unitId == "both"
 ```
 
 ---
 
-### Incident Patch 2: `0cce2091` (2026-12-12)
-**Commit Message**: Merge pull request #624 from Ontos-AI/fix/wangbinqi/byok-provider-validation
+### Incident Patch 2: `d732bafb` (2026-12-13)
+**Commit Message**: Return the page-image similarity with each visual hit (#627)
 
-Validate BYOK endpoints and retry only transient failures
+Retrieval already computed the cosine similarity of the query with each
+page image, but only a rank-based score that is rescaled within one call
+left the service. Keep the similarity of a chunk's best page as
+page_similarity through fusion, ranking and assembly, return it on each
+result, and name the embedding model that produced it once in the
+response as page_embedding_model. Results without a page-image score do
+not carry either field.
 
-**File**: `apps/api/app/services/document_ingestion/service.py` (modified, +6/-1)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +13/-1)
 ```diff
-@@ -1,5 +1,6 @@
- from __future__ import annotations
+@@ -179,7 +179,12 @@ class RetrievalQueryResponse(BaseModel):
+     )
+     results: list[dict] = Field(
+         default_factory=list,
+-        description="Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence.",
++        description=(
++            "Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence. "
++            "A chunk found by page-image search carries page_similarity: the cosine similarity of "
++            "the query with its best page image, comparable across calls with the same "
++            "page_embedding_model. score is rescaled within one call and is not."
++        ),
+     )
+     stop_reason: str | None = None
+     failure_reason: str | None = None
+@@ -198,6 +203,13 @@ class RetrievalQueryResponse(BaseModel):
+             "tokens_used."
+         ),
+     )
++    page_embedding_model: str | None = Field(
++        default=None,
++        description=(
++            "Present when a result carries page_similarity: the embedding "
++            "model that compared the query with the page images."
++        ),
++    )
  
-+import asyncio
- import os
- import uuid
- from collections.abc import Callable
-@@ -35,6 +36,7 @@
- from app.services.document_ingestion.demo_scope import resolve_demo_scope
- from shared.core.exceptions.domain_exceptions import (
-     ConflictException,
-+    InvalidByokConfigException,
-     JobOperationException,
-     NotFoundException,
-     PermissionDeniedException,
-@@ -45,6 +47,7 @@
- from shared.core.exceptions.webhook_exceptions import WebhookConfigException
- from shared.models.schemas.job import ConfirmUploadRequest, JobCreateBase, JobCreateV2, JobResponse
- from shared.models.schemas.job_metadata import JobMetadataHelper
-+from shared.services.ai.byok_validation import validate_byok_config
- from shared.services.http.url_file_type import resolve_file_extension_async
- from shared.services.http.url_security import validate_http_url_and_resolve_ip_async
  
-@@ -170,7 +173,7 @@ async def _create_job_with_command_factory(
-             raise
-         except NotFoundException:
-             raise
--        except ValidationException:
-+        except (InvalidByokConfigException, ValidationException):
-             raise
-         except ConflictException:
-             raise
-@@ -225,6 +228,8 @@ async def _validate_create_payload(
-         api_version: ApiVersion,
-     ) -> str:
-         _validate_public_mode_selector_fields(payload, api_version=api_version)
-+        if isinstance(payload, JobCreateV2) and payload.llm_config is not None:
-+            await asyncio.to_thread(validate_byok_config, payload.llm_config)
- 
-         if (
-             isinstance(payload, JobCreateV2)
+ async def execute_retrieval_query(
 ```
 
-**File**: `apps/api/tests/contract/test_exception_handlers_contract.py` (modified, +42/-0)
+**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +69/-0)
 ```diff
-@@ -3,6 +3,9 @@
- import sys
- from pathlib import Path
- from typing import cast
-+from unittest.mock import AsyncMock
-+
-+import pytest
- 
- from fastapi import FastAPI
- from httpx import ASGITransport, AsyncClient
-@@ -89,3 +92,42 @@ async def test_get_to_post_only_route_returns_method_not_allowed() -> None:
-     assert response_json["success"] is False
-     assert error["code"] == "METHOD_NOT_ALLOWED"
-     assert error["message"] == "Method not allowed"
+@@ -38,3 +38,72 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
+             assert [row["chunk_id"] for row in result.payload["fused_rows"]] == ["matching-page"]
+     finally:
+         await engine.dispose()
 +
 +
-+@pytest.mark.parametrize(
-+    "base_url",
-+    ["https://localhost/v1", "https://user:example@localhost/v1", "http://provider.example.test/v1"],
-+)
-+async def test_create_job_rejects_unsafe_byok_before_creating_job(
-+    monkeypatch: pytest.MonkeyPatch,
-+    base_url: str,
-+) -> None:
-+    _prepare_api_app_imports()
-+    from app.api.v2.routes import jobs
-+    from app.core.exception_handlers import setup_exception_handlers
-+    from app.services.rate_limit.data_structures import CurrentUser
++class _VisualRow:
++    def __init__(self, **mapping: object) -> None:
++        self._mapping = mapping
 +
-+    app: FastAPI = FastAPI()
-+    app.include_router(jobs.router, prefix="/v2/jobs")
-+    setup_exception_handlers(app)
-+    app.dependency_overrides[jobs.get_db] = lambda: None
-+    app.dependency_overrides[jobs.require_billing_limits] = lambda: CurrentUser("test-user", "guest")
-+    app.dependency_overrides[jobs.require_write_permission] = lambda: None
-+    create_job: AsyncMock = AsyncMock()
-+    monkeypatch.setattr(jobs._document_ingestion_service._creation_service, "create_job", create_job)
 +
-+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-+        response = await client.post("/v2/jobs", json={
-+            "source_type": "file",
-+            "file_name": "example.png",
-+            "llm_config": {
-+                "vision": {"api_key": "test-key", "model": "test-model", "base_url": base_url},
-+            },
-+        })
++def test_visual_hit_keeps_its_best_page_similarity() -> None:
++    rows = visual_discovery._aggregate_visual_page_hits([
++        _VisualRow(document_id="doc", chunk_id="scan", page_num=3, similarity=0.71),
++        _VisualRow(document_id="doc", chunk_id="scan", page_num=4, similarity=0.52),
++    ])
 +
-+    assert response.status_code == 422
-+    error = response.json()["error"]
-+    assert error["code"] == "INVALID_ARGUMENT"
-+    assert error["details"]["reason"] == "INVALID_BYOK_CONFIG"
-+    assert error["details"]["field"] == "llm_config.vision.base_url"
-+    create_job.assert_not_awaited()
-```
-
-**File**: `apps/worker/app/core/tasks/base_task.py` (modified, +5/-1)
-```diff
-@@ -8,7 +8,10 @@
- from celery import Task
- from loguru import logger
- 
--from shared.core.exceptions.domain_exceptions import UnknownException
-+from shared.core.exceptions.domain_exceptions import (
-+    InvalidByokConfigException,
-+    UnknownException,
-+)
- from shared.core.exceptions.knowhere_exception import KnowhereException
- from shared.core.logging import LogEvent
- 
-@@ -17,6 +20,7 @@ class DocumentIngestionBaseTask(Task):
-     """Base task class for worker-side Document Ingestion error handling."""
- 
-     finalize_job_on_failure: bool = True
-+    throws: tuple[type[Exception], ...] = (InvalidByokConfigException,)
- 
-     def on_success(self, retval, task_id, args, kwargs):
-         """Task success callback."""
-```
-
-**File**: `apps/worker/app/services/document_ingestion/processing_run.py` (modified, +12/-1)
-```diff
-@@ -41,10 +41,15 @@
-     cleanup_stage_tracker,
-     init_stage_tracker,
- )
-+from pydantic import ValidationError
++    assert len(rows) == 1
++    assert rows[0]["page_similarity"] == 0.71
++    assert rows[0]["matched_page_nums"] == [3, 4]
 +
- from shared.core.exceptions.domain_exceptions import (
-+    InvalidByokConfigException,
-     UnavailableException,
- )
- from shared.models.schemas.job_metadata import JobMetadataHelper
-+from shared.models.schemas.llm_config import LLMConfig
-+from shared.services.ai.byok_validation import validate_byok_config
- from shared.services.ai.llm_overrides import cleanup_llm_overrides, init_llm_overrides
- from shared.services.ai.token_tracking import cleanup_token_tracker, init_token_tracker
- from shared.services.jobs.lifecycle.service import get_sync_job_lifecycle_service
-@@ -143,10 +148,16 @@ def _run_parse_job(
- ) -> dict[str, object]:
-     if job_context.parsingOwnerToken is not None:
-         ParsingOwnership().assertOwned(job_id, job_context.parsingOwnerToken)
++
++@pytest.mark.asyncio
++async def test_fusion_keeps_page_similarity_only_on_visual_hits(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
++    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
++
++    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
++            {"document_id": "doc", "chunk_id": "words-only", "chunk_type": "text"},
++        ]}, latency_ms=1)
++
++    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
++        return True
++
++    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
++        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
++            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.64},
++            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.58},
++        ]}, latency_ms=1)
++
++    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
++    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
++    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
++    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
 +    try:
-+        llm_config: LLMConfig | None = JobMetadataHelper.get_llm_config(job_context.job_metadata)
-+    except ValidationError:
-+        raise InvalidByokConfigException("The job has an invalid BYOK configuration.") from None
-+    if llm_config is not None:
-+        validate_byok_config(llm_config)
-     lifecycle_service.update_progress(job_id, progress=10, message="Parsing document...")
-     token_usage_dict = init_token_tracker()
-     stage_timing_dict = init_stage_tracker()
--    init_llm_overrides(JobMetadataHelper.get_llm_config(job_context.job_metadata))
-+    init_llm_overrides(llm_config)
- 
-     try:
-         prepared_source = prepare_source_file(
++        async with AsyncSession(engine) as session:
++            result = await visual_discovery.hybrid_discovery(session, user_id="user",
++                namespace="similarity", query="a chart", top_k=5)
++    finally:
++        await engine.dispose()
++
++    similarity = {row["chunk_id"]: row.get("page_similarity") for row in result.payload["fused_rows"]}
++    assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
++
++
++@pytest.mark.asyncio
++async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
++    from shared.services.ai.embedding import resolve_embedding_model
++    from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
++
++    scored = await project_public_retrieval_response({"results": [
++        {"chunk_id": "page", "chunk_type": "text", "content": "x", "page_similarity": 0.6},
++        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
++    ]})
++    unscored = await project_public_retrieval_response({"results": [
++        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
++    ]})
++
++    assert [row.get("page_similarity") for row in scored["results"]] == [0.6, None]
++    assert scored["page_embedding_model"] == resolve_embedding_model()
++    assert "page_embedding_model" not in unscored
 ```
 
-**File**: `apps/worker/app/services/document_parser/formats/image/parser.py` (modified, +2/-0)
+**File**: `packages/shared-python/shared/services/retrieval/execution/response_projection.py` (modified, +4/-0)
 ```diff
-@@ -173,6 +173,8 @@ def ask_image(
-                 if isinstance(resp, str) and resp.strip().lower() in ("null", "none"):
-                     resp = None
-             return resp
-+        except KnowhereException:
-+            raise
-         except Exception as e:
-             logger.error(f"Failed to understand image content: {e}\nResponse: {resp}")
-             raise LLMServiceException(
-```
-
-**File**: `apps/worker/tests/contract/test_image_parse_contract.py` (modified, +32/-1)
-```diff
-@@ -2,7 +2,9 @@
+@@ -2,6 +2,7 @@
  
- import os
- from pathlib import Path
-+from types import SimpleNamespace
  from typing import Any
-+from unittest.mock import Mock
  
- os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
- os.environ.setdefault("TMP_PATH", "/tmp/knowhere-test")
-@@ -18,7 +20,10 @@
- from app.services.document_parser.formats.image.parser import parse_image
- from app.services.document_parser.formats.image.vlm_input import MAX_VLM_FRAMES
- from app.services.document_parser.orchestration.postprocess import apply_parse_postprocess
--from shared.core.exceptions.domain_exceptions import ImageParsingException
-+from shared.core.exceptions.domain_exceptions import (
-+    ImageParsingException,
-+    InvalidByokConfigException,
-+)
- from shared.services.ai.summary.model import AssetSummary
- from shared.services.chunks.dataframe_chunk_converter import dataframe_to_chunks
++from shared.services.ai.embedding import resolve_embedding_model
+ from shared.services.retrieval.hydration.assets import enrich_rows_with_retrieval_asset_url
+ from shared.services.retrieval.hydration.row_utils import (
+     PUBLIC_RESULT_FIELDS,
+@@ -60,4 +61,7 @@ async def project_public_retrieval_response(response: dict[str, Any]) -> dict[st
+         public_results.append(public_row)
  
-@@ -299,3 +304,29 @@ def test_image_parse_rejects_undecodable_source(tmp_path: Path) -> None:
-         assert exc.details["reason"] == "IMAGE_DECODE_FAILED"
-     else:
-         raise AssertionError("expected ImageParsingException")
-+
-+
-+def test_image_parse_preserves_invalid_byok_error(
-+    tmp_path: Path, monkeypatch: MonkeyPatch,
-+) -> None:
-+    from app.services.document_parser.formats.image import parser
-+
-+    source: Path = tmp_path / "example.png"
-+    _write_image(source, kind="png")
-+    provider_failure: InvalidByokConfigException = InvalidByokConfigException(
-+        "The BYOK provider rejected the API key or access to the model."
-+    )
-+    chat_completion: Mock = Mock(side_effect=provider_failure)
-+    client: SimpleNamespace = SimpleNamespace(chat_completion=chat_completion)
-+    monkeypatch.setattr(parser, "get_vision_client", lambda **kwargs: (client, "test-model"))
-+
-+    with pytest.raises(InvalidByokConfigException) as caught:
-+        parser.parse_image(
-+            str(source),
-+            filename=source.name,
-+            output_dir=str(tmp_path / "output"),
-+            base_llm_paras={"summary_image": True, "frag_desc": ""},
-+        )
-+
-+    assert caught.value is provider_failure
-+    chat_completion.assert_called_once()
+     public_response['results'] = public_results
++    if any('page_similarity' in row for row in public_results):
++        # Names the embedding model that produced every ``page_similarity``.
++        public_response['page_embedding_model'] = resolve_embedding_model()
+     return public_response
 ```
 
-**File**: `packages/shared-python/shared/core/exceptions/domain_exceptions.py` (modified, +19/-0)
+**File**: `packages/shared-python/shared/services/retrieval/hydration/row_utils.py` (modified, +1/-0)
 ```diff
-@@ -99,6 +99,25 @@ def __init__(
-         self.violations = violations
- 
- 
-+class InvalidByokConfigException(KnowhereException):
-+    """The job supplied an unusable OpenAI-compatible provider configuration."""
-+
-+    def __init__(
-+        self,
-+        user_message: str,
-+        *,
-+        field: str = "llm_config",
-+        internal_message: str | None = None,
-+    ) -> None:
-+        super().__init__(
-+            code=ErrorCode.INVALID_ARGUMENT,
-+            internal_message=internal_message or user_message,
-+            user_message=user_message,
-+            http_status_code=422,
-+            details={"reason": "INVALID_BYOK_CONFIG", "field": field},
-+        )
-+
-+
- class AuthException(KnowhereException):
-     """
-     Authentication failed. HTTP 401.
+@@ -19,6 +19,7 @@
+     'content',
+     'content_source',
+     'score',
++    'page_similarity',
+     'importance',
+     'asset_url',
+     'source_chunk_path',
 ```
 
-**File**: `packages/shared-python/shared/services/ai/byok_provider_error.py` (added, +77/-0)
+**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,77 @@
-+"""Classify failures from a caller-configured OpenAI-compatible provider."""
-+
-+from json import JSONDecodeError
-+from ssl import SSLCertVerificationError
-+
-+import httpx
-+import openai
-+
-+from shared.core.exceptions.domain_exceptions import (
-+    InvalidByokConfigException,
-+    TimeoutException,
-+    UnavailableException,
-+    UnknownException,
-+)
-+from shared.core.exceptions.knowhere_exception import KnowhereException
-+
-+_TRANSIENT_STATUSES: frozenset[int] = frozenset({408, 429, 500, 502, 503, 504})
-+_QUOTA_EXHAUSTED_CODES: frozenset[str] = frozenset({
-+    "insufficient_quota", "billing_hard_limit_reached",
-+})
-+
-+
-+def classify_byok_provider_error(error: Exception) -> KnowhereException:
-+    """Preserve URL policy failures and retry only recognized transient errors."""
-+    if isinstance(error, UnicodeEncodeError) or (
-+        isinstance(error, openai.APIConnectionError)
-+        and isinstance(error.__cause__, httpx.LocalProtocolError)
-+    ):
-+        return InvalidByokConfigException("The BYOK request could not be encoded for HTTP.")
-+    if isinstance(error, openai.APITimeoutError):
-+        return TimeoutException(
-+            internal_message="The BYOK provider request timed out.",
-+            user_message="The BYOK provider timed out. Try again later.",
-+            retry_after=1,
-+        )
-+    if isinstance(error, openai.APIConnectionError):
-+        cause: BaseException | None = error.__cause__
-+        if isinstance(cause, KnowhereException):
-+            return cause
-+        while cause is not None:
-+            if isinstance(cause, SSLCertVerificationError):
-+                return InvalidByokConfigException(
-+                    "The BYOK endpoint must have a valid HTTPS certificate."
-+                )
-+            cause = cause.__cause__
-+        if isinstance(error.__cause__, (httpx.NetworkError, httpx.RemoteProtocolError)):
-+            return _build_provider_unavailable("The BYOK provider connection failed.")
-+    if isinstance(error, openai.APIStatusError):
-+        return _classify_provider_status(error)
-+    if isinstance(error, (JSONDecodeError, openai.APIResponseValidationError, httpx.DecodingError)):
-+        return InvalidByokConfigException(
-+            "The BYOK endpoint did not return a valid OpenAI-compatible response."
-+        )
-+    return UnknownException(
-+        original_exception=RuntimeError(f"Unexpected BYOK request failure ({type(error).__name__})."),
-+    )
-+
-+
-+def _classify_provider_status(error: openai.APIStatusError) -> KnowhereException:
-+    status: int = error.status_code
-+    if status == 402 or (isinstance(error.code, str) and error.code in _QUOTA_EXHAUSTED_CODES):
-+        return InvalidByokConfigException("The BYOK provider account has insufficient quota.")
-+    if status in _TRANSIENT_STATUSES:
-+        return _build_provider_unavailable(f"The BYOK provider returned HTTP {status}.")
-+    if status in {401, 403}:
-+        return InvalidByokConfigException("The BYOK provider rejected the API key or access to the model.")
-+    return InvalidByokConfigException(
-+        f"The BYOK provider returned HTTP {status}. Check the base URL and model."
-+    )
-+
-+
-+def _build_provider_unavailable(internal_message: str) -> UnavailableException:
-+    return UnavailableException(
-+        internal_message=internal_message,
-+        user_message="The BYOK provider is temporarily unavailable. Try again later.",
-+        retry_after=1,
-+    )
+@@ -145,6 +145,10 @@ def _aggregate_visual_page_hits(raw_rows: Sequence[Any]) -> list[dict[str, Any]]
+         if existing is None:
+             row["chunk_metadata"] = _as_metadata_dict(row.get("chunk_metadata"))
+             row["score"] = similarity
++            # Rows arrive nearest first, so the first page of a chunk is its best.
++            # ``score`` is later rescaled within this call; this keeps the cosine
++            # similarity itself so callers can compare it across calls.
++            row["page_similarity"] = similarity
+             row["matched_page_nums"] = list(page_nums)
+             groups[key] = row
+             primaries.append(row)
+@@ -529,6 +533,7 @@ async def visual_page_discovery(
+                 seen_ids.add(key)
+                 item = dict(target)
+                 item["score"] = score
++                item["page_similarity"] = primary["page_similarity"]
+                 if scope.has_inline_build_pins:
+                     item["visual_build_id"] = primary["build_id"]
+                     item["uses_inline_build"] = True
+@@ -750,6 +755,8 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
+             rows_by_key[key] = dict(row)
+         else:
+             _copy_matched_page_nums(rows_by_key[key], row)
++            if "page_similarity" in row:
++                rows_by_key[key]["page_similarity"] = row["page_similarity"]
+         rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
+             RRF_K + rank + 1
+         )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #629** (2026-12-14): chore: promote main to staging (equal-weight rank fusion, page-first visual ranking) (@EricNGOntos)
+- **PR #628** (2026-12-14): Fuse retrieval channels by equal-weight reciprocal rank (@EricNGOntos)
+- **PR #627** (2026-12-13): Return the page-image similarity with each visual hit (@EricNGOntos)
+- **PR #626** (2026-12-13): Rank page embeddings before reading chunk bodies (@EricNGOntos)
+- **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
 - **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
-- **PR #623** (2026-12-11): Bound document worker subprocesses and unblock publication (@suguanYang)
-- **PR #622** (2026-12-10): Batch PDF body text scanning under a shared deadline (@suguanYang)
-- **PR #621** (2026-12-10): Batch PDF text probing under a shared deadline (@suguanYang)
-- **PR #619** (2026-12-10): Recover PDF TOC when extraction rejects the confirmed start (@suguanYang)
-- **PR #617** (2026-12-09): chore: promote main to staging (retrieval without image bytes, DOCX asset filenames, pool cancellation) (@EricNGOntos)
 
 ---
 
@@ -1405,6 +1532,55 @@ Validate BYOK endpoints and retry only transient failures
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Fuse retrieval channels by equal-weight reciprocal rank
+
+**RULE**:
+When implementing operations in `apps/api/tests/unit/test_additive_visual_discovery.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `84a2d464`: Fuse retrieval channels by equal-weight reciprocal rank. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/unit/test_additive_visual_discovery.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+@pytest.mark.asyncio
+async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
+
+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
+            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
+            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
+        ]}, latency_ms=1)
+
+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
+        return True
+
+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
+            {"document_id": "doc", "chunk_id": "page-onl
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `84a2d464` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

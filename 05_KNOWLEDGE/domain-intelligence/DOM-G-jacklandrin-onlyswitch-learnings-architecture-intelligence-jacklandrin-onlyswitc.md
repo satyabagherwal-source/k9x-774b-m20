@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T20:22:59.578Z",
+  "timestamp": "2026-12-14T18:34:17.126Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jacklandrin-onlyswitch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jacklandrin-onlyswitch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T20:22:59.578Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T18:34:17.126Z`  
 > **Learning ID**: `LEARN-EVO-jacklandrin-onlyswitch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jacklandrin-onlyswitch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source**: github ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
-> **Source Version**: `db7547e3`  
+> **Source Version**: `35ca0f0f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T20:22:47.503Z  
+> **Timestamp**: 2026-12-14T18:34:03.878Z  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T20:22:47.496Z  
+> **Harvest Timestamp**: 2026-12-14T18:34:03.694Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6106 stars
+- **Stars / Engagement**: 6113 stars
 
 ---
 
@@ -1472,547 +1472,374 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b7e2b48` (2026-12-12)
-**Commit Message**: fix: polish Customize player and control tile sizing
+### Incident Patch 1: `c09dd74f` (2026-12-12)
+**Commit Message**: fix: keep dragged Customize control visible after drop
 
-Keep player artwork inside the module's rounded glass (12 pt inset, no
-backdrop square behind the fallback icon), widen icon-to-text spacing, enlarge
-media transport buttons with a roomy layout for large cells, and scale control
-tile icons with the cell (28-40 pt).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeControlTile.swift` (modified, +9/-3)
-```diff
-@@ -12,6 +12,7 @@ struct RemoteCustomizeControlTile: View {
-     var onEdit: (() -> Void)?
- 
-     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-+    @State private var cellHeight: CGFloat = 80
- 
-     var body: some View {
-         Button(action: action) {
-@@ -20,6 +21,7 @@ struct RemoteCustomizeControlTile: View {
-             }
-             .padding(12)
-             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cellHeight = $0 }
-             .modifier(RemoteCustomizeModuleSurface(isHighlighted: isOn))
-         }
-         .buttonStyle(.plain)
-@@ -36,18 +38,22 @@ struct RemoteCustomizeControlTile: View {
-     private var icon: some View {
-         Group {
-             if let descriptor {
--                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut, tint: isOn ? .white : .accentColor)
-+                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut,
-+                                    tint: isOn ? .white : .accentColor, side: nil)
-             } else {
-                 Image(systemName: "questionmark.square.dashed")
-                     .resizable()
-                     .scaledToFit()
-                     .foregroundStyle(.secondary)
-             }
-         }
--        .frame(width: 24, height: 24)
-+        .frame(width: iconSide, height: iconSide)
-         .accessibilityHidden(true)
-     }
- 
-+    /// Scales with the cell: 28 pt in an iPhone-sized cell, up to 40 pt in a large iPad cell.
-+    private var iconSide: CGFloat { min(max(cellHeight * 0.32, 28), 40) }
-+
-     private var compact: some View {
-         VStack(alignment: .leading, spacing: 4) {
-             icon
-@@ -61,7 +67,7 @@ struct RemoteCustomizeControlTile: View {
-     }
- 
-     private var wide: some View {
--        HStack(spacing: 10) {
-+        HStack(spacing: 12) {
-             icon
-             VStack(alignment: .leading, spacing: 2) {
-                 Text(verbatim: title)
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeMediaModule.swift` (modified, +68/-32)
-```diff
-@@ -11,27 +11,20 @@ struct RemoteCustomizeMediaModule: View {
-     var onEdit: (() -> Void)?
- 
-     var body: some View {
--        // A wide cell is a square-cell row tall (about 80 pt on iPhone). Larger text first drops the artwork and
--        // subtitle, then packs title and transport into one row; previous and next always stay visible.
-+        // A wide cell is one square cell tall: about 80 pt on iPhone, more on iPad. The roomy metrics are tried
-+        // first; then the compact ones; larger text then drops artwork and subtitle, and finally packs title and
-+        // transport into one row. Previous and next always stay visible.
-         ViewThatFits(in: .vertical) {
--            VStack(alignment: .leading, spacing: 2) {
--                MediaHeader(presentation: presentation, descriptor: descriptor)
--                Spacer(minLength: 0)
--                MediaTransport(presentation: presentation, onCommand: onCommand)
--                    .frame(maxWidth: .infinity)
--            }
--            VStack(alignment: .leading, spacing: 2) {
--                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
--                Spacer(minLength: 0)
--                MediaTransport(presentation: presentation, onCommand: onCommand)
--                    .frame(maxWidth: .infinity)
--            }
-+            twoRows(.roomy)
-+            twoRows(.compact)
-+            twoRows(.compact, showsArtwork: false)
-             HStack(spacing: 4) {
--                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
--                MediaTransport(presentation: presentation, onCommand: onCommand)
-+                MediaHeader(presentation: presentation, descriptor: descriptor, metrics: .compact,
-+                            showsArtwork: false, showsSubtitle: false)
-+                MediaTransport(presentation: presentation, metrics: .compact, onCommand: onCommand)
-             }
-+            .padding(MediaMetrics.compact.padding)
-         }
--        .padding(8)
-         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-         .modifier(RemoteCustomizeModuleSurface())
-         .accessibilityElement(children: .contain)
-@@ -41,63 +34,105 @@ struct RemoteCustomizeMediaModule: View {
-             if let onEdit { Button("Edit", action: onEdit) }
-         }
-     }
-+
-+    private func twoRows(_ metrics: MediaMetrics, showsArtwork: Bool = true) -> some View {
-+        VStack(alignment: .leading, spacing: 0) {
-+            MediaHeader(presentation: presentation, descriptor: descriptor, metrics: metrics,
-+                        showsArtwork: showsArtwork, showsSubtitle: showsArtwork)
-+            Spacer(minLength: 0)
-+            MediaTransport(presentation: presentation, metrics: metrics, onCommand: onCommand)
-+                .frame(maxWidth: .infinity)
-+        }
-+        .padding(metrics.padding)
-+    }
-+}
-+
-+/// Sizes for the roomy (iPad) and compact (iPhone) wide layouts. Compact fits the 76 pt minimum cell; the
-+/// 12 pt leading inset keeps artwork inside the surface's 20 pt corners.
-+private enum MediaMetrics {
-+    case roomy, compact
-+
-+    var padding: EdgeInsets {
-+        switch self {
-+        case .roomy: EdgeInsets(top: 12, leading: 12, bottom: 8, trailing: 12)
-+        case .compact: EdgeInsets(top: 8, leading: 12, bottom: 4, trailing: 12)
-+        }
-+    }
-+    var artworkSide: CGFloat { self == .roomy ? 36 : 28 }
-+    var headerSpacing: CGFloat { self == .roomy ? 12 : 10 }
-+    var titleFont: Font { self == .roomy ? .subheadline.weight(.semibold) : .footnote.weight(.semibold) }
-+    var subtitleFont: Font { self == .roomy ? .caption : .caption2 }
-+    var playFont: Font { self == .roomy ? .title2 : .title3 }
-+    var skipFont: Font { self == .roomy ? .title3 : .body }
-+    var buttonSide: CGFloat { self == .roomy ? 44 : 32 }
- }
- 
- private struct MediaHeader: View {
-     let presentation: RemoteCustomizeMediaPresentation
-     let descriptor: RemoteControlDescriptor?
-+    let metrics: MediaMetrics
-     var showsArtwork = true
-     var showsSubtitle = true
- 
-     @Environment(\.accessibilityReduceMotion) private var reduceMotion
--    @ScaledMetric(relativeTo: .footnote) private var artworkSide = 30.0
-+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
- 
-     var body: some View {
--        HStack(spacing: 8) {
-+        HStack(spacing: metrics.headerSpacing) {
-             if showsArtwork {
-                 MediaArtwork(data: presentation.artworkData, descriptor: descriptor)
-                     .equatable()
-                     .frame(width: artworkSide, height: artworkSide)
-             }
-             VStack(alignment: .leading, spacing: 1) {
-                 Text(verbatim: presentation.title)
--                    .font(.footnote.weight(.semibold))
-+                    .font(metrics.titleFont)
-                     .lineLimit(1)
-                 if showsSubtitle == fa
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Dashboard/ControlTileIconView.swift` (modified, +16/-2)
-```diff
-@@ -5,6 +5,8 @@ struct ControlTileIconView: View {
-     let icon: RemoteControlDescriptor.Icon
-     let isShortcut: Bool
-     let tint: Color
-+    /// The glyph side inside the 34 pt Dashboard box; `nil` fills whatever frame the caller gives.
-+    var side: CGFloat? = ControlTileView.iconSize
- 
-     @State private var decodedImage: UIImage?
- 
-@@ -31,8 +33,7 @@ struct ControlTileIconView: View {
-                 }
-             }
-         }
--        .frame(width: ControlTileView.iconSize, height: ControlTileView.iconSize)
--        .frame(width: 34, height: 34)
-+        .modifier(IconBox(side: side))
-         .accessibilityHidden(true)
-         .task(id: pngData) {
-             decodedImage = pngData.flatMap(UIImage.init(data:))
-@@ -44,3 +45,16 @@ struct ControlTileIconView: View {
-         return data
-     }
- }
-+
-+/// The Dashboard's fixed glyph-in-box sizing, or no fixed size when the caller sizes the icon.
-+private struct IconBox: ViewModifier {
-+    let side: CGFloat?
-+
-+    func body(content: Content) -> some View {
-+        if let side {
-+            content.frame(width: side, height: side).frame(width: 34, height: 34)
-+        } else {
-+            content
-+        }
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `bc07b78a` (2026-12-11)
-**Commit Message**: fix: avoid repeat Mac requests when switching between Customize and its source tabs
-
-Page changes resent visibilityChanged(true) to System Monitor, Codex and
-Claude Usage even when Customize's placed modules already kept them
-visible, re-requesting streaming or re-fetching usage on every switch
-between Customize and the owning tab. Skip the send when the child stays
-visible across the page change; all other transitions are unchanged.
+A release over the hidden dragged cell or a grid gap hit no drop target, so
+the drag was cancelled and the cell stayed hidden until edit mode ended. The
+container drop target now covers its whole frame, a page-wide catcher ends
+drags released in padding or over the Add Controls bar, and a new drag resets
+the moved flag.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature+Navigation.swift` (modified, +10/-2)
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift` (modified, +6/-4)
 ```diff
-@@ -93,17 +93,25 @@ extension RemoteAppFeature {
-         state.selectedPage = page
-         return .merge(
-             state.customize.isEditing && page != .customize ? .send(.customize(.doneTapped)) : .none,
--            .send(.systemMonitor(.visibilityChanged(systemMonitorShouldBeVisible(state)))),
-+            pageVisibility(state.systemMonitor.isVisible, systemMonitorShouldBeVisible(state)) { .systemMonitor(.visibilityChanged($0)) },
-             trackpadVisibility(state: state),
-             soundMixerVisibility(state: state),
-             brightnessVisibility(state: state),
-             screenshotsVisibility(state: state),
--            .send(.codexUsage(.visibilityChanged(codexUsageShouldBeVisible(state)))), .send(.claudeUsage(.visibilityChanged(claudeUsageShouldBeVisible(state)))),
-+            pageVisibility(state.codexUsage.isVisible, codexUsageShouldBeVisible(state)) { .codexUsage(.visibilityChanged($0)) },
-+            pageVisibility(state.claudeUsage.isVisible, claudeUsageShouldBeVisible(state)) { .claudeUsage(.visibilityChanged($0)) },
-             page.requiresPlus || (page == .customize && state.customize.containsPlusModules)
-                 ? .send(.plusAccess(.refresh)) : .none
-         )
-     }
+@@ -5,11 +5,13 @@ import SwiftUI
+ struct RemoteCustomizeModuleGrid<Content: View>: View {
+     let modules: [RemoteCustomizeModule]
+     let isEditing: Bool
++    /// Owned by the page so a drop released outside the grid can still clear it.
++    @Binding var active: RemoteCustomizeModule?
++    let onBlankTap: () -> Void
+     let minimumCellSide: CGFloat
+     let send: (RemoteCustomizeFeature.Action) -> Void
+     @ViewBuilder let content: (RemoteCustomizeModule) -> Content
  
-+    /// Page changes resend a child's visibility, so its tab re-fetches or re-streams on every show, except
-+    /// when the child stays visible across the change (Customize with its modules and the owning tab):
-+    /// it is already streaming or has just fetched, so resending would only repeat the Mac request.
-+    private func pageVisibility(_ wasVisible: Bool, _ isVisible: Bool, _ action: (Bool) -> Action) -> Effect<Action> {
-+        wasVisible && isVisible ? .none : .send(action(isVisible))
-+    }
-+
-     func reducePageTabBarRevealChanged(_ state: inout State, isRevealed: Bool) {
-         state.isPageTabBarRevealed = isRevealed
-         if isRevealed {
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature+Sync.swift` (modified, +2/-1)
-```diff
-@@ -141,7 +141,8 @@ extension RemoteAppFeature {
-     }
- 
-     /// For changes in Customize's placed modules. Page and scene changes send unconditionally instead
--    /// (`reducePageSelected`, `reduceScenePhaseChanged`), which re-fetches or re-streams on every show.
-+    /// (`reducePageSelected`, `reduceScenePhaseChanged`), which re-fetches or re-streams on every show,
-+    /// except that a page change keeps a child that stays visible as it is (`pageVisibility`).
-     func systemMonitorVisibility(state: State) -> Effect<Action> {
-         let isVisible = systemMonitorShouldBeVisible(state)
-         guard state.systemMonitor.isVisible != isVisible else { return .none }
-```
-
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteAppFeatureCustomizeStatusUsageTests.swift` (modified, +50/-0)
-```diff
-@@ -117,6 +117,56 @@ struct RemoteAppFeatureCustomizeStatusUsageTests {
-         #expect(streaming.value.contains(false) == false)
-     }
- 
-+    @Test func switchingBetweenCustomizeAndTheSystemMonitorTabDoesNotRerequestStreaming() async {
-+        var state = customizeState([.init(id: "status.cpu", size: .small)])
-+        state.systemMonitor.isVisible = true
-+        state.systemMonitor.isStreaming = true
-+        let streaming = LockIsolated<[Bool]>([])
-+        let store = TestStore(initialState: state) { RemoteAppFeature() } withDependencies: {
-+            $0.remoteConnection.setSystemMonitorStreaming = { enabled in streaming.withValue { $0.append(enabled) } }
-+        }
-+        store.exhaustivity = .off
-+
-+        await store.send(.pageSelected(.systemMonitor))
-+        await store.settle()
-+        await store.send(.pageSelected(.customize))
-+        await store.settle()
-+        #expect(store.state.systemMonitor.isVisible)
-+        #expect(store.state.systemMonitor.isStreaming)
-+        #expect(streaming.value.isEmpty)
-+    }
-+
-+    @Test(arguments: [RemoteCustomizeAgent.codex, .claude])
-+    func switchingBetweenCustomizeAndTheAgentTabDoesNotRefetch(agent: RemoteCustomizeAgent) async {
-+        var state = customizeState([.init(id: "usage.\(agent.rawValue)", size: .wide)])
-+        state.codexUsage.isVisible = agent == .codex
-+        state.codexUsage.snapshot = agent == .codex ? Self.codexSnapshot : nil
-+        state.claudeUsage.isVisible = agent == .claude
-+        state.claudeUsage.snapshot = agent == .claude ? Self.claudeSnapshot : nil
-+        let fetches = LockIsolated(0)
-+        let store = TestStore(initialState: state) { RemoteAppFeature() } withDependencies: {
-+            $0.uuid = .incrementing
-+            $0.remoteConnection.fetchCodexUsage = { invocation in
-+                fetches.withValue { $0 += 1 }
-+                return .init(requestID: invocation.request.requestID, result: .success(Self.codexSnapshot))
-+            }
-+            $0.remoteConnection.fetchClaudeUsage = { invocation in
-+                fetches.withValue { $0 += 1 }
-+                return .init(requestID: invocation.request.requestID, result: .success(Self.claudeSnapshot))
-+            }
-+            $0.remoteConnection.setSystemMonitorStreaming = { _ in }
-+        }
-+        store.exhaustivity = .off
-+
-+        await store.send(.pageSelected(agent == .codex ? .codexUsage : .claudeUsage))
-+        await store.settle()
-+        await store.send(.pageSelected(.customize))
-+        await store.settle()
-+        #expect(fetches.value == 0)
-+        #expect(store.state.codexUsage.isVisible == (agent == .codex))
-+        #expect(store.state.claudeUsage.isVisible == (agent == .claude))
-+    }
-+
-     @Test func placingAUsageModuleFetchesOnlyThatAgent() async {
-         let codexRequests = LockIsolated<[RemoteCodexUsageInvocation]>([])
-         let store = TestStore(initialState: customizeState([])) { RemoteAppFeature() } withDependencies: {
-```
-
----
-
-### Incident Patch 3: `153936ad` (2026-12-12)
-**Commit Message**: fix: always show previous/next and now-playing info in wide Remote player modules
-
-The two-row wide layout needed 88 pt but a wide cell is one square cell
-(about 81 pt) tall, so ViewThatFits fell back to a title-only row with play/pause.
-Tighten the layout to fit, keep all three transport buttons in every fallback,
-and dim commands the Mac does not offer instead of hiding them.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/RemoteCustomizeMediaPresentation.swift` (modified, +12/-10)
-```diff
-@@ -7,6 +7,8 @@ struct RemoteCustomizeMediaPresentation: Equatable, Sendable {
-         let command: RemoteMediaCommand
-         let title: String
-         let symbol: String
-+        /// Previous and next are always shown, like OnlyControl; a command the Mac does not offer is dimmed.
-+        let isEnabled: Bool
-         var id: RemoteMediaCommand { command }
-     }
- 
-@@ -50,21 +52,21 @@ struct RemoteCustomizeMediaPresentation: Equatable, Sendable {
-         // An older Mac (no `media`) supports play/pause only, through the existing toggle.
-         let commands = media?.commands ?? [.playPause]
-         let isPlaying = isPlaying
--        transports = [RemoteMediaCommand.previous, .playPause, .next].filter(commands.contains).map {
--            Self.transport($0, isPlaying: isPlaying)
-+        let isEnabled = canOperate && tile != nil && media?.access != .appNotRunning
-+        self.isEnabled = isEnabled
-+        transports = [RemoteMediaCommand.previous, .playPause, .next].map {
-+            Self.transport($0, isPlaying: isPlaying, isEnabled: isEnabled && commands.contains($0))
-         }
--        isEnabled = canOperate && tile != nil && media?.access != .appNotRunning
-         accessibilityValue = showsStatusBadge ? (tile?.accessibilityValue ?? "") : (subtitle ?? "")
-     }
- 
--    private static func transport(_ command: RemoteMediaCommand, isPlaying: Bool) -> Transport {
--        switch command {
--        case .previous: .init(command: command, title: String(localized: "Previous"), symbol: "backward.fill")
--        case .next: .init(command: command, title: String(localized: "Next"), symbol: "forward.fill")
-+    private static func transport(_ command: RemoteMediaCommand, isPlaying: Bool, isEnabled: Bool) -> Transport {
-+        let (title, symbol): (String, String) = switch command {
-+        case .previous: (String(localized: "Previous"), "backward.fill")
-+        case .next: (String(localized: "Next"), "forward.fill")
-         case .playPause:
--            isPlaying
--                ? .init(command: command, title: String(localized: "Pause"), symbol: "pause.fill")
--                : .init(command: command, title: String(localized: "Play"), symbol: "play.fill")
-+            isPlaying ? (String(localized: "Pause"), "pause.fill") : (String(localized: "Play"), "play.fill")
-         }
-+        return .init(command: command, title: title, symbol: symbol, isEnabled: isEnabled)
-     }
- }
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeMediaModule.swift` (modified, +29/-22)
-```diff
-@@ -11,22 +11,27 @@ struct RemoteCustomizeMediaModule: View {
-     var onEdit: (() -> Void)?
- 
-     var body: some View {
--        // A wide cell is one row tall; large text falls back to a single row with play/pause only.
-+        // A wide cell is a square-cell row tall (about 80 pt on iPhone). Larger text first drops the artwork and
-+        // subtitle, then packs title and transport into one row; previous and next always stay visible.
-         ViewThatFits(in: .vertical) {
--            VStack(alignment: .leading, spacing: 4) {
-+            VStack(alignment: .leading, spacing: 2) {
-                 MediaHeader(presentation: presentation, descriptor: descriptor)
-                 Spacer(minLength: 0)
--                HStack {
--                    Spacer(minLength: 0)
--                    MediaTransport(presentation: presentation, commands: nil, onCommand: onCommand)
--                }
-+                MediaTransport(presentation: presentation, onCommand: onCommand)
-+                    .frame(maxWidth: .infinity)
-+            }
-+            VStack(alignment: .leading, spacing: 2) {
-+                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
-+                Spacer(minLength: 0)
-+                MediaTransport(presentation: presentation, onCommand: onCommand)
-+                    .frame(maxWidth: .infinity)
-             }
--            HStack(spacing: 6) {
--                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false)
--                MediaTransport(presentation: presentation, commands: [.playPause], onCommand: onCommand)
-+            HStack(spacing: 4) {
-+                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
-+                MediaTransport(presentation: presentation, onCommand: onCommand)
-             }
-         }
--        .padding(10)
-+        .padding(8)
-         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-         .modifier(RemoteCustomizeModuleSurface())
-         .accessibilityElement(children: .contain)
-@@ -42,9 +47,10 @@ private struct MediaHeader: View {
-     let presentation: RemoteCustomizeMediaPresentation
-     let descriptor: RemoteControlDescriptor?
-     var showsArtwork = true
-+    var showsSubtitle = true
- 
+-    @State private var active: RemoteCustomizeModule?
      @Environment(\.accessibilityReduceMotion) private var reduceMotion
--    @ScaledMetric(relativeTo: .subheadline) private var artworkSide = 34.0
-+    @ScaledMetric(relativeTo: .footnote) private var artworkSide = 30.0
  
      var body: some View {
-         HStack(spacing: 8) {
-@@ -55,13 +61,15 @@ private struct MediaHeader: View {
+@@ -29,9 +31,9 @@ struct RemoteCustomizeModuleGrid<Content: View>: View {
              }
-             VStack(alignment: .leading, spacing: 1) {
-                 Text(verbatim: presentation.title)
--                    .font(.subheadline.weight(.semibold))
-+                    .font(.footnote.weight(.semibold))
-                     .lineLimit(1)
--                if presentation.showsStatusBadge, let tile = presentation.tile {
-+                if showsSubtitle == false {
-+                    EmptyView()
-+                } else if presentation.showsStatusBadge, let tile = presentation.tile {
-                     ControlTileStatusBadge(presentation: tile, reduceMotion: reduceMotion)
-                 } else if let subtitle = presentation.subtitle {
-                     Text(verbatim: subtitle)
--                        .font(.caption)
-+                        .font(.caption2)
-                         .foregroundStyle(.secondary)
-                         .lineLimit(1)
-                 }
-@@ -98,26 +106,25 @@ private struct MediaArtwork: View, Equatable {
+         }
+         .reorderableForEachContainer(active: $active) { send(.moveEnded) }
+-        .onChange(of: isEditing) { _, editing in
+-            if !editing { active = nil }
+-        }
++        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
++        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
++        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
+         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy, value: modules)
+     }
  
- private struct MediaTransport: View {
-     let presentation: RemoteCustomizeMediaPresentation
--    /// `nil` shows every advertised command.
--    let commands: Set<RemoteMediaCommand>?
-     let onCommand: (RemoteMediaCommand) -> Void
+```
+
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeView.swift` (modified, +9/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import ComposableArchitecture
++import Reorderable
+ import SwiftUI
  
+ /// The Customize page. Edits go to `RemoteCustomizeFeature`; operations are forwarded by the root.
+@@ -17,6 +18,7 @@ struct RemoteCustomizeView: View {
      @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+     @State private var viewportHeight: CGFloat = 0
++    @State private var activeModule: RemoteCustomizeModule?
  
      var body: some View {
-         HStack(spacing: 0) {
--            ForEach(presentation.transports.filter { commands?.contains($0.command) ?? true }) { transport in
-+            ForEach(presentation.transports) { transport in
-                 Button(transport.title, systemImage: transport.symbol) { onCommand(transport.command) }
-                     .labelStyle(.iconOnly)
--                    .font(.callout)
--                    .frame(minWidth: dynamicTypeSize.isAccessibilitySize ? 44 : 36,
--                           minHeight: dynamicTypeSize.isAccessibilitySize ? 44 : 30)
-+                    .font(transport.command == .playPause ? .body : .callout)
-+                    .frame(maxWidth: 44)
-+                    .frame(minWidth: dynamicTypeSize.isAccessibilitySize ? 44 : 32,
-+                           minHeight: dynamicTypeSize.isAccessibilitySize ? 44 : 28)
-                     .contentShape(.rect)
-+                    .foregroundStyle(transport.isEnabled ? Color.primary : Color.seconda
+         ScrollView {
+@@ -44,6 +46,11 @@ struct RemoteCustomizeView: View {
+                 RemoteCustomizeAddControlsButton(store: store)
+             }
+         }
++        // A drag released in the page padding, over a hidden cell or over the Add Controls bar would otherwise never end.
++        .reorderableForEachContainer(active: $activeModule) { store.send(.moveEnded) }
++        .onChange(of: store.isEditing) { _, editing in
++            if !editing { activeModule = nil }
++        }
+         .accessibilityActions {
+             if store.canEdit {
+                 if store.isEditing {
+@@ -98,6 +105,8 @@ struct RemoteCustomizeView: View {
+                 RemoteCustomizeModuleGrid(
+                         modules: store.modules,
+                         isEditing: store.isEditing,
++                        active: $activeModule,
++                        onBlankTap: { store.send(.backgroundTapped, animation: animation) },
+                         minimumCellSide: dynamicTypeSize.isAccessibilitySize ? 150 : 76,
+                         send: { store.send($0) }
+                     ) { module in
 ```
 
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteCustomizeMediaPresentationTests.swift` (modified, +13/-8)
+**File**: `Modules/Sources/Reorderable/Reorderable.swift` (modified, +1/-0)
 ```diff
-@@ -38,16 +38,18 @@ struct RemoteCustomizeMediaPresentationTests {
-         #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
-         #expect(presentation.transports.map(\.title) == [String(localized: "Previous"), String(localized: "Pause"), String(localized: "Next")])
-         #expect(presentation.transports.map(\.symbol) == ["backward.fill", "pause.fill", "forward.fill"])
-+        #expect(presentation.transports.allSatisfy { $0.isEnabled })
-         #expect(presentation.isEnabled)
-         #expect(presentation.showsStatusBadge == false)
+@@ -93,6 +93,7 @@ public struct ReorderableForeach<Item, Content, Preview>: View where Item: Reord
+ 
+     private func dragData(for item: Item) -> NSItemProvider {
+         active = item
++        hasChangedLocation = false
+         return NSItemProvider(object: "\(item.id)" as NSItemProviderWriting)
+     }
+ }
+```
+
+**File**: `Modules/Sources/Reorderable/ReorderableDropOutsideDelegate.swift` (modified, +3/-1)
+```diff
+@@ -28,6 +28,8 @@ public extension View {
+         active: Binding<Item?>,
+         onEnded: @escaping () -> Void
+     ) -> some View {
+-        onDrop(of: [.item], delegate: ReorderableDropOutsideDelegate(active: active, onEnded: onEnded))
++        // The container's whole frame must catch drops, including gaps and cells hidden mid-drag.
++        contentShape(.rect)
++            .onDrop(of: [.item], delegate: ReorderableDropOutsideDelegate(active: active, onEnded: onEnded))
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `41d32ffc` (2026-12-12)
+**Commit Message**: test: silence never-mutated warning in debug bypass forwarding test
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemotePaywallFeatureTests.swift` (modified, +1/-1)
+```diff
+@@ -511,7 +511,7 @@ struct RemotePlusAccessFeatureTests {
+         let (store, debug) = withDependencies {
+             $0.defaultAppStorage = defaults
+         } operation: {
+-            var state = RemotePlusAccessFeature.State()
++            let state = RemotePlusAccessFeature.State()
+             state.$bypassPlusPaywall.withLock { $0 = initiallyBypassed }
+             let store = TestStore(initialState: state) { RemotePlusAccessFeature() } withDependencies: {
+                 $0.defaultAppStorage = defaults
+```
+
+---
+
+### Incident Patch 3: `7235ff49` (2026-12-12)
+**Commit Message**: feat: react live to debug Plus paywall bypass toggle
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature.swift` (modified, +1/-1)
+```diff
+@@ -328,7 +328,7 @@ struct RemoteAppFeature {
+                 return .send(.plusAccess(.entitlementUpdated(entitlement)))
+ 
+             case .plusAccess(.entitlementResponse), .plusAccess(.entitlementUpdated),
+-                 .plusAccess(.entitlementExpired):
++                 .plusAccess(.entitlementExpired), .plusAccess(.debugBypassChanged):
+                 return reducePlusAccessEntitlementChanged(&state)
+ 
+             case .membershipTapped:
+```
+
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Subscription/RemotePlusAccessFeature.swift` (modified, +22/-10)
+```diff
+@@ -29,28 +29,40 @@ struct RemotePlusAccessFeature {
+         case entitlementResponse(UInt64, RemoteSubscriptionEntitlement)
+         case entitlementUpdated(RemoteSubscriptionEntitlement)
+         case entitlementExpired(Date)
++        case debugBypassChanged(Bool)
+         case paywall(RemotePaywallFeature.Action)
      }
  
--    @Test func unsupportedCommandsAreHidden() {
-+    @Test func unsupportedCommandsStayVisibleButDisabled() {
-         let media = RemoteMediaStatus(title: "Song", subtitle: nil, isPlaying: false, commands: [.playPause, .next],
-                                       access: .denied, artwork: nil)
-         let presentation = Self.presentation(Self.status(isOn: false, media: media))
--        #expect(presentation.transports.map(\.command) == [.playPause, .next])
--        #expect(presentation.transports.first?.title == String(localized: "Play"))
-+        #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
-+        #expect(presentation.transports.map(\.isEnabled) == [false, true, true])
-+        #expect(presentation.transports[1].title == String(localized: "Play"))
-         #expect(presentation.subtitle == nil)
+     @Dependency(\.remoteSubscription) var subscription
+     @Dependency(\.date.now) var now
+     @Dependency(\.continuousClock) var clock
+-    private enum CancelID { case refresh, updates, expiration }
++    private enum CancelID { case refresh, updates, expiration, debugBypass }
+ 
+     var body: some ReducerOf<Self> {
+         Scope(state: \.paywall, action: \.paywall) { RemotePaywallFeature() }
+         Reduce { state, action in
+             switch action {
+             case .task:
+-                return .merge(
+-                    .send(.refresh),
+-                    .run { [subscription] send in
+-                        for await entitlement in subscription.entitlementUpdates() {
+-                            guard Task.isCancelled == false else { return }
+-                            await send(.entitlementUpdated(entitlement))
+-                        }
+-                    }.cancellable(id: CancelID.updates, cancelInFlight: true)
+-                )
++                let updates: Effect<Action> = .run { [subscription] send in
++                    for await entitlement in subscription.entitlementUpdates() {
++                        guard Task.isCancelled == false else { return }
++                        await send(.entitlementUpdated(entitlement))
++                    }
++                }.cancellable(id: CancelID.updates, cancelInFlight: true)
++                #if DEBUG
++                let bypass = state.$bypassPlusPaywall
++                let bypassEffect: Effect<Action> = .run { send in
++                    for await enabled in bypass.publisher.dropFirst().values {
++                        await send(.debugBypassChanged(enabled))
++                    }
++                }.cancellable(id: CancelID.debugBypass, cancelInFlight: true)
++                return .merge(.send(.refresh), updates, bypassEffect)
++                #else
++                return .merge(.send(.refresh), updates)
++                #endif
++
++            case .debugBypassChanged:
++                return .none
+ 
+             case .refresh:
+                 state.refreshGeneration &+= 1
+```
+
+**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteAppFeatureDebugBypassTests.swift` (added, +186/-0)
+```diff
+@@ -0,0 +1,186 @@
++#if DEBUG
++import ComposableArchitecture
++import Foundation
++import RemoteCore
++import Testing
++@testable import OnlyRemoteFeature
++
++/// The DEBUG "bypass Plus paywall" toggle must re-run the root's entitlement fan-out immediately,
++/// so Customize sliders and the Plus tabs never keep operating the Mac on a stale unlock.
++@MainActor
++struct RemoteAppFeatureDebugBypassTests {
++    private let studio = PairedMac(id: UUID(uuidString: "00000000-0000-0000-0000-000000000E01")!, displayName: "Studio", lastEndpointDescription: nil, lastConnectedAt: nil, requiresPairing: false)
++
++    private let mixerSnapshot = RemoteSoundMixerSnapshot(revision: 1, isEnabled: true, systemVolume: 30, output: nil, apps: [
++        .init(id: "com.apple.Music", name: "Music", volume: 50, isMuted: false),
++    ])
++    private let brightnessSnapshot = RemoteBrightnessSnapshot(revision: 1, displays: [
++        .init(id: 1, name: "Built-in Retina Display", control: .native, level: 0.7, hasError: false),
++    ])
++
++    /// Customize is shown with live volume and brightness sliders; membership is inactive and every
++    /// Plus child mirrors `bypassed` exactly as the last entitlement fan-out left it.
++    private func sliderState(bypassed: Bool, defaults: UserDefaults) -> RemoteAppFeature.State {
++        withDependencies {
++            $0.defaultAppStorage = defaults
++        } operation: {
++            var state = RemoteAppFeature.State(hasCompletedInitialSetup: true, tabConfiguration: .init())
++            state.pairedMacs = [studio]
++            state.selectedMacID = studio.id
++            state.connectedMacIDs = [studio.id]
++            state.selectedPage = .customize
++            state.customize.isActive = true
++            state.customize.macID = studio.id
++            state.customize.loadGeneration = 1
++            state.customize.layout = MacCustomizeLayout(macID: studio.id, entries: [
++                .init(id: "mixer.system", size: .wide),
++                .init(id: "brightness.1", size: .wide),
++            ])
++            state.customize.storage = .loaded
++            state.plusAccess.hasResolvedEntitlement = true
++            state.plusAccess.entitlement = .inactive
++            state.plusAccess.$bypassPlusPaywall.withLock { $0 = bypassed }
++            state.customize.isEntitled = bypassed
++            state.trackpad.isEntitled = bypassed
++            state.aphrodite.isEntitled = bypassed
++            state.screenshots.isEntitled = bypassed
++            state.soundMixer.isEntitled = bypassed
++            state.soundMixer.selectedMacID = studio.id
++            state.soundMixer.connectionState = .authenticated
++            state.soundMixer.isVisible = true
++            state.soundMixer.isStreamRequested = true
++            state.soundMixer.isStreaming = true
++            state.soundMixer.snapshot = mixerSnapshot
++            state.brightness.isEntitled = bypassed
++            state.brightness.selectedMacID = studio.id
++            state.brightness.connectionState = .authenticated
++            state.brightness.isVisible = true
++            state.brightness.isStreamRequested = true
++            state.brightness.isStreaming = true
++            state.brightness.snapshot = brightnessSnapshot
++            return state
++        }
++    }
++
++    private func isolatedDefaults() -> UserDefaults {
++        UserDefaults(suiteName: "debug-bypass-\(UUID().uuidString)")!
++    }
++
++    @Test func turningTheBypassOffLocksEveryPlusFeatureAndCustomizeSlidersStopReachingTheMac() async {
++        let defaults = isolatedDefaults()
++        let mixerCommands = LockIsolated<[RemoteSoundMixerCommand]>([])
++        let brightnessCommands = LockIsolated<[RemoteBrightnessCommand]>([])
++        let store = TestStore(initialState: sliderState(bypassed: true, defaults: defaults)) { RemoteAppFeature() } withDependencies: {
++            $0.defaultAppStorage = defaults
++            $0.continuousClock = TestClock()
++            $0.remoteConnection.sendSoundMixer = { command in mixerCommands.withValue { $0.append(command) } }
++            $0.remoteConnection.sendBrightness = { command in brightnessCommands.withValue { $0.append(command) } }
++        }
++        store.exhaustivity = .off
++        #expect(store.state.plusAccess.canAccess)
++
++        // What the debug menu does: flip the shared flag, then the access feature reports the change.
++        store.state.plusAccess.$bypassPlusPaywall.withLock { $0 = false }
++        await store.send(.plusAccess(.debugBypassChanged(false)))
++        await store.settleBypass()
++
++        #expect(store.state.plusAccess.canAccess == false)
++        #expect(store.state.soundMixer.isEntitled == false)
++        #expect(store.state.brightness.isEntitled == false)
++        #expect(store.state.screenshots.isEntitled == false)
++        #expect(store.state.trackpad.isEntitled == false)
++        #expect(store.state.aphrodite.isEntitled == false)
++        #expect(store.state.customize.isEntitled == false)
++
++        a
+```
+
+**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemotePaywallFeatureTests.swift` (modified, +43/-1)
+```diff
+@@ -381,7 +381,8 @@ struct RemotePlusAccessFeatureTests {
+             $0.remoteSubscription.currentEntitlement = { .inactive }
+             $0.remoteSubscription.entitlementUpdates = { stream }
+         }
+-        await store.send(.task)
++        // DEBUG builds also keep observing the paywall-bypass flag, so the task is cancelled explicitly.
++        let task = await store.send(.task)
+         await store.receive(.refresh) { $0.refreshGeneration = 1 }
+         await store.receive(.entitlementResponse(1, .inactive)) { $0.hasResolvedEntitlement = true }
+         continuation.yield(.active(expirationDate: nil))
+@@ -400,6 +401,7 @@ struct RemotePlusAccessFeatureTests {
+         await store.send(.entitlementResponse(1, .active(expirationDate: nil)))
+         #expect(store.state.canAccess == false)
+         continuation.finish()
++        await task.cancel()
+         await store.finish()
      }
  
-@@ -64,18 +66,20 @@ struct RemoteCustomizeMediaPresentationTests {
-             media: .init(title: nil, subtitle: nil, isPlaying: false, commands: [], access: .appNotRunning, artwork: nil)),
-             canOperate: false)
-         #expect(presentation.subtitle == String(localized: "Not Running"))
--        #expect(presentation.transports.isEmpty)
-+        #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
-+        #expect(presentation.transports.allSatisfy { $0.isEnabled == false })
-         #expect(presentation.isEnabled == false)
-         #expect(presentation.showsStatusBadge == false)
+@@ -501,5 +503,45 @@ struct RemotePlusAccessFeatureTests {
+         #expect(store.state.canAccess == false)
+         #expect(store.state.entitlement == .inactive)
      }
- 
--    @Test func olderMacShowsSecondaryInformationAndOnlyPlayPause() {
-+    @Test func olderMacShowsSecondaryInformationAndEnablesOnlyPlayPause() {
-         let presentation = Self.presentation(Self.status(isOn: false, secondary: "Jazz FM", media: nil))
-         #expect(presentation.title == "Spotify")
-         #expect(presentation.subtitle == "Jazz FM")
-         #expect(presentation.isPlaying == false)
--        #expect(presentation.transports.map(\.command) == [.playPause])
--        #expect(presentation.transports.first?.title == String(localized: "Play"))
-+        #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
-+        #expect(presentation.transports.map(\.isEnabled) == [false, true, false])
-+        #expect(presentation.transports[1].title == String(localized: "Play"))
-         #expect(Self.presentation(Self.status(isOn: false, secondary: "", media: nil)).subtitle == nil)
-     }
- 
-@@ -91,7 +95,8 @@ struct RemoteCustomizeMediaPresentationTests {
- 
-         let missing = RemoteCustomizeMediaPresentation(fallbackTitle: "Radio Player", status: nil, tile: nil, canOperate: false)
-         #expect(missing.subtitle == String(localized: "Unavailable"))
--        #expect(missing.transports.map(\.command) == [.playPause])
-+        #expect(missing.transports.map(\.command) == [.previous, .playPause, .next])
-+        #expect(missing.transports.allSatisfy { $0.isEnabled == false })
-         #expect(missing.isEnabled == false)
-     }
++
++    @Test(arguments: [false, true])
++    func debugBypassTogglesAreForwardedOnceTaskRunsWithoutReplayingTheStoredValue(initiallyBypassed: Bool) async {
++        let defaults = UserDefaults(suiteName: "plus-bypass-\(UUID().uuidString)")!
++        let (updates, continuation) = AsyncStream<RemoteSubscriptionEntitlement>.makeStream()
++        let (store, debug) = withDependencies {
++            $0.defaultAppStorage = defaults
++        } operation: {
++            var state = RemotePlusAccessFeature.State()
++            state.$bypassPlusPaywall.withLock { $0 = initiallyBypassed }
++            let store = TestStore(initialState: state) { RemotePlusAccessFeature() } withDependencies: {
++                $0.defaultAppStorage = defaults
++                $0.remoteSubscription.currentEntitlement = { .inactive }
++                $0.remoteSubscription.entitlementUpdates = { updates }
++            }
++            let debug = TestStore(initialState: RemoteDebugMenuFeature.State()) { RemoteDebugMenuFeature() } withDependencies: {
++                $0.defaultAppStorage = defaults
++            }
++            return (store, debug)
++        }
++
++        // The stored value is already reflected by `canAccess`; only later changes are forwarded.
++        let task = await store.send(.task)
++        await store.receive(.refresh) { $0.refreshGeneration = 1 }
++        await store.receive(.entitlementResponse(1, .inactive)) { $0.hasResolvedEntitlement = true }
++
++        let toggled = initiallyBypassed == false
++        await debug.send(.bypassPaywallChanged(toggled)) { $0.$bypassPlusPaywall.withLock { $0 = toggled } }
++        await store.receive(.debugBypassChanged(toggled))
++        #expect(store.state.canAccess == toggled)
++
++        await debug.send(.bypassPaywallChanged(initiallyBypassed)) { $0.$bypassPlusPaywall.withLock { $0 = initiallyBypassed } }
++        await store.receive(.debugBypassChanged(initiallyBypassed))
++        #expect(store.state.canAccess == initiallyBypassed)
++        #expect(store.state.entitlement == .inactive)
++
++        continuation.finish()
++        await task.cancel()
++        await store.finish()
++    }
+     #endif
  }
 ```
 
@@ -2042,41 +1869,39 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. polish Customize player and control tile sizing
+## X. keep dragged Customize control visible after drop
 
 **RULE**:
-When implementing operations in `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeControlTile.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b7e2b48`: polish Customize player and control tile sizing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c09dd74f`: keep dragged Customize control visible after drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeControlTile.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    @State private var cellHeight: CGFloat = 80
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cellHeight = $0 }
-                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut,
-                                    tint: isOn ? .white : .accentColor, side: nil)
-        .frame(width: iconSide, height: iconSide)
-    /// Scales with the cell: 28 pt in an iPhone-sized cell, up to 40 pt in a large iPad cell.
-    private var iconSide: CGFloat { min(max(cellHeight * 0.32, 28), 40) }
-
-        HStack(spacing: 12) {
+    /// Owned by the page so a drop released outside the grid can still clear it.
+    @Binding var active: RemoteCustomizeModule?
+    let onBlankTap: () -> Void
+        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
+        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
+        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut, tint: isOn ? .white : .accentColor)
-        .frame(width: 24, height: 24)
-        HStack(spacing: 10) {
+    @State private var active: RemoteCustomizeModule?
+        .onChange(of: isEditing) { _, editing in
+            if !editing { active = nil }
+        }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b7e2b48` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c09dd74f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
