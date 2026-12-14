@@ -19000,3 +19000,8 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `700e36e6` | Multi-dimensional audit evidence | 2026-12-14T19:39:16.064Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `4206aa77` | Multi-dimensional audit evidence | 2026-12-14T19:52:36.403Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2a575333` | Multi-dimensional audit evidence | 2026-12-14T20:05:58.254Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `4d905b16` | Multi-dimensional audit evidence | 2026-12-14T20:21:00.603Z |
+| `learn-github-mohamedrejeb-calf` | `https://github.com/MohamedRejeb/Calf` | `b64a67a7` | Multi-dimensional audit evidence | 2026-12-14T20:21:05.939Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `1c67628b` | Multi-dimensional audit evidence | 2026-12-14T20:21:09.931Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `70ac9cfc` | Multi-dimensional audit evidence | 2026-12-14T20:21:15.312Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c3abe524` | Multi-dimensional audit evidence | 2026-12-14T20:21:16.463Z |

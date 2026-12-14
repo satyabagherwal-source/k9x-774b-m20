@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T20:05:58.265Z",
+  "last_updated": "2026-12-14T20:21:16.475Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "bfe50b1620169b40cfd3426885eb41a5fffa9d8c6bfeac7a685bfc2ee40c76ac",
-      "verified_at": "2026-12-10T02:01:50.371Z",
+      "content_hash": "fb2dd4631479666c623b0a53ca3366e7df674349c12e40a28bb449c6c48268f6",
+      "verified_at": "2026-12-14T20:21:16.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:01:50.371Z"
+      "last_updated": "2026-12-14T20:21:16.474Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
-      "verified_at": "2026-12-12T23:25:59.313Z",
+      "content_hash": "eba59bb0c2f0bb3e4f1636048619cfb78074269dec13f90e78bb323a9aebb23b",
+      "verified_at": "2026-12-14T20:21:00.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T23:25:59.313Z"
+      "last_updated": "2026-12-14T20:21:00.613Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
-      "verified_at": "2026-12-13T16:24:44.587Z",
+      "content_hash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
+      "verified_at": "2026-12-14T20:21:15.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T16:24:44.587Z"
+      "last_updated": "2026-12-14T20:21:15.322Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "448f02d07358f26eb4912ed6e62184492db2ff8a48d7126ea61153036d5bdad9",
-      "verified_at": "2026-12-14T12:21:12.516Z",
+      "content_hash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
+      "verified_at": "2026-12-14T20:21:10.036Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:21:12.516Z"
+      "last_updated": "2026-12-14T20:21:10.036Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -12231,14 +12231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mohamedrejeb-calf",
-      "content_hash": "7f05058b84d7480e2dbb6b50f1ca75c32e092919ee089c351592f87b95f16958",
-      "verified_at": "2026-11-12T06:41:45.557Z",
+      "content_hash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
+      "verified_at": "2026-12-14T20:21:05.950Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-12T06:41:45.557Z"
+      "last_updated": "2026-12-14T20:21:05.950Z"
     },
     "GitLiveApp/firebase-kotlin-sdk": {
       "repository": "GitLiveApp/firebase-kotlin-sdk",

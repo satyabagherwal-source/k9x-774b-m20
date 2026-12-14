@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T20:06:08.277Z",
-  "total_verified_learnings": 9317,
+  "last_updated": "2026-12-14T20:21:26.004Z",
+  "total_verified_learnings": 9318,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35639,
+  "total_items": 35652,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221757,13 +221757,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
-      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "source_version": "HEAD",
-      "content_hash": "8cd870d620aca13555b9ee9ba6fa90147d9df57f7c8893d83926a7072babe111",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "c3abe524",
+      "content_hash": "7a86a91a5152aa6a0824a2ad572d60ebc5b88ebb1b3b49f52904f884d2a4883c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:02:01.479Z"
+      "persisted_at": "2026-12-14T20:21:17.650Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -223993,13 +223993,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S4AW-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X1J2-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "yvgude-lean-ctx-learnings",
+      "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef32ece2ad056604661bbba96c8114507cce76bd643a7f152fea0376f9f672b5",
+      "content_hash": "f265e4d914105e176e13c84619aa8c72e6b97c9e4b04d87e27339e3aad4765eb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:37:46.961Z"
+      "persisted_at": "2026-12-14T20:21:21.279Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -226116,8 +226116,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "76181568",
-      "content_hash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
+      "source_version": "70ac9cfc",
+      "content_hash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -226240,6 +226240,11 @@
           "number": 13761,
           "title": "统一请求体字段体积网关",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14041,
+          "title": "Empirical Invariant Guard in ShadowDistributedRouter.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226247,7 +226252,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T16:24:44.143Z",
+      "verified_at": "2026-12-14T20:21:14.791Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226301,10 +226306,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "76181568",
-      "content_hash": "3e2a56716321e1d6a6d71d1442289978ed9caaeaaba8aefb3f33e10a1a4702f0",
+      "source_version": "70ac9cfc",
+      "content_hash": "6981970aca2f5296bfae40ec06088617b0c8c5201bc4839c4276288bcaec8b86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:24:45.763Z"
+      "persisted_at": "2026-12-14T20:21:16.454Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -250929,13 +250934,13 @@
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "ec4c0d4d",
+      "source_version": "4d905b16",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T23:25:58.953Z"
+      "verified_at": "2026-12-14T20:21:00.150Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -251102,10 +251107,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "99e7344f",
-      "content_hash": "557a90f6677069c24e25ea291c8dee8f191782b2ba32208b6ff5bd072ce56643",
+      "source_version": "c3abe524",
+      "content_hash": "2358e4a32a74dd3183ee6384ea5da1ff46f474e2b1d8efa2fbd50cf4796ac165",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T02:01:51.153Z"
+      "persisted_at": "2026-12-14T20:21:17.219Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -277572,8 +277577,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "ec4c0d4d",
-      "content_hash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
+      "source_version": "4d905b16",
+      "content_hash": "eba59bb0c2f0bb3e4f1636048619cfb78074269dec13f90e78bb323a9aebb23b",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -277613,7 +277618,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T23:25:58.953Z",
+      "verified_at": "2026-12-14T20:21:00.150Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277655,10 +277660,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "ec4c0d4d",
-      "content_hash": "01da3ab9924843d17ccaf54ebc2b6faed64766739a134493065ccd807d51c65b",
+      "source_version": "4d905b16",
+      "content_hash": "283eb3b01dae6be58f97f7097e32d86797991a4b81dfa23930a17b6ca5a90243",
       "domain_letter": "F",
-      "persisted_at": "2026-12-12T23:25:59.909Z"
+      "persisted_at": "2026-12-14T20:21:01.384Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -277667,10 +277672,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "ec4c0d4d",
-      "content_hash": "e0f7bb1f40bc0465686a42757d100f361b42dbded7a74e6e941eaf523237f74e",
+      "source_version": "4d905b16",
+      "content_hash": "3af6dcc6f9cc6b3fa3c13cbf7234faae4e76a284577a376afb93dfa1c8f12957",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:26:00.180Z"
+      "persisted_at": "2026-12-14T20:21:02.012Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -277820,9 +277825,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "df5ac1cf26389ff6a26211a3b82e4dfdb254390d1d7f598901852033fe8e496f",
+      "content_hash": "c648abb273e8394a10472d4e1b27c87dcec061586df4b7a9898aa58c4b7d3a17",
       "domain_letter": "F",
-      "persisted_at": "2026-12-12T23:26:14.563Z"
+      "persisted_at": "2026-12-14T20:21:21.641Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -277832,9 +277837,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "61668db990c1683b1e2331e9e56f81690dcf0ee7d0c1b23712a12f83849e3dc0",
+      "content_hash": "6084519a4acb3c08e9ab60e8895a7ace62d82106de73ef05525e82b5c06e3663",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:26:14.845Z"
+      "persisted_at": "2026-12-14T20:21:22.227Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -309474,8 +309479,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "e8c15872",
-      "content_hash": "448f02d07358f26eb4912ed6e62184492db2ff8a48d7126ea61153036d5bdad9",
+      "source_version": "1c67628b",
+      "content_hash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -309545,7 +309550,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:21:11.941Z",
+      "verified_at": "2026-12-14T20:21:09.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309587,10 +309592,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "e8c15872",
-      "content_hash": "b600dda8b0b2042710a74a5edfdb8b5a2170aff988d9caf2c2b06821f9c01d32",
+      "source_version": "1c67628b",
+      "content_hash": "0e0f78f2b626067234acd5833809a123d8d1e18fdea2d3e9518bf67e10c08d17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T12:21:13.433Z"
+      "persisted_at": "2026-12-14T20:21:10.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -309599,10 +309604,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "e8c15872",
-      "content_hash": "1ba850ebd151013471a6fc50dbc4842b038fad0c512820ca6c1da59cf0827d47",
+      "source_version": "1c67628b",
+      "content_hash": "34ed0b19e1879cfc9a37e1c93218f724321d4f5ad3dfc00b88fd120c7573e911",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T12:21:13.948Z"
+      "persisted_at": "2026-12-14T20:21:11.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -309636,9 +309641,9 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "788dd2966167f03e6321af567ec460023f472c552c3ec458ed4ff233d75a616e",
+      "content_hash": "d88ff730ce9d074dd5ad7f6cc5bf1c097dcae5e8849fb660a386fd8c487961c6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T10:08:14.348Z"
+      "persisted_at": "2026-12-14T20:21:25.699Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings",
@@ -309648,9 +309653,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustcrypto-hashes-learnings",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b9d112328ae6da761187da02aec44566f211efe412287d8ba69630c81f7bfeb",
+      "content_hash": "a026164c14016ab85dc19663ca1bb88a442c973dc1eab1ed41a21e0b0fa90d41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T10:08:14.708Z"
+      "persisted_at": "2026-12-14T20:21:26.004Z"
     },
     "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct": {
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
@@ -318215,10 +318220,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "25887528",
-      "content_hash": "f29430d252e28641c21e9f970826cbbe08f50da76cb512ffb9b9208d843329be",
+      "source_version": "70ac9cfc",
+      "content_hash": "b85ad6d5ace45eb8a691adbdef144a6a696736c60284aeae4d11cd2118c826f7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T20:38:05.522Z"
+      "persisted_at": "2026-12-14T20:21:16.135Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -423008,10 +423013,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/sharkdp-bat-agent-contract-sharkdp-bat-autonomous-specialist-persona.md",
       "title": "Agent Contract: sharkdp/bat Autonomous Specialist Persona",
       "repository": "sharkdp/bat",
-      "source_version": "af7e2817",
-      "content_hash": "ce36b16e69caa2d66f2e352edba0332a90d85ee0857f88968077524f8dc74048",
+      "source_version": "4d905b16",
+      "content_hash": "1f7dfa0fc605a7879430be97f2a16089941b321e3a9d8e0b117b9e2be4abe028",
       "domain_letter": "F",
-      "persisted_at": "2026-12-09T06:26:09.174Z"
+      "persisted_at": "2026-12-14T20:21:01.688Z"
     },
     "rule-12063": {
       "learning_id": "rule-12063",
@@ -423047,9 +423052,9 @@
       "title": "Agent Contract: sharkdp-bat-learnings Autonomous Specialist Persona",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "420b686feef73b44f48a9633cf80be674593cf32c9a8fdd290985183590404d9",
+      "content_hash": "f2013d0712c827dc517b881f5c660f754c8138b202f6b937d4e0a4096fe9150a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-09T06:26:27.969Z"
+      "persisted_at": "2026-12-14T20:21:21.950Z"
     },
     "candidate_directive-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns": {
       "item_id": "candidate_directive-cli-fix-sync-lock-sometimes-still-held-after-sync-command-returns",
@@ -498356,6 +498361,187 @@
       "content_hash": "0dcf6c28591fdf9c14b6c0fcb002c73a1cec6d210aef9f973a8f47faf0f38950",
       "domain_letter": "H",
       "persisted_at": "2026-12-14T20:06:03.964Z"
+    },
+    "learn-github-mohamedrejeb-calf": {
+      "learning_id": "learn-github-mohamedrejeb-calf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "MohamedRejeb/Calf",
+      "repository": "MohamedRejeb/Calf",
+      "slug": "mohamedrejeb-calf",
+      "platform": "github",
+      "source_url": "https://github.com/MohamedRejeb/Calf",
+      "source_version": "b64a67a7",
+      "content_hash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
+      "dossier_path": "07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14040,
+          "title": "bar host no longer lays out UIKit while Compose measures",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-14T20:21:05.527Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14040": {
+      "learning_id": "rule-14040",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14040,
+      "title": "bar host no longer lays out UIKit while Compose measures",
+      "source_url": "https://github.com/MohamedRejeb/Calf",
+      "source_version": "b64a67a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T20:21:05.527Z"
+    },
+    "candidate_directive-bar-host-no-longer-lays-out-uikit-while-compose-measures": {
+      "item_id": "candidate_directive-bar-host-no-longer-lays-out-uikit-while-compose-measures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQ00-bar-host-no-longer-lays-out-uikit-while-compose-measures.md",
+      "title": "bar host no longer lays out UIKit while Compose measures",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "b64a67a7",
+      "content_hash": "b727201966b5ae87f772440701059f014d3534516b1630270d3e3bb310615eb7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T20:21:06.337Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-mohamedrejeb-calf-quality-verification-intelligence-mohamedrejeb-calf-core-invar.md",
+      "title": "Quality & Verification Intelligence: MohamedRejeb/Calf Core Invariants",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "b64a67a7",
+      "content_hash": "93d8f885d8a8bf57c2fd516c42a962db99c159b123f649cffad56506e78cb1fd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T20:21:06.677Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mohamedrejeb-calf": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mohamedrejeb-calf",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mohamedrejeb-calf-verification-protocol-empirical-defect-shield-for-mohamedrejeb.md",
+      "title": "Verification Protocol: Empirical Defect Shield for MohamedRejeb/Calf",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "b64a67a7",
+      "content_hash": "0c08a757fe93beec5be85de8f8abcaeac26b4d6bcb001291fa89c48a967981a4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T20:21:07.073Z"
+    },
+    "candidate_directive-cover-reset-behavior-in-known-answer-tests": {
+      "item_id": "candidate_directive-cover-reset-behavior-in-known-answer-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WT64-cover-reset-behavior-in-known-answer-tests.md",
+      "title": "cover reset behavior in known-answer tests",
+      "repository": "RustCrypto/hashes",
+      "source_version": "1c67628b",
+      "content_hash": "00fad0aee49cad51f9f1c04d2643da3aa32401d3cb65a9a7b60831472f24c03f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T20:21:10.446Z"
+    },
+    "rule-14041": {
+      "learning_id": "rule-14041",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14041,
+      "title": "Empirical Invariant Guard in ShadowDistributedRouter.js",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "70ac9cfc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T20:21:14.792Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-shadowdistributedrouter-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-shadowdistributedrouter-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WX90-empirical-invariant-guard-in-shadowdistributedrouter-js.md",
+      "title": "Empirical Invariant Guard in ShadowDistributedRouter.js",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "70ac9cfc",
+      "content_hash": "c4fb6ca68d2567aa649215f5ce46357a09d2035da1e837601f51d9f472bb26b8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T20:21:15.734Z"
+    },
+    "candidate_directive-anonymous-whole-network-token-totals-per-model-for-management-nodes": {
+      "item_id": "candidate_directive-anonymous-whole-network-token-totals-per-model-for-management-nodes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WY55-anonymous-whole-network-token-totals-per-model-for-management-nodes.md",
+      "title": "anonymous whole-network token totals per model for management nodes",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "c3abe524",
+      "content_hash": "278d94ed9cabf1a9c135b2ed60a3551bf840f3bb56f1d22f763ca0fb2b1605c5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T20:21:16.891Z"
+    },
+    "candidate_directive-ui-bar-host-no-longer-lays-out-uikit-while-compose-measures": {
+      "item_id": "candidate_directive-ui-bar-host-no-longer-lays-out-uikit-while-compose-measures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X2W3-ui-bar-host-no-longer-lays-out-uikit-while-compose-measures.md",
+      "title": "ui): bar host no longer lays out UIKit while Compose measures",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79980e279c1c2c8d94f366a3e7fce288bec975fc22896f3cbc91300a1e2aabe7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T20:21:23.043Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-mohamedrejeb-calf-learnings-quality-verification-intelligence-mohamedrejeb-calf-.md",
+      "title": "Quality & Verification Intelligence: mohamedrejeb-calf-learnings Core Invariants",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15193ff6dd981d821ddbb2cd726d614a6a1bc0d364c65572a1fe3a0239ac6ed1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T20:21:23.410Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mohamedrejeb-calf-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mohamedrejeb-calf-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mohamedrejeb-calf-learnings-verification-protocol-empirical-defect-shield-for-mo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mohamedrejeb-calf-learnings",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd8b2bbbbe02cff22bdf26ae22a3301c2a563e2152d677a6c7fc16c0ed7748ce",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-14T20:21:23.716Z"
+    },
+    "candidate_directive-skein-cover-reset-behavior-in-known-answer-tests": {
+      "item_id": "candidate_directive-skein-cover-reset-behavior-in-known-answer-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X4O8-skein-cover-reset-behavior-in-known-answer-tests.md",
+      "title": "skein: cover reset behavior in known-answer tests",
+      "repository": "rustcrypto-hashes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42e70fb0facc0b82bd2add6eedb8aa0612f900f8c26515702e8e94e5ae3738f0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T20:21:25.360Z"
     }
   },
   "ai-builder-brain": {

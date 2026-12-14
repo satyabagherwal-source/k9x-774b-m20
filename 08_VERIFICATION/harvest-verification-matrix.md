@@ -18967,3 +18967,8 @@
 | `CYCLE-20261214-EX22` | `2026-12-14T19:39:16.058Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14037` | Yes (`f8fa0f92...`) |
 | `CYCLE-20261214-W2LP` | `2026-12-14T19:52:36.397Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14038` | Yes (`6310871d...`) |
 | `CYCLE-20261214-D9BD` | `2026-12-14T20:05:58.249Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14039` | Yes (`fe02cc47...`) |
+| `CYCLE-20261214-WLKL` | `2026-12-14T20:21:00.597Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`eba59bb0...`) |
+| `CYCLE-20261214-WPOU` | `2026-12-14T20:21:05.934Z` | `MohamedRejeb/Calf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14040` | Yes (`7a90a66d...`) |
+| `CYCLE-20261214-WSRP` | `2026-12-14T20:21:09.925Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`35eb6c9f...`) |
+| `CYCLE-20261214-WWX6` | `2026-12-14T20:21:15.306Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14041` | Yes (`b47e83a8...`) |
+| `CYCLE-20261214-WXT6` | `2026-12-14T20:21:16.458Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14042` | Yes (`fb2dd463...`) |

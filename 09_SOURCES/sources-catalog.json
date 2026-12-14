@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "99e7344f",
+    "sourceVersion": "c3abe524",
     "license": "MIT",
-    "contentHash": "bfe50b1620169b40cfd3426885eb41a5fffa9d8c6bfeac7a685bfc2ee40c76ac",
-    "lastHarvestedAt": "2026-12-10T02:01:50.360Z",
+    "contentHash": "fb2dd4631479666c623b0a53ca3366e7df674349c12e40a28bb449c6c48268f6",
+    "lastHarvestedAt": "2026-12-14T20:21:16.463Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "ec4c0d4d",
+    "sourceVersion": "4d905b16",
     "license": "Apache-2.0",
-    "contentHash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
-    "lastHarvestedAt": "2026-12-12T23:25:59.304Z",
+    "contentHash": "eba59bb0c2f0bb3e4f1636048619cfb78074269dec13f90e78bb323a9aebb23b",
+    "lastHarvestedAt": "2026-12-14T20:21:00.603Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "76181568",
+    "sourceVersion": "70ac9cfc",
     "license": "NOASSERTION",
-    "contentHash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
-    "lastHarvestedAt": "2026-12-13T16:24:44.572Z",
+    "contentHash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
+    "lastHarvestedAt": "2026-12-14T20:21:15.312Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "e8c15872",
+    "sourceVersion": "1c67628b",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "448f02d07358f26eb4912ed6e62184492db2ff8a48d7126ea61153036d5bdad9",
-    "lastHarvestedAt": "2026-12-14T12:21:12.503Z",
+    "contentHash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
+    "lastHarvestedAt": "2026-12-14T20:21:09.931Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -8133,10 +8133,10 @@
     "repository": "MohamedRejeb/Calf",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/Calf",
-    "sourceVersion": "6b13fad1",
+    "sourceVersion": "b64a67a7",
     "license": "Apache-2.0",
-    "contentHash": "7f05058b84d7480e2dbb6b50f1ca75c32e092919ee089c351592f87b95f16958",
-    "lastHarvestedAt": "2026-11-12T06:41:45.537Z",
+    "contentHash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
+    "lastHarvestedAt": "2026-12-14T20:21:05.939Z",
     "learningId": "learn-github-mohamedrejeb-calf"
   },
   "gitliveapp-firebase-kotlin-sdk": {

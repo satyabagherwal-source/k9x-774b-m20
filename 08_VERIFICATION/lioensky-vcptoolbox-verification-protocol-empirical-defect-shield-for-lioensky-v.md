@@ -4,22 +4,22 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "76181568",
+  "source_version": "70ac9cfc",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-13T16:24:45.034Z",
+  "timestamp": "2026-12-14T20:21:15.733Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `76181568`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-13T16:24:45.034Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `70ac9cfc`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T20:21:15.733Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lioensky/VCPToolBox` (Commit: `76181568`)
+- **Target Repository**: `lioensky/VCPToolBox` (Commit: `70ac9cfc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T16:24:43.203Z  
+> **Harvest Timestamp**: 2026-12-14T20:21:13.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2487 stars
 
 ---
 
@@ -1796,11 +1796,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #727** (2026-12-13): **feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时**
-  *Symptoms*: ## 背景  `BilibiliFetch` 批量高清抽帧时，插件可能需要 30 多秒才返回首个结果。服务端给它 60 秒执行时间，但桥接客户端此前只拿到命令清单，无法区分正在执行的同步插件和等待受理的异步任务，容易提前报超时并重复调用。  ## 改动  - 在 `get_vcp_manifests` 的 `data.plugins[]` 中带上 `pluginType`。 - 插件声明了正整数时限时，额外返回 `communication.timeout`（毫秒），只投影这一项。客户端可据此为同步任务预留结果回传时间。 - 保留现有调用格式、服务端计时和异步回执流程。旧客户端可继续按原有字段读取清单。  ## 验证  `node --test tests/vcpToolBridge.test.js`：3 项通过，覆盖清单时限导出、旧调用格式和跨节点调用边界。
+- **Issue #730** (2026-12-14): **fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判**
+  *Symptoms*: ## 问题描述  当多台 VCPChat 分布式节点注册同名工具后，保持 WebSocket 连接并重新加载 ShadowDistributedRouter 模块，可能出现设备明明在线，却无法通过 #设备别名 调用插件的情况。  例如两台设备 A、B 同时注册 PowerShellExecutor，路由模块重新初始化后，实例池只剩下 B，指定 A 调用时仍然会在错误提示的在线设备列表中看到 A。  ## 根因  - WebSocketServer 的连接快照中 tools 保存的是工具名称数组，而旧恢复逻辑按完整 manifest 对象解析。 - PluginManager 主表按工具名存储，无法单独恢复多台设备上的全部同名实例。 - 历史设备注册记录可能被重新加入在线列表，造成断线设备仍显示在线。  ## 修复方案  1. 兼容工具名称数组与 manifest 对象数组，分离设备能力声明和可执行实例。 2. 按 WebSocket 服务对象及连接身份保存已接受的 manifest，支持同一进程内路由模块重新加载后恢复多设备实例。 3. 以实时连接快照判断在线状态，连接身份变化或注销时清理旧实例。 4. 显式指定设备时，拒绝歧义、缺失实例和未声明的工具，避免错误回落到本地或另一台设备。 5. 保留上游 5b5bc1a6 新增的 resolveConnectedAlias 逻辑。  ## 修改范围  仅修改 Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js（+180 / -30）。  不修改 Plugin.js、WebSocketServer.js、客户端、通信协议或设备配置，不引入额外依赖及 Monkey Patch。  缓存仅在进程内有效。首次加载缺少完整实例时仍需节点重新注册，不使用其他设备的 manifest 冒充目标实例。  ## 验证结果  - [x] 原版隔离测试复现热重载后丢失同名实例及离线状态误判。 - [x] 双节点同名工具注册及模块重新加载后独立实例恢复。 - [x] 断线清理、重连身份隔离、空快照及别名歧义测试。 - [x] 本地与远端同名插件冲突测试。 - [x] 本地真实双机定向调用、默认路由及 ProjectForge 工作区查询验证。 - [x] 基于 upstream/main 32664366 的 node --check 及 node --test tests/shadowDistributedRouterPlugin.test.js 通过。 - [x] Git Patch ID 与本地已验收补丁一致，上游新增代码完整保留。  新增隔离测试为临时验证用例，未包含在本次单文件提交中。  请 @lioensky 审核，感谢。
 
-- **Issue #726** (2026-12-13): **Feat/warped atlas replay**
-  *Symptoms*: # feat(WarpedFieldAtlas): 双曲场图新增检索回放接口，共现边附带来源，片段显示标题，可只看日记  本 PR 在双曲场图插件上新增一个检索回放接口：用正式知识库真实执行一次查询，把这次查询在 Tag 场和 Chunk 场上的过程记录带回，供 VCPChat 的场图窗口逐步重放。同时为场图补充三项显示数据：共现边的贡献来源、片段标题、只看日记的视图。不带新参数时，原有接口的返回保持不变；普通检索的结果和返回字段也保持不变。  对应的界面在 VCPChat 的 PR「双曲场图新增检索回放，并改进图上交互」。  分支：`CI-IISATO:feat/warped-atlas-replay`。  ---  ## 新增内容  ### 一、检索回放接口  双曲场图目前可以浏览两张场图、查看单个节点。本 PR 让它还能看到一次检索是怎么走的：哪些 Tag 被点亮、能量传给了谁、为什么停下；片段如何从粗筛名单经过精算、召回、重排，成为最后那几条命中。  过程记录来自检索内核本身，不是事后重算：  1. **Tag 场**：保留下来的能量转移记录；每一轮各个门槛各拦下多少（低于点火阈值、动量耗尽、电流太小、状态数上限）；每一轮在途能量。 2. **Chunk 场**：粗筛名单；每个候选在精算阶段的结果（已算出距离、被半径界跳过、被距离界跳过、向量不可用）；已算出的距离。 3. **底图坐标**：插件子进程按本次记录涉及的节点，给出它们在两张场图上的位置和片段标题。  `POST /replay` 的约定：  - 请求体 `{ text, folder }`：一行查询文字（最多 500 字）和一本日记的名称。 - 只读，不写知识库；一次只执行一条；75 秒超时；客户端断开即中止。 - 查询向量由插件调用知识库已配置的嵌入接口取得，每次回放一次调用。 - 核对 Chunk 场快照时使用向量空间签名（`EmbeddingModelSig`，原生按它为 `.vcpwc` 命名），未配置时使用 `WhitelistEmbeddingModel`。 - 插件配置了 `WARPED_ATLAS_LIBRARY`（场图指向库副本）时返回 409，避免场图和检索用的不是同一份数据。 - 原生模块未更新、拿不到完整记录时返回 409，不用对照分支的结果顶替。  `GET /diaries` 返回库里的日记本名称，供界面选择。  ### 二、共现边的贡献来源  VCPChat 场图侧栏选中一条共现边时，有一栏“贡献来源”，读取接口返回的 `sources` 字段。本 PR 从 RiverMemo 训练产物的 `provenanceView.edges` 中，为每条有向边取贡献最大的两个日记文件，随节点详情的出边和入边一起返回。只使用产物里已有的方向性贡献记录，不按文字推断；产物里没有这一项时返回空列表。  ### 三、片段标题  片段节点原先以文件名作名称，日记文件名多以时间戳开头。本 PR 去掉文件名开头的时间戳；剩下只有序号或为空时，取正文第一句；都取不到时仍用文件名。  ### 四、只看日记  思维簇（名称以“簇”结尾的日记本）不参与日记检索。各接口新增可选参数 `scope=diary`，去掉只属于思维簇的节点，其余节点重新排布，距离仍按完整场计算。`/status` 和 `/field` 的返回多一项 `clusterNodes`，供界面决定是否显示切换。  另：`cli.js --ui` 的静态资源名单补上 `metric-slice.mjs`，命令行
+- **Issue #729** (2026-12-14): **插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」**
+  *Symptoms*:  关联 #673 的第 3、4、5、7 条。配合 VCPDistributedServer 的索引字段使用；索引里没有这些字段时，行为和现在完全一样。  **改动**  1. **防降级**（`routes/admin/pluginStore.js`）：安装时，要装的版本比本机已装版本旧（例如商店 SciCalculator 1.1.1 < 内置 1.1.4），默认拒绝并说明原因，安装任务以 error 结束、本机文件不动。传 `allowDowngrade: true` 才执行（旧目录照常备份到 `Plugin/.backup/`）。同版本重装不受影响。读取本机版本时也会看 `plugin-manifest.json.block`。 2. **列表标记**：商店版本低于本机时，条目带 `downgrade: true`。界面显示"商店版本较旧"，点"重装"时弹出降级确认，确认后才带 `allowDowngrade`。 3. **生命周期字段**：registry 条目和 GitHub 源的 manifest 里，`deprecated`（只认布尔 true）、`deprecatedReason`、`replacedBy`（只接受安全的插件名）、`disabledByDefault`、`updatedAt` 会原样透传。卡片显示"已废弃，改用 X"（悬停显示原因）、"需配置后启用"。  **已验证**： - 真实启动服务，连真实的官方 registry：SciCalculator 被标为 `downgrade`，KeenableSearch（同版本）没有被标记； - 直接调用 install 接口：不带 `allowDowngrade` → 拒绝、本机仍是 1.1.4；带上 → 安装成功；同版本重装 → 成功； - `vue-tsc --noEmit`、eslint（改动的两个文件）、`vite build` 都通过；`lint:typography` 改动前后都是 114 条，全是已有问题，没有新增；`tests/routeFilePathSecurity.test.js` 9/9 通过。  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,379 +1817,279 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76181568` (2026-12-13)
-**Commit Message**: Merge pull request #727 from miaotouy/codex/vcp-bridge-plugin-timeout
+### Incident Patch 1: `70ac9cfc` (2026-12-14)
+**Commit Message**: Merge pull request #730 from Tallyclone/fix/shadow-router-instance-recovery
 
-feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时
+fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判
 
-**File**: `Plugin/VCPToolBridge/README.md` (modified, +2/-0)
+**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
 ```diff
-@@ -2,6 +2,8 @@
+@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
+     return ips;
+ }
  
- 连接分布式 WebSocket 后发送 `get_vcp_manifests`，从 `data.plugins` 获取开放的本地插件和命令。清单与执行共用插件名、显示名过滤规则，指向其他节点的调用由分布式路由处理。
- 
-+清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
++// Keep accepted manifests across module reloads, scoped to the live WSS object.
++const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
++const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
 +
- 分布式 `get_vcp_manifests` 的响应 `data.features` 含 `functionCall` 时，客户端可通过 `execute_vcp_tool` 发送 `data: {"requestId":"r1","call":{"name":"SciCalculator","arguments":{"expression":"sqrt(81)"}}}`。`call` 复用 HumanTool 的单次 JSON 调用格式，包括单条 `tool_calls`。桥继续使用分布式连接和 `vcp_tool_result` 回执。旧格式 `data: {"requestId":"r1","toolName":"SciCalculator","toolArgs":{"expression":"sqrt(81)"}}` 仍可使用；同一请求只能选一种格式。HumanTool 的独立 HTTP 监听和授权设置只适用于其 HTTP 入口。
+ class ShadowDistributedRouter {
+     constructor(options = {}) {
+         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
+         this.pluginManager = null;
+         this.webSocketServer = null;
  
- 每次调用带独立的 `requestId`。异步插件先返回 `taskId`，后续进度和最终结果由桥接器发回原连接。若多个在途任务返回相同的 `taskId`，桥接器向相关请求报告冲突，并丢弃无法区分的回调。
-```
-
-**File**: `Plugin/VCPToolBridge/index.js` (modified, +3/-0)
-```diff
-@@ -210,12 +210,15 @@ class VCPToolBridge {
-         const exportablePlugins = [];
-         for (const [name, plugin] of pluginManager.plugins.entries()) {
-             if (this.canExport(name, plugin)) {
-+                const timeout = plugin.communication?.timeout;
-                 exportablePlugins.push({
-                     name: plugin.name,
-                     ...(plugin.agentCallable === false ? { agentCallable: false } : {}),
-                     displayName: plugin.displayName || plugin.name,
-                     description: plugin.description || "",
-                     version: plugin.version || "1.0.0",
-+                    pluginType: plugin.pluginType,
-+                    ...(Number.isSafeInteger(timeout) && timeout > 0 ? { communication: { timeout } } : {}),
-                     capabilities: {
-                         invocationCommands: plugin.capabilities.invocationCommands,
-                         ...(name === 'VCPContextBridge' && pluginManager.getServiceModule?.(name)?.listMacros
-```
-
-**File**: `tests/vcpToolBridge.test.js` (modified, +15/-0)
-```diff
-@@ -50,6 +50,21 @@ const manifest = (name, description) => ({
-     capabilities: { invocationCommands: [{ command: 'Read', description }] }
- });
- 
-+test('manifest exports plugin type and only the declared positive timeout from communication', async () => {
-+    const sync = { ...manifest('Snapshot', 'snapshot'), pluginType: 'synchronous',
-+        communication: { protocol: 'stdio', timeout: 90000 } };
-+    const asyncPlugin = { ...manifest('Render', 'render'), pluginType: 'asynchronous',
-+        communication: { protocol: 'stdio', timeout: 0 } };
-+    const plugins = new Map([[sync.name, sync], [asyncPlugin.name, asyncPlugin]]);
-+    let reply;
-+    const instance = Object.create(bridge);
-+    instance.wss = { sendMessageToClient: (_, packet) => { reply = packet.data; } };
-+    await instance.handleGetManifests('dist-fixture', { data: { requestId: 'list' } }, { plugins });
-+    assert.deepEqual(reply.plugins.map(({ pluginType, communication }) => [pluginType, communication]), [
-+        ['synchronous', { timeout: 90000 }], ['asynchronous', undefined]
-+    ]);
-+});
-+
- test('bridge only executes exported local plugins; ambiguous task ids settle both callers without sharing results', async () => {
-     const replies = [], executed = [];
-     const pm = new EventEmitter();
-```
-
----
-
-### Incident Patch 2: `dc12888b` (2026-12-13)
-**Commit Message**: fix(WarpedFieldAtlas): 回放按向量空间签名核对片段场快照
-
-片段场快照按 EmbeddingModelSig 命名；WhitelistEmbeddingModel 带服务商前缀
-（例如 google/…）而签名不带时，回放一直返回 409。改为先用签名、未配置时退回模型名。
-
-**File**: `Plugin/WarpedFieldAtlas/lib/replayService.js` (modified, +2/-1)
-```diff
-@@ -103,7 +103,8 @@ async function runLiveReplay({ text, folder }, { kb, getDiaries, getContext, sig
-     result.queryRadius = response.warpedRiver?.diagnostics?.chunkRouting?.queryRadius
-         ?? response.diagnostics?.warpedChunks?.queryRadius;
-     const context = await getContext({
--        folder, tagIds, chunkIds, model: kb.config.model, vector, queryRadius: result.queryRadius,
-+        // 片段场快照按向量空间签名（EmbeddingModelSig）命名，不是请求嵌入时用的模型名；两者可以不同（例如模型名带服务商前缀）。
-+        folder, tagIds, chunkIds, model: kb.config.modelSig || kb.config.model, vector, queryRadius: result.queryRadius,
-         artifactSig: observation?.artifactSig,
-         observed: (response.warpedTopK ?? []).filter(row => Number.isFinite(row.warpedDistance))
-             .map(row => [row.chunkId ?? row.id, row.warpedDistance]),
-```
-
-**File**: `Plugin/WarpedFieldAtlas/replayService.test.js` (modified, +4/-2)
-```diff
-@@ -31,7 +31,7 @@ function fixture() {
-     const deps = {
-         signal: new AbortController().signal,
-         kb: {
--            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'index-model', dimension: 2 },
-+            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'provider/index-model', modelSig: 'index-model', dimension: 2 },
-             async executeLightMemoQuery(query, options) {
-                 assert.equal(query.text, input.text);
-                 assert.deepEqual(query.vector, Float32Array.of(1, 2));
-@@ -48,14 +48,16 @@ function fixture() {
-             assert.equal(url, 'http://127.0.0.1:9/v1/embeddings');
-             assert.equal(options.signal, deps.signal);
-             assert.equal(options.redirect, 'error');
--            assert.equal(JSON.parse(options.body).model, 'index-model');
-+            assert.equal(JSON.parse(options.body).model, 'provider/index-model');
-             assert.deepEqual(JSON.parse(options.body).input, [input.text]);
-             return Response.json({ data: [{ embedding: [1, 2] }] });
-         },
-         async getContext(request) {
-             assert.deepEqual(request.chunkIds, [123, 124]);
-             assert.deepEqual(request.tagIds, [5]);
-             assert.equal(request.artifactSig, 'asset-1');
-+            // 快照按向量空间签名比对，不按请求用的模型名。
-+            assert.equal(request.model, 'index-model');
-             return {
-                 fields: { tag: { maxRadius: 3, points: [[0, 1, 5]] },
-                     chunk: { maxRadius: 3, points: [[0, 1, 123], [1, 2, 124]] } },
-```
-
----
-
-### Incident Patch 3: `8b328fe8` (2026-12-13)
-**Commit Message**: Merge pull request #718 from Zz1Kai/fix/onering-whitespace-backtracking
-
-fix(onering): 修复超长连续空白触发尾标正则平方级回溯卡死主线程
-
-**File**: `Plugin/ContextFoldingV2/ContextFoldingV2.js` (modified, +4/-2)
-```diff
-@@ -16,7 +16,7 @@ const FOLDING_REGEX = /\[VCP上下文语义折叠-本层摘要:([\s\S]+?)\]/;
- const ACTIVATION_PLACEHOLDER = '{{ContextFoldingV2}}';
- const ACTIVATION_PLACEHOLDER_BRACKET = '[[ContextFoldingV2]]';
- 
--const ONERING_TAIL_REGEX = /\s*\[OneRing通知:[\s\S]*?\]\s*$/g;
-+const ONERING_NOTICE_PREFIX = '[OneRing通知:';
- const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
- 
- class ContextFoldingV2 {
-@@ -690,7 +690,9 @@ class ContextFoldingV2 {
-      */
-     _sanitizeOneRingMarkers(text) {
-         if (typeof text !== 'string') return text;
--        return text.replace(ONERING_TAIL_REGEX, '').trim();
-+        const trimmed = text.trim();
-+        const start = trimmed.endsWith(']') ? trimmed.indexOf(ONERING_NOTICE_PREFIX) : -1;
-+        return start < 0 ? trimmed : trimmed.slice(0, start).trimEnd();
+         this.toolInstances = new Map();
++        this.serverToolNames = new Map();
++        this.connectionKeys = new Map();
+         this.serverInfoRegistry = new Map();
+         this.devices = [];
+         this._aliasesMtimeMs = 0;
+@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
+         }
      }
  
-     /**
-```
-
-**File**: `Plugin/OneRing/OneRingDB.js` (modified, +13/-1)
-```diff
-@@ -10,6 +10,12 @@ try { Database = require('better-sqlite3'); } catch (e) {console.error('[OneRing
- const DB_DIR = path.join(__dirname, 'data');
- const dbCache = new Map(); // agentName -> db instance
- 
-+// 只处理 OneRing 持久化副本，不改客户端原文、时间戳绑定或工具参数。
-+const MAX_NORMAL_WHITESPACE = 4095;
-+function compactAssistantWhitespace(content) {
-+    if (typeof content !== 'string' || content.length <= MAX_NORMAL_WHITESPACE) return content;
-+    return content.replace(/\s+/g, run => run.length > MAX_NORMAL_WHITESPACE ? '\n' : run);
-+}
- function getDb(agentName, projectBasePath) {
-     if (dbCache.has(agentName)) return dbCache.get(agentName);
-     if (!Database) throw new Error('better-sqlite3 unavailable');
-@@ -90,7 +96,8 @@ function insertMessage(agentName, { role, senderName, frontendSource, content, t
-     const result = db.prepare(
-         `INSERT INTO messages (agentName, role, senderName, frontendSource, content, timestamp, postContextHash)
-          VALUES (?, ?, ?, ?, ?, ?, ?)`
--    ).run(agentName, role, senderName || null, frontendSource || null, content, timestamp, postContextHash || null);
-+    ).run(agentName, role, senderName || null, frontendSource || null,
-+        role === 'assistant' ? compactAssistantWhitespace(content) : content, timestamp, postContextHash || null);
- 
-     pruneAgentMessages(agentName, maxRecords, projectBasePath);
-     return result;
-@@ -107,6 +114,11 @@ function updateMessageContent(id, content) {
- 
- function updateMessageById(agentName, id, content, projectBasePath) {
-     const db = getDb(agentName, projectBasePath);
-+    const compact = compactAssistantWhitespace(content);
-+    if (compact !== content) {
-+        const row = db.prepare('SELECT role FROM messages WHERE agentName=? AND id=?').get(agentName, id);
-+        if (row?.role === 'assistant') content = compact;
++    _connectionCache() {
++        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
++        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
++        return connectionCaches.get(wss);
 +    }
-     return db.prepare(`UPDATE messages SET content=? WHERE agentName=? AND id=?`).run(content, agentName, id);
- }
- 
-```
-
-**File**: `Plugin/OneRing/OneRingFuzzy.js` (modified, +15/-4)
-```diff
-@@ -7,6 +7,7 @@ const crypto = require('crypto');
- 
- // 需要在比对前剥离的标记（尾部 OneRing 标记、系统通知栏）
- // 群聊头 [xxx的发言]: 是真实上下文正文的一部分，必须参与 DB/snapshot/exact hash，不能在 normalize 中剥离。
-+// 仅保留旧公开常量以兼容外部调用；内部使用下方单向扫描，不对消息执行此正则。
- const ONERING_TAIL_REGEX = /(?:\s*\[OneRing通知:[^\]]*\]\s*)+$/;
- const SYSTEM_NOTICE_REGEX = /\[系统通知\][\s\S]*?\[系统通知结束\]/g;
- const GROUPCHAT_HEAD_REGEX = /^\s*\[[^\]]{1,30}的发言\]\s*[:：]\s*/;
-@@ -29,6 +30,18 @@ function stripVcpMultimodalInfoForHash(text) {
-     return text.replace(VCP_MULTIMODAL_INFO_REGEX, '');
- }
- 
-+// 输入已折叠并 trim。每次只搜索上一个 ] 之后的片段；标记内容允许包含 [。
-+function stripOneRingTail(text) {
-+    let end = text.length;
-+    while (end > 1 && text.charCodeAt(end - 1) === 93) {
-+        const left = text.lastIndexOf(']', end - 2) + 1;
-+        const offset = text.slice(left, end - 1).indexOf('[OneRing通知:');
-+        if (offset < 0) break;
-+        end = left + offset;
-+        if (end > 0 && text.charCodeAt(end - 1) === 32) end--;
-+    }
-+    return text.slice(0, end);
-+}
- /**
-  * 归一化：只剥离 OneRing/服务端临时标记，保留真实上下文内容用于比对。
-  * 群聊头 [xxx的发言]: 是 AI 实际看到的正文，也是区分说话者的关键信息，不能剥离。
-@@ -39,10 +52,8 @@ function normalize(text) {
-     let t = text;
-     t = t.replace(SYSTEM_NOTICE_REGEX, '');
-     t = stripVcpMultimodalInfoForHash(t);
--    t = t.replace(ONERING_TAIL_REGEX, '');
--    // 折叠多余空白
--    t = t.replace(/\s+/g, ' ').trim();
--    return t;
-+    // 先折叠空白，再按尾标边界扫描；不改变归一化哈希的文本语义。
-+    return stripOneRingTail(t.replace(/\s+/g, ' ').trim());
- }
- 
- function normalizedHashFromKey(normalizedText) {
-```
-
-**File**: `Plugin/OneRing/OneRingSnapshot.js` (modified, +2/-2)
-```diff
-@@ -183,10 +183,10 @@ function applySnapshotEdits(agentName, frontendSource, postBlocks, projectBasePa
-     if (!alignment.reliable) return result;
- 
-     const conn = db.getDb(agentName, projectBasePath);
--    const updateStmt = conn.prepare('UPDATE messages SET content=? WHERE agentName=? AND id=?');
 +
-     const tx = conn.transaction((edits) => {
-         for (const edit of edits) {
--            updateStmt.run(edit.text, agentName, edit.dbId);
-+            db.updateMessageById(agentName, edit.dbId, edit.text, projectBasePath);
++    _connectionKey(entry) {
++        if (!entry?.serverId || !entry.clientId) return null;
++        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
++    }
++
++    _normalizeToolNames(tools) {
++        const names = new Set();
++        for (const item of Array.isArray(tools) ? tools : []) {
++            const name = typeof item === 'string' ? item : item?.name;
++            if (typeof name === 'string' && name.trim()) names.add(name.trim());
++        }
++        return names;
++    }
++
++    _dropConnection(serverId) {
++        this._connectionCache()?.delete(serverId);
++        this.connectionKeys.delete(serverId);
++        this.serverToolNames.delete(serverId);
++        this.serverInfoRegistry.delete(serverId);
++        for (const [name, pool] of this.toolInstances) {
++            pool.delete(serverId);
++            if (!pool.size) this.toolInstances.delete(name);
++        }
++    }
++
+     _syncFromWebSocketServer(persist = true) {
+         this._reloadAliasesIfChanged();
+         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (typeof wss?.getDistributedServerSnapshot === 'function') {
++            let rows;
++            try { rows = wss.getDistributedServerSnapshot(); }
++            catch { return; }
++            if (!Array.isArray(rows)) return;
++            const live = new Map();
++            for (const entry of rows) {
++                if (!entry?.serverId || entry.connected !== true) continue;
++                live.set(entry.serverId, entry);
++            }
++            const cache = this._connectionCache();
++            const known = new Set([
++                ...this.serverInfoRegistry.keys(),
++                ...this.connectionKeys.keys(),
++                ...cache.keys()
++            ]);
++            for (const sid of known) {
++                if (!live.has(sid)) this._dropConnection(sid);
++            }
++            for (const [sid, entry] of live) {
++                const key = this._connectionKey(entry);
++                const previous = this.connectionKeys.get(sid);
++                const saved = cache.get(sid);
++                if ((previous && previous !== key) || (saved && saved.key !== key)) {
++                    this._dropConnection(sid);
++                }
++                if (key) this.connectionKeys.set(sid, key);
++                const serverName = String(entry.serverName || '').trim() || null;
++                const ips = extractIpsFromPayload(entry);
++                this._upsertServerInfo(sid, {serverName, ips, persist});
++                const names = this._normalizeToolNames(entry.tools);
++                this.serverToolNames.set(sid, names);
++                const accepted = cache.get(sid);
++                if (key && accepted?.key === key) {
++                    const restore = [];
++                    for (const [name, manifest] of accepted.manifests) {
++                        if (names.has(name)) restore.push(manifest);
++                    }
++                    this._ingestServerToolManifests(sid, restore, serverName);
++                }
++            }
++            if (this.pluginManager?.plugins instanceof Map) {
++                for (const manifest of this.pluginManager.plugins.values()) {
++                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
++                    const sid = manifest.serverId;
++                    if (!live.has(sid)) continue;
++                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
++                    if (!manifest.pluginType || !manifest.entryPoint) continue;
++                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
++                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
++  
+```
+
+---
+
+### Incident Patch 2: `f15bfe1b` (2026-12-14)
+**Commit Message**: fix(distributed): restore per-connection tool instances across router reloads
+
+**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
+```diff
+@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
+     return ips;
+ }
+ 
++// Keep accepted manifests across module reloads, scoped to the live WSS object.
++const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
++const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
++
+ class ShadowDistributedRouter {
+     constructor(options = {}) {
+         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
+         this.pluginManager = null;
+         this.webSocketServer = null;
+ 
+         this.toolInstances = new Map();
++        this.serverToolNames = new Map();
++        this.connectionKeys = new Map();
+         this.serverInfoRegistry = new Map();
+         this.devices = [];
+         this._aliasesMtimeMs = 0;
+@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
          }
-     });
+     }
  
++    _connectionCache() {
++        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
++        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
++        return connectionCaches.get(wss);
++    }
++
++    _connectionKey(entry) {
++        if (!entry?.serverId || !entry.clientId) return null;
++        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
++    }
++
++    _normalizeToolNames(tools) {
++        const names = new Set();
++        for (const item of Array.isArray(tools) ? tools : []) {
++            const name = typeof item === 'string' ? item : item?.name;
++            if (typeof name === 'string' && name.trim()) names.add(name.trim());
++        }
++        return names;
++    }
++
++    _dropConnection(serverId) {
++        this._connectionCache()?.delete(serverId);
++        this.connectionKeys.delete(serverId);
++        this.serverToolNames.delete(serverId);
++        this.serverInfoRegistry.delete(serverId);
++        for (const [name, pool] of this.toolInstances) {
++            pool.delete(serverId);
++            if (!pool.size) this.toolInstances.delete(name);
++        }
++    }
++
+     _syncFromWebSocketServer(persist = true) {
+         this._reloadAliasesIfChanged();
+         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (typeof wss?.getDistributedServerSnapshot === 'function') {
++            let rows;
++            try { rows = wss.getDistributedServerSnapshot(); }
++            catch { return; }
++            if (!Array.isArray(rows)) return;
++            const live = new Map();
++            for (const entry of rows) {
++                if (!entry?.serverId || entry.connected !== true) continue;
++                live.set(entry.serverId, entry);
++            }
++            const cache = this._connectionCache();
++            const known = new Set([
++                ...this.serverInfoRegistry.keys(),
++                ...this.connectionKeys.keys(),
++                ...cache.keys()
++            ]);
++            for (const sid of known) {
++                if (!live.has(sid)) this._dropConnection(sid);
++            }
++            for (const [sid, entry] of live) {
++                const key = this._connectionKey(entry);
++                const previous = this.connectionKeys.get(sid);
++                const saved = cache.get(sid);
++                if ((previous && previous !== key) || (saved && saved.key !== key)) {
++                    this._dropConnection(sid);
++                }
++                if (key) this.connectionKeys.set(sid, key);
++                const serverName = String(entry.serverName || '').trim() || null;
++                const ips = extractIpsFromPayload(entry);
++                this._upsertServerInfo(sid, {serverName, ips, persist});
++                const names = this._normalizeToolNames(entry.tools);
++                this.serverToolNames.set(sid, names);
++                const accepted = cache.get(sid);
++                if (key && accepted?.key === key) {
++                    const restore = [];
++                    for (const [name, manifest] of accepted.manifests) {
++                        if (names.has(name)) restore.push(manifest);
++                    }
++                    this._ingestServerToolManifests(sid, restore, serverName);
++                }
++            }
++            if (this.pluginManager?.plugins instanceof Map) {
++                for (const manifest of this.pluginManager.plugins.values()) {
++                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
++                    const sid = manifest.serverId;
++                    if (!live.has(sid)) continue;
++                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
++                    if (!manifest.pluginType || !manifest.entryPoint) continue;
++                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
++                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
++  
 ```
 
-**File**: `Plugin/OneRing/OneRingTimelineCommon.js` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ function findClientRawHashMatchVariant(text, sentHash) {
-     const targetHash = normalizeClientSentHash(sentHash);
-     if (!targetHash) return null;
- 
--    const trimEndWhitespaceText = rawText.replace(/[\s\u00a0\u3000]+$/u, '');
-+    const trimEndWhitespaceText = rawText.trimEnd();
-     const trailingWhitespaceSuffixes = [
-         ' ',
-         '  ',
-```
+---
 
-**File**: `tests/oneRingWhitespace.test.js` (added, +99/-0)
+### Incident Patch 3: `478f2c58` (2026-12-14)
+**Commit Message**: fix(rag): 避免冷知识库占位符零命中时将组合查询回显入Prompt并在门控空结果时静默跳过
+
+**File**: `Plugin/RAGDiaryPlugin/TDBPlaceholderProcessor.js` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,99 @@
-+'use strict';
-+
-+const test = require('node:test');
-+const assert = require('node:assert/strict');
-+const fs = require('node:fs');
-+const os = require('node:os');
-+const path = require('node:path');
-+const crypto = require('node:crypto');
-+const fuzzy = require('../Plugin/OneRing/OneRingFuzzy');
-+const snapshot = require('../Plugin/OneRing/OneRingSnapshot');
-+const db = require('../Plugin/OneRing/OneRingDB');
-+const timeline = require('../Plugin/OneRing/OneRingTimelineCommon');
-+
-+test('normalized text and snapshot hashes retain notice boundaries', () => {
-+    const fixtures = [
-+        [null, ''],
-+        [' \t群聊  正文 \n', '群聊 正文'],
-+        ['[AgentA的发言]:  正文', '[AgentA的发言]: 正文'],
-+        ['正文 [OneRing通知:a] \n [OneRing通知:b]  ', '正文'],
-+        ['正文[OneRing通知:含[左括号]', '正文'],
-+        ['正文[OneRing通知:外[OneRing通知:内]', '正文'],
-+        ['正文[OneRing通知:a] 后文', '正文[OneRing通知:a] 后文'],
-+        ['正文[OneRing通知:a] 后文[OneRing通知:b]', '正文[OneRing通知:a] 后文'],
-+        ['正文[OneRing通知:未结束', '正文[OneRing通知:未结束'],
-+        ['正文 [普通] [OneRing通知:]', '正文 [普通]'],
-+        ['[OneRing通知:a]', ''],
-+        ['] [OneRing通知:b]', ']'],
-+        ['甲[系统通知]隐藏[系统通知结束]乙', '甲乙'],
-+        ['甲<VCP_MULTIMODAL_INFO>服务器已处理多模态数据</VCP_MULTIMODAL_INFO>乙', '甲乙'],
-+        ['甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙',
-+            '甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙']
-+    ];
-+    for (const [input, expected] of fixtures) {
-+        assert.equal(fuzzy.normalize(input), expected);
-+        assert.equal(snapshot.contentHash(input), crypto.createHash('sha256').update(expected).digest('hex'));
-+    }
-+});
-+
-+test('raw timestamp binding keeps internal whitespace and tolerates trailing whitespace', () => {
-+    const raw = '甲\n  \n 乙';
-+    const hash = crypto.createHash('sha256').update(raw).digest('hex');
-+    assert.equal(timeline.findClientRawHashMatchVariant(raw, hash).variant, 'raw');
-+    assert.equal(timeline.findClientRawHashMatchVariant(raw + '\u3000\u00a0\n', hash).variant, 'trim-end-whitespace');
-+    assert.equal(timeline.findClientRawHashMatchVariant('甲 乙', hash), null);
-+});
-+
-+test('temporary SQLite: only assistant records compact runs >=4096 on insert and update', t => {
-+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-whitespace-'));
-+    t.after(() => {
-+        db.closeAll();
-+        fs.rmSync(root, { recursive: true, force: true });
-+    });
-+    const agent = 'WhitespaceFixture';
-+    const conn = db.getDb(agent, root);
-+    const read = id => conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(id);
-+    const timestamp = '2026-12-12 00:00:00';
-+    const short = '甲' + ' '.repeat(4095) + '乙';
-+    const long = '甲' + ' '.repeat(4096) + '乙' + '\n\t'.repeat(2500) + '丙';
-+    const cleaned = '甲\n乙\n丙';
-+    for (const role of ['user', 'assistant']) {
-+        const expected = role === 'assistant' ? cleaned : long;
-+        const id = db.insertMessage(agent, {
-+            role, frontendSource: 'fixture', content: long, timestamp
-+        }, root).lastInsertRowid;
-+        assert.equal(read(id).content, expected);
-+        assert.equal(snapshot.contentHash(read(id).content), snapshot.contentHash(long));
-+        db.updateMessageById(agent, id, short, root);
-+        assert.equal(read(id).content, short);
-+        db.updateMessageById(agent, id, long, root);
-+        assert.deepEqual(read(id), { content: expected, timestamp });
-+    }
-+});
-+test('snapshot edits use the same persistence policy without timestamp drift', t => {
-+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-snapshot-'));
-+    t.after(() => {
-+        db.closeAll();
-+        fs.rmSync(root, { recursive: true, force: true });
-+    });
-+    const agent = 'SnapshotFixture';
-+    const source = 'fixture';
-+    const conn = db.getDb(agent, root);
-+    const blocks = ['问题一', '回答一', '问题二', '回答二'].map((text, index) => ({
-+        role: index % 2 ? 'assistant' : 'user', index, text
-+    }));
-+    for (const block of blocks) {
-+        db.insertMessage(agent, {
-+            role: block.role, frontendSource: source, content: block.text,
-+            timestamp: `2026-12-12 00:00:0${block.index}`
-+        }, root);
-+    }
-+    const saved = snapshot.saveSnapshotFromDb(agent, source, blocks, root);
-+    assert.equal(saved.mappedCount, 4);
-+    blocks[1].text = '编辑' + ' '.repeat(4096) + '后';
-+    const edit = snapshot.applySnapshotEdits(agent, source, blocks, root);
-+    assert.equal(edit.reliable, true);
-+    assert.equal(edit.editedCount, 1);
-+    const row = conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(edit.editedDbIds[0]);
-+    assert.deepEqual(row, { content: '编辑\n后', timestamp: '2026-12-12 00:00:01' });
-+});
-\ No newline at end of file
+@@ -438,7 +438,7 @@ class TDBPlaceholderProcessor {
+     _format(libraryNames, queryForDisplay, hits) {
+         const scope = libraryNames.join(', ');
+         if (!hits || hits.length === 0) {
+-            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n关于"${queryForDisplay}"，未找到相关知识片段。\n[--- 知识库检索结束 ---]\n`;
++            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n没有找到直接相关的知识片段。\n[--- 知识库检索结束 ---]\n`;
+         }
+ 
+         let out = `\n[--- TDB 冷知识库检索 ---]\n`;
+@@ -529,6 +529,9 @@ class TDBPlaceholderProcessor {
+ 
+             const hits = await this._retrieve(queryVector, queryForDisplay, libraryNames, opts);
+             this._broadcast(libraryNames, queryForDisplay, opts, hits);
++            if (!hits || hits.length === 0) {
++                return '';
++            }
+             return this._format(libraryNames, queryForDisplay, hits);
+         } catch (e) {
+             console.error(`[TDBPlaceholder] 《《${rawName}知识库》》 检索失败:`, e.message);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #730** (2026-12-14): fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判 (@Tallyclone)
+- **PR #729** (2026-12-14): 插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」 (@sunusun-me)
 - **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
 - **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
 - **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
 - **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
-- **PR #723** (2026-12-13): fix(distributed): 同名工具按发起聊天的连接选择说明和执行节点 (@miaotouy)
-- **PR #722** (2026-12-13): feat(admin): 工具调用详情显示实际执行的分布式节点和版本 (@miaotouy)
 
 ---
 
@@ -2209,22 +2109,49 @@ fix(onering): 修复超长连续空白触发尾标正则平方级回溯卡死主
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Empirical Invariant Guard in ShadowDistributedRouter.js
 
 **RULE**:
-When implementing operations in `Plugin/VCPToolBridge/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76181568`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70ac9cfc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VCPToolBridge/README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
+// Keep accepted manifests across module reloads, scoped to the live WSS object.
+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
 
+        this.serverToolNames = new Map();
+        this.connectionKeys = new Map();
+    _connectionCache() {
+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
+        return connectionCaches.get(wss);
+    }
+
+    _connectionKey(entry) {
+        if (!entry?.serverId || !entry.clientId) return null;
+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
+    }
+
+    _normalizeToolNames(tools) {
+        const names = new Set();
+        for (const item of Array.isArray(tools) ? tools : []) {
+            const name = typeof item === 'string' ? item : item?.name;
+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
+        }
+        return names;
+    }
+
+    _dropConnection(serverId) {
+        this._connectionCache()?.delete(se
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2234,7 +2161,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76181568` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70ac9cfc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

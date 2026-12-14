@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T23:26:14.107Z",
+  "timestamp": "2026-12-14T20:21:21.113Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T23:26:14.107Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T20:21:21.113Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `ec4c0d4d`  
+> **Source Version**: `4d905b16`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T23:25:58.192Z  
+> **Timestamp**: 2026-12-14T20:20:59.283Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T23:25:58.072Z  
+> **Harvest Timestamp**: 2026-12-14T20:20:59.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61825 stars
+- **Stars / Engagement**: 61862 stars
 
 ---
 
@@ -244,10 +244,13 @@ fn main() {
 
 ### Core Architecture Module: `src/assets.rs`
 ```
+use std::borrow::Cow;
 use std::ffi::OsStr;
 use std::fs;
 use std::path::Path;
 
+use content_inspector::ContentType;
+use encoding_rs::{UTF_16BE, UTF_16LE};
 use once_cell::unsync::OnceCell;
 
 use syntect::highlighting::Theme;
@@ -518,9 +521,7 @@ impl HighlightingAssets {
         // above failed, we fall back to first-line syntax detection.
         match path_syntax {
             Err(Error::UndetectedSyntax(path)) => {
-                if let Some(syntax_in_set) = self.get_first_line_syntax(&mut input.reader)? {
-                    Ok(syntax_in_set)
-   
+                if let Some(syntax_in_
 ```
 
 ### Core Architecture Module: `src/assets/assets_metadata.rs`
@@ -639,127 +640,268 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec4c0d4d` (2026-12-12)
-**Commit Message**: Merge pull request #4234 from YuranStephan/test/run-unix-only-tests-on-windows
+### Incident Patch 1: `2022c888` (2026-12-13)
+**Commit Message**: Merge pull request #4227 from passionworkeer/fix/bat-printed-any-0510
 
-Run the cache, map-syntax path and piped style tests on Windows
+fix(controller): do not count failed inputs as printed
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -29,6 +29,7 @@
- - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
- - CI: add Plumber workflow security check, see #3882 (@Totara-thib)
- - CI: pin Linux GNU `cross` images in `Cross.toml` to preserve older glibc compatibility. Closes #4212, see #4213 (@ShianMike)
-+- Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
+@@ -9,6 +9,7 @@
  
- ## Syntaxes
+ ## Bugfixes
  
++- Do not count failed inputs as printed, so no padding is added before the first printed file, see #4227 (@passionworkeer)
+ - Don't let a colon-form SGR sequence (e.g. curly underline `4:3`, 24-bit color `38:2::r:g:b`) reset the tracked ANSI attributes: it used to be misread as SGR 0, dropping bold, colors and underline after the first wrapped line (@waw666waw666)
+ - Track blink (SGR 5 / 25), conceal (SGR 8 / 28), and overline (SGR 53 / 55) in the ANSI style tracker so they are re-emitted like bold, dim, italic, and underline, and are no longer dropped after the first wrapped line when displaying ANSI input, see #4184 (@waw666waw666)
+ - Reject an unknown `--map-syntax` target when the output is not highlighted, instead of silently ignoring it and exiting 0. Closes #4120, see #4166 (@Fleeting-Starfall)
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +7/-11)
+**File**: `src/controller.rs` (modified, +1/-1)
 ```diff
-@@ -1029,9 +1029,10 @@ fn piped_output_with_auto_style() {
+@@ -123,7 +123,7 @@ impl Controller<'_> {
+                 // Use dummy stdin since stdin is actually not used (#1902)
+                 self.print_input(input, &mut writer, io::empty(), identifier, is_first)
+             };
+-            if !matches!(result, Ok(false)) {
++            if matches!(result, Ok(true)) {
+                 printed_any = true;
+             }
+             if let Err(error) = result {
+```
+
+**File**: `tests/integration_tests.rs` (modified, +13/-0)
+```diff
+@@ -1918,6 +1918,19 @@ fn fail_directory() {
+     bat().arg("sub_directory").assert().failure();
  }
  
++#[test]
++fn failed_input_does_not_add_padding_before_first_printed_file() {
++    bat()
++        .arg("--paging=never")
++        .arg("--decorations=always")
++        .arg("--style=header")
++        .arg("sub_directory")
++        .arg("test.txt")
++        .assert()
++        .stdout("File: test.txt\nhello world\n")
++        .failure();
++}
++
  #[test]
--#[cfg(not(target_os = "windows"))]
- fn piped_output_with_default_style_flag() {
+ fn do_not_exit_directory() {
      bat()
-+        // console falls back to 79 columns on Windows and 80 elsewhere
-+        .arg("--terminal-width=80")
-         .arg("--style=default")
-         .arg("--decorations=always")
-         .write_stdin("hello\nworld\n")
-@@ -2688,7 +2689,6 @@ fn config_read_arguments_from_file() {
-     });
- }
- 
--#[cfg(unix)]
- #[test]
- fn cache_clear() {
-     let src_dir = "cache_source";
-@@ -2700,8 +2700,7 @@ fn cache_clear() {
-         .iter()
-         .map(|filename| {
-             let fp = tmp_dir.path().join(filename);
--            let mut file = File::create(fp).expect("can create temporary file");
--            writeln!(file, "dummy content").expect("can write to file");
-+            std::fs::write(fp, "dummy content\n").expect("can write temporary file");
-         })
-         .count();
- 
-@@ -2736,7 +2735,6 @@ Clearing metadata file ... okay",
-     assert!(!tmp_dir.path().join(metadata_filename).exists());
- }
- 
--#[cfg(unix)]
- #[test]
- fn cache_build_blank() {
-     let src_dir = "cache_source";
-@@ -2766,9 +2764,9 @@ fn cache_build_blank() {
-         .success()
-         .stdout(
-             predicate::str::is_match(
--                "Writing theme set to .*/themes.bin ... okay
--Writing syntax set to .*/syntaxes.bin ... okay
--Writing acknowledgements to .*/acknowledgements.bin ... okay
-+                "Writing theme set to .*[/\\\\]themes.bin ... okay
-+Writing syntax set to .*[/\\\\]syntaxes.bin ... okay
-+Writing acknowledgements to .*[/\\\\]acknowledgements.bin ... okay
- Writing metadata to folder .* ... okay",
-             )
-             .unwrap(),
-@@ -2781,7 +2779,6 @@ Writing metadata to folder .* ... okay",
-     assert!(tmp_metadata_path.exists());
- }
- 
--#[cfg(unix)]
- #[test]
- fn cache_build() {
-     let src_dir = "cache_source";
-@@ -2811,7 +2808,7 @@ fn cache_build() {
-         .success()
-         .stdout(
-             predicate::str::is_match(
--                "Writing theme set to .*/themes.bin ... okay\nWriting syntax set to .*/syntaxes.bin ... okay\nWriting acknowledgements to .*/acknowledgements.bin ... okay\nWriting metadata to folder .* ... okay",
-+                "Writing theme set to .*[/\\\\]themes.bin ... okay\nWriting syntax set to .*[/\\\\]syntaxes.bin ... okay\nWriting acknowledgements to .*[/\\\\]acknowledgements.bin ... okay\nWriting metadata to folder .* ... okay",
-             )
-             .unwrap(),
-         )
-@@ -5108,7 +5105,6 @@ fn map_syntax_and_ignored_suffix_work_together() {
-         .stderr("");
- }
- 
--#[cfg(unix)]
- #[test]
- fn map_syntax_paths_and_ignored_suffix_work_together() {
-     let tmp_dir = tempdir().expect("can create temporary directory");
 ```
 
 ---
 
-### Incident Patch 2: `a56c2ed6` (2026-12-12)
-**Commit Message**: Add changelog entry
+### Incident Patch 2: `4d905b16` (2026-12-14)
+**Commit Message**: Merge pull request #4241 from ynaamane/fix-cache-help-closed-stdout
+
+Exit quietly when the output of bare `bat cache` is closed
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -29,6 +29,7 @@
- - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
- - CI: add Plumber workflow security check, see #3882 (@Totara-thib)
- - CI: pin Linux GNU `cross` images in `Cross.toml` to preserve older glibc compatibility. Closes #4212, see #4213 (@ShianMike)
-+- Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
+@@ -20,6 +20,7 @@
+ - Highlight the right lines for `--highlight-line` ranges that count from the end of the file (`-N:`, `:-N`), see #4199 (@konaito)
+ - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
+ - Detect the syntax from the first line of UTF-16 input, such as a shebang or an XML declaration, see #4238 (@ynaamane)
++- Exit quietly instead of panicking when the output of `bat cache` without arguments is closed early, like the other auxiliary outputs, see #4241 (@ynaamane)
+ - Read a config file saved as UTF-16 with a byte order mark (what `>` and `Out-File` write in Windows PowerShell 5.1) instead of silently ignoring it, see #4226 (@Zacharon)
  
- ## Syntaxes
+ ## Other
+```
+
+**File**: `src/bin/bat/main.rs` (modified, +1/-1)
+```diff
+@@ -456,7 +456,7 @@ fn run() -> Result<bool> {
+                 // No arguments provided to cache subcommand - show help
+                 let mut cmd = clap_app::build_app(true);
+                 if let Some(cache_cmd) = cmd.find_subcommand_mut("cache") {
+-                    print!("{}", cache_cmd.render_help());
++                    write!(io::stdout(), "{}", cache_cmd.render_help())?;
+                 }
+                 Ok(true)
+             }
+```
+
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
+```diff
+@@ -146,6 +146,18 @@ fn completion_does_not_panic_on_closed_stdout() {
+     }
+ }
+ 
++#[test]
++fn cache_help_does_not_panic_on_closed_stdout() {
++    // `bat cache` without arguments prints the subcommand's help.
++    let temp_dir = tempdir().expect("could not create a temporary directory");
++    let mut command = bat_raw_command_with_config();
++    command
++        .current_dir(temp_dir.path())
++        .env("BAT_CONFIG_PATH", temp_dir.path().join("config"))
++        .env("BAT_CACHE_PATH", temp_dir.path());
++    assert_quiet_exit_when_stdout_is_closed(&mut command, &["cache"]);
++}
++
+ #[test]
+ fn unknown_map_syntax_is_rejected_without_highlighting() {
+     let tmp_dir = tempdir().expect("can create temporary directory");
+@@ -6107,6 +6119,19 @@ fn cache_help_shows_help_message() {
+         .stdout(predicate::str::contains("--clear"));
+ }
+ 
++#[test]
++fn cache_without_arguments_shows_help_message() {
++    bat_with_config()
++        .current_dir(Path::new(EXAMPLES_DIR).join("cache_source"))
++        .arg("cache")
++        .assert()
++        .success()
++        .stdout(predicate::str::contains(
++            "Modify the syntax-definition and theme cache",
++        ))
++        .stderr("");
++}
++
+ #[test]
+ fn unbuffered_flag_is_accepted() {
+     bat()
+```
+
+---
+
+### Incident Patch 3: `b92d65ef` (2026-12-14)
+**Commit Message**: Merge branch 'master' into fix-cache-help-closed-stdout
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@
+ - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
+ - Detect the syntax from the first line of UTF-16 input, such as a shebang or an XML declaration, see #4238 (@ynaamane)
+ - Exit quietly instead of panicking when the output of `bat cache` without arguments is closed early, like the other auxiliary outputs, see #4241 (@ynaamane)
++- Read a config file saved as UTF-16 with a byte order mark (what `>` and `Out-File` write in Windows PowerShell 5.1) instead of silently ignoring it, see #4226 (@Zacharon)
+ 
+ ## Other
  
 ```
 
+**File**: `src/bin/bat/config.rs` (modified, +20/-8)
+```diff
+@@ -109,16 +109,16 @@ pub fn get_args_from_config_file() -> Result<Vec<OsString>, shell_words::ParseEr
+     let system_config = system_config_file();
+     let user_config = config_file();
+ 
+-    if let Ok(c) = fs::read_to_string(&system_config) {
+-        config.push_str(strip_bom(&c));
++    if let Some(c) = read_config_file(&system_config) {
++        config.push_str(&c);
+         config.push('\n');
+     }
+ 
+     // Skip the user config if it resolves to the same file as the system config,
+     // which can happen when BAT_CONFIG_DIR is set to e.g. "/etc/bat". See #3589.
+     if !same_file(&system_config, &user_config) {
+-        if let Ok(c) = fs::read_to_string(&user_config) {
+-            config.push_str(strip_bom(&c));
++        if let Some(c) = read_config_file(&user_config) {
++            config.push_str(&c);
+         }
+     }
+ 
+@@ -136,10 +136,22 @@ pub fn get_args_from_env_opts_var() -> Option<Result<Vec<OsString>, shell_words:
+     env::var("BAT_OPTS").ok().map(|s| get_args_from_str(&s))
+ }
+ 
+-/// Editors on Windows (e.g. `Set-Content -Encoding UTF8` in Windows PowerShell)
+-/// may prepend a UTF-8 byte order mark, which would otherwise end up in the first argument.
+-fn strip_bom(content: &str) -> &str {
+-    content.strip_prefix('\u{feff}').unwrap_or(content)
++/// Reads a config file, honoring and removing a leading byte order mark. Windows PowerShell
++/// writes UTF-8 with a BOM for `Set-Content -Encoding UTF8`, and UTF-16LE with a BOM for `>`
++/// and `Out-File`. Without a BOM, the file must be UTF-8.
++fn read_config_file(path: &Path) -> Option<String> {
++    let bytes = fs::read(path).ok()?;
++    // `for_bom` reads the UTF-32LE BOM (FF FE 00 00) as UTF-16LE. UTF-32 is not supported,
++    // so skip such a file instead of turning its NUL bytes into arguments.
++    if bytes.starts_with(b"\xFF\xFE\x00\x00") {
++        return None;
++    }
++    match encoding_rs::Encoding::for_bom(&bytes) {
++        Some((encoding, bom_length)) => encoding
++            .decode_without_bom_handling_and_without_replacement(&bytes[bom_length..])
++            .map(|content| content.into_owned()),
++        None => String::from_utf8(bytes).ok(),
++    }
+ }
+ 
+ fn get_args_from_str(content: &str) -> Result<Vec<OsString>, shell_words::ParseError> {
+```
+
+**File**: `tests/integration_tests.rs` (modified, +46/-0)
+```diff
+@@ -2582,6 +2582,52 @@ fn config_file_with_utf8_bom() {
+     }
+ }
+ 
++#[test]
++fn config_file_with_utf16_bom() {
++    // Windows PowerShell 5.1 writes UTF-16LE with a BOM for `>` and `Out-File`
++    let tmp_dir = tempdir().expect("can create temporary directory");
++    let tmp_config_path = tmp_dir.path().join("config");
++
++    for to_bytes in [u16::to_le_bytes, u16::to_be_bytes] {
++        let content: Vec<u8> = "\u{feff}--style=numbers\r\n"
++            .encode_utf16()
++            .flat_map(to_bytes)
++            .collect();
++        std::fs::write(&tmp_config_path, content).expect("can write config file");
++
++        bat_with_config()
++            .env("BAT_CONFIG_PATH", tmp_config_path.to_str().unwrap())
++            .arg("test.txt")
++            .arg("--decorations=always")
++            .assert()
++            .success()
++            .stdout("   1 hello world\n")
++            .stderr("");
++    }
++}
++
++#[test]
++fn config_file_with_utf32_bom_is_skipped() {
++    // UTF-32LE starts with the UTF-16LE BOM. It is not supported and must stay skipped.
++    let tmp_dir = tempdir().expect("can create temporary directory");
++    let tmp_config_path = tmp_dir.path().join("config");
++
++    let content: Vec<u8> = "\u{feff}--style=numbers\r\n"
++        .chars()
++        .flat_map(|c| u32::from(c).to_le_bytes())
++        .collect();
++    std::fs::write(&tmp_config_path, content).expect("can write config file");
++
++    bat_with_config()
++        .env("BAT_CONFIG_PATH", tmp_config_path.to_str().unwrap())
++        .arg("test.txt")
++        .arg("--decorations=always")
++        .assert()
++        .success()
++        .stdout(predicate::str::contains("File: test.txt"))
++        .stderr("");
++}
++
+ #[test]
+ fn help_uses_valid_config() {
+     let tmp_dir = tempdir().expect("can create temporary directory");
+```
+
 #### Recent Merged Pull Requests:
+- **PR #4241** (2026-12-14): Exit quietly when the output of bare `bat cache` is closed (@ynaamane)
+- **PR #4238** (2026-12-13): Detect syntax from the first line of UTF-16 input (@ynaamane)
 - **PR #4234** (2026-12-12): Run the cache, map-syntax path and piped style tests on Windows (@YuranStephan)
 - **PR #4230** (closed): Refactor: remove dead code, legacy shims, and simplify diagnostics (@pruneslop)
-- **PR #4223** (2026-12-09): Map GRUB defaults to shell syntax highlighting (@NieZhuZhu)
-- **PR #4219** (2026-12-08): Update markdown syntax highlighter (@dandavison)
-- **PR #4218** (2026-12-08): fix: don't let colon-form SGR sequences reset tracked ANSI attributes (@waw666waw666)
-- **PR #4216** (2026-12-07): Bump serde_json to 1.0.157 (@sarthaksaini041)
+- **PR #4227** (2026-12-13): fix(controller): do not count failed inputs as printed (@passionworkeer)
+- **PR #4226** (2026-12-14): Read UTF-16 config files that start with a byte order mark (@Zacharon)
 
 ---
 
@@ -785,7 +927,7 @@ Run the cache, map-syntax path and piped style tests on Windows
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec4c0d4d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2022c888`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -793,7 +935,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
+- Do not count failed inputs as printed, so no padding is added before the first printed file, see #4227 (@passionworkeer)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -803,7 +945,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec4c0d4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2022c888` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

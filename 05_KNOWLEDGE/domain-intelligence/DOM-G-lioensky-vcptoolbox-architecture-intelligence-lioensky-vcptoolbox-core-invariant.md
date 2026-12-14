@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "25887528",
+  "source_version": "70ac9cfc",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T20:38:05.144Z",
+  "timestamp": "2026-12-14T20:21:15.733Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `25887528`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T20:38:05.144Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `70ac9cfc`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T20:21:15.733Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T20:38:03.406Z  
+> **Harvest Timestamp**: 2026-12-14T20:21:13.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2487 stars
 
 ---
 
@@ -1799,11 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #715** (2026-12-11): **feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离**
-  *Symptoms*: ## 动机与背景  1. **返回结果体积失控与双份 JSON 冗余**：原版 `DailyNoteSearcher` 在面向 AI 工具调用时，不仅直接返回所有匹配日记的全文，还在返回 JSON 中同时挂载 `result.content`（汇总全文）与 `result.notes`（每篇再次包含完整 `content` 与逐行 `matches`），导致单次调用产生 250% 以上的上下文冗余；当检索命中高频词或长篇 Markdown 文档时，单次回执可达数 MB 至数十 MB，极易撑爆模型上下文窗口或触发超时。 2. **底层遍历与忽略规则缺陷**：    - 原版 `search_in_directory` 在多线程 `WalkParallel` 收集结果后，**先对随机到达的数组执行了 `truncate(max_results)`，随后才回到外层按 `last_modified` 倒序排序**，导致命中数超过上限时最新日记被随机丢弃；    - 原版误用 `WalkBuilder::add_ignore(folder_name)`（该 API 用于加载外部 gitignore 规则文件而非忽略目录名），导致 `IGNORED_FOLDERS` 配置长期静默失效；    - 原版 `DailyNoteSearcher.js` 未将 `config.env` 中的业务配置项注入请求链路。 3. **指定目录检索时的全局盲区与高并发排队饥饿**：当指定单个或多个 `folder` 检索时，缺少对其他目录命中分布的感知；且内部高频调用（如 `RAGDiaryPlugin` 的关键词预筛）与 AI 重查询共享同一执行路径时，高并发重查询会阻塞 RAG 预筛热路径。 4. **运行期目录忽略补齐**：`.gitignore` 补充忽略 `image/tool-call-records/` 目录，防止多模态工具调用记录快照误入版本控制。  ## 架构与解决方案  1. **引擎层（Rust）与呈现层（Node.js 桥）正交解耦**：    - **纯函数引擎层（`src/src/main.rs`）**：仅消费请求参数与基础环境变量，默认保持 `include_notes = true`、`folder_stats = false`（单目录检索时 `WalkBuilder` 仅遍历目标子树），确保直连 HTTP 38765 的 `RAGDiaryPlugin` 预筛/`::BM25` 与直连 stdin 的 `routes/dailyNotesRoutes.js` 管理面板 100% 零感兼容且零额外开销。    - **AI 呈现层桥接（`DailyNoteSearcher.js`）**：按 `config.env` 的 `mtimeMs` 支持免重启热加载，显式注入 `caller: "ai_tool"` 并无条件强制 `include_notes = false`，彻底剥离面向 AI 的双份 `notes` JSON 冗余。 2. **扩展 `config.env(.example)` 与多维结果返回控制**：    - `MAX_RESULTS`（默认 `50`，设为 `0` 表示无篇数上限）：严格**先按修改时间倒序排列，再执行篇数截断**，并在顶层标明总匹配篇数与当前返回篇数；    - `RETURN_MODE`（默认 `full`）：支持 `full`（全文）、`window`（关键词前后 `±WINDOW_CHARS` 字切片，基
+- **Issue #730** (2026-12-14): **fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判**
+  *Symptoms*: ## 问题描述  当多台 VCPChat 分布式节点注册同名工具后，保持 WebSocket 连接并重新加载 ShadowDistributedRouter 模块，可能出现设备明明在线，却无法通过 #设备别名 调用插件的情况。  例如两台设备 A、B 同时注册 PowerShellExecutor，路由模块重新初始化后，实例池只剩下 B，指定 A 调用时仍然会在错误提示的在线设备列表中看到 A。  ## 根因  - WebSocketServer 的连接快照中 tools 保存的是工具名称数组，而旧恢复逻辑按完整 manifest 对象解析。 - PluginManager 主表按工具名存储，无法单独恢复多台设备上的全部同名实例。 - 历史设备注册记录可能被重新加入在线列表，造成断线设备仍显示在线。  ## 修复方案  1. 兼容工具名称数组与 manifest 对象数组，分离设备能力声明和可执行实例。 2. 按 WebSocket 服务对象及连接身份保存已接受的 manifest，支持同一进程内路由模块重新加载后恢复多设备实例。 3. 以实时连接快照判断在线状态，连接身份变化或注销时清理旧实例。 4. 显式指定设备时，拒绝歧义、缺失实例和未声明的工具，避免错误回落到本地或另一台设备。 5. 保留上游 5b5bc1a6 新增的 resolveConnectedAlias 逻辑。  ## 修改范围  仅修改 Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js（+180 / -30）。  不修改 Plugin.js、WebSocketServer.js、客户端、通信协议或设备配置，不引入额外依赖及 Monkey Patch。  缓存仅在进程内有效。首次加载缺少完整实例时仍需节点重新注册，不使用其他设备的 manifest 冒充目标实例。  ## 验证结果  - [x] 原版隔离测试复现热重载后丢失同名实例及离线状态误判。 - [x] 双节点同名工具注册及模块重新加载后独立实例恢复。 - [x] 断线清理、重连身份隔离、空快照及别名歧义测试。 - [x] 本地与远端同名插件冲突测试。 - [x] 本地真实双机定向调用、默认路由及 ProjectForge 工作区查询验证。 - [x] 基于 upstream/main 32664366 的 node --check 及 node --test tests/shadowDistributedRouterPlugin.test.js 通过。 - [x] Git Patch ID 与本地已验收补丁一致，上游新增代码完整保留。  新增隔离测试为临时验证用例，未包含在本次单文件提交中。  请 @lioensky 审核，感谢。
 
-- **Issue #714** (2026-12-11): **feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台**
-  *Symptoms*: ## 动机与背景  当同一台宿主或分布式环境同时运行多个 Chrome Profile 隔离实例（例如 `profile_10`、`profile_22` 等多账号分身）并接入 `ChromeBridge` 时，原有实现存在两项痛点： 1. **缺少按实例精准选路能力**：原 `selectChromeClient` 仅支持按 `browserTarget`（`managed` / `user` / `distributed`）采取 FIFO 顺序取第一个连接，无法在工具调用中指定特定的 `profile` 或 `clientId`； 2. **多实例并发 `pageInfoUpdate` 串台缺陷**：原 `executeSingleCommand` 在 `pendingCommands` 注册等待 `waitForPageInfo` 时未绑定目标 `clientId`，导致任意其他在线 Chrome 实例发送 `pageInfoUpdate` 时都会误触发当前等待命令提前 `resolve`，造成跨实例页面快照张冠李戴。  ## 核心改动（纯 LF 净增 +191 / -10 行）  1. **多 Profile (`profile` / `profileId`) 与 `clientId` 精准路由（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 新增 `normalizeProfileId`：自动将 `15`、`"15"`、`"profile_15"`、`"PROFILE-15"` 统一归一化为标准 `"profile_15"`；    - `buildCommandFromParams` 与 `processToolCall` 支持单指令及批处理指令链（`profile1`、`clientId2` 等）按 `clientId` 或 `profile` 精准选路；    - 未传 `profile` / `clientId` 时 100% 保持原有 FIFO 与 `browserTarget` 默认选路；显式指定但未在线时拒绝误触发 `allowAutoCreate`，并直接返回当前在线的 `profileId(clientId)` 诊断列表。 2. **修复并发 `pageInfoUpdate` 跨客户端串台（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 在 `pendingCommands.set(bridgeRequestId, ...)` 中记录目标 `clientId: entry.clientId`；    - 在 `handleClientMessage` 处理 `pageInfoUpdate` 时严格校验 `(!pendingCmd.clientId || pendingCmd.clientId === clientId)`，确保仅目标客户端的页面更新能完成该命令。 3. **扩展端 Storage 热监听与握手同步（`Plugin/ChromeBridge/VCPChrome/background.js`）**：    - `clientHello` 握手载荷新增上报 `profileId`；    - 新增 `chrome.storage.onChanged` 监听器，支持外部脚本或控制台向 `chrome.storage.local` 动态写入 `profileId`、`manualManagedSelection`、`ser
+- **Issue #729** (2026-12-14): **插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」**
+  *Symptoms*:  关联 #673 的第 3、4、5、7 条。配合 VCPDistributedServer 的索引字段使用；索引里没有这些字段时，行为和现在完全一样。  **改动**  1. **防降级**（`routes/admin/pluginStore.js`）：安装时，要装的版本比本机已装版本旧（例如商店 SciCalculator 1.1.1 < 内置 1.1.4），默认拒绝并说明原因，安装任务以 error 结束、本机文件不动。传 `allowDowngrade: true` 才执行（旧目录照常备份到 `Plugin/.backup/`）。同版本重装不受影响。读取本机版本时也会看 `plugin-manifest.json.block`。 2. **列表标记**：商店版本低于本机时，条目带 `downgrade: true`。界面显示"商店版本较旧"，点"重装"时弹出降级确认，确认后才带 `allowDowngrade`。 3. **生命周期字段**：registry 条目和 GitHub 源的 manifest 里，`deprecated`（只认布尔 true）、`deprecatedReason`、`replacedBy`（只接受安全的插件名）、`disabledByDefault`、`updatedAt` 会原样透传。卡片显示"已废弃，改用 X"（悬停显示原因）、"需配置后启用"。  **已验证**： - 真实启动服务，连真实的官方 registry：SciCalculator 被标为 `downgrade`，KeenableSearch（同版本）没有被标记； - 直接调用 install 接口：不带 `allowDowngrade` → 拒绝、本机仍是 1.1.4；带上 → 安装成功；同版本重装 → 成功； - `vue-tsc --noEmit`、eslint（改动的两个文件）、`vite build` 都通过；`lint:typography` 改动前后都是 114 条，全是已有问题，没有新增；`tests/routeFilePathSecurity.test.js` 9/9 通过。  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,473 +1820,279 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c5dcfc2` (2026-12-11)
-**Commit Message**: Merge pull request #715 from infinite-vector/feat/daily-note-searcher-result-refactor
+### Incident Patch 1: `70ac9cfc` (2026-12-14)
+**Commit Message**: Merge pull request #730 from Tallyclone/fix/shadow-router-instance-recovery
 
-feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离
+fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判
 
-**File**: `.gitignore` (modified, +1/-0)
+**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
 ```diff
-@@ -259,6 +259,7 @@ image/zimagegen/
- 
- # MediaRenderer 与 AgnesVideoGen 渲染/生成输出
- image/media-renderer/
-+image/tool-call-records/
- file/media-renderer/
- file/agnesvideogen/
- file/mimo-dubbing/
-```
-
-**File**: `Agent/DeepSeekOfficial.txt` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ archery:「始」no_reply「末」
- —— 日记管理与检索 ——
- 1. 列表查阅：`DailyNoteManager` — `command:'list', folder?, startDate?:'YYYY-MM-DD', endDate?:'YYYY-MM-DD'`
- 2. 归档整理：`DailyNoteManager` — `command:'organize', urls:多行相对路径(如'小绝/2026-10-13-21_00_00.txt'), maid, Date:'YYYY-MM-DD', Content:归档总结, Tag, folder?`（旧日记归档至[已整理]）
--3. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?, mode?:'bm25', bm25_limit?:10, is_regex?:false, context_lines?`
-+3. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?:单或多个目录(逗号/竖线分隔), return_mode?:'full'|'window'|'paragraph', window_chars?:100, max_results?:50, max_tokens?:50000, mode?:'bm25', bm25_limit?:10, is_regex?:false`
- 
- 基础功能——
- # VCP 文件管理与系统控制
-```
-
-**File**: `Plugin/DailyNoteSearcher/DailyNoteSearcher.js` (modified, +147/-13)
-```diff
-@@ -1,5 +1,6 @@
- const crypto = require('crypto');
- const fs = require('fs').promises;
-+const fsSync = require('fs');
- const http = require('http');
- const path = require('path');
- const { spawn } = require('child_process');
-@@ -8,6 +9,10 @@ let serviceProcess = null;
- let serviceReadyPromise = null;
- let serviceShutdownPromise = null;
- let serviceGeneration = 0;
-+let cachedEnvFileMtimeMs = -1;
-+let cachedEnvFileConfig = {};
-+let initialPluginConfig = {};
-+
- let serviceConfig = {
-     host: '127.0.0.1',
-     port: 38765,
-@@ -17,13 +22,63 @@ let serviceConfig = {
-     debug: false
- };
- 
--function createTextResult(text) {
--    return {
--        content: [{
--            type: 'text',
--            text: String(text ?? '')
--        }]
--    };
-+const BUSINESS_ENV_KEYS = [
-+    'DAILY_NOTE_ROOT',
-+    'IGNORED_FOLDERS',
-+    'ALLOWED_EXTENSIONS',
-+    'MAX_RESULTS',
-+    'RETURN_MODE',
-+    'RETURN_FORMAT',
-+    'WINDOW_CHARS',
-+    'CONTEXT_CHARS',
-+    'DEFAULT_FOLDERS',
-+    'TARGET_FOLDERS',
-+    'MAX_TOKENS'
-+];
-+
-+function parseDotEnvContent(rawText) {
-+    const result = {};
-+    if (typeof rawText !== 'string') return result;
-+    for (const rawLine of rawText.split('\n')) {
-+        const line = rawLine.trim();
-+        if (!line || line.startsWith('#')) continue;
-+        const eqIndex = line.indexOf('=');
-+        if (eqIndex <= 0) continue;
-+        const key = line.slice(0, eqIndex).trim();
-+        let val = line.slice(eqIndex + 1).trim();
-+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-+            val = val.slice(1, -1);
-+        }
-+        result[key] = val;
-+    }
-+    return result;
-+}
-+
-+function getEffectiveBusinessConfig() {
-+    const envFilePath = path.join(__dirname, 'config.env');
-+    try {
-+        const stat = fsSync.statSync(envFilePath);
-+        if (stat.mtimeMs !== cachedEnvFileMtimeMs) {
-+            const content = fsSync.readFileSync(envFilePath, 'utf8');
-+            cachedEnvFileConfig = parseDotEnvContent(content);
-+            cachedEnvFileMtimeMs = stat.mtimeMs;
-+        }
-+    } catch (_) {
-+        cachedEnvFileConfig = {};
-+        cachedEnvFileMtimeMs = -1;
-+    }
-+
-+    const effective = {};
-+    for (const key of BUSINESS_ENV_KEYS) {
-+        if (cachedEnvFileConfig[key] !== undefined) {
-+            effective[key] = String(cachedEnvFileConfig[key]);
-+        } else if (initialPluginConfig[key] !== undefined) {
-+            effective[key] = String(initialPluginConfig[key]);
-+        } else if (process.env[key] !== undefined) {
-+            effective[key] = String(process.env[key]);
-+        }
-+    }
-+    return effective;
+@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
+     return ips;
  }
  
- function getPlatformTarget() {
-@@ -289,6 +344,7 @@ async function ensureServiceStarted() {
- }
++// Keep accepted manifests across module reloads, scoped to the live WSS object.
++const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
++const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
++
+ class ShadowDistributedRouter {
+     constructor(options = {}) {
+         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
+         this.pluginManager = null;
+         this.webSocketServer = null;
  
- async function initialize(config = {}) {
-+    initialPluginConfig = { ...(config || {}) };
-     serviceConfig.host = String(config.DAILY_NOTE_SEARCHER_HOST || process.env.DAILY_NOTE_SEARCHER_HOST || '127.0.0.1');
-     serviceConfig.port = parseInt(config.DAILY_NOTE_SEARCHER_PORT || process.env.DAILY_NOTE_SEARCHER_PORT || '38765', 10) || 38765;
-     serviceConfig.timeout = parseInt(config.DAILY_NOTE_SEARCHER_TIMEOUT || process.env.DAILY_NOTE_SEARCHER_TIMEOUT || '60000', 10) || 60000;
-@@ -304,10 +360,89 @@ async function initialize(config = {}) {
-     console.log(`[DailyNoteSearcher Service] Initialized on http://${serviceConfig.host}:${serviceConfig.port}`);
- }
- 
-+function isWildcardAllFolder(value) {
-+    if (typeof value !== 'string') return false;
-+    const norm = value.trim().replace(/^\[|\]$/g, '').trim().toLowerCase();
-+    return norm === '*' || norm === 'all' || norm === '全部';
-+}
-+
-+function isWindowModeName(modeStr) {
-+    if (typeof modeStr !== 'string') return false;
-+    const m = modeStr.trim().toLowerCase();
-+    return m === 'window' || m === 'snippet' || m === 'chars' || m === 'context' || m === 'context_chars';
-+}
-+
-+function buildRequestPayloadWithEnvDefaults(args = {}) {
-+    const envCfg = getEffectiveBusinessConfig();
-+    const payload = { ...(args || {}) };
-+    const isBm25 = String(payload.mode || '').trim().toLowerCase() === 'bm25';
-+
-+    payload.caller = 'ai_tool';
-+    payload.include_notes = false;
-+
-+    if (payload.root_path === undefined && envCfg.DAILY_NOTE_ROOT) {
-+        payload.root_path = envCfg.DAILY_NOTE_ROOT;
-+    }
-+    if (payload.ignored_folders === undefined && envCfg.IGNORED_FOLDERS !== undefined) {
-+        payload.ignored_folders = envCfg.IGNORED_FOLDERS;
-+    }
-+    if (payload.allowed_extensions === undefined && envCfg.ALLOWED_EXTENSIONS) {
-+        payload.allowed_extensions = envCfg.ALLOWED_EXTENSIONS;
-+    }
-+
-+    if (typeof payload.folder === 'string' && payload.folder.trim() === '') {
-+        delete payload.folder;
-+    }
-+    if (isWildcardAllFolder(payload.folder)) {
-+        payload.folder = '*';
-+        delete payload.default_folders;
-+    } else if (payload.folder === undefined && payload.folders === undefined) {
-+        const en
-```
-
-**File**: `Plugin/DailyNoteSearcher/config.env.example` (modified, +22/-6)
-```diff
-@@ -14,11 +14,27 @@ DAILY_NOTE_SEARCHER_SHUTDOWN_TIMEOUT=5000
- # 可在调用参数 root_path 中覆盖为 knowledge，用于搜索冷知识库文件。
- DAILY_NOTE_ROOT=dailynote
- 
--# 单次搜索返回的最大结果数量
--MAX_RESULTS=20
--
--# 搜索时需要忽略的文件夹列表，用逗号分隔
-+# 搜索时需要忽略的文件夹列表，用逗号分隔（若调用时显式指定其中某文件夹则自动豁免）。
- IGNORED_FOLDERS=VectorStore,DebugLog
- 
--# 允许搜索的文件扩展名白名单，用逗号分隔
--ALLOWED_EXTENSIONS=md,txt,json,html
-\ No newline at end of file
-+# 允许搜索的文件扩展名白名单，用逗号分隔。
-+ALLOWED_EXTENSIONS=md,txt,json,html
-+
-+# 单次搜索返回的最大日记篇数上限（默认 50 篇；设为 0 表示不限制篇数）。
-+MAX_RESULTS=50
-+
-+# 返回日记内容形式：
-+# - full      : 返回匹配的日记全文（默认）
-+# - window    : 返回关键词前后 ±WINDOW_CHARS 字切片（重叠区间自动合并去重）
-+# - paragraph : 返回正则/关键词匹配所在的完整自然段落（同段落自动去重）
-+RETURN_MODE=full
-+
-+# 当 RETURN_MODE=window 时，每个匹配关键词前后各保留的字符数（±xx 字）。
-+WINDOW_CHARS=100
-+
-+# 可选指定默认仅返回的单或多个日记文件夹（用逗号或竖线分隔，例如 Nova,VCP论坛；调用传 folder=* 或 all 可临时搜全库）。
-+# 留空则默认返回全库匹配日记；指定后仅返回目标文件夹内的日记正文，同时自动扫描全库并在顶层列出其他文件夹命中的篇数与词频次数。
-+DEFAULT_FOLDERS=
-+
-+# 单次回执总 Token 上限（默认 50000；设为 0 表示无上限；>0 时在走完所有传参处理后对最终结果文本进行硬性截断）。
-+MAX_TOKENS=50000
-\ No newline at end of file
-```
-
-**File**: `Plugin/DailyNoteSearcher/plugin-manifest.json` (modified, +26/-6)
-```diff
-@@ -41,25 +41,45 @@
-     },
-     "MAX_RESULTS": {
-       "type": "integer",
--      "description": "单次搜索返回的最大结果数量。",
--      "default": 200
-+      "description": "单次搜索返回的最大日记篇数上限（默认 50 篇，设为 0 表示无上限）。",
-+      "default": 50
-     },
-     "IGNORED_FOLDERS": {
-       "type": "string",
--      "description": "搜索时需要忽略的文件夹列表，用逗号分隔。",
-+      "description": "搜索时需要忽略的文件夹列表，用逗号分隔（显式在 folder 中指定时自动豁免）。",
-       "default": "VectorStore,DebugLog"
-     },
-     "ALLOWED_EXTENSIONS": {
-       "type": "string",
--      "description": "允许搜索的文件扩展名白名单，用逗号分隔。用于 knowledge 冷知识库时可覆盖为 .md,.txt,.json,.html。",
--      "default": ".md,.txt,.json,.html"
-+      "description": "允许搜索的文件扩展名白名单，用逗号分隔（默认 txt,md，覆盖日记与论坛帖子）。",
-+      "default": "txt,md"
-+    },
-+    "RETURN_MODE": {
-+      "type": "string",
-+      "description": "返回日记内容形式：full（全文，默认）、window（关键词前后±WINDOW_CHARS字去重切片）、paragraph（匹配所在自然段落去重）。",
-+      "default": "full"
-+    },
-+    "WINDOW_CHARS": {
-+      "type": "integer",
-+      "description": "当 RETURN_MODE=window 时，关键词前后各保留的字符数（±xx 字）。",
-+      "default": 100
-+    },
-+    "DEFAULT_FOLDERS": {
-+      "type": "string",
-+      "description": "可选指定默认仅返回的单或多个日记文件夹（逗号或竖线分隔）；指定后自动扫描全库并在顶层列出其他文件夹命中的篇数与词频次数。",
-+      "default": ""
-+    },
-+    "MAX_TOKENS": {
-+      "type": "integer",
-+      "description": "单次回执总 Token 上限（默认 50000，设为 0 表示无上限；>0 时在完成所有参数处理后对结果部分进行截断）。",
-+      "default": 50000
-     }
-   },
-   "capabilities": {
-     "invocationCommands": [
-       {
-         "commandIdentifier": "SearchDailyNote",
--        "description": "调用此工具在日记本或 knowledge 冷知识库文件中搜索指定文本或关键词。支持两种模式：默认文本/正则检索，以及 mode=bm25 的 BM25 排序召回。\n\n默认文本/正则检索参数:\n- query (字符串, 必需): 需要搜索的关键词、文本片段或正则表达式。\n- queries (字符串数组, 可选): 多关键词 AND 匹配。提供后会覆盖单一 query 的匹配逻辑。\n- folder (字符串, 可选): 指定要搜索的一级子文件夹。如果未提供，则搜索整个 root_path。\n- root_path (字符串, 可选): 覆盖搜索根目录。默认 dailynote；检索冷知识库文件时传入 knowledge 或绝对 knowledge 路径。\n- allowed_extensions (字符串, 可选): 扩展名白名单，逗号分隔。日记默认 md,txt；冷知识库建议 md,txt,json,html。\n- ignored_folders (字符串, 可选): 忽略目录，逗号分隔。\n- max_results (整数, 可选): 最大返回数量。\n- is_regex (布尔值, 可选, 默认false): 是否使用正则表达式搜索。\n- case_sensitive (布尔值, 可选, 默认false): 是否区分大小写搜索。\n- whole_word (布尔值, 可选, 默认false): 是否进行全词匹配。\n- context_lines (整数, 可选, 默认2): 返回结果时，在匹配行前后额外显示的上下文行数。\n\nBM25 排序召回参数:\n- mode (字符串, 必需): 传入 bm25 启用 BM25 模式。\n- query (字符串, 必需): 原始查询文本；当 query_tokens 未提供时由 Rust 侧正则分词。\n- query_tokens (字符串数组, 可选): 预分词后的查询词数组；由上游传入时可保持与 JS/Jieba 分词一致。\n- folder (字符串, 必需): 指定日记本角色目录，例如 Nova。BM25 模式只检索该目录下的 md/txt 文件。\n- root_path (字符串, 可选): 日记根目录，默认 dailynote；也可传绝对路径。\n- bm25_limit (整数, 可选): 候选范围，按文件修改时间倒序取最近 N 条，默认 10。\n- bm25_search_mode (字符串, 可选): body 表示匹配正文；tag 表示只匹配底部 tags/标签行，默认 body。\n- tag_blacklist (字符串, 可选): 逗号/顿号/竖线/换行分隔的停用词黑名单。\n- max_results (整数, 可选): 未设置 bm25_limit 时作为候选范围兜底。\n\n默认检索调用格式:\n\n\nBM25 调用格式:\n",
-+        "description": "调用此工具在日记本或 knowledge 冷知识库文件中搜索指定文本或关键词。支持默认文本/正则检索以及 mode=bm25 的 BM25 排序召回。\n\n默认文本/正则检索参数:\n- query (字符串, 必需): 需要搜索的关键词、文本片段或正则表达式。\n- queries (字符串数组, 可选): 多关键词 AND 匹配。\n- folder (字符串, 可选): 指定要搜索的单或多个子文件夹（逗号或竖线分隔，如 Nova,VCP论坛）。指定后仅返回目标文件夹内的日记，同时在顶层列出其他文件夹出现的篇数与词频次数。\n- root_path (字符串, 可选): 覆盖搜索根目录。默认 dailynote；检索冷知识库文件时传入 knowledge。\n- max_results (整数, 可选): 返回日记篇数上限（0 为无上限）。\n- return_mode (字符串, 可选): 返回形式：full（全文）、window（关键词±xx字去重）、paragraph（匹配所在段落去重）。\n- window_chars (整数, 可选): window 模式下关键词前后字数（默认 100）。\n- max_tokens (整数, 可选): 单次回执总 Token 上限（0 为无上限）。\n- is_regex (布尔值, 可选, 默认false): 是否使用正则表达式搜索。\n- case_sensitive (布尔值, 可选, 默认false): 是否区分大小写搜索。\n- whole_word (布尔值, 可选, 默认false): 是否进行全词匹配。\n\nBM25 排序召回参数:\n- mode (字符串, 必需): 传入 bm25 启用 BM25 模式。\n- query (字符串, 必需): 原始查询文本。\n- folder (字符串, 必需): 指定日记本目录，例如 Nova。\n- root_path (字符串, 可选): 日记根目录，默认 dailynote。\n- bm25_limit (整数, 可选): 候选范围，按文件修改时间倒序取最近 N 条，默认 10。\n- bm25_search_mode (字符串, 可选): body 表示匹配正文；tag 表示只匹配底部标签行，默认 body。",
-         "example": "默认文本检索：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nquery:「始」TriviumDB search_hybrid「末」,\nroot_path:「始」knowledge「末」,\nfolder:「始」TDBdocs「末」,\nallowed_extensions:「始」md,txt,json,html「末」,\nis_regex:「始」false「末」\n<<<[END_TOOL_REQUEST]>>>\n\nBM25 正文召回（默认推荐）：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nmode:「始」bm25「末」,\nquery:「始」分布式节点如何跨节点取文件「末」,\nfolder:「始」VCP桌面知识「末」,\nroot_path:「始」dailynote「末」,\nbm25_limit:「始」20「末」,\nbm25_search_mode:「始」body「末」\n<<<[END_TOOL_REQUEST]>>>\n\nBM25 Tag 行召回（需要只按标签行筛选时使用）：\n<<<[TOOL_REQUEST]>>>\ntool_name:「始」DailyNoteSearcher「末」,\nmode:「始」bm25「末」,\nquery:「始」今天聊到桌面图标和壁纸操作「末」,\nfolder:「始」VCP桌面知识「末」,\nroot_path:「始」dailynote「末」,\nbm25_limit:「始」10「末」,\nbm25_search_mode:「始」tag「末」\n<<<[END_TOOL_REQUEST]>>>"
-       }
-     ]
-```
-
-**File**: `Plugin/DailyNoteSearcher/src/src/main.rs` (modified, +1257/-173)
-```diff
-@@ -14,13 +14,18 @@ use std::net::{TcpListener, TcpStream};
- use std::path::{Path, PathBuf};
- use std::sync::{
-     atomic::{AtomicBool, Ordering},
--    mpsc, Arc,
-+    mpsc, Arc, Condvar, Mutex,
- };
- use std::thread;
- use std::time::Duration;
- 
- const MAX_FILE_SIZE: u64 = 1024 * 1024; // 1MB
--const DEFAULT_MAX_RESULTS: usize = 200;
-+const DEFAULT_MAX_RESULTS: usize = 200; // Engine-level default for internal callers
-+const DEFAULT_WINDOW_CHARS: usize = 100;
-+const MAX_OTHER_FOLDERS_SHOWN: usize = 12;
-+const MAX_CONCURRENT_INTERNAL_SEARCHES: usize = 4;
-+const MAX_CONCURRENT_AI_SEARCHES: usize = 2;
-+const MAX_BM25_CANDIDATE_LIMIT: usize = 200;
- 
- // --- Serde Deserialization Helpers ---
- 
-@@ -47,7 +52,7 @@ where
-         where
-             E: de::Error,
-         {
--            match value.to_lowercase().as_str() {
-+            match value.trim().to_lowercase().as_str() {
-                 "true" | "1" => Ok(true),
-                 "false" | "0" => Ok(false),
-                 other => Err(de::Error::invalid_value(
-@@ -60,6 +65,69 @@ where
-     deserializer.deserialize_any(BoolVisitor)
- }
- 
-+fn deserialize_option_bool_from_string_or_bool<'de, D>(
-+    deserializer: D,
-+) -> Result<Option<bool>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    struct OptionalBoolVisitor;
-+    impl<'de> de::Visitor<'de> for OptionalBoolVisitor {
-+        type Value = Option<bool>;
-+
-+        fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
-+            formatter.write_str("null, a boolean, or a string representing a boolean")
-+        }
-+
-+        fn visit_none<E>(self) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            Ok(None)
-+        }
-+
-+        fn visit_unit<E>(self) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            Ok(None)
-+        }
-+
-+        fn visit_some<D>(self, deserializer: D) -> Result<Self::Value, D::Error>
-+        where
-+            D: Deserializer<'de>,
-+        {
-+            deserialize_bool_from_string_or_bool(deserializer).map(Some)
-+        }
-+
-+        fn visit_bool<E>(self, value: bool) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            Ok(Some(value))
-+        }
-+
-+        fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
-+        where
-+            E: de::Error,
-+        {
-+            let trimmed = value.trim().to_lowercase();
-+            if trimmed.is_empty() {
-+                return Ok(None);
-+            }
-+            match trimmed.as_str() {
-+                "true" | "1" => Ok(Some(true)),
-+                "false" | "0" => Ok(Some(false)),
-+                other => Err(de::Error::invalid_value(
-+                    Unexpected::Str(other),
-+                    &"true, false, 1, 0",
-+                )),
-+            }
-+        }
-+    }
-+    deserializer.deserialize_option(OptionalBoolVisitor)
-+}
-+
- fn deserialize_usize_from_string_or_number<'de, D>(deserializer: D) -> Result<usize, D::Error>
- where
-     D: Deserializer<'de>,
-@@ -94,7 +162,7 @@ where
-         where
-             E: de::Error,
-         {
--            value.parse::<usize>().map_err(|_| {
-+            value.trim().parse::<usize>().map_err(|_| {
-                 de::Error::invalid_value(Unexpected::Str(value), &"an unsigned integer string")
-             })
+         this.toolInstances = new Map();
++        this.serverToolNames = new Map();
++        this.connectionKeys = new Map();
+         this.serverInfoRegistry = new Map();
+         this.devices = [];
+         this._aliasesMtimeMs = 0;
+@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
          }
-@@ -175,15 +243,55 @@ where
-     deserializer.deserialize_option(OptionalUsizeVisitor)
+     }
+ 
++    _connectionCache() {
++        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
++        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
++        return connectionCaches.get(wss);
++    }
++
++    _connectionKey(entry) {
++        if (!entry?.serverId || !entry.clientId) return null;
++        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
++    }
++
++    _normalizeToolNames(tools) {
++        const names = new Set();
++        for (const item of Array.isArray(tools) ? tools : []) {
++            const name = typeof item === 'string' ? item : item?.name;
++            if (typeof name === 'string' && name.trim()) names.add(name.trim());
++        }
++        return names;
++    }
++
++    _dropConnection(serverId) {
++        this._connectionCache()?.delete(serverId);
++        this.connectionKeys.delete(serverId);
++        this.serverToolNames.delete(serverId);
++        this.serverInfoRegistry.delete(serverId);
++        for (const [name, pool] of this.toolInstances) {
++            pool.delete(serverId);
++            if (!pool.size) this.toolInstances.delete(name);
++        }
++    }
++
+     _syncFromWebSocketServer(persist = true) {
+         this._reloadAliasesIfChanged();
+         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (typeof wss?.getDistributedServerSnapshot === 'function') {
++            let rows;
++            try { rows = wss.getDistributedServerSnapshot(); }
++            catch { return; }
++            if (!Array.isArray(rows)) return;
++            const live = new Map();
++            for (const entry of rows) {
++                if (!entry?.serverId || entry.connected !== true) continue;
++                live.set(entry.serverId, entry);
++            }
++            const cache = this._connectionCache();
++            const known = new Set([
++                ...this.serverInfoRegistry.keys(),
++                ...this.connectionKeys.keys(),
++                ...cache.keys()
++            ]);
++            for (const sid of known) {
++                if (!live.has(sid)) this._dropConnection(sid);
++            }
++            for (const [sid, entry] of live) {
++                const key = this._connectionKey(entry);
++                const previous = this.connectionKeys.get(sid);
++                const saved = cache.get(sid);
++                if ((previous && previous !== key) || (saved && saved.key !== key)) {
++                    this._dropConnection(sid);
++                }
++                if (key) this.connectionKeys.set(sid, key);
++                const serverName = String(entry.serverName || '').trim() || null;
++                const ips = extractIpsFromPayload(entry);
++                this._upsertServerInfo(sid, {serverName, ips, persist});
++                const names = this._normalizeToolNames(entry.tools);
++                this.serverToolNames.set(sid, names);
++                const accepted = cache.get(sid);
++                if (key && accepted?.key === key) {
++                    const restore = [];
++                    for (const [name, manifest] of accepted.manifests) {
++                        if (names.has(name)) restore.push(manifest);
++                    }
++                    this._ingestServerToolManifests(sid, restore, serverName);
++                }
++            }
++            if (this.pluginManager?.plugins instanceof Map) {
++                for (const manifest of this.pluginManager.plugins.values()) {
++                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
++                    const sid = manifest.serverId;
++                    if (!live.has(sid)) continue;
++                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
++                    if (!manifest.pluginType || !manifest.entryPoint) continue;
++                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
++                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
++  
+```
+
+---
+
+### Incident Patch 2: `f15bfe1b` (2026-12-14)
+**Commit Message**: fix(distributed): restore per-connection tool instances across router reloads
+
+**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
+```diff
+@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
+     return ips;
  }
  
--#[derive(Deserialize, Debug)]
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum ReturnMode {
-+    Full,
-+    Window,
-+    Paragraph,
-+}
++// Keep accepted manifests across module reloads, scoped to the live WSS object.
++const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
++const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
 +
-+impl ReturnMode {
-+    fn from_str_opt(raw: Option<&str>) -> (Self, Option<String>) {
-+        match raw.map(|s| s.trim()).filter(|s| !s.is_empty()) {
-+            None => (ReturnMode::Full, None),
-+            Some(s) => match s.to_lowercase().as_str() {
-+                "full" | "all" | "text" => (ReturnMode::Full, None),
-+                "window" | "snippet" | "chars" | "context" | "context_chars" => {
-+                    (ReturnMode::Window, None)
+ class ShadowDistributedRouter {
+     constructor(options = {}) {
+         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
+         this.pluginManager = null;
+         this.webSocketServer = null;
+ 
+         this.toolInstances = new Map();
++        this.serverToolNames = new Map();
++        this.connectionKeys = new Map();
+         this.serverInfoRegistry = new Map();
+         this.devices = [];
+         this._aliasesMtimeMs = 0;
+@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
+         }
+     }
+ 
++    _connectionCache() {
++        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
++        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
++        return connectionCaches.get(wss);
++    }
++
++    _connectionKey(entry) {
++        if (!entry?.serverId || !entry.clientId) return null;
++        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
++    }
++
++    _normalizeToolNames(tools) {
++        const names = new Set();
++        for (const item of Array.isArray(tools) ? tools : []) {
++            const name = typeof item === 'string' ? item : item?.name;
++            if (typeof name === 'string' && name.trim()) names.add(name.trim());
++        }
++        return names;
++    }
++
++    _dropConnection(serverId) {
++        this._connectionCache()?.delete(serverId);
++        this.connectionKeys.delete(serverId);
++        this.serverToolNames.delete(serverId);
++        this.serverInfoRegistry.delete(serverId);
++        for (const [name, pool] of this.toolInstances) {
++            pool.delete(serverId);
++            if (!pool.size) this.toolInstances.delete(name);
++        }
++    }
++
+     _syncFromWebSocketServer(persist = true) {
+         this._reloadAliasesIfChanged();
+         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
++        if (typeof wss?.getDistributedServerSnapshot === 'function') {
++            let rows;
++            try { rows = wss.getDistributedServerSnapshot(); }
++            catch { return; }
++            if (!Array.isArray(rows)) return;
++            const live = new Map();
++            for (const entry of rows) {
++                if (!entry?.serverId || entry.connected !== true) continue;
++                live.set(entry.serverId, entry);
++            }
++            const cache = this._connectionCache();
++            const known = new Set([
++                ...this.serverInfoRegistry.keys(),
++                ...this.connectionKeys.keys(),
++                ...cache.keys()
++            ]);
++            for (const sid of known) {
++                if (!live.has(sid)) this._dropConnection(sid);
++            }
++            for (const [sid, entry] of live) {
++                const key = this._connectionKey(entry);
++                const previous = this.connectionKeys.get(sid);
++                const saved = cache.get(sid);
++                if ((previous && previous !== key) || (saved && saved.key !== key)) {
++                    this._dropConnection(sid);
 +                }
-+                "paragraph" | "para" | "paragraphs" => (ReturnMode::Paragraph, None),
-+                _ => (
-+                    ReturnMode::Full,
-+                    Some(format!("未知模式'{}'已回退全文", s)),
-+                ),
-+            },
-+        }
-+    }
-+
-+    fn label(&self, window_chars: usize, fallback_note: Option<&str>) -> String {
-+        let base = match self {
-+            ReturnMode::Full => "全文".to_string(),
-+            ReturnMode::Window => format!("关键词±{}字", window_chars),
-+            ReturnMode::Paragraph => "匹配段落".to_string(),
-+        };
-+        if let Some(note) = fallback_note {
-+            format!("{}({})", base, note)
-+        } else {
-+            base
-+        }
-+    }
-+}
-+
-+#[derive(Deserialize, Debug, Default)]
- struct InputArgs {
-     #[serde(default)]
-     query: String,
--    // 支持传入多个关键词进行 AND 匹配，避免 Rust regex 不支持 look-around (look-ahead) 的限制
-     queries: Option<Vec<String>
++                if (key) this.connectionKeys.set(sid, key);
++                const serverName = String(entry.serverName || '').trim() || null;
++                const ips = extractIpsFromPayload(entry);
++                this._upsertServerInfo(sid, {serverName, ips, persist});
++                const names = this._normalizeToolNames(entry.tools);
++                this.serverToolNames.set(sid, names);
++                const accepted = cache.get(sid);
++                if (key && accepted?.key === key) {
++                    const restore = [];
++                    for (const [name, manifest] of accepted.manifests) {
++                        if (names.has(name)) restore.push(manifest);
++                    }
++                    this._ingestServerToolManifests(sid, restore, serverName);
++                }
++            }
++            if (this.pluginManager?.plugins instanceof Map) {
++                for (const manifest of this.pluginManager.plugins.values()) {
++                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
++                    const sid = manifest.serverId;
++                    if (!live.has(sid)) continue;
++                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
++                    if (!manifest.pluginType || !manifest.entryPoint) continue;
++                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
++                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
++  
 ```
 
-**File**: `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js` (modified, +3/-1)
-```diff
-@@ -382,7 +382,9 @@ class DirectDiaryTextProcessor {
-             whole_word: false,
-             is_regex: true,
-             context_lines: 0,
--            preview_length: 80
-+            preview_length: 80,
-+            include_notes: true,
-+            folder_stats: false
-         };
- 
-         try {
-```
+---
 
-**File**: `TVStxt/Dailynote.txt` (modified, +1/-1)
+### Incident Patch 3: `478f2c58` (2026-12-14)
+**Commit Message**: fix(rag): 避免冷知识库占位符零命中时将组合查询回显入Prompt并在门控空结果时静默跳过
+
+**File**: `Plugin/RAGDiaryPlugin/TDBPlaceholderProcessor.js` (modified, +4/-1)
 ```diff
-@@ -64,7 +64,7 @@ Tag 作为 Content 的必需尾行。在浪潮的河网中，Tag序列不是一
-    - JEV 的二级筛选判断仅作参考，更多交由你自己判断。
- 2. 归档整理：`DailyNoteManager` — `command:'organize', urls:多行相对路径(如'小绝/2026-10-13-21_00_00.txt'), maid, Date:'YYYY-MM-DD', Content:归档总结, Tag, folder?`（旧日记归档至[已整理]）
- 3. 浪潮联想：`DailyNoteManager` — `command:'associate', url:种子路径多行, range?:'库A, 库B', k?:10, minScore?:0.65`
--4. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?, mode?:'bm25', bm25_limit?:10, is_regex?:false, context_lines?`  //真正的记忆检索推荐走Jev模式的回忆功能，基于Rivermemo浪潮引擎实现，碾压关键词检索。
-+4. 快速搜索：`DailyNoteSearcher` — `query:关键词或正则, folder?:单或多个目录(逗号/竖线分隔,自动附其他目录篇数与词频), return_mode?:'full'|'window'|'paragraph', window_chars?:100, max_results?:0, max_tokens?:0, mode?:'bm25', bm25_limit?:10, is_regex?:false`  //真正的记忆检索推荐走Jev模式的回忆功能，基于Rivermemo浪潮引擎实现，碾压关键词检索。
+@@ -438,7 +438,7 @@ class TDBPlaceholderProcessor {
+     _format(libraryNames, queryForDisplay, hits) {
+         const scope = libraryNames.join(', ');
+         if (!hits || hits.length === 0) {
+-            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n关于"${queryForDisplay}"，未找到相关知识片段。\n[--- 知识库检索结束 ---]\n`;
++            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n没有找到直接相关的知识片段。\n[--- 知识库检索结束 ---]\n`;
+         }
  
+         let out = `\n[--- TDB 冷知识库检索 ---]\n`;
+@@ -529,6 +529,9 @@ class TDBPlaceholderProcessor {
  
- ——联想锚定 (Associative Anchoring)——
+             const hits = await this._retrieve(queryVector, queryForDisplay, libraryNames, opts);
+             this._broadcast(libraryNames, queryForDisplay, opts, hits);
++            if (!hits || hits.length === 0) {
++                return '';
++            }
+             return this._format(libraryNames, queryForDisplay, hits);
+         } catch (e) {
+             console.error(`[TDBPlaceholder] 《《${rawName}知识库》》 检索失败:`, e.message);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #715** (2026-12-11): feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离 (@infinite-vector)
-- **PR #714** (2026-12-11): feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台 (@Tallyclone)
-- **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
-- **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
-- **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
-- **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
+- **PR #730** (2026-12-14): fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判 (@Tallyclone)
+- **PR #729** (2026-12-14): 插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」 (@sunusun-me)
+- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
+- **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
+- **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
+- **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
 
 ---
 
@@ -2306,21 +2112,49 @@ feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in .gitignore
+## X. Empirical Invariant Guard in ShadowDistributedRouter.js
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c5dcfc2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70ac9cfc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-image/tool-call-records/
+// Keep accepted manifests across module reloads, scoped to the live WSS object.
+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
+
+        this.serverToolNames = new Map();
+        this.connectionKeys = new Map();
+    _connectionCache() {
+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
+        return connectionCaches.get(wss);
+    }
+
+    _connectionKey(entry) {
+        if (!entry?.serverId || !entry.clientId) return null;
+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
+    }
+
+    _normalizeToolNames(tools) {
+        const names = new Set();
+        for (const item of Array.isArray(tools) ? tools : []) {
+            const name = typeof item === 'string' ? item : item?.name;
+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
+        }
+        return names;
+    }
+
+    _dropConnection(serverId) {
+        this._connectionCache()?.delete(se
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2330,7 +2164,7 @@ image/tool-call-records/
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c5dcfc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70ac9cfc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -17,19 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-14T19:26:46.440Z",
-    "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-14T19:26:46.440Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-14T20:21:14.639Z",
+    "lastVerified": "2026-12-14T20:21:14.639Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "fb2dd4631479666c623b0a53ca3366e7df674349c12e40a28bb449c6c48268f6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T20:06:02.397Z",
-    "lastVerified": "2026-12-14T20:06:02.397Z",
+    "lastChecked": "2026-12-14T20:21:20.460Z",
+    "lastVerified": "2026-12-14T20:21:20.460Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -860,11 +870,21 @@
     "lastVerified": "2026-12-14T12:06:35.016Z"
   },
   "sharkdp-bat": {
-    "name": "bat",
+    "name": "sharkdp/bat",
     "officialUrl": "https://github.com/sharkdp/bat",
-    "lastChecked": "2026-12-13T09:09:43.236Z",
-    "revisionIdentifier": "ec4c0d4d",
-    "lastVerified": "2026-12-13T09:09:43.236Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T20:20:59.111Z",
+    "lastVerified": "2026-12-14T20:20:59.111Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "eba59bb0c2f0bb3e4f1636048619cfb78074269dec13f90e78bb323a9aebb23b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
     "name": "meta-llama/Llama-3.1-8B-Instruct",
@@ -1221,13 +1241,13 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T12:21:10.252Z",
-    "lastVerified": "2026-12-14T12:21:10.252Z",
+    "lastChecked": "2026-12-14T20:21:09.015Z",
+    "lastVerified": "2026-12-14T20:21:09.015Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "448f02d07358f26eb4912ed6e62184492db2ff8a48d7126ea61153036d5bdad9",
-    "promotedRulesCount": 1,
+    "contentHash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -2755,14 +2775,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-13T16:24:43.203Z",
-    "lastVerified": "2026-12-13T16:24:43.203Z",
+    "lastChecked": "2026-12-14T20:21:13.436Z",
+    "lastVerified": "2026-12-14T20:21:13.436Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "1e8d0c77681ae2b8bfd4c0272ebd1aa5d58ce59812b97c66f231bab0358dcd86",
+    "contentHash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3342,9 +3362,9 @@
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
-    "lastChecked": "2026-12-13T18:53:05.005Z",
+    "lastChecked": "2026-12-14T20:21:02.969Z",
     "revisionIdentifier": "f11b4395",
-    "lastVerified": "2026-12-13T18:53:05.005Z"
+    "lastVerified": "2026-12-14T20:21:02.969Z"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -8190,5 +8210,29 @@
     "lastChecked": "2026-12-14T20:05:42.019Z",
     "revisionIdentifier": "decc09bb",
     "lastVerified": "2026-12-14T20:05:42.019Z"
+  },
+  "jeffli1993-seo-audit-skill": {
+    "name": "seo-audit-skill",
+    "officialUrl": "https://github.com/JeffLi1993/seo-audit-skill",
+    "lastChecked": "2026-12-14T20:20:57.789Z",
+    "revisionIdentifier": "523bdfb2",
+    "lastVerified": "2026-12-14T20:20:57.789Z"
+  },
+  "mohamedrejeb-calf": {
+    "name": "MohamedRejeb/Calf",
+    "officialUrl": "https://github.com/MohamedRejeb/Calf",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-14T20:21:04.149Z",
+    "lastVerified": "2026-12-14T20:21:04.149Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mohamedrejeb-calf",
+    "contentHash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

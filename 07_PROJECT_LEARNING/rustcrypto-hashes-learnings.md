@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `e8c15872`  
+> **Source Version**: `1c67628b`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T12:21:10.258Z  
+> **Timestamp**: 2026-12-14T20:21:09.020Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:21:10.252Z  
+> **Harvest Timestamp**: 2026-12-14T20:21:09.015Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2450 stars
+- **Stars / Engagement**: 2445 stars
 
 ---
 
@@ -675,32 +675,66 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8c15872` (2026-12-14)
-**Commit Message**: ci: run fsb tests when whirlpool changes (#983)
+### Incident Patch 1: `1c67628b` (2026-12-14)
+**Commit Message**: skein: cover reset behavior in known-answer tests (#984)
 
-FSB uses the in-tree `whirlpool` crate through the workspace's
-`[patch.crates-io]` override. Add `whirlpool/**` to the FSB workflow's
-pull request paths so changes limited to Whirlpool also run FSB CI.
+Use `digest::dev::fixed_reset_test` for all seven Skein known-answer
+test suites. This verifies the existing vectors after `reset()` and
+checks that the same hasher can be reused after `finalize_reset()`.
 
-**File**: `.github/workflows/fsb.yml` (modified, +1/-0)
+**File**: `skein/CHANGELOG.md` (modified, +7/-1)
 ```diff
-@@ -5,6 +5,7 @@ on:
-     paths:
-       - ".github/workflows/fsb.yml"
-       - "fsb/**"
-+      - "whirlpool/**"
-       - "Cargo.*"
-   push:
-     branches: master
+@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+ 
+ ## 0.2.1 (UNRELEASED)
++### Added
++- Cover reset behavior in known-answer tests ([#984])
++
+ ### Fixed
+-- `AlgorithmName` implementations
++- `AlgorithmName` implementations ([#930])
++
++[#930]: https://github.com/RustCrypto/hashes/pull/930
++[#984]: https://github.com/RustCrypto/hashes/pull/984
+ 
+ ## 0.2.0 (2026-04-10)
+ ### Added
+```
+
+**File**: `skein/tests/mod.rs` (modified, +9/-9)
+```diff
+@@ -1,12 +1,12 @@
+-use skein::digest::{dev::fixed_test, hash_serialization_test, new_test};
+-
+-new_test!(skein256_256_kat, skein::Skein256_256, fixed_test);
+-new_test!(skein256_512_kat, skein::Skein256_512, fixed_test);
+-new_test!(skein512_256_kat, skein::Skein512_256, fixed_test);
+-new_test!(skein512_512_kat, skein::Skein512_512, fixed_test);
+-new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_test);
+-new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_test);
+-new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_test);
++use skein::digest::{dev::fixed_reset_test, hash_serialization_test, new_test};
++
++new_test!(skein256_256_kat, skein::Skein256_256, fixed_reset_test);
++new_test!(skein256_512_kat, skein::Skein256_512, fixed_reset_test);
++new_test!(skein512_256_kat, skein::Skein512_256, fixed_reset_test);
++new_test!(skein512_512_kat, skein::Skein512_512, fixed_reset_test);
++new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_reset_test);
++new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_reset_test);
++new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_reset_test);
+ 
+ hash_serialization_test!(skein256_serialization, skein::Skein256_256);
+ hash_serialization_test!(skein512_serialization, skein::Skein512_512);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
 - **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
 - **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
 - **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
 - **PR #979** (2026-12-10): fsb: use stable whirlpool dependency (@haoshengzhen)
 - **PR #978** (2026-12-09): Remove MSRV column (@newpavlov)
-- **PR #977** (2026-12-09): docs: update Ascon references to final NIST SP 800-232 (@haoshengzhen)
 
 ---
 
@@ -720,28 +754,34 @@ pull request paths so changes limited to Whirlpool also run FSB CI.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run fsb tests when whirlpool changes
+## X. skein: cover reset behavior in known-answer tests
 
 **RULE**:
-When implementing operations in `.github/workflows/fsb.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skein/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8c15872`: ci: run fsb tests when whirlpool changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c67628b`: skein: cover reset behavior in known-answer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/fsb.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `skein/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - "whirlpool/**"
+### Added
+- Cover reset behavior in known-answer tests ([#984])
+
+- `AlgorithmName` implementations ([#930])
+
+[#930]: https://github.com/RustCrypto/hashes/pull/930
+[#984]: https://github.com/RustCrypto/hashes/pull/984
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- `AlgorithmName` implementations
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8c15872` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c67628b` are properly handled with clean fallback behavior.

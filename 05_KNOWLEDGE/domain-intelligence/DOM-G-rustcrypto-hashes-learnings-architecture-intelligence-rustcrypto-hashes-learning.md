@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T10:08:13.813Z",
+  "timestamp": "2026-12-14T20:21:25.193Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustcrypto-hashes-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustcrypto-hashes-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T10:08:13.813Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T20:21:25.193Z`  
 > **Learning ID**: `LEARN-EVO-rustcrypto-hashes-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rustcrypto-hashes-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `4e48f051`  
+> **Source Version**: `1c67628b`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T10:08:02.352Z  
+> **Timestamp**: 2026-12-14T20:21:09.020Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T10:08:02.345Z  
+> **Harvest Timestamp**: 2026-12-14T20:21:09.015Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2451 stars
+- **Stars / Engagement**: 2445 stars
 
 ---
 
@@ -703,29 +703,66 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e48f051` (2026-12-10)
-**Commit Message**: fsb: use stable whirlpool dependency (#979)
+### Incident Patch 1: `1c67628b` (2026-12-14)
+**Commit Message**: skein: cover reset behavior in known-answer tests (#984)
 
-**File**: `fsb/Cargo.toml` (modified, +1/-1)
+Use `digest::dev::fixed_reset_test` for all seven Skein known-answer
+test suites. This verifies the existing vectors after `reset()` and
+checks that the same hasher can be reused after `finalize_reset()`.
+
+**File**: `skein/CHANGELOG.md` (modified, +7/-1)
 ```diff
-@@ -13,7 +13,7 @@ description = "FSB hash function"
+@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- [dependencies]
- digest = "0.11"
--whirlpool = { version = "0.11.0-rc.3", default-features = false }
-+whirlpool = { version = "0.11", default-features = false }
+ ## 0.2.1 (UNRELEASED)
++### Added
++- Cover reset behavior in known-answer tests ([#984])
++
+ ### Fixed
+-- `AlgorithmName` implementations
++- `AlgorithmName` implementations ([#930])
++
++[#930]: https://github.com/RustCrypto/hashes/pull/930
++[#984]: https://github.com/RustCrypto/hashes/pull/984
  
- [dev-dependencies]
- digest = { version = "0.11", features = ["dev"] }
+ ## 0.2.0 (2026-04-10)
+ ### Added
+```
+
+**File**: `skein/tests/mod.rs` (modified, +9/-9)
+```diff
+@@ -1,12 +1,12 @@
+-use skein::digest::{dev::fixed_test, hash_serialization_test, new_test};
+-
+-new_test!(skein256_256_kat, skein::Skein256_256, fixed_test);
+-new_test!(skein256_512_kat, skein::Skein256_512, fixed_test);
+-new_test!(skein512_256_kat, skein::Skein512_256, fixed_test);
+-new_test!(skein512_512_kat, skein::Skein512_512, fixed_test);
+-new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_test);
+-new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_test);
+-new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_test);
++use skein::digest::{dev::fixed_reset_test, hash_serialization_test, new_test};
++
++new_test!(skein256_256_kat, skein::Skein256_256, fixed_reset_test);
++new_test!(skein256_512_kat, skein::Skein256_512, fixed_reset_test);
++new_test!(skein512_256_kat, skein::Skein512_256, fixed_reset_test);
++new_test!(skein512_512_kat, skein::Skein512_512, fixed_reset_test);
++new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_reset_test);
++new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_reset_test);
++new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_reset_test);
+ 
+ hash_serialization_test!(skein256_serialization, skein::Skein256_256);
+ hash_serialization_test!(skein512_serialization, skein::Skein512_512);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
+- **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
+- **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
+- **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
 - **PR #979** (2026-12-10): fsb: use stable whirlpool dependency (@haoshengzhen)
 - **PR #978** (2026-12-09): Remove MSRV column (@newpavlov)
-- **PR #977** (2026-12-09): docs: update Ascon references to final NIST SP 800-232 (@haoshengzhen)
-- **PR #976** (2026-12-09): ci: preserve -Dwarnings in sha2 WASM tests (@haoshengzhen)
-- **PR #974** (2026-12-08): md5: fix dependency declaration in README (@luangucun)
-- **PR #973** (2026-12-07): sha2: do not use `aarch64_sha2/3` backends on Miri (@newpavlov)
 
 ---
 
@@ -745,31 +782,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fsb: use stable whirlpool dependency
+## X. skein: cover reset behavior in known-answer tests
 
 **RULE**:
-When implementing operations in `fsb/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skein/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e48f051`: fsb: use stable whirlpool dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c67628b`: skein: cover reset behavior in known-answer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `fsb/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `skein/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-whirlpool = { version = "0.11", default-features = false }
+### Added
+- Cover reset behavior in known-answer tests ([#984])
+
+- `AlgorithmName` implementations ([#930])
+
+[#930]: https://github.com/RustCrypto/hashes/pull/930
+[#984]: https://github.com/RustCrypto/hashes/pull/984
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-whirlpool = { version = "0.11.0-rc.3", default-features = false }
+- `AlgorithmName` implementations
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e48f051` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c67628b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

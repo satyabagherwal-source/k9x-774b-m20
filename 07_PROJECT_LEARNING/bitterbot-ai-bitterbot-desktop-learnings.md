@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `99e7344f`  
+> **Source Version**: `c3abe524`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:01:48.413Z  
+> **Timestamp**: 2026-12-14T20:21:14.646Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:01:48.405Z  
+> **Harvest Timestamp**: 2026-12-14T20:21:14.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,354 +1570,265 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99e7344f` (2026-12-10)
-**Commit Message**: chore(deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings (#423)
+### Incident Patch 1: `c3abe524` (2026-12-14)
+**Commit Message**: feat(network): anonymous whole-network token totals per model for management nodes (#435)
 
-* chore(deps-dev): bump the lint-format group across 1 directory with 3 updates
+Every node on the mesh now reports call and token counts per day, provider
+and model every six hours (default on). The report is sealed to a bundled
+usage-collector public key and published on the signed telemetry topic, so
+other peers relay ciphertext only. A management gateway holding the private
+key adds reports into network totals and stores no peer id or per-node figure.
 
-Bumps the lint-format group with 3 updates in the / directory: [oxfmt](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxfmt), [oxlint](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxlint) and [oxlint-tsgolint](https://github.com/oxc-project/tsgolint).
+- usage-network-report.ts: reporter, anonymizer (local, unpriced and
+  operator-configured providers fold into other), strict payload validation
+- usage-report-crypto.ts: X25519 sealed box and collector key file helpers
+- management-usage-totals.ts: decrypt, replay drop, per-peer in-memory rate
+  limit, totals store
+- management.usage RPC and a card on the /management dashboard
+- p2p.usageReporting config, BITTERBOT_USAGE_REPORTING=0 kill switch
+- scripts/usage-collector-keygen.ts
+- docs/network/usage-reporting.md plus pointers and config reference
 
+History from before the feature first runs is never reported.
 
-Updates `oxfmt` from 0.74.0 to 0.81.0
-- [Release notes](https://github.com/oxc-project/oxc/releases)
-- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxfmt/CHANGELOG.md)
-- [Commits](https://github.com/oxc-project/oxc/commits/oxfmt_v0.81.0/npm/oxfmt)
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Updates `oxlint` from 1.89.0 to 1.96.0
-- [Release notes](https://github.com/oxc-project/oxc/releases)
-- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxlint/CHANGELOG.md)
-- [Commits](https://github.com/oxc-project/oxc/commits/oxlint_v1.96.0/npm/oxlint)
-
-Updates `oxlint-tsgolint` from 7.0.2005 to 7.0.2009
-- [Release notes](https://github.com/oxc-project/tsgolint/releases)
-- [Commits](https://github.com/oxc-project/tsgolint/compare/v7.0.2005...v7.0.2009)
-
----
-updated-d
-
-**File**: `.oxlintrc.json` (modified, +13/-0)
+**File**: `docs/concepts/usage-tracking.md` (modified, +3/-0)
 ```diff
-@@ -29,6 +29,10 @@
-     "typescript/no-unnecessary-type-conversion": "off",
-     "typescript/consistent-return": "off",
-     "typescript/no-unnecessary-type-parameters": "off",
-+    // oxlint 1.96 / tsgolint 7.0.2009 started reporting `void x;` on
-+    // non-call expressions. All 19 hits are the deliberate "retained for
-+    // API compatibility / mark as used" idiom, no bugs among them.
-+    "typescript/no-meaningless-void-operator": "off",
-     // `_`-prefixed parameters are deliberately unused.
-     "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
-     "typescript/no-extraneous-class": "off",
-@@ -55,6 +59,15 @@
-     "vendor/"
-   ],
-   "overrides": [
-+    {
-+      // tsgolint 7.0.2009: tests hand-build partial mocks of classes
-+      // (WebClient, IncomingMessage, ChildProcess, ...). Production code
-+      // stays under the rule.
-+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.e2e.test.ts"],
-+      "rules": {
-+        "typescript/no-unsafe-class-instance-assignment": "off"
-+      }
-+    },
-     {
-       "files": ["desktop/**"],
-       "rules": {
+@@ -21,6 +21,9 @@ recall, dream embeddings, the provider Batch APIs, the bundled local model) and
+ - Store: `~/.bitterbot/usage-ledger.sqlite` (override `BITTERBOT_USAGE_LEDGER_DB`; disable
+   with `BITTERBOT_USAGE_LEDGER=0` or `usage.ledger.enabled: false`).
+ - Retention: `usage.ledger.retentionDays` (default 365).
++- The ledger stays on your machine. The one thing derived from it that leaves is an anonymous
++  token count per public model, sent encrypted to the network management tier. See
++  [Anonymous usage totals](/network/usage-reporting) for the details and the off switch.
+ - History: on gateway start the ledger imports past session transcripts, and re-checks them
+   every 10 minutes as a safety net. Live rows and imported rows never double count.
+ - Never estimates chat tokens: providers report them. Embedding counts are provider-reported
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `docs/docs.json` (modified, +1/-0)
 ```diff
-@@ -244,7 +244,7 @@
-     "esbuild": "^0.28.2",
-     "lit": "^3.3.3",
-     "ollama": "^0.6.4",
--    "oxfmt": "0.74.0",
-+    "oxfmt": "0.81.0",
-     "oxlint": "^1.87.0",
-     "oxlint-tsgolint": "^7.0.2003",
-     "rolldown": "1.3.4",
+@@ -758,6 +758,7 @@
+                 "pages": [
+                   "network/core-systems",
+                   "network/management-nodes",
++                  "network/usage-reporting",
+                   "network/mailbox-host",
+                   "network/compute",
+                   "network/egress",
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +203/-196)
+**File**: `docs/gateway/configuration-reference.md` (modified, +2/-0)
 ```diff
-@@ -278,14 +278,14 @@ importers:
-         specifier: ^0.6.4
-         version: 0.6.4
-       oxfmt:
--        specifier: 0.74.0
--        version: 0.74.0
-+        specifier: 0.81.0
-+        version: 0.81.0
-       oxlint:
-         specifier: ^1.87.0
--        version: 1.89.0(oxlint-tsgolint@7.0.2005)
-+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
-       oxlint-tsgolint:
-         specifier: ^7.0.2003
--        version: 7.0.2005
-+        version: 7.0.2009
-       rolldown:
-         specifier: 1.3.4
-         version: 1.3.4
-@@ -2280,276 +2280,276 @@ packages:
-   '@oxc-project/types@0.160.0':
-     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
- 
--  '@oxfmt/binding-android-arm-eabi@0.74.0':
--    resolution: {integrity: sha512-xxQwrf5EPI5zxvuCTW8r6tzCTjPQ+h6+HqJ0iRKRy2zS1yBllt/xLVjoIyUc+FnR7g0a5g1SZv2yyDYhTItLbA==}
-+  '@oxfmt/binding-android-arm-eabi@0.81.0':
-+    resolution: {integrity: sha512-wlb5bszpOCKBg52In0Hrqz8zdzjQ8hQtZjdnfC3rZp2ondwPqUwwXuBZku0h6FEvK08DnZhzztB+DvtmmHrByg==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [android]
- 
--  '@oxfmt/binding-android-arm64@0.74.0':
--    resolution: {integrity: sha512-FJW3sATVvrWbV64al8xofCPZj4500Z/1W0ad7Tg1rcCUyh0EMbuSrsf3jsZS7CEbwQ5fQ0mRhmkc129GFgofSQ==}
-+  '@oxfmt/binding-android-arm64@0.81.0':
-+    resolution: {integrity: sha512-JMHJYkgpIJSeY+pIi2LAm+Qj61xIdqkbI5RAISITWxT8gzuqR0DkA1ZEgIZ+0B/ydTtGQv/+y4CFHDOgwgJwfA==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [android]
- 
--  '@oxfmt/binding-darwin-arm64@0.74.0':
--    resolution: {integrity: sha512-TfmNKBD30dGyMu9GCLiaw2rt/z7fms9LS+5cKcNOyWst0QgAs8oZs6wPxMbVaaDVE0/PCdCosgWM1vbu6f5NUg==}
-+  '@oxfmt/binding-darwin-arm64@0.81.0':
-+    resolution: {integrity: sha512-/ovt9o0S8CHKhhHjy179vzBg95P5O+brn1/1G02k2JFoABFauJMwlDw/iMScs6WXA1VgPJgTrvc9iiZd1VwO6w==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@oxfmt/binding-darwin-x64@0.74.0':
--    resolution: {integrity: sha512-5Usf8+DfC4Q3o/MD8FkN47GrI6y0KbhQ4KhZ2HGzMZcXjcW1AeldwbUn51aKih+1TVuJFF9qkNm6X1nzm6NYng==}
-+  '@oxfmt/binding-darwin-x64@0.81.0':
-+    resolution: {integrity: sha512-SbUD/zbob0DVePxtZgoWV0pX5fViC2F12jobjoptW7sl3P0bQhbnD3+9wsd2XcbbwbabK1zSu0MT7FFxiETl+Q==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@oxfmt/binding-freebsd-x64@0.74.0':
--    resolution: {integrity: sha512-eL+1O3gykw1XihbZh2MRAciQvU2988LByrnjhyo/dmNG74X4oZ7XzigRoWPRFLfJCp8hzRkp/LbEhwe7uuT2eA==}
-+  '@oxfmt/binding-freebsd-x64@0.81.0':
-+    resolution: {integrity: sha512-u+IgTRPHPYFUUPIVHHecRufdEAH2Q6S57P6KUq1p9/Kqyq3TZcQzg9a2o0ideJKmvI+JBldrB/t5nYYXteEOng==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@oxfmt/binding-linux-arm-gnueabihf@0.74.0':
--    resolution: {integrity: sha512-Xt0QtO2hJ4stnul8IL4LJGVLyp0xnc6ccN9fZ30yuubv8FWSRYxWwd1Za62KsEqAfmPSazoS/cLSUUJpja6npA==}
-+  '@oxfmt/binding-linux-arm-gnueabihf@0.81.0':
-+    resolution: {integrity: sha512-xLvphnc/ZrGKNHAvk7XjbOGZodn4vPs+cvguo/hrmF62ZF0XS8Myu/YaSKL+/97E6DZSnelQRlgoOkCSRyofaw==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [linux]
- 
--  '@oxfmt/binding-linux-arm-musleabihf@0.74.0':
--    resolution: {integrity: sha512-/4wYQ0gZl4vUR0QoBTGaay73FmQ1GAjUa9z9101TR2xbGNrg4a+grazlR0yzEOe3/E+PJr5BGfj66MMzm/54vg==}
-+  '@oxfmt/binding-linux-arm-musleabihf@0.81.0':
-+    resolution: {integrity: sha512-N1212QKzbPFcryiPmvCH1u1yAocySPd/zauCJzojKvCReNSB4P6qRqlGZGJc0WbXJBVr63pEn148pkshEvU0UQ==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [linux]
- 
--  '@oxfmt/binding-linux-arm64-gnu@0.74.0':
--    resolution: {integrity: sha512-846bKzF+HJd+JkOFh3rxzmYvSq4Cm+GMT+p+mW7S13ZYo6GAAGv8bL8cAOi/XcdeMqxEJDCIMTVQLVBXHMCdig==}
-+  '@oxfmt/binding-linux-arm64-gnu@0.81.0':
-+    resolution: {integrity: sha512-KfdloRQ14KE9pucAQw57jKyNLgpPQPXMTCvmUXDzdQa8ovMXHBzijkiazSObzR3jw27Rj7PiaBqZt2gFtDVrrQ==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@oxfmt/binding-linux-arm64-musl@0.74.0':
--    resolution: {integrity: sha512-nI5FJwZ4Flo6CBdscpwxymZXxO3m3IErQJX55ZS6h+ObfGXu8FostL85L/RWPFaCLnIVE4/WfLw+2q8XvVEeUA==}
-+  '@oxfmt/binding-linux-arm64-musl@0.81.0':
-+    resolution: {integrity: sha512-x2ByQdlMcs1uPKGD9PvBNwnAuuemOJxjlYYYGOB4+zz/JCKbaB00WT1BjDjqEciYHiiqcLkZmjG3FNPHSyCzag==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm64]
-     os: [linux]
-     libc: [musl]
- 
--  '@oxfmt/binding-linux-ppc64-gnu@0.74.0':
--    resolution: {integrity: sha512-BoQYKuqUdsKAFAkK6DLBvkdv4+t0hppSm79sB0wIcE2o/eOwNj+6Z3OlKY4q3Eta/tlssP65FaS9vHn8TeF7vQ==}
-+  '@oxfmt/binding-linux-ppc64-gnu@0.81.0':
-+    resolution: {integrity: sha512-YQ1NpjKIox5MZqngqW/2kI6m9FDOQPsLoPod90igYGHCFIwcPmcqGGAlKvVcYl5+5iX+YwLL30BmZDnKUL8pBA==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [ppc64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@oxfmt/binding-linu
+@@ -2270,6 +2270,7 @@ The P2P orchestrator runs as a Rust sidecar daemon using libp2p. It handles peer
+     keyDir: "~/.bitterbot/keys", // Ed25519 keypair for node identity
+     httpAddr: "127.0.0.1:9847", // orchestrator dashboard (loopback)
+     httpAuthToken: "...", // bearer token for dashboard API
++    usageReporting: { enabled: true }, // anonymous token totals per model
+     security: {
+       maxSkillSizeBytes: 262144, // 256KB
+       maxSkillsPerMinutePerPeer: 10,
+@@ -2293,6 +2294,7 @@ The P2P orchestrator runs as a Rust sidecar daemon using libp2p. It handles peer
+ - `relayServers`: explicit relay server multiaddresses for client mode. If empty, bootstrap peers are used as relay candidates.
+ - `keyDir`: directory for the Ed25519 keypair that determines the node's peer ID. Default: `~/.bitterbot/keys` (always passed to the orchestrator). Identities left in the legacy locations (`<repo>/keys`, `<repo>/desktop/keys`, `~/keys`) are moved there automatically on the next start; a management-tier node with no keypair anywhere refuses to boot rather than silently minting a fresh identity.
+ - `httpAddr`: bind address for the orchestrator HTTP dashboard. Default: `"127.0.0.1:9847"` (loopback only).
++- `usageReporting.enabled`: share anonymous token totals per public model with the network management tier, encrypted so only management gateways can read them. No content, cost or per-node records. Default: `true`. See [Anonymous usage totals](/network/usage-reporting).
+ - `security.maxSkillSizeBytes`: reject skills larger than this. Default: 256KB.
+ - `security.maxSkillsPerMinutePerPeer`: per-peer rate limit. Default: 10.
+ - `security.requireSignature`: require Ed25519 signature on all skill envelopes. Default: `true`.
 ```
 
-**File**: `src/agents/session-tool-result-guard.ts` (modified, +2/-4)
+**File**: `docs/network/management-nodes.md` (modified, +6/-0)
 ```diff
-@@ -194,10 +194,8 @@ export function installSessionToolResultGuard(
-       emitSessionTranscriptUpdate(sessionFile);
-     }
+@@ -125,6 +125,12 @@ To rotate a management node's key:
  
--    if (toolCalls.length > 0) {
--      for (const call of toolCalls) {
--        pending.set(call.id, call.name);
--      }
-+    for (const call of toolCalls) {
-+      pending.set(call.id, call.name);
-     }
+ Rotation is a coordinated operation — peers that haven't received the updated trust list will reject broadcasts from the rotated key until they update.
  
-     return result;
++## Network usage totals
++
++A management gateway that holds the usage-collector key can see anonymous whole-network token
++totals per model (`management.usage`, and a card on the `/management` dashboard). See
++[Anonymous usage totals](/network/usage-reporting) for the key setup and what is collected.
++
+ ## Security Notes
+ 
+ - `keys/node.key` is the management node's only secret. Back it up securely. Anyone with this file can impersonate the node.
 ```
 
-**File**: `src/agents/skills/config.ts` (modified, +20/-26)
+**File**: `docs/network/usage-reporting.md` (added, +97/-0)
 ```diff
-@@ -103,16 +103,14 @@ export function shouldIncludeSkill(params: {
-   }
- 
-   const requiredBins = entry.metadata?.requires?.bins ?? [];
--  if (requiredBins.length > 0) {
--    for (const bin of requiredBins) {
--      if (hasBinary(bin)) {
--        continue;
--      }
--      if (eligibility?.remote?.hasBin?.(bin)) {
--        continue;
--      }
--      return false;
-+  for (const bin of requiredBins) {
-+    if (hasBinary(bin)) {
-+      continue;
-+    }
-+    if (eligibility?.remote?.hasBin?.(bin)) {
-+      continue;
-     }
-+    return false;
-   }
-   const requiredAnyBins = entry.metadata?.requires?.anyBins ?? [];
-   if (requiredAnyBins.length > 0) {
-@@ -125,27 +123,23 @@ export function shouldIncludeSkill(params: {
-   }
- 
-   const requiredEnv = entry.metadata?.requires?.env ?? [];
--  if (requiredEnv.length > 0) {
--    for (const envName of requiredEnv) {
--      if (process.env[envName]) {
--        continue;
--      }
--      if (skillConfig?.env?.[envName]) {
--        continue;
--      }
--      if (skillConfig?.apiKey && entry.metadata?.primaryEnv === envName) {
--        continue;
--      }
--      return false;
-+  for (const envName of requiredEnv) {
-+    if (process.env[envName]) {
-+      continue;
-     }
-+    if (skillConfig?.env?.[envName]) {
-+      continue;
-+    }
-+    if (skillConfig?.apiKey && entry.metadata?.primaryEnv === envName) {
-+      continue;
-+    }
-+    return false;
-   }
- 
-   const requiredConfig = entry.metadata?.requires?.config ?? [];
--  if (requiredConfig.length > 0) {
--    for (const configPath of requiredConfig) {
--      if (!isConfigPathTruthy(config, configPath)) {
--        return false;
--      }
-+  for (const configPath of requiredConfig) {
-+    if (!isConfigPathTruthy(config, configPath)) {
-+      return false;
-     }
-   }
- 
+@@ -0,0 +1,97 @@
++---
++title: "Anonymous Usage Totals"
++summary: "What the network usage report sends, who can read it, and how to turn it off"
++---
++
++# Anonymous Usage Totals
++
++Bitterbot nodes on the P2P mesh share one small statistic with the network management tier:
++how many tokens they used per model. Management nodes add these numbers into whole-network
++totals per model. It is on by default and can be turned off with one setting.
++
++## What is sent
++
++Every six hours a node sends, for each day, provider and model it used since the last report:
++
++- the number of calls
++- input, output, cache-read, cache-write and reasoning token counts
++
++That is all. The report does not contain prompts, replies, tool calls, costs, session or agent
++names, channels, wallet addresses or anything from memory.
++
++Model names are sent only for publicly priced models (for example `anthropic/claude-opus-5-5`).
++Local models, any model Bitterbot has no public price for, and every model of a provider you
++defined or customized under `models.providers` are reported as `local/other` or `other/other`,
++so a private model name never leaves your machine.
++
++Usage from before reporting first ran on a node is never sent.
++
++## Who can read it
++
++The report is encrypted on your machine to the usage-collector public key that ships with the
++release. Only a management gateway holding the matching private key can open it. It travels on
++the mesh telemetry topic, so other peers relay it, but they see ciphertext only.
++
++## What "anonymous" means here
++
++Mesh telemetry is signed, so a management node can see which peer sent a report at the moment
++it arrives. Management nodes use that only to rate-limit senders, in memory. They store
++network totals per day, provider and model, plus a random report id used to drop duplicates.
++No peer id, address or per-node number is written to disk, and the `management.usage` method
++returns totals only.
++
++This is a policy enforced by the management code, not a cryptographic guarantee: you are
++trusting management-node operators to run the published code.
++
++## Turning it off
++
++Any one of these stops a node from sending reports:
++
++```json5
++{
++  p2p: {
++    usageReporting: { enabled: false },
++  },
++}
++```
++
++- `p2p.topics.telemetry: false`
++- `p2p.enabled: false` (leaves the mesh entirely)
++- environment variable `BITTERBOT_USAGE_REPORTING=0`
++
++The local usage ledger ([Usage tracking](/concepts/usage-tracking)) is unaffected either way.
++
++## Limits
++
++- Numbers are self-reported. A modified node can send false numbers or none. Management nodes
++  bound each report (row count, per-field ceiling, one report per peer per hour) but cannot
++  verify it. Treat totals as an estimate, not as billing data.
++- A report is delivered only if a management node holding the key is reachable when it is
++  sent. A node with no mesh peers keeps its numbers and retries at the next interval.
++- Only nodes running a release that includes this feature report.
++- Each management node keeps its own totals. They are not merged across management nodes.
++
++## For management-node operators
++
++Reading reports needs the usage-collector private key at `<keyDir>/usage-collector.json`
++(default `~/.bitterbot/keys/usage-collector.json`) on a gateway running with
++`p2p.nodeTier: "management"`.
++
++```bash
++npx tsx scripts/usage-collector-keygen.ts
++```
++
++The script creates the key if none exists (it never overwrites one) and prints the public key.
++Nodes seal reports to the keys in `DEFAULT_USAGE_COLLECTOR_PUBLIC_KEYS`
++(`src/infra/usage-network-report.ts`) or, when set, to `p2p.usageReporting.collectorPublicKeys`
++(up to four). To let a second management gateway read reports, copy the key file to it over a
++secure channel. If the key is lost, past totals stay in the database but new reports cannot be
++read until a release ships a new public key.
++
++Totals are available from:
++
++- the `management.usage` gateway method (`{ days }`, default 30, max 365), which needs the
++  operator read scope and fails on non-management nodes
++- the **Network Token Usage By Model** card on the management dashboard at `/management`
++
++The relay droplets run the orchestrator only and do not decrypt or store reports.
 ```
 
-**File**: `src/agents/tools/discord-actions-guild.ts` (modified, +15/-3)
+**File**: `scripts/usage-collector-keygen.ts` (added, +34/-0)
 ```diff
-@@ -1,4 +1,8 @@
- import type { AgentToolResult } from "@mariozechner/pi-agent-core";
+@@ -0,0 +1,34 @@
++#!/usr/bin/env npx tsx
++/**
++ * Usage-collector key helper (management gateways only).
++ *
++ * Nodes seal their anonymous usage totals to the collector PUBLIC key; only a management
++ * gateway that holds the PRIVATE key at `<key-dir>/usage-collector.json` can read them.
++ *
++ * Creates the key when none exists (never overwrites) and prints the public key to bundle in
++ * `DEFAULT_USAGE_COLLECTOR_PUBLIC_KEYS` (src/infra/usage-network-report.ts) or to set in
++ * `p2p.usageReporting.collectorPublicKeys`. To let a second management gateway read reports,
++ * copy the key file to its key dir over a secure channel.
++ *
++ * Usage:
++ *   npx tsx scripts/usage-collector-keygen.ts
++ *   npx tsx scripts/usage-collector-keygen.ts --key-dir /path/to/keys
++ */
++import { resolveP2pKeyDir } from "../src/infra/p2p-key-dir.js";
 +import {
-+  GuildScheduledEventEntityType,
-+  GuildScheduledEventPrivacyLevel,
-+} from "discord-api-types/v10";
- import type { DiscordActionConfig } from "../../config/config.js";
- import { getPresence } from "../../discord/monitor/presence-cache.js";
- import {
-@@ -256,16 +260,24 @@ export async function handleDiscordGuildAction(
-       const channelId = readStringParam(params, "channelId");
-       const location = readStringParam(params, "location");
-       const entityTypeRaw = readStringParam(params, "entityType");
--      const entityType = entityTypeRaw === "stage" ? 1 : entityTypeRaw === "external" ? 3 : 2;
-+      const entityType =
-+        entityTypeRaw === "stage"
-+          ? GuildScheduledEventEntityType.StageInstance
-+          : entityTypeRaw === "external"
-+            ? GuildScheduledEventEntityType.External
-+            : GuildScheduledEventEntityType.Voice;
-       const payload = {
-         name,
-         description,
-         scheduled_start_time: startTime,
-         scheduled_end_time: endTime,
-         entity_type: entityType,
-         channel_id: channelId,
--        entity_metadata: entityType === 3 && location ? { location } : undefined,
--        privacy_level: 2,
-+        entity_metadata:
-+          entityType === GuildScheduledEventEntityType.External && location
-+            ? { location }
-+            : undefined,
-+        privacy_level: GuildScheduledEventPrivacyLevel.GuildOnly,
-       };
-       const event = accountId
-         ? await createScheduledEventDiscord(guildId, payload, { accountId })
++  createUsageCollectorKey,
++  loadUsageCollectorKey,
++  usageCollectorKeyPath,
++} from "../src/infra/usage-report-crypto.js";
++
++const args = process.argv.slice(2);
++const idx = args.indexOf("--key-dir");
++const keyDir = resolveP2pKeyDir(idx >= 0 ? args[idx + 1] : undefined);
++const filePath = usageCollectorKeyPath(keyDir);
++
++const existing = loadUsageCollectorKey(filePath);
++const pair = existing ?? createUsageCollectorKey(filePath);
++
++console.log(existing ? `Existing key: ${filePath}` : `Created key:  ${filePath}`);
++console.log(`Public key:   ${pair.publicKeyB64}`);
++console.log("\nKeep the key file private and backed up. Anyone holding it can read usage reports.");
 ```
 
-**File**: `src/agents/tools/shop-tool.ts` (modified, +1/-1)
+**File**: `src/config/schema.defaults.ts` (modified, +1/-0)
 ```diff
-@@ -132,7 +132,7 @@ export function createShopTool(opts: { config?: BitterbotConfig } = {}): AnyAgen
-       } catch (err) {
-         // By name: the class can differ across bundle boundaries.
-         if (err instanceof ShopError || (err instanceof Error && err.name === "ShopError")) {
--          const continueUrl = (err as ShopError).continueUrl;
-+          const continueUrl = (err as { continueUrl?: string }).continueUrl;
-           return jsonResult({
-             ok: false,
-             error: err.message,
+@@ -84,6 +84,7 @@ export const FIELD_DEFAULTS: Record<string, unknown> = {
+   // ---- load-time defaults (defaults.ts) that have no zod default ----
+   // src/config/defaults.ts:504 (applyP2pDefaults).
+   "p2p.enabled": true,
++  "p2p.usageReporting.enabled": true,
+   // src/config/defaults.ts:646 (applyCirclesDefaults).
+   "circles.enabled": true,
+ 
 ```
 
-**File**: `src/canvas-host/server.ts` (modified, +1/-2)
+**File**: `src/config/schema.help.ts` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,6 @@
- import * as fsSync from "node:fs";
- import fs from "node:fs/promises";
- import http, { type IncomingMessage, type Server, type ServerResponse } from "node:http";
--import type { Socket } from "node:net";
- import path from "node:path";
- import type { Duplex } from "node:stream";
- import chokidar from "chokidar";
-@@ -289,7 +288,7 @@ export async function createCanvasHostHandler(
-     if (url.pathname !== CANVAS_WS_PATH) {
-       return false;
-     }
--    wss.handleUpgrade(req, socket as Socket, head, (ws) => {
-+    wss.handleUpgrade(req, socket, head, (ws) => {
-       wss.emit("connection", ws, req);
-     });
-     return true;
+@@ -13,6 +13,8 @@ export const FIELD_HELP: Record<string, string> = {
+     "Capture redacted experience from settled, independently checked acquisition runs when a registered host adapter supplies an extractor. On by default. Held-out runs are excluded; shadow-mode recall requires explicit shadow evaluation. Does not capture ordinary conversations.",
+   "p2p.enabled":
+     "Join the libp2p mesh (skill sharing, circles transport, census). Off = fully local node.",
++  "p2p.usageReporting.enabled":
++    "Share anonymous token totals per public model with the network management tier (encrypted; no content, cost or per-node records). Default on.",
+   "circles.enabled":
+     "Shared agent spaces with end-to-end signed membership. Serves circle verbs over P2P and HTTP.",
+   "circles.sandbox.enabled": "Collaborative canvas sandbox inside circles.",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 - **PR #423** (2026-12-10): chore(deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings (@VGIL77)
 - **PR #422** (2026-12-09): chore(deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown, actions) (@VGIL77)
 - **PR #419** (closed): chore(deps): bump the npm-minor-patch group with 15 updates (@dependabot[bot])
 - **PR #418** (closed): chore(deps): bump sharp from 0.35.5 to 0.35.6 in the native group (@dependabot[bot])
 - **PR #417** (closed): chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in the build-tooling group (@dependabot[bot])
-- **PR #416** (closed): chore(deps-dev): bump rolldown from 1.3.3 to 1.3.4 in the bundler group (@dependabot[bot])
 
 ---
 
@@ -1937,33 +1848,23 @@ updated-d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new 
+## X. network): anonymous whole-network token totals per model for management nodes
 
 **RULE**:
-When implementing operations in `.oxlintrc.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/concepts/usage-tracking.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99e7344f`: deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3abe524`: network): anonymous whole-network token totals per model for management nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.oxlintrc.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/usage-tracking.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    // oxlint 1.96 / tsgolint 7.0.2009 started reporting `void x;` on
-    // non-call expressions. All 19 hits are the deliberate "retained for
-    // API compatibility / mark as used" idiom, no bugs among them.
-    "typescript/no-meaningless-void-operator": "off",
-    {
-      // tsgolint 7.0.2009: tests hand-build partial mocks of classes
-      // (WebClient, IncomingMessage, ChildProcess, ...). Production code
-      // stays under the rule.
-      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.e2e.test.ts"],
-      "rules": {
-        "typescript/no-unsafe-class-instance-assignment": "off"
-      }
-    },
+- The ledger stays on your machine. The one thing derived from it that leaves is an anonymous
+  token count per public model, sent encrypted to the network management tier. See
+  [Anonymous usage totals](/network/usage-reporting) for the details and the off switch.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1973,4 +1874,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99e7344f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3abe524` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T20:06:07.496Z",
+  "last_updated": "2026-12-14T20:21:25.360Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,11 +3678,11 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-S4AW",
+      "id": "CD-X1J2",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "yvgude-lean-ctx-learnings",
+      "source_repo": "sharkdp-bat-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S4AW-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-X1J2-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -147860,6 +147860,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E08A79-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-WQ00",
+      "directive_title": "bar host no longer lays out UIKit while Compose measures",
+      "source_repo": "MohamedRejeb/Calf",
+      "source_commit": "b64a67a7",
+      "staged_file": "11_INBOX/candidate-directives/CD-WQ00-bar-host-no-longer-lays-out-uikit-while-compose-measures.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WT64",
+      "directive_title": "cover reset behavior in known-answer tests",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "1c67628b",
+      "staged_file": "11_INBOX/candidate-directives/CD-WT64-cover-reset-behavior-in-known-answer-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WX90",
+      "directive_title": "Empirical Invariant Guard in ShadowDistributedRouter.js",
+      "source_repo": "lioensky/VCPToolBox",
+      "source_commit": "70ac9cfc",
+      "staged_file": "11_INBOX/candidate-directives/CD-WX90-empirical-invariant-guard-in-shadowdistributedrouter-js.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-WY55",
+      "directive_title": "anonymous whole-network token totals per model for management nodes",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "c3abe524",
+      "staged_file": "11_INBOX/candidate-directives/CD-WY55-anonymous-whole-network-token-totals-per-model-for-management-nodes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D1546B",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D1546B-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-X2W3",
+      "directive_title": "ui): bar host no longer lays out UIKit while Compose measures",
+      "source_repo": "mohamedrejeb-calf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X2W3-ui-bar-host-no-longer-lays-out-uikit-while-compose-measures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-X4O8",
+      "directive_title": "skein: cover reset behavior in known-answer tests",
+      "source_repo": "rustcrypto-hashes-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-X4O8-skein-cover-reset-behavior-in-known-answer-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
     }
   ]
 }

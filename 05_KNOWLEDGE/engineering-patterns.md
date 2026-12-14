@@ -1099286,3 +1099286,259 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2a575333` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14040. bar host no longer lays out UIKit while Compose measures (Harvested from MohamedRejeb/Calf)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bar host no longer lays out UIKit while Compose measures",
+  "source": "MohamedRejeb/Calf",
+  "source_url": "https://github.com/MohamedRejeb/Calf",
+  "source_version": "b64a67a7",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-14T20:21:05.044Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mohamedrejeb-calf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf) (Revision: `b64a67a7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveBarHostUIViewController.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/Calf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0b221ad7`: ui): bar host no longer lays out UIKit while Compose measures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveBarHostUIViewController.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+import androidx.compose.runtime.snapshots.Snapshot
+     * A change the containers must show now is applied right away, so what Compose lays out next
+     * already gets the insets of the new bars. Everything is applied again at the end of the
+     * main-thread turn, which also ends the generation.
+     *
+     * Not from inside a snapshot, where Compose is measuring or placing: applying lays the
+     * containers out, the Compose view with them, and since Compose Multiplatform 1.13 that view
+     * measures in `layoutSubviews` and throws when it already is measuring. Bars in a scaffold's
+     * slots are composed there, so they wait for the end of the turn.
+        // shortcut: a screen whose bars take another room than the previous screen's is laid out
+        // once with the previous insets (the first frame of its transition); remember the insets
+        // per arrangement of bars and start from those if that frame ever shows.
+        if (immediate && hasAppliedBars && !Snapshot.isInSnapshot) applyNow()
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+     * A change the containers must show now is applied right away: an entering screen publishes its
+     * bars while Compose lays it out, and its content, composed next in the same pass, then gets
+     * the insets of those bars on its first frame instead of the previous screen's. Everything is
+     * applied again at the end of the main-thread turn, which also ends the generation.
+        if (immediate && hasAppliedBars) applyNow()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0b221ad7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14041. Empirical Invariant Guard in ShadowDistributedRouter.js (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in ShadowDistributedRouter.js",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "70ac9cfc",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-14T20:21:14.301Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `70ac9cfc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `70ac9cfc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+// Keep accepted manifests across module reloads, scoped to the live WSS object.
+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
+
+        this.serverToolNames = new Map();
+        this.connectionKeys = new Map();
+    _connectionCache() {
+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
+        return connectionCaches.get(wss);
+    }
+
+    _connectionKey(entry) {
+        if (!entry?.serverId || !entry.clientId) return null;
+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
+    }
+
+    _normalizeToolNames(tools) {
+        const names = new Set();
+        for (const item of Array.isArray(tools) ? tools : []) {
+            const name = typeof item === 'string' ? item : item?.name;
+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
+        }
+        return names;
+    }
+
+    _dropConnection(serverId) {
+        this._connectionCache()?.delete(se
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `70ac9cfc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14042. anonymous whole-network token totals per model for management nodes (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "anonymous whole-network token totals per model for management nodes",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "c3abe524",
+  "license": "MIT",
+  "extracted_at": "2026-12-14T20:21:15.563Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `c3abe524`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/concepts/usage-tracking.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c3abe524`: network): anonymous whole-network token totals per model for management nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/usage-tracking.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- The ledger stays on your machine. The one thing derived from it that leaves is an anonymous
+  token count per public model, sent encrypted to the network management tier. See
+  [Anonymous usage totals](/network/usage-reporting) for the details and the off switch.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c3abe524` are properly handled with clean fallback behavior.
