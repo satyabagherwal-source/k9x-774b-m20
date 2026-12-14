@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T22:29:56.843Z",
+  "last_updated": "2026-12-14T22:41:59.690Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-14T21:38:12.565Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-14T21:50:36.193Z",
+      "processed_at": "2026-12-14T22:41:57.988Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-13T11:37:39.854Z",
+      "processed_at": "2026-12-14T22:41:53.330Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1928,7 +1928,7 @@
       "staged_for_review": 1
     },
     "mitmproxy-mitmproxy-learnings.md": {
-      "processed_at": "2026-12-08T05:33:37.275Z",
+      "processed_at": "2026-12-14T22:41:55.497Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4883,7 +4883,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10845,
+  "total_dossiers_evaluated": 10848,
   "total_canonical_promoted": 968,
-  "total_staged_for_review": 8035
+  "total_staged_for_review": 8038
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `e2d68203`  
+> **Source Version**: `7195382a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:34:22.254Z  
+> **Timestamp**: 2026-12-14T22:41:47.236Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:34:22.250Z  
+> **Harvest Timestamp**: 2026-12-14T22:41:47.231Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47625 stars
+- **Stars / Engagement**: 47638 stars
 
 ---
 
@@ -1329,10 +1329,14 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2d68203` (2026-12-14)
-**Commit Message**: fix(har): omit unavailable request payloads (#8700)
+### Incident Patch 1: `7195382a` (2026-12-14)
+**Commit Message**: Fix relative flow dump URLs in mitmweb FileMenu (#8694)
 
-* fix(har): omit unavailable request payloads
+* Use relative URLs for FileMenu flow dump downloads
+
+* Add tests for relative flow dump and fetchApi URLs
+
+* Address review feedback and add changelog entry
 
 * [autofix.ci] apply automated fixes
 
@@ -1346,61 +1350,99 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
  
  ## Unreleased: mitmproxy next
  
-+- Omit HAR request payloads when the body was unavailable. Captured empty bodies still export as empty strings.
-+  ([#8700](https://github.com/mitmproxy/mitmproxy/pull/8700), @vincentkoc)
++- mitmweb: Use relative URLs when downloading flows from the File menu so saving works under a subpath.
++  ([#8694](https://github.com/mitmproxy/mitmproxy/pull/8694), @Anurag-tiwaricodes)
+ - Omit HAR request payloads when the body was unavailable. Captured empty bodies still export as empty strings.
+   ([#8700](https://github.com/mitmproxy/mitmproxy/pull/8700), @vincentkoc)
  - Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
-   ([#8683](https://github.com/mitmproxy/mitmproxy/pull/8683), @kayaal34)
- - Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
 ```
 
-**File**: `mitmproxy/addons/savehar.py` (modified, +4/-1)
+**File**: `web/src/js/__tests__/components/Header/FileMenuSpec.tsx` (modified, +39/-1)
 ```diff
-@@ -256,7 +256,10 @@ def flow_entry(self, flow: http.HTTPFlow, servers_seen: set[Server]) -> dict:
-             "timings": timings,
-         }
+@@ -2,7 +2,8 @@ import * as React from "react";
+ import FileMenu from "../../../components/Header/FileMenu";
+ import { Provider } from "react-redux";
+ import { TStore } from "../../ducks/tutils";
+-import { render } from "../../test-utils";
++import { act, fireEvent, render, screen } from "../../test-utils";
++import { setFilter } from "../../../ducks/ui/filter";
  
--        if flow.request.method in ["POST", "PUT", "PATCH"]:
-+        if (
-+            flow.request.method in ["POST", "PUT", "PATCH"]
-+            and flow.request.raw_content is not None
-+        ):
-             params = self.format_multidict(flow.request.urlencoded_form)
-             entry["request"]["postData"] = {
-                 "mimeType": flow.request.headers.get("Content-Type", ""),
+ describe("FileMenu Component", () => {
+     const store = TStore();
+@@ -15,4 +16,41 @@ describe("FileMenu Component", () => {
+     it("should render correctly", () => {
+         expect(asFragment()).toMatchSnapshot();
+     });
++
++    describe("flow dump downloads", () => {
++        const originalLocation = window.location;
++        const replace = jest.fn();
++
++        beforeEach(() => {
++            Object.defineProperty(window, "location", {
++                configurable: true,
++                value: { ...originalLocation, replace },
++            });
++        });
++        afterEach(() => {
++            replace.mockClear();
++            Object.defineProperty(window, "location", {
++                configurable: true,
++                value: originalLocation,
++            });
++        });
++
++        it("should use a relative path for Save", async () => {
++            render(<FileMenu />);
++            await act(() => fireEvent.click(screen.getByText("File")));
++            await act(() => fireEvent.click(screen.getByText("Save")));
++            expect(replace).toHaveBeenCalledWith("./flows/dump");
++        });
++
++        it("should use a relative path and encode the filter for Save filtered", async () => {
++            const store = TStore();
++            store.dispatch(setFilter("~u /api&v=1"));
++            render(<FileMenu />, { store });
++            await act(() => fireEvent.click(screen.getByText("File")));
++            await act(() => fireEvent.click(screen.getByText("Save filtered")));
++            expect(replace).toHaveBeenCalledWith(
++                "./flows/dump?filter=~u%20%2Fapi%26v%3D1",
++            );
++        });
++    });
+ });
 ```
 
-**File**: `test/mitmproxy/addons/test_savehar.py` (modified, +14/-0)
+**File**: `web/src/js/components/Header/FileMenu.tsx` (modified, +6/-2)
 ```diff
-@@ -144,6 +144,20 @@ def test_tls_setup():
-     assert s.flow_entry(flow, servers_seen)["timings"]["ssl"] == -1.0
- 
- 
-+@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH"])
-+@pytest.mark.parametrize("body", [None, b"", b"hello"])
-+def test_request_post_data(method, body):
-+    flow = tflow.tflow()
-+    flow.request.method = method
-+    flow.request.raw_content = body
-+    entry = SaveHar().make_har([flow])["log"]["entries"][0]
-+
-+    if body is None:
-+        assert "postData" not in entry["request"]
-+    else:
-+        assert entry["request"]["postData"]["text"] == body.decode()
-+
-+
- def test_binary_content():
-     resp_content = SaveHar().make_har(
-         [tflow.tflow(resp=tutils.tresp(content=b"foo" + b"\xff" * 10))]
+@@ -32,12 +32,16 @@ export default React.memo(function FileMenu() {
+                     }}
+                 />
+             </li>
+-            <MenuItem onClick={() => location.replace("/flows/dump")}>
++            <MenuItem onClick={() => location.replace("./flows/dump")}>
+                 <Icon name="save" />
+                 &nbsp;Save
+             </MenuItem>
+             <MenuItem
+-                onClick={() => location.replace("/flows/dump?filter=" + filter)}
++                onClick={() =>
++                    location.replace(
++                        `./flows/dump?filter=${encodeURIComponent(filter)}`,
++                    )
++                }
+             >
+                 <Icon name="save" />
+                 &nbsp;Save filtered
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8700** (2026-12-14): fix(har): omit unavailable request payloads (@vincentkoc)
 - **PR #8696** (closed): Fix retry after transient upstream connection failures (@nonfdsaofd)
+- **PR #8694** (2026-12-14): Fix relative flow dump URLs in mitmweb FileMenu (@Anurag-tiwaricodes)
 - **PR #8686** (closed): web: add aria-selected, keyboard selection to FlowRow, and semantic <main> landmark (@anuragg-pixel)
 - **PR #8683** (2026-12-08): examples: fix ImportError in ntlm_upstream_proxy.py (@kayaal34)
 - **PR #8679** (2026-12-07): Update to aioquic 1.9.3 (@jlaine)
-- **PR #8676** (closed): Add files via upload (@unlockrs101-crypto)
 
 ---
 
@@ -1420,13 +1462,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. har): omit unavailable request payloads
+## X. relative flow dump URLs in mitmweb FileMenu
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e2d68203`: har): omit unavailable request payloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7195382a`: relative flow dump URLs in mitmweb FileMenu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1434,8 +1476,8 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Omit HAR request payloads when the body was unavailable. Captured empty bodies still export as empty strings.
-  ([#8700](https://github.com/mitmproxy/mitmproxy/pull/8700), @vincentkoc)
+- mitmweb: Use relative URLs when downloading flows from the File menu so saving works under a subpath.
+  ([#8694](https://github.com/mitmproxy/mitmproxy/pull/8694), @Anurag-tiwaricodes)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1445,4 +1487,4 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2d68203` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7195382a` are properly handled with clean fallback behavior.

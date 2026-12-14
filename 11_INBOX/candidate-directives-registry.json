@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T22:29:56.063Z",
+  "last_updated": "2026-12-14T22:41:58.643Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-3TT8",
+      "id": "CD-XVUA",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3TT8-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XVUA-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
@@ -148403,6 +148403,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'invalidate': candidate forbids action ('never invalidate') while canonical Rule CANON-001 prescribes it ('always validate'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
       "date_staged": "2026-12-14",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-XSKM",
+      "directive_title": "Add mirrord guides for GitLab CI and Jenkins",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XSKM-add-mirrord-guides-for-gitlab-ci-and-jenkins.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XUJ7",
+      "directive_title": "relative flow dump URLs in mitmweb FileMenu",
+      "source_repo": "mitmproxy-mitmproxy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XUJ7-relative-flow-dump-urls-in-mitmweb-filemenu.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-2A68E6",
+      "directive_title": "Add mirrord guides for GitLab CI and Jenkins",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "metalbear-co-mirrord",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A68E6-add-mirrord-guides-for-gitlab-ci-and-jen.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-302E24",
+      "directive_title": "relative flow dump URLs in mitmweb FileMenu",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mitmproxy-mitmproxy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-302E24-relative-flow-dump-urls-in-mitmweb-filem.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-F3410B",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F3410B-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-14"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T22:29:56.613Z",
+  "last_updated": "2026-12-14T22:41:59.408Z",
   "total_verified_learnings": 9319,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35700,
+  "total_items": 35704,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "e2d68203",
-      "content_hash": "89e05bc33db0fa4d86c1decce53d0753fcbeefbfd8044f981fda6006cb002ca4",
+      "source_version": "7195382a",
+      "content_hash": "b8402ddc5df96ea03d178cda8802d7629220b353457affe5737de470fb417e41",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T15:34:24.451Z"
+      "persisted_at": "2026-12-14T22:41:49.847Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "e2d68203",
-      "content_hash": "49fef13b49575d910c084cd847e8256dd865b809f026717ec319d6378387f814",
+      "source_version": "7195382a",
+      "content_hash": "c835159f634216353866736312a1735bbc5a5cfe7b7fe3dbddddf529b71c993e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T15:34:24.711Z"
+      "persisted_at": "2026-12-14T22:41:50.242Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -112719,9 +112719,9 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "983188e68a5f08767326aaf11eb48ca86f7b684bf7a5a2f10f389babd297e4ed",
+      "content_hash": "2bf634e1d33240a3cff6f704a5681404cf3011c4f787379becd7bd317180ea69",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T05:33:38.478Z"
+      "persisted_at": "2026-12-14T22:41:57.336Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings",
@@ -112743,9 +112743,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy-mitmproxy-learnings",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc586985d4144e436ca9666d64e0af93d7faff3e9ed2bb384f518beae6815e32",
+      "content_hash": "11894d8927c3b6d07371e52144abf148e86dff87d45abcf1e456bc02481eaee2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:33:38.777Z"
+      "persisted_at": "2026-12-14T22:41:57.655Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -222034,9 +222034,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "20feed0e2ae7adfe4f72951e6923be1af99e9d0e03bcc4d7e5913407937751b4",
+      "content_hash": "d0776ac89400b06b3ae5ef6617cdbd8bf0b3e01553a200a58d64ebf728f2fb73",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T21:50:37.044Z"
+      "persisted_at": "2026-12-14T22:41:59.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222046,9 +222046,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0adb891c0f0947b6c537483eab66551028ae1b7519459742af56c9684ccf682",
+      "content_hash": "d357a5c78ded137d36882afa8f9b33f09118406f6d353d7ef03cdaa350b74d1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:50:37.311Z"
+      "persisted_at": "2026-12-14T22:41:59.408Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -229293,8 +229293,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "e2d68203",
-      "content_hash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
+      "source_version": "7195382a",
+      "content_hash": "0c2a6b06b38b5b80258215eb7559b57187e42fc2ee5120595bb0781fd7b6e4c0",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -229347,6 +229347,11 @@
           "number": 14010,
           "title": "omit unavailable request payloads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14060,
+          "title": "relative flow dump URLs in mitmweb FileMenu",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229354,7 +229359,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T15:34:23.354Z",
+      "verified_at": "2026-12-14T22:41:48.594Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253745,8 +253750,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "29e07bb4",
-      "content_hash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
+      "source_version": "6c52343d",
+      "content_hash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -253869,6 +253874,11 @@
           "number": 13858,
           "title": "look up workloads the way each service's session connects (INT-1335)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14059,
+          "title": "Add mirrord guides for GitLab CI and Jenkins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253876,7 +253886,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T11:37:28.772Z",
+      "verified_at": "2026-12-14T22:41:38.506Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253918,10 +253928,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "29e07bb4",
-      "content_hash": "6af626a1a605601a9c1097854ae85589ad89e8c00d36726a24cbf9ada050967d",
+      "source_version": "6c52343d",
+      "content_hash": "d780862200adc88f97fef170869439a091400a8479cea325123a096f07ce10b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:37:29.777Z"
+      "persisted_at": "2026-12-14T22:41:39.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -253930,10 +253940,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "29e07bb4",
-      "content_hash": "250d9c036158b284c188a08063526244cdfb1d6eff82dae0e9b1b99ce3d69214",
+      "source_version": "6c52343d",
+      "content_hash": "87f2d4d680a52e3cc97d0ed23ad9c9868596bc29398df950fecde782b38fc396",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:37:30.027Z"
+      "persisted_at": "2026-12-14T22:41:40.283Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -254104,9 +254114,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "7643f1f698f17934082b8dda3dcbbb2da286767937b12cfee3516d5275a39c86",
+      "content_hash": "588715782f17f9f2ef9762d5b8aa03103f41e9e861c00e37bcffda3868fd613c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:37:40.883Z"
+      "persisted_at": "2026-12-14T22:41:54.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -254116,9 +254126,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "6de978916fa1b90280adb0d47d474039e7bc6f14c2d93e8ec9f315ce940e1f2d",
+      "content_hash": "a97271a168408f00f2b803174b94a784719b2074e0c2d0e06a6fbe88ced85899",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:37:41.229Z"
+      "persisted_at": "2026-12-14T22:41:55.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -477081,13 +477091,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3TT8-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XVUA-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f008b64508438c398fe0f4e824674c51cb92743a14b55c9e419108332f6bcce7",
+      "content_hash": "2b9787165f89b878efac7d9943e54269e6830fca95b7d542612e9044ffa611fb",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T21:50:36.717Z"
+      "persisted_at": "2026-12-14T22:41:58.643Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -499249,6 +499259,58 @@
       "content_hash": "a463dda594a6f8a599077dfc0581e6aba716c2c178a45318d08701ff20df19d3",
       "domain_letter": "G",
       "persisted_at": "2026-12-14T22:29:56.063Z"
+    },
+    "rule-14059": {
+      "learning_id": "rule-14059",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14059,
+      "title": "Add mirrord guides for GitLab CI and Jenkins",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "6c52343d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T22:41:38.506Z"
+    },
+    "candidate_directive-add-mirrord-guides-for-gitlab-ci-and-jenkins": {
+      "item_id": "candidate_directive-add-mirrord-guides-for-gitlab-ci-and-jenkins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XSKM-add-mirrord-guides-for-gitlab-ci-and-jenkins.md",
+      "title": "Add mirrord guides for GitLab CI and Jenkins",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "34d3ef332e5ff6b62f9458cf10d7f798ea5d7bd353479893c8c5a7780b1691c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T22:41:54.407Z"
+    },
+    "rule-14060": {
+      "learning_id": "rule-14060",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14060,
+      "title": "relative flow dump URLs in mitmweb FileMenu",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "7195382a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T22:41:48.594Z"
+    },
+    "candidate_directive-relative-flow-dump-urls-in-mitmweb-filemenu": {
+      "item_id": "candidate_directive-relative-flow-dump-urls-in-mitmweb-filemenu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XUJ7-relative-flow-dump-urls-in-mitmweb-filemenu.md",
+      "title": "relative flow dump URLs in mitmweb FileMenu",
+      "repository": "mitmproxy-mitmproxy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19320b7db430123a3e4a1df45dca638ba1f87ec1a1317cc3da78c7424c45b1f9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-14T22:41:56.952Z"
     }
   },
   "ai-builder-brain": {

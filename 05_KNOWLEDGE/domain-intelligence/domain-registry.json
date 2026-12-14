@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T22:29:56.354Z",
+  "last_updated": "2026-12-14T22:41:59.093Z",
   "total_records": 4096,
   "domains": {
     "A": {
@@ -10088,8 +10088,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "89e05bc33db0fa4d86c1decce53d0753fcbeefbfd8044f981fda6006cb002ca4",
-      "created_at": "2026-12-14T15:34:24.451Z"
+      "content_hash": "b8402ddc5df96ea03d178cda8802d7629220b353457affe5737de470fb417e41",
+      "created_at": "2026-12-14T22:41:49.847Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -10166,8 +10166,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "983188e68a5f08767326aaf11eb48ca86f7b684bf7a5a2f10f389babd297e4ed",
-      "created_at": "2026-12-08T05:33:38.478Z"
+      "content_hash": "2bf634e1d33240a3cff6f704a5681404cf3011c4f787379becd7bd317180ea69",
+      "created_at": "2026-12-14T22:41:57.336Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -13487,8 +13487,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "20feed0e2ae7adfe4f72951e6923be1af99e9d0e03bcc4d7e5913407937751b4",
-      "created_at": "2026-12-14T21:50:37.044Z"
+      "content_hash": "d0776ac89400b06b3ae5ef6617cdbd8bf0b3e01553a200a58d64ebf728f2fb73",
+      "created_at": "2026-12-14T22:41:59.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -21085,8 +21085,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "6af626a1a605601a9c1097854ae85589ad89e8c00d36726a24cbf9ada050967d",
-      "created_at": "2026-12-13T11:37:29.777Z"
+      "content_hash": "d780862200adc88f97fef170869439a091400a8479cea325123a096f07ce10b0",
+      "created_at": "2026-12-14T22:41:39.893Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21112,8 +21112,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "7643f1f698f17934082b8dda3dcbbb2da286767937b12cfee3516d5275a39c86",
-      "created_at": "2026-12-13T11:37:40.883Z"
+      "content_hash": "588715782f17f9f2ef9762d5b8aa03103f41e9e861c00e37bcffda3868fd613c",
+      "created_at": "2026-12-14T22:41:54.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",

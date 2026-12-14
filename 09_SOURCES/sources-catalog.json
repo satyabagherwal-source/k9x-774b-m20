@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "29e07bb4",
+    "sourceVersion": "6c52343d",
     "license": "MIT",
-    "contentHash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
-    "lastHarvestedAt": "2026-12-13T11:37:29.065Z",
+    "contentHash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
+    "lastHarvestedAt": "2026-12-14T22:41:39.021Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "e2d68203",
+    "sourceVersion": "7195382a",
     "license": "MIT",
-    "contentHash": "295ec236c9ac9bb46877618c32423d2dd12523235856d806be57f4e07c69604f",
-    "lastHarvestedAt": "2026-12-14T15:34:23.749Z",
+    "contentHash": "0c2a6b06b38b5b80258215eb7559b57187e42fc2ee5120595bb0781fd7b6e4c0",
+    "lastHarvestedAt": "2026-12-14T22:41:49.041Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {

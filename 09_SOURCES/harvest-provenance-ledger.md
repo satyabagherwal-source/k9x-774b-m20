@@ -19026,3 +19026,5 @@ Every entry in this ledger must capture:
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `f6491675` | Multi-dimensional audit evidence | 2026-12-14T22:29:42.298Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `aa0c2a95` | Multi-dimensional audit evidence | 2026-12-14T22:29:43.771Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fc92c858` | Multi-dimensional audit evidence | 2026-12-14T22:29:47.533Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `6c52343d` | Multi-dimensional audit evidence | 2026-12-14T22:41:39.021Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `7195382a` | Multi-dimensional audit evidence | 2026-12-14T22:41:49.041Z |

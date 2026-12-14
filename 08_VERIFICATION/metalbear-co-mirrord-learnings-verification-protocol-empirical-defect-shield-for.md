@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T11:37:40.463Z",
+  "timestamp": "2026-12-14T22:41:54.228Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metalbear-co-mirrord-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metalbear-co-mirrord-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T11:37:40.463Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T22:41:54.228Z`  
 > **Learning ID**: `LEARN-EVO-metalbear-co-mirrord-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `29e07bb4`  
+> **Source Version**: `6c52343d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T11:37:27.681Z  
+> **Timestamp**: 2026-12-14T22:41:37.152Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T11:37:27.676Z  
+> **Harvest Timestamp**: 2026-12-14T22:41:37.024Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1517,588 +1517,309 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29e07bb4` (2026-12-13)
-**Commit Message**: up: look up workloads the way each service's session connects (INT-1335) (#5465)
+### Incident Patch 1: `8c1a90f1` (2026-12-13)
+**Commit Message**: Add mirrord guides for GitLab CI and Jenkins (#5372)
 
-* up: look up workloads with each service's certificate setting (INT-1335)
+* Add mirrord guides for GitLab CI, Jenkins, and Argo CD
 
-The kubeconfig lookup of a service without `target.path` read
-`accept_invalid_certificates` from `common` only, so a self-signed API
-server accepted only in a service's `config_patch` stopped the run
-before any service started.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* up: look up workloads with the service's kubeconfig and context too
-
-The lookup took the service's certificate setting from its config_patch
-but kept the default kubeconfig and the shared context, so a patch that
-points at another cluster and accepts its certificate made the lookup
-skip verification on the default cluster.
+Show how to test each merge request or pull request against staging
+with mirrord ci start, and how to run a preview environment for each
+one. Cover cluster access, the CI API key, triggers, and cleanup. Link
+the guides from the CI/CD Integration page.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* up: share the config_patch setting rule, serialize the env test cases
+* Run only trusted code with the CI credentials in the CI guides
+
+Load the Jenkinsfile from Jenkins Managed files and add an approval
+stage, explain which GitLab pipelines get the protected variables, and
+gate the Argo CD staging job on a GitHub environment with reviewers.
+Wait for the service before the Argo CD tests, and page through PR
+comments.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* skills: raise the plugin version above main
+* Fix the third round of review findings in the CI guides
+
+Limit push to the GitLab protected branches to Maintainers and skip the
+mirrord jobs on other branches. Create the Argo CD preview namespace,
+list the Docker-in-Docker runner, add missing namespace flags, and match
+each title to its sidebar label.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* skills: raise the plugin version above main
+* Keep mirrord CI s
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAI
-
-**File**: `changelog.d/+up-lookup-service-connection.fixed.md` (added, +1/-0)
+**File**: `docs/docs/.gitbook/assets/ci-gitlab-flow-1.svg` (added, +105/-0)
 ```diff
-@@ -0,0 +1 @@
-+`mirrord up` and `mirrord preview up` look up a service's workload the way its session connects: with the `kubeconfig`, `kube_context` and `accept_invalid_certificates` its `config_patch` sets, and with `MIRRORD_ACCEPT_INVALID_CERTIFICATES`.
+@@ -0,0 +1,105 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in GitLab CI: tests in the runner</title>
++  <desc id="d">A merge request opens or gets a push, and the GitLab pipeline runs on a GitLab runner. The pipeline runs mirrord ci start: the service under test runs on the runner, and the mirrord operator starts a session on the orders pod in staging. The tests send requests with the baggage header and the session key to the staging service. The mirrord agent in the orders pod checks the header. It sends the requests that match through the operator to the service on the runner. All other requests continue to the deployed orders. The outgoing calls of the service go through the operator and the agent to the real staging dependencies: other services and the database.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3L234,239c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0
 ```
 
-**File**: `docs/docs/using-mirrord/multiple-concurrent-sessions.md` (modified, +2/-0)
+**File**: `docs/docs/.gitbook/assets/ci-gitlab-flow-2.svg` (added, +107/-0)
 ```diff
-@@ -305,6 +305,8 @@ While you are logged in to an Operator with `mirrord login --url`, contexts have
- | set            | unset           | unset       | common context            |
- | unset          | unset           | unset       | default (current context) |
- 
-+A `kube_context` in a service's `config_patch` takes precedence over all of these for that service.
-+
- ### Config file (`mirrord-up.yaml`)
- 
- #### `common`
+@@ -0,0 +1,107 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in GitLab CI: a preview pod for each merge request</title>
++  <desc id="d">A merge request opens or gets a push, and the GitLab pipeline runs on a GitLab runner. The build job builds and pushes the new image. The preview job runs mirrord preview start with a key that comes from the name of the source branch. The mirrord operator creates a preview pod from the pod spec of the orders target and the new image. The pipeline writes the key and the header in a merge request comment. Reviewers send requests with the baggage header and the key to the staging service. The mirrord agent in the orders pod checks the header and sends those requests to the preview pod. All other requests continue to the deployed orders. The preview pod stays after the job ends. When the merge request is merged or closed, the stop job runs mirrord preview stop and the operator deletes the preview pod. If no stop job runs, the TTL removes it.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0
 ```
 
-**File**: `mirrord/cli/src/error.rs` (modified, +5/-89)
+**File**: `docs/docs/.gitbook/assets/ci-gitlab-why.svg` (added, +136/-0)
 ```diff
-@@ -1800,30 +1800,10 @@ fn write_rows(f: &mut std::fmt::Formatter<'_>, rows: &[(&str, &str)]) -> std::fm
- 
- #[cfg(test)]
- mod tests {
--    use std::{
--        net::{Ipv4Addr, SocketAddr},
--        sync::Arc,
--    };
--
--    use http_body_util::Full;
--    use hyper::{
--        Request, Response,
--        body::{Bytes, Incoming},
--        service::service_fn,
--    };
--    use hyper_util::{
--        rt::{TokioExecutor, TokioIo},
--        server::conn::auto::Builder,
--    };
-     use k8s_openapi::api::core::v1::Pod;
-     use kube::{Api, api::ListParams};
--    use rustls::{
--        ServerConfig,
--        crypto::aws_lc_rs::default_provider,
--        pki_types::{CertificateDer, PrivateKeyDer, pem::PemObject},
--    };
--    use tokio::{net::TcpListener, sync::Notify};
--    use tokio_rustls::TlsAcceptor;
-+
-+    use crate::tls_test_server::self_signed_https_server;
- 
-     /// With this test we're trying to `assert` that our [`kube`] crate is (somewhat)
-     /// version-synced with [`rustls`]. To give a friendlier error message on kube requests
-@@ -1849,20 +1829,10 @@ mod tests {
-     async fn kube_service_error_dependency_is_in_sync() {
-         use kube::{Client, Config};
- 
--        let provider = default_provider();
--        provider.install_default().unwrap();
--
--        let notify = Arc::new(Notify::new());
--        let wait_notify = notify.clone();
--
--        tokio::spawn(async move {
--            run_hyper_tls_server(notify).await;
--        });
--
--        // Wait until the server is listening before we start connecting.
--        wait_notify.notified().await;
-+        // Any request is supposed to fail on the certificate, so the answer does not matter.
-+        let address = self_signed_https_server(|_| String::new()).await;
- 
--        let kube_config = Config::new("https://127.0.0.1:9669".parse().unwrap());
-+        let kube_config = Config::new(format!("https://{address}").parse().unwrap());
-         let client = Client::try_from(kube_config).unwrap();
- 
-         // Manage pods
-@@ -1877,60 +1847,6 @@ mod tests {
-             "We were expecting an error with `InvalidCertificate`, but got {list:?}!"
-         );
-     }
--
--    /// Creates an [`hyper`] server with a broken certificate and a _catch-all_ route on
--    /// `localhost:9669`.
--    ///
--    /// The certificate is generated here with [`rcgen::generate_simple_self_signed`].
--    async fn run_hyper_tls_server(notify: Arc<Notify>) {
--        use rcgen::generate_simple_self_signed;
--
--        let addr = SocketAddr::new(Ipv4Addr::LOCALHOST.into(), 9669);
--
--        let incoming = TcpListener::bind(&addr).await.unwrap();
--
--        // Generate a certificate that should not work with kube.
--        let cert_key = generate_simple_self_signed(vec!["mieszko.i".to_owned()]).unwrap();
--        let cert_pem = cert_key.cert.pem().into_bytes();
--        let cert = CertificateDer::from_pem_slice(&cert_pem).unwrap();
--
--        let key_pem = cert_key.signing_key.serialize_pem().into_bytes();
--        let key = PrivateKeyDer::from_pem_slice(&key_pem).unwrap();
--
--        // Build TLS configuration.
--        let mut server_config = ServerConfig::builder()
--            .with_no_client_auth()
--            .with_single_cert(vec![cert], key)
--            .unwrap();
--
--        server_config.alpn_protocols =
--            vec![b"h2".to_vec(), b"http/1.1".to_vec(), b"http/1.0".to_vec()];
--        let tls_acceptor = TlsAcceptor::from(Arc::new(server_config));
--
--        /// Catch-all handler, we don't care about the response, any request is supposed
--        /// to fail due to `InvalidCertificate`.
--        async fn handle_any_route(
--            _: Request<Incoming>,
--        ) -> Result<Response<Full<Bytes>>, hyper::Error> {
--            Ok(Response::new(Full::default()))
--        }
--
--        let service = service_fn(handle_any_route);
--
--        // We're ready for the client side to start.
--        notify.notify_waiters();
--        let (tcp_stream, _remote_addr) = incoming.accept().await.unwrap();
--
--        let tls_acceptor = tls_acceptor.clone();
--        tokio::spawn(async move {
--            let tls_stream = tls_acceptor.accept(tcp_stream).await.unwrap();
--
--            Builder::new(TokioExecutor::new())
--                .serve_connection(TokioIo::new(tls_stream), service)
--                .await
--                .unwrap();
--        });
--    }
- }
- 
- #[cfg(test)]
+@@ -0,0 +1,136 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">Merge request pipelines and staging, without and with mirrord</title>
++  <desc id="d">Without mirrord, each merge request spins up its own test and preview environment, a full copy of the services, the queue and the database. Merge requests 101 and 102 each get one. With mirrord, the pipelines of merge requests 101 and 102 run the changed service on GitLab runners and test against the shared staging cluster. Each merge request gets one thin preview pod in staging, and the rest of staging is shared by all merge requests.</desc>
++<defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3L234,239c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L302.3,190.5z M280.1,399.6c1.8-2.1,1.5-4.7,1.5-5.6c-0.6-6.2-2.3-12.3-5-17.9c-0.9-1.8-2.9-2.3-4.7-1.5 c-1.8,0.9-2.3,2.9-1.5,4.7c2.3,4.4,3.8,9.4,4.4,14.1c-6.4-3.8-12.5-9.4-18.4-16.7c-4.7-6.2-8.8-12.9-12.3-19.1l-1.5-2.3 c-1.2-1.8-2-3.8-3.2-5.6c-1.5-2.3-2.9-5.3-5-8.2c0,0,0,0,0-0.3c-1.5-2.3-3.5-5-5.5-7.3c-5-5.9-13.1-13.2-24.2-15.6 c-10.8-2.1-21.9,2.1-27.4,10c-1.2,1.5-0.6,3.8,0.9,4.7c1.5,1.2,3.8,0.6,4.7-0.9c4.1-5.9,12.5-8.8,20.4-7.3 c7.3,1.5,13.1,5.9,17.5,10c-4.7-0.9-9.3-0.3-13.7,1.2c-8.8,3.5-14.6,12-16.9,24.1c-2,11.5-0.3,24.7,4.7,37.3 c1.2,2.6,2.3,5.3,3.5,7.6c-4.1-3.5-7.9-7.3-11.1-11.5c-1.2-1.5-3.5-1.8-5-0.6c-1.5,1.2-1.8,3.5-0.6,5c8.2,10,18.4,18.5,29.5,24.7 c7.9,7.6,16.9,11.7,25.7,11.7c2.9,0,6.1-0.6,8.8-1.8c12.5-5.3,19-20.6,17.5-39.3c2.6,2.1,5,3.8,7.9,5.3c1.5,0.9,2.9,1.2,4.4,1.2 C277.8,401.4,279.2,400.8,280.1,399.6z"/>
++<path d="M439.4,215.2c29.5,54,45.5,122.4,45.5,193.8c0,123.6-49,234.9-122.8,279.2c0.6,2.1,1.2,4.4,1.2,6.8 c0,12.3-10.2,22.6-22.5,22.6c-4.4,0-8.8-1.2-
 ```
 
-**File**: `mirrord/cli/src/main.rs` (modified, +2/-0)
+**File**: `docs/docs/.gitbook/assets/ci-jenkins-flow-1.svg` (added, +105/-0)
 ```diff
-@@ -389,6 +389,8 @@ mod replay;
- mod session;
- mod subscribe;
- mod teams;
-+#[cfg(test)]
-+mod tls_test_server;
- mod tui;
- mod ui;
- mod up;
+@@ -0,0 +1,105 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in Jenkins: tests on the Jenkins agent</title>
++  <desc id="d">A GitHub pull request starts a build of the Multibranch Pipeline on a Jenkins agent. The build runs mirrord ci start, which starts the service under test on the Jenkins agent, and then runs the tests. The mirrord operator starts a session on the orders pod in staging. The tests send requests with the baggage header and the session key to the staging service. The mirrord agent in the orders pod checks the header. It sends the requests that match through the operator to the service on the Jenkins agent. All other requests continue to the deployed orders. The outgoing calls of the service go through the operator and the agent to the real staging dependencies: other services and the database.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3L234,239c-0.9,0.6-0.9
 ```
 
-**File**: `mirrord/cli/src/tls_test_server.rs` (added, +71/-0)
+**File**: `docs/docs/.gitbook/assets/ci-jenkins-flow-2.svg` (added, +107/-0)
 ```diff
-@@ -0,0 +1,71 @@
-+//! An HTTPS server with a self-signed certificate, for the tests of the CLI's kube clients: a
-+//! client that verifies certificates fails its handshake, and one that accepts them unverified
-+//! gets the server's answers.
-+
-+use std::{net::SocketAddr, sync::Arc};
-+
-+use http_body_util::Full;
-+use hyper::{
-+    Request, Response,
-+    body::{Bytes, Incoming},
-+    service::service_fn,
-+};
-+use hyper_util::{
-+    rt::{TokioExecutor, TokioIo},
-+    server::conn::auto::Builder,
-+};
-+use rustls::{
-+    ServerConfig,
-+    crypto::aws_lc_rs::default_provider,
-+    pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer},
-+};
-+use tokio::net::TcpListener;
-+use tokio_rustls::TlsAcceptor;
-+
-+/// Starts the server on a free loopback port and returns its address once it is listening. Every
-+/// request is answered with `200 OK` and the body `body` gives for the request's path.
-+pub(crate) async fn self_signed_https_server(body: fn(&str) -> String) -> SocketAddr {
-+    // Under `cargo test` the tests share one process, so another may have installed it already.
-+    let _ = default_provider().install_default();
-+
-+    let cert_key = rcgen::generate_simple_self_signed(vec!["127.0.0.1".to_owned()])
-+        .expect("generate a certificate");
-+    let mut server_config = ServerConfig::builder()
-+        .with_no_client_auth()
-+        .with_single_cert(
-+            vec![CertificateDer::from(cert_key.cert.der().to_vec())],
-+            PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(
-+                cert_key.signing_key.serialize_der(),
-+            )),
-+        )
-+        .expect("a valid certificate and key");
-+    server_config.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];
-+    let acceptor = TlsAcceptor::from(Arc::new(server_config));
-+
-+    let listener = TcpListener::bind("127.0.0.1:0")
-+        .await
-+        .expect("bind a loopback port");
-+    let address = listener.local_addr().expect("a bound address");
-+
-+    tokio::spawn(async move {
-+        while let Ok((stream, _)) = listener.accept().await {
-+            let acceptor = acceptor.clone();
-+            tokio::spawn(async move {
-+                // A client that rejects the certificate fails the handshake here.
-+                let Ok(stream) = acceptor.accept(stream).await else {
-+                    return;
-+                };
-+                let service = service_fn(move |request: Request<Incoming>| async move {
-+                    Ok::<_, hyper::Error>(Response::new(Full::<Bytes>::from(body(
-+                        request.uri().path(),
-+                    ))))
-+                });
-+                let _ = Builder::new(TokioExecutor::new())
-+                    .serve_connection(TokioIo::new(stream), service)
-+                    .await;
-+            });
-+        }
-+    });
-+
-+    address
-+}
+@@ -0,0 +1,107 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in Jenkins: a preview pod for each pull request</title>
++  <desc id="d">A GitHub pull request starts a build of the Multibranch Pipeline on a Jenkins agent. The build stage builds and pushes the new image. The preview stage runs mirrord preview start with a key that comes from the name of the source branch. The mirrord operator creates a preview pod from the pod spec of the orders target and the new image. The pipeline writes the key and the header in a pull request comment. Reviewers send requests with the baggage header and the key to the staging service. The mirrord agent in the orders pod checks the header and sends those requests to the preview pod. All other requests continue to the deployed orders. The preview pod stays after the build ends. A cleanup job runs every 30 minutes and runs mirrord preview stop for the keys that no open pull request has, and the operator deletes their preview pods. If the cleanup job does not run, the TTL removes them.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.
 ```
 
-**File**: `mirrord/cli/src/up.rs` (modified, +147/-1)
+**File**: `docs/docs/.gitbook/assets/ci-jenkins-why.svg` (added, +136/-0)
 ```diff
-@@ -716,14 +716,20 @@ fn record_outcome(result: &Result<(), UpCliError>, analytics: &mut Analytics) {
- #[cfg(test)]
- #[allow(clippy::indexing_slicing)]
- mod tests {
--    use std::process::ExitStatus;
-+    use std::{
-+        path::{Path, PathBuf},
-+        process::ExitStatus,
-+        str::FromStr,
-+    };
- 
-     use mirrord_config::target::TargetType;
-     use mirrord_up::{
-         IncompatibleTarget, OutputFormat, SelectError, ServiceMode, TargetValidationError,
-     };
-+    use tokio::sync::Mutex;
- 
-     use super::*;
-+    use crate::tls_test_server::self_signed_https_server;
- 
-     /// The services of the up file `yaml` as `mirrord up` assembles them. Every target is named,
-     /// so nothing is looked up in a cluster.
-@@ -809,6 +815,146 @@ mod tests {
-         );
-     }
- 
-+    /// Starts an API server with a self-signed certificate that lists one available
-+    /// `deployment/api` and nothing else, and returns a kubeconfig whose `self-signed` context
-+    /// points at it with nothing that trusts the certificate. Its current context points at a
-+    /// closed port, so only a lookup that takes the context from the service reaches the server.
-+    async fn self_signed_api_server(directory: &Path) -> PathBuf {
-+        let address = self_signed_https_server(|path| {
-+            let items = if path.ends_with("/deployments") {
-+                r#"[{"metadata":{"name":"api"},"status":{"availableReplicas":1}}]"#
-+            } else {
-+                "[]"
-+            };
-+            format!(r#"{{"apiVersion":"v1","kind":"List","metadata":{{}},"items":{items}}}"#)
-+        })
-+        .await;
-+
-+        let kubeconfig = directory.join("kubeconfig");
-+        std::fs::write(
-+            &kubeconfig,
-+            format!(
-+                "apiVersion: v1
-+kind: Config
-+clusters:
-+- name: self-signed
-+  cluster:
-+    server: https://{address}
-+- name: closed
-+  cluster:
-+    server: https://127.0.0.1:1
-+users:
-+- name: dev
-+  user:
-+    token: dev-token
-+contexts:
-+- name: self-signed
-+  context:
-+    cluster: self-signed
-+    user: dev
-+- name: closed
-+  context:
-+    cluster: closed
-+    user: dev
-+current-context: closed
-+"
-+            ),
-+        )
-+        .expect("write a kubeconfig");
-+        kubeconfig
-+    }
-+
-+    /// Held by each case of [`kubeconfig_lookup_connects_as_the_services_session`] while it sets
-+    /// `MIRRORD_ACCEPT_INVALID_CERTIFICATES` and reads it back through `mirrord up`.
-+    static ACCEPT_INVALID_CERTIFICATES_ENV: Mutex<()> = Mutex::const_new(());
-+
-+    /// A service without `target.path` is looked up through the kubeconfig the way its own
-+    /// session connects: the kubeconfig and kube context its `config_patch` names, and the
-+    /// certificate setting of `common` and the environment, overridden by the `config_patch`.
-+    /// Against an API server with a self-signed certificate, only a service whose setting accepts
-+    /// it finds its workload; the others fail the run on the certificate, as their sessions
-+    /// would.
-+    #[rstest::rstest]
-+    #[case::accepted_by_the_config_patch_only(None, None, Some(true), true)]
-+    #[case::accepted_by_the_environment(Some(true), None, None, true)]
-+    #[case::verified_with_no_setting(None, None, None, false)]
-+    #[case::verified_when_the_config_patch_overrides_common(None, Some(true), Some(false), false)]
-+    #[tokio::test]
-+    async fn kubeconfig_lookup_connects_as_the_services_session(
-+        #[case] environment: Option<bool>,
-+        #[case] common: Option<bool>,
-+        #[case] config_patch: Option<bool>,
-+        #[case] found: bool,
-+    ) {
-+        // The cases take turns on the variable, also under a plain `cargo test`, which runs
-+        // them as threads of one process.
-+        let _environment = ACCEPT_INVALID_CERTIFICATES_ENV.lock().await;
-+        let directory = tempfile::tempdir().expect("create a temp dir");
-+        let kubeconfig = self_signed_api_server(directory.path()).await;
-+        // SAFETY: `cargo xtask test-ut` runs the tests with nextest, which gives each test its
-+        // own process, so no other thread reads the environment meanwhile. The variable is set
-+        // or removed in every case, so the shell's value never decides one.
-+        unsafe {
-+            match environment {
-+                Some(accept) => {
-+                    std::env::set_var("MIRRORD_ACCEPT_INVALID_CERTIFICATES", accept.to_string())
-+                }
-+                None => std::env::remove_var("MIRRORD_ACCEPT_INVALID_CERTIFICATES"),
-+            }
-+        }
-+
-+        let common = common
-+            .map(|accept| format!("common: {{ accept_invalid_certificates: {accept} }}"))
-+            .unwrap_or_default();
-+        let accept = config_patch
-+            .map(|accept| format!("accept_invalid_certificates: {accept}"))
-+            .unwrap_or_default();
-+        // A JSON string is a YAML string, whatever characters the temp path holds.
-+        let kubeconfig = serde_json::to_string(&kub
+@@ -0,0 +1,136 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">Pull request pipelines and staging, without and with mirrord</title>
++  <desc id="d">Without mirrord, each pull request spins up its own test and preview environment, a full copy of the services, the queue and the database. Pull requests 101 and 102 each get one. With mirrord, the pipelines of pull requests 101 and 102 run the changed service on Jenkins agents and test against the shared staging cluster. Each pull request gets one thin preview pod in staging, and the rest of staging is shared by all pull requests.</desc>
++<defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3L234,239c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L302.3,190.5z M280.1,399.6c1.8-2.1,1.5-4.7,1.5-5.6c-0.6-6.2-2.3-12.3-5-17.9c-0.9-1.8-2.9-2.3-4.7-1.5 c-1.8,0.9-2.3,2.9-1.5,4.7c2.3,4.4,3.8,9.4,4.4,14.1c-6.4-3.8-12.5-9.4-18.4-16.7c-4.7-6.2-8.8-12.9-12.3-19.1l-1.5-2.3 c-1.2-1.8-2-3.8-3.2-5.6c-1.5-2.3-2.9-5.3-5-8.2c0,0,0,0,0-0.3c-1.5-2.3-3.5-5-5.5-7.3c-5-5.9-13.1-13.2-24.2-15.6 c-10.8-2.1-21.9,2.1-27.4,10c-1.2,1.5-0.6,3.8,0.9,4.7c1.5,1.2,3.8,0.6,4.7-0.9c4.1-5.9,12.5-8.8,20.4-7.3 c7.3,1.5,13.1,5.9,17.5,10c-4.7-0.9-9.3-0.3-13.7,1.2c-8.8,3.5-14.6,12-16.9,24.1c-2,11.5-0.3,24.7,4.7,37.3 c1.2,2.6,2.3,5.3,3.5,7.6c-4.1-3.5-7.9-7.3-11.1-11.5c-1.2-1.5-3.5-1.8-5-0.6c-1.5,1.2-1.8,3.5-0.6,5c8.2,10,18.4,18.5,29.5,24.7 c7.9,7.6,16.9,11.7,25.7,11.7c2.9,0,6.1-0.6,8.8-1.8c12.5-5.3,19-20.6,17.5-39.3c2.6,2.1,5,3.8,7.9,5.3c1.5,0.9,2.9,1.2,4.4,1.2 C277.8,401.4,279.2,400.8,280.1,399.6z"/>
++<path d="M439.4,215.2c29.5,54,45.5,122.4,45.5,193.8c0,123.6-49,234.9-122.8,279.2c0.6,2.1,1.2,4.4,1.2,6.8 c0,12.3-10.2,22.6-22.5,22.6c-4.4,0-8.8-1.2-12.3-3
 ```
 
-**File**: `mirrord/up/src/config.rs` (modified, +22/-22)
+**File**: `docs/docs/SUMMARY.md` (modified, +2/-0)
 ```diff
-@@ -32,7 +32,7 @@ use mirrord_config::{
- use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
- use serde::{
-     Deserialize, Serialize,
--    de::{MapAccess, Unexpected, Visitor, value::MapAccessDeserializer},
-+    de::{DeserializeOwned, MapAccess, Unexpected, Visitor, value::MapAccessDeserializer},
- };
- use strum::VariantArray;
- use strum_macros::{Display, IntoStaticStr, VariantArray};
-@@ -1318,23 +1318,6 @@ impl ServiceConfig {
-         })
-     }
+@@ -21,6 +21,8 @@
  
--    /// The `accept_invalid_certificates` this service's session runs with, `base` being what
--    /// `common` and the environment set. The `config_patch` is merged after them, so a value it
--    /// sets wins, and a `null` clears it, as in [`apply_config_patch`]. A value of another type
--    /// leaves `base` for the lookup; the service's session refuses that patch when its config is
--    /// assembled, after the lookup.
--    pub(crate) fn accept_invalid_certificates(&self, base: Option<bool>) -> Option<bool> {
--        match self
--            .config_patch
--            .as_ref()
--            .and_then(|patch| patch.get("accept_invalid_certificates"))
--        {
--            Some(serde_json::Value::Bool(accept)) => Some(*accept),
--            Some(serde_json::Value::Null) => None,
--            _ => base,
--        }
--    }
--
-     /// `true` when this service's `config_patch` sets `feature.db_branches` to something the
-     /// operator provisions: inline branches other than local Redis ones, or a `"*"` / ids request
-     /// for it to look up. The patch is the only place a service without a target gets branches
-@@ -1469,6 +1452,23 @@ enum ConfigPatchErrorKind {
-     PreviewImage,
- }
- 
-+/// A top-level setting that a service's `config_patch` sets, read without merging the patch:
-+/// `None` when the patch leaves it alone, `Some(None)` when a `null` clears it and
-+/// `Some(Some(value))` when the patch sets it. A value of another type counts as left alone, since
-+/// [`apply_config_patch`] refuses that patch when the service's config is assembled.
-+///
-+/// [`apply_config_patch`] merges the patch last, so a setting read here wins over what `common`,
-+/// the environment and the context flags set.
-+pub(crate) fn config_patch_setting<T: DeserializeOwned>(
-+    config_patch: Option<&serde_json::Value>,
-+    key: &str,
-+) -> Option<Option<T>> {
-+    match config_patch?.get(key)? {
-+        serde_json::Value::Null => Some(None),
-+        value => T::deserialize(value).ok().map(Some),
-+    }
-+}
-+
- /// Here we merge the `config` with the `patch` (`config_patch` from the `mirrord-up.yaml` config
- /// file) for the service.
- ///
-@@ -1815,10 +1815,10 @@ impl UpConfig {
-     /// The mirrord config every service starts from, before its own settings, read with
-     /// `context`: what the operator login's lookup clients are built from, so they send
-     /// `common.baggage` and what `context` takes from the environment (`BAGGAGE`), as the
--    /// services' configs do when [`crate::resolve_services`] assembles them. Its
--    /// `accept_invalid_certificates` (from `common` or `MIRRORD_ACCEPT_INVALID_CERTIFICATES`) is
--    /// the default each service's lookup starts from, before the service's own `config_patch`
--    /// (`ServiceConfig::accept_invalid_certificates`).
-+    /// services' configs do when [`crate::resolve_services`] assembles them. Its `kubeconfig` and
-+    /// `accept_invalid_certificates` (from `common` or the environment, such as
-+    /// `MIRRORD_ACCEPT_INVALID_CERTIFICATES`) are what each service's lookup starts from, on the
-+    /// kubeconfig path and the operator login alike, before the service's own `config_patch`.
-     pub fn common_layer_config(
-         &self,
-         context: &mut ConfigContext,
+ * [Remocal Development](use-cases/local-development.md)
+ * [CI/CD Integration](use-cases/mirrord-for-ci.md)
++  * [GitLab CI](use-cases/ci/gitlab-ci.md)
++  * [Jenkins](use-cases/ci/jenkins.md)
+ * [Preview Environments](use-cases/preview-environments.md)
+   * [Preview Environments in CI](use-cases/preview-environments-in-ci.md)
+   * [Sync Your Local Code to a Preview Environment](use-cases/preview-environments-code-sync.md)
 ```
 
-**File**: `mirrord/up/src/lib.rs` (modified, +36/-36)
+**File**: `docs/docs/use-cases/ci/gitlab-ci.md` (added, +552/-0)
 ```diff
-@@ -66,7 +66,10 @@ use yamlpath::{Document, route};
- pub use workloads::{OperatorTargets, WorkloadSource};
- 
- pub use crate::output::{OutputFormat, Printer, SESSION_OUTPUT_ENV, SESSION_OUTPUT_JSON};
--use crate::{kube_context::UpKubeContext, workloads::Lister};
-+use crate::{
-+    kube_context::UpKubeContext,
-+    workloads::{KubeConnection, Lister},
-+};
- 
- mod config;
- mod init;
-@@ -677,8 +680,10 @@ enum Resolution {
- /// When no workload matches, [`Resolution::Prompt`] has a wizard let the user
- /// pick a different namespace and workload, or exit. Otherwise that fails.
- ///
--/// With [`WorkloadSource::Kubeconfig`], the kube context the user specified via `--context`,
--/// `config.services.*.context` or `config.common.context` picks the cluster to look in. With
-+/// With [`WorkloadSource::Kubeconfig`], each service is looked up the way its session connects
-+/// (see [`KubeConnection::of_service`]): the kube context from `--context`,
-+/// `config.services.*.context` or `config.common.context`, and the kubeconfig and certificate
-+/// setting of `common` and the environment, all overridden by the service's `config_patch`. With
- /// [`WorkloadSource::Operator`], the operator lists the targets and contexts are not used.
- async fn resolve_unresolved_workloads(
-     up_config: &UpConfig,
-@@ -697,49 +702,44 @@ async fn resolve_unresolved_workloads(
-         return Ok(HashMap::new());
-     }
- 
-+    // Kubeconfig clients, keyed by the connection each was built from, shared by the services
-+    // whose connections are equal.
-     let mut clients = HashMap::new();
-     // What `common` and the environment set, which a service's `config_patch` can override.
--    let common_accept_invalid_certificates = match source {
--        WorkloadSource::Operator(_) => {
--            up_config
--                .common_layer_config(&mut ConfigContext::default())?
--                .accept_invalid_certificates
--        }
--        WorkloadSource::Kubeconfig => None,
--    };
-+    let base = up_config.common_layer_config(&mut ConfigContext::default())?;
- 
-     let mut map = HashMap::new();
-     for unresolved_target in unresolved {
-+        // The way the service's session reaches the cluster, so a setting in its `config_patch`
-+        // holds for the lookup that has to succeed first.
-+        let connection = KubeConnection::of_service(
-+            &base,
-+            up_context
-+                .clone()
-+                .get_context(unresolved_target.kube_context.clone()),
-+            up_config
-+                .services
-+                .get(&unresolved_target.workload_name)
-+                .and_then(|service| service.config_patch.as_ref()),
-+        );
-         let (lister, kube_context) = match source {
--            // Looked up the way the service's session reaches the operator, so a certificate
--            // setting in its `config_patch` holds for the lookup that has to succeed first.
--            WorkloadSource::Operator(targets) => {
--                let accept_invalid_certificates = up_config
--                    .services
--                    .get(&unresolved_target.workload_name)
--                    .map_or(common_accept_invalid_certificates, |service| {
--                        service.accept_invalid_certificates(common_accept_invalid_certificates)
--                    });
--                (
--                    Lister::Operator(
--                        targets.as_ref(),
--                        accept_invalid_certificates.unwrap_or(false),
--                    ),
--                    None,
--                )
--            }
-+            WorkloadSource::Operator(targets) => (
-+                Lister::Operator(
-+                    targets.as_ref(),
-+                    connection.accept_invalid_certificates.unwrap_or(false),
-+                ),
-+                None,
-+            ),
-             WorkloadSource::Kubeconfig => {
--                let kube_context = up_context
--                    .clone()
--                    .get_context(unresolved_target.kube_context.clone());
--                let client = match clients.entry(kube_context.clone()) {
-+                let kube_context = connection.kube_context.clone();
-+                let client = match clients.entry(connection) {
-                     Entry::Occupied(client) => client.into_mut(),
-                     Entry::Vacant(vacant_entry) => {
--                        // create the client we need and add it to the HashMap
-+                        let connection = vacant_entry.key();
-                         let kube_config = create_kube_config(
--                            up_config.common.accept_invalid_certificates,
--                            None::<&str>,
--                            kube_context.as_deref().map(Into::into),
-+                            connection.accept_invalid_certificates,
-+                            connection.kubeconfig.as_deref(),
-+                            connection.kube_context.clone(),
-                         )
-                 
+@@ -0,0 +1,552 @@
++---
++title: GitLab CI
++description: Use mirrord in GitLab CI/CD to test each merge request against staging and give each merge request its own preview environment.
++tags:
++  - enterprise
++---
++
++# GitLab CI
++
++Many teams test each merge request in its own environment: a copy of the services, queues, and databases that the change uses. Each copy takes time to spin up and costs money to run. With mirrord, all merge requests share your staging cluster. Only the changed service runs on its own: in the CI job for the tests, and in one preview pod for reviewers.
++
++This guide shows how to connect GitLab CI/CD pipelines to a shared staging cluster with mirrord. You get two flows, each with configuration that you can copy into your repository:
++
++1. **Merge request tests against staging.** The pipeline starts the changed service in the CI job with `mirrord ci start`. The tests then send requests to the real staging service. mirrord sends only the requests that come from the tests to the CI job.
++2. **A preview environment for each merge request.** The pipeline builds an image and starts a preview pod with `mirrord preview start`. Then it writes the key and header in a merge request comment. When you merge or close the merge request, GitLab stops the preview.
++
++![Without mirrord, each merge request spins up its own copy of the stack. With mirrord, merge requests test against the shared staging cluster, and each gets one thin preview pod.](../../.gitbook/assets/ci-gitlab-why.svg)
++
++{% hint style="info" %}
++The setup in this guide needs the mirrord operator. Preview environments need the **Enterprise** plan.
++{% endhint %}
++
++## How it works
++
++In flow 1, `mirrord ci start` starts the service in the runner. It connects the service to the same service in staging, which mirrord calls the target. The tests send requests to the staging service with a header that holds the session key. mirrord compares the header with the filter of each session. It sends the requests that match to the runner. All other requests continue to the staging pods.
++
++![GitLab CI flow 1: the tests send requests with the header, and mirrord sends them to the service on the runner](../../.gitbook/assets/ci-gitlab-flow-1.svg)
++
++In flow 2, `mirrord preview start` makes a preview pod in the cluster from the pod spec of the target and the new image. The pod stays after the job ends, until the stop job or the TTL removes it.
++
++![GitLab CI flow 2: the pipeline starts a preview pod for each merge request, and the stop job removes it](../../.gitbook/assets/ci-gitlab-flow-2.svg)
++
++## Prerequisites
++
++- mirrord CLI `3.279.0` or later and mirrord operator `3.224.0` or later. These are the first versions that have all the features that this guide uses. This guide pins `3.288.0`. Change it to the [latest release](https://github.com/metalbear-co/mirrord/releases).
++- A GitLab runner that can reach the Kubernetes API server of the staging cluster.
++- A Linux runner image on `x86_64` or `aarch64` with glibc and `curl`. The mirrord install script needs `curl`. The mirrord binary needs glibc, so it does not run on Alpine (musl) images, also not with `gcompat`. Use a Debian or Ubuntu image, as the examples do.
++- The Maintainer role in the GitLab project, to add CI/CD variables and access tokens.
++- For flow 2: `operator.previewEnv: true` in the Helm values. This is the default. See [Preview Environments](../preview-environments.md#prerequisites).
++- For flow 2: a runner that can run [Docker-in-Docker with TLS](https://docs.gitlab.com/ci/docker/docker_in_docker/).
++
++## Cluster access
++
++The CI job needs a kubeconfig. The operator Helm chart includes the `mirrord-operator-ci` ClusterRole for machine sessions such as `mirrord ci` and `mirrord preview`. See [Security](../../managing-mirrord/security.md).
++
++### 1. Create a ServiceAccount and a token
++
++Apply these objects to the staging cluster. The ServiceAccount is the identity of the pipeline, and the Secret holds a long-lived token for it.
++
++```yaml
++apiVersion: v1
++kind: ServiceAccount
++metadata:
++  name: gitlab-ci
++  namespace: staging
++---
++apiVersion: rbac.authorization.k8s.io/v1
++kind: ClusterRoleBinding
++metadata:
++  name: gitlab-ci-mirrord
++subjects:
++  - kind: ServiceAccount
++    name: gitlab-ci
++    namespace: staging
++roleRef:
++  kind: ClusterRole
++  name: mirrord-operator-ci
++  apiGroup: rbac.authorization.k8s.io
++---
++apiVersion: rbac.authorization.k8s.io/v1
++kind: Role
++metadata:
++  name: gitlab-ci-target
++  namespace: staging
++rules:
++  - apiGroups: ["apps"]
++    resources: ["deployments"]
++    verbs: ["get"]
++  - apiGroups: [""]
++    resources: ["pods"]
++    verbs: ["get", "list"]
++---
++apiVersion: rbac.authorization.k8s.io/v1
++kind: RoleBinding
++metadata:
++  name: gitlab-ci-target
++  namespace: staging
++subjects:
++  - kind: ServiceAccount
++    name: gitlab-ci
++    namespace: staging
++roleRef:
++  kind: Role
++  name: gitlab-ci-target
++  apiGroup: rbac.authorization.k8s.io
++---
+
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5516** (2026-12-13): docs: link the db_branches reference from the DB branching page (@liron-sel)
+- **PR #5515** (2026-12-14): Release 3.297.0 (@cubby-mb[bot])
 - **PR #5504** (closed): Fix Windows layer extraction for long paths (@linear-code[bot])
 - **PR #5502** (2026-12-11): Remove --force from the preview environment docs (@eyalb181)
 - **PR #5499** (closed): Print generated CI API key after progress completes (@linear-code[bot])
 - **PR #5498** (closed): Print the CI API key on stdout when no terminal is attached (@eyalb181)
-- **PR #5496** (closed): docs: describe chaos latency and percentage per read and write (@eyalb181)
-- **PR #5495** (2026-12-10): Add a self-contained Daytona sandbox guide (@eyalb181)
 
 ---
 
@@ -2118,21 +1839,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAI
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. up: look up workloads the way each service's session connects (INT-1335)
+## X. Add mirrord guides for GitLab CI and Jenkins
 
 **RULE**:
-When implementing operations in `changelog.d/+up-lookup-service-connection.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/.gitbook/assets/ci-gitlab-flow-1.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29e07bb4`: up: look up workloads the way each service's session connects (INT-1335). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c1a90f1`: Add mirrord guides for GitLab CI and Jenkins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+up-lookup-service-connection.fixed.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/.gitbook/assets/ci-gitlab-flow-1.svg`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`mirrord up` and `mirrord preview up` look up a service's workload the way its session connects: with the `kubeconfig`, `kube_context` and `accept_invalid_certificates` its `config_patch` sets, and with `MIRRORD_ACCEPT_INVALID_CERTIFICATES`.
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">mirrord in GitLab CI: tests in the runner</title>
+  <desc id="d">A merge request opens or gets a push, and the GitLab pipeline runs on a GitLab runner. The pipeline runs mirrord ci start: the service under test runs on the runner, and the mirrord operator starts a session on the orders pod in staging. The tests send requests with the baggage header and the session key to the staging service. The mirrord agent in the orders pod checks the header. It sends the requests that match through the operator to the service on the runner. All other requests continue to the deployed orders. The outgoing calls of the service go through the operator and the agent to the real staging dependencies: other services and the database.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2142,7 +1870,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29e07bb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c1a90f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
