@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
-    "lastHarvestedAt": "2026-12-12T04:10:36.103Z",
+    "contentHash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
+    "lastHarvestedAt": "2026-12-14T00:12:09.997Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "959839ee",
+    "sourceVersion": "355bc5b6",
     "license": "Apache-2.0",
-    "contentHash": "1606bdef7a55274025357ed734bce90f2eaed3403aba8344a28bd13bc09b7bd0",
-    "lastHarvestedAt": "2026-12-13T05:04:42.445Z",
+    "contentHash": "796e3a3cc0299299155bb24a368312a93b4a2c75664726ff1fd1eb3bb4a84096",
+    "lastHarvestedAt": "2026-12-14T00:12:26.025Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "d478c602",
+    "sourceVersion": "192cb6e6",
     "license": "Apache-2.0",
-    "contentHash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
-    "lastHarvestedAt": "2026-12-12T04:10:45.133Z",
+    "contentHash": "3de346dc19cf5189089dd9f1d659fa69f0337431a9beaad602d0b32eb17f3e0a",
+    "lastHarvestedAt": "2026-12-14T00:12:20.004Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {

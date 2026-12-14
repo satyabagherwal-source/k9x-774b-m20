@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-13T23:58:50.281Z",
+  "last_updated": "2026-12-14T00:12:36.464Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-13T22:57:31.916Z",
@@ -708,7 +708,7 @@
       "staged_for_review": 1
     },
     "apache-shardingsphere-learnings.md": {
-      "processed_at": "2026-12-13T05:04:49.140Z",
+      "processed_at": "2026-12-14T00:12:34.594Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1098,7 +1098,7 @@
       "staged_for_review": 1
     },
     "gocd-gocd-learnings.md": {
-      "processed_at": "2026-12-12T04:10:57.580Z",
+      "processed_at": "2026-12-14T00:12:31.548Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2453,7 +2453,7 @@
       "staged_for_review": 0
     },
     "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md": {
-      "processed_at": "2026-12-12T04:10:56.897Z",
+      "processed_at": "2026-12-14T00:12:30.502Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4848,7 +4848,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10575,
+  "total_dossiers_evaluated": 10578,
   "total_canonical_promoted": 945,
-  "total_staged_for_review": 7837
+  "total_staged_for_review": 7839
 }

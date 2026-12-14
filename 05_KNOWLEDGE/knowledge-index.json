@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-13T23:58:50.013Z",
+  "last_updated": "2026-12-14T00:12:36.081Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35255,
+  "total_items": 35260,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "d478c602",
-      "content_hash": "ccb12cb1de2b09732db31d4df5a52b0a9aeef7db086012e3f70d302be5380ae2",
+      "source_version": "192cb6e6",
+      "content_hash": "95877703dff79242cb6fa3af992fb2d69b0c10aa2bdd65b33ffd8d14706455fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T04:10:45.782Z"
+      "persisted_at": "2026-12-14T00:12:20.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "d478c602",
-      "content_hash": "72085afcc71f3aa75a5b1ca7043fa77e09e086a2e7b7f173a0070b20604b9291",
+      "source_version": "192cb6e6",
+      "content_hash": "3ca541375d85b77ff140904c9c2063af90a2960d2986a6da093870c42a996f89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:10:46.046Z"
+      "persisted_at": "2026-12-14T00:12:21.457Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "74e1131549ab8cac157a945e3d414d35ad8ae58bf8b0216ba1d713074293f599",
+      "content_hash": "6bf041d4a111df621a2df3c104be5dcfb319c3853cba364b4c18e48771d0d833",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T04:10:59.801Z"
+      "persisted_at": "2026-12-14T00:12:33.716Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "390098a4760747254db0ef3bcc05b9abe5cd1c40b359856f930c1301c00b29d4",
+      "content_hash": "78a155b5ed346fd5442a2638db4ad7cfa8b0384a069a6230d30af180733a789a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:11:00.069Z"
+      "persisted_at": "2026-12-14T00:12:34.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -232491,7 +232491,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
+      "content_hash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -232500,7 +232500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T04:10:35.768Z",
+      "verified_at": "2026-12-14T00:12:09.482Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232517,9 +232517,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "fc2961c2f4ca126a7b18547ecdea7fb452a1878dfcb519ce433ed22bce714f96",
+      "content_hash": "b047e14f8c9690c392b9c3f85d5ef9534c4a90d7b46ee38aec0356f93ba5d82f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T04:10:36.421Z"
+      "persisted_at": "2026-12-14T00:12:10.431Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -232719,9 +232719,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbbe5900cb351b2dd78b04f6d06cc3200dfb21bda5c347df4c294bdf73a3bbfb",
+      "content_hash": "e36b6cef1511ea1cc66a6f4219432a97a062864b8f569e7812608861345bbe1c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T04:10:57.242Z"
+      "persisted_at": "2026-12-14T00:12:31.018Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -249319,8 +249319,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "d478c602",
-      "content_hash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
+      "source_version": "192cb6e6",
+      "content_hash": "3de346dc19cf5189089dd9f1d659fa69f0337431a9beaad602d0b32eb17f3e0a",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -249458,6 +249458,11 @@
           "number": 13141,
           "title": "prevent race condition between two slow-opening modal clicks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13900,
+          "title": "make the site header menu button work on narrow screens",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249465,7 +249470,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T04:10:44.795Z",
+      "verified_at": "2026-12-14T00:12:19.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266584,8 +266589,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "959839ee",
-      "content_hash": "1606bdef7a55274025357ed734bce90f2eaed3403aba8344a28bd13bc09b7bd0",
+      "source_version": "355bc5b6",
+      "content_hash": "796e3a3cc0299299155bb24a368312a93b4a2c75664726ff1fd1eb3bb4a84096",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -266713,6 +266718,11 @@
           "number": 13792,
           "title": "incorrect DataNode prefix for alphanumeric sharding suffixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13901,
+          "title": "missing-user error message in privilege checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266720,7 +266730,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T05:04:42.098Z",
+      "verified_at": "2026-12-14T00:12:25.477Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266762,10 +266772,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "959839ee",
-      "content_hash": "000c26c8837c09f7b53285f61a000faf427a849099e45238e86197cdc864f393",
+      "source_version": "355bc5b6",
+      "content_hash": "d3ec67a109a7fa54a3ab67c69fc9f616877bbe6a8574a1a5778ea442e1274517",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T05:04:43.057Z"
+      "persisted_at": "2026-12-14T00:12:26.878Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -266774,10 +266784,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "959839ee",
-      "content_hash": "07e31382e59202fcbe4d7f0414f3d893d46777a1b7a61a9cd444712c6ad58d68",
+      "source_version": "355bc5b6",
+      "content_hash": "384f64059f22a934411c69e1409a17a23b7c72efc9f1e43877c7b79357beefca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:04:43.326Z"
+      "persisted_at": "2026-12-14T00:12:27.314Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -266847,9 +266857,9 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "397d7ed0dc2b5d12d06c413a1cd693bbf131c529eebf4c2a7a70786fefda2bc6",
+      "content_hash": "b56c97226aec27c4e8042aabf92b6ed8d9ade0ea8f9ea173e78b22dc7bf7e74a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T05:04:49.862Z"
+      "persisted_at": "2026-12-14T00:12:35.619Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning",
@@ -266859,9 +266869,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdc52c30c21fce3d18cf4738a904606284a6cda29cffd19f148fa18b68a0ed47",
+      "content_hash": "6920241a492ca28873d28d9d97686998e1b11b0477b7789d890664750bee2e3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:04:50.152Z"
+      "persisted_at": "2026-12-14T00:12:36.081Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -492662,6 +492672,70 @@
       "content_hash": "90e772be1a1373ad49159d290df44d09f98897093e5f3b39f0dd8caee93125cc",
       "domain_letter": "H",
       "persisted_at": "2026-12-13T23:58:46.762Z"
+    },
+    "rule-13900": {
+      "learning_id": "rule-13900",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13900,
+      "title": "make the site header menu button work on narrow screens",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "192cb6e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T00:12:19.480Z"
+    },
+    "candidate_directive-make-the-site-header-menu-button-work-on-narrow-screens": {
+      "item_id": "candidate_directive-make-the-site-header-menu-button-work-on-narrow-screens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q8O7-make-the-site-header-menu-button-work-on-narrow-screens.md",
+      "title": "make the site header menu button work on narrow screens",
+      "repository": "gocd/gocd",
+      "source_version": "192cb6e6",
+      "content_hash": "2e79434200643d90b7db5d5d3ebee1fb46193c027dbdf071a9b497701e1f1269",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T00:12:20.457Z"
+    },
+    "rule-13901": {
+      "learning_id": "rule-13901",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13901,
+      "title": "missing-user error message in privilege checks",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "355bc5b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T00:12:25.477Z"
+    },
+    "candidate_directive-missing-user-error-message-in-privilege-checks": {
+      "item_id": "candidate_directive-missing-user-error-message-in-privilege-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QK1L-missing-user-error-message-in-privilege-checks.md",
+      "title": "missing-user error message in privilege checks",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5455ce4a1bf3ec9c42b3dbf16109167e3b63c7653b253045d124562bffe197cd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-14T00:12:35.198Z"
+    },
+    "candidate_directive-ui-make-the-site-header-menu-button-work-on-narrow-screens": {
+      "item_id": "candidate_directive-ui-make-the-site-header-menu-button-work-on-narrow-screens",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QIHW-ui-make-the-site-header-menu-button-work-on-narrow-screens.md",
+      "title": "ui): make the site header menu button work on narrow screens",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc1f37a55f8f79c34626ca1948722c60e8c76a5c370ac934ef3473e194a8a373",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T00:12:33.189Z"
     }
   },
   "ai-builder-brain": {

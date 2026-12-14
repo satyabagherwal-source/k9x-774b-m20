@@ -18749,3 +18749,6 @@
 | `CYCLE-20261213-U728` | `2026-12-13T23:47:25.376Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13898` | Yes (`a279a67e...`) |
 | `CYCLE-20261213-8JHA` | `2026-12-13T23:58:34.654Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`fd8292bc...`) |
 | `CYCLE-20261213-8LOK` | `2026-12-13T23:58:37.508Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13899` | Yes (`cb095bc9...`) |
+| `CYCLE-20261214-Q0LI` | `2026-12-14T00:12:09.990Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`6ebc171a...`) |
+| `CYCLE-20261214-Q8BH` | `2026-12-14T00:12:19.997Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13900` | Yes (`3de346dc...`) |
+| `CYCLE-20261214-QCYQ` | `2026-12-14T00:12:26.018Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13901` | Yes (`796e3a3c...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `959839ee`  
+> **Source Version**: `355bc5b6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:04:40.826Z  
+> **Timestamp**: 2026-12-14T00:12:23.925Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:04:40.821Z  
+> **Harvest Timestamp**: 2026-12-14T00:12:23.918Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1434,13 +1434,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40619** (2026-12-12): **Preserve Firebird BLR text lengths and output metadata**
+- **Issue #40621** (2026-12-13): **Fix missing-user error message in privilege checks**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary The change is warranted and reuses the downstream implementation to complete text-length extraction and output-metadata propagation. Existing types, charsets, input parsing, and buffer contracts remain compatible.  ### Result Review Result: Mergeable No blocking issues or recommended changes remain.  ### Evidence Tests, coverage, and style checks for all six files are valid. Two independent reviews and coordinator validation are complete.  ### Coverage Standalone local candidate based on c15e1f2b3d2f, covering all 27 changed blocks across six files. The conclusion is limited to code correctness; CI was not reviewed.
+  > ### Summary  Both dialects throw the same exception when a user cannot be found. The original message incorrectly said that the user existed. The fix updates the shared exception constructor, and the existing openGauss test verifies the full message.  ### Result  Review Result: Mergeable  Two independent reviews and the final validation are complete. The reviews found no blocking issues.  ### Evidence  The shared exception retains its original type and throw conditions, SQLSTATE `42S02`, and vendor error code `10007`. All 13 tests across the two privilege checkers passed.  ### Coverage  The review covered the two local string changes against baseline `68aece64691` and the missing-user path in both dialects. Style checks covered both modified files.
 
-- **Issue #40618** (2026-12-12): **Remove useless comment**
+- **Issue #40620** (2026-12-13): **Fix PostgreSQL and openGauss RowDescription type lengths**
   *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  PR #40620 fixes PostgreSQL and openGauss RowDescription packets that reported JDBC display width as the protocol type size. Query and Describe now share one type-length mapping, so the reported length matches the emitted OID. Both test argument lists identified in the previous review now meet the repository’s line-length rule.  ### Result  Review Result: Mergeable  Both previous findings are resolved. No blocking issues remain.  ### Evidence  All 89 focused tests passed. Spotless and Checkstyle passed for all eight changed files.  ### Coverage  Reviewed all eight changed files at public head `15ee24da121`. This review covers code correctness and local verification. Remote CI was outside its scope.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1457,477 +1459,399 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7714ccde` (2026-12-12)
-**Commit Message**: Fix incorrect DataNode prefix for alphanumeric sharding suffixes (#39952)
+### Incident Patch 1: `355bc5b6` (2026-12-13)
+**Commit Message**: Fix missing-user error message in privilege checks (#40621)
 
-* Fix incorrect DataNode prefix for alphanumeric sharding suffixes
-
-DATA_NODE_SUFFIX_PATTERN only matched a trailing run of digits, so actual
-table names with alphanumeric suffixes (e.g. t_order_mgm, t_order_49m2cd)
-derived the whole table name as the DataNodeInfo prefix with a zero
-suffixMinLength. Binding table validation and algorithm expression
-derivation then failed for such tables, and queries were broadcast to all
-actual tables instead of being routed to the matched one.
-
-The pattern now also strips an alphanumeric suffix ending with a letter
-when it follows a separator, while digit-ending suffixes keep the trailing
-digit run semantics, so multi-segment numeric suffixes such as
-t_order_2023_01 behave exactly as before.
-
-Fixes #39875.
-
-* Keep test declarations on single lines per the wrapping rule
-
-* Add DistSQL regression test for alphanumeric suffix derivation
-
-Verify that CREATE SHARDING TABLE RULE accepts a non-binding table whose
-actual tables use alphabetical suffixes together with an INLINE algorithm.
-Before the derivation fix this configuration was rejected with
-AlgorithmInitializationException
-
-**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/constant/ShardingTableConstants.java` (modified, +12/-0)
+**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,19 @@
- @NoArgsConstructor(access = AccessLevel.PRIVATE)
- public final class ShardingTableConstants {
+@@ -28,6 +28,6 @@ public final class MissingRequiredUserException extends MetaDataSQLException {
+     private static final long serialVersionUID = -656859547059598488L;
      
-+    /**
-+     * Matches a trailing numeric suffix, e.g. the {@code 0} of {@code t_order_0} or the {@code 0} of the data source
-+     * name {@code ds_0}.
-+     */
-     public static final Pattern DATA_NODE_SUFFIX_PATTERN = Pattern.compile("\\d+$");
-     
-+    /**
-+     * Matches a trailing actual table suffix of a table name that starts with its logic table name: a run of digits
-+     * (e.g. {@code t_order_0}), or an alphanumeric run ending with a letter that follows a separator (e.g.
-+     * {@code t_order_mgm}). The separator is kept in the derived prefix, and digit-ending suffixes keep the trailing
-+     * digit run semantics so multi-segment numeric suffixes like {@code t_order_2023_01} behave as before.
-+     */
-+    public static final Pattern TABLE_SUFFIX_PATTERN = Pattern.compile("(\\d+|(?<=[-_])[a-zA-Z0-9]*[a-zA-Z])$");
-+    
-     public static final char DEFAULT_PADDING_CHAR = '0';
+     public MissingRequiredUserException(final String username) {
+-        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does exist", username);
++        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does not exist", username);
+     }
  }
 ```
 
-**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/rule/ShardingTable.java` (modified, +7/-2)
+**File**: `database/connector/dialect/opengauss/src/test/java/org/apache/shardingsphere/database/connector/opengauss/checker/OpenGaussDatabasePrivilegeCheckerTest.java` (modified, +1/-1)
 ```diff
-@@ -152,12 +152,17 @@ private DataNodeInfo createDataSourceDataNode(final Collection<DataNode> actualD
-     
-     private DataNodeInfo createTableDataNode(final Collection<DataNode> actualDataNodes) {
-         String tableName = actualDataNodes.iterator().next().getTableName();
--        String prefix = tableName.startsWith(logicTable) ? logicTable + ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
--                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
-+        String prefix = getTableDataNodePrefix(tableName);
-         int suffixMinLength = actualDataNodes.stream().map(each -> each.getTableName().length() - prefix.length()).min(Comparator.comparing(Integer::intValue)).orElse(1);
-         return new DataNodeInfo(prefix, suffixMinLength, ShardingTableConstants.DEFAULT_PADDING_CHAR);
+@@ -68,7 +68,7 @@ void assertCheckWithPipelinePrivilegeRole(final String name, final String userna
+     void assertCheckWhenUserMissing() {
+         MissingRequiredUserException actual = assertThrows(MissingRequiredUserException.class,
+                 () -> checker.check(mockPipelineDataSource("ghost", false, "f", "f", "f"), PrivilegeCheckType.PIPELINE));
+-        assertThat(actual.getMessage(), is("User 'ghost' does exist"));
++        assertThat(actual.getMessage(), is("User 'ghost' does not exist"));
      }
      
-+    private String getTableDataNodePrefix(final String tableName) {
-+        return tableName.startsWith(logicTable)
-+                ? logicTable + ShardingTableConstants.TABLE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
-+                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
-+    }
-+    
-     private List<String> getDataNodes(final ShardingAutoTableRuleConfiguration tableRuleConfig, final ShardingAutoTableAlgorithm shardingAlgorithm, final Collection<String> dataSourceNames) {
-         if (null == tableShardingStrategyConfig) {
-             return new ArrayList<>();
+     @Test
 ```
 
-**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/rule/checker/ShardingRuleChecker.java` (modified, +7/-1)
+---
+
+### Incident Patch 2: `68aece64` (2026-12-13)
+**Commit Message**: Fix PostgreSQL and openGauss RowDescription type lengths (#40620)
+
+* Fix PostgreSQL and openGauss RowDescription type lengths
+
+* Fix PostgreSQL and openGauss RowDescription type lengths
+
+**File**: `proxy/frontend/dialect/opengauss/src/main/java/org/apache/shardingsphere/proxy/frontend/opengauss/command/query/simple/OpenGaussComQueryExecutor.java` (modified, +2/-6)
 ```diff
-@@ -94,7 +94,13 @@ private void checkBindingTablesNumericSuffix(final Collection<ShardingTableRefer
+@@ -34,7 +34,6 @@
+ import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandler;
+ import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandlerFactory;
+ import org.apache.shardingsphere.proxy.backend.handler.ProxySQLComQueryParser;
+-import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
+ import org.apache.shardingsphere.proxy.backend.response.header.ResponseHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryResponseHeader;
+@@ -43,6 +42,7 @@
+ import org.apache.shardingsphere.proxy.frontend.command.executor.QueryCommandExecutor;
+ import org.apache.shardingsphere.proxy.frontend.command.executor.ResponseType;
+ import org.apache.shardingsphere.proxy.frontend.postgresql.command.PortalContext;
++import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLColumnDescriptionBuilder;
+ import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLCommand;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dal.VariableAssignSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
+@@ -95,11 +95,7 @@ private Collection<PostgreSQLColumnDescription> createColumnDescriptions(final Q
+         Collection<PostgreSQLColumnDescription> result = new LinkedList<>();
+         int columnIndex = 0;
+         for (QueryHeader each : queryResponseHeader.getQueryHeaders()) {
+-            int currentColumnIndex = ++columnIndex;
+-            Integer typeOID = (Integer) each.getProtocolAttributes().get(PostgreSQLQueryHeaderBuilder.TYPE_OID);
+-            result.add(null == typeOID
+-                    ? new PostgreSQLColumnDescription(each.getColumnLabel(), currentColumnIndex, each.getColumnType(), each.getColumnLength(), each.getColumnTypeName())
+-                    : new PostgreSQLColumnDescription(each.getColumnLabel(), currentColumnIndex, typeOID, each.getColumnLength(), PostgreSQLValueFormat.TEXT.getCode()));
++            result.add(PostgreSQLColumnDescriptionBuilder.build(each, ++columnIndex, PostgreSQLValueFormat.TEXT));
          }
+         return result;
+     }
+```
+
+**File**: `proxy/frontend/dialect/opengauss/src/test/java/org/apache/shardingsphere/proxy/frontend/opengauss/command/query/simple/OpenGaussComQueryExecutorTest.java` (modified, +3/-0)
+```diff
+@@ -120,10 +120,13 @@ void assertExecuteQueryReturnsRowDescription() throws SQLException, ReflectiveOp
+         PostgreSQLColumnDescription actualColumn = (PostgreSQLColumnDescription) actualColumns.get(0);
+         assertThat(actualColumn.getColumnName(), is("label"));
+         assertThat(actualColumn.getColumnIndex(), is(1));
++        assertThat(actualColumn.getTypeOID(), is(18));
++        assertThat(actualColumn.getColumnLength(), is(1));
+         PostgreSQLColumnDescription actualCompositeColumn = (PostgreSQLColumnDescription) actualColumns.get(1);
+         assertThat(actualCompositeColumn.getColumnName(), is("composite_label"));
+         assertThat(actualCompositeColumn.getColumnIndex(), is(2));
+         assertThat(actualCompositeColumn.getTypeOID(), is(2249));
++        assertThat(actualCompositeColumn.getColumnLength(), is(-1));
      }
      
--    private boolean hasValidNumericSuffix(final ShardingTable shardingTable) {
+     @Test
+```
+
+**File**: `proxy/frontend/dialect/postgresql/src/main/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/PostgreSQLColumnDescriptionBuilder.java` (modified, +35/-3)
+```diff
+@@ -21,6 +21,7 @@
+ import lombok.NoArgsConstructor;
+ import org.apache.shardingsphere.database.protocol.postgresql.constant.PostgreSQLValueFormat;
+ import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.PostgreSQLColumnDescription;
++import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.extended.PostgreSQLBinaryColumnType;
+ import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+@@ -43,8 +44,39 @@ public final class PostgreSQLColumnDescriptionBuilder {
+     public static PostgreSQLColumnDescription build(final QueryHeader queryHeader, final int columnIndex, final PostgreSQLValueFormat valueFormat) {
+         Integer typeOID = (Integer) queryHeader.getProtocolAttributes().get(PostgreSQLQueryHeaderBuilder.TYPE_OID);
+         return PostgreSQLValueFormat.TEXT == valueFormat && null != typeOID
+-                ? new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, typeOID, queryHeader.getColumnLength(), valueFormat.getCode())
+-                : new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, queryHeader.getColumnType(), queryHeader.getColumnLength(), queryHeader.getColumnTypeName(),
+-                        valueFormat.getCode());
++                ? new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, typeOID, -1, valueFormat.getCode())
++                : new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, queryHeader.getColumnType(), getTypeLength(queryHeader.getColumnType(), queryHeader.getColumnTypeName()),
++                        queryHeader.getColumnTypeName(), valueFormat.getCode());
++    }
++    
 +    /**
-+     * Judge whether all actual tables of the sharding table end with a numeric suffix, which binding tables require.
++     * Get the protocol storage length for a mapped JDBC type.
 +     *
-+     * @param shardingTable sharding table
-+     * @return is valid numeric suffix or not
++     * @param jdbcType JDBC column type
++     * @param typeName database column type name, or an empty string when unavailable
++     * @return type length in bytes, or -1 for a variable-length type
 +     */
-+    public static boolean hasValidNumericSuffix(final ShardingTable shardingTable) {
-         String logicTable = shardingTable.getLogicTable();
-         int logicTableLength = logicTable.length();
-         for (DataNode each : shardingTable.getActualDataNodes()) {
-```
-
-**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/rule/ShardingRuleTest.java` (modified, +36/-0)
-```diff
-@@ -467,6 +467,42 @@ void assertCreateBindingTablesWithAlphabeticalSuffixesFailure() {
-         assertThat(actual.getMessage(), is("Alphabetical table suffixes are not supported in binding tables 't_order,t_order_item'."));
-     }
-     
-+    @Test
-+    void assertCreateBindingTablesWithoutTableShardingSuffix() {
-+        ShardingTableRuleConfiguration shardingTableRuleConfig = new ShardingTableRuleConfiguration("t_order", "ds_${0..1}.T_ORDER");
-+        shardingTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
-+        shardingTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
-+        ShardingTableRuleConfiguration subTableRuleConfig = new ShardingTableRuleConfiguration("t_order_item", "ds_${0..1}.T_ORDER_ITEM");
-+        subTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
-+        subTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
-+        ShardingRuleConfiguration shardingRuleConfig = new ShardingRuleConfiguration();
-+        shardingRuleConfig.getTables().add(shardingTableRuleConfig);
-+        shardingRuleConfig.getTables().add(subTableRuleConfig);
-+        shardingRuleConfig.getBindingTableGroups().add(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
-+        shardingRuleConfig.getShardingAlgorithms().put("database_inline", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "ds_${order_id % 2}"))));
-+        ShardingRule actual = new ShardingRule(shardingRuleConfig, createDataSources(), mock(ComputeNodeInstanceContext.class), Collections.emptyList());
-+        assertTrue(actual.findBindingTableRule("t_order").isPresent());
-+        assertThat(actual.findBindingTableRule("t_order").get().getShardingTables().size(), is(2));
-+    }
-+    
-+    @Test
-+    void assertCreateBindingTablesWithPhysicalAliases() {
-+        ShardingTableRuleConfiguration shardingTableRuleConfig = new ShardingTableRuleConfiguration("t_order", "ds_${0..1}.foo_order");
-+        shardingTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
-+        shardingTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
-+        ShardingTableRuleConfiguration subTableRuleConfig = new ShardingTableRuleConfiguration("t_order_item", "ds_${0..1}.foo_order_item");
-+        subTableRuleConfig.setDatabaseShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "database_inline"));
-+        subTableRuleConfig.setTableShardingStrategy(new NoneShardingStrategyConfiguration());
-+        ShardingRuleConfiguration shardingRuleConfig = new ShardingRuleConfiguration();
-+        shardingRuleConfig.getTables().add(shardingTableRuleConfig);
-+        shardingRuleConfig.getTables().add(subTableRuleConfig);
-+        shardingRuleConfig.getBindingTableGroups().add(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
-+        shardingRuleConfig.getShardingAlgorithms().put("database_inline", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "ds_${order_id % 2}"))));
-+        ShardingRule actual = new ShardingRule(shardingRuleConfig, createDataSources(), mock(ComputeNodeInstanceContext.class), Collections.emptyList());
-+        assertTrue(actual.findBindingTableRule("t_order").isPresent());
-+        assertThat(actual.findBindingTableRule("t_order").get().getShardingTables().size(), is(2));
-+    }
-+    
-     @Test
-     void assertGenerateKeyWithDefaultKeyGenerator() {
-         AlgorithmSQLContext generateContext = mock(AlgorithmSQLContext.class);
-```
-
-**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/rule/ShardingTableTest.java` (modified, +32/-0)
-```diff
-@@ -72,6 +72,38 @@ void assertFindActualTableIndex() {
-         assertThat(actual.findActualTableIndex("foo_ds", "foo_order_0"), is(0));
-     }
-     
-+    @Test
-+    void assertGetTableDataNodeWithNumericSuffix() {
-+        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_0,ds_0.t_order_00");
-+        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
-+        assertThat(actual.getTableDataNode().getPrefix(), is("t_order_"));
-+        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(1));
-+    }
-+    
-+    @Test
-+    void assertGetTableDataNodeWithAlphanumericSuffix() {
-+        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_mgm,ds_0.t_order_49m2cd");
-+        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
-+        assertThat(actual.getTableDataNode().getPrefix(), is("t_order_"));
-+        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(3));
-+    }
-+    
-+    @Test
-+    void assertGetTableDataNodeWithoutTableShardingSuffix() {
-+        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.T_ORDER");
-+        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
-+        assertThat(actual.getTableDataNode().getPrefix(), is("T_ORDER"));
-+        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(0));
-+    }
-+    
-+    @Test
-+    void assertGetTableDataNodeWithPhysicalAlias() {
-+        ShardingTableRuleConfiguration config = new ShardingTableRuleConfiguration("t_order", "ds_0.foo_order");
-+        ShardingTable actual = new ShardingTable(config, Collections.singleton("ds_0"), null);
-+        assertThat(actual.getTableDataNode().getPrefix(), is("foo_order"));
-+        assertThat(actual.getTableDataNode().getSuffixMinLength(), is(0));
-+    }
-+    
-     private ShardingTable createShardingTable() {
-         ShardingTableRuleConfiguration shardingTableRuleConfig = new ShardingTableRuleConfiguration("LOGIC_TABLE", "ds${0..1}.table_${0..2}");
-         shardingTableRuleConfig.setDatabaseShardingStrategy(new NoneShardingStrategyConfiguration());
-```
-
-**File**: `features/sharding/distsql/handler/src/main/java/org/apache/shardingsphere/sharding/distsql/handler/checker/ShardingTableRuleStatementChecker.java` (modified, +15/-3)
-```diff
-@@ -65,6 +65,7 @@
- import org.apache.shardingsphere.sharding.exception.strategy.InvalidShardingStrategyConfigurationException;
- import org.apache.shardingsphere.sharding.rule.BindingTableCheckedConfiguration;
- import org.apache.shardingsphere.sharding.rule.ShardingTable;
-+import org.apache.shardingsphere.sharding.rule.checker.ShardingRuleChecker;
- import org.apache.shardingsphere.sharding.spi.ShardingAlgorithm;
- import org.apache.shardingsphere.sharding.spi.ShardingAuditAlgorithm;
- 
-@@ -178,7 +179,13 @@ private static boolean check(final ShardingRuleConfiguration checkedConfig, fina
-                 ? new NoneShardingStrategyConfiguration()
-                 : checkedConfig.getDefaultTableShardingStrategy();
-         return isValidBindingTableConfiguration(shardingTables, new BindingTableCheckedConfiguration(allDataSourceNames, shardingAlgorithms, checkedConfig.getShardingAlgorithms(),
--                checkedConfig.getBindingTableGroups(), defaultDatabaseShardingStrategyConfig, defaultTableShardingStrategyConfig, checkedConfig.getDefaultShardingColumn()));
-+                checkedConfig.getBindingTableGroups(), defaultDatabaseShardingStrategyConfig, defaultTableShardingStrategyConfig, checkedConfig.getDefaultShardingColumn()))
-+                && isBindingTableSuffixValid(checkedConfig.getBindingTableGroups(), shardingTables);
-+    }
-+    
-+    private static boolean isBindingTableSuffixValid(final Collection<ShardingTableReferenceRuleConfiguration> bindingTableGroups, final Map<String, ShardingTable> shardingTables) {
-+        return bindingTableGroups.stream().map(each -> Splitter.on(",").trimResults().splitToList(each.getReference())).flatMap(Collection::stream)
-+                .map(each -> shardingTables.get(each.toLowerCase())).allMatch(ShardingRuleChecker::hasValidNumericSuffix);
-     }
-     
-     private static Collection<String> getDataSourceNames(final Collection<ShardingTableRuleConfiguration> tableRuleConfigs,
-@@ -606,12 +613,17 @@ private static DataNodeInfo createDataSourceDataNode(final Collection<DataNode>
-     
-     private static DataNodeInfo createTableDataNode(final String logicTable, final Collection<DataNode> actualDataNodes) {
-         String tableName = actualDataNodes.iterator().next().getTableName();
--        String prefix = tableName.startsWith(logicTable) ? logicTable + ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
--                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
-+        String prefix = getTableDataNodePrefix(logicTable, tableName);
-         int suffixMinLength = actualDataNodes.stream().map(each -> each.getTableName().length() - prefix.length()).min(Comparator.comparing(Integer::intValue)).orElse(1);
-         return new DataNodeInfo(prefix, suffixMinLength, ShardingTableConstants.DEFAULT_PADDING_CHAR);
-     }
-     
-+    private static String getTableDataNodePrefix(final String logicTable, final String tableName) {
-+        return tableName.startsWith(logicTable)
-+                ? logicTable + ShardingTableConstants.TABLE_SUFFIX_PATTERN.matcher(tableName.substring(logicTable.length())).replaceAll("")
-+                : ShardingTableConstants.DATA_NODE_SUFFIX_PATTERN.matcher(tableName).replaceAll("");
-+    }
-+    
-     /**
-      * Check inline sharding algorithms.
-      *
-```
-
-**File**: `features/sharding/distsql/handler/src/test/java/org/apache/shardingsphere/sharding/distsql/handler/checker/ShardingTableRuleStatementCheckerTest.java` (modified, +61/-0)
-```diff
-@@ -54,6 +54,8 @@
- import org.mockito.Answers;
- import org.mockito.Mock;
- import org.mockito.junit.jupiter.MockitoExtension;
-+import org.mockito.junit.jupiter.MockitoSettings;
-+import org.mockito.quality.Strictness;
- 
- import javax.sql.DataSource;
- import java.util.Arrays;
-@@ -66,6 +68,7 @@
- import java.util.Properties;
- 
- import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-+import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertThrows;
- import static org.mockito.Mockito.when;
- 
-@@ -295,13 +298,71 @@ void assertCheckStatementWithIfNotExists() {
-         assertDoesNotThrow(() -> ShardingTableRuleStatementChecker.checkCreation(database, rules, true, shardingRuleConfig));
-     }
-     
-+    @Test
-+    @MockitoSettings(strictness = Strictness.LENIENT)
-+    void assertIsValidBindingTableGroupsWithAlphabeticalSuffix() {
-+        ShardingRuleConfiguration ruleConfig = new ShardingRuleConfiguration();
-+        ShardingTableRuleConfiguration orderConfig = new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_${['a','b']}");
-+        orderConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "inline_table"));
-+        ruleConfig.getTables().add(orderConfig);
-+        ShardingTableRuleConfiguration itemConfig = new ShardingTableRuleConfiguration("t_order_item", "ds_0.t_order_item_${['a','b']}");
-+        itemConfig.setTableShardingStrategy(new StandardShardingStrategyConfiguration("order_id", "inline_table"));
-+        ruleConfig.getTables().add(itemConfig);
-+        ruleConfig.getShardingAlgorithms().put("inline_table", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "${order_id % 2}"))));
-+        Collection<ShardingTableReferenceRuleConfiguration> groups = Collections.singleton(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
-+        assertFalse(ShardingTableRuleStatementChecker.isValidBindingTableGroups(groups, ruleConfig));
-+    }
-+    
-+    @Test
-+    void assertCheckAlterationWithAlphabeticalSuffixOnBindingTables() {
-+        ShardingRuleConfiguration ruleConfig = createBindingTableRuleConfiguration();
-+        Collection<AbstractTableRuleSegment> rules = Arrays.asList(createAlteredBindingTableRule("t_order", "ds_0.t_order_${['a','b']}"),
-+                createAlteredBindingTableRule("t_order_item", "ds_0.t_order_item_${['a','b']}"));
-+        assertThrows(InvalidRuleConfigurationException.class, () -> ShardingTableRuleStatementChecker.checkAlteration(database, rules, ruleConfig));
-+    }
-+    
-+    @Test
-+    void assertCheckAlterationWithNumericSuffixOnBindingTables() {
-+        ShardingRuleConfiguration ruleConfig = createBindingTableRuleConfiguration();
-+        Collection<AbstractTableRuleSegment> rules = Arrays.asList(createAlteredBindingTableRule("t_order", "ds_0.t_order_${0..1}"),
-+                createAlteredBindingTableRule("t_order_item", "ds_0.t_order_item_${0..1}"));
-+        assertDoesNotThrow(() -> ShardingTableRuleStatementChecker.checkAlteration(database, rules, ruleConfig));
-+    }
-+    
-+    private static ShardingRuleConfiguration createBindingTableRuleConfiguration() {
-+        ShardingRuleConfiguration result = new ShardingRuleConfiguration();
-+        result.getTables().add(new ShardingTableRuleConfiguration("t_order", "ds_0.t_order_${0..1}"));
-+        result.getTables().add(new ShardingTableRuleConfiguration("t_order_item", "ds_0.t_order_item_${0..1}"));
-+        result.getBindingTableGroups().add(new ShardingTableReferenceRuleConfiguration("foo", "t_order,t_order_item"));
-+        result.getShardingAlgorithms().put("inline_table", new AlgorithmConfiguration("INLINE", PropertiesBuilder.build(new Property("algorithm-expression", "t_order_${order_id % 2}"))));
-+        return result;
-+    }
-+    
-+    private AbstractTableRuleSegment createAlteredBindingTableRule(final String logicTable, final String dataNodes) {
-+        TableRuleSegment result = new TableRuleSegment(logicTable, Collections.singleton(dataNodes), null, null);
-+        result.setTableStrategySegment(new ShardingStrategySegment("standard", "order_id", new AlgorithmSegment("INLINE",
-+                PropertiesBuilder.build(new Property("algorithm-expression", logicTable + "_${order_id % 2}")))));
-+        return result;
-+    }
-+    
-     @Test
-     void assertCheckTableRuleWithNoneStrategyTypeThrows() {
-         Collection<AbstractTableRuleSegment> rules = new LinkedList<>();
-         rules.add(createWrongTableRuleWithNoneTypeStrategy());
-         assertThrows(InvalidShardingStrategyConfigurationException.class, () -> ShardingTableRuleStatementChecker.checkCreation(database, rules, false, shardingRuleConfig));
-     }
-     
-+    @Test
-+    void assertCheckTableRuleWithAlphanumericSuffixAndInlineAlgorithm() {
-+        Properties props = PropertiesBuilder.build(new Property("algorithm-expression", "t_tenant_order_${tenant_id}"));
-+        
-```
-
----
-
-### Incident Patch 2: `86cb2bf8` (2026-12-12)
-**Commit Message**: Fix Firebird BLOB cleanup annotation and test mocking (#40613)
-
-**File**: `proxy/frontend/dialect/firebird/src/main/java/org/apache/shardingsphere/proxy/frontend/firebird/command/query/blob/cache/FirebirdBlobWriteCache.java` (modified, +1/-0)
-```diff
-@@ -205,6 +205,7 @@ public void removeWrite(final int connectionId, final long blobId) {
-      * @param transactionId transaction id
-      * @return handles of removed writes that are not closed
-      */
 +    @HighFrequencyInvocation
-     public Collection<Integer> removeWrites(final int connectionId, final int transactionId) {
-         Collection<Integer> result = new LinkedList<>();
-         Map<Integer, FirebirdBlobWrite> handleMap = getHandleMap(connectionId);
-```
-
-**File**: `proxy/frontend/dialect/firebird/src/test/java/org/apache/shardingsphere/proxy/frontend/firebird/command/query/statement/execute/FirebirdExecuteStatementCommandExecutorTest.java` (modified, +4/-16)
-```diff
-@@ -75,6 +75,7 @@
- import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.UpdateStatement;
- import org.apache.shardingsphere.test.infra.framework.extension.mock.AutoMockExtension;
-+import org.apache.shardingsphere.test.infra.framework.extension.mock.ConstructionMockSettings;
- import org.apache.shardingsphere.test.infra.framework.extension.mock.StaticMockSettings;
- import org.junit.jupiter.api.AfterEach;
- import org.junit.jupiter.api.BeforeEach;
-@@ -83,7 +84,6 @@
- import org.mockito.Answers;
- import org.mockito.ArgumentCaptor;
- import org.mockito.Mock;
--import org.mockito.MockedConstruction;
- import org.mockito.junit.jupiter.MockitoSettings;
- import org.mockito.quality.Strictness;
- 
-@@ -106,12 +106,12 @@
- import static org.mockito.ArgumentMatchers.any;
- import static org.mockito.ArgumentMatchers.eq;
- import static org.mockito.Mockito.mock;
--import static org.mockito.Mockito.mockConstruction;
- import static org.mockito.Mockito.verify;
- import static org.mockito.Mockito.when;
- 
- @ExtendWith(AutoMockExtension.class)
- @StaticMockSettings({ProxyBackendHandlerFactory.class, ProxyContext.class})
-+@ConstructionMockSettings(ProxyBackendTransactionManager.class)
- @MockitoSettings(strictness = Strictness.LENIENT)
- class FirebirdExecuteStatementCommandExecutorTest {
-     
-@@ -357,21 +357,13 @@ void assertRejectBlobParameterOfCommittedTransaction() throws SQLException {
-         commitTransaction(transactionId);
-         when(packet.getTransactionId()).thenReturn(FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
-         mockParameter(FirebirdBinaryColumnType.BLOB, blobId);
--        mockUpdateBackendHandler();
-         assertThrows(InvalidSegstrIdException.class, () -> new FirebirdExecuteStatementCommandExecutor(packet, connectionSession).execute());
++    public static int getTypeLength(final int jdbcType, final String typeName) {
++        switch (PostgreSQLBinaryColumnType.valueOfJDBCType(jdbcType, typeName)) {
++            case BOOL:
++            case CHAR:
++                return 1;
++            case INT2:
++                return 2;
++            case INT4:
++            case FLOAT4:
++            case DATE:
++                return 4;
++            case INT8:
++            case FLOAT8:
++            case TIME:
++            case TIMESTAMP:
++                return 8;
++            case UUID:
++                return 16;
++            default:
++                return -1;
++        }
      }
-     
-     private void commitTransaction(final int endTransactionId) throws SQLException {
-         FirebirdCommitTransactionPacket commitPacket = mock(FirebirdCommitTransactionPacket.class);
-         when(commitPacket.getTransactionId()).thenReturn(endTransactionId);
--        try (MockedConstruction<ProxyBackendTransactionManager> ignored = mockConstruction(ProxyBackendTransactionManager.class)) {
--            new FirebirdCommitTransactionCommandExecutor(commitPacket, connectionSession).execute();
--        }
--    }
--    
--    private void mockUpdateBackendHandler() throws SQLException {
--        when(proxyBackendHandler.execute()).thenReturn(new UpdateResponseHeader(UpdateStatement.builder().databaseType(DATABASE_TYPE).build()));
--        when(ProxyBackendHandlerFactory.newInstance(eq(DATABASE_TYPE), any(QueryContext.class), eq(connectionSession), eq(true))).thenReturn(proxyBackendHandler);
-+        new FirebirdCommitTransactionCommandExecutor(commitPacket, connectionSession).execute();
-     }
-     
-     @Test
-@@ -380,24 +372,20 @@ void assertRejectBlobParameterOfRolledBackTransaction() throws SQLException {
-         rollbackTransaction(transactionId);
-         when(packet.getTransactionId()).thenReturn(FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
-         mockParameter(FirebirdBinaryColumnType.BLOB, blobId);
--        mockUpdateBackendHandler();
-         assertThrows(InvalidSegstrIdException.class, () -> new FirebirdExecuteStatementCommandExecutor(packet, connectionSession).execute());
-     }
-     
-     private void rollbackTransaction(final int endTransactionId) throws SQLException {
-         FirebirdRollbackTransactionPacket rollbackPacket = mock(FirebirdRollbackTransactionPacket.class);
-         when(rollbackPacket.getTransactionId()).thenReturn(endTransactionId);
--        try (MockedConstruction<ProxyBackendTransactionManager> ignored = mockConstruction(ProxyBackendTransactionManager.class)) {
--            new FirebirdRollbackTransactionCommandExecutor(rollbackPacket, connectionSession).execute();
--        }
-+        new FirebirdRollbackTransactionCommandExecutor(rollbackPacket, connectionSession).execute();
-     }
-     
-     @Test
-     void assertRejectBlobParameterOfOtherActiveTransaction() throws SQLException {
-         long blobId = createClosedBlob(transactionId, new byte[]{1, 2, 3});
-         when(packet.getTransactionId()).thenReturn(FirebirdTransactionIdGenerator.getInstance().nextTransactionId(CONNECTION_ID));
-         mockParameter(FirebirdBinaryColumnType.BLOB, blobId);
--        mockUpdateBackendHandler();
-         assertThrows(InvalidSegstrIdException.class, () -> new FirebirdExecuteStatementCommandExecutor(packet, connectionSession).execute());
-     }
-     
-```
-
----
-
-### Incident Patch 3: `def973a8` (2026-12-12)
-**Commit Message**: Fix ClassCastException for non-Comparable generated key parameter values (#24135) (#40608)
-
-A MySQL VARBINARY primary key supplied as a byte[] parameter is not
-Comparable, so the unconditional cast in getGeneratedValue threw a
-ClassCastException before the insert could be routed. Guard the
-parameter-marker branch with instanceof and omit the value instead,
-matching the existing ShadowExtractor.castToComparable behavior.
-
-**File**: `infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/context/segment/insert/keygen/engine/GeneratedKeyContextEngine.java` (modified, +3/-3)
-```diff
-@@ -112,9 +112,9 @@ private int findGenerateKeyIndex(final Map<String, Integer> insertColumnNamesAnd
-     
-     private Optional<Comparable<?>> getGeneratedValue(final List<Object> params, final ExpressionSegment expression) {
-         if (expression instanceof ParameterMarkerExpressionSegment) {
--            if (params.size() > ((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex()
--                    && null != params.get(((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex())) {
--                return Optional.of((Comparable<?>) params.get(((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex()));
-+            int parameterMarkerIndex = ((ParameterMarkerExpressionSegment) expression).getParameterMarkerIndex();
-+            if (params.size() > parameterMarkerIndex && params.get(parameterMarkerIndex) instanceof Comparable<?>) {
-+                return Optional.of((Comparable<?>) params.get(parameterMarkerIndex));
-             }
-             return Optional.empty();
-         }
-```
-
-**File**: `infra/binder/core/src/test/java/org/apache/shardingsphere/infra/binder/context/segment/insert/keygen/engine/GeneratedKeyContextEngineTest.java` (modified, +12/-0)
-```diff
-@@ -109,4 +109,16 @@ void assertCreateGenerateKeyContextWhenFind() {
-         assertThat(generatedValuesIterator.next(), is("value"));
-         assertTrue(new GeneratedKeyContextEngine(insertStatement, schema).createGenerateKeyContext(Collections.emptyMap(), Collections.emptyList(), Collections.singletonList(1)).isPresent());
-     }
-+    
-+    @Test
-+    void assertCreateGenerateKeyContextWhenParameterValueNotComparable() {
-+        InsertStatement insertStatement = InsertStatement.builder().databaseType(databaseType).table(new SimpleTableSegment(new TableNameSegment(0, 0, new IdentifierValue("foo_tbl"))))
-+                .insertColumns(new InsertColumnsSegment(0, 0, Collections.singletonList(new ColumnSegment(0, 0, new IdentifierValue("id")))))
-+                .values(Collections.singletonList(new InsertValuesSegment(0, 0, Collections.singletonList(new ParameterMarkerExpressionSegment(1, 2, 0))))).build();
-+        InsertValueContext insertValueContext = new InsertValueContext(insertStatement.getValues().iterator().next().getValues(), Collections.emptyList(), 0);
-+        Optional<GeneratedKeyContext> actual = new GeneratedKeyContextEngine(insertStatement, schema)
-+                .createGenerateKeyContext(Collections.singletonMap("id", 0), Collections.singletonList(insertValueContext), Collections.singletonList(new byte[]{0x05, 0x01}));
-+        assertTrue(actual.isPresent());
-+        assertTrue(actual.get().getGeneratedValues().isEmpty());
-+    }
  }
+```
+
+**File**: `proxy/frontend/dialect/postgresql/src/main/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/describe/PostgreSQLComDescribeExecutor.java` (modified, +6/-14)
+```diff
+@@ -41,6 +41,7 @@
+ import org.apache.shardingsphere.proxy.backend.session.ConnectionSession;
+ import org.apache.shardingsphere.proxy.frontend.command.executor.CommandExecutor;
+ import org.apache.shardingsphere.proxy.frontend.postgresql.command.PortalContext;
++import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLColumnDescriptionBuilder;
+ import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLPreparedStatementMetadataFactory;
+ import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLPreparedStatementParameterTypeResolver;
+ import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLServerPreparedStatement;
+@@ -225,16 +226,7 @@ private PostgreSQLColumnDescription convertExpressionToDescription(final Express
+     }
+     
+     private int estimateColumnLength(final int jdbcType) {
+-        switch (jdbcType) {
+-            case Types.SMALLINT:
+-                return 2;
+-            case Types.INTEGER:
+-                return 4;
+-            case Types.BIGINT:
+-                return 8;
+-            default:
+-                return -1;
+-        }
++        return PostgreSQLColumnDescriptionBuilder.getTypeLength(jdbcType, "");
+     }
+     
+     private Map<Integer, Integer> loadColumnTypeOIDs(final PostgreSQLServerPreparedStatement preparedStatement, final int expectedColumnCount) throws SQLException {
+@@ -271,12 +263,12 @@ private void populateColumnTypes(final PostgreSQLServerPreparedStatement logicPr
+         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
+             String columnName = resultSetMetaData.getColumnName(columnIndex);
+             int columnType = resultSetMetaData.getColumnType(columnIndex);
+-            int columnLength = resultSetMetaData.getColumnDisplaySize(columnIndex);
+             String columnTypeName = resultSetMetaData.getColumnTypeName(columnIndex);
++            int columnLength = PostgreSQLColumnDescriptionBuilder.getTypeLength(columnType, columnTypeName);
+             Integer typeOID = columnTypeOIDs.get(columnIndex);
+             columnDescriptions.add(null == typeOID
+                     ? new PostgreSQLColumnDescription(columnName, columnIndex, columnType, columnLength, columnTypeName)
+-                    : new PostgreSQLColumnDescription(columnName, columnIndex, typeOID, columnLength, PostgreSQLValueFormat.TEXT.getCode()));
++                    : new PostgreSQLColumnDescription(columnName, columnIndex, typeOID, -1, PostgreSQLValueFormat.TEXT.getCode()));
+         }
+         logicPreparedStatement.setRowDescription(new PostgreSQLRowDescriptionPacket(columnDescriptions));
+     }
+@@ -289,8 +281,8 @@ private void applyColumnTypeOIDs(final List<PostgreSQLColumnDescription> columnD
+             Integer typeOID = columnTypeOIDs.get(columnIndex);
+             if (null != typeOID) {
+                 PostgreSQLColumnDescription columnDescription = columnDescriptions.get(columnIndex - 1);
+-                columnDescriptions.set(columnIndex - 1, new PostgreSQLColumnDescription(
+-                        columnDescription.getColumnName(), columnDescription.getColumnIndex(), typeOID, columnDescription.getColumnLength(), columnDescription.getDataFormat()));
++                columnDescriptions.set(columnIndex - 1, new PostgreSQLColumnDescription(columnDescription.getColumnName(), columnDescription.getColumnIndex(), typeOID, -1,
++                        columnDescription.getDataFormat()));
+             }
+         }
+     }
+```
+
+**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/PostgreSQLColumnDescriptionBuilderTest.java` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package org.apache.shardingsphere.proxy.frontend.postgresql.command.query;
++
++import org.apache.shardingsphere.database.protocol.postgresql.constant.PostgreSQLValueFormat;
++import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.PostgreSQLColumnDescription;
++import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
++import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.Arguments;
++import org.junit.jupiter.params.provider.MethodSource;
++
++import java.sql.Types;
++import java.util.stream.Stream;
++
++import static org.hamcrest.MatcherAssert.assertThat;
++import static org.hamcrest.Matchers.is;
++
++class PostgreSQLColumnDescriptionBuilderTest {
++    
++    @ParameterizedTest(name = "{1} in {4}")
++    @MethodSource("columnTypes")
++    void assertBuildWithColumnType(final int jdbcType, final String typeName, final int expectedOID, final int expectedLength, final PostgreSQLValueFormat valueFormat) {
++        QueryHeader header = new QueryHeader("", "", "foo_label", "foo_column", jdbcType, typeName, 32, 0, false, false, false, false);
++        PostgreSQLColumnDescription actual = PostgreSQLColumnDescriptionBuilder.build(header, 1, valueFormat);
++        assertThat(actual.getColumnName(), is("foo_label"));
++        assertThat(actual.getColumnIndex(), is(1));
++        assertThat(actual.getTypeOID(), is(expectedOID));
++        assertThat(actual.getColumnLength(), is(expectedLength));
++        assertThat(actual.getTypeModifier(), is(-1));
++        assertThat(actual.getDataFormat(), is(valueFormat.getCode()));
++    }
++    
++    private static Stream<Arguments> columnTypes() {
++        return Stream.of(
++                Arguments.of(Types.BOOLEAN, "bool", 16, 1, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.CHAR, "char", 18, 1, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.SMALLINT, "int2", 21, 2, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.INTEGER, "int4", 23, 4, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.INTEGER, "int4", 23, 4, PostgreSQLValueFormat.BINARY),
++                Arguments.of(Types.REAL, "float4", 700, 4, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.DATE, "date", 1082, 4, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.BIGINT, "int8", 20, 8, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.DOUBLE, "float8", 701, 8, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.TIME, "time", 1083, 8, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.TIMESTAMP, "timestamp", 1114, 8, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.OTHER, "uuid", 2950, 16, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.VARCHAR, "varchar", 1043, -1, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.VARCHAR, "varchar", 1043, -1, PostgreSQLValueFormat.BINARY),
++                Arguments.of(Types.NUMERIC, "numeric", 1700, -1, PostgreSQLValueFormat.TEXT),
++                Arguments.of(Types.ARRAY, "_int4", 1007, -1, PostgreSQLValueFormat.TEXT));
++    }
++    
++    @ParameterizedTest(name = "{0} in {1}")
++    @MethodSource("nativeTypes")
++    void assertBuildWithNativeType(final int typeOID, final PostgreSQLValueFormat valueFormat, final int expectedOID) {
++        QueryHeader header = new QueryHeader("", "", "foo_label", "foo_column", Types.STRUCT, "record", 32, 0, false, false, false, false);
++        header.getProtocolAttributes().put(PostgreSQLQueryHeaderBuilder.TYPE_OID, typeOID);
++        PostgreSQLColumnDescription actual = PostgreSQLColumnDescriptionBuilder.build(header, 1, valueFormat);
++        assertThat(actual.getTypeOID(), is(expectedOID));
++        assertThat(actual.getColumnLength(), is(-1));
++        assertThat(actual.getTypeModifier(), is(-1));
++        assertThat(actual.getDataFormat(), is(valueFormat.getCode()));
++    }
++    
++    private static Stream<Arguments> nativeTypes() {
++        return Stream.of(
+```
+
+**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/PortalTest.java` (modified, +2/-0)
+```diff
+@@ -158,8 +158,10 @@ void assertExecuteSelectStatementAndReturnAllRows() throws SQLException, Reflect
+         PostgreSQLColumnDescription textColumnDescription = columnDescriptionIterator.next();
+         PostgreSQLColumnDescription binaryColumnDescription = columnDescriptionIterator.next();
+         assertThat(textColumnDescription.getTypeOID(), is(2249));
++        assertThat(textColumnDescription.getColumnLength(), is(-1));
+         assertThat(textColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
+         assertThat(binaryColumnDescription.getTypeOID(), is(PostgreSQLBinaryColumnType.VARCHAR.getValue()));
++        assertThat(binaryColumnDescription.getColumnLength(), is(-1));
+         assertThat(binaryColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.BINARY.getCode()));
+         List<DatabasePacket> actualPackets = portal.execute(0);
+         assertThat(actualPackets.size(), is(3));
+```
+
+**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/describe/PostgreSQLComDescribeExecutorTest.java` (modified, +85/-13)
+```diff
+@@ -461,21 +461,91 @@ void assertDescribeSelectPreparedStatement() throws SQLException {
+         verify(mockPayload).writeInt4(PostgreSQLBinaryColumnType.INT4.getValue());
+         PostgreSQLRowDescriptionPacket actualRowDescription = (PostgreSQLRowDescriptionPacket) actualPacketsIterator.next();
+         List<PostgreSQLColumnDescription> actualColumnDescriptions = getColumnDescriptions(actualRowDescription);
+-        List<PostgreSQLColumnDescription> expectedColumnDescriptions = Arrays.asList(
+-                new PostgreSQLColumnDescription("id", 1, 2249, 11, PostgreSQLValueFormat.TEXT.getCode()),
+-                new PostgreSQLColumnDescription("k", 2, Types.INTEGER, 11, "int4"),
+-                new PostgreSQLColumnDescription("c", 3, Types.CHAR, 60, "int4"),
+-                new PostgreSQLColumnDescription("pad", 4, Types.CHAR, 120, "int4"));
+-        for (int i = 0; i < expectedColumnDescriptions.size(); i++) {
+-            PostgreSQLColumnDescription expectedColumnDescription = expectedColumnDescriptions.get(i);
++        List<String> expectedColumnNames = Arrays.asList("id", "k", "c", "pad");
++        List<Integer> expectedTypeOIDs = Arrays.asList(2249, 23, 18, 18);
++        List<Integer> expectedColumnLengths = Arrays.asList(-1, 4, 1, 1);
++        for (int i = 0; i < expectedColumnNames.size(); i++) {
+             PostgreSQLColumnDescription actualColumnDescription = actualColumnDescriptions.get(i);
+-            assertThat(actualColumnDescription.getColumnName(), is(expectedColumnDescription.getColumnName()));
+-            assertThat(actualColumnDescription.getColumnIndex(), is(expectedColumnDescription.getColumnIndex()));
+-            assertThat(actualColumnDescription.getColumnLength(), is(expectedColumnDescription.getColumnLength()));
+-            assertThat(actualColumnDescription.getTypeOID(), is(expectedColumnDescription.getTypeOID()));
++            assertThat(actualColumnDescription.getColumnName(), is(expectedColumnNames.get(i)));
++            assertThat(actualColumnDescription.getColumnIndex(), is(i + 1));
++            assertThat(actualColumnDescription.getColumnLength(), is(expectedColumnLengths.get(i)));
++            assertThat(actualColumnDescription.getTypeOID(), is(expectedTypeOIDs.get(i)));
++            assertThat(actualColumnDescription.getTypeModifier(), is(-1));
++            assertThat(actualColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
+         }
+     }
+     
++    @Test
++    void assertDescribePreparedStatementWithUuidColumn() throws SQLException {
++        when(packet.getType()).thenReturn('S');
++        when(packet.getName()).thenReturn("foo_uuid");
++        String sql = "SELECT foo_column FROM t_order";
++        SelectStatementContext sqlStatementContext = mock(SelectStatementContext.class);
++        when(sqlStatementContext.getSqlStatement()).thenReturn((SelectStatement) SQL_PARSER_ENGINE.parse(sql, false));
++        ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
++        when(resultSetMetaData.getColumnCount()).thenReturn(1);
++        when(resultSetMetaData.getColumnName(1)).thenReturn("foo_column");
++        when(resultSetMetaData.getColumnType(1)).thenReturn(Types.OTHER);
++        when(resultSetMetaData.getColumnTypeName(1)).thenReturn("uuid");
++        PreparedStatement preparedStatement = mock(PreparedStatement.class);
++        when(preparedStatement.getMetaData()).thenReturn(resultSetMetaData);
++        Connection connection = mock(Connection.class);
++        when(preparedStatement.getConnection()).thenReturn(connection);
++        when(connection.prepareStatement(sql)).thenReturn(preparedStatement);
++        ProxyDatabaseConnectionManager databaseConnectionManager = mock(ProxyDatabaseConnectionManager.class);
++        when(databaseConnectionManager.getConnections(any(), nullable(String.class), anyInt(), anyInt(), any(ConnectionMode.class))).thenReturn(Collections.singletonList(connection));
++        when(connectionSession.getDatabaseConnectionManager()).thenReturn(databaseConnectionManager);
++        ShardingSphereTable table = new ShardingSphereTable(TABLE_NAME, Collections.singletonList(new ShardingSphereColumn("foo_column", Types.OTHER, true, false, false, true, false, false)),
++                Collections.emptyList(), Collections.emptyList());
++        ContextManager contextManager = mockContextManager(table);
++        when(contextManager.getDatabase(DATABASE_NAME).getDefaultSchemaName()).thenReturn("public");
++        when(ProxyContext.getInstance().getContextManager()).thenReturn(contextManager);
++        ConnectionContext connectionContext = mock(ConnectionContext.class);
++        when(connectionContext.getCurrentDatabaseName()).thenReturn(Optional.of(DATABASE_NAME));
++        when(connectionSession.getConnectionContext()).thenReturn(connectionContext);
++        connectionSession.getServerPreparedStatementRegistry().addPreparedStatement("foo_uuid",
++                new PostgreSQLServerPreparedStatement(sql, sq
+```
+
+**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/simple/PostgreSQLComQueryExecutorTest.java` (modified, +2/-2)
+```diff
+@@ -130,7 +130,7 @@ void assertExecuteQueryWithColumnDescription() throws SQLException, ReflectiveOp
+         assertThat(columnDescriptions.size(), is(1));
+         assertThat(columnDescription.getColumnName(), is("label"));
+         assertThat(columnDescription.getColumnIndex(), is(1));
+-        assertThat(columnDescription.getColumnLength(), is(2));
++        assertThat(columnDescription.getColumnLength(), is(-1));
+         assertThat(columnDescription.getTypeOID(), is(2249));
+         assertThat(columnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
+         assertThat(queryExecutor.getResponseType(), is(ResponseType.QUERY));
+@@ -146,7 +146,7 @@ void assertExecuteQueryWithArrayColumnDescription() throws SQLException, Reflect
+         PostgreSQLColumnDescription actual = getColumnDescriptions(rowDescriptionPacket).iterator().next();
+         assertThat(actual.getColumnName(), is("array_label"));
+         assertThat(actual.getColumnIndex(), is(1));
+-        assertThat(actual.getColumnLength(), is(42));
++        assertThat(actual.getColumnLength(), is(-1));
+         assertThat(actual.getTypeOID(), is(1007));
+         assertThat(actual.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40621** (2026-12-13): Fix missing-user error message in privilege checks (@terrymanu)
+- **PR #40620** (2026-12-13): Fix PostgreSQL and openGauss RowDescription type lengths (@terrymanu)
 - **PR #40619** (2026-12-12): Preserve Firebird BLR text lengths and output metadata (@terrymanu)
 - **PR #40618** (2026-12-12): Remove useless comment (@terrymanu)
 - **PR #40617** (2026-12-12): Fix Firebird test helper ordering and line wrapping (@terrymanu)
 - **PR #40616** (2026-12-12): Fix sharding suffix validation review follow-ups (@terrymanu)
-- **PR #40615** (2026-12-12): Align Optional.ifPresent lambda naming with Optional.map (@terrymanu)
-- **PR #40614** (2026-12-12): Fix Firebird slice packet naming and factory tests (@terrymanu)
 
 ---
 
@@ -1947,39 +1871,28 @@ matching the existing ShadowExtractor.castToComparable behavior.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. incorrect DataNode prefix for alphanumeric sharding suffixes
+## X. missing-user error message in privilege checks
 
 **RULE**:
-When implementing operations in `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/constant/ShardingTableConstants.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7714ccde`: incorrect DataNode prefix for alphanumeric sharding suffixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `355bc5b6`: missing-user error message in privilege checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/constant/ShardingTableConstants.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    /**
-     * Matches a trailing numeric suffix, e.g. the {@code 0} of {@code t_order_0} or the {@code 0} of the data source
-     * name {@code ds_0}.
-     */
-    /**
-     * Matches a trailing actual table suffix of a table name that starts with its logic table name: a run of digits
-     * (e.g. {@code t_order_0}), or an alphanumeric run ending with a letter that follows a separator (e.g.
-     * {@code t_order_mgm}). The separator is kept in the derived prefix, and digit-ending suffixes keep the trailing
-     * digit run semantics so multi-segment numeric suffixes like {@code t_order_2023_01} behave as before.
-     */
-    public static final Pattern TABLE_SUFFIX_PATTERN = Pattern.compile("(\\d+|(?<=[-_])[a-zA-Z0-9]*[a-zA-Z])$");
-    
+        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does not exist", username);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does exist", username);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7714ccde` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `355bc5b6` are properly handled with clean fallback behavior.

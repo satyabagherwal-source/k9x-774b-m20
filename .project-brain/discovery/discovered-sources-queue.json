@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-13T23:47:38.531Z",
+  "updated_at": "2026-12-14T00:12:32.664Z",
   "stats": {
-    "total_discovered": 18074,
-    "approved_pending_harvest": 17200,
+    "total_discovered": 18077,
+    "approved_pending_harvest": 17203,
     "harvested_count": 0,
     "rejected_count": 874,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17132,
+      "COMMUNITY_AND_EXPERT": 17135,
       "OFFICIAL_DOCUMENTATION": 542,
       "STANDARDS_AND_SPECIFICATIONS": 224,
       "ENGINEERING_BLOGS": 9,
@@ -391540,6 +391540,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
         "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-54697EBC2571": {
+      "id": "SRC-54697EBC2571",
+      "url": "https://gocd.org/help",
+      "title": "https://gocd.org/help",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T00:12:32.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-05767152118E": {
+      "id": "SRC-05767152118E",
+      "url": "https://nexus.gocd.io/repository/nvd-data-feeds-proxy/nvdcve-%7B0",
+      "title": "https://nexus.gocd.io/repository/nvd-data-feeds-proxy/nvdcve-%7B0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T00:12:32.449Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-DB374122E01F": {
+      "id": "SRC-DB374122E01F",
+      "url": "https://github.com/dependency-check/dependency-check-gradle/issues/517",
+      "title": "https://github.com/dependency-check/dependency-check-gradle/issues/517",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T00:12:32.664Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
       }
     }
   }

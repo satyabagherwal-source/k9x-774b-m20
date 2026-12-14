@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-13T23:58:37.523Z",
+  "last_updated": "2026-12-14T00:12:26.037Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "53b75e2ff86052633df8d5603825ccf4d5132b84b779d8edb29e74306337cf5c",
-      "verified_at": "2026-12-12T04:10:36.111Z",
+      "content_hash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
+      "verified_at": "2026-12-14T00:12:10.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:10:36.111Z"
+      "last_updated": "2026-12-14T00:12:10.009Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "1606bdef7a55274025357ed734bce90f2eaed3403aba8344a28bd13bc09b7bd0",
-      "verified_at": "2026-12-13T05:04:42.454Z",
+      "content_hash": "796e3a3cc0299299155bb24a368312a93b4a2c75664726ff1fd1eb3bb4a84096",
+      "verified_at": "2026-12-14T00:12:26.036Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:04:42.454Z"
+      "last_updated": "2026-12-14T00:12:26.036Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "cc0b931c72de073e247a8376f7ba34ae8152ad6d3ae82106cf3a07cf29ac8e06",
-      "verified_at": "2026-12-12T04:10:45.142Z",
+      "content_hash": "3de346dc19cf5189089dd9f1d659fa69f0337431a9beaad602d0b32eb17f3e0a",
+      "verified_at": "2026-12-14T00:12:20.016Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:10:45.142Z"
+      "last_updated": "2026-12-14T00:12:20.016Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",

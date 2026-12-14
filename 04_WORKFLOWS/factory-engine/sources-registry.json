@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-13T23:22:14.927Z",
+    "lastChecked": "2026-12-14T00:12:21.409Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-13T23:22:14.927Z"
+    "lastVerified": "2026-12-14T00:12:21.409Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-13T23:58:45.907Z",
-    "lastVerified": "2026-12-13T23:58:45.907Z",
+    "lastChecked": "2026-12-14T00:12:30.249Z",
+    "lastVerified": "2026-12-14T00:12:30.249Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1410,9 +1410,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-13T18:24:39.102Z",
+    "lastChecked": "2026-12-14T00:12:16.161Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-13T18:24:39.102Z"
+    "lastVerified": "2026-12-14T00:12:16.161Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -4386,5 +4386,70 @@
     "lastChecked": "2026-12-13T23:58:43.619Z",
     "revisionIdentifier": "11147ab5",
     "lastVerified": "2026-12-13T23:58:43.619Z"
+  },
+  "xudong-huang-may": {
+    "name": "may",
+    "officialUrl": "https://github.com/Xudong-Huang/may",
+    "lastChecked": "2026-12-14T00:12:06.167Z",
+    "revisionIdentifier": "9ce7e57f",
+    "lastVerified": "2026-12-14T00:12:06.167Z"
+  },
+  "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
+    "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "officialUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T00:12:08.749Z",
+    "lastVerified": "2026-12-14T00:12:08.749Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+    "contentHash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "itinance-react-native-fs": {
+    "name": "react-native-fs",
+    "officialUrl": "https://github.com/itinance/react-native-fs",
+    "lastChecked": "2026-12-14T00:12:11.599Z",
+    "revisionIdentifier": "64aa755c",
+    "lastVerified": "2026-12-14T00:12:11.599Z"
+  },
+  "gocd-gocd": {
+    "name": "gocd/gocd",
+    "officialUrl": "https://github.com/gocd/gocd",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-14T00:12:17.862Z",
+    "lastVerified": "2026-12-14T00:12:17.862Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "3de346dc19cf5189089dd9f1d659fa69f0337431a9beaad602d0b32eb17f3e0a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-shardingsphere": {
+    "name": "apache/shardingsphere",
+    "officialUrl": "https://github.com/apache/shardingsphere",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-14T00:12:23.918Z",
+    "lastVerified": "2026-12-14T00:12:23.918Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "796e3a3cc0299299155bb24a368312a93b4a2c75664726ff1fd1eb3bb4a84096",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

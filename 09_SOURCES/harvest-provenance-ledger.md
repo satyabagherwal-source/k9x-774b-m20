@@ -18782,3 +18782,6 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `f889d44f` | Multi-dimensional audit evidence | 2026-12-13T23:47:25.382Z |
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-13T23:58:34.660Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `92e1c1d4` | Multi-dimensional audit evidence | 2026-12-13T23:58:37.514Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-14T00:12:09.997Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `192cb6e6` | Multi-dimensional audit evidence | 2026-12-14T00:12:20.004Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `355bc5b6` | Multi-dimensional audit evidence | 2026-12-14T00:12:26.025Z |
