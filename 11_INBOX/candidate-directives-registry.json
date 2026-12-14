@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T09:26:57.630Z",
+  "last_updated": "2026-12-14T09:47:19.460Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146130,6 +146130,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E06AFE-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-9LU9",
+      "directive_title": "formatter_core,formatter): keep the escape of a `${` split across embedded texts",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9LU9-formatter_core-formatter-keep-the-escape-of-a-split-across-embedded-texts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9HPE",
+      "directive_title": "fix BIT masking in point reads",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "0a8ebe40",
+      "staged_file": "11_INBOX/candidate-directives/CD-9HPE-fix-bit-masking-in-point-reads.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-D8005A",
+      "directive_title": "formatter_core,formatter): keep the escape of a `${` split across embedded texts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oxc-project-oxc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D8005A-formatter-core-formatter-keep-the-escape.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-1E8144",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1E8144-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-9O9W",
+      "directive_title": "executor: fix BIT masking in point reads",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9O9W-executor-fix-bit-masking-in-point-reads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "I"
     }
   ]
 }

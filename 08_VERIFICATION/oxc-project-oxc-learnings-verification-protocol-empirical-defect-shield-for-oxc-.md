@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T15:07:26.669Z",
+  "timestamp": "2026-12-14T09:47:16.096Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oxc-project-oxc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oxc-project-oxc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T15:07:26.669Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T09:47:16.096Z`  
 > **Learning ID**: `LEARN-EVO-oxc-project-oxc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `4b6cfbe6`  
+> **Source Version**: `53649e2b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T15:07:13.881Z  
+> **Timestamp**: 2026-12-14T09:46:59.473Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:07:13.873Z  
+> **Harvest Timestamp**: 2026-12-14T09:46:59.465Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23901 stars
+- **Stars / Engagement**: 23921 stars
 
 ---
 
@@ -1092,14 +1092,14 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31241** (2026-12-12): **refactor(minifier): generate unique IIFE temporaries in `TraverseScoping`**
-  *Symptoms*: The old IIFE counter started at the largest numeric suffix in the program. A single `_4294967295` exhausted the `u32` counter and prevented unwrapping any IIFE that needed a temporary.  `TraverseScoping` now scans bindings and unresolved references on first use, then prefixes a zero-based counter with one more underscore than any existing name. This avoids parsing suffixes or building a name table.  ### Example  Input:  ```js export function f() { return (function(x) { return use(x, x) })(_4294967295()) } ```  Before output:  ```js export function f(){return(function(x){return use(x,x)})(_4294967295())} ```  After output:  ```js export function f(){var __0=_4294967295();return use(__0,__0)} ``` 
-
-- **Issue #31240** (2026-12-12): **feat(minifier): reuse stable arguments when unwrapping IIFEs**
-  *Symptoms*: Unwrapping an IIFE that reads its parameter more than once currently introduces a temporary even when the argument is a local binding that cannot change.  ### Example  Input:  ```js export function ease(value) {   return `ease${(function (part) {     return part && part[0].toUpperCase() + part.slice(1);   })(value)}`; } ```  Before output:  ```js export function ease(e) { 	var t; 	return `ease${t = e, t && t[0].toUpperCase() + t.slice(1)}`; }  ```  After:  ```js export function ease(e) { 	return `ease${e && e[0].toUpperCase() + e.slice(1)}`; } ``` 
+- **Issue #31329** (2026-12-14): **feat(minifier): unwrap IIFEs with local declarations**
+  *Symptoms*: Currently, inlining a helper that declares a local can leave an IIFE at the call site. Unwrapping these calls removes 48 wrappers from the six affected parser deserializers and saves 3,254 bytes of generated JavaScript.  ### Example  Input:  ```js function child(pos) {   const node = { start: pos, body: null };   node.body = pos + 16;   return node; } export function run(pos) {   return pos ? child(pos + 1) : null; } ```  Before output:  ```js export function run(pos) { 	return pos ? function(pos) { 		let node = { 			start: pos, 			body: null 		}; 		return node.body = pos + 16, node; 	}(pos + 1) : null; } ```  After output:  ```js export function run(pos) { 	var _0, _1; 	return pos ? (_0 = pos + 1, _1 = { 		start: _0, 		body: null 	}, _1.body = _0 + 16, _1) : null; } ``` 
   **Post-Mortem & Fix Analysis**:
-  > ## [Monitor Oxc](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350)  Commit: [`ce1e59f506ee`](https://github.com/oxc-project/oxc/commit/ce1e59f506eed244e17be221885795e93b62f603)  | suite | result | |-------|--------| | [Build](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350/job/150667936937) | :white_check_mark: | | [Test262](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350/job/150667936990) | :x: | | [Runtime Bundles](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350/job/150668767620) | :white_check_mark: | | [Isolated Declarations](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350/job/150668767673) | :white_check_mark: | | [Uglify Corpus](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350/job/150668767713) | :white_check_mark: | | [Minify Size](https://github.com/oxc-project/monitor-oxc/actions/runs/48985510350/job/150668767730) | :white_check_mark: | | [(compressor)](https:/
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"3b0db5ac3d3a93a6a34364834778972d9aeed13d","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-12T14:34:37.349295Z">2026-12-12T14:34:37.349295Z</relative-time> | `3b0db5a` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"27ada4e3319f01519f6a4c9fea36cf23793cc83e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-14T09:34:23.629999Z">2026-12-14T09:34:23.629999Z</relative-time> | `27ada4e` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+  > <!-- seabed-report --> ## Seabed instruction counts  **Merging #31329 will not change any benchmark by more than 1%.**  ### amd64  Measured [`27ada4e`](https://github.com/oxc-project/oxc/commit/27ada4e3319f01519f6a4c9fea36cf23793cc83e) merged into [`37b8250`](https://github.com/oxc-project/oxc/commit/37b82508fa18b148f3ddac48ebbfbef1c2a2f372).<br> Baseline: [`8907062`](https://github.com/oxc-project/oxc/commit/8907062faa862d591f459760b306665284ca9f30) (1 commit before the base).<br> Geometric mean: +0.05% across 76 benchmarks.  <details><summary>10 not measured in this run</summary>  | Benchmark | Baseline | Measured | Change | | --- | ---: | ---: | ---: | | `linter/App.tsx` | 133,959,504 |  |  | | `linter/RadixUIAdoptionSection.jsx` | 7,052,165 |  |  | | `linter/binder.ts` | 58,378,977 |  |  | | `linter/kitchen-sink.tsx` | 627,002,777 |  |  | | `linter/react.development.js` | 29,613,517 |  |  | | `react_compiler/App.tsx` | 22,937,890 |  |  | | `react_compiler/RadixUIAdoptionSection.jsx
+
+- **Issue #31319** (2026-12-14): **refactor(formatter_core,formatter_css,formatter_json,formatter_markdown,formatter_yaml,formatter_htmlish): model the preferred quote as `quote_style: QuoteStyle`**
+  *Symptoms*: Stacked on #31318.  The preferred quote (Prettier's `singleQuote`) was modeled differently per formatter crate: `oxc_formatter` has `quote_style: QuoteStyle`, while CSS / JSON / Markdown / YAML each had a `single_quote: SingleQuote(bool)` newtype (in JSON and Markdown with only `value()`). The same `getPreferredQuote` count was also copied into CSS, JSON, Markdown and htmlish.  ## Changes  - CSS / JSON / Markdown / YAML: `single_quote: SingleQuote(bool)` -> `quote_style: QuoteStyle`, a crate-local `enum QuoteStyle { Double, Single }` like `oxc_formatter`'s   - Each crate keeps its own quote vocabulary, as `oxc_formatter`'s `QuoteStyle` doc states; only the methods a crate uses are defined (`as_byte` and/or `as_str`)   - No `From<bool>`: oxfmt and the fixture harnesses map `singleQuote` themselves, as they already do for JS - `oxc_formatter_core::spec::preferred_quote(inner, preferred: u8) -> u8`: Prettier's `getPreferredQuote`, a pure helper on raw quote bytes next to `normalize_string`   - CSS / JSON / Markdown `preferred_quote` methods delegate to it; JSON keeps its `json5` / `quoteProps: "preserve"` pinning as early returns   - htmlish attribute values use it too (one pass instead of two)   - JS keeps its own count (it derives `raw_content_has_quotes` in the same pass on a path every string literal takes), and so does JSX (it counts `&apos;` / `&quot;`)  ## Verification  Formatting output must stay identical:  - `cargo test` for `oxc_formatter{,_core,_css,_json,_markdown,_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,540 +1116,740 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3f727a1` (2026-12-12)
-**Commit Message**: fix(release): publish NAPI packages when PGO preparation is skipped (#31234)
+### Incident Patch 1: `19123e2c` (2026-12-14)
+**Commit Message**: fix(formatter_core,formatter): keep the escape of a `${` split across embedded texts (#31296)
 
-GitHub Actions propagates the intentional `prepare-pgo` skip through
-`build` to `publish`. All 21 builds passed for both
-[React](https://github.com/oxc-project/oxc/actions/runs/47796397556) and
-[Relay](https://github.com/oxc-project/oxc/actions/runs/47796397382) in
-the 0.162.0 release, but neither package published.
+When oxfmt formats an embedded template inside a JS template literal (an
+Angular `@Component({ template })`, html-in-js, gql-in-js), it
+re-escapes the child's IR for the template's cooked value. The escape
+ran on each text of the IR separately, but the htmlish formatter prints
+a `$` and the `{{` of an interpolation that follows it as two texts. The
+`$` and the `{` never met in one string, so the `\` of `\${{ ... }}` was
+dropped and the template ended up holding an expression.
 
 ### Example
 
-Input (release push, version changed):
+Input:
 
-```text
-prepare-pgo: skipped, build: success, build-freebsd: success
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+    selector: 'app-price',
+    template: `<span>\${{ item.price }}</span>`
+})
+export class PriceComponent {
+    item = { price: 42 };
+}
 ```
 
-Before (recorded runs): `Publish NAPI` was skipped.  
-After (local evaluation with `@actions/expressions`): `Publish NAPI`
-runs.
+Before output (`f6bebcc935`):
 
-`!cancelled()` overrides the implicit `success()` check. Both builds
-must still succeed, so failed or skipped builds block publication. The
-dry-run guards are unchanged.
+```ts
+import { Component } from "@angular/core";
 
-The playground cannot run GitHub Actions. Merging this workflow change
-triggers the release checks on `main`, which can publish both packages
-if their versions still differ from npm.
+@Component({
+  selector: "app-price",
+  template: `<span>${{ item.price }}</span>`,
+})
+export class PriceComponent {
+  item = { price: 42 };
+}
+```
 
-Fixes #30962
+After output:
 
-**File**: `.github/workflows/reusable_release_napi.yml` (modified, +4/-0)
+```ts
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "app-price",
+  template: `<span>\${{ item.price }}</span>`,
+})
+export class Pri
+
+**File**: `apps/oxfmt/DIVERGENCES.md` (modified, +22/-0)
 ```diff
-@@ -275,6 +275,10 @@ jobs:
-     needs:
-       - build
-       - build-freebsd
-+    if: >-
-+      !cancelled() &&
-+      needs.build.result == 'success' &&
-+      needs.build-freebsd.result == 'success'
-     runs-on: ubuntu-latest
-     permissions:
-       id-token: write # for `pnpm publish --provenance`
+@@ -2262,6 +2262,28 @@ On the next parse (Prettier's and ours), the block closes there and the rest of
+ An HTML `<script>` body never prints `</script`: one the formatting produces (an embedded template part printed from its cooked value, html-in-js or gql-in-js) prints as `<\/script`.
+ Prettier keeps it in html-in-js, css-in-js and markdown-in-js, but a gql-in-js part prints the cooked `</script`, which closes the `<script>` there.
+ 
++## escaped-dollar-before-attribute-interpolation
++
++- Why: semantics
++- Pin: `conformance/fixtures/angular-in-js/escaped-dollar-before-attribute-interpolation.ts`
++
++```ts
++// input
++@Component({ template: `<span title="\${{ price }}">x</span>` })
++class Attribute {}
++
++// ours
++@Component({ template: `<span title="\${{ price }}">x</span>` })
++class Attribute {}
++
++// prettier
++@Component({ template: `<span title="${{ price }}">x</span>` })
++class Attribute {}
++```
++
++A `$` right before an attribute's `{{ }}` keeps its `\`: the child prints the `$` and the `{{` as two texts, and the template's escape reads the next text, so the two still make a `${` to escape.
++Prettier drops the `\` there: the template then holds a `${{ price }}` expression, an object where the text was (a syntax error for a member access, `${{ item.price }}`).
++
+ ## host-part-in-child-root
+ 
+ - Why: semantics
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/angular-in-js/escaped-dollar-before-attribute-interpolation.ts` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++@Component({ template: `<span title="\${{ price }}">x</span>` })
++class Attribute {}
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/angular-in-js/escaped-dollar-before-attribute-interpolation.ts.snap.md` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++# Input
++
++`````ts
++@Component({ template: `<span title="\${{ price }}">x</span>` })
++class Attribute {}
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````ts
++@Component({ template: `<span title="\${{ price }}">x</span>` })
++class Attribute {}
++
++`````
++
++## `{"printWidth":100,"htmlWhitespaceSensitivity":"ignore"}`
++
++`````ts
++@Component({
++  template: `
++    <span title="\${{ price }}">x</span>
++  `,
++})
++class Attribute {}
++
++`````
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/angular-in-js/escaped-dollar-before-interpolation.ts` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++// A `\$` right before `{{ }}` or an ICU `{` stays escaped:
++// the `$` and the `{` are printed from two texts, escaped as a `${` all the same
++@Component({ template: `<span>\${{ price }}</span>` })
++class Text {}
++
++@Component({ template: `<span>US\${{ price }} \${{ tax }} and ${raw}</span>` })
++class Expression {}
++
++@Component({ template: `<span>\${count, plural, =0 {none} other {many}}</span>` })
++class Icu {}
++
++// No `${` in between: no escape
++@Component({ template: `<span>$ {{ price }} {{ price }}$</span>` })
++class Apart {}
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/angular-in-js/escaped-dollar-before-interpolation.ts.snap.md` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++# Input
++
++`````ts
++// A `\$` right before `{{ }}` or an ICU `{` stays escaped:
++// the `$` and the `{` are printed from two texts, escaped as a `${` all the same
++@Component({ template: `<span>\${{ price }}</span>` })
++class Text {}
++
++@Component({ template: `<span>US\${{ price }} \${{ tax }} and ${raw}</span>` })
++class Expression {}
++
++@Component({ template: `<span>\${count, plural, =0 {none} other {many}}</span>` })
++class Icu {}
++
++// No `${` in between: no escape
++@Component({ template: `<span>$ {{ price }} {{ price }}$</span>` })
++class Apart {}
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````ts
++// A `\$` right before `{{ }}` or an ICU `{` stays escaped:
++// the `$` and the `{` are printed from two texts, escaped as a `${` all the same
++@Component({ template: `<span>\${{ price }}</span>` })
++class Text {}
++
++@Component({ template: `<span>US\${{ price }} \${{ tax }} and ${raw}</span>` })
++class Expression {}
++
++@Component({
++  template: `<span>\${count, plural, =0 {none} other {many}}</span>`,
++})
++class Icu {}
++
++// No `${` in between: no escape
++@Component({ template: `<span>$ {{ price }} {{ price }}$</span>` })
++class Apart {}
++
++`````
++
++## `{"printWidth":100,"htmlWhitespaceSensitivity":"ignore"}`
++
++`````ts
++// A `\$` right before `{{ }}` or an ICU `{` stays escaped:
++// the `$` and the `{` are printed from two texts, escaped as a `${` all the same
++@Component({
++  template: `
++    <span>\${{ price }}</span>
++  `,
++})
++class Text {}
++
++@Component({
++  template: `
++    <span>US\${{ price }} \${{ tax }} and ${raw}</span>
++  `,
++})
++class Expression {}
++
++@Component({
++  template: `
++    <span>
++      $
++      {count, plural, =0 {none} other {many}}
++    </span>
++  `,
++})
++class Icu {}
++
++// No `${` in between: no escape
++@Component({
++  template: `
++    <span>$ {{ price }} {{ price }}$</span>
++  `,
++})
++class Apart {}
++
++`````
+```
+
+**File**: `crates/oxc_formatter/AGENTS.md` (modified, +16/-0)
+```diff
+@@ -321,6 +321,22 @@ Meant to be fixed, deferred (FORMATTER_POLICY "Fixing").
+   Moving it always is worse: a superclass breaking inside anyway only gets indented deeper (`extends Modal<` + break + ... + `>` + break + `{`).
+   The fix moves it only when it then fits, a fits check in the class head
+ 
++### Embedded languages
++
++- A `${` split across embedded texts is escaped only when the two sit in one slice with tags between (`NextText::first`):
++  a JSX `$` then `{x}` in an html-in-js `<script type="text/babel">` (a fill soft line and interned content between) loses its `\`,
++  and so does a `{` after conditional content or a line suffix.
++  The fix escapes a `$` whenever a `{` may print next, looking into interned and `BestFitting` content (any variant):
++  a soft line, the end of interned content (shared, so no continuation to carry), conditional content and a line suffix count as may,
++  as an unneeded `\$` still reads `$`
++- Tailwind classes in a cooked template (html-in-js, an Angular `template`) are sorted at print time, after the IR is escaped:
++  a `\` or backtick in a class (`content-['\201C']`) prints unescaped.
++  The fix escapes the classes a dispatch added after sorting (a post-sort rewrite the host registers in the session),
++  or, with no core change, writes such a class list as escaped text, unsorted
++- Markdown-in-js doubles the backslashes before a backtick within one text only: a run split from its backtick across texts is not doubled.
++  The fix doubles them across texts adjacent with tags between; where it cannot tell (a soft line between), the template prints as written:
++  an unneeded doubling would change the Markdown, unlike an unneeded `\$`
++
+ ## Verification
+ 
+ ### Fixture tests
+```
+
+**File**: `crates/oxc_formatter/src/print/template/embed/graphql.rs` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ pub(super) fn format_graphql_doc<'a>(
+             };
+             Some(ir)
+         };
+-        let ir = ir.map(|ir| super::escape_template_chars_in_ir(ir, f));
++        let ir = ir.map(|ir| super::escape_text_in_ir(ir, f, super::escape_template_chars));
+         ir_parts.push(ir);
+     }
+ 
+```
+
+**File**: `crates/oxc_formatter/src/print/template/embed/html.rs` (modified, +4/-3)
+```diff
+@@ -54,7 +54,7 @@ pub(super) fn format_html_doc<'a>(
+ 
+         // Re-escape template chars in `Text` runs:
+         // the IR is reinserted into a JS template literal built from `.cooked` values.
+-        let ir = super::escape_template_chars_in_ir(ir, f);
++        let ir = super::escape_text_in_ir(ir, f, super::escape_template_chars);
+ 
+         let content = format_once(|f| f.write_elements(ir));
+         write_html_template(f, &content, has_leading_ws, has_trailing_ws, ws_ignore);
+@@ -117,9 +117,10 @@ pub(super) fn format_html_doc<'a>(
+     // (the IR is reinserted into a JS template literal built from `.cooked` values)
+     // and substituting placeholders inside every `BestFitting` variant.
+     // Escaping cannot alter placeholders: the sentinel is ASCII word characters only.
++    // A run ending with a placeholder ends with the sentinel, so only its last text piece meets the next run.
+     let indent_width = f.options().indent_width;
+-    let ir = map_text_in_ir(ir, allocator, &mut |text, out| {
+-        let escaped = super::escape_template_chars(text, allocator);
++    let ir = map_text_in_ir(ir, allocator, &mut |text, next, out| {
++        let escaped = super::escape_template_chars(text, next, allocator);
+         let text = escaped.unwrap_or(text);
+         if placeholder.pieces(text).any(|piece| matches!(piece, PlaceholderPiece::Index(_))) {
+             for piece in placeholder.pieces(text) {
 ```
 
 ---
 
-### Incident Patch 2: `c0c026a9` (2026-12-12)
-**Commit Message**: fix(react-compiler): skip hoisting captured catch parameters (#31235)
+### Incident Patch 2: `61686aaa` (2026-12-14)
+**Commit Message**: fix(formatter_htmlish,oxfmt): fail the format on JS errors in Astro `{}` (#31304)
 
-Capturing a catch parameter in a callback stops the React Compiler
-before it can flag a ref read during render. With `react/invariant`
-disabled, Oxlint reports nothing.
+An Astro `{}` whose JS does not parse was printed as written while the
+rest of the file formatted. That is only safe where the part's boundary
+does not depend on the language that rejected it (`FORMATTER_POLICY.md`
+"Error semantics"), and an Astro `{}` ends where JS's grammar ends the
+code: once JS rejects the code, no reader can tell which `}` ends it.
+
+Today a wrong guess still ends in a parse error, because the parser
+reports a `}` that closes no expression. withastro/oxc#13 reads such a
+`}` as template text, and once the oracle includes it, the rest of a
+mis-bounded expression would pass as text and be laid out, silently
+changing a file. This makes the format fail instead, as Svelte, MDX and
+`prettier-plugin-astro` do. The frontmatter is bounded by its `---`
+fences, so it still prints as written.
 
 ### Example
 
-Input
-([playground](https://playground.oxc.rs/?options=%7B%22run%22%3A%7B%22lint%22%3Atrue%7D%2C%22parser%22%3A%7B%22extension%22%3A%22jsx%22%7D%7D&code=import+%7BuseRef%7D+from+%27react%27%3B%0A%0Aexport+function+Counter%28%7Bload%2C+onError%7D%29+%7B%0A++const+count+%3D+useRef%280%29%3B%0A%0A++function+refresh%28%29+%7B%0A++++try+%7B%0A++++++load%28%29%3B%0A++++%7D+catch+%28error%29+%7B%0A++++++queueMicrotask%28%28%29+%3D%3E+onError%28error%29%29%3B%0A++++%7D%0A++%7D%0A%0A++return+%3Cbutton+onClick%3D%7Brefresh%7D%3E%7Bcount.current%7D%3C%2Fbutton%3E%3B%0A%7D%0A&lintRules=react%2Frefs%2Creact%2Finvariant),
-runs the released version):
+Input (`a.astro`):
 
-```jsx
-import {useRef} from 'react';
-
-export function Counter({load, onError}) {
-  const count = useRef(0);
-
-  function refresh() {
-    try {
-      load();
-    } catch (error) {
-      queueMicrotask(() => onError(error));
-    }
-  }
-
-  return <button onClick={refresh}>{count.current}</button>;
-}
+```astro
+<p>{a +}</p>
+<p>{  ok  }</p>
 ```
 
+Before output (`oxfmt --stdin-filepath a.astro`, exit 0):
 
-
-**File**: `crates/oxc_react_compiler/fixtures/error.bug-invariant-local-or-context-references.js` (removed, +0/-18)
-```diff
-@@ -1,18 +0,0 @@
--import {useState} from 'react';
--const bar = () => ({data: null});
--
--export const useFoot = () => {
--  const [, setState] = useState(null);
--  try {
--    const {data} = bar();
--    setState({
--      data,
--      error: null,
--    });
--  } catch (err) {
--    setState(_prevState => ({
--      loading: false,
--      error: err,
--    }));
--  }
--};
+```astro
+<p>
+  {a +}
+</p>
+<p>{ok}</p>
 ```
 
-**File**: `crates/oxc_react_compiler/fixtures/invariant-local-or-context-references.js` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+import {useState} from 'react';
-+import {throwInput} from 'shared-runtime';
-+
-+export const useFoot = ({value}) => {
-+  const [state, setState] = useState(null);
-+  if (state?.error !== value) {
-+    try {
-+      throwInput(value);
-+    } catch (err) {
-+      setState(_prevState => ({
-+        loading: false,
-+        error: err,
-+      }));
-+    }
-+  }
-+  return state?.error;
-+};
-+
-+function Component({value}) {
-+  const error = useFoot({value});
-+  try {
-+    throwInput(error);
-+  } catch (err) {
-+    const read = () => err;
-+    err = err + '!';
-+    return read();
-+  }
-+}
-+
-+export const FIXTURE_ENTRYPOINT = {
-+  fn: Component,
-+  params: [{value: 'first'}],
-+  sequentialRenders: [{value: 'first'}, {value: 'first'}, {value: 'second'}],
-+};
-```
+After output (exit 2):
 
-**File**: `crates/oxc_react_compiler/fixtures/ref-read-with-captured-catch-param.jsx` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+// @validateRefAccessDuringRender @outputMode:"lint" @compilationMode:"infer" @panicThreshold:"none"
-+import {useRef} from 'react';
-+
-+export function Counter({load, onError}) {
-+  const count = useRef(0);
-+
-+  function refresh() {
-+    try {
-+      load();
-+    } catch (error) {
-+      queueMicrotask(() => onError(error));
-+    }
-+  }
-+
-+  return <button onClick={refresh}>{count.current}</button>;
-+}
-```
-
-**File**: `crates/oxc_react_compiler/src/react_compiler_inference/infer_reactive_places.rs` (modified, +9/-2)
-```diff
-@@ -61,8 +61,15 @@ pub fn infer_reactive_places(
-         reactive_map.mark_reactive(place.identifier);
-     }
+```text
+  x Unexpected token
+   ,-[a.astro:1:8]
+ 1 | <p>{a +}</p>
+   :        ^
+ 2 | <p>{  ok  }</p>
  
--    // Collect block IDs for iteration
--    let block_ids: Vec<BlockId> = func.body.blocks.keys().copied().collect();
-+    let mut block_ids = Vec::with_capacity(func.body.blocks.len());
-+    for (&block_id, block) in &func.body.blocks {
-+        // Unlike the TS implementation, treat a caught value as a reactive input.
-+        // A memoized callback must not retain a previous render's exception.
-+        if let Terminal::Try { handler_binding: Some(binding), .. } = &block.terminal {
-+            reactive_map.mark_reactive(binding.identifier);
-+        }
-+        block_ids.push(block_id);
-+    }
+
+**File**: `apps/oxfmt/DIVERGENCES.md` (modified, +7/-11)
+```diff
+@@ -1933,35 +1933,31 @@ A `<script>` of a `type` no language names is raw text to Astro's compiler and t
+ so it is no code to format, and its body prints as written as any that does not format (crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body).
+ `prettier-plugin-astro` formats it as JS.
  
-     let next_block_id = env.next_block_id().index() as u32;
-     let mut frontiers = compute_post_dominator_frontiers(func, next_block_id, false)?;
+-## astro-rejected-code-as-written
++## astro-rejected-frontmatter-as-written
+ 
+ - Why: uniform-rule (a part whose boundary is the host's prints as written where its compiler rejects it, in every dialect and mode: crates/oxc_formatter_core/FORMATTER_POLICY.md "Error semantics")
+-- Pin: `conformance/fixtures/astro/jsx/rejected-code.astro`, `conformance/fixtures/astro/compress-html/rejected-code.astro`, `conformance/fixtures/astro/rejected-frontmatter.astro`
++- Pin: `conformance/fixtures/astro/rejected-frontmatter.astro`
+ 
+ ```astro
+ <!-- input -->
+ ---
+ const a =
+ ---
+-<p>{a +}</p>
+-<p>{  ok  }</p>
++<p>{  x  }</p>
+ 
+ <!-- ours -->
+ ---
+ const a =
+ ---
+ 
+-<p>
+-  {a +}
+-</p>
+-<p>{ok}</p>
++<p>{x}</p>
+ 
+ <!-- prettier: the file fails, `SyntaxError: Unexpected token` -->
+ ```
+ 
+-An expression JS cannot parse, and a frontmatter, print as written and the rest formats: this crate's parser finds a `{}`'s `}` by tokens and the frontmatter's fences, as Astro's compiler does,
+-so the part bounds its failure, as a Vue `{{ a + }}` or an Angular `(click)="// c"` prints as written in Prettier's output and ours, and a Markdown fence's code.
+-In `"jsx"`, where JS reads the template in one piece, the error's position finds the expression, which prints as a hole (crates/oxc_formatter_htmlish/AGENTS.md "Embedded languages").
++A frontmatter JS cannot parse prints as written and the rest formats: its fences bound it, as Astro's compiler reads them,
++so it bounds its failure, as a Vue `{{ a + }}` or an Angular `(click)="// c"` prints as written in Prettier's output and ours, and a Markdown fence's code.
++A `{}`'s code JS cannot parse fails the file, as in Prettier's output: its `}` is where JS's grammar ends the code, which no reader can tell where JS rejects it (crates/oxc_formatter_htmlish/AGENTS.md "Embedded languages").
+ Astro's compiler reports the code, and `astro build` fails; `prettier-plugin-astro` fails the whole file.
+ 
+ ## astro-jsx-mode-decides-layout-only
 ```
 
-**File**: `crates/oxc_react_compiler/src/react_compiler_lowering/build_hir.rs` (modified, +9/-5)
+**File**: `apps/oxfmt/conformance/fixtures/astro/compress-html/rejected-code.astro` (modified, +0/-4)
 ```diff
-@@ -274,7 +274,10 @@ fn lower_block_statement_inner<'a>(
-                 )
-                 && !matches!(
-                     scope.decl_kind(sid),
--                    DeclKind::FunctionExpression
-+                    // Unlike the TS implementation, don't hoist catch parameters. They are
-+                    // already initialized, so hoisting can turn a local into a context mid-block.
-+                    DeclKind::CatchClause
-+                        | DeclKind::FunctionExpression
-                         | DeclKind::TSTypeAliasDeclaration
-                         | DeclKind::TSEnumDeclaration
-                 )
-@@ -400,9 +403,8 @@ fn lower_block_statement_inner<'a>(
-                 // are handled when those blocks are recursively lowered. TS
-                 // never sees child-block bindings here (Babel's
-                 // stmt.scope.bindings holds only the block's own scope), so the
--                // guard must NOT apply to own-scope bindings: catch params and
--                // for-in/for-of head vars belong to the block's scope without
--                // being declared by any direct statement, and TS hoists them.
-+                // guard must NOT apply to own-scope bindings: TS hoists for-in/for-of
-+                // head vars even though no direct statement declares them.
-                 if scope.symbol_scope(*binding_id) != scope_id
-                     && !is_binding_in_block_direct_statements(*decl_start, statements)
-                 {
-@@ -6789,10 +6791,12 @@ fn lower_statement<'a>(
-             let handler_param_span = handler_clause.param.as_ref().map(|p| p.pattern.span());
-             let handler_block = builder.try_enter(BlockKind::Catch, |builder, _block_id| {
-                 if let Some((ref place, pattern)) = handler_binding_for_block {
-+                    // Unlike the TS implementation, reserve `Catch` for the handler temporary.
-+                    // Codegen skips `Catch` stores, leaving captured, reassigned bindings undeclared.
-                     lower_binding_assignment(
-                         builder,
-                         handler_param_span.unwrap_or(handler_span),
--                        InstructionKind::Catch,
-+                        InstructionKind::Let,
-                         pattern,
-                         *place,
-                         AssignmentStyle::Assignment,
+@@ -1,6 +1,2 @@
+-<p>{a +}</p>
+ <p>{  ok  }</p>
+-<div a={f(1,} b={ ok }>t</div>
+-<C x={a +} y={  b  } />
+-<div {...a +} c={ d } />
+ <ul>{items.map((i) => <li>{i +}</li>)}</ul>
 ```
 
-**File**: `crates/oxc_react_compiler/tests/snapshots/error.bug-invariant-local-or-context-references.snap` (removed, +0/-9)
+**File**: `apps/oxfmt/conformance/fixtures/astro/compress-html/rejected-code.astro.snap.md` (modified, +3/-13)
 ```diff
-@@ -1,9 +0,0 @@
-----
--source: crates/oxc_react_compiler/tests/snapshot.rs
--input_file: crates/oxc_react_compiler/fixtures/error.bug-invariant-local-or-context-references.js
-----
--Diagnostics:
--
--OxcDiagnostic { inner: OxcDiagnosticInner { message: "Expected all references to a variable to be consistently local or context references", labels: [LabeledSpan { label: Some("this is local"), span: Span { start: 308, end: 311 }, primary: true }], help: Some("Identifier <unknown> err$7 is referenced as a context variable, but was previously referenced as a local variable"), note: Some("This is an internal React Compiler error; the component or hook was not optimized"), severity: Error, code: OxcCode { scope: Some("react-compiler"), number: Some("Invariant") }, url: Some("https://github.com/oxc-project/oxc/issues/new/choose") } }
--
--No changes.
+@@ -1,11 +1,7 @@
+ # Input
+ 
+ `````astro
+-<p>{a +}</p>
+ <p>{  ok  }</p>
+-<div a={f(1,} b={ ok }>t</div>
+-<C x={a +} y={  b  } />
+-<div {...a +} c={ d } />
+ <ul>{items.map((i) => <li>{i +}</li>)}</ul>
+ 
+ `````
+@@ -14,14 +10,8 @@
+ 
+ ## `{"printWidth":80,"astro":{"compressHTML":"html"}}`
+ 
+-`````astro
+-<p>{a +}</p>
+-<p>{ok}</p>
+-<div a={f(1,} b={ok}>t</div>
+-<C x={a +} y={b} />
+-<div {...a +} c={d} />
+-<ul>
+-  {items.map((i) => <li>{i +}</li>)}
+-</ul>
++### Errors
+ 
+ `````
++Unexpected token
++`````
 ```
 
-**File**: `crates/oxc_react_compiler/tests/snapshots/invariant-local-or-context-references.snap` (added, +76/-0)
+**File**: `apps/oxfmt/conformance/fixtures/astro/jsx/rejected-code.astro` (modified, +0/-4)
 ```diff
-@@ -0,0 +1,76 @@
-+---
-+source: crates/oxc_react_compiler/tests/snapshot.rs
-+input_file: crates/oxc_react_compiler/fixtures/invariant-local-or-context-references.js
-+---
-+import { c as _c } from "react/compiler-runtime";
-+import { useState } from "react";
-+import { throwInput } from "shared-runtime";
-+export const useFoot = (t0) => {
-+	const $ = _c(2);
-+	const { value } = t0;
-+	const [state, setState] = useState(null);
-+	if (state?.error !== value) {
-+		try {
-+			throwInput(value);
-+		} catch (t1) {
-+			const err = t1;
-+			let t2;
-+			if ($[0] !== err) {
-+				t2 = (_prevState) => ({
-+					loading: false,
-+					error: err
-+				});
-+				$[0] = err;
-+				$[1] = t2;
-+			} else {
-+				t2 = $[1];
-+			}
-+			setState(t2);
-+		}
-+	}
-+	return state?.error;
-+};
-+function Component(t0) {
-+	const $ = _c(4);
-+	const { value } = t0;
-+	let t1;
-+	if ($[0] !== value) {
-+		t1 = { value };
-+		$[0] = value;
-+		$[1] = t1;
-+	} else {
-+		t1 = $[1];
-+	}
-+	const error = useFoot(t1);
-+	let t2;
-+	if ($[2] !== error) {
-+		t2 = Symbol.for("react.early_return_sentinel");
-+		bb0: {
-+			try {
-+				throwInput(error);
-+			} catch (t3) {
-+				let err = t3;
-+				const read = () => err;
-+				err = err + "!";
-+				t2 = read();
-+				break bb0;
-+			}
-+		}
-+		$[2] = error;
-+		$[3] = t2;
-+	} else {
-+		t2 = $[3];
-+	}
-+	if (t2 !== Symbol.for("react.early_return_sentinel")) {
-+		return t2;
-+	}
-+}
-+export const FIXTURE_ENTRYPOINT = {
-+	fn: Component,
-+	params: [{ value: "first" }],
-+	sequentialRenders: [
-+		{ value: "first" },
-+		{ value: "first" },
-+		{ value: "second" }
-+	]
-+};
+@@ -1,6 +1,2 @@
+-<p>{a +}</p>
+ <p>{  ok  }</p>
+-<div a={f(1,} b={ ok }>t</div>
+-<C x={a +} y={  b  } />
+-<div {...a +} c={ d } />
+ <ul>{items.map((i) => <li>{i +}</li>)}</ul>
 ```
 
-**File**: `crates/oxc_react_compiler/tests/snapshots/ref-read-with-captured-catch-param.snap` (added, +21/-0)
+**File**: `apps/oxfmt/conformance/fixtures/astro/jsx/rejected-code.astro.snap.md` (modified, +3/-21)
 ```diff
-@@ -0,0 +1,21 @@
-+---
-+source: crates/oxc_react_compiler/tests/snapshot.rs
-+input_file: crates/oxc_react_compiler/fixtures/ref-read-with-captured-catch-param.jsx
-+---
-+Diagnostics:
-+
-+OxcDiagnostic { inner: OxcDiagnosticInner { message: "Cannot access refs during render", labels: [LabeledSpan { label: Some("Cannot access ref value during render"), span: Span { start: 363, end: 376 }, primary: true }], help: Some("React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected"), note: Some("React Compiler skipped optimizing this component or hook"), severity: Error, code: OxcCode { scope: Some("react-compiler"), number: Some("Refs") }, url: Some("https://react.dev/reference/eslint-plugin-react-hooks/lints/refs") } }
-+
-+// @validateRefAccessDuringRender @outputMode:"lint" @compilationMode:"infer" @panicThreshold:"none"
-+import { useRef } from "react";
-+export function Counter({ load, onError }) {
-+	const count = useRef(0);
-+	function refresh() {
-+		try {
-+			load();
-+		} catch (error) {
-+			queueMicrotask(() => onError(error));
-+		}
-+	}
-+	return <button onClick={refresh}>{count.current}</button>;
-+}
+@@ -1,11 +1,7 @@
+ # Input
+ 
+ `````astro
+-<p>{a +}</p>
+ <p>{  ok  }</p>
+-<div a={f(1,} b={ ok }>t</div>
+-<C x={a +} y={  b  } />
+-<div {...a +} c={ d } />
+ <ul>{items.map((i) => <li>{i +}</li>)}</ul>
+ 
+ `````
+@@ -14,22 +10,8 @@
+ 
+ ## `{"printWidth":80,"astro":{}}`
+ 
+-`````astro
+-<p>
+-  {a +}
+-</p>
+-<p>{ok}</p>
+-<div a={f(1,} b={ok}>
+-  t
+-</div>
+-<C x={a +} y={b} />
+-<div {...a +} c={d} />
+-<ul>
+-  {items.map((i) => (
+-    <li>
+-      {i +}
+-    </li>
+-  ))}
+-</ul>
++### Errors
+ 
+ `````
++Unexpected token
++`````
+```
+
+**File**: `crates/oxc_formatter_core/FORMATTER_POLICY.md` (modified, +1/-1)
+```diff
+@@ -212,7 +212,7 @@ so a joined boundary must not form what it looks for, and a split one must not s
+ A parse error is a SAFE failure (the input is left as-is); silent token corruption is the UNSAFE one.
+ When triaging a report: don't corrupt → then accept → then pretty-print.
+ 
+-A part in another language (or the host's own, Astro's `{}`) fails alone, printed as written, where its boundary does not depend on it, and the rest formats:
++A part in another language (or the host's own, Astro's frontmatter) fails alone, printed as written, where its boundary does not depend on it, and the rest formats:
+ 
+ - Its boundary is found without its grammar: by delimiters (a fence, a tag, a quote, `}}`) or by tokens only (strings, comments, bracket depth)
+ - The language's reader finds the same boundary (a parser's oracle)
+```
+
+**File**: `crates/oxc_formatter_core/src/session/embedded.rs` (modified, +1/-1)
+```diff
+@@ -133,7 +133,7 @@ pub enum DispatchResponse<'a> {
+     /// The child could not parse the part, and tells a syntax error apart (JS; another child's parse failure is [`Self::PreserveOriginal`]):
+     /// the error, its labels pointing into the request's text.
+     /// The host decides what it does with it (FORMATTER_POLICY.md "Error semantics"): it keeps the part as written,
+-    /// or finds the part by the error's position where the text holds more than one (Astro's `jsx` template).
++    /// or fails the format where the part's boundary is its own grammar's (Astro's `{}`).
+     SyntaxError(OxcDiagnostic),
+ }
+ 
+```
+
+**File**: `crates/oxc_formatter_htmlish/AGENTS.md` (modified, +5/-4)
+```diff
+@@ -62,16 +62,17 @@ the dialect's own syntax formats, a part of it another formatter lays out includ
+ 
+ A host asks the session (`FormatSession::formats_embedded_languages`), not whether a dispatcher is installed, which it is under `off` too.
+ Astro's frontmatter, `{}` and its `jsx` template are its own language, whose code is JS: they format under `off`, and only `astroSkipFrontmatter` leaves the frontmatter as written.
+-The host marks such a request (`DispatchRequest::host_language`, `print/astro/mod.rs`'s `dispatch_js`); JS failing to parse one prints it as written (rule 2 below).
++The host marks such a request (`DispatchRequest::host_language`, `print/astro/mod.rs`'s `dispatch_js`); JS failing to parse one fails the format, but the frontmatter, which prints as written (rule 2 below).
+ 
+ What the dialect's compiler makes of a part decides how it prints, in every dialect:
+ 
+ 1. A part it accepts is laid out by its construct's rule: Astro's `{/* c */}`, which renders nothing, as JSX lays out an empty container
+-2. A part it rejects prints as written, its boundary this crate's (FORMATTER_POLICY.md "Error semantics"): `{{ a + }}`, `(click)="// c"`, Astro's `{a +}` and frontmatter.
++2. A part it rejects prints as written, its boundary this crate's (FORMATTER_POLICY.md "Error semantics"): `{{ a + }}`, `(click)="// c"`, Astro's frontmatter.
+    What tells a rejection is the parser's reading (`None`: Angular's own grammar, what printing it as TS would read otherwise) and JS's parse error;
+    a rejection neither tells (an Angular binding's `a = b`) formats, which changes nothing the compiler reads.
+-   In Astro's `jsx`, where the template is one dispatch, the error's position finds the expression (`print/astro/jsx.rs`'s `write_template`).
+-   The structure (an unclosed `{`, a tag) is the parser's error, which fails the format
++   The structure (an unclosed `{`, a tag) is the parser's error, which fails the format.
++   Astro's `{}` (`{a +}`) fails the format, as Svelte's and MDX's do: its `}` is where JS's grammar ends the code, so where JS rejects the code, no reader can tell where it ends.
++   Printed as written, a wrong guess passes once Astro reads a stray `}` as text (withastro/oxc#13): the rest of a misread (`{x.replace(/}/g, '')}` ended at the `/}`) would be laid out as text
+ 3. A part it accepts that the part's formatter cannot stand behind prints as written (a comment JS has no place for)
+ 
+ ## What Vue reads
 ```
 
 ---
 
-### Incident Patch 3: `396e9727` (2026-12-12)
-**Commit Message**: fix(linter): preserve TypeScript warnings in `--type-check` (#31232)
+### Incident Patch 3: `1832f36c` (2026-12-14)
+**Commit Message**: refactor(formatter_core,formatter_css,formatter_json,formatter_markdown,formatter_yaml,formatter_htmlish): model the preferred quote as `quote_style: QuoteStyle` (#31319)
 
-`oxlint --type-check` treated every TypeScript diagnostic as an error,
-so a warning from `tsrs-lint` could fail the run.
+Stacked on #31318.
 
-### Example
+The preferred quote (Prettier's `singleQuote`) was modeled differently
+per formatter crate: `oxc_formatter` has `quote_style: QuoteStyle`,
+while CSS / JSON / Markdown / YAML each had a `single_quote:
+SingleQuote(bool)` newtype (in JSON and Markdown with only `value()`).
+The same `getPreferredQuote` count was also copied into CSS, JSON,
+Markdown and htmlish.
 
-Input: a mock backend sent this diagnostic to `oxlint --type-aware
---type-check index.ts`. The playground cannot run an external type-check
-backend.
+## Changes
 
-```json
-{
-  "kind": 1,
-  "category": "warning",
-  "message": {
-    "id": "TS377000",
-    "description": "@effect-diagnostics directive has no effect."
-  }
-}
-```
+- CSS / JSON / Markdown / YAML: `single_quote: SingleQuote(bool)` ->
+`quote_style: QuoteStyle`, a crate-local `enum QuoteStyle { Double,
+Single }` like `oxc_formatter`'s
+- Each crate keeps its own quote vocabulary, as `oxc_formatter`'s
+`QuoteStyle` doc states; only the methods a crate uses are defined
+(`as_byte` and/or `as_str`)
+- No `From<bool>`: oxfmt and the fixture harnesses map `singleQuote`
+themselves, as they already do for JS
+- `oxc_formatter_core::spec::preferred_quote(inner, preferred: u8) ->
+u8`: Prettier's `getPreferredQuote`, a pure helper on raw quote bytes
+next to `normalize_string`
+- CSS / JSON / Markdown `prefe
 
-Before output (exit 1):
-
-```text
-  x typescript(TS377000): @effect-diagnostics directive has no effect.
-
-Found 0 warnings and 1 error.
-```
-
-After output (exit 0):
-
-```text
-  ! typescript(TS377000): @effect-diagnostics directive has no effect.
-
-Found 1 warning and 0 errors.
-```
-
-Only `warning` changes severity. `error` and `message` still fail the
-run, as they do in `tsc`. Diagnostics from `tsgolint` without a category
-remain errors.
-
-Fixes #31114
-
-**File**: `crates/oxc_linter/src/tsgolint.rs` (modified, +62/-17)
+**File**: `apps/oxfmt/src/core/options/to_oxc_formatter_css.rs` (modified, +2/-2)
 ```diff
-@@ -807,10 +807,20 @@ impl<'de> Deserialize<'de> for DiagnosticKind {
+@@ -1,5 +1,5 @@
+ use oxc_formatter_core::{CoreFormatOptions, FormatOptions};
+-use oxc_formatter_css::{CssFormatOptions, CssVariant, SingleQuote, TrailingCommas};
++use oxc_formatter_css::{CssFormatOptions, CssVariant, QuoteStyle, TrailingCommas};
+ 
+ use super::super::oxfmtrc::{FormatConfig, TrailingCommaConfig};
+ 
+@@ -20,7 +20,7 @@ pub fn to_oxc_formatter_css(
+ 
+     // [Prettier] singleQuote: boolean
+     if let Some(single_quote) = config.single_quote {
+-        options.single_quote = SingleQuote::from(single_quote);
++        options.quote_style = if single_quote { QuoteStyle::Single } else { QuoteStyle::Double };
+     }
+     // [Prettier] trailingComma: "all" | "es5" | "none"
+     // `all`/`es5` are indistinguishable for CSS (SCSS maps only check "not none")
+```
+
+**File**: `apps/oxfmt/src/core/options/to_oxc_formatter_json.rs` (modified, +3/-2)
+```diff
+@@ -1,6 +1,7 @@
+ use oxc_formatter_core::{CoreFormatOptions, FormatOptions};
+ use oxc_formatter_json::{
+-    BracketSpacing, JsonFormatOptions, JsonVariant, ObjectWrap, QuoteProperties, TrailingCommas,
++    BracketSpacing, JsonFormatOptions, JsonVariant, ObjectWrap, QuoteProperties, QuoteStyle,
++    TrailingCommas,
+ };
+ 
+ use super::super::oxfmtrc::{
+@@ -43,7 +44,7 @@ pub fn to_oxc_formatter_json(
+     }
+     // [Prettier] singleQuote: boolean
+     if let Some(single_quote) = config.single_quote {
+-        options.single_quote = single_quote.into();
++        options.quote_style = if single_quote { QuoteStyle::Single } else { QuoteStyle::Double };
+     }
+     // [Prettier] quoteProps: "as-needed" | "consistent" | "preserve"
+     if let Some(quote_props) = config.quote_props {
+```
+
+**File**: `apps/oxfmt/src/core/options/to_oxc_formatter_markdown.rs` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ use oxc_formatter_core::{CoreFormatOptions, FormatOptions};
+-use oxc_formatter_markdown::{MarkdownFormatOptions, ProseWrap, SingleQuote};
++use oxc_formatter_markdown::{MarkdownFormatOptions, ProseWrap, QuoteStyle};
+ 
+ use super::super::oxfmtrc::{FormatConfig, ProseWrapConfig};
+ 
+@@ -27,7 +27,7 @@ pub fn to_oxc_formatter_markdown(
+     }
+     // [Prettier] singleQuote: boolean
+     if let Some(single_quote) = config.single_quote {
+-        options.single_quote = SingleQuote::from(single_quote);
++        options.quote_style = if single_quote { QuoteStyle::Single } else { QuoteStyle::Double };
+     }
+ 
+     options
+```
+
+**File**: `apps/oxfmt/src/core/options/to_oxc_formatter_yaml.rs` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ use oxc_formatter_core::{CoreFormatOptions, FormatOptions};
+ use oxc_formatter_yaml::{
+-    BracketSpacing, ProseWrap, SingleQuote, TrailingCommas, YamlFormatOptions,
++    BracketSpacing, ProseWrap, QuoteStyle, TrailingCommas, YamlFormatOptions,
+ };
+ 
+ use super::super::oxfmtrc::{FormatConfig, ProseWrapConfig, TrailingCommaConfig};
+@@ -29,7 +29,7 @@ pub fn to_oxc_formatter_yaml(
+     }
+     // [Prettier] singleQuote: boolean
+     if let Some(single_quote) = config.single_quote {
+-        options.single_quote = SingleQuote::from(single_quote);
++        options.quote_style = if single_quote { QuoteStyle::Single } else { QuoteStyle::Double };
+     }
+     // [Prettier] bracketSpacing: boolean
+     if let Some(spacing) = config.bracket_spacing {
+```
+
+**File**: `crates/oxc_formatter/src/utils/string.rs` (modified, +2/-0)
+```diff
+@@ -190,6 +190,8 @@ impl FormatLiteralStringToken<'_> {
+         );
+ 
+         let quoteless = &literal[1..literal.len() - 1];
++        // Not `oxc_formatter_core::spec::preferred_quote`:
++        // this one pass also derives `raw_content_has_quotes`, on a path every string literal takes.
+         let (chosen_quote_count, alternate_quote_count) = quoteless.bytes().fold(
+             (0u32, 0u32),
+             |(chosen_quote_count, alternate_quote_count), current_character| {
+```
+
+**File**: `crates/oxc_formatter_core/src/spec/mod.rs` (modified, +2/-2)
+```diff
+@@ -10,7 +10,7 @@
+ //! 2. language differences arrive as explicit parameters, never hidden defaults or baked-in language rules,
+ //! 3. nothing here is re-aliased as a language's public config type.
+ //!
+-//! Import discipline: files here import only `std` + `cow_utils`,
++//! Import discipline: files here use only `std` and general-purpose string/byte crates (`cow_utils`, `memchr`),
+ //! never `oxc_*` crates or engine IR types via `crate::`.
+ 
+ mod bom;
+@@ -25,5 +25,5 @@ pub use bom::split_bom;
+ pub use front_matter::{FrontMatter, blank_front_matter, parse_front_matter};
+ pub use gap::{Gap, classify_gap};
+ pub use number::{format_trimmed_number, is_simple_number};
+-pub use string::normalize_string;
++pub use string::{normalize_string, preferred_quote};
+ pub use suppression::is_suppression_marker;
+```
+
+**File**: `crates/oxc_formatter_core/src/spec/string.rs` (modified, +19/-0)
+```diff
+@@ -82,3 +82,22 @@ pub fn normalize_string(
+         Cow::Owned(reduced_string)
      }
  }
- 
-+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
-+#[serde(rename_all = "lowercase")]
-+enum DiagnosticCategory {
-+    Error,
-+    Warning,
-+    Message,
++
++/// The quote byte (`b'"'` / `b'\''`) to enclose a string whose body is `inner`, per Prettier's `getPreferredQuote`.
++///
++/// Starts from `preferred` and flips to the alternate when that reduces escapes
++/// (i.e. when `preferred` occurs more often in `inner` than the alternate; a tie keeps `preferred`).
++///
++/// Every occurrence is counted, escaped ones included, matching `getPreferredQuote`.
++pub fn preferred_quote(inner: &str, preferred: u8) -> u8 {
++    let alternate = if preferred == b'"' { b'\'' } else { b'"' };
++    let (mut preferred_count, mut alternate_count) = (0u32, 0u32);
++    for byte in inner.bytes() {
++        if byte == preferred {
++            preferred_count += 1;
++        } else if byte == alternate {
++            alternate_count += 1;
++        }
++    }
++    if preferred_count > alternate_count { alternate } else { preferred }
 +}
-+
- /// Represents the raw output binary data from `tsgolint`.
- #[derive(Debug, Clone, Serialize, Deserialize)]
- struct TsGoLintDiagnosticPayload {
-     pub kind: DiagnosticKind,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    category: Option<DiagnosticCategory>,
-     pub range: Option<Range>,
-     pub message: RuleMessage,
-     pub file_path: Option<String>,
-@@ -870,6 +880,7 @@ pub struct TsGoLintRuleDiagnostic {
- #[derive(Debug, Clone)]
- pub struct TsGoLintInternalDiagnostic {
-     pub message: RuleMessage,
-+    category: Option<DiagnosticCategory>,
-     pub span: Option<Span>,
-     pub file_path: Option<PathBuf>,
- }
-@@ -915,8 +926,11 @@ impl From<TsGoLintRuleDiagnostic> for OxcDiagnostic {
- }
- impl From<TsGoLintInternalDiagnostic> for OxcDiagnostic {
-     fn from(val: TsGoLintInternalDiagnostic) -> Self {
--        let mut d = OxcDiagnostic::error(val.message.description)
--            .with_error_code("typescript", val.message.id);
-+        let mut d = match val.category {
-+            Some(DiagnosticCategory::Warning) => OxcDiagnostic::warn(val.message.description),
-+            _ => OxcDiagnostic::error(val.message.description),
-+        }
-+        .with_error_code("typescript", val.message.id);
-         if let Some(help) = val.message.help {
-             d = d.with_help(help);
-         }
-@@ -1408,6 +1422,7 @@ fn parse_single_message(
-                 DiagnosticKind::Internal => {
-                     TsGoLintDiagnostic::Internal(TsGoLintInternalDiagnostic {
-                         message: diagnostic_payload.message,
-+                        category: diagnostic_payload.category,
-                         span: diagnostic_payload.range.map(|range| Span::new(range.pos, range.end)),
-                         file_path: diagnostic_payload.file_path.map(PathBuf::from),
-                     })
-@@ -1520,9 +1535,10 @@ pub fn try_find_tsgolint_executable(cwd: &Path) -> Result<PathBuf, String> {
- 
- #[cfg(test)]
- mod test {
--    use oxc_diagnostics::{LabeledSpan, OxcCode, Severity};
-+    use oxc_diagnostics::{LabeledSpan, OxcCode, OxcDiagnostic, Severity};
-     use oxc_span::Span;
- 
-+    use super::{MessageType, TsGoLintMessage, parse_single_message};
-     use crate::{
-         fixer::{FixKind, Message, PossibleFixes},
-         tsgolint::{Fix, LabeledRange, Range, RuleMessage, Suggestion, TsGoLintRuleDiagnostic},
-@@ -1833,26 +1849,55 @@ mod test {
-         assert_eq!(payload.labeled_ranges[1].range.end, 10);
+```
+
+**File**: `crates/oxc_formatter_css/examples/css_formatter.rs` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ fn main() {
+         options.line_width = width.try_into().unwrap();
+     }
+     if single_quote {
+-        options.single_quote = true.into();
++        options.quote_style = oxc_formatter_css::QuoteStyle::Single;
      }
  
-+    fn parse_message(message_type: MessageType, payload: &serde_json::Value) -> TsGoLintMessage {
-+        let payload = serde_json::to_vec(payload).unwrap();
-+        let payload_len = u32::try_from(payload.len()).unwrap();
-+        let mut bytes = payload_len.to_le_bytes().to_vec();
-+        bytes.push(message_type as u8);
-+        bytes.extend_from_slice(&payload);
-+        parse_single_message(&mut std::io::Cursor::new(&bytes))
-+            .unwrap_or_else(|err| panic!("{err}"))
-+    }
-+
-     #[test]
--    fn test_timing_message_deserialize() {
--        use super::{TsGoLintMessage, parse_single_message};
-+    fn test_type_check_diagnostic_severity() {
-+        for (category, expected) in [
-+            (Some("warning"), Severity::Warning),
-+            (Some("error"), Severity::Error),
-+            (Some("message"), Severity::Error),
-+            (None, Severity::Error),
-+        ] {
-+            let mut payload = serde_json::json!({
-+                "kind": 1,
-+                "message": {
-+                    "id": "TS377000",
-+                    "description": "@effect-diagnostics directive has no effect."
-+                }
-+            });
-+            if let Some(category) = category {
-+                payload["category"] = category.into();
-+            }
-+            let TsGoLintMessage::Diagnostic(diagnostic) =
-+                parse_message(MessageType::Diagnostic, &payload)
-+            else {
-+                panic!("expected diagnostic message");
-+            };
-+            assert_eq!(
-+                OxcDiagnostic::from(diagnostic).severity,
-+                expected,
-+                "category: {category:?}"
-+            );
-+        }
-+    }
- 
-+    #[test]
-+    fn test_timing_message_deserialize() {
-         let payload = serde_json::json!({
-             "rules": [
-                 {"rule_name": "no-floating-promises", "duration": 123_456_u64, "calls": 7_u64}
-             ]
--        })
--        .to_string();
--        let payload = payload.as_bytes();
--
--        let mut bytes = Vec::new();
--        let payload_len: u32 = payload.len().try_into().expect("payload length should fit in u32");
--        bytes.extend_from_slice(&payload_len.to_le_bytes());
--        bytes.push(2);
--        bytes.extend_from_slice(payload);
--
--        let 
+     let allocator = Allocator::new();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31241** (2026-12-12): refactor(minifier): generate unique IIFE temporaries in `TraverseScoping` (@camc314)
-- **PR #31240** (2026-12-12): feat(minifier): reuse stable arguments when unwrapping IIFEs (@camc314)
-- **PR #31238** (2026-12-12): refactor(allocator): import `Debug` and `Display` at top level (@overlookmotel)
-- **PR #31236** (2026-12-12): feat(minifier): unwrap IIFEs with repeated parameter reads (@camc314)
-- **PR #31235** (2026-12-12): fix(react-compiler): skip hoisting captured catch parameters (@camc314)
-- **PR #31234** (2026-12-12): fix(release): publish NAPI packages when PGO preparation is skipped (@camc314)
+- **PR #31329** (2026-12-14): feat(minifier): unwrap IIFEs with local declarations (@camc314)
+- **PR #31319** (2026-12-14): refactor(formatter_core,formatter_css,formatter_json,formatter_markdown,formatter_yaml,formatter_htmlish): model the preferred quote as `quote_style: QuoteStyle` (@leaysgur)
+- **PR #31318** (2026-12-14): refactor(formatter_core,formatter,formatter_json): align option naming and drop string conversions (@leaysgur)
+- **PR #31317** (2026-12-14): fix(minifier): inline hoisted var constants after literal property writes (@Dunqing)
+- **PR #31316** (2026-12-14): ci(benchmark): count instructions with Seabed (@Boshen)
+- **PR #31313** (2026-12-14): docs(formatter): put oxc's rules before Prettier and slim down FORMATTER_POLICY (@leaysgur)
 
 ---
 
@@ -1669,24 +1869,42 @@ Fixes #31114
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): publish NAPI packages when PGO preparation is skipped
+## X. formatter_core,formatter): keep the escape of a `${` split across embedded texts
 
 **RULE**:
-When implementing operations in `.github/workflows/reusable_release_napi.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/oxfmt/DIVERGENCES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3f727a1`: release): publish NAPI packages when PGO preparation is skipped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19123e2c`: formatter_core,formatter): keep the escape of a `${` split across embedded texts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/reusable_release_napi.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/oxfmt/DIVERGENCES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    if: >-
-      !cancelled() &&
-      needs.build.result == 'success' &&
-      needs.build-freebsd.result == 'success'
+## escaped-dollar-before-attribute-interpolation
+
+- Why: semantics
+- Pin: `conformance/fixtures/angular-in-js/escaped-dollar-before-attribute-interpolation.ts`
+
+```ts
+// input
+@Component({ template: `<span title="\${{ price }}">x</span>` })
+class Attribute {}
+
+// ours
+@Component({ template: `<span title="\${{ price }}">x</span>` })
+class Attribute {}
+
+// prettier
+@Component({ template: `<span title="${{ price }}">x</span>` })
+class Attribute {}
+```
+
+A `$` right before an attribute's `{{ }}` keeps its `\`: the child prints the `$` and the `{{` as two texts, and the template's escape reads the next text, so the two still make a `${` to escape.
+Prettier drops the `\` there: the template then holds a `${{ price }}` expression, an object where the text was (a syntax error for a member access, `${{ item.price }}`).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1696,7 +1914,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3f727a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19123e2c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

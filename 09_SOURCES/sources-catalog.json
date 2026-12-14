@@ -585,8 +585,8 @@
     "sourceUrl": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
     "sourceVersion": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
     "license": "Open-Source",
-    "contentHash": "92bc419de927c4ae1a7467c5720649cb6aebb18bb436ad302351618e42e816eb",
-    "lastHarvestedAt": "2026-12-12T14:11:29.989Z",
+    "contentHash": "0b6ae502025b048e525783d9c5d2ccd7a6a8a7366db24855fb366e5ab289917d",
+    "lastHarvestedAt": "2026-12-14T09:46:58.203Z",
     "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2"
   },
   "hf-psrben-visionhope": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "6f14eb09",
+    "sourceVersion": "0a8ebe40",
     "license": "Apache-2.0",
-    "contentHash": "22afd9ac5bb6407af66894362f31ad272c6c41164bd74aa6f6d7ef1e7db996d9",
-    "lastHarvestedAt": "2026-12-12T13:55:25.820Z",
+    "contentHash": "3c305aaad9c4a7e9e7941d544263f74fb63b51bedfa8f5d095d6e54caa9d7eaf",
+    "lastHarvestedAt": "2026-12-14T09:47:10.466Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "4b6cfbe6",
+    "sourceVersion": "53649e2b",
     "license": "MIT",
-    "contentHash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
-    "lastHarvestedAt": "2026-12-12T15:07:16.187Z",
+    "contentHash": "de0efa1cd7ffe6959c00ccb41156c90bef9465826ea7a2b0dfed75464e945c87",
+    "lastHarvestedAt": "2026-12-14T09:47:00.453Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {

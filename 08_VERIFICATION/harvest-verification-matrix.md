@@ -18853,3 +18853,6 @@
 | `CYCLE-2026-12-14-PROJ-EVOLVE` | `2026-12-14T09:05:32.520Z` | `hf-microsoft-frognano-4b-2609` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-66DD749B` [Domain F] | Yes (`986675ee...`) |
 | `CYCLE-20261214-FRCL` | `2026-12-14T09:24:03.765Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13954` | Yes (`b0b4d843...`) |
 | `CYCLE-20261214-J8BD` | `2026-12-14T09:26:45.721Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13955, Rule 13956` | Yes (`55949130...`) |
+| `CYCLE-20261214-97V6` | `2026-12-14T09:46:58.194Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`0b6ae502...`) |
+| `CYCLE-20261214-99LP` | `2026-12-14T09:47:00.445Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md` | Yes (`de0efa1c...`) |
+| `CYCLE-20261214-9HBW` | `2026-12-14T09:47:10.460Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13957` | Yes (`3c305aaa...`) |

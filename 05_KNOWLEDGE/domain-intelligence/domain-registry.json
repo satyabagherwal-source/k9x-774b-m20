@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T09:26:57.942Z",
+  "last_updated": "2026-12-14T09:47:19.846Z",
   "total_records": 4058,
   "domains": {
     "A": {
@@ -14106,8 +14106,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "38732a05d3866c7238a7cdec9a422c7b2c8402ecb15f206289ba4d1d5df80459",
-      "created_at": "2026-12-12T13:55:26.453Z"
+      "content_hash": "8af858e9ab8c89c08d2f316e653a504ce83064f248225055ba5a15bf95966c59",
+      "created_at": "2026-12-14T09:47:11.345Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14175,8 +14175,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "cf0e94578b9a1c36566ab3ede8868357abbb1de5834c99765f7040725ee02552",
-      "created_at": "2026-12-12T13:57:58.787Z"
+      "content_hash": "fa42bf0b3e49a33fa191ad403737a278d2de42d2dc83e60fc31dea2d9f19b9bc",
+      "created_at": "2026-12-14T09:47:19.846Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -20153,8 +20153,8 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "content_hash": "cbee2b1764d17ca19792304ab26fea5b68b3bfaba904cd74045456ffcd41e113",
-      "created_at": "2026-12-12T14:11:30.313Z"
+      "content_hash": "e57ac2a3e94491725b50fab70f9eb45e27c848536c467bfc79919f931f08e7ff",
+      "created_at": "2026-12-14T09:46:58.693Z"
     },
     "domain_intelligence-architecture-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-onejs-one-core-invariants",
@@ -20171,8 +20171,8 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
-      "content_hash": "c5f004db5cfa56ca3d15d3dd948eac54db29aea86ae7c9036f6008a62522ef52",
-      "created_at": "2026-12-12T14:11:42.076Z"
+      "content_hash": "c626cf31180f064962e9b55e93546583ca09b54a7bd1246502ec4b1d42674112",
+      "created_at": "2026-12-14T09:47:17.966Z"
     },
     "DOM-F-053419E8": {
       "record_id": "DOM-F-053419E8",
@@ -25739,8 +25739,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "a969cf8e137020d6a97cf07d432eb6cfa1b6ff0d8f67d52a2045b422dc90fe26",
-      "created_at": "2026-12-12T15:07:17.089Z"
+      "content_hash": "ad0b7c98e1e7e11f513d43edcda29480e2eb2ac1a333d2dd9444b6dff72c4f6f",
+      "created_at": "2026-12-14T09:47:01.469Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25748,8 +25748,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "f3715836c52793c9bdf4f14534814831126be80cf48bb6fbfef87ce58b336c4d",
-      "created_at": "2026-12-12T15:07:27.358Z"
+      "content_hash": "df487685ac53d882ed5f2a8e695fd5bd5fdb6f407c0138fe034124b56893875f",
+      "created_at": "2026-12-14T09:47:16.706Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",

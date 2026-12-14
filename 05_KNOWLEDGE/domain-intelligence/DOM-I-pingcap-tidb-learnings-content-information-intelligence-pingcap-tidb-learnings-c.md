@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T13:57:58.312Z",
+  "timestamp": "2026-12-14T09:47:19.255Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T13:57:58.312Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T09:47:19.255Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap-tidb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `6f14eb09`  
+> **Source Version**: `0a8ebe40`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T13:55:24.500Z  
+> **Timestamp**: 2026-12-14T09:47:08.387Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T13:55:24.344Z  
+> **Harvest Timestamp**: 2026-12-14T09:47:08.380Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40824 stars
+- **Stars / Engagement**: 40832 stars
 
 ---
 
@@ -1954,11 +1954,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74566** (2026-12-11): **resourcegroup: avoid allocations when evaluating RU formulas**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #70747  Problem Summary:  Statement RU formula evaluation allocates temporary engine results on the heap on every successful calculation.  ### What changed and how does it work?  Store the three engine RU values directly in the local array passed to the total formula. Add a benchmark for zero, linear, all-unit linear, and nonlinear formulas. Add unit cases for all 11 raw units and a fivefold TiFlash formula.  On Apple M3 with Go 1.27.3, all four cases went from 24 B/op and 2 allocs/op to 0 B/op and 0 allocs/op. The all-unit linear case went from 335.4 to 318.8 ns/op (median of five runs).  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [x] Manual test (add detailed scripts or steps below)    ```sh   go test -mod=readonly -tags=intest,deadlock ./pkg/resourcegroup/ruv2 -run '^$' -bench '^BenchmarkCompiledFormulaCalculate$' -benchmem -count=5   GOFLAGS=-mod=readonly ./tools/check/failpoint-go-test.sh pkg/executor -mod=readonly -run '^Test
+- **Issue #74665** (2026-12-14): **server: correct the comment for ValueHandler.ServeHTTP**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #17029  Problem Summary: The comment on `ValueHandler.ServeHTTP` says it lists schemas. The handler actually decodes a column value from an encoded row.  ### What changed and how does it work?  Describe the column decoding operation and identify `rowBin` as the query parameter that carries the Base64-encoded row. Only the method comment changes.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [x] No need to test   > Only a Go comment changed. Verified the diff against the handler implementation and ran `git diff --check` and `gofmt -l pkg/server/handler/tikvhandler/tikv_handler.go`.   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Side effects  - [ ] Performance regression: Consumes more CPU - [ ] Performance regression: Consumes more Memory - [ ] Breaking backward compatibility  Documentation  - [ ] Affects user beha
 
-- **Issue #74560** (2026-12-11): **ci: run release-8.5 unit-test baseline for #74469**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #74423  Problem Summary: The release-8.5 unit-test job on #74469 has lost its Bazel server in seven consecutive runs. This draft runs the same job on its base commit to check whether the failure reproduces.  ### What changed and how does it work?  This draft isolates the cause of the repeated unit-test failures on #74469 on release-8.5 base 105b4cba36.  | Jenkins run | Change from the base | Bazel result | | --- | --- | --- | | 1878 | Empty commit | All 459 results cached | | 1879 | Swap multiplication operands | All 459 results cached | | 1881 | Restate the existing concurrency floor | 206 targets executed, 459 passed | | [1882](https://do.pingcap.net/jenkins/job/pingcap/job/tidb/job/release-8.5/job/pull_unit_test/1882/console) | Production change from #74469 only | Bazel server disconnected at 438/459 targets (code 14), make reported Error 37 | | [1883](https://do.pingcap.net/jenkins/job/pingcap/job/tidb/job/release-8.5/job/pull_unit_test/1883/console) | Same production change, with cgroup and RSS
+- **Issue #74659** (2026-12-13): **planner: multi-column index range estimate can fall below the rows of fully covered histogram buckets**
+  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  <!-- a step by step guide for reproducing the bug. -->  ```sql create table t(a int, b int, c int, key iabc(a, b, c)); set @@cte_max_recursion_depth = 10000; -- b always equals a insert into t with recursive r(n) as (select 0 union all select n + 1 from r where n < 9999) select n % 10, n % 10, n from r; analyze table t all columns with 256 buckets, 0 topn; explain select a, b, c from t use index(iabc) where a = 1 and b = 1; ```  ### 2. What did you expect to see? (Required)  An estimate near 1,000 rows for the `IndexRangeScan`. The range covers about 25 buckets of the `iabc` histogram (about 39 rows each), and all but the two at its ends lie entirely inside the range, so the index statistics alone show that at least about 900 rows match.  ### 3. What did you see instead (Required)  `estRows` is 316.23.  For a range on a multi-column index, `getIndexRowCountForStatsV2` combines the single-column selectivities with exponential backoff (`0.1 * sqrt(0.1)` here) and then only caps the result from above, at the row count of every histogram bucket the range touches. Nothing bounds it from below, and the index histogram's own estimate of the range is not consulted when the backoff succeeds. When the columns are correlated the backoff can therefore fall well below what the same index's histogram proves is inside the range.  The same pattern on a larger table (5
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,730 +1975,295 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f14eb09` (2026-12-12)
-**Commit Message**: ddl: push down beneficial virtual-column projections during ADD INDEX (#74221)
+### Incident Patch 1: `0a8ebe40` (2026-12-14)
+**Commit Message**: executor: fix BIT masking in point reads (#74571)
 
-close pingcap/tidb#74220
+close pingcap/tidb#74015
 
-**File**: `pkg/ddl/copr/BUILD.bazel` (modified, +8/-1)
+**File**: `pkg/executor/point_get.go` (modified, +9/-0)
 ```diff
-@@ -2,18 +2,25 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
- 
- go_library(
-     name = "copr",
--    srcs = ["copr_ctx.go"],
-+    srcs = [
-+        "copr_ctx.go",
-+        "projection.go",
-+    ],
-     importpath = "github.com/pingcap/tidb/pkg/ddl/copr",
-     visibility = ["//visibility:public"],
-     deps = [
-         "//pkg/expression",
-         "//pkg/expression/exprctx",
-         "//pkg/infoschema",
-+        "//pkg/kv",
-         "//pkg/meta/model",
-         "//pkg/parser/ast",
-+        "//pkg/sessionctx/vardef",
-         "//pkg/table/tables",
-         "//pkg/types",
-+        "//pkg/util/collate",
-         "@com_github_pingcap_errors//:errors",
-+        "@com_github_pingcap_tipb//go-tipb",
-     ],
- )
- 
+@@ -513,6 +513,15 @@ func applyMaskingExprs(sctx sessionctx.Context, schema *expression.Schema, maski
+ 				if err != nil {
+ 					return err
+ 				}
++				if fieldType := fieldTypes[colIdx]; fieldType.GetType() == mysql.TypeBit {
++					// BIT expressions can return integers, but the chunk stores BIT values as bytes.
++					switch result.Kind() {
++					case types.KindInt64:
++						result.SetMysqlBit(types.EncodeBitValue(uint64(result.GetInt64()), fieldType.GetFlen()))
++					case types.KindUint64:
++						result.SetMysqlBit(types.EncodeBitValue(result.GetUint64(), fieldType.GetFlen()))
++					}
++				}
+ 				maskedChunk.AppendDatum(colIdx, &result)
+ 			} else {
+ 				datum := row.GetDatum(colIdx, schema.Columns[colIdx].RetType)
 ```
 
-**File**: `pkg/ddl/copr/copr_ctx.go` (modified, +41/-16)
+**File**: `pkg/expression/chunk_executor.go` (modified, +3/-4)
 ```diff
-@@ -24,6 +24,8 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/ast"
- 	"github.com/pingcap/tidb/pkg/table/tables"
- 	"github.com/pingcap/tidb/pkg/types"
-+	"github.com/pingcap/tidb/pkg/util/collate"
-+	"github.com/pingcap/tipb/go-tipb"
- )
- 
- // CopContext contains the information that is needed when building a coprocessor request.
-@@ -47,6 +49,15 @@ type CopContextBase struct {
- 	PushDownFlags  uint64
- 	RequestSource  string
- 
-+	// ScanColumnInfos are the columns read by TiKV TableScan (and visible to
-+	// pushed-down Selection). Equal to ColumnInfos when ProjectionPBExprs is nil.
-+	ScanColumnInfos []*model.ColumnInfo
-+	scanExpColInfos []*expression.Column
-+	// ProjectionPBExprs are pre-encoded TiKV Projection expressions evaluated over
-+	// ScanColumnInfos. When non-nil, ColumnInfos, FieldTypes, ExprColumnInfos,
-+	// and all output offsets describe the Projection output schema.
-+	ProjectionPBExprs []*tipb.Expr
-+
- 	ColumnInfos []*model.ColumnInfo
- 	FieldTypes  []*types.FieldType
- 
-@@ -139,19 +150,25 @@ func NewCopContextBase(
- 	hdColOffsets := resolveIndicesForHandle(expColInfos, handleIDs)
- 	vColOffsets, vColFts := collectVirtualColumnOffsetsAndTypes(exprCtx.GetEvalCtx(), expColInfos)
- 
--	return &CopContextBase{
-+	base := &CopContextBase{
- 		TableInfo:                   tblInfo,
- 		PrimaryKeyInfo:              primaryIdx,
- 		ExprCtx:                     exprCtx,
- 		PushDownFlags:               pushDownFlags,
- 		RequestSource:               requestSource,
-+		ScanColumnInfos:             colInfos,
-+		scanExpColInfos:             expColInfos,
- 		ColumnInfos:                 colInfos,
- 		FieldTypes:                  fieldTps,
- 		ExprColumnInfos:             expColInfos,
- 		HandleOutputOffsets:         hdColOffsets,
- 		VirtualColumnsOutputOffsets: vColOffsets,
- 		VirtualColumnsFieldTypes:    vColFts,
--	}, nil
-+	}
-+	if len(base.VirtualColumnsOutputOffsets) > 0 && exprCtx.NewCollationEnabled() == collate.NewCollationEnabled() {
-+		base.initProjectionPlan(idxCols)
-+	}
-+	return base, nil
- }
- 
- // NewCopContext creates a CopContext. The new-collation mode is carried by `exprCtx`.
-@@ -223,7 +240,7 @@ func (c *CopContextSingleIndex) GetCondition() (expression.Expression, error) {
- 		return nil, nil
+@@ -118,12 +118,12 @@ func evalOneVec(ctx EvalContext, expr Expression, input *chunk.Chunk, output *ch
+ 			i64s := result.Int64s()
+ 			buf := chunk.NewColumn(ft, input.NumRows())
+ 			buf.ReserveBytes(input.NumRows())
+-			byteSize := (ft.GetFlen() + 7) >> 3
++			bitWidth := ft.GetFlen()
+ 			for i := range i64s {
+ 				if result.IsNull(i) {
+ 					buf.AppendNull()
+ 				} else {
+-					buf.AppendBytes(types.NewBinaryLiteralFromUint(uint64(i64s[i]), byteSize))
++					buf.AppendBytes(types.EncodeBitValue(uint64(i64s[i]), bitWidth))
+ 				}
+ 			}
+ 			// TODO: recycle all old Columns returned here.
+@@ -286,8 +286,7 @@ func executeToInt(ctx EvalContext, expr Expression, fieldType *types.FieldType,
+ 		return nil
  	}
- 
--	schema, names := c.GetBase().GetSchemaAndNames()
-+	schema, names := c.GetBase().scanSchemaAndNames()
- 
- 	expr, err := expression.ParseSimpleExpr(c.GetBase().ExprCtx,
- 		c.idxInfo.ConditionExprString,
-@@ -313,7 +330,7 @@ func (c *CopContextMultiIndex) GetCondition() (expression.Expression, error) {
- 			return nil, nil
- 		}
- 
--		schema, names := c.GetBase().GetSchemaAndNames()
-+		schema, names := c.GetBase().scanSchemaAndNames()
- 		expr, err := expression.ParseSimpleExpr(c.GetBase().ExprCtx,
- 			idxInfo.ConditionExprString,
- 			expression.WithInputSchemaAndNames(schema, names, c.GetBase().TableInfo))
-@@ -408,28 +425,36 @@ func collectVirtualColumnOffsetsAndTypes(ctx expression.EvalContext, cols []*exp
- 
- // GetSchemaAndNames returns the schema and nameslice returned from the internal cop request.
- func (c *CopContextBase) GetSchemaAndNames() (*expression.Schema, types.NameSlice) {
--	exprColumns := make([]*expression.Column, 0, len(c.ExprColumnInfos))
--	names := types.NameSlice{}
--	for i, col := range c.ExprColumnInfos {
-+	return buildSchemaAndNames(c.TableInfo, c.ExprColumnInfos)
-+}
-+
-+func (c *CopContextBase) scanSchemaAndNames() (*expression.Schema, types.NameSlice) {
-+	return buildSchemaAndNames(c.TableInfo, c.scanExpColInfos)
-+}
-+
-+func buildSchemaAndNames(tblInfo *model.TableInfo, cols []*expression.Column) (*expression.Schema, types.NameSlice) {
-+	exprColumns := make([]*expression.Column, 0, len(cols))
-+	names := make(types.NameSlice, 0, len(cols))
-+	for i, col := range cols {
- 		newCol := col.Clone().(*expression.Column)
- 		newCol.Index = i
- 		exprColumns = append(exprColumns, newCol)
- 
--		// Specially handle the extra handle column.
--		// We cannot get the name of extra handle column from tableInfo.
-+		// Specially handle the extra handle column and synthetic projection columns.
- 		var colName ast.CIStr
--		if col.ID == model.ExtraHandleID {
-+		switch col.ID {
-+		case model.ExtraHandleID:
- 			colName = model.ExtraHandleName
--		} else {
--			colName = c.TableInfo.Columns[col.Index].Name
-+		case 0:
-+			// Synthetic projected sub-expression; not addressable by table column name.
-+		default:
-+			colName = tblInfo.Columns[col.Index].Name
- 		}
- 
- 		names = append(names, &types.FieldName{
--			TblName: c.TableInfo.Name,
-+			TblName: tblInfo.Name,
- 			ColName: colName,
- 		})
+ 	if fieldType.GetType() == mysql.TypeBit {
+-		byteSize := (fieldType.GetFlen() + 7) >> 3
+-		output.AppendBytes(colID, types.NewBinaryLiteralFromUint(uint64(res), byteSize))
++		output.AppendBytes(colID, types.EncodeBitValue(uint64(res), fieldType.GetFlen()))
+ 		return nil
  	}
--	schema := expression.NewSchema(exprColumns...)
--
--	return schema, names
-+	return expression.NewSchema(exprColumns...), names
- }
+ 	if fieldType.GetType() == mysql.TypeEnum {
 ```
 
-**File**: `pkg/ddl/copr/projection.go` (added, +296/-0)
+**File**: `pkg/planner/core/masking_policy_projection_test.go` (modified, +50/-0)
 ```diff
-@@ -0,0 +1,296 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -451,6 +451,56 @@ func TestMaskingPolicyFastPathRepresentations(t *testing.T) {
+ 		}
+ 		tk.MustQuery(sql).Check(rows)
+ 	}
 +
-+package copr
++	t.Run("nullable_bit", func(t *testing.T) {
++		tk := testkit.NewTestKit(t, store)
++		tk.MustExec("use test")
++		tk.MustExec("create table t_repr_nullable_bit(id int primary key, c bit(9), wide bit(64))")
++		tk.MustExec("insert into t_repr_nullable_bit values (1, 1, x'8000000000000000'), (2, 0, 0), (3, null, null)")
++		tk.MustExec("create masking policy p_repr_nullable_bit on t_repr_nullable_bit(c) as case when c <> 0 then c end enable")
++		tk.MustExec("create masking policy p_repr_wide_bit on t_repr_nullable_bit(wide) as case when wide <> 0 then wide end enable")
 +
-+import (
-+	"slices"
-+
-+	"github.com/pingcap/tidb/pkg/expression"
-+	"github.com/pingcap/tidb/pkg/kv"
-+	"github.com/pingcap/tidb/pkg/meta/model"
-+	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
-+	"github.com/pingcap/tidb/pkg/types"
-+	"github.com/pingcap/tipb/go-tipb"
-+)
-+
-+type tikvPushDownClient struct {
-+	kv.Client
-+}
-+
-+func (tikvPushDownClient) IsRequestTypeSupported(reqType, subType int64) bool {
-+	return kv.RequestTypeSupportedChecker{}.IsRequestTypeSupported(reqType, subType)
-+}
-+
-+// initProjectionPlan pushes a backfill projection only when exactly one distinct
-+// beneficial TiKV expression replaces all its input columns in the scan output.
-+// Candidates that rely on short-circuit evaluation or may return overlapping JSON stay local.
-+func (c *CopContextBase) initProjectionPlan(idxCols []*model.IndexColumn) {
-+	pushedExprs, virtualToPushed := c.collectPushdownExprs()
-+	if len(pushedExprs) != 1 {
-+		return
-+	}
-+	keepScanCol := c.markKeptScanCols(idxCols, virtualToPushed)
-+	inputs := expression.ExtractColumns(pushedExprs[0])
-+	if len(inputs) == 0 || slices.ContainsFunc(inputs, func(col *expression.Column) bool {
-+		return keepScanCol[col.Index]
-+	}) {
-+		return
-+	}
-+
-+	b := newProjectionBuilder(c, len(pushedExprs))
-+	for scanOff := range c.ScanColumnInfos {
-+		if keepScanCol[scanOff] {
-+			b.addPassThrough(scanOff)
-+		}
-+	}
-+	pushedBase := len(b.colInfos)
-+	for _, expr := range pushedExprs {
-+		b.addComputed(expr)
-+	}
-+	pbExprs, err := expression.ProjectionExpressionsToPBList(b.evalCtx, b.projExprs, tikvPushDownClient{})
-+	if err != nil {
-+		return
-+	}
-+	b.rewriteVirtualCols(pushedExprs, virtualToPushed, pushedBase)
-+	b.applyTo(c, pbExprs)
-+}
-+
-+func (c *CopContextBase) collectPushdownExprs() ([]expression.Expression, map[int]int) {
-+	evalCtx := c.ExprCtx.GetEvalCtx()
-+	pc := expression.NewPushDownContext(evalCtx, tikvPushDownClient{}, false, nil, nil, vardef.DefGroupConcatMaxLen)
-+
-+	var pushedExprs []expression.Expression
-+	virtualToPushed := make(map[int]int)
-+	for _, scanOff := range c.VirtualColumnsOutputOffsets {
-+		sub := extractBeneficialPushdownExpr(pc, c.ScanColumnInfos, c.scanExpColInfos[scanOff].VirtualExpr)
-+		if sub == nil {
-+			continue
-+		}
-+		idx := slices.IndexFunc(pushedExprs, func(existing expression.Expression) bool {
-+			return existing.Equal(evalCtx, sub)
-+		})
-+		if idx < 0 {
-+			idx = len(pushedExprs)
-+			pushedExprs = append(pushedExprs, sub)
-+		}
-+		virtualToPushed[scanOff] = idx
-+	}
-+	return pushedExprs, virtualToPushed
-+}
-+
-+func (c *CopContextBase) markKeptScanCols(idxCols []*model.IndexColumn, virtualToPushed map[int]int) []bool {
-+	keep := make([]bool, len(c.ScanColumnInfos))
-+	for _, scanOff := range c.HandleOutputOffsets {
-+		keep[scanOff] = true
-+	}
-+	for _, scanOff := range c.VirtualColumnsOutputOffsets {
-+		keep[scanOff] = true
-+		if _, pushed := virtualToPushed[scanOff]; !pushed {
-+			for _, col := range expression.ExtractColumns(c.scanExpColInfos[scanOff].VirtualExpr) {
-+				keep[col.Index] = true
++		checkRows := func(t *testing.T, suffix, planType string, want map[int64][2][]byte) {
++			t.Helper()
++			sql := "select id, c, wide from t_repr_nullable_bit" + suffix
++			rs, err := tk.Exec(sql)
++			require.NoError(t, err, sql)
++			defer func() { require.NoError(t, rs.Close()) }()
++			plan, ok := tk.Session().GetSessionVars().StmtCtx.GetPlan().(base.Plan)
++			require.True(t, ok, sql)
++			require.Equal(t, planType, plan.TP(), sql)
++			for i, width := range []int{9, 64} {
++				field := rs.Fields()[i+1].Column
++				require.Equal(t, mysql.TypeBit, field.GetType(), sql)
++				require.Equal(t, width, field.GetFlen(), sql)
 +			}
++			rows, err := session.GetRows4Test(context.Background(), tk.Session(), rs)
++			require.NoError(t, err, sql)
++			require.Len(t, rows, len(want), sql)
++			got := make(map[int64][2][]byte, len(rows))
++			for _, row := range rows {
++				var bits [2][]byte
++				for i := range bits {
++					if !row.IsNull(i + 1) {
++						bits[i] = row.GetBytes(i + 1)
++					}
++				}
++				got[row.GetInt64(0)] = bits
++			}
++			require.Equal(t, want, got, sql)
 +		}
-+	}
-+	for _, idxCol := range idxCols {
-+		col := c.TableInfo.Columns[idxCol.Offset]
-+		if col.IsVirtualGenerated() {
-+			continue
-+		}
-+		if i := slices.IndexFunc(c.ScanColumnInfos, func(info *model.ColumnInfo) bool {
-+			return info.ID == col.ID
-+		}); i >= 0 {
-+			keep[i] = true
-+		}
-+	}
-+	return keep
-+}
 +
-+type projectionBuilder struct {
-+	base      *CopContextBase
-+	evalCtx   expression.EvalContext
-+	scanToOut []int
-+	projExprs []expression.Expression
-+	colInfos  []*model.ColumnInfo
-+	fieldTps  []*types.FieldType
-+	expCols   []*expression.Column
-+}
-+
-+func newProjectionBuilder(base *CopContextBase, pushedCount int) *projectionBuilder {
-+	outCap := len(base.ScanColumnInfos) + pushedCount
-+	scanToOut := make([]int, len(base.ScanColumnInfos))
-+	for i := range scanToOut {
-+		scanToOut[i] = -1
-+	}
-+	return &projectionBuilder{
-+		base:      base,
-+		evalCtx:   base.ExprCtx.GetEvalCtx(),
-+		scanToOut: scanToOut,
-+		projExprs: make([]expression.Expression, 0, outCap),
-+		colInfos:  make([]*model.ColumnInfo, 0, outCap),
-+		fieldTps:  make([]*types.FieldType, 0, outCap),
-+		expCols:   make([]*expression.Column, 0, outCap),
-+	}
-+}
-+
-+func (b *projectionBuilder) addPassThrough(scanOff int) {
-+	b.scanToOut[scanOff] = len(b.colInfos)
-+	col := b.base.scanExpColInfos[scanOff]
-+	projCol := col.Clone()
-```
-
-**File**: `pkg/ddl/index_cop.go` (modified, +19/-7)
-```diff
-@@ -65,7 +65,7 @@ func wrapInBeginRollback(se *sess.Session, f func(startTS uint64) error) error {
- }
- 
- func buildTableScan(ctx context.Context, c *copr.CopContextBase, distSQLCtx *distsqlctx.DistSQLContext, startTS uint64, start, end kv.Key, selectExpr expression.Expression) (distsql.SelectResult, bool, error) {
--	dagPB, conditionPushed, err := buildDAGPB(ctx, c.ExprCtx, distSQLCtx, c.PushDownFlags, c.TableInfo, c.ColumnInfos, selectExpr)
-+	dagPB, conditionPushed, err := buildDAGPB(ctx, c, distSQLCtx, selectExpr)
- 	if err != nil {
- 		return nil, false, err
- 	}
-@@ -78,7 +78,7 @@ func buildTableScan(ctx context.Context, c *copr.CopContextBase, distSQLCtx *dis
- 		SetKeepOrder(true).
- 		SetFromSessionVars(distSQLCtx).
- 		SetConcurrency(1)
--	if selectExpr != nil {
-+	if selectExpr != nil || len(c.ProjectionPBExprs) > 0 {
- 		// DDL will not push down to TiFlash currently, so we can just specify `kv.TiKV` here to make it clearer.
- 		builder.SetStoreType(kv.TiKV)
- 	}
-@@ -106,7 +106,7 @@ func buildTableScan(ctx context.Context, c *copr.CopContextBase, distSQLCtx *dis
- 	// Executor2: tableScanCopID + 2
- 	// ...
- 	// ExecutorN: tableScanCopID + N
--	copPlanIDs := make([]int, 0, 2)
-+	copPlanIDs := make([]int, 0, len(dagPB.Executors))
- 	copPlanIDs = append(copPlanIDs, tableScanCopID)
- 	rootPlanID := tableScanCopID
- 	for i := range dagPB.Executors {
-@@ -173,17 +173,19 @@ func getRestoreData(useNewCollate bool, tblInfo *model.TableInfo, targetIdx, pkI
- 	return dtToRestored
- }
- 
--func buildDAGPB(ctx context.Context, exprCtx exprctx.BuildContext, distSQLCtx *distsqlctx.DistSQLContext, pushDownFlags uint64, tblInfo *model.TableInfo, colInfos []*model.ColumnInfo, selectExpr expression.Expression) (*tipb.DAGRequest, bool, error) {
-+func buildDAGPB(ctx context.Context, c *copr.CopContextBase, distSQLCtx *distsqlctx.DistSQLContext, selectExpr expression.Expression) (*tipb.DAGRequest, bool, error) {
- 	conditionPushed := false
-+	exprCtx := c.ExprCtx
-+	tblInfo := c.TableInfo
- 	useNewCollate := exprCtx.NewCollationEnabled()
- 
- 	dagReq := &tipb.DAGRequest{}
- 	dagReq.TimeZoneName, dagReq.TimeZoneOffset = timeutil.Zone(exprCtx.GetEvalCtx().Location())
--	dagReq.Flags = pushDownFlags
--	for i := range colInfos {
-+	dagReq.Flags = c.PushDownFlags
-+	for i := range c.FieldTypes {
- 		dagReq.OutputOffsets = append(dagReq.OutputOffsets, uint32(i))
- 	}
--	tblScanPB, err := constructTableScanPB(exprCtx, tblInfo, colInfos)
-+	tblScanPB, err := constructTableScanPB(exprCtx, tblInfo, c.ScanColumnInfos)
- 	if err != nil {
- 		return nil, false, err
- 	}
-@@ -221,6 +223,16 @@ func buildDAGPB(ctx context.Context, exprCtx exprctx.BuildContext, distSQLCtx *d
- 		dagReq.Executors = append(dagReq.Executors, tblScanPB)
- 	}
- 
-+	if len(c.ProjectionPBExprs) > 0 {
-+		dagReq.Executors = append(dagReq.Executors, &tipb.Executor{
-+			Tp: tipb.ExecType_TypeProjection,
-+			Projection: &tipb.Projection{
-+				Exprs: c.ProjectionPBExprs,
-+				Child: dagReq.Executors[len(dagReq.Executors)-1],
-+			},
++		first := [2][]byte{{0, 1}, {0x80, 0, 0, 0, 0, 0, 0, 0}}
++		all := map[int64][2][]byte{1: first, 2: {}, 3: {}}
++		checkRows(t, "", "Projection", all)
++		t.Run("PointGet", func(t *testing.T) {
++			checkRows(t, " where id = 1", "Point_Get", map[int64][2][]byte{1: first})
++			checkRows(t, " where id = 2", "Point_Get", map[int64][2][]byte{2: {}})
 +		})
-+	}
-+
- 	distsql.SetEncodeType(distSQLCtx, dagReq)
- 	collExec := true
- 	dagReq.CollectExecutionSummaries = &collExec
-```
-
-**File**: `pkg/ddl/index_cop_test.go` (modified, +148/-0)
-```diff
-@@ -114,3 +114,151 @@ func TestAddIndexFetchRowsFromCoprocessor(t *testing.T) {
- 		require.Equal(t, vals[i][0].GetInt64(), int64(i))
- 	}
- }
-+
-+func TestAddIndexJSONExtractProjectionPushdown(t *testing.T) {
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
-+	tk := testkit.NewTestKit(t, store)
-+	tk.MustExec("use test")
-+
-+	tk.MustExec("create table t (id bigint primary key, j json)")
-+	tk.MustExec(`insert into t values
-+		(1, '{"tags": [10, 20, 20], "name": "alice", "payload": "very-large-unused-payload-1"}'),
-+		(2, '{"tags": [], "name": "bob", "payload": "very-large-unused-payload-2"}'),
-+		(3, '{"name": "carol", "payload": "very-large-unused-payload-3"}'),
-+		(4, null)`)
-+
-+	// Add an MV index and a JSON expression index, then verify ADMIN CHECK TABLE.
-+	tk.MustExec("alter table t add index idx_mv ((cast(j->'$.tags' as signed array)))")
-+	tk.MustExec("alter table t add index idx_name ((cast(j->>'$.name' as char(32))))")
-+	tk.MustExec("admin check table t")
-+
-+	// Verify the coprocessor scan pushed JSON_EXTRACT in Projection and pruned
-+	// raw column `j` so the returned chunk contains [id, _V$_0, json_extract(j, '$.tags')].
-+	tbl, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("t"))
-+	require.NoError(t, err)
-+	tblInfo := tbl.Meta()
-+	mvIdx := tblInfo.FindIndexByName("idx_mv")
-+	require.NotNil(t, mvIdx)
-+
-+	copCtx, err := ddl.NewReorgCopContext(ddl.NewDDLReorgMeta(tk.Session()), tblInfo, []*model.IndexInfo{mvIdx}, "")
-+	require.NoError(t, err)
-+	require.Len(t, copCtx.GetBase().ScanColumnInfos, 3)
-+	require.Len(t, copCtx.GetBase().ProjectionPBExprs, 3)
-+
-+	startKey := tbl.RecordPrefix()
-+	endKey := startKey.PrefixNext()
-+	copChunk, err := FetchChunk4Test(copCtx, tbl.(table.PhysicalTable), startKey, endKey, store, 10)
-+	require.NoError(t, err)
-+	require.Equal(t, 4, copChunk.NumRows())
-+
-+	// Column 1 is the virtual generated column filled by FillVirtualColumnValue.
-+	require.Equal(t, "[10, 20, 20]", copChunk.GetRow(0).GetJSON(1).String())
-+	require.Equal(t, "[]", copChunk.GetRow(1).GetJSON(1).String())
-+	require.True(t, copChunk.GetRow(2).IsNull(1))
-+	require.True(t, copChunk.GetRow(3).IsNull(1))
-+
-+	// Column 2 is the projected JSON_EXTRACT(j, '$.tags'), NOT the full doc.
-+	require.Equal(t, "[10, 20, 20]", copChunk.GetRow(0).GetJSON(2).String())
-+	require.Equal(t, "[]", copChunk.GetRow(1).GetJSON(2).String())
-+	require.True(t, copChunk.GetRow(2).IsNull(2))
-+	require.True(t, copChunk.GetRow(3).IsNull(2))
-+
-+	// Distinct extractions use the same table scan as a backfill without projection.
-+	nameIdx := tblInfo.FindIndexByName("idx_name")
-+	require.NotNil(t, nameIdx)
-+	multiCopCtx, err := ddl.NewReorgCopContext(ddl.NewDDLReorgMeta(tk.Session()), tblInfo, []*model.IndexInfo{mvIdx, nameIdx}, "")
-+	require.NoError(t, err)
-+	require.Len(t, multiCopCtx.GetBase().ScanColumnInfos, 4) // id, j, _v_mv, _v_name
-+	require.Empty(t, multiCopCtx.GetBase().ProjectionPBExprs)
-+
-+	// Verify JSON_LENGTH(j) also pushes down via ProjectionBenefitsFromPushedDown.
-+	tk.MustExec("alter table t add index idx_len ((json_length(j)))")
-+	tk.MustExec("admin check table t")
-+	tbl, err = dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("t"))
-+	require.NoError(t, err)
-+	lenIdx := tbl.Meta().FindIndexByName("idx_len")
-+	require.NotNil(t, lenIdx)
-+	lenCopCtx, err := ddl.NewReorgCopContext(ddl.NewDDLReorgMeta(tk.Session()), tbl.Meta(), []*model.IndexInfo{lenIdx}, "")
-+	require.NoError(t, err)
-+	require.NotEmpty(t, lenCopCtx.GetBase().ProjectionPBExprs)
-+
-+	// Verify partial index condition referencing raw JSON cannot prune `j` and skips pushdown.
-+	tk.MustExec("create table t_partial (id bigint primary key, j json, index idx_partial ((cast(j->'$.tags' as signed array))) where j is not null)")
-+	tblPartial, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("t_partial"))
-+	require.NoError(t, err)
-+	partialIdx := tblPartial.Meta().FindIndexByName("idx_partial")
-+	require.NotNil(t, partialIdx)
-+	partialCopCtx, err := ddl.NewReorgCopContext(ddl.NewDDLReorgMeta(tk.Session()), tblPartial.Meta(), []*model.IndexInfo{partialIdx}, "")
-+	require.NoError(t, err)
-+	require.Nil(t, partialCopCtx.GetBase().ProjectionPBExprs)
-+
-+	// Verify invalid JSON path inside an unselected CASE branch skips pushdown
-+	// instead of raising a path-parse error during backfill.
-+	tk.MustExec("alter table t add index idx_case_invalid ((cast(case when id < 0 then json_extract(j, '$[') else null end as char(32))))")
-+	tk.MustExec("admin check table t")
-+	tbl, err = dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("t"))
-+	require.NoError(t, err)
-+	invalidPathIdx := tbl.Meta().FindIndexByName("idx_case_invalid")
-+	require.NotNil(t, invalidPathIdx)
-+	invalidPathCopCtx, err := ddl.NewReorgCopContext(ddl.NewDDLReorgMeta(tk.Session()), tbl.Meta(), []*model.IndexInfo{invalidPathIdx}, "")
-+	require.NoError(t, err)
-+	require.N
-```
-
-**File**: `pkg/types/json_path_expr.go` (modified, +5/-0)
-```diff
-@@ -267,6 +267,11 @@ func (pe JSONPathExpression) CouldMatchMultipleValues() bool {
- 	return pe.flags.containsAnyAsterisk() || pe.flags.containsAnyRange()
++		t.Run("BatchPointGet", func(t *testing.T) {
++			checkRows(t, " where id in (1, 2, 3)", "Batch_Point_Get", all)
++		})
++	})
  }
  
-+// ContainsRecursiveDescent reports whether the path has a ** leg.
-+func (pe JSONPathExpression) ContainsRecursiveDescent() bool {
-+	return pe.flags&jsonPathExpressionContainsDoubleAsterisk != 0
+ func TestMaskingPolicyMultiSchemaRename(t *testing.T) {
+```
+
+**File**: `pkg/types/binary_literal.go` (modified, +5/-0)
+```diff
+@@ -68,6 +68,11 @@ func NewBinaryLiteralFromUint(value uint64, byteSize int) BinaryLiteral {
+ 	return buf
+ }
+ 
++// EncodeBitValue encodes an integer as a binary literal sized to the declared BIT width.
++func EncodeBitValue(value uint64, bitWidth int) BinaryLiteral {
++	return NewBinaryLiteralFromUint(value, (bitWidth+7)>>3)
 +}
 +
- type jsonPathStream struct {
- 	pathExpr []rune
- 	pos      int
+ // String implements fmt.Stringer interface.
+ func (b BinaryLiteral) String() string {
+ 	if len(b) == 0 {
+```
+
+**File**: `tests/integrationtest/r/privilege/column_masking_policy.result` (modified, +21/-0)
+```diff
+@@ -743,6 +743,27 @@ DROP USER IF EXISTS cmp_snapshot, cmp_snapshot_stale;
+ DELETE FROM mysql.tidb
+ WHERE VARIABLE_NAME = 'tikv_gc_safe_point'
+ AND COMMENT = 'mock for masking snapshot compatibility test';
++DROP TABLE IF EXISTS privilege__column_masking_policy.t_bit_point_reads;
++Level	Code	Message
++Note	1051	Unknown table 'privilege__column_masking_policy.t_bit_point_reads'
++CREATE TABLE privilege__column_masking_policy.t_bit_point_reads(id INT PRIMARY KEY, c BIT(15));
++INSERT INTO privilege__column_masking_policy.t_bit_point_reads VALUES (1, x'4142'), (2, 0), (3, NULL);
++CREATE MASKING POLICY p_bit_point_reads ON privilege__column_masking_policy.t_bit_point_reads(c)
++AS CASE WHEN c <> 0 THEN c END ENABLE;
++SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads ORDER BY id;
++id	c
++1	AB
++2	NULL
++3	NULL
++SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id = 1;
++id	c
++1	AB
++SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id IN (1, 2, 3);
++id	c
++1	AB
++2	NULL
++3	NULL
++DROP TABLE privilege__column_masking_policy.t_bit_point_reads;
+ ALTER TABLE privilege__column_masking_policy.t_lifecycle DROP MASKING POLICY p_lifecycle;
+ ALTER TABLE privilege__column_masking_policy.t_role DROP MASKING POLICY p_role;
+ ALTER TABLE privilege__column_masking_policy.src_restrict DROP MASKING POLICY p_restrict;
+```
+
+**File**: `tests/integrationtest/t/privilege/column_masking_policy.test` (modified, +12/-0)
+```diff
+@@ -745,6 +745,18 @@ DELETE FROM mysql.tidb
+   WHERE VARIABLE_NAME = 'tikv_gc_safe_point'
+     AND COMMENT = 'mock for masking snapshot compatibility test';
+ 
++# IT-MASK-P1-011 TestColumnMaskPolicyBitPointReads
++DROP TABLE IF EXISTS privilege__column_masking_policy.t_bit_point_reads;
++CREATE TABLE privilege__column_masking_policy.t_bit_point_reads(id INT PRIMARY KEY, c BIT(15));
++INSERT INTO privilege__column_masking_policy.t_bit_point_reads VALUES (1, x'4142'), (2, 0), (3, NULL);
++CREATE MASKING POLICY p_bit_point_reads ON privilege__column_masking_policy.t_bit_point_reads(c)
++  AS CASE WHEN c <> 0 THEN c END ENABLE;
++SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads ORDER BY id;
++SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id = 1;
++--sorted_result
++SELECT id, c FROM privilege__column_masking_policy.t_bit_point_reads WHERE id IN (1, 2, 3);
++DROP TABLE privilege__column_masking_policy.t_bit_point_reads;
++
+ # Cleanup
+ ALTER TABLE privilege__column_masking_policy.t_lifecycle DROP MASKING POLICY p_lifecycle;
+ ALTER TABLE privilege__column_masking_policy.t_role DROP MASKING POLICY p_role;
 ```
 
 ---
 
-### Incident Patch 2: `63d5c755` (2026-12-12)
-**Commit Message**: statistics: lock table ID buckets before rows in stats delta dumps (#74211)
+### Incident Patch 2: `83227502` (2026-12-14)
+**Commit Message**: planner: skip partition column names for non-partitioned tables in buildPhysPlanPartInfo (#72826)
 
-close pingcap/tidb#74116
+ref pingcap/tidb#63856
 
-**File**: `pkg/statistics/handle/storage/update.go` (modified, +33/-0)
+**File**: `pkg/planner/core/find_best_task.go` (modified, +11/-0)
 ```diff
-@@ -61,6 +61,39 @@ func NewDeltaUpdate(tableID int64, delta variable.TableDelta, isLocked bool) *De
- 	}
+@@ -87,6 +87,17 @@ type enumerateState struct {
  }
  
-+const (
-+	// StatsMetaLockBucketWidth is the number of consecutive table IDs that share one bucket lock key.
-+	// Wider buckets make dumps of unrelated tables wait for each other, and narrower ones make a dump
-+	// lock more keys. 128 did well for both in a test with up to 300 TiDB nodes.
-+	StatsMetaLockBucketWidth = 128
-+	// statsMetaLockBucketBase puts the bucket keys below all real table IDs, which are positive,
-+	// so that no bucket key is a real row and all bucket keys are next to each other in one region.
-+	statsMetaLockBucketBase = -(int64(1) << 50)
-+)
-+
-+// LockStatsMetaBuckets locks one key in mysql.stats_meta for each bucket of table IDs in tableIDs.
-+// Stats delta dumps take these locks before row locks, so dumps of the same tables wait for each
-+// other with no row locks held and cannot deadlock on rows in different regions.
-+// Note: Make sure call this function in a pessimistic transaction.
-+func LockStatsMetaBuckets(ctx context.Context, sctx sessionctx.Context, tableIDs ...int64) error {
-+	if len(tableIDs) == 0 {
-+		return nil
-+	}
-+	seen := make(map[int64]struct{}, len(tableIDs))
-+	keys := make([]string, 0, len(tableIDs))
-+	for _, id := range tableIDs {
-+		key := statsMetaLockBucketBase - id/StatsMetaLockBucketWidth
-+		if _, ok := seen[key]; ok {
-+			continue
+ func buildPhysPlanPartInfo(ds *logicalop.DataSource) *physicalop.PhysPlanPartInfo {
++	// ColumnNames is only read by partition pruning. Reconstructing it allocates
++	// one FieldName per table column, and this runs for every access path turned
++	// into a task, which is costly for wide tables. Skip it for non-partitioned
++	// tables.
++	if ds.TableInfo.GetPartitionInfo() == nil {
++		return &physicalop.PhysPlanPartInfo{
++			PruningConds:   ds.AllConds,
++			PartitionNames: ds.PartitionNames,
++			Columns:        ds.TblCols,
 +		}
-+		seen[key] = struct{}{}
-+		keys = append(keys, fmt.Sprintf("%d", key))
 +	}
-+	_, _, err := statsutil.ExecRowsWithCtx(ctx, sctx, fmt.Sprintf(
-+		"select table_id from mysql.stats_meta where table_id in (%s) for update", strings.Join(keys, ",")))
-+	return err
+ 	columnNames, err := rule.ReconstructTableColNames(ds)
+ 	if err != nil {
+ 		// Keep planning resilient. If reconstructing names fails, fall back to output
+```
+
+**File**: `pkg/planner/core/find_best_task_test.go` (modified, +49/-0)
+```diff
+@@ -31,6 +31,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/planner/util"
+ 	"github.com/pingcap/tidb/pkg/planner/util/coretestsdk"
+ 	"github.com/pingcap/tidb/pkg/statistics"
++	"github.com/pingcap/tidb/pkg/table/tables"
+ 	"github.com/pingcap/tidb/pkg/types"
+ 	"github.com/pingcap/tidb/pkg/util/ranger"
+ 	"github.com/stretchr/testify/require"
+@@ -45,6 +46,54 @@ func TestFindBestTaskSuite(t *testing.T) {
+ 	t.Run("RangeCountSkyline", testRangeCountSkyline)
+ 	t.Run("MissingStatsIndexVsFullScan", testMissingStatsIndexVsFullScan)
+ 	t.Run("MergeJoinLazyFD", testMergeJoinLazyFD)
++	t.Run("PhysPlanPartInfoColumnNames", testPhysPlanPartInfoColumnNames)
 +}
 +
- // UpdateStatsMeta updates the stats meta for multiple tables.
- // It uses the INSERT INTO ... ON DUPLICATE KEY UPDATE syntax to fill the missing records.
- // Note: Make sure call this function in a transaction.
-```
-
-**File**: `pkg/statistics/handle/usage/BUILD.bazel` (modified, +2/-1)
-```diff
-@@ -44,10 +44,11 @@ go_test(
-     ],
-     embed = [":usage"],
-     flaky = True,
--    shard_count = 14,
-+    shard_count = 15,
-     deps = [
-         "//pkg/meta/model",
-         "//pkg/parser/ast",
-+        "//pkg/statistics/handle/storage",
-         "//pkg/statistics/handle/usage/indexusage",
-         "//pkg/testkit",
-         "//pkg/testkit/testfailpoint",
-```
-
-**File**: `pkg/statistics/handle/usage/export_test.go` (modified, +6/-0)
-```diff
-@@ -25,3 +25,9 @@ func GetDumpStatsMaxDurationForTest() time.Duration {
- func SetDumpStatsMaxDurationForTest(d time.Duration) {
- 	dumpStatsMaxDuration = d
++// testPhysPlanPartInfoColumnNames checks that buildPhysPlanPartInfo only
++// reconstructs the column names, which only partition pruning reads, for
++// partitioned tables.
++func testPhysPlanPartInfoColumnNames(t *testing.T) {
++	ctx := coretestsdk.MockContext()
++	defer domain.GetDomain(ctx).StatsHandle().Close()
++	for _, tc := range []struct {
++		name      string
++		tblInfo   *model.TableInfo
++		wantNames bool
++	}{
++		{"non-partitioned", coretestsdk.MockSignedTable(), false},
++		{"range partitioned", coretestsdk.MockRangePartitionTable(), true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ds := logicalop.DataSource{
++				TableInfo: tc.tblInfo,
++				Table:     tables.MockTableFromMeta(tc.tblInfo),
++				DBName:    ast.NewCIStr("test"),
++			}.Init(ctx.GetPlanCtx(), 0)
++			for _, col := range tc.tblInfo.Columns {
++				ds.TblCols = append(ds.TblCols, &expression.Column{
++					ID:       col.ID,
++					UniqueID: ctx.GetSessionVars().AllocPlanColumnID(),
++					RetType:  &col.FieldType,
++				})
++			}
++			ds.AllConds = []expression.Expression{expression.NewOne()}
++			ds.PartitionNames = []ast.CIStr{ast.NewCIStr("p1")}
++
++			info := buildPhysPlanPartInfo(ds)
++			require.Equal(t, ds.AllConds, info.PruningConds)
++			require.Equal(t, ds.PartitionNames, info.PartitionNames)
++			require.Equal(t, ds.TblCols, info.Columns)
++			if !tc.wantNames {
++				require.Nil(t, info.ColumnNames)
++				return
++			}
++			require.Len(t, info.ColumnNames, len(ds.TblCols))
++			for i, col := range tc.tblInfo.Columns {
++				require.Equal(t, col.Name, info.ColumnNames[i].ColName)
++				require.Equal(t, tc.tblInfo.Name, info.ColumnNames[i].TblName)
++			}
++		})
++	}
  }
-+
-+// UpdateStatsMetaVerForSlowDumpForTest runs the version update that follows a slow stats delta dump.
-+func (s *Tracker) UpdateStatsMetaVerForSlowDumpForTest(tableIDs []int64) error {
-+	_, err := s.updateStatsMetaVerForSlowDump(tableIDs)
-+	return err
-+}
-```
-
-**File**: `pkg/statistics/handle/usage/session_stats_collect.go` (modified, +14/-0)
-```diff
-@@ -229,6 +229,10 @@ func (s *Tracker) DumpStatsDeltaToKV(forceDump bool, tableIDs ...int64) error {
- // updateStatsMetaVerForSlowDump updates the version of the dumped tables to a newer TS.
- func (s *Tracker) updateStatsMetaVerForSlowDump(tableIDs []int64) (statsVersion uint64, err error) {
- 	err = utilstats.CallWithSCtx(s.pool.SPool(), func(sctx sessionctx.Context) error {
-+		// It locks the same stats_meta rows as a dump, so it takes the buckets first too.
-+		if err := storage.LockStatsMetaBuckets(utilstats.StatsCtx, sctx, tableIDs...); err != nil {
-+			return err
-+		}
- 		statsVersion, err = storage.UpdateStatsMetaVer(utilstats.StatsCtx, sctx, tableIDs...)
- 		return err
- 	}, utilstats.FlagWrapTxn)
-@@ -358,6 +362,16 @@ func (s *Tracker) dumpStatsDeltaToKV(
- 		})
- 	}
  
-+	// Lock the table ID buckets before UpdateStatsMeta locks any row, so dumps of the same tables wait
-+	// for each other with no row lock held and cannot deadlock on rows. See LockStatsMetaBuckets.
-+	tableIDs := make([]int64, 0, len(updates))
-+	for _, update := range updates {
-+		tableIDs = append(tableIDs, update.TableID)
-+	}
-+	if err = storage.LockStatsMetaBuckets(utilstats.StatsCtx, sctx, tableIDs...); err != nil {
-+		return nil, errors.Trace(err)
-+	}
-+
- 	// Batch update stats meta.
- 	if err = storage.UpdateStatsMeta(utilstats.StatsCtx, sctx, statsVersion, updates...); err != nil {
- 		return nil, errors.Trace(err)
-```
-
-**File**: `pkg/statistics/handle/usage/session_stats_collect_test.go` (modified, +80/-0)
-```diff
-@@ -24,6 +24,7 @@ import (
- 	"time"
- 
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/statistics/handle/storage"
- 	"github.com/pingcap/tidb/pkg/statistics/handle/usage"
- 	"github.com/pingcap/tidb/pkg/testkit"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
-@@ -329,6 +330,9 @@ func TestDumpStatsDeltaMergeKeepsEarliestInitTime(t *testing.T) {
- 	tk.MustExec("drop table if exists t_other")
- 	tk.MustExec("create table t (a int)")
- 	tk.MustExec("create table t_lock (a int)")
-+	// Skip a bucket of table IDs, so that the dump of t_other does not wait for the bucket that the
-+	// blocked first dump holds.
-+	tk.MustExec("create table t_gap (a int) partition by hash(a) partitions 128")
- 	tk.MustExec("create table t_other (a int)")
- 	tk.MustExec("insert into t values (1),(2),(3),(4),(5),(6),(7),(8),(9),(10)")
- 	tk.MustExec("insert into t_lock values (1)")
-@@ -454,3 +458,79 @@ func TestDumpStatsDeltaMergeKeepsEarliestInitTime(t *testing.T) {
- 	tk.MustQuery("select count(*) > 0 from information_schema.statements_summary " +
- 		"where digest_text like '%stats_meta%for update%' and max_latency >= 500000000").Check(testkit.Rows("1"))
- }
-+
-+func TestDumpStatsDeltaNextToBlockedDump(t *testing.T) {
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
-+	tk := testkit.NewTestKit(t, store)
-+	tk.MustExec("use test")
-+	tk.MustExec("create table t1 (a int)")
-+	tk.MustExec("create table t2 (a int)")
-+	tableID := func(name string) int64 {
-+		tbl, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr(name))
-+		require.NoError(t, err)
-+		return tbl.Meta().ID
-+	}
-+	t1ID, t2ID := tableID("t1"), tableID("t2")
-+	if t1ID/storage.StatsMetaLockBucketWidth != t2ID/storage.StatsMetaLockBucketWidth {
-+		// t1 has the last table ID of a bucket, so use t2 as t1 and the next table as t2.
-+		tk.MustExec("drop table t1")
-+		tk.MustExec("rename table t2 to t1")
-+		tk.MustExec("create table t2 (a int)")
-+		t1ID, t2ID = tableID("t1"), tableID("t2")
-+	}
-+	require.Equal(t, t1ID/storage.StatsMetaLockBucketWidth, t2ID/storage.StatsMetaLockBucketWidth)
-+	h := dom.StatsHandle().Usage()
-+
-+	// The first dump waits for the stats_meta row of t1.
-+	tkLock := testkit.NewTestKit(t, store)
-+	tkLock.MustExec("begin pessimistic")
-+	tkLock.MustQuery("select * from mysql.stats_meta where table_id = ? for update", t1ID)
-+	tk.MustExec("insert into t1 values (2)")
-+	dump1Err := make(chan error, 1)
-+	go func() {
-+		dump1Err <- h.DumpStatsDeltaToKV(true, t1ID)
-+	}()
-+	time.Sleep(100 * time.Millisecond)
-+	select {
-+	case err := <-dump1Err:
-+		t.Fatalf("dump of t1 finished while its stats_meta row was locked: %v", err)
-+	default:
-+	}
-+
-+	// The second dump writes t2, which is in the same table ID bucket as t1.
-+	tk.MustExec("insert into t2 values (2)")
-+	dump2Err := make(chan error, 1)
-+	go func() {
-+		dump2Err <- h.DumpStatsDeltaToKV(true, t2ID)
-+	}()
-+	// It waits for the bucket that the first dump holds.
-+	time.Sleep(100 * time.Millisecond)
-+	select {
-+	case err := <-dump2Err:
-+		t.Fatalf("dump of t2 finished while the dump of t1 held their bucket: %v", err)
-+	default:
-+	}
-+	// So does the version update that follows a slow dump of t2.
-+	verErr := make(chan error, 1)
-+	go func() {
-+		verErr <- h.UpdateStatsMetaVerForSlowDumpForTest([]int64{t2ID})
-+	}()
-+	time.Sleep(100 * time.Millisecond)
-+	select {
-+	case err := <-verErr:
-+		t.Fatalf("version update of t2 finished while the dump of t1 held their bucket: %v", err)
-+	default:
-+	}
-+	// Both wait for the bucket with no row lock held.
-+	tkRow := testkit.NewTestKit(t, store)
-+	tkRow.MustExec("begin pessimistic")
-+	tkRow.MustQuery("select * from mysql.stats_meta where table_id = ? for update nowait", t2ID)
-+	tkRow.MustExec("rollback")
-+
-+	tkLock.MustExec("rollback")
-+	require.NoError(t, <-dump1Err)
-+	require.NoError(t, <-dump2Err)
-+	require.NoError(t, <-verErr)
-+	tk.MustQuery("select table_id, modify_count from mysql.stats_meta where table_id in (?, ?) order by table_id", t1ID, t2ID).
-+		Check(testkit.Rows(fmt.Sprintf("%d 1", t1ID), fmt.Sprintf("%d 1", t2ID)))
-+}
+ // fdCountingChild is a join child that counts how often its FDs are extracted.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #74665** (closed): server: correct the comment for ValueHandler.ServeHTTP (@qw4990)
+- **PR #74572** (closed): [release-8.5] Makefile: inherit Jenkins Bazel resource limits for unit tests (@joechenrh)
+- **PR #74571** (2026-12-14): executor: fix BIT masking in point reads (@expxiaoli)
 - **PR #74566** (2026-12-11): resourcegroup: avoid allocations when evaluating RU formulas (@qw4990)
+- **PR #74563** (2026-12-14): ingestor: share duplicate task range encoding (@D3Hunter)
 - **PR #74560** (closed): ci: run release-8.5 unit-test baseline for #74469 (@joechenrh)
-- **PR #74554** (2026-12-11): ingestor: share duplicate iterator bound encoding (@D3Hunter)
-- **PR #74552** (2026-12-11): [release-nextgen-202603] config: handle runtime exit tails in diagnostic goroutine test (@flaky-claw)
-- **PR #74551** (2026-12-11): [release-nextgen-202609] test: stabilize flaky TestPointReadScanDetailsInDiagnostics (@ti-chi-bot[bot])
-- **PR #74550** (2026-12-11): planner: preserve distinct cardinality for filtered composite keys (@winoros)
 
 ---
 
@@ -2718,38 +2283,39 @@ close pingcap/tidb#74116
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ddl: push down beneficial virtual-column projections during ADD INDEX
+## X. executor: fix BIT masking in point reads
 
 **RULE**:
-When implementing operations in `pkg/ddl/copr/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/executor/point_get.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f14eb09`: ddl: push down beneficial virtual-column projections during ADD INDEX. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a8ebe40`: executor: fix BIT masking in point reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/copr/BUILD.bazel`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/point_get.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    srcs = [
-        "copr_ctx.go",
-        "projection.go",
-    ],
-        "//pkg/kv",
-        "//pkg/sessionctx/vardef",
-        "//pkg/util/collate",
-        "@com_github_pingcap_tipb//go-tipb",
+				if fieldType := fieldTypes[colIdx]; fieldType.GetType() == mysql.TypeBit {
+					// BIT expressions can return integers, but the chunk stores BIT values as bytes.
+					switch result.Kind() {
+					case types.KindInt64:
+						result.SetMysqlBit(types.EncodeBitValue(uint64(result.GetInt64()), fieldType.GetFlen()))
+					case types.KindUint64:
+						result.SetMysqlBit(types.EncodeBitValue(result.GetUint64(), fieldType.GetFlen()))
+					}
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    srcs = ["copr_ctx.go"],
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f14eb09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a8ebe40` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

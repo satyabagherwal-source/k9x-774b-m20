@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T09:26:45.736Z",
+  "last_updated": "2026-12-14T09:47:10.479Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1880,14 +1880,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "92bc419de927c4ae1a7467c5720649cb6aebb18bb436ad302351618e42e816eb",
-      "verified_at": "2026-12-12T14:11:29.998Z",
+      "content_hash": "0b6ae502025b048e525783d9c5d2ccd7a6a8a7366db24855fb366e5ab289917d",
+      "verified_at": "2026-12-14T09:46:58.219Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:11:29.998Z"
+      "last_updated": "2026-12-14T09:46:58.219Z"
     },
     "ZHangZHengEric/Sage": {
       "repository": "ZHangZHengEric/Sage",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "22afd9ac5bb6407af66894362f31ad272c6c41164bd74aa6f6d7ef1e7db996d9",
-      "verified_at": "2026-12-12T13:55:25.827Z",
+      "content_hash": "3c305aaad9c4a7e9e7941d544263f74fb63b51bedfa8f5d095d6e54caa9d7eaf",
+      "verified_at": "2026-12-14T09:47:10.478Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:55:25.827Z"
+      "last_updated": "2026-12-14T09:47:10.478Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "8a545c9029bead1cefb7017d892981ba4106bd194b17cbe35f172bc7bf0a28b8",
-      "verified_at": "2026-12-12T15:07:16.199Z",
+      "content_hash": "de0efa1cd7ffe6959c00ccb41156c90bef9465826ea7a2b0dfed75464e945c87",
+      "verified_at": "2026-12-14T09:47:00.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:07:16.199Z"
+      "last_updated": "2026-12-14T09:47:00.611Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",

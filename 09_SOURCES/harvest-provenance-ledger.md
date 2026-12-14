@@ -18886,3 +18886,6 @@ Every entry in this ledger must capture:
 | `learn-dom-f-66dd749b` | `project://hf-microsoft-frognano-4b-2609` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | 2026-12-14T09:05:32.520Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2dd7b02f` | Multi-dimensional audit evidence | 2026-12-14T09:24:03.772Z |
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-14T09:26:45.727Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-14T09:46:58.203Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `53649e2b` | Multi-dimensional audit evidence | 2026-12-14T09:47:00.453Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `0a8ebe40` | Multi-dimensional audit evidence | 2026-12-14T09:47:10.466Z |
