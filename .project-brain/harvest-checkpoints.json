@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T00:36:15.646Z",
+  "last_updated": "2026-12-14T00:47:25.517Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "5b79f1a5c2c994719b730c3bc441055b240571b6caf0468441f2056aaaf5c1a0",
-      "verified_at": "2026-12-12T05:01:57.034Z",
+      "content_hash": "68c8ff8751610a7eef6f0ef15269263d44b56c7de67a8a71d35c48c9a71375dd",
+      "verified_at": "2026-12-14T00:47:25.516Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:01:57.034Z"
+      "last_updated": "2026-12-14T00:47:25.516Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",

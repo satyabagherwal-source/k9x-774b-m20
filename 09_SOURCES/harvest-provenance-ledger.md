@@ -18789,3 +18789,4 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b9c52d87` | Multi-dimensional audit evidence | 2026-12-14T00:24:49.204Z |
 | `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-14T00:36:13.426Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `7c97c352` | Multi-dimensional audit evidence | 2026-12-14T00:36:15.637Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-14T00:47:25.507Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T00:36:28.512Z",
+  "last_updated": "2026-12-14T00:47:40.583Z",
   "total_verified_learnings": 9311,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c400f8fdc3c8bb75bd8d3705f69fba70bce8d0870b901c8097fa7ff54c7a7e53",
+      "content_hash": "8b0d2ebc25586f206970d5397935de466fdedbc0214da1169f6ec3e564554e0b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T22:57:32.760Z"
+      "persisted_at": "2026-12-14T00:47:40.096Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9db4f268ee3841fe36edfee7ba16c3162106a97be14ba8d9224bad96915655d9",
+      "content_hash": "8eb82f102ee6699cf733e45d0f2f1d109026f41b67948f7027dcd97b85b8409c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:57:33.241Z"
+      "persisted_at": "2026-12-14T00:47:40.583Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "870590fc21ee1d1e28d2efe39edf859f218f3431695afb21a11904cbf96a6e35",
+      "content_hash": "f598e07a18670acc72b4eaeec4de7d4b7ca0d708cbab95276f20ad25aef6facb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:22:18.977Z"
+      "persisted_at": "2026-12-14T00:47:38.675Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d94e4960b4aabfd2575b552a11ba20a20a69acb8746b7587d1d9c5be9527b0e4",
+      "content_hash": "ca02ed85bc7c7dcb9a5ab9e6d1f92fad6ad86e462d48466324c8274e996d70de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:22:19.261Z"
+      "persisted_at": "2026-12-14T00:47:38.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -233790,7 +233790,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "5b79f1a5c2c994719b730c3bc441055b240571b6caf0468441f2056aaaf5c1a0",
+      "content_hash": "68c8ff8751610a7eef6f0ef15269263d44b56c7de67a8a71d35c48c9a71375dd",
       "dossier_path": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "promoted_rules": [
@@ -233815,7 +233815,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:01:56.702Z",
+      "verified_at": "2026-12-14T00:47:25.165Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311221,9 +311221,9 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "repository": "NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "aad3965e6e13f716459ddf525615b5e240f2db21d742c02b6cbe1b449bc491f8",
+      "content_hash": "8267879e218334aae49512858b86ee7f7e4b7812cc70ec5ba5a0e31e8215a871",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T05:01:57.350Z"
+      "persisted_at": "2026-12-14T00:47:25.831Z"
     },
     "rule-9306": {
       "learning_id": "rule-9306",
@@ -311297,9 +311297,9 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e038e294fe24ec0d1646a8d29223b854b85181e56362363b2fe30a3ce96ad3cd",
+      "content_hash": "bc78f3e15933b82328b5ff43182a61d56e9e1ffcfedc99334882b9cbb0762e93",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T05:02:15.855Z"
+      "persisted_at": "2026-12-14T00:47:37.342Z"
     },
     "candidate_directive-bump-the-web-ui-dependencies-group": {
       "item_id": "candidate_directive-bump-the-web-ui-dependencies-group",
@@ -463922,9 +463922,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7560c24abdf8b154fd2dd35673cdbab53d6ca81b46c64651860d82b976acd21c",
+      "content_hash": "2a7bee6ce315b68b04e8d25e0a8b8052678fa5e405af5c50c8c3321eea9b8de2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T22:57:33.024Z"
+      "persisted_at": "2026-12-14T00:47:40.354Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -490687,13 +490687,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-21QM-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNZ0-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9129c3f19cd04f48102308fa596ad337d87a2d6f3d04c9593486d937c37bbd8",
+      "content_hash": "fd375593b5be2c4807df0fb01b0eee5b97ae6470ca9b8a8bc417857f539cb42e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T22:57:32.494Z"
+      "persisted_at": "2026-12-14T00:47:39.804Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -492224,13 +492224,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XWH6-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZMVF-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b8620335ab83252cd80fb40a8a473d0b42c8bb446cacb5f57e5cedecbbf25fc",
+      "content_hash": "c8fda1d849c79793c38bb5f3368365c39a805391cdb0edf14e2f908e2babe676",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:22:18.669Z"
+      "persisted_at": "2026-12-14T00:47:38.382Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
