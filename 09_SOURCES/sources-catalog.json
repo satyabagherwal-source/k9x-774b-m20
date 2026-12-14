@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
-    "lastHarvestedAt": "2026-12-12T14:26:05.672Z",
+    "contentHash": "2ad59d896d0017753fb5fd815e257321e5f9927d1030b11f85276fb95392b099",
+    "lastHarvestedAt": "2026-12-14T10:04:44.927Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "908f8ab4",
+    "sourceVersion": "36298edd",
     "license": "NOASSERTION",
-    "contentHash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
-    "lastHarvestedAt": "2026-12-10T06:51:14.778Z",
+    "contentHash": "27bafe213a6476303f522e07696920449e50d1f29d540048a7c79f42c3677a4e",
+    "lastHarvestedAt": "2026-12-14T10:04:40.488Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "3857d27e",
+    "sourceVersion": "2ab22eee",
     "license": "Apache-2.0",
-    "contentHash": "5b7a48abf3c9804956ee3641ba9ef229fc91864fd5d456add3cae65c397f34dd",
-    "lastHarvestedAt": "2026-12-13T07:33:30.908Z",
+    "contentHash": "97c64d15019b215cb51c636a95ebf20655a1ff2bdb0288e67a5f0d907448b4a9",
+    "lastHarvestedAt": "2026-12-14T10:04:43.745Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "0edc0437",
+    "sourceVersion": "9464a91a",
     "license": "MIT",
-    "contentHash": "f7c0c7b2994c65310731799affb388a0f7806b31165ed6d644505a80a602b24d",
-    "lastHarvestedAt": "2026-12-13T10:05:26.154Z",
+    "contentHash": "4c3415c63dd4547dc87567347f5858de3b3e5212b94d1498f4e1a3f6bf5f370b",
+    "lastHarvestedAt": "2026-12-14T10:04:39.542Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "3579ee17",
+    "sourceVersion": "7e3b37a4",
     "license": "GPL-3.0",
-    "contentHash": "baee38acd998dc6111069ae5da5bb69ef2a71fc03d3a506265725dd0860617a7",
-    "lastHarvestedAt": "2026-12-12T14:11:37.695Z",
+    "contentHash": "3ccfed2dcef9216ab503e4e77f3fd681590033239ad5a52fed9ec859a5ca13e7",
+    "lastHarvestedAt": "2026-12-14T10:04:36.041Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "7d0c075a",
+    "sourceVersion": "2d4d2e44",
     "license": "NOASSERTION",
-    "contentHash": "b6502b75dcd996d577740d7caab70d21ea922f30533fa30d629833da06e0886f",
-    "lastHarvestedAt": "2026-12-12T15:17:21.200Z",
+    "contentHash": "e480735bdc1e96a48f611107311ba4c0e76b65c5c3b10883186dc634dd5ba6cc",
+    "lastHarvestedAt": "2026-12-14T10:04:31.682Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

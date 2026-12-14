@@ -4,23 +4,23 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "91728d8e",
+  "source_version": "2ab22eee",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T13:55:29.755Z",
+  "timestamp": "2026-12-14T10:04:44.043Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `91728d8e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T13:55:29.755Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `2ab22eee`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T10:04:44.043Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T13:55:28.219Z  
+> **Harvest Timestamp**: 2026-12-14T10:04:42.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46854 stars
+- **Stars / Engagement**: 46874 stars
 
 ---
 
@@ -1344,11 +1344,11 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
-  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
+- **Issue #56870** (2026-12-14): **build(deps): [hotfix-3.0.7] bump milvus-storage to 085b4ae6**
+  *Symptoms*: issue: #55601 pr: #56866  ## Summary  - Advance the Milvus `hotfix-3.0.7` CMake pin for `milvus-storage` from `1688200d` to `085b4ae6`. [Upstream comparison](https://github.com/milvus-io/milvus-storage/compare/1688200da457200c1d6e7846200214c60a9b4eb9...085b4ae64a9da05289ae6ed42847ad3e5093f053) - Primary target is [milvus-storage#898](https://github.com/milvus-io/milvus-storage/pull/898) (`3.0` backport of [milvus-storage#805](https://github.com/milvus-io/milvus-storage/pull/805) and [milvus-storage#851](https://github.com/milvus-io/milvus-storage/pull/851)):   - Validate native STS XML/JSON responses and retain still-valid cached credentials on pre-expiry refresh failures across Aliyun, Tencent Cloud, and Huawei Cloud providers.   - Rewind/resend STS request bodies on curl retries (`SetResendableBody`), bound each STS / Aliyun IMDS / AWS `role_arn` attempt to 5s, and cap second-hop `AssumeRole` retries to 3. - Also includes intermediate `milvus-storage:3.0` commits between `1688200d` and `ca5780c8` (all public C++/FFI header additions are backward-compatible): `#860`, `#863`, `#866`, `#873`, `#878`, `#883`, `#884`, `#887`, `#890`.  ## Validation  - `git diff --check` clean; only `internal/core/thirdparty/milvus-storage/CMakeLists.txt` is modified. - Audited all public header/FFI diffs across `1688200d..085b4ae6` (additive only; `#883` only touches `milvus-storage/cpp/conanfile.py` and tests). - Full `hotfix-3.0.7` native C++/Go build and test verification relies on Milvus CI.
 
-- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
-  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
+- **Issue #56856** (2026-12-14): **fix: assert split read usage in the percentile rescan test**
+  *Symptoms*: Fixes #56855  ## Summary  Update the final assertion in `TestPercentileReadUsageIncludesRescan` to compare both fields of `querymeter.ReadBytes`. The initial scan and candidate rescan contribute 80 data bytes and one validity byte. The returned percentile contributes 8 bytes. Checking both fields also catches misattribution that would leave the total at 89.  ## Verification  - The reported CI failure shows the expected split, `ReadBytes{Queried: 81, Returned: 8}`, compared against the old integer expectation. - `go test -tags dynamic,test -gcflags='all=-N -l' -count=1 ./internal/util/querymeter` passed locally. - `gofmt -d` and `git diff --check` passed. Local execution of the DQL test was blocked before the test body because the installed macOS native library lacks symbols required by master, including `InitAzureForceFlatNamespace`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1365,263 +1365,289 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91728d8e` (2026-12-11)
-**Commit Message**: fix: only return listed collections from in-memory ShowCollections (#55932)
+### Incident Patch 1: `0d857ae6` (2026-12-14)
+**Commit Message**: fix: close dialed gRPC conn when Connect RPC fails in New() (#56136)
 
-issue: #55929
+## Summary
+`Client.connect()` dialed the target with `grpc.DialContext` (blocking
+dial — `DefaultGrpcOpts` includes `grpc.WithBlock()`), stored the
+resulting `*grpc.ClientConn` on the `Client`, and then ran the `Connect`
+RPC via `connectInternal`. When `connectInternal` failed — wrong
+credentials (non-ok status from the server), server-side rejection,
+RPC-level failure, or context timeout — the function returned the error
+**without closing the dialed connection**.
 
-`ShowCollections` with type `InMemory` and explicit collection names
-resolved each name through Proxy's shared metadata cache and returned
-its load state, even when RootCoord's listing for the same caller does
-not include the collection. RootCoord filters that listing by the
-caller's grants; the cache does not.
+`New()` propagates that error and returns `nil, err`, so the caller
+never receives the `*Client` and has no handle to call `Close()`. The
+established connection — together with its keepalive and reconnect
+goroutines — was dropped unclosed and leaked. A supervisor loop
+repeatedly constructing a client against an endpoint that dials fine but
+rejects the Connect RPC accumulates one leaked connection per attempt.
 
-Now every requested collection must be in RootCoord's listing for the
-caller, and any other one fails with the error the cache returns for a
-collection that does not exist. Names are resolved with the cluster
-identity, so that this error does not depend on whether another caller
-has warmed the cache. RootCoord is asked for the resolved collection
-names, because its name filter does not match aliases; this keeps the
-listing request as small as before. A name that resolves to no
-collection is passed as given, so the selection is never empty (an empty
-one would return every collection the caller may list), and RootCoord is
-asked whether or not the names resolve. Every name is resolved before
-the listing is checked, and the first name, in request order, that
-cannot be returned is reporte
+## Changes
+- In `connect()`, close the dialed conn and reset
+`conn`/`service`/`telemetryService` when `connectInternal` fails, before
+returning the error.
+- Add a regression test (`TestNewClientClosesConnWhenConnectRPCFails`)
+that observes the le
 
-**File**: `internal/proxy/ddl/show_collections_visibility_test.go` (added, +421/-0)
+**File**: `client/milvusclient/client.go` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,421 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package ddl
-+
-+import (
-+	"context"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+	"google.golang.org/grpc/metadata"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/internal/proxy/metacache"
-+	"github.com/milvus-io/milvus/internal/types"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/crypto"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+)
-+
-+// listingCaller is the user showInMemory runs as.
-+const listingCaller = "alice"
-+
-+// listingCoordinator lists, like RootCoord, only the collections the caller
-+// may see, while describing any collection to the shared metadata cache.
-+type listingCoordinator struct {
-+	types.MixCoordClient
-+	collections map[string]int64 // name -> ID, all in the default database
-+	aliases     map[string]string
-+	listable    map[int64]bool
-+	// dropping holds collections being dropped or restored. RootCoord
-+	// describes them by name as not found, naming their ID.
-+	dropping map[string]int64
-+
-+	listRequests  []*milvuspb.ShowCollectionsRequest
-+	loadRequests  [][]int64
-+	describeUsers []string // user of each DescribeCollection, "" for none
-+	listUsers     []string // user of each ShowCollections, "" for none
-+
-+	// listErr, when set, fails every ShowCollections.
-+	listErr error
-+}
-+
-+// outgoingUser returns the user an RPC carries, or "" if it carries none.
-+func outgoingUser(ctx context.Context) string {
-+	md, _ := metadata.FromOutgoingContext(ctx)
-+	values := md.Get(strings.ToLower(util.HeaderAuthorize))
-+	if len(values) == 0 {
-+		return ""
-+	}
-+	credential, err := crypto.Base64Decode(values[len(values)-1])
-+	if err != nil {
-+		return "undecodable"
-+	}
-+	return strings.SplitN(credential, util.CredentialSeparator, 2)[0]
-+}
-+
-+func (c *listingCoordinator) DescribeCollection(ctx context.Context, req *milvuspb.DescribeCollectionRequest, _ ...grpc.CallOption) (*milvuspb.DescribeCollectionResponse, error) {
-+	c.describeUsers = append(c.describeUsers, outgoingUser(ctx))
-+	name := req.GetCollectionName()
-+	if target, ok := c.aliases[name]; ok {
-+		name = target
-+	}
-+	if id, ok := c.dropping[name]; ok {
-+		return &milvuspb.DescribeCollectionResponse{Status: merr.Status(merr.WrapErrCollectionNotFound(id))}, nil
-+	}
-+	for collectionName, collectionID := range c.collections {
-+		if req.GetCollectionID() != 0 && collectionID == req.GetCollectionID() {
-+			name = collectionName
-+		}
-+	}
-+	id, ok := c.collections[name]
-+	if !ok {
-+		return &milvuspb.DescribeCollectionResponse{
-+			Status: merr.Status(merr.WrapErrCollectionNotFoundWithDB(req.GetDbName(), req.GetCollectionName())),
-+		}, nil
-+	}
-+	resp := &milvuspb.DescribeCollectionResponse{
-+		Status: merr.Success(), CollectionID: id, DbName: util.DefaultDBName, ShardsNum: 1,
-+		Schema: &schemapb.CollectionSchema{Name: name, Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+		}},
-+	}
-+	// RootCoord declares the aliases, which lets the cache resolve them.
-+	for alias, target := range c.aliases {
-+		if target == name {
-+			resp.Aliases = append(resp.Aliases, alias)
-+		}
-+	}
-+	return resp, nil
-+}
-+
-+func (c *listingCoordinator) ShowCollections(ctx context.Context, req *milvuspb.ShowCollectionsRequest, _ ...grpc.CallOption) (*milvuspb.ShowCollectionsResponse, error) {
-+	c.listRequests = append(c.listRequests, proto.Clone(req).(*milvuspb.ShowCollectionsRequest))
-+	user := outgoingUser(ctx)
-+	c.listUsers = append(c.listUsers, user)
-+	if c.listErr != nil {
-+		return &milvuspb.ShowCollectionsResponse{Status: merr.Status(c.listErr)}, nil
-+	}
-+	selected := map[string]bool{}
-+	for _, name := range req.GetCollectionNames() {
-+		selected[name] = true
-+	}
-+	resp := &milvuspb.ShowCollectionsResponse{Status: merr.Success()}
-+	for name, id := range c.collections
+@@ -192,6 +192,13 @@ func (c *Client) connect(ctx context.Context, addr string, options ...grpc.DialO
+ 	if !c.config.DisableConn {
+ 		err = c.connectInternal(ctx)
+ 		if err != nil {
++			// The dialed connection must be closed here: New() returns nil on
++			// error, so callers never get a handle to Close it and the conn
++			// (with its keepalive and reconnect goroutines) would leak.
++			_ = conn.Close()
++			c.conn = nil
++			c.service = nil
++			c.telemetryService = nil
+ 			return err
+ 		}
+ 	}
 ```
 
-**File**: `internal/proxy/ddl/task.go` (modified, +56/-6)
+**File**: `client/milvusclient/client_test.go` (modified, +62/-0)
 ```diff
-@@ -37,6 +37,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
- 	"github.com/milvus-io/milvus/pkg/v3/util/commonpbutil"
- 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
- 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
-@@ -1917,7 +1918,43 @@ func (t *ShowCollectionsTask) PreExecute(ctx context.Context) error {
+@@ -2,15 +2,20 @@ package milvusclient
  
- func (t *ShowCollectionsTask) Execute(ctx context.Context) error {
- 	ctx = AppendUserInfoForRPC(ctx)
--	respFromRootCoord, err := t.mixCoord.ShowCollections(ctx, t.ShowCollectionsRequest)
-+	request := t.ShowCollectionsRequest
-+	var requestedIDs []UniqueID
-+	if t.GetType() == milvuspb.ShowType_InMemory && len(t.CollectionNames) > 0 {
-+		// Resolve names, which may be aliases, through the shared cache with
-+		// the cluster identity, so that an absent collection fails the same
-+		// way however the cache is warmed. Whether the caller may see the
-+		// collection is decided below, by RootCoord, never by the cache.
-+		metadataCtx := describeCollectionMetadataContext(ctx)
-+		// 0 marks a name that resolves to no collection. It is reported below,
-+		// in request order, exactly like a collection RootCoord does not list,
-+		// so the first name that cannot be returned is the same whether a
-+		// name is absent or only hidden from the caller. RootCoord is asked
-+		// in both cases, so a failed listing fails both the same way.
-+		requestedIDs = make([]UniqueID, len(t.CollectionNames))
-+		collectionNames := make([]string, 0, len(t.CollectionNames))
-+		for offset, collectionName := range t.CollectionNames {
-+			collectionInfo, err := t.GetMetaCache().GetCollectionInfo(metadataCtx, t.GetDbName(), collectionName, 0)
-+			if errors.Is(err, merr.ErrCollectionNotFound) {
-+				// Select the name as given, so that the selection is never
-+				// empty: an empty one lists every collection. A collection
-+				// listed under it still matches no requested ID.
-+				collectionNames = append(collectionNames, collectionName)
-+				continue
-+			}
-+			if err != nil {
-+				mlog.Debug(ctx, "Failed to get collection id.", mlog.String("collectionName", collectionName),
-+					mlog.Int64("requestID", t.Base.MsgID), mlog.String("requestType", "showCollections"))
-+				return err
-+			}
-+			requestedIDs[offset] = collectionInfo.CollID
-+			collectionNames = append(collectionNames, collectionInfo.Schema.GetName())
-+		}
-+		// RootCoord selects by collection name, not by alias.
-+		request = proto.Clone(request).(*milvuspb.ShowCollectionsRequest)
-+		request.CollectionNames = collectionNames
-+	}
-+	respFromRootCoord, err := t.mixCoord.ShowCollections(ctx, request)
- 	if err = merr.CheckRPCCall(respFromRootCoord, err); err != nil {
- 		return err
- 	}
-@@ -1929,12 +1966,14 @@ func (t *ShowCollectionsTask) Execute(ctx context.Context) error {
- 			IDs2Names[collectionID] = collectionName
- 		}
- 		collectionIDs := make([]UniqueID, 0)
--		for _, collectionName := range t.CollectionNames {
--			collectionID, err := t.GetMetaCache().GetCollectionID(ctx, t.GetDbName(), collectionName)
--			if err != nil {
--				mlog.Debug(ctx, "Failed to get collection id.", mlog.String("collectionName", collectionName),
-+		for offset, collectionName := range t.CollectionNames {
-+			collectionID := requestedIDs[offset]
-+			// RootCoord lists only the collections the caller may see. Report
-+			// any other one exactly as a collection that does not exist.
-+			if _, ok := IDs2Names[collectionID]; collectionID == 0 || !ok {
-+				mlog.Debug(ctx, "Collection is not listed for the caller.", mlog.String("collectionName", collectionName),
- 					mlog.Int64("requestID", t.Base.MsgID), mlog.String("requestType", "showCollections"))
--				return err
-+				return collectionNotFoundByName(t.GetDbName(), collectionName)
- 			}
- 			collectionIDs = append(collectionIDs, collectionID)
- 			IDs2Names[collectionID] = collectionName
-@@ -2012,6 +2051,17 @@ func (t *ShowCollectionsTask) PostExecute(ctx context.Context) error {
- 	return nil
+ import (
+ 	"context"
++	"net"
+ 	"slices"
++	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/suite"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/codes"
+ 	"google.golang.org/grpc/credentials/insecure"
+ 	"google.golang.org/grpc/metadata"
++	"google.golang.org/grpc/status"
+ 	"google.golang.org/protobuf/proto"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+@@ -61,6 +66,63 @@ func (s *ClientSuite) TestNewClient() {
+ 	})
  }
  
-+// collectionNotFoundByName is the error the metadata cache returns for a name
-+// that resolves to no collection: RootCoord's not-found error, marked as an
-+// input error by the cache.
-+func collectionNotFoundByName(dbName, collectionName string) error {
-+	if dbName == "" {
-+		dbName = util.DefaultDBName
-+	}
-+	return merr.WrapErrAsInputErrorWhen(merr.WrapErrCollectionNotFoundWithDB(dbName, collectionName),
-+		merr.ErrCollectionNotFound)
++type trackingConn struct {
++	net.Conn
++	onClose func()
++	once    sync.Once
 +}
 +
- type AlterCollectionTask struct {
- 	baseTask
- 	Condition
++func (c *trackingConn) Close() error {
++	c.once.Do(c.onClose)
++	return c.Conn.Close()
++}
++
++func (s *ClientSuite) TestNewClientClosesConnWhenConnectRPCFails() {
++	ctx := context.Background()
++
++	// Count underlying connections handed to gRPC so the test can observe
++	// whether the ClientConn is actually closed, not just dereferenced.
++	var openConns atomic.Int32
++	dialer := func(ctx context.Context, addr string) (net.Conn, error) {
++		conn, err := s.mockDialer(ctx, addr)
++		if err != nil {
++			return nil, err
++		}
++		openConns.Add(1)
++		return &trackingConn{Conn: conn, onClose: func() { openConns.Add(-1) }}, nil
++	}
++
++	// Drop the Maybe() Connect expectation installed by SetupTest, then make
++	// the Connect RPC fail with a non-retryable code (Unauthenticated is not in
++	// retryableCodes, so the RetryInterceptor does not retry it and no backoff
++	// delays the test). The deferred resetMock restores the default Connect
++	// expectation on normal return or early Require failure: SetupTest calls
++	// New() (which invokes Connect) before re-registering setupConnect, so a
++	// suite left without its default expectation would break every test that
++	// runs after this one.
++	defer s.resetMock()
++	s.mock.ExpectedCalls = nil
++	s.mock.Calls = nil
++	s.mock.EXPECT().Connect(mock.Anything, mock.AnythingOfType("*milvuspb.ConnectRequest")).
++		Return(nil, status.Error(codes.Unauthenticated, "invalid credential")).Once()
++
++	_, err := New(ctx, &ClientConfig{
++		Address: "bufnet",
++		DialOptions: []grpc.DialOption{
++			grpc.WithBlock(),
++			grpc.WithTransportCredentials(insecure.NewCredentials()),
++			grpc.WithContextDialer(dialer),
++		},
++	})
++	s.Require().Error(err)
++
++	// New() returns nil on failure, so the caller has no handle to Close the
++	// dialed conn; it must have been closed inside connect().
++	s.Eventually(func() bool {
++		return openConns.Load() == 0
++	}, 3*time.Second, 50*time.Millisecond)
++}
++
+ func TestClient(t *testing.T) {
+ 	suite.Run(t, new(ClientSuite))
+ }
+```
+
+---
+
+### Incident Patch 2: `42a80896` (2026-12-14)
+**Commit Message**: fix: clean up RootCoord collection metrics (#56747)
+
+## Why
+
+Clean up both RootCoord entity gauges when collection metrics are
+removed. The collection name argument shadows the label key, and the
+function currently deletes from the entity gauge twice.
+
+issue: #44509
+
+## What changed
+
+Match on the collection label key and delete from `RootCoordNumEntities`
+and `RootCoordIndexedNumEntities`.
+
+## Verification
+
+- `TestCleanupRootCoordCollectionMetrics` failed on the base with the
+target entity and index series still exported. It passes with the fix
+and confirms that other database and collection series remain.
+- From `pkg`, ran `go test -tags dynamic,test -gcflags="all=-N -l"
+-count=1 ./metrics`.
+
+Signed-off-by: sunby <[REDACTED_EMAIL]>
+
+**File**: `pkg/metrics/metrics_test.go` (modified, +33/-0)
+```diff
+@@ -44,6 +44,39 @@ func TestRegisterMixCoordObjectCounts(t *testing.T) {
+ 	require.Equal(t, 2, count)
+ }
+ 
++func TestCleanupRootCoordCollectionMetrics(t *testing.T) {
++	mode := CollectionLevelMetricsMode()
++	SetCollectionLevelMetricsMode(CollectionLevelMetricsModeFull)
++	t.Cleanup(func() { SetCollectionLevelMetricsMode(mode) })
++	t.Cleanup(RootCoordNumEntities.Reset)
++	t.Cleanup(RootCoordIndexedNumEntities.Reset)
++
++	RootCoordNumEntities.WithLabelValues("db", "target", LoadedLabel).Set(5)
++	RootCoordNumEntities.WithLabelValues("db", "target", TotalLabel).Set(10)
++	RootCoordIndexedNumEntities.WithLabelValues("db", "target", "scalar", "false").Set(10)
++	RootCoordIndexedNumEntities.WithLabelValues("db", "target", "vector", "true").Set(10)
++
++	RootCoordNumEntities.WithLabelValues("db", "other", TotalLabel).Set(20)
++	RootCoordIndexedNumEntities.WithLabelValues("db", "other", "vector", "true").Set(20)
++	RootCoordNumEntities.WithLabelValues("other_db", "target", TotalLabel).Set(30)
++	RootCoordIndexedNumEntities.WithLabelValues("other_db", "target", "vector", "true").Set(30)
++
++	registry := prometheus.NewRegistry()
++	registry.MustRegister(RootCoordNumEntities, RootCoordIndexedNumEntities)
++
++	CleanupRootCoordCollectionMetrics("db", "target")
++
++	require.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(`# HELP milvus_rootcoord_entity_num number of entities, clustered by collection and their status(loaded/total)
++# TYPE milvus_rootcoord_entity_num gauge
++milvus_rootcoord_entity_num{collection_name="other",db_name="db",status="total"} 20
++milvus_rootcoord_entity_num{collection_name="target",db_name="other_db",status="total"} 30
++# HELP milvus_rootcoord_indexed_entity_num indexed number of entities, clustered by collection, index name and whether it's a vector index
++# TYPE milvus_rootcoord_indexed_entity_num gauge
++milvus_rootcoord_indexed_entity_num{collection_name="other",db_name="db",index_name="vector",is_vector_index="true"} 20
++milvus_rootcoord_indexed_entity_num{collection_name="target",db_name="other_db",index_name="vector",is_vector_index="true"} 30
++`)))
++}
++
+ func TestRegisterMetrics(t *testing.T) {
+ 	assert.NotPanics(t, func() {
+ 		r := prometheus.NewRegistry()
+```
+
+**File**: `pkg/metrics/rootcoord_metrics.go` (modified, +4/-4)
+```diff
+@@ -304,14 +304,14 @@ func CleanupRootCoordDBMetrics(dbName string) {
+ 	})
+ }
+ 
+-func CleanupRootCoordCollectionMetrics(dbName string, collectionName string) {
++func CleanupRootCoordCollectionMetrics(dbName string, collName string) {
+ 	RootCoordNumEntities.DeletePartialMatch(prometheus.Labels{
+ 		databaseLabelName: dbName,
+-		collectionName:    collectionName,
++		collectionName:    collName,
+ 	})
+ 
+-	RootCoordNumEntities.DeletePartialMatch(prometheus.Labels{
++	RootCoordIndexedNumEntities.DeletePartialMatch(prometheus.Labels{
+ 		databaseLabelName: dbName,
+-		collectionName:    collectionName,
++		collectionName:    collName,
+ 	})
+ }
+```
+
+---
+
+### Incident Patch 3: `01d5eeb4` (2026-12-14)
+**Commit Message**: fix: assert split read usage in the percentile rescan test (#56856)
+
+Fixes #56855
+
+## Summary
+
+Update the final assertion in `TestPercentileReadUsageIncludesRescan` to
+compare both fields of `querymeter.ReadBytes`. The initial scan and
+candidate rescan contribute 80 data bytes and one validity byte. The
+returned percentile contributes 8 bytes. Checking both fields also
+catches misattribution that would leave the total at 89.
+
+## Verification
+
+- The reported CI failure shows the expected split, `ReadBytes{Queried:
+81, Returned: 8}`, compared against the old integer expectation.
+- `go test -tags dynamic,test -gcflags='all=-N -l' -count=1
+./internal/util/querymeter` passed locally.
+- `gofmt -d` and `git diff --check` passed. Local execution of the DQL
+test was blocked before the test body because the installed macOS native
+library lacks symbols required by master, including
+`InitAzureForceFlatNamespace`.
+
+Signed-off-by: Congqi Xia <[REDACTED_EMAIL]>
+Co-authored-by: Codex <[REDACTED_EMAIL]>
+
+**File**: `internal/proxy/dql/percentile_pipeline_test.go` (modified, +2/-1)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/agg"
+ 	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/querymeter"
+ 	"github.com/milvus-io/milvus/internal/util/reduce"
+ 	"github.com/milvus-io/milvus/internal/util/reduce/orderby"
+ 	"github.com/milvus-io/milvus/internal/views/queryclient"
+@@ -169,5 +170,5 @@ func TestPercentileReadUsageIncludesRescan(t *testing.T) {
+ 	require.True(t, legacy.lastQuery.Req.GetCollectQueryReadUsage())
+ 	require.EqualValues(t, 8, task.ReadUsage().GetValidityBits()[101])
+ 	require.Equal(t, []float64{4}, task.result.GetFieldsData()[0].GetScalars().GetDoubleData().GetData())
+-	require.EqualValues(t, 89, task.UsageBytes()) // 80 read + 1 validity + 8 response.
++	require.Equal(t, querymeter.ReadBytes{Queried: 81, Returned: 8}, task.UsageBytes())
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56870** (closed): build(deps): [hotfix-3.0.7] bump milvus-storage to 085b4ae6 (@bigsheeper)
+- **PR #56856** (2026-12-14): fix: assert split read usage in the percentile rescan test (@congqixia)
 - **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
+- **PR #56829** (closed): fix: skip empty LoadDeltaLogs admission and estimate delta only (@weiliu1031)
 - **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
-- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
-- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
-- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
-- **PR #56806** (2026-12-11): fix: [3.0] evict dead remote workers and propagate unserviceable transitions (@bigsheeper)
+- **PR #56822** (2026-12-14): enhance: remove the legacy read scheduler and unused QueryNode segment paths (@chyezh)
 
 ---
 
@@ -1641,53 +1667,27 @@ cannot be returned is reporte
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. only return listed collections from in-memory ShowCollections
+## X. close dialed gRPC conn when Connect RPC fails in New()
 
 **RULE**:
-When implementing operations in `internal/proxy/ddl/show_collections_visibility_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `client/milvusclient/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91728d8e`: only return listed collections from in-memory ShowCollections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d857ae6`: close dialed gRPC conn when Connect RPC fails in New(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/proxy/ddl/show_collections_visibility_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/milvusclient/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package ddl
-
-import (
-	"context"
-	"strings"
-	"testing"
-
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/metadata"
-	"google.golang.org/protobuf/proto"
-
-	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-	"github.com/
+			// The dialed connection must be closed here: New() returns nil on
+			// error, so callers never get a handle to Close it and the conn
+			// (with its keepalive and reconnect goroutines) would leak.
+			_ = conn.Close()
+			c.conn = nil
+			c.service = nil
+			c.telemetryService = nil
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1697,7 +1697,7 @@ import (
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91728d8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d857ae6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

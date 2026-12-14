@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `7d0c075a`  
+> **Source Version**: `2d4d2e44`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T15:17:19.753Z  
+> **Timestamp**: 2026-12-14T10:04:30.300Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:17:19.748Z  
+> **Harvest Timestamp**: 2026-12-14T10:04:30.140Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96671 stars
+- **Stars / Engagement**: 96802 stars
 
 ---
 
@@ -2310,14 +2310,14 @@ fn score_against_expected_patch(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #40277** (2026-12-13): **Windows: context menu button is not removed after uninstall**
+  *Symptoms*: ### Summary  <!-- Please insert a one-line summary of the issue below --> The `Zed` context menu button is not removed after Zed is uninstalled.  ### Description <!--  Describe with sufficient detail to reproduce from a clean Zed install. --> Steps to trigger the problem: 1. Install Zed on Windows (10) and select all options:  <img width="384" height="156" alt="Image" src="https://github.com/user-attachments/assets/1c0ad211-d94c-4095-8e9f-b563dca08aaa" />  2. Uninstall Zed 3. Right click **on** a folder to open the context menu  **Expected Behavior**:  The Zed button in the context menu doesn't show up anymore.  **Actual Behavior**:  The Zed button in the context menu is still showing up:  <img width="306" height="50" alt="Image" src="https://github.com/user-attachments/assets/6a18fd6f-14aa-4c8a-bf51-24fdae9e597e" />  However, when right clicking **inside** a folder, this `Open with Zed` button is correctly removed.  (Btw. the button is called `Zed` when right clicking **on** a folder, but it's called `Open with Zed` when right clicking **inside** a folder. Is that intended? Personally, I prefer just `Zed` so it's not too "wordy".)  ### Zed Version and System Specs  Zed: v0.208.4 (Zed)  OS: Windows 10.0.19045 Memory: 15.9 GiB Architecture: x86_64 GPU: NVIDIA GeForce GTX 1080 || NVIDIA Corporation || 581.42 r581_36
+
 - **Issue #40276** (2026-08-28): **Windows Beta: SSH connection sometimes fails because askpass script does not exist**
   *Symptoms*: ### Summary  Attempting to SSH to a linux host results in "failed to run command: ssh_askpass: exec(powershell.exe -ExecutionPolicy Bypass -File C:\\Users\\<User>\\AppData\\Local\\Temp\\zed-askpassTWz1QF\\askpass.ps1" No Such file or directory". Inspecting the AppData Local Temp directory I can indeed confirm that directory does not exist, and there is no ps1 file in it.  ### Description  Steps to trigger the problem: 1. Install Zed Nightly 0.210.0 0c08bbca0588cbea05a78f426f597b52cb91e12b on a windows machine. 2. Attempt to ssh to a linux host to open an existing project that you have a key installed on. 3. Get an askpass failure (even though SSH does work without prompting locally in terminal)  **Expected Behavior**: I should be able to connect to the remote linux host. **Actual Behavior**: I cannot connect, attempting to create the directory doesn't help as I don't have a copy of `askpass.ps1` and the directory name changes every time i hit retry.   ### Zed Version and System Specs  Zed: v0.210.0 (Zed Nightly 0c08bbca0588cbea05a78f426f597b52cb91e12b)  OS: Windows 10.0.26200 Memory: 63.2 GiB Architecture: x86_64 GPU: AMD Radeon RX 7900 XTX || AMD Corporation || 25.9.1 (25.10.25.10-250825a-418637C-AMD-Software-Adrenalin-Edition)
   **Post-Mortem & Fix Analysis**:
   > Also went through the windows SSH documentation on troubleshooting, and confirmed I have an SSH key agent running, can SSH, and that SSH.exe exists (and isn't pointing to something unexpected):  ``` PS C:\Users\$USER> Get-Service ssh-agent  Status   Name               DisplayName ------   ----               ----------- Running  ssh-agent          OpenSSH Authentication Agent  PS C:\Users\$USER> which ssh.exe /c/Windows/System32/OpenSSH/ssh.exe PS C:\Users\$USER> ssh.exe t-elos Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-85-generic x86_64) [... snipped ...] ```
   > Does this happen to you on the stable version of Zed?
-
-- **Issue #40267** (2025-10-20): **Extensions page scrolls up and down when it shouldn't be scrollable**
-  *Symptoms*: ### Summary  The Extensions page scrolls back and forth when it shouldn't be scrollable.  ### Description  I think the "vibration" effect is occurring because of inertia scroll on a MBP touchpad.  Steps to reproduce: 1. Open the Extensions page 2. Scroll down  **Expected Behavior**: Nothing happens, there is no scrollbar and everything appears to fit the page perfectly, so the page shouldn't be scrollable **Actual Behavior**: The page scrolls down a bit, then snaps back to its original position.  <details><summary>Screen recording</summary>  https://github.com/user-attachments/assets/6eaee086-bf42-4d92-abc5-6fc42f6aa773  </details>   ### Zed Version and System Specs  Zed: v0.208.4 (Zed)  OS: macOS 15.7.1 Memory: 16 GiB Architecture: x86_64
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2334,884 +2334,989 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `954db7a3` (2026-12-11)
-**Commit Message**: Bump gpui to latest (#68131)
-
-Updates the gpui git dependencies from zed-industries/gpui@72729192 to
-zed-industries/gpui@66c3bc71 (79 commits). gpui's
-[`RELEASE_NOTES.md`](https://github.com/zed-industries/gpui/blob/66c3bc717f3930b216031296cecaadd5b5f78767/RELEASE_NOTES.md)
-lists everything in this range; this PR adapts Zed to the breaking and
-behavior changes.
-
-## Dependencies
-
-- Upstream renamed several packages for crates.io
-(zed-industries/gpui#284). Zed keeps its dependency names through
-`package = ...` (`gpui-macros`, `gpui_http_client`, `gpui_refineable`,
-`gpui_sum_tree`), so no `use` paths change.
-- Profile overrides in `Cargo.toml` and `.cargo/bundle-config.toml`, the
-`corgi.toml` extra inputs, and the xtask release runner match use the
-new package names (`gpui_platform_*`, `gpui_renderer_*`,
-`gpui_scheduler`, `gpui_sum_tree`, `gpui_derive_refineable`).
-- The gpui-repo dependencies are grouped into their own block in
-`[workspace.dependencies]`.
-- gpui now requires `async-process` 2.6, which the old fork (2.5.0)
-couldn't satisfy, so Cargo silently stopped applying the patch and macOS
-would have lost `Child::adopt_raw_pid` (#59156). The patch now points at
-zed-industries/asy
-
-**File**: `.cargo/bundle-config.toml` (modified, +8/-8)
-```diff
-@@ -6,22 +6,22 @@ opt-level = "z"
- cli = { opt-level = 3 }
- editor = { opt-level = 3 }
- gpui = { opt-level = 3 }
--gpui_apple = { opt-level = 3 }
--gpui_d3d11 = { opt-level = 3 }
--gpui_linux = { opt-level = 3 }
--gpui_macos = { opt-level = 3 }
-+gpui_platform_apple = { opt-level = 3 }
-+gpui_renderer_d3d11 = { opt-level = 3 }
-+gpui_platform_linux = { opt-level = 3 }
-+gpui_platform_macos = { opt-level = 3 }
- gpui_platform = { opt-level = 3 }
- gpui_shared_string = { opt-level = 3 }
- gpui_util = { opt-level = 3 }
--gpui_wgpu = { opt-level = 3 }
--gpui_windows = { opt-level = 3 }
-+gpui_renderer_wgpu = { opt-level = 3 }
-+gpui_platform_windows = { opt-level = 3 }
- language = { opt-level = 3 }
- multi_buffer = { opt-level = 3 }
- project = { opt-level = 3 }
- remote_server = { opt-level = 3 }
- rope = { opt-level = 3 }
--scheduler = { opt-level = 3 }
--sum_tree = { opt-level = 3 }
-+gpui_scheduler = { opt-level = 3 }
-+gpui_sum_tree = { opt-level = 3 }
- text = { opt-level = 3 }
- zed = { codegen-units = 1 }
- 
-```
-
-**File**: `Cargo.lock` (modified, +496/-452)
-```diff
-@@ -4,57 +4,57 @@ version = 4
- 
- [[package]]
- name = "accesskit"
--version = "0.24.1"
-+version = "0.25.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d3b7f7f85a7e5f68090000ed7622545829afd484d210358702ae4cb97dd0c320"
-+checksum = "4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be"
- dependencies = [
-  "enumn",
-  "uuid",
- ]
- 
- [[package]]
- name = "accesskit_atspi_common"
--version = "0.19.1"
-+version = "0.21.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "023da0e5097f46df7092d5280b02efb9bbf8d93298daeced42652463e357d636"
-+checksum = "49d8189d4f4ea662799d2ecfc5274643d6c00ae0537f3b117e59cb71674ebb0a"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-  "atspi-common",
-- "phf 0.13.1",
-+ "phf 0.14.0",
-  "serde",
-  "zvariant",
- ]
- 
- [[package]]
- name = "accesskit_consumer"
--version = "0.38.0"
-+version = "0.39.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
-+checksum = "d3c24cf7f7bebc256ccf27aa3a1e41a3bac8c3ceb8f6a6a61ec987f9f0fca43d"
- dependencies = [
-  "accesskit",
-- "hashbrown 0.16.1",
-+ "hashbrown 0.17.1",
- ]
- 
- [[package]]
- name = "accesskit_macos"
--version = "0.26.3"
-+version = "0.27.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ce02dc63b43f0c9296af9ac946312a2dc8814427d7a64d2d600971dac55b6076"
-+checksum = "1b39619ee890fc2143aea1eb3463c27a7bbf345c8d26d3e95ccb7493f1fa70e8"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-- "hashbrown 0.16.1",
-+ "hashbrown 0.17.1",
-  "objc2 0.5.2",
-  "objc2-app-kit 0.2.2",
-  "objc2-foundation 0.2.2",
- ]
- 
- [[package]]
- name = "accesskit_unix"
--version = "0.22.1"
-+version = "0.24.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "03e156ed3802e35eefe894ef2671bc6c889303d8a7e110b5e1b48f504b91362f"
-+checksum = "f3306042385f495780540ed0689c8caf3b976b13a6caccda93be9b745417060e"
- dependencies = [
-  "accesskit",
-  "accesskit_atspi_common",
-@@ -65,18 +65,18 @@ dependencies = [
-  "futures-lite 2.6.1",
-  "futures-util",
-  "serde",
-- "zbus 5.13.2",
-+ "zbus 5.19.0",
- ]
- 
- [[package]]
- name = "accesskit_windows"
--version = "0.34.0"
-+version = "0.35.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
-+checksum = "2cf48dbd04039df6029473f97881c7302010896ff48fa1d967422f312f44a12c"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-- "hashbrown 0.16.1",
-+ "hashbrown 0.17.1",
-  "static_assertions",
-  "windows 0.62.2",
-  "windows-core 0.62.2",
-@@ -275,11 +275,11 @@ dependencies = [
-  "futures 0.3.34",
-  "git",
-  "gpui",
-+ "gpui_http_client",
-  "gpui_tokio",
-  "handlebars 4.5.0",
-  "heck 0.5.0",
-  "html_to_markdown",
-- "http_client",
-  "http_proxy",
-  "indoc",
-  "itertools 0.14.0",
-@@ -391,8 +391,8 @@ dependencies = [
-  "fs",
-  "futures 0.3.34",
-  "gpui",
-+ "gpui_http_client",
-  "gpui_tokio",
-- "http_client",
-  "indoc",
-  "language_model",
-  "log",
-@@ -482,6 +482,7 @@ dependencies = [
-  "command_palette_hooks",
-  "component",
-  "context_server",
-+ "ctor",
-  "db",
-  "editor",
-  "extension",
-@@ -495,9 +496,9 @@ dependencies = [
-  "git",
-  "git_ui_core",
-  "gpui",
-+ "gpui_http_client",
-  "heapless",
-  "html_to_markdown",
-- "http_client",
-  "idna",
-  "image",
-  "indoc",
-@@ -795,7 +796,7 @@ dependencies = [
-  "chrono",
-  "collections",
-  "futures 0.3.34",
-- "http_client",
-+ "gpui_http_client",
-  "language_model_core",
-  "log",
-  "schemars 1.0.4",
-@@ -916,15 +917,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0b09507a218cf6eb4ab0659883e54880cea3984e3dbaa4989b6cda3f8f8a97a5"
- dependencies = [
-  "enumflags2",
-- "futures-channel",
-  "futures-util",
-  "getrandom 0.4.1",
-  "serde",
-  "serde_repr",
-- "wayland-backend",
-- "wayland-client",
-- "wayland-protocols",
-- "zbus 5.13.2",
-+ "zbus 5.19.0",
- ]
- 
- [[package]]
-@@ -934,9 +931,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b60a01f4fbcba6a522ec4d285893bd0ce36f5987a8b3bf636e6aeb2d2acdf8ac"
- dependencies = [
-  "bitflags 2.13.2",
-+ "futures-channel",
-  "futures-util",
-  "getrandom 0.4.1",
-  "serde",
-+ "serde_repr",
-+ "wayland-backend",
-+ "wayland-client",
-+ "wayland-protocols",
-  "zbus 6.6.0",
- ]
- 
-@@ -1128,8 +1130,8 @@ dependencies = [
- 
- [[package]]
- name = "async-process"
--version = "2.5.0"
--source = "git+https://github.com/zed-industries/async-process.git?rev=0b6d6713570af61806e1e5cb40e0f757cb93fd9d#0b6d6713570af61806e1e5cb40e0f757cb93fd9d"
-+version = "2.6.0"
-+source = "git+https://github.com/zed-industries/async-process.git?rev=38a7dba2fd347920788adf3d7b69e87b393af757#38a7dba2fd347920788adf3d7b69e87b393af757"
- dependencies = [
-  "async-channel 2.5.0",
-  "async-io",
-@@ -1338,7 +1340,7 @@ dependencies = [
-  "enumflags2",
-  "serde",
-  "static_assertions",
-- "zbus 5.13.2",
-+ "zbus 5.19.0",
-  "zbus-lockstep",
-  "zbus-lockstep-macros",
-  "z
-```
-
-**File**: `Cargo.toml` (modified, +17/-12)
-```diff
-@@ -354,16 +354,10 @@ git_ui_core = { path = "crates/git_ui_core" }
- github_releases = { path = "crates/github_releases" }
- go_to_line = { path = "crates/go_to_line" }
- google_ai = { path = "crates/google_ai" }
--gpui = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa", default-features = false }
--gpui_macros = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
--gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa", default-features = false }
--gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
- gpui_tokio = { path = "crates/gpui_tokio" }
--gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
- grammars = { path = "crates/grammars" }
- hang_telemetry = { path = "crates/hang_telemetry" }
- html_to_markdown = { path = "crates/html_to_markdown" }
--http_client = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
- http_client_tls = { path = "crates/http_client_tls" }
- http_proxy = { path = "crates/http_proxy" }
- icons = { path = "crates/icons" }
-@@ -432,7 +426,6 @@ prompt_store = { path = "crates/prompt_store" }
- proto = { path = "crates/proto" }
- proxy_handshake = { path = "crates/proxy_handshake" }
- recent_projects = { path = "crates/recent_projects" }
--refineable = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
- release_channel = { path = "crates/release_channel" }
- remote = { path = "crates/remote" }
- remote_connection = { path = "crates/remote_connection" }
-@@ -460,7 +453,6 @@ snippets_ui = { path = "crates/snippets_ui" }
- sqlez = { path = "crates/sqlez" }
- sqlez_macros = { path = "crates/sqlez_macros" }
- streaming_diff = { path = "crates/streaming_diff" }
--sum_tree = { git = "https://github.com/zed-industries/gpui", rev = "72729192efec27c9f1072f5fba3c272dc38ee2fa" }
- svg_preview = { path = "crates/svg_preview" }
- syntax_theme = { path = "crates/syntax_theme" }
- system_specs = { path = "crates/system_specs" }
-@@ -506,6 +498,19 @@ zlog_settings = { path = "crates/zlog_settings" }
- ztracing = { path = "crates/ztracing" }
- ztracing_macro = { path = "crates/ztracing_macro" }
- 
-+#
-+# GPUI crates
-+#
-+
-+gpui = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
-+gpui_macros = { package = "gpui-macros", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
-+gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+http_client = { package = "gpui_http_client", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+refineable = { package = "gpui_refineable", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+sum_tree = { package = "gpui_sum_tree", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+
- #
- # External crates
- #
-@@ -885,7 +890,7 @@ features = [
- # the git tree-sitter above; two instances of the crate would make grammar
- # constants type-incompatible with `tree_sitter::Language`.
- tree-sitter-language = { git = "https://github.com/tree-sitter/tree-sitter", rev = "cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0" }
--async-process = { git = "https://github.com/zed-industries/async-process.git", rev = "0b6d6713570af61806e1e5cb40e0f757cb93fd9d" }
-+async-process = { git = "https://github.com/zed-industries/async-process.git", rev = "38a7dba2fd347920788adf3d7b69e87b393af757" }
- windows-capture = { git = "https://github.com/zed-industries/windows-capture.git", rev = "f0d6c1b6691db75461b732f6d5ff56eed002eeb9" }
- calloop = { git = "https://github.com/zed-industries/calloop", rev = "3759371fee14c40066d64777e2a36b6ffcc22590" }
- livekit = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "fbda05eb278b4a7c5be8fc9b2a92e9b62e732236" }
-@@ -922,8 +927,8 @@ debug = "full"
- 
- [profile.dev.package]
- # proc-macros start
--gpui_macros = { opt-level = 3 }
--derive_refineable = { opt-level = 3 }
-+gpui-macros = { opt-level = 3 }
-+gpui_derive_refineable = { opt-level = 3 }
- feature_flags_macros = { opt-level = 3 }
- settings_macros = { opt-level = 3 }
- sqlez_macros = { opt-level = 3, codegen-units = 1 }
-@@ -968,7 +973,7 @@ paths = { codegen-units = 1 }
- prettier = { codegen-units = 1 }
- project_symbols = { codegen-units = 1 }
- project_bookmarks = { codegen-units = 1 }
-
-```
-
-**File**: `corgi.toml` (modified, +3/-3)
-```diff
-@@ -260,11 +260,11 @@ json_schema_store = ["src/schemas/**"]
- prettier = ["src/prettier_server.js"]
- zed = ["resources/**"]
- zed_extension_api = ["wit/**"]
--gpui_wgpu = ["src/*.wgsl"]
--# Cross-package reads (and, for gpui_apple, its own metal shader source).
-+gpui_renderer_wgpu = ["src/*.wgsl"]
-+# Cross-package reads (and, for gpui_platform_apple, its own metal shader source).
- extension_host = ["../extension_api/wit/**"]
- # cbindgen reads the renderer source directly from build.rs to generate shader bindings.
--gpui_apple = ["../gpui/src/**", "src/metal_renderer.rs", "src/shaders.metal"]
-+gpui_platform_apple = ["../gpui/src/**", "src/metal_renderer.rs", "src/shaders.metal"]
- eval_cli = ["../zed/Cargo.toml"]
- prompt_store = ["../git_ui/src/commit_message_prompt.txt"]
- release_channel = ["../zed/RELEASE_CHANNEL"]
-```
-
-**File**: `crates/agent_ui/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -118,6 +118,7 @@ agent = { workspace = true, features = ["test-support"] }
- agent_servers = { workspace = true, features = ["test-support"] }
- buffer_diff = { workspace = true, features = ["test-support"] }
- client = { workspace = true, features = ["test-support"] }
-+ctor.workspace = true
- db = { workspace = true, features = ["test-support"] }
- editor = { workspace = true, features = ["test-support"] }
- gpui = { workspace = true, "features" = ["test-support"] }
-```
-
-**File**: `crates/agent_ui/src/conversation_view/thread_view.rs` (modified, +8/-9)
-```diff
-@@ -15028,10 +15028,7 @@ mod tests {
-     use project::{FakeFs, Project};
-     use serde_json::json;
-     use settings::{SettingsStore, SplicingVec};
--    use std::{
--        path::Path,
--        sync::{Arc, Once},
--    };
-+    use std::{path::Path, sync::Arc};
-     use util::path;
-     use util::paths::PathStyle;
-     use workspace::MultiWorkspace;
-@@ -16155,17 +16152,19 @@ mod tests {
-         static FILE_LINK_WARNINGS: RefCell<Option<Vec<String>>> = const { RefCell::new(None) };
-     }
- 
-+    // `#[gpui::test]` installs a logger before the test body runs, so the
-+    // capturing logger has to be in place before any test starts.
-+    #[ctor::ctor(unsafe)]
-+    fn install_file_link_test_logger() {
-+        log::set_logger(&FileLinkTestLogger).expect("failed to install file-link test logger");
-+    }
-+
-     struct FileLinkWarningCapture {
-         previous_level: log::LevelFilter,
-     }
- 
-     impl FileLinkWarningCapture {
-         fn new() -> Self {
--            static INSTALL_LOGGER: Once = Once::new();
--            INSTALL_LOGGER.call_once(|| {
--                log::set_logger(&FileLinkTestLogger)
--                    .expect("failed to install file-link test logger");
--            });
-             let previous_level = log::max_level();
-             assert!(FILE_LINK_WARNINGS.replace(Some(Vec::new())).is_none());
-             log::set_max_level(previous_level.max(log::LevelFilter::Warn));
-```
-
-**File**: `crates/client/src/telemetry.rs` (modified, +16/-2)
-```diff
-@@ -143,11 +143,11 @@ pub fn guessed_os_name() -> String {
-     }
-     #[cfg(target_os = "linux")]
-     {
--        format!("Linux {}", gpui::guess_compositor())
-+        format!("Linux {}", guess_compositor())
-     }
-     #[cfg(target_os = "freebsd")]
-     {
--        format!("FreeBSD {}", gpui::guess_compositor())
-+        format!("FreeBSD {}", guess_compositor())
-     }
- 
-     #[cfg(target_os = "windows")]
-@@ -156,6 +156,20 @@ pub fn guessed_os_name() -> String {
-     }
- }
- 
-+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
-+fn guess_compositor() -> &'static str {
-+    let environment = gpui::GraphicalEnvironment::detect();
-+    let is_set =
-+        |value: &Option<std::ffi::OsString>| value.as_ref().is_some_and(|value| !value.is_empty());
-+    if is_set(&environment.wayland_display) {
-+        "Wayland"
-+    } else if is_set(&environment.x11_display) {
-+        "X11"
-+    } else {
-+        "headless"
-+    }
-+}
-+
- /// Note: This might do blocking IO! Only call from background threads
- pub fn os_version() -> String {
-     cfg_select! {
-```
-
-**File**: `crates/collab_ui/src/collab_panel.rs` (modified, +1/-1)
-```diff
-@@ -201,7 +201,7 @@ pub fn init(cx: &mut App) {
-                             room.unshare_screen(true, cx).ok();
-                         } else {
-                             #[cfg(target_os = "linux")]
--                            let is_wayland = gpui::guess_compositor() == "Wayland";
-+                            let is_wayland = cx.compositor_name() == "Wayland";
-                             #[cfg(not(target_os = "linux"))]
-                             let is_wayland = false;
- 
-```
-
----
-
-### Incident Patch 2: `7195139d` (2026-12-11)
-**Commit Message**: dev_container: Fix string-form initializeCommand on Windows hosts (#63391)
-
-Closes #65748
-
-# Objective
-
-- Zed stores every string-form lifecycle command as `/bin/sh -c
-<script>`, even on Windows.
-- The [dev container
-specification](https://containers.dev/implementors/json_reference/#lifecycle-scripts)
-says that `initializeCommand` is the only lifecycle command that runs on
-the host machine.
-- Windows does not have `/bin/sh`, and it reads the path as `C:\bin\sh`.
-- The dev container fails before Zed starts Docker:
-
-```
-ERROR [dev_container::devcontainer_json] Error running command default: The system cannot find the path specified. (os error 3)
-```
-
-## Solution
-
-- `LifecycleScriptInternal` now keeps the form of each command:
-`Shell(String)` for a string and `Exec(Vec<String>)` for an array.
-- Zed adds the shell only when it builds the command: `/bin/sh -c` in
-the container, and `%ComSpec% /S /C "<script>"` on a Windows host.
-- The Windows host command uses `ShellKind::Cmd.args_for_shell` with
-`raw_arg`, like `ShellBuilder::build_std_command`, so `cmd` receives the
-script unchanged.
-- Container commands do not change, and array-form commands run
-directly.
-
-## Testing
-
-- `test_runs_st
-
-**File**: `crates/dev_container/src/devcontainer_json.rs` (modified, +139/-78)
-```diff
-@@ -215,20 +215,46 @@ pub(crate) struct ContainerBuild {
- }
- 
- #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
--struct LifecycleScriptInternal {
--    command: Option<String>,
--    args: Vec<String>,
-+enum LifecycleScriptInternal {
-+    Shell(String),
-+    Exec(Vec<String>),
- }
- 
- impl LifecycleScriptInternal {
--    fn from_args(args: Vec<String>) -> Self {
--        let command = args.get(0).map(|a| a.to_string());
--        let remaining = args.iter().skip(1).map(|a| a.to_string()).collect();
--        Self {
--            command,
--            args: remaining,
-+    fn command(&self) -> Option<Command> {
-+        match self {
-+            Self::Shell(script) => {
-+                let mut command = Command::new("/bin/sh");
-+                command.arg("-c").arg(script);
-+                Some(command)
-+            }
-+            Self::Exec(args) => {
-+                let (program, args) = args.split_first()?;
-+                let mut command = Command::new(program);
-+                command.args(args);
-+                Some(command)
-+            }
-         }
-     }
-+
-+    #[cfg(not(target_os = "windows"))]
-+    fn host_command(&self) -> Option<Command> {
-+        self.command()
-+    }
-+
-+    #[cfg(target_os = "windows")]
-+    fn host_command(&self) -> Option<Command> {
-+        let Self::Shell(script) = self else {
-+            return self.command();
-+        };
-+
-+        let mut command =
-+            Command::new(std::env::var_os("ComSpec").unwrap_or_else(|| "cmd.exe".into()));
-+        for arg in util::shell::ShellKind::Cmd.args_for_shell(false, script.clone()) {
-+            command.raw_arg(arg);
-+        }
-+        Some(command)
-+    }
- }
- 
- #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
-@@ -419,30 +445,37 @@ impl<'de> Deserialize<'de> for ZedCustomizationsWrapper {
- }
- 
- impl LifecycleScript {
--    fn from_map(args: HashMap<String, Vec<String>>) -> Self {
--        Self {
--            scripts: args
--                .into_iter()
--                .map(|(k, v)| (k, LifecycleScriptInternal::from_args(v)))
--                .collect(),
--        }
--    }
--    fn shell_command(script: &str) -> Vec<String> {
--        vec!["/bin/sh".to_string(), "-c".to_string(), script.to_string()]
-+    fn from_map(scripts: HashMap<String, LifecycleScriptInternal>) -> Self {
-+        Self { scripts }
-     }
-     fn from_str(args: &str) -> Self {
--        Self::from_args(Self::shell_command(args))
-+        Self::from_map(HashMap::from([(
-+            "default".to_string(),
-+            LifecycleScriptInternal::Shell(args.to_string()),
-+        )]))
-     }
-     fn from_args(args: Vec<String>) -> Self {
--        Self::from_map(HashMap::from([("default".to_string(), args)]))
-+        Self::from_map(HashMap::from([(
-+            "default".to_string(),
-+            LifecycleScriptInternal::Exec(args),
-+        )]))
-     }
-     pub fn script_commands(&self) -> HashMap<String, Command> {
-+        self.commands(LifecycleScriptInternal::command)
-+    }
-+
-+    fn host_script_commands(&self) -> HashMap<String, Command> {
-+        self.commands(LifecycleScriptInternal::host_command)
-+    }
-+
-+    fn commands(
-+        &self,
-+        build: fn(&LifecycleScriptInternal) -> Option<Command>,
-+    ) -> HashMap<String, Command> {
-         self.scripts
-             .iter()
-             .filter_map(|(k, v)| {
--                if let Some(inner_command) = &v.command {
--                    let mut command = Command::new(inner_command);
--                    command.args(&v.args);
-+                if let Some(command) = build(v) {
-                     Some((k.clone(), command))
-                 } else {
-                     log::warn!(
-@@ -460,7 +493,7 @@ impl LifecycleScript {
-         command_runnder: &Arc<dyn CommandRunner>,
-         working_directory: &Path,
-     ) -> Result<(), DevContainerError> {
--        for (command_name, mut command) in self.script_commands() {
-+        for (command_name, mut command) in self.host_script_commands() {
-             log::debug!("Running script {command_name}");
- 
-             command.current_dir(working_directory);
-@@ -528,13 +561,13 @@ impl<'de> Deserialize<'de> for LifecycleScript {
-                 while let Some(key) = map.next_key::<String>()? {
-                     let value: Value = map.next_value()?;
-                     let script_args = match value {
--                        Value::String(s) => LifecycleScript::shell_command(&s),
-+                        Value::String(s) => LifecycleScriptInternal::Shell(s),
-                         Value::Array(arr) => {
-                             let strings: Vec<String> = arr
-                                 .into_iter()
-                                 .filter_map(|v| v.as_str().map(|s| s.to_string()))
-                                 .collect();
--                            strings
-+                            LifecycleScriptInternal::Exec(strings)
-                         }
-                         _ => continue,
-                     };
-@@ -671,9 +704,10 @@ m
-```
-
-**File**: `crates/dev_container/src/devcontainer_manifest.rs` (modified, +22/-0)
-```diff
-@@ -6175,6 +6175,28 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
-         assert_eq!(commands.len(), 1);
-     }
- 
-+    #[gpui::test]
-+    async fn test_runs_string_initialize_command_in_host_shell(cx: &mut TestAppContext) {
-+        let json = r#"{"image": "image", "initializeCommand": "touch marker"}"#;
-+        let (dependencies, mut manifest) =
-+            init_default_devcontainer_manifest(cx, json).await.unwrap();
-+        manifest.parse_nonremote_vars().unwrap();
-+
-+        let result = manifest.check_for_existing_devcontainer().await;
-+
-+        assert!(matches!(result, Err(DevContainerError::DockerNotAvailable)));
-+        #[cfg(not(target_os = "windows"))]
-+        let (program, args) = ("/bin/sh".to_string(), ["-c", "touch marker"]);
-+        #[cfg(target_os = "windows")]
-+        let (program, args) = (
-+            std::env::var("ComSpec").unwrap_or_else(|_| "cmd.exe".to_string()),
-+            ["/S", "/C", "\"touch marker\""],
-+        );
-+        let commands = dependencies.command_runner.commands_by_program(&program);
-+        assert_eq!(commands.len(), 1);
-+        assert_eq!(commands[0].args, args);
-+    }
-+
-     #[cfg(not(target_os = "windows"))]
-     #[gpui::test]
-     async fn test_spawns_devcontainer_with_docker_compose_and_podman(cx: &mut TestAppContext) {
-```
-
-**File**: `crates/util/src/command.rs` (modified, +7/-0)
-```diff
-@@ -56,6 +56,13 @@ impl Command {
-         self
-     }
- 
-+    #[cfg(target_os = "windows")]
-+    pub fn raw_arg(&mut self, arg: impl AsRef<OsStr>) -> &mut Self {
-+        use smol::process::windows::CommandExt;
-+        self.0.raw_arg(arg);
-+        self
-+    }
-+
-     pub fn get_args(&self) -> impl Iterator<Item = &OsStr> {
-         self.0.get_args()
-     }
-```
-
----
-
-### Incident Patch 3: `fa851cb0` (2026-12-10)
-**Commit Message**: editor: Fix panic when soft wrap splits an unmeasured fold placeholder (#68085)
+### Incident Patch 1: `e67381a8` (2026-12-13)
+**Commit Message**: editor: Fix uncommenting after multibyte characters (#68179)
 
 ## Summary
 
-Closes #68071
+Closes #59410
 
-Folding a range whose placeholder has custom text (the `collapsedText`
-of an LSP folding range) could panic with `assertion failed:
-transform.placeholder.is_none()` in `fold_map.rs` when soft wrap is on.
+Toggling comments on a Markdown line that ends in a multi-byte character
+works once and then breaks, because the second `cmd-/` does not find the
+existing `-->` and wraps the line in another comment.
 
-A fold placeholder has no measured width until its first layout. Until
-then the wrap map pushed its text as ordinary text fragments, so the
-line wrapper could put a wrap boundary inside the placeholder. The next
-read of the display map at that boundary asked the fold map for an
-offset in the middle of a placeholder transform, which it cannot answer.
-The default `⋯` placeholder is a single character, so it could never be
-split; multi-character collapsed text can.
+Stable 1.32.0 gives these states for the start, the first toggle and the
+second toggle.
 
-The wrap map now treats an unmeasured fold placeholder of more than one
-character as a single element, with a width estimated from its text, the
-same way it already treats a measured one.
+```
+Event Delegations => 事件委托
+<!--Event Delegations => 事件委托-->
+<!--<!--Event Delegations => 事件委托-->-->
+```
+
+This branch gives these states for the same steps.
+
+```
+Event Delegations => 事件委托
+<!--Event Delegations => 事件委托-->
+Event Delegations => 事件委托
+```
+
+`comment_suffix_range` built a column one byte before the suffix from
+the suffix length. When the character before `-->` takes more than one
+byte, that column sits inside the character, and release builds floor
+the offset to the start of the character, so the bytes compared against
+the suffix are shifted and the check fails. `Zed.log` on 1.32.0 shows
+`byte index 36 is not a char boundary; it is inside '托'` for the second
+toggle.
+
+The fix reads the end of the line backwards with `reversed_chars_at`, so
+no column inside a character is built.
 
 ## Testing
 
-- Added `test_soft_wrap_with_unmeasured_fold_placeholder`. Without the
-fix it fails with the panic from the issue; with it, it passes.
-- `cargo test -p editor --lib -- display_map folding_ranges` passes (100
-tests, inc
+Manual t
 
-**File**: `crates/editor/src/display_map.rs` (modified, +48/-0)
+**File**: `crates/editor/src/editor_tests.rs` (modified, +33/-0)
 ```diff
-@@ -3336,6 +3336,54 @@ pub mod tests {
-         }
-     }
+@@ -27794,6 +27794,14 @@ async fn test_toggle_block_comment(cx: &mut TestAppContext) {
+         .unindent(),
+     );
  
-+    #[gpui::test]
-+    fn test_soft_wrap_with_unmeasured_fold_placeholder(cx: &mut App) {
-+        init_test(cx, &|_| {});
++    // The space before the suffix is optional when removing a comment, also
++    // when the suffix directly follows a multi-byte character.
++    cx.set_state("<!-- <p>事件委托</p> -->\n<!-- 事件委托ˇ-->\n");
++    cx.update_editor(|editor, window, cx| {
++        editor.toggle_comments(&ToggleComments::default(), window, cx)
++    });
++    cx.assert_editor_state("<!-- <p>事件委托</p> -->\n事件委托ˇ\n");
 +
-+        let collapsed_text = "one two three four five";
-+        let buffer = MultiBuffer::build_simple("# heading\nbody\nafter", cx);
-+        let map = cx.new(|cx| {
-+            DisplayMap::new(
-+                buffer,
-+                font("Helvetica"),
-+                px(12.0),
-+                Some(px(96.)),
-+                1,
-+                1,
-+                FoldPlaceholder::test(),
-+                DiagnosticSeverity::Warning,
-+                cx,
-+            )
-+        });
+     // Toggle comments when different languages are active for different
+     // selections.
+     cx.set_state(
+@@ -27820,6 +27828,31 @@ async fn test_toggle_block_comment(cx: &mut TestAppContext) {
+     );
+ }
+ 
++#[gpui::test]
++async fn test_toggle_block_comment_after_multibyte_char(cx: &mut TestAppContext) {
++    init_test(cx, |_| {});
 +
-+        // The placeholder has no measured width until the editor lays it out,
-+        // which only happens after the fold has been soft wrapped once.
-+        let snapshot = map.update(cx, |map, cx| {
-+            map.fold(
-+                vec![Crease::simple(
-+                    MultiBufferPoint::new(0, 9)..MultiBufferPoint::new(1, 4),
-+                    FoldPlaceholder {
-+                        constrain_width: false,
-+                        collapsed_text: Some(collapsed_text.into()),
-+                        ..FoldPlaceholder::test()
-+                    },
-+                )],
-+                cx,
-+            );
-+            map.snapshot(cx)
-+        });
++    let mut cx = EditorTestContext::new(cx).await;
 +
-+        let display_text = snapshot.text_chunks(DisplayRow(0)).collect::<String>();
-+        assert!(
-+            display_text.contains(collapsed_text),
-+            "soft wrap split the fold placeholder: {display_text:?}"
-+        );
-+        assert_eq!(
-+            display_text.replace('\n', ""),
-+            format!("# heading{collapsed_text}after")
-+        );
-+    }
++    let markdown_language = markdown_lang();
++    cx.language_registry().add(markdown_language.clone());
++    cx.update_buffer(|buffer, cx| {
++        buffer.set_language(Some(markdown_language), cx);
++    });
 +
-     #[gpui::test]
-     fn test_inlay_hint_at_fold_placeholder(cx: &mut App) {
-         init_test(cx, &|_| {});
++    // The comment suffix directly follows a three-byte character, so the
++    // column one byte before the suffix is inside of that character.
++    cx.set_state("Event Delegations => 事件委托ˇ\n");
++    cx.update_editor(|editor, window, cx| {
++        editor.toggle_comments(&ToggleComments::default(), window, cx)
++    });
++    cx.assert_editor_state("<!--Event Delegations => 事件委托ˇ-->\n");
++    cx.update_editor(|editor, window, cx| {
++        editor.toggle_comments(&ToggleComments::default(), window, cx)
++    });
++    cx.assert_editor_state("Event Delegations => 事件委托ˇ\n");
++}
++
+ #[gpui::test]
+ fn test_editing_disjoint_excerpts(cx: &mut TestAppContext) {
+     init_test(cx, |_| {});
 ```
 
-**File**: `crates/editor/src/display_map/wrap_map.rs` (modified, +29/-15)
+**File**: `crates/editor/src/input.rs` (modified, +23/-20)
 ```diff
-@@ -1,7 +1,7 @@
- use super::{
-     Highlights,
-     dimensions::RowDelta,
--    fold_map::{Chunk, FoldRows},
-+    fold_map::{Chunk, ChunkRendererId, FoldRows},
-     invisibles::{is_invisible, is_standalone_grapheme, replacement},
-     tab_map::{self, TabEdit, TabPoint, TabSnapshot},
+@@ -1475,30 +1475,33 @@ impl Editor {
+                 comment_suffix_has_leading_space: bool,
+             ) -> Range<Point> {
+                 let end = Point::new(row.0, snapshot.line_len(row));
+-                let suffix_start_column = end.column.saturating_sub(comment_suffix.len() as u32);
+ 
+-                let mut line_end_bytes = snapshot
+-                    .bytes_in_range(Point::new(end.row, suffix_start_column.saturating_sub(1))..end)
+-                    .flatten()
+-                    .copied();
++                // `reversed_chars_at` can read into the previous line, so a suffix
++                // that is longer than this line must not be matched.
++                if comment_suffix.len() > end.column as usize {
++                    return end..end;
++                }
+ 
+-                let leading_space_len = if suffix_start_column > 0
+-                    && line_end_bytes.next() == Some(b' ')
+-                    && comment_suffix_has_leading_space
+-                {
+-                    1
+-                } else {
+-                    0
+-                };
++                // Read backwards from the end of the line, because a column computed
++                // from the suffix length can land inside a multi-byte character.
++                let mut line_end_chars = snapshot.reversed_chars_at(end);
++
++                // If this line currently ends with the comment suffix, then record
++                // the range containing the suffix.
++                let ends_with_suffix = comment_suffix
++                    .chars()
++                    .rev()
++                    .all(|suffix_char| line_end_chars.next() == Some(suffix_char));
++                if !ends_with_suffix {
++                    return end..end;
++                }
+ 
+-                // If this line currently begins with the line comment prefix, then record
+-                // the range containing the prefix.
+-                if line_end_bytes.by_ref().eq(comment_suffix.bytes()) {
+-                    let start = Point::new(end.row, suffix_start_column - leading_space_len);
+-                    start..end
+-                } else {
+-                    end..end
++                let mut suffix_len = comment_suffix.len() as u32;
++                if comment_suffix_has_leading_space && line_end_chars.next() == Some(' ') {
++                    suffix_len += 1;
+                 }
++
++                Point::new(end.row, end.column - suffix_len)..end
+             }
+ 
+             // TODO: Handle selections that cross excerpts
+```
+
+---
+
+### Incident Patch 2: `605464ec` (2026-12-14)
+**Commit Message**: Replace scoped background execution with owned GPUI tasks (#68193)
+
+## Summary
+
+Remove Zed’s 11 uses of `BackgroundExecutor::scoped` and
+`scoped_priority` so GPUI can retire those APIs. A pending scope can be
+forgotten in safe Rust, in which case its destructor never runs and
+workers can outlive the data they borrow.
+
+Workers now own their inputs and return results through ordinary GPUI
+tasks. Both fuzzy matchers share candidate caches and merge scored
+segments in input order. Editor completion filtering scores borrowed
+subsets on the existing background task. Search, query compilation, font
+loading and theme loading also use owned tasks.
+
+Directory scanning keeps its low priority. Dropping a batch requests
+cancellation rather than blocking on worker destruction. New tests pause
+a directory read and check that dropping or restarting the scanner
+releases the old worker and watcher.
+
+## Testing
+
+Windows local checks:
+
+- `cargo check --locked -p zed` and all-target checks for Zed, editor,
+agent UI, recent projects, project symbols and agent UI benchmarks
+passed.
+- 37 fuzzy tests, 113 worktree tests, 12 project search tests and 11
+language tests passed. Seven scanner lifecycle tests al
+
+**File**: `crates/agent_ui/src/completion_provider.rs` (modified, +22/-20)
+```diff
+@@ -1009,12 +1009,12 @@ impl PromptCompletionProvider {
+                 .collect::<Vec<_>>();
+ 
+             let matches = fuzzy::match_strings(
+-                &string_match_candidates,
++                Arc::new(string_match_candidates),
+                 &query,
+                 false,
+                 true,
+                 100,
+-                &Arc::new(AtomicBool::default()),
++                Default::default(),
+                 cx.background_executor().clone(),
+             )
+             .await;
+@@ -1176,12 +1176,12 @@ impl PromptCompletionProvider {
+                         .collect::<Vec<_>>();
+ 
+                     let entry_matches = fuzzy::match_strings(
+-                        &entry_candidates,
++                        Arc::new(entry_candidates),
+                         &query,
+                         false,
+                         true,
+                         100,
+-                        &Arc::new(AtomicBool::default()),
++                        Default::default(),
+                         executor,
+                     )
+                     .await;
+@@ -1196,12 +1196,12 @@ impl PromptCompletionProvider {
+                     if let Some(branch_diff_task) = branch_diff_task {
+                         let branch_diff_keyword = PromptContextType::BranchDiff.keyword();
+                         let branch_diff_matches = fuzzy::match_strings(
+-                            &[StringMatchCandidate::new(0, branch_diff_keyword)],
++                            Arc::new(vec![StringMatchCandidate::new(0, branch_diff_keyword)]),
+                             &query,
+                             false,
+                             true,
+                             1,
+-                            &Arc::new(AtomicBool::default()),
++                            Default::default(),
+                             cx.background_executor().clone(),
+                         )
+                         .await;
+@@ -2026,12 +2026,12 @@ pub(crate) fn search_files(
+         let executor = cx.background_executor().clone();
+         cx.foreground_executor().spawn(async move {
+             fuzzy::match_path_sets(
+-                candidate_sets.as_slice(),
++                candidate_sets,
+                 query.as_str(),
+                 &relative_to,
+                 false,
+                 100,
+-                &cancellation_flag,
++                cancellation_flag,
+                 executor,
+             )
+             .await
+@@ -2084,24 +2084,26 @@ pub(crate) fn search_symbols(
+             .to_owned();
+         // Note if you make changes to this filtering below, also change `project_symbols::ProjectSymbolsDelegate::filter`
+         const MAX_MATCHES: usize = 100;
+-        let mut visible_matches = cx.foreground_executor().block_on(fuzzy::match_strings(
+-            &visible_match_candidates,
++        let mut visible_matches = fuzzy::match_strings(
++            Arc::new(visible_match_candidates),
+             &query,
+             false,
+             true,
+             MAX_MATCHES,
+-            &cancellation_flag,
++            cancellation_flag.clone(),
+             cx.background_executor().clone(),
+-        ));
+-        let mut external_matches = cx.foreground_executor().block_on(fuzzy::match_strings(
+-            &external_match_candidates,
++        )
++        .await;
++        let mut external_matches = fuzzy::match_strings(
++            Arc::new(external_match_candidates),
+             &query,
+             false,
+             true,
+             MAX_MATCHES - visible_matches.len().min(MAX_MATCHES),
+-            &cancellation_flag,
++            cancellation_flag,
+             cx.background_executor().clone(),
+-        ));
++        )
++        .await;
+         let sort_key_for_match = |mat: &StringMatch| {
+             let symbol = &symbols[mat.candidate_id];
+             (Reverse(OrderedFloat(mat.score)), symbol.label.filter_text())
+@@ -2179,12 +2181,12 @@ async fn filter_sessions(
+         .map(|(id, title)| StringMatchCandidate::new(id, title.as_ref()))
+         .collect::<Vec<_>>();
+     let matches = fuzzy::match_strings(
+-        &candidates,
++        Arc::new(candidates),
+         &query,
+         false,
+         true,
+         100,
+-        &cancellation_flag,
++        cancellation_flag,
+         executor,
+     )
+     .await;
+@@ -2212,12 +2214,12 @@ pub(crate) fn search_skills(
+             .map(|(id, skill)| StringMatchCandidate::new(id, &skill.name))
+             .collect::<Vec<_>>();
+         let matches = fuzzy::match_strings(
+-            &candidates,
++            Arc::new(candidates),
+             &query,
+             false,
+             true,
+             100,
+-            &cancellation_flag,
++            cancellation_flag,
+             executor,
+         )
+         .await;
+```
+
+**File**: `crates/agent_ui/src/model_search.rs` (modified, +6/-6)
+```diff
+@@ -1,4 +1,4 @@
+-use std::cmp::Reverse;
++use std::{cmp::Reverse, sync::Arc};
+ 
+ use collections::HashSet;
+ use fuzzy_nucleo::{Case, StringMatchCandidate, StringMatchOptions};
+@@ -26,7 +26,7 @@ where
+                 .map(|(index, value)| build_candidates(index, value))
+                 .unzip();
+ 
+-            match_names_with_metadata(&names, &candidates, &query, executor)
++            match_names_with_metadata(names, candidates, &query, executor)
+                 .await
+                 .into_iter()
+                 .map(|index| values[index].clone())
+@@ -36,14 +36,14 @@ where
+ }
+ 
+ async fn match_names_with_metadata(
+-    names: &[StringMatchCandidate],
+-    candidates: &[StringMatchCandidate],
++    names: Vec<StringMatchCandidate>,
++    candidates: Vec<StringMatchCandidate>,
+     query: &str,
+     executor: BackgroundExecutor,
+ ) -> Vec<usize> {
+     let (mut name_matches, mut metadata_matches) = futures::join!(
+         fuzzy_nucleo::match_strings_async(
+-            names,
++            Arc::new(names),
+             query,
+             StringMatchOptions {
+                 case: Case::Ignore,
+@@ -52,7 +52,7 @@ async fn match_names_with_metadata(
+             executor.clone(),
+         ),
+         fuzzy_nucleo::match_strings_async(
+-            candidates,
++            Arc::new(candidates),
+             query,
+             StringMatchOptions {
+                 case: Case::Ignore,
+```
+
+**File**: `crates/agent_ui/src/profile_selector.rs` (modified, +4/-8)
+```diff
+@@ -470,15 +470,13 @@ impl ProfilePickerDelegate {
+                 .collect();
+         }
+ 
+-        let cancel_flag = AtomicBool::new(false);
+-
+         self.foreground.block_on(match_strings(
+-            self.string_candidates.as_ref(),
++            self.string_candidates.clone(),
+             query,
+             false,
+             true,
+             100,
+-            &cancel_flag,
++            Default::default(),
+             self.background.clone(),
+         ))
+     }
+@@ -551,16 +549,14 @@ impl PickerDelegate for ProfilePickerDelegate {
+         let provider = self.provider.clone();
+         self.query = query.clone();
+ 
+-        let cancel_for_future = cancel;
+-
+         cx.spawn_in(window, async move |this, cx| {
+             let matches = match_strings(
+-                string_candidates.as_ref(),
++                string_candidates,
+                 &query,
+                 false,
+                 true,
+                 100,
+-                cancel_for_future.as_ref(),
++                cancel,
+                 background,
+             )
+             .await;
+```
+
+**File**: `crates/agent_ui/src/threads_archive_view.rs` (modified, +14/-11)
+```diff
+@@ -1360,9 +1360,10 @@ impl PickerDelegate for ProjectPickerDelegate {
+                 .enumerate()
+                 .filter(|(_, workspace)| self.is_sibling_workspace(workspace.workspace_id)),
+         );
++        let has_sibling_candidates = !sibling_candidates.is_empty();
+ 
+         let (sibling_matches, sibling_folder_positions) = gpui::block_on(match_siblings(
+-            &sibling_candidates,
++            Arc::new(sibling_candidates),
+             query,
+             smart_case,
+             cx.background_executor().clone(),
+@@ -1385,13 +1386,14 @@ impl PickerDelegate for ProjectPickerDelegate {
+             })
+             .collect();
+ 
++        let has_recent_candidates = !recent_candidates.is_empty();
+         let mut recent_matches = gpui::block_on(fuzzy::match_strings(
+-            &recent_candidates,
++            Arc::new(recent_candidates),
+             query,
+             smart_case,
+             true,
+             100,
+-            &Default::default(),
++            Default::default(),
+             cx.background_executor().clone(),
+         ));
+ 
+@@ -1405,7 +1407,7 @@ impl PickerDelegate for ProjectPickerDelegate {
+         let mut entries = Vec::new();
+ 
+         let has_siblings_to_show = if is_empty_query {
+-            !sibling_candidates.is_empty()
++            has_sibling_candidates
+         } else {
+             !sibling_matches.is_empty()
+         };
+@@ -1432,7 +1434,7 @@ impl PickerDelegate for ProjectPickerDelegate {
+         }
+ 
+         let has_recent_to_show = if is_empty_query {
+-            !recent_candidates.is_empty()
++            has_recent_candidates
+         } else {
+             !recent_matches.is_empty()
+         };
+@@ -1683,19 +1685,20 @@ fn sibling_candidates<'a>(
+ }
+ 
+ async fn match_siblings(
+-    candidates: &[StringMatchCandidate],
++    candidates: Arc<Vec<StringMatchCandidate>>,
+     query: &str,
+     smart_case: bool,
+     executor: gpui::BackgroundExecutor,
+ ) -> (Vec<StringMatch>, HashMap<usize, Vec<usize>>) {
++    let max_results = candidates.len();
+     sibling_rows(
+         fuzzy::match_strings(
+             candidates,
+             query,
+             smart_case,
+             true,
+-            candidates.len(),
+-            &Default::default(),
++            max_results,
++            Default::default(),
+             executor,
+         )
+         .await,
+@@ -1959,12 +1962,12 @@ mod tests {
+             ),
+             workspace(2, path!("/work/zendesk-data"), path!("/work/zendesk-data")),
+         ];
+-        let candidates = sibling_candidates(workspaces.iter().enumerate());
++        let candidates = Arc::new(sibling_candidates(workspaces.iter().enumerate()));
+ 
+         let mut matched_fields = Vec::new();
+         for query in ["zed", "fix", "data", "missing"] {
+             let (rows, folder_positions) =
+-                match_siblings(&candidates, query, false, cx.executor()).await;
++                match_siblings(candidates.clone(), query, false, cx.executor()).await;
+             matched_fields.push(
+                 rows.into_iter()
+                     .map(|row| {
+@@ -2016,7 +2019,7 @@ mod tests {
+                 })
+                 .collect::<Vec<_>>();
+             let (rows, folder_positions) = match_siblings(
+-                &sibling_candidates(workspaces.iter().enumerate()),
++                Arc::new(sibling_candidates(workspaces.iter().enumerate())),
+                 "p",
+                 false,
+                 cx.executor(),
+```
+
+**File**: `crates/agent_ui_benchmarks/benches/model_search.rs` (modified, +1/-1)
+```diff
+@@ -122,7 +122,7 @@ fn expected_values(options: &[OptionValue], query: &str) -> Vec<SharedString> {
+         case: Case::Ignore,
+         ..Default::default()
+     };
+-    let mut names = fuzzy_nucleo::match_strings(&names, query, match_options);
++    let mut names = fuzzy_nucleo::match_strings(&names, query, match_options.clone());
+     let mut metadata = fuzzy_nucleo::match_strings(&metadata, query, match_options);
+     let sorting_key =
+         |matched: &StringMatch| (Reverse(OrderedFloat(matched.score)), matched.candidate_id);
+```
+
+**File**: `crates/call_hierarchy/src/call_hierarchy.rs` (modified, +3/-7)
+```diff
+@@ -1,8 +1,4 @@
+-use std::{
+-    ops::Range,
+-    path::PathBuf,
+-    sync::{Arc, atomic::AtomicBool},
+-};
++use std::{ops::Range, path::PathBuf, sync::Arc};
+ 
+ use editor::{
+     Editor, RowHighlightOptions, SelectionEffects,
+@@ -735,12 +731,12 @@ impl PickerDelegate for CallHierarchyDelegate {
+         let executor = cx.background_executor().clone();
+         cx.spawn(async move |picker, cx| {
+             let matches = fuzzy::match_strings(
+-                candidates.as_slice(),
++                candidates,
+                 &query,
+                 true,
+                 true,
+                 100,
+-                &AtomicBool::new(false),
++                Default::default(),
+                 executor,
+             )
+             .await;
+```
+
+**File**: `crates/collab_ui/src/collab_panel.rs` (modified, +53/-119)
+```diff
+@@ -11,7 +11,7 @@ use collections::{HashMap, HashSet};
+ use contact_finder::ContactFinder;
+ use db::kvp::KeyValueStore;
+ use editor::{Editor, EditorElement, EditorStyle};
+-use fuzzy::{StringMatch, StringMatchCandidate, match_strings};
++use fuzzy::{StringMatch, StringMatchCandidate, match_strings, match_strings_sync};
+ use gpui::{
+     AnyElement, App, AsyncWindowContext, Bounds, ClickEvent, ClipboardItem, DismissEvent, Div,
+     Empty, Entity, EventEmitter, FocusHandle, Focusable, FontStyle, KeyContext, MouseButton,
+@@ -275,7 +275,6 @@ pub struct CollabPanel {
+     user_store: Entity<UserStore>,
+     client: Arc<Client>,
+     project: Entity<Project>,
+-    match_candidates: Vec<StringMatchCandidate>,
+     subscriptions: Vec<Subscription>,
+     collapsed_sections: Vec<Section>,
+     collapsed_channels: Vec<ChannelId>,
+@@ -433,7 +432,6 @@ impl CollabPanel {
+                 user_store: workspace.user_store().clone(),
+                 project: workspace.project().clone(),
+                 subscriptions: Vec::default(),
+-                match_candidates: Vec::default(),
+                 collapsed_sections: vec![Section::Offline],
+                 collapsed_channels: Vec::default(),
+                 filter_occupied_channels: false,
+@@ -602,8 +600,19 @@ impl CollabPanel {
+ 
+     fn update_entries(&mut self, select_same_item: bool, cx: &mut Context<Self>) {
+         let query = self.filter_editor.read(cx).text(cx);
+-        let fg_executor = cx.foreground_executor().clone();
+-        let executor = cx.background_executor().clone();
++        let foreground_executor = cx.foreground_executor();
++        let background_executor = cx.background_executor();
++        let match_candidates = |candidates: Vec<StringMatchCandidate>| {
++            foreground_executor.block_on(match_strings(
++                Arc::new(candidates),
++                &query,
++                true,
++                true,
++                usize::MAX,
++                Default::default(),
++                background_executor.clone(),
++            ))
++        };
+ 
+         let prev_selected_entry = self.selection.and_then(|ix| self.entries.get(ix).cloned());
+         let old_entries = mem::take(&mut self.entries);
+@@ -629,18 +638,14 @@ impl CollabPanel {
+ 
+                 // Populate the active user.
+                 if let Some(user) = self.user_store.read(cx).current_user() {
+-                    self.match_candidates.clear();
+-                    self.match_candidates
+-                        .push(StringMatchCandidate::new(0, &user.username));
+-                    let matches = fg_executor.block_on(match_strings(
+-                        &self.match_candidates,
++                    let matches = match_strings_sync(
++                        &[StringMatchCandidate::new(0, &user.username)],
+                         &query,
+                         true,
+                         true,
+                         usize::MAX,
+                         &Default::default(),
+-                        executor.clone(),
+-                    ));
++                    );
+                     if !matches.is_empty() {
+                         let user_id = user.legacy_id;
+                         self.entries.push(ListEntry::CallParticipant {
+@@ -668,23 +673,17 @@ impl CollabPanel {
+                 }
+ 
+                 // Populate remote participants.
+-                self.match_candidates.clear();
+-                self.match_candidates
+-                    .extend(room.remote_participants().values().map(|participant| {
+-                        StringMatchCandidate::new(
+-                            participant.user.legacy_id as usize,
+-                            &participant.user.username,
+-                        )
+-                    }));
+-                let mut matches = fg_executor.block_on(match_strings(
+-                    &self.match_candidates,
+-                    &query,
+-                    true,
+-                    true,
+-                    usize::MAX,
+-                    &Default::default(),
+-                    executor.clone(),
+-                ));
++                let mut matches = match_candidates(
++                    room.remote_participants()
++                        .values()
++                        .map(|participant| {
++                            StringMatchCandidate::new(
++                                participant.user.legacy_id as usize,
++                                &participant.user.username,
++                            )
++                        })
++                        .collect(),
++                );
+                 matches.sort_by(|a, b| {
+                     let a_is_guest = room.role_for_user(a.candidate_id as u64)
+                         == Some(proto::ChannelRole::Guest);
+@@ -721,24 +720,15 @@ impl CollabPanel {
+                 }
+ 
+                 // Populate pending participants.
+-                self.match_candidates.clear();
+-                self.match_candidates.extend(
++                let matches = match
+```
+
+**File**: `crates/collab_ui/src/collab_panel/channel_modal.rs` (modified, +15/-27)
+```diff
+@@ -3,7 +3,7 @@ use client::{
+     ChannelId, LegacyUserId, User, UserStore,
+     proto::{self, ChannelRole, ChannelVisibility},
  };
-@@ -93,7 +93,7 @@ struct LineFragmentBuilder {
-     text_system: Arc<TextSystem>,
-     font_id: FontId,
-     font_size: Pixels,
--    cached_replacement_widths: HashMap<char, Pixels>,
-+    cached_char_widths: HashMap<char, Pixels>,
+-use fuzzy::{StringMatchCandidate, match_strings};
++use fuzzy::{StringMatchCandidate, match_strings_sync};
+ use gpui::{
+     App, ClipboardItem, Context, DismissEvent, Entity, EventEmitter, Focusable, ParentElement,
+     Render, Styled, Subscription, Task, TaskExt, WeakEntity, Window, actions, anchored, deferred,
+@@ -50,7 +50,6 @@ impl ChannelModal {
+                     user_store: user_store.clone(),
+                     channel_store: channel_store.clone(),
+                     channel_id,
+-                    match_candidates: Vec::new(),
+                     context_menu: None,
+                     members: Vec::new(),
+                     has_all_members: false,
+@@ -242,7 +241,6 @@ pub struct ChannelModalDelegate {
+     channel_id: ChannelId,
+     selected_index: usize,
+     mode: Mode,
+-    match_candidates: Vec<StringMatchCandidate>,
+     members: Vec<ChannelMembership>,
+     has_all_members: bool,
+     context_menu: Option<(Entity<ContextMenu>, Subscription)>,
+@@ -288,35 +286,25 @@ impl PickerDelegate for ChannelModalDelegate {
+         match self.mode {
+             Mode::ManageMembers => {
+                 if self.has_all_members {
+-                    self.match_candidates.clear();
+-                    self.match_candidates.extend(
+-                        self.members.iter().enumerate().map(|(id, member)| {
+-                            StringMatchCandidate::new(id, &member.user.username)
+-                        }),
+-                    );
+-
+-                    let matches = cx.foreground_executor().block_on(match_strings(
+-                        &self.match_candidates,
++                    // Member removals can shift these indices across an await.
++                    let candidates = self
++                        .members
++                        .iter()
++                        .enumerate()
++                        .map(|(id, member)| StringMatchCandidate::new(id, &member.user.username))
++                        .collect::<Vec<_>>();
++                    let matches = match_strings_sync(
++                        &candidates,
+                         &query,
+                         true,
+                         true,
+                         usize::MAX,
+                         &Default::default(),
+-                        cx.background_executor().clone(),
+-                    ));
+-
+-                    cx.spawn_in(window, async move |picker, cx| {
+-                        picker
+-                            .update(cx, |picker, cx| {
+-                                let delegate = &mut picker.delegate;
+-                                delegate.matching_member_indices.clear();
+-                                delegate
+-                                    .matching_member_indices
+-                                    .extend(matches.into_iter().map(|m| m.candidate_id));
+-                                cx.notify();
+-                            })
+-                            .ok();
+-                    })
++                    );
++                    self.matching_member_indices.clear();
++                    self.matching_member_indices
++                        .extend(matches.into_iter().map(|m| m.candidate_id));
++                    Task::ready(())
+                 } else {
+                     let search_members = self.channel_store.update(cx, |store, cx| {
+                         store.fuzzy_search_members(self.channel_id, query.clone(), 100, cx)
+```
+
+---
+
+### Incident Patch 3: `2d4d2e44` (2026-12-14)
+**Commit Message**: Don't request single-thread execution when debug stepping (#66887)
+
+## Summary
+
+The debug adapter has a `supportsSingleThreadExecutionRequests`
+capability which says the adapter accepts the `singleThread` argument.
+`singleThread: true` asks it to keep all other threads suspended.
+
+**Step Over/In/Out/Back** copied this capability straight into
+`singleThread`. With GDB this enables _scheduler locking_, so stepping
+over code that waits on another thread never finishes. To the user this
+looks like a deadlock when stepping.
+
+This change removes setting `singleThread` based on the
+`supportsSingleThreadExecutionRequests`
+
+Same fix as #63224, which was closed without review.
+
+Closes #61942
+
+## Testing 
+
+Can be reproduced by following the steps in #61942. I hit the same issue
+with GDB on a multithreaded Zephyr `native_sim` target on Linux: Step
+Over a blocking call such as `k_msgq_get` never completed. With this
+change the step completes.
+
+The new test `test_step_requests_resume_all_threads` checks that none of
+the step requests send `singleThread` when the adapter advertises the
+capability.
+
+## Self-review
+
+- [x] I've reviewed my diff for quality, security, reliability, and
+performance.
+- 
+
+**File**: `crates/debugger_ui/src/tests/debugger_panel.rs` (modified, +113/-0)
+```diff
+@@ -1137,6 +1137,119 @@ async fn test_continue_thread_action_only_resumes_selected_thread(
+     });
  }
  
- impl LineFragmentBuilder {
-@@ -103,7 +103,7 @@ impl LineFragmentBuilder {
-             text_system,
-             font_id,
-             font_size,
--            cached_replacement_widths: HashMap::default(),
-+            cached_char_widths: HashMap::default(),
-         }
-     }
- 
-@@ -131,16 +131,19 @@ impl LineFragmentBuilder {
-         }
-     }
- 
-+    fn text_width(&mut self, text: &str) -> Pixels {
-+        text.chars().map(|ch| self.char_width(ch)).sum()
++#[gpui::test]
++async fn test_step_requests_resume_all_threads(
++    executor: BackgroundExecutor,
++    cx: &mut TestAppContext,
++) {
++    init_test(cx);
++
++    let fs = FakeFs::new(executor.clone());
++    fs.insert_tree(path!("/project"), json!({ "main.rs": "" }))
++        .await;
++
++    let project = Project::test(fs, [path!("/project").as_ref()], cx).await;
++    let workspace = init_test_workspace(&project, cx).await;
++    let cx = &mut VisualTestContext::from_window(*workspace, cx);
++    let step_requests = Arc::new(AtomicUsize::new(0));
++
++    let configure = {
++        let step_requests = step_requests.clone();
++        move |client: &Arc<dap::client::DebugAdapterClient>| {
++            client.on_request::<dap::requests::Initialize, _>(move |_, _| {
++                Ok(dap::Capabilities {
++                    supports_single_thread_execution_requests: Some(true),
++                    supports_step_back: Some(true),
++                    ..Default::default()
++                })
++            });
++            client.on_request::<Next, _>({
++                let step_requests = step_requests.clone();
++                move |_, args| {
++                    assert_eq!(args.single_thread, None);
++                    step_requests.fetch_add(1, Ordering::SeqCst);
++                    Ok(())
++                }
++            });
++            client.on_request::<StepIn, _>({
++                let step_requests = step_requests.clone();
++                move |_, args| {
++                    assert_eq!(args.single_thread, None);
++                    step_requests.fetch_add(1, Ordering::SeqCst);
++                    Ok(())
++                }
++            });
++            client.on_request::<StepOut, _>({
++                let step_requests = step_requests.clone();
++                move |_, args| {
++                    assert_eq!(args.single_thread, None);
++                    step_requests.fetch_add(1, Ordering::SeqCst);
++                    Ok(())
++                }
++            });
++            client.on_request::<StepBack, _>({
++                let step_requests = step_requests.clone();
++                move |_, args| {
++                    assert_eq!(args.single_thread, None);
++                    step_requests.fetch_add(1, Ordering::SeqCst);
++                    Ok(())
++                }
++            });
++        }
++    };
++
++    let session = start_debug_session(&workspace, cx, configure).unwrap();
++    let client = session.read_with(cx, |session, _| session.adapter_client().unwrap());
++
++    let stopped_event = dap::messages::Events::Stopped(dap::StoppedEvent {
++        reason: dap::StoppedEventReason::Breakpoint,
++        description: None,
++        thread_id: Some(1),
++        preserve_focus_hint: None,
++        text: None,
++        all_threads_stopped: Some(true),
++        hit_breakpoint_ids: None,
++    });
++
++    client.fake_event(stopped_event.clone()).await;
++    cx.run_until_parked();
++
++    let running_state = active_debug_session_panel(workspace, cx)
++        .read_with(cx, |debug_session_panel, _| {
++            debug_session_panel.running_state().clone()
++        });
++
++    #[derive(Debug)]
++    enum Op {
++        StepOver,
++        StepIn,
++        StepOut,
++        StepBack,
 +    }
 +
-     fn replacement_width(&mut self, ch: char) -> Option<Pixels> {
--        let replacement_char = replacement(ch)?;
--        let width = *self
--            .cached_replacement_widths
--            .entry(replacement_char)
--            .or_insert_with(|| {
--                self.text_system
--                    .layout_width(self.font_id, self.font_size, replacement_char)
--            });
--        Some(width)
-+        Some(self.char_width(replacement(ch)?))
-+    }
++    for (index, operation) in [Op::StepOver, Op::StepIn, Op::StepOut, Op::StepBack]
++        .into_iter()
++        .enumerate()
++    {
++        running_state.update(cx, |running_state, cx| match operation {
++            Op::StepOver => running_state.step_over(cx),
++            Op::StepIn => running_state.step_in(cx),
++            Op::StepOut => running_state.step_out(cx),
++            Op::StepBack => running_state.step_back(cx),
++        });
++        cx.run_until_parked();
 +
-+    fn char_width(&mut self, ch: char) -> Pixels {
-+        *self.cached_char_widths.entry(ch).or_insert_with(|| {
-+            self.text_system
-+                .layout_width(self.font_id, self.font_size, ch)
-+        })
-     }
- }
++        assert_eq!(
++            step_requests.load(Ordering::SeqCst),
++            index + 1,
++            "{operation:?} request was not sent"
++        );
++
++        client.fake_event(stopped_event.clone()).await;
++        cx.run_until_parked();
++    }
++}
++
+ #[gpui::test]
+ async fn test_debug_panel_item_thread_status_reset_on_failure(
+     executor: BackgroundExecutor,
+```
+
+**File**: `crates/project/src/debugger/session.rs` (modified, +4/-12)
+```diff
+@@ -2394,8 +2394,6 @@ impl Session {
+     ) {
+         self.select_historic_snapshot(None, cx);
  
-@@ -664,9 +667,20 @@ impl WrapSnapshot {
-                             });
-                             break;
-                         } else {
--                            if let Some(width) =
--                                chunk.renderer.as_ref().and_then(|r| r.measured_width)
--                            {
-+                            // A fold placeholder is rendered as a single element and the
-+                            // fold map can't be sliced in the middle of one, so a placeholder
-+                            // long enough to be split must not be wrapped like text while it
-+                            // awaits its first layout.
-+                            let element_width = chunk.renderer.as_ref().and_then(|renderer| {
-+                                renderer.measured_width.or_else(|| {
-+                                    let is_splittable_fold =
-+                                        matches!(renderer.id, ChunkRendererId::Fold(_))
-+                                            && chunk.text.chars().nth(1).is_some();
-+                                    is_splittable_fold
-+                                        .then(|| fragment_builder.text_width(chunk.text))
-+                                })
-+                            });
-+                            if let Some(width) = element_width {
-                                 line_fragments
-                                     .push(gpui::LineFragment::element(width, chunk.text.len()));
-                             } else {
+-        let supports_single_thread_execution_requests =
+-            self.capabilities.supports_single_thread_execution_requests;
+         let supports_stepping_granularity = self
+             .capabilities
+             .supports_stepping_granularity
+@@ -2405,7 +2403,7 @@ impl Session {
+             inner: StepCommand {
+                 thread_id: thread_id.0,
+                 granularity: supports_stepping_granularity.then(|| granularity),
+-                single_thread: supports_single_thread_execution_requests,
++                single_thread: None,
+             },
+         };
+ 
+@@ -2426,8 +2424,6 @@ impl Session {
+     ) {
+         self.select_historic_snapshot(None, cx);
+ 
+-        let supports_single_thread_execution_requests =
+-            self.capabilities.supports_single_thread_execution_requests;
+         let supports_stepping_granularity = self
+             .capabilities
+             .supports_stepping_granularity
+@@ -2437,7 +2433,7 @@ impl Session {
+             inner: StepCommand {
+                 thread_id: thread_id.0,
+                 granularity: supports_stepping_granularity.then(|| granularity),
+-                single_thread: supports_single_thread_execution_requests,
++                single_thread: None,
+             },
+         };
+ 
+@@ -2458,8 +2454,6 @@ impl Session {
+     ) {
+         self.select_historic_snapshot(None, cx);
+ 
+-        let supports_single_thread_execution_requests =
+-            self.capabilities.supports_single_thread_execution_requests;
+         let supports_stepping_granularity = self
+             .capabilities
+             .supports_stepping_granularity
+@@ -2469,7 +2463,7 @@ impl Session {
+             inner: StepCommand {
+                 thread_id: thread_id.0,
+                 granularity: supports_stepping_granularity.then(|| granularity),
+-                single_thread: supports_single_thread_execution_requests,
++                single_thread: None,
+             },
+         };
+ 
+@@ -2490,8 +2484,6 @@ impl Session {
+     ) {
+         self.select_historic_snapshot(None, cx);
+ 
+-        let supports_single_thread_execution_requests =
+-            self.capabilities.supports_single_thread_execution_requests;
+         let supports_stepping_granularity = self
+             .capabilities
+             .supports_stepping_granularity
+@@ -2501,7 +2493,7 @@ impl Session {
+             inner: StepCommand {
+                 thread_id: thread_id.0,
+                 granularity: supports_stepping_granularity.then(|| granularity),
+-                single_thread: supports_single_thread_execution_requests,
++                single_thread: None,
+             },
+         };
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #68166** (2026-12-12): Add a screenshot of Zed to the README (@JosephTLyons)
-- **PR #68163** (2026-12-11): Document self-serve billing email updates (#68159) (cherry-pick to stable) (@zed-zippy[bot])
-- **PR #68162** (2026-12-11): Document self-serve billing email updates (#68159) (cherry-pick to preview) (@zed-zippy[bot])
-- **PR #68159** (2026-12-11): Document self-serve billing email updates (@morgankrey)
-- **PR #68158** (2026-12-11): Clean up docs instructions, brand-writer skill, and agent system prompt (@morgankrey)
-- **PR #68145** (closed): acp_thread: Render execute tool output as a code block (@brainrake)
+- **PR #68205** (2026-12-13): Document GPT-6.3 Astra as a Zed-hosted model (@tomhoule)
+- **PR #68199** (closed): barq: Add Sprints 0-5 isolated crates, specs, CI, and CLI foundations (@CodeWithJuber)
+- **PR #68197** (2026-12-13): collab: Match connection server ids in room and project lookups (@SomeoneToIgnore)
+- **PR #68193** (2026-12-14): Replace scoped background execution with owned GPUI tasks (@Veykril)
+- **PR #68183** (closed): agent_ui: Run selected text in terminal (@vitaliytv)
+- **PR #68182** (closed): git_ui: Reveal selected changes in file manager (@vitaliytv)
 
 ---
 
@@ -3231,42 +3336,56 @@ tests, inc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump gpui to latest
+## X. editor: Fix uncommenting after multibyte characters
 
 **RULE**:
-When implementing operations in `.cargo/bundle-config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/editor/src/editor_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `954db7a3`: Bump gpui to latest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e67381a8`: editor: Fix uncommenting after multibyte characters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/bundle-config.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/editor/src/editor_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-gpui_platform_apple = { opt-level = 3 }
-gpui_renderer_d3d11 = { opt-level = 3 }
-gpui_platform_linux = { opt-level = 3 }
-gpui_platform_macos = { opt-level = 3 }
-gpui_renderer_wgpu = { opt-level = 3 }
-gpui_platform_windows = { opt-level = 3 }
-gpui_scheduler = { opt-level = 3 }
-gpui_sum_tree = { opt-level = 3 }
+    // The space before the suffix is optional when removing a comment, also
+    // when the suffix directly follows a multi-byte character.
+    cx.set_state("<!-- <p>事件委托</p> -->\n<!-- 事件委托ˇ-->\n");
+    cx.update_editor(|editor, window, cx| {
+        editor.toggle_comments(&ToggleComments::default(), window, cx)
+    });
+    cx.assert_editor_state("<!-- <p>事件委托</p> -->\n事件委托ˇ\n");
+
+#[gpui::test]
+async fn test_toggle_block_comment_after_multibyte_char(cx: &mut TestAppContext) {
+    init_test(cx, |_| {});
+
+    let mut cx = EditorTestContext::new(cx).await;
+
+    let markdown_language = markdown_lang();
+    cx.language_registry().add(markdown_language.clone());
+    cx.update_buffer(|buffer, cx| {
+        buffer.set_language(Some(markdown_language), cx);
+    });
+
+    // The comment suffix directly follows a three-byte character, so the
+    // column one byte before the suffix is inside of that character.
+    cx.set_state("Event Delegations => 事件委托ˇ\n");
+    cx.update_editor(|editor, window, cx| {
+        editor.toggle_comments(&ToggleComments::default(), window, cx)
+    });
+    cx.assert_editor_state("<!--Event Delegations => 事件委托ˇ-->\n");
+    cx.update_editor(|editor, window, cx| {
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-gpui_apple = { opt-level = 3 }
-gpui_d3d11 = { opt-level = 3 }
-gpui_linux = { opt-level = 3 }
-gpui_macos = { opt-level = 3 }
-gpui_wgpu = { opt-level = 3 }
-gpui_windows = { opt-level = 3 }
-scheduler = { opt-level = 3 }
-sum_tree = { opt-level = 3 }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `954db7a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e67381a8` are properly handled with clean fallback behavior.

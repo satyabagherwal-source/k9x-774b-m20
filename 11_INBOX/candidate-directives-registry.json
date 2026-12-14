@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T09:47:19.460Z",
+  "last_updated": "2026-12-14T10:04:50.753Z",
   "directives": [
     {
       "id": "CD-001",
@@ -146181,6 +146181,81 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-14",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-VSZC",
+      "directive_title": "Fix uncommenting after multibyte characters",
+      "source_repo": "zed-industries/zed",
+      "source_commit": "2d4d2e44",
+      "staged_file": "11_INBOX/candidate-directives/CD-VSZC-fix-uncommenting-after-multibyte-characters.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-W7GA",
+      "directive_title": "Drive reader page edge fade color and top scrim cutout from backdrop visibility",
+      "source_repo": "msasikanth-twine-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W7GA-drive-reader-page-edge-fade-color-and-top-scrim-cutout-from-backdrop-visibility.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-VZ2C",
+      "directive_title": "preserve range option when optional=<dep>",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "9464a91a",
+      "staged_file": "11_INBOX/candidate-directives/CD-VZ2C-preserve-range-option-when-optional-dep.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VZSL",
+      "directive_title": "Traffic Session Aggregation & User Activity Analytics",
+      "source_repo": "gravitl/netmaker",
+      "source_commit": "36298edd",
+      "staged_file": "11_INBOX/candidate-directives/CD-VZSL-traffic-session-aggregation-user-activity-analytics.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-W2A2",
+      "directive_title": "close dialed gRPC conn when Connect RPC fails in New()",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "2ab22eee",
+      "staged_file": "11_INBOX/candidate-directives/CD-W2A2-close-dialed-grpc-conn-when-connect-rpc-fails-in-new.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-W63D",
+      "directive_title": "editor: Fix uncommenting after multibyte characters",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W63D-editor-fix-uncommenting-after-multibyte-characters.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-BCC5A7",
+      "directive_title": "Drive reader page edge fade color and top scrim cutout from backdrop visibility",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "msasikanth-twine",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BCC5A7-drive-reader-page-edge-fade-color-and-to.md",
+      "staged_date": "2026-12-14"
     }
   ]
 }

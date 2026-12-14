@@ -18856,3 +18856,9 @@
 | `CYCLE-20261214-97V6` | `2026-12-14T09:46:58.194Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`0b6ae502...`) |
 | `CYCLE-20261214-99LP` | `2026-12-14T09:47:00.445Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md` | Yes (`de0efa1c...`) |
 | `CYCLE-20261214-9HBW` | `2026-12-14T09:47:10.460Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13957` | Yes (`3c305aaa...`) |
+| `CYCLE-20261214-VSQM` | `2026-12-14T10:04:31.678Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13958` | Yes (`e480735b...`) |
+| `CYCLE-20261214-VW3P` | `2026-12-14T10:04:36.037Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13959` | Yes (`3ccfed2d...`) |
+| `CYCLE-20261214-VYSY` | `2026-12-14T10:04:39.538Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13960` | Yes (`4c3415c6...`) |
+| `CYCLE-20261214-VZJ8` | `2026-12-14T10:04:40.484Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13961` | Yes (`27bafe21...`) |
+| `CYCLE-20261214-W21P` | `2026-12-14T10:04:43.741Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13962` | Yes (`97c64d15...`) |
+| `CYCLE-20261214-W2Y2` | `2026-12-14T10:04:44.906Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`2ad59d89...`) |

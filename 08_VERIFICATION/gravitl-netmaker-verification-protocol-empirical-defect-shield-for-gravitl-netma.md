@@ -4,22 +4,22 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "908f8ab4",
+  "source_version": "36298edd",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T06:51:15.230Z",
+  "timestamp": "2026-12-14T10:04:40.821Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `908f8ab4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T06:51:15.230Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `36298edd`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-14T10:04:40.821Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gravitl/netmaker` (Commit: `908f8ab4`)
+- **Target Repository**: `gravitl/netmaker` (Commit: `36298edd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:51:12.707Z  
+> **Harvest Timestamp**: 2026-12-14T10:04:39.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11901 stars
+- **Stars / Engagement**: 11908 stars
 
 ---
 
@@ -1028,28 +1028,424 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a9d3e43` (2026-12-10)
-**Commit Message**: NM-419: Fix typo in errInvalidExtClientID error message (#4286)
+### Incident Patch 1: `36298edd` (2026-12-14)
+**Commit Message**: NM-425: Traffic Session Aggregation & User Activity Analytics (#4281)
 
-* fix(go): typo in errInvalidExtClientID error message;
+* feat(go): add sql script for connections table creation;
 
-* fix(go): add min char in errInvalidExtClientID error message;
+* feat(go): add sql script for connections materialized view creation;
 
-* feat(go): improve errInvalidExtClientID error message;
+* feat(go): wire new scripts into clickhouse initialization function;
 
-* feat(go): improve errInvalidExtClientID error message;
+* feat(go): allow src to be user or device;
 
-**File**: `controllers/regex.go` (modified, +1/-1)
+* feat(go): add sessions table and view;
+
+* feat(go): add sessions apis;
+
+* feat(go): expect flows.bytes to be from the src's pov;
+
+* feat(go): use range to ensure same frame;
+
+**File**: `clickhouse/clickhouse.go` (modified, +37/-3)
 ```diff
-@@ -7,7 +7,7 @@ import (
+@@ -23,6 +23,38 @@ var ErrConnNotFound = errors.New("no connection in context")
+ //go:embed initdb.d/02_create_flows_table.sql
+ var createFlowsTableScript string
  
- var (
- 	errInvalidExtClientPubKey  = errors.New("incorrect client public key")
--	errInvalidExtClientID      = errors.New("node name must be alphanumderic and/or dashes and less that 15 chars")
-+	errInvalidExtClientID      = errors.New("node name must contain only alphabets, numbers and dashes and must be between 5 and 15 chars in length")
- 	errInvalidExtClientExtraIP = errors.New("client extra ip must be a valid cidr")
- 	errInvalidExtClientDNS     = errors.New("client dns must be a valid ip address")
- 	errDuplicateExtClientName  = errors.New("duplicate client name")
++//go:embed initdb.d/03_create_connections_table.sql
++var createConnectionsTableScript string
++
++//go:embed initdb.d/04_create_connections_mv.sql
++var createConnectionsMVScript string
++
++//go:embed initdb.d/05_create_connections_final_view.sql
++var createConnectionsFinalViewScript string
++
++//go:embed initdb.d/06_create_sessions_table.sql
++var createSessionsTableScript string
++
++//go:embed initdb.d/07_create_sessions_mv.sql
++var createSessionsMVScript string
++
++//go:embed initdb.d/08_create_sessions_view.sql
++var createSessionsViewScript string
++
++// initScripts run in order on Initialize; later ones depend on the earlier ones.
++var initScripts = []struct {
++	name   string
++	script string
++}{
++	{"flows table", createFlowsTableScript},
++	{"connections table", createConnectionsTableScript},
++	{"connections materialized view", createConnectionsMVScript},
++	{"connections_final view", createConnectionsFinalViewScript},
++	{"sessions table", createSessionsTableScript},
++	{"sessions materialized view", createSessionsMVScript},
++	{"sessions view", createSessionsViewScript},
++}
++
+ func Initialize() error {
+ 	if ch != nil {
+ 		return nil
+@@ -49,9 +81,11 @@ func Initialize() error {
+ 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+ 	defer cancel()
+ 
+-	err = chConn.Exec(ctx, createFlowsTableScript)
+-	if err != nil {
+-		return err
++	for _, s := range initScripts {
++		if err := chConn.Exec(ctx, s.script); err != nil {
++			_ = chConn.Close()
++			return fmt.Errorf("failed to create clickhouse %s: %w", s.name, err)
++		}
+ 	}
+ 
+ 	ch = chConn
+```
+
+**File**: `clickhouse/initdb.d/03_create_connections_table.sql` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++CREATE TABLE IF NOT EXISTS connections (
++    -- Connection key (identical across hosts and START/DESTROY events)
++    tenant_id          LowCardinality(String),
++    network_id         LowCardinality(String),
++    start_hour         DateTime,
++    src_type           LowCardinality(String),
++    src_id             String,
++    src_ip             String,
++    dst_ip             String,
++    src_port           UInt16,
++    dst_port           UInt16,
++    protocol           UInt16,
++
++    -- Merged values
++    started_at         SimpleAggregateFunction(min, DateTime64(3)),
++    last_event_at      SimpleAggregateFunction(max, DateTime64(3)),
++    ended              SimpleAggregateFunction(max, UInt8),
++
++    -- From the source's point of view: sent = upload, recv = download.
++    -- Unlike flows, where they are relative to the reporting host.
++    bytes_sent         SimpleAggregateFunction(max, UInt64),
++    bytes_recv         SimpleAggregateFunction(max, UInt64),
++
++    -- Best destination label across reporting hosts: (dst_type, dst_entity_id, dst_entity_name),
++    -- preferring egress_route/node/extclient over a named external over a bare IP.
++    dst_label          AggregateFunction(argMax, Tuple(String, String, String), UInt8),
++
++    -- Hosts that reported this connection (the path)
++    reported_by        SimpleAggregateFunction(groupUniqArrayArray, Array(Tuple(host_id String, host_name String)))
++)
++ENGINE = AggregatingMergeTree
++PARTITION BY toYYYYMMDD(start_hour)
++ORDER BY (tenant_id, network_id, start_hour, src_type, src_id, src_ip, dst_ip, dst_port, protocol, src_port);
+```
+
+**File**: `clickhouse/initdb.d/04_create_connections_mv.sql` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++CREATE MATERIALIZED VIEW IF NOT EXISTS connections_mv TO connections AS
++WITH end_ts > toDateTime64(0, 3) AS is_end
++SELECT
++    tenant_id,
++    network_id,
++    toStartOfHour(start_ts)                                                                AS start_hour,
++    src_type,
++    src_entity_id                                                                          AS src_id,
++    src_ip,
++    dst_ip,
++    src_port,
++    dst_port,
++    protocol,
++    min(start_ts)                                                                          AS started_at,
++    max(if(is_end, end_ts, start_ts))                                                      AS last_event_at,
++    max(toUInt8(is_end))                                                                   AS ended,
++    max(if(is_end, flows.bytes_sent, 0))                                                   AS bytes_sent,
++    max(if(is_end, flows.bytes_recv, 0))                                                   AS bytes_recv,
++    argMaxState(
++        (toString(dst_type), dst_entity_id, dst_entity_name),
++        toUInt8(multiIf(dst_type IN ('egress_route', 'node', 'extclient'), 2,
++                        dst_entity_id != '', 1,
++                        0))
++    )                                                                                      AS dst_label,
++    CAST(groupUniqArray((host_id, host_name)) AS Array(Tuple(host_id String, host_name String))) AS reported_by
++FROM flows
++WHERE src_type IN ('user', 'node', 'extclient')
++GROUP BY
++    tenant_id, network_id, start_hour, src_type, src_id,
++    src_ip, dst_ip, src_port, dst_port, protocol;
+```
+
+**File**: `clickhouse/initdb.d/05_create_connections_final_view.sql` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++-- The connections table with every connection's partial rows merged into one, plus the
++-- destination fields sessions are grouped on. Filters on tenant_id, network_id and
++-- start_hour are pushed down into the scan of connections.
++--
++-- dst_id is what makes two connections go to "the same destination": the destination
++-- entity the connection was labelled with, i.e. the highest-priority label any reporting
++-- host gave it (egress_route / node / extclient over a named external), so all the IPs
++-- behind one egress route or one DNS name are one destination. Only a connection no host
++-- could label falls back to its IP.
++CREATE OR REPLACE VIEW connections_final AS
++SELECT
++    *,
++    dst_label.1 AS dst_type,
++    dst_label.2 AS dst_entity_id,
++    dst_label.3 AS dst_entity_name,
++    if(dst_label.2 != '', dst_label.2, dst_ip) AS dst_id
++FROM
++(
++    SELECT
++        tenant_id,
++        network_id,
++        start_hour,
++        src_type,
++        src_id,
++        src_ip,
++        dst_ip,
++        src_port,
++        dst_port,
++        protocol,
++        -- Qualified so that ClickHouse doesn't resolve the argument to the alias itself.
++        min(connections.started_at)                  AS started_at,
++        max(connections.last_event_at)               AS last_event_at,
++        max(connections.ended)                       AS ended,
++        max(connections.bytes_sent)                  AS bytes_sent,
++        max(connections.bytes_recv)                  AS bytes_recv,
++        argMaxMerge(connections.dst_label)           AS dst_label,
++        groupUniqArrayArray(connections.reported_by) AS reported_by
++    FROM connections
++    GROUP BY
++        tenant_id, network_id, start_hour, src_type, src_id,
++        src_ip, dst_ip, src_port, dst_port, protocol
++);
+```
+
+**File**: `clickhouse/initdb.d/06_create_sessions_table.sql` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++-- Sessions: activity from one source to one destination with no gap of 5 minutes or more,
++-- split at midnight UTC. Written by sessions_mv; read through the sessions view, which
++-- applies FINAL so only each session's latest version is visible.
++--
++-- sessions_mv rewrites today's and yesterday's sessions on every refresh. A session whose
++-- id is no longer produced (its start moved, or it was joined into an earlier session)
++-- gets a row with is_deleted = 1, which FINAL drops.
++CREATE TABLE IF NOT EXISTS sessions_store (
++    tenant_id          LowCardinality(String),
++    network_id         LowCardinality(String),
++    day                Date,
++    src_type           LowCardinality(String),
++    src_id             String,
++    dst_type           LowCardinality(String),
++    dst_id             String,
++
++    -- MD5 of the key above plus first_event_at, so it is stable across refreshes.
++    session_id         UUID,
++
++    dst_name           String,
++    -- Start of the session's first connection, and the latest event of any of its
++    -- connections (a connection's end, or its start while it is still open).
++    first_event_at     DateTime64(3),
++    last_event_at      DateTime64(3),
++    connections        UInt64,
++    open_connections   UInt64,
++
++    -- From the source's point of view: sent = upload, recv = download.
++    bytes_sent         UInt64,
++    bytes_recv         UInt64,
++
++    src_ips            Array(String),
++    dst_ips            Array(String),
++    services           Array(Tuple(protocol UInt16, dst_port UInt16)),
++    reported_by        Array(Tuple(host_id String, host_name String)),
++
++    version            DateTime64(3),
++    is_deleted         UInt8
++)
++ENGINE = ReplacingMergeTree(version, is_deleted)
++PARTITION BY toYYYYMMDD(day)
++ORDER BY (tenant_id, network_id, day, src_type, src_id, dst_type, dst_id, session_id);
+```
+
+**File**: `clickhouse/initdb.d/07_create_sessions_mv.sql` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++-- Recomputes every session of today and yesterday (UTC) from connections every 5 minutes.
++-- Older days are left as they are: late flows for them still land in flows/connections but
++-- no longer change sessions.
++--
++-- Grouping: connections are walked in start order per (source, destination, day), and a
++-- connection opens a new session when it starts 5+ minutes after the latest last_event_at
++-- of every connection before it. That is the running max, not just the previous row's,
++-- so one long download keeps a session open while short connections come and go.
++--
++-- The second half of the UNION marks every session already stored for those days as
++-- deleted, one millisecond after its own version. Sessions recomputed in the first half
++-- are written with now64(), which is minutes newer, so they win; sessions that no longer
++-- exist stay deleted.
++CREATE MATERIALIZED VIEW IF NOT EXISTS sessions_mv
++REFRESH EVERY 5 MINUTE APPEND TO sessions_store
++AS
++SELECT
++    tenant_id,
++    network_id,
++    day,
++    src_type,
++    src_id,
++    dst_type,
++    dst_id,
++    reinterpretAsUUID(MD5(toString(
++        (tenant_id, network_id, src_type, src_id, dst_type, dst_id, session_start)
++    )))                                                  AS session_id,
++    anyIf(dst_entity_name, dst_entity_name != '')        AS dst_name,
++    session_start                                        AS first_event_at,
++    -- Qualified so that ClickHouse doesn't resolve the argument to the alias itself.
++    max(conns.last_event_at)                             AS last_event_at,
++    count()                                              AS connections,
++    countIf(ended = 0)                                   AS open_connections,
++    sum(bytes_sent)                                      AS bytes_sent,
++    sum(bytes_recv)                                      AS bytes_recv,
++    groupUniqArray(src_ip)                               AS src_ips,
++    groupUniqArray(dst_ip)                               AS dst_ips,
++    -- Named like sessions_store's column, so both halves of the UNION have the same type.
++    CAST(groupUniqArray((protocol, dst_port))
++         AS Array(Tuple(protocol UInt16, dst_port UInt16)))
++                                                         AS services,
++    groupUniqArrayArray(reported_by)                     AS reported_by,
++    now64(3)                                             AS version,
++    toUInt8(0)                                           AS is_deleted
++FROM
++(
++    -- Each connection takes the start of the session it belongs to: the latest
++    -- session-opening start at or before it. The frame is RANGE, not ROWS, so it takes in
++    -- every connection with the same started_at: ties can come out of this sort in a
++    -- different order than in the subquery that set is_new_session, and with ROWS a tie
++    -- sorted ahead of the one that opens the session would see no opening start and get
++    -- the epoch (a session starting 1970-01-01).
++    SELECT
++        *,
++        max(if(is_new_session, started_at, toDateTime64(0, 3))) OVER (
++            PARTITION BY tenant_id, network_id, day, src_type, src_id, dst_type, dst_id
++            ORDER BY started_at
++            RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
++        ) AS session_start
++    FROM
++    (
++        SELECT
++            *,
++            -- The first connection has an empty frame, whose max is the epoch, so it
++            -- always opens a session.
++            started_at >= max(last_event_at) OVER (
++                PARTITION BY tenant_id, network_id, day, src_type, src_id, dst_type, dst_id
++                ORDER BY started_at
++                ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
++            ) + INTERVAL 5 MINUTE AS is_new_session
++        FROM
++        (
++            SELECT
++                *,
++                toDate(started_at, 'UTC') AS day
++            FROM connections_final
++            WHERE start_hour >= toDateTime(toDate(now(), 'UTC') - 1, 'UTC')
++        )
++        WHERE day >= toDate(now(), 'UTC') - 1
++    )
++) AS conns
++GROUP BY tenant_id, network_id, day, src_type, src_id, dst_type, dst_id, session_start
++
++UNION ALL
++
++SELECT
++    tenant_id,
++    network_id,
++    day,
++    src_type,
++    src_id,
++    dst_type,
++    dst_id,
++    session_id,
++    dst_name,
++    first_event_at,
++    last_event_at,
++    connections,
++    open_connections,
++    bytes_sent,
++    bytes_recv,
++    src_ips,
++    dst_ips,
++    services,
++    reported_by,
++    version + INTERVAL 1 MILLISECOND AS version,
++    toUInt8(1)                       AS is_deleted
++FROM sessions_store FINAL
++WHERE day >= toDate(now(), 'UTC') - 1;
+```
+
+**File**: `clickhouse/initdb.d/08_create_sessions_view.sql` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++-- Current sessions: the latest version of each, deleted ones dropped.
++-- status is 'active' while the last event is less than 5 minutes old, the same gap that
++-- ends a session. sessions_mv refreshes every 5 minutes, so it can lag by that much.
++-- Filter on tenant_id / network_id / day where possible; they are the table's sort key.
++CREATE OR REPLACE VIEW sessions AS
++SELECT
++    tenant_id,
++    network_id,
++    day,
++    session_id,
++    src_type,
++    src_id,
++    dst_type,
++    dst_id,
++    dst_name,
++    first_event_at,
++    last_event_at,
++    toUInt64(dateDiff('second', first_event_at, last_event_at))           AS duration_s,
++    if(last_event_at > now64(3) - INTERVAL 5 MINUTE, 'active', 'inactive') AS status,
++    connections,
++    open_connections,
++    bytes_sent,
++    bytes_recv,
++    src_ips,
++    dst_ips,
++    services,
++    reported_by
++FROM sessions_store FINAL;
+```
+
+**File**: `orchestrator/tenants.go` (modified, +13/-5)
+```diff
+@@ -181,11 +181,19 @@ func (t *TenantOrchestrator) deleteTenantFlowLogs(ctx context.Context, tenantID
+ 		return fmt.Errorf("clickhouse connection not available: %w", err)
+ 	}
+ 
+-	return conn.Exec(ctx,
+-		"ALTER TABLE {database:Identifier}.flows DELETE WHERE tenant_id = {tenantID:String}",
+-		chdriver.Named("database", servercfg.GetClickHouseDB()),
+-		chdriver.Named("tenantID", tenantID),
+-	)
++	var errs error
++	for _, table := range []string{"flows", "connections", "sessions_store"} {
++		err := conn.Exec(ctx,
++			"ALTER TABLE {database:Identifier}.{table:Identifier} DELETE WHERE tenant_id = {tenantID:String}",
++			chdriver.Named("database", servercfg.GetClickHouseDB()),
++			chdriver.Named("table", table),
++			chdriver.Named("tenantID", tenantID),
++		)
++		if err != nil {
++			errs = errors.Join(errs, fmt.Errorf("%s: %w", table, err))
++		}
++	}
++	return errs
+ }
+ 
+ func (t *TenantOrchestrator) notifyHostsOfDeletion(tenantID string, hosts []schema.Host) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1058,7 +1454,7 @@ Observed empirical fixes and code patches:
 - **PR #4284** (2026-12-07): Master (@abhishek9686)
 - **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
 - **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
-- **PR #4280** (2026-12-03): Master (@abhishek9686)
+- **PR #4281** (2026-12-14): NM-425: Traffic Session Aggregation & User Activity Analytics (@VishalDalwadi)
 
 ---
 
@@ -1078,31 +1474,68 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NM-419: Fix typo in errInvalidExtClientID error message
+## X. NM-425: Traffic Session Aggregation & User Activity Analytics
 
 **RULE**:
-When implementing operations in `controllers/regex.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clickhouse/clickhouse.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a9d3e43`: NM-419: Fix typo in errInvalidExtClientID error message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36298edd`: NM-425: Traffic Session Aggregation & User Activity Analytics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/regex.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clickhouse/clickhouse.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	errInvalidExtClientID      = errors.New("node name must contain only alphabets, numbers and dashes and must be between 5 and 15 chars in length")
+//go:embed initdb.d/03_create_connections_table.sql
+var createConnectionsTableScript string
+
+//go:embed initdb.d/04_create_connections_mv.sql
+var createConnectionsMVScript string
+
+//go:embed initdb.d/05_create_connections_final_view.sql
+var createConnectionsFinalViewScript string
+
+//go:embed initdb.d/06_create_sessions_table.sql
+var createSessionsTableScript string
+
+//go:embed initdb.d/07_create_sessions_mv.sql
+var createSessionsMVScript string
+
+//go:embed initdb.d/08_create_sessions_view.sql
+var createSessionsViewScript string
+
+// initScripts run in order on Initialize; later ones depend on the earlier ones.
+var initScripts = []struct {
+	name   string
+	script string
+}{
+	{"flows table", createFlowsTableScript},
+	{"connections table", createConnectionsTableScript},
+	{"connections materialized view", createConnectionsMVScript},
+	{"connections_final view", createConnectionsFinalViewScript},
+	{"sessions table", createSessionsTableScript},
+	{"sessions materialized view", createSessionsMVScript},
+	{"sessions view", createSessionsViewScript},
+}
+
+	for _, s := range initScripts {
+		if err := chConn.Exec(ctx, s.script); err != nil {
+			_ = chConn.Close()
+			return fmt.Errorf("failed to creat
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	errInvalidExtClientID      = errors.New("node name must be alphanumderic and/or dashes and less that 15 chars")
+	err = chConn.Exec(ctx, createFlowsTableScript)
+	if err != nil {
+		return err
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a9d3e43` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36298edd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

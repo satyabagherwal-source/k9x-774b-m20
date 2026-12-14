@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `3857d27e`  
+> **Source Version**: `2ab22eee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T07:33:29.195Z  
+> **Timestamp**: 2026-12-14T10:04:42.461Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:33:29.189Z  
+> **Harvest Timestamp**: 2026-12-14T10:04:42.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46858 stars
+- **Stars / Engagement**: 46874 stars
 
 ---
 
@@ -1330,11 +1330,11 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
-  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
+- **Issue #56870** (2026-12-14): **build(deps): [hotfix-3.0.7] bump milvus-storage to 085b4ae6**
+  *Symptoms*: issue: #55601 pr: #56866  ## Summary  - Advance the Milvus `hotfix-3.0.7` CMake pin for `milvus-storage` from `1688200d` to `085b4ae6`. [Upstream comparison](https://github.com/milvus-io/milvus-storage/compare/1688200da457200c1d6e7846200214c60a9b4eb9...085b4ae64a9da05289ae6ed42847ad3e5093f053) - Primary target is [milvus-storage#898](https://github.com/milvus-io/milvus-storage/pull/898) (`3.0` backport of [milvus-storage#805](https://github.com/milvus-io/milvus-storage/pull/805) and [milvus-storage#851](https://github.com/milvus-io/milvus-storage/pull/851)):   - Validate native STS XML/JSON responses and retain still-valid cached credentials on pre-expiry refresh failures across Aliyun, Tencent Cloud, and Huawei Cloud providers.   - Rewind/resend STS request bodies on curl retries (`SetResendableBody`), bound each STS / Aliyun IMDS / AWS `role_arn` attempt to 5s, and cap second-hop `AssumeRole` retries to 3. - Also includes intermediate `milvus-storage:3.0` commits between `1688200d` and `ca5780c8` (all public C++/FFI header additions are backward-compatible): `#860`, `#863`, `#866`, `#873`, `#878`, `#883`, `#884`, `#887`, `#890`.  ## Validation  - `git diff --check` clean; only `internal/core/thirdparty/milvus-storage/CMakeLists.txt` is modified. - Audited all public header/FFI diffs across `1688200d..085b4ae6` (additive only; `#883` only touches `milvus-storage/cpp/conanfile.py` and tests). - Full `hotfix-3.0.7` native C++/Go build and test verification relies on Milvus CI.
 
-- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
-  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
+- **Issue #56856** (2026-12-14): **fix: assert split read usage in the percentile rescan test**
+  *Symptoms*: Fixes #56855  ## Summary  Update the final assertion in `TestPercentileReadUsageIncludesRescan` to compare both fields of `querymeter.ReadBytes`. The initial scan and candidate rescan contribute 80 data bytes and one validity byte. The returned percentile contributes 8 bytes. Checking both fields also catches misattribution that would leave the total at 89.  ## Verification  - The reported CI failure shows the expected split, `ReadBytes{Queried: 81, Returned: 8}`, compared against the old integer expectation. - `go test -tags dynamic,test -gcflags='all=-N -l' -count=1 ./internal/util/querymeter` passed locally. - `gofmt -d` and `git diff --check` passed. Local execution of the DQL test was blocked before the test body because the installed macOS native library lacks symbols required by master, including `InitAzureForceFlatNamespace`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1351,469 +1351,289 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3857d27e` (2026-12-12)
-**Commit Message**: fix: score QueryView preparation for Worker QN departures (#56821)
+### Incident Patch 1: `0d857ae6` (2026-12-14)
+**Commit Message**: fix: close dialed gRPC conn when Connect RPC fails in New() (#56136)
 
-issue: #55284
+## Summary
+`Client.connect()` dialed the target with `grpc.DialContext` (blocking
+dial — `DefaultGrpcOpts` includes `grpc.WithBlock()`), stored the
+resulting `*grpc.ClientConn` on the `Client`, and then ran the `Connect`
+RPC via `connectInternal`. When `connectInternal` failed — wrong
+credentials (non-ok status from the server), server-side rejection,
+RPC-level failure, or context timeout — the function returned the error
+**without closing the dialed connection**.
 
-### Behavior
+`New()` propagates that error and returns `nil, err`, so the caller
+never receives the `*Client` and has no handle to call `Close()`. The
+established connection — together with its keepalive and reconnect
+goroutines — was dropped unclosed and leaked. A supervisor loop
+repeatedly constructing a client against an endpoint that dials fine but
+rejects the Connect RPC accumulates one leaked connection per attempt.
 
-QueryView preparation scores depend on whether the current Up view can
-still serve. Keep live Worker QNs visible to the score after resource
-group removal. Unassigned workers are excluded from new placement, and
-`GetReplicas` omits empty outbound resource group keys.
+## Changes
+- In `connect()`, close the dialed conn and reset
+`conn`/`service`/`telemetryService` when `connectInternal` fails, before
+returning the error.
+- Add a regression test (`TestNewClientClosesConnWhenConnectRPCFails`)
+that observes the le
 
-Use `PublishNodeDown` when QueryCoord confirms a Worker QN loss. Publish
-the offline state before removing resource group membership. The
-existing resolver supplies discovery and ViewSync liveness, including
-its require-leader watch. A confirmed loss suppresses updates for that
-known session until the resolver removes it.
-
-### Scenarios
-
-| Scenario | Behavior |
-| --- | --- |
-| Graceful shutdown or live resource group departure | The worker can
-continue serving its existing Up view during the handoff. New placements
-use eligible workers. |
-| Worker process dies and its session is deleted | The first offline
-notification from the resolver or QueryCoord makes the old worker
-unavailable to preparation scoring. |
-| Worker process dies and a new ID registers at the same address |
-QueryCoord marks the old worker offline when the 
-
-**File**: `docs/design-docs/design_docs/qviews/balancer_cache.md` (modified, +7/-0)
+**File**: `client/milvusclient/client.go` (modified, +7/-0)
 ```diff
-@@ -302,7 +302,14 @@ subscribers.
- An asynchronous refresh after an unkeyed notification would retain a stale
- cache window. QueryNode discovery waits for its initial resolver state before
- replaying listeners; registration can fail on context cancellation or shutdown.
-+The resolver publishes session availability for Balancer and ViewSync.
-+QueryCoord invalidates known Worker QN sessions in the Balancer cache before
-+unassigning them on deletion, relist, or replacement at the same address.
-+The invalidation lasts until resolver removal and survives intervening resolver
-+updates and resource-group changes for that session.
- ResourceManager publishes membership at its committed in-memory update point.
-+An alive Worker QN without a group can still serve an existing UpView and is
-+absent from the placement index.
- 
- ### 5.3 DataView ownership and row statistics
- 
-```
-
-**File**: `internal/querycoordv2/meta/resource_manager.go` (modified, +4/-1)
-```diff
-@@ -1175,7 +1175,9 @@ func (rm *ResourceManager) GetResourceGroupsJSON(ctx context.Context) string {
- 	return string(ret)
- }
- 
--func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
-+// CheckNodesInResourceGroup reports offline members before unassigning them.
-+// The callback runs under the resource manager lock.
-+func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context, publishNodeDown func(int64)) {
- 	rm.rwmutex.Lock()
- 	defer rm.rwmutex.Unlock()
- 
-@@ -1188,6 +1190,7 @@ func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
- 			assignedNodes.Insert(node)
- 			info := rm.nodeMgr.Get(node)
- 			if info == nil {
-+				publishNodeDown(node)
- 				rm.handleNodeDown(ctx, node)
- 			} else if info.GetState() == session.NodeStateStopping {
- 				mlog.Warn(context.TODO(), "node is stopping", mlog.Int64("node", node))
-```
-
-**File**: `internal/querycoordv2/meta/resource_manager_test.go` (modified, +7/-3)
-```diff
-@@ -1306,6 +1306,7 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
- 	manager.nodeMgr.Add(nodeInfo1)
- 	manager.nodeMgr.Add(nodeInfo2)
- 	manager.nodeMgr.Add(nodeInfo3)
-+	manager.nodeMgr.Add(session.NewNodeInfo(session.ImmutableNodeInfo{NodeID: 1004, Address: "localhost:1004"}))
- 
- 	// Set node 1002 as stopping
- 	nodeInfo2.SetState(session.NodeStateStopping)
-@@ -1315,9 +1316,12 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
- 	manager.handleNodeUp(ctx, 1001)
- 	manager.handleNodeUp(ctx, 1002)
- 	manager.handleNodeUp(ctx, 1004)
-+	manager.nodeMgr.Remove(1004)
- 
- 	// Act
--	manager.CheckNodesInResourceGroup(ctx)
-+	var offlineNodes []int64
-+	manager.CheckNodesInResourceGroup(ctx, func(id int64) { offlineNodes = append(offlineNodes, id) })
-+	assert.Equal(t, []int64{1004}, offlineNodes)
- 
- 	// Verify final state: offline node (1004) should be removed
- 	finalNodes, err := manager.GetNodes(context.Background(), DefaultResourceGroupName)
-@@ -1359,7 +1363,7 @@ func TestResourceManager_CheckNodesInResourceGroup_AllNodesHealthy(t *testing.T)
- 	manager.handleNodeUp(ctx, 1002)
- 
- 	// Act
--	manager.CheckNodesInResourceGroup(ctx)
-+	manager.CheckNodesInResourceGroup(ctx, func(id int64) { t.Errorf("unexpected offline node %d", id) })
- 
- 	// Verify that healthy nodes remain unchanged
- 	finalNodes, err := manager.GetNodes(ctx, DefaultResourceGroupName)
-@@ -1404,7 +1408,7 @@ func TestResourceManager_CheckNodesInResourceGroup_WithNodeFilter(t *testing.T)
- 		Labels:   map[string]string{"role": "search"},
- 	}))
- 
--	manager.CheckNodesInResourceGroup(ctx)
-+	manager.CheckNodesInResourceGroup(ctx, func(int64) {})
- 
- 	rg := manager.GetResourceGroup(ctx, "rg_filtered")
- 	assert.NotContains(t, rg.GetAllNodes(), int64(1001), "Offline node must be unassigned even when RG uses NodeFilter")
-```
-
-**File**: `internal/querycoordv2/server.go` (modified, +18/-1)
-```diff
-@@ -566,6 +566,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
- 					log.Warn(s.ctx, "ignore stale node add event sharing same address with newer node",
- 						mlog.Int64("existingNodeID", existing.ID()),
- 					)
-+					s.publishQueryNodeDown(nodeID)
- 					return
- 				}
- 				if existing.ID() < nodeID {
-@@ -605,6 +606,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
- 
- 	case sessionutil.SessionDelEvent:
- 		if s.nodeMgr.Get(nodeID) == nil {
-+			s.publishQueryNodeDown(nodeID)
- 			log.Info(s.ctx, "node already removed, skip duplicate SessionDelEvent")
- 			return
+@@ -192,6 +192,13 @@ func (c *Client) connect(ctx context.Context, addr string, options ...grpc.DialO
+ 	if !c.config.DisableConn {
+ 		err = c.connectInternal(ctx)
+ 		if err != nil {
++			// The dialed connection must be closed here: New() returns nil on
++			// error, so callers never get a handle to Close it and the conn
++			// (with its keepalive and reconnect goroutines) would leak.
++			_ = conn.Close()
++			c.conn = nil
++			c.service = nil
++			c.telemetryService = nil
+ 			return err
  		}
-@@ -661,6 +663,14 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
- 
- 	sessionMap := s.dedupSessionsByAddress(sessions)
- 
-+	// Discovery can already know about a superseded session on startup even
-+	// though it was never added to NodeManager.
-+	for _, nodeSession := range sessions {
-+		if _, keep := sessionMap[nodeSession.ServerID]; !keep {
-+			s.publishQueryNodeDown(nodeSession.ServerID)
-+		}
-+	}
-+
- 	// first remove all offline nodes
- 	for _, node := range s.nodeMgr.GetAll() {
- 		nodeSession, ok := sessionMap[node.ID()]
-@@ -706,7 +716,7 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
- 	// Note: Node manager doesn't persist node list, so after query coord restart, we cannot
- 	// update all node statuses in resource manager based on session and node manager's node list.
- 	// Therefore, manual status checking of all nodes in resource manager is needed.
--	s.meta.CheckNodesInResourceGroup(s.ctx)
-+	s.meta.CheckNodesInResourceGroup(s.ctx, s.publishQueryNodeDown)
- 
- 	return nil
- }
-@@ -723,11 +733,18 @@ func (s *Server) handleNodeUp(node int64) {
- }
- 
- func (s *Server) handleNodeDown(node int64) {
-+	s.publishQueryNodeDown(node)
- 	s.meta.HandleNodeDown(context.Background(), node)
- 	metrics.QueryCoordLastHeartbeatTimeStamp.DeleteLabelValues(fmt.Sprint(node))
- 	s.metricsCacheManager.InvalidateSystemInfoMetrics()
- }
- 
-+func (s *Server) publishQueryNodeDown(node int64) {
-+	if runtime := s.qviewsRuntime; runtime != nil && runtime.nodePublisher != nil {
-+		runtime.nodePublisher.PublishNodeDown(node)
-+	}
-+}
-+
- func (s *Server) handleNodeStopping(node int64) {
- 	// mark node as stopping in node manager
- 	s.nodeMgr.Stopping(node)
-```
-
-**File**: `internal/querycoordv2/server_test.go` (modified, +115/-0)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"fmt"
- 	"math/rand"
- 	"os"
-+	"slices"
- 	"strconv"
- 	"sync"
- 	"testing"
-@@ -46,11 +47,14 @@ import (
- 	"github.com/milvus-io/milvus/internal/querycoordv2/mocks"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/params"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/session"
-+	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/channel"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
- 	kvfactory "github.com/milvus-io/milvus/internal/util/dependency/kv"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/internal/views/coord/balancer/api"
-+	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
-@@ -1224,6 +1228,117 @@ func TestSessionAddEventReplacesNodeInResourceGroup(t *testing.T) {
- 	assert.Equal(t, "rg1", rm.GetResourceGroupByNodeID(20))
- }
- 
-+func TestQueryViewPublishesWorkerDownBeforeResourceGroupRemoval(t *testing.T) {
-+	const address = "10.0.0.1:21123"
-+	oldSession := createTestSession(10, address, false)
-+	newSession := createTestSession(20, address, false)
-+	for _, tc := range []struct {
-+		name      string
-+		coldStart bool
-+		depart    func(*Server) error
-+	}{
-+		{
-+			name: "session deletion",
-+			depart: func(s *Server) error {
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionDelEvent, Session: oldSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name: "relist misses the old session before a buffered add",
-+			depart: func(s *Server) error {
-+				if err := s.rewatchNodes(map[string]*sessionutil.Session{}); err != nil {
-+					return err
-+				}
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name: "new session replaces the old address",
-+			depart: func(s *Server) error {
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: newSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name:      "cold relist deduplicates the old address",
-+			coldStart: true,
-+			depart: func(s *Server) error {
-+				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-10": oldSession, "querynode-20": newSession})
-+			},
-+		},
-+		{
-+			name:      "cold relist only finds the old node in resource group metadata",
-+			coldStart: true,
-+			depart: func(s *Server) error {
-+				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-20": newSession})
-+			},
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx := t.Context()
-+			catalog := metastoreMocks.NewQueryCoordCatalog(t)
-+			catalog.EXPECT().SaveResourceGroup(mock.Anything, mock.Anything).Return(nil).Maybe()
-+			server := createSimpleTestServer()
-+			server.metricsCacheManager = metricsinfo.NewMetricsCacheManager()
-+			rm := meta.NewResourceManager(catalog, server.nodeMgr)
-+			server.meta = &meta.Meta{ResourceManager: rm}
-+			if tc.coldStart {
-+				catalog.EXPECT().GetResourceGroups(mock.Anything).Return([]*querypb.ResourceGroup{{
-+					Name:   meta.DefaultResourceGroupName,
-+					Nodes:  []int64{10},
-+					Config: rm.GetResourceGroup(ctx, meta.DefaultResourceGroupName).GetConfig(),
-+				}}, nil)
-+				require.NoError(t, rm.Recover(ctx))
-+			}
-+			var onNode func(int64, *qnmanager.NodeInfo)
-+			replay := mockey.Mock((*fakeRuntimeQueryNodeClient).RegisterQueryNodeListener).To(
-+				func(_ *fakeRuntimeQueryNodeClient, _ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
-+					onNode = listener
-+					listener(10, &qnmanager.NodeInfo{ServerID: 10})
-+					return func() {}, nil
-+				},
-+			).Build()
-+			t.Cleanup(func() { replay.UnPatch() })
-+			publisher, err := nodeview.NewQueryNodePublisher(ctx, &fakeRuntimeQueryNodeClient{}, rm)
-+			require.NoError(t, err)
-+			t.Cleanup(publisher.Close)
-+			server.qviewsRuntime = &qviewsRuntime{nodePublisher: publisher}
-+			live := make(map[int64]*api.NodeInfo)
-+			t.Cleanup(publisher.RegisterNodeListener(func(id int64, info *api.NodeInfo) { live[id] = info }))
-+			if !tc.coldStart {
-+				server.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
-+			}
-+			require.Equal(t, meta.DefaultResourceGroupName, rm.GetResourceGroupByNodeID(10))
-+			require.True(t, live[10].Alive)
-+			var hadOld bool
-+			observedRemoval := false
-+			t.Cleanup(rm.RegisterResourceGroupListener(func(group string, nodes []int64) {
-+				if group != meta.DefaultResourceGroupName {
-+					return
-+				}
-+				containsOld := slices.Contains(nodes, int64(10))
-+				if hadOld && !containsOld {
-+					require.Nil(t, live[10])
-+					observedRemoval = true
-+				}
-+				hadOl
-```
-
-**File**: `internal/views/coord/balancer/cache/cache.go` (modified, +1/-1)
-```diff
-@@ -742,7 +742,7 @@ func (c *Cache) PublishNode(id int64, info *api.NodeInfo) {
- 	oldGroup.nodes = oldGroup.nodes.remove(key[:])
- 	c.storeGroupLocked(old.ResourceGroup, oldGroup)
- 	group := c.groupLocked(next.info.ResourceGroup)
--	if next.info.Alive && !next.info.Stopping {
-+	if next.info.Alive && !next.info.Stopping && next.info.ResourceGroup != "" {
- 		group.nodes = group.nodes.set(key[:], id)
  	}
- 	c.storeGroupLocked(next.info.ResourceGroup, group)
 ```
 
-**File**: `internal/views/coord/balancer/preparation_priority_test.go` (modified, +90/-0)
+**File**: `client/milvusclient/client_test.go` (modified, +62/-0)
 ```diff
-@@ -1,15 +1,19 @@
- package balancer
+@@ -2,15 +2,20 @@ package milvusclient
  
  import (
-+	"context"
+ 	"context"
++	"net"
+ 	"slices"
++	"sync"
++	"sync/atomic"
  	"testing"
  	"time"
  
- 	"github.com/bytedance/mockey"
- 	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/suite"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/codes"
+ 	"google.golang.org/grpc/credentials/insecure"
+ 	"google.golang.org/grpc/metadata"
++	"google.golang.org/grpc/status"
+ 	"google.golang.org/protobuf/proto"
  
  	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
- 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
- 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
- 	"github.com/milvus-io/milvus/internal/views/coord/viewfeedback"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
- )
-@@ -165,6 +169,92 @@ func TestPreparationPriorityUpViewHealthAndAutoLoad(t *testing.T) {
+@@ -61,6 +66,63 @@ func (s *ClientSuite) TestNewClient() {
  	})
  }
  
-+type priorityTestNodeSources struct {
-+	onNode  func(int64, *qnmanager.NodeInfo)
-+	onGroup func(string, []int64)
++type trackingConn struct {
++	net.Conn
++	onClose func()
++	once    sync.Once
 +}
 +
-+func (s *priorityTestNodeSources) RegisterQueryNodeListener(_ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
-+	s.onNode = listener
-+	return func() {}, nil
++func (c *trackingConn) Close() error {
++	c.once.Do(c.onClose)
++	return c.Conn.Close()
 +}
 +
-+func (s *priorityTestNodeSources) RegisterResourceGroupListener(listener func(string, []int64)) func() {
-+	s.onGroup = listener
-+	return func() {}
-+}
++func (s *ClientSuite) TestNewClientClosesConnWhenConnectRPCFails() {
++	ctx := context.Background()
 +
-+func TestPreparationPriorityForWorkerDeparture(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		depart   func(*priorityTestNodeSources, *nodeview.QueryNodePublisher)
-+		priority int32
-+	}{
-+		{
-+			name: "resource group removal with a live session",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onGroup("rg1", []int64{2})
-+			},
-+			priority: 4,
-+		},
-+		{
-+			name: "graceful shutdown",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, Stopping: true})
-+				s.onGroup("rg1", []int64{2})
-+			},
-+			priority: 4,
-+		},
-+		{
-+			name: "resolver detects session loss before the group update",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onNode(1, nil)
-+			},
-+			priority: 20,
-+		},
-+		{
-+			name: "QueryCoord detects session loss before the resolver",
-+			depart: func(s *priorityTestNodeSources, p *nodeview.QueryNodePublisher) {
-+				p.PublishNodeDown(1)
-+				s.onGroup("rg1", []int64{2})
-+				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, ServerLabels: map[string]string{sessionutil.LabelResourceGroup: "rg1"}})
-+				s.onGroup("rg1", []int64{1, 2})
-+			},
-+			priority: 20,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			cfg := cfgFor(10, 1, []int64{1}, nil)
-+			cache := newTestCache(cfg)
-+			id := qviews.ShardID{ReplicaID: 1, VChannel: "p_10v0"}
-+			cache.PublishDataView(10, cacheData(10, id.VChannel, 100))
-+			cache.PublishShard(id, cacheStats(10000, 1, 100, coordview.SegmentStateUp, true))
-+			sources := &priorityTestNodeSources{}
-+			publisher, err := nodeview.NewQueryNodePublisher(t.Context(), sources, sources)
-+			require.NoError(t, err)
-+			t.Cleanup(publisher.Close)
-+			t.Cleanup(publisher.RegisterNodeListener(cache.PublishNode))
-+			sources.onGroup("rg1", []int64{1, 2})
-+			sources.onNode(1, &qnmanager.NodeInfo{ServerID: 1})
-+			require.Equal(t, []int64{1}, newPlanningContext(cache).CandidateNodes("rg1"))
-+			sources.onNode(2, &qnmanager.NodeInfo{ServerID: 2})
-+			tc.depart(sources, publisher)
-+			require.Nil(t, cache.GetResourceGroup(""))
-+
-+			sample := &viewfeedback.Snapshot{LastAccessUnixNanos: time.Now().UnixNano(), RequestRates: viewfeedback.RequestRates{Last6Windows: 100}}
-+			reader := &benchmarkFeedbackReader{snapshot: priorityFeedbackSnapshot(t, []*loadmgr.LoadConfig{cfg}, map[int64]*viewfeedback.Snapshot{1: sample})}
-+			controller := NewDefaultBalancer(cache, nil, NewDefaultBalancePolicy(WithViewFeedbackReader(reader)), nil)
-+			require.Equal(t, tc.priority, controller.scoringContext().preparationPriority(id))
-+			plan := controller.policy.Plan(cache, []qviews.ShardID{id})
-+			require.Contains(t, plan.Prepares, id)
-+			view := plan.Prepares[id].Build()
-+			require.Equal(t, tc.priority, view.GetMeta().GetControl().GetPreparationPriority())
-+			require.Len(t, view.GetQueryNode(), 1)
-+			require.EqualValues(t, 2, view.GetQueryNode()[0].GetNodeId())
-+		})
++	// Count underlying connections handed to gRPC so the test can observe
++	// whether the ClientConn is actually closed, not just dereferenced.
++	var openConns atomic.Int32
++	dialer := func(ctx context.Context, addr string) (net.Conn, error) {
++		conn, err := s.mockDialer(ctx, addr)
++		if err != nil {
++			return nil, err
++		}
++		openConns.Add(1)
++		return &trackingConn{Conn: conn, onClose: func() { openConns.Add(-1) }}, nil
 +	}
++
++	// Drop the Maybe() Connect expectation installed by SetupTest, then make
++	// the Connect RPC fail with a non-retryable code (Unauthenticated is not in
++	// retryableCodes, so the RetryInterceptor does not retry it and no backoff
++	// delays the test). The deferred resetMock restores the default Connect
++	// expectation on normal return or early Require failure: SetupTest calls
++	// New() (which invokes Connect) before re-registering setupConnect, so a
++	// suite left without its default expectation would break every test that
++	// runs after this one.
++	defer s.resetMock()
++	s.mock.ExpectedCalls = nil
++	s.mock.Calls = nil
++	s.mock.EXPECT().Connect(mock.Anything, mock.AnythingOfType("*milvuspb.ConnectRequest")).
++		Return(nil, status.Error(codes.Unauthenticated, "invalid credential")).Once()
++
++	_, err := New(ctx, &ClientConfig{
++		Address: "bufnet",
++		DialOptions: []grpc.DialOption{
++			grpc.WithBlock(),
++			grpc.WithTransportCredentials(insecure.NewCredentials()),
++			grpc.WithContextDialer(dialer),
++		},
++	})
++	s.Require().Error(err)
++
++	// New() returns nil on failure, so the caller has no handle to Close the
++	// dialed conn; it must have been closed inside connect().
++	s.Eventually(func() bool {
++		return openConns.Load() == 0
++	}, 3*time.Second, 50*time.Millisecond)
 +}
 +
- func TestAutoLoadPriorityAfterShardManagerRemoval(t *testing.T) {
- 	cfg := cfgFor(10, 1, nil, nil)
- 	cfg.AutoLoad = true
+ func TestClient(t *testing.T) {
+ 	suite.Run(t, new(ClientSuite))
+ }
 ```
 
-**File**: `internal/views/coord/balancer/providers_test.go` (modified, +2/-2)
+---
+
+### Incident Patch 2: `42a80896` (2026-12-14)
+**Commit Message**: fix: clean up RootCoord collection metrics (#56747)
+
+## Why
+
+Clean up both RootCoord entity gauges when collection metrics are
+removed. The collection name argument shadows the label key, and the
+function currently deletes from the entity gauge twice.
+
+issue: #44509
+
+## What changed
+
+Match on the collection label key and delete from `RootCoordNumEntities`
+and `RootCoordIndexedNumEntities`.
+
+## Verification
+
+- `TestCleanupRootCoordCollectionMetrics` failed on the base with the
+target entity and index series still exported. It passes with the fix
+and confirms that other database and collection series remain.
+- From `pkg`, ran `go test -tags dynamic,test -gcflags="all=-N -l"
+-count=1 ./metrics`.
+
+Signed-off-by: sunby <[REDACTED_EMAIL]>
+
+**File**: `pkg/metrics/metrics_test.go` (modified, +33/-0)
 ```diff
-@@ -58,12 +58,12 @@ func TestBalancerConsumesRealDataViewManager(t *testing.T) {
- 	require.NoError(t, err)
- 	require.NoError(t, store.Put(ctx, &loadmgr.LoadConfig{
- 		CollectionID: 1, PartitionIDs: []int64{100},
--		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10}},
-+		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10, ResourceGroup: "rg1"}},
- 	}))
- 	// Use real replaying source hooks; mock only the node source boundary.
- 	nodes := &testNodePublisher{}
- 	nodePatch := mockey.Mock((*testNodePublisher).RegisterNodeListener).To(func(_ *testNodePublisher, listener balancercache.NodeListener) func() {
--		listener(1, &NodeInfo{NodeID: 1, Alive: true})
-+		listener(1, &NodeInfo{NodeID: 1, Alive: true, ResourceGroup: "rg1"})
- 		return func() {}
- 	}).Build()
- 	t.Cleanup(func() { nodePatch.UnPatch() })
+@@ -44,6 +44,39 @@ func TestRegisterMixCoordObjectCounts(t *testing.T) {
+ 	require.Equal(t, 2, count)
+ }
+ 
++func TestCleanupRootCoordCollectionMetrics(t *testing.T) {
++	mode := CollectionLevelMetricsMode()
++	SetCollectionLevelMetricsMode(CollectionLevelMetricsModeFull)
++	t.Cleanup(func() { SetCollectionLevelMetricsMode(mode) })
++	t.Cleanup(RootCoordNumEntities.Reset)
++	t.Cleanup(RootCoordIndexedNumEntities.Reset)
++
++	RootCoordNumEntities.WithLabelValues("db", "target", LoadedLabel).Set(5)
++	RootCoordNumEntities.WithLabelValues("db", "target", TotalLabel).Set(10)
++	RootCoordIndexedNumEntities.WithLabelValues("db", "target", "scalar", "false").Set(10)
++	RootCoordIndexedNumEntities.WithLabelValues("db", "target", "vector", "true").Set(10)
++
++	RootCoordNumEntities.WithLabelValues("db", "other", TotalLabel).Set(20)
++	RootCoordIndexedNumEntities.WithLabelValues("db", "other", "vector", "true").Set(20)
++	RootCoordNumEntities.WithLabelValues("other_db", "target", TotalLabel).Set(30)
++	RootCoordIndexedNumEntities.WithLabelValues("other_db", "target", "vector", "true").Set(30)
++
++	registry := prometheus.NewRegistry()
++	registry.MustRegister(RootCoordNumEntities, RootCoordIndexedNumEntities)
++
++	CleanupRootCoordCollectionMetrics("db", "target")
++
++	require.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(`# HELP milvus_rootcoord_entity_num number of entities, clustered by collection and their status(loaded/total)
++# TYPE milvus_rootcoord_entity_num gauge
++milvus_rootcoord_entity_num{collection_name="other",db_name="db",status="total"} 20
++milvus_rootcoord_entity_num{collection_name="target",db_name="other_db",status="total"} 30
++# HELP milvus_rootcoord_indexed_entity_num indexed number of entities, clustered by collection, index name and whether it's a vector index
++# TYPE milvus_rootcoord_indexed_entity_num gauge
++milvus_rootcoord_indexed_entity_num{collection_name="other",db_name="db",index_name="vector",is_vector_index="true"} 20
++milvus_rootcoord_indexed_entity_num{collection_name="target",db_name="other_db",index_name="vector",is_vector_index="true"} 30
++`)))
++}
++
+ func TestRegisterMetrics(t *testing.T) {
+ 	assert.NotPanics(t, func() {
+ 		r := prometheus.NewRegistry()
+```
+
+**File**: `pkg/metrics/rootcoord_metrics.go` (modified, +4/-4)
+```diff
+@@ -304,14 +304,14 @@ func CleanupRootCoordDBMetrics(dbName string) {
+ 	})
+ }
+ 
+-func CleanupRootCoordCollectionMetrics(dbName string, collectionName string) {
++func CleanupRootCoordCollectionMetrics(dbName string, collName string) {
+ 	RootCoordNumEntities.DeletePartialMatch(prometheus.Labels{
+ 		databaseLabelName: dbName,
+-		collectionName:    collectionName,
++		collectionName:    collName,
+ 	})
+ 
+-	RootCoordNumEntities.DeletePartialMatch(prometheus.Labels{
++	RootCoordIndexedNumEntities.DeletePartialMatch(prometheus.Labels{
+ 		databaseLabelName: dbName,
+-		collectionName:    collectionName,
++		collectionName:    collName,
+ 	})
+ }
+```
+
+---
+
+### Incident Patch 3: `01d5eeb4` (2026-12-14)
+**Commit Message**: fix: assert split read usage in the percentile rescan test (#56856)
+
+Fixes #56855
+
+## Summary
+
+Update the final assertion in `TestPercentileReadUsageIncludesRescan` to
+compare both fields of `querymeter.ReadBytes`. The initial scan and
+candidate rescan contribute 80 data bytes and one validity byte. The
+returned percentile contributes 8 bytes. Checking both fields also
+catches misattribution that would leave the total at 89.
+
+## Verification
+
+- The reported CI failure shows the expected split, `ReadBytes{Queried:
+81, Returned: 8}`, compared against the old integer expectation.
+- `go test -tags dynamic,test -gcflags='all=-N -l' -count=1
+./internal/util/querymeter` passed locally.
+- `gofmt -d` and `git diff --check` passed. Local execution of the DQL
+test was blocked before the test body because the installed macOS native
+library lacks symbols required by master, including
+`InitAzureForceFlatNamespace`.
+
+Signed-off-by: Congqi Xia <[REDACTED_EMAIL]>
+Co-authored-by: Codex <[REDACTED_EMAIL]>
+
+**File**: `internal/proxy/dql/percentile_pipeline_test.go` (modified, +2/-1)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/agg"
+ 	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/querymeter"
+ 	"github.com/milvus-io/milvus/internal/util/reduce"
+ 	"github.com/milvus-io/milvus/internal/util/reduce/orderby"
+ 	"github.com/milvus-io/milvus/internal/views/queryclient"
+@@ -169,5 +170,5 @@ func TestPercentileReadUsageIncludesRescan(t *testing.T) {
+ 	require.True(t, legacy.lastQuery.Req.GetCollectQueryReadUsage())
+ 	require.EqualValues(t, 8, task.ReadUsage().GetValidityBits()[101])
+ 	require.Equal(t, []float64{4}, task.result.GetFieldsData()[0].GetScalars().GetDoubleData().GetData())
+-	require.EqualValues(t, 89, task.UsageBytes()) // 80 read + 1 validity + 8 response.
++	require.Equal(t, querymeter.ReadBytes{Queried: 81, Returned: 8}, task.UsageBytes())
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56870** (closed): build(deps): [hotfix-3.0.7] bump milvus-storage to 085b4ae6 (@bigsheeper)
+- **PR #56856** (2026-12-14): fix: assert split read usage in the percentile rescan test (@congqixia)
 - **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
+- **PR #56829** (closed): fix: skip empty LoadDeltaLogs admission and estimate delta only (@weiliu1031)
 - **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
-- **PR #56821** (2026-12-12): fix: score QueryView preparation for Worker QN departures (@sijie-ni-0214)
-- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
-- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
-- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
+- **PR #56822** (2026-12-14): enhance: remove the legacy read scheduler and unused QueryNode segment paths (@chyezh)
 
 ---
 
@@ -1833,27 +1653,27 @@ QueryCoord marks the old worker offline when the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. score QueryView preparation for Worker QN departures
+## X. close dialed gRPC conn when Connect RPC fails in New()
 
 **RULE**:
-When implementing operations in `docs/design-docs/design_docs/qviews/balancer_cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `client/milvusclient/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3857d27e`: score QueryView preparation for Worker QN departures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d857ae6`: close dialed gRPC conn when Connect RPC fails in New(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/qviews/balancer_cache.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/milvusclient/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The resolver publishes session availability for Balancer and ViewSync.
-QueryCoord invalidates known Worker QN sessions in the Balancer cache before
-unassigning them on deletion, relist, or replacement at the same address.
-The invalidation lasts until resolver removal and survives intervening resolver
-updates and resource-group changes for that session.
-An alive Worker QN without a group can still serve an existing UpView and is
-absent from the placement index.
+			// The dialed connection must be closed here: New() returns nil on
+			// error, so callers never get a handle to Close it and the conn
+			// (with its keepalive and reconnect goroutines) would leak.
+			_ = conn.Close()
+			c.conn = nil
+			c.service = nil
+			c.telemetryService = nil
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1863,4 +1683,4 @@ absent from the placement index.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3857d27e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d857ae6` are properly handled with clean fallback behavior.

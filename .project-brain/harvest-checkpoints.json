@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T09:47:10.479Z",
+  "last_updated": "2026-12-14T10:04:44.937Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
-      "verified_at": "2026-12-12T14:26:05.684Z",
+      "content_hash": "2ad59d896d0017753fb5fd815e257321e5f9927d1030b11f85276fb95392b099",
+      "verified_at": "2026-12-14T10:04:44.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:26:05.684Z"
+      "last_updated": "2026-12-14T10:04:44.936Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
-      "verified_at": "2026-12-10T06:51:14.790Z",
+      "content_hash": "27bafe213a6476303f522e07696920449e50d1f29d540048a7c79f42c3677a4e",
+      "verified_at": "2026-12-14T10:04:40.497Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:51:14.790Z"
+      "last_updated": "2026-12-14T10:04:40.497Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "5b7a48abf3c9804956ee3641ba9ef229fc91864fd5d456add3cae65c397f34dd",
-      "verified_at": "2026-12-13T07:33:30.917Z",
+      "content_hash": "97c64d15019b215cb51c636a95ebf20655a1ff2bdb0288e67a5f0d907448b4a9",
+      "verified_at": "2026-12-14T10:04:43.752Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:33:30.917Z"
+      "last_updated": "2026-12-14T10:04:43.752Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "f7c0c7b2994c65310731799affb388a0f7806b31165ed6d644505a80a602b24d",
-      "verified_at": "2026-12-13T10:05:26.165Z",
+      "content_hash": "4c3415c63dd4547dc87567347f5858de3b3e5212b94d1498f4e1a3f6bf5f370b",
+      "verified_at": "2026-12-14T10:04:39.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:05:26.165Z"
+      "last_updated": "2026-12-14T10:04:39.550Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "baee38acd998dc6111069ae5da5bb69ef2a71fc03d3a506265725dd0860617a7",
-      "verified_at": "2026-12-12T14:11:37.705Z",
+      "content_hash": "3ccfed2dcef9216ab503e4e77f3fd681590033239ad5a52fed9ec859a5ca13e7",
+      "verified_at": "2026-12-14T10:04:36.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T14:11:37.705Z"
+      "last_updated": "2026-12-14T10:04:36.048Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "b6502b75dcd996d577740d7caab70d21ea922f30533fa30d629833da06e0886f",
-      "verified_at": "2026-12-12T15:17:21.209Z",
+      "content_hash": "e480735bdc1e96a48f611107311ba4c0e76b65c5c3b10883186dc634dd5ba6cc",
+      "verified_at": "2026-12-14T10:04:31.690Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:17:21.209Z"
+      "last_updated": "2026-12-14T10:04:31.690Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T09:47:19.846Z",
+  "last_updated": "2026-12-14T10:04:50.988Z",
   "total_records": 4058,
   "domains": {
     "A": {
@@ -11085,8 +11085,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "e65e313a6da14f1606417e4db4c1da47c0c61396f1d25b80719865b5c41fc9e6",
-      "created_at": "2026-12-12T13:55:29.991Z"
+      "content_hash": "b3e62f6875a4902d35c382c6ac2ae9a5a3ab6122ce0f36ec3973ec521b3c8634",
+      "created_at": "2026-12-14T10:04:44.303Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -14211,8 +14211,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "8e01f300c86105f6a8573f9bd48a51df3111ed9b46708d0672cd3da0f3634f0e",
-      "created_at": "2026-12-13T10:05:27.039Z"
+      "content_hash": "a6aac85696186442798b924f439251dbbab1765dcc6a9e6e8dbfd09e6c44b046",
+      "created_at": "2026-12-14T10:04:40.148Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -18403,8 +18403,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "49ffbf8ead29fe7b9fb5fddc790b1707b1d9933cf9a7081e1a76997bbb398c50",
-      "created_at": "2026-12-12T15:17:21.890Z"
+      "content_hash": "f871d02a2eed4afbaf3d4bbb339374e05150043c419dacbdfada729e66f82487",
+      "created_at": "2026-12-14T10:04:32.316Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18412,8 +18412,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "a7e6391005780d53d88ab86d170a2833394dc9c3917e8ea3f2d48bf037c1217e",
-      "created_at": "2026-12-12T15:17:38.901Z"
+      "content_hash": "0c195b6aa6bd3067ad2737b72c13061a8c798fb0ef6221c59e243a7ead0a1d53",
+      "created_at": "2026-12-14T10:04:49.294Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -20240,8 +20240,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-research-knowledge-intelligence-facebook-sam3-core-invariants.md",
       "repository": "facebook/sam3",
-      "content_hash": "260b32f475c6fa9e888f8376db9d681dd922f5e1349572cd19cd1682eb38e941",
-      "created_at": "2026-12-12T14:26:06.124Z"
+      "content_hash": "c54061a7fd51f06681b6dc88f56b321f2ecc9f33316eed39710d6736a350d884",
+      "created_at": "2026-12-14T10:04:45.239Z"
     },
     "DOM-D-DD21AD65": {
       "record_id": "DOM-D-DD21AD65",
@@ -20291,8 +20291,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-learnings-research-knowledge-intelligence-hf-facebook-sam3-lear.md",
       "repository": "hf-facebook-sam3-learnings",
-      "content_hash": "b45cc20fde4be0549aaaa7df71846acf1af336d40f0137e5257bb52bc5d346ff",
-      "created_at": "2026-12-12T14:26:17.750Z"
+      "content_hash": "64405c6cb784c3ef08fdc706aba882bb534894a2a7d87364bce63a10959a8e0f",
+      "created_at": "2026-12-14T10:04:50.089Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -26352,8 +26352,8 @@
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "57b33ad3df29d1cb791f6e804b4a98386e0360d0d9672e516be20d4a509b077c",
-      "created_at": "2026-12-10T06:51:15.605Z"
+      "content_hash": "13f18ee17aa8581c797ceeaed1b59fa897836578985b3ba0de012371332cdad4",
+      "created_at": "2026-12-14T10:04:41.068Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants",
@@ -45413,8 +45413,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "4957f5bb64848e52365088161a729217b0f3ba8a66a12d98513841fbeec43927",
-      "created_at": "2026-12-12T14:11:38.421Z"
+      "content_hash": "d44cf5ab4dbb37fcd2f8520c89325fcfc3b20d9c11c2597e718321c9990089f3",
+      "created_at": "2026-12-14T10:04:36.623Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -45473,8 +45473,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "7690f90bbdee91599e723ca809e89b174dcdaa474eaf00e6c7b531598a079b81",
-      "created_at": "2026-12-12T14:11:43.046Z"
+      "content_hash": "cd8ed8496434a8ac43cecb59cbe80732f8ab779b3ac946f5f3178adbfc568c4c",
+      "created_at": "2026-12-14T10:04:50.988Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",

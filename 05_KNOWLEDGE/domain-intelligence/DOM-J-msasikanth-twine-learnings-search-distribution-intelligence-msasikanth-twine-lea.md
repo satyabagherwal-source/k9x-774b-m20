@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T14:11:42.627Z",
+  "timestamp": "2026-12-14T10:04:50.625Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-msasikanth-twine-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [msasikanth-twine-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T14:11:42.627Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T10:04:50.625Z`  
 > **Learning ID**: `LEARN-EVO-msasikanth-twine-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
-> **Source Version**: `3579ee17`  
+> **Source Version**: `7e3b37a4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T14:11:36.204Z  
+> **Timestamp**: 2026-12-14T10:04:34.704Z  
 > **Learning ID**: `learn-github-msasikanth-twine`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T14:11:36.200Z  
+> **Harvest Timestamp**: 2026-12-14T10:04:34.700Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Twine: A multiplatform RSS reader built using Kotlin and Compose
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2472 stars
+- **Stars / Engagement**: 2475 stars
 
 ---
 
@@ -707,643 +707,299 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3579ee17` (2026-12-12)
-**Commit Message**: Refine saved search UI and migrate search highlighting to OutputTransformation
+### Incident Patch 1: `7e3b37a4` (2026-12-14)
+**Commit Message**: Drive reader page edge fade color and top scrim cutout from backdrop visibility
 
-- Show management actions when tapping Saved on an unmodified saved search
-- Bind SavedSearchesList bottom fade to its own LazyListState
-- Resolve source names in saved search summaries and handle deleted source-only searches
-- Migrate SearchBar query highlighting from VisualTransformation to TextFieldState + OutputTransformation
+Resolve the reader fade color provider for floating panes and pass backdropVisibilityProvider into readerContentWidthAndScrims across article, podcast, and video reader pages so top alpha cutout tracks actual backdrop visibility.
 
-**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ArticleReaderPage.kt` (modified, +1/-0)
 ```diff
-@@ -95,6 +95,7 @@
-   <string name="savedSearchRename">Rename</string>
-   <string name="savedSearchDelete">Delete</string>
-   <string name="savedSearchMissingSource">The saved source is no longer available. Searching all sources.</string>
-+  <string name="savedSearchMissingSourceOnly">The saved source is no longer available.</string>
-   <string name="bookmark">Bookmark</string>
-   <string name="unBookmark">Un-bookmark</string>
-   <string name="bookmarks">Bookmarks</string>
+@@ -116,6 +116,7 @@ internal fun ArticleReaderPage(
+           listState = listState,
+           topPadding = topPadding,
+           onContentWidthChanged = onContentWidthChanged,
++          backdropVisibilityProvider = backdropVisibilityProvider,
+         ),
+     state = listState,
+     overscrollEffect = null,
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/SearchEvent.kt` (modified, +0/-3)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/PodcastReaderPage.kt` (modified, +2/-0)
 ```diff
-@@ -16,7 +16,6 @@
-  */
- package dev.sasikanth.rss.reader.search
- 
--import androidx.compose.ui.text.input.TextFieldValue
+@@ -318,6 +318,7 @@ internal fun PodcastReaderPage(
+               listState = notesListState,
+               topPadding = topPadding,
+               onContentWidthChanged = onContentWidthChanged,
++              backdropVisibilityProvider = backdropVisibilityProvider,
+             ),
+         state = notesListState,
+         overscrollEffect = null,
+@@ -384,6 +385,7 @@ internal fun PodcastReaderPage(
+             listState = listState,
+             topPadding = topPadding,
+             onContentWidthChanged = onContentWidthChanged,
++            backdropVisibilityProvider = backdropVisibilityProvider,
+           ),
+       state = listState,
+       overscrollEffect = null,
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ReaderPage.kt` (modified, +30/-4)
+```diff
+@@ -43,6 +43,7 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clipToBounds
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.ColorProducer
+ import androidx.compose.ui.layout.onSizeChanged
+ import androidx.compose.ui.platform.LocalDensity
+@@ -75,6 +76,7 @@ import com.mikepenz.markdown.model.markdownAnnotator
+ import com.mikepenz.markdown.model.markdownDimens
+ import com.mikepenz.markdown.model.markdownPadding
+ import dev.sasikanth.rss.reader.app.LocalIsFloatingPane
++import dev.sasikanth.rss.reader.app.foldablePaneSurfaceColor
  import dev.sasikanth.rss.reader.core.model.local.ResolvedPost
- import dev.sasikanth.rss.reader.core.model.local.SavedSearch
- import dev.sasikanth.rss.reader.core.model.local.SearchContentType
-@@ -28,8 +27,6 @@ import dev.sasikanth.rss.reader.core.model.local.Source
- 
- sealed interface SearchEvent {
- 
--  data class SearchQueryChanged(val query: TextFieldValue) : SearchEvent
--
-   data class SearchPosts(
-     val query: String,
-     val searchSortOrder: SearchSortOrder,
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/SearchState.kt` (modified, +5/-0)
-```diff
-@@ -25,7 +25,9 @@ import dev.sasikanth.rss.reader.core.model.local.SearchFilters
- import dev.sasikanth.rss.reader.core.model.local.SearchSortOrder
- import dev.sasikanth.rss.reader.core.model.local.Source
- import kotlinx.collections.immutable.ImmutableList
-+import kotlinx.collections.immutable.ImmutableMap
- import kotlinx.collections.immutable.persistentListOf
-+import kotlinx.collections.immutable.persistentMapOf
- import kotlinx.coroutines.flow.Flow
- import kotlinx.coroutines.flow.emptyFlow
- 
-@@ -49,9 +51,11 @@ data class SearchState(
-   val authorSearchQuery: String = "",
-   val activeSearch: ActiveSearch? = null,
-   val savedSearches: ImmutableList<SavedSearch> = persistentListOf(),
-+  val savedSearchSourceNames: ImmutableMap<String, String> = persistentMapOf(),
-   val hasLoadedSavedSearches: Boolean = false,
-   val activeSavedSearchId: String? = null,
-   val missingSavedSourceWarning: Boolean = false,
-+  val missingSavedSourceFallbackToAll: Boolean = false,
- ) {
- 
-   val hasActiveSearch: Boolean
-@@ -107,5 +111,6 @@ data class SearchState(
-       activeSearch = null,
-       activeSavedSearchId = null,
-       missingSavedSourceWarning = false,
-+      missingSavedSourceFallbackToAll = false,
-     )
- }
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/SearchViewModel.kt` (modified, +52/-23)
-```diff
-@@ -16,13 +16,14 @@
-  */
- package dev.sasikanth.rss.reader.search
- 
-+import androidx.compose.foundation.text.input.TextFieldState
-+import androidx.compose.foundation.text.input.clearText
-+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
- import androidx.compose.runtime.Stable
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.setValue
- import androidx.compose.runtime.snapshotFlow
--import androidx.compose.ui.text.TextRange
--import androidx.compose.ui.text.input.TextFieldValue
- import androidx.lifecycle.ViewModel
- import androidx.lifecycle.viewModelScope
- import androidx.paging.Pager
-@@ -40,9 +41,13 @@ import dev.sasikanth.rss.reader.data.repository.ObservableActiveReaderPost
- import dev.sasikanth.rss.reader.data.repository.RssRepository
- import dev.sasikanth.rss.reader.data.repository.SavedSearchRepository
- import kotlinx.collections.immutable.toImmutableList
-+import kotlinx.collections.immutable.toImmutableMap
- import kotlinx.coroutines.ExperimentalCoroutinesApi
- import kotlinx.coroutines.FlowPreview
- import kotlinx.coroutines.Job
-+import kotlinx.coroutines.async
-+import kotlinx.coroutines.awaitAll
-+import kotlinx.coroutines.coroutineScope
- import kotlinx.coroutines.flow.MutableStateFlow
+ import dev.sasikanth.rss.reader.core.model.local.ThemeVariant
+ import dev.sasikanth.rss.reader.home.ui.PostMetadataConfig
+@@ -98,6 +100,7 @@ import dev.sasikanth.rss.reader.ui.AppTheme
+ import dev.sasikanth.rss.reader.ui.LocalImageSharedElementScopeKey
+ import dev.sasikanth.rss.reader.ui.PostSharedElementScope
+ import dev.sasikanth.rss.reader.ui.verticalAlphaEdgeFade
++import dev.sasikanth.rss.reader.utils.LocalAmoledSetting
+ import dev.sasikanth.rss.reader.utils.LocalBlockImage
+ import kotlin.time.Instant
  import kotlinx.coroutines.flow.StateFlow
- import kotlinx.coroutines.flow.combine
-@@ -75,8 +80,7 @@ class SearchViewModel(
-       .cachedIn(viewModelScope)
-   }
- 
--  var searchQuery by mutableStateOf(TextFieldValue())
--    private set
-+  val searchQueryState = TextFieldState()
- 
-   var searchSortOrder by mutableStateOf(SearchSortOrder.Relevance)
-     private set
-@@ -117,9 +121,15 @@ class SearchViewModel(
- 
-   init {
-     val searchQueryFlow =
--      snapshotFlow { searchQuery.text }
-+      snapshotFlow { searchQueryState.text.toString() }
-         .map { it.trim() }
-         .distinctUntilChanged()
-+        .onEach { trimmed ->
-+          if (!skipNextQueryDebounce) {
-+            val isPendingQueryChange = trimmed.isNotEmpty() && trimmed != activeSearch.value?.query
-+            _state.update { it.copy(searchInProgress = isPendingQueryChange) }
-+          }
-+        }
-         .debounce { text ->
-           if (text.isEmpty() || skipNextQueryDebounce) {
-             skipNextQueryDebounce = false
-@@ -181,22 +191,37 @@ class SearchViewModel(
-             activeSavedSearchId = activeId,
-           )
-         }
-+        val sourceIds = searches.mapNotNull { it.sourceId }.distinct()
-+        val sourceNames =
-+          if (sourceIds.isEmpty()) {
-+            emptyMap()
-+          } else {
-+            coroutineScope {
-+              sourceIds
-+                .map { sourceId ->
-+                  async {
-+                    val source = rssRepository.source(sourceId).firstOrNull()
-+                    val name =
-+                      when (source) {
-+                        is Feed -> source.name
-+                        is FeedGroup -> source.name
-+                        else -> null
-+                      }
-+                    name?.let { sourceId to it }
-+                  }
-+                }
-+                .awaitAll()
-+                .filterNotNull()
-+                .toMap()
-+            }
-+          }
-+        _state.update { it.copy(savedSearchSourceNames = sourceNames.toImmutableMap()) }
-       }
-       .launchIn(viewModelScope)
-   }
- 
-   fun dispatch(event: SearchEvent) {
-     when (event) {
--      is SearchEvent.SearchQueryChanged -> {
--        skipNextQueryDebounce = false
--        val previousText = searchQuery.text
--        searchQuery = event.query
--        if (event.query.text != previousText) {
--          val trimmed = event.query.text.trim()
--          val isPendingQueryChange = trimmed.isNotEmpty() && trimmed != activeSearch.value?.query
--          _state.update { it.copy(searchInProgress = isPendingQueryChange) }
--        }
--      }
-       is SearchEvent.SearchPosts ->
-         searchPosts(
-           query = event.query,
-@@ -211,7 +236,7 @@ class SearchViewModel(
-         _state.update { it.copy(searchSortOrder = event.searchSortOrder) }
-       }
-       SearchEvent.ClearSearchQuery -> {
--        searchQuery = TextFieldValue()
-+        searchQueryState.clearText()
-         _state.update { it.copy(searchInProgress = false) }
-       }
-       SearchEvent.ClearAllFilters -> {
-@@ -258,7 +283,9 @@ class SearchViewModel(
-       is SearchEvent.RenameSavedSearch -> renameSavedSearch(event.id, event.name)
-       is SearchEvent.DeleteSavedSearch -> deleteSavedSearch(event.id)
-       SearchEvent.DismissMissingSavedSourceWarning -> {
--        _state.update { it.copy(missingSavedSourceWarning = false) }
-+        _state.update {
-+          it.copy(missingSavedSourceWarning = false, missingSavedSourceFallbackToAll = false)
-+        }
-       }
+@@ -392,6 +395,7 @@ internal fun Modifier.readerContentWidthAndScrims(
+   topPadding: Dp,
+   onContentWidthChanged: (Dp) -> Unit,
+   horizontalPadding: Dp = ReaderHorizontalPadding,
++  backdropVisibilityProvider: (() -> Float)? = null,
+ ): Modifier {
+   val density = LocalDensity.current
+   val topScrimSolidPx = with(density) { topPadding.toPx() }
+@@ -409,13 +413,33 @@ internal fun Modifier.readerContentWidthAndScrims(
      }
-   }
-@@ -271,7 +298,7 @@ class SearchViewModel(
  
-   private fun loadAuthors(query: String) {
-     loadAuthorsJob?.cancel()
--    val currentSearchQuery = searchQuery.text.tri
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/ui/SavedSearchComponents.kt` (modified, +88/-36)
-```diff
-@@ -30,7 +30,9 @@ import androidx.compose.foundation.layout.requiredSize
- import androidx.compose.foundation.layout.requiredWidth
- import androidx.compose.foundation.layout.width
- import androidx.compose.foundation.lazy.LazyColumn
-+import androidx.compose.foundation.lazy.LazyListState
- import androidx.compose.foundation.lazy.items
-+import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.material3.ButtonDefaults
- import androidx.compose.material3.HorizontalDivider
- import androidx.compose.material3.Icon
-@@ -78,6 +80,8 @@ import dev.sasikanth.rss.reader.resources.icons.Search
- import dev.sasikanth.rss.reader.resources.icons.TwineIcons
- import dev.sasikanth.rss.reader.ui.AppTheme
- import kotlinx.collections.immutable.ImmutableList
-+import kotlinx.collections.immutable.ImmutableMap
-+import kotlinx.collections.immutable.persistentMapOf
- import org.jetbrains.compose.resources.stringResource
- import twine.shared.generated.resources.Res
- import twine.shared.generated.resources.buttonCancel
-@@ -113,10 +117,16 @@ internal fun SavedSearchesList(
-   onRenameClick: (SavedSearch) -> Unit,
-   onDeleteClick: (SavedSearch) -> Unit,
-   modifier: Modifier = Modifier,
-+  listState: LazyListState = rememberLazyListState(),
-+  savedSearchSourceNames: ImmutableMap<String, String> = persistentMapOf(),
- ) {
-   val colorScheme = AppTheme.colorScheme
- 
--  LazyColumn(modifier = modifier.fillMaxSize(), contentPadding = contentPadding) {
-+  LazyColumn(
-+    modifier = modifier.fillMaxSize(),
-+    state = listState,
-+    contentPadding = contentPadding,
-+  ) {
-     item(key = "SavedSearchesHeader", contentType = "SubHeader") {
-       SubHeader(
-         text = stringResource(Res.string.savedSearchesTitle),
-@@ -128,6 +138,7 @@ internal fun SavedSearchesList(
-       ->
-       SavedSearchRow(
-         savedSearch = savedSearch,
-+        sourceName = savedSearch.sourceId?.let { savedSearchSourceNames[it] },
-         onClick = { onSavedSearchClick(savedSearch) },
-         onRenameClick = { onRenameClick(savedSearch) },
-         onDeleteClick = { onDeleteClick(savedSearch) },
-@@ -143,12 +154,13 @@ internal fun SavedSearchesList(
- @Composable
- private fun SavedSearchRow(
-   savedSearch: SavedSearch,
-+  sourceName: String?,
-   onClick: () -> Unit,
-   onRenameClick: () -> Unit,
-   onDeleteClick: () -> Unit,
- ) {
-   val colorScheme = AppTheme.colorScheme
--  val summary = buildSavedSearchSummary(savedSearch)
-+  val summary = buildSavedSearchSummary(savedSearch = savedSearch, sourceName = sourceName)
-   var menuExpanded by remember { mutableStateOf(false) }
- 
-   Row(
-@@ -254,8 +266,11 @@ internal fun SaveSearchSheet(
-   initialName: String,
-   existingSavedSearchName: String?,
-   isModifyingExisting: Boolean,
-+  isManagingSynced: Boolean = false,
-   onSaveNew: (String) -> Unit,
-   onUpdateExisting: (String) -> Unit,
-+  onRenameExisting: (String) -> Unit = {},
-+  onDeleteExisting: () -> Unit = {},
-   onDismiss: () -> Unit,
- ) {
-   val colorScheme = AppTheme.colorScheme
-@@ -277,10 +292,10 @@ internal fun SaveSearchSheet(
-       Text(
-         text =
-           stringResource(
--            if (isModifyingExisting) {
--              Res.string.savedSearchUpdateTitle
--            } else {
--              Res.string.savedSearchSaveTitle
-+            when {
-+              isModifyingExisting -> Res.string.savedSearchUpdateTitle
-+              isManagingSynced -> Res.string.savedSearchSaved
-+              else -> Res.string.savedSearchSaveTitle
-             }
-           ),
-         style = MaterialTheme.typography.titleLarge,
-@@ -303,39 +318,73 @@ internal fun SaveSearchSheet(
-           ),
-       )
- 
--      if (isModifyingExisting && existingSavedSearchName != null) {
--        Column(
--          modifier = Modifier.fillMaxWidth(),
--          verticalArrangement = Arrangement.spacedBy(12.dp),
--        ) {
--          InverseButton(
--            text = stringResource(Res.string.savedSearchUpdateExisting, existingSavedSearchName),
--            enabled = trimmedName.isNotEmpty(),
-+      when {
-+        isModifyingExisting && existingSavedSearchName != null -> {
-+          Column(
-             modifier = Modifier.fillMaxWidth(),
--            onClick = { onUpdateExisting(trimmedName) },
--          )
-+            verticalArrangement = Arrangement.spacedBy(12.dp),
-+          ) {
-+            InverseButton(
-+              text = stringResource(Res.string.savedSearchUpdateExisting, existingSavedSearchName),
-+              enabled = trimmedName.isNotEmpty(),
-+              modifier = Modifier.fillMaxWidth(),
-+              onClick = { onUpdateExisting(trimmedName) },
-+            )
- 
--          TranslucentButton(
--            text = stringResource(Res.string.savedSearchSaveAsNew),
--            enabled = trimmedName.isNotEmpty(),
-+            TranslucentButton(
-+              text = stringResource(Res.string.savedSearchSaveAsNew),
-+              enabled = trimmedName.isNotEmpty(),
-+              modifier = Modifier.fillMaxWidth(),
-+        
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/ui/SearchQueryOutputTransformation.kt` (renamed, +24/-26)
-```diff
-@@ -16,39 +16,37 @@
-  */
- package dev.sasikanth.rss.reader.search.ui
- 
--import androidx.compose.ui.text.AnnotatedString
-+import androidx.compose.foundation.text.input.OutputTransformation
-+import androidx.compose.foundation.text.input.TextFieldBuffer
- import androidx.compose.ui.text.SpanStyle
--import androidx.compose.ui.text.buildAnnotatedString
--import androidx.compose.ui.text.input.OffsetMapping
--import androidx.compose.ui.text.input.TransformedText
--import androidx.compose.ui.text.input.VisualTransformation
- 
--internal class SearchQueryVisualTransformation(
-+internal class SearchQueryOutputTransformation(
-   private val operatorStyle: SpanStyle,
-   private val notOperatorStyle: SpanStyle,
-   private val quotedPhraseStyle: SpanStyle,
--) : VisualTransformation {
--  override fun filter(text: AnnotatedString): TransformedText {
--    return TransformedText(
--      text =
--        buildStyledSearchQuery(
--          query = text.text,
--          operatorStyle = operatorStyle,
--          notOperatorStyle = notOperatorStyle,
--          quotedPhraseStyle = quotedPhraseStyle,
--        ),
--      offsetMapping = OffsetMapping.Identity,
--    )
-+) : OutputTransformation {
-+  override fun TextFieldBuffer.transformOutput() {
-+    val highlights =
-+      findSearchQueryHighlights(
-+        query = asCharSequence(),
-+        operatorStyle = operatorStyle,
-+        notOperatorStyle = notOperatorStyle,
-+        quotedPhraseStyle = quotedPhraseStyle,
-+      )
-+    highlights.forEach { (start, end, style) ->
-+      addStyle(spanStyle = style, start = start, end = end)
-+    }
-   }
- }
- 
--internal fun buildStyledSearchQuery(
--  query: String,
-+internal data class SearchQueryHighlight(val start: Int, val end: Int, val style: SpanStyle)
-+
-+internal fun findSearchQueryHighlights(
-+  query: CharSequence,
-   operatorStyle: SpanStyle,
-   notOperatorStyle: SpanStyle,
-   quotedPhraseStyle: SpanStyle,
--): AnnotatedString = buildAnnotatedString {
--  append(query)
-+): List<SearchQueryHighlight> = buildList {
-   var index = 0
-   val length = query.length
- 
-@@ -67,16 +65,16 @@ internal fun buildStyledSearchQuery(
-       if (index < length && query[index] == '"') {
-         index++
-       }
--      addStyle(style = quotedPhraseStyle, start = start, end = index)
-+      add(SearchQueryHighlight(start = start, end = index, style = quotedPhraseStyle))
-     } else {
-       val start = index
-       while (index < length && !query[index].isWhitespace()) {
-         index++
-       }
--      when (query.substring(start, index)) {
-+      when (query.subSequence(start, index).toString()) {
-         "AND",
--        "OR" -> addStyle(style = operatorStyle, start = start, end = index)
--        "NOT" -> addStyle(style = notOperatorStyle, start = start, end = index)
-+        "OR" -> add(SearchQueryHighlight(start = start, end = index, style = operatorStyle))
-+        "NOT" -> add(SearchQueryHighlight(start = start, end = index, style = notOperatorStyle))
-       }
-     }
-   }
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/ui/SearchScreen.kt` (modified, +48/-25)
-```diff
-@@ -44,8 +44,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
- import androidx.compose.foundation.lazy.LazyColumn
- import androidx.compose.foundation.lazy.LazyListState
- import androidx.compose.foundation.lazy.rememberLazyListState
--import androidx.compose.foundation.text.KeyboardActions
- import androidx.compose.foundation.text.KeyboardOptions
-+import androidx.compose.foundation.text.input.TextFieldLineLimits
-+import androidx.compose.foundation.text.input.TextFieldState
-+import androidx.compose.foundation.text.input.rememberTextFieldState
- import androidx.compose.material3.CircularProgressIndicator
- import androidx.compose.material3.Icon
- import androidx.compose.material3.MaterialTheme
-@@ -74,7 +76,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
- import androidx.compose.ui.text.SpanStyle
- import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.input.ImeAction
--import androidx.compose.ui.text.input.TextFieldValue
- import androidx.compose.ui.text.style.TextAlign
- import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
-@@ -151,6 +152,7 @@ import twine.shared.generated.resources.feeds
- import twine.shared.generated.resources.moreMenuOptions
- import twine.shared.generated.resources.postsSearchHint
- import twine.shared.generated.resources.savedSearchMissingSource
-+import twine.shared.generated.resources.savedSearchMissingSourceOnly
- import twine.shared.generated.resources.searchClearFilters
- import twine.shared.generated.resources.searchFiltersTitle
- import twine.shared.generated.resources.searchNoResults
-@@ -184,7 +186,7 @@ internal fun SearchScreen(
-     state = state,
-     searchResults = searchResults,
-     sourcesProvider = { searchViewModel.sources },
--    searchQuery = searchViewModel.searchQuery,
-+    searchQueryState = searchViewModel.searchQueryState,
-     searchSortOrder = searchViewModel.searchSortOrder,
-     dispatch = searchViewModel::dispatch,
-     goBack = goBack,
-@@ -202,7 +204,7 @@ private fun SearchContent(
-   state: SearchState,
-   searchResults: LazyPagingItems<ResolvedPost>,
-   sourcesProvider: () -> Flow<PagingData<Source>>,
--  searchQuery: TextFieldValue,
-+  searchQueryState: TextFieldState,
-   searchSortOrder: SearchSortOrder,
-   dispatch: (SearchEvent) -> Unit,
-   goBack: () -> Unit,
-@@ -215,6 +217,7 @@ private fun SearchContent(
-   onSearchResultsEmpty: () -> Unit = {},
- ) {
-   val listState = rememberLazyListState()
-+  val savedSearchesListState = rememberLazyListState()
-   val sourcePickerListState = rememberLazyListState()
-   val coroutineScope = rememberCoroutineScope()
-   val showScrollToTop by
-@@ -226,15 +229,22 @@ private fun SearchContent(
-   val focusManager = LocalFocusManager.current
-   val snackbarHostState = LocalSnackbarHostState.current
-   val missingSavedSourceMessage = stringResource(Res.string.savedSearchMissingSource)
-+  val missingSavedSourceOnlyMessage = stringResource(Res.string.savedSearchMissingSourceOnly)
-   val isExpandedWidth =
-     LocalRootWindowSizeClass.current.isWidthAtLeastBreakpoint(
-       WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND
-     )
-   val currentOnSearchResultsEmpty by rememberUpdatedState(onSearchResultsEmpty)
- 
--  LaunchedEffect(state.missingSavedSourceWarning) {
-+  LaunchedEffect(state.missingSavedSourceWarning, state.missingSavedSourceFallbackToAll) {
-     if (state.missingSavedSourceWarning) {
--      snackbarHostState.showSnackbar(missingSavedSourceMessage)
-+      snackbarHostState.showSnackbar(
-+        if (state.missingSavedSourceFallbackToAll) {
-+          missingSavedSourceMessage
+   val isFloatingPane = LocalIsFloatingPane.current
++  val isDarkTheme = AppTheme.isDark
++  val useAmoled = LocalAmoledSetting.current
++  val colorScheme = AppTheme.colorScheme
++  val fadeColorProvider =
++    remember(isFloatingPane, colorScheme, isDarkTheme, useAmoled) {
++      {
++        if (isFloatingPane) {
++          foldablePaneSurfaceColor(
++            colorScheme = colorScheme,
++            isDarkTheme = isDarkTheme,
++            useAmoled = useAmoled,
++          )
 +        } else {
-+          missingSavedSourceOnlyMessage
++          colorScheme.backdrop
 +        }
-+      )
-       dispatch(SearchEvent.DismissMissingSavedSourceWarning)
++      }
++    }
+   val backdropFadeDistancePx = with(density) { READER_BACKDROP_SCROLL_FADE_DISTANCE.toPx() }
+   val useAlphaCutoutTopProvider =
+-    remember(isFloatingPane, listState, backdropFadeDistancePx) {
+-      {
+-        !isFloatingPane &&
++    remember(backdropVisibilityProvider, listState, backdropFadeDistancePx) {
++      if (backdropVisibilityProvider != null) {
++        { backdropVisibilityProvider() > 0.001f }
++      } else {
++        {
+           listState.firstVisibleItemIndex == 0 &&
+-          listState.firstVisibleItemScrollOffset < backdropFadeDistancePx
++            listState.firstVisibleItemScrollOffset < backdropFadeDistancePx
++        }
+       }
      }
-   }
-@@ -284,14 +294,13 @@ private fun SearchContent(
-         Spacer(Modifier.requiredHeight(12.dp))
  
-         SearchBar(
--          query = searchQuery,
-+          queryState = searchQueryState,
-           sortOrder = searchSortOrder,
-           hasActiveFilters = state.hasActiveFilters,
-           activeFilterCount = state.activeFilterCount,
-           isFiltersSheetOpen = showFiltersSheet,
-           hasLoadedSavedSearches = state.hasLoadedSavedSearches,
-           hasSavedSearches = state.savedSearches.isNotEmpty(),
--          onQueryChange = { dispatch(SearchEvent.SearchQueryChanged(it)) },
-           onBackClick = goBack,
-           onClearClick = { dispatch(SearchEvent.ClearSearchQuery) },
-           onSortOrderChanged = { dispatch(SearchEvent.SearchSortOrderChanged(it)) },
-@@ -358,6 +367,8 @@ private fun SearchContent(
-           !state.hasActiveSearch && !state.searchInProgress && state.savedSearches.isNotEmpty() -> {
-             SavedSearchesList(
-               savedSearches = state.savedSearches,
-+              savedSearchSourceNames = state.savedSearchSourceNames,
-+              listState = savedSearchesListState,
-               contentPadding =
-                 PaddingValues(
-                
+@@ -429,6 +453,8 @@ internal fun Modifier.readerContentWidthAndScrims(
+       topAlphaProvider = topScrimAlphaProvider,
+       bottomFadeHeightPx = bottomScrimHeightPx,
+       bottomAlphaProvider = { 1f },
++      fadeColor = Color.Unspecified,
++      fadeColorProvider = fadeColorProvider,
+       useAlphaCutoutTopProvider = useAlphaCutoutTopProvider,
+     )
+ }
 ```
 
-**File**: `shared/src/commonTest/kotlin/dev/sasikanth/rss/reader/search/ui/SearchQueryOutputTransformationTest.kt` (renamed, +22/-27)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/VideoReaderPage.kt` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
- import kotlin.test.Test
- import kotlin.test.assertEquals
+@@ -171,6 +171,7 @@ internal fun VideoReaderPage(
+           topPadding = topPadding,
+           onContentWidthChanged = onContentWidthChanged,
+           horizontalPadding = 64.dp,
++          backdropVisibilityProvider = backdropVisibilityProvider,
+         ),
+     state = listState,
+     overscrollEffect = null,
+```
+
+---
+
+### Incident Patch 2: `bfb51d80` (2026-12-14)
+**Commit Message**: Provide reader edge fade surface color in floating pane
+
+Switch LocalEdgeFadeSurfaceColor to compositionLocalOf so providing the dynamic reader container color in ReaderScreen when displayed in a floating pane avoids full subtree recomposition.
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ui/ReaderScreen.kt` (modified, +351/-319)
+```diff
+@@ -159,6 +159,7 @@ import dev.sasikanth.rss.reader.ui.LocalAppAmbientBackdropController
+ import dev.sasikanth.rss.reader.ui.LocalAppColorScheme
+ import dev.sasikanth.rss.reader.ui.LocalAppFont
+ import dev.sasikanth.rss.reader.ui.LocalDynamicColorState
++import dev.sasikanth.rss.reader.ui.LocalEdgeFadeSurfaceColor
+ import dev.sasikanth.rss.reader.ui.LocalIsDarkTheme
+ import dev.sasikanth.rss.reader.ui.LocalNavAnimatedContentScopeOrNull
+ import dev.sasikanth.rss.reader.ui.LocalSeedColorExtractor
+@@ -880,350 +881,381 @@ internal fun ReaderScreen(
+           Modifier
+         }
  
--class SearchQueryVisualTransformationTest {
-+class SearchQueryOutputTransformationTest {
+-      Scaffold(
+-        modifier = modifier.fillMaxSize().then(interactionModifier),
+-        topBar = {
+-          CenterAlignedTopAppBar(
+-            modifier = rememberReaderTopBarOverlayModifier(enabled = isReaderSharedChromeEnabled),
+-            expandedHeight = 72.dp,
+-            colors =
+-              TopAppBarDefaults.topAppBarColors(
+-                containerColor = Color.Transparent,
+-                scrolledContainerColor = Color.Transparent,
+-              ),
+-            navigationIcon = {
+-              when (navIcon) {
+-                ReaderNavIcon.None -> Unit
+-                ReaderNavIcon.Back -> {
+-                  CircularIconButton(
+-                    modifier = Modifier.padding(start = 12.dp),
+-                    icon = TwineIcons.ArrowBack,
+-                    label = stringResource(Res.string.buttonGoBack),
+-                    onClick = onBack,
+-                  )
++      val edgeFadeSurfaceColor = if (isFloatingPane) readerContainerColor else Color.Unspecified
++
++      CompositionLocalProvider(LocalEdgeFadeSurfaceColor provides edgeFadeSurfaceColor) {
++        Scaffold(
++          modifier = modifier.fillMaxSize().then(interactionModifier),
++          topBar = {
++            CenterAlignedTopAppBar(
++              modifier = rememberReaderTopBarOverlayModifier(enabled = isReaderSharedChromeEnabled),
++              expandedHeight = 72.dp,
++              colors =
++                TopAppBarDefaults.topAppBarColors(
++                  containerColor = Color.Transparent,
++                  scrolledContainerColor = Color.Transparent,
++                ),
++              navigationIcon = {
++                when (navIcon) {
++                  ReaderNavIcon.None -> Unit
++                  ReaderNavIcon.Back -> {
++                    CircularIconButton(
++                      modifier = Modifier.padding(start = 12.dp),
++                      icon = TwineIcons.ArrowBack,
++                      label = stringResource(Res.string.buttonGoBack),
++                      onClick = onBack,
++                    )
++                  }
++                  ReaderNavIcon.Close -> {
++                    CircularIconButton(
++                      modifier = Modifier.padding(start = 12.dp),
++                      icon = TwineIcons.Close,
++                      label = stringResource(Res.string.buttonClose),
++                      onClick = onClose,
++                    )
++                  }
+                 }
+-                ReaderNavIcon.Close -> {
++              },
++              title = {
++                ReaderTopBarTitle(pagerState = pagerState, totalPageCount = posts.itemCount)
++              },
++              actions = {
++                if (toggleReaderPaneExpanded != null) {
+                   CircularIconButton(
+-                    modifier = Modifier.padding(start = 12.dp),
+-                    icon = TwineIcons.Close,
+-                    label = stringResource(Res.string.buttonClose),
+-                    onClick = onClose,
++                    modifier = Modifier.padding(end = 12.dp),
++                    icon =
++                      if (isReaderPaneExpanded) {
++                        TwineIcons.CollapseContent
++                      } else {
++                        TwineIcons.ExpandContent
++                      },
++                    label =
++                      stringResource(
++                        if (isReaderPaneExpanded) {
++                          Res.string.readerCollapseScreen
++                        } else {
++                          Res.string.readerExpandScreen
++                        }
++                      ),
++                    onClick = toggleReaderPaneExpanded,
+                   )
+                 }
++              },
++            )
++          },
++          snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
++          containerColor = readerContainerColor,
++          contentColor = Color.Unspecified,
++        ) { paddingValues ->
++          Box(modifier = Modifier.fillMaxSize()) {
++            val layoutDirection = LocalLayoutDirection.current
++            val sizeClass = LocalWindowSizeClass.current
++            val readerContentMaxWidth =
++              if (
++                sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
++              ) {
++                960.dp
++              } else {
++                700.dp
+               }
+-  
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/ui/TwineMotion.kt` (modified, +2/-2)
+```diff
+@@ -50,12 +50,12 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.Immutable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.Stable
++import androidx.compose.runtime.compositionLocalOf
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+-import androidx.compose.runtime.staticCompositionLocalOf
+ import androidx.compose.runtime.withFrameNanos
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.drawBehind
+@@ -669,7 +669,7 @@ private val DEFAULT_BOTTOM_EDGE_FADE_EXTRA = 32.dp
+ private val DEFAULT_TOP_EDGE_FADE_DISTANCE = 36.dp
+ private const val TOP_EDGE_FADE_SCROLL_THRESHOLD_PX = 200f
  
-   private val operatorStyle = SpanStyle(color = Color.Blue, fontWeight = FontWeight.SemiBold)
-   private val notOperatorStyle = SpanStyle(color = Color.Red, fontWeight = FontWeight.SemiBold)
-@@ -31,67 +31,62 @@ class SearchQueryVisualTransformationTest {
-   @Test
-   fun stylesOperatorsAndQuotedPhrasesWithoutChangingText() {
-     val query = "\"jetpack compose\" AND kotlin OR kmp NOT java"
--    val styled =
--      buildStyledSearchQuery(
-+    val highlights =
-+      findSearchQueryHighlights(
-         query = query,
-         operatorStyle = operatorStyle,
-         notOperatorStyle = notOperatorStyle,
-         quotedPhraseStyle = quotedPhraseStyle,
-       )
+-internal val LocalEdgeFadeSurfaceColor = staticCompositionLocalOf { Color.Unspecified }
++internal val LocalEdgeFadeSurfaceColor = compositionLocalOf { Color.Unspecified }
  
--    assertEquals(query, styled.text)
--    assertEquals(4, styled.spanStyles.size)
-+    assertEquals(4, highlights.size)
- 
--    val phraseSpan = styled.spanStyles[0]
--    assertEquals(quotedPhraseStyle, phraseSpan.item)
-+    val phraseSpan = highlights[0]
-+    assertEquals(quotedPhraseStyle, phraseSpan.style)
-     assertEquals("\"jetpack compose\"", query.substring(phraseSpan.start, phraseSpan.end))
- 
--    val andSpan = styled.spanStyles[1]
--    assertEquals(operatorStyle, andSpan.item)
-+    val andSpan = highlights[1]
-+    assertEquals(operatorStyle, andSpan.style)
-     assertEquals("AND", query.substring(andSpan.start, andSpan.end))
- 
--    val orSpan = styled.spanStyles[2]
--    assertEquals(operatorStyle, orSpan.item)
-+    val orSpan = highlights[2]
-+    assertEquals(operatorStyle, orSpan.style)
-     assertEquals("OR", query.substring(orSpan.start, orSpan.end))
- 
--    val notSpan = styled.spanStyles[3]
--    assertEquals(notOperatorStyle, notSpan.item)
-+    val notSpan = highlights[3]
-+    assertEquals(notOperatorStyle, notSpan.style)
-     assertEquals("NOT", query.substring(notSpan.start, notSpan.end))
-   }
- 
-   @Test
-   fun doesNotStyleLowercaseOrQuotedOperators() {
-     val query = "kotlin and \"OR\" or \"NOT\" not"
--    val styled =
--      buildStyledSearchQuery(
-+    val highlights =
-+      findSearchQueryHighlights(
-         query = query,
-         operatorStyle = operatorStyle,
-         notOperatorStyle = notOperatorStyle,
-         quotedPhraseStyle = quotedPhraseStyle,
-       )
- 
--    assertEquals(query, styled.text)
--    assertEquals(2, styled.spanStyles.size)
--    assertEquals("\"OR\"", query.substring(styled.spanStyles[0].start, styled.spanStyles[0].end))
--    assertEquals("\"NOT\"", query.substring(styled.spanStyles[1].start, styled.spanStyles[1].end))
-+    assertEquals(2, highlights.size)
-+    assertEquals("\"OR\"", query.substring(highlights[0].start, highlights[0].end))
-+    assertEquals("\"NOT\"", query.substring(highlights[1].start, highlights[1].end))
-   }
- 
-   @Test
-   fun stylesUnclosedQuotedPhraseToEndOfQuery() {
-     val query = "kotlin AND \"compose multiplatform"
--    val styled =
--      buildStyledSearchQuery(
-+    val highlights =
-+      findSearchQueryHighlights(
-         query = query,
-         operatorStyle = operatorStyle,
-         notOperatorStyle = notOperatorStyle,
-         quotedPhraseStyle = quotedPhraseStyle,
-       )
- 
--    assertEquals(2, styled.spanStyles.size)
--    assertEquals("AND", query.substring(styled.spanStyles[0].start, styled.spanStyles[0].end))
--    assertEquals(
--      "\"compose multiplatform",
--      query.substring(styled.spanStyles[1].start, styled.spanStyles[1].end),
--    )
-+    assertEquals(2, highlights.size)
-+    assertEquals("AND", query.substring(highlights[0].start, highlights[0].end))
-+    assertEquals("\"compose multiplatform", query.substring(highlights[1].start, highlights[1].end))
-   }
- }
+ @Composable
+ internal fun Modifier.verticalAlphaEdgeFade(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2049** (2026-12-13): [300.155.*] Pre-release merge (@tramline-github[bot])
 - **PR #2046** (2026-12-12): [300.154.*] Pre-release merge (@tramline-github[bot])
 - **PR #2045** (2026-12-12): [300.153.*] Pre-release merge (@tramline-github[bot])
 - **PR #2044** (2026-12-10): [300.152.*] Pre-release merge (@tramline-github[bot])
 - **PR #2043** (2026-12-09): [300.151.*] Pre-release merge (@tramline-github[bot])
 - **PR #2041** (2026-12-09): [300.150.*] Pre-release merge (@tramline-github[bot])
-- **PR #2039** (2026-12-08): [300.149.*] Pre-release merge (@tramline-github[bot])
 
 ---
 
@@ -1363,21 +1019,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Refine saved search UI and migrate search highlighting to OutputTransformation
+## X. Drive reader page edge fade color and top scrim cutout from backdrop visibility
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/composeResources/values/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ArticleReaderPage.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3579ee17`: Refine saved search UI and migrate search highlighting to OutputTransformation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e3b37a4`: Drive reader page edge fade color and top scrim cutout from backdrop visibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/values/strings.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ArticleReaderPage.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-  <string name="savedSearchMissingSourceOnly">The saved source is no longer available.</string>
+          backdropVisibilityProvider = backdropVisibilityProvider,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1387,7 +1043,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3579ee17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e3b37a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

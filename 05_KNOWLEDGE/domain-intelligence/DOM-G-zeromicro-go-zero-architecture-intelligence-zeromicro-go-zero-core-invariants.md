@@ -4,24 +4,24 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "0edc0437",
+  "source_version": "9464a91a",
   "license": "MIT",
-  "timestamp": "2026-12-13T10:05:26.630Z",
+  "timestamp": "2026-12-14T10:04:39.876Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `0edc0437`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T10:05:26.630Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `9464a91a`).  
+> **License**: MIT | **Timestamp**: `2026-12-14T10:04:39.876Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeromicro/go-zero:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:05:24.156Z  
+> **Harvest Timestamp**: 2026-12-14T10:04:38.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33466 stars
+- **Stars / Engagement**: 33467 stars
 
 ---
 
@@ -1319,386 +1319,191 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0edc0437` (2026-12-13)
-**Commit Message**: fix(gateway): drop hop-by-hop headers from proxied responses (#5911)
+### Incident Patch 1: `9464a91a` (2026-12-13)
+**Commit Message**: fix(mapping): preserve range option when optional=<dep> (#5870)
 
+Co-authored-by: Amir Zare <[REDACTED_EMAIL]>
 Co-authored-by: kevin <[REDACTED_EMAIL]>
 
-**File**: `gateway/headers.go` (added, +57/-0)
+**File**: `core/mapping/fieldoptions.go` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,57 @@
-+package gateway
-+
-+import (
-+	"net/http"
-+	"strings"
-+)
-+
-+// hopByHopHeaders are the connection-specific header fields that only apply to
-+// a single connection, so a proxy must not forward them, see
-+// https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1
-+var hopByHopHeaders = []string{
-+	"Connection",
-+	"Proxy-Connection",
-+	"Keep-Alive",
-+	"Proxy-Authenticate",
-+	"Proxy-Authorization",
-+	"TE",
-+	"Trailer",
-+	"Transfer-Encoding",
-+	"Upgrade",
-+}
-+
-+// copyResponseHeaders copies the headers of the upstream response to the
-+// client, leaving out the connection-specific ones. The client only talks to
-+// the gateway, so "Keep-Alive" or "Proxy-Authenticate" of the upstream would
-+// describe a connection it does not have.
-+func copyResponseHeaders(dst, src http.Header) {
-+	connectionHeaders := make(map[string]struct{})
-+	for _, value := range src.Values("Connection") {
-+		for option := range strings.SplitSeq(value, ",") {
-+			if option = strings.TrimSpace(option); len(option) > 0 {
-+				connectionHeaders[http.CanonicalHeaderKey(option)] = struct{}{}
-+			}
-+		}
-+	}
-+
-+	for key, values := range src {
-+		_, connectionSpecific := connectionHeaders[http.CanonicalHeaderKey(key)]
-+		if connectionSpecific || isHopByHopHeader(key) {
-+			continue
-+		}
-+
-+		for _, value := range values {
-+			dst.Add(key, value)
-+		}
-+	}
-+}
-+
-+func isHopByHopHeader(key string) bool {
-+	for _, hopByHop := range hopByHopHeaders {
-+		if strings.EqualFold(key, hopByHop) {
-+			return true
-+		}
-+	}
-+
-+	return false
-+}
+@@ -103,10 +103,12 @@ func (o *fieldOptions) toOptionsWithContext(key string, m Valuer, fullName strin
+ 	}
+ 
+ 	return &fieldOptionsWithContext{
++		Inherit:    o.Inherit,
+ 		FromString: o.FromString,
+ 		Optional:   optional,
+ 		Options:    o.Options,
+ 		Default:    o.Default,
+ 		EnvVar:     o.EnvVar,
++		Range:      o.Range,
+ 	}, nil
+ }
 ```
 
-**File**: `gateway/headers_test.go` (added, +88/-0)
+**File**: `core/mapping/optional_dep_range_test.go` (added, +74/-0)
 ```diff
-@@ -0,0 +1,88 @@
-+package gateway
+@@ -0,0 +1,74 @@
++package mapping
 +
 +import (
-+	"net/http"
-+	"net/http/httptest"
 +	"testing"
 +
 +	"github.com/stretchr/testify/assert"
 +)
 +
-+func TestCopyResponseHeadersDropsHopByHop(t *testing.T) {
-+	src := http.Header{}
-+	src.Set("Content-Type", "text/csv")
-+	src.Set("X-Request-Id", "abc")
-+	src.Add("Connection", "keep-alive, x-UPSTREAM-Hop")
-+	src.Add("Connection", " X-Second-Hop ")
-+	src.Set("X-Upstream-Hop", "upstream-only")
-+	src.Set("X-Second-Hop", "upstream-only")
-+	src.Set("Keep-Alive", "timeout=5")
-+	src.Set("Proxy-Authenticate", "Basic realm=upstream")
-+	src.Set("Proxy-Authorization", "Basic dXNlcjpwYXNz")
-+	src.Set("Upgrade", "h2c")
-+	src.Set("TE", "trailers")
-+	src.Set("Trailer", "X-Checksum")
-+	src.Set("Transfer-Encoding", "chunked")
-+	src.Set("Proxy-Connection", "keep-alive")
-+
-+	dst := http.Header{}
-+	dst.Set("X-Second-Hop", "gateway")
-+	copyResponseHeaders(dst, src)
-+
-+	assert.Equal(t, "text/csv", dst.Get("Content-Type"))
-+	assert.Equal(t, "abc", dst.Get("X-Request-Id"))
-+	assert.Equal(t, []string{"gateway"}, dst.Values("X-Second-Hop"))
-+	for _, key := range []string{
-+		"Connection", "Keep-Alive", "Proxy-Authenticate", "Proxy-Authorization",
-+		"Upgrade", "TE", "Trailer", "Transfer-Encoding", "Proxy-Connection", "X-Upstream-Hop",
-+	} {
-+		assert.Empty(t, dst.Values(key), key)
++func TestUnmarshalOptionalDepKeepsRange(t *testing.T) {
++	type config struct {
++		Dep string `json:"dep,optional"`
++		X   int    `json:"x,optional=dep,range=[1:10]"`
 +	}
-+}
-+
-+func TestCopyResponseHeadersKeepsEveryValue(t *testing.T) {
-+	src := http.Header{}
-+	src.Add("Set-Cookie", "a=1")
-+	src.Add("Set-Cookie", "b=2")
-+
-+	dst := http.Header{}
-+	copyResponseHeaders(dst, src)
-+
-+	assert.Equal(t, []string{"a=1", "b=2"}, dst.Values("Set-Cookie"))
-+}
-+
-+func TestHttpToHttpDropsHopByHopResponseHeaders(t *testing.T) {
-+	upstream := httptest.NewServer(http.HandlerFunc(
-+		func(w http.ResponseWriter, _ *http.Request) {
-+			w.Header().Set("Content-Type", "text/plain")
-+			w.Header().Set("X-Request-Id", "abc")
-+			w.Header().Set("Connection", "keep-alive, x-upstream-hop")
-+			w.Header().Set("X-Upstream-Hop", "upstream-only")
-+			w.Header().Set("Keep-Alive", "timeout=5")
-+			w.Header().Set("Proxy-Authenticate", "Basic realm=upstream")
-+			w.Header().Set("Upgrade", "h2c")
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write([]byte("body"))
-+		}))
-+	defer upstream.Close()
-+
-+	handler := new(Server).buildHttpHandler(&HttpClientConf{
-+		Target: upstream.Listener.Addr().String(),
-+	})
-+
-+	w := httptest.NewRecorder()
-+	r := httptest.NewRequest(http.MethodGet, "/test", nil)
-+	handler.ServeHTTP(w, r)
-+
-+	resp := w.Result()
-+	defer resp.Body.Close()
-+
-+	assert.Equal(t, http.StatusOK, resp.StatusCode)
-+	assert.Equal(t, "text/plain", resp.Header.Get("Content-Type"))
-+	assert.Equal(t, "abc", resp.Header.Get("X-Request-Id"))
-+	// The client keeps its connection to the gateway, not to the upstream.
-+	for _, key := range []string{"Connection", "Keep-Alive", "Proxy-Authenticate", "Upgrade", "X-Upstream-Hop"} {
-+		assert.Empty(t, resp.Header.Values(key), key)
-+	}
-+	assert.Equal(t, "body", w.Body.String())
-+}
-```
-
-**File**: `gateway/server.go` (modified, +1/-5)
-```diff
-@@ -207,11 +207,7 @@ func (s *Server) buildHttpHandler(target *HttpClientConf) http.HandlerFunc {
- 		}
- 		defer resp.Body.Close()
- 
--		for key, values := range resp.Header {
--			for _, value := range values {
--				w.Header().Add(key, value)
--			}
--		}
-+		copyResponseHeaders(w.Header(), resp.Header)
- 
- 		w.WriteHeader(resp.StatusCode)
- 		if _, err = io.Copy(w, resp.Body); err != nil {
-```
-
----
-
-### Incident Patch 2: `a4b41763` (2026-12-13)
-**Commit Message**: fix(goctl): allow multiple hyphens in API prefixes (#5917)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `tools/goctl/pkg/parser/api/parser/analyzer_test.go` (modified, +31/-0)
-```diff
-@@ -109,6 +109,37 @@ func Test_Parse(t *testing.T) {
- 	)
- }
- 
-+func TestParsePrefixWithMultipleHyphens(t *testing.T) {
-+	const api = `syntax = "v1"
-+
-+@server (
-+	prefix: %s
-+)
-+service demo-api {
-+	@handler PingHandler
-+	get /ping
-+}
-+`
-+	for _, prefix := range []string{
-+		"/second-certification-audit",
-+		"/agent/second-certification-audit",
-+		"agent/second-certification-audit",
-+		"second-certification-audit/agent",
-+	} {
-+		t.Run(prefix, func(t *testing.T) {
-+			apiSpec, err := Parse("demo.api", fmt.Sprintf(api, prefix))
-+			if !assert.NoError(t, err) {
-+				return
-+			}
-+
-+			routes := apiSpec.Service.JoinPrefix().Routes()
-+			if assert.Len(t, routes, 1) {
-+				assert.Equal(t, "/"+strings.TrimPrefix(prefix, "/")+"/ping", routes[0].Path)
-+			}
-+		})
-+	}
-+}
-+
- func TestParse_importedGroupOrderIsStable(t *testing.T) {
- 	dir := t.TempDir()
- 	for i, prefix := range []string{"/s1", "/s2", "/s3", "/s4"} {
-```
-
-**File**: `tools/goctl/pkg/parser/api/parser/parser.go` (modified, +2/-8)
-```diff
-@@ -1177,7 +1177,7 @@ func (p *Parser) parseAtServerKVExpression() *ast.KVExpr {
- 		}
- 
- 		pathText += p.curTok.Text
--		if p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
-+		for p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
- 			if !p.nextToken() {
- 				return nil
- 			}
-@@ -1285,12 +1285,6 @@ func (p *Parser) parseAtServerKVExpression() *ast.KVExpr {
- 					break
- 				}
- 			}
--
--			valueTok.Type = token.PATH
--			node := ast.NewTokenNode(valueTok)
--			node.SetLeadingCommentGroup(leadingCommentGroup)
--			expr.Value = node
--			return expr
- 		}
- 	}
- 
-@@ -1317,7 +1311,7 @@ func (p *Parser) parseAtServerKVExpression() *ast.KVExpr {
- 			}
- 
- 			pathText += p.curTok.Text
--			if p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
-+			for p.peekTokenIs(token.SUB) && p.curTokenIs(token.IDENT) { //  parse abc-efg format
- 				if !p.nextToken() {
- 					return nil
- 				}
-```
-
----
-
-### Incident Patch 3: `929f26de` (2026-12-13)
-**Commit Message**: fix(mapping): reject NaN in range validation (#5930)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/mapping/unmarshaler_test.go` (modified, +59/-0)
-```diff
-@@ -4061,6 +4061,65 @@ func TestUnmarshalNumberRangeFloatOutOfRange(t *testing.T) {
- 	}, &in4))
- }
- 
-+func TestUnmarshalNumberRangeFloatNaN(t *testing.T) {
-+	type formReq struct {
-+		Ratio float64 `form:"ratio,range=[0:1]"`
-+	}
-+	type pathReq struct {
-+		Ratio float64 `path:"ratio,range=[0:1]"`
-+	}
-+	type jsonReq struct {
-+		Ratio float64 `json:"ratio,string,range=[0:1]"`
-+	}
-+
-+	formUnmarshaler := NewUnmarshaler("form", WithStringValues(), WithOpaqueKeys(), WithFromArray())
-+	pathUnmarshaler := NewUnmarshaler("path", WithStringValues(), WithOpaqueKeys())
 +
 +	tests := []struct {
-+		value   string
++		name    string
++		input   string
 +		wantErr bool
 +	}{
-+		{value: "0.5"},
-+		{value: "2", wantErr: true},
-+		{value: "Inf", wantErr: true},
-+		{value: "-Inf", wantErr: true},
-+		{value: "NaN", wantErr: true},
-+		{value: "nan", wantErr: true},
++		{
++			name:  "x in range",
++			input: `{"dep":"yes","x":5}`,
++		},
++		{
++			name:    "x above range",
++			input:   `{"dep":"yes","x":100}`,
++			wantErr: true,
++		},
++		{
++			name:    "x below range",
++			input:   `{"dep":"yes","x":0}`,
++			wantErr: true,
++		},
++		{
++			name:  "both absent",
++			input: `{}`,
++		},
 +	}
 +
 +	for _, test := range tests {
-+		t.Run(test.value, func(t *testing.T) {
-+			var f formReq
-+			err := formUnmarshaler.Unmarshal(map[string]any{
-+				"ratio": []string{test.value},
-+			}, &f)
++		t.Run(test.name, func(t *testing.T) {
++			var v config
++			err := UnmarshalJsonBytes([]byte(test.input), &v)
 +			if test.wantErr {
-+				assert.ErrorIs(t, err, errNumberRange, "form")
++				assert.ErrorIs(t, err, errNumberRange)
 +			} else {
-+				assert.NoError(t, err, "form")
-+			}
-+
-+			var p pathReq
-+			err = pathUnmarshaler.Unmarshal(map[string]any{
-+				"ratio": test.value,
-+			}, &p)
-+			if test.wantErr {
-+				assert.ErrorIs(t, err, errNumberRange, "path")
-+			} else {
-+				assert.NoError(t, err, "path")
-+			}
-+
-+			var j jsonReq
-+			err = UnmarshalJsonBytes([]byte(`{"ratio":"`+test.value+`"}`), &j)
-+			if test.wantErr {
-+				assert.ErrorIs(t, err, errNumberRange, "json")
-+			} else {
-+				assert.NoError(t, err, "json")
++				assert.NoError(t, err)
 +			}
 +		})
 +	}
 +}
 +
- func TestUnmarshalRangeError(t *testing.T) {
- 	type inner1 struct {
- 		Value int `key:",range="`
-```
-
-**File**: `core/mapping/utils.go` (modified, +5/-0)
-```diff
-@@ -632,6 +632,11 @@ func validateNumberRange(fv float64, nr *numberRange) error {
- 		return nil
- 	}
- 
-+	// NaN is not comparable, so it can't be within any range.
-+	if math.IsNaN(fv) {
-+		return errNumberRange
++func TestUnmarshalOptionalDepKeepsInherit(t *testing.T) {
++	type endpoint struct {
++		Host string `json:"host"`
++		Port int    `json:"port"`
++	}
++	type service struct {
++		Dep      string   `json:"dep,optional"`
++		Endpoint endpoint `json:"endpoint,optional=dep,inherit"`
++	}
++	var cfg struct {
++		Endpoint endpoint `json:"endpoint"`
++		Service  service  `json:"service"`
 +	}
 +
- 	if (nr.leftInclude && fv < nr.left) || (!nr.leftInclude && fv <= nr.left) {
- 		return errNumberRange
- 	}
++	input := []byte(`{
++		"endpoint": {"host": "localhost", "port": 8080},
++		"service": {"dep": "yes", "endpoint": {"port": 8888}}
++	}`)
++	if assert.NoError(t, UnmarshalJsonBytes(input, &cfg)) {
++		assert.Equal(t, endpoint{Host: "localhost", Port: 8888}, cfg.Service.Endpoint)
++	}
++}
 ```
 
-**File**: `core/mapping/utils_test.go` (modified, +10/-0)
+---
+
+### Incident Patch 2: `bc93f3aa` (2026-12-13)
+**Commit Message**: fix(goctl): preserve other cached template repositories (#5898)
+
+**File**: `tools/goctl/util/git.go` (modified, +0/-1)
 ```diff
-@@ -1,6 +1,7 @@
- package mapping
+@@ -17,7 +17,6 @@ func CloneIntoGitHome(url, branch string) (dir string, err error) {
+ 	if err != nil {
+ 		return "", err
+ 	}
+-	os.RemoveAll(gitHome)
+ 	ext := filepath.Ext(url)
+ 	repo := strings.TrimSuffix(filepath.Base(url), ext)
+ 	dir = filepath.Join(gitHome, repo)
+```
+
+---
+
+### Incident Patch 3: `c2726c40` (2026-12-13)
+**Commit Message**: fix(httpx): accept case-insensitive JSON content types (#5844)
+
+**File**: `rest/httpx/requests.go` (modified, +1/-1)
+```diff
+@@ -149,5 +149,5 @@ func getValidator() Validator {
+ }
  
- import (
-+	"math"
- 	"reflect"
- 	"testing"
+ func withJsonBody(r *http.Request) bool {
+-	return r.ContentLength > 0 && strings.Contains(r.Header.Get(header.ContentType), header.ApplicationJson)
++	return r.ContentLength > 0 && strings.Contains(strings.ToLower(r.Header.Get(header.ContentType)), header.ApplicationJson)
+ }
+```
+
+**File**: `rest/httpx/requests_test.go` (modified, +41/-0)
+```diff
+@@ -16,6 +16,47 @@ import (
+ 	"github.com/zeromicro/go-zero/rest/pathvar"
+ )
  
-@@ -311,6 +312,15 @@ func TestValidateValueRange(t *testing.T) {
- 		assert.NoError(t, validateNumberRange(1.2, nil))
- 	})
- 
-+	t.Run("nan number range", func(t *testing.T) {
-+		assert.ErrorIs(t, validateNumberRange(math.NaN(), &numberRange{
-+			left:         0,
-+			leftInclude:  true,
-+			right:        1,
-+			rightInclude: true,
-+		}), errNumberRange)
-+	})
++func TestParseJsonContentTypeCase(t *testing.T) {
++	for _, contentType := range []string{
++		"application/json",
++		"APPLICATION/JSON",
++		"Application/Json",
++		"application/JSON; charset=utf-8",
++		"Application/Json; Charset=UTF-8",
++	} {
++		t.Run(contentType, func(t *testing.T) {
++			type payload struct {
++				Name string `json:"name"`
++				Age  int    `json:"age"`
++			}
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				var v payload
++				if err := Parse(r, &v); err != nil {
++					http.Error(w, err.Error(), http.StatusBadRequest)
++					return
++				}
++				if err := json.NewEncoder(w).Encode(v); err != nil {
++					t.Error(err)
++				}
++			}))
++			defer server.Close()
 +
- 	t.Run("bad float", func(t *testing.T) {
- 		assert.Error(t, validateValueRange("a", &fieldOptionsWithContext{
- 			Range: &numberRange{},
++			resp, err := server.Client().Post(server.URL, contentType,
++				strings.NewReader(`{"name":"hello","age":18}`))
++			if !assert.NoError(t, err) {
++				return
++			}
++			defer resp.Body.Close()
++			if !assert.Equal(t, http.StatusOK, resp.StatusCode) {
++				return
++			}
++			var got payload
++			assert.NoError(t, json.NewDecoder(resp.Body).Decode(&got))
++			assert.Equal(t, payload{Name: "hello", Age: 18}, got)
++		})
++	}
++}
++
+ func TestParseForm(t *testing.T) {
+ 	t.Run("slice", func(t *testing.T) {
+ 		var v struct {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1727,59 +1532,22 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway): drop hop-by-hop headers from proxied responses
+## X. mapping): preserve range option when optional=<dep>
 
 **RULE**:
-When implementing operations in `gateway/headers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/mapping/fieldoptions.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0edc0437`: gateway): drop hop-by-hop headers from proxied responses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9464a91a`: mapping): preserve range option when optional=<dep>. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `gateway/headers.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mapping/fieldoptions.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package gateway
-
-import (
-	"net/http"
-	"strings"
-)
-
-// hopByHopHeaders are the connection-specific header fields that only apply to
-// a single connection, so a proxy must not forward them, see
-// https://www.rfc-editor.org/rfc/rfc9110#section-7.6.1
-var hopByHopHeaders = []string{
-	"Connection",
-	"Proxy-Connection",
-	"Keep-Alive",
-	"Proxy-Authenticate",
-	"Proxy-Authorization",
-	"TE",
-	"Trailer",
-	"Transfer-Encoding",
-	"Upgrade",
-}
-
-// copyResponseHeaders copies the headers of the upstream response to the
-// client, leaving out the connection-specific ones. The client only talks to
-// the gateway, so "Keep-Alive" or "Proxy-Authenticate" of the upstream would
-// describe a connection it does not have.
-func copyResponseHeaders(dst, src http.Header) {
-	connectionHeaders := make(map[string]struct{})
-	for _, value := range src.Values("Connection") {
-		for option := range strings.SplitSeq(value, ",") {
-			if option = strings.TrimSpace(option); len(option) > 0 {
-				connectionHeaders[http.CanonicalHeaderKey(option)] = struct{}{}
-			}
-		}
-	}
-
-	for key, values := range src {
-		_, connectionSpecific := connectionHeaders[http.CanonicalHeaderKey(key)]
-		if connectionSpecific || isHopByHopHeader
+		Inherit:    o.Inherit,
+		Range:      o.Range,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1789,7 +1557,7 @@ func copyResponseHeaders(dst, src http.Header) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0edc0437` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9464a91a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
