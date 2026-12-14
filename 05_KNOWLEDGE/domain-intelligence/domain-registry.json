@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T05:41:36.262Z",
+  "last_updated": "2026-12-14T05:55:18.363Z",
   "total_records": 4036,
   "domains": {
     "A": {
@@ -10769,8 +10769,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4815beb10ef861df9f3307826330980985ffa7b1eee9b495e59a57004d58fdb4",
-      "created_at": "2026-12-14T05:27:09.294Z"
+      "content_hash": "c87bb07b6059e89b4e194f0effb06291a3f224fbd037db5aec8b8e923c5f3503",
+      "created_at": "2026-12-14T05:55:18.363Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13427,8 +13427,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "731242709a734d43427735727612cda4f4406ded0e708a04886306faaa44f33d",
-      "created_at": "2026-12-14T04:12:36.825Z"
+      "content_hash": "702593d7d3653d4b57953da08337f3a4a450dd007025bf74c0131cf0264e97c4",
+      "created_at": "2026-12-14T05:55:16.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18804,8 +18804,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-research-knowledge-intelligence-google-embeddinggemma.md",
       "repository": "google/embeddinggemma-2",
-      "content_hash": "2c6ae287121166aa1b2a81c7bad15a73470f3944670725e1dad2845b894c42bb",
-      "created_at": "2026-12-12T10:30:25.290Z"
+      "content_hash": "436cb581a3c6ed7e699c879a3a699d3fac793dee0d88e20a562eeef3598ebaa4",
+      "created_at": "2026-12-14T05:55:02.832Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants",
@@ -18891,8 +18891,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-learnings-research-knowledge-intelligence-hf-google-e.md",
       "repository": "hf-google-embeddinggemma-2-learnings",
-      "content_hash": "13e4e97719ba9967e05f8498cc07566666a5fb729fde30b800cf53e27068f6c4",
-      "created_at": "2026-12-12T10:30:46.806Z"
+      "content_hash": "7d23be377f5c671fb5b1ca0fc70ae0885560151e8a5655616f980c6b441f8ef4",
+      "created_at": "2026-12-14T05:55:14.430Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari",

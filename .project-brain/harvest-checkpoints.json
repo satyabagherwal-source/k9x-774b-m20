@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T05:40:44.532Z",
+  "last_updated": "2026-12-14T05:55:02.436Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -830,14 +830,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
-      "content_hash": "b6856200dc6de2d3c2a5db804ddb19cbc18dd765824b19a56359b7152fa64775",
-      "verified_at": "2026-12-12T10:30:24.936Z",
+      "content_hash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
+      "verified_at": "2026-12-14T05:55:02.435Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:30:24.936Z"
+      "last_updated": "2026-12-14T05:55:02.435Z"
     },
     "unsloth/embeddinggemma-2-GGUF": {
       "repository": "unsloth/embeddinggemma-2-GGUF",

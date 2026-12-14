@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T05:41:36.703Z",
+  "last_updated": "2026-12-14T05:55:18.793Z",
   "total_verified_learnings": 9312,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4815beb10ef861df9f3307826330980985ffa7b1eee9b495e59a57004d58fdb4",
+      "content_hash": "c87bb07b6059e89b4e194f0effb06291a3f224fbd037db5aec8b8e923c5f3503",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:27:09.294Z"
+      "persisted_at": "2026-12-14T05:55:18.363Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b66e3c369033cb614e98841c5b627ab548b8eb99ec20d8b1ec8722997d265d42",
+      "content_hash": "16a77619805808930f79a764dfd4af8111a6cdfc38f168c6ce3ab2882c2aeac2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:27:09.577Z"
+      "persisted_at": "2026-12-14T05:55:18.793Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221974,9 +221974,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "731242709a734d43427735727612cda4f4406ded0e708a04886306faaa44f33d",
+      "content_hash": "702593d7d3653d4b57953da08337f3a4a450dd007025bf74c0131cf0264e97c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:12:36.825Z"
+      "persisted_at": "2026-12-14T05:55:16.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221986,9 +221986,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "672a73b528cc927552665a5e3813630965cce8b57e5b4ab8f604430cc9f2cf61",
+      "content_hash": "1dbf61bd08600f3cc6f9e0d79a51b3f13194665fc3222ec9d87c87a8df07d8ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:12:37.128Z"
+      "persisted_at": "2026-12-14T05:55:16.503Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -243005,7 +243005,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "b6856200dc6de2d3c2a5db804ddb19cbc18dd765824b19a56359b7152fa64775",
+      "content_hash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "promoted_rules": [
@@ -243030,7 +243030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:30:24.567Z",
+      "verified_at": "2026-12-14T05:55:01.937Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243047,9 +243047,9 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "repository": "google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "2c6ae287121166aa1b2a81c7bad15a73470f3944670725e1dad2845b894c42bb",
+      "content_hash": "436cb581a3c6ed7e699c879a3a699d3fac793dee0d88e20a562eeef3598ebaa4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T10:30:25.290Z"
+      "persisted_at": "2026-12-14T05:55:02.832Z"
     },
     "learn-github-astral-sh-uv": {
       "learning_id": "learn-github-astral-sh-uv",
@@ -243584,9 +243584,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "repository": "hf-google-embeddinggemma-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "13e4e97719ba9967e05f8498cc07566666a5fb729fde30b800cf53e27068f6c4",
+      "content_hash": "7d23be377f5c671fb5b1ca0fc70ae0885560151e8a5655616f980c6b441f8ef4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T10:30:46.806Z"
+      "persisted_at": "2026-12-14T05:55:14.430Z"
     },
     "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set": {
       "item_id": "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set",
@@ -476425,13 +476425,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-B80B-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z8LG-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "aafa7b708c875a980e2daf802cded5eea8d0acfd3f7e331c9a2a6ab46392aeda",
+      "content_hash": "56e368f10c83b4c45dc0eeb618a09f0d7e225fbbb2e9a980ea6d7283b5de5a2f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T04:12:36.299Z"
+      "persisted_at": "2026-12-14T05:55:15.653Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -492319,13 +492319,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z369-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAD4-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "81d42db0654d396282ca89cb491e6f6769e95df9c3a3a34932c356d492b6ba77",
+      "content_hash": "370e9d4535f6b7db5390420c9d288052836886107ffd5d8de3e6213730eff8a8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T05:27:09.012Z"
+      "persisted_at": "2026-12-14T05:55:17.948Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",

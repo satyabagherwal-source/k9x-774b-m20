@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "b6856200dc6de2d3c2a5db804ddb19cbc18dd765824b19a56359b7152fa64775",
-    "lastHarvestedAt": "2026-12-12T10:30:24.926Z",
+    "contentHash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
+    "lastHarvestedAt": "2026-12-14T05:55:02.424Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {

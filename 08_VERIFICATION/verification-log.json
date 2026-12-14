@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-KFOU",
-    "timestamp": "2026-12-12T02:24:27.246Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "9ad3cedf61ef16ce2487b0628b52abde3753bbff650410301d8c8407949907b0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-YMN9",
     "timestamp": "2026-12-12T02:35:29.445Z",
     "repository": "stabilityai/stable-diffusion-3-medium",
@@ -7492,6 +7477,21 @@
     "contentHash": "c311e0ccb367708238b152dab1727202896e72ea7b4caa425356d691461b92c7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-YYDT",
+    "timestamp": "2026-12-14T05:55:02.417Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

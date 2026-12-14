@@ -18841,3 +18841,4 @@ Every entry in this ledger must capture:
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `c5add7ed` | Multi-dimensional audit evidence | 2026-12-14T05:40:37.947Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `9b33dd79` | Multi-dimensional audit evidence | 2026-12-14T05:40:44.519Z |
 | `learn-dom-d-13c6cdd0` | `project://fabio-rovai-open-ontologies` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md` | 2026-12-14T05:41:33.803Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-14T05:55:02.424Z |
