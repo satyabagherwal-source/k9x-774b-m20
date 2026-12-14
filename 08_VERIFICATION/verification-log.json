@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-OSJ9",
-    "timestamp": "2026-12-12T00:35:52.053Z",
-    "repository": "black-forest-labs/FLUX.1-schnell",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-    "contentHash": "fa2df8a1ad3c49e7f8885ccaa17bdfa0c7d16baadb69d85b345507f936a1309d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-OTX2",
     "timestamp": "2026-12-12T00:35:53.846Z",
     "repository": "mtkennerly/ludusavi",
@@ -7490,6 +7475,21 @@
     "repository": "BAAI/bge-base-en-v1.5",
     "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
     "contentHash": "ee1b0add32281a8d134490fa564f9f8a3ad055f899e20e6672f996c9afda3b9f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-EZZU",
+    "timestamp": "2026-12-14T03:47:32.922Z",
+    "repository": "google/gemma-4-31B-it",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "5131cb4c3f637f07ffffc7761cf076e4c3bbd2689e0e03a3ec1649c79b6b4eb6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

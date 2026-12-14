@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T03:36:18.013Z",
-  "total_cycles_completed": 17704,
-  "total_learnings_persisted": 17704,
+  "last_updated": "2026-12-14T03:47:32.933Z",
+  "total_cycles_completed": 17705,
+  "total_learnings_persisted": 17705,
   "total_rules_promoted": 15060,
   "history": [
-    {
-      "timestamp": "2026-12-13T03:43:29.132Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T04:04:35.871Z",
       "repository": "Orange-OpenSource/hurl",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-14T03:36:18.013Z",
       "repository": "BAAI/bge-base-en-v1.5",
       "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T03:47:32.933Z",
+      "repository": "google/gemma-4-31B-it",
+      "learningId": "learn-huggingface-google-gemma-4-31b-it",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

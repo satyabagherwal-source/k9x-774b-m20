@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T03:36:32.502Z",
+  "last_updated": "2026-12-14T03:47:47.502Z",
   "total_records": 4029,
   "domains": {
     "A": {
@@ -9844,8 +9844,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "6384a67dbcb234153f6741a31d45f2129f6753a5baf6ce25f53fc62b0241f4f4",
-      "created_at": "2026-12-14T02:49:35.978Z"
+      "content_hash": "dcb7aaa9151cd0375d3ee551aacea083f0297604010cb4541a7b7e048a20775b",
+      "created_at": "2026-12-14T03:47:47.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10762,8 +10762,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "63d649f74f7743653a07cf9146b292af5031c07680e8eb5baa9226c4b97a9023",
-      "created_at": "2026-12-14T02:49:34.306Z"
+      "content_hash": "ceb37af76b7b1b8ef0e4723055535dc1943f749fe75042027bbc55bcb4c9c0f1",
+      "created_at": "2026-12-14T03:47:46.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17783,8 +17783,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "edca80dfc56f3e030384a6bbde49cd9d9b904a13319b932d7ada618c2b0d1fca",
-      "created_at": "2026-12-12T07:53:47.044Z"
+      "content_hash": "6b1b18c6992034ddc43ceeac9d2557095a4282b521a9f4e217e6e30b4925a007",
+      "created_at": "2026-12-14T03:47:33.248Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -17843,8 +17843,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "73d574b614a1bf2d7f4a1d9ec088732f893bcedefe9df171266cbb91e7ce53e4",
-      "created_at": "2026-12-12T07:54:14.008Z"
+      "content_hash": "5583559c2fd380ab130929d07462ef63736cb855c6f6e30158f25e7a17d392ba",
+      "created_at": "2026-12-14T03:47:44.783Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
