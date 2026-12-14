@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "4b98b1e5",
+  "source_version": "dcfe4dba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T07:55:30.675Z",
+  "timestamp": "2026-12-14T06:46:03.687Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `4b98b1e5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T07:55:30.675Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `dcfe4dba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T06:46:03.687Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/pinot:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:55:28.403Z  
+> **Harvest Timestamp**: 2026-12-14T06:46:01.882Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6181 stars
+- **Stars / Engagement**: 6182 stars
 
 ---
 
@@ -1986,11 +1986,13 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20506** (2026-12-10): **Authorize broker SQL routing table lookups**
-  *Symptoms*: ## Summary  - Authorize both SQL routing lookups against the exact table passed to the routing manager. - Reuse the existing table-access checks for both built-in Basic Auth providers and retain the fine-grained routing action for custom providers.  ## How to reproduce in the unit test  Run the resource unit test to exercise both routing variants with each built-in provider.  ```sh ./mvnw -Ppinot-fastdev -pl pinot-broker -am -Dtest=PinotBrokerDebugTest -Dsurefire.failIfNoSpecifiedTests=false test ```  ## Validation  - 29 focused broker tests passed. - Spotless, Checkstyle, and license checks passed for `pinot-broker`. 
+- **Issue #20538** (2026-12-12): **Preserve realtime stream metadata errors**
+  *Symptoms*: Fixes #18935. Pinot 1.5.1 ships only the Kafka 3 plugin for Kafka ingestion. Configuring the `kafka40` factory on 1.5.1 throws `ClassNotFoundException` before the controller contacts Kafka. [Issue investigation](https://github.com/apache/pinot/issues/18935#issuecomment-7344357646)  `master` already ships the Kafka 4 plugin. This fix preserves the original exception when a stream consumer factory is missing, so the controller reports the factory, table, and topic. [Kafka 4 packaging change](https://github.com/apache/pinot/pull/20112)  ### How to reproduce  Start stock Pinot 1.5.1 and Kafka 4.0.0, create the `pinot-test` topic, and upload the issue’s schema with `POST /schemas`. Submit the issue’s `kafka40` config with `POST /tables` and observe HTTP 500 with `"error": null`. Change only the factory to `kafka30` and retry to get HTTP 200 and an initial realtime segment.  ### Tests  The missing-factory regression failed on unpatched `master` with a null error message and passed with the fix. All 16 targeted JDK 25 tests passed, along with controller Spotless, Checkstyle, and license checks. 
 
-- **Issue #20502** (2026-12-10): **Fix planning failure on unavailable segments in the multi-stage physical optimizer**
-  *Symptoms*: ## Summary  With `usePhysicalOptimizer=true`, planning a query on a physical table that has unavailable segments fails:  ``` Error composing query plan for '...': Cannot invoke "java.util.Collection.iterator()" because "c" is null ```  `LeafStageWorkerAssignmentRule#assignTableScan` has keyed the unavailable segments by the table name with type (`tbl_OFFLINE`) since #16660. `PlanFragmentAndMailboxAssignment#processTableScan` looks them up by the scanned table name, which has always been the raw name (`tbl`) since #17447. The lookup returns `null`, and `DispatchablePlanMetadata#addUnavailableSegments` throws the `NullPointerException`.  The rule now keys them by the scanned table and merges both types of a hybrid table, as `WorkerManager` does on the default planner path. The query then plans, and the broker reports the unavailable segments under the queried table name on both paths.  `TableScanMetadata#getUnavailableSegmentsMap()` is therefore keyed by the scanned table name for physical tables too, as it already is for logical tables. A `LeafStageSegmentFilter` (#20400) that narrows this map finds the entry under that name.  `WorkerManagerTest#testUnavailableSegmentsOfHybridTableAreReportedUnderScannedTable` plans a hybrid table with an unavailable segment of each type on both planners. Without the fix, the physical optimizer case fails with the error above.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #20524** (2026-12-11): **Upgrade ZooKeeper to 3.10.0**
+  *Symptoms*: Replaces #20386. Upgrade ZooKeeper to 3.10.0 and update Pinot’s TLS adapter and existing handshake test for the new client APIs.  ### How to reproduce  On the base branch, run `./mvnw -pl pinot-common -am -Dzookeeper.version=3.10.0 -DskipTests compile` with JDK 25. The version bump alone fails because ZooKeeper removed `SSLContextAndOptions.getSSLContext()`. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20524?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.56%. Comparing base ([`196ccdb`](https://app.codecov.io/gh/apache/pinot/commit/196ccdbf3ade88f7ed83ce764269f053334ffdd5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`9ab3de2`](https://app.codecov.io/gh/apache/pinot/commit/9ab3de2cc3ac01d00e519b1a9370956f1b6e7778?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 1 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##             master   #20
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2007,658 +2009,387 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd2e2614` (2026-12-10)
-**Commit Message**: Fix planning failure on unavailable segments in the multi-stage physical optimizer (#20502)
+### Incident Patch 1: `fc20aee8` (2026-12-14)
+**Commit Message**: Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls (#20498)
 
-**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java` (modified, +1/-0)
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java` (modified, +10/-7)
 ```diff
-@@ -61,6 +61,7 @@ public class TableScanMetadata {
-   @Nullable
-   private final Map<Integer, Map<String, SegmentsToQuery>> _workerIdToLogicalTableSegmentsMap;
-   private final Map<String, String> _tableOptions;
-+  /// The unavailable segments of the scanned table, keyed by the table name as it is in the scanned tables.
-   private final Map<String, Set<String>> _unavailableSegmentsMap;
-   @Nullable
-   private final TimeBoundaryInfo _timeBoundaryInfo;
+@@ -74,7 +74,6 @@
+ import org.apache.pinot.segment.spi.index.reader.FilterAwareVectorIndexReader;
+ import org.apache.pinot.segment.spi.index.reader.ForwardIndexReader;
+ import org.apache.pinot.segment.spi.index.reader.JsonIndexReader;
+-import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
+ import org.apache.pinot.segment.spi.index.reader.TextIndexReader;
+ import org.apache.pinot.segment.spi.index.reader.VectorIndexReader;
+ import org.apache.pinot.spi.config.table.FieldConfig;
+@@ -412,18 +411,22 @@ private BaseFilterOperator constructPhysicalOperator(FilterContext filter, int n
+             case VECTOR_SIMILARITY_RADIUS:
+               return constructVectorRadiusOperator(dataSource,
+                   (VectorSimilarityRadiusPredicate) predicate, column, numDocs);
++            // A column without any null row gives the null checks a constant answer, whether the segment has no null
++            // value vector for it or an empty one. Returning the constant operator instead of an operator over the
++            // empty bitmap lets the callers that test for a match-all or empty filter see it (AND/OR simplification,
++            // dictionary/metadata based aggregation, fast filtered count).
+             case IS_NULL: {
+-              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
+-              if (nullValueVector != null) {
+-                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), false, numDocs);
++              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
++              if (nullBitmap != null) {
++                return new BitmapBasedFilterOperator(nullBitmap, false, numDocs);
+               } else {
+                 return EmptyFilterOperator.getInstance();
+               }
+             }
+             case IS_NOT_NULL: {
+-              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
+-              if (nullValueVector != null) {
+-                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), true, numDocs);
++              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
++              if (nullBitmap != null) {
++                return new BitmapBasedFilterOperator(nullBitmap, true, numDocs);
+               } else {
+                 return new MatchAllFilterOperator(numDocs);
+               }
 ```
 
-**File**: `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/opt/rules/LeafStageWorkerAssignmentRule.java` (modified, +3/-3)
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/plan/FilterPlanNodeTest.java` (modified, +49/-0)
 ```diff
-@@ -190,9 +190,9 @@ private PhysicalTableScan assignTableScan(PhysicalTableScan tableScan, long requ
-         instanceIdToSegments._realtimeTableSegmentsMap = currentSegmentsMap;
-       }
-       if (!routingTable.getUnavailableSegments().isEmpty()) {
--        // Set unavailable segments in context, keyed by PRelNode ID.
--        segmentUnavailableMap.put(TableNameBuilder.forType(TableType.valueOf(tableType)).tableNameWithType(tableName),
--            new HashSet<>(routingTable.getUnavailableSegments()));
-+        // Keyed by the scanned table, so the unavailable segments of both types of a hybrid table share one entry.
-+        segmentUnavailableMap.computeIfAbsent(tableName, k -> new HashSet<>())
-+            .addAll(routingTable.getUnavailableSegments());
-       }
-     }
-     List<String> fieldNames = tableScan.getRowType().getFieldNames();
-```
-
-**File**: `pinot-query-planner/src/test/java/org/apache/pinot/query/routing/WorkerManagerTest.java` (modified, +43/-1)
-```diff
-@@ -142,6 +142,41 @@ public Object[][] physicalOptimizer() {
-     return new Object[][]{{false}, {true}};
+@@ -25,6 +25,7 @@
+ import org.apache.commons.lang3.tuple.Pair;
+ import org.apache.pinot.common.request.context.ExpressionContext;
+ import org.apache.pinot.common.request.context.FilterContext;
++import org.apache.pinot.common.request.context.predicate.IsNotNullPredicate;
+ import org.apache.pinot.common.request.context.predicate.IsNullPredicate;
+ import org.apache.pinot.common.request.context.predicate.Predicate;
+ import org.apache.pinot.common.request.context.predicate.RegexpLikePredicate;
+@@ -617,6 +618,54 @@ public void testMutableVectorFallbackReasonForMissingIndex()
+     assertEquals(reason, "vector_index_missing_on_mutable_segment");
    }
  
-+  /// The plan reports the unavailable segments of both types of a hybrid table under the name of the scanned table.
-+  @Test(dataProvider = "physicalOptimizer")
-+  public void testUnavailableSegmentsOfHybridTableAreReportedUnderScannedTable(boolean usePhysicalOptimizer) {
-+    Schema schema = getSchemaBuilder("testTable").build();
-+    ServerInstance server = getServerInstance("localhost", 1);
-+    RoutingTable offlineRoutingTable = new RoutingTable(
-+        Map.of(server, new SegmentsToQuery(List.of("offlineSegment1"), List.of())), List.of("offlineSegment2"), 0);
-+    RoutingTable realtimeRoutingTable = new RoutingTable(
-+        Map.of(server, new SegmentsToQuery(List.of("realtimeSegment1"), List.of())), List.of("realtimeSegment2"), 0);
-+    CapturingRoutingManager routingManager = new CapturingRoutingManager(Map.of(server.getInstanceId(), server),
-+        Map.of("testTable_OFFLINE", offlineRoutingTable, "testTable_REALTIME", realtimeRoutingTable));
-+    routingManager.setTimeBoundaryInfo(new TimeBoundaryInfo("col3", "100"));
-+
-+    Map<String, String> tableNameMap = new HashMap<>();
-+    tableNameMap.put("testTable_OFFLINE", "testTable_OFFLINE");
-+    tableNameMap.put("testTable_REALTIME", "testTable_REALTIME");
-+    tableNameMap.put("testTable", "testTable");
-+    TableCache tableCache = mock(TableCache.class);
-+    when(tableCache.getTableNameMap()).thenReturn(tableNameMap);
-+    when(tableCache.getActualTableName(anyString())).thenAnswer(inv -> tableNameMap.get(inv.getArgument(0)));
-+    when(tableCache.getSchema(anyString())).thenReturn(schema);
-+    when(tableCache.getTableConfig("testTable_OFFLINE")).thenReturn(mock(TableConfig.class));
-+    when(tableCache.getTableConfig("testTable_REALTIME")).thenReturn(mock(TableConfig.class));
-+    WorkerManager workerManager = new WorkerManager("Broker_localhost", "localhost", 3, routingManager);
-+    QueryEnvironment queryEnvironment =
-+        new QueryEnvironment(CommonConstants.DEFAULT_DATABASE, tableCache, workerManager);
-+
-+    try (QueryEnvironment.CompiledQuery compiledQuery = queryEnvironment.compile(
-+        "SET usePhysicalOptimizer=" + usePhysicalOptimizer + "; SELECT col1 FROM testTable")) {
-+      DispatchableSubPlan dispatchableSubPlan = compiledQuery.planQuery(0).getQueryPlan();
-+      assertEquals(dispatchableSubPlan.getTableToUnavailableSegmentsMap(),
-+          Map.of("testTable", Set.of("offlineSegment2", "realtimeSegment2")));
-+    }
++  @DataProvider(name = "nullValueVectorsWithoutNulls")
++  public Object[][] nullValueVectorsWithoutNulls() {
++    NullValueVectorReader emptyNullValueVector = mock(NullValueVectorReader.class);
++    when(emptyNullValueVector.getNullBitmap()).thenReturn(bitmapOf());
++    return new Object[][]{{null}, {emptyNullValueVector}};
 +  }
 +
-   /// Tests that when useLeafServerForIntermediateStage is enabled and querying an empty table
-   /// (which results in no leaf servers), the query planner falls back to using all enabled servers
-   /// instead of failing.
-@@ -3267,6 +3302,8 @@ private static class CapturingRoutingManager implements RoutingManager {
-     private final Map<String, RoutingTable> _routingTableByName;
-     private final boolean _throwOnFilteredRouting;
-     private boolean _emptyOnFilteredRouting;
-+    @Nullable
-+    private TimeBoundaryInfo _timeBoundaryInfo;
-     private final Map<String, BrokerRequest> _capturedRoutingRequests = new LinkedHashMap<>();
++  /// A column without any null row gives the null checks a constant answer, whether the segment has no null value
++  /// vector for the column or an empty one. The callers that look for a match-all or empty filter (for example to
++  /// aggregate from the dictionary) only see it when the planner returns the constant operator.
++  @Test(dataProvider = "nullValueVectorsWithoutNulls")
++  public void testNullChecksAreConstantOnColumnWithoutNulls(@Nullable NullValueVectorReader nullValueVector) {
++    assertTrue(planNullCheck(nullValueVector, false).isResultEmpty());
++    assertTrue(planNullCheck(nullValueVector, true).isResultMatchingAll());
++  }
++
++  @Test
++  public void testNullChecksReadTheNullValueVectorOnColumnWithNulls() {
++    NullValueVectorReader nullValueVector = mock(NullValueVectorReader.class);
++    when(nullValueVector.getNullBitmap()).thenReturn(bitmapOf(1, 3));
++
++    BaseFilterOperator isNull = planNullCheck(nullValueVector, false);
++    assertFalse(isNull.isResultEmpty());
++    assertEquals(getFilteredDocIds(isNull), bitmapOf(1, 3));
++
++    BaseFilterOperator isNotNull = planNullCheck(nullValueVector, true);
++    assertFalse(isNotNull.isResultMatchingAll());
++    assertEquals(getFilteredDocIds(isNotNull), bitmapOf(0, 2, 4));
++  }
++
++  /// Plans `col IS NULL` or `col IS NOT NULL` on a segment of 5 documents.
++  private static BaseFilterOperator planNullCheck(@Nullable NullValueVectorReader nullValueVector,
++      boolean isNotNull) {
++    DataSource dataSource = mock(DataSource.class);
++    when(dataSource.getNullValueVector()).thenReturn(nullValueVector);
++    IndexSegment segment = mock(IndexSegment.class);
++    SegmentMetadata metadata = mock(SegmentMetadata.class);
++    when(metadata.getTotalDocs()).thenReturn(5);
++    when(segment.getSegmentMetadata()).thenReturn(metadata);
++    when(segment.getDataSource("col", null)).thenReturn(dataSource);
++
++    ExpressionContext column = ExpressionContext.forIdentifier("col");
++    QueryContext queryContext = mock(QueryContext.class);
++    when(queryContext.getFilter()).thenReturn(
++        FilterContext.forPredicate(isNotNull ? new IsNotNullPredicate(column) : new IsNullPredicate(column)));
++    return new FilterPlanNode(new SegmentContext(segment), queryContext).run();
++  }
++
+   private int getNumberOfFilteredDocs(SegmentContext segmentContext, QueryContext queryContext) {
+     FilterPlanNode node = new FilterPlanNode(segmentContext, queryContext);
+     BaseFilterOperator op = node.run();
+```
+
+**File**: `pinot-core/src/test/java/org/apache/pinot/queries/NullHandlingEnabledQueriesTest.java` (modified, +37/-0)
+```diff
+@@ -30,6 +30,7 @@
+ import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
+ import org.apache.pinot.core.operator.BaseOperator;
+ import org.apache.pinot.core.operator.blocks.results.SelectionResultsBlock;
++import org.apache.pinot.core.operator.query.NonScanBasedAggregationOperator;
+ import org.apache.pinot.core.operator.query.SelectionPartiallyOrderedByDescOperation;
+ import org.apache.pinot.core.plan.DocIdSetPlanNode;
+ import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
+@@ -40,6 +41,7 @@
+ import org.apache.pinot.segment.spi.ImmutableSegment;
+ import org.apache.pinot.segment.spi.IndexSegment;
+ import org.apache.pinot.segment.spi.creator.SegmentGeneratorConfig;
++import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
+ import org.apache.pinot.spi.config.table.TableConfig;
+ import org.apache.pinot.spi.config.table.TableType;
+ import org.apache.pinot.spi.data.FieldSpec;
+@@ -478,6 +480,41 @@ public void testFastFilteredCountExcludesNullsOnMutableSegment()
+         (long) NUM_OF_SEGMENT_COPIES);
+   }
  
-     CapturingRoutingManager(Map<String, ServerInstance> serverInstanceMap,
-@@ -3286,6 +3323,11 @@ void setEmptyOnFilteredRouting(boolean emptyOnFilteredRouting) {
-       _emptyOnFilteredRouting = emptyOnFilteredRouting;
-     }
- 
-+    /// Sets the time boundary of a hybrid table. Without one, the planner drops the offline part of the table.
-+    void setTimeBoundaryInfo(TimeBoundaryInfo timeBoundaryInfo) {
-+      _timeBoundaryInfo = timeBoundaryInfo;
++  /// A consuming segment keeps a null value vector for a nullable column that holds no null yet. A null check on such
++  /// a column is a constant, and has to be planned as one: only then can the query be answered from the dictionary
++  /// and the segment metadata instead of the rows.
++  @Test
++  public void testNullCheckOnMutableSegmentColumnWithoutNullsIsPlannedAsConstant()
++      throws Exception {
++    Schema schema = schemaBuilder().addSingleValueDimension(COLUMN1, DataType.INT).build();
++    MutableSegmentImpl mutableSegment =
++        MutableSegmentImplTestUtils.createMutableSegmentImpl(schema, Set.of(), Set.of(), Set.of(COLUMN1), false, true);
++    for (int value : new int[]{1, 2, 2}) {
++      GenericRow row = new GenericRow();
++      row.putValue(COLUMN1, value);
++      mutableSegment.index(row, null);
++    }
++    _indexSegment = mutableSegment;
++    _indexSegments = List.of(mutableSegment, mutableSegment);
++    NullValueVectorReader nullValueVector = mutableSegment.getDataSource(COLUMN1).getNullValueVector();
++    assertNotNull(nullValueVector);
++    assertTrue(nullValueVector.getNullBitmap().isEmpty());
++
++    for (String options : new String[]{"", "SET enableNullHandling = true; "}) {
++      String query = String.format("%sSELECT DISTINCTCOUNT(%2$s), COUNT(*) FROM testTable WHERE %2$s IS NOT NULL",
++          options, COLUMN1);
++      BaseOperator<?> operator = getOperator(query);
++      assertTrue(operator instanceof NonScanBasedAggregationOperator, "Got: " + operator.getClass().getSimpleName());
++      operator.nextBlock();
++      assertEquals(operator.getExecutionStatistics().getNumDocsScanned(), 3L);
++      assertEquals(operator.getExecutionStatistics().getNumEntriesScannedPostFilter(), 0L);
 +    }
 +
-     @Nullable
-     BrokerRequest getCapturedRoutingRequest(String tableNameWithType) {
-       return _capturedRoutingRequests.get(tableNameWithType);
-@@ -3330,7 +3372,7 @@ public boolean routingExists(String tableNameWithType) {
-     @Nullable
-     @Override
-     public TimeBoundaryInfo getTimeBoundaryInfo(String offlineTableName) {
--      return null;
-+      return _timeBoundaryInfo;
-     }
- 
-     @Nullable
++    assertEquals(getRows(String.format("SELECT DISTINCTCOUNT(%1$s), COUNT(*) FROM testTable WHERE %1$s IS NOT NULL",
++        COLUMN1)).get(0), new Object[]{2, 3L * NUM_OF_SEGMENT_COPIES});
++    assertEquals(getRows(String.format("SELECT COUNT(*) FROM testTable WHERE %s IS NULL", COLUMN1)).get(0)[0], 0L);
++  }
++
+   /// The index-based distinct takes the filter's bitmap as its set of rows, so the null row has to be gone from the
+   /// bitmap already, or it would surface as a distinct `null`.
+   @Test(dataProvider = "IndexedTableConfigs")
 ```
 
 ---
 
-### Incident Patch 2: `dd571f40` (2026-12-10)
-**Commit Message**: Rebuild partially loaded upsert segments on ONLINE retry (#20320)
+### Incident Patch 2: `4f27bd41` (2026-12-14)
+**Commit Message**: Allow star-tree when the filter has a null check on a column without nulls (#20499)
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/BaseTableDataManager.java` (modified, +70/-5)
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/startree/StarTreeUtils.java` (modified, +61/-2)
 ```diff
-@@ -551,6 +551,28 @@ protected void replaceSegmentIfCrcMismatch(SegmentDataManager segmentDataManager
-     _logger.info("Replaced segment: {} with new CRC: {}", segmentName, zkMetadata.getCrc());
-   }
- 
-+  /// Returns whether the registered segment is an upsert segment whose upsert metadata is not initialized. A new upsert
-+  /// segment is registered before its metadata is initialized, so a failed add leaves it registered with partial valid
-+  /// docs while its CRC still matches ZK.
-+  protected boolean hasUninitializedUpsertMetadata(SegmentDataManager segmentDataManager) {
-+    return isUpsertEnabled()
-+        && segmentDataManager instanceof ImmutableSegmentDataManager immutableSegmentDataManager
-+        && !immutableSegmentDataManager.isPartitionMetadataInitialized();
-+  }
-+
-+  /// Rebuilds the upsert metadata of a registered segment by reloading the segment, from the local index directory when
-+  /// its CRC matches ZK, or from a download when a completed segment has a new CRC. The reload ignores the leftover
-+  /// validDocIds snapshot of the segment. The reloaded segment replaces the registered one with its upsert metadata
-+  /// initialized.
-+  protected void reloadUninitializedUpsertSegment(SegmentDataManager segmentDataManager, SegmentZKMetadata zkMetadata,
-+      IndexLoadingConfig indexLoadingConfig)
-+      throws Exception {
-+    String segmentName = segmentDataManager.getSegmentName();
-+    _logger.info("Reloading segment: {} because its upsert metadata is not initialized", segmentName);
-+    SegmentMetadata localMetadata = segmentDataManager.getSegment().getSegmentMetadata();
-+    reloadSegment(segmentName, indexLoadingConfig, zkMetadata, localMetadata, false);
-+  }
-+
-   @Override
-   public void downloadAndLoadSegment(SegmentZKMetadata zkMetadata, IndexLoadingConfig indexLoadingConfig)
-       throws Exception {
-@@ -1059,13 +1081,19 @@ protected void handleUpsert(ImmutableSegment immutableSegment, @Nullable Segment
-       // When adding a new segment, register it *before* partitionUpsertMetadataManager.addSegment() fully initializes
-       // the validDocIds bitmap. This lets queries access the new segment immediately while the bitmap is being built.
-       // Without early registration, docs in existing segments that get invalidated by this new segment would become
--      // invisible to queries until addSegment() completes.
-+      // invisible to queries until addSegment() completes. If addSegment() fails, the segment stays registered with
-+      // partial metadata until the retried ONLINE transition rebuilds it (see hasUninitializedUpsertMetadata()).
-       registerSegment(segmentName, newSegmentManager, partitionUpsertMetadataManager);
-       partitionUpsertMetadataManager.trackNewlyAddedSegment(segmentName);
-       partitionUpsertMetadataManager.addSegment(immutableSegment);
-       newSegmentManager.markPartitionMetadataInitialized();
-       _logger.info("Added new immutable segment: {} with upsert enabled", segmentName);
-     } else {
-+      if (hasUninitializedUpsertMetadata(oldSegmentManager)) {
-+        // Brokers do not route a segment whose add failed. Track it as newly added again so that queries include it
-+        // while the replacement moves keys from other segments to it.
-+        partitionUpsertMetadataManager.trackNewlyAddedSegment(segmentName);
+@@ -110,6 +110,10 @@ public static AggregationFunctionColumnPair[] extractAggregationFunctionPairs(
+   /// A predicate that is always true over a column's values is left out of the map, unless null handling is enabled
+   /// and the column holds nulls: a null row is UNKNOWN rather than true, so the predicate is kept, and the column stays
+   /// visible to the null checks that decide whether a star-tree can serve the query.
++  ///
++  /// An `IS_NULL` / `IS_NOT_NULL` predicate is solved only when it is constant in the segment, which is when its
++  /// column holds no null, see [#getConstantNullCheckResult]. It is then treated like any other always true or always
++  /// false predicate.
+   @Nullable
+   public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEvaluatorsMap(IndexSegment indexSegment,
+       @Nullable FilterContext filter, List<Pair<Predicate, PredicateEvaluator>> predicateEvaluatorMapping,
+@@ -145,6 +149,15 @@ public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEva
+             FilterContext.Type type = negatedChild.getType();
+             if (type == FilterContext.Type.PREDICATE) {
+               Predicate predicate = negatedChild.getPredicate();
++              Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate);
++              if (constantNullCheckResult != null) {
++                // Do not use star-tree when the null check is always false
++                if (constantNullCheckResult == negated) {
++                  return null;
++                }
++                // Skip adding always true null check
++                break;
++              }
+               PredicateEvaluator predicateEvaluator =
+                   getPredicateEvaluator(indexSegment, predicate, predicateEvaluatorMapping);
+               // Do not use star-tree when the predicate cannot be solved with star-tree
+@@ -175,6 +188,15 @@ public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEva
+           break;
+         case PREDICATE:
+           Predicate predicate = filterNode.getPredicate();
++          Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate);
++          if (constantNullCheckResult != null) {
++            // Do not use star-tree when the null check is always false
++            if (!constantNullCheckResult) {
++              return null;
++            }
++            // Skip adding always true null check
++            break;
++          }
+           PredicateEvaluator predicateEvaluator =
+               getPredicateEvaluator(indexSegment, predicate, predicateEvaluatorMapping);
+           // Do not use star-tree when the predicate cannot be solved with star-tree or is always false
+@@ -252,13 +274,22 @@ private static Pair<String, CompositePredicateEvaluator> isOrClauseValidForStarT
+     String identifier = null;
+     List<ObjectBooleanPair<PredicateEvaluator>> predicateEvaluators = new ArrayList<>();
+     for (ObjectBooleanPair<Predicate> predicate : predicates) {
++      boolean negated = predicate.rightBoolean();
++      Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate.left());
++      if (constantNullCheckResult != null) {
++        // Use a pair of null values to represent always true
++        if (constantNullCheckResult != negated) {
++          return Pair.of(null, null);
++        }
++        // Skip the always false null check
++        continue;
 +      }
-       replaceUpsertSegment(segmentName, oldSegmentManager, newSegmentManager, partitionUpsertMetadataManager);
-     }
-   }
-@@ -1075,17 +1103,39 @@ protected void replaceUpsertSegment(String segmentName, SegmentDataManager oldSe
-     IndexSegment oldSegment = oldSegmentManager.getSegment();
-     ImmutableSegment immutableSegment = newSegmentManager.getSegment();
-     UpsertConfig.ConsistencyMode consistencyMode = _tableUpsertMetadataManager.getContext().getConsistencyMode();
-+    SegmentDataManager duoSegmentDataManager = null;
-     if (consistencyMode != UpsertConfig.ConsistencyMode.NONE) {
-       // For consistency modes, keep both old and new segments visible to queries during replacement so that queries
-       // can see the new updates in the new segment while the old segment's validDocIds are still being updated.
-       // Register the new segment to the upsert metadata manager before making it visible to queries so the upsert
-       // view is updated before any query can access it.
--      SegmentDataManager duoSegmentDataManager = new DuoSegmentDataManager(newSegmentManager, oldSegmentManager);
-+      duoSegmentDataManager = new DuoSegmentDataManager(newSegmentManager, oldSegmentManager);
-       registerSegment(segmentName, duoSegmentDataManager, partitionUpsertMetadataManager);
-     }
-     // Publish the replacement on its own only after its validDocIds and partition metadata are initialized, preserving
-     // access to the old segment's valid docs during replacement. Mark completion before offload releases the permit.
--    partitionUpsertMetadataManager.replaceSegment(immutableSegment, oldSegment);
-+    try {
-```
-
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/offline/OfflineTableDataManager.java` (modified, +2/-0)
-```diff
-@@ -75,6 +75,8 @@ protected void doAddOnlineSegment(String segmentName)
-     SegmentDataManager segmentDataManager = _segmentDataManagerMap.get(segmentName);
-     if (segmentDataManager == null) {
-       addNewOnlineSegment(zkMetadata, indexLoadingConfig);
-+    } else if (hasUninitializedUpsertMetadata(segmentDataManager)) {
-+      reloadUninitializedUpsertSegment(segmentDataManager, zkMetadata, indexLoadingConfig);
-     } else {
-       replaceSegmentIfCrcMismatch(segmentDataManager, zkMetadata, indexLoadingConfig);
-     }
-```
-
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/data/manager/realtime/RealtimeTableDataManager.java` (modified, +3/-0)
-```diff
-@@ -559,6 +559,9 @@ protected void doAddOnlineSegment(String segmentName)
-       } finally {
-         releaseSegment(segmentDataManager);
+       PredicateEvaluator predicateEvaluator =
+           getPredicateEvaluator(indexSegment, predicate.left(), predicateEvaluatorMapping);
+       if (predicateEvaluator == null) {
+         // The predicate cannot be solved with star-tree
+         return null;
        }
-+    } else if (hasUninitializedUpsertMetadata(segmentDataManager)) {
-+      // Rebuild regardless of the commit status: the reload replaces the local copy only for a completed segment.
-+      reloadUninitializedUpsertSegment(segmentDataManager, zkMetadata, indexLoadingConfig);
-     } else if (zkMetadata.getStatus().isCompleted()) {
-       // For pauseless ingestion, the segment is marked ONLINE before it's built and before the COMMIT_END_METADATA
-       // call completes.
-```
-
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/manager/BaseTableDataManagerPartitionMetadataTest.java` (modified, +160/-2)
-```diff
-@@ -19,14 +19,21 @@
- package org.apache.pinot.core.data.manager;
- 
- import com.google.common.cache.CacheBuilder;
-+import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
- import org.apache.pinot.core.data.manager.offline.ImmutableSegmentDataManager;
- import org.apache.pinot.core.data.manager.offline.OfflineTableDataManager;
-+import org.apache.pinot.core.data.manager.realtime.RealtimeTableDataManager;
-+import org.apache.pinot.segment.local.segment.index.loader.IndexLoadingConfig;
- import org.apache.pinot.segment.local.upsert.PartitionUpsertMetadataManager;
- import org.apache.pinot.segment.local.upsert.TableUpsertMetadataManager;
- import org.apache.pinot.segment.local.upsert.UpsertContext;
-+import org.apache.pinot.segment.local.utils.SegmentLocks;
- import org.apache.pinot.segment.spi.ImmutableSegment;
- import org.apache.pinot.segment.spi.SegmentMetadata;
-+import org.apache.pinot.spi.config.table.TableType;
- import org.apache.pinot.spi.config.table.UpsertConfig.ConsistencyMode;
-+import org.apache.pinot.spi.utils.CommonConstants.Segment.Realtime.Status;
-+import org.mockito.InOrder;
- import org.slf4j.LoggerFactory;
- import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
-@@ -35,7 +42,8 @@
- import static org.testng.Assert.*;
- 
- 
--/// Verifies partition metadata initialization at publication and offload boundaries used by concurrent consumers.
-+/// Verifies partition metadata initialization at publication and offload boundaries used by concurrent consumers, and
-+/// its rebuild when the ONLINE transition is retried after a failed initialization.
- /// Metadata callbacks run synchronously so each test observes the exact boundary without scheduling assumptions.
- public class BaseTableDataManagerPartitionMetadataTest {
-   private static final String SEGMENT_NAME = "testTable__0__0__1";
-@@ -100,6 +108,126 @@ public void testNewUpsertSegmentReadyOnlyAfterMetadataLoads(boolean failInitiali
-     verify(partition).addSegment(segment);
+-      boolean negated = predicate.rightBoolean();
+       // Use a pair of null values to represent always true
+       if (isAlwaysTrue(predicateEvaluator, negated, indexSegment, predicate.left().getLhs().getIdentifier(),
+           nullHandlingEnabled)) {
+@@ -341,6 +372,33 @@ private static boolean isAlwaysTrue(PredicateEvaluator predicateEvaluator, boole
+         && !(nullHandlingEnabled && FilterOperatorUtils.hasNulls(indexSegment.getDataSource(column)));
    }
  
-+  @DataProvider
-+  public Object[][] onlineRetries() {
-+    return new Object[][]{{TableType.OFFLINE, false}, {TableType.OFFLINE, true},
-+        {TableType.REALTIME, false}, {TableType.REALTIME, true}};
-+  }
-+
-+  @Test(dataProvider = "onlineRetries")
-+  public void testOnlineRetryRebuildsOnlyUninitializedUpsertSegment(TableType tableType, boolean failInitialization)
-+      throws Exception {
-+    PartitionUpsertMetadataManager partition = mock(PartitionUpsertMetadataManager.class);
-+    long crc = 1234L;
-+    SegmentZKMetadata zkMetadata = new SegmentZKMetadata(SEGMENT_NAME);
-+    zkMetadata.setCrc(crc);
-+    if (tableType == TableType.REALTIME) {
-+      // The rebuild does not wait for a pauseless segment to complete its commit
-+      zkMetadata.setStatus(Status.COMMITTING);
-+    }
-+    IndexLoadingConfig indexLoadingConfig = new IndexLoadingConfig();
-+    BaseTableDataManager table = createOnlineRetryTableManager(tableType, ConsistencyMode.NONE, partition, zkMetadata,
-+        indexLoadingConfig);
-+
-+    ImmutableSegment segment = createSegment();
-+    SegmentMetadata segmentMetadata = segment.getSegmentMetadata();
-+    when(segmentMetadata.getCrc()).thenReturn(crc);
-+    doReturn(segment).when(table).tryLoadExistingSegmentWithoutRegistering(zkMetadata, indexLoadingConfig);
-+    if (failInitialization) {
-+      IllegalStateException failure = new IllegalStateException("Metadata initialization failed");
-+      doThrow(failure).when(partition).addSegment(segment);
-+      assertSame(expectThrows(IllegalStateException.class, () -> table.addOnlineSegment(SEGMENT_NAME)), failure);
-+    } else {
-+      table.addOnlineSegment(SEGMENT_NAME);
-+    }
-+    ImmutableSegmentDataManager loadedManager = getImmutableManager(table);
-+    assertSame(loadedManager.getSegment(), segment);
-+    assertEquals(loadedManager.isPartitionMetadataInitialized(), !failInitialization);
-+
-+    // The ERROR -> OFFLINE reset leaves the segment registered, so the ONLINE retry finds it with a matching CRC.
-+    ImmutableSegment reloadedSegment = createSegment();
-+    doAnswer(invocation -> {
-+      table.addSegment(reloadedSegment, zkMetadata);
-+      return null;
-+    }).when(table).reloadSegment(anyString(), any(), any(), any(), anyBoolean());
-+    table.addOnlineSegment(SEGMENT_NAME);
-+
-+    ImmutableSegmentDataManager onlineManager = getImmutableManager(table);
-+    assertTrue(onlineManager.isPartitionMetadataInitialized());
-+    if (failInitialization) {
-+      verify(table).reloadSegment(SEGMENT_NAME, indexLoadingConfig, zkMetadata, segmentMetadata, false);
-+      // The segment is tracked as newly added again before the replacement moves any keys to it
-+      InOrder inOrder = inOrder(partition);
-+      inOrder.verify(partition).trackNewlyAddedSegment(SEGMENT_NAME);
-+      inOrder.verify(partition).addSegment(segment);
-+      inOrder.verify(partition).trackNewlyAddedSegment(SEGMENT_NAME);
-+      inOrder.verify(partition).replaceSegment(reloadedSegment, segment);
-+      assert
++  /// Returns the result of an `IS_NULL` / `IS_NOT_NULL` predicate when it is the same for every row of the segment,
++  /// or `null` when it is not, or when the predicate is of another type.
++  ///
++  /// A column that holds no null in the segment makes `IS_NOT_NULL` select every row and `IS_NULL` select none, which
++  /// is also how `FilterPlanNode` plans them. Such a predicate is never applied to the tree, so its column neither has
++  /// to be one of the star-tree dimensions nor to have a dictionary. Null handling does not change the result either,
++  /// because a null check is never UNKNOWN.
++  ///
++  /// A null check on a column that holds nulls is not constant, and cannot be solved with star-tree (see
++  /// [#getPredicateEvaluator]).
++  @Nullable
++  private static Boole
 ```
 
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/manager/BaseTableDataManagerTest.java` (modified, +64/-0)
+**File**: `pinot-core/src/test/java/org/apache/pinot/core/startree/StarTreeUtilsTest.java` (modified, +127/-0)
 ```diff
-@@ -30,6 +30,7 @@
- import java.util.HashMap;
+@@ -21,16 +21,25 @@
+ import com.fasterxml.jackson.databind.node.ObjectNode;
+ import java.io.File;
+ import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.Iterator;
  import java.util.List;
- import java.util.Map;
-+import java.util.Set;
- import java.util.UUID;
- import java.util.concurrent.CountDownLatch;
- import java.util.concurrent.ExecutionException;
-@@ -45,6 +46,7 @@
++import java.util.Map;
  import org.apache.commons.io.FileUtils;
- import org.apache.helix.HelixManager;
- import org.apache.pinot.common.metadata.ZKMetadataProvider;
-+import org.apache.pinot.common.metadata.segment.SegmentPartitionMetadata;
- import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
- import org.apache.pinot.common.metrics.ServerGauge;
- import org.apache.pinot.common.metrics.ServerMetrics;
-@@ -58,10 +60,14 @@
- import org.apache.pinot.core.data.manager.realtime.RealtimeSegmentDataManager;
- import org.apache.pinot.segment.local.data.manager.SegmentDataManager;
- import org.apache.pinot.segment.local.indexsegment.immutable.EmptyIndexSegment;
-+import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentImpl;
+ import org.apache.pinot.common.request.context.ExpressionContext;
+ import org.apache.pinot.common.request.context.predicate.EqPredicate;
+ import org.apache.pinot.core.operator.blocks.ValueBlock;
++import org.apache.pinot.core.operator.blocks.results.GroupByResultsBlock;
++import org.apache.pinot.core.operator.filter.FilterOperatorUtils;
+ import org.apache.pinot.core.operator.filter.predicate.BaseRawValueBasedPredicateEvaluator;
+ import org.apache.pinot.core.operator.filter.predicate.EqualsPredicateEvaluatorFactory;
+ import org.apache.pinot.core.operator.filter.predicate.PredicateEvaluator;
++import org.apache.pinot.core.operator.query.GroupByOperator;
+ import org.apache.pinot.core.plan.FilterPlanNode;
++import org.apache.pinot.core.plan.maker.InstancePlanMakerImplV2;
+ import org.apache.pinot.core.query.aggregation.function.AggregationFunctionUtils.AggregationInfo;
++import org.apache.pinot.core.query.aggregation.groupby.AggregationGroupByResult;
++import org.apache.pinot.core.query.aggregation.groupby.GroupKeyGenerator;
+ import org.apache.pinot.core.query.request.context.QueryContext;
+ import org.apache.pinot.core.query.request.context.utils.QueryContextConverterUtils;
  import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
- import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriverImpl;
- import org.apache.pinot.segment.local.segment.index.loader.IndexLoadingConfig;
- import org.apache.pinot.segment.local.segment.readers.GenericRowRecordReader;
-+import org.apache.pinot.segment.local.upsert.PartitionUpsertMetadataManager;
-+import org.apache.pinot.segment.local.upsert.TableUpsertMetadataManager;
-+import org.apache.pinot.segment.local.upsert.UpsertContext;
- import org.apache.pinot.segment.local.utils.SegmentLocks;
- import org.apache.pinot.segment.local.utils.SegmentOperationsThrottler;
- import org.apache.pinot.segment.local.utils.SegmentOperationsThrottlerSet;
-@@ -77,6 +83,7 @@
- import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoader;
- import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoaderContext;
- import org.apache.pinot.segment.spi.loader.SegmentDirectoryLoaderRegistry;
-+import org.apache.pinot.segment.spi.partition.metadata.ColumnPartitionMetadata;
- import org.apache.pinot.segment.spi.store.SegmentDirectory;
- import org.apache.pinot.segment.spi.store.SegmentDirectoryPaths;
- import org.apache.pinot.spi.config.instance.InstanceDataManagerConfig;
-@@ -86,6 +93,7 @@
- import org.apache.pinot.spi.config.table.TierConfig;
- import org.apache.pinot.spi.config.table.TimestampConfig;
- import org.apache.pinot.spi.config.table.TimestampIndexGranularity;
-+import org.apache.pinot.spi.config.table.UpsertConfig;
- import org.apache.pinot.spi.crypt.PinotCrypter;
- import org.apache.pinot.spi.crypt.PinotCrypterFactory;
- import org.apache.pinot.spi.data.FieldSpec.DataType;
-@@ -104,6 +112,7 @@
- import org.testng.annotations.AfterMethod;
+@@ -55,13 +64,15 @@
+ import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
+ import org.testng.annotations.AfterClass;
  import org.testng.annotations.BeforeClass;
- import org.testng.annotations.BeforeMethod;
 +import org.testng.annotations.DataProvider;
  import org.testng.annotations.Test;
  
- import static org.mockito.ArgumentMatchers.any;
-@@ -754,6 +763,61 @@ public void testReloadSegmentForceDownload()
-     assertEquals(segmentMetadata.getTotalDocs(), 5);
-   }
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
+ import static org.testng.Assert.assertFalse;
+ import static org.testng.Assert.assertNotNull;
++import static org.testng.Assert.assertNull;
+ import static org.testng.Assert.assertSame;
+ import static org.testng.Assert.assertTrue;
  
-+  @DataProvider
-+  public Object[][] crcChanged() {
-+    return new Object[][]{{false}, {true}};
-+  }
-+
-+  @Test(dataProvider = "crcChanged")
-+  public void testReloadUninitializedUpsertSegmentIgnoresValidDocIdsSnapshot(boolean crcChanged)
-+      throws Exception {
-+    SegmentZKMetadata zkMetadata;
-+    File indexDir;
-+    if (crcChanged) {
-+      zkMetadata = createRawSegment(SegmentVersion.v3, 4);
-+      zkMetadata.setStatus(CommonConstants.Segment.Realtime.Status.UPLOADED);
-+      indexDir = createSegment(SegmentVersion.v3, 5);
-+    } else {
-+      indexDir = createSegment(SegmentVersion.v3, 5);
-+      zkMetadata = new SegmentZKMetadata(SEGMENT_NAME);
-+      zkMetadata.setCrc(getCRC(indexDir));
-+    }
-+    zkMetadata.setPartitionMetadata(new SegmentPartitionMetadata(
-+        Map.of(STRING_COLUMN, new ColumnPartitionMetadata("Modulo", 1, Set.of(0), null))));
-+
-+    // An upsert table with metadata TTL and snapshots
-+    BaseTableDataManager tableDataManager = createTableManager();
-+    UpsertContext upsertContext = mock(UpsertContext.class);
-+    when(upsertContext.isSnapshotEnabled()).thenReturn(true);
-+    when(upsertContext.getMetadataTTL()).thenReturn(100.0);
-+    when(upsertContext.getConsistencyMode()).thenReturn(UpsertConfig.ConsistencyMode.NONE);
-+    TableUpsertMetadataManager tableUpsertMetadataManager = mock(TableUpsertMetadataManager.class);
-+    when(tableUpsertMetadataManager.getContext()).thenReturn(upsertContext);
-+    PartitionUpsertMetadataManager partitionUpsertMetadataManager = mock(PartitionUpsertMetadataManager.class);
-+    when(tableUpsertMetadataManager.getOrCreatePartitionManager(0)).thenReturn(partitionUpsertMetadataManager);
-+    tableDataManager._tableUpsertMetadataManager = tableUpsertMetadataManager;
-+    // The add of the segment failed, so its upsert metadata is not initialized, and an earlier load left a snapshot
-+    ImmutableSegmentImpl segment 
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/BasePartitionUpsertMetadataManager.java` (modified, +10/-2)
-```diff
-@@ -26,6 +26,7 @@
- import java.io.IOException;
- import java.nio.charset.StandardCharsets;
- import java.util.ArrayList;
-+import java.util.Collection;
- import java.util.HashMap;
- import java.util.Iterator;
- import java.util.List;
-@@ -934,9 +935,16 @@ protected void handleOutOfOrderEvent(Object currentComparisonValue, Object recor
-   /// @param hashFunction       hash function configured for Upsert's primary keys
-   /// @return iterator that returns de-duplicated records. To resolve ties for comparison column values, we prefer to
-   ///         return the latest record.
--  @SuppressWarnings({"rawtypes", "unchecked"})
-   protected static Iterator<RecordInfo> resolveComparisonTies(Iterator<RecordInfo> recordInfoIterator,
-       HashFunction hashFunction) {
-+    return getDeduplicatedRecordInfos(recordInfoIterator, hashFunction).iterator();
-+  }
-+
-+  /// Returns the records that [#resolveComparisonTies] iterates over. The collection is not modified afterward, so
-+  /// iterating it again returns the records in the same order.
-+  @SuppressWarnings({"rawtypes", "unchecked"})
-+  protected static Collection<RecordInfo> getDeduplicatedRecordInfos(Iterator<RecordInfo> recordInfoIterator,
-+      HashFunction hashFunction) {
-     Map<Object, RecordInfo> deDuplicatedRecordInfo = new HashMap<>();
-     while (recordInfoIterator.hasNext()) {
-       RecordInfo recordInfo = recordInfoIterator.next();
-@@ -953,7 +961,7 @@ protected static Iterator<RecordInfo> resolveComparisonTies(Iterator<RecordInfo>
-             return maxComparisonValueRecordInfo;
-           });
+@@ -76,6 +87,9 @@
+ public class StarTreeUtilsTest {
+ 
+   private static final String COLUMN = "raw_dim_with_dict";
++  // Neither of these is a star-tree dimension. The first has no dictionary and no null, the second holds nulls.
++  private static final String NO_DICT_COLUMN = "raw_dim_without_dict";
++  private static final String NULLABLE_COLUMN = "dim_with_nulls";
+ 
+   //-------------------------------------------------------------------------
+   // Unit tests for the private helper
+@@ -146,6 +160,8 @@ public void setUp()
+ 
+     Schema schema = new Schema.SchemaBuilder()
+         .addSingleValueDimension(COLUMN, DataType.STRING)
++        .addSingleValueDimension(NO_DICT_COLUMN, DataType.STRING)
++        .addSingleValueDimension(NULLABLE_COLUMN, DataType.STRING)
+         .build();
+ 
+     // Explicit indexes JSON:
+@@ -167,12 +183,16 @@ public void setUp()
+     TableConfig tableConfig = new TableConfigBuilder(TableType.OFFLINE)
+         .setTableName(TABLE_NAME)
+         .setFieldConfigList(List.of(rawWithDict))
++        .setNoDictionaryColumns(List.of(NO_DICT_COLUMN))
++        .setNullHandlingEnabled(true)
+         .build();
+ 
+     List<GenericRow> rows = new ArrayList<>(NUM_ROWS);
+     for (int i = 0; i < NUM_ROWS; i++) {
+       GenericRow row = new GenericRow();
+       row.putValue(COLUMN, "v" + (i % CARDINALITY));
++      row.putValue(NO_DICT_COLUMN, "r" + i);
++      row.putValue(NULLABLE_COLUMN, i % 4 == 0 ? null : "n" + (i % 3));
+       rows.add(row);
      }
--    return deDuplicatedRecordInfo.values().iterator();
-+    return deDuplicatedRecordInfo.values();
+ 
+@@ -240,4 +260,111 @@ public void testStarTreeAcceleratesEqualityFilterOnRawWithDictionary() {
+     assertEquals(block.getNumDocs(), 1,
+         "Expected exactly one aggregated star-tree document for the EQ filter; got " + block.getNumDocs());
    }
- 
-   @Override
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes.java` (modified, +76/-8)
-```diff
-@@ -20,6 +20,7 @@
- 
- import com.google.common.annotations.VisibleForTesting;
- import com.google.common.base.Preconditions;
-+import java.util.Collection;
- import java.util.HashMap;
- import java.util.HashSet;
- import java.util.Iterator;
-@@ -74,6 +75,10 @@ public class ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes
-   private final LazyRow _reusePreviousRow = new LazyRow();
-   private final Map<String, Object> _reuseMergeResultHolder = new HashMap<>();
- 
-+  // Doc ids of the records that a failed add counted in the distinct segment counts, keyed by the segment. The add did
-+  // not reach the other keys of the segment, so removing the segment discounts only the keys of these records.
-+  private final Map<IndexSegment, MutableRoaringBitmap> _countedDocIdsOfFailedAdds = new ConcurrentHashMap<>();
 +
-   public ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes(String tableNameWithType, int partitionId,
-       UpsertContext context) {
-     super(tableNameWithType, partitionId, context);
-@@ -84,18 +89,32 @@ protected long getNumPrimaryKeys() {
-     return _primaryKeyToRecordLocationMap.size();
-   }
- 
-+  /// De-duplicates the records by primary key before adding them, so that the segment counts each key once, the same
-+  /// as removing the segment discounts each key once. When adding a new segment fails, keeps the doc ids of the records
-+  /// the add counted, so that removing the segment discounts only their keys.
-   @Override
-   protected void doAddOrReplaceSegment(ImmutableSegmentImpl segment, ThreadSafeMutableRoaringBitmap validDocIds,
-       @Nullable ThreadSafeMutableRoaringBitmap queryableDocIds, Iterator<RecordInfo> recordInfoIterator,
-       @Nullable IndexSegment oldSegment, @Nullable MutableRoaringBitmap validDocIdsForOldSegment) {
--    if (_partialUpsertHandler != null) {
--      recordInfoIterator = resolveComparisonTies(recordInfoIterator, _hashFunction);
--    } else {
--      // for full upsert, we are de-duping primary key once here to make sure that we are not adding
--      // primary-key multiple times and subtracting just once in removeSegment.
--      // for partial-upsert, we call this method in base class.
--      recordInfoIterator = resolveComparisonTies(recordInfoIterator, _hashFunction);
-+    if (oldSegment != null) {
-+      addOrReplaceRecords(segment, validDocIds, queryableDocIds,
-+          resolveComparisonTies(recordInfoIterator, _hashFunction), oldSegment, validDocIdsForOldSegment);
-+      return;
-+    }
-+    CountingRecordInfoIterator countingIterator = null;
-+    try {
-+      countingIterator = new CountingRecordInfoIterator(getDeduplicatedRecordInfos(recordInfoIterator, _hashFunction));
-+      addOrReplaceRecords(segment, validDocIds, queryableDocIds, countingIterator, null, null);
-+    } catch (Throwable t) {
-+      _countedDocIdsOfFailedAdds.put(segment,
-+          countingIterator != null ? countingIterator.getCountedDocIds() : new MutableRoaringBitmap());
-+      throw t;
-     }
-+  }
++  //-------------------------------------------------------------------------
++  // Null checks
++  //-------------------------------------------------------------------------
 +
-+  private void addOrReplaceRecords(ImmutableSegmentImpl segment, ThreadSafeMutableRoaringBitmap validDocIds,
-+      @Nullable ThreadSafeMutableRoaringBitmap queryableDocIds, Iterator<RecordInfo> recordInfoIterator,
-+      @Nullable IndexSegment oldSegment, @Nullable MutableRoaringBitmap validDocIdsForOldSegment) {
-     String segmentName = segment.getSegmentName();
-     segment.enableUpsert(this, validDocIds, queryableDocIds);
- 
-@@ -236,18 +255,29 @@ protected void addSegmentWithoutUpsert(ImmutableSegmentImpl segment, ThreadSafeM
-     throw new UnsupportedOperationException("Consistent-deletion does not support preloading of segments.");
-   }
- 
-+  @Override
-+  public void removeSegment(IndexSegment segment) {
-+    super.removeSegment(segment);
-+    // The removal skips a segment whose add failed because it is not tracked, so drop its counted doc ids here
-+    _countedDocIdsOfFailedAdds.remove(segment);
-+  }
-+
-   @Override
-   protected void doRemoveSegment(IndexSegment segment) {
-     String segmentName = segment.getSegmentName();
-     _logger.info("Removing {} segment: {}, current primary key count: {}",
-         segment instanceof ImmutableSegment ? "immutable" : "mutable", segmentName, getNumPrimaryKeys());
-     long startTimeMs = System.currentTimeMillis();
-     // For ConsistentDeletes, we need to iterate over ALL docs in the segment (not just valid ones)
--    // to properly decrement distinctSegmentCount for every key that was ever in the segment
-+    // to properly decrement distinctSegmentCount for every key that was ever in the segment. If adding the segment
-+    // failed, only the docs it counted are iterated.
-+    MutableRoaringBitmap countedDocIdsOfFailedAdd = _countedDocIdsOfFailedAdds.remove(segment);
-     try (PrimaryKeyReader primaryKeyReader = new PrimaryKeyReader(segment, _primaryKeyColumns)) {
-       if (shouldRevertMetadataOnInconsistency(segment)) {
-         revertAndRemoveSegment(segment,
-             UpsertUtils.getRecordIterator(primaryKeyReader, 
-```
-
-**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/upsert/ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletesTest.java` (modified, +68/-0)
-```diff
-@@ -1308,6 +1308,74 @@ private void verifyRemoveExpiredDeletedKeys(HashFunction hashFunction)
-     upsertMetadataManager.close();
-   }
- 
++  /// Sanity check of the columns the null check tests rely on.
 +  @Test
-+  public void testReplaceSegmentAfterFailedAdd()
-+      throws IOException {
-+    verifyReplaceSegmentAfterFailedAdd(HashFunction.NONE);
-+    verifyReplaceSegmentAfterFailedAdd(HashFunction.MD5);
-+    verifyReplaceSegmentAfterFailedAdd(HashFunction.MURMUR3);
++  public void testNullCheckColumns() {
++    assertFalse(FilterOperatorUtils.hasNulls(_segment.getDataSource(COLUMN)));
++    DataSource noDictDataSource = _segment.getDataSource(NO_DICT_COLUMN);
++    assertNull(noDictDataSource.getDictionary());
++    assertFalse(FilterOperatorUtils.hasNulls(noDictDataSource));
++    assertTrue(FilterOperatorUtils.hasNulls(_segment.getDataSource(NULLABLE_COLUMN)));
 +  }
 +
-+  private void verifyReplaceSegmentAfterFailedAdd(HashFunction hashFunction)
-+      throws IOException {
-+    ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes upsertMetadataManager =
-+        new ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes(REALTIME_TABLE_NAME, 0,
-+            _contextBuilder.setHashFunction(hashFunction).build());
-+    Map<Object, ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes.RecordLocation> recordLocationMap =
-+        upsertMetadataManager._primaryKeyToRecordLocationMap;
-+
-+    // segment1: 0 -> {0, 100}
-+    ThreadSafeMutableRoaringBitmap validDocIds1 = new ThreadSafeMutableRoaringBitmap();
-+    ThreadSafeMutableRoaringBitmap queryableDocIds1 = new ThreadSafeMutableRoaringBitmap();
-+    ImmutableSegmentImpl segment1 =
-+        mockImmutableSegment(1, validDocIds1, queryableDocIds1, getPrimaryKeyList(1, new int[]{0}));
-+    upsertMetadataManager.addSegment(segment1, validDocIds1, queryableDocIds1,
-+        getRecordInfoList(1, new int[]{0}, new int[]{100}, null).iterator());
-+
-+    // segment2 deletes key 0. Its add fails on the tombstone, whose comparison value cannot be compared with the one
-+    // of key 0 in segment1.
-+    int[] primaryKeys = new int[]{1, 0};
-+    ThreadSafeMutableRoaringBitmap validDocIds2 = new ThreadSafeMutableRoaringBitmap();
-+    ThreadSafeMutableRoaringBitmap queryableDocIds2 = new ThreadSafeMutableRoaringBitmap();
-+    ImmutableSegmentImpl segment2 =
-+        mockImmutableSegment(2, validDocIds2, queryableDocIds2, getPrimaryKeyList(2, primaryKeys));
-+    List<RecordInfo> recordInfos = List.of(
-+        new RecordInfo(makePrimaryKey(1), 0, 100, false),
-+        new RecordInfo(makePrimaryKey(0), 1, "invalid", true)
-+    );
-+    expectThrows(ClassCastException.class,
-+        () -> upsertMetadataManager.addSegment(segment2, validDocIds2, queryableDocIds2, recordInfos.iterator()));
-+    checkRecordLocation(recordLocationMap, 0, segment1, 0, 100, 1, hashFunction);
-+
-+    // Replace segment2 with a copy that adds all its records. Key 0 is in segment1 and the new copy.
-+    // newSegment2: 1 -> {0, 100}, 0 -> {1, 150}
-+    ThreadSafeMutableRoaringBitmap newValidDocIds2 = new ThreadSafeMutableRoaringBitmap();
-+    ThreadSafeMutableRoaringBitmap newQueryableDocIds2 = new ThreadSafeMutableRoaringBitmap();
-+    ImmutableSegmentImpl newSegment2 =
-+        mockImmutableSegment(2, newValidDocIds2, newQueryableDocIds2, getPrimaryKeyList(2, primaryKeys));
-+    upsertMetadataManager.replaceSegment(newSegment2, newValidDocIds2, newQueryableDocIds2,
-+        getRecordInfoList(2, primaryKeys, new int[]{100, 150}, new boolean[]{false, true}).iterator(), segment2);
-+    checkRecordLocation(recordLocationMap, 0, newSegment2, 1, 150, 2, hashFunction);
-+    checkRecordLocation(recordLocationMap, 1, newSegment2, 0, 100, 1, hashFunction);
-+    assertTrue(validDocIds1.getMutableRoaringBitmap().isEmpty());
-+    assertEquals(newValidDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0, 1});
-+    assertEquals(newQueryableDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0});
-+
-+    // The tombstone of key 0 is out of the TTL window, and stays while segment1 still holds key 0
-+    MutableSegment segment3 =
-+        mockMutableSegment(3, new ThreadSafeMutableRoaringBitmap(), new ThreadSafeMutableRoaringBitmap());
-+    upsertMetadataManager.addRecord(segment3, new RecordInfo(makePrimaryKey(2), 0, 200, false));
-+    upsertMetadataManager.removeExpiredPrimaryKeys();
-+    checkRecordLocation(recordLocationMap, 0, newSegment2, 1, 150, 2, hashFunction);
-+    assertEquals(newValidDocIds2.getMutableRoaringBitmap().toArray(), new int[]{0, 1});
-+
-+    // Stop the metadata manager
-+    upsertMetadataManager.stop();
-+
-+    // Close the metadata manager
-+    upsertMetadataManager.close();
-+  }
-+
-   public void verifyGetQueryableDocIds(boolean isDeleteColumnNull, boolean[] deleteFlags,
-       MutableRoaringBitmap validDocIdsOnDiskBitmap, MutableRoaringBitmap queryableDocIds) {
-     ConcurrentMapPartitionUpsertMetadataManagerForConsistentDeletes upsertMetadataManager =
-```
-
----
-
-### Incident Patch 3: `53345a78` (2026-12-09)
-**Commit Message**: Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.4.0 to 3.4.1 (#20495)
-
-Bumps [org.codehaus.mojo:buildnumber-maven-plugin](https://github.com/mojohaus/buildnumber-maven-plugin) from 3.4.0 to 3.4.1.
-- [Release notes](https://github.com/mojohaus/buildnumber-maven-plugin/releases)
-- [Commits](https://github.com/mojohaus/buildnumber-maven-plugin/compare/3.4.0...3.4.1)
-
----
-updated-dependencies:
-- dependency-name: org.codehaus.mojo:buildnumber-maven-plugin
-  dependency-version: 3.4.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
-```diff
-@@ -2489,7 +2489,7 @@
-         <plugin>
-           <groupId>org.codehaus.mojo</groupId>
-           <artifactId>buildnumber-maven-plugin</artifactId>
--          <version>3.4.0</version>
-+          <version>3.4.1</version>
-         </plugin>
-         <plugin>
-           <groupId>org.codehaus.mojo</groupId>
++  @DataProvider(name = "nullCheckFilters")
++  public Object[][] nullCheckFilters() {
++    return new Object[][]{
++        // A null check on a column without nulls is always true and is dropped. The column does not have to be a
++        // star-tree dimension or to have a dictionary.
++        {COLUMN + " IS NOT NULL", true},
++        {COLUMN + " = 'v3' AND " + COLUMN + " IS NOT NULL", true},
++        {COLUMN + " = 'v3' AND " + NO_DICT_COLUMN +
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20506** (2026-12-10): Authorize broker SQL routing table lookups (@xiangfu0)
-- **PR #20502** (2026-12-10): Fix planning failure on unavailable segments in the multi-stage physical optimizer (@Jackie-Jiang)
-- **PR #20497** (2026-12-09): Bump org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 (@dependabot[bot])
-- **PR #20496** (2026-12-09): Bump org.codehaus.mojo:versions-maven-plugin from 2.25.3 to 2.26.0 (@dependabot[bot])
-- **PR #20495** (2026-12-09): Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.4.0 to 3.4.1 (@dependabot[bot])
-- **PR #20494** (2026-12-09): Bump org.codehaus.plexus:plexus-xml from 3.1.1 to 3.1.2 (@dependabot[bot])
+- **PR #20543** (2026-12-12): Fix GroupByWithoutOrderByQueriesTest compile after SegmentIndexCreationDriverImpl removal (@seunggabi)
+- **PR #20538** (2026-12-12): Preserve realtime stream metadata errors (@xiangfu0)
+- **PR #20534** (2026-12-11): Bump org.apache.httpcomponents.client5:httpclient5 from 5.6.5 to 5.6.6 (@dependabot[bot])
+- **PR #20533** (2026-12-11): Bump org.apache.maven:apache-maven from 3.10.2 to 3.10.3 (@dependabot[bot])
+- **PR #20532** (2026-12-11): Bump org.roaringbitmap:RoaringBitmap from 1.6.31 to 1.6.32 (@dependabot[bot])
+- **PR #20531** (2026-12-11): Bump org.apache.maven:maven-core from 3.10.2 to 3.10.3 (@dependabot[bot])
 
 ---
 
@@ -2678,31 +2409,46 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planning failure on unavailable segments in the multi-stage physical optimizer
+## X. Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls
 
 **RULE**:
-When implementing operations in `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd2e2614`: planning failure on unavailable segments in the multi-stage physical optimizer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc20aee8`: Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-planner/src/main/java/org/apache/pinot/query/planner/physical/v2/TableScanMetadata.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  /// The unavailable segments of the scanned table, keyed by the table name as it is in the scanned tables.
+            // A column without any null row gives the null checks a constant answer, whether the segment has no null
+            // value vector for it or an empty one. Returning the constant operator instead of an operator over the
+            // empty bitmap lets the callers that test for a match-all or empty filter see it (AND/OR simplification,
+            // dictionary/metadata based aggregation, fast filtered count).
+              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
+              if (nullBitmap != null) {
+                return new BitmapBasedFilterOperator(nullBitmap, false, numDocs);
+              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
+              if (nullBitmap != null) {
+                return new BitmapBasedFilterOperator(nullBitmap, true, numDocs);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
+              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
+              if (nullValueVector != null) {
+                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), false, numDocs);
+              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
+              if (nullValueVector != null) {
+                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), true, numDocs);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd2e2614` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc20aee8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

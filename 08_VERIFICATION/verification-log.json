@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-81JX",
-    "timestamp": "2026-12-12T03:10:48.285Z",
-    "repository": "encoredev/encore",
-    "learningId": "learn-github-encoredev-encore",
-    "contentHash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-85EO",
-    "timestamp": "2026-12-12T03:10:53.280Z",
-    "repository": "skytable/skytable",
-    "learningId": "learn-github-skytable-skytable",
-    "contentHash": "beb28e511dae074299d880c5701e0863757fdae554426830f6c8a2b3c926053d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-NL6I",
-    "timestamp": "2026-12-12T03:22:53.562Z",
-    "repository": "deepseek-ai/DeepSeek-V3",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-    "contentHash": "ee0a6ba35183743116beaf76438e100e03bd7d3b48624898e706b3365f1bfda2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-NS45",
     "timestamp": "2026-12-12T03:23:02.549Z",
     "repository": "crossplane/crossplane",
@@ -7490,6 +7445,51 @@
     "repository": "volcengine/OpenViking",
     "learningId": "learn-github-volcengine-openviking",
     "contentHash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-S8M3",
+    "timestamp": "2026-12-14T06:45:48.316Z",
+    "repository": "LiquidAI/d1-3B",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "53387733426a30231b39e2d7db93693a8960ddee42040fb31e3550bf2280de6f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-S9VK",
+    "timestamp": "2026-12-14T06:45:49.952Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "c87447d20cf4d745082876f6917ca4529073dffc16bcd888f15c112969cca818",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-SK7M",
+    "timestamp": "2026-12-14T06:46:03.346Z",
+    "repository": "apache/pinot",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "3a07edd3f1d09b7d10e824e9183b48fb6c1de4e28d107f14b959eb4f57ddd624",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

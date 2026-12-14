@@ -18851,3 +18851,6 @@ Every entry in this ledger must capture:
 | `learn-github-joreilly-peopleinspace` | `https://github.com/joreilly/PeopleInSpace` | `42f3d94e` | Multi-dimensional audit evidence | 2026-12-14T06:34:41.853Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `a8c32a78` | Multi-dimensional audit evidence | 2026-12-14T06:34:46.353Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `78db1d56` | Multi-dimensional audit evidence | 2026-12-14T06:34:49.347Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-14T06:45:48.320Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `5f7ea815` | Multi-dimensional audit evidence | 2026-12-14T06:45:49.956Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `dcfe4dba` | Multi-dimensional audit evidence | 2026-12-14T06:46:03.351Z |

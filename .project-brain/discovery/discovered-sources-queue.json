@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-14T06:34:54.927Z",
+  "updated_at": "2026-12-14T06:46:10.168Z",
   "stats": {
-    "total_discovered": 18132,
-    "approved_pending_harvest": 17253,
+    "total_discovered": 18137,
+    "approved_pending_harvest": 17258,
     "harvested_count": 0,
     "rejected_count": 879,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17179,
+      "COMMUNITY_AND_EXPERT": 17184,
       "OFFICIAL_DOCUMENTATION": 543,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -392781,6 +392781,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
         "fileName": "joreilly-peopleinspace-learnings.md"
+      }
+    },
+    "SRC-573E6E19066C": {
+      "id": "SRC-573E6E19066C",
+      "url": "https://github.com/apache/pinot/issues/18935",
+      "title": "https://github.com/apache/pinot/issues/18935",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:46:09.659Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-9242A56455C5": {
+      "id": "SRC-9242A56455C5",
+      "url": "https://github.com/apache/pinot/pull/20112",
+      "title": "https://github.com/apache/pinot/pull/20112",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:46:09.779Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-A9B70C9BE1BC": {
+      "id": "SRC-A9B70C9BE1BC",
+      "url": "https://app.codecov.io/gh/apache/pinot/pull/20524?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/apache/pinot/pull/20524?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:46:09.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-2C639D6A251B": {
+      "id": "SRC-2C639D6A251B",
+      "url": "https://app.codecov.io/gh/apache/pinot/commit/196ccdbf3ade88f7ed83ce764269f053334ffdd5?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/apache/pinot/commit/196ccdbf3ade88f7ed83ce764269f053334ffdd5?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:46:10.036Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-964A677A3593": {
+      "id": "SRC-964A677A3593",
+      "url": "https://app.codecov.io/gh/apache/pinot/commit/9ab3de2cc3ac01d00e519b1a9370956f1b6e7778?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/apache/pinot/commit/9ab3de2cc3ac01d00e519b1a9370956f1b6e7778?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-14T06:46:10.168Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
+        "fileName": "apache-pinot-learnings.md"
       }
     }
   }

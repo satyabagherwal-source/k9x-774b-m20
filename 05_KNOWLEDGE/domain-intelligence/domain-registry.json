@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T06:34:57.925Z",
+  "last_updated": "2026-12-14T06:46:10.798Z",
   "total_records": 4037,
   "domains": {
     "A": {
@@ -17089,8 +17089,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "56aa4b056750f22458dd4d79fcd814bf7c6cb6df7f488f42e3ad3c9de3c50638",
-      "created_at": "2026-12-12T12:50:29.821Z"
+      "content_hash": "b7304a7b4bf6a9e609936c37c9ae87281b35b4deeb85b0ceb1668ec90d33136e",
+      "created_at": "2026-12-14T06:45:50.553Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -17125,8 +17125,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "e3d94379ac54d8f302c6d0ac31d3074d7b0203755a74ceddfbaf4f3359226fc0",
-      "created_at": "2026-12-12T12:50:49.112Z"
+      "content_hash": "40f6815b7c34f349969d1f85f58007b4ca4daa4817ba6198ef7cf3c5ea7ba8a0",
+      "created_at": "2026-12-14T06:46:08.212Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -18832,8 +18832,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "016e362283f5256f0e9538ed0754ba73c57b4b47766ca3d38294556027d8ca0e",
-      "created_at": "2026-12-10T07:55:31.033Z"
+      "content_hash": "d17795d9a521bf35a4d70bd855d8391b69397fd718bc028880c3c6d21148885f",
+      "created_at": "2026-12-14T06:46:03.994Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -19207,8 +19207,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-research-knowledge-intelligence-liquidai-d1-3b-core-invariants.md",
       "repository": "LiquidAI/d1-3B",
-      "content_hash": "39537be96cb0ae6b531d025e972a266fb35fedc85c6bacd023b98d88d61513f9",
-      "created_at": "2026-12-11T09:38:40.217Z"
+      "content_hash": "cd95b12ed2cb90be09af60f6fab956180e235dc48fb83c98162749c0652c3966",
+      "created_at": "2026-12-14T06:45:48.656Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants",
@@ -19285,8 +19285,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-learnings-research-knowledge-intelligence-hf-liquidai-d1-3b-le.md",
       "repository": "hf-liquidai-d1-3b-learnings",
-      "content_hash": "385778ca64d01b41549005345f90098336ac6d43d123a5c13da7551b0aadfcc3",
-      "created_at": "2026-12-11T09:38:51.659Z"
+      "content_hash": "9880853da7a0dcee0293472d1fe49a0ff0365f9b9bdf4b65fc97137e93f4625e",
+      "created_at": "2026-12-14T06:46:09.103Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -28961,8 +28961,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "1d847a3afe30348f629867433847f21f17f309ddb22377b0a8613b2f59585bf8",
-      "created_at": "2026-12-10T07:55:38.578Z"
+      "content_hash": "2a4de4dbd594a03d6a8ca0cf87ea77099ad96d6cd4429b74f6da8145b5415f31",
+      "created_at": "2026-12-14T06:46:10.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",

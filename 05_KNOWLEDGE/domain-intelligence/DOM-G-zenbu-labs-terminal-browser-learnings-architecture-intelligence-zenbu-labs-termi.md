@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T12:50:48.523Z",
+  "timestamp": "2026-12-14T06:46:07.744Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T12:50:48.523Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T06:46:07.744Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs-terminal-browser-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `098231d1`  
+> **Source Version**: `5f7ea815`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T12:50:27.296Z  
+> **Timestamp**: 2026-12-14T06:45:48.508Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T12:50:27.289Z  
+> **Harvest Timestamp**: 2026-12-14T06:45:48.503Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5362 stars
+- **Stars / Engagement**: 5388 stars
 
 ---
 
@@ -882,6 +882,10 @@ fn caret_json(caret: &PxRect) -> serde_json::Value {
     json!({ "x": caret.x, "y": caret.y, "w": caret.w, "h": caret.h })
 }
 
+fn selection_json(selection: &Option<std::ops::Range<usize>>) -> serde_json::Value {
+    selection.as_ref().map_or(serde_json::Value::Null, |range| json!({ "start": range.start, "end": range.end }))
+}
+
 fn marks_json(marks: &[MarkRef]) -> serde_json::Value {
     json!(
         marks
@@ -941,13 +945,14 @@ fn origins_json(engine: &Engine, ids: &IdMap, view: usize, path: &[NodeId]) -> s
 
 pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option<String> {
     let value = match event {
-        EngineEvent::Click { view, path, x, y, offset, token } => json!({
+        EngineEvent::Click { view, path, x, y, offset, character, token } => json!({
             "type": "click",
             "view": view,
             "targets": nodes_json(ids.get(*view)?, path)?,
             "x": x,
             "y": y,
             "offset": offset,
+            "character": character,
             "token": token,
         }),
         EngineEvent::ClickOutside {
@@ -980,6 +985,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             marks,
             cursor,
             caret,
+            selection,
             source,
         } => json!({
             "type": "change",
@@ -990,6 +996,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "marks": marks_json(marks),
             "cursor": cursor,
             "caret": caret_json(caret),
+            "selection": selection_json(selection),
             "source": source.as_str(),
         }),
         EngineEvent::Caret {
@@ -998,6 +1005,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             key,
             cursor,
             caret,
+            selection,
         } => json!({
             "type": "caret",
             "view": view,
@@ -1005,6 +1013,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "key": key,
             "cursor": cursor,
             "caret": caret_json(caret),
+            "selection": selection_json(selection),
         }),
         EngineEvent::Lines {
             view,
@@ -1017,6 +1026,13 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "node": ids.get(*view)?.ext(*node)?,
             "key": key,
             "lines": lines.iter().map(|line| json!({ "start": line.start, "end": line.end })).collect::<Vec<_>>(),
+        }),
+        EngineEvent::ShaderEnd { view, node, key, shader } => json!({
+            "type": "shaderEnd",
+            "view": view,
+            "node": ids.get(*view)?.ext(*node)?,
+            "key": key,
+            "shader": shader,
         }),
         EngineEvent::Submit {
             view,
@@ -1111,10 +1127,11 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "precise": precise,
             "mods": mods_json(mods),
         }),
-        EngineEvent::MouseMove { view, path, x, y } => json!({
+        EngineEvent::MouseMove { view, path, offset, x, y } => json!({
             "type": "mouseMove",
             "view": view,
             "targets": nodes_json(ids.get(*view)?, path)?,
+            "offset": offset,
             "x": x,
             "y": y,
         }),
@@ -1176,24 +1193,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             height,
             source,
         } => json!({
-            "type": "pasteImage",
-            "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
-            "path": path,
-            "width": width,
-            "height": height,
-            "source": match source {
-                pixel_core::clipboard_image::PasteSource::Clipboard => "clipboard",
-                pixel_core::clipboard_image::PasteSource::Osc => "osc",
-                pixel_core::clipboard_image::PasteSource::File => "file",
-            },
-        }),
-        EngineEvent::HoverEnter { view, node, key } => json!({
-            "type": "hoverEnter",
-            "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-     
+       
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1421,6 +1421,7 @@ pub mod highlight;
 pub mod markdown;
 mod mend;
 pub mod ops;
+pub mod shader;
 
 use pixel_core::{Engine, EngineEvent, HostColors, fontdue};
 use serde_json::json;
@@ -1555,570 +1556,49 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0f05ce2` (2026-12-10)
-**Commit Message**: fix flaky tests (#441)
+### Incident Patch 1: `32839c22` (2026-12-12)
+**Commit Message**: pixel: redraw Markdown images when the renderer or alt text changes (#468)
 
-**File**: `browser/src/main.tsx` (modified, +2/-0)
+**File**: `pixel/packages/pixel/src/react/markdown.tsx` (modified, +3/-5)
 ```diff
-@@ -17,6 +17,8 @@ app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
- app.commandLine.appendSwitch("enable-features", "WebMCP");
- app.commandLine.appendSwitch("disable-features", "FedCm");
- 
-+app.on("window-all-closed", () => {});
-+
- if (process.env.TERMINAL_BROWSER_DISABLE_GPU === "1") {
-   app.commandLine.appendSwitch("disable-gpu");
+@@ -88,8 +88,6 @@ export function Markdown({
+   imageClick.current = onImageClick;
+   const mark = useRef(linkMark);
+   mark.current = linkMark;
+-  const imageRender = useRef(renderImage);
+-  imageRender.current = renderImage;
+   const contextEnabled = Boolean(onLinkContextMenu);
+   const nav = useMemo<Nav>(() => ({
+     contextEnabled,
+@@ -105,8 +103,8 @@ export function Markdown({
+     linkMark: (href) => mark.current?.(href) ?? null,
+     copy: (code) => copyCode.current?.(code),
+     imageClick,
+-    renderImage: (src, alt) => imageRender.current?.(src, alt) ?? null,
+-  }), [contextEnabled]);
++    renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
++  }), [contextEnabled, renderImage]);
+   const highlighted = (block: MarkdownBlock) =>
+     highlight != null && block.sourceEnd > highlight.start && block.sourceStart < highlight.end;
+   const firstHighlighted = useRef<NodeHandle | null>(null);
+@@ -313,7 +311,7 @@ function rowEqual(a: MarkdownRow, b: MarkdownRow): boolean {
+         cell.text === b.cells[i].text &&
+         spansEqual(cell.spans, b.cells[i].spans) &&
+         cell.images.length === b.cells[i].images.length &&
+-        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.at === b.cells[i].images[j].at)
++        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.alt === b.cells[i].images[j].alt && image.at === b.cells[i].images[j].at)
+     )
+   );
  }
-```
-
-**File**: `browser/test/e2e/daemon.tt.mjs` (modified, +20/-72)
-```diff
-@@ -1,73 +1,12 @@
- import { execFileSync } from "node:child_process";
- import fs from "node:fs";
-+import net from "node:net";
- import path from "node:path";
- import { test, expect } from "testingterm";
--import { MAC, alive, expectRestored, page, sandbox, until } from "./harness.mjs";
-+import { APP_DIR_NAME } from "../../../shared/dist/paths.js";
-+import { alive, CLI, expectRestored, page, sandbox, until } from "./harness.mjs";
- 
- const FIRST = page("first.html");
--const SECOND = page("second.html");
--const CLOSE_TAB_KEY = MAC ? "cmd+w" : "ctrl+w";
--
--test("terminals share one daemon, list and drive each other's browsers, and survive each other quitting", async ({ launch }) => {
--  const box = sandbox();
--  try {
--    const first = box.open(launch, [FIRST]);
--    await expect(first).toHaveTitle(/^first$/, { timeout: 60000 });
--
--    const second = box.open(launch, [SECOND]);
--    await expect(second).toHaveTitle(/^second$/);
--    await expect(first).toHaveTitle(/^first$/);
--
--    const listed = await box.browsers();
--    expect(listed.length).toBe(2);
--    const daemon = listed[0].pid;
--    expect(listed[1].pid).toBe(daemon);
--    const byUrl = (url) => listed.find((browser) => browser.tabs.some((tab) => tab.url.endsWith(url)));
--    const firstKey = byUrl("/first.html").key;
--    const secondKey = byUrl("/second.html").key;
--    expect(firstKey).not.toBe(secondKey);
--    expect(byUrl("/first.html").tabs.map((tab) => tab.title)).toEqual(["first"]);
--
--    const opened = await box.cli(["new-tab", "--browser", firstKey, SECOND]);
--    expect(opened).toContain(`in ${firstKey}`);
--    await expect(first).toHaveTitle(/^second$/);
--    const afterNewTab = (await box.browsers()).find((browser) => browser.key === firstKey);
--    expect(afterNewTab.tabs.map((tab) => [tab.title, tab.active])).toEqual([
--      ["first", false],
--      ["second", true],
--    ]);
--
--    await second.press("ctrl+q");
--    await expectRestored(second, expect);
--    await until(async () => (await box.browsers()).length === 1, "one browser after the second quit");
--
--    await first.press(CLOSE_TAB_KEY);
--    await expect(first).toHaveTitle(/^first$/);
--    await first.type("ok");
--    await expect(first).toHaveTitle(/^typed:ok$/);
--
--    const third = box.open(launch, [SECOND]);
--    await expect(third).toHaveTitle(/^second$/);
--    expect((await box.browsers()).every((browser) => browser.pid === daemon)).toBe(true);
--
--    const stopped = await box.cli(["shutdown"]);
--    expect(stopped).toBe("daemon stopped, with 2 open\n");
--    await expectRestored(first, expect);
--    await expectRestored(third, expect);
--    await box.untilWithLog(() => !alive(daemon), "the daemon process to exit");
--    expect(await box.cli(["ls", "--all"])).toBe("no terminal browsers running\n");
--
--    const fresh = box.open(launch, [FIRST]);
--    await expect(fresh).toHaveTitle(/^first$/, { timeout: 30000 });
--    const restarted = await box.browsers();
--    expect(restarted.length).toBe(1);
--    expect(restarted[0].pid).not.toBe(daemon);
--    await fresh.press("ctrl+q");
--    await expectRestored(fresh, expect);
--  } finally {
--    await box.cleanup();
--  }
--});
- 
- function daemonSpawnedBy(parentCommand) {
-   const rows = execFileSync("ps", ["-A", "-ww", "-o", "pid=,ppid=,command="], { encoding: "utf8" })
-@@ -100,23 +39,32 @@ test("a daemon slower to start than the old 15 second limit still opens the brow
-   const box = sandbox();
-   const own = path.join(box.dir, "first.html");
-   fs.copyFileSync(FIRST, own);
--  let daemon = null;
-+  const state = path.join(box.dir, "state");
-+  const logs = path.join(state, APP_DIR_NAME, "logs");
-+  fs.mkdirSync(logs, { recursive: true });
-+  const log = path.join(logs, "stderr.log");
-+  // The daemon is started as `sh -c "exec electron ... 2>>stderr.log"`; with a fifo there, it waits until the test reads it.
-+  execFileSync("mkfifo", [log]);
-+  let reader = null;
-+  const readLog = () => {
-+    reader ??= new net.Socket({ fd: fs.openSync(log, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK) });
-+    reader.resume();
-+  };
-   try {
--    const term = box.open(launch, [own]);
--    daemon = await until(() => daemonSpawnedBy(`open ${own}`), "the open command to spawn the daemon", 20000);
--    process.kill(daemon, "SIGSTOP");
--    const appDir = fs.readdirSync(box.dir).find((name) => name.startsWith("terminal-browser"));
--    expect(fs.existsSync(path.join(box.dir, appDir ?? "", "daemon.sock"))).toBe(false);
-+    const term = box.run(launch, ["/usr/bin/env", `XDG_STATE_HOME=${state}`, "node", CLI, "open", own]);
-+    const daemon = await until(() => daemonSpawnedBy(`open ${own}`), "the open command to spawn the daemon", 20000);
- 
-     await new Promise((resolve) => setTimeout(resolve, 17000));
-     expect(alive(daemon)).toBe(true);
--    process.kill(daemon, "SIGCONT");
-+    expect(fs.existsSync(path.join(box.dir, APP_DIR_NAME, "daemon.sock"))).toBe(false);
-+    readLog();
- 
-     await expect(term).toHaveTitle(/^first$/, { timeout: 6
-```
-
-**File**: `browser/test/e2e/dialogs.tt.mjs` (modified, +10/-3)
-```diff
-@@ -251,10 +251,17 @@ test("closing a background tab that guards against leaving brings it forward to
- 
-     const closeGuardedTab = async () => {
-       const title = await screen.settledNode("guarded");
--      const y = padding + title.y + title.h / 2;
-+      const y = Math.round(padding + title.y + title.h / 2);
-+      const x = Math.round(padding + title.x - title.h * 0.775);
-+      const reach = Math.round(title.h / 2);
-+      const closeButtonDrawn = async () => {
-+        const slot = await term.pixels({ region: { x: x - reach, y: y - reach, w: reach * 2, h: reach * 2 } });
-+        return slot.at(x, y).slice(0, 3).join() !== slot.at(x - reach, y - reach).slice(0, 3).join();
-+      };
-       await term.move({ x: padding + title.x + title.w / 2, y });
--      await new Promise((resolve) => setTimeout(resolve, 300));
--      await term.click({ x: padding + title.x - title.h * 0.775, y });
-+      // fixme: placeholder copy
-+      await until(closeButtonDrawn, "the close button on the hovered tab", 15000);
-+      await term.click({ x, y });
-     };
- 
-     await closeGuardedTab();
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +19/-26)
-```diff
-@@ -349,41 +349,34 @@ impl Kitty {
-             return Ok(Some(false));
-         }
-         let name = path.to_string_lossy().into_owned();
--        self.io.out().write_all(&crate::kitty::kitty_query_medium(
--            FILE_PROBE_ID,
--            &name,
--            crate::kitty::Medium::File,
--            1,
--            1,
--            self.wrapper,
--        ))?;
--        self.io.out().flush()?;
--        let reply = ask(tty, self.frame_probe_ms(), |buf| {
--            parse_probe_reply(buf, b"Gi=300;")
--        })?;
-+        let reply = self.ask_medium(tty, FILE_PROBE_ID, &name, crate::kitty::Medium::File, b"Gi=300;");
-         let _ = std::fs::remove_file(&path);
--        Ok(reply)
-+        reply
-     }
- 
-     fn probe_shared_memory(&mut self, tty: &mut dyn Tty) -> io::Result<Option<bool>> {
-         let name = self.shm_probe_name();
-         if write_shm(&name, &[0, 0, 0, 255]).is_err() {
-             return Ok(Some(false));
-         }
--        self.io.out().write_all(&crate::kitty::kitty_query_medium(
--            SHM_PROBE_ID,
--            &name,
--            crate::kitty::Medium::Shared,
--            1,
--            1,
--            self.wrapper,
--        ))?;
--        self.io.out().flush()?;
--        let reply = ask(tty, self.frame_probe_ms(), |buf| {
--            parse_probe_reply(buf, b"Gi=299;")
--        })?;
-+        let reply = self.ask_medium(tty, SHM_PROBE_ID, &name, crate::kitty::Medium::Shared, b"Gi=299;");
-         let _ = rustix::shm::unlink(&name);
--        Ok(reply)
-+        reply
-+    }
-+
-+    fn ask_medium(
-+        &mut self,
-+        tty: &mut dyn Tty,
-+        id: u32,
-+        name: &str,
-+        medium: crate::kitty::Medium,
-+        reply_prefix: &[u8],
-+    ) -> io::Result<Option<bool>> {
-+        self.io
-+            .out()
-+            .write_all(&crate::kitty::kitty_query_medium(id, name, medium, 1, 1, self.wrapper))?;
-+        self.io.out().flush()?;
-+        ask(tty, self.frame_probe_ms(), |buf| parse_probe_reply(buf, reply_prefix))
-     }
- 
- 
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/shm_pool.rs` (modified, +30/-4)
-```diff
-@@ -9,7 +9,8 @@ const SMALLEST_CLASS: usize = 64 * 1024;
- 
- pub(super) struct ShmPool {
-     ready: Arc<Mutex<HashMap<usize, VecDeque<Region>>>>,
--    wanted: Sender<usize>,
-+    wanted: Option<Sender<usize>>,
-+    refill: Option<std::thread::JoinHandle<()>>,
- }
- 
- pub(super) struct Region {
-@@ -40,8 +41,8 @@ impl ShmPool {
-         let ready = Arc::new(Mutex::new(HashMap::new()));
-         let (wanted, requests) = channel();
-         let filled = ready.clone();
--        std::thread::Builder::new().name("shm-pool".into()).spawn(move || refill(prefix, requests, filled)).ok();
--        Self { ready, wanted }
-+        let refill = std::thread::Builder::new().name("shm-pool".into()).spawn(move || refill(prefix, requests, filled)).ok();
-+        Self { ready, wanted: Some(wanted), refill }
-     }
- 
-     pub(super) fn has_ready(&self, len: usize) -> bool {
-@@ -52,13 +53,19 @@ impl ShmPool {
-     pub(super) fn take(&self, len: usize) -> Option<Region> {
-         let class = len.next_power_of_two().max(SMALLEST_CLASS);
-         let region = self.ready.lock().ok()?.get_mut(&class).and_then(VecDeque::pop_front);
--        let _ = self.wanted.send(class);
-+        if let Some(wanted) = &self.wanted {
-+            let _ = wanted.send(class);
-+        }
-         region
-     }
- }
- 
- impl Drop for ShmPool {
-     fn drop(&mut self) {
-+        drop(self.wanted.take());
-+        if let Some(refill) = self.refill.take() {
-+            let _ = refill.join();
-+        }
-         if let Ok(mut ready) = self.ready.lock() {
-             for region in ready.drain().flat_map(|(_, regions)| regions) {
-                 let _ = rustix::shm::unlink(&region.name);
-@@ -113,3 +120,22 @@ fn create(name: &str, len: usize) -> io::Result<Region> {
-     }
-     Ok(region)
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn dropping_the_pool_right_after_asking_for_regions_leaves_no_shared_memory_behind() {
-+        let prefix = format!("/px-pool-test-{}", std::process::id());
-+        let pool = ShmPool::new(prefix.clone());
-+        pool.take(SMALLEST_CLASS);
-+        pool.take(SMALLEST_CLASS * 4);
-+        drop(pool);
-+        let left: Vec<String> = (1..=4 * READY_PER_SIZE as u64)
-+            .map(|seq| format!("{prefix}-p{seq}"))
-+            .filter(|name| rustix::shm::open(name.as_str(), rustix::shm::OFlags::RDONLY, rustix::fs::Mode::empty()).is_ok())
-+            .collect();
-+        assert_eq!(left, Vec::<String>::new());
-+    }
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/backend.rs` (modified, +23/-6)
-```diff
-@@ -17,6 +17,8 @@ use crate::terminal::{self, SessionEnv, Terminal, WindowSize};
- const CELL_REPLY_WAIT: Duration = Duration::from_millis(150);
- const COLOR_SETTLE_DELAY: Duration = Duration::from_millis(50);
- const COLOR_REQUEST_INTERVAL: Duration = Duration::from_secs(1);
-+const FIRST_COLOR_RETRY: Duration = Duration::from_millis(500);
-+const LAST_COLOR_RETRY: Duration = Duration::from_secs(8);
- const RELAYED_RESIZE_POLL: Duration = Duration::from_millis(500);
- 
- #[derive(Debug, Clone)]
-@@ -70,6 +72,7 @@ pub struct TerminalBackend {
-     resized: Option<Metrics>,
-     color_request_at: Option<Instant>,
-     last_color_request: Option<Instant>,
-+    color_retry: Option<(Instant, Duration)>,
-     focused: bool,
-     pointer: Option<(f32, f32)>,
-     last_pointer_activity: Option<Instant>,
-@@ -130,6 +133,7 @@ impl TerminalBackend {
-             resized: None,
-             color_request_at: None,
-             last_color_request: None,
-+            color_retry: None,
-             focused: true,
-             pointer: None,
-             last_pointer_activity: None,
-@@ -250,14 +254,20 @@ impl TerminalBackend {
-     }
- 
-     fn send_due_color_request(&mut self) -> io::Result<()> {
--        let Some(at) = self.color_request_at else {
--            return Ok(());
--        };
--        if Instant::now() < at {
-+        let now = Instant::now();
-+        let requested = self.color_request_at.is_some_and(|at| now >= at);
-+        let retrying = self.color_retry.is_some_and(|(at, _)| now >= at);
-+        if !requested && !retrying {
-             return Ok(());
-         }
--        self.color_request_at = None;
--        self.last_color_request = Some(Instant::now());
-+        if requested {
-+            self.color_request_at = None;
-+        }
-+        if let Some((_, delay)) = self.color_retry.filter(|_| retrying) {
-+            let next = delay * 2;
-+            self.color_retry = (next <= LAST_COLOR_RETRY).then_some((now + next, next));
-+        }
-+        self.last_color_request = Some(now);
-         self.term.request_colors()
-     }
- 
-@@ -326,6 +336,9 @@ impl TerminalBackend {
-                 None
-             }
-             terminal::Event::Colors(colors) => {
-+                if colors.background.is_some() {
-+                    self.color_retry = None;
-+                }
-                 self.presenter.colors(colors);
-                 Some(Event::Colors(colors))
-             }
-@@ -341,6 +354,9 @@ impl Backend for TerminalBackend {
-         self.term.set_cell_size(cell);
-         self.window = window_from(&ws, cell, self.presenter.whole_cells());
-         self.cell = cell;
-+        if colors.background.is_none() && !self.term.reports_color_scheme() {
-+            self.color_retry = Some((Instant::now() + FIRST_COLOR_RETRY, FIRST_COLOR_RETRY));
-+        }
-         self.presenter.colors(colors);
-         self.presenter.geometry(&ws, cell);
-         self.cell_estimate = ws.cell_size();
-@@ -419,6 +435,7 @@ impl Backend for TerminalBackend {
-     fn deadline(&self) -> Option<Instant> {
-         [
-             self.color_request_at,
-+            self.color_retry.map(|(at, _)| at),
-             self.awaiting_cell.as_ref().map(|(_, at)| *at),
-             self.presenter.deadline(),
-             self.term.relayed().then(|| Instant::now() + RELAYED_RESIZE_POLL),
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +74/-30)
-```diff
-@@ -170,6 +170,7 @@ pub struct Terminal {
-     mouse_pixels: bool,
-     mouse_pixels_pending: bool,
-     mouse_held: Option<(MouseButton, (i32, i32))>,
-+    motion_after_cancel: Option<Mouse>,
-     focused: bool,
-     cell: Option<(u32, u32)>,
-     pending: Vec<u8>,
-@@ -423,6 +424,7 @@ impl Terminal {
-             mouse_pixels: false,
-             mouse_pixels_pending: false,
-             mouse_held: None,
-+            motion_after_cancel: None,
-             focused: true,
-             cell: None,
-             pending: Vec::new(),
-@@ -484,6 +486,9 @@ impl Terminal {
-             self.wait_for_wake(timeout)?;
-             return Ok(None);
-         }
-+        if let Some(motion) = self.motion_after_cancel.take() {
-+            return Ok(Some(Event::Mouse(motion)));
-+        }
-         let deadline = timeout.map(|t| Instant::now() + t);
-         loop {
-             if let Some((raw, used)) = parse_event_kitty(&self.pending, self.kitty_keyboard) {
-@@ -510,6 +515,7 @@ impl Terminal {
-                         self.cell = Some(cell);
-                         Event::CellSize(cell)
-                     }
-+                    RawEvent::LateReply => continue,
-                     RawEvent::MousePixels(pixels) => {
-                         if pixels && self.mouse_pixels_pending {
-                             self.enable_mouse_pixels()?;
-@@ -535,16 +541,14 @@ impl Terminal {
-                             ),
-                             None => self.mouse_position_px(x, y),
-                         };
--                        Event::Mouse(cancel_unreleased(
--                            &mut self.mouse_held,
--                            Mouse {
--                                kind,
--                                button,
--                                mods,
--                                x,
--                                y,
--                            },
--                        ))
-+                        let mouse = Mouse { kind, button, mods, x, y };
-+                        match cancel_unreleased(&mut self.mouse_held, mouse) {
-+                            Some(cancel) => {
-+                                self.motion_after_cancel = Some(mouse);
-+                                Event::Mouse(cancel)
-+                            }
-+                            None => Event::Mouse(mouse),
-+                        }
-                     }
-                     RawEvent::Clip(packet) => match self.apply_clip_packet(packet) {
-                         Some(event) => event,
-@@ -1280,6 +1284,7 @@ enum RawEvent {
-     ColorSchemeChanged,
-     Visible(bool),
-     MousePixels(bool),
-+    LateReply,
- }
- 
- #[derive(Debug, PartialEq, Eq)]
-@@ -1369,7 +1374,7 @@ fn parse_event_kitty(buf: &[u8], kitty_active: bool) -> Option<(RawEvent, usize)
-                 Some(text) => (RawEvent::Paste(text), end),
-                 None => match parse_osc_color_reply(&buf[..end]) {
-                     Some((slot, rgba)) => (RawEvent::Color(slot, rgba), end),
--                    None => (RawEvent::Key(KeyEvent::plain(Key::Unknown)), end),
-+                    None => (RawEvent::LateReply, end),
-                 },
-             })
-         }
-@@ -1562,6 +1567,7 @@ fn parse_csi(buf: &[u8]) -> Option<(RawEvent, usize)> {
-             kind,
-             text: None,
-         }),
-+        b'u' if params.starts_with(b"?") => RawEvent::LateReply,
-         b'u' => RawEvent::Key(parse_kitty_key(params)),
-         b'~' => {
-             let key = match param(params, 0) {
-@@ -1610,19 +1616,24 @@ fn parse_csi(buf: &[u8]) -> Option<(RawEvent, usize)> {
-         b't' => match (parse_resize_report(params), parse_cell_report(params)) {
-             (Some(ws), _) => RawEvent::WindowSize(ws),
-             (None, Some(cell)) => RawEvent::CellSize(cell),
--            (None, None) => RawEvent::Key(KeyEvent::plain(Key::Unknown)),
-+            (None, None) => RawEvent::LateReply,
-         },
-         b'y' if params.starts_with(b"?1016;") => {
-             RawEvent::MousePixels(parse_decrqm_1016(&buf[..end]).is_some_and(|(on, _)| on))
-         }
-         // `CSI ? 997 ; 1 n` — the terminal's palette changed under us.
-         b'n' if params.starts_with(b"?997") => RawEvent::ColorSchemeChanged,
-         b'n' if params.starts_with(b"?999;") => RawEvent::Visible(&params[5..] != b"2"),
-+        _ if is_query_reply(params) => RawEvent::LateReply,
-         _ => RawEvent::Key(KeyEvent::plain(Key::Unknown)),
-     };
-     Some((event, end))
- }
- 
-+fn is_query_reply(params: &[u8]) -> bool {
-+    params.first().is_some_and(|b| b"?>=".contains(b)) || params.contains(&b'$')
-+}
-+
- fn parse_resize_report(params: &[u8]) -> Option<WindowSize> {
-     let mut fields = params.split(|&b| b == b';').map(|field| {
-         let digits: Vec<u8> = field
-@@ -1791,21 +1802,21 @@ fn consume_string_sequence(buf: &[u8]) -> Option<usize> {
-     }
- }
- 
--fn cancel_unreleased(held: &mut Option<(MouseButton, (i32, i32))>, mouse: Mouse) -> Mouse {
-+fn cancel_unreleased(held: &mut Option<(MouseButton, (i
-```
-
-**File**: `pixel/packages/pixel/src/terminal/graphics.ts` (modified, +15/-6)
-```diff
-@@ -10,7 +10,9 @@ export const RENDERER_ENV = "PIXEL_RENDERER";
- 
- const PROBE_ID = 4207;
- 
--const PROBE_TIMEOUT_MS = 500;
-+const UNANSWERED_PROBE_TIMEOUT_MS = 3000;
-+
-+const PANE_PIXELS_TIMEOUT_MS = 500;
- 
- function passthrough(seq: string): string {
-   return `\x1bPtmux;${seq.replaceAll("\x1b", "\x1b\x1b")}\x1b\\`;
-@@ -24,12 +26,16 @@ function probeSequence(wrap: boolean): string {
- function graphicsReply(buffer: string): boolean | null {
-   const needle = `Gi=${PROBE_ID};`;
-   const at = buffer.indexOf(needle);
--  if (at < 0) return /\x1b\[\?[\d;]*c/.test(buffer) ? false : null;
-+  if (at < 0) return null;
-   const rest = buffer.slice(at + needle.length);
-   if (rest.length < 2) return null;
-   return rest.startsWith("OK");
- }
- 
-+function deviceAttributesReply(buffer: string): boolean {
-+  return /\x1b\[\?[\d;]*c/.test(buffer);
-+}
-+
- const SAVE_CURSOR = "\x1b7";
- 
- // Terminals without graphics support may print the probe's payload as plain text.
-@@ -67,8 +73,7 @@ export function probeGraphics(terminal: Terminal | null): Promise<GraphicsSuppor
- 
-     const onData = (chunk: Buffer) => {
-       buffer += chunk.toString("binary");
--      const reply = graphicsReply(buffer);
--      if (reply !== null) return finish(reply ? "supported" : "unsupported");
-+      if (deviceAttributesReply(buffer)) return finish(graphicsReply(buffer) ? "supported" : "unsupported");
-       if (buffer.length > 1024) finish("unknown");
-     };
- 
-@@ -80,7 +85,11 @@ export function probeGraphics(terminal: Terminal | null): Promise<GraphicsSuppor
-     stdin.resume();
-     stdin.on("data", onData);
- 
--    timer = setTimeout(() => finish(terminal?.wrapper ? "unsupported" : "unknown"), PROBE_TIMEOUT_MS);
-+    timer = setTimeout(() => {
-+      const reply = graphicsReply(buffer);
-+      if (reply !== null) return finish(reply ? "supported" : "unsupported");
-+      finish(terminal?.wrapper ? "unsupported" : "unknown");
-+    }, UNANSWERED_PROBE_TIMEOUT_MS);
- 
-     try {
-       fs.writeSync(1, `${SAVE_CURSOR}${probeSequence(terminal?.wrapper === "tmux")}`);
-@@ -125,7 +134,7 @@ export function panePixels(): Promise<{ width: number; height: number } | null>
-     }
-     stdin.resume();
-     stdin.on("data", onData);
--    timer = setTimeout(() => finish(null), PROBE_TIMEOUT_MS);
-+    timer = setTimeout(() => finish(null), PANE_PIXELS_TIMEOUT_MS);
- 
-     try {
-       fs.writeSync(1, "\x1b[14t");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #462** (2026-12-12): pixel: backgroundBlend mode (@RobPruzan)
-- **PR #460** (2026-12-12): Expose right-clicks on Markdown links (@RobPruzan)
-- **PR #458** (2026-12-11): Let Pixel apps zoom images, videos and overlays together (@RobPruzan)
-- **PR #456** (2026-12-11): pixel: scrollbar radius option (@RobPruzan)
-- **PR #453** (2026-12-11): e2e: report the located-pane gesture right after a frame (@RobPruzan)
-- **PR #450** (2026-12-10): pixel: useRect can measure before the first paint (@RobPruzan)
+- **PR #483** (2026-12-13): frame rate cap on shader (@RobPruzan)
+- **PR #482** (2026-12-13): pixel: keep a selection when text after it changes (@RobPruzan)
+- **PR #481** (2026-12-13): pixel: a box with a see-through copy fill is not an opaque area (@RobPruzan)
+- **PR #480** (2026-12-13): pixel: paste images and text from the terminal clipboard over ssh (@RobPruzan)
+- **PR #479** (2026-12-13): pixel: tie hover while unfocused to focus click (@RobPruzan)
+- **PR #478** (2026-12-12): pixel: a padded list at its top stays there when its first row is replaced (@RobPruzan)
 
 ---
 
@@ -2138,32 +1618,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky tests
+## X. pixel: redraw Markdown images when the renderer or alt text changes
 
 **RULE**:
-When implementing operations in `browser/src/main.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/packages/pixel/src/react/markdown.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0f05ce2`: flaky tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32839c22`: pixel: redraw Markdown images when the renderer or alt text changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `browser/src/main.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/react/markdown.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-app.on("window-all-closed", () => {});
-
+    renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
+  }), [contextEnabled, renderImage]);
+        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.alt === b.cells[i].images[j].alt && image.at === b.cells[i].images[j].at)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  const imageRender = useRef(renderImage);
+  imageRender.current = renderImage;
+    renderImage: (src, alt) => imageRender.current?.(src, alt) ?? null,
+  }), [contextEnabled]);
+        cell.images.every((image, j) => image.src === b.cells[i].images[j].src && image.at === b.cells[i].images[j].at)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0f05ce2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32839c22` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

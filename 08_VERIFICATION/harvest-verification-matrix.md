@@ -18818,3 +18818,6 @@
 | `CYCLE-20261214-DYD3` | `2026-12-14T06:34:41.847Z` | `joreilly/PeopleInSpace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 4285` | Yes (`33b55723...`) |
 | `CYCLE-20261214-E1U3` | `2026-12-14T06:34:46.347Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13924` | Yes (`069b5366...`) |
 | `CYCLE-20261214-E459` | `2026-12-14T06:34:49.341Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13925` | Yes (`7023196b...`) |
+| `CYCLE-20261214-S8M3` | `2026-12-14T06:45:48.316Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`53387733...`) |
+| `CYCLE-20261214-S9VK` | `2026-12-14T06:45:49.952Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13926` | Yes (`c87447d2...`) |
+| `CYCLE-20261214-SK7M` | `2026-12-14T06:46:03.346Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13927` | Yes (`3a07edd3...`) |
