@@ -19009,3 +19009,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fdb337a3` | Multi-dimensional audit evidence | 2026-12-14T20:38:33.908Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `903acff1` | Multi-dimensional audit evidence | 2026-12-14T20:51:55.336Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `59cd07d9` | Multi-dimensional audit evidence | 2026-12-14T20:51:59.764Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `d03eb880` | Multi-dimensional audit evidence | 2026-12-14T21:08:33.326Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a19961b3` | Multi-dimensional audit evidence | 2026-12-14T21:08:41.248Z |

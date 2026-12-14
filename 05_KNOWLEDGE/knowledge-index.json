@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T20:52:11.974Z",
+  "last_updated": "2026-12-14T21:08:50.421Z",
   "total_verified_learnings": 9318,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35660,
+  "total_items": 35662,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236621,8 +236621,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "2a575333",
-      "content_hash": "fe02cc476a1e10d88cf6e3348f1d6c38556261d8d97186e911ef566c17e57f66",
+      "source_version": "a19961b3",
+      "content_hash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237190,6 +237190,11 @@
           "number": 14039,
           "title": "Draft NUC 205 Inline Program Arguments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14046,
+          "title": "Draft NUC 206 Guarded Quantifiers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237197,7 +237202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T20:05:57.769Z",
+      "verified_at": "2026-12-14T21:08:40.813Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237251,10 +237256,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2a575333",
-      "content_hash": "0777c60fc95ef4f9605e96585d046e2b7ed3fb0bb0024daa6433b58fe3234545",
+      "source_version": "a19961b3",
+      "content_hash": "19197341eb6a9d75c250cb941566458998625a6f12543f361d2e2b23bfbbb518",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:05:59.499Z"
+      "persisted_at": "2026-12-14T21:08:42.549Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238754,9 +238759,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b708dcc9626220ef9bc29c2d8fcacb0597eeee1dc5e8938abdad6220a20a549b",
+      "content_hash": "09565ebf216978eafb091ac1dbb0a3aa627cb9690cd94af7fc07e6672ed20cdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:06:04.677Z"
+      "persisted_at": "2026-12-14T21:08:49.551Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -239320,10 +239325,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2a575333",
-      "content_hash": "8b40bedabbc7ae27232b8572297a4213f2f9bd44b897f298cbd9f1517d570122",
+      "source_version": "a19961b3",
+      "content_hash": "a42e018ce5a0bcde5f0724d51d7c9b491718e4c2a722c2018d2d58aedf833475",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T20:05:59.020Z"
+      "persisted_at": "2026-12-14T21:08:42.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -239345,9 +239350,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "37206f7473fb4dd7e0b31fbfaf7ecaf4662913622274f963a37339dea078272c",
+      "content_hash": "ee71c26a0d143a3fa04083303cb005f080984b1e1f3c63f71e10a83997415162",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T20:06:04.373Z"
+      "persisted_at": "2026-12-14T21:08:49.196Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -285372,8 +285377,8 @@
       "slug": "krakend-krakend-ce",
       "platform": "github",
       "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "143c08f4",
-      "content_hash": "5d106f12446f1bb57474ad7ac7136f0697642e8c52219b608ef17f4ce1edd7a1",
+      "source_version": "d03eb880",
+      "content_hash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
       "dossier_path": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "promoted_rules": [
@@ -285398,7 +285403,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T23:34:06.758Z",
+      "verified_at": "2026-12-14T21:08:32.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285412,26 +285417,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/smallstep/cli",
-      "source_version": "8574a8a0",
+      "source_url": "https://github.com/krakend/krakend-ce",
+      "source_version": "d03eb880",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T15:08:40.142Z"
+      "verified_at": "2026-12-14T21:08:32.876Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-448M-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M0T9-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "smallstep-cli-learnings",
+      "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e98094ca2641d21bcbc4640970ea4073d6be5a33ddc945d71a640379061f4b5",
+      "content_hash": "488190e1e3d25e32d1c7bbeaad51b5404cef52070b22758ca7eab458ca41edfe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:08:54.262Z"
+      "persisted_at": "2026-12-14T21:08:46.366Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -285440,10 +285445,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "repository": "krakend/krakend-ce",
-      "source_version": "143c08f4",
-      "content_hash": "267633f9f28a086a7eeba07353a4952067a90a975eaa1374abed5a14a423285c",
+      "source_version": "d03eb880",
+      "content_hash": "ae08ce037bca0a679befb6bd6dd6ea903eb70e141602caac77099093c85ab893",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:34:07.733Z"
+      "persisted_at": "2026-12-14T21:08:34.236Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce",
@@ -285452,10 +285457,10 @@
       "relative_path": "08_VERIFICATION/krakend-krakend-ce-verification-protocol-empirical-defect-shield-for-krakend-kra.md",
       "title": "Verification Protocol: Empirical Defect Shield for krakend/krakend-ce",
       "repository": "krakend/krakend-ce",
-      "source_version": "143c08f4",
-      "content_hash": "d673e83830ad2d0db78c6831c0a2f2e91eccbb9f27c868f8111edd14aaa4a09d",
+      "source_version": "d03eb880",
+      "content_hash": "71a317602a257ec48d4f8e36f9280776caa4d18d706836222ff0842a85b5ea95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:34:08.012Z"
+      "persisted_at": "2026-12-14T21:08:34.614Z"
     },
     "rule-8880": {
       "learning_id": "rule-8880",
@@ -285515,9 +285520,9 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "92b1d16cf9f2bb4bb0c7963a45106f3c9b3c20d2c12a79f1cc7c949c2009e4fd",
+      "content_hash": "b55894e5f4c3767198070e94389586b0d9c8d2e7d0928bb61b16f0a4b55063d0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:34:13.014Z"
+      "persisted_at": "2026-12-14T21:08:46.764Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings",
@@ -285527,9 +285532,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for krakend-krakend-ce-learnings",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f05b93a78302acb6ce8a4be72b8e457e0f10b7565fa63e31e676c5818b18110",
+      "content_hash": "03e6b272007fe633ad5bbc2cadbc235c7fd09c3c1e765a6225e58e6cc8d68b22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:34:13.291Z"
+      "persisted_at": "2026-12-14T21:08:47.120Z"
     },
     "learn-github-makecindy-cindy": {
       "learning_id": "learn-github-makecindy-cindy",
@@ -484577,13 +484582,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3J4U-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3XX-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f42739d9fea2d7d1ccd3f9355a444b4130a5a10442736d92a3a6356a4ad75ff",
+      "content_hash": "fbae04479aa16d6c8dbcc697dabbfa0fe22748e2c1bad46036843206ac34856d",
       "domain_letter": "M",
-      "persisted_at": "2026-12-14T19:02:25.183Z"
+      "persisted_at": "2026-12-14T21:08:50.421Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -498659,6 +498664,32 @@
       "content_hash": "a24307c256634390152f8a330659cb2b3216fa76cf41f4df628deef9b15450a3",
       "domain_letter": "I",
       "persisted_at": "2026-12-14T20:52:04.461Z"
+    },
+    "rule-14046": {
+      "learning_id": "rule-14046",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14046,
+      "title": "Draft NUC 206 Guarded Quantifiers",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a19961b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-14T21:08:40.813Z"
+    },
+    "candidate_directive-draft-nuc-206-guarded-quantifiers": {
+      "item_id": "candidate_directive-draft-nuc-206-guarded-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2PI-draft-nuc-206-guarded-quantifiers.md",
+      "title": "Draft NUC 206 Guarded Quantifiers",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cd82b4c292e1aec8a6ba1ff6a5fc6ea5707216e5fe219fde20012114fcd704ac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-14T21:08:48.823Z"
     }
   },
   "ai-builder-brain": {

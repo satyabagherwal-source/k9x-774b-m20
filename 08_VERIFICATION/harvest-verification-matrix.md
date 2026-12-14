@@ -18976,3 +18976,5 @@
 | `CYCLE-20261214-J6B2` | `2026-12-14T20:38:33.902Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14044` | Yes (`c22afda0...`) |
 | `CYCLE-20261214-0CP0` | `2026-12-14T20:51:55.332Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14045` | Yes (`a48f3e53...`) |
 | `CYCLE-20261214-0G40` | `2026-12-14T20:51:59.760Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | Yes (`c5fa825e...`) |
+| `CYCLE-20261214-LQQV` | `2026-12-14T21:08:33.319Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`3002fdb1...`) |
+| `CYCLE-20261214-LWUY` | `2026-12-14T21:08:41.242Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14046` | Yes (`962f0866...`) |

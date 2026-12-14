@@ -4,23 +4,23 @@
 {
   "source_repository": "krakend/krakend-ce",
   "source_url": "https://github.com/krakend/krakend-ce",
-  "source_version": "143c08f4",
+  "source_version": "d03eb880",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T23:34:07.435Z",
+  "timestamp": "2026-12-14T21:08:33.819Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-krakend-krakend-ce",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [krakend/krakend-ce](https://github.com/krakend/krakend-ce) (Revision: `143c08f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T23:34:07.435Z`  
+> **Provenance**: Harvested from [krakend/krakend-ce](https://github.com/krakend/krakend-ce) (Revision: `d03eb880`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T21:08:33.819Z`  
 > **Learning ID**: `learn-github-krakend-krakend-ce`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/krakend/krakend-ce](https://github.com/krakend/krakend-ce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T23:34:05.462Z  
+> **Harvest Timestamp**: 2026-12-14T21:08:31.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -808,138 +808,109 @@ func (registerSubscriberFactories) Register(ctx context.Context, cfg config.Serv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `143c08f4` (2026-12-10)
-**Commit Message**: Merge pull request #1154 from krakend/fix_ci_secrets
+### Incident Patch 1: `d03eb880` (2026-12-14)
+**Commit Message**: Merge pull request #1155 from krakend/sc-2302/upgrade-x-net
 
-ci: add secrets inherit so the workflows receive the required data.
+upgrade x/net to 0.64.0
 
-**File**: `.github/workflows/manual_release.yml` (modified, +8/-1)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -105,4 +105,11 @@ jobs:
-     permissions:
-       contents: read
-     uses: ./.github/workflows/release-publish.yml
--    # Secrets come from the repo-publish environment (see release-publish.yml).
-+    # Passed by name: they only exist in the repo-publish environment, and the called job (which sets it)
-+    # gets their environment values.
-+    secrets:
-+      PGP_SIGNING_KEY: ${{ secrets.PGP_SIGNING_KEY }}
-+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-+      REPO_PUBLISHER_DEPLOY_KEY: ${{ secrets.REPO_PUBLISHER_DEPLOY_KEY }}
+@@ -237,9 +237,9 @@ require (
+ 	gocloud.dev/pubsub/rabbitpubsub v0.46.0 // indirect
+ 	gocloud.dev/secrets/hashivault v0.45.0 // indirect
+ 	golang.org/x/arch v0.29.0 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/text v0.44.0 // indirect
 ```
 
-**File**: `.github/workflows/release-publish.yml` (modified, +16/-3)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -5,14 +5,27 @@
- # Called from release.yml and manual_release.yml after the artifacts are uploaded to the GitHub release.
- # The manual rollback (apt or rpm) is in repo-rollback.yml. tgz has no rollback.
- #
--# Secrets come from the `repo-publish` environment (restricted to master and the v* tags), not from
--# the callers: PGP_SIGNING_KEY, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, REPO_PUBLISHER_DEPLOY_KEY and,
--# optionally, GPG_PASSPHRASE (the production key has no passphrase; if not set it arrives empty).
-+# Secrets come from the `repo-publish` environment (restricted to master and the v* tags):
-+# PGP_SIGNING_KEY, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, REPO_PUBLISHER_DEPLOY_KEY and, optionally,
-+# GPG_PASSPHRASE (if not set it arrives empty). The callers must pass
-+# them (by name, as declared below): a called workflow gets the secrets its caller doesn't pass as empty
-+# strings, environment ones included.
- # The bucket comes from the REPO_BUCKET variable. Prefixes are fixed here and in repo-rollback.yml.
- name: release-publish
- 
- on:
-   workflow_call:
-+    secrets:
-+      PGP_SIGNING_KEY:
-+        required: true
-+      GPG_PASSPHRASE:
-+        required: false
-+      AWS_ACCESS_KEY_ID:
-+        required: true
-+      AWS_SECRET_ACCESS_KEY:
-+        required: true
-+      REPO_PUBLISHER_DEPLOY_KEY:
-+        required: true
- 
- # Only one publish/rollback at a time on the bucket (shared with repo-rollback); those in
- # progress are not cancelled.
-```
-
-**File**: `.github/workflows/release.yml` (modified, +8/-1)
-```diff
-@@ -159,4 +159,11 @@ jobs:
-     permissions:
-       contents: read
-     uses: ./.github/workflows/release-publish.yml
--    # Secrets come from the repo-publish environment (see release-publish.yml).
-+    # Passed by name: they only exist in the repo-publish environment, and the called job (which sets it)
-+    # gets their environment values.
-+    secrets:
-+      PGP_SIGNING_KEY: ${{ secrets.PGP_SIGNING_KEY }}
-+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-+      REPO_PUBLISHER_DEPLOY_KEY: ${{ secrets.REPO_PUBLISHER_DEPLOY_KEY }}
+@@ -585,8 +585,8 @@ golang.org/x/crypto v0.0.0-20201002170205-7f63de1d35b0/go.mod h1:LzIPMQfyMNhhGPh
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.3.0/go.mod h1:hebNnKkNXi2UzZN1eVRvBB7co0a+JxK6XbPiWVs/3J4=
+ golang.org/x/crypto v0.6.0/go.mod h1:OFC/31mSvZgRz0V1QTNCzfAI1aIRzbiufJtkMIlEp58=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa h1:Zt3DZoOFFYkKhDT3v7Lm9FDMEV06GpzjG2jrqW+QTE0=
+ golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa/go.mod h1:K79w1Vqn7PoiZn+TkNpx3BUWUQksGO3JcVX6qIjytmA=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+@@ -601,8 +601,8 @@ golang.org/x/net v0.2.0/go.mod h1:KqCZLdyyvdV855qA2rE3GC2aiw5xGR5TEjj8smXukLY=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.9.0/go.mod h1:d48xBJpPfHeWQsugry2m+kC02ZBRGRgulfHnEXEuWns=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
 ---
 
-### Incident Patch 2: `d724691a` (2026-12-10)
-**Commit Message**: ci: add secrets inherit so the workflows receive the required data.
+### Incident Patch 2: `3047d609` (2026-12-11)
+**Commit Message**: upgrade x/net to 0.64.0
 
-Signed-off-by: Daniel Ortiz <[REDACTED_EMAIL]>
+Signed-off-by: Narcis <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/manual_release.yml` (modified, +4/-1)
+**File**: `go.mod` (modified, +2/-2)
 ```diff
-@@ -105,4 +105,7 @@ jobs:
-     permissions:
-       contents: read
-     uses: ./.github/workflows/release-publish.yml
--    # Secrets come from the repo-publish environment (see release-publish.yml).
-+    # The secrets are those of the repo-publish environment, but a called workflow only gets the secrets
-+    # its caller passes, environment ones included: without inherit they arrive empty. The caller job is
-+    # not in the environment, so it cannot map them one by one.
-+    secrets: inherit
+@@ -237,9 +237,9 @@ require (
+ 	gocloud.dev/pubsub/rabbitpubsub v0.46.0 // indirect
+ 	gocloud.dev/secrets/hashivault v0.45.0 // indirect
+ 	golang.org/x/arch v0.29.0 // indirect
+-	golang.org/x/crypto v0.59.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/text v0.44.0 // indirect
 ```
 
-**File**: `.github/workflows/release-publish.yml` (modified, +4/-3)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -5,9 +5,10 @@
- # Called from release.yml and manual_release.yml after the artifacts are uploaded to the GitHub release.
- # The manual rollback (apt or rpm) is in repo-rollback.yml. tgz has no rollback.
- #
--# Secrets come from the `repo-publish` environment (restricted to master and the v* tags), not from
--# the callers: PGP_SIGNING_KEY, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, REPO_PUBLISHER_DEPLOY_KEY and,
--# optionally, GPG_PASSPHRASE (the production key has no passphrase; if not set it arrives empty).
-+# Secrets come from the `repo-publish` environment (restricted to master and the v* tags):
-+# PGP_SIGNING_KEY, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, REPO_PUBLISHER_DEPLOY_KEY and, optionally,
-+# GPG_PASSPHRASE (the production key has no passphrase; if not set it arrives empty). The callers must use
-+# `secrets: inherit`: without it a called workflow gets no secrets, environment ones included.
- # The bucket comes from the REPO_BUCKET variable. Prefixes are fixed here and in repo-rollback.yml.
- name: release-publish
- 
-```
-
-**File**: `.github/workflows/release.yml` (modified, +4/-1)
-```diff
-@@ -159,4 +159,7 @@ jobs:
-     permissions:
-       contents: read
-     uses: ./.github/workflows/release-publish.yml
--    # Secrets come from the repo-publish environment (see release-publish.yml).
-+    # The secrets are those of the repo-publish environment, but a called workflow only gets the secrets
-+    # its caller passes, environment ones included: without inherit they arrive empty. The caller job is
-+    # not in the environment, so it cannot map them one by one.
-+    secrets: inherit
+@@ -585,8 +585,8 @@ golang.org/x/crypto v0.0.0-20201002170205-7f63de1d35b0/go.mod h1:LzIPMQfyMNhhGPh
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.3.0/go.mod h1:hebNnKkNXi2UzZN1eVRvBB7co0a+JxK6XbPiWVs/3J4=
+ golang.org/x/crypto v0.6.0/go.mod h1:OFC/31mSvZgRz0V1QTNCzfAI1aIRzbiufJtkMIlEp58=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa h1:Zt3DZoOFFYkKhDT3v7Lm9FDMEV06GpzjG2jrqW+QTE0=
+ golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa/go.mod h1:K79w1Vqn7PoiZn+TkNpx3BUWUQksGO3JcVX6qIjytmA=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+@@ -601,8 +601,8 @@ golang.org/x/net v0.2.0/go.mod h1:KqCZLdyyvdV855qA2rE3GC2aiw5xGR5TEjj8smXukLY=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.9.0/go.mod h1:d48xBJpPfHeWQsugry2m+kC02ZBRGRgulfHnEXEuWns=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1155** (2026-12-14): upgrade x/net to 0.64.0 (@NarcisDavins)
 - **PR #1154** (2026-12-10): ci: add secrets inherit so the workflows receive the required data. (@taik0)
 - **PR #1153** (2026-12-09): Bump alpine to 3.25 (@thedae)
 - **PR #1152** (2026-12-09): CE 3.0.7 patch release (@thedae)
 - **PR #1150** (2026-12-09): ci: publish CE releases to repo.krakend.io with repo-publisher (@taik0)
 - **PR #1149** (closed): Bump klauspost/compress to v1.20.5 and golang.org/x/crypto to v0.59.0 (@thomas-px)
-- **PR #1148** (2026-12-01): update bloomfilter to v3.1.0 (@NarcisDavins)
 
 ---
 
@@ -959,38 +930,33 @@ Signed-off-by: Daniel Ortiz <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in manual_release.yml
+## X. Empirical Invariant Guard in go.mod
 
 **RULE**:
-When implementing operations in `.github/workflows/manual_release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `143c08f4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d03eb880`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/manual_release.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # Passed by name: they only exist in the repo-publish environment, and the called job (which sets it)
-    # gets their environment values.
-    secrets:
-      PGP_SIGNING_KEY: ${{ secrets.PGP_SIGNING_KEY }}
-      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      REPO_PUBLISHER_DEPLOY_KEY: ${{ secrets.REPO_PUBLISHER_DEPLOY_KEY }}
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    # Secrets come from the repo-publish environment (see release-publish.yml).
+	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `143c08f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d03eb880` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

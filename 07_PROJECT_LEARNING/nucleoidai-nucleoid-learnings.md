@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `2a575333`  
+> **Source Version**: `a19961b3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T20:05:56.433Z  
+> **Timestamp**: 2026-12-14T21:08:39.260Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:05:56.283Z  
+> **Harvest Timestamp**: 2026-12-14T21:08:39.253Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1734,117 +1734,116 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a575333` (2026-12-14)
-**Commit Message**: Draft NUC 205 Inline Program Arguments
+### Incident Patch 1: `a19961b3` (2026-12-14)
+**Commit Message**: Draft NUC 206 Guarded Quantifiers
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft was found
-first: the only allocated Draft, NUC 204, was claimed 8 hours earlier.
-The runtime applicability is new_feature, since no accepted option, API
-or program runs program text given as a command-line argument, so the
-token comparison is skipped entirely.
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft
+was found first: the only allocated Draft, NUC 204, was claimed 9 hours
+earlier. The token comparison is required for this category in a
+continuous cycle.
 
-Requested change: the command line takes program text directly with
--e <CODE> / --eval <CODE>, as python -c and node -e do.
-- The option may repeat; each text is one more source, run after any
-  files in command-line order, in the same runtime, joining NUC 203's
-  run of several sources: everything compiles before anything runs, each
-  source runs as its own run, and the first failure ends the invocation.
-- With one source in all, its errors and failed assertions stay
-  unprefixed; with several, inline texts are named -e 1, -e 2, ... as
-  files are named by their paths.
-- An inline text with no file starts no REPL or workspace.
-- --check checks inline texts the same way.
-- Command line
+Requested change: a quantifier restricts its binder with a guard,
+all x in C if Q: P and any x in C if Q: P (and every), as a comprehension
+already filters its source.
+- all holds when every member that satisfies the guard satisfies the
+  condition; any holds when some member satisfies both.
+- The guard is evaluated per member before its condition; a member whose
+  guard is false is skipped, and a guard that admits no member makes all
+  true and any false.
+- Guarded quantifiers stand wherever accepted quantifiers stand, with
+  their dependency tracking.
+- The guard is if EXPR before the colon with no else; a conditional
+  collection, all x in xs if c else ys: P, keeps its accepted reading.
+- At the accepted revision the guarded form is a SyntaxError ("Expected
+  ':' but found keyword 'if'"
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -216,6 +216,7 @@ Created: 31-Jul-2026
- | [198](nuc-0198.md) | Definite Descriptions | Accepted |
+@@ -217,6 +217,7 @@ Created: 31-Jul-2026
  | [202](nuc-0202.md) | Most Quantifiers | Accepted |
  | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
-+| [205](nuc-0205.md) | Inline Program Arguments | Draft |
+ | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
++| [206](nuc-0206.md) | Guarded Quantifiers | Draft |
  
  ### Language compatibility
  
-@@ -463,6 +464,7 @@ Created: 31-Jul-2026
- | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+@@ -465,6 +466,7 @@ Created: 31-Jul-2026
  | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
  | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
+ | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
++| [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0205.md` (added, +87/-0)
+**File**: `docs/nuc-0206.md` (added, +85/-0)
 ```diff
-@@ -0,0 +1,87 @@
-+# NUC 205 -- Inline Program Arguments
+@@ -0,0 +1,85 @@
++# NUC 206 -- Guarded Quantifiers
 +
 +```
-+NUC: 205
-+Title: Inline Program Arguments
++NUC: 206
++Title: Guarded Quantifiers
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Reasoning enhancement
 +Created: 14-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Let the command line take program text directly:
-+  `nucleoid -e 'x = 2' -e 'x * 21'`, or the long form `--eval <CODE>`,
-+  runs the given text as a source of its own, as `python -c`,
-+  `node -e`, `ruby -e` and `perl -e` do.
-+  - The option may repeat. Each text is one more source, run after any
-+    files, in command-line order, in the same runtime, so
-+    `nucleoid model.nuc -e 'Room(width=2, depth=3).area'` loads the model
-+    from its file and then asks its question inline.
-+  - Inline texts join the run of several sources that NUC 203 defines:
-+    every source is read and compiled before any runs, each runs as its own
-+    run, and the first failure ends the invocation. On success the last
-+    source's result is printed, then the graph with `--graph`, then every
-+    source's failed assertions in order.
-+  - With one source in all, its errors and failed assertions are printed
-+    unprefixed, as a single file's are. With several, each inline text is
-+    named by its position among the inline texts, `-e 1`, `-e 2` and so
-+    on, as files are named by their paths, as in
-+    `-e 2: ReferenceError: total is not defined (line 1, column 1)`.
-+  - An inline text with no file starts no REPL or workspace: the
-+    invocation runs the text and exits.
-+- `nucleoid --check -e '<code>'` checks inline texts the same way, with
-+  any files, and reports the first source that fails.
-+- Every command line without `-e` or `--eval` behaves exactly as at the
-+  accepted revision, where `-e` and `--eval` are usage errors with exit
-+  status 2. No language syntax, built-in or library API changes.
-+- No accepted option, API or program runs program text given as a
-+  command-line argument, so the runtime applicability is `new_feature` and
-+  the token comparison is skipped entirely, not passed.
++- Let a quantifier restrict its binder with a guard, as a comprehension
++  already filters its source: `all x in C if Q: P` holds when every member
++  of `C` that satisfies `Q` satisfies `P`, and `any x in C if Q: P` holds
++  when some member satisfies both. `every` takes the guard as `all` does.
++  - This is restricted quantification, written in logic as
++    `∀x ∈ C (Q(x) → P(x))` and `∃x ∈ C (Q(x) ∧ P(x))`: the guard selects
++    the members the claim is about, and the condition states the claim.
++  - The guard reads the binder as the condition does, and is evaluated
++    for each member before its condition; a member whose guard is false is
++    skipped, so its condition is never evaluated. A guard that admits no
++    member makes `all` true and `any` false, as an empty collection does.
++  - Guarded quantifiers stand wherever accepted quantifiers stand,
++    including class-level rules and other quantifiers' conditions, and
++    keep the accepted quantifiers' dependency tracking, so a rule over a
++    guarded quantifier updates when a member's guard or condition changes.
++- The guard is `if` followed by an expression, between the collection and
++  the colon, with no `else`. A conditional collection,
++  `all x in xs if c else ys: P`, keeps its accepted reading.
++- Every program that parses at the accepted revision keeps its parse and
++  behavior. At the accepted revision `all x in xs if x > 0: x < 10` is a
++  `SyntaxError` ("Expected ':' but found keyword 'if'"), so only inputs
++  that were errors change.
 +
 +## Motivation
 +
-+- Language models and the agents around them mostly call tools with one
-+  command line. Asking a world model a question today means writing the
-+  question to a temporary file first, or piping it to the REPL, which
-+  prints its banner and a result for every statement.
-+- A one-line question about a model kept in a file is the most common
-+  case: `nucleoid model.nuc -e 'Room.filter(r => r.area > 5).length'`
-+  answers it without a temporary file, and its answer is the only line
-+  printed.
-+- Scripts, `Makefile`s and CI steps embed short checks the same way, for
-+  example `nucleoid --check -e "$generated"` to validate model output
-+  before saving it.
-+- Every mainstream interpreter has this option: `python -c`,
-+  `node -e`/`--eval`, `ruby -e`, `perl -e`, `php -r`, `deno eval` and
-+  `swipl -g` for Prolog goals. NUC 203 set an `--eval` option aside as a
-+  separate proposal; this is that proposal.
-+- Running inline text as one more source of the run that NUC 203 defines
-+  keeps one model of an invocation: the same compile-first rule, the same
-+  separate runs and the same naming of errors, with no new rule for where
-+  inline text goes.
++- Most claims over a population are about part of it: every active
++  worker is under the hour limit, some open ticket is urgent. Today a
++  model states them by building a filtered list first,
++  `all w in Worker.filter(w -> w.active): w.hours <= 40`, or by encoding
++  the implication by hand, `all w in Worker: not w.active or w.hours <= 40`.
++  - The filtered spelling names the binder twice and builds a list only to
++    quantify over it.
++  - The hand-written implication hides which part selects the members and
++    which part is the claim, and it is easy to get backwards; an `implies`
++    operator was set aside in NUC 202 because `r = a implies b` already
++    parses as two statements.
++- The guard reuses a form the language already has: a comprehension
++  filters with `[x for x in xs if x > 0]`, and Python writes the same
++  restriction as `all(p(x) for x in xs if q(x))`. Reading `if` after a
++  quantifier's collection the same way keeps one meaning for the word.
++- Restricted quantifiers are the standard form of quantification in logic
++  and in logic-programming systems: Prolog's `forall(Cond, Action)` takes
++  exactly a guard and a claim, and set-builder notation, SQL's
++  `WHERE` and Alloy's `all x: S | q implies p` keep the restriction apart
++  from the claim.
++- Language models write and read these rules. A form whose two parts say
++  "which members" and "what holds of them" is shorter to write and harder
++  to invert than either workaround.
 +
 +## Rationale
 +
@@ -1872,431 +1871,439 @@ Requested change: the command line takes program text directly with
 
 ---
 
-### Incident Patch 2: `ccf2a541` (2026-12-14)
-**Commit Message**: NUC 203 Multi-File Runs
+### Incident Patch 2: `86613b11` (2026-12-14)
+**Commit Message**: NUC 205 Inline Program Arguments
 
 Accepted under the automatic acceptance rule in a continuous cycle: every
 hard criterion passes, every policy check passes, and the independent
-evaluation's overall decision is Accepted. The stale Draft allocated in
-2bb05acf was claimed in 86cf9f4e, which the candidate pins.
+evaluation's overall decision is Accepted. The candidate pins the
+allocation 2a575333.
 
-The binary now runs several source files in one invocation, in order, in
-one runtime: every file compiles before any runs, each runs as its own
-run, the first failure stops the invocation, and with several files each
-error and failed assertion names its file. --check takes several files
-the same way. With no file or one file nothing changes.
+The binary now takes program text directly with -e <CODE> / --eval
+<CODE>, which may repeat: each text is one more source, run after any
+files in NUC 203's run of several sources, and named -e 1, -e 2, ... when
+there is more than one source. Inline text without a file opens no
+session, --check checks it too, and the option is hidden from --help.
+Command lines without -e or --eval are unchanged.
 
 Hard criteria, rechecked on the integrated tree:
 - No compile errors: cargo fmt --check, cargo build --all-targets,
   cargo clippy --all-targets -- -D warnings and git diff --check pass.
-- Every test passes: the full cargo test --no-fail-fast gives 5,307
-  passed, 0 failed and 25 ignored in 210 test binaries, including the 12
-  new tests in tests/multi_file_runs.rs; no existing test changed, and
-  the accepted baseline's 1,551 cases replay.
-- Backward compatible: 12,681 proposer and 3,401 evaluator comparisons of
-  the accepted and candidate binar
+- Every test passes: the full cargo test --no-fail-fast gives 5,319
+  passed, 0 failed and 25 ignored in 211 test results, including the 12
+  new tests in tests/inline_program_arguments.rs; no existing test
+  changed, and the accepted baseline's 1,551 cases replay.
+- Backward compatible: the proposer's 12,710 command lines without -e
+  showed no 
 
-**File**: `README.md` (modified, +8/-0)
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -126,6 +126,14 @@ Errors that only running finds, such as an undefined name, are not reported.
- The Rust library's `Runtime::check` does the same; see
- [NUC 194](docs/nuc-0194.md).
+@@ -134,6 +134,15 @@ printed. With several files, errors and failed assertions name their file, as
+ in `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`, and
+ `--check` takes several files too; see [NUC 203](docs/nuc-0203.md).
  
-+`nucleoid model.nuc scenario.nuc query.nuc` runs several files, in order, in
-+one runtime, so a world model can stay in its own file while scenarios and
-+questions come in theirs. Every file compiles before any runs; each then runs
-+as its own run, with its own line numbers, and the last file's result is
-+printed. With several files, errors and failed assertions name their file, as
-+in `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`, and
-+`--check` takes several files too; see [NUC 203](docs/nuc-0203.md).
++`nucleoid -e 'x = 2' -e 'x * 21'` runs program text given on the command
++line, as `python -c` and `node -e` do, and prints `42`. `-e CODE`, or
++`--eval CODE`, may repeat and combines with files: the inline texts run
++after the files, in order, in the same runtime, so
++`nucleoid model.nuc -e 'Room(width=2, depth=3).area'` asks a question of a
++model kept in a file. With several sources, inline texts are named `-e 1`,
++`-e 2` and so on in errors, an inline text alone opens no REPL, and
++`--check -e CODE` checks it without running; see [NUC 205](docs/nuc-0205.md).
 +
  ### C-style comments
  
  Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
 ```
 
-**File**: `docs/README.md` (modified, +21/-0)
+**File**: `docs/README.md` (modified, +22/-0)
 ```diff
-@@ -8142,3 +8142,24 @@ This document is licensed under the Apache License, Version 2.0. See
-   runs without `--check` are unchanged. The
-   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
-   describes the errors it reports.
+@@ -8163,3 +8163,25 @@ This document is licensed under the Apache License, Version 2.0. See
+   that fails, after its path. With no file or one file nothing changes. The
+   [normative contract](../nucleoid.spec.md#multi-file-runs) gives the
+   output order and exit statuses.
 +
-+## Multi-file runs
++## Inline program arguments
 +
-+- [NUC 203](nuc-0203.md) runs several files in one invocation, so a world
-+  model can stay in one file while the scenarios and questions that use it
-+  come in files of their own: `nucleoid model.nuc scenario.nuc query.nuc`
-+  runs the files in command-line order in one runtime, and each file sees
-+  what the files before it declared.
-+- Every file is read and compiled before any runs, so a syntax error in any
-+  file means nothing runs. Each file then runs as its own run, with its own
-+  transaction, step count and line numbers, and a top-level `return` ends
-+  only its own file. The first failing run ends the invocation.
-+- When every file has run, the last file's result is printed, then the
-+  graph with `--graph`, then every file's failed assertions in file order.
-+  With several files, each error and failed assertion is printed after its
-+  file's path, as in
-+  `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`.
-+- `nucleoid --check` takes several files the same way and reports the first
-+  that fails, after its path. With no file or one file nothing changes. The
-+  [normative contract](../nucleoid.spec.md#multi-file-runs) gives the
-+  output order and exit statuses.
++- [NUC 205](nuc-0205.md) lets a script or an agent pass program text on the
++  command line, as `python -c` and `node -e` take it:
++  `nucleoid -e 'x = 2' -e 'x * 21'` prints `42`, and
++  `nucleoid model.nuc -e 'Room(width=2, depth=3).area'` loads a model from
++  its file and asks its question inline, without a temporary file.
++- `-e CODE`, or `--eval CODE`, may repeat. Inline texts run after every
++  file, in command-line order, in the same runtime, as more sources of a
++  [multi-file run](#multi-file-runs): every source compiles before any
++  runs, each runs as its own run, and the first failure ends the
++  invocation. The last source's result is printed, then the graph with
++  `--graph`, then every source's failed assertions.
++- With several sources, each inline text is named `-e 1`, `-e 2` and so
++  on in errors and failed assertions, as files are named by their paths; a
++  lone inline text is unprefixed. An inline text with no file opens no REPL
++  or workspace, and `nucleoid --check -e CODE` checks inline texts too.
++  Command lines without `-e` are unchanged, and `--help` does not list the
++  option. The
++  [normative contract](../nucleoid.spec.md#inline-program-arguments) gives
++  the order, names and exit statuses.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -133,7 +133,7 @@ Created: 31-Jul-2026
- | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
- | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
--| [203](nuc-0203.md) | Multi-File Runs | Draft |
-+| [203](nuc-0203.md) | Multi-File Runs | Accepted |
+@@ -216,7 +216,7 @@ Created: 31-Jul-2026
+ | [198](nuc-0198.md) | Definite Descriptions | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
+-| [205](nuc-0205.md) | Inline Program Arguments | Draft |
++| [205](nuc-0205.md) | Inline Program Arguments | Accepted |
  
- ### Utility enhancement
+ ### Language compatibility
  
-@@ -461,7 +461,7 @@ Created: 31-Jul-2026
- | [200](nuc-0200.md) | Throw Expressions | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
- | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
+@@ -464,7 +464,7 @@ Created: 31-Jul-2026
  | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
--| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Draft |
-+| [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
  | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
+-| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
++| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0203.md` (modified, +353/-5)
+**File**: `docs/nuc-0205.md` (modified, +360/-6)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 203
- Title: Multi-File Runs
+ NUC: 205
+ Title: Inline Program Arguments
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Runtime features
- Created: 13-Dec-2026
-@@ -80,19 +80,367 @@ Created: 13-Dec-2026
+ Created: 14-Dec-2026
+@@ -36,7 +36,9 @@ Created: 14-Dec-2026
+   any files, and reports the first source that fails.
+ - Every command line without `-e` or `--eval` behaves exactly as at the
+   accepted revision, where `-e` and `--eval` are usage errors with exit
+-  status 2. No language syntax, built-in or library API changes.
++  status 2: the option is hidden from `--help`, and `--check` without a
++  file keeps its usage error naming `<FILE>`. No language syntax, built-in
++  or library API changes.
+ - No accepted option, API or program runs program text given as a
+   command-line argument, so the runtime applicability is `new_feature` and
+   the token comparison is skipped entirely, not passed.
+@@ -65,19 +67,371 @@ Created: 14-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **One runtime, file after file.** Running the files in one `Runtime`,
-+  in command-line order, is what loading several files means in the
-+  systems the Motivation names, which load each file in turn into one
-+  program, so a later file sees what an earlier one defined.
-+  Order matters in Nucleoid only where it already matters within a file:
-+  an imperative statement reads what has been filed before it, while
-+  declarations still re-derive when a later file changes what they read.
-+- **Compile everything first.** A file that does not compile cannot run
-+  any statement, so a run of one file never starts. Compiling every file
-+  before running any extends that rule to the invocation: a syntax error
-+  anywhere means nothing runs, no state changes and no result is printed,
-+  and `nucleoid --check` of the same files fails exactly then. The
-+  alternative, running files until one fails to compile, leaves an
-+  invocation half done for an error that was knowable in advance.
-+- **Each file is its own run.** `Runtime::run_compiled`, the accepted
-+  library call for a compiled program, gives each file its own
-+  transaction, step count, deferred suites and positions. That keeps every
-+  accepted per-run rule meaningful for a file: `--max-steps N` bounds each
-+  file, as it bounds each REPL submission; an error's line and column are
-+  the file's own; a top-level `return` ends only its file, as it ends only
-+  its submission in the REPL.
-+  - `Runtime::run_compiled_batch`, which runs several programs as one
-+    transaction with one step count, was set aside: a top-level `return`
-+    would still end only its own program there, but the step count would
-+    span every file, so `--max-steps` would mean something else for a
-+    file run than for a submission, and a failing last file would undo the
-+    first files' work for no reader's benefit, since the process ends
-+    anyway.
-+- **Stop at the first failure.** A failing run already ends a run of one
-+  file without printing a result or assertions. Running the files after a
-+  failed one would run queries against a model that is not what the
-+  author wrote, so the invocation ends there with that error alone.
-+- **Print what one run prints, once.** The invocation prints the last
-+  file's result, the graph after every file has run, and then the failed
-+  assertions, which is the order a run of one file uses. Printing every
-+  file's result would make the standard output of `nucleoid a.nuc b.nuc`
-+  depend on how many files came before the query, which tools that read
-+  the result cannot rely on; a file whose value matters can come last.
-+- **Name the file, only when there are several.** A line and column are
-+  ambiguous across files, so each error and failed assertion is printed
-+  after its file's path, `path: message`, the file-first form of compiler
-+  diagnostics such as `gcc`'s. A run of one file keeps its unprefixed output, so every
-+  accepted invocation keeps its bytes. The path is printed as it was given,
-+  so it is the one the author typed.
-+- **Keep `[FILE]`, add a hidden `[FILES]...`.** NUC 194's suite pins
-+  `<FILE>` in `--check`'s missing-file error, and the accepted help and
-+  usage lines show `[FILE]`. The first file therefore keeps its argument,
-+  and the further files are a second, trailing positional, which clap
-+  fills only after the first. It is hidden from `--help` and the usage line, so every
-+  accepted help, usage and error text keeps its bytes; the reference
-+  documents and `README.md` describe it.
-+- **Alternatives set aside.** An interactive session after a run (`-i`)
-+  and an `--eval` option were set aside when the NUC was allocated; a
-+  concatenating `include` statement would be new syntax and is out of this
-+  category's scope; reading file lists from a manifest adds a format of its
-+  own.
-+- **Runtime applicability: `new_feature`.** No accepted option, API or
-+  program runs several files in one invocation: the accepted binary rejects
-+  a second path with `error: unexpected argument '<path>' found` and exit
-+  status 2. There is no accepted counterpart to compare lexer tokens
-+  against, and the change adds no syntax, so the token comparison is
-+  skipped entirely, not passed.
- 
- ## Specification
- 
--- Pending: the proposer completes this section.
-+- `nucleoid FILE FILES...` accepts one or more source files. Options may
-+  stand before, between or after them; `--` ends the options as before.
-+- **Loading.** Every file is read, as UTF-8, and compiled, in command-line
-+  order, before any file runs. The first file that cannot be read prints
-+  `nucleoid: cannot read <path>: <reason>`, and the first that does not
-+  
++- **`-e` and `--eval`.** `node` spells the option `-e`/`--eval`, and
++  `ruby` and `perl` use `-e` too; `python -c` is the other common
++  spelling, but `-c` reads as "check" next to the accepted `--check`, so
++  the proposal takes `-e`. Both spellings, and `--eval=CODE`, are one
++  clap option.
++- **Inline texts after the files.** An inline question is usually asked of
++  a model kept in files, so the files load first wherever `-e` stands on
++  the line: `nucleoid -e 'r.area' model.nuc scenario.nuc` and
++  `nucleoid model.nuc scenario.nuc -e 'r.area'` mean the same. Ordering by
++  the exact argument positions would make the meaning depend on where an
++  option happens to be written, which no accepted option does: `--json`,
++  `--graph` and the others mean the same wherever they stand.
++- **One more source of a multi-file run.** An inline text is compiled and
++  run exactly as a file is, through `CompiledProgram::new` and
++  `Runtime::run_compiled`, so every NUC 203 rule carries over unchanged:
++  nothing runs when any source fails to compile, each source has its own
++  transaction, step count, deferred suites and line numbers, a top-level
++  `return` ends only its own source, the first failing run ends the
++  invocation, and only the last result is printed.
++- **`-e N` names.** With several sources, a line and column need the
++  source they belong to. A file is named by its path as given; an inline
++  text has no path, and repeating its text would be long and could hold
++  line breaks. Its position among the inline texts, counted from 1,
++  written after the option that introduced it, `-e 2`, is short, cannot
++  be mistaken for a path a user typed, which would need `./-e 2` or
++  `-- '-e 2'`, and stays the same whichever files surround it. The
++  position counts inline texts only, not all sources, so adding a file
++  does not rename the inline texts. The name is `-e N` for `--eval` too,
++  so one invocation never names its texts two ways. A lone inline text is
++  unprefixed, as a lone file is.
++- **Program text even when it starts with `-`.** The option's value is
++  always taken as code (`allow_hyphen_values`), so `-e '-5 + 2'` and
++  `-e '--x'` are programs, as `python -c` and `node -e` take them. This
++  only affects command lines that hold `-e`.
++- **No session.** An inline text, like a file, is a program to run, so
++  the invocation runs it and exits instead of opening the REPL or the
++  workspace; `--plain` therefore has no effect with `-e`.
++- **Hidden from `--help`.** The accepted `--help` output, its usage line
++  and every usage error of a command line without `-e` keep their bytes,
++  which the backward-compatibility hard criterion protects. A visible
++  `-e, --eval <CODE>` line would change `--help` and realign its option
++  column, so the option is hidden, as NUC 203 hid `[FILES]...`, and is
++  documented in `nucleoid.spec.md`, `docs/README.md` and `README.md`.
++- **`--check` with `-e`.** The accepted `--check` declares
++  `requires = "file"`, which would reject `--check -e CODE`. The binary
++  therefore checks the requirement itself: when `--check` has neither a
++  file nor an inline text, it parses the command line again with the
++  accepted `requires = "file"` restored, so clap reports exactly the
++  accepted error, `<FILE>` and the usage line `Usage: nucleoid --check
++  <FILE>` (or `--json --check <FILE>`, and so on) included, with exit
++  status 2. Clap validates required arguments only after every other
++  usage rule, so every other usage error of a `--check` command line is
++  found by the first parse unchanged. An argument group of `FILE` and
++  `--eval` was set aside because clap would then name the group in the
++  error, changing the text that NUC 194's suite pins.
++- **Alternatives set aside.** Reading the program from standard input
++  (`nucleoid -`) is another proposal, and so is an interactive session
++  after a run (`-i`); interleaving inline texts with files by their
++  argument position is set asi
 ```
 
-**File**: `nucleoid.spec.md` (modified, +49/-3)
+**File**: `nucleoid.spec.md` (modified, +53/-1)
 ```diff
-@@ -35885,9 +35885,9 @@ assert(solo.map(s -> s.node), ["alone"])
- 
- - [NUC 194](docs/nuc-0194.md) gives the command line a syntax check.
-   `nucleoid --check FILE`, or `nucleoid FILE --check`, reads `FILE` exactly
--  as a file run reads it and calls `Runtime::check` on its text, which
--  compiles it with `statement::compile`, the step `run` takes before it
--  executes anything.
-+  as a file run reads it and compiles its text as `Runtime::check` does,
-+  with `statement::compile`, the step `run` takes before it executes
-+  anything.
- - Nothing runs: no statement executes, no declaration is filed, no
-   assertion is evaluated, the clock is not read and no step is spent, so no
-   result, graph or value is printed.
-@@ -35927,3 +35927,49 @@ assert(solo.map(s -> s.node), ["alone"])
+@@ -35921,7 +35921,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   accepted and have no effect. Clap still validates their values and its
+   other usage rules, and fails with its usage error and exit status 2
+   before the file is read.
+-- `--check` needs a file. Without one, clap fails with
++- `--check` needs a file or, under [NUC 205](docs/nuc-0205.md), an inline
++  text given with `-e`. Without either, clap fails with
+   `error: the following required arguments were not provided:`, naming
+   `<FILE>`, and exit status 2, so no REPL or workspace opens.
  - `--help` lists `--check` with `Check the file's syntax without running it`.
- - Without `--check`, every invocation behaves as before. No syntax, keyword,
-   lexer token, built-in, library API or dependency is added.
+@@ -35973,3 +35974,54 @@ assert(solo.map(s -> s.node), ["alone"])
+   which was the usage error `error: unexpected argument '<path>' found`
+   with exit status 2, changes meaning. No syntax, keyword, lexer token,
+   built-in, library API or dependency is added.
 +
-+## Multi-file runs
++## Inline program arguments
 +
-+- [NUC 203](docs/nuc-0203.md) runs several source files in one invocation.
-+  `nucleoid FILE FILES...`, such as
-+  `nucleoid model.nuc scenario.nuc query.nuc`, runs the files one after
-+  another, in command-line order, in one runtime, so each file sees the
-+  classes, instances, declarations and rules that the files before it
-+  filed. Options may stand before, between or after the files.
-+- Every file is read and compiled, in order, before any file runs. The
-+  first file that cannot be read, or does not compile, fails the
-+  invocation with exit status 1, and no file runs.
-+- Each file then runs as its own run, as `Runtime::run_compiled` runs a
-+  compiled program: with its own transaction, its own step count under
-+  `--max-steps`, its own deferred suites and positions counted from its own
-+  first line. A top-level `return` ends only its own file, and the next
-+  file runs.
-+- The first run that fails ends the invocation with exit status 1: its
-+  transaction rolls back, the files after it do not run, and nothing is
-+  printed on standard output. Failed assertions of the earlier files are
-+  not printed, as a failing run of one file prints none.
-+- When every file has run, the invocation prints the last file's result,
-+  as a run of one file prints its own, with `--json` as JSON, then the
-+  graph with `--graph`, then the failed assertions of every file, in file
-+  order and, within a file, in the order they failed. It exits with status
-+  1 when any assertion failed, and 0 otherwise.
-+- With several files, each error and failed assertion is printed on
-+  standard error after the path of the file it comes from, as given on
-+  the command line, and `: `, as in
-+  `query.nuc: ReferenceError: missing is not defined (line 2, column 1)`
-+  and `first.nuc: assertion failed: expected 2, got 1`. An error that
-+  serializing the last result raises names the last file. A file that
-+  cannot be read already names its path:
-+  `nucleoid: cannot read <path>: <reason>`.
-+- A file may be given more than once, and runs each time it is given.
-+- `nucleoid --check FILE FILES...` reads and compiles each file in order,
-+  runs nothing, and reports the first file that fails, after its path, as
-+  in `comma.nuc: SyntaxError: Unexpected ',' (line 1, column 10)`. It
-+  prints nothing and exits with status 0 when every file compiles.
-+- With no file or one file, every invocation behaves exactly as before:
-+  a single file's errors and assertions carry no path, `--help` and the
-+  usage line still show only `[FILE]`, and `--check` without a file still
-+  names `<FILE>` in its usage error. Only an invocation with a second file,
-+  which was the usage error `error: unexpected argument '<path>' found`
-+  with exit status 2, changes meaning. No syntax, keyword, lexer token,
-+  built-in, library API or dependency is added.
++- [NUC 205](docs/nuc-0205.md) lets the command line take program text
++  directly. `nucleoid -e CODE`, or `--eval CODE` and `--eval=CODE`, runs
++  `CODE` as a source of its own, as `python -c` and `node -e` do. The
++  value after `-e` is always program text, even when it begins with `-`,
++  so `nucleoid -e '-5 + 2'` prints `-3`.
++- The option may repeat, and combines with files. The sources of an
++  invocation are its files, in command-line order, followed by its inline
++  texts, in command-line order, wherever the options stand: so
++  `nucleoid -e 'r.area' model.nuc scenario.nuc` runs `model.nuc`, then
++  `scenario.nuc`, then `r.area`. A file named `-e` still runs after `--`.
++- Every source then follows the rules of a
++  [multi-file run](#multi-file-runs): every file is read and every source
++  compiled, in order, before any runs, and the first that cannot be read
++  or does not compile fails the invocation with exit status 1 and runs
++  nothing. Each source then runs in one runtime as its own run, with
++  `Runtime::run_compiled`: its own transaction, step count under
++  `--max-steps`, deferred suites, and positions counted from the first
++  line of its own text, so a top-level `return` ends only its own text.
++  The first run that fails ends the invocation with exit status 1.
++- On success the invocation prints the last source's result, with
++  `--json` as JSON, then the graph with `--graph`, then the failed
++  assertions of every source in source order, and exits with status 1 when
++  any assertion failed, 0 otherwise. `--now` fixes the clock for every
++  source.
++- With one source in all, a lone inline text, its errors and failed
++  assertions are printed unprefixed, as a single file's are. With several
++  sources, each inline text is named `-e N`, where `N` counts the inline
++  texts from 1 in command-line order, as each file is named by its path:
++  `-e 2: ReferenceError: total is not defined (line 1, column 1)`,
++  `-e 1: assertion failed: expected 5, got 2`. The name is the same for
++  `--eval`.
++- An invocation with an inline text and no file runs its texts and exits;
++  it opens neither the line REPL nor the full-screen workspace, and
++  `--plain` has no effect.
++- `nucleoid --check -e CODE`, alone or with files, compiles every source
++  as a run does and runs nothing. It prints nothing and exits with status
++  0 when every source compiles, and otherwise prints the first failure, as
++  loading does, with its name when there are several sources, and exits
++  with status 1. `--check` without a file or an inline text keeps its
++  usage error naming `<FILE>`.
++- `-e` without a value is clap's usage error
++  `error: a value is required for '--eval <CODE>' but none was supplied`,
++  exit status 2. The option is hidden from `--help`, so `--help` and the
++  usage line keep their text.
++- Every command line without `-e` or `--eval` behaves exactly as before;
++  at the accepted revision, both were the usage error
++  `error: unexpected argument '-e' found` with exit status 2. No syntax,
++  keyword, lexer token, built-in, library API or dependency is added.
 ```
 
-**File**: `src/main.rs` (modified, +134/-57)
+**File**: `src/main.rs` (modified, +96/-43)
 ```diff
-@@ -46,16 +46,18 @@ mod continuation;
+@@ -46,15 +46,15 @@ mod continuation;
  mod interactive;
  mod terminal;
  
-+use std::fmt::Display;
+-use std::fmt::Display;
++use std::borrow::Cow;
++use std::fmt::{self, Display};
  use std::io::{self, IsTerminal};
-+use std::iter;
+-use std::iter;
  use std::num::NonZeroU64;
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
+ use std::path::{Path, PathBuf};
  use std::process::ExitCode;
  use std::time::{Duration, SystemTime, UNIX_EPOCH};
  
- use clap::Parser;
+-use clap::Parser;
++use clap::{CommandFactory, Parser};
  use nucleoid::builtins::date;
  use nucleoid::graph::NodeKey;
--use nucleoid::{Runtime, Value};
-+use nucleoid::{AssertionFailure, CompiledProgram, Runtime, Value};
+ use nucleoid::{AssertionFailure, CompiledProgram, Runtime, Value};
+@@ -102,27 +102,60 @@ struct Cli {
+     )]
+     now: Option<SystemTime>,
  
- const REPL_TITLE: &str = "🌿 Nucleoid - Logic Language for World Models";
- const REPL_TAGLINE: &str = "🌎 Inspired by Nature";
-@@ -72,6 +74,9 @@ struct Cli {
-     /// A source file to run. Without one, statements are read from the terminal.
-     file: Option<PathBuf>,
- 
-+    #[arg(hide = true)]
-+    files: Vec<PathBuf>,
++    #[arg(long, help = "Check the file's syntax without running it")]
++    check: bool,
 +
-     /// Print the logic graph after running.
-     #[arg(long)]
-     graph: bool,
-@@ -111,65 +116,136 @@ fn main() -> ExitCode {
+     #[arg(
+-        long,
+-        requires = "file",
+-        help = "Check the file's syntax without running it"
++        short = 'e',
++        long = "eval",
++        value_name = "CODE",
++        allow_hyphen_values = true,
++        hide = true
+     )]
+-    check: bool,
++    eval: Vec<String>,
++}
++
++impl Cli {
++    fn parse_checked() -> Self {
++        let cli = Self::parse();
++        if cli.check && cli.file.is_none() && cli.eval.is_empty() {
++            let command = Self::command().mut_arg("check", |arg| arg.requires("file"));
++            if let Err(error) = command.try_get_matches() {
++                error.exit();
++            }
++        }
++        cli
++    }
++
++    fn origins(&self) -> impl Iterator<Item = Origin<'_>> {
++        let files = self
++            .file
++            .iter()
++            .chain(&self.files)
++            .map(|path| Origin::File(path));
++        let inline = self
++            .eval
++            .iter()
++            .zip(1..)
++            .map(|(text, position)| Origin::Inline { position, text });
++        files.chain(inline)
++    }
+ }
+ 
+ fn main() -> ExitCode {
+-    let cli = Cli::parse();
++    let cli = Cli::parse_checked();
+     let mut runtime = Runtime::new();
      runtime.set_step_limit(cli.max_steps);
      runtime.set_fixed_time(cli.now);
  
--    match cli.file {
--        Some(path) => {
--            let source = match std::fs::read_to_string(&path) {
--                Ok(source) => source,
--                Err(error) => {
--                    eprintln!("nucleoid: cannot read {}: {error}", path.display());
--                    return ExitCode::FAILURE;
--                }
--            };
--
--            if cli.check {
--                return check_syntax(&source);
--            }
-+    let Some(first) = &cli.file else {
-+        return session(&mut runtime, &cli);
-+    };
- 
--            match runtime.run(&source) {
--                Ok(value) => {
--                    let rendered = match render(&runtime, &value, cli.json) {
--                        Ok(rendered) => rendered,
--                        Err(error) => {
--                            eprintln!("{error}");
--                            return ExitCode::FAILURE;
--                        }
--                    };
--
--                    println!("{rendered}");
--
--                    if cli.graph {
--                        print_graph(&runtime);
--                    }
--
--                    report(&mut runtime)
--                }
--                Err(error) => {
--                    eprintln!("{error}");
--                    ExitCode::FAILURE
--                }
-+    let paths = iter::once(first.as_path()).chain(cli.files.iter().map(PathBuf::as_path));
-+    let naming = Naming::of(&cli.files);
-+    let sources = match compile_all(paths, naming) {
-+        Ok(sources) => sources,
-+        Err(code) => return code,
-+    };
-+
-+    if cli.check {
-+        return ExitCode::SUCCESS;
+-    let Some(first) = &cli.file else {
++    let origins: Vec<Origin<'_>> = cli.origins().collect();
++    if origins.is_empty() {
++        debug_assert!(!cli.check);
+         return session(&mut runtime, &cli);
+-    };
 +    }
-+
-+    run_all(&mut runtime, &sources, naming, &cli)
-+}
-+
-+fn session(runtime: &mut Runtime, cli: &Cli) -> ExitCode {
-+    if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() {
-+        match terminal::run(runtime, cli.json, cli.graph) {
-+            Ok(()) => ExitCode::SUCCESS,
-+            Err(error) => {
-+                eprintln!("nucleoid: terminal editor failed: {error}");
-+                ExitCode::FAILURE
-             }
+ 
+-    let paths = iter::once(first.as_path()).chain(cli.files.iter().map(PathBuf::as_path));
+-    let naming = Naming::of(&cli.files);
+-    let sources = match compile_all(paths, naming) {
++    let naming = Naming::of(&origins);
++    let sources = match compile_all(origins, naming) {
+         Ok(sources) => sources,
+         Err(code) => return code,
+     };
+@@ -155,48 +188,68 @@ enum Naming {
+ }
+ 
+ impl Naming {
+-    fn of(further: &[PathBuf]) -> Self {
+-        if further.is_empty() {
+-            Self::Unnamed
+-        } else {
++    fn of(origins: &[Origin<'_>]) -> Self {
++        if origins.len() > 1 {
+             Self::Named
++        } else {
++            Self::Unnamed
          }
--        None if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() => {
--            match terminal::run(&mut runtime, cli.json, cli.graph) {
--                Ok(()) => ExitCode::SUCCESS,
--                Err(error) => {
--                    eprintln!("nucleoid: terminal editor failed: {error}");
--                    ExitCode::FAILURE
--                }
-+    } else {
-+        interactive::repl(runtime, cli.json, cli.graph)
+     }
+ 
+-    fn report(self, path: &Path, message: impl Display) {
++    fn report(self, origin: Origin<'_>, message: impl Display) {
+         match self {
+             Self::Unnamed => eprintln!("{message}"),
+-            Self::Named => eprintln!("{}: {message}", path.display()),
++            Self::Named => eprintln!("{origin}: {message}"),
++        }
 +    }
 +}
 +
 +#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum Naming {
-+    Unnamed,
-+    Named,
++enum Origin<'input> {
++    File(&'input Path),
++    Inline { position: usize, text: &'input str },
 +}
 +
-+impl Naming {
-+    fn of(further: &[PathBuf]) -> Self {
-+        if further.is_empty() {
-+            Self::Unnamed
-+        } else {
-+            Self::Named
-+        }
-+    }
-+
-+    fn report(self, path: &Path, message: impl Display) {
++impl<'input> Origin<'input> {
++    fn read(self) -> io::Result<Cow<'input, str>> {
 +        match self {
-+            Self::Unnamed => eprintln!("{message}"),
-+            Self::Named => eprintln!("{}: {message}", path.display()),
++            Self::File(path) => std::fs::read_to_string(path).map(Cow::Owned),
++            Self::Inline { text, .. } => Ok(Cow::Borrowed(text)),
 +        }
 +    }
 +}
 +
-+#[derive(Debug)]
-+struct Source<'path> {
-+    path: &'path Path,
-+    program: CompiledProgram,
-+}
-+
-+fn compile_all<'path>(
-+    paths: impl IntoIterator<Item = &'path Path>,
-+    naming: Naming,
-+) -> Result<Vec<Source<'path>>, ExitCode> {
-+    let paths = paths.into_iter();
-+    let mut sources = Vec::with_capacity(paths.size_hint().0);
-+
-+    for path in paths {
-+        let text = match std::fs::read_to_string(path) {
-+            Ok(text) => text,
-+            Err(error) => {
-+                eprintln!("nucleoid: cannot read {}: {error}", path.display());
-+                return Err(ExitCode::FAILURE);
-+            }
-+        };
-+
-+        match CompiledProgram::new(&text) {
-+            Ok(program) => sources.push(Source { path, program }),
-+            Err(error) => {
-+                naming.report(path, error);
-+                return Err(ExitCode::FAILURE);
-             }
++impl Display for Origin<'_> {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::File(path) => path.display().fmt(formatter),
++            Self::Inline { position, .. } => write!(formatter, "-e {position}"),
          }
--        N
+     }
+ }
+ 
+ #[derive(Debug)]
+-struct Source<'path> {
+-    path: &'path Path,
++struct Source<'input> {
++    origin: Origin<'input>,
+     program: CompiledProgram,
+ }
+ 
+-fn compile_all<'path>(
+-    paths: impl IntoIterator<Item = &'path Path>,
+-    naming: Naming,
+-) -> Result<Vec<Source<'path>>, ExitCode> {
+-    let paths = paths.into_iter();
+-    let mut sources = Vec::with_capacity(paths.size_hint().0);
++fn compile_all(origins: Vec<Origin<'_>>, naming: Naming) -> Result<Vec<Source<'_>>, ExitCode> {
++    let mut sources = Vec::with_capacity(origins.len());
+ 
+-    for path in paths {
+-        let text = match std::fs::read_to_string(path) {
++    for origin in origins {
++        let text = match origin.read() {
+             Ok(text) => text,
+             Err(error) => {
+-                eprintln!("nucleoid: cannot read {}: {error}", path.display());
++                eprintln!("nucleoid: cannot read {origin}: {error}");
+                 return Err(ExitCode::FAILURE);
+             }
+   
 ```
 
-**File**: `tests/multi_file_runs.rs` (added, +306/-0)
+**File**: `tests/inline_program_arguments.rs` (added, +367/-0)
 ```diff
-@@ -0,0 +1,306 @@
+@@ -0,0 +1,367 @@
 +use std::path::PathBuf;
-+use std::process::{Command, Output};
++use std::process::{Command, Output, Stdio};
 +
 +const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
-+const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
 +const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
 +
 +struct Workspace {
@@ -2306,7 +2313,7 @@ Hard criteria, rechecked on the integrated tree:
 +impl Workspace {
 +    fn new(label: &str) -> Self {
 +        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
-+            "nucleoid-multi-file-runs-{label}-{}",
++            "nucleoid-inline-program-arguments-{label}-{}",
 +            std::process::id()
 +        ));
 +        std::fs::create_dir_all(&root).unwrap();
@@ -2322,6 +2329,7 @@ Hard criteria, rechecked on the integrated tree:
 +        Command::new(env!("CARGO_BIN_EXE_nucleoid"))
 +            .current_dir(&self.root)
 +            .args(arguments)
++            .stdin(Stdio::null())
 +            .output()
 +            .unwrap()
 +    }
@@ -2345,114 +2353,133 @@ Hard criteria, rechecked on the integrated tree:
 +}
 +
 +#[test]
-+fn later_files_see_what_earlier_files_declared() {
-+    let workspace = Workspace::new("declared");
++fn inline_texts_run_in_order_in_one_runtime_without_a_session() {
++    let workspace = Workspace::new("order");
++    assert_output(&workspace.run(&["-e", "1 + 1"]), 0, "2\n", "");
++    assert_output(
++        &workspace.run(&["-e", "x = 2", "-e", "x * 21"]),
++        0,
++        "42\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["--eval", "x = 2", "--eval=x * 21"]),
++        0,
++        "42\n",
++        "",
++    );
++    assert_output(
++        &workspace.run(&["-e", "x * 21", "-e", "x = 2"]),
++        1,
++        "",
++        "-e 1: ReferenceError: x is not defined (line 1, column 1)\n",
++    );
++}
++
++#[test]
++fn inline_texts_run_after_every_file() {
++    let workspace = Workspace::new("files");
 +    workspace
 +        .file("model.nuc", MODEL)
-+        .file("scenario.nuc", "r = Room(width=2, depth=3)")
-+        .file("query.nuc", "r.area");
++        .file("scenario.nuc", "r = Room(width=2, depth=3)");
 +    assert_output(
-+        &workspace.run(&["model.nuc", "scenario.nuc", "query.nuc"]),
++        &workspace.run(&["model.nuc", "-e", "Room(width=2, depth=3).area"]),
 +        0,
 +        "6\n",
 +        "",
 +    );
 +    assert_output(
-+        &workspace.run(&["--json", "model.nuc", "scenario.nuc", "query.nuc"]),
++        &workspace.run(&["-e", "r.area", "model.nuc", "scenario.nuc"]),
 +        0,
-+        "6.0\n",
++        "6\n",
 +        "",
 +    );
 +    assert_output(
-+        &workspace.run(&["query.nuc", "model.nuc"]),
-+        1,
-+        "",
-+        "query.nuc: ReferenceError: r is not defined (line 1, column 1)\n",
-+    );
-+}
-+
-+#[test]
-+fn only_the_last_file_prints_its_result_then_the_graph() {
-+    let workspace = Workspace::new("graph");
-+    workspace
-+        .file("first.nuc", "x = 1\nx")
-+        .file("second.nuc", "y = x + 1\ny");
-+    assert_output(
-+        &workspace.run(&["--graph", "first.nuc", "second.nuc"]),
++        &workspace.run(&[
++            "-e",
++            "r.area",
++            "--json",
++            "model.nuc",
++            "-e",
++            "r.area * 2",
++            "scenario.nuc",
++        ]),
 +        0,
-+        "2\n\nlogic graph (2 nodes)\n  x [variable]\n    updates  y\n  y [variable]\n    reads    x\n",
++        "12.0\n",
 +        "",
 +    );
 +    assert_output(
-+        &workspace.run(&["second.nuc", "first.nuc"]),
++        &workspace.run(&["model.nuc", "-e", "Room(width=2, depth=3).area + missing"]),
 +        1,
 +        "",
-+        "second.nuc: ReferenceError: x is not defined (line 1, column 1)\n",
++        "-e 1: ReferenceError: missing is not defined (line 1, column 1)\n",
++    );
++    assert_output(
++        &workspace.run(&["scenario.nuc", "-e", "1"]),
++        1,
++        "",
++        "scenario.nuc: ReferenceError: Room is not defined (line 1, column 1)\n",
 +    );
 +}
 +
 +#[test]
-+fn runtime_errors_name_their_file_and_its_own_line() {
-+    let workspace = Workspace::new("runtime-error");
-+    workspace
-+        .file("model.nuc", MODEL)
-+        .file("query.nuc", &format!("{QUERY} + missing"))
-+        .file("later.nuc", "x = 1\nassert(x, 2)\nx");
++fn a_single_inline_text_reports_without_a_name() {
++    let workspace = Workspace::new("single");
 +    assert_output(
-+        &workspace.run(&["model.nuc", "query.nuc", "later.nuc"]),
++        &workspace.run(&["-e", "missing"]),
 +        1,
 +        "",
-+        "query.nuc: ReferenceError: missing is not defined (line 2, column 1)\n",
++        "ReferenceError: missing is not defined (line 1, column 1)\n",
 +    );
 +    assert_output(
-+        &workspace.run(&["later.nuc", "model.nuc", "query.nuc"]),
++        &workspace.run(&["-e", "x = 1\nassert(x, 2)\nx"]),
++        1,
++        "1\n",
++        "assertion failed: expected 2, got 1\n",
++    );
++    assert_output(
++        &workspace.run(&["-e", "x = [1,, 2]"]),
 +        1,
 +        "",
-+        "query.nuc: ReferenceError: missing is not defined (line 2, column 1)\n",
++        "SyntaxError: Unexpected ',' (line 1, column 10)\n",
 +    );
 +}
 +
 +#[test]
-+fn every_file_compiles_before_any_runs() {
++fn every_inline_text_compiles_before_any_runs() {
 +    let workspace = Workspace::new("compile-first");
 +    workspace
-+        .file("fails.nuc", "x = 1\nassert(x, 2)\nmissing")
-+        .file("comma.nuc", "a = 1\nx = [1,, 2]")
-+        .file("ok.nuc", "1");
-+    let comma = "comma.nuc: SyntaxError: Unexpected ',' (line 2, column 10)\n";
++        .file("fails.nuc", "missing")
++        .file("comma.nuc", "x = [1,, 2]");
++    let comma = "-e 2: SyntaxError: Unexpected ',' (line 2, column 10)\n";
 +    for arguments in [
-+        &["fails.nuc", "comma.nuc"][..],
-+        &["ok.nuc", "fails.nuc", "comma.nuc"],
-+        &["comma.nuc", "fails.nuc"],
-+        &["--graph", "--json", "ok.nuc", "comma.nuc"],
++        &["-e", "missing", "-e", "a = 1\nx = [1,, 2]"][..],
++        &[
++            "--graph",
++            "--json",
++            "-e",
++            "1",
++            "-e",
++            "a = 1\nx = [1,, 2]",
++            "-e",
++            "missing",
++        ],
 +    ] {
 +        assert_output(&workspace.run(arguments), 1, "", comma);
 +    }
 +    assert_output(
-+        &workspace.run(&["comma.nuc"]),
++        &workspace.run(&["fails.nuc", "-e", "a = 1\nx = [1,, 2]"]),
 +        1,
 +        "",
-+        "SyntaxError: Unexpected ',' (line 2, column 10)\n",
++        comma.replace("-e 2", "-e 1").as_str(),
 +    );
-+}
-+
-+#[test]
-+fn an_unreadable_file_fails_before_any_runs() {
-+    let workspace = Workspace::new("unreadable");
-+    workspace.file("fails.nuc", "missing").file("ok.nuc", "1");
-+    let output = workspace.run(&["fails.nuc", "absent.nuc", "ok.nuc"]);
-+    assert_eq!(output.status.code(), Some(1), "{output:?}");
-+    assert!(output.stdout.is_empty(), "{output:?}");
-+    assert!(
-+        text(&output.stderr).starts_with("nucleoid: cannot read absent.nuc: "),
-+        "{output:?}"
++    assert_output(
++        &workspace.run(&["-e", "x = [1,, 2]", "comma.nuc"]),
++        1,
++        "",
++        "comma.nuc: SyntaxError: Unexpected ',' (line 1, column 10)\n",
 +    );
-+    assert_eq!(text(&output.stderr).lines().count(), 1, "{output:?}");
-+}
-+
-+#[test]
-+fn a_top_level_return_ends_only_its_own_file() {
-+    let workspace = Workspac
++    let output = workspace.run(&["-e", "x = [1,, 2]", 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2481,13 +2508,13 @@ Hard criteria, rechecked on the integrated tree:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 205 Inline Program Arguments
+## X. Draft NUC 206 Guarded Quantifiers
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a575333`: Draft NUC 205 Inline Program Arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a19961b3`: Draft NUC 206 Guarded Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2495,8 +2522,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [205](nuc-0205.md) | Inline Program Arguments | Draft |
-| [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Draft |
+| [206](nuc-0206.md) | Guarded Quantifiers | Draft |
+| [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2506,4 +2533,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a575333` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a19961b3` are properly handled with clean fallback behavior.

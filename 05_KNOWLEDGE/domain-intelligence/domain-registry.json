@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T20:52:11.974Z",
+  "last_updated": "2026-12-14T21:08:49.196Z",
   "total_records": 4092,
   "domains": {
     "A": {
@@ -17855,8 +17855,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "8b40bedabbc7ae27232b8572297a4213f2f9bd44b897f298cbd9f1517d570122",
-      "created_at": "2026-12-14T20:05:59.020Z"
+      "content_hash": "a42e018ce5a0bcde5f0724d51d7c9b491718e4c2a722c2018d2d58aedf833475",
+      "created_at": "2026-12-14T21:08:42.099Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -17915,8 +17915,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "37206f7473fb4dd7e0b31fbfaf7ecaf4662913622274f963a37339dea078272c",
-      "created_at": "2026-12-14T20:06:04.373Z"
+      "content_hash": "ee71c26a0d143a3fa04083303cb005f080984b1e1f3c63f71e10a83997415162",
+      "created_at": "2026-12-14T21:08:49.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -27957,8 +27957,8 @@
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "repository": "krakend/krakend-ce",
-      "content_hash": "267633f9f28a086a7eeba07353a4952067a90a975eaa1374abed5a14a423285c",
-      "created_at": "2026-12-11T23:34:07.733Z"
+      "content_hash": "ae08ce037bca0a679befb6bd6dd6ea903eb70e141602caac77099093c85ab893",
+      "created_at": "2026-12-14T21:08:34.236Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants",
@@ -27975,8 +27975,8 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-learnings-architecture-intelligence-krakend-krakend-ce-learni.md",
       "repository": "krakend-krakend-ce-learnings",
-      "content_hash": "92b1d16cf9f2bb4bb0c7963a45106f3c9b3c20d2c12a79f1cc7c949c2009e4fd",
-      "created_at": "2026-12-11T23:34:13.014Z"
+      "content_hash": "b55894e5f4c3767198070e94389586b0d9c8d2e7d0928bb61b16f0a4b55063d0",
+      "created_at": "2026-12-14T21:08:46.764Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants",

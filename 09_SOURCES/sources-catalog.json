@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2a575333",
+    "sourceVersion": "a19961b3",
     "license": "Apache-2.0",
-    "contentHash": "fe02cc476a1e10d88cf6e3348f1d6c38556261d8d97186e911ef566c17e57f66",
-    "lastHarvestedAt": "2026-12-14T20:05:58.254Z",
+    "contentHash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
+    "lastHarvestedAt": "2026-12-14T21:08:41.248Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4013,10 +4013,10 @@
     "repository": "krakend/krakend-ce",
     "platform": "github",
     "sourceUrl": "https://github.com/krakend/krakend-ce",
-    "sourceVersion": "143c08f4",
+    "sourceVersion": "d03eb880",
     "license": "Apache-2.0",
-    "contentHash": "5d106f12446f1bb57474ad7ac7136f0697642e8c52219b608ef17f4ce1edd7a1",
-    "lastHarvestedAt": "2026-12-11T23:34:07.113Z",
+    "contentHash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
+    "lastHarvestedAt": "2026-12-14T21:08:33.326Z",
     "learningId": "learn-github-krakend-krakend-ce"
   },
   "trailbaseio-trailbase": {

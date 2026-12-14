@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T20:52:10.340Z",
+  "last_updated": "2026-12-14T21:08:50.421Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22293,14 +22293,14 @@
       "staged_date": "2026-11-17"
     },
     {
-      "id": "CD-448M",
+      "id": "CD-M0T9",
       "directive_title": "Empirical Invariant Guard in go.mod",
-      "source_repo": "smallstep-cli-learnings",
+      "source_repo": "krakend-krakend-ce-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-448M-empirical-invariant-guard-in-go-mod.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M0T9-empirical-invariant-guard-in-go-mod.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "date_staged": "2026-12-14",
       "domain_letter": "D"
     },
     {
@@ -138632,11 +138632,11 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-3J4U",
+      "id": "CD-M3XX",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3J4U-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3XX-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
       "date_staged": "2026-12-14",
@@ -148043,6 +148043,44 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E80BE4-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-M2PI",
+      "directive_title": "Draft NUC 206 Guarded Quantifiers",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M2PI-draft-nuc-206-guarded-quantifiers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-14",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D1B56A",
+      "directive_title": "Empirical Invariant Guard in go.mod",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "krakend-krakend-ce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D1B56A-empirical-invariant-guard-in-go-mod.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-789693",
+      "directive_title": "Draft NUC 206 Guarded Quantifiers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-789693-draft-nuc-206-guarded-quantifiers.md",
+      "staged_date": "2026-12-14"
+    },
+    {
+      "id": "CD-REV-EB1CD9",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EB1CD9-project-learning-record-full-spectrum-fo.md",
       "staged_date": "2026-12-14"
     }
   ]

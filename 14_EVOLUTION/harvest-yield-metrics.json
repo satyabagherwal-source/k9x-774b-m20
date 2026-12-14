@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T20:51:59.830Z",
-  "total_cycles_completed": 17875,
-  "total_learnings_persisted": 17875,
-  "total_rules_promoted": 15203,
+  "last_updated": "2026-12-14T21:08:41.255Z",
+  "total_cycles_completed": 17877,
+  "total_learnings_persisted": 17877,
+  "total_rules_promoted": 15205,
   "history": [
-    {
-      "timestamp": "2026-12-14T00:24:49.211Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T00:36:13.432Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T00:36:15.643Z",
       "repository": "nezhahq/nezha",
@@ -1403,6 +1389,20 @@
       "repository": "argoproj/argo-events",
       "learningId": "learn-github-argoproj-argo-events",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T21:08:33.336Z",
+      "repository": "krakend/krakend-ce",
+      "learningId": "learn-github-krakend-krakend-ce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T21:08:41.255Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

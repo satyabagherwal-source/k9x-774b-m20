@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T20:52:03.482Z",
-    "lastVerified": "2026-12-14T20:52:03.482Z",
+    "lastChecked": "2026-12-14T21:08:45.412Z",
+    "lastVerified": "2026-12-14T21:08:45.412Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,12 +281,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T20:05:56.283Z",
-    "lastVerified": "2026-12-14T20:05:56.283Z",
+    "lastChecked": "2026-12-14T21:08:39.253Z",
+    "lastVerified": "2026-12-14T21:08:39.253Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "fe02cc476a1e10d88cf6e3348f1d6c38556261d8d97186e911ef566c17e57f66",
+    "contentHash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1110,9 +1110,9 @@
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-13T10:05:11.325Z",
+    "lastChecked": "2026-12-14T21:08:18.603Z",
     "revisionIdentifier": "155acd3c",
-    "lastVerified": "2026-12-13T10:05:11.325Z"
+    "lastVerified": "2026-12-14T21:08:18.603Z"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
     "name": "Contrastive-LM/CLM-v0.1-8B",
@@ -1467,9 +1467,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-14T13:16:56.134Z",
+    "lastChecked": "2026-12-14T21:08:28.596Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-14T13:16:56.134Z"
+    "lastVerified": "2026-12-14T21:08:28.596Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2950,9 +2950,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-13T17:03:51.049Z",
+    "lastChecked": "2026-12-14T21:08:31.131Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-13T17:03:51.049Z"
+    "lastVerified": "2026-12-14T21:08:31.131Z"
   },
   "nasiko-labs-nasiko": {
     "name": "nasiko",
@@ -3516,11 +3516,21 @@
     "lastVerified": "2026-12-13T19:30:35.435Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend-ce",
+    "name": "krakend/krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
-    "lastChecked": "2026-12-13T19:30:37.752Z",
-    "revisionIdentifier": "143c08f4",
-    "lastVerified": "2026-12-13T19:30:37.752Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-14T21:08:31.691Z",
+    "lastVerified": "2026-12-14T21:08:31.691Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable",
@@ -8283,5 +8293,19 @@
     "lastChecked": "2026-12-14T20:51:51.401Z",
     "revisionIdentifier": "69e998da",
     "lastVerified": "2026-12-14T20:51:51.401Z"
+  },
+  "sarfrz-novacrawl": {
+    "name": "NovaCrawl",
+    "officialUrl": "https://github.com/SArfrz/NovaCrawl",
+    "lastChecked": "2026-12-14T21:08:21.112Z",
+    "revisionIdentifier": "68c95079df",
+    "lastVerified": "2026-12-14T21:08:21.112Z"
+  },
+  "zacharee-bifrost": {
+    "name": "Bifrost",
+    "officialUrl": "https://github.com/zacharee/Bifrost",
+    "lastChecked": "2026-12-14T21:08:23.583Z",
+    "revisionIdentifier": "78cbd052",
+    "lastVerified": "2026-12-14T21:08:23.583Z"
   }
 }
