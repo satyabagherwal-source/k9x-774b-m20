@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T05:15:40.407Z",
+  "last_updated": "2026-12-14T05:26:56.057Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18951,14 +18951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "affa99def88c00a1ea0e37ffde0689362e313312156d7bf589e9509fc9b52fc6",
-      "verified_at": "2026-12-12T09:56:06.978Z",
+      "content_hash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
+      "verified_at": "2026-12-14T05:26:56.056Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T09:56:06.978Z"
+      "last_updated": "2026-12-14T05:26:56.056Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

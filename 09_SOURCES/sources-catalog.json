@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "affa99def88c00a1ea0e37ffde0689362e313312156d7bf589e9509fc9b52fc6",
-    "lastHarvestedAt": "2026-12-12T09:56:06.967Z",
+    "contentHash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
+    "lastHarvestedAt": "2026-12-14T05:26:56.048Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {

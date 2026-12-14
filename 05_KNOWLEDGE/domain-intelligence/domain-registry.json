@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T05:15:50.815Z",
+  "last_updated": "2026-12-14T05:27:10.745Z",
   "total_records": 4033,
   "domains": {
     "A": {
@@ -9848,8 +9848,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "dcb7aaa9151cd0375d3ee551aacea083f0297604010cb4541a7b7e048a20775b",
-      "created_at": "2026-12-14T03:47:47.502Z"
+      "content_hash": "b1594373ac6358822f7164cb903a3662708f0297a06bc4a9cea2d1c6c5bd1ac6",
+      "created_at": "2026-12-14T05:27:10.745Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10766,8 +10766,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d2444d59e2cdd685ae48cab000b0e73278a89240309058aa8d98d8f69a344db6",
-      "created_at": "2026-12-14T04:24:23.453Z"
+      "content_hash": "4815beb10ef861df9f3307826330980985ffa7b1eee9b495e59a57004d58fdb4",
+      "created_at": "2026-12-14T05:27:09.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18603,8 +18603,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "89d650976f0589c3bdfb8acf2d7d79491eadaaef4881ec7b9f60c36ac20f6c04",
-      "created_at": "2026-12-12T09:56:07.387Z"
+      "content_hash": "ac19daa48d4fb5b5ea2edcfef8d44725df214723cb952d3d7648366e168ed746",
+      "created_at": "2026-12-14T05:26:56.378Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -18663,8 +18663,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-learnings-research-knowledge-intelligence-hf-autotrust-j.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "6689a4ad712fab1af71a96264aca9ac27178bbe9d5f36dceb0da7ca80bd26964",
-      "created_at": "2026-12-12T09:56:18.638Z"
+      "content_hash": "5789312417fe02acefa885ef87518f478e7556fb5afa06468c14ead2c00e7355",
+      "created_at": "2026-12-14T05:27:07.929Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",

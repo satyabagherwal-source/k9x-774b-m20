@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-14T05:15:40.402Z",
-  "total_cycles_completed": 17723,
-  "total_learnings_persisted": 17723,
+  "last_updated": "2026-12-14T05:26:56.054Z",
+  "total_cycles_completed": 17724,
+  "total_learnings_persisted": 17724,
   "total_rules_promoted": 15070,
   "history": [
-    {
-      "timestamp": "2026-12-13T06:46:47.632Z",
-      "repository": "react/react-native",
-      "learningId": "learn-github-react-react-native",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-13T06:57:42.575Z",
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -1403,6 +1396,13 @@
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-14T05:26:56.054Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-3YSE",
-    "timestamp": "2026-12-12T02:11:38.846Z",
-    "repository": "openai/gpt-oss-20b",
-    "learningId": "learn-huggingface-openai-gpt-oss-20b",
-    "contentHash": "ed12762cba25f08a1d9486ab589caded76cecd44501a0c87258b2184e1c2b412",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-45U4",
     "timestamp": "2026-12-12T02:11:47.980Z",
     "repository": "aquasecurity/trivy",
@@ -7492,6 +7477,21 @@
     "contentHash": "b5f91b4804f70864606bc6cc12ddb786c5fee9f94f38d158026ed5f3c2a6f8e7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261214-YT62",
+    "timestamp": "2026-12-14T05:26:56.042Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+    "contentHash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

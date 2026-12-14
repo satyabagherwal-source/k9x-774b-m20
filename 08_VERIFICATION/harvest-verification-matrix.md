@@ -18802,3 +18802,4 @@
 | `CYCLE-20261214-3ESK` | `2026-12-14T05:02:31.076Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13921` | Yes (`418704e0...`) |
 | `CYCLE-20261214-JZOX` | `2026-12-14T05:15:24.657Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`1749f5f5...`) |
 | `CYCLE-20261214-KBTX` | `2026-12-14T05:15:40.389Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13922` | Yes (`b5f91b48...`) |
+| `CYCLE-20261214-YT62` | `2026-12-14T05:26:56.042Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`bc623b19...`) |
