@@ -18824,3 +18824,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-14T04:12:23.158Z |
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-14T04:23:59.366Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `791b8a7b` | Multi-dimensional audit evidence | 2026-12-14T04:24:14.449Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-14T04:37:26.508Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `8134c661` | Multi-dimensional audit evidence | 2026-12-14T04:37:35.101Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `2df28075` | Multi-dimensional audit evidence | 2026-12-14T04:37:42.197Z |

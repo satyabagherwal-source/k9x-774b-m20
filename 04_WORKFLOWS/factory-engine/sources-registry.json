@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-14T04:24:18.442Z",
-    "lastVerified": "2026-12-14T04:24:18.442Z",
+    "lastChecked": "2026-12-14T04:37:46.361Z",
+    "lastVerified": "2026-12-14T04:37:46.361Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -170,9 +170,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-14T03:47:44.210Z",
+    "lastChecked": "2026-12-14T04:37:37.836Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-14T03:47:44.210Z"
+    "lastVerified": "2026-12-14T04:37:37.836Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1018,9 +1018,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-13T22:57:24.526Z",
+    "lastChecked": "2026-12-14T04:37:32.634Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-13T22:57:24.526Z"
+    "lastVerified": "2026-12-14T04:37:32.634Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -5543,6 +5543,71 @@
     "contentHash": "5151c3a16851ba68a0473f007f6b5847ead78691bbb5290d85e755954e7c9114",
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "restatedev-restate": {
+    "name": "restate",
+    "officialUrl": "https://github.com/restatedev/restate",
+    "lastChecked": "2026-12-14T04:37:22.752Z",
+    "revisionIdentifier": "28e6f2b9",
+    "lastVerified": "2026-12-14T04:37:22.752Z"
+  },
+  "hf-baai-bge-large-en-v1.5": {
+    "name": "BAAI/bge-large-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-14T04:37:25.301Z",
+    "lastVerified": "2026-12-14T04:37:25.301Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+    "contentHash": "20b9612489105b06db0101b22683f25b154c7d67d2d07bcb891efa9adf0cce50",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "onejs-one": {
+    "name": "onejs/one",
+    "officialUrl": "https://github.com/onejs/one",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-14T04:37:33.075Z",
+    "lastVerified": "2026-12-14T04:37:33.075Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-onejs-one",
+    "contentHash": "8d066789bf2fc06412d1e6e62ddef8edc02e03ad9e779adef91dd05f55858c2e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "opentofu-opentofu": {
+    "name": "opentofu",
+    "officialUrl": "https://github.com/opentofu/opentofu",
+    "lastChecked": "2026-12-14T04:37:30.199Z",
+    "revisionIdentifier": "7b2d2de4",
+    "lastVerified": "2026-12-14T04:37:30.199Z"
+  },
+  "redisearch-redisearch": {
+    "name": "RediSearch/RediSearch",
+    "officialUrl": "https://github.com/RediSearch/RediSearch",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-14T04:37:40.159Z",
+    "lastVerified": "2026-12-14T04:37:40.159Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "8437e952c92e46bf55772280f3d1ed2826519378a21a5bfa3868c7335b25cffe",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

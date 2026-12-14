@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T04:24:14.460Z",
+  "last_updated": "2026-12-14T04:37:42.209Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "30e75d956bbb7fb4ec311b956efcc72e84c5e47d444bac4c6b4a71f4c517bb79",
-      "verified_at": "2026-12-12T08:59:36.774Z",
+      "content_hash": "20b9612489105b06db0101b22683f25b154c7d67d2d07bcb891efa9adf0cce50",
+      "verified_at": "2026-12-14T04:37:26.520Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:59:36.774Z"
+      "last_updated": "2026-12-14T04:37:26.520Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "173142c6cd133688a9485d0c6750fc48e02ab52629a4b9d8114b08569319b919",
-      "verified_at": "2026-12-12T08:59:51.640Z",
+      "content_hash": "8437e952c92e46bf55772280f3d1ed2826519378a21a5bfa3868c7335b25cffe",
+      "verified_at": "2026-12-14T04:37:42.208Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:59:51.640Z"
+      "last_updated": "2026-12-14T04:37:42.208Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "d206eea79578e50a108e95ce6ccf25eebbb3377bfecf3ecbdd577a78bc1fc1a4",
-      "verified_at": "2026-12-12T08:45:32.051Z",
+      "content_hash": "8d066789bf2fc06412d1e6e62ddef8edc02e03ad9e779adef91dd05f55858c2e",
+      "verified_at": "2026-12-14T04:37:35.113Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:45:32.051Z"
+      "last_updated": "2026-12-14T04:37:35.113Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",

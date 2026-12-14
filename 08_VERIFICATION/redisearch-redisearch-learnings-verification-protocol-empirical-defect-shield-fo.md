@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T06:03:29.424Z",
+  "timestamp": "2026-12-14T04:37:49.745Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T06:03:29.424Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-14T04:37:49.745Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `c9b6c9ea`  
+> **Source Version**: `2df28075`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:03:21.315Z  
+> **Timestamp**: 2026-12-14T04:37:40.166Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:03:21.310Z  
+> **Harvest Timestamp**: 2026-12-14T04:37:40.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6248 stars
+- **Stars / Engagement**: 6250 stars
 
 ---
 
@@ -644,6 +644,7 @@ import {
   type Evidence,
   type FileRef,
   type Finding,
+  type GateWaiver,
   type Measurement,
   type NewFinding,
   type Retro,
@@ -840,7 +841,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
       },
       run: (input, thread, signal) =>
         withOwnedJob(tool('amend'), thread, async (state) => {
-          const { jo
+ 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -893,8 +894,10 @@ export async function checkClaim<X extends object>(o: {
   stage: Stage;
   base: string;
   candidate: string;
+  /** Whether an operator waived `problem` for this claim. */
+  waived?: (problem: string) => boolean;
 }): Promise<string[]> {
-  const { root, vcs, profile, state, stage, base, candidate } = o;
+  const { root, vcs, profile, state, stage, base, candidate, waived = () => false } = o;
   const { plan } = state.job;
   const files = parseDiff(await vcs.diff(base, candidate));
   const own = files.filter((f) => profile.classify(f.path) !== 'generated');
@@ -904,9 +907,13 @@ export async function checkClaim<X extends object>(o: {
     own.map((f) => f.path),
     paths,
   );
-  if (stray.length)
-    return [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`];
-  const problems = blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`);
+  const problems = stray.length
+    ? [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`]
+    : [];
+  // Out of scope, the other gates only add noise, unless an operator waived the scope problem:
+  // then they run, so that waiver lets nothing else through.
+  if (problems.length && !waived(problems[0])) return problems;
+  problems.push(...blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`));
   for (const { path } of files) {
     const before = await vcs.readFileAt(base, path);
     const after = await vcs.readFileAt(candidate, path);
@@ -1316,8 +1323,16 @@ export interface Job<X = {}> {
     at: string;
     by: string;
   }[];
+  /**
+   * Gate problems operators accepted, each for one revision of a stage, worded exactly as the gate
+   * reported it. Claiming that revision again leaves only that problem out; every other gate,
+   * check and review still runs.
+   */
+  gateWaivers: GateWaiver[];
   /** The last claim the floor refused, which an operator may waive. */
   floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
+  /** The gate problems of the last claim the gates refused, which an operator may waive. */
+  gateRefusal?: { stage: Stage; candidate: string; problems: string[] };
   /** The size band of the last measured claim, refused or not, and how often it repeated. */
   pressure?: { band: Band; repeats: number; stage: Stage; tokens: number };
   started: string;
@@ -1346,6 +1361,15 @@ export interface Job<X = {}> {
   /** {@link progressMark} at the last automatic continuation. */
   continued?: string;
   retro?: Retro;
+}
+
+export interface GateWaiver {
+  stage: Stage;
+  candidate: string;
+  problem: string;
+  reason: string;
+  at: string;
+  by: string;
 }
 
 /** What one assessment of a candidate showed, bound to its stage, base and plan. */
@@ -1480,21 +1504,7 @@ export interface Retro {
 export function hash(...parts: unknown[]): string {
   const sorted = (_: string, value: unknown) =>
     value && typeof value === 'object' && !Array.isArray(value)
-      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
-      : value;
-  return createHash('sha256').update(JSON.stringify(parts, sorted)).digest('hex').slice(0, 16);
-}
-
-export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
-  const job: Job<X> = {
-    ...{ owner, plan, planHash: '', started: new Date().toISOString() },
-    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [], benchWaivers: [] },
-    ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
-  };
-  return { job, evidence: [], findings: {} };
-}
-
-export const budget = (job: Job) =
+      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.local
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1969,993 +1979,835 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b35a6dc4` (2026-12-09)
-**Commit Message**: rust-port: let operators waive a benchmark regression (#12867)
+### Incident Patch 1: `f9c537be` (2026-12-13)
+**Commit Message**: [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section (#12818)
 
-A stage whose bench check measures Rust slower than C could never be
-admitted, even when a maintainer accepts the regression and judges
-performance with macro benchmarks instead.
+* Count an FT.HYBRID shard's error in the shard section
 
-The operator-only command 'Waive a benchmark regression' offers the
-latest claim that failed only on a measured slowdown, never a crashed or
-incompletely measured bench, and records the operator's reason. The
-waiver covers one stage, one exact revision and one bench command.
-Claiming that revision again runs every check; the bench stays recorded
-as failed, its finding closes as waived rather than passed, and the
-cited tests, reproductions, reviewers and admission go on as usual.
-Reviewers and the stage PR are told it failed and why it was waived.
-A new revision needs another waiver.
+The error a shard's internal FT.HYBRID stores for a blocked client was counted
+by the coordinator, because the request's own flags never carry the internal
+flag (only its subqueries' do). One client-visible OOM error moved the
+coordinator counter on every process and the shard counter on none. Read the
+flag from a subquery, as the timeout callbacks beside it do.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-0bedf2fc-45be-46d5-863d-7ff3f947472c
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Co-authored-by: Amp <[REDACTED_EMAIL]>
+* Count an FT.HYBRID shard's OOM stop once
 
-**File**: `.amp/plugins/rust-port/README.md` (modified, +10/-1)
+A shard counted a memory stop when it replied the subquery cursors and again
+when the coordinator read each stopped subquery's cursor, because the cursor
+reads are ordinary internal replies. The stop counted once per stopped
+subquery on top of the reply's own count. Count it only in the reply that hands
+out the cursors, which counts it once however many subqueries stopped and does
+not depend on the coordinator reading them.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* Count a stop that first happens in a hybrid cursor read
+
+A shard's FT.HYBRID subquery cursor read that meets memo
+
+**File**: `src/aggregate/aggregate.h` (modified, +2/-0)
 ```diff
-@@ -80,7 +80,16 @@ and changed-part diff. A claim under an unreviewed plan is refused. Each
-    floor withdraws the refusal from waiving.
- 2. **Checks**, in cost-ordered groups, one at a time: every check in a group runs and its failures
-    are reported together, stopping before the next group if any failed. Bench runs alone, last;
--   then every fixed finding's reproduction.
-+   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
-+   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
-+   regression** in the worker's thread. It offers the latest claim of a stage that failed only
-+   because a bench check measured Rust too slow, never a bench that crashed or measured
-+   incompletely, and records the reason given. Claiming that exact revision again runs every
-+   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
-+   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
-+   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
-+   revision and one bench command: any other failure still holds the claim back, and a fix in
-+   a new revision, even a rebase, needs another.
- 3. **Reviewers**, if all passed: one thread per role for the whole job, including the plan and
-    its amendments. Threads rotate near 200k context tokens with their role's open and closed
-    findings. A finding blocks only if its failing test fails, its deletion keeps the tests
-```
-
-**File**: `.amp/plugins/rust-port/amp/plugin.ts` (modified, +26/-0)
-```diff
-@@ -398,6 +398,32 @@ export default async function (amp: PluginAPI) {
-     },
-   );
+@@ -132,6 +132,8 @@ typedef enum {
+    * was capped to the limit. Surfaced as a RESP3 warning by the reply
+    * emitters. */
+   QEXEC_S_MAX_TIMEOUT_CAPPED = 0x10,
++  /* A shard's FT.HYBRID subquery whose memory stop is already in the OOM warning counter. */
++  QEXEC_S_OOM_WARNING_COUNTED = 0x20,
+ } QEStateFlags;
  
-+  command(
-+    'waive-bench',
-+    'Waive a benchmark regression',
-+    "Operator-only: accept one revision's benchmark slowdown, with the reason, so its claim goes on",
-+    async (ctx) => {
-+      const refusal = await port.benchRefusal();
-+      if (!refusal) return ctx.ui.notify('No claim is held back only by a benchmark slowdown');
-+      const { stage, candidate, command, problem } = refusal;
-+      const WAIVE = `Waive it for ${stage} at ${candidate.slice(0, 10)}`;
-+      const choice = await ctx.ui.select({
-+        title: 'Waive the benchmark regression?',
-+        message: `${stage} at ${candidate}: \`${command}\` failed: ${problem}\n\nA waiver lets this exact revision's slowdown in this check through, recorded as a failure with your reason on its PR. Claiming it again runs every check, the cited tests, reproductions and reviewers; any other failure still holds it back. A new revision needs a new waiver.`,
-+        options: [WAIVE, 'Keep the benchmark gate'],
-+        requireHuman: true,
-+      });
-+      if (choice !== WAIVE) return;
-+      const reason = await ctx.ui.input({
-+        title: 'Why is this regression accepted?',
-+        helpText: 'Recorded with the waiver and shown on the stage PR.',
-+        requireHuman: true,
-+      });
-+      if (!reason?.trim()) return ctx.ui.notify('No reason given, so nothing was waived');
-+      await port.waiveBench(refusal, reason, amp.system.user?.email ?? 'unknown');
-+    },
-+  );
-+
-   command(
-     'settle',
-     'Settle a disputed finding',
+ 
 ```
 
-**File**: `.amp/plugins/rust-port/core/checks.ts` (modified, +19/-2)
+**File**: `src/aggregate/aggregate_exec.c` (modified, +20/-2)
 ```diff
-@@ -40,8 +40,19 @@ export interface CheckResult extends Check {
-    * performance claim is measured by.
-    */
-   measurements?: Record<string, number>;
-+  /** The operator who let this failed check's {@link slowdown} through, and why; it still failed. */
-+  waived?: { by: string; at: string; reason: string };
+@@ -690,6 +690,20 @@ static void prepareSendChunkReply_Resp2(AREQ *req, RedisModule_Reply *reply,
+       QITR_ReportedTotal(qctx));
  }
  
-+/** Whether a check holds its stage back: it failed, and no operator waived the failure. */
-+export const fails = (c: CheckResult) => !!c.problem && !c.waived;
-+
-+/**
-+ * Whether a check failed only because a benchmark judge found Rust too slow: it measured every
-+ * benchmark, so the failure is a regression an operator may waive, not a broken run.
-+ */
-+export const slowdown = (c: CheckResult) => c.kind === 'bench' && !!c.problem && !!c.measurements;
-+
- /** Where checks and trials run: the checkout, a directory for their logs, and the claim's signal and environment. */
- export interface CheckEnv {
-   root: string;
-@@ -53,6 +64,8 @@ export interface CheckEnv {
-   plan: Plan<any>;
-   judges: Record<string, Judge<any>>;
-   debug: (message: string) => void;
-+  /** The operator's waiver of a failed check's slowdown, if one covers it. */
-+  waive?: (result: CheckResult) => CheckResult['waived'];
- }
- 
- export const readLog = async (path: string) =>
-@@ -84,11 +97,15 @@ export async function runChecks(run: CheckEnv, groups: Check[][]): Promise<Check
-                 plan,
-               });
-       Object.assign(result, verdict);
-+      if (slowdown(result)) {
-+        const waived = run.waive?.(result);
-+        if (waived) result.waived = waived;
-+      }
-       run.debug(
--        `check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`,
-+        `check \`${check.command}\` ${result.problem ?? 'passed'}${result.waived ? ` (waived by ${result.waived.by})` : ''} in ${result.ms}ms: ${log}`,
-       );
-       results.push(result);
--      failed ||= !!result.problem;
-+      failed ||= fails(result);
-     }
-     if (failed) break;
-   }
-```
-
-**File**: `.amp/plugins/rust-port/core/engine.ts` (modified, +107/-18)
-```diff
-@@ -24,7 +24,15 @@
-  */
- import { mkdir, writeFile } from 'node:fs/promises';
- import { join } from 'node:path';
--import { readLog, runChecks, testRan, type CheckEnv, type CheckResult } from './checks.ts';
-+import {
-+  fails,
-+  readLog,
-+  runChecks,
-+  slowdown,
-+  testRan,
-+  type CheckEnv,
-+  type CheckResult,
-+} from './checks.ts';
- import {
-   confirmProposals,
-   performanceVerdict,
-@@ -596,6 +604,11 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-       job.used++;
-       evidence = result.evidence;
-       state.evidence.push(evidence);
-+      // A waived slowdown failed again: its finding closes as waived, never as passed.
-+      for (const c of evidence.checks.filter((c) => c.waived))
-+        for (const f of outstanding(state))
-+          if (f.stage === stage && f.key === checkKey(stage, c))
-+            f.closed = { resolution: 'waived', reason: c.waived!.reason, approvedBy: c.waived!.by };
-       replaceFindings(state, stage, 'check', await checkFailures(evidence));
-       addFindings(state, result.findings);
-       // Saved before the forge is asked, so a forge failure cannot lose the evidence.
-@@ -744,6 +757,12 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-     const env: CheckEnv = {
-       ...{ root, dir, vcs, signal: stop, plan: job.plan, judges: profile.judges, debug },
-       vars: { ...profile.checkEnv, CLAIM_BASE: base, CLAIM_CANDIDATE: candidate },
-+      waive: (c) => {
-+        const w = job.benchWaivers.find(
-+          (w) => w.stage === stage && w.candidate === candidate && w.command === c.command,
-+        );
-+        return w && { by: w.by, at: w.at, reason: w.reason };
-+      },
-     };
-     const planned = job.plan.stages[stage].checks;
-     const checks: CheckResult[] = await runChecks(env, planned);
-@@ -755,7 +774,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-       });
-     // A failed check already rejects the candidate, and the checks after it ran none of their
-     // tests, so neither the cited tests nor the fixes' reproductions are looked at.
--    const rejected = checks.some((c) => c.problem);
-+    const rejected = checks.some(fails);
-     if (!rejected) {
-       const logs = (await Promise.all(checks.map((c) => readLog(c.log)))).join('\n');
-       const unrun = citedTests(job.plan, stage).filter((t) => !testRan(logs, t.name));
-@@ -776,7 +795,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-     }
- 
-     const earlier = reviewedEvidence(state, stage);
--    const failing = checks.some((c) => c.problem);
-+    const failing = checks.some(fails);
-     const same = failing
-       ? undefined
-       : earlier.find((e) => e.patch === patch && e.plan === stagePlanHash(job, stage));
-@@ -796,6 +815,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-         amendments: job.amendments?.slice(prior?.amendments ?? 0),
-         stat: diffStat(parseDiff(text)),
-         notes: profile.describeChange?.(parseDiff(text)),
-+        waived: checks.filter((c) => c.waived),
-         ...{ signal: stop, timeoutMs, debug },
-       });
-     }
-@@ -815,26 +835,33 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-     return { evidence, findings };
-   }
- 
--  /** Failed checks, as findings that only a later passing assessment closes. */
-+  /**
-+   * Failed checks, as findings that only a later passing assessment, or the operator's waiver of
-+   * the same revision's slowdown, closes.
-+   */
-   async function checkFailures(evidence: Evidence): Promise<NewFinding[]> {
-     const { stage, candidate } = evidence;
-     return Promise.all(
--      evidence.checks
--        .filter((c) => c.problem)
--        .map(async (c) => {
--          const tail = (await readLog(c.log)).trimEnd().split('\n').slice(-20).join('\n');
--          return {
--            ...{ key: `check:${stage}:${c.kind}:${c.command}`, source: 'check' as const, stage },
--            ...{ revision: candidate, blocking: true, title: `${c.kind} check ${c.problem}` },
--            body: [c.log && `Log: ${c.log}`, 'Fix the failure and claim again.', tail]
--              .filter(Boolean)
--              .join('\n'),
--            links: [],
--          };
--        }),
-+      evidence.checks.filter(fails).map(async (c) => {
-+        const tail = (await readLog(c.log)).trimEnd().split('\n').slice(-20).join('\n');
-+        const waivable =
-+          slowdown(c) &&
-+          `Only an operator can accept this slowdown for this exact revision, with ${profile.name}: Waive a benchmark regression; if a maintainer accepted it, report that with ${tool('blocked')}.`;
-+        return {
-+          ...{ key: checkKey(stage, c), source: 'check' as const, stage },
-+          ...{ revision: candidate, blocking: true, title: `${c.kind} check ${c.problem}` },
-+          body: [c.log && `Log: ${c.log}`, 'Fix the failure and claim again.', waivable, tail]
-+            .filter(Boolean)
-+            .join('\n'),
-+          links: [],
-+        };
-+      }
-```
-
-**File**: `.amp/plugins/rust-port/core/job.ts` (modified, +28/-6)
-```diff
-@@ -12,7 +12,7 @@
-  * findings, which are everything left to do. Functions here only read and change that state.
-  */
- import { createHash } from 'node:crypto';
--import type { CheckResult } from './checks.ts';
-+import { fails, type CheckResult } from './checks.ts';
- import type { Band } from './size.ts';
- import { planParts, type Amendment, type Plan } from './plan.ts';
- import type { PR, Stage } from './ports.ts';
-@@ -57,6 +57,20 @@ export interface Job<X = {}> {
-     by: string;
-     applied?: { tokens: number; evidence: number };
-   }[];
-+  /**
-+   * Benchmark slowdowns operators accepted, each for one bench `command` of one revision of a
-+   * stage, with the failure they saw. Claiming that revision again runs every check, and lets that
-+   * command's slowdown through, as a failure, to the cited tests, reproductions and reviewers.
-+   */
-+  benchWaivers: {
-+    stage: Stage;
-+    candidate: string;
-+    command: string;
-+    problem: string;
-+    reason: string;
-+    at: string;
-+    by: string;
-+  }[];
-   /** The last claim the floor refused, which an operator may waive. */
-   floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
-   /** The size band of the last measured claim, refused or not, and how often it repeated. */
-@@ -155,8 +169,11 @@ export interface Finding {
-   /** The PRs a reply was posted on. */
-   answered?: number[];
-   closed?: {
--    /** `superseded`: the same failure was reported again on a newer revision. */
--    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded';
-+    /**
-+     * `superseded`: the same failure was reported again on a newer revision. `waived`: the check
-+     * failed again, but an operator, `approvedBy`, accepted its slowdown for the `reason` given.
-+     */
-+    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded' | 'waived';
-     reason?: string;
-     evidence?: FileRef[];
-     /** Who accepted the no-change of a confirmed reviewer finding: its reviewer or a human. */
-@@ -226,7 +243,7 @@ export function hash(...parts: unknown[]): string {
- export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
-   const job: Job<X> = {
-     ...{ owner, plan, planHash: '', started: new Date().toISOString() },
--    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [] },
-+    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [], benchWaivers: [] },
-     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
-   };
-   return { job, evidence: [], findings: {} };
-@@ -299,7 +316,8 @@ export const evidenceFor = (
-       e.stage === stage && e.candidate === o.candidate && e.base === o.base && e.plan === o.plan,
-   );
- 
--export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
-+/** Whether nothing in the evidence holds the stage back; a waived slowdown still shows as failed. */
-+export const passed = (evidence: Evidence) => !evidence.checks.some(fails);
- 
- /** The stage's reviewed evidence, including before amendments, oldest first. */
- export const reviewedEvidence = (state: State, stage: Stage) =>
-@@ -539,7 +557,11 @@ export function runReport(state: State): string {
-     `- ${assessed.join('; ')}.`,
-     `- ${findings.length} findings: ${tally((f) => f.source, ['review', 'plan', 'comment', 'check', 'ci'])}. ` +
-       `${reviewed.filter((f) => f.blocking).length} of ${reviewed.length} reviewer findings confirmed or citing a rule.`,
--    `- Closed: ${tally((f) => f.closed?.resolution, ['fixed', 'no-change', 'passed', 'superseded'])}.`,
-+    `- Closed: ${tally((f) => f.closed?.resolution, ['fixed', 'no-change', 'passed', 'superseded', 'waived'])}.`,
-+    ...job.benchWaivers.map(
-+      (w) =>
-+        `- \`${w.stage}\` at ${w.candidate.slice(0, 10)}: benchmark regression waived by ${w.by} on ${w.at}: ${w.reason} The check \`${w.command}\` failed: ${w.problem}`,
-+    ),
-     ...Object.entries(job.merged ?? {}).map(
-       ([s, m]) => `- \`${s}\` merged as #${m!.number} in ${m!.commit.slice(0, 10)}.`,
-     ),
-```
-
-**File**: `.amp/plugins/rust-port/core/review.ts` (modified, +5/-1)
-```diff
-@@ -11,6 +11,7 @@
-  * Reviewer threads: what they are told, how a stage's reviewers run, and the proposals they reply
-  * with, which {@link confirmProposals} then tries.
-  */
-+import type { CheckResult } from './checks.ts';
- import type { FileRef, Finding, Measurement, Repro } from './job.ts';
- import { describePlan, type Amendment, type Plan } from './plan.ts';
- import type { Host, Profile, Stage } from './ports.ts';
-@@ -82,6 +83,8 @@ interface StageReview<X extends object> {
-   stat: string;
-   /** What the profile asks reviewers to look at in this diff. */
-   notes?: string;
-+  /** Checks that failed on a slowdown an operator waived, so reviewers are not told they passed. */
-+  waived?: CheckResult[];
- }
- 
- const at = (r: { path: string; line?: number }) => `${r.path}${r.line ? `:${r.line}` : ''}`;
-@@ -142,9 +145,10 @@ ${o.stat}
- 
- These checks passed: ${checks
-     .flat()
-+    .filter((c) => !o.waived?.some((w) => w.command === c.command))
-     .map((c) => `\`${c.command}\``)
-     .join(', ')}.
--${o.notes ? `\n${o.notes}\n` : ''}
-+${(o.waived ?? []).map((w) => `\`${w.command}\` failed: ${w.problem} ${w.waived!.by} waived it: ${w.waived!.reason}\n`).join('')}${o.notes ? `\n${o.notes}\n` : ''}
- Repository rules are in ${o.profile.ruleFiles}.
- 
- ## The plan
-```
-
-**File**: `.amp/plugins/rust-port/core/state-file.ts` (modified, +1/-0)
-```diff
-@@ -54,6 +54,7 @@ export function stateFile<X>(o: {
-     }
-     state.job.sizeGrants ??= [];
-     state.job.floorWaivers ??= [];
-+    state.job.benchWaivers ??= [];
-     for (const finding of Object.values(state.findings) as any[]) {
-       const reviewer = finding.reviewer;
-       if (reviewer?.label) {
-```
-
-**File**: `.amp/plugins/rust-port/core/test/engine.test.ts` (modified, +89/-0)
-```diff
-@@ -231,6 +231,95 @@ test('an operator waiver lets one refused revision past the floor, then bounds l
-   assert.match(await run('claim', { stage: 'a', revision: same }), /Stage a admitted/);
- });
- 
-+/** Stage `a` with bench checks that read `files`: a log saying `slow` measures Rust 1.12x C. */
-+async function benching(files = ['a/speed.txt']) {
-+  const benched = structuredClone(plan);
-+  for (const file of files)
-+    benched.stages.a.checks.push([{ kind: 'bench', command: `cat ${file}` }]);
-+  const judges: Profile['judges'] = {
-+    bench: ({ log }) =>
-+      log.includes('slow')
-+        ? {
-+            measurements: { chinese: 1.12 },
-+            problem: 'is too slow compared with C: chinese 1.12x.',
-+          }
-+        : { measurements: { chinese: 0.9 } },
-+  };
-+  const fake = fakeHost();
-+  return { ...fake, ...(await setup(fake.host, judges, benched)) };
++// A shard's FT.HYBRID counts a memory stop once per subquery: in the reply that hands out its
++// cursors, or, when the stop first happens while a cursor is read, in that read. Later reads of the
++// cursor report the same stop again.
++static inline bool shouldCountOomWarning(AREQ *req) {
++  if (!IsInternal(req) || !(IsHybridSearchSubquery(req) || IsHybridVectorSubquery(req))) {
++    return true;
++  }
++  if (req->stateflags & QEXEC_S_OOM_WARNING_COUNTED) {
++    return false;
++  }
++  req->stateflags |= QEXEC_S_OOM_WARNING_COUNTED;
++  return true;
 +}
 +
-+test('a benchmark slowdown holds admission until an operator waives that revision, then the claim goes on', async () => {
-+  const { port, run, commit, state, published, started, sent } = await benching();
-+  const slow = await commit({ 'a/t.txt': 'pins\n', 'a/speed.txt': 'slow\n' });
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
-+  let saved = await state();
-+  const [finding] = Object.values(saved.findings).filter((f) => f.source === 'check');
-+  assert.match(finding.body, /Waive a benchmark regression/);
-+  await assert.rejects(
-+    run('close', { id: finding.id, resolution: 'no-change', reason: 'macro', evidence: [] }),
-+    /closes itself once it passes/,
-+  );
-+  assert.equal(started.length, 0);
-+  assert.equal(published.length, 0);
-+  // Claiming the same revision again without a waiver fails the same way.
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
-+  assert.equal(isAdmitted((await state()).job, 'a'), false);
-+
-+  const refusal = (await port.benchRefusal())!;
-+  assert.deepEqual(refusal, {
-+    ...{ stage: 'a', candidate: slow, command: 'cat a/speed.txt' },
-+    problem: 'is too slow compared with C: chinese 1.12x.',
-+  });
-+  await port.waiveBench(refusal, 'Macro benchmarks will judge it.', 'op@example.com');
-+  assert.equal(await port.benchRefusal(), undefined);
-+  assert.match(sent.at(-1)!.message, /op@example.com waived the benchmark regression of a/);
-+
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /Stage a admitted/);
-+  saved = await state();
-+  const bench = saved.evidence.at(-1)!.checks.find((c) => c.kind === 'bench')!;
-+  assert.equal(bench.problem, 'is too slow compared with C: chinese 1.12x.');
-+  assert.deepEqual(
-+    { ...bench.waived, at: undefined },
-+    { by: 'op@example.com', reason: 'Macro benchmarks will judge it.', at: undefined },
-+  );
-+  const closed = Object.values(saved.findings)
-+    .filter((f) => f.source === 'check')
-+    .map((f) => f.closed);
-+  assert.deepEqual(closed.at(-1), {
-+    ...{ resolution: 'waived', reason: 'Macro benchmarks will judge it.' },
-+    approvedBy: 'op@example.com',
-+  });
-+  assert.ok(!closed.some((c) => c?.resolution === 'passed'));
-+  // The reviewers ran, told the bench failed and was waived rather than that it passed.
-+  assert.equal(started.length, 1);
-+  const brief = sent.find((m) => m.thread === started[0].id)!.message;
-+  assert.match(brief, /These checks passed: `echo pins`\./);
-+  assert.match(brief, /`cat a\/speed.txt` failed: is too slow .* op@example.com waived it/);
-+  assert.match(published.at(-1)!.body, /Benchmark regression waived.*Macro benchmarks/);
-+  assert.match(published.at(-1)!.body, /benchmark regression waived by op@example.com/);
-+});
-+
-+test('a benchmark waiver covers one revision and one bench command, never a broken bench', async () => {
-+  const { port, run, commit } = await benching(['a/speed.txt', 'a/other.txt']);
-+  const broken = await commit({ 'a/t.txt': 'pins\n' });
-+  assert.match(await run('claim', { stage: 'a', revision: broken }), /was not admitted/);
-+  assert.equal(await port.benchRefusal(), undefined);
-+
-+  const slow = await commit({ 'a/speed.txt': 'slow\n', 'a/other.txt': 'slow\n' });
-+  await run('claim', { stage: 'a', revision: slow });
-+  await port.waiveBench((await port.benchRefusal())!, 'Accepted.', 'op@example.com');
-+  // The second bench command now runs, and its slowdown is not waived.
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
-+  const second = (await port.benchRefusal())!;
-+  assert.deepEqual([second.candidate, second.command], [slow, 'cat a/other.txt']);
-+
-+  const fix = await commit({ 'a/t.txt': 'pins fixed\n' });
-+  assert.match(await run('claim', { stage: 'a', revision: fix }), /was not admitted/);
-+  const next = (await port.benchRefusal())!;
-+  assert.deepEqual([next.candidate, next.command], [fix, 'cat a/speed.txt']);
-+});
-+
- test('a refusal is no longer offered for waiving once a later revision passes the floor', async () => {
-   const { port, run, com
+ /**
+  * Tracks warnings in global statistics and profile context.
+  */
+@@ -705,7 +719,9 @@ static void trackWarnings_Resp2(AREQ *req, QueryProcessingCtx *qctx, int rc) {
+     ProfileWarnings_Add(&req->profileCtx.warnings, PROFILE_WARNING_TYPE_TIMEOUT);
+   }
+   if (QueryError_HasQueryOOMWarning(qctx->err)) {
+-    QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
++    if (shouldCountOomWarning(req)) {
++      QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
++    }
+     ProfileWarnings_Add(&req->profileCtx.warnings, PROFILE_WARNING_TYPE_QUERY_OOM);
+   }
+   if (QueryError_HasReachedMaxPrefixExpansionsWarning(qctx->err)) {
+@@ -914,7 +930,9 @@ static void _replyWarnings(AREQ *req, RedisModule_Reply *reply, int rc) {
+     ProfileWarnings_Add(&profileCtx->warnings, PROFILE_WARNING_TYPE_BG_SCAN_OOM);
+   }
+   if (QueryError_HasQueryOOMWarning(qctx->err)) {
+-    QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
++    if (shouldCountOomWarning(req)) {
++      QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
++    }
+     // A shard stopped for OOM reports the shard wording, which the coordinator recognizes.
+     RedisModule_Reply_SimpleString(reply, IsInternal(req) ? QUERY_WOOM_SHARD : QUERY_WOOM_COORD);
+     ProfileWarnings_Add(&profileCtx->warnings, PROFILE_WARNING_TYPE_QUERY_OOM);
 ```
 
----
-
-### Incident Patch 2: `54eb4ba8` (2026-12-09)
-**Commit Message**: [MOD-21902] review-tier: count code lines and apply the procedure's small-fix and T1 rules (#12845)
-
-* Count code lines for the review procedure's small-fix limit
-
-The procedure now measures its small-fix limit in code lines: product
-source without tests, mocks, inline Rust test modules, comments, or
-blank lines. The floor reports that count next to the raw and counted
-totals, so the review-tier session and the PR comment can show it.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Teach review-tier the procedure's small-fix and T1 rules
-
-The procedure page now has a soft small-fix limit in code lines, a T1
-small fix for error and breach paths, a narrower general T3 rule, and a
-contract definition for INFO metrics. The skill measures all three line
-counts, checks each T1 small-fix condition by name, and treats lock or
-lifetime wording in a PR description as a reason to inspect the code
-rather than as a T3 verdict.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Count pointer writes as code and settle the soft small-fix limit
-
-A line starting with `*` was always a comment, so `*err = 1;` dropped
-out of the code count and out of the T3 hunk rules. Treat `*` as a
-block-c
-
-**File**: `.github/scripts/review_tier.py` (modified, +69/-5)
+**File**: `src/hybrid/hybrid_exec.c` (modified, +13/-6)
 ```diff
-@@ -61,6 +61,9 @@ class FileDiff:
-     new_path: str | None  # None for a deleted file
-     # Each hunk line with its prefix: " " context, "-" removed, "+" added.
-     lines: list[str] = field(default_factory=list)
-+    # The text git prints after a hunk's `@@` header (the enclosing item),
-+    # keyed by the index in `lines` of the hunk's first line.
-+    hunk_context: dict[int, str] = field(default_factory=dict)
+@@ -687,7 +687,7 @@ void HREQ_ReplyOrStoreError(HybridRequest *hreq, RedisModuleCtx *ctx, QueryError
+                                     IsInternal(hreq), IsProfile(hreq));
+     QueryError_ClearError(status);
+   } else {
+-    QueryErrorsGlobalStats_UpdateError(QueryError_GetCode(status), 1, !IsInternal(hreq));
++    QueryErrorsGlobalStats_UpdateError(QueryError_GetCode(status), 1, !HREQ_IsInternal(hreq));
+     QueryError_ReplyAndClear(ctx, status);
+   }
+ }
+@@ -889,8 +889,15 @@ static inline void replyWithCursors(RedisModuleCtx *replyCtx, HybridRequest *hre
+     }
+     // The shard wording, which the coordinator maps to ON_OOM.
+     if (HybridRequest_HasMemoryStoppedSubquery(hreq)) {
+-      QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1,
+-                                             SHARD_ERR_WARN);
++      // One count per stopped subquery, as in the cursor reads, which must not count it again.
++      for (size_t i = 0; i < hreq->nrequests; i++) {
++        AREQ *areq = hreq->requests[i];
++        if (QueryRequestLimits_IsMemoryStopped(&areq->base.limits)) {
++          QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1,
++                                                 SHARD_ERR_WARN);
++          areq->stateflags |= QEXEC_S_OOM_WARNING_COUNTED;
++        }
++      }
+       RedisModule_Reply_SimpleString(reply, QUERY_WOOM_SHARD);
+     }
+     for (size_t i = 0; i < hreq->nrequests; i++) {
+@@ -1217,7 +1224,7 @@ static int HybridQueryTimeoutFailCallback(RedisModuleCtx *ctx, RedisModuleString
+   // Signal timeout to background thread
+   QueryRequestLimits_MarkTimedOut(&hreq->base.limits);
+   HybridRequest_PropagateTimeoutToSubqueries(hreq);
+-  const bool coordinator = !IsInternal(hreq->requests[0]);
++  const bool coordinator = !HREQ_IsInternal(hreq);
+   recordHREQTimeoutStage(hreq, /*isError=*/true, coordinator);
  
-     @property
-     def path(self) -> str:
-@@ -169,6 +172,7 @@ def parse_diff(diff: str) -> list[FileDiff]:
-             old_count, new_count = m.groups()
-             old_left = 1 if old_count is None else int(old_count)
-             new_left = 1 if new_count is None else int(new_count)
-+            cur.hunk_context[len(cur.lines)] = text[m.end() :].strip()
-     return files
+   // Reply with timeout error
+@@ -1247,7 +1254,7 @@ static int HybridQueryTimeoutReturnStrictCallback(RedisModuleCtx *ctx, RedisModu
+   // Signal timeout to the worker and to all subquery depleters.
+   QueryRequestLimits_MarkTimedOut(&hreq->base.limits);
+   HybridRequest_PropagateTimeoutToSubqueries(hreq);
+-  recordHREQTimeoutStage(hreq, /*isError=*/false, !IsInternal(hreq->requests[0]));
++  recordHREQTimeoutStage(hreq, /*isError=*/false, !HREQ_IsInternal(hreq));
  
+   if (HybridRequest_TryClaimAggregateResults(hreq)) {
+     // The worker has not reached the tail aggregation phase yet.
+@@ -1294,7 +1301,7 @@ static int HybridQueryCursorTimeoutReturnStrictCallback(RedisModuleCtx *ctx, Red
+   HybridRequest_PropagateTimeoutToSubqueries(hreq);
+   // Record at the stage the deadline caught the request (REPLY once the cursors
+   // were published, QUEUE/PIPELINE before that).
+-  recordHREQTimeoutStage(hreq, /*isError=*/false, !IsInternal(hreq->requests[0]));
++  recordHREQTimeoutStage(hreq, /*isError=*/false, !HREQ_IsInternal(hreq));
  
-@@ -211,7 +215,24 @@ def any_glob(*patterns: str) -> Callable[[str], bool]:
- )
- # Matches the `*.txt` test-data glob, but defines test targets, so it counts.
- is_build_file = any_glob("**/CMakeLists.txt")
--COMMENT = re.compile(r"^\s*(//|/\*|\*)")
-+# A block comment's continuation `*` is followed by a space or the line end, which
-+# a dereference such as `*err = 1;` never is.
-+COMMENT = re.compile(r"^\s*(//|/\*|\*/|\*(\s|$))")
-+# Test doubles and test-support crates that live outside the test directories.
-+is_test_support = any_glob(
-+    "**/redis_mock/**",
-+    "**/mock/**",
-+    "**/mock.rs",
-+    "**/mock_*.rs",
-+    "**/*_test_utils/**",
-+    "**/*_bencher/**",
-+    "**/tracing_assert/**",
+   common_hybrid_query_reply_empty(ctx, QUERY_ERROR_CODE_TIMED_OUT, true, IsProfile(hreq));
+ 
+```
+
+**File**: `src/hybrid/hybrid_exec.h` (modified, +8/-0)
+```diff
+@@ -114,6 +114,14 @@ static inline uint32_t HREQ_RequestFlags(HybridRequest *hreq) {
+   return hreq->reqflags;
+ }
+ 
++/**
++ * Whether this request is the internal one a shard runs for a coordinator. The tail's own flags
++ * never carry QEXEC_F_INTERNAL; the subqueries' do.
++ */
++static inline bool HREQ_IsInternal(const HybridRequest *hreq) {
++  return IsInternal(hreq->requests[0]);
++}
++
+ #ifdef __cplusplus
+ }
+ #endif
+```
+
+**File**: `tests/pytests/test_coord_memory_checkpoints.py` (modified, +112/-0)
+```diff
+@@ -15,6 +15,9 @@
+ 
+ from common import *
+ from redis import ResponseError
++from test_info_modules import (
++    OOM_ERROR_SHARD_METRIC, OOM_WARNING_SHARD_METRIC, WARN_ERR_SECTION, info_modules_to_dict,
 +)
-+CFG_TEST = re.compile(r"^\s*#\[cfg\(test\)\]\s*$")
-+RUST_ATTR = re.compile(r"^\s*#\[")
-+INLINE_MOD = re.compile(r"^(\s*)(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{\s*$")
-+# A hunk header names only the enclosing item, not its `#[cfg(test)]`.
-+TEST_MOD_CONTEXT = re.compile(r"^(?:pub(?:\([^)]*\))?\s+)?mod\s+\w*tests?\w*\s*\{")
+ from test_query_memory_checkpoints import coord_oom_counters
+ from test_query_oom import COORD_OOM_WARNING, OOM_QUERY_ERROR, SHARD_OOM_WARNING
+ 
+@@ -1495,6 +1498,115 @@ def test_hybrid_subquery_stream_stop():
+         allShards_change_oom_policy(env, 'return')
  
  
- Matcher = Callable[[Sequence[FileDiff]], Iterator[tuple[str, str]]]
-@@ -407,19 +428,61 @@ def generated(path: str, exists: Callable[[str], bool]) -> bool:
-     return p.name in ("parser.c", "parser.h") and exists(str(p.with_name("parser.y")))  # Lemon
- 
- 
-+def code_lines(f: FileDiff) -> int:
-+    """Added and removed lines that are neither blank nor comments, outside
-+    inline Rust test modules.
-+
-+    A test module is a `mod name {` right after `#[cfg(test)]`, up to the `}`
-+    at its indentation, or a hunk whose header names a `mod tests {`. Each
-+    hunk starts outside a test module unless its header says otherwise, and
-+    both sides of the diff share one walk, so this is an estimate.
-+    """
-+    rust = f.path.endswith(".rs")
-+    pending = False
-+    test_mod_end: str | None = None  # the line that closes the test module
-+    n = 0
-+    for i, line in enumerate(f.lines):
-+        text = line[1:]
-+        if rust and i in f.hunk_context:
-+            # Lines between hunks are unseen, so each hunk starts from its header alone.
-+            pending = False
-+            test_mod_end = "}" if TEST_MOD_CONTEXT.match(f.hunk_context[i]) else None
-+        if rust and test_mod_end is None:
-+            if CFG_TEST.match(text):
-+                pending = True
-+            elif pending and not RUST_ATTR.match(text):
-+                if m := INLINE_MOD.match(text):
-+                    test_mod_end = m.group(1) + "}"
-+                pending = False
-+        in_tests = test_mod_end is not None
-+        if in_tests and text.rstrip() == test_mod_end:
-+            test_mod_end = None
-+        if line[:1] in "+-" and not in_tests and text.strip() and not COMMENT.match(text):
-+            n += 1
-+    return n
++def shard_oom_counters(conn):
++    section = info_modules_to_dict(conn)[WARN_ERR_SECTION]
++    return int(section[OOM_ERROR_SHARD_METRIC]), int(section[OOM_WARNING_SHARD_METRIC])
 +
 +
- def changed_lines(files: Sequence[FileDiff], exists: Callable[[str], bool]) -> dict[str, int]:
-+    """Changed lines three ways: `raw`; `counted`, without generated files and
-+    test data, for the T1 and split limits; and `code`, product source only,
-+    for the small-fix limit."""
-     in_diff = {p for f in files for p in f.paths}
- 
-     def known(p: str) -> bool:
-         return p in in_diff or exists(p)
- 
--    raw = counted = 0
-+    raw = counted = code = 0
-     for f in files:
-         n = sum(1 for _ in f.changed())
-         raw += n
--        if not (generated(f.path, known) or (is_test_data(f.path) and not is_build_file(f.path))):
-+        if generated(f.path, known):
-+            continue
-+        if not (is_test_data(f.path) and not is_build_file(f.path)):
-             counted += n
--    return {"raw": raw, "counted": counted}
-+        excluded = is_test(f.path) or is_test_support(f.path) or is_vendored(f.path)
-+        if is_source(f.path) and not excluded:
-+            code += code_lines(f)
-+    return {"raw": raw, "counted": counted, "code": code}
- 
- 
- def compute_floor(diff: str, exists: Callable[[str], bool] = lambda p: Path(p).exists()) -> dict:
-@@ -515,7 +578,8 @@ def decide(
-         lines.append(f"\n**Floor `{floor_tier.label}`:** no rule in the diff matched.")
-     cl = floor.get("changed_lines")
-     if cl:
--        lines.append(f"Changed lines: {cl['counted']} counted, {cl['raw'
-```
-
-**File**: `.github/scripts/tests/test_review_tier.py` (modified, +96/-5)
-```diff
-@@ -60,7 +60,7 @@ def test_docs_only_diff_is_t0(self) -> None:
-         result = floor(modified("docs/guide.md", " intro", "-old", "+new"))
-         self.assertEqual(result["tier"], "T0")
-         self.assertEqual(result["findings"], [])
--        self.assertEqual(result["changed_lines"], {"raw": 2, "counted": 2})
-+        self.assertEqual(result["changed_lines"], {"raw": 2, "counted": 2, "code": 0})
- 
-     def test_t3_path(self) -> None:
-         result = floor(modified("src/gc/gc.c", "-int a;", "+int b;"))
-@@ -199,7 +199,7 @@ def test_mode_only_change(self) -> None:
-         diff = "diff --git a/src/gc/gc.c b/src/gc/gc.c\nold mode 100644\nnew mode 100755\n"
-         result = floor(diff)
-         self.assertEqual(rules(result), {("T3 path", "src/gc/gc.c")})
--        self.assertEqual(result["changed_lines"], {"raw": 0, "counted": 0})
-+        self.assertEqual(result["changed_lines"], {"raw": 0, "counted": 0, "code": 0})
- 
-     def test_rename_with_an_edit(self) -> None:
-         diff = (
-@@ -228,14 +228,96 @@ def test_generated_files_are_not_counted(self) -> None:
-             modified("src/redisearch_rs/headers/foo.h", "+x"),
-             modified("tests/cpptests/vecsim/unit/data/v.bin", "+x"),
-         )
--        self.assertEqual(result["changed_lines"], {"raw": 8, "counted": 2})
-+        self.assertEqual(result["changed_lines"], {"raw": 8, "counted": 2, "code": 0})
- 
-     def test_test_cmakelists_is_counted(self) -> None:
-         result = floor(
-             modified("tests/cpptests/CMakeLists.txt", "-a", "+b"),
-             modified("tests/pytests/data/words.txt", "+x"),
-         )
--        self.assertEqual(result["changed_lines"], {"raw": 3, "counted": 2})
-+        self.assertEqual(result["changed_lines"], {"raw": 3, "counted": 2, "code": 0})
++@skip(cluster=False)
++def test_hybrid_oom_counters_by_role():
++    """A clustered FT.HYBRID stopped for memory on two of the three shards counts the stop once in
++    the coordinator section, on the coordinator's process only, and once in the shard section of
++    each process whose shard stopped: the internal request a shard runs for the coordinator is
++    never a coordinator-side stop. Without and with workers, under ON_OOM FAIL and RETURN."""
++    env = Env(protocol=3)
++    skipIfNoEnableAssert(env)
++    env.expect('FT.CREATE', 'hidx', 'SCHEMA', 'name', 'TEXT',
++               'v', 'VECTOR', 'FLAT', 6, 'TYPE', 'FLOAT32', 'DIM', 2, 'DISTANCE_METRIC', 'L2').ok()
++    conn = getConnectionByEnv(env)
++    for i in range(300):
++        conn.execute_command('HSET', f'h{i}', 'name', 'hello',
++                             'v', np.array([i, 0], dtype=np.float32).tobytes())
++    query = ('FT.HYBRID', 'hidx', 'SEARCH', 'hello', 'VSIM', '@v', '$b', 'KNN', 2, 'K', 50,
++             'COMBINE', 'RRF', 2, 'WINDOW', 50, 'PARAMS', 2, 'b',
++             np.zeros(2, dtype=np.float32).tobytes())
++    coord = env.getConnection(1)
++    stoppers = [env.getConnection(i) for i in range(2, env.shardsCount + 1)]
++    try:
++        for workers, oom_policy in itertools.product((0, 2), ('fail', 'return')):
++            set_workers(env, workers)
++            allShards_change_oom_policy(env, oom_policy)
++            case = (workers, oom_policy)
++            before = [(coord_oom_counters(c), shard_oom_counters(c)) for c in [coord] + stoppers]
++            for c in stoppers:
++                c.execute_command(debug_cmd(), 'MEMORY_PRESSURE', 'AT_CALL', 5)
++            try:
++                res = coord.execute_command(*query)
++            except ResponseError as e:
++                res = e
++            finally:
++                for c in stoppers:
++                    c.execute_command(debug_cmd(), 'MEMORY_PRESSURE', 'RESET')
++            is_fail = oom_policy == 'fail'
++            env.assertEqual(isinstance(res, ResponseError), is_fail, message=(case, res))
++            if is_fail:
++                env.assertContains(OOM_QUERY_ERROR, str(res), message=case)
++            else:
++                env.assertContains(COORD_OOM_WARNING, res['warnings'], message=(case, res))
++            moved = (1, 0) if is_fail else (0, 1)
++            env.assertEqual(coord_oom_counters(coord),
++                            tuple(a + b for a, b in zip(before[0][0], moved)), message=case)
++            env.assertEqual(shard_oom_counters(coord), before[0][1], message=case)
++            for c, (coord_before, shard_before) in zip(stoppers, before[1:]):
++                # A shard may count its stop after the coordinator replied; a counter that never
++                # moves ends the wait and fails the comparison below.
++                deadline = time.time() + 10
++                while shard_oom_counters(c) == shard_before and time.time() < deadline:
++                    time.sleep(0.05)
++                env.assertEqual(coord_oom_counters(c), coord_before, message=case)
++                env.assertEqual(shard_oom_counters(c),
++                                tuple(a + b for a, b in zip(shard_before, moved)), message=case)
++            expect_clean_end(env, coord)
++    finally:
++        set_workers(env, 0)
++        allShards_change_oom_policy(env, 'return')
 +
-+    def test_code_lines_skip_tests_comments_and_blank_lines(self) -> None:
-+        result = floor(
-+            modified(
-+                "src/query.c",
-+                " int a;",
-+                "-int b = 1;",
-+                "+int b = 2;",
-+                "+",
-+                "+// why",
-+                "+/* start",
-+                "+ * more",
-+                "+ *",
-+                "+ */",
-+            ),
-+            modified("tests/pytests/test_query.py", "+def test_fix(env):", "+    pass"),
-+            modified("tests/cpptests/test_cpp_query.cpp", "+TEST_F(Q, Fix) {}"),
-+            modified("src/redisearch_rs/redis_mock/src/call.rs", "+fn mocked() {}"),
-+            modified(
-+                "src/redisearch_rs/rqe_iterators_test_utils/src/mock_context.rs", "+fn m() {}"
-+            ),
-+            modified("src/redisearch_rs/geo_bencher/build.rs", "+fn main() {}"),
-+            modified("deps/rmutil/util.c", "+int x;"),
-+        )
-+        self.assertEqual(result["changed_lines"]["code"], 2)
-+        self.assertEqual(result["changed_lines"]["counted"], 15)
 +
-+    def test_code_lines_count_a_pointer_write(self) -> None:
-+        result = floor(modified("src/query.c", "+  *err = 1;", "+  *(char**)out = s;"))
-+        self.assertEqual(result["changed_lines"]["code"], 2)
-+
-+    def test_pointer_write_matches_a_hunk_rule(self) -> None:
-+        result = floor(modified("src/query.c", "+*lock = pthread_mutex_lock(&m);"))
-+        self.assertEqual(result["tier"], "T3")
-+
-+    def test_code_lines_skip_an_inline_rust_test_module(self) -> None:
-+        result = floor(
-+            modified(
-+                "src/redisearch_rs/foo/src/lib.rs",
-+                "-fn f() -> u8 { 1 }",
-+                "+fn f() -> u8 { 2 }",
-+                " ",
-+                "+#[cfg(test)]",
-+                "+mod tests {",
-+                "+    #[test]",
-+                "+    fn fixed() {",
-+                "+        assert_eq!(super::f(), 2);",
-+                "+    }",
-+                "+}",
-+                "+fn g() {}",
-+            )
-+        )
-+        # `#[cfg(test)]` itself counts: it sits outside the module.
-+        self.assertEqual(result["changed_lines"]["code"], 4)
-+
-+    def test_code_lines_skip_a_hunk_inside_mod_tests(self) -> None:
-+        diff = (
-+            "diff --git a/src/redisearch_rs/foo/src/lib.rs b/src/redisearch_rs/foo/src/lib.rs\n"
-+            "--- a/src/redisearch_rs/foo/src/lib.rs\n+++ b/src/redisearch_rs/foo/src/lib.rs\n"
-+            "@@ -1,1 +1,1 @@ impl Foo {\n-    let a = 1;\n+    let a = 2;\n"
-+            "@@ -40,1 +40,2 @@ mod tests {\n     #[test]\n+    fn more() {}\n"
-+        )
-+        result = review_tier.compute_floor(diff, exists=lambda _: False)
-+        self.assertEqual(result["changed_lines"]["code"], 2)
-+
-+    def test_code_lines_resume_in_the_hunk_after_a_test_module(self) -> None:
-+        path = "src/redisearch_rs/foo/src/lib.rs"
-+        diff = (
-+            f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n"
-+            "@@ -1,2 +1,3 @@\n #[cfg(test)]\n mod tests {\n+    fn helper() {}\n"
-+            "@@ -90,1 +91,2 @@ fn later() {\n     let a = 1;\n+    let b = 2;\n"
-+        )
-+        result =
-```
-
-**File**: `.skills/review-tier/SKILL.md` (modified, +50/-10)
-```diff
-@@ -39,11 +39,23 @@ authoritative and may be wrong.
- 
- ## Step 2: Measure the change
- 
--Count changed lines (additions plus deletions) without generated files and test data, because
--the size limits exclude them. In RediSearch, generated files include
--`src/redisearch_rs/headers/*.h`, `Cargo.lock`, `src/query_parser/v2/parser.c` (from
--`parser.y`), and `src/aggregate/expr/lexer.c` and other Ragel output (from `.rl`). Report both
--numbers: the raw total and the counted total.
-+The page's size limits don't all count lines the same way, so measure three numbers and report
-+all three:
-+- **Raw:** additions plus deletions.
-+- **Counted:** raw without generated files and test data, for the T1 limit and the split
-+  guideline. In RediSearch, generated files include `src/redisearch_rs/headers/*.h`,
-+  `Cargo.lock`, `src/query_parser/v2/parser.c` (from `parser.y`), and
-+  `src/aggregate/expr/lexer.c` and other Ragel output (from `.rl`).
-+- **Code:** for the small-fix limit, only lines in product source (C, C++, Rust). Tests, test
-+  mocks and support crates (`redis_mock`, `mock/`, `mock.rs`, `mock_*.rs`, `*_test_utils/`,
-+  `*_bencher/`, `tracing_assert/`), inline Rust test modules (`#[cfg(test)] mod`), comments,
-+  blank lines, and vendored `deps/` don't count.
-+
-+The small-fix limit is soft: a code owner can accept a fix above it and say why. You can't see
-+that acceptance, so a fix over the limit doesn't qualify for a small-fix route in your verdict.
-+Give the tier it gets without the route, and say that a code owner can still accept it.
-+The page says the limit keeps features and refactors out of the route, so a change that is
-+mostly a feature or a refactor doesn't belong in the route at any size.
- 
- Also note which modules the PR touches. "Inside one module" is part of the T1 test.
- 
-@@ -75,7 +87,20 @@ limits), apply it to every file, including files on no list. Small diffs often f
- Read the PR description and commit messages for the reason behind the change, because authors
- often state the concurrency reason there and not in the code. Phrases like "without the spec
- read lock", "outlive a lock release", "dangling", "another thread", or a new `unsafe` block
--justified by lock state all mean the change is about shared state, whatever its size.
-+justified by lock state send you to check the code for shared state. They don't decide the tier:
-+the change is T3 when it adds or reorders a lock or changes what threads share, whatever its
-+size.
-+
-+The general rule covers shared logic and behavior other code relies on. A fix that only makes
-+one code path do what is already defined (documented behavior, an existing test, or what the
-+sibling path or the original C code does) follows the normal tier rules, unless it touches a
-+listed T3 path. Concurrency is on that list, so a fix that adds or reorders a lock stays T3 even
-+when the sibling path already takes that lock. Name what defines the behavior when you apply
-+this, because "already defined" is the claim a reviewer will check.
-+
-+For `INFO` and other reported metrics, apply the page's contract definition. Renaming,
-+removing, or redefining a field is a contract change. Fixing a counter to match its documented
-+meaning is a bug fix.
- 
- ## Step 4: Check the T2 triggers
- 
-@@ -85,7 +110,8 @@ These raise a PR to at least T2 whatever its size:
- - It changes agent instruction files: `.skills/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`,
-   `.cursor/`, `.github/copilot-instructions.md`, `.amp/` policy and prompt files, and similar
-   files. Markdown here is still T2.
--- It changes features or behavior in query, indexing, result-processing, or cluster code.
-+- It changes features or behavior in query, indexing, result-processing, or cluster code, unless
-+  it is a T1 small fix (see Step 6).
- 
- ## Step 5: Check the experimental exception
- 
-@@ -118,9 +144,20 @@ the PR's current `risk:` label, if it has one. An author's label can be raised b
- lowered, so if the label is higher than your result, keep the label and say that the author
- chose it.
- 
--When two rows of the tier table both match and the page doesn't say which wins (for example,
--a 40-line bug fix in result-processing code fits both T1's size test and T2's "behavior
--change"), pick the higher tier and name the gap in the page.
-+A fix in query, indexing, result-processing, or cluster code can be a T1 small fix rather than
-+a T2 behavior change. Check each condition the page sets, and say which ones the PR meets:
-+- It is within the small-fix limit, in code lines.
-+- It adds a regression test that fails on the base commit. Name the test. If you can't tell
-+  that it fails on base, say so; don't assume it does.
-+- It acts only on an error or breach path, meaning code that runs only when an operation fails
-+  or hits a limit. Name the condition that guards the changed code.
-+- It changes no contract. Fewer rows after a stop, under a policy that already promises a
-+  partial reply, is not a contract change.
-+
-+If any of them 
++@skip(cluster=False)
++def test_hybrid_oom_counted_when_the_stop_happens_in_a_cursor_read():
++    """A shard of an FT.HYBRID that first meets memory pressure while the coordinator reads its
++    subquery cursors, after its cursor mapping was replied without a stop, counts that stop once in
++    its shard section. ON_TIMEOUT RETURN-STRICT with workers replays the buffered rows at reply
++    time, where a cursor read checks memory per row."""
++    env = Env(protocol=3)
++    skipIfNoEnableAssert(env)
++    env.expect('FT.CREATE', 'hidx', 'SCHEMA', 'name', 'TEXT',
++               'v', 'VECTOR', 'FLAT', 6, 'TYPE', 'FLOAT32', 'DIM', 2, 'DISTANCE_METRIC', 'L2').ok()
++    conn = getConnectionByEnv(env)
++    for i in range(HYBRID_DOCS):
++        conn.execute_command('HSET', f'h{i}', 'name', 'hello',
++                             'v', np.array([i, 0], dtype=np.float32).tobytes())
++    coord = env.getConnection(1)
++    stopper = env.getConnection(2)
++    set_workers(env, 2)
++    set
 ```
 
 ---
 
-### Incident Patch 3: `c9b6c9ea` (2026-12-09)
-**Commit Message**: CI: skip builds and tests for documentation-only pull requests (#12871)
+### Incident Patch 2: `1d31e79d` (2026-12-13)
+**Commit Message**: [MOD-21973] Read memory while the FT.HYBRID merger merges (#12817)
 
-* CI: skip builds and tests for documentation-only pull requests
+* Read memory per row merged by the FT.HYBRID merger
 
-A pull request that changed only Markdown still built the module and
-ran unit tests, coverage, sanitizer and VecSim checks, because those
-jobs were gated only on the Amp-only signal.
+The merger stores one entry per document of both subqueries before it yields anything, with no
+checkpoint, so a large WINDOW grew by tens of megabytes between two reads. It now reads memory
+per merged row on the request's own limits and ends the merge on a stop. A depleter yields its
+first row only after it finished, so no depleter thread is left running.
 
-Add ONLY_DOCS_CHANGED, true when every changed file is Markdown,
-reStructuredText, AsciiDoc, docs/**, or agent instructions under
-.skills/ or .claude/. It has its own allowlist instead of reusing
-CODE_CHANGED, whose ignore list also drops *.txt build and test
-inputs. basic-test, coverage, sanitize, vecsim, miri and rust-valgrind
-skip on it, enforce:* labels still force them, and pr-validation
-accepts the skipped VecSim job.
+After a stop the merge replies no rows with a total of 0: fusing part of the window is not a
+prefix of the result. The yield phase ends on the stop, also when no entry was stored, so ON_OOM
+RETURN replies the OOM warning and ON_OOM FAIL the OOM error.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* Report a stop after the FT.HYBRID merger's last row as a complete reply
+
+Accum returns the stop after its setup, and Yield is back to the end of
+merge result it had, so a stop that lands after the merger's last row no
+longer adds the OOM warning to a reply with every row. The hybrid stop
+scans now check that a complete reply carries no OOM warning.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* CI: fail closed when the docs-only check sees no changed files
+* Drop 
 
-changed-files turns a failed initial diff into an empty file list with
-only a warning, so "nothing outside the docs allowlist changed" alone
-would read as docs-only and skip every build. Also require a match
-inside the allowlist. Correct the workflow comment: lint and amp-tests
-still run for docs under .github/workflows/, action
-
-**File**: `.github/workflows/event-pull_request.yml` (modified, +18/-10)
+**File**: `src/result_processor.c` (modified, +15/-1)
 ```diff
-@@ -6,7 +6,11 @@ name: Pull Request Flow
- # coverage, sanitize). Each pipeline runs its own build and its own test jobs
- # (unit + Rust + standalone flow + coordinator flow), so e.g. basic-test's
- # tests never wait on the sanitize build. MIRI runs as its own top-level job,
--# untethered from the build artifact since it compiles its own tests.
-+# untethered from the build artifact since it compiles its own tests. A
-+# documentation-only change (ONLY_DOCS_CHANGED in task-check-changes.yml) skips
-+# basic-test, coverage, sanitize, vecsim, miri and rust-valgrind. Docs under
-+# .github/workflows/, actions/ or scripts/ still count as a workflow change, so
-+# lint and amp-tests run for them.
+@@ -2917,6 +2917,11 @@ static bool hybridMergerStoreUpstreamResult(RPHybridMerger *self, SearchResult *
+    *r = SearchResult_New();
+    ResultProcessor *upstream = self->upstreams[upstreamIndex];
+    while (consumed < maxResults && (rc = upstream->Next(upstream, r)) == RS_RESULT_OK) {
++       // A depleter yields its first row only after it finished, so ending the merge here leaves
++       // no depleter thread running; the rest of the window is freed with the depleters.
++       if (QueryMemory_Checkpoint(self->sctx->limits)) {
++         break;
++       }
+        double score = SearchResult_GetScore(r);
+        consumed++;
+        if (self->hybridScoringCtx->scoringType == HYBRID_SCORING_RRF) {
+@@ -3023,6 +3028,13 @@ static int RPHybridMerger_Yield(ResultProcessor *rp, SearchResult *r) {
+     return RS_RESULT_STOPPED;
+   }
  
- # Floor, not a grant: every job below declares what it needs, so this only
- # stops a job added later from silently inheriting the repository default.
-@@ -70,8 +74,9 @@ jobs:
++  const bool memStopped = QueryRequestLimits_IsMemoryStopped(self->sctx->limits);
++  if (memStopped) {
++    // Fusing part of the window is not a prefix of the full result: the merge replies no rows,
++    // and its entries are freed now.
++    dictEmpty(self->hybridResults, NULL);
++  }
++
+   // Initialize iterator for yield phase
+   self->iterator = dictGetIterator(self->hybridResults);
  
-   basic-test:
-     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
--    # A change confined to .amp/ runs only the Amp plugin tests, unless the label asks for more.
--    if: ${{ (needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' || contains(github.event.pull_request.labels.*.name, 'enforce:test')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-+    # A change confined to .amp/ runs only the Amp plugin tests, and a documentation-only change
-+    # runs none, unless the label asks for more.
-+    if: ${{ ((needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true') || contains(github.event.pull_request.labels.*.name, 'enforce:test')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-     permissions:
-       contents: read
-       packages: write
-@@ -93,8 +98,9 @@ jobs:
+@@ -3034,7 +3046,9 @@ static int RPHybridMerger_Yield(ResultProcessor *rp, SearchResult *r) {
  
-   coverage:
-     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
--    # Skipped as a whole for a change confined to .amp/: it has no C, Rust or Python lines to cover.
--    if: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-+    # Skipped as a whole for a change confined to .amp/ or to documentation: it has no C, Rust or
-+    # Python lines to cover.
-+    if: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-     permissions:
-       contents: read
-       packages: write
-@@ -116,8 +122,9 @@ jobs:
+   // Switch to yield phase
+   rp->Next = RPHybridMerger_Yield;
+-  return rp->Next(rp, r);
++  // The stop ended the merge, an empty one included, so Yield's end of merge must not turn a stop
++  // that lands after the last row into the reply's outcome.
++  return memStopped ? RS_RESULT_STOPPED : rp->Next(rp, r);
+  }
  
-   sanitize:
-     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
--    # A change confined to .amp/ runs only the Amp plugin tests, unless the label asks for more.
--    if: ${{ (needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' || contains(github.event.pull_request.labels.*.name, 'enforce:sanitize')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-+    # A change confined to .amp/ runs only the Amp plugin tests, and a documentation-only change
-+    # runs none, unless the label asks for more.
-+    if: ${{ ((needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true') || contains(github.event.pull_request.labels.*.name, 'enforce:sanitize')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-     permissions:
-       contents: read
-       packages: write
-@@ -191,7 +198,7 @@ jobs:
- 
-   vecsim:
-     needs: check-what-changed
--    if: ${{ needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' }}
-+    if: ${{ needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true' }}
-     permissions:
-       contents: read
-       actions: read
-@@ -233,6 +240,7 @@ jobs:
-           profile: administrator
-           profile-region: us-east-1
-           async: true
--      # VecSim must have run and passed, except for a change confined to .amp/, which skips it.
--      - if: (needs.vecsim.result != 'success' && !(needs.vecsim.result == 'skipped' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED == 'true')) || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-+      # VecSim must have run and passed, except for a change confined to .amp/ or to
-+      # documentation, which skips it.
-+      - if: (needs.vecsim.result != 'success' && !(needs.vecsim.result == 'skipped' && (needs.check-what-changed.outputs.ONLY_AMP_CHANGED == 'true' || needs.check-what-changed.outputs.ONLY_DOCS_CHANGED == 'true'))) || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-         run: exit 1
+  /* Free function for RPHybridMerger */
 ```
 
-**File**: `.github/workflows/task-check-changes.yml` (modified, +41/-2)
+**File**: `tests/pytests/test_query_memory_checkpoints.py` (modified, +97/-0)
 ```diff
-@@ -37,12 +37,18 @@ on:
-           Safe signal to run only the Amp plugin tests and skip the C/C++, Rust and
-           Python suites.
-         value: ${{ jobs.change-checks.outputs.ONLY_AMP_CHANGED }}
-+      ONLY_DOCS_CHANGED:
-+        description: >-
-+          Indicates every changed file is documentation (Markdown, reStructuredText,
-+          AsciiDoc, docs/**, or agent instructions under .skills/ and .claude/). Safe
-+          signal to skip every build and test suite.
-+        value: ${{ jobs.change-checks.outputs.ONLY_DOCS_CHANGED }}
-       MIRI_RELEVANT:
-         description: >-
-           False only when the change is confined to a category MIRI can't be affected
-           by (it only interprets the Rust workspace, src/redisearch_rs): pure C/C++ unit
--          test edits, or pure Python flow test edits.
--        value: ${{ jobs.change-checks.outputs.ONLY_CPP_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_PY_TESTS_CHANGED != 'true' }}
-+          test edits, pure Python flow test edits, or documentation.
-+        value: ${{ jobs.change-checks.outputs.ONLY_CPP_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_PY_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_DOCS_CHANGED != 'true' }}
+@@ -253,6 +253,103 @@ def test_hybrid_build_checkpoint_fails_before_execution(env):
+     env.assertEqual(res[res.index('warnings') + 1], [COORD_OOM_WARNING], message=res)
  
- jobs:
-   change-checks:
-@@ -87,6 +93,11 @@ jobs:
-           steps.check-cmake.outputs.changed != 'true' &&
-           steps.check-workflows.outputs.changed != 'true'
-         }}
-+      # Its own allowlist rather than "not CODE_CHANGED": check-code also ignores *.txt,
-+      # which covers build and test inputs (deps/stemmers/modules.txt, include_bytes! data).
-+      # Requires a docs match as well as no other match: changed-files turns a failed diff
-+      # into an empty file list with only a warning, which would otherwise read as docs-only.
-+      ONLY_DOCS_CHANGED: ${{ steps.check-docs.outputs.changed == 'true' && steps.check-non-docs.outputs.changed != 'true' }}
-     steps:
-       - name: Checkout
-         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-@@ -205,6 +216,34 @@ jobs:
-         with:
-           files: |
-                 .amp/**
-+      - name: Check if documentation was changed
-+        id: check-docs
-+        uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
-+        with: # Keep in sync with check-non-docs' files_ignore.
-+          files: |
-+                docs/**
-+                .skills/**
-+                **/.skills/**
-+                **/.claude/**
-+                **/*.md
-+                **/*.markdown
-+                **/*.rst
-+                **/*.adoc
-+      - name: Check if anything other than documentation was changed
-+        id: check-non-docs
-+        uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
-+        with: # No Markdown here is compiled (no include_str! of a .md) or read by the PR pipeline.
-+          files: |
-+                **
-+          files_ignore: |
-+                docs/**
-+                .skills/**
-+                **/.skills/**
-+                **/.claude/**
-+                **/*.md
-+                **/*.markdown
-+                **/*.rst
-+                **/*.adoc
-       - name: Check if rust micro-benchmarks were changed
-         id: check-micro-benchmarks
-         uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
+ 
++def hybrid_field(res, key):
++    return res[res.index(key) + 1]
++
++
++def hybrid_calls(env, *query):
++    """The checkpoint calls of one run of `query`."""
++    memory_pressure(env, 'AT_CALL', 1 << 40)
++    try:
++        env.cmd(*query)
++        return checkpoint_calls(env)
++    finally:
++        memory_pressure(env, 'RESET')
++
++
++def expect_consistent_hybrid_cut(env, res, full, message):
++    """A cut reply carries an OOM warning (a shard's, in a cluster, or the coordinator's); one with
++    no rows counts none."""
++    rows = hybrid_result_count(res)
++    if rows < full:
++        warnings = hybrid_field(res, 'warnings')
++        env.assertTrue(warnings and set(warnings) <= {COORD_OOM_WARNING, SHARD_OOM_WARNING},
++                       message=message)
++    if rows == 0:
++        env.assertEqual(hybrid_field(res, 'total_results'), 0, message=message)
++
++
++def scan_hybrid_stops(env, query, workers):
++    """Replies of `query` with each checkpoint call of a run in turn reporting pressure. With
++    workers the call order differs between runs, so the scan only checks what holds at every call."""
++    full = hybrid_result_count(env.cmd(*query))
++    set_workers(env, workers)
++    try:
++        replies = [run_at_call(env, at_call, *query)
++                   for at_call in range(1, hybrid_calls(env, *query) + 1)]
++        for at_call, res in enumerate(replies, 1):
++            expect_consistent_hybrid_cut(env, res, full, (workers, at_call, res))
++        with oom_policy(env, 'fail'):
++            for at_call in range(1, len(replies) + 1):
++                expect_oom_error_at_call(env, at_call, *query)
++    finally:
++        set_workers(env, 0)
++    return replies
++
++
++@skip(cluster=True)
++def test_hybrid_merger_reads_memory_per_merged_row(env):
++    """The merger holds one entry per document of both subqueries before it yields a row, so it
++    reads memory per row it merges: a stop at one of those calls ends the merge, and ON_OOM RETURN
++    replies no rows, a total of 0 and the OOM warning (part of the window fused is not a prefix of
++    the result), ON_OOM FAIL the OOM error. Without workers the calls of a query come in the same
++    order every time, so exactly the calls of the two subqueries' merged rows stop the merge."""
++    create_hybrid_index(env)
++    replies = scan_hybrid_stops(env, HYBRID, workers=0)
++    empty = [at_call for at_call, res in enumerate(replies, 1) if hybrid_result_count(res) == 0]
++    env.assertEqual(len(empty), 2 * N_DOCS, message=empty)
++
++    errors, warnings = coord_oom_counters(env)
++    run_at_call(env, empty[0], *HYBRID)
++    env.assertEqual(coord_oom_counters(env), (errors, warnings + 1))
++    with oom_policy(env, 'fail'):
++        expect_oom_error_at_call(env, empty[0], *HYBRID)
++    env.assertEqual(coord_oom_counters(env), (errors + 1, warnings + 1))
++
++
++@skip(cluster=True)
++def test_hybrid_merger_stop_with_workers(env):
++    """With workers the subqueries deplete on threads and the merger reads their rows once they are
++    done. A stop at any call keeps the reply rules, and the calls that land in the merger reply no
++    rows."""
++    create_hybrid_index(env)
++    replies = scan_hybrid_stops(env, HYBRID, workers=2)
++    env.assertTrue(any(hybrid_result_count(res) == 0 for res in replies), message=replies)
++
++
++@skip(cluster=True)
++def test_hybrid_merger_stop_in_profile(env):
++    """FT.PROFILE of an FT.HYBRID whose merge ends on a stop still replies: ON_OOM RETURN with the
++    profile, ON_OOM FAIL with the OOM error."""
++    create_hybrid_index(env)
++    profile = ('FT.PROFILE', 'idx', 'HYBRID', 'QUERY') + HYBRID[2:]
++    calls = hybrid_calls(env, *profile)
++    for at_call in range(1, calls + 1):
++        env.assertTrue(run_at_call(env, at_call, *profile), message=at_call)
++    with oom_policy(env, 'fail'):
++        for at_call in range(1, calls + 1):
++            expect_oom_error_at_call(env, at_call, *profile)
++
++
++@skip(cluster=False)
++def test_hybrid_coordinator_merger_stop(env):
++    """The coordinator merges the shards' streams with the same merger: the calls of its process
++    keep the reply rules under both policies, and some of them stop the merge before any row."""
++    create_hybrid_index(env)
++    replies = scan_hybrid_stops(env, HYBRID, workers=0)
++    env.assertTrue(any(hybrid_result_count(res) == 0 for res in replies), message=replies)
++
++
+ @skip(cluster=False)
+ @env_spec(protocol=3)
+ def test_build_checkpoint_stop_on_shards_reaches_the_coordinator(env):
+```
+
+---
+
+### Incident Patch 3: `96dd64fd` (2026-12-13)
+**Commit Message**: [MOD-21972][MOD-21974] Keep cutting rows while a query stays over its memory limit (#12822)
+
+* Keep checking memory while a safe loader loads after a stop
+
+Once a stop was requested while the loader buffered rows, rpSafeLoader_Load turned its memory
+check off and loaded every buffered row. Under ON_OOM RETURN that is unbounded in the width of
+the loaded fields, and FT.HYBRID has one loader per subquery, so the load ran past the limit.
+
+After a stop the load now re-reads memory per row (QueryMemory_IsOverLimit) and ends while memory
+is still over the limit: rows loaded before the pressure are replied with the warning and the rest
+are dropped. A stop that memory has recovered from still loads the whole buffer. Without workers
+the plain loader has no buffer and is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* End the ON_OOM RETURN reply while memory stays over the limit
+
+PipelineRead_ShouldStop let the rows that stages hold keep coming after any memory stop under
+RETURN, so each remaining row still added its expressions and reply to the memory that stopped
+the query. With workers the safe loader has already loaded every row by then: FT.AGGREGATE with
+long APPLY str
+
+**File**: `src/aggregate/aggregate_exec_common.c` (modified, +21/-3)
+```diff
+@@ -98,14 +98,24 @@ static bool oomStopKeepsBufferedRows(const QueryRequestLimits *limits, RSOomPoli
+          !QueryRequestLimits_IsBlockedClientTimedOut(limits);
+ }
+ 
++// Whether an OOM stop taken earlier ends the rows that stages still hold: only while memory is
++// over the limit, read afresh since the stop flag stays set.
++static bool heldRowsOverLimit(const QueryRequestLimits *limits, RSOomPolicy oomPolicy) {
++  return oomStopKeepsBufferedRows(limits, oomPolicy) && QueryMemory_IsOverLimit();
++}
++
+ bool PipelineRead_ShouldStop(QueryProcessingCtx *qctx, int *rc) {
+   QueryRequestLimits *limits = qctx->limits;
++  // Read apart from the checkpoint's own load: nothing else sets the request's stop while the
++  // reply loop runs.
++  const bool stoppedBefore = QueryRequestLimits_IsMemoryStopped(limits);
+   if (!QueryMemory_Checkpoint(limits)) {
+     return false;
+   }
+   // Held rows read nothing upstream, so no per-row check there sees a clock deadline: this one
+   // ends the drain on it.
+-  if (oomStopKeepsBufferedRows(limits, qctx->oomPolicy) && !QueryRequestLimits_IsTimedOut(limits)) {
++  if (stoppedBefore && oomStopKeepsBufferedRows(limits, qctx->oomPolicy) &&
++      !QueryRequestLimits_IsTimedOut(limits) && !QueryMemory_IsOverLimit()) {
+     RP_EndRowSourceOnStop(qctx);
+     return false;
+   }
+@@ -190,9 +200,17 @@ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {}
+  }
+ 
+  void startPipelineCommon(CommonPipelineCtx *ctx, ResultProcessor *rp, SearchResult ***results, SearchResult *r, int *rc) {
++   // The loops check memory only from the second row of a read on, so a read that starts under a
++   // standing stop is cut here (a cursor read of one row would otherwise never be).
++   const bool cutBeforeFirstRow = heldRowsOverLimit(ctx->limits, ctx->oomPolicy);
+    if (ctx->limits->timeout.config.timeoutPolicy != TimeoutPolicy_Return || ctx->oomPolicy == OomPolicy_Fail) {
+      // Aggregate all results before populating the response
+-     *results = AggregateResults(rp, ctx->areq, rc);
++     if (cutBeforeFirstRow) {
++       *results = array_new(SearchResult *, 0);
++       *rc = RS_RESULT_STOPPED;
++     } else {
++       *results = AggregateResults(rp, ctx->areq, rc);
++     }
+      // Check timeout after aggregation; a memory stop raised while filling the limit ends it the
+      // same way, except under ON_OOM RETURN, where the held rows keep coming over the next reads.
+      if (QueryRequestLimits_IsTimedOutExact(ctx->limits) ||
+@@ -202,7 +220,7 @@ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {}
+      }
+    } else {
+      // Send the results received from the pipeline as they come (no need to aggregate)
+-     *rc = rp->Next(rp, r);
++     *rc = cutBeforeFirstRow ? RS_RESULT_STOPPED : rp->Next(rp, r);
+    }
+  }
+ 
+```
+
+**File**: `src/aggregate/aggregate_exec_common.h` (modified, +5/-4)
+```diff
+@@ -64,10 +64,11 @@ bool StoredResults_StopBeforeReply(struct QueryRequestLimits *limits, RSOomPolic
+  * Per-row memory stop check of the loops that read a pipeline's rows (the inline reply loops and
+  * AggregateResults), on `qctx`'s limits. The reply grows the client output buffer, which only the
+  * memory ratio sees, so this is a reply loop's only memory check. On true `rc` is
+- * RS_RESULT_STOPPED, mapped by the caller (ApplyOomStop). An OOM stop under ON_OOM RETURN does not
+- * end the loop: the rows the stages already hold still come, `qctx`'s row source is ended
+- * (RP_EndRowSourceOnStop), and the clock deadline is read here since those rows read nothing
+- * upstream.
++ * RS_RESULT_STOPPED, mapped by the caller (ApplyOomStop). An OOM stop under ON_OOM RETURN that an
++ * upstream stage took before this call ends the loop only while memory is still over the limit
++ * (QueryMemory_IsOverLimit, read per row): once it is back under, the rows the stages already hold
++ * still come, `qctx`'s row source is ended (RP_EndRowSourceOnStop), and the clock deadline is read
++ * here since those rows read nothing upstream. A stop first found by this call ends the loop.
+  */
+ bool PipelineRead_ShouldStop(struct QueryProcessingCtx *qctx, int *rc);
+ 
+```
+
+**File**: `src/query_memory.c` (modified, +4/-0)
+```diff
+@@ -120,6 +120,10 @@ bool QueryMemory_CheckpointExact(QueryRequestLimits *limits) {
+   return memoryStops(limits, isPressureAtThisCall());
+ }
+ 
++bool QueryMemory_IsOverLimit(void) {
++  return memoryStops(NULL, false);
++}
++
+ int QueryMemory_CheckBeforeExecution(QueryRequestLimits *limits, RSOomPolicy oomPolicy,
+                                      QueryError *err) {
+   RS_ASSERT(limits);
+```
+
+**File**: `src/query_memory.h` (modified, +11/-2)
+```diff
+@@ -24,7 +24,8 @@ extern "C" {
+ 
+ /**
+  * The query path's single "should I stop?" check for memory pressure, and its
+- * only reader of process memory.
++ * main reader of process memory. QueryMemory_IsOverLimit is a second reader: it reads
++ * memory on every call and ignores the checkpoint counter and AT_CALL.
+  *
+  * Returns true when the query should stop: a memory stop was already
+  * requested, or this call found memory at or above REDIS_MEMORY_OOM_RATIO, in which case it
+@@ -81,6 +82,14 @@ static inline bool QueryMemory_Checkpoint(QueryRequestLimits *limits) {
+ /** QueryMemory_Checkpoint as a linked symbol, for callers that cannot inline it (Rust). */
+ bool QueryMemory_CheckpointExtern(QueryRequestLimits *limits);
+ 
++/**
++ * Reads memory now and returns whether it is at or above REDIS_MEMORY_OOM_RATIO, ignoring any
++ * stop already requested. Counts no checkpoint call, requests no stop, and ignores AT_CALL
++ * pressure (a forced ratio is honoured). False under ON_OOM IGNORE. Any thread, with or without
++ * the GIL.
++ */
++bool QueryMemory_IsOverLimit(void);
++
+ /**
+  * The non-amortized checkpoint: reads memory on every call and touches no
+  * counter, like QueryRequestLimits_IsTimedOutExact. Reports an already
+@@ -119,7 +128,7 @@ uint32_t QueryMemory_GetRatioReadInterval(void);
+ 
+ /**
+  * Replaces the memory read of every checkpoint and of the query entry guard
+- * (QueryMemoryGuard) with `ratio`, whether or not the server has the memory
++ * (QueryMemoryGuard) and of QueryMemory_IsOverLimit with `ratio`, whether or not the server has the memory
+  * API. Callers pass a non-negative ratio; QueryMemory_ResetFakePressure restores the real read.
+  */
+ void QueryMemory_SetForcedRatio(float ratio);
+```
+
+**File**: `src/result_processor.c` (modified, +15/-6)
+```diff
+@@ -1676,20 +1676,28 @@ static void rpSafeLoader_TruncateBuffer(RPSafeLoader *self, size_t end) {
+   self->buffer_results_count = end;
+ }
+ 
++// Whether the load ends before the next buffered row. Once a stop is requested the checkpoint is
++// true on every call, so memory is re-read instead: rows load while it is under the limit and the
++// rest are cut, since wide fields can multiply what stopped the query. This holds for rows an
++// upstream stage held past the stop too: the cut rows are a suffix, so the reply stays a prefix.
++static bool rpSafeLoader_ShouldCut(QueryRequestLimits *limits) {
++  if (!limits) {
++    return false;
++  }
++  return QueryRequestLimits_IsMemoryStopped(limits) ? QueryMemory_IsOverLimit()
++                                                    : QueryMemory_Checkpoint(limits);
++}
++
+ static void rpSafeLoader_Load(RPSafeLoader *self) {
+   SearchResult *curr_res;
+   // The pipeline's request limits, NULL for a pipeline built without a request.
+   QueryRequestLimits *limits = self->base_loader.base.parent->limits;
+-  // A stop requested while buffering already chose to load the whole buffer (RETURN), and an
+-  // upstream hold ends the stream when that stage drains, so only memory found short while loading,
+-  // with nothing held upstream, cuts the load.
+-  const bool checkMemory = limits && !QueryRequestLimits_IsMemoryStopped(limits);
+ 
+   // iterate the buffer.
+   // TODO: implement `GetNextResult` that gets the current block to save calculation time.
+   while ((curr_res = GetNextResult(self))) {
+     // A timeout never cuts the load: its callback waits for this worker.
+-    if (checkMemory && QueryMemory_Checkpoint(limits)) {
++    if (rpSafeLoader_ShouldCut(limits)) {
+       // Rows load in order, so the loaded prefix ends here: the yield phase hands it out, then
+       // ends on the stop. The rest still matched the query, so they are not counted as skipped.
+       self->last_buffered_rc = RS_RESULT_STOPPED;
+@@ -1767,7 +1775,8 @@ static int rpSafeLoaderNext_Accumulate(ResultProcessor *rp, SearchResult *res) {
+   SearchResult_Destroy(&resToBuffer);
+   rp->parent->resultLimit = bufferLimit; // Restore the result limit
+   // A stop requested by this loader's checkpoint under a RETURN stop policy still ends the query
+-  // after this buffer. A stop held upstream ends it when that stage runs out of rows.
++  // after this buffer. A stop held upstream ends it when that stage runs out of rows,
++  // or earlier when rpSafeLoader_Load finds memory still over the limit.
+   if (result_status == RS_RESULT_OK && ownStop) {
+     result_status = RS_RESULT_STOPPED;
+   }
+```
+
+**File**: `tests/pytests/test_coord_memory_checkpoints.py` (modified, +39/-0)
+```diff
+@@ -1662,3 +1662,42 @@ def test_high_cardinality_groupby_stops_for_memory():
+                 expect_clean_end(env, coord)
+     finally:
+         allShards_change_oom_policy(env, 'return')
++
++
++@skip(cluster=False)
++def test_aggregate_sorter_reply_loop_stop_resp3():
++    """A coordinator SORTBY holds every shard row when its reply loop reads memory. A stop found by
++    that loop ends the reply with the sorted rows already written and the coordinator OOM warning,
++    where it used to reply them all with no warning; ON_OOM IGNORE replies them all. The stop is
++    placed on the loop's third read, from a call count taken on an unpressured run."""
++    env = Env(protocol=3)
++    skipIfNoEnableAssert(env)
++    create_index(env)
++    coord = env.getConnection(1)
++    query = ('FT.AGGREGATE', 'idx', '*', 'LOAD', 1, '@n', 'SORTBY', 2, '@n', 'ASC', 'MAX',
++             N_DOCS, 'TIMEOUT', 100000)
++    debug = lambda *args: coord.execute_command(debug_cmd(), 'MEMORY_PRESSURE', *args)
++    try:
++        debug('AT_CALL', 1 << 40)
++        coord.execute_command(*query)
++        calls = debug('STATUS')[5]
++        debug('RESET')
++        # The reply loop reads memory before each row after the first; one more call follows it.
++        k = 3
++        at_call = calls - N_DOCS + k
++        errors, warnings = coord_oom_counters(coord)
++        debug('AT_CALL', at_call)
++        res = coord.execute_command(*query)
++        debug('RESET')
++        env.assertEqual([r['extra_attributes']['n'] for r in res['results']],
++                        [str(i) for i in range(k)], message=res)
++        env.assertEqual(res['warning'], [COORD_OOM_WARNING], message=res)
++        env.assertEqual(coord_oom_counters(coord), (errors, warnings + 1))
++
++        set_policies(env, 'RETURN', 'ignore')
++        debug('AT_CALL', at_call)
++        res = coord.execute_command(*query)
++        env.assertEqual(len(res['results']), N_DOCS, message=res)
++    finally:
++        debug('RESET')
++        reset_policies(env)
+```
+
+**File**: `tests/pytests/test_query_memory_checkpoints.py` (modified, +222/-47)
+```diff
+@@ -170,6 +170,41 @@ def test_build_checkpoint_stop_ends_the_cursor(env):
+ TANH = ('SCORER', 'BM25STD.TANH', 'BM25STD_TANH_FACTOR', 4)
+ 
+ 
++def run_parked_at_safe_loader(env, query, at_call, ratio_while_parked=None,
++                              sync_point='BeforeSafeLoaderGILLock'):
++    """Runs `query` with workers so that a safe loader buffers rows, with the `at_call`-th checkpoint
++    call reporting pressure while it buffers. Once the loader has buffered, and before it loads the
++    rows, memory is forced to `ratio_while_parked` (still under pressure) when given. `sync_point`
++    moves the park, e.g. to 'BeforeSafeLoaderExitGIL', after the load."""
++    env.cmd(debug_cmd(), 'SYNC_POINT', 'CLEAR')
++    env.cmd(debug_cmd(), 'SYNC_POINT', 'ARM', sync_point)
++    memory_pressure(env, 'AT_CALL', at_call)
++    result = []
++
++    def run(conn):
++        try:
++            result.append(conn.execute_command(*query))
++        except Exception as e:
++            result.append(e)
++
++    thread = threading.Thread(target=run, args=(env.getConnection(),), daemon=True)
++    thread.start()
++    try:
++        wait_for_condition(
++            lambda: (env.cmd(debug_cmd(), 'SYNC_POINT', 'IS_WAITING', sync_point) == 1, {}),
++            'Timeout waiting for the safe loader')
++        if ratio_while_parked is not None:
++            memory_pressure(env, 'RATIO', ratio_while_parked)
++        env.cmd(debug_cmd(), 'SYNC_POINT', 'SIGNAL', sync_point)
++        thread.join(timeout=30)
++    finally:
++        memory_pressure(env, 'RESET')
++        env.cmd(debug_cmd(), 'SYNC_POINT', 'CLEAR')
++    env.assertFalse(thread.is_alive())
++    env.assertFalse(isinstance(result[0], Exception), message=result)
++    return result[0]
++
++
+ @skip(cluster=True)
+ @env_spec(protocol=3)
+ def test_per_query_tanh_factor_keeps_the_oom_policy(env):
+@@ -203,6 +238,33 @@ def test_per_query_tanh_factor_keeps_the_oom_policy_on_the_coordinator(env):
+                 run_command_on_all_shards(env, debug_cmd(), 'MEMORY_PRESSURE', 'RESET')
+ 
+ 
++@skip(cluster=True)
++@env_spec(protocol=3)
++def test_safe_loader_stops_loading_while_memory_stays_over_after_a_stop(env):
++    """A stop requested while the safe loader buffers must not let it load
++    every buffered row regardless of memory: while memory is still over the limit the load ends,
++    and ON_OOM RETURN replies the rows loaded so far (none here) with the OOM warning. When memory
++    has recovered the buffered rows are still loaded and replied. Rows an upstream stage holds past
++    the stop are cut the same way (see the sustained pressure tests below). Needs a sync point, so
++    an assert build."""
++    skipIfNoEnableAssert(env)
++    create_index(env)
++    query = ('FT.AGGREGATE', 'idx', '*', 'LOAD', 1, '@t')
++    set_workers(env, 2)
++    try:
++        at_call = BUILD_CHECKPOINTS + 3
++        res = run_parked_at_safe_loader(env, query, at_call)
++        env.assertEqual(sorted(r['extra_attributes']['t'] for r in res['results']),
++                        sorted(f'hello{i}' for i in range(at_call - BUILD_CHECKPOINTS)), message=res)
++        env.assertEqual(res['warning'], [COORD_OOM_WARNING], message=res)
++
++        res = run_parked_at_safe_loader(env, query, at_call, ratio_while_parked=1)
++        env.assertEqual(res['results'], [], message=res)
++        env.assertEqual(res['warning'], [COORD_OOM_WARNING], message=res)
++    finally:
++        set_workers(env, 0)
++
++
+ @skip(cluster=True)
+ def test_explain_does_not_read_memory(env):
+     """FT.EXPLAIN builds a plan it never runs, so pressure neither fails it nor counts as a
+@@ -737,7 +799,9 @@ def test_safe_loader_stop_yields_the_loaded_prefix(env):
+     """With workers, loads go through the safe loader, which buffers rows and then loads them all
+     under the GIL. Stopped while buffering it loads and replies what it buffered; stopped while
+     loading it replies the rows it loaded. Both with the OOM warning, under every timeout policy;
+-    ON_OOM FAIL replies the OOM error."""
++    ON_OOM FAIL replies the OOM error. These stops are placed with AT_CALL, so memory itself has
++    recovered and the loaded rows are the whole buffer; under sustained pressure the load ends at
++    the first row (see test_safe_loader_stops_loading_while_memory_stays_over_after_a_stop)."""
+     create_index(env)
+     set_workers(env, 2)
+     try:
+@@ -1050,51 +1114,14 @@ def test_loader_drains_a_held_sorter_prefix_across_cursor_reads(env):
+             env.assertEqual(warnings[-1], [COORD_OOM_WARNING], message=(workers, warnings))
+ 
+ 
+-@skip(cluster=True)
+-@env_spec(protocol=3)
+-def test_loader_drains_a_held_sorter_prefix_under_sustained_pressure(env):
+-    """Same as above, but the pressure stays on through the cursor reads, so the loader's own
+-    checkpoint fires first in every read after the sorter's stop. The loader must still see the
+-    sorter's hold (the stop is sticky across cursor reads) and leave the end of the stream to it. It holds under every ON_TIMEOUT policy."""
+
+```
+
+**File**: `tests/pytests/test_query_oom_results.py` (modified, +4/-4)
+```diff
+@@ -434,8 +434,8 @@ def test_hybrid_stored_results_replay_stop_truncates(env):
+ @env_spec(protocol=3)
+ def test_hybrid_buffered_results_stop_replies_by_on_oom_policy(env):
+     """FT.HYBRID maps a stop while buffering its tail like the other commands: ON_OOM FAIL
+-    replies the OOM error; under ON_OOM RETURN a tail stop after the merger holds every row cuts
+-    nothing, so the reply is complete and warns of nothing."""
++    replies the OOM error; under ON_OOM RETURN the stop found by the tail's own buffering ends it
++    there, so the reply is the rows buffered so far with the OOM warning."""
+     try:
+         _hybrid_index(env)
+         rows = len(env.cmd(*HYBRID)['results'])
+@@ -455,8 +455,8 @@ def tail_buffering_call(n, replay_calls):
+             _set_policies(env, 'fail', 'return', workers)
+             memory_pressure(env, 'AT_CALL', tail_buffering_call(2, rows))
+             res = env.cmd(*HYBRID)
+-            env.assertEqual(len(res['results']), rows, message=(workers, res))
+-            env.assertEqual(res['warnings'], [], message=(workers, res))
++            env.assertEqual(len(res['results']), 2, message=(workers, res))
++            env.assertEqual(res['warnings'], [COORD_OOM_WARNING], message=(workers, res))
+     finally:
+         _reset(env)
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12871** (2026-12-09): CI: skip builds and tests for documentation-only pull requests (@eyalrund)
-- **PR #12870** (2026-12-09): rust-port: keep the pure crate out of the swap and follow the base past skipped stages (@gdesmott)
-- **PR #12869** (closed): ci: shard the coverage standalone flow tests and MIRI further (@gdesmott)
-- **PR #12867** (2026-12-09): rust-port: let operators waive a benchmark regression (@gdesmott)
-- **PR #12866** (2026-12-09): Require docs on every Rust struct field and enum variant (@gdesmott)
-- **PR #12861** (2026-12-09): [MOD-17755] Bind vector yield keys through typed iterator APIs (@gdesmott)
+- **PR #12929** (2026-12-13): [MOD-21902] Let fast-track approve PRs tiered T0 or T1 (@eyalrund)
+- **PR #12927** (closed): [8.10-rse] [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section (@redisearch-backport-pull-request[bot])
+- **PR #12926** (2026-12-13): [8.12] [MOD-21970] Stop BM25STD_TANH_FACTOR from overwriting the request's ON_OOM policy (@redisearch-backport-pull-request[bot])
+- **PR #12925** (closed): [8.10-rse] [MOD-21970] Stop BM25STD_TANH_FACTOR from overwriting the request's ON_OOM policy (@redisearch-backport-pull-request[bot])
+- **PR #12924** (2026-12-13): [MOD-21018] Report resident DocTable memory per index (@raz-mon)
+- **PR #12922** (2026-12-13): [MOD-21018] Abort rejected resident doc-table writes (@raz-mon)
 
 ---
 
@@ -2975,40 +2827,32 @@ still run for docs under .github/workflows/, action
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-port: let operators waive a benchmark regression
+## X. [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section
 
 **RULE**:
-When implementing operations in `.amp/plugins/rust-port/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/aggregate/aggregate.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b35a6dc4`: rust-port: let operators waive a benchmark regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9c537be`: [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.amp/plugins/rust-port/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aggregate/aggregate.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
-   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
-   regression** in the worker's thread. It offers the latest claim of a stage that failed only
-   because a bench check measured Rust too slow, never a bench that crashed or measured
-   incompletely, and records the reason given. Claiming that exact revision again runs every
-   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
-   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
-   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
-   revision and one bench command: any other failure still holds the claim back, and a fix in
-   a new revision, even a rebase, needs another.
+  /* A shard's FT.HYBRID subquery whose memory stop is already in the OOM warning counter. */
+  QEXEC_S_OOM_WARNING_COUNTED = 0x20,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   then every fixed finding's reproduction.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b35a6dc4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9c537be` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

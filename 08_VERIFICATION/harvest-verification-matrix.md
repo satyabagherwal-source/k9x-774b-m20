@@ -18791,3 +18791,6 @@
 | `CYCLE-20261214-AXV5` | `2026-12-14T04:12:23.153Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`0b4d4e83...`) |
 | `CYCLE-20261214-PV29` | `2026-12-14T04:23:59.361Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`fb413724...`) |
 | `CYCLE-20261214-Q6P8` | `2026-12-14T04:24:14.444Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13915` | Yes (`5151c3a1...`) |
+| `CYCLE-20261214-75UT` | `2026-12-14T04:37:26.501Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`20b96124...`) |
+| `CYCLE-20261214-7CHJ` | `2026-12-14T04:37:35.095Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13916` | Yes (`8d066789...`) |
+| `CYCLE-20261214-7HYM` | `2026-12-14T04:37:42.190Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13917` | Yes (`8437e952...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T04:24:23.453Z",
-  "total_records": 4031,
+  "last_updated": "2026-12-14T04:37:50.348Z",
+  "total_records": 4033,
   "domains": {
     "A": {
       "total": 40,
@@ -2303,7 +2303,7 @@
       ]
     },
     "H": {
-      "total": 1054,
+      "total": 1056,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3358,7 +3358,9 @@
         "DOM-H-4DD8E169",
         "DOM-H-6BD79E79",
         "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-learnings-core-invaria"
       ]
     },
     "I": {
@@ -18166,8 +18168,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-research-knowledge-intelligence-baai-bge-large-en-v1-5.md",
       "repository": "BAAI/bge-large-en-v1.5",
-      "content_hash": "f1450bb90c2bc623c2f36d9850bf3783182c08e36bd1725a13a613ff249efc7b",
-      "created_at": "2026-12-12T08:59:37.089Z"
+      "content_hash": "2c30817fb462be14d6eed8b9241a683d4cf1879f837fba2d2ddee25ff0d98e25",
+      "created_at": "2026-12-14T04:37:26.939Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -18244,8 +18246,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
-      "content_hash": "1a3bb7f4fc548f14b452e16a7fc69cd20bbd42c3e52b209d7adc6e2b1a632faf",
-      "created_at": "2026-12-12T09:00:25.223Z"
+      "content_hash": "82783c630355cd6043ef32358a67b33b1c4eea24e940ca4c69e2dd2453523b2b",
+      "created_at": "2026-12-14T04:37:47.156Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -34720,8 +34722,8 @@
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "890b015d8a5be618a61488d118a5e186eec4fdc25a5e52782b0d79afc112cc20",
-      "created_at": "2026-12-12T08:45:32.950Z"
+      "content_hash": "4784013ac7cc3cc5a818d13d9928a08315c9794cd6980318d6fffff5b0d714ea",
+      "created_at": "2026-12-14T04:37:36.038Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants",
@@ -34729,8 +34731,8 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-learnings-technical-construction-intelligence-onejs-one-learnings-core.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "7a124c0a1cd7dac938508e174180362edf6a078af93036f58545f33fa0af404f",
-      "created_at": "2026-12-12T08:49:35.240Z"
+      "content_hash": "f5b81156af387658b28b8f52f7fc96023223f52d6917407a027e11ab73d55ff3",
+      "created_at": "2026-12-14T04:37:48.647Z"
     },
     "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants",
@@ -71406,6 +71408,24 @@
       "repository": "domcyrus-rustnet-learnings",
       "content_hash": "ad13d362f6c859fb5cc791f2593a931df784be273f29bf266225b3006615a9bc",
       "created_at": "2026-12-14T04:00:56.123Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: RediSearch/RediSearch Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-redisearch-redisearch-technical-construction-intelligence-redisearch-redisearch-.md",
+      "repository": "RediSearch/RediSearch",
+      "content_hash": "a0f22f2ba107fa0ac20c1d2894be4ec673a2daa6ff0fac6e565482b62ee53ce2",
+      "created_at": "2026-12-14T04:37:43.033Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: redisearch-redisearch-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-redisearch-redisearch-learnings-technical-construction-intelligence-redisearch-r.md",
+      "repository": "redisearch-redisearch-learnings",
+      "content_hash": "b7355519a57ac9fd84359381e537cf91fb1c861fe9bc7df8438bc04ea2221e12",
+      "created_at": "2026-12-14T04:37:50.348Z"
     }
   }
 }
